@@ -1,0 +1,19 @@
+#include "battle/collision/Collision.hpp"
+
+namespace th105 {
+
+void Fighter::consume_spirit(short amount, int floor_value)
+{
+    spirit -= amount;
+    if (spirit < 0) {
+        spirit = 0;
+    }
+    if (weather == 5 && floor_value != 1) {
+        floor_value = 0;
+    }
+    if (spirit_regen_delay < floor_value) {
+        spirit_regen_delay = static_cast<short>(floor_value);
+    }
+}
+
+} // namespace th105

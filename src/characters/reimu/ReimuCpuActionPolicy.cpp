@@ -1,7 +1,7 @@
 #include "characters/CpuActionPolicies.hpp"
 #include "engine/AngleAtan2.hpp"
 
-#include "../battle/Collision.hpp"
+#include "../../battle/collision/Collision.hpp"
 
 #include <stdlib.h>
 

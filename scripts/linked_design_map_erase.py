@@ -95,7 +95,7 @@ def qualify(pe, game, maps, owner, read, binding_unit):
         sizes = {int(r['address'], 0): int(r['size']) for r in csv.DictReader(stream)}
     linked_image = Path(binding_unit['object'])
     coff = linked_image.with_suffix('.coff3.obj').name
-    require(binding_unit['linked_coff_sources'][3] == 'src/battle/ScenarioResultLifetime.cpp',
+    require(binding_unit['linked_coff_sources'][3] == 'src/battle/scenario/ScenarioResultLifetime.cpp',
             'wrong ScenarioResultResource destructor provider')
     cils = {0x40C770, 0x40C7C0, 0x40CC30}
     roles = {}

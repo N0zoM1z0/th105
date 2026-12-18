@@ -1,5 +1,5 @@
 #include "CharacterObject.hpp"
-#include "battle/SecondaryAnimationRender.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
 
 #include <new>
 

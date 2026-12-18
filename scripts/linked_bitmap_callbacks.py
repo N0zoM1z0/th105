@@ -41,7 +41,7 @@ def validate(unit, function, data_keys):
                  or (function.get("symbol_base") == PRIVATE_LOADER
                      and function.get("private_from") == PRIVATE_CALLER))
     if (function["bitmap_array_callbacks"] is not True
-            or unit.get("source") != "src/battle/ScriptFileLoading.cpp"
+            or unit.get("source") != "src/battle/scenario/ScriptFileLoading.cpp"
             or unit.get("link_runtime") != "static"
             or unit.get("link_runtime_data") != ["___security_cookie"]
             or unit.get("enable_gs") is not True

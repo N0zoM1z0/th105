@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/BattleEnvironment.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 // Narrow current-target view for the Alice event bridge. Only fields and virtual
 // slots proven by 1.06a IDA control flow are represented here; the complete

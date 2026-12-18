@@ -1,8 +1,8 @@
 #include "BattleStageMusic.hpp"
 
 #include "battle/BattleObjectManagerRuntime.hpp"
-#include "EventEffectState.hpp"
-#include "EventEffectStateData.hpp"
+#include "battle/effects/EventEffectState.hpp"
+#include "battle/effects/EventEffectStateData.hpp"
 
 extern "C" const char arcade_bgm_path_format[] = "data/bgm/st%02d.ogg";
 

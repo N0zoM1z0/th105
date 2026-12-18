@@ -1,4 +1,4 @@
-#include "battle/Collision.hpp"
+#include "battle/collision/Collision.hpp"
 #include <stddef.h>
 
 namespace th105 {

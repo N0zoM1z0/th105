@@ -1,0 +1,43 @@
+#include "battle/info/InfoManagerResources.hpp"
+#include "ui/UiPrimitives.hpp"
+#include "battle/collision/Collision.hpp"
+// Exact 323-byte Story HUD update; see docs/STORY_INFO_SOURCE_2026_11_03.md.
+namespace th105 {
+// These cells belong to the same Fighter installed by Story binding.
+typedef char story_health_offset[offsetof(Fighter, health) == 0x174 ? 1 : -1];
+typedef char story_maximum_offset[offsetof(Fighter, max_health) == 0x176 ? 1 : -1];
+typedef char story_secondary_offset[offsetof(Fighter, health_bar_target) == 0x47c ? 1 : -1];
+typedef char story_timer_offset[offsetof(Fighter, statistic_candidate) == 0x64c ? 1 : -1];
+typedef char story_duration_offset[offsetof(Fighter, post_advance_value) == 0x650 ? 1 : -1];
+// The Story HUD has no extra spell-card render pass (0x0044E8E0).
+void StoryInfoRecord80::render(float) {}
+
+void StoryInfoRecord80::update_story()
+{
+    Fighter *fighter=story_fighter;
+    if(story_health<fighter->health){
+        story_health=(story_health+fighter->max_health/120<fighter->health)?(story_health+fighter->max_health/120):fighter->health;
+    }else story_health=fighter->health;
+    if(gauge>fighter->health_bar_target){
+        gauge=(gauge-fighter->max_health/120>fighter->health_bar_target)?(gauge-fighter->max_health/120):fighter->health_bar_target;
+    }else gauge=fighter->health_bar_target;
+    if(fighter->statistic_candidate>=0){
+        story_progress=static_cast<float>(fighter->statistic_candidate/60.0);
+        if(fighter->post_advance_value-fighter->statistic_candidate>60 && fade_alpha<255)fade_alpha+=15;
+        group_60[4]->set_color((static_cast<unsigned>(fade_alpha)<<24)|0x00ffffff);
+        group_74[1]->set_color((static_cast<unsigned>(fade_alpha)<<24)|0x00ffffff);
+        group_60[4]->enabled=true;
+        group_74[1]->enabled=true;
+        return;
+    }
+    if(fade_alpha){
+        fade_alpha-=15;
+        group_60[4]->set_color((static_cast<unsigned>(fade_alpha)<<24)|0x00ffffff);
+        group_74[1]->set_color((static_cast<unsigned>(fade_alpha)<<24)|0x00ffffff);
+        if(!fade_alpha){
+            group_60[4]->enabled=false;
+            group_74[1]->enabled=false;
+        }
+    }
+}
+}

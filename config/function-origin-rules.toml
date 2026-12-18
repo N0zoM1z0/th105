@@ -824,7 +824,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/BattleInputSlotConfig.cpp regenerates 16 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 38 review candidates / 4614 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
+evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/input/BattleInputSlotConfig.cpp regenerates 16 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 38 review candidates / 4614 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
 
 [[rules]]
 id = "vc8-generated-cfile-list-std-comdats-106a"
@@ -857,7 +857,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/PatGroup.cpp regenerates 11 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 13 review candidates / 1071 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
+evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/animation/PatGroup.cpp regenerates 11 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 13 review candidates / 1071 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
 
 [[rules]]
 id = "vc8-generated-profile-data-writer-std-comdats-106a"
@@ -868,7 +868,7 @@ origin = "compiler_generated"
 subsystem = "ui"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/BattleInputFlush.cpp regenerates the checked deque<short> operator[] COMDAT; its complete inventory hit set contains exactly one candidate / 100 bytes. Target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed. The earlier ProfileMenuData operator[] witness was superseded by the verified at() source."
+evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/input/BattleInputFlush.cpp regenerates the checked deque<short> operator[] COMDAT; its complete inventory hit set contains exactly one candidate / 100 bytes. Target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed. The earlier ProfileMenuData operator[] witness was superseded by the verified at() source."
 
 [[rules]]
 id = "vc8-generated-profile-deck-counts-std-comdats-106a"
@@ -926,7 +926,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/ScenarioEventNameResolver.cpp regenerates 3 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 3 review candidates / 162 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
+evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/scenario/ScenarioEventNameResolver.cpp regenerates 3 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 3 review candidates / 162 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
 
 [[rules]]
 id = "vc8-generated-string28-equals-std-comdats-106a"
@@ -977,7 +977,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/FighterInitialization.cpp regenerates 2 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 2 review candidates / 275 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
+evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/battle/fighter/FighterInitialization.cpp regenerates 2 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 2 review candidates / 275 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
 
 [[rules]]
 id = "vc8-generated-deque-short-erase"
@@ -1043,7 +1043,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 /GS rebuild of src/battle/ScenarioEventParser.cpp regenerates the checked std::list<int> range insert and assign COMDATs; both relocation-masked fingerprints are unique across the complete current candidate inventory and replay fail-closed"
+evidence = "SHA-pinned VC8 SP1 /GS rebuild of src/battle/scenario/ScenarioEventParser.cpp regenerates the checked std::list<int> range insert and assign COMDATs; both relocation-masked fingerprints are unique across the complete current candidate inventory and replay fail-closed"
 
 [[rules]]
 id = "vc8-generated-battle-input-recording-vector-comdat-106a"
@@ -1079,7 +1079,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of exact src/battle/ScriptCommandLifetime.cpp regenerates checked CScript command-factory std::_Tree _Erase/_Buynode COMDATs; relocation-masked full-inventory replay must resolve exactly the two complete clone pairs (4 candidates / 282 bytes) across the complete current candidate inventory"
+evidence = "SHA-pinned VC8 SP1 rebuild of exact src/battle/scenario/ScriptCommandLifetime.cpp regenerates checked CScript command-factory std::_Tree _Erase/_Buynode COMDATs; relocation-masked full-inventory replay must resolve exactly the two complete clone pairs (4 candidates / 282 bytes) across the complete current candidate inventory"
 
 [[rules]]
 id = "vc8-generated-roster-object-pools-std-comdats-106a"
@@ -3898,7 +3898,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Original VC8 checked list COMDATs regenerated by the text rebuild in src/battle/ScenarioRenderEntryFade.cpp. Full-inventory unique relocation-masked fingerprints with unchanged coverage and complete section boundaries establish compiler ownership only. No canonical authored-byte credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md."
+evidence = "Original VC8 checked list COMDATs regenerated by the text rebuild in src/battle/scenario/ScenarioRenderEntryFade.cpp. Full-inventory unique relocation-masked fingerprints with unchanged coverage and complete section boundaries establish compiler ownership only. No canonical authored-byte credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md."
 required_body_hashes = [
  { address = "0x00455BE0", size = 100, sha256 = "8813d50b258b3114d96c1e7e278c024300ded4a162f0937055965a44db96b494" },
  { address = "0x00455E50", size = 160, sha256 = "0f3db2d26cc76660492b729590ce734bebfad6c07b510d6ac9e65a8e5adb2187" },
@@ -3927,7 +3927,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Original VC8 checked container/string COMDATs regenerated from src/battle/ReplayFilename.cpp. Full-inventory unique relocation-masked fingerprints with unchanged coverage and complete section boundaries establish compiler ownership only. No canonical authored-byte credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md."
+evidence = "Original VC8 checked container/string COMDATs regenerated from src/battle/input/ReplayFilename.cpp. Full-inventory unique relocation-masked fingerprints with unchanged coverage and complete section boundaries establish compiler ownership only. No canonical authored-byte credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md."
 required_body_hashes = [
  { address = "0x004285C0", size = 191, sha256 = "b76ad16cffce97f2431d768f334c93c9fd9c7b1f5e41c88882aea08ce65f7af3" },
 ]
@@ -3941,7 +3941,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Original VC8 checked container/string COMDATs regenerated from src/battle/EffectResourceLoading.cpp. Full-inventory unique relocation-masked fingerprints with unchanged coverage and complete section boundaries establish compiler ownership only. No canonical authored-byte credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md."
+evidence = "Original VC8 checked container/string COMDATs regenerated from src/battle/effects/EffectResourceLoading.cpp. Full-inventory unique relocation-masked fingerprints with unchanged coverage and complete section boundaries establish compiler ownership only. No canonical authored-byte credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md."
 required_body_hashes = [
  { address = "0x004229E0", size = 256, sha256 = "66ab382bcab2bc89c43c64c840804ef6131be8c0880c351b176cf440c4eebd91" },
 ]
@@ -4022,7 +4022,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/SpellCsvFilteredParser.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
+evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/spell/SpellCsvFilteredParser.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
 required_body_hashes = [
  { address = "0x00432B10", size = 55, sha256 = "fa0c674475450430c99759ffa81c77a51e20ca2f039d752ae190411efb525220" },
  { address = "0x00432CB0", size = 109, sha256 = "4d9794f757be3a9055ce6de407395bc3b661ad8e84233e89c77c3ebf36c4dc87" },
@@ -4063,7 +4063,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/EffectResourceLoading.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
+evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/effects/EffectResourceLoading.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
 required_body_hashes = [
  { address = "0x004222F0", size = 880, sha256 = "4f5aaa45316e22f03b945a3d107c80dafe8802588c18008738a64c520c8b412f" },
 ]
@@ -4128,7 +4128,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/ScenarioDataLifetime.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
+evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/scenario/ScenarioDataLifetime.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
 required_body_hashes = [
  { address = "0x004551E0", size = 29, sha256 = "10d6ce1c6b874392838049f99e7b5acb660c3a262b950124986455d0074bedd7" },
  { address = "0x00455420", size = 109, sha256 = "bb15a613d855e92d6e31b711366baed74fc8cfca61988aadccc1dfb874a57a17" },
@@ -4165,7 +4165,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/BackgroundInitializeCommon.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
+evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/background/BackgroundInitializeCommon.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
 required_body_hashes = [
  { address = "0x00465C90", size = 66, sha256 = "660167f8864db8b930931adc293e5579ec1fd72da65de7286a4914369d07a3c3" },
  { address = "0x00465D10", size = 54, sha256 = "092d2dd2383af2ad84f9bc0af0e05e5dfa2710b35c8d32ef338278482902390a" },
@@ -4181,7 +4181,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/EventEffectRuntimeInitialize.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
+evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/effects/EventEffectRuntimeInitialize.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
 required_body_hashes = [
  { address = "0x00469E10", size = 167, sha256 = "ac674818415bb63991975d3fda25fd713763205d09c8b7df6657d1a5fb45d252" },
  { address = "0x00469FA0", size = 509, sha256 = "6ae23798063bff38427ad9b088e73186ab5900a3fe54f1ee60758841ef71d11f" },

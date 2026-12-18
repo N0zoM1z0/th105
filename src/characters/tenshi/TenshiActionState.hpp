@@ -1,8 +1,8 @@
 #pragma once
 #include <math.h>
 #include <stddef.h>
-#include "battle/SpellRuntime.hpp"
-#include "battle/PostSequenceTransition.hpp"
+#include "battle/spell/SpellRuntime.hpp"
+#include "battle/fighter/PostSequenceTransition.hpp"
 #include <deque>
 #include "characters/AnimationSequenceVirtuals.hpp"
 namespace th105 {

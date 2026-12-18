@@ -26,8 +26,8 @@ extern template th105::DesignTextureHandle *std::_Allocate(
 #include "DesignNumberRender.cpp"
 #undef TH105_CNUMBER_RUNTIME_COFF
 #include "UiTileTexture.cpp"
-#include "battle/EffectSpriteColors.cpp"
-#include "battle/SpriteTextureSetup.cpp"
+#include "battle/animation/EffectSpriteColors.cpp"
+#include "battle/animation/SpriteTextureSetup.cpp"
 #include "SpriteTextureOptions.cpp"
 #include "assets/TextureSizeQuery.cpp"
 #include "assets/ResourceHandleLookupRuntime.cpp"

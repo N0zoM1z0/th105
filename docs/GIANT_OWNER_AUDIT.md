@@ -73,7 +73,7 @@ Target: `Fighter_update_common_action_state @ 0x004740C0`, original Japanese
 TH105 1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The callable is `[0x004740C0, 0x004768AB)`, **10,219 bytes**. Source and unit:
-`src/battle/FighterCommonActionState.cpp` /
+`src/battle/fighter/FighterCommonActionState.cpp` /
 `gpt-web-fighter-common-action-state`.
 
 Fresh baseline and final objects were separately compiled with the pinned VC8

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "EffectManager.hpp"
+#include "battle/effects/EffectManager.hpp"
 #include <stddef.h>
 
 namespace th105 {

@@ -1,9 +1,9 @@
 #include <string>
 #include "battle/BattlePhaseBlock.hpp"
 #include "battle/BattleController.hpp"
-#include "battle/Collision.hpp"
-#include "battle/ScenarioTransition.hpp"
-#include "battle/PostSequenceTransition.hpp"
+#include "battle/collision/Collision.hpp"
+#include "battle/scenario/ScenarioTransition.hpp"
+#include "battle/fighter/PostSequenceTransition.hpp"
 
 #include <new>
 

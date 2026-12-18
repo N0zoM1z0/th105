@@ -2,7 +2,7 @@
 #include "SelectConstructor.hpp"
 #include "assets/PaletteData.hpp"
 #include "PlayerSlotRecord.hpp"
-#include "battle/CharacterPolicyMaps.hpp"
+#include "battle/fighter/CharacterPolicyMaps.hpp"
 #include "config/ScoreData.hpp"
 #include "input/InputSelection.hpp"
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);

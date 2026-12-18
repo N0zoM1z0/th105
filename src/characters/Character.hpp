@@ -1,11 +1,11 @@
 #pragma once
 
-#include "battle/AttackObject.hpp"
-#include "battle/FighterPhaseRenderState.hpp"
+#include "battle/animation/AttackObject.hpp"
+#include "battle/fighter/FighterPhaseRenderState.hpp"
 #include "battle/GameMode.hpp"
-#include "battle/PatResourceContracts.hpp"
-#include "battle/SpellRuntime.hpp"
-#include "battle/FighterInputSnapshot.hpp"
+#include "battle/animation/PatResourceContracts.hpp"
+#include "battle/spell/SpellRuntime.hpp"
+#include "battle/fighter/FighterInputSnapshot.hpp"
 #include "CharacterSpellResource.hpp"
 
 #include <deque>

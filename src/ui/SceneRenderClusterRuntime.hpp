@@ -1,6 +1,6 @@
 #pragma once
 
-#include "battle/ScriptCommandRegistry.hpp"
+#include "battle/scenario/ScriptCommandRegistry.hpp"
 #include "ui/RenderTimeline.hpp"
 #include "ui/SceneTimelineEntries.hpp"
 #include <list>

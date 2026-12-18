@@ -1,9 +1,9 @@
 #include "ui/ContinueOwnerRuntime.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "battle/BattleController.hpp"
-#include "battle/Collision.hpp"
-#include "battle/ScenarioData.hpp"
-#include "battle/ScenarioTransition.hpp"
+#include "battle/collision/Collision.hpp"
+#include "battle/scenario/ScenarioData.hpp"
+#include "battle/scenario/ScenarioTransition.hpp"
 #include "battle/SharedEventState.hpp"
 #include <string>
 #include <cstring>

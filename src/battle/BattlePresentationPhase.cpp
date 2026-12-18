@@ -1,4 +1,4 @@
-#include "battle/Collision.hpp"
+#include "battle/collision/Collision.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "battle/BattleObjectManagerRuntime.hpp"
 #include "battle/GameMode.hpp"

@@ -615,7 +615,7 @@ in minutes.
    `sequence_index_13e` CSE into `cx` across six cases (`801`, `807`, `820`,
    `821`, `853`, `854`) and blocked `mov al, [esi+0x113]` / `fstp [esi+0x120]`
    scheduling in `903`. Using the typed `color_b_10c..color_a_10f` fields in
-   [AnimationSpriteState.hpp](../src/battle/AnimationSpriteState.hpp) fixed all
+   [AnimationSpriteState.hpp](../src/battle/animation/AnimationSpriteState.hpp) fixed all
    seven cases immediately (verified byte-neutral on all exact consumers).
 3. **Never introduce `short const sequence = sequence_index_13e;` unless target
    actually jump-threads it.**

@@ -1,8 +1,8 @@
 #include "characters/CpuActionPolicies.hpp"
 #include "engine/AngleAtan2.hpp"
 
-#include "../battle/Collision.hpp"
-#include "../battle/SpellRuntime.hpp"
+#include "../../battle/collision/Collision.hpp"
+#include "../../battle/spell/SpellRuntime.hpp"
 
 #include <deque>
 #include <stdlib.h>

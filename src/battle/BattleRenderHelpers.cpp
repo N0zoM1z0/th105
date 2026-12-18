@@ -1,5 +1,5 @@
 #include "BattleRenderHelpers.hpp"
-#include "EffectSprite.hpp"
+#include "battle/animation/EffectSprite.hpp"
 
 #include <list>
 

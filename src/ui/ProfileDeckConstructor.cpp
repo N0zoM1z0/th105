@@ -12,7 +12,7 @@
 #endif
 #include "ui/ProfileDeckResourceLifetime.hpp"
 #include "ui/CommonSpellResources.hpp"
-#include "battle/EffectSprite.hpp"
+#include "battle/animation/EffectSprite.hpp"
 #include "ui/Tile.hpp"
 #include "assets/TextFontOwner.hpp"
 #include "input/InputManager.hpp"

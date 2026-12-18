@@ -60,7 +60,7 @@ and exact counts are unchanged; this filtered candidate remains unselected.
 Target: original Japanese TH10.5 1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 Address **0x00433B30**, full callable **1987 bytes**, end exclusive 4342F3.
-Source: `src/battle/SpellCsvFilteredParser.cpp`.
+Source: `src/battle/spell/SpellCsvFilteredParser.cpp`.
 Unit: `exact-first-spell-filtered-csv`.
 
 The initial complete ordinary C++ candidate has the same 1987-byte extent and **four

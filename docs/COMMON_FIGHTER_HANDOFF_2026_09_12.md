@@ -12,7 +12,7 @@ when requested; do not start a character-completion sweep or switch bosses.
 | Target | Original Japanese TH10.5 1.06a |
 | Executable SHA-256 | `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e` |
 | Root / callable extent | `0x004740C0..0x004768AB`, 10219 bytes, final RET at `0x004768AA` |
-| Source | `src/battle/FighterCommonActionState.cpp` |
+| Source | `src/battle/fighter/FighterCommonActionState.cpp` |
 | Source SHA-256 | `de817fb14a104e6a7350aa5721c3c67182bf0030d84e92c35b6e868ba347c9b6` |
 | Unit | `gpt-web-fighter-common-action-state` |
 | Diagnostic owners | **53/66**, 13 pending; not partial exact credit |

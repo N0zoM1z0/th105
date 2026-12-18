@@ -1,5 +1,5 @@
 #include "battle/BattleObjectManagerRuntime.hpp"
-#include "battle/BackgroundDerived.hpp"
+#include "battle/background/BackgroundDerived.hpp"
 
 namespace th105 {
 

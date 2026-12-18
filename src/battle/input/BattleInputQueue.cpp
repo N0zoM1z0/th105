@@ -1,0 +1,50 @@
+#include "battle/BattleController.hpp"
+
+template __declspec(noinline) short &std::deque<short>::front();
+
+namespace th105 {
+
+void __cdecl set_menu_input_state(unsigned char index, bool state);
+
+unsigned short SynchronizedInputState::pop_control_word(
+    unsigned short *output)
+{
+    if (controls.live_count != 0) {
+        std::deque<short> &queue =
+            reinterpret_cast<std::deque<short> &>(controls);
+        *output = static_cast<unsigned short>(queue.front());
+        queue.pop_front();
+    } else {
+        *output = 0;
+    }
+    return *output;
+}
+
+void BattleInputGate::publish_synchronized_control_bits_427ac0()
+{
+    unsigned short control_word;
+    if ((publish_flags & 1) != 0) {
+        lock_124.enter();
+        input_104->pop_control_word(&control_word);
+        lock_124.leave();
+
+        first_control_low_bits =
+            static_cast<unsigned short>(control_word & 0x3ff);
+        set_menu_input_state(59, (control_word & 0x8000) > 0);
+        set_menu_input_state(60, (control_word & 0x4000) > 0);
+        set_menu_input_state(61, (control_word & 0x2000) > 0);
+        set_menu_input_state(63, (control_word & 0x1000) > 0);
+        set_menu_input_state(64, (control_word & 0x0800) > 0);
+        set_menu_input_state(65, (control_word & 0x0400) > 0);
+    }
+
+    if ((publish_flags & 2) != 0) {
+        lock_124.enter();
+        input_104->pop_control_word(&control_word);
+        lock_124.leave();
+        second_control_low_bits =
+            static_cast<unsigned short>(control_word & 0x3ff);
+    }
+}
+
+} // namespace th105

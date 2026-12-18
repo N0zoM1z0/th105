@@ -1,5 +1,5 @@
 #include "ui/SelectConstructor.hpp"
-#include "battle/EffectSprite.hpp"
+#include "battle/animation/EffectSprite.hpp"
 #include <stddef.h>
 namespace th105 {
 

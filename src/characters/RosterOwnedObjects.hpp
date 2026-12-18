@@ -1,6 +1,6 @@
 #pragma once
 
-#include "battle/CollisionList.hpp"
+#include "battle/collision/CollisionList.hpp"
 #include "engine/CriticalSectionWrapper.hpp"
 
 #include <list>

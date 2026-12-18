@@ -8,8 +8,8 @@
 #include "ui/Tile.hpp"
 #include "ui/GuideOverlay.hpp"
 #include "ui/DesignBaseLifetime.hpp"
-#include "battle/EffectSprite.hpp"
-#include "battle/EffectManager.hpp"
+#include "battle/animation/EffectSprite.hpp"
+#include "battle/effects/EffectManager.hpp"
 #include <string>
 #include <deque>
 #include <vector>

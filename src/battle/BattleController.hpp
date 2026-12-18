@@ -3,7 +3,7 @@
 #include "ui/UiSelectionState.hpp"
 
 #include "engine/CriticalSectionWrapper.hpp"
-#include "SpellData.hpp"
+#include "battle/spell/SpellData.hpp"
 
 namespace th105 {
 

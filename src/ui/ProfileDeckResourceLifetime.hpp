@@ -1,3 +1,3 @@
 #pragma once
 
-#include "battle/SpellData.hpp"
+#include "battle/spell/SpellData.hpp"

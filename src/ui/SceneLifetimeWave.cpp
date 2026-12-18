@@ -4,7 +4,7 @@
 #include "ui/Ending.hpp"
 #include "ui/LoadingWatch.hpp"
 #include "ui/Title.hpp"
-#include "battle/EffectSprite.hpp"
+#include "battle/animation/EffectSprite.hpp"
 #include <deque>
 
 namespace th105 {

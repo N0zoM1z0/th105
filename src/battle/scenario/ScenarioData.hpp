@@ -1,0 +1,236 @@
+#pragma once
+
+#include "ScriptCommandRegistry.hpp"
+#include "battle/effects/SystemEffectManager.hpp"
+#include "ui/DesignBaseLifetime.hpp"
+#include "ui/UiPrimitives.hpp"
+#include "ui/Tile.hpp"
+#include "assets/TextFontOwner.hpp"
+
+#include <list>
+#include <map>
+#include <stddef.h>
+#include <string>
+
+class SystemEffectObject;
+
+class CInputManager;
+
+namespace th105 {
+
+using ::CInputManager;
+
+struct ScenarioEffectConfig128 {
+    char text_000[0x100];
+    unsigned char color_100[6];
+    unsigned char reserved_106[2];
+    int count_108;
+    int duration;
+    unsigned char flag_110;
+    unsigned char flag_111;
+    unsigned char flag_112;
+    unsigned char reserved_113;
+    int interval;
+    int mode_118;
+    int state_11c;
+    int option_120;
+    int option_124;
+
+    ScenarioEffectConfig128()
+    {
+        duration = 400;
+        flag_110 = 0;
+        flag_111 = 0;
+        flag_112 = 0;
+        option_120 = 0;
+        option_124 = 0;
+        mode_118 = 0;
+        state_11c = 0;
+        interval = 100000;
+    }
+
+    void set_face(const char *face)
+    {
+        strcpy_s(text_000, sizeof(text_000), face);
+    }
+
+    void set_colors(unsigned char r0, unsigned char g0, unsigned char b0,
+                    unsigned char r1, unsigned char g1, unsigned char b1)
+    {
+        color_100[0] = r0;
+        color_100[2] = g0;
+        color_100[4] = b0;
+        color_100[1] = r1;
+        color_100[3] = g1;
+        color_100[5] = b1;
+    }
+
+    void set_origin(int x, int y)
+    {
+        mode_118 = x;
+        state_11c = y;
+    }
+
+    void set_spacing(int x, int y)
+    {
+        option_120 = x;
+        option_124 = y;
+    }
+};
+
+typedef char ScenarioEffectConfig128_size_must_be_0x128[
+    sizeof(ScenarioEffectConfig128) == 0x128 ? 1 : -1];
+
+// The result resource owns one CDesignBase, four primary design objects, three
+// secondary position objects, one tile, and three parallel value/color/scale
+// arrays.  Runtime methods below independently exercise every named tail field.
+struct ScenarioResultPositionObject {
+    virtual void slot_00();
+    virtual void set_color(unsigned int color);
+    float x_04;
+    float y_08;
+    unsigned char reserved_0c[8];
+    unsigned char enabled_14;
+};
+
+struct ScenarioResultSecondaryObject {
+    void *vtable;
+    unsigned char reserved_04[8];
+    float x_0c;
+    float y_10;
+};
+
+struct ScenarioResultResource {
+    unsigned char active;
+    signed char phase;
+    unsigned char reserved_002[2];
+    int counter_004;
+    CDesignBase design_008;
+    ScenarioResultPositionObject *primary_03c[4];
+    ScenarioResultSecondaryObject *secondary_04c[3];
+    DesignTextureHandle texture;
+    CTile tile_05c;
+    int values[3];
+    unsigned int colors[3];
+    float scales[3];
+    unsigned char alpha_124;
+    unsigned char reserved_125[3];
+
+    ScenarioResultResource();
+    ~ScenarioResultResource();
+    void start();
+    void hide_and_reset();
+    void add_nonnegative(int first, int second, int third);
+    void enter_phase_three();
+    void reset();
+    void set_entry_level(int index, int value);
+    void render();
+    bool update();
+};
+
+typedef char ScenarioResultResource_size_must_be_0x128[
+    sizeof(ScenarioResultResource) == 0x128 ? 1 : -1];
+typedef char ScenarioResultResource_design_offset_must_be_0x08[
+    offsetof(ScenarioResultResource, design_008) == 0x08 ? 1 : -1];
+typedef char ScenarioResultResource_tile_offset_must_be_0x5c[
+    offsetof(ScenarioResultResource, tile_05c) == 0x5c ? 1 : -1];
+typedef char ScenarioResultResource_values_offset_must_be_0x100[
+    offsetof(ScenarioResultResource, values) == 0x100 ? 1 : -1];
+typedef char ScenarioResultResource_alpha_offset_must_be_0x124[
+    offsetof(ScenarioResultResource, alpha_124) == 0x124 ? 1 : -1];
+
+struct ScenarioRenderEntry9C {
+    DesignTextureHandle resource_handle;
+    CSprite sprite_004;
+    unsigned char alpha;
+    signed char delta;
+
+    __forceinline ScenarioRenderEntry9C()
+    {
+        alpha = 0;
+        delta = 5;
+        resource_handle = 0;
+    }
+
+    ~ScenarioRenderEntry9C();
+};
+
+typedef char ScenarioRenderEntry9C_size_must_be_0x9c[
+    sizeof(ScenarioRenderEntry9C) == 0x9c ? 1 : -1];
+
+struct ScenarioTextEntryDC {
+    DesignTextureHandle resource_handle;
+    CSprite sprite_004;
+    std::string text_098;
+    unsigned char flag_0b4, flag_0b5, flag_0b6, flag_0b7;
+    int value_0b8, value_0bc, value_0c0, value_0c4, value_0c8, value_0cc, value_0d0;
+    signed char flag_0d4, flag_0d5, flag_0d6, flag_0d7, flag_0d8, flag_0d9;
+
+    ScenarioTextEntryDC() throw();
+    ~ScenarioTextEntryDC();
+    void render_dynamic();
+    int update_dynamic_state();
+};
+
+typedef char ScenarioTextEntryDC_size_must_be_0xdc[
+    sizeof(ScenarioTextEntryDC) == 0xdc ? 1 : -1];
+
+class CScenarioData : public ::Environment {
+public:
+    CScenarioData();
+    virtual void configure(CInputManager *input);
+    void set_effect_color_bytes(
+        unsigned char c1, unsigned char c3, unsigned char c5);
+    virtual void clear_runtime();
+    virtual signed char update();
+    virtual void render();
+
+    SystemEffectManager< ::SystemEffectObject> system_effects;
+    CInputManager *input_064;
+    TextFontOwner194 effect_owner;
+    ScenarioEffectConfig128 effect_config;
+    int field_324;
+    int field_328;
+    std::map<std::string, ScenarioTextEntryDC> text_entries;
+    std::list<ScenarioRenderEntry9C> render_entries_338;
+    std::list<ScenarioRenderEntry9C> render_entries_344;
+    std::list<ScenarioRenderEntry9C> render_entries_350;
+    CScript script;
+    ScenarioResultResource result_resources;
+    std::string string_4b8;
+    std::string string_4d4;
+    std::string string_4f0;
+    unsigned char state_50c;
+    unsigned char state_50d;
+    unsigned char state_50e;
+    unsigned char state_50f;
+    unsigned char state_510;
+    unsigned char state_511;
+    unsigned char reserved_512[2];
+    int field_514;
+    int field_518;
+    int field_51c;
+    int field_520;
+
+    bool load_story_page(const char *path);
+    signed char advance_until_ready();
+    void reset_runtime_state();
+    unsigned char select_label(std::string label);
+    void trim_render_entries_and_begin_fade();
+    void rebuild_text(std::string *text);
+    void update_list(std::list<ScenarioRenderEntry9C> *entries);
+    void install_character(std::string name, std::string text, int slot,
+                           int x, int y, unsigned char red,
+                           unsigned char green, unsigned char blue);
+};
+
+typedef char CScenarioData_size_must_be_0x524[
+    sizeof(CScenarioData) == 0x524 ? 1 : -1];
+typedef char CScenarioData_map_offset_must_be_0x32c[
+    offsetof(CScenarioData, text_entries) == 0x32c ? 1 : -1];
+typedef char CScenarioData_script_offset_must_be_0x35c[
+    offsetof(CScenarioData, script) == 0x35c ? 1 : -1];
+typedef char CScenarioData_result_offset_must_be_0x390[
+    offsetof(CScenarioData, result_resources) == 0x390 ? 1 : -1];
+
+} // namespace th105

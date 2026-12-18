@@ -5,7 +5,7 @@ unit = "exact-first-score-data-lifetime"
 
 [[sources]]
 path = "src/config/ScoreDataLifetime.cpp"
-normalized_sha256 = "0c60818fd67f75502845f61d4468e2fbd2b14036e71a748e804e776ae21ea957"
+normalized_sha256 = "fb298b11c2a165328db180234937d87ad6219ef5bda69892cf8305c16d428338"
 
 [[sources]]
 path = "src/config/ScoreData.hpp"

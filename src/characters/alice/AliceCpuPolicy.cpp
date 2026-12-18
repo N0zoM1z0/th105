@@ -1,5 +1,5 @@
 #include "AliceCpuPolicy.hpp"
-#include "battle/SpellRuntime.hpp"
+#include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 // JP1.06a 0x004F4B80: canonical exact match (16,354 callable / 17,009 full switch payload).
 // See docs/ALICE_CPU_TARGET_2026_10_24.md for boundary and compiler-shape evidence.

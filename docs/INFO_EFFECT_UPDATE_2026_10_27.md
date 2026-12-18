@@ -1,6 +1,6 @@
 # InfoEffectObject update at `0x0065CB40`
 
-The [update source](../src/battle/InfoEffectUpdate.cpp) matches all 14,783
+The [update source](../src/battle/effects/InfoEffectUpdate.cpp) matches all 14,783
 callable bytes and the entire 15,330-byte payload with 493 relocations.
 The payload includes 84 jump destinations, 207 index bytes and four
 alignment bytes. The configured VC8 SP1 unit is

@@ -4,8 +4,8 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 unit = "exact-first-select-constructor"
 
 [[sources]]
-path = "src/battle/EffectSprite.hpp"
-normalized_sha256 = "b40d1b4c6ea223fc21c0dd865dd98841a3c078bf68d65b9e61ffd919c2f93bbf"
+path = "src/battle/animation/EffectSprite.hpp"
+normalized_sha256 = "8a2e746f472f27282fb0c366258a69767d3b2ac3fc48c8f177a3d36f803bd3af"
 
 [[sources]]
 path = "src/ui/SelectConstructor.hpp"
@@ -25,7 +25,7 @@ normalized_sha256 = "f2ea05f30cc7182752a5f2439af391b959200c0df7bb7d5dccf7b6999e9
 
 [[sources]]
 path = "src/ui/Tile.hpp"
-normalized_sha256 = "4dea9a27ca24861d7113fd5b9db513ca961fe3b9586586f30d354ca5402a8762"
+normalized_sha256 = "12cf071e0f1c20b53ab1780d28eb0a1a4fe5025d8748c325a79d17f105eb0d8b"
 
 [[sources]]
 path = "src/engine/TextureHandleValue.hpp"
@@ -33,11 +33,11 @@ normalized_sha256 = "77d42bef24d5658f458828a0c9d740484b6d3627ae66f13319711719822
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
-normalized_sha256 = "1bae7dfb18782a6712edfdd72670eb5854133635e5af7644a315f7cba78ea5b1"
+normalized_sha256 = "c31bfbf3a77a0bc24165ae10ffc0879a45ecd8027bcb47f73b21626665568901"
 
 [[sources]]
 path = "src/ui/GuideOverlay.hpp"
-normalized_sha256 = "fb73365638c341703905687a11788da4417b3ee6c1533b27deed0d2cf133493b"
+normalized_sha256 = "413905f6f1216367c6268630dd44924b8bf6b662add5ec7789596f7ef94bdad4"
 
 [[anchors]]
 address = "0x0041F6E0"

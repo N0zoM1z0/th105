@@ -1,6 +1,6 @@
 #include "PairEmbeddedMode.hpp"
-#include "BattleEnvironment.hpp"
-#include "InfoEffectEmitter.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
+#include "battle/effects/InfoEffectEmitter.hpp"
 
 namespace th105 {
 

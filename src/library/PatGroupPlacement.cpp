@@ -1,4 +1,4 @@
-#include "battle/PatResourceContracts.hpp"
+#include "battle/animation/PatResourceContracts.hpp"
 #include <memory>
 
 // Emit the SDK placement copy used by both PAT deque append paths.

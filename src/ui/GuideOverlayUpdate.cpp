@@ -1,4 +1,4 @@
-#include "../battle/EffectSprite.hpp"
+#include "../battle/animation/EffectSprite.hpp"
 #include "GuideOverlay.hpp"
 namespace th105 {
 

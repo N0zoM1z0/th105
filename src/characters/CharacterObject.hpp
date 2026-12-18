@@ -1,6 +1,6 @@
 #pragma once
 
-#include "battle/AttackObject.hpp"
+#include "battle/animation/AttackObject.hpp"
 
 #include <stddef.h>
 

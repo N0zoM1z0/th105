@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ScenarioData.hpp"
+#include "battle/scenario/ScenarioData.hpp"
 #include "assets/CsvReader.hpp"
 #include <string>
 

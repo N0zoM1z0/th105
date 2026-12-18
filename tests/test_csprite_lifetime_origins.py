@@ -17,7 +17,7 @@ class SpriteLifetimeTests(unittest.TestCase):
             s,r,u=self.fixture();s['anchors'][0][k]=v
             with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
     def test_source_hierarchy_review_pinned(self):
-        s,r,u=self.fixture();s['source_sha256']['src/battle/EffectSprite.hpp']='0'*64
+        s,r,u=self.fixture();s['source_sha256']['src/battle/animation/EffectSprite.hpp']='0'*64
         with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
     def test_old_raw_vptr_probe_not_accepted(self):
         s,r,u=self.fixture();u=copy.deepcopy(u);u[g.UNIT]['functions'][0]['symbol_base']='??0UiSpriteCtorProbe@th105@@QAE@XZ'

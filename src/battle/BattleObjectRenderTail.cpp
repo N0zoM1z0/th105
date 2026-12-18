@@ -1,7 +1,7 @@
 #include "battle/BattleObjectManagerRuntime.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "ui/Title.hpp"
-#include "battle/D3DXEffectInterface.hpp"
+#include "battle/animation/D3DXEffectInterface.hpp"
 
 namespace th105 {
 

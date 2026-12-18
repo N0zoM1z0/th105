@@ -1,6 +1,6 @@
 #pragma once
 
-#include "battle/EffectSprite.hpp"
+#include "battle/animation/EffectSprite.hpp"
 
 #include <deque>
 #include <list>

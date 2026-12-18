@@ -1,6 +1,6 @@
 #pragma once
 
-#include "battle/BackgroundBase.hpp"
+#include "battle/background/BackgroundBase.hpp"
 
 namespace th105 {
 

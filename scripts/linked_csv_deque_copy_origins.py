@@ -30,7 +30,7 @@ def validate_spec(spec,selected,unit,target_sha):
     require(set(spec)=={'schema_version','target_sha256','unit','anchors'} and type(spec['schema_version']) is int and spec['schema_version']==2 and spec['target_sha256']==target_sha and spec['unit']==UNIT,'CSV deque schema/target/unit differs')
     expected=[dict(address=a,size=n,sha256=h) for a,n,h in CONTRACT]
     require(spec['anchors']==expected and {r['address']:int(r['size'],0) for r in selected}=={a:n for a,n,_ in CONTRACT} and len(selected)==2,'CSV deque target extents differ')
-    require(unit.get('kind')=='linked_candidate' and unit.get('profile')==core.PROFILE and unit.get('source')=='src/battle/ScriptFileLoading.cpp' and unit.get('enable_gs') is True and unit.get('link_runtime')=='static' and unit.get('link_png_sdk') is True and unit.get('link_png_read_callback') is True and {'0x00405810','0x0040CF40'}<={f['address'] for f in unit['functions']},'CSV deque real CIL context differs')
+    require(unit.get('kind')=='linked_candidate' and unit.get('profile')==core.PROFILE and unit.get('source')=='src/battle/scenario/ScriptFileLoading.cpp' and unit.get('enable_gs') is True and unit.get('link_runtime')=='static' and unit.get('link_png_sdk') is True and unit.get('link_png_read_callback') is True and {'0x00405810','0x0040CF40'}<={f['address'] for f in unit['functions']},'CSV deque real CIL context differs')
     return spec['anchors']
 
 

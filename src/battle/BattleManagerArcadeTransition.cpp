@@ -1,5 +1,5 @@
 #include "BattleManagerArcade.hpp"
-#include "PostSequenceTransition.hpp"
+#include "battle/fighter/PostSequenceTransition.hpp"
 
 #include <new>
 

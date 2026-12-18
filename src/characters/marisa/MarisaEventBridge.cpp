@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/BattleEnvironment.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Marisa's event bridge. Only current-target
 // proven Fighter fields and virtual slots are modeled here.

@@ -1,5 +1,5 @@
 #include "BattleSetup.hpp"
-#include "FighterPhaseContext.hpp"
+#include "battle/fighter/FighterPhaseContext.hpp"
 #include "BattleSlotActivity.cpp"
 
 namespace th105 {

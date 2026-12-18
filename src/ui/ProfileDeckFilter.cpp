@@ -2,7 +2,7 @@
 // COFF1396 including alignment and five-way table is independently equal.
 #include <map>
 #include <deque>
-#include "battle/SpellData.hpp"
+#include "battle/spell/SpellData.hpp"
 #include "ui/UiPrimitives.hpp"
 #include "ui/MenuCursor.hpp"
 #include "input/InputManager.hpp"

@@ -19,7 +19,7 @@ path = "src/ui/ProfileDeckResourceLifetime.hpp"
 sha256 = "219a01f5035ba61eb0ed675ac468bebf86bb5561239304299a0ed3d03de8e5a8"
 
 [[sources]]
-path = "src/battle/SpellData.hpp"
+path = "src/battle/spell/SpellData.hpp"
 sha256 = "cd761d66c34cdad74151bd458688cb46251139c8add6fb9a725f3b1e1aa8ba52"
 
 [[sources]]

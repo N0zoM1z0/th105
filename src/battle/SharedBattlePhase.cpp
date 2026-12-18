@@ -1,7 +1,7 @@
-#include "Collision.hpp"
+#include "battle/collision/Collision.hpp"
 #include "SharedBattlePhase.hpp"
 #include "BattleManagerBase.hpp"
-#include "FighterPhaseContext.hpp"
+#include "battle/fighter/FighterPhaseContext.hpp"
 #include "BattleObjectManagerRuntime.hpp"
 #include "SharedBattleRuntime.hpp"
 

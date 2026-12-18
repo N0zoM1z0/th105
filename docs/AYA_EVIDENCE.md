@@ -53,7 +53,7 @@ under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 Key source shapes that closed the root to 100% canonical equality:
 - **MI typed view (`AyaLifetimeBase::retire()` at `+0x330`)** and typed BGRA
   fields (`color_b_10c..color_a_10f` in
-  [AnimationSpriteState.hpp](../src/battle/AnimationSpriteState.hpp)): removing
+  [AnimationSpriteState.hpp](../src/battle/animation/AnimationSpriteState.hpp)): removing
   raw `char *` aliasing barriers restored `sequence_index_13e` CSE, fixed
   `case 903 c2/c3/c8` fade scheduling, and snapped the `case 861 -> 826`
   196-byte tail merge.

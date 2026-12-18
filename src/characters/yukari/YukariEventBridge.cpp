@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/BattleEnvironment.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 namespace th105 {
 

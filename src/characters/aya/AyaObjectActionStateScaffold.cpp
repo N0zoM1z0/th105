@@ -1,4 +1,4 @@
-#include "battle/AnimationSpriteState.hpp"
+#include "battle/animation/AnimationSpriteState.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 #include "characters/CharacterObjectEffects.hpp"
 #include "characters/CharacterObjectRuntime.hpp"

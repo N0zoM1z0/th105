@@ -3,7 +3,7 @@
 #include "BattleObjectManagerRuntime.hpp"
 #include "BattleStageMusic.hpp"
 #include "GameMode.hpp"
-#include "FighterPhaseContext.hpp"
+#include "battle/fighter/FighterPhaseContext.hpp"
 
 namespace th105 {
 

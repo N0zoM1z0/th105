@@ -1,5 +1,5 @@
-#include "battle/AnimationSpriteState.hpp"
-#include "battle/AnimationAuxiliarySprite.hpp"
+#include "battle/animation/AnimationSpriteState.hpp"
+#include "battle/animation/AnimationAuxiliarySprite.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 #include "characters/CharacterObjectEffects.hpp"

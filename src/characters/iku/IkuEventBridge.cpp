@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/BattleEnvironment.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Iku's event bridge. Current target access widths,
 // two independent spawn temporaries, and unused-this helper ABIs define this view.

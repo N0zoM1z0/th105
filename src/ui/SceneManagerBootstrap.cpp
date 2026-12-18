@@ -2,7 +2,7 @@
 #include "battle/BattleManagerArcade.hpp"
 #include "battle/BattleManagerStory.hpp"
 #include "battle/BattlePhaseBlock.hpp"
-#include "battle/InfoManager.hpp"
+#include "battle/info/InfoManager.hpp"
 
 namespace th105 {
 

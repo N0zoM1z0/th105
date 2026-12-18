@@ -2,8 +2,8 @@
 // Actual global nine-slot CSprite; no manually loaded vtable.
 #include "ui/Title.hpp"
 #include "ui/UiPrimitives.hpp"
-#include "battle/SpellData.hpp"
-#include "battle/EffectSprite.hpp"
+#include "battle/spell/SpellData.hpp"
+#include "battle/animation/EffectSprite.hpp"
 #include "assets/TextFontOwner.hpp"
 namespace th105 {
 extern TextFontOwner194 g_profile_deck_font;

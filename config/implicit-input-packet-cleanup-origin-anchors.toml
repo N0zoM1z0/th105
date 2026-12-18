@@ -3,7 +3,7 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
 
 [[sources]]
-path = "src/battle/EffectSprite.hpp"
+path = "src/battle/animation/EffectSprite.hpp"
 sha256 = "d5ae37906f406ecd3960aeb870715e78ba900449b84b778fb107b1436099775d"
 
 [[sources]]
@@ -15,7 +15,7 @@ path = "src/input/InputManager.hpp"
 sha256 = "4c9c25d1eb99945f190ec5fb163dd680e2f58607d1c50a7d388efd1368eafd08"
 
 [[sources]]
-path = "src/battle/Collision.hpp"
+path = "src/battle/collision/Collision.hpp"
 sha256 = "a2cee65748e1301e4ff8def4a5a9bd94e0aded383fc183a002adddf03aa35581"
 
 [[sources]]

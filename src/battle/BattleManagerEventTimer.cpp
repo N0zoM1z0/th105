@@ -1,5 +1,5 @@
 #include "battle/BattleManagerVirtuals.hpp"
-#include "battle/BattleEnvironment.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 #include "battle/PairEmbeddedMode.hpp"
 
 namespace th105 {

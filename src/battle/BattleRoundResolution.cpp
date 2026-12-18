@@ -1,7 +1,7 @@
 #include "BattleController.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 
-#include "Collision.hpp"
+#include "battle/collision/Collision.hpp"
 
 namespace th105 {
 

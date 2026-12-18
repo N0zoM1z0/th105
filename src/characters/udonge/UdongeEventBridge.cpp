@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/BattleEnvironment.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Udonge's event bridge. Only fields, access widths,
 // virtual slots, and event payloads directly established by current target

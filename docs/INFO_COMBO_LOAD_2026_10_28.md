@@ -1,7 +1,7 @@
 # Combo resource load 0x0046A8C0
 
 The complete 413-byte loader now matches. Compile it through
-`src/battle/InfoComboResourceLoadContext.cpp` so VC8 sees the actual
+`src/battle/info/InfoComboResourceLoadContext.cpp` so VC8 sees the actual
 `CDesignBase::bind_object_alt` definition. The call remains outlined at all
 ten sites. With the binder visible, VC8 no longer saves EBP for a separate
 adapter-slot address: EDI holds the found object, and the old adapter load

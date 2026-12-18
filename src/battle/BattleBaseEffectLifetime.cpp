@@ -1,5 +1,5 @@
 #include "BattleBaseEffectLifetime.hpp"
-#include "D3DXEffectInterface.hpp"
+#include "battle/animation/D3DXEffectInterface.hpp"
 #include "engine/D3DBackendListenerRuntime.hpp"
 
 namespace th105 {

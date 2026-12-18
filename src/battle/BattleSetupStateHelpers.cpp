@@ -1,5 +1,5 @@
-#include "Collision.hpp"
-#include "FighterPhaseContext.hpp"
+#include "battle/collision/Collision.hpp"
+#include "battle/fighter/FighterPhaseContext.hpp"
 #include "GlobalBattlePairState.hpp"
 #include "SharedBattleRuntime.hpp"
 

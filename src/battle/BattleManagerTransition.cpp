@@ -1,5 +1,5 @@
 #include "BattleManagerVirtuals.hpp"
-#include "PostSequenceTransition.hpp"
+#include "battle/fighter/PostSequenceTransition.hpp"
 
 #include <new>
 

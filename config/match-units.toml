@@ -7,7 +7,7 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 
 [units.battle-input-state]
 kind = "probe"
-source = "src/battle/BattleInputState.cpp"
+source = "src/battle/input/BattleInputState.cpp"
 object = "build/match-units/BattleInputState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19,7 +19,7 @@ symbol_base = "is_input_available"
 
 [units.fixed-slot-envelope]
 kind = "probe"
-source = "src/battle/FixedSlotEnvelope.cpp"
+source = "src/battle/input/FixedSlotEnvelope.cpp"
 object = "build/match-units/FixedSlotEnvelope.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -44,7 +44,7 @@ symbol_base = "Fighter_zero_velocity_acceleration"
 
 [units.fighter-input-phase]
 kind = "probe"
-source = "src/battle/FighterInitialization.cpp"
+source = "src/battle/fighter/FighterInitialization.cpp"
 object = "build/match-units/FighterInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -101,7 +101,7 @@ symbol_base = "?is_slot_active@FighterPhaseContext@th105@@QBEEI@Z"
 
 [units.cross-v106a-body-collision]
 kind = "probe"
-source = "src/battle/BodyCollision.cpp"
+source = "src/battle/collision/BodyCollision.cpp"
 object = "build/match-units/CrossV106a_BodyCollision.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -126,7 +126,7 @@ dir32_targets = [
 
 [units.cross-v106a-collision]
 kind = "probe"
-source = "src/battle/Collision.cpp"
+source = "src/battle/collision/Collision.cpp"
 object = "build/match-units/CrossV106a_Collision.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -146,7 +146,7 @@ symbol_base = "transform_local_aabb_to_world"
 
 [units.cross-v106a-fighter-action-scratch]
 kind = "probe"
-source = "src/battle/FighterActionScratch.cpp"
+source = "src/battle/fighter/FighterActionScratch.cpp"
 object = "build/match-units/CrossV106a_FighterActionScratch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -158,7 +158,7 @@ symbol_base = "reset_fighter_action_scratch"
 
 [units.cross-v106a-fighter-common-update-helpers]
 kind = "probe"
-source = "src/battle/FighterCommonUpdateHelpers.cpp"
+source = "src/battle/fighter/FighterCommonUpdateHelpers.cpp"
 object = "build/match-units/CrossV106a_FighterCommonUpdateHelpers.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -170,7 +170,7 @@ symbol_base = "is_state_13c_below_32"
 
 [units.cross-v106a-fighter-facing]
 kind = "probe"
-source = "src/battle/FighterFacing.cpp"
+source = "src/battle/fighter/FighterFacing.cpp"
 object = "build/match-units/CrossV106a_FighterFacing.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -182,7 +182,7 @@ symbol_base = "update_fighter_facing_from_other_x"
 
 [units.cross-v106a-fighter-gates]
 kind = "probe"
-source = "src/battle/FighterGates.cpp"
+source = "src/battle/fighter/FighterGates.cpp"
 object = "build/match-units/CrossV106a_FighterGates.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -202,7 +202,7 @@ symbol_base = "is_positive_y_and_state_window"
 
 [units.cross-v106a-fighter-state]
 kind = "probe"
-source = "src/battle/FighterState.cpp"
+source = "src/battle/fighter/FighterState.cpp"
 object = "build/match-units/CrossV106a_FighterState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -214,7 +214,7 @@ symbol_base = "consume_spirit"
 
 [units.cross-v106a-hit-geometry]
 kind = "probe"
-source = "src/battle/HitGeometry.cpp"
+source = "src/battle/collision/HitGeometry.cpp"
 object = "build/match-units/CrossV106a_HitGeometry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -239,7 +239,7 @@ rel32_targets = [
 
 [units.cross-v106a-hit-quantities]
 kind = "probe"
-source = "src/battle/HitQuantities.cpp"
+source = "src/battle/collision/HitQuantities.cpp"
 object = "build/match-units/CrossV106a_HitQuantities.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -488,7 +488,7 @@ symbol_base = "advance_phase_counter_conditional"
 
 [units.cross-v106a-candidate-outcomes]
 kind = "probe"
-source = "src/battle/CandidateOutcomes.cpp"
+source = "src/battle/collision/CandidateOutcomes.cpp"
 object = "build/match-units/CrossV106a_CandidateOutcomes.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -505,7 +505,7 @@ rel32_targets = [
 
 [units.cross-v106a-hit-detection]
 kind = "probe"
-source = "src/battle/HitDetection.cpp"
+source = "src/battle/collision/HitDetection.cpp"
 object = "build/match-units/CrossV106a_HitDetection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -518,7 +518,7 @@ rel32_targets = ["CollisionContext_reset_collision_extents=0x0046B6C0"]
 
 [units.cross-v106a-object-responses]
 kind = "probe"
-source = "src/battle/ObjectResponses.cpp"
+source = "src/battle/collision/ObjectResponses.cpp"
 object = "build/match-units/CrossV106a_ObjectResponses.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -552,7 +552,7 @@ rel32_targets = [
 
 [units.cross-v106a-outcome-random]
 kind = "probe"
-source = "src/battle/OutcomeRandom.cpp"
+source = "src/battle/collision/OutcomeRandom.cpp"
 object = "build/match-units/CrossV106a_OutcomeRandom.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -565,7 +565,7 @@ rel32_targets = ["mt19937_next_u32=0x004066B0"]
 
 [units.cross-v106a-spell-data-load-selector]
 kind = "probe"
-source = "src/battle/SpellDataLoadSelector.cpp"
+source = "src/battle/spell/SpellDataLoadSelector.cpp"
 object = "build/match-units/CrossV106a_SpellDataLoadSelector.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -582,7 +582,7 @@ rel32_targets = [
 
 [units.cross-v106a-spell-data-runtime]
 kind = "probe"
-source = "src/battle/SpellDataRuntime.cpp"
+source = "src/battle/spell/SpellDataRuntime.cpp"
 object = "build/match-units/CrossV106a_SpellDataRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -642,7 +642,7 @@ rel32_targets = [
 
 [units.cross-v106a-fixed-slot-deserialize]
 kind = "probe"
-source = "src/battle/FixedSlotEnvelopeDeserialize.cpp"
+source = "src/battle/input/FixedSlotEnvelopeDeserialize.cpp"
 object = "build/match-units/CrossV106a_FixedSlotEnvelopeDeserialize.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -675,7 +675,7 @@ rel32_targets = [
 
 [units.cross-v106a-sequence-enqueue]
 kind = "probe"
-source = "src/battle/SequenceEnqueue.cpp"
+source = "src/battle/fighter/SequenceEnqueue.cpp"
 object = "build/match-units/CrossV106a_SequenceEnqueue.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -730,7 +730,7 @@ rel32_targets = [
 
 [units.cross-v106a-attack-object-ctor]
 kind = "probe"
-source = "src/battle/AttackObject.cpp"
+source = "src/battle/animation/AttackObject.cpp"
 object = "build/match-units/CrossV106a_AttackObject.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -785,7 +785,7 @@ rel32_targets = [
 
 [units.cross-v106a-fighter-sequence-effect]
 kind = "probe"
-source = "src/battle/FighterSequenceEffect.cpp"
+source = "src/battle/fighter/FighterSequenceEffect.cpp"
 object = "build/match-units/CrossV106a_FighterSequenceEffect.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -852,7 +852,7 @@ dir32_targets = ["?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battl
 
 [units.cross-v106a-fighter-sequence-finalize]
 kind = "probe"
-source = "src/battle/FighterSequenceFinalize.cpp"
+source = "src/battle/fighter/FighterSequenceFinalize.cpp"
 object = "build/match-units/CrossV106a_FighterSequenceFinalize.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -956,7 +956,7 @@ rel32_targets = ["?clear_spell_entries@ProfileDeckResourceGroupNative20@th105@@Q
 
 [units.cross-v106a-spell-data-clear]
 kind = "probe"
-source = "src/battle/SpellDataClear.cpp"
+source = "src/battle/spell/SpellDataClear.cpp"
 object = "build/match-units/CrossV106a_SpellDataClear.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -975,7 +975,7 @@ dir32_targets = ["?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g
 
 [units.cross-v106a-battle-input-slot-config]
 kind = "probe"
-source = "src/battle/BattleInputSlotConfig.cpp"
+source = "src/battle/input/BattleInputSlotConfig.cpp"
 object = "build/match-units/CrossV106a_BattleInputSlotConfig.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -1035,7 +1035,7 @@ dir32_targets = [
 
 [units.cross-v106a-scenario-string-dispatch]
 kind = "probe"
-source = "src/battle/ScenarioStringDispatch.cpp"
+source = "src/battle/scenario/ScenarioStringDispatch.cpp"
 object = "build/match-units/CrossV106a_ScenarioStringDispatch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -1056,7 +1056,7 @@ dir32_targets = [
 
 [units.cross-v106a-scenario-event-name-resolver]
 kind = "probe"
-source = "src/battle/ScenarioEventNameResolver.cpp"
+source = "src/battle/scenario/ScenarioEventNameResolver.cpp"
 object = "build/match-units/CrossV106a_ScenarioEventNameResolver.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -1814,7 +1814,7 @@ dir32_targets = [
 
 [units.cross-v106a-fighter-continuity]
 kind = "probe"
-source = "src/battle/FighterContinuity.cpp"
+source = "src/battle/fighter/FighterContinuity.cpp"
 object = "build/match-units/CrossV106a_FighterContinuity.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -1983,7 +1983,7 @@ dir32_targets = [
 
 [units.cross-v106a-collision-preparation]
 kind = "probe"
-source = "src/battle/CollisionPreparation.cpp"
+source = "src/battle/collision/CollisionPreparation.cpp"
 object = "build/match-units/CrossV106a_CollisionPreparation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2082,7 +2082,7 @@ rel32_targets = [
 
 [units.cross-v106a-terminal-outcome]
 kind = "probe"
-source = "src/battle/TerminalOutcomes.cpp"
+source = "src/battle/collision/TerminalOutcomes.cpp"
 object = "build/match-units/CrossV106a_TerminalOutcomes.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2104,7 +2104,7 @@ rel32_targets = [
 
 [units.cross-v106a-candidate-fighter-resolver]
 kind = "probe"
-source = "src/battle/CandidateFighterResolver.cpp"
+source = "src/battle/collision/CandidateFighterResolver.cpp"
 object = "build/match-units/CrossV106a_CandidateFighterResolver.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2138,7 +2138,7 @@ rel32_targets = ["?emit_fighter_effect_433cc0@CharacterObjectEffectEmitter@th105
 
 [units.cross-v106a-fighter-common-update]
 kind = "probe"
-source = "src/battle/FighterCommonUpdate.cpp"
+source = "src/battle/fighter/FighterCommonUpdate.cpp"
 object = "build/match-units/CrossV106a_FighterCommonUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2154,7 +2154,7 @@ rel32_targets = [
 
 [units.cross-v106a-front-sequence-ready]
 kind = "probe"
-source = "src/battle/SpellRuntime.cpp"
+source = "src/battle/spell/SpellRuntime.cpp"
 object = "build/match-units/CrossV106a_FrontSequenceReady.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2295,7 +2295,7 @@ dir32_targets = [
 
 [units.cross-v106a-fighter-position]
 kind = "probe"
-source = "src/battle/FighterPosition.cpp"
+source = "src/battle/fighter/FighterPosition.cpp"
 object = "build/match-units/CrossV106a_FighterPosition.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2441,7 +2441,7 @@ dir32_targets = [
 
 [units.cross-v106a-deferred-counter]
 kind = "probe"
-source = "src/battle/HitCounters.cpp"
+source = "src/battle/collision/HitCounters.cpp"
 object = "build/match-units/CrossV106a_HitCounters.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2462,7 +2462,7 @@ symbol_base = "?add_card_gauge@Fighter@th105@@QAEXF@Z"
 
 [units.cross-v106a-hit-exchange-reset]
 kind = "probe"
-source = "src/battle/HitScratch.cpp"
+source = "src/battle/collision/HitScratch.cpp"
 object = "build/match-units/CrossV106a_HitScratch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2704,7 +2704,7 @@ dir32_targets = ["__imp__GetFileSize@8=__imp__GetFileSize@8"]
 
 [units.cross-v106a-hit-scratch-entry-reset]
 kind = "probe"
-source = "src/battle/HitScratchEntry.cpp"
+source = "src/battle/collision/HitScratchEntry.cpp"
 object = "build/match-units/CrossV106a_HitScratchEntryReset.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2717,7 +2717,7 @@ rel32_targets = ["?clear@?$deque@UInfoComboEntry@th105@@V?$allocator@UInfoComboE
 
 [units.cross-v106a-collision-list-init]
 kind = "probe"
-source = "src/battle/CollisionListInit.cpp"
+source = "src/battle/collision/CollisionListInit.cpp"
 object = "build/match-units/CrossV106a_CollisionListInit.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2760,7 +2760,7 @@ rel32_targets = ["_clear_menu_objects=0x0043B100"]
 
 [units.cross-v106a-common-fighter-state-window]
 kind = "probe"
-source = "src/battle/FighterCommonUpdateHelpers.cpp"
+source = "src/battle/fighter/FighterCommonUpdateHelpers.cpp"
 object = "build/match-units/CrossV106a_CommonFighterStateWindow.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2778,7 +2778,7 @@ dir32_targets = ["?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A=?g_battle_
 
 [units.cross-v106a-collision-effect-center]
 kind = "probe"
-source = "src/battle/HitEffects.cpp"
+source = "src/battle/collision/HitEffects.cpp"
 object = "build/match-units/CrossV106a_HitEffects.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -3327,7 +3327,7 @@ dir32_targets = [
 
 [units.cross-v106a-fighter-reset-fields]
 kind = "probe"
-source = "src/battle/FighterResets.cpp"
+source = "src/battle/fighter/FighterResets.cpp"
 object = "build/match-units/CrossV106a_FighterResets.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -3343,7 +3343,7 @@ symbol_base = "reset_fighter_fields_6b4_728"
 
 [units.cross-v106a-hit-counter-consume]
 kind = "probe"
-source = "src/battle/HitScratch.cpp"
+source = "src/battle/collision/HitScratch.cpp"
 object = "build/match-units/CrossV106a_HitScratchCounter.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -3446,7 +3446,7 @@ rel32_targets = [
 
 [units.cross-v106a-effect-sprite-scalar-dtor]
 kind = "probe"
-source = "src/battle/EffectSprite.cpp"
+source = "src/battle/animation/EffectSprite.cpp"
 object = "build/match-units/CrossV106a_EffectSpriteScalarDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -3530,7 +3530,7 @@ dir32_targets = ["?g_score_data@th105@@3UScoreData@1@A=?g_score_data@th105@@3USc
 
 [units.cross-v106a-fighter-phase-tail-functions]
 kind = "probe"
-source = "src/battle/FighterPhases.cpp"
+source = "src/battle/fighter/FighterPhases.cpp"
 object = "build/match-units/CrossV106a_FighterPhaseTailFunctions.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4463,7 +4463,7 @@ rel32_targets = [
 
 [units.cross-v106a-pat-group-lifetime]
 kind = "probe"
-source = "src/battle/PatGroup.cpp"
+source = "src/battle/animation/PatGroup.cpp"
 object = "build/match-units/CrossV106a_PatGroup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -4520,7 +4520,7 @@ dir32_targets = [
 
 [units.cross-v106a-pat-record-lifetime]
 kind = "probe"
-source = "src/battle/PatRecordLifetime.cpp"
+source = "src/battle/animation/PatRecordLifetime.cpp"
 object = "build/match-units/CrossV106a_PatRecordLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -4576,7 +4576,7 @@ dir32_targets = ["??_7FrameData@th105@@6B@=??_7FrameData@th105@@6B@"]
 
 [units.cross-v106a-fighter-wave-resources]
 kind = "probe"
-source = "src/battle/FighterResourceInitialization.cpp"
+source = "src/battle/fighter/FighterResourceInitialization.cpp"
 object = "build/match-units/CrossV106a_FighterWaveResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -4636,7 +4636,7 @@ dir32_targets = [
 ]
 [units.cross-v106a-spell-csv-wrappers]
 kind = "probe"
-source = "src/battle/SpellCsvWrappers.cpp"
+source = "src/battle/spell/SpellCsvWrappers.cpp"
 object = "build/match-units/CrossV106a_SpellCsvWrappers.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -4999,7 +4999,7 @@ dir32_targets = [
 
 [units.cross-v106a-event-subobject130]
 kind = "probe"
-source = "src/battle/BattleEnvironment.cpp"
+source = "src/battle/effects/BattleEnvironment.cpp"
 object = "build/match-units/CrossV106a_EventSubobject130.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5155,7 +5155,7 @@ dir32_targets = [
 
 [units.cross-v106a-event-effect-state]
 kind = "probe"
-source = "src/battle/EventEffectState.cpp"
+source = "src/battle/effects/EventEffectState.cpp"
 object = "build/match-units/CrossV106a_EventEffectState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5229,7 +5229,7 @@ symbol_base = "set_runtime_scalar"
 
 [units.cross-v106a-info-effect-emitter]
 kind = "probe"
-source = "src/battle/InfoEffectEmitter.cpp"
+source = "src/battle/effects/InfoEffectEmitter.cpp"
 object = "build/match-units/CrossV106a_InfoEffectEmitter.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5266,7 +5266,7 @@ dir32_targets = [
 
 [units.cross-v106a-fighter-event-cycle]
 kind = "probe"
-source = "src/battle/FighterEventCycle.cpp"
+source = "src/battle/fighter/FighterEventCycle.cpp"
 object = "build/match-units/CrossV106a_FighterEventCycle.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5507,7 +5507,7 @@ dir32_targets = ["?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th1
 
 [units.cross-v106a-post-sequence-transition]
 kind = "probe"
-source = "src/battle/PostSequenceTransition.cpp"
+source = "src/battle/fighter/PostSequenceTransition.cpp"
 object = "build/match-units/CrossV106a_PostSequenceTransition.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5536,7 +5536,7 @@ dir32_targets = [
 
 [units.cross-v106a-info-manager-resources]
 kind = "probe"
-source = "src/battle/InfoManagerResources.cpp"
+source = "src/battle/info/InfoManagerResources.cpp"
 object = "build/match-units/CrossV106a_InfoManagerResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5561,7 +5561,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-manager-story-resources]
 kind = "probe"
-source = "src/battle/InfoManagerStoryResources.cpp"
+source = "src/battle/info/InfoManagerStoryResources.cpp"
 object = "build/match-units/CrossV106a_InfoManagerStoryResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5582,7 +5582,7 @@ dir32_targets = [
 
 [units.cross-v106a-info-effect-manager]
 kind = "probe"
-source = "src/battle/InfoEffectManager.cpp"
+source = "src/battle/effects/InfoEffectManager.cpp"
 object = "build/match-units/CrossV106a_InfoEffectManager.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5605,7 +5605,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-effect-object-manager-base]
 kind = "probe"
-source = "src/battle/InfoEffectObjectManagerBase.cpp"
+source = "src/battle/effects/InfoEffectObjectManagerBase.cpp"
 object = "build/match-units/CrossV106a_InfoEffectObjectManagerBase.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -6328,7 +6328,7 @@ rel32_targets = [
 
 [units.cross-v106a-effect-object-manager-base-lifetimes]
 kind = "probe"
-source = "src/battle/EffectObjectManagerBase.cpp"
+source = "src/battle/effects/EffectObjectManagerBase.cpp"
 object = "build/match-units/CrossV106a_EffectObjectManagerBase.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -6476,7 +6476,7 @@ rel32_targets = [
 
 [units.cross-v106a-effect-manager-spawn-family]
 kind = "probe"
-source = "src/battle/EffectManagerSpawn.cpp"
+source = "src/battle/effects/EffectManagerSpawn.cpp"
 object = "build/match-units/CrossV106a_EffectManagerSpawn.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -6505,7 +6505,7 @@ rel32_targets = [
 
 [units.cross-v106a-effect-manager-lifetimes]
 kind = "probe"
-source = "src/battle/EffectManagerLifetime.cpp"
+source = "src/battle/effects/EffectManagerLifetime.cpp"
 object = "build/match-units/CrossV106a_EffectManagerLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -6683,7 +6683,7 @@ dir32_targets = ["??_7IColor@@6B@=??_7IColor@@6B@"]
 
 [units.cross-v106a-effect-sprite-colors]
 kind = "probe"
-source = "src/battle/EffectSpriteColors.cpp"
+source = "src/battle/animation/EffectSpriteColors.cpp"
 object = "build/match-units/CrossV106a_EffectSpriteColors.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -6703,7 +6703,7 @@ symbol_base = "?multiply_color@CSpriteBase@@UAEXI@Z"
 
 [units.cross-v106a-effect-sprite-transforms]
 kind = "probe"
-source = "src/battle/EffectSpriteTransforms.cpp"
+source = "src/battle/animation/EffectSpriteTransforms.cpp"
 object = "build/match-units/CrossV106a_EffectSpriteTransforms.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -6759,7 +6759,7 @@ rel32_targets = [
 
 [units.cross-v106a-system-effect-object]
 kind = "probe"
-source = "src/battle/SystemEffectObject.cpp"
+source = "src/battle/effects/SystemEffectObject.cpp"
 object = "build/match-units/CrossV106a_SystemEffectObject.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8907,7 +8907,7 @@ dir32_targets = [
 
 [units.cross-v106a-fighter-round-transition]
 kind = "probe"
-source = "src/battle/FighterRoundTransition.cpp"
+source = "src/battle/fighter/FighterRoundTransition.cpp"
 object = "build/match-units/CrossV106a_FighterRoundTransition.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -8919,7 +8919,7 @@ symbol_base = "reset_fighter_round_counters"
 
 [units.cross-v106a-fighter-phase-slot-begin]
 kind = "probe"
-source = "src/battle/FighterPhaseSlotBegin.cpp"
+source = "src/battle/fighter/FighterPhaseSlotBegin.cpp"
 object = "build/match-units/CrossV106a_FighterPhaseSlotBegin.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -8936,7 +8936,7 @@ dir32_targets = ["__imp__SetEvent@4=__imp__SetEvent@4"]
 
 [units.cross-v106a-fighter-phase-initialization]
 kind = "probe"
-source = "src/battle/FighterPhaseInitialization.cpp"
+source = "src/battle/fighter/FighterPhaseInitialization.cpp"
 object = "build/match-units/CrossV106a_FighterPhaseInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9430,7 +9430,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-animation-render-transforms]
 kind = "probe"
-source = "src/battle/AnimationRenderTransforms.cpp"
+source = "src/battle/animation/AnimationRenderTransforms.cpp"
 object = "build/match-units/GptWeb_AnimationRenderTransforms.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9473,7 +9473,7 @@ dir32_targets = [
 
 [units.cross-v106a-animation-render-main]
 kind = "probe"
-source = "src/battle/AnimationRenderMain.cpp"
+source = "src/battle/animation/AnimationRenderMain.cpp"
 object = "build/match-units/CrossV106a_AnimationRenderMain.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9494,7 +9494,7 @@ dir32_targets = [
 
 [units.cross-v106a-animation-render-color]
 kind = "probe"
-source = "src/battle/AnimationRenderColor.cpp"
+source = "src/battle/animation/AnimationRenderColor.cpp"
 object = "build/match-units/CrossV106a_AnimationRenderColor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9519,7 +9519,7 @@ dir32_targets = [
 
 [units.cross-v106a-sprite-render-effects]
 kind = "probe"
-source = "src/battle/SpriteRenderEffects.cpp"
+source = "src/battle/animation/SpriteRenderEffects.cpp"
 object = "build/match-units/CrossV106a_SpriteRenderEffects.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9633,7 +9633,7 @@ rel32_targets = [
 
 [units.cross-v106a-spell-data-input-setup]
 kind = "probe"
-source = "src/battle/SpellDataInputSetup.cpp"
+source = "src/battle/spell/SpellDataInputSetup.cpp"
 object = "build/match-units/CrossV106a_SpellDataInputSetup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9695,7 +9695,7 @@ dir32_targets = [
 
 [units.cross-v106a-battle-info-record-core]
 kind = "probe"
-source = "src/battle/BattleInfoRecord.cpp"
+source = "src/battle/info/BattleInfoRecord.cpp"
 object = "build/match-units/CrossV106a_BattleInfoRecordCore.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9725,7 +9725,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-manager-runtime-core]
 kind = "probe"
-source = "src/battle/InfoManagerRuntime.cpp"
+source = "src/battle/info/InfoManagerRuntime.cpp"
 object = "build/match-units/CrossV106a_InfoManagerRuntimeCore.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9778,7 +9778,7 @@ dir32_targets = [
 
 [units.cross-v106a-battle-info-record-render]
 kind = "probe"
-source = "src/battle/BattleInfoRecordRender.cpp"
+source = "src/battle/info/BattleInfoRecordRender.cpp"
 object = "build/match-units/CrossV106a_BattleInfoRecordRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10057,7 +10057,7 @@ rel32_targets = [
 
 [units.cross-v106a-effect-object-tracked-list]
 kind = "probe"
-source = "src/battle/EffectObjectManagerTrackedList.cpp"
+source = "src/battle/effects/EffectObjectManagerTrackedList.cpp"
 object = "build/match-units/CrossV106a_EffectObjectTrackedList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10276,7 +10276,7 @@ rel32_targets = [
 
 [units.cross-v106a-script-command-registry]
 kind = "probe"
-source = "src/battle/ScriptCommandRegistry.cpp"
+source = "src/battle/scenario/ScriptCommandRegistry.cpp"
 object = "build/match-units/CrossV106a_ScriptCommandRegistry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -10573,7 +10573,7 @@ dir32_targets = [
 
 [units.cross-v106a-script-command-lifetime]
 kind = "probe"
-source = "src/battle/ScriptCommandLifetime.cpp"
+source = "src/battle/scenario/ScriptCommandLifetime.cpp"
 object = "build/match-units/CrossV106a_ScriptCommandLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10597,7 +10597,7 @@ rel32_targets = [
 
 [units.cross-v106a-scenario-runtime]
 kind = "probe"
-source = "src/battle/ScenarioRuntime.cpp"
+source = "src/battle/scenario/ScenarioRuntime.cpp"
 object = "build/match-units/CrossV106a_ScenarioRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10636,7 +10636,7 @@ rel32_targets = ["?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@
 
 [units.cross-v106a-scenario-result-runtime]
 kind = "probe"
-source = "src/battle/ScenarioResultRuntime.cpp"
+source = "src/battle/scenario/ScenarioResultRuntime.cpp"
 object = "build/match-units/CrossV106a_ScenarioResultRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10673,7 +10673,7 @@ symbol_base = "?reset@ScenarioResultResource@th105@@QAEXXZ"
 
 [units.cross-v106a-scenario-result-lifetime]
 kind = "probe"
-source = "src/battle/ScenarioResultLifetime.cpp"
+source = "src/battle/scenario/ScenarioResultLifetime.cpp"
 object = "build/match-units/CrossV106a_ScenarioResultLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -10695,7 +10695,7 @@ dir32_targets = [
 
 [units.cross-v106a-effect-animation-sequence-virtuals]
 kind = "probe"
-source = "src/battle/EffectAnimationSequenceVirtuals.cpp"
+source = "src/battle/effects/EffectAnimationSequenceVirtuals.cpp"
 object = "build/match-units/CrossV106a_EffectAnimationSequenceVirtuals.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10750,7 +10750,7 @@ rel32_targets = [
 
 [units.cross-v106a-script-command-runtime]
 kind = "probe"
-source = "src/battle/ScriptCommandRuntime.cpp"
+source = "src/battle/scenario/ScriptCommandRuntime.cpp"
 object = "build/match-units/CrossV106a_ScriptCommandRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10960,7 +10960,7 @@ rel32_targets = ["??1?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$alloc
 
 [units.cross-v106a-fighter-landing-transition]
 kind = "probe"
-source = "src/battle/FighterLandingTransition.cpp"
+source = "src/battle/fighter/FighterLandingTransition.cpp"
 object = "build/match-units/CrossV106a_FighterLandingTransition.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10998,7 +10998,7 @@ rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0"]
 
 [units.cross-v106a-outcome-random-range]
 kind = "probe"
-source = "src/battle/OutcomeRandomRange.cpp"
+source = "src/battle/collision/OutcomeRandomRange.cpp"
 object = "build/match-units/CrossV106a_OutcomeRandomRange.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11011,7 +11011,7 @@ rel32_targets = ["?selector_random_roll@th105@@YAHH@Z=0x004067D0"]
 
 [units.cross-v106a-animation-sprite-uv]
 kind = "probe"
-source = "src/battle/AnimationSpriteUv.cpp"
+source = "src/battle/animation/AnimationSpriteUv.cpp"
 object = "build/match-units/CrossV106a_AnimationSpriteUv.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11024,7 +11024,7 @@ rel32_targets = ["?set_uv_size@CSpriteEx@@QAEXMM@Z=0x00407340"]
 
 [units.cross-v106a-animation-render-pass-finalizer]
 kind = "probe"
-source = "src/battle/AnimationRenderPassFinalizer.cpp"
+source = "src/battle/animation/AnimationRenderPassFinalizer.cpp"
 object = "build/match-units/CrossV106a_AnimationRenderPassFinalizer.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11041,7 +11041,7 @@ dir32_targets = [
 
 [units.cross-v106a-animation-render-callback]
 kind = "probe"
-source = "src/battle/AnimationRenderCallback.cpp"
+source = "src/battle/animation/AnimationRenderCallback.cpp"
 object = "build/match-units/CrossV106a_AnimationRenderCallback.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11059,7 +11059,7 @@ rel32_targets = [
 
 [units.cross-v106a-hit-scalars]
 kind = "probe"
-source = "src/battle/HitScalars.cpp"
+source = "src/battle/collision/HitScalars.cpp"
 object = "build/match-units/CrossV106a_HitScalars.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11091,7 +11091,7 @@ dir32_targets = [
 
 [units.cross-v106a-outcome-path-a]
 kind = "probe"
-source = "src/battle/OutcomePaths.cpp"
+source = "src/battle/collision/OutcomePaths.cpp"
 object = "build/match-units/CrossV106a_OutcomePaths.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11127,7 +11127,7 @@ rel32_targets = [
 
 [units.cross-v106a-family2-dispatch]
 kind = "probe"
-source = "src/battle/ObjectAttacks.cpp"
+source = "src/battle/collision/ObjectAttacks.cpp"
 object = "build/match-units/CrossV106a_Family2Dispatch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11208,7 +11208,7 @@ rel32_targets = [
 
 [units.cross-v106a-spell-record-lookup]
 kind = "probe"
-source = "src/battle/SpellRecordLookup.cpp"
+source = "src/battle/spell/SpellRecordLookup.cpp"
 object = "build/match-units/CrossV106a_SpellRecordLookup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11225,7 +11225,7 @@ dir32_targets = ["?g_common_spell_tree@th105@@3V?$map@HUSpellRecordView@th105@@U
 
 [units.cross-v106a-spell-display-callback]
 kind = "probe"
-source = "src/battle/SpellDisplayCallback.cpp"
+source = "src/battle/spell/SpellDisplayCallback.cpp"
 object = "build/match-units/CrossV106a_SpellDisplayCallback.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11291,7 +11291,7 @@ dir32_targets = [
 
 [units.cross-v106a-effect-sprite-scale-xyz]
 kind = "probe"
-source = "src/battle/EffectSpriteScaleXYZ.cpp"
+source = "src/battle/animation/EffectSpriteScaleXYZ.cpp"
 object = "build/match-units/CrossV106a_EffectSpriteScaleXYZ.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11308,7 +11308,7 @@ rel32_targets = [
 
 [units.cross-v106a-story-load-runtime]
 kind = "probe"
-source = "src/battle/StoryLoadRuntime.cpp"
+source = "src/battle/scenario/StoryLoadRuntime.cpp"
 object = "build/match-units/CrossV106a_StoryLoadRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11402,7 +11402,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-manager-base-lifetime]
 kind = "probe"
-source = "src/battle/InfoManagerBaseLifetime.cpp"
+source = "src/battle/info/InfoManagerBaseLifetime.cpp"
 object = "build/match-units/CrossV106a_InfoManagerBaseLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11453,7 +11453,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-manager-story-lifetime]
 kind = "probe"
-source = "src/battle/InfoManagerStoryLifetime.cpp"
+source = "src/battle/info/InfoManagerStoryLifetime.cpp"
 object = "build/match-units/CrossV106a_InfoManagerStoryLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11497,7 +11497,7 @@ rel32_targets = [
 
 [units.cross-v106a-battle-info-record-lifetime]
 kind = "probe"
-source = "src/battle/PlayerInfoPanelLifetime.cpp"
+source = "src/battle/info/PlayerInfoPanelLifetime.cpp"
 object = "build/match-units/CrossV106a_BattleInfoRecordF8Lifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11513,7 +11513,7 @@ symbol_base = "??1PlayerInfoPanel@th105@@QAE@XZ"
 
 [units.cross-v106a-info-short-record-binding]
 kind = "probe"
-source = "src/battle/InfoShortRecordBinding.cpp"
+source = "src/battle/info/InfoShortRecordBinding.cpp"
 object = "build/match-units/CrossV106a_InfoShortRecordBinding.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11525,7 +11525,7 @@ symbol_base = "?bind_46a620@InfoShortRecord34Runtime@th105@@QAEXPAVInfoComboReso
 
 [units.cross-v106a-info-manager-base-binding]
 kind = "probe"
-source = "src/battle/InfoManagerBaseBinding.cpp"
+source = "src/battle/info/InfoManagerBaseBinding.cpp"
 object = "build/match-units/CrossV106a_InfoManagerBaseBinding.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11553,7 +11553,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-manager-story-binding]
 kind = "probe"
-source = "src/battle/InfoManagerStoryBinding.cpp"
+source = "src/battle/info/InfoManagerStoryBinding.cpp"
 object = "build/match-units/CrossV106a_InfoManagerStoryBinding.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11594,7 +11594,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-manager-normal-lifetime]
 kind = "probe"
-source = "src/battle/InfoManagerNormalLifetime.cpp"
+source = "src/battle/info/InfoManagerNormalLifetime.cpp"
 object = "build/match-units/CrossV106a_InfoManagerNormalLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11654,7 +11654,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-combo-runtime]
 kind = "probe"
-source = "src/battle/InfoComboRuntime.cpp"
+source = "src/battle/info/InfoComboRuntime.cpp"
 object = "build/match-units/CrossV106a_InfoComboRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11667,7 +11667,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.cross-v106a-info-short-record-runtime]
 kind = "probe"
-source = "src/battle/InfoShortRecordRuntime.cpp"
+source = "src/battle/info/InfoShortRecordRuntime.cpp"
 object = "build/match-units/CrossV106a_InfoShortRecordRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11692,7 +11692,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-manager-normal-render]
 kind = "probe"
-source = "src/battle/InfoManagerNormalRender.cpp"
+source = "src/battle/info/InfoManagerNormalRender.cpp"
 object = "build/match-units/CrossV106a_InfoManagerNormalRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11718,7 +11718,7 @@ dir32_targets = [
 
 [units.cross-v106a-info-long-record-runtime]
 kind = "probe"
-source = "src/battle/InfoLongRecordRuntime.cpp"
+source = "src/battle/info/InfoLongRecordRuntime.cpp"
 object = "build/match-units/CrossV106a_InfoLongRecordRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11737,7 +11737,7 @@ symbol_base = "?update_4327c0@InfoLongRecord154Runtime@th105@@QAEXXZ"
 
 [units.cross-v106a-effect-handle-pool-acquire]
 kind = "probe"
-source = "src/battle/EffectHandlePoolAcquire.cpp"
+source = "src/battle/effects/EffectHandlePoolAcquire.cpp"
 object = "build/match-units/CrossV106a_EffectHandlePoolAcquire.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11775,7 +11775,7 @@ rel32_targets = [
 
 [units.cross-v106a-fighter-factory]
 kind = "probe"
-source = "src/battle/FighterFactory.cpp"
+source = "src/battle/fighter/FighterFactory.cpp"
 object = "build/match-units/CrossV106a_FighterFactory.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11915,7 +11915,7 @@ dir32_targets = ["_title_bgm_path=_title_bgm_path"]
 
 [units.cross-v106a-character-stage-bgm-lookup]
 kind = "probe"
-source = "src/battle/CharacterStageBgmLookup.cpp"
+source = "src/battle/fighter/CharacterStageBgmLookup.cpp"
 object = "build/match-units/CrossV106a_CharacterStageBgmLookup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12181,7 +12181,7 @@ dir32_targets = ["?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_rende
 
 [units.cross-v106a-story-script-runtime]
 kind = "probe"
-source = "src/battle/StoryScriptRuntime.cpp"
+source = "src/battle/scenario/StoryScriptRuntime.cpp"
 object = "build/match-units/CrossV106a_StoryScriptRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -12224,7 +12224,7 @@ dir32_targets = [
 
 [units.cross-v106a-fighter-phase-context-runtime]
 kind = "probe"
-source = "src/battle/FighterPhaseContextRuntime.cpp"
+source = "src/battle/fighter/FighterPhaseContextRuntime.cpp"
 object = "build/match-units/CrossV106a_FighterPhaseContextRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12271,7 +12271,7 @@ rel32_targets = [
 
 [units.cross-v106a-fighter-phase-render-state]
 kind = "probe"
-source = "src/battle/FighterPhaseRenderState.cpp"
+source = "src/battle/fighter/FighterPhaseRenderState.cpp"
 object = "build/match-units/CrossV106a_FighterPhaseRenderState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -12340,7 +12340,7 @@ rel32_targets = [
 
 [units.gpt-web-fighter-render-history-config]
 kind = "probe"
-source = "src/battle/FighterRenderHistoryConfig.cpp"
+source = "src/battle/fighter/FighterRenderHistoryConfig.cpp"
 object = "build/match-units/GptWeb_FighterRenderHistoryConfig.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12356,7 +12356,7 @@ rel32_targets = [
 
 [units.cross-v106a-background-base-lifetime]
 kind = "probe"
-source = "src/battle/BackgroundBaseLifetime.cpp"
+source = "src/battle/background/BackgroundBaseLifetime.cpp"
 object = "build/match-units/CrossV106a_BackgroundBaseLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -12565,7 +12565,7 @@ dir32_targets = [
 
 [units.cross-v106a-background-runtime]
 kind = "probe"
-source = "src/battle/BackgroundRuntime.cpp"
+source = "src/battle/background/BackgroundRuntime.cpp"
 object = "build/match-units/CrossV106a_BackgroundRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12590,7 +12590,7 @@ dir32_targets = [
 
 [units.gpt-web-background-transition-step-runtime]
 kind = "probe"
-source = "src/battle/BackgroundTransitionRuntime.cpp"
+source = "src/battle/background/BackgroundTransitionRuntime.cpp"
 object = "build/match-units/GptWeb_BackgroundTransitionRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12604,7 +12604,7 @@ dir32_targets = ["__real@406fe00000000000=__real@406fe00000000000"]
 
 [units.cross-v106a-background-derived-runtime]
 kind = "probe"
-source = "src/battle/BackgroundDerivedRuntime.cpp"
+source = "src/battle/background/BackgroundDerivedRuntime.cpp"
 object = "build/match-units/CrossV106a_BackgroundDerivedRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -12736,7 +12736,7 @@ dir32_targets = [
 
 [units.gpt-web-bg02-phase-10]
 kind = "probe"
-source = "src/battle/BG02RenderBack.cpp"
+source = "src/battle/background/BG02RenderBack.cpp"
 object = "build/match-units/GptWeb_BG02Phase10.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12770,7 +12770,7 @@ dir32_targets = [
 
 [units.gpt-web-bg04-phase]
 kind = "probe"
-source = "src/battle/BG04RenderFront.cpp"
+source = "src/battle/background/BG04RenderFront.cpp"
 object = "build/match-units/GptWeb_BG04Phase.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12803,7 +12803,7 @@ dir32_targets = [
 
 [units.gpt-web-bg16-phase-08]
 kind = "probe"
-source = "src/battle/BG16RenderFront.cpp"
+source = "src/battle/background/BG16RenderFront.cpp"
 object = "build/match-units/GptWeb_BG16Phase08.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12840,7 +12840,7 @@ dir32_targets = [
 
 [units.gpt-web-bg16-phase-0c]
 kind = "probe"
-source = "src/battle/BG16RenderMiddle.cpp"
+source = "src/battle/background/BG16RenderMiddle.cpp"
 object = "build/match-units/GptWeb_BG16Phase0C.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13520,7 +13520,7 @@ rel32_targets = [
 
 [units.gpt-web-event-effect-state-lifetime]
 kind = "probe"
-source = "src/battle/EventEffectStateLifetime.cpp"
+source = "src/battle/effects/EventEffectStateLifetime.cpp"
 object = "build/match-units/GptWeb_EventEffectStateLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13617,7 +13617,7 @@ dir32_targets = [
 
 [units.gpt-web-event-effect-state-runtime]
 kind = "probe"
-source = "src/battle/EventEffectStateRuntime.cpp"
+source = "src/battle/effects/EventEffectStateRuntime.cpp"
 object = "build/match-units/GptWeb_EventEffectStateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13661,7 +13661,7 @@ dir32_targets = [
 
 [units.gpt-web-fighter-phase-context-lifetime]
 kind = "probe"
-source = "src/battle/FighterPhaseContextLifetime.cpp"
+source = "src/battle/fighter/FighterPhaseContextLifetime.cpp"
 object = "build/match-units/GptWeb_FighterPhaseContextLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13908,7 +13908,7 @@ dir32_targets = [
 
 [units.gpt-web-fighter-embedded-state-runtime]
 kind = "probe"
-source = "src/battle/FighterEmbeddedStateRuntime.cpp"
+source = "src/battle/fighter/FighterEmbeddedStateRuntime.cpp"
 object = "build/match-units/GptWeb_FighterEmbeddedStateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14053,7 +14053,7 @@ dir32_targets = [
 
 [units.gpt-web-event-effect-record-lookup]
 kind = "probe"
-source = "src/battle/EventEffectRecordLookup.cpp"
+source = "src/battle/effects/EventEffectRecordLookup.cpp"
 object = "build/match-units/GptWeb_EventEffectRecordLookup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14072,7 +14072,7 @@ dir32_targets = [
 
 [units.gpt-web-event-effect-background-runtime]
 kind = "probe"
-source = "src/battle/EventEffectBackgroundRuntime.cpp"
+source = "src/battle/effects/EventEffectBackgroundRuntime.cpp"
 object = "build/match-units/GptWeb_EventEffectBackgroundRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14700,7 +14700,7 @@ rel32_targets = [
 
 [units.exact-first-cnumber-initialize-linked]
 kind = "linked_candidate"
-source = "src/battle/ScriptFileLoading.cpp"
+source = "src/battle/scenario/ScriptFileLoading.cpp"
 object = "build/match-units/ExactFirst_CNumberInitializeLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -14711,7 +14711,7 @@ linked_cil_sources = [
   { source = "src/ui/CNumberTileTextureOptions.cpp", inline_mode = "disabled" },
   { source = "src/library/PackageIndexTreeRotation.cpp", inline_mode = "default" },
 ]
-linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/BackgroundInitializeCommon.cpp", "src/ui/CNumberIntegerRender.cpp", "src/battle/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/DesignRenderNativeProviders.cpp"]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/CNumberIntegerRender.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/DesignRenderNativeProviders.cpp"]
 link_png_sdk = true
 link_png_read_callback = true
 link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
@@ -15498,7 +15498,7 @@ rel32_targets = ["?reset_base_460200@FighterSparseResetView@th105@@QAEXXZ=0x0046
 
 [units.gpt-web-fighter-input-runtime]
 kind = "probe"
-source = "src/battle/FighterInputRuntime.cpp"
+source = "src/battle/fighter/FighterInputRuntime.cpp"
 object = "build/match-units/GptWeb_FighterInputRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15510,7 +15510,7 @@ symbol_base = "?update_input@FighterInputRuntimeView@th105@@QAEXXZ"
 
 [units.gpt-web-fighter-input-snapshot-reset]
 kind = "probe"
-source = "src/battle/FighterInputSnapshotResetRuntime.cpp"
+source = "src/battle/fighter/FighterInputSnapshotResetRuntime.cpp"
 object = "build/match-units/GptWeb_FighterInputSnapshotResetRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15522,7 +15522,7 @@ symbol_base = "?reset_input_snapshot@Fighter@th105@@QAEHXZ"
 
 [units.gpt-web-fighter-cpu-input-runtime]
 kind = "probe"
-source = "src/battle/FighterCpuInputRuntime.cpp"
+source = "src/battle/fighter/FighterCpuInputRuntime.cpp"
 object = "build/match-units/GptWeb_FighterCpuInputRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15718,7 +15718,7 @@ dir32_targets = [
 ]
 [units.gpt-web-float-collision-extents]
 kind = "probe"
-source = "src/battle/FloatCollisionExtents.cpp"
+source = "src/battle/collision/FloatCollisionExtents.cpp"
 object = "build/match-units/GptWeb_FloatCollisionExtents.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15824,7 +15824,7 @@ dir32_targets = [
 
 [units.gpt-web-fixed-slot-serialize]
 kind = "probe"
-source = "src/battle/FixedSlotEnvelopeSerialize.cpp"
+source = "src/battle/input/FixedSlotEnvelopeSerialize.cpp"
 object = "build/match-units/GptWeb_FixedSlotSerialize.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15837,7 +15837,7 @@ rel32_targets = ["_invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-battle-input-queue]
 kind = "probe"
-source = "src/battle/BattleInputQueue.cpp"
+source = "src/battle/input/BattleInputQueue.cpp"
 object = "build/match-units/GptWeb_BattleInputQueue.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15861,7 +15861,7 @@ rel32_targets = [
 
 [units.gpt-web-battle-input-peek]
 kind = "probe"
-source = "src/battle/BattleInputConsume.cpp"
+source = "src/battle/input/BattleInputConsume.cpp"
 object = "build/match-units/GptWeb_BattleInputConsume.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15890,7 +15890,7 @@ symbol_base = "??0RenderTimelineEntry@th105@@QAE@XZ"
 
 [units.gpt-web-scenario-effect-advance]
 kind = "probe"
-source = "src/battle/ScenarioAdvance.cpp"
+source = "src/battle/scenario/ScenarioAdvance.cpp"
 object = "build/match-units/GptWeb_ScenarioEffectAdvance.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15902,7 +15902,7 @@ symbol_base = "?advance_until_ready@CScenarioData@th105@@QAECXZ"
 
 [units.gpt-web-scenario-text-entry-lifetime]
 kind = "probe"
-source = "src/battle/ScenarioTextEntryLifetime.cpp"
+source = "src/battle/scenario/ScenarioTextEntryLifetime.cpp"
 object = "build/match-units/GptWeb_ScenarioTextEntryLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15915,7 +15915,7 @@ dir32_targets = ["_select_sprite_vtable_anchor=_select_sprite_vtable_anchor"]
 
 [units.gpt-web-scenario-render-entry-fade]
 kind = "probe"
-source = "src/battle/ScenarioRenderEntryFade.cpp"
+source = "src/battle/scenario/ScenarioRenderEntryFade.cpp"
 object = "build/match-units/GptWeb_ScenarioRenderEntryFade.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16088,7 +16088,7 @@ dir32_targets = [
 
 [units.gpt-web-battle-input-control-queue]
 kind = "probe"
-source = "src/battle/BattleInputControlQueue.cpp"
+source = "src/battle/input/BattleInputControlQueue.cpp"
 object = "build/match-units/GptWeb_BattleInputControlQueue.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16110,7 +16110,7 @@ dir32_targets = [
 
 [units.gpt-web-replay-input-save]
 kind = "probe"
-source = "src/battle/BattleInputRecordingSave.cpp"
+source = "src/battle/input/BattleInputRecordingSave.cpp"
 object = "build/match-units/GptWeb_ReplayInputRecordingSave.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16318,7 +16318,7 @@ dir32_targets = [
 
 [units.gpt-web-scenario-transition-consume]
 kind = "probe"
-source = "src/battle/ScenarioTransitionConsume.cpp"
+source = "src/battle/scenario/ScenarioTransitionConsume.cpp"
 object = "build/match-units/GptWeb_ScenarioTransitionConsume.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16334,7 +16334,7 @@ rel32_targets = [
 
 [units.gpt-web-story-ending-runtime]
 kind = "probe"
-source = "src/battle/StoryEndingRuntime.cpp"
+source = "src/battle/scenario/StoryEndingRuntime.cpp"
 object = "build/match-units/GptWeb_StoryEndingRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16418,7 +16418,7 @@ rel32_targets = ["?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$alloc
 
 [units.gpt-web-battle-input-flush]
 kind = "probe"
-source = "src/battle/BattleInputFlush.cpp"
+source = "src/battle/input/BattleInputFlush.cpp"
 object = "build/match-units/GptWeb_BattleInputFlush.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16497,7 +16497,7 @@ dir32_targets = ["?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=_direc
 
 [units.gpt-web-story-page-load]
 kind = "probe"
-source = "src/battle/StoryPageLoad.cpp"
+source = "src/battle/scenario/StoryPageLoad.cpp"
 object = "build/match-units/GptWeb_StoryPageLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16981,7 +16981,7 @@ address = "0x004B9DA0"
 symbol_base = "?objects@CharacterObjectManagerRuntime@th105@@UAEAAV?$list@PAVCharacterManagerObjectRuntimeView@th105@@V?$allocator@PAVCharacterManagerObjectRuntimeView@th105@@@std@@@std@@XZ"
 [units.gpt-web-effect-manager-virtuals]
 kind = "probe"
-source = "src/battle/EffectManagerVirtuals.cpp"
+source = "src/battle/effects/EffectManagerVirtuals.cpp"
 object = "build/match-units/GptWeb_EffectManagerVirtuals.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17099,7 +17099,7 @@ rel32_targets = [
 
 [units.gpt-web-secondary-animation-runtime]
 kind = "probe"
-source = "src/battle/SecondaryAnimationRender.cpp"
+source = "src/battle/animation/SecondaryAnimationRender.cpp"
 object = "build/match-units/GptWeb_SecondaryAnimationRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17170,7 +17170,7 @@ dir32_targets = [
 
 [units.gpt-web-sprite-texture-wrapper]
 kind = "probe"
-source = "src/battle/SpriteTextureWrapper.cpp"
+source = "src/battle/animation/SpriteTextureWrapper.cpp"
 object = "build/match-units/GptWeb_SpriteTextureWrapper.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17185,7 +17185,7 @@ rel32_targets = [
 
 [units.cross-v106a-sprite-texture-setup]
 kind = "probe"
-source = "src/battle/SpriteTextureSetup.cpp"
+source = "src/battle/animation/SpriteTextureSetup.cpp"
 object = "build/match-units/CrossV106a_SpriteTextureSetup.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = false
@@ -17337,7 +17337,7 @@ additional_tables = [
 
 [units.gpt-web-fighter-sequence-window]
 kind = "probe"
-source = "src/battle/FighterSequenceWindow.cpp"
+source = "src/battle/fighter/FighterSequenceWindow.cpp"
 object = "build/match-units/GptWeb_FighterSequenceWindow.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17359,7 +17359,7 @@ dir32_targets = [
 
 [units.gpt-web-fighter-texture-state]
 kind = "probe"
-source = "src/battle/FighterTextureState.cpp"
+source = "src/battle/fighter/FighterTextureState.cpp"
 object = "build/match-units/GptWeb_FighterTextureState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17377,7 +17377,7 @@ dir32_targets = [
 
 [units.gpt-web-fighter-shared-update-40]
 kind = "probe"
-source = "src/battle/FighterSharedUpdate.cpp"
+source = "src/battle/fighter/FighterSharedUpdate.cpp"
 object = "build/match-units/GptWeb_FighterSharedUpdate40.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17435,7 +17435,7 @@ symbol_base = "?reset_action_visual_state@UdongeActionVisualStateView@th105@@QAE
 
 [units.gpt-web-fighter-directional-action-gate]
 kind = "probe"
-source = "src/battle/FighterDirectionalActionGate.cpp"
+source = "src/battle/fighter/FighterDirectionalActionGate.cpp"
 object = "build/match-units/GptWeb_FighterDirectionalActionGate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17528,7 +17528,7 @@ additional_tables = [
 
 [units.gpt-web-fighter-common-action-state]
 kind = "probe"
-source = "src/battle/FighterCommonActionState.cpp"
+source = "src/battle/fighter/FighterCommonActionState.cpp"
 object = "build/match-units/GptWeb_FighterCommonActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17616,7 +17616,7 @@ additional_tables = [
 
 [units.gpt-web-fighter-giant-shared-primitives]
 kind = "probe"
-source = "src/battle/FighterGiantSharedPrimitives.cpp"
+source = "src/battle/fighter/FighterGiantSharedPrimitives.cpp"
 object = "build/match-units/GptWeb_FighterGiantSharedPrimitives.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18117,7 +18117,7 @@ dir32_targets = [
 
 [units.gpt-web-effect-object-manager-release]
 kind = "probe"
-source = "src/battle/EffectObjectManagerRelease.cpp"
+source = "src/battle/effects/EffectObjectManagerRelease.cpp"
 object = "build/match-units/GptWeb_EffectObjectManagerRelease.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18163,7 +18163,7 @@ symbol_base = "?get_current_replay_header_code@th105@@YAHXZ"
 
 [units.gpt-web-info-combo-resource-release]
 kind = "probe"
-source = "src/battle/InfoComboResourceRelease.cpp"
+source = "src/battle/info/InfoComboResourceRelease.cpp"
 object = "build/match-units/GptWeb_InfoComboResourceRelease.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18530,7 +18530,7 @@ rel32_targets = [
 
 [units.gpt-web-effect-object-hierarchy-lifetime]
 kind = "probe"
-source = "src/battle/EffectHandlePoolAcquire.cpp"
+source = "src/battle/effects/EffectHandlePoolAcquire.cpp"
 object = "build/match-units/GptWeb_EffectObjectHierarchyLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -18623,7 +18623,7 @@ rel32_targets = ["?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990"]
 
 [units.gpt-web-battle-info-record-effect-runtime]
 kind = "probe"
-source = "src/battle/BattleInfoRecordEffectRuntime.cpp"
+source = "src/battle/info/BattleInfoRecordEffectRuntime.cpp"
 object = "build/match-units/GptWeb_BattleInfoRecordEffectRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18650,7 +18650,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-battle-input-ready]
 kind = "probe"
-source = "src/battle/BattleInputReady.cpp"
+source = "src/battle/input/BattleInputReady.cpp"
 object = "build/match-units/GptWeb_BattleInputReady.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -18671,7 +18671,7 @@ dir32_targets = [
 
 [units.gpt-web-attack-object-lifetime]
 kind = "probe"
-source = "src/battle/AttackObjectLifetime.cpp"
+source = "src/battle/animation/AttackObjectLifetime.cpp"
 object = "build/match-units/GptWeb_AttackObjectLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18697,7 +18697,7 @@ rel32_targets = [
 
 [units.gpt-web-battle-info-gauge-runtime]
 kind = "probe"
-source = "src/battle/BattleInfoGaugeRuntime.cpp"
+source = "src/battle/info/BattleInfoGaugeRuntime.cpp"
 object = "build/match-units/GptWeb_BattleInfoGaugeRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19877,7 +19877,7 @@ rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 
 [units.cross-v106a-animation-auxiliary-sprite]
 kind = "probe"
-source = "src/battle/AnimationAuxiliarySprite.cpp"
+source = "src/battle/animation/AnimationAuxiliarySprite.cpp"
 object = "build/match-units/CrossV106a_AnimationAuxiliarySprite.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19897,7 +19897,7 @@ rel32_targets = [
 
 [units.gpt-web-collision-geometry-preparation]
 kind = "probe"
-source = "src/battle/CollisionPreparation.cpp"
+source = "src/battle/collision/CollisionPreparation.cpp"
 object = "build/match-units/GptWeb_CollisionGeometryPreparation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19909,15 +19909,15 @@ symbol_base = "prepare_collision_geometry_from_frame"
 rel32_targets = [
   "__ftol2_sse=0x0068A1A0",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?_Xran@?$vector@ULocalAabb@?A0xb3abb375@th105@@V?$allocator@ULocalAabb@?A0xb3abb375@th105@@@std@@@std@@KAXXZ=0x0040C350",
-  "?transform_box_from_local_frame_flipped_y@CollisionGeometryObject@?A0xb3abb375@th105@@QAEXPAULocalAabb@23@0@Z=0x0045B8B0",
-  "?build_oriented_box_and_descriptor@CollisionGeometryObject@?A0xb3abb375@th105@@QAEXPAHFFF00@Z=0x0045BA70",
-  "?transform_box_from_local_frame@CollisionGeometryObject@?A0xb3abb375@th105@@QAEXPAULocalAabb@23@0@Z=0x0045B760",
+  "?_Xran@?$vector@ULocalAabb@?A0xb544faa0@th105@@V?$allocator@ULocalAabb@?A0xb544faa0@th105@@@std@@@std@@KAXXZ=0x0040C350",
+  "?transform_box_from_local_frame_flipped_y@CollisionGeometryObject@?A0xb544faa0@th105@@QAEXPAULocalAabb@23@0@Z=0x0045B8B0",
+  "?build_oriented_box_and_descriptor@CollisionGeometryObject@?A0xb544faa0@th105@@QAEXPAHFFF00@Z=0x0045BA70",
+  "?transform_box_from_local_frame@CollisionGeometryObject@?A0xb544faa0@th105@@QAEXPAULocalAabb@23@0@Z=0x0045B760",
 ]
 
 [units.gpt-web-battle-collision-phase]
 kind = "probe"
-source = "src/battle/CollisionPhase.cpp"
+source = "src/battle/collision/CollisionPhase.cpp"
 object = "build/match-units/GptWeb_BattleCollisionPhase.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19940,7 +19940,7 @@ rel32_targets = [
 
 [units.gpt-web-family1-object-clashes]
 kind = "probe"
-source = "src/battle/ObjectClashes.cpp"
+source = "src/battle/collision/ObjectClashes.cpp"
 object = "build/match-units/GptWeb_Family1ObjectClashes.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20235,7 +20235,7 @@ object = "build/match-units/ExactFirst_TextureStageBindingLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 link_runtime = "static"
 enable_gs = true
-linked_cil_sources = [{ source = "src/ui/TextureHandleRuntime.cpp", inline_mode = "default" }, { source = "src/engine/LinePrimitive.cpp", inline_mode = "default" }, { source = "src/engine/RectanglePrimitive.cpp", inline_mode = "default" }, { source = "src/battle/ScenarioRender.cpp", inline_mode = "default" }]
+linked_cil_sources = [{ source = "src/ui/TextureHandleRuntime.cpp", inline_mode = "default" }, { source = "src/engine/LinePrimitive.cpp", inline_mode = "default" }, { source = "src/engine/RectanglePrimitive.cpp", inline_mode = "default" }, { source = "src/battle/scenario/ScenarioRender.cpp", inline_mode = "default" }]
 preserve_public_members = ["?render@CScenarioData@th105@@UAEXXZ", "?draw_rect@RenderModeManager@th105@@QAEHMMMMIE@Z", "?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z"]
 link_code_targets = ["?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0", "?render@ScenarioResultResource@th105@@QAEXXZ=0x00454890", "?render_dynamic@ScenarioTextEntryDC@th105@@QAEXXZ=0x00454DA0", "?render_each@?$SystemEffectManager@VSystemEffectObject@@@th105@@QAEXP8SystemEffectObjectBase@@AEXXZ@Z=0x0058BEE0"]
 link_data_targets = [
@@ -20802,7 +20802,7 @@ symbol_base = "?compare@?$char_traits@D@std@@SAHPBD0I@Z"
 
 [units.cross-v106a-animation-sprite-frame]
 kind = "probe"
-source = "src/battle/AnimationSpriteFrame.cpp"
+source = "src/battle/animation/AnimationSpriteFrame.cpp"
 object = "build/match-units/CrossV106a_AnimationSpriteFrame.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20825,7 +20825,7 @@ dir32_targets = ["__real@40000000=__real@40000000"]
 
 [units.cross-v106a-animation-auxiliary-render]
 kind = "probe"
-source = "src/battle/AnimationAuxiliaryRender.cpp"
+source = "src/battle/animation/AnimationAuxiliaryRender.cpp"
 object = "build/match-units/CrossV106a_AnimationAuxiliaryRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20854,7 +20854,7 @@ dir32_targets = [
 
 [units.cross-v106a-sprite-render-luma-alpha]
 kind = "probe"
-source = "src/battle/SpriteRenderLumaAlpha.cpp"
+source = "src/battle/animation/SpriteRenderLumaAlpha.cpp"
 object = "build/match-units/CrossV106a_SpriteRenderLumaAlpha.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22278,7 +22278,7 @@ additional_tables = [
 
 [units.exact-first-common-fighter-action-initialization]
 kind = "probe"
-source = "src/battle/CommonFighterActionInitialization.cpp"
+source = "src/battle/fighter/CommonFighterActionInitialization.cpp"
 object = "build/match-units/ExactFirst_CommonFighterActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -24050,7 +24050,7 @@ additional_tables = [
 
 [units.exact-first-scenario-command-update]
 kind = "probe"
-source = "src/battle/ScenarioCommandUpdateContext.cpp"
+source = "src/battle/scenario/ScenarioCommandUpdateContext.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24141,7 +24141,7 @@ table_entries = 23
 
 [units.gpt-web-scenario-text-entry-release]
 kind = "probe"
-source = "src/battle/ScenarioTextEntryRelease.cpp"
+source = "src/battle/scenario/ScenarioTextEntryRelease.cpp"
 object = "build/match-units/GptWeb_ScenarioTextEntryRelease.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24161,7 +24161,7 @@ dir32_targets = [
 
 [units.exact-first-spell-filtered-csv]
 kind = "probe"
-source = "src/battle/SpellCsvFilteredParser.cpp"
+source = "src/battle/spell/SpellCsvFilteredParser.cpp"
 object = "build/match-units/ExactFirst_SpellCsvFilteredParser.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24199,7 +24199,7 @@ rel32_targets = [
 
 [units.exact-first-spell-resource-csv]
 kind = "probe"
-source = "src/battle/SpellCardParser.cpp"
+source = "src/battle/spell/SpellCardParser.cpp"
 object = "build/match-units/ExactFirst_SpellCardParser.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24319,7 +24319,7 @@ rel32_targets = [
 
 [units.exact-first-fighter-pat-resources]
 kind = "probe"
-source = "src/battle/FighterPatResourceLoading.cpp"
+source = "src/battle/fighter/FighterPatResourceLoading.cpp"
 object = "build/match-units/ExactFirst_FighterPatResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24485,7 +24485,7 @@ rel32_targets = [
 
 [units.exact-first-collision-debug-geometry]
 kind = "probe"
-source = "src/battle/CollisionDebugGeometry.cpp"
+source = "src/battle/collision/CollisionDebugGeometry.cpp"
 object = "build/match-units/ExactFirst_CollisionDebugGeometry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -24526,7 +24526,7 @@ rel32_targets = [
 
 [units.exact-first-effect-resources]
 kind = "probe"
-source = "src/battle/EffectResourceLoading.cpp"
+source = "src/battle/effects/EffectResourceLoading.cpp"
 object = "build/match-units/ExactFirst_EffectResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24772,7 +24772,7 @@ dir32_targets = ["__ehhandler$?select_story_display_name@ScoreData@th105@@QAE_NH
 
 [units.exact-first-replay-filename]
 kind = "probe"
-source = "src/battle/ReplayFilename.cpp"
+source = "src/battle/input/ReplayFilename.cpp"
 object = "build/match-units/ExactFirst_ReplayFilename.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24889,7 +24889,7 @@ rel32_targets = [
 
 [units.exact-first-effect-object-entry]
 kind = "probe"
-source = "src/battle/EffectObjectActionEntry.cpp"
+source = "src/battle/effects/EffectObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_EffectObjectEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -24923,7 +24923,7 @@ additional_tables = [
 
 [units.exact-first-effect-object-update]
 kind = "probe"
-source = "src/battle/EffectObjectUpdate.cpp"
+source = "src/battle/effects/EffectObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_EffectObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -24957,7 +24957,7 @@ tail_jumps = [8890]
 
 [units.exact-first-weather-effect-entry]
 kind = "probe"
-source = "src/battle/WeatherEffectActionEntry.cpp"
+source = "src/battle/effects/WeatherEffectActionEntry.cpp"
 object = "build/match-units/ExactFirst_WeatherEffectEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -24985,7 +24985,7 @@ sha256 = "23d1f5b93cf37c0634ce56166095dc9c734b1d580baeb33ef68606fa33db04a5"
 
 [units.exact-first-weather-effect-update]
 kind = "probe"
-source = "src/battle/WeatherEffectUpdate.cpp"
+source = "src/battle/effects/WeatherEffectUpdate.cpp"
 object = "build/match-units/ExactFirst_WeatherEffectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25018,7 +25018,7 @@ additional_tables = [
 
 [units.exact-first-weather-emission]
 kind = "probe"
-source = "src/battle/WeatherEmission.cpp"
+source = "src/battle/effects/WeatherEmission.cpp"
 object = "build/match-units/ExactFirst_WeatherEmission.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25036,7 +25036,7 @@ dir32_targets = ["?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_e
 
 [units.exact-first-info-effect-update]
 kind = "probe"
-source = "src/battle/InfoEffectUpdate.cpp"
+source = "src/battle/effects/InfoEffectUpdate.cpp"
 object = "build/match-units/ExactFirst_InfoEffectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25707,7 +25707,7 @@ rel32_targets = [
 
 [units.exact-first-fighter-sequence-rotate]
 kind = "probe"
-source = "src/battle/FighterSequenceRotate.cpp"
+source = "src/battle/fighter/FighterSequenceRotate.cpp"
 object = "build/match-units/ExactFirst_FighterSequenceRotate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -25725,7 +25725,7 @@ rel32_targets = [
 
 [units.exact-first-info-long-record-binding]
 kind = "probe"
-source = "src/battle/InfoLongRecordBinding.cpp"
+source = "src/battle/info/InfoLongRecordBinding.cpp"
 object = "build/match-units/ExactFirst_InfoLongRecordBinding.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25740,7 +25740,7 @@ rel32_targets = [
 
 [units.exact-first-story-info-update]
 kind = "probe"
-source = "src/battle/StoryInfoRecordUpdate.cpp"
+source = "src/battle/scenario/StoryInfoRecordUpdate.cpp"
 object = "build/match-units/ExactFirst_StoryInfoRecordUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25813,7 +25813,7 @@ table_entries = 5
 
 [units.exact-first-sequence-prepare]
 kind = "probe"
-source = "src/battle/SpellRuntime.cpp"
+source = "src/battle/spell/SpellRuntime.cpp"
 object = "build/match-units/ExactFirst_SequencePrepare.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -25897,7 +25897,7 @@ dir32_targets = [
 
 [units.exact-first-info-combo-load]
 kind = "probe"
-source = "src/battle/InfoComboResourceLoadContext.cpp"
+source = "src/battle/info/InfoComboResourceLoadContext.cpp"
 object = "build/match-units/ExactFirst_InfoComboResourceLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26098,7 +26098,7 @@ dir32_targets = [
 
 [units.exact-first-scenario-label-selection]
 kind = "probe"
-source = "src/battle/ScenarioLabelSelection.cpp"
+source = "src/battle/scenario/ScenarioLabelSelection.cpp"
 object = "build/match-units/ExactFirst_ScenarioLabelSelection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26292,7 +26292,7 @@ dir32_targets = ["?g_profile_message_main@th105@@3PAUUiDesignObject@1@A=?g_profi
 
 [units.exact-first-info-effect-visual]
 kind = "probe"
-source = "src/battle/InfoEffectVisual.cpp"
+source = "src/battle/effects/InfoEffectVisual.cpp"
 object = "build/match-units/ExactFirst_InfoEffectVisual.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26316,7 +26316,7 @@ rel32_targets = ["?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAE
 
 [units.exact-first-effect-global-forwarders]
 kind = "probe"
-source = "src/battle/EffectGlobalForwarders.cpp"
+source = "src/battle/effects/EffectGlobalForwarders.cpp"
 object = "build/match-units/ExactFirst_EffectGlobalForwarders.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26370,7 +26370,7 @@ symbol_base = "?release_buffers@WaveServiceLifetime@th105@@QAEXXZ"
 
 [units.exact-first-fighter-cutin-lifetime]
 kind = "probe"
-source = "src/battle/FighterCutinLifetime.cpp"
+source = "src/battle/fighter/FighterCutinLifetime.cpp"
 object = "build/match-units/ExactFirst_FighterCutinLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26388,7 +26388,7 @@ dir32_targets = [
 
 [units.exact-first-sprite-rectangle-render]
 kind = "probe"
-source = "src/battle/SpriteRectangleRender.cpp"
+source = "src/battle/animation/SpriteRectangleRender.cpp"
 object = "build/match-units/ExactFirst_SpriteRectangleRender.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = false
@@ -27987,7 +27987,7 @@ symbol_base = "?read_byte_81@NetworkClientByteView@th105@@QBECXZ"
 
 [units.exact-first-group-a-primary-collision]
 kind = "probe"
-source = "src/battle/GeometryGroups.cpp"
+source = "src/battle/collision/GeometryGroups.cpp"
 object = "build/match-units/ExactFirst_GroupAPrimaryCollision.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28002,7 +28002,7 @@ rel32_targets = [
 
 [units.exact-first-action-state-leaf-setters]
 kind = "probe"
-source = "src/battle/ActionStateLeafSetters.cpp"
+source = "src/battle/fighter/ActionStateLeafSetters.cpp"
 object = "build/match-units/ExactFirst_ActionStateLeafSetters.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28138,7 +28138,7 @@ rel32_targets = [
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=_profile_name_empty"]
 [units.exact-first-general-hit-resolver]
 kind = "probe"
-source = "src/battle/GeneralHitResolver.cpp"
+source = "src/battle/collision/GeneralHitResolver.cpp"
 object = "build/match-units/ExactFirst_GeneralHitResolver.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28481,7 +28481,7 @@ rel32_targets = [
 
 [units.exact-first-fighter-render]
 kind = "probe"
-source = "src/battle/FighterRender.cpp"
+source = "src/battle/fighter/FighterRender.cpp"
 object = "build/match-units/ExactFirst_FighterRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28592,7 +28592,7 @@ dir32_targets = [
 
 [units.exact-first-group-b-pair-collision]
 kind = "probe"
-source = "src/battle/GroupBPairCollision.cpp"
+source = "src/battle/collision/GroupBPairCollision.cpp"
 object = "build/match-units/ExactFirst_GroupBPairCollision.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28675,7 +28675,7 @@ rel32_targets = [
 
 [units.exact-first-scenario-data-lifetime]
 kind = "probe"
-source = "src/battle/ScenarioDataLifetime.cpp"
+source = "src/battle/scenario/ScenarioDataLifetime.cpp"
 object = "build/match-units/ExactFirst_ScenarioDataLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28697,7 +28697,7 @@ dir32_targets = ["__ehhandler$??1CScenarioData@th105@@QAE@XZ=__ehhandler$??1Scen
 
 [units.exact-first-script-lifecycle-linked]
 kind = "linked_candidate"
-source = "src/battle/ScriptLifecycleLinked.cpp"
+source = "src/battle/scenario/ScriptLifecycleLinked.cpp"
 object = "build/match-units/ExactFirst_ScriptLifecycle.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -28787,7 +28787,7 @@ dir32_targets = [
 
 [units.exact-first-scenario-render]
 kind = "probe"
-source = "src/battle/ScenarioRender.cpp"
+source = "src/battle/scenario/ScenarioRender.cpp"
 object = "build/match-units/ExactFirst_ScenarioRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28808,7 +28808,7 @@ rel32_targets = [
 
 [units.exact-first-scenario-result-constructor]
 kind = "probe"
-source = "src/battle/ScenarioResultConstructor.cpp"
+source = "src/battle/scenario/ScenarioResultConstructor.cpp"
 object = "build/match-units/ExactFirst_ScenarioResultConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28829,7 +28829,7 @@ dir32_targets = ["__ehhandler$??0ScenarioResultResource@th105@@QAE@XZ=__ehhandle
 
 [units.exact-first-system-effect-tracked-acquire]
 kind = "probe"
-source = "src/battle/SystemEffectTrackedAcquire.cpp"
+source = "src/battle/effects/SystemEffectTrackedAcquire.cpp"
 object = "build/match-units/ExactFirst_SystemEffectTrackedAcquire.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28846,7 +28846,7 @@ rel32_targets = [
 
 [units.exact-first-scenario-list-fade]
 kind = "probe"
-source = "src/battle/ScenarioListFadeUpdate.cpp"
+source = "src/battle/scenario/ScenarioListFadeUpdate.cpp"
 object = "build/match-units/ExactFirst_ScenarioListFade.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28862,7 +28862,7 @@ rel32_targets = [
 
 [units.exact-first-scenario-text-rebuild]
 kind = "probe"
-source = "src/battle/ScenarioRenderEntryFade.cpp"
+source = "src/battle/scenario/ScenarioRenderEntryFade.cpp"
 object = "build/match-units/ExactFirst_ScenarioTextRebuild.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28971,7 +28971,7 @@ rel32_targets = ["?apply_easing@SceneRenderCluster@th105@@QAEMHM@Z=0x00450120"]
 
 [units.exact-first-background-initialize]
 kind = "probe"
-source = "src/battle/BackgroundInitializeCommon.cpp"
+source = "src/battle/background/BackgroundInitializeCommon.cpp"
 object = "build/match-units/ExactFirst_BackgroundInitialize.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28995,7 +28995,7 @@ symbol_base = "??0CSpriteEx@@QAE@ABV0@@Z"
 
 [units.exact-first-bg02-constructor]
 kind = "probe"
-source = "src/battle/BG02Constructor.cpp"
+source = "src/battle/background/BG02Constructor.cpp"
 object = "build/match-units/ExactFirst_BG02Constructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -29017,7 +29017,7 @@ rel32_targets = [
 
 [units.exact-first-bg04-constructor]
 kind = "probe"
-source = "src/battle/BG04Constructor.cpp"
+source = "src/battle/background/BG04Constructor.cpp"
 object = "build/match-units/ExactFirst_BG04Constructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -29039,7 +29039,7 @@ rel32_targets = [
 
 [units.exact-first-bg16-constructor]
 kind = "probe"
-source = "src/battle/BG16Constructor.cpp"
+source = "src/battle/background/BG16Constructor.cpp"
 object = "build/match-units/ExactFirst_BG16Constructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -29061,7 +29061,7 @@ rel32_targets = [
 
 [units.exact-first-event-effect-initialize]
 kind = "probe"
-source = "src/battle/EventEffectRuntimeInitialize.cpp"
+source = "src/battle/effects/EventEffectRuntimeInitialize.cpp"
 object = "build/match-units/ExactFirst_EventEffectRuntimeInitialize.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -29110,7 +29110,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.exact-first-csv-file-loading]
 kind = "linked_candidate"
-source = "src/battle/ScriptFileLoading.cpp"
+source = "src/battle/scenario/ScriptFileLoading.cpp"
 object = "build/match-units/ExactFirst_CsvFileLoading.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -29123,7 +29123,7 @@ link_png_sdk = true
 link_png_read_callback = true
 link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
 link_runtime_data = ["___security_cookie"]
-linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/BackgroundInitializeCommon.cpp", "src/ui/CNumberNativeProviders.cpp", "src/battle/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/DesignRenderNativeProviders.cpp"]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/CNumberNativeProviders.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/DesignRenderNativeProviders.cpp"]
 include_dirs = ["src/ui"]
 notes = "Real reader/bitmap/design context with native background, number, scenario-owner and rectangle allocator/cleanup providers. The rectangle fill is visible to LTCG with a public cdecl entry. The CSV loader witnesses the private parser entry, including its switch payload and cleanup EH. The exact bitmap loader witnesses the private uploader and both of its switch tables and index maps."
 link_data_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__wsprintfA=__imp__wsprintfA", "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA", "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA", "?g_texture_palette@th105@@3VPaletteDataView@1@A=?g_texture_palette@th105@@3VPaletteDataView@1@A", "__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__SetFilePointer@16=__imp__SetFilePointer@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA", "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_device_base", "__imp__ReadFile@20=__imp__ReadFile@20", "__imp__CloseHandle@4=__imp__CloseHandle@4"]
@@ -29795,7 +29795,7 @@ rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileR
 
 [units.exact-first-battle-input-recording]
 kind = "probe"
-source = "src/battle/BattleInputRecording.cpp"
+source = "src/battle/input/BattleInputRecording.cpp"
 object = "build/match-units/ExactFirst_BattleInputRecording.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -30166,7 +30166,7 @@ rel32_targets = ["__vswprintf_c_l=0x0068B17E"]
 
 [units.exact-first-weather-effect-pool-acquire]
 kind = "probe"
-source = "src/battle/WeatherEffectPoolAcquire.cpp"
+source = "src/battle/effects/WeatherEffectPoolAcquire.cpp"
 object = "build/match-units/ExactFirst_WeatherEffectPoolAcquire.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -30443,7 +30443,7 @@ rel32_targets = ["___CxxFrameHandler3=0x006899E7", "@__security_check_cookie@4=0
 
 [units.exact-first-effect-group-lifetime]
 kind = "probe"
-source = "src/battle/EffectResourceGroupLifetime.cpp"
+source = "src/battle/effects/EffectResourceGroupLifetime.cpp"
 object = "build/match-units/ExactFirst_EffectGroupLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -31159,7 +31159,7 @@ dir32_targets = ["__ehhandler$?save_427390@GameConfig@th105@@QAEXXZ=__ehhandler$
 
 [units.exact-first-group-a-pair-collision]
 kind = "probe"
-source = "src/battle/GroupAPairCollision.cpp"
+source = "src/battle/collision/GroupAPairCollision.cpp"
 object = "build/match-units/ExactFirst_GroupAPairCollision.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -32785,7 +32785,7 @@ rel32_targets = [
 
 [units.exact-first-forwarded-hit-quantity]
 kind = "probe"
-source = "src/battle/ForwardedHitQuantity.cpp"
+source = "src/battle/collision/ForwardedHitQuantity.cpp"
 object = "build/match-units/ExactFirst_ForwardedHitQuantity.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -32805,7 +32805,7 @@ dir32_targets = ["__real@408f400000000000=__real@408f400000000000"]
 
 [units.exact-first-outcome-path-b]
 kind = "probe"
-source = "src/battle/OutcomePaths.cpp"
+source = "src/battle/collision/OutcomePaths.cpp"
 object = "build/match-units/ExactFirst_OutcomePathB.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -32829,7 +32829,7 @@ rel32_targets = [
 
 [units.exact-first-outcome-selector]
 kind = "probe"
-source = "src/battle/OutcomeSelector.cpp"
+source = "src/battle/collision/OutcomeSelector.cpp"
 object = "build/match-units/ExactFirst_OutcomeSelector.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -32851,7 +32851,7 @@ dir32_targets = [
 
 [units.exact-first-system-effect-tracked-release]
 kind = "probe"
-source = "src/battle/SystemEffectTrackedRelease.cpp"
+source = "src/battle/effects/SystemEffectTrackedRelease.cpp"
 object = "build/match-units/ExactFirst_SystemEffectTrackedRelease.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -32868,7 +32868,7 @@ rel32_targets = [
 
 [units.exact-first-system-effect-pool-acquire]
 kind = "probe"
-source = "src/battle/SystemEffectPoolAcquire.cpp"
+source = "src/battle/effects/SystemEffectPoolAcquire.cpp"
 object = "build/match-units/ExactFirst_SystemEffectPoolAcquire.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -32918,7 +32918,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898
 
 [units.exact-first-scenario-event-parser]
 kind = "probe"
-source = "src/battle/ScenarioEventParser.cpp"
+source = "src/battle/scenario/ScenarioEventParser.cpp"
 object = "build/match-units/ExactFirst_ScenarioEventParser.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -32948,7 +32948,7 @@ dir32_targets = [
 
 [units.exact-first-fighter-scripted-input]
 kind = "probe"
-source = "src/battle/FighterScriptedInputRuntime.cpp"
+source = "src/battle/fighter/FighterScriptedInputRuntime.cpp"
 object = "build/match-units/ExactFirst_FighterScriptedInput.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -32999,7 +32999,7 @@ dir32_targets = [
 
 [units.exact-first-fighter-battle-reset]
 kind = "probe"
-source = "src/battle/FighterInitialization.cpp"
+source = "src/battle/fighter/FighterInitialization.cpp"
 object = "build/match-units/ExactFirst_FighterBattleReset.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33039,7 +33039,7 @@ rel32_targets = ["?update@GuideOverlay@th105@@QAEXXZ=0x0043F450", "?update@MenuC
 
 [units.exact-first-background-set-transition]
 kind = "probe"
-source = "src/battle/BackgroundTransitionRuntime.cpp"
+source = "src/battle/background/BackgroundTransitionRuntime.cpp"
 object = "build/match-units/ExactFirst_BackgroundSetTransition.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33053,7 +33053,7 @@ dir32_targets = ["__real@406fe00000000000=__real@406fe00000000000"]
 
 [units.exact-first-spell-finalize-natural]
 kind = "probe"
-source = "src/battle/SpellDataFinalize.cpp"
+source = "src/battle/spell/SpellDataFinalize.cpp"
 object = "build/match-units/ExactFirst_SpellFinalizeNatural.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33066,7 +33066,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?find_local_then_comm
 
 [units.exact-first-scenario-runtime-reset]
 kind = "probe"
-source = "src/battle/ScenarioRuntime.cpp"
+source = "src/battle/scenario/ScenarioRuntime.cpp"
 object = "build/match-units/ExactFirst_ScenarioRuntimeReset.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33079,7 +33079,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?_Inc@const_iterator@
 
 [units.exact-first-spell-selection-shuffle]
 kind = "probe"
-source = "src/battle/SpellDataShuffle.cpp"
+source = "src/battle/spell/SpellDataShuffle.cpp"
 object = "build/match-units/ExactFirst_SpellSelectionShuffle.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33223,7 +33223,7 @@ dir32_targets = [
 
 [units.exact-first-script-next-command]
 kind = "linked_candidate"
-source = "src/battle/ScriptNextCommand.cpp"
+source = "src/battle/scenario/ScriptNextCommand.cpp"
 object = "build/match-units/ExactFirst_ScriptNextCommand.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -33242,12 +33242,12 @@ rel32_targets = [
 [[units.exact-first-script-next-command.functions]]
 address = "0x00405BB0"
 symbol_base = "??D?$_Deque_const_iterator@PAVCCommandBase@@V?$allocator@PAVCCommandBase@@@std@@$00@std@@QBEABQAVCCommandBase@@XZ"
-private_from = { caller = "0x00405AC0", site = "0x00405AF9", source_file = "src/battle/ScriptNextCommand.cpp", via = [], leaf_source = "src/library/ScriptCommandDeque.cpp" }
+private_from = { caller = "0x00405AC0", site = "0x00405AF9", source_file = "src/battle/scenario/ScriptNextCommand.cpp", via = [], leaf_source = "src/library/ScriptCommandDeque.cpp" }
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.exact-first-battle-info-record-update]
 kind = "linked_candidate"
-source = "src/battle/BattleInfoRecordUpdate.cpp"
+source = "src/battle/info/BattleInfoRecordUpdate.cpp"
 object = "build/match-units/ExactFirst_BattleInfoRecordUpdate.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -33261,7 +33261,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-system-effect-manager-spawn]
 kind = "probe"
-source = "src/battle/SystemEffectManagerSpawn.cpp"
+source = "src/battle/effects/SystemEffectManagerSpawn.cpp"
 object = "build/match-units/GptWeb_SystemEffectManagerSpawn.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33279,7 +33279,7 @@ dir32_targets = ["?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g
 
 [units.gpt-web-scenario-character-install]
 kind = "probe"
-source = "src/battle/ScenarioCharacterInstall.cpp"
+source = "src/battle/scenario/ScenarioCharacterInstall.cpp"
 object = "build/match-units/GptWeb_ScenarioCharacterInstall.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -33304,7 +33304,7 @@ rel32_targets = [
 
 [units.gpt-web-scenario-result-update]
 kind = "probe"
-source = "src/battle/ScenarioResultUpdate.cpp"
+source = "src/battle/scenario/ScenarioResultUpdate.cpp"
 object = "build/match-units/GptWeb_ScenarioResultUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33322,7 +33322,7 @@ rel32_targets = [
 
 [units.gpt-web-system-effect-tracked-update]
 kind = "probe"
-source = "src/battle/SystemEffectTrackedUpdate.cpp"
+source = "src/battle/effects/SystemEffectTrackedUpdate.cpp"
 object = "build/match-units/GptWeb_SystemEffectTrackedUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33730,7 +33730,7 @@ rel32_targets = ["??1BattleThreadHandle@th105@@QAE@XZ=0x004145F0", "?wait_for_ex
 
 [units.exact-first-sprite-ex-finalize-render]
 kind = "probe"
-source = "src/battle/SpriteRenderFinalizer.cpp"
+source = "src/battle/animation/SpriteRenderFinalizer.cpp"
 object = "build/match-units/ExactFirst_SpriteExFinalizeRender.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = false

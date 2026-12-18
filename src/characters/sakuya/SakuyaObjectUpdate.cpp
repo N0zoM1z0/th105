@@ -2,7 +2,7 @@
 #include "SakuyaObjectUpdate.hpp"
 #include "battle/GlobalBattlePairState.hpp"
 #include "characters/CharacterObjectRuntime.hpp"
-#include "battle/Collision.hpp"
+#include "battle/collision/Collision.hpp"
 namespace th105 {
 #define AT(p,t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(p)+(o)))
 #define D(x) static_cast<double>(x)

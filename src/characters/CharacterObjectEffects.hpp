@@ -1,7 +1,7 @@
 #pragma once
 
-#include "battle/Collision.hpp"
-#include "battle/SecondaryAnimationRender.hpp"
+#include "battle/collision/Collision.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 
 #include <stddef.h>

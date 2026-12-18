@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/BattleEnvironment.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Tenshi's event bridge. Current target event
 // payloads and unused-this member-call liveness define the recovered ABI.

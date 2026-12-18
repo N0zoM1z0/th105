@@ -1,5 +1,5 @@
 #include "characters/iku/IkuInputPolicy.hpp"
-#include "battle/Collision.hpp"
+#include "battle/collision/Collision.hpp"
 #include <cmath>
 namespace th105 {
 #define FIELD(type, offset) (*reinterpret_cast<type *>(reinterpret_cast<unsigned char *>(this) + offset))

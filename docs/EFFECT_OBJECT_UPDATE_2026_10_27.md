@@ -5,7 +5,7 @@ and focused unit. **It is not exact.** The selected candidate contains 8899
 callable bytes and 9350 complete emitted bytes, versus native 8895/9448. Canonical
 comparison first differs at+8. No matches row or exact-byte credit is added.
 
-Source: `src/battle/EffectObjectUpdate.cpp`.
+Source: `src/battle/effects/EffectObjectUpdate.cpp`.
 Unit: `exact-first-effect-object-update`.
 Only this new translation unit is compiled; the independently accepted entry
 65BF90 remains unchanged. No shared header or compiler profile changes.

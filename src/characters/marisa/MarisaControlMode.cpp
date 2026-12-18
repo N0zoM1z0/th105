@@ -1,6 +1,6 @@
 #include <stddef.h>
-#include "battle/Collision.hpp"
-#include "battle/SpellRuntime.hpp"
+#include "battle/collision/Collision.hpp"
+#include "battle/spell/SpellRuntime.hpp"
 
 namespace th105 {
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "battle/PatResourceContracts.hpp"
+#include "battle/animation/PatResourceContracts.hpp"
 #include <map>
 
 namespace th105 {

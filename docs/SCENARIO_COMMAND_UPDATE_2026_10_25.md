@@ -3,7 +3,7 @@
 `CScenarioData::update` matches **6,121 callable bytes**, the full
 **6,216-byte dispatch payload**, and **250 bytes of remote EH** in the
 original Japanese TH10.5 v1.06a. The source is
-[`src/battle/ScenarioCommandUpdate.cpp`](../src/battle/ScenarioCommandUpdate.cpp),
+[`src/battle/scenario/ScenarioCommandUpdate.cpp`](../src/battle/scenario/ScenarioCommandUpdate.cpp),
 compiled through `ScenarioCommandUpdateContext.cpp` with VC8 SP1 x86 `/O2 /GS`.
 
 ```sh

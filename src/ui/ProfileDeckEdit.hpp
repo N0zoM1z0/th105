@@ -10,8 +10,8 @@
 #include "Title.hpp"
 #include "DesignBaseLifetime.hpp"
 #include "Tile.hpp"
-#include "../battle/EffectSprite.hpp"
-#include "../battle/SpellData.hpp"
+#include "../battle/animation/EffectSprite.hpp"
+#include "../battle/spell/SpellData.hpp"
 
 namespace th105 {
 

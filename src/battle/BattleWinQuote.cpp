@@ -1,5 +1,5 @@
 #include "battle/BattleManagerVirtuals.hpp"
-#include "battle/ScenarioData.hpp"
+#include "battle/scenario/ScenarioData.hpp"
 #include <windows.h>
 #include <string>
 

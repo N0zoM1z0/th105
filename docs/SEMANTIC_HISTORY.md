@@ -576,3 +576,24 @@ bytes after it, and now says so. One store (+0x135, inside the
 Oracles: every game function body is unchanged; both units built from
 `FighterInitialization.cpp` and the affected units outside the game link
 replay exact.
+
+### Source directories for fighters and battle subsystems — 2026-12-18
+
+The 202 files that belong to one fighter moved to `src/characters/<name>/`
+and 288 battle files to `src/battle/{animation,background,collision,effects,
+fighter,info,input,scenario,spell}/`; the battle flow (`BattleManager*`,
+`BattleController*`, rounds, scenes) stays in `src/battle`.
+`scripts/semantic/rename_file.py` moves a file with its includes and every
+path in config, docs, scripts and tests.
+
+Moving a source changes the `?A0x` hash MSVC derives from its path for the
+anonymous namespace, so units whose manifest names a TU-local symbol fail
+until the hash follows (`scripts/semantic/sync_anon_hashes.py`, after the
+units are rebuilt). Origin anchors pin source bytes; six pins that this
+session's renames had made stale were renewed. The other stale pins in
+`config/*-origin-anchors.toml` predate the session (their files differ from
+the pins at `ac0a900d` too), and the tests that read them were failing
+before it; they are left for the owners of those proofs.
+
+Oracles: every game function body is unchanged; all 423 units built from
+moved or edited sources replay exact; the binding and vtable audits pass.

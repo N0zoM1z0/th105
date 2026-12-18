@@ -1,6 +1,6 @@
 #include "engine/RenderModeManager.hpp"
 #include "ui/Title.hpp"
-#include "battle/EffectSprite.hpp"
+#include "battle/animation/EffectSprite.hpp"
 
 #include <stddef.h>
 

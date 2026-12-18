@@ -240,7 +240,7 @@ def validate_spec(spec, selected, unit, target_sha):
         'anchor body or symbol differs')
     require(unit.get('kind') == 'linked_candidate' and unit.get('profile') == core.PROFILE
         and unit.get('enable_gs') is True and unit.get('link_runtime') == 'static'
-        and unit.get('source') == 'src/battle/ScriptLifecycleLinked.cpp'
+        and unit.get('source') == 'src/battle/scenario/ScriptLifecycleLinked.cpp'
         and {f['address'] for f in unit['functions']} == {'0x00405660', '0x004056C0', '0x00405770'},
         'owner build context differs')
     pins = spec['source_pins']; expected = {str(p.relative_to(ROOT)) for p in inputs(unit)}

@@ -8,9 +8,9 @@
 #include <vector>
 #include "input/MenuInputRuntime.hpp"
 #include "config/GameConfig.hpp"
-#include "battle/EventEffectRecords.hpp"
+#include "battle/effects/EventEffectRecords.hpp"
 #include "battle/BattleBaseEffectLifetime.hpp"
-#include "battle/CharacterPolicyMaps.hpp"
+#include "battle/fighter/CharacterPolicyMaps.hpp"
 #include "config/ScoreData.hpp"
 #include "ui/ConfigAudioHelpers.hpp"
 #include "ui/CommonSpellResources.hpp"

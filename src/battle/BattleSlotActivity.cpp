@@ -1,4 +1,4 @@
-#include "FighterPhaseContext.hpp"
+#include "battle/fighter/FighterPhaseContext.hpp"
 
 namespace th105 {
 

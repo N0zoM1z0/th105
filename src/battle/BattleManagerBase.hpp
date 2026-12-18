@@ -1,6 +1,6 @@
 #pragma once
 
-#include "CollisionList.hpp"
+#include "battle/collision/CollisionList.hpp"
 #include <stddef.h>
 
 namespace th105 {

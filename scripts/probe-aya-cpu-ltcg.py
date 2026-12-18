@@ -52,8 +52,8 @@ def prepare_source(source, mode):
             raise ValueError(f"unreviewed value provenance for v{number}")
         source = source.replace(declaration, f"float v{number};")
     return (source.replace('#include "CpuActionPolicies.hpp"', '#include "characters/CpuActionPolicies.hpp"')
-            .replace('#include "../battle/Collision.hpp"', '#include "battle/Collision.hpp"')
-            .replace('#include "../battle/SpellRuntime.hpp"', '#include "battle/SpellRuntime.hpp"'))
+            .replace('#include "../battle/Collision.hpp"', '#include "battle/collision/Collision.hpp"')
+            .replace('#include "../battle/SpellRuntime.hpp"', '#include "battle/spell/SpellRuntime.hpp"'))
 
 
 def run(command, environment, log):
@@ -305,7 +305,7 @@ def probe(mode, deque_boundary="visible"):
     provider_commands = []
     if deque_boundary == "coff":
         provider_source, provider = output / "NativeDeque.cpp", output / "NativeDeque.obj"
-        provider_source.write_text('#include "battle/SpellRuntime.hpp"\n#include <deque>\n' + DEQUE_INSTANCE + "\n")
+        provider_source.write_text('#include "battle/spell/SpellRuntime.hpp"\n#include <deque>\n' + DEQUE_INSTANCE + "\n")
         command = [part for part in compile_command[:-2] if part != "/GL"]
         command.extend(("/Fo" + win(provider), win(provider_source)))
         run(command, environment, output / "deque.compile.log")

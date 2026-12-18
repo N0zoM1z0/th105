@@ -1,6 +1,6 @@
 // JP1.06a51D650: complete target-reviewed action initialization.
 #include "PatchouliActionInitialization.hpp"
-#include "battle/SpellRuntime.hpp"
+#include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 
 namespace th105 {

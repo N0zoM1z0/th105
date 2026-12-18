@@ -1,7 +1,7 @@
 #pragma once
 #include <stddef.h>
 #include <deque>
-#include "battle/SpellRuntime.hpp"
+#include "battle/spell/SpellRuntime.hpp"
 namespace th105 {
 class KomachiActionStateView;
 extern int g_battle_difficulty;

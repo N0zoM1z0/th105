@@ -1,4 +1,4 @@
-#include "battle/ScriptCommandRegistry.hpp"
+#include "battle/scenario/ScriptCommandRegistry.hpp"
 
 // Emit the SDK implementation for the read-only command cursor access.
 template CCommandBase *const &std::_Deque_const_iterator<

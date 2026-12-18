@@ -1,5 +1,5 @@
 #include "MarisaCpuPolicy.hpp"
-#include "battle/SpellRuntime.hpp"
+#include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 // JP1.06a 0x004B4070: canonical exact match (16,229 callable / 16,907 full switch payload).
 // See docs/MARISA_CPU_TARGET_2026_10_24.md for boundary and compiler-shape evidence.

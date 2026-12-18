@@ -1,4 +1,4 @@
-#include "battle/AnimationAuxiliarySprite.hpp"
+#include "battle/animation/AnimationAuxiliarySprite.hpp"
 
 #include <stddef.h>
 

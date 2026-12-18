@@ -1,7 +1,7 @@
 // Keep the Design vtable renderers in native COFF with the source FP controls.
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)
-#include "battle/SpriteRectangleRender.cpp"
+#include "battle/animation/SpriteRectangleRender.cpp"
 #include "SpriteRender.cpp"
 #include "GageRender.cpp"
 

@@ -1,9 +1,9 @@
 #include "BattleController.hpp"
-#include "Collision.hpp"
+#include "battle/collision/Collision.hpp"
 #include "GlobalBattlePairState.hpp"
 #include "PairEmbeddedMode.hpp"
-#include "EventEffectStateData.hpp"
-#include "FighterPhaseContext.hpp"
+#include "battle/effects/EventEffectStateData.hpp"
+#include "battle/fighter/FighterPhaseContext.hpp"
 #include "SharedBattleRuntime.hpp"
 
 #include <cstring>

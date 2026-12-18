@@ -1,5 +1,5 @@
 #include "Character.hpp"
-#include "battle/CharacterWaveHandle.hpp"
+#include "battle/fighter/CharacterWaveHandle.hpp"
 
 namespace th105 {
 

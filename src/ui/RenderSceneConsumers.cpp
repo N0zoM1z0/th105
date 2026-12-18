@@ -5,7 +5,7 @@
 #include "engine/RenderModeManager.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/BattleScenes.hpp"
-#include "battle/EffectSprite.hpp"
+#include "battle/animation/EffectSprite.hpp"
 #include "UiPrimitives.hpp"
 
 #include <stddef.h>

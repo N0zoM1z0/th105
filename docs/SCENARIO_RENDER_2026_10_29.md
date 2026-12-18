@@ -2,7 +2,7 @@
 
 `CScenarioData::render @0x00457F90` is canonically exact at 930/930 bytes in
 `exact-first-scenario-render`, accepted in commit `d33c8651`. Source is
-`src/battle/ScenarioRender.cpp`; the former 33-byte residual is resolved.
+`src/battle/scenario/ScenarioRender.cpp`; the former 33-byte residual is resolved.
 The native callable SHA-256 is
 `4a83363d0de8a6689f8e0e5200af816aec5118290412f001c64a9186aca3a848`.
 

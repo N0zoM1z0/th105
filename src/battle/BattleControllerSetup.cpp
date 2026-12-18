@@ -4,8 +4,8 @@
 
 #include "BattleStageMusic.hpp"
 #include "BattleObjectManagerRuntime.hpp"
-#include "FighterPhaseContext.hpp"
-#include "Collision.hpp"
+#include "battle/fighter/FighterPhaseContext.hpp"
+#include "battle/collision/Collision.hpp"
 #include "GlobalBattlePairState.hpp"
 #include "GameMode.hpp"
 

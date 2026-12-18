@@ -1,8 +1,8 @@
 #pragma once
 
 #include "BattleManagerBase.hpp"
-#include "Collision.hpp"
-#include "ScenarioData.hpp"
+#include "battle/collision/Collision.hpp"
+#include "battle/scenario/ScenarioData.hpp"
 
 namespace th105 {
 

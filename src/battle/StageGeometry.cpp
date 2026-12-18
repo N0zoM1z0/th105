@@ -1,4 +1,4 @@
-#include "Collision.hpp"
+#include "battle/collision/Collision.hpp"
 
 #pragma data_seg(".data")
 float stage_surface_heights[0x500] = {0.0f};

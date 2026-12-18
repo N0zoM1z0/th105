@@ -3,11 +3,11 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
 
 [[sources]]
-path = "src/battle/FighterSequenceRotate.cpp"
+path = "src/battle/fighter/FighterSequenceRotate.cpp"
 sha256 = "f6fcffe670515df447a4780d6f13aaa5f3cf6ffabed198719f21d10f9991e07a"
 
 [[sources]]
-path = "src/battle/InfoManagerBaseLifetime.cpp"
+path = "src/battle/info/InfoManagerBaseLifetime.cpp"
 sha256 = "62f349c12cd4410b5f710d0004648dc2ff80b470923bebb4b9611773a65cb7b4"
 
 [[sources]]
@@ -19,7 +19,7 @@ path = "src/ui/DesignBaseLifetime.hpp"
 sha256 = "637fd6b1614d9b89e7fc3d4e5e2a65f29835f12aa98a05f047d161466fb97c1b"
 
 [[sources]]
-path = "src/battle/EffectSprite.hpp"
+path = "src/battle/animation/EffectSprite.hpp"
 sha256 = "d5ae37906f406ecd3960aeb870715e78ba900449b84b778fb107b1436099775d"
 
 [[sources]]

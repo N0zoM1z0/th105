@@ -1,7 +1,7 @@
 #include "RosterObjectPools.hpp"
 #include "TObjectManagerBase.hpp"
-#include "battle/EffectObjectHierarchy.hpp"
-#include "battle/SystemEffectObject.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
+#include "battle/effects/SystemEffectObject.hpp"
 
 
 template <typename ObjectType>

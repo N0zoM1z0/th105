@@ -5,7 +5,7 @@
 #include "BattleObjectManagerRuntime.hpp"
 #include "BattleStageMusic.hpp"
 #include "GameMode.hpp"
-#include "FighterPhaseContext.hpp"
+#include "battle/fighter/FighterPhaseContext.hpp"
 
 template __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std::list<int>::iterator);
 

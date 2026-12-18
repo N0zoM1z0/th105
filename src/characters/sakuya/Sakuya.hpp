@@ -1,6 +1,6 @@
 #pragma once
 
-#include "battle/Collision.hpp"
+#include "battle/collision/Collision.hpp"
 #include "characters/RosterObjectPools.hpp"
 
 #include <stddef.h>

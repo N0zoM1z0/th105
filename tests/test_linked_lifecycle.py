@@ -198,7 +198,7 @@ class LifecycleTests(unittest.TestCase):
 
     def test_public_lifetime_cleanup_requires_static_cookie_and_unrenamed_export(self):
         unit = dict(profile=core.PROFILE, object="build/test.dll", link_runtime="static",
-            source="src/battle/ScriptLifecycle.cpp", link_runtime_data=["___security_cookie"],
+            source="src/battle/scenario/ScriptLifecycle.cpp", link_runtime_data=["___security_cookie"],
             link_data_targets=[], functions=[dict(address="0x00405660",
                 symbol_base="??1CScript@@QAE@XZ",
                 eh_cleanup=dict(handler="0x006BE423", info="0x006E4C58"))])

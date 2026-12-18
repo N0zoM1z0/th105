@@ -57,7 +57,7 @@ def validate(unit, function):
     if "design_object_vtables" not in function:
         return
     if (function["design_object_vtables"] is not True
-            or unit.get("source") != "src/battle/ScriptFileLoading.cpp"
+            or unit.get("source") != "src/battle/scenario/ScriptFileLoading.cpp"
             or unit.get("link_runtime") != "static"
             or function.get("address") != "0x0040B000" or function.get("symbol_base") != LOADER
             or function.get("eh_cleanup") != {"handler": "0x006BE6A6", "info": "0x006E4E68"}

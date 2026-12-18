@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 #include <map>
-#include "battle/PatResourceContracts.hpp"
+#include "battle/animation/PatResourceContracts.hpp"
 
 namespace th105 {
 

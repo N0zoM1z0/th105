@@ -4,7 +4,7 @@
 
 `open_package_file_entry` is source-present but not accepted as exact.
 The selected source is [`src/assets/PackageFileEntry.cpp`](../src/assets/PackageFileEntry.cpp),
-included through `src/assets/CsvFileLoading.cpp` by `src/battle/ScriptFileLoading.cpp`.
+included through `src/assets/CsvFileLoading.cpp` by `src/battle/scenario/ScriptFileLoading.cpp`.
 The pinned VC8 SP1 link emits the complete 356-byte body with eight REL32 and
 eight DIR32 fields. The only differences are `0x0041C04C` and `0x0041C04E`:
 the retry loads and pushes the filename in EAX instead of ECX.

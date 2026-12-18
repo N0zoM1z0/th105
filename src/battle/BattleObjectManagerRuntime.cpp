@@ -1,6 +1,6 @@
 #include "battle/BattleObjectManagerRuntime.hpp"
-#include "battle/EventEffectState.hpp"
-#include "battle/EventEffectStateData.hpp"
+#include "battle/effects/EventEffectState.hpp"
+#include "battle/effects/EventEffectStateData.hpp"
 
 #include <objbase.h>
 

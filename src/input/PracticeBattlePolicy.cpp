@@ -1,4 +1,4 @@
-#include "battle/Collision.hpp"
+#include "battle/collision/Collision.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/PairEmbeddedMode.hpp"
 #include "input/InputSelection.hpp"

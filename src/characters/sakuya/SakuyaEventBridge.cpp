@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/BattleEnvironment.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Sakuya's event bridge. The layout contains only
 // fields and virtual slots directly established by current target control flow.
