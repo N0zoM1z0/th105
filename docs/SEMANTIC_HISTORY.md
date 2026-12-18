@@ -549,3 +549,15 @@ blocks folding `Fighter` into `Character` for now.
 
 Oracles: every game function body is unchanged; the affected units outside
 the game link replay exact.
+
+### Main window handle — 2026-12-18
+
+0x00702A1C was `g_main_window` in the scene and menu code and
+`g_bootstrap_window` in the startup data and the IME window; both are the
+`HWND` the application creates and posts `WM_SYSKEYDOWN` to. One name,
+`g_main_window`, and one relocation row remain; the link binding goes away.
+The other 28 data bindings join globals declared as different view types and
+close only when those views fold into their owners.
+
+Oracles: every game function body is unchanged; the five affected units
+replay exact.

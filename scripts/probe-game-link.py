@@ -790,7 +790,6 @@ assets/PackageArchiveStore.cpp
 # Match-unit evidence: scene constructor/lifetime waves, render consumers,
 # Watch update and battle scene/network units.
 LINK_ALIASES = (
-    ('?g_main_window@th105@@3PAUHWND__@@A', '?g_bootstrap_window@th105@@3PAUHWND__@@A'),  # 0x00702A1C
     ('?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ',
      '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
 

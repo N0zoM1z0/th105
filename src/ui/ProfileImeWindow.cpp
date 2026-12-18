@@ -4,7 +4,7 @@
 struct HWND__;
 
 namespace th105 {
-extern HWND__ *g_bootstrap_window;
+extern HWND__ *g_main_window;
 
 struct ImeRect16 { long left, top, right, bottom; };
 struct ImePoint8 { long x, y; };
@@ -20,12 +20,12 @@ extern "C" __declspec(dllimport) int __stdcall GetWindowRect(HWND__ *window, Ime
 
 void initialize_ime_window_state()
 {
-    g_profile_menu_controller.ime_context = ImmGetContext(g_bootstrap_window);
+    g_profile_menu_controller.ime_context = ImmGetContext(g_main_window);
     ImeRect16 rect;
     ImeCandidateForm32 form;
     form.index = 0;
     form.style = 0x80;
-    GetWindowRect(g_bootstrap_window, &rect);
+    GetWindowRect(g_main_window, &rect);
     form.area.left = 0;
     form.area.top = 0;
     form.area.right = rect.right - rect.left;

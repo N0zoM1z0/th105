@@ -28,7 +28,7 @@ extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
 extern "C" __declspec(dllimport) int __stdcall ShowCursor(int);
 extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(const Guid &, void *, unsigned long, const Guid &, void **);
 
-extern HWND__ *g_bootstrap_window;
+extern HWND__ *g_main_window;
 extern HINSTANCE__ *g_bootstrap_instance;
 extern const char graphics_error_title[], graphics_create_error[];
 extern const char graphics_display_error[], graphics_device_error[];
@@ -148,7 +148,7 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
 
 static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *window)
 {
-    g_bootstrap_window = window;
+    g_main_window = window;
     g_bootstrap_instance = instance;
     char path[260];
     GetModuleFileNameA(0, path, sizeof(path));

@@ -59,7 +59,7 @@ extern const Guid sound_listener_id = {
 };
 
 ModulePathTextView g_module_path_text;
-HWND__ *g_bootstrap_window;
+HWND__ *g_main_window;
 HINSTANCE__ *g_bootstrap_instance;
 PaletteDecodeMode g_bootstrap_mode;
 ControlMouseState20 g_control_mouse_state;
