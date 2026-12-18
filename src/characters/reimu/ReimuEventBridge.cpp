@@ -1,69 +1,14 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 // Narrow 1.06a source view for Reimu's event bridge. Only current-target
 // proven Character fields and virtual slots are modeled here.
 
-
-namespace th105 {
-
-
-
-
-class ReimuEventView {
-public:
-    virtual ~ReimuEventView();
-    virtual void virtual_slot_04();
-    virtual void set_action(int action_id);
-    virtual void set_sequence(int sequence_id);
-
-    unsigned char handle_event_bridge(int event_code);
-    char set_shared_second_target(char enabled, float target);
-    void zero_velocity_acceleration();
-    int spawn_owned_object_via_manager(
-        int object_id,
-        float x,
-        float y,
-        int direction,
-        int arg5,
-        int arg6,
-        int arg7);
-
-public:
-    unsigned char unknown_004[0xe8];
-    float position_x;
-    float position_y;
-    float velocity_x;
-    float velocity_y;
-    float acceleration_x;
-    float acceleration_y;
-    signed char facing;
-    unsigned char unknown_105[0x2b];
-    BattleEnvironment environment;
-    short current_action;
-    unsigned char unknown_13e[0x32];
-    ReimuEventView *opponent;
-    unsigned char unknown_174[0x5bc];
-    short work_short_0;
-    short work_short_1;
-    unsigned char unknown_734[0x25];
-    unsigned char seal_aura_active;
-    unsigned char unknown_75a[2];
-    int seal_aura_period;
-    int seal_aura_duration;
-};
-
-typedef char ReimuEventView_state_13c_offset[
-    offsetof(ReimuEventView, current_action) == 0x13c ? 1 : -1];
-typedef char ReimuEventView_other_offset[
-    offsetof(ReimuEventView, opponent) == 0x170 ? 1 : -1];
-typedef char ReimuEventView_event_counter_offset[
-    offsetof(ReimuEventView, work_short_0) == 0x730 ? 1 : -1];
-typedef char ReimuEventView_event_flag_offset[
-    offsetof(ReimuEventView, seal_aura_active) == 0x759 ? 1 : -1];
-
-unsigned char ReimuEventView::handle_event_bridge(int event_code)
+unsigned char Reimu::handle_character_event(int event_code)
 {
     switch (event_code) {
     case 1:
@@ -109,7 +54,7 @@ unsigned char ReimuEventView::handle_event_bridge(int event_code)
 
     case 6:
         set_action(790);
-        set_sequence(2);
+        select_sequence(2);
         position_x = 480.0f;
         position_y = 800.0f;
         velocity_x = 0.0f;
@@ -125,7 +70,7 @@ unsigned char ReimuEventView::handle_event_bridge(int event_code)
         float copied_words[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(
             999, position_x, position_y, 1, 1,
-            reinterpret_cast<int>(copied_words), 3);
+            reinterpret_cast<const unsigned *>(copied_words), 3);
         return false;
     }
 
@@ -146,7 +91,6 @@ unsigned char ReimuEventView::handle_event_bridge(int event_code)
         g_shared_event_state.synchronize_targets();
         return false;
 
-
     case 101:
         position_x = 1218.0f;
         position_y = 240.0f;
@@ -160,14 +104,14 @@ unsigned char ReimuEventView::handle_event_bridge(int event_code)
         return current_action != 700;
 
     case 103:
-        environment.announce_weather(0);
+        announce_weather(0);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
         return false;
 
     case 105: {
-        ReimuEventView *const other = opponent;
+        Character *const other = attack_state.opponent;
         position_y = 960.0f;
         position_x = other->position_x +
             250 * static_cast<signed char>(other->facing);
@@ -180,7 +124,7 @@ unsigned char ReimuEventView::handle_event_bridge(int event_code)
         goto action_796;
 
     case 113:
-        environment.announce_weather(0);
+        announce_weather(0);
         return false;
 
     case 120:
@@ -197,5 +141,3 @@ unsigned char ReimuEventView::handle_event_bridge(int event_code)
     }
     return true;
 }
-
-} // namespace th105

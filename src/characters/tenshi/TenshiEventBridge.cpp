@@ -1,59 +1,14 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 // Narrow 1.06a source view for Tenshi's event bridge. Current target event
 // payloads and unused-this member-call liveness define the recovered ABI.
 
-namespace th105 {
-
-
-
-class TenshiEventView {
-public:
-    virtual ~TenshiEventView();
-    virtual void virtual_slot_04();
-    virtual void set_action(int action_id);
-    virtual void set_sequence(int sequence_id);
-
-    unsigned char handle_event_bridge(int event_code);
-    char set_shared_second_target(char enabled, float target);
-    void zero_velocity_acceleration();
-    int spawn_owned_object_via_manager(
-        int object_id, float x, float y, int direction,
-        int arg5, int arg6, int arg7);
-    int set_shared_scalar(float value);
-
-    unsigned char unknown_004[0xe8];
-    float position_x;
-    float position_y;
-    float velocity_x;
-    float velocity_y;
-    float acceleration_x;
-    float acceleration_y;
-    signed char facing;
-    unsigned char unknown_105[0x2b];
-    BattleEnvironment environment;
-    short current_action;
-    unsigned char unknown_13e[0x32];
-    TenshiEventView *opponent;
-    unsigned char unknown_174[0x5bc];
-    short work_short_0;
-    short work_short_1;
-    unsigned char unknown_734[0x25];
-    unsigned char seal_aura_active;
-    unsigned char unknown_75a[2];
-    int seal_aura_period;
-    int seal_aura_duration;
-    unsigned char unknown_764[0x2a];
-    short word_78e;
-};
-
-typedef char Tenshi_state_offset[offsetof(TenshiEventView, current_action) == 0x13c ? 1 : -1];
-typedef char Tenshi_counter_offset[offsetof(TenshiEventView, work_short_0) == 0x730 ? 1 : -1];
-typedef char Tenshi_word_78e_offset[offsetof(TenshiEventView, word_78e) == 0x78e ? 1 : -1];
-
-unsigned char TenshiEventView::handle_event_bridge(int event_code)
+unsigned char Tenshi::handle_character_event(int event_code)
 {
     switch (event_code) {
     case 1:
@@ -95,7 +50,7 @@ unsigned char TenshiEventView::handle_event_bridge(int event_code)
         return false;
     case 6:
         set_action(790);
-        set_sequence(2);
+        select_sequence(2);
         position_x = 480.0f;
         position_y = 800.0f;
         velocity_x = 0.0f;
@@ -109,7 +64,7 @@ unsigned char TenshiEventView::handle_event_bridge(int event_code)
         set_action(139);
         float copied_words[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(999, position_x, position_y, 1, 1,
-            reinterpret_cast<int>(copied_words), 3);
+            reinterpret_cast<const unsigned *>(copied_words), 3);
         return false;
     }
     case 9:
@@ -144,13 +99,13 @@ unsigned char TenshiEventView::handle_event_bridge(int event_code)
     case 138:
         return current_action != 700;
     case 103:
-        environment.announce_weather(14);
+        announce_weather(14);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
         return false;
     case 105: {
-        TenshiEventView *const other = opponent;
+        Character *const other = attack_state.opponent;
         position_y = 960.0f;
         position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);
@@ -161,7 +116,7 @@ unsigned char TenshiEventView::handle_event_bridge(int event_code)
         set_action(796);
         return false;
     case 113:
-        environment.announce_weather(14);
+        announce_weather(14);
         return false;
     case 130:
         work_short_0 = 180;
@@ -180,7 +135,7 @@ unsigned char TenshiEventView::handle_event_bridge(int event_code)
         set_action(788);
         return false;
     case 133:
-        set_shared_scalar(6.0f);
+        publish_battle_layout_scalar(6.0f);
         return false;
     case 134:
         set_action(780);
@@ -188,7 +143,7 @@ unsigned char TenshiEventView::handle_event_bridge(int event_code)
         position_y = 100.0f;
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
         g_shared_event_state.set_target_24_enabled_2d(1, 0.0f);
-        set_shared_scalar(25.0f);
+        publish_battle_layout_scalar(25.0f);
         return false;
     case 135:
         set_action(781);
@@ -202,4 +157,6 @@ unsigned char TenshiEventView::handle_event_bridge(int event_code)
     }
     return true;
 }
+
+namespace th105 {
 }

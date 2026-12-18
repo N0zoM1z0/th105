@@ -157,11 +157,20 @@ def main() -> int:
     used_text = ''.join(text[s:e] for _, s, e in bodies)
 
     renames: dict[str, str] = {}
+    qualifier_drops: set[str] = set()
     problems = []
     for o, t, n in vmembers:
         if FILLER.match(n) or not re.search(r'\b%s\b' % n, used_text):
             continue
         cands = by_offset.get(o, [])
+        named = [c for c in cands if c[1] == n or c[1].endswith('.' + n)]
+        if named:
+            if named[0][1] != n:
+                renames[n] = named[0][1]
+            continue
+        if t.endswith('BattleEnvironment'):
+            qualifier_drops.add(n)    # the Environment base: call its methods directly
+            continue
         same = [c for c in cands if c[0] == t]
         pick = (same or cands or [None])[0]
         if pick is None:
@@ -249,6 +258,11 @@ def main() -> int:
         head, brace, body = chunk.partition('{')
         for old, new in renames.items():
             body = re.sub(r'(?<![\w.>:])(?:this->)?%s\b' % re.escape(old), new, body)
+        for old in qualifier_drops:
+            body = re.sub(r'(?<![\w.>:])%s\s*\.\s*' % re.escape(old), '', body)
+        body = re.sub(r'spawn_owned_object_via_manager\((?:[^;]*?)\);',
+                      lambda m: m.group(0).replace('reinterpret_cast<int>(', 'reinterpret_cast<const unsigned *>('),
+                      body, flags=re.S)
         for old, fn in free_calls.items():
             body = re.sub(r'(?<![\w.>:])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', body)
             body = re.sub(r'(?<![\w.>:])%s\s*\(' % re.escape(old), f'{fn}(this, ', body)
@@ -282,6 +296,7 @@ def main() -> int:
         header.write_text(htext)
     text = re.sub(r'typedef char \w+\s*\[[^;]*?\b%s\b[^;]*?\];\n?' % re.escape(view), '', text, flags=re.S)
     text = re.sub(r'^(?:class|struct) %s;\n' % re.escape(view), '', text, flags=re.M)
+    text = re.sub(r'\b%s(\s*\*)' % re.escape(view), r'Character\1', text)
     text = re.sub(r'\b%s\b' % re.escape(view), owner, text)
     text = re.sub(r'namespace th105 \{\s*\} // namespace th105\n*', '', text)
     # Peer views the folded bodies no longer name.

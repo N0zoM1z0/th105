@@ -882,3 +882,30 @@ in EDX and returns without popping): every caller now calls them directly,
 which lets LTCG customize them. The target keeps the standard `ret 4`, and
 the exact units reproduce that; the difference is the link's, not the
 source's.
+
+### Character events on the fighters — 2026-12-18
+
+The fifteen `handle_character_event` overrides (+0x60) moved off their
+`*EventView`s. The views called the method `handle_event_bridge`; it is the
+virtual's own name now. Smaller findings:
+
+- The shared-event setters at 0x00476AB0..0x00476AF0 ignore their receiver
+  and are called only on fighters, so they are `Character` methods (still in
+  their own file, which keeps VC8 from inlining the setters).
+- The views' `BattleEnvironment environment` at +0x130 is the
+  `Environment` base: the bodies call `announce_weather` and
+  `set_global_pair` directly.
+- `CharacterEx` at +0x78C holds a dword for some fighters and two shorts for
+  others (Iku, Tenshi); it is declared as a union of both. Iku's tail names
+  `word_7b0`, `word_7b2` and `float_7b4`.
+- `SequenceLifecycleEventRoots.hpp` declared old free-function forms of
+  these roots and was included by nothing; it is deleted.
+
+`fold_view.py` mapped Iku's byte `color_blue` at +0x110 onto the dword union
+`color` at the same offset (layout reports omit primitive types); the unit
+caught it. The tool now keeps a view name the owner also has at that
+offset, drops the `environment.` qualifier, turns view pointers into
+`Character *` and passes spawn words as `const unsigned *`.
+
+Oracles: 267 affected units replay exact; the LTCG link changes register
+use in the fifteen bodies; the audits pass with 1,238 bindings.

@@ -1018,7 +1018,7 @@ LINK_ALIASES = (
     ('?set_target_28_enabled_2e@SharedEventStateSystemView@th105@@QAEEEM@Z',
      '?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z'),  # 0x004272D0
     ('?set_shared_second_target_476ad0@FighterSystemCommandView@th105@@QAEEEM@Z',
-     '?set_shared_second_target@SharedEventStateForwarder@th105@@QAEDDM@Z'),  # 0x00476AD0
+     '?set_shared_second_target@Character@th105@@QAEDDM@Z'),  # 0x00476AD0
     ('?announce_weather@FighterEvent130SystemView@th105@@QAEXH@Z',
      '?announce_weather@Environment@@QAEXH@Z'),  # 0x00434E90
     ('?set_global_pair@FighterEvent130SystemView@th105@@QAEXMM@Z',
@@ -1066,26 +1066,11 @@ LINK_ALIASES = (
         '?zero_motion@YuyukoActionEntryView@th105@@QAEXXZ',
         '?zero_motion@YuyukoActionStateView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@AliceActionEntryView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@AliceEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@AliceFighterActionStateView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@AyaEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@IkuActionStateView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@IkuEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@KomachiEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@MarisaEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@PatchouliEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@ReimuActionStatePreludeView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@ReimuEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@RemiliaEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@SakuyaEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@SuikaEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@TenshiEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@UdongeActionEntryView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@UdongeEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@YoumuActionStateView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@YoumuEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@YukariEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@YuyukoEventView@th105@@QAEXXZ',
     )),
     *((view, '?dispatch_character_wave_handle@AttackObject@@QAEXI@Z') for view in (  # 0x0045C030
         '?dispatch_character_wave_handle@AliceFighterActionStateView@th105@@QAEXI@Z',
@@ -1662,28 +1647,13 @@ LINK_ALIASES = (
         '?spawn_owned_object@TenshiActionEntryView@th105@@QAEHHMMEHPAMH@Z',
         '?spawn_owned_object@YoumuFighterActionEntryView@th105@@QAEHHMMEHPAMH@Z',
         '?spawn_owned_object@YukariActionEntryView@th105@@QAEHHMMEHPAMH@Z',
-        '?spawn_owned_object_via_manager@AliceEventView@th105@@QAEHHMMHHHH@Z',
         '?spawn_owned_object_via_manager@AliceFighterActionStateView@th105@@QAEHHMMCHPBXH@Z',
-        '?spawn_owned_object_via_manager@AyaEventView@th105@@QAEHHMMHHHH@Z',
         '?spawn_owned_object_via_manager@IkuActionStateView@th105@@QAEHHMMCHPBXH@Z',
-        '?spawn_owned_object_via_manager@IkuEventView@th105@@QAEHHMMHHHH@Z',
-        '?spawn_owned_object_via_manager@KomachiEventView@th105@@QAEHHMMHHHH@Z',
-        '?spawn_owned_object_via_manager@MarisaEventView@th105@@QAEHHMMHHHH@Z',
-        '?spawn_owned_object_via_manager@PatchouliEventView@th105@@QAEHHMMHHHH@Z',
         '?spawn_owned_object_via_manager@ReimuActionStatePreludeView@th105@@QAEHHMMCHHH@Z',
         '?spawn_owned_object_via_manager@ReimuActionStatePreludeView@th105@@QAEHHMMCHPBMH@Z',
-        '?spawn_owned_object_via_manager@ReimuEventView@th105@@QAEHHMMHHHH@Z',
         '?spawn_owned_object_via_manager@ReimuObjectOwnerSpawnView@th105@@QAEHHMMHHHH@Z',
-        '?spawn_owned_object_via_manager@RemiliaEventView@th105@@QAEHHMMHHHH@Z',
-        '?spawn_owned_object_via_manager@SakuyaEventView@th105@@QAEHHMMHHHH@Z',
-        '?spawn_owned_object_via_manager@SuikaEventView@th105@@QAEHHMMHHHH@Z',
-        '?spawn_owned_object_via_manager@TenshiEventView@th105@@QAEHHMMHHHH@Z',
         '?spawn_owned_object_via_manager@UdongeActionEntryView@th105@@QAEHHMMHHPBIH@Z',
-        '?spawn_owned_object_via_manager@UdongeEventView@th105@@QAEHHMMHHHH@Z',
         '?spawn_owned_object_via_manager@YoumuActionStateView@th105@@QAEHHMMCCPBXH@Z',
-        '?spawn_owned_object_via_manager@YoumuEventView@th105@@QAEHHMMHHHH@Z',
-        '?spawn_owned_object_via_manager@YukariEventView@th105@@QAEHHMMHHHH@Z',
-        '?spawn_owned_object_via_manager@YuyukoEventView@th105@@QAEHHMMHHHH@Z',
     )),
     *((view, '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z') for view in (  # 0x00435240
         '?effect@AyaActionStateView@th105@@QAEXHMMEH@Z',
@@ -1999,17 +1969,8 @@ LINK_ALIASES = (
         '?emit_repeated@YukariObjectUpdateView@th105@@QAEEHHH@Z',
         '?emit_repeated@YuyukoObjectUpdateView@th105@@QAEEHHH@Z',
     )),
-    *((view, '?set_shared_second_target@SharedEventStateForwarder@th105@@QAEDDM@Z') for view in (  # 0x00476AD0
-        '?set_shared_second_target@AliceEventView@th105@@QAEDDM@Z',
-        '?set_shared_second_target@AyaEventView@th105@@QAEDDM@Z',
+    *((view, '?set_shared_second_target@Character@th105@@QAEDDM@Z') for view in (  # 0x00476AD0
         '?set_shared_second_target@IkuActionStateView@th105@@QAECCM@Z',
-        '?set_shared_second_target@IkuEventView@th105@@QAEDDM@Z',
-        '?set_shared_second_target@KomachiEventView@th105@@QAEDDM@Z',
-        '?set_shared_second_target@ReimuEventView@th105@@QAEDDM@Z',
-        '?set_shared_second_target@RemiliaEventView@th105@@QAEDDM@Z',
-        '?set_shared_second_target@SuikaEventView@th105@@QAEDDM@Z',
-        '?set_shared_second_target@TenshiEventView@th105@@QAEDDM@Z',
-        '?set_shared_second_target@YukariEventView@th105@@QAEDDM@Z',
         '?shared_second@AyaActionStateView@th105@@QAECCM@Z',
         '?shared_second@SuikaActionStateView@th105@@QAECCM@Z',
         '?shared_second@TenshiActionStateView@th105@@QAECCM@Z',
@@ -2160,7 +2121,7 @@ LINK_ALIASES = (
         '?sakuya_absolute@th105@@YAMM@Z',
         '?suika_absolute@th105@@YAMM@Z',
     )),
-    *((view, '?set_shared_first_target@SharedEventStateForwarder@th105@@QAEDDM@Z') for view in (  # 0x00476AB0
+    *((view, '?set_shared_first_target@Character@th105@@QAEDDM@Z') for view in (  # 0x00476AB0
         '?set_shared_first_target@IkuActionStateView@th105@@QAECCM@Z',
         '?shared_first@AyaActionStateView@th105@@QAECCM@Z',
         '?shared_first@SuikaActionStateView@th105@@QAECCM@Z',
@@ -2209,7 +2170,7 @@ LINK_ALIASES = (
     ('?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ',
      '?reset_sparse@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0
     ('?set_shared_third_target@IkuActionStateView@th105@@QAECCM@Z',
-     '?set_shared_third_target@SharedEventStateForwarder@th105@@QAEDDM@Z'),  # 0x00476AF0
+     '?set_shared_third_target@Character@th105@@QAEDDM@Z'),  # 0x00476AF0
     ('?set_secondary_flags@IkuObjectUpdateView@th105@@QAEXEE@Z',
      '?set_secondary_animation_runtime_flags@CharacterObjectEffectEmitter@th105@@QAEXEE@Z'),  # 0x00632C10
     ('?emit_owner_gated_pair@KomachiObjectUpdateView@th105@@QAEEXZ',
@@ -2232,8 +2193,6 @@ LINK_ALIASES = (
      '?start_scene_fade_in@th105@@YAXIH@Z'),  # 0x0043B280
     ('?tenshi_fade_out@th105@@YAXIH@Z',
      '?start_scene_fade_out@th105@@YAXIH@Z'),  # 0x0043B240
-    ('?set_shared_scalar@TenshiEventView@th105@@QAEHM@Z',
-     '?publish_battle_layout_scalar@Character@th105@@QAEXM@Z'),  # 0x004359D0
     ('?fill_stage_surface_range@TenshiSurfaceView@th105@@QAEXMMM@Z',
      '?fill_stage_surface_range@th105@@YGXMMM@Z'),  # 0x00434EE0
     ('?reset_action_visual_state@UdongeActionEntryView@th105@@QAEHXZ',
@@ -2310,8 +2269,6 @@ LINK_ALIASES = (
      '?reset_character_state@AliceRoundResetView@th105@@QAEHXZ'),  # 0x004F9800
     ('?update_cpu_action_policy@Alice@@UAEXXZ',
      '?update_cpu_action_policy@AliceCpuPolicyView@th105@@QAEXXZ'),  # 0x004F4B80
-    ('?handle_character_event@Alice@@UAEEH@Z',
-     '?handle_event_bridge@AliceEventView@th105@@QAEEH@Z'),  # 0x0050ED00
     ('?update_slot_28@Aya@@UAEXXZ',
      '?dispatch_action_state_vslot28@AyaActionStateView@th105@@QAEXXZ'),  # 0x00602250
     ('?finalize_action@Aya@@UAEXXZ',
@@ -2320,8 +2277,6 @@ LINK_ALIASES = (
      '?reset_character_state@RemiliaAyaRoundResetView@th105@@QAEHXZ'),  # 0x00616FE0
     ('?update_cpu_action_policy@Aya@@UAEXXZ',
      '?update_cpu_action_policy@AyaCpuActionPolicyView@th105@@QAEXXZ'),  # 0x006126E0
-    ('?handle_character_event@Aya@@UAEEH@Z',
-     '?handle_event_bridge@AyaEventView@th105@@QAEEH@Z'),  # 0x006203B0
     ('?update_slot_28@Iku@@UAEXXZ',
      '?dispatch_action_state_vslot28@IkuActionStateView@th105@@QAEXXZ'),  # 0x00620920
     ('?finalize_action@Iku@@UAEXXZ',
@@ -2330,8 +2285,6 @@ LINK_ALIASES = (
      '?reset_character_state@IkuRoundResetView@th105@@QAEHXZ'),  # 0x0062FFC0
     ('?update_cpu_action_policy@Iku@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Iku@@UAEEH@Z',
-     '?handle_event_bridge@IkuEventView@th105@@QAEEH@Z'),  # 0x0063CCB0
     ('?update_slot_28@Komachi@@UAEXXZ',
      '?dispatch_action_state_vslot28@KomachiActionStateView@th105@@QAEXXZ'),  # 0x005E20E0
     ('?finalize_action@Komachi@@UAEXXZ',
@@ -2340,8 +2293,6 @@ LINK_ALIASES = (
      '?reset_character_state@KomachiRoundResetView@th105@@QAEHXZ'),  # 0x005F66D0
     ('?update_cpu_action_policy@Komachi@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Komachi@@UAEEH@Z',
-     '?handle_event_bridge@KomachiEventView@th105@@QAEEH@Z'),  # 0x00601D20
     ('?update_slot_28@Marisa@@UAEXXZ',
      '?dispatch_action_state_vslot28@MarisaActionStateView@th105@@QAEXXZ'),  # 0x004A3710
     ('?finalize_action@Marisa@@UAEXXZ',
@@ -2350,8 +2301,6 @@ LINK_ALIASES = (
      '?reset_character_state@MarisaRoundResetView@th105@@QAEHXZ'),  # 0x004B8980
     ('?update_cpu_action_policy@Marisa@@UAEXXZ',
      '?update_cpu_action_policy@MarisaCpuPolicyView@th105@@QAEXXZ'),  # 0x004B4070
-    ('?handle_character_event@Marisa@@UAEEH@Z',
-     '?handle_event_bridge@MarisaEventView@th105@@QAEEH@Z'),  # 0x004CA980
     ('?update_slot_28@Patchouli@@UAEXXZ',
      '?dispatch_action_state_vslot28@PatchouliActionStateView@th105@@QAEXXZ'),  # 0x0050F200
     ('?finalize_action@Patchouli@@UAEXXZ',
@@ -2360,8 +2309,6 @@ LINK_ALIASES = (
      '?reset_character_state@PatchouliRoundResetView@th105@@QAEHXZ'),  # 0x0051D5F0
     ('?update_cpu_action_policy@Patchouli@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Patchouli@@UAEEH@Z',
-     '?handle_event_bridge@PatchouliEventView@th105@@QAEEH@Z'),  # 0x0052FDB0
     ('?update_slot_28@Reimu@@UAEXXZ',
      '?run_action_dispatch_root@ReimuActionStatePreludeView@th105@@QAEXXZ'),  # 0x00478FA0
     ('?finalize_action@Reimu@@UAEXXZ',
@@ -2370,8 +2317,6 @@ LINK_ALIASES = (
      '?reset_character_state@ReimuRoundResetView@th105@@QAEHXZ'),  # 0x00491BD0
     ('?update_cpu_action_policy@Reimu@@UAEXXZ',
      '?update_cpu_action_policy@ReimuCpuActionPolicyView@th105@@QAEXXZ'),  # 0x0048D390
-    ('?handle_character_event@Reimu@@UAEEH@Z',
-     '?handle_event_bridge@ReimuEventView@th105@@QAEEH@Z'),  # 0x004A3220
     ('?update_slot_28@Remilia@@UAEXXZ',
      '?dispatch_action_state_vslot28@RemiliaActionStateView@th105@@QAEXXZ'),  # 0x00545090
     ('?finalize_action@Remilia@@UAEXXZ',
@@ -2380,8 +2325,6 @@ LINK_ALIASES = (
      '?reset_character_state@RemiliaAyaRoundResetView@th105@@QAEHXZ'),  # 0x00616FE0
     ('?update_cpu_action_policy@Remilia@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Remilia@@UAEEH@Z',
-     '?handle_event_bridge@RemiliaEventView@th105@@QAEEH@Z'),  # 0x0055D380
     ('?update_slot_28@Sakuya@@UAEXXZ',
      '?dispatch_action_state_vslot28@SakuyaActionStateView@th105@@QAEXXZ'),  # 0x004CADB0
     ('?finalize_action@Sakuya@@UAEXXZ',
@@ -2390,8 +2333,6 @@ LINK_ALIASES = (
      '?reset_character_state@SakuyaRoundResetView@th105@@QAEHXZ'),  # 0x004DE030
     ('?update_cpu_action_policy@Sakuya@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Sakuya@@UAEEH@Z',
-     '?handle_event_bridge@SakuyaEventView@th105@@QAEEH@Z'),  # 0x004E9B40
     ('?update_slot_28@Suika@@UAEXXZ',
      '?dispatch_action_state_vslot28@SuikaActionStateView@th105@@QAEXXZ'),  # 0x00598990
     ('?finalize_action@Suika@@UAEXXZ',
@@ -2400,8 +2341,6 @@ LINK_ALIASES = (
      '?reset_character_state@SuikaRoundResetView@th105@@QAEHXZ'),  # 0x005AD470
     ('?update_cpu_action_policy@Suika@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Suika@@UAEEH@Z',
-     '?handle_event_bridge@SuikaEventView@th105@@QAEEH@Z'),  # 0x005BF7D0
     ('?update_slot_28@Tenshi@@UAEXXZ',
      '?dispatch_action_state_vslot28@TenshiActionStateView@th105@@QAEXXZ'),  # 0x0063D3E0
     ('?finalize_action@Tenshi@@UAEXXZ',
@@ -2410,8 +2349,6 @@ LINK_ALIASES = (
      '?reset_character_state@TenshiRoundResetView@th105@@QAEHXZ'),  # 0x0064A000
     ('?update_cpu_action_policy@Tenshi@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Tenshi@@UAEEH@Z',
-     '?handle_event_bridge@TenshiEventView@th105@@QAEEH@Z'),  # 0x00659420
     ('?update_slot_28@Udonge@@UAEXXZ',
      '?dispatch_action_state_vslot28@UdongeActionStateView@th105@@QAEXXZ'),  # 0x005BFD50
     ('?finalize_action@Udonge@@UAEXXZ',
@@ -2420,8 +2357,6 @@ LINK_ALIASES = (
      '?reset_character_state@UdongeRoundResetView@th105@@QAEHXZ'),  # 0x005D0E10
     ('?update_cpu_action_policy@Udonge@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Udonge@@UAEEH@Z',
-     '?handle_event_bridge@UdongeEventView@th105@@QAEEH@Z'),  # 0x005E1C50
     ('?update_slot_28@Youmu@@UAEXXZ',
      '?dispatch_action_state_vslot28@YoumuActionStateView@th105@@QAEXXZ'),  # 0x00530200
     ('?finalize_action@Youmu@@UAEXXZ',
@@ -2430,8 +2365,6 @@ LINK_ALIASES = (
      '?reset_character_state@YoumuRoundResetView@th105@@QAEHXZ'),  # 0x0053A160
     ('?update_cpu_action_policy@Youmu@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Youmu@@UAEEH@Z',
-     '?handle_event_bridge@YoumuEventView@th105@@QAEEH@Z'),  # 0x00544BF0
     ('?update_slot_28@Yukari@@UAEXXZ',
      '?dispatch_action_state_vslot28@YukariActionStateView@th105@@QAEXXZ'),  # 0x0057B030
     ('?finalize_action@Yukari@@UAEXXZ',
@@ -2440,8 +2373,6 @@ LINK_ALIASES = (
      '?reset_character_state@YukariRoundResetView@th105@@QAEHXZ'),  # 0x0058A470
     ('?update_cpu_action_policy@Yukari@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Yukari@@UAEEH@Z',
-     '?handle_event_bridge@YukariEventView@th105@@QAEEH@Z'),  # 0x005983B0
     ('?update_slot_28@Yuyuko@@UAEXXZ',
      '?dispatch_action_state_vslot28@YuyukoActionStateView@th105@@QAEXXZ'),  # 0x0055D850
     ('?finalize_action@Yuyuko@@UAEXXZ',
@@ -2450,8 +2381,6 @@ LINK_ALIASES = (
      '?reset_character_state@YuyukoRoundResetView@th105@@QAEHXZ'),  # 0x0056C810
     ('?update_cpu_action_policy@Yuyuko@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?handle_character_event@Yuyuko@@UAEEH@Z',
-     '?handle_event_bridge@YuyukoEventView@th105@@QAEEH@Z'),  # 0x0057AB90
     ('?update_slot_28@AliceObject@@UAEXXZ',
      '?update_action_state@AliceObjectUpdateView@th105@@UAEXXZ'),  # 0x004FCAB0
     ('?finalize_action@AliceObject@@UAEXXZ',

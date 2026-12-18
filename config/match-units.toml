@@ -4503,15 +4503,15 @@ notes = "TH105 1.06a Alice event bridge recovered from the header-only lifecycle
 
 [[units.cross-v106a-alice-event-bridge.functions]]
 address = "0x0050ED00"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
-  "?set_shared_second_target@AliceEventView@th105@@QAEDDM@Z=0x00476AD0",
+  "?set_shared_second_target@Character@th105@@QAEDDM@Z=0x00476AD0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
-  "?zero_velocity_acceleration@AliceEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@AliceEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4684,14 +4684,14 @@ notes = "TH105 1.06a Sakuya event bridge recovered from current IDA semantics us
 
 [[units.cross-v106a-sakuya-event-bridge.functions]]
 address = "0x004E9B40"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?zero_velocity_acceleration@SakuyaEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@SakuyaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4708,16 +4708,16 @@ notes = "TH105 1.06a Reimu event bridge recovered from current IDA semantics usi
 
 [[units.cross-v106a-reimu-event-bridge.functions]]
 address = "0x004A3220"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?zero_velocity_acceleration@ReimuEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@ReimuEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
-  "?set_shared_second_target@ReimuEventView@th105@@QAEDDM@Z=0x00476AD0",
+  "?set_shared_second_target@Character@th105@@QAEDDM@Z=0x00476AD0",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4733,14 +4733,14 @@ notes = "TH105 1.06a Marisa event bridge recovered from current IDA semantics. T
 
 [[units.cross-v106a-marisa-event-bridge.functions]]
 address = "0x004CA980"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?zero_velocity_acceleration@MarisaEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@MarisaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4757,14 +4757,14 @@ notes = "TH105 1.06a Patchouli event bridge recovered from current IDA semantics
 
 [[units.cross-v106a-patchouli-event-bridge.functions]]
 address = "0x0052FDB0"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?zero_velocity_acceleration@PatchouliEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@PatchouliEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4781,14 +4781,14 @@ notes = "TH105 1.06a Yuyuko shared-epilogue event source, 0.1/7.0/0.3 motion lit
 
 [[units.cross-v106a-yuyuko-event-bridge.functions]]
 address = "0x0057AB90"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?zero_velocity_acceleration@YuyukoEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@YuyukoEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4805,15 +4805,15 @@ notes = "TH105 1.06a Komachi countdown event source, case-9 launch motion and ef
 
 [[units.cross-v106a-komachi-event-bridge.functions]]
 address = "0x00601D20"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?set_shared_second_target@KomachiEventView@th105@@QAEDDM@Z=0x00476AD0",
-  "?zero_velocity_acceleration@KomachiEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@KomachiEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?set_shared_second_target@Character@th105@@QAEDDM@Z=0x00476AD0",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4830,15 +4830,15 @@ notes = "TH105 1.06a Remilia countdown event source, case-9 launch motion, no 12
 
 [[units.cross-v106a-remilia-event-bridge.functions]]
 address = "0x0055D380"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?set_shared_second_target@RemiliaEventView@th105@@QAEDDM@Z=0x00476AD0",
-  "?zero_velocity_acceleration@RemiliaEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@RemiliaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?set_shared_second_target@Character@th105@@QAEDDM@Z=0x00476AD0",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4855,14 +4855,14 @@ notes = "TH105 1.06a Youmu event source, 160.0f case-50/101 height and case-104 
 
 [[units.cross-v106a-youmu-event-bridge.functions]]
 address = "0x00544BF0"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?zero_velocity_acceleration@YoumuEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@YoumuEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4879,14 +4879,14 @@ notes = "TH105 1.06a Udonge event source, 280/1000 case coordinates, effect ids 
 
 [[units.cross-v106a-udonge-event-bridge.functions]]
 address = "0x005E1C50"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?zero_velocity_acceleration@UdongeEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@UdongeEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4903,15 +4903,15 @@ notes = "TH105 1.06a Suika event source, typed +0x13E/+0x734/+0x740 fields and s
 
 [[units.cross-v106a-suika-event-bridge.functions]]
 address = "0x005BF7D0"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?set_shared_second_target@SuikaEventView@th105@@QAEDDM@Z=0x00476AD0",
-  "?zero_velocity_acceleration@SuikaEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@SuikaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?set_shared_second_target@Character@th105@@QAEDDM@Z=0x00476AD0",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4928,15 +4928,15 @@ notes = "TH105 1.06a Aya event source, cases 52/53, signed +0x13E sequence gate 
 
 [[units.cross-v106a-aya-event-bridge.functions]]
 address = "0x006203B0"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?set_shared_second_target@AyaEventView@th105@@QAEDDM@Z=0x00476AD0",
-  "?zero_velocity_acceleration@AyaEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@AyaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?set_shared_second_target@Character@th105@@QAEDDM@Z=0x00476AD0",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
@@ -4953,17 +4953,17 @@ notes = "TH105 1.06a Tenshi event bridge. Current target cases 133/134 prove 0x0
 
 [[units.cross-v106a-tenshi-event-bridge.functions]]
 address = "0x00659420"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?set_shared_second_target@TenshiEventView@th105@@QAEDDM@Z=0x00476AD0",
-  "?zero_velocity_acceleration@TenshiEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@TenshiEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?set_shared_second_target@Character@th105@@QAEDDM@Z=0x00476AD0",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
-  "?set_shared_scalar@TenshiEventView@th105@@QAEHM@Z=0x004359D0",
+  "?publish_battle_layout_scalar@Character@th105@@QAEXM@Z=0x004359D0",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4980,15 +4980,15 @@ notes = "TH105 1.06a Iku event bridge. Two source-level float[3] spawn temporari
 
 [[units.cross-v106a-iku-event-bridge.functions]]
 address = "0x0063CCB0"
-symbol_base = "handle_event_bridge"
+symbol_base = "handle_character_event"
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
-  "?set_shared_second_target@IkuEventView@th105@@QAEDDM@Z=0x00476AD0",
-  "?zero_velocity_acceleration@IkuEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@IkuEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?set_shared_second_target@Character@th105@@QAEDDM@Z=0x00476AD0",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
   "?set_global_pair@Environment@@QAEPAXMM@Z=0x00434E10",
 ]
@@ -18099,16 +18099,16 @@ notes = "RTTI-owned Yukari primary-vtable +0x60 event bridge @ 0x005983B0. Compl
 
 [[units.gpt-web-yukari-event-bridge.functions]]
 address = "0x005983B0"
-symbol_base = "?handle_event_bridge@YukariEventView@th105@@QAEEH@Z"
+symbol_base = "Yukari_handle_character_event"
 switch_payload = { size = 1492, sha256 = "534fc1655ebd67f6808af3b8ff3fa613989d5e85aa87fb5a8700b3b33d29b15d", alignment_hex = "90", table_offset = 1248, table_entries = 22, map_offset = 1336, map_size = 156, load_offset = 24, jump_offset = 31 }
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
-  "?set_shared_second_target@YukariEventView@th105@@QAEDDM@Z=0x00476AD0",
+  "?set_shared_second_target@Character@th105@@QAEDDM@Z=0x00476AD0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
-  "?zero_velocity_acceleration@YukariEventView@th105@@QAEXXZ=0x0045AF40",
-  "?spawn_owned_object_via_manager@YukariEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [

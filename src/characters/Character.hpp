@@ -162,6 +162,10 @@ public:
         int source_token);
     unsigned char rotate_front_spell_sequence_entry_to_back();
     void zero_velocity_acceleration();
+    // These forward to g_shared_event_state and do not read the fighter.
+    char set_shared_first_target(char enabled, float target);
+    char set_shared_second_target(char enabled, float target);
+    char set_shared_third_target(char enabled, float target);
     CharacterObject *spawn_owned_object_via_manager(
         int action, float x, float y, signed char facing, signed char group,
         const unsigned *words, int word_count);

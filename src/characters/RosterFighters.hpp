@@ -53,7 +53,11 @@ TH105_DECLARE_ROSTER_FIGHTER(Suika,    0x7a8, unsigned char unknown_7a4[4];);
 TH105_DECLARE_ROSTER_FIGHTER(Udonge,   0x7bc, unsigned char unknown_7a4[0x18];);
 TH105_DECLARE_ROSTER_FIGHTER(Komachi,  0x7ac, unsigned char unknown_7a4[8];);
 TH105_DECLARE_ROSTER_FIGHTER(Aya,      0x7a4, );
-TH105_DECLARE_ROSTER_FIGHTER(Iku,      0x7b8, unsigned char unknown_7a4[0x14];);
+TH105_DECLARE_ROSTER_FIGHTER(Iku,      0x7b8,
+    unsigned char unknown_7a4[0xc];
+    short word_7b0;
+    short word_7b2;
+    float float_7b4;);
 TH105_DECLARE_ROSTER_FIGHTER(Tenshi,   0x844, unsigned char unknown_7a4[0xa0];);
 
 #undef TH105_DECLARE_ROSTER_FIGHTER

@@ -59,7 +59,14 @@ public:
     float policy_x;
     float policy_y;
     float policy_scale;
-    unsigned expiry_flag;
+    // Per-fighter use: some write the whole dword, others two shorts.
+    union {
+        unsigned expiry_flag;
+        struct {
+            short word_78c;
+            short word_78e;
+        };
+    };
     unsigned dword_790;
     unsigned dword_794;
     unsigned dword_798;
