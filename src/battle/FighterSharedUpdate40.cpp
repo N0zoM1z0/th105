@@ -4,8 +4,8 @@
 namespace th105 {
 
 int __cdecl selector_random_roll(int limit);
-extern int g_fighter_state_4b8_default;
-extern short g_info_mode_value_6fa88c;
+extern int g_weather;
+extern short g_weather_timer;
 
 struct FighterSharedUpdate40View;
 bool __fastcall is_state_13c_in_32_95(FighterSharedUpdate40View *fighter);
@@ -22,12 +22,12 @@ struct FighterSharedUpdate40View {
     void update_shared_state_40();
 
     unsigned char unknown_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f4[0x10];
-    unsigned char facing_104;
+    unsigned char facing;
     unsigned char unknown_105[0x37];
-    short state_13c;
+    short current_action;
     unsigned char unknown_13e[0x32];
     FighterSharedUpdate40View *other_fighter_170;
     short health_174;
@@ -77,8 +77,8 @@ struct FighterSharedUpdate40View {
 };
 
 #define OFFCHECK(name, off) typedef char offcheck_##name[offsetof(FighterSharedUpdate40View, name)==off?1:-1]
-OFFCHECK(x_ec,0xec); OFFCHECK(y_f0,0xf0); OFFCHECK(facing_104,0x104);
-OFFCHECK(state_13c,0x13c); OFFCHECK(other_fighter_170,0x170);
+OFFCHECK(position_x,0xec); OFFCHECK(position_y,0xf0); OFFCHECK(facing,0x104);
+OFFCHECK(current_action,0x13c); OFFCHECK(other_fighter_170,0x170);
 OFFCHECK(health_174,0x174); OFFCHECK(state_17c,0x17c); OFFCHECK(player_index_334,0x334);
 OFFCHECK(gate_48c,0x48c); OFFCHECK(value_4a2,0x4a2); OFFCHECK(field_4a4,0x4a4);
 OFFCHECK(gate_4b0,0x4b0); OFFCHECK(gate_4b2,0x4b2); OFFCHECK(gate_4b4,0x4b4);
@@ -97,13 +97,13 @@ void FighterSharedUpdate40View::update_shared_state_40()
     }
 
     FighterSharedUpdate40View *const peer = other_fighter_170;
-    if (peer->state_13c >= 600 && peer->state_13c <= 689)
+    if (peer->current_action >= 600 && peer->current_action <= 689)
         peer_action_600_689_75a = 1;
     else
         peer_action_600_689_75a = 0;
 
-    const short health = health_174;
-    if (health <= 0) {
+    const short current_health = health_174;
+    if (current_health <= 0) {
         gate_4b0 = 0;
         gate_4b2 = 0;
         gate_4b4 = 0;
@@ -113,8 +113,8 @@ void FighterSharedUpdate40View::update_shared_state_40()
         gate_4b2 = 0;
     }
 
-    if (health <= 0 && state_72c == 2 &&
-        state_13c >= 50 && state_13c <= 149) {
+    if (current_health <= 0 && state_72c == 2 &&
+        current_action >= 50 && current_action <= 149) {
         finalize_sequence_entry_45bb10(0);
         publish_texture_state(0, 0);
     }
@@ -129,24 +129,24 @@ void FighterSharedUpdate40View::update_shared_state_40()
 
         if (gate_4b4 % 15 == 0) {
             emit_fighter_effect_433cc0(
-                151, x_ec, y_f0, facing_104, 1);
+                151, position_x, position_y, facing, 1);
         }
         if (gate_4b4 % 10 == 0) {
-            const double y = y_f0;
+            const double y = position_y;
             if (stage_surface_height_at_x(this) >= y) {
                 emit_fighter_effect_433cc0(
-                    150, x_ec, y_f0, facing_104, -1);
+                    150, position_x, position_y, facing, -1);
             }
         }
         --gate_4b4;
     }
 
     if (trigger_4b6 == 1) {
-        if (g_fighter_state_4b8_default != 16) {
-            if (g_info_mode_value_6fa88c >= 3) {
-                g_info_mode_value_6fa88c -= 3;
+        if (g_weather != 16) {
+            if (g_weather_timer >= 3) {
+                g_weather_timer -= 3;
             } else {
-                g_info_mode_value_6fa88c = 0;
+                g_weather_timer = 0;
                 trigger_4b6 = 0;
             }
         } else {
@@ -155,16 +155,16 @@ void FighterSharedUpdate40View::update_shared_state_40()
     }
 
     if (value_4a2 >= 100 && effect_gate_753 == 0) {
-        const float effect_y_112 = static_cast<float>(y_f0 + 100.0);
+        const float effect_y_112 = static_cast<float>(position_y + 100.0);
         emit_fighter_effect_433cc0(
-            112, x_ec, effect_y_112, facing_104, -1);
-        const float effect_y_137 = static_cast<float>(y_f0 + 100.0);
+            112, position_x, effect_y_112, facing, -1);
+        const float effect_y_137 = static_cast<float>(position_y + 100.0);
         emit_fighter_effect_433cc0(
-            137, x_ec, effect_y_137, facing_104, -1);
+            137, position_x, effect_y_137, facing, -1);
         effect_gate_753 = 1;
     }
 
-    if ((state_13c < 50 || state_13c > 149) && field_4a4 <= 0)
+    if ((current_action < 50 || current_action > 149) && field_4a4 <= 0)
         effect_gate_753 = 0;
 
     float zero = 0.0f;
@@ -193,10 +193,10 @@ void FighterSharedUpdate40View::update_shared_state_40()
                 980,
                 static_cast<float>(
                     static_cast<double>(static_cast<float>(
-                        static_cast<unsigned int>(selector_random_roll(100))) + x_ec) -
+                        static_cast<unsigned int>(selector_random_roll(100))) + position_x) -
                     50.0),
-                vertical_offset + y_f0,
-                static_cast<unsigned char>(facing_104),
+                vertical_offset + position_y,
+                static_cast<unsigned char>(facing),
                 static_cast<unsigned char>(
                     1 - 2 * (vertical_offset >= 0.0f)),
                 reinterpret_cast<int>(parameters),
@@ -245,7 +245,7 @@ void FighterSharedUpdate40View::update_shared_state_40()
         return;
 
     case 3:
-        if (state_13c <= 499 || state_13c >= 600) {
+        if (current_action <= 499 || current_action >= 600) {
             state_flags_754[0] = 0;
             state_flags_754[1] = 0;
             state_flags_754[2] = 0;
@@ -283,10 +283,10 @@ void FighterSharedUpdate40View::update_shared_state_40()
         return;
 
     case 12:
-        if (state_13c <= 599 &&
-            (state_13c <= 99 || state_13c >= 112)) {
+        if (current_action <= 599 &&
+            (current_action <= 99 || current_action >= 112)) {
             FighterSharedUpdate40View *const peer = other_fighter_170;
-            const float delta_x = peer->x_ec - x_ec;
+            const float delta_x = peer->position_x - position_x;
             const float absolute_delta_x = static_cast<float>(fabs(delta_x));
             float adjustment = static_cast<float>(
                 (absolute_delta_x - 480.0) * 0.009999999776482582);
@@ -296,8 +296,8 @@ void FighterSharedUpdate40View::update_shared_state_40()
                 adjustment = -3.0f;
 
             peer->peer_component_6ac =
-                ((peer->x_ec < x_ec && facing_104 == 1) ||
-                 (peer->x_ec > x_ec && facing_104 == 0xff))
+                ((peer->position_x < position_x && facing == 1) ||
+                 (peer->position_x > position_x && facing == 0xff))
                     ? peer->peer_component_6ac - adjustment
                     : adjustment;
         }

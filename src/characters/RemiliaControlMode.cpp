@@ -41,7 +41,7 @@ public:
     void face_opponent_and_flip_horizontal_velocity();
 
     unsigned char unknown_004[0x138];
-    short action_13c;
+    short current_action;
     unsigned char unknown_13e[0x32];
     RemiliaControlPeerView *other_fighter_170;
     unsigned char unknown_174[0x3e6];
@@ -73,7 +73,7 @@ public:
 };
 
 typedef char RemiliaControl_action_offset[
-    offsetof(RemiliaControlModeView, action_13c) == 0x13c ? 1 : -1];
+    offsetof(RemiliaControlModeView, current_action) == 0x13c ? 1 : -1];
 typedef char RemiliaControl_sequence_offset[
     offsetof(RemiliaControlModeView, sequence_controller_55c) == 0x55c ? 1 : -1];
 typedef char RemiliaControl_policy_offset[
@@ -95,14 +95,14 @@ void RemiliaControlModeView::update_control_mode()
     control_6cc = 0;
     control_6d0 = 0;
 
-    if (action_13c > 49 && action_13c < 150) {
+    if (current_action > 49 && current_action < 150) {
         policy_counter_76c = 0;
         policy_counter_76a = 0;
         policy_counter_766 = 0;
         policy_counter_768 = 0;
         policy_counter_764 = 0;
     }
-    if (action_13c <= 199) {
+    if (current_action <= 199) {
         policy_counter_76c = 0;
         policy_counter_764 = 0;
     }
@@ -115,14 +115,14 @@ void RemiliaControlModeView::update_control_mode()
         case 2:
         case 3:
             if (policy_counter_76a == 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(770);
                     policy_counter_76a = 1;
                     break;
                 }
             }
             if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x_780 = static_cast<float>(
                         15.0 - static_cast<float>(
@@ -141,7 +141,7 @@ void RemiliaControlModeView::update_control_mode()
                     policy_counter_76a = 1;
                     break;
                 }
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(710);
                     policy_counter_76a = 1;
@@ -154,14 +154,14 @@ void RemiliaControlModeView::update_control_mode()
         case 6:
         case 7:
             if (policy_counter_76a == 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(770);
                     policy_counter_76a = 1;
                     break;
                 }
             }
             if (policy_counter_76a == 1) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(720);
                     policy_counter_76a = 3;
@@ -169,7 +169,7 @@ void RemiliaControlModeView::update_control_mode()
                 }
             }
             if (policy_counter_76a == 2 && other_fighter_170->value_174 > 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x_780 = static_cast<float>(
                         15.0 - static_cast<float>(
@@ -184,7 +184,7 @@ void RemiliaControlModeView::update_control_mode()
                 }
             }
             if (policy_counter_76a == 3) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(721);
                     policy_counter_76a = 1;
@@ -197,7 +197,7 @@ void RemiliaControlModeView::update_control_mode()
         case 10:
         case 11:
             if (policy_counter_76a == 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(770);
                     policy_counter_76a = 1;
                     break;
@@ -205,7 +205,7 @@ void RemiliaControlModeView::update_control_mode()
             }
             if (policy_counter_76a == 1) {
                 face_opponent_and_flip_horizontal_velocity();
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     policy_counter_76a = 1;
                     if (static_cast<unsigned int>(selector_random_roll(100)) <= 50)
                         set_action(731);
@@ -223,7 +223,7 @@ void RemiliaControlModeView::update_control_mode()
         case 253:
         case 254:
         case 255:
-            if (action_13c == 700)
+            if (current_action == 700)
                 set_action(0);
             update_cpu_action_policy();
             break;
@@ -233,7 +233,7 @@ void RemiliaControlModeView::update_control_mode()
         case 14:
         case 15:
             if (policy_counter_76a == 0 &&
-                (action_13c == 700 || action_13c == 0)) {
+                (current_action == 700 || current_action == 0)) {
                 set_action(740);
                 policy_counter_76a = 1;
             }

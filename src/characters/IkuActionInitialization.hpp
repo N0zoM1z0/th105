@@ -26,20 +26,20 @@ public:
     void initialize_common_action_entry();
 
     unsigned char unknown_004[0xf0];
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
+    float acceleration_y;
     unsigned char unknown_104[0x4];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x2c];
-    short action_id_13c;
+    short current_action;
     unsigned char unknown_13e[0x3e];
-    unsigned char field_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int phase_state_180;
-    unsigned char phase_index_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x2f9];
     unsigned char field_47e;
     unsigned char unknown_47f[0x2b1];
@@ -57,23 +57,23 @@ public:
 };
 
 typedef char CheckIku_velocity_x_f4[
-    offsetof(IkuActionEntryView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(IkuActionEntryView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char CheckIku_velocity_y_f8[
-    offsetof(IkuActionEntryView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(IkuActionEntryView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char CheckIku_acceleration_y_100[
-    offsetof(IkuActionEntryView, acceleration_y_100) == 0x100 ? 1 : -1];
+    offsetof(IkuActionEntryView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char CheckIku_field_108[
-    offsetof(IkuActionEntryView, field_108) == 0x108 ? 1 : -1];
+    offsetof(IkuActionEntryView, center_x) == 0x108 ? 1 : -1];
 typedef char CheckIku_field_10c[
-    offsetof(IkuActionEntryView, field_10c) == 0x10c ? 1 : -1];
+    offsetof(IkuActionEntryView, center_y) == 0x10c ? 1 : -1];
 typedef char CheckIku_action_id_13c[
-    offsetof(IkuActionEntryView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(IkuActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckIku_field_17c[
-    offsetof(IkuActionEntryView, field_17c) == 0x17c ? 1 : -1];
+    offsetof(IkuActionEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckIku_phase_state_180[
-    offsetof(IkuActionEntryView, phase_state_180) == 0x180 ? 1 : -1];
+    offsetof(IkuActionEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char CheckIku_phase_index_184[
-    offsetof(IkuActionEntryView, phase_index_184) == 0x184 ? 1 : -1];
+    offsetof(IkuActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckIku_field_47e[
     offsetof(IkuActionEntryView, field_47e) == 0x47e ? 1 : -1];
 typedef char CheckIku_field_730[

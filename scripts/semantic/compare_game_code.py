@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Check that two relocatable game links contain the same machine code.
+
+usage: scripts/repo-python scripts/semantic/compare_game_code.py OLD.exe NEW.exe NEW.map
+
+A rename must not change code, but it can change the order in which the linker
+lays functions out. Each function of NEW is therefore searched in OLD's .text
+with its relocated operands and the branches that leave it masked out. Every
+function must occur; the ones that do not are printed. Covers the sources that
+no exact unit compiles. Masked operands mean this does not see a reference
+that moved to another symbol: the link audits cover that.
+"""
+import bisect
+import re
+import struct
+import sys
+from pathlib import Path
+
+import capstone
+
+
+def load(path):
+    data = Path(path).read_bytes()
+    pe = struct.unpack_from('<I', data, 60)[0]
+    count, optional = struct.unpack_from('<H', data, pe + 6)[0], struct.unpack_from('<H', data, pe + 20)[0]
+    base = struct.unpack_from('<I', data, pe + 24 + 28)[0]
+    sections = {}
+    for i in range(count):
+        name, size, rva, raw_size, raw = struct.unpack_from('<8sIIII', data, pe + 24 + optional + 40 * i)
+        sections.setdefault(name.rstrip(b'\0').decode(), (rva, data[raw:raw + min(size, raw_size)]))
+    relocs, (rva, blob), at = set(), sections['.reloc'], 0
+    while at + 8 <= len(blob):
+        page, size = struct.unpack_from('<II', blob, at)
+        if not size:
+            break
+        for (entry,) in struct.iter_unpack('<H', blob[at + 8:at + size]):
+            if entry >> 12 == 3:
+                relocs.add(page + (entry & 0xfff))
+        at += size
+    return base, sections['.text'], relocs
+
+
+def main() -> int:
+    _, (old_rva, old), old_relocs = load(sys.argv[1])
+    base, (new_rva, new), relocs = load(sys.argv[2])
+    names = {}
+    for line in Path(sys.argv[3]).read_text(errors='replace').splitlines():
+        m = re.match(r'\s*[0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})\s', line)
+        if m and new_rva <= int(m.group(2), 16) - base < new_rva + len(new):
+            names.setdefault(int(m.group(2), 16) - base, m.group(1))
+    starts = sorted(names) + [new_rva + len(new)]
+    # Relocated dwords are zeroed on both sides, so they compare equal only to each other.
+    def zeroed(text, rva, where):
+        out = bytearray(text)
+        for r in where:
+            if rva <= r <= rva + len(text) - 4:
+                out[r - rva:r - rva + 4] = bytes(4)
+        return bytes(out)
+    old, new = zeroed(old, old_rva, old_relocs), zeroed(new, new_rva, relocs)
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    missing, checked = [], 0
+    for start, end in zip(starts, starts[1:]):
+        body = new[start - new_rva:end - new_rva].rstrip(b'\xcc')
+        if not body:
+            continue
+        checked += 1
+        holes = []
+        for address, size, mnemonic, operands in md.disasm_lite(body, start):
+            if size >= 5 and (mnemonic == 'call' or mnemonic[0] == 'j') and re.fullmatch(r'0x[0-9a-f]+', operands):
+                if not start <= int(operands, 16) < start + len(body):
+                    holes.append(address - start + size - 4)
+        pattern, last = b'', 0
+        for hole in holes:
+            pattern += re.escape(body[last:hole]) + b'.{4}'
+            last = hole + 4
+        pattern += re.escape(body[last:])
+        if not re.search(pattern, old, re.S):
+            missing.append((names[start], len(body)))
+    for name, size in missing:
+        print(f'{size:7} {name}')
+    print(f'{checked} functions, {len(missing)} without an identical body in {sys.argv[1]}')
+    return 1 if missing else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

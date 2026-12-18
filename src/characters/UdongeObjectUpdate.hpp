@@ -12,7 +12,7 @@ public:
     unsigned char opaque_000[0xe8];
 };
 
-// Pointer-only fighter view used for both owner_348 and target_170.
+// Pointer-only fighter view used for both owner_348 and opponent.
 class UdongeUpdateOwnerView {
 public:
     virtual void slot00();
@@ -23,14 +23,14 @@ public:
     void apply_deferred_counter_558(short value);
 
     unsigned char pad_004[0xe8];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char pad_0f4[0x48];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
+    short current_action;
+    short sequence_index;
+    short frame_index;
     unsigned char pad_142[0x32];
-    short word_174;
+    short health;
     unsigned char pad_176[0x490];
     signed char byte_606;
     unsigned char pad_607[0x1];
@@ -81,35 +81,35 @@ public:
     virtual void update_action_state();
 
     UdongeUpdateMotionView motion_004;
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char pad_0fc[0x4];
-    float acceleration_y_100;
-    signed char facing_104;
+    float acceleration_y;
+    signed char facing;
     unsigned char pad_105[0xb];
-    unsigned char color_b_110;
-    unsigned char color_g_111;
-    unsigned char color_r_112;
-    unsigned char color_a_113;
+    unsigned char color_blue;
+    unsigned char color_green;
+    unsigned char color_red;
+    unsigned char color_alpha;
     unsigned char pad_114[0x8];
-    float scale_x_11c;
-    float scale_y_120;
+    float scale_x;
+    float scale_y;
     unsigned char pad_124[0x8];
-    float rotation_12c;
+    float rotation_z;
     unsigned char pad_130[0xc];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char pad_148[0x28];
-    UdongeUpdateOwnerView *target_170;
-    short word_174;
+    UdongeUpdateOwnerView *opponent;
+    short health;
     unsigned char pad_176[0xa];
-    int field_180;
-    signed char byte_184;
+    int collision_result;
+    signed char remaining_hits;
     unsigned char pad_185[0x1ab];
 };
 
@@ -165,12 +165,12 @@ public:
 #define UDONGE_UPD_CHECK(T, M, OFF) \
     typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
-UDONGE_UPD_CHECK(UdongeUpdateOwnerView, x_ec, 0x0ec);
-UDONGE_UPD_CHECK(UdongeUpdateOwnerView, y_f0, 0x0f0);
-UDONGE_UPD_CHECK(UdongeUpdateOwnerView, action_id_13c, 0x13c);
-UDONGE_UPD_CHECK(UdongeUpdateOwnerView, sequence_index_13e, 0x13e);
-UDONGE_UPD_CHECK(UdongeUpdateOwnerView, frame_index_140, 0x140);
-UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_174, 0x174);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, position_x, 0x0ec);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, position_y, 0x0f0);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, current_action, 0x13c);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, sequence_index, 0x13e);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, frame_index, 0x140);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, health, 0x174);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_606, 0x606);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_608, 0x608);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_60a, 0x60a);
@@ -189,20 +189,20 @@ typedef char Check_UdongeLifetimeBase_size[sizeof(UdongeLifetimeBase) == 0x08 ? 
 typedef char Check_UdongeAttackBase_size[sizeof(UdongeAttackBase) == 0x330 ? 1 : -1];
 
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, motion_004, 0x004);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, x_ec, 0x0ec);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, velocity_y_f8, 0x0f8);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, acceleration_y_100, 0x100);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, facing_104, 0x104);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, color_b_110, 0x110);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, color_a_113, 0x113);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, scale_x_11c, 0x11c);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, rotation_12c, 0x12c);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, action_id_13c, 0x13c);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, time_counter_144, 0x144);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, target_170, 0x170);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_174, 0x174);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, field_180, 0x180);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, byte_184, 0x184);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, position_x, 0x0ec);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, velocity_y, 0x0f8);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, acceleration_y, 0x100);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, facing, 0x104);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, color_blue, 0x110);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, color_alpha, 0x113);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, scale_x, 0x11c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, rotation_z, 0x12c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, current_action, 0x13c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, sequence_time, 0x144);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, opponent, 0x170);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, health, 0x174);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, collision_result, 0x180);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, remaining_hits, 0x184);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, lifetime_330, 0x330);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, params_340, 0x340);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, owner_348, 0x348);

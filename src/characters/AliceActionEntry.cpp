@@ -17,21 +17,21 @@ public:
     void initialize_action_entry();
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
-    float acceleration_x_fc;
-    float acceleration_y_100;
-    signed char facing_104;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
+    float acceleration_x;
+    float acceleration_y;
+    signed char facing;
     unsigned char unknown_105[3];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x2c];
-    short action_13c;
+    short current_action;
     unsigned char unknown_13e[0x42];
-    int state_180;
-    signed char state_184;
+    int collision_result;
+    signed char remaining_hits;
     unsigned char unknown_185[0x2f9];
     signed char gate_47e;
     unsigned char unknown_47f[0x2b1];
@@ -56,13 +56,13 @@ public:
 };
 
 typedef char AliceActionEntry_field108_offset[
-    offsetof(AliceActionEntryView, field_108) == 0x108 ? 1 : -1];
+    offsetof(AliceActionEntryView, center_x) == 0x108 ? 1 : -1];
 typedef char AliceActionEntry_field10c_offset[
-    offsetof(AliceActionEntryView, field_10c) == 0x10c ? 1 : -1];
+    offsetof(AliceActionEntryView, center_y) == 0x10c ? 1 : -1];
 typedef char AliceActionEntry_action_offset[
-    offsetof(AliceActionEntryView, action_13c) == 0x13c ? 1 : -1];
+    offsetof(AliceActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char AliceActionEntry_state180_offset[
-    offsetof(AliceActionEntryView, state_180) == 0x180 ? 1 : -1];
+    offsetof(AliceActionEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char AliceActionEntry_gate_offset[
     offsetof(AliceActionEntryView, gate_47e) == 0x47e ? 1 : -1];
 typedef char AliceActionEntry_state730_offset[
@@ -72,37 +72,37 @@ typedef char AliceActionEntry_state7d0_offset[
 
 void AliceActionEntryView::initialize_action_entry()
 {
-    int action = static_cast<short>(action_13c);
+    int action = static_cast<short>(current_action);
 
     if (action <= 500) {
         if (action != 500) {
-            switch (action_13c) {
+            switch (current_action) {
             case 4:
-                velocity_x_f4 = 6.0f;
+                velocity_x = 6.0f;
                 return;
 
             case 5:
-                velocity_x_f4 = -6.0f;
+                velocity_x = -6.0f;
                 return;
 
             case 197:
                 zero_velocity_acceleration();
-                velocity_x_f4 = 15.0f;
+                velocity_x = 15.0f;
                 return;
 
             case 198:
             zero_velocity_acceleration();
-            velocity_x_f4 = -15.0f;
+            velocity_x = -15.0f;
             return;
 
             case 214:
             action_scratch()->reset_fighter_action_scratch();
-            velocity_x_f4 = 0.0f;
+            velocity_x = 0.0f;
             state_736 = 0;
-            velocity_y_f8 = 0.0f;
-            acceleration_y_100 = 0.6000000238418579f;
-            field_108 = 0.0f;
-            field_10c = 95.0f;
+            velocity_y = 0.0f;
+            acceleration_y = 0.6000000238418579f;
+            center_x = 0.0f;
+            center_y = 95.0f;
             state_73c = 12.0f;
             state_74c = 0.0f;
             return;
@@ -112,80 +112,80 @@ void AliceActionEntryView::initialize_action_entry()
             case 321:
             if (!gate_47e)
             zero_velocity_acceleration();
-            state_180 = 0;
-            state_184 = 1;
+            collision_result = 0;
+            remaining_hits = 1;
             return;
 
             case 301:
             case 302:
             if (!gate_47e)
             zero_velocity_acceleration();
-            state_180 = 0;
+            collision_result = 0;
             return;
 
             case 304:
             gate_47e = 0;
-            state_184 = 0;
-            state_180 = 0;
+            remaining_hits = 0;
+            collision_result = 0;
             zero_velocity_acceleration();
             state_730 = 0;
             state_732 = 0;
             return;
 
             case 305:
-            velocity_y_f8 = 0.0f;
-            velocity_x_f4 = 15.0f;
-            acceleration_y_100 = 0.0f;
+            velocity_y = 0.0f;
+            velocity_x = 15.0f;
+            acceleration_y = 0.0f;
             // fall through
             case 320:
             gate_47e = 0;
-            state_180 = 0;
-            state_184 = 1;
+            collision_result = 0;
+            remaining_hits = 1;
             return;
 
             case 306:
             state_730 = 0;
-            state_180 = 0;
-            state_184 = 1;
+            collision_result = 0;
+            remaining_hits = 1;
             return;
 
             case 307:
-            state_180 = 0;
-            velocity_x_f4 = static_cast<float>(velocity_x_f4 * 0.25f);
-            velocity_y_f8 = static_cast<float>(0.25f * velocity_y_f8);
+            collision_result = 0;
+            velocity_x = static_cast<float>(velocity_x * 0.25f);
+            velocity_y = static_cast<float>(0.25f * velocity_y);
             return;
 
             case 308:
-            state_180 = 0;
+            collision_result = 0;
             state_730 = 0;
             state_732 = 0;
-            state_184 = 4;
+            remaining_hits = 4;
             return;
 
             case 309:
-            state_180 = 0;
+            collision_result = 0;
             state_730 = 0;
             state_732 = 0;
-            state_184 = 4;
-            velocity_x_f4 = static_cast<float>(velocity_x_f4 * 0.2f);
-            velocity_y_f8 = static_cast<float>(0.2f * velocity_y_f8);
-            acceleration_y_100 = 0.0f;
+            remaining_hits = 4;
+            velocity_x = static_cast<float>(velocity_x * 0.2f);
+            velocity_y = static_cast<float>(0.2f * velocity_y);
+            acceleration_y = 0.0f;
             return;
 
             case 310:
-            velocity_x_f4 = 0.0f;
+            velocity_x = 0.0f;
             state_730 = 0;
-            velocity_y_f8 = 0.0f;
-            state_180 = 0;
-            state_184 = 99;
-            acceleration_y_100 = 0.5f;
+            velocity_y = 0.0f;
+            collision_result = 0;
+            remaining_hits = 99;
+            acceleration_y = 0.5f;
             return;
 
             case 322:
             zero_velocity_acceleration();
             gate_47e = 0;
-            state_180 = 0;
-            state_184 = 1;
+            collision_result = 0;
+            remaining_hits = 1;
             state_750 = 1;
             return;
 
@@ -194,7 +194,7 @@ void AliceActionEntryView::initialize_action_entry()
             case 410:
             case 411:
             case 412:
-            state_180 = 0;
+            collision_result = 0;
             zero_velocity_acceleration();
             state_730 = 0;
             state_732 = 0;
@@ -204,7 +204,7 @@ void AliceActionEntryView::initialize_action_entry()
             return;
 
             case 402:
-            state_180 = 0;
+            collision_result = 0;
             zero_velocity_acceleration();
             state_730 = 0;
             state_732 = 0;
@@ -214,39 +214,39 @@ void AliceActionEntryView::initialize_action_entry()
 
             case 404:
             case 406:
-            state_180 = 0;
+            collision_result = 0;
             state_730 = 0;
             state_732 = 0;
             state_736 = 0;
-            velocity_x_f4 = static_cast<float>(velocity_x_f4 * 0.2f);
+            velocity_x = static_cast<float>(velocity_x * 0.2f);
             state_738 = 0;
             state_750 = 1;
-            velocity_y_f8 = static_cast<float>(0.2f * velocity_y_f8);
-            acceleration_y_100 = 0.6000000238418579f;
+            velocity_y = static_cast<float>(0.2f * velocity_y);
+            acceleration_y = 0.6000000238418579f;
             return;
 
             case 408:
-            state_180 = 0;
+            collision_result = 0;
             gate_47e = 0;
-            if (velocity_x_f4 < 7.5)
-            velocity_x_f4 = 7.5f;
+            if (velocity_x < 7.5)
+            velocity_x = 7.5f;
             return;
 
             case 409:
             gate_47e = 0;
-            acceleration_y_100 = 0.3499999940395355f;
+            acceleration_y = 0.3499999940395355f;
             state_730 = 0;
-            state_180 = 0;
-            state_184 = 1;
+            collision_result = 0;
+            remaining_hits = 1;
             return;
 
             case 414:
             case 415:
             case 416:
-            state_180 = 0;
-            velocity_x_f4 = static_cast<float>(velocity_x_f4 * 0.2f);
-            velocity_y_f8 = static_cast<float>(0.2f * velocity_y_f8);
-            acceleration_y_100 = 0.5f;
+            collision_result = 0;
+            velocity_x = static_cast<float>(velocity_x * 0.2f);
+            velocity_y = static_cast<float>(0.2f * velocity_y);
+            acceleration_y = 0.5f;
             state_730 = 0;
             state_732 = 0;
             state_736 = 0;
@@ -255,10 +255,10 @@ void AliceActionEntryView::initialize_action_entry()
             return;
 
             case 418:
-            state_180 = 0;
+            collision_result = 0;
             gate_47e = 0;
-            if (velocity_x_f4 < 10.0f)
-            velocity_x_f4 = 10.0f;
+            if (velocity_x < 10.0f)
+            velocity_x = 10.0f;
             return;
 
 
@@ -266,7 +266,7 @@ void AliceActionEntryView::initialize_action_entry()
                 break;
             }
         } else {
-            state_180 = 1;
+            collision_result = 1;
             zero_velocity_acceleration();
             state_730 = 0;
             state_732 = 0;
@@ -276,13 +276,13 @@ void AliceActionEntryView::initialize_action_entry()
         }
     } else {
         if (action <= 797) {
-            switch (action_13c) {
+            switch (current_action) {
                 case 501:
                 case 505:
                 case 506:
                 case 540:
                 case 541:
-                state_180 = 1;
+                collision_result = 1;
                 zero_velocity_acceleration();
                 state_730 = 0;
                 state_732 = 0;
@@ -292,10 +292,10 @@ void AliceActionEntryView::initialize_action_entry()
 
                 case 507:
                 case 508:
-                acceleration_y_100 = 0.0f;
-                state_180 = 1;
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 * 0.25f);
-                velocity_y_f8 = static_cast<float>(0.25f * velocity_y_f8);
+                acceleration_y = 0.0f;
+                collision_result = 1;
+                velocity_x = static_cast<float>(velocity_x * 0.25f);
+                velocity_y = static_cast<float>(0.25f * velocity_y);
                 state_730 = 0;
                 state_732 = 0;
                 state_736 = 0;
@@ -308,7 +308,7 @@ void AliceActionEntryView::initialize_action_entry()
                 case 523:
                 case 525:
                 case 526:
-                state_180 = 0;
+                collision_result = 0;
                 zero_velocity_acceleration();
                 state_730 = 0;
                 state_732 = 0;
@@ -319,17 +319,17 @@ void AliceActionEntryView::initialize_action_entry()
 
                 case 530:
                 case 531:
-                state_180 = 0;
+                collision_result = 0;
                 zero_velocity_acceleration();
                 state_750 = 1;
                 return;
 
                 case 542:
                 case 543:
-                acceleration_y_100 = 0.0f;
-                state_180 = 1;
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 * 0.2f);
-                velocity_y_f8 = static_cast<float>(0.2f * velocity_y_f8);
+                acceleration_y = 0.0f;
+                collision_result = 1;
+                velocity_x = static_cast<float>(velocity_x * 0.2f);
+                velocity_y = static_cast<float>(0.2f * velocity_y);
                 state_730 = 0;
                 state_732 = 0;
                 state_736 = 0;
@@ -339,7 +339,7 @@ void AliceActionEntryView::initialize_action_entry()
                 case 545:
                 case 546:
                 case 568:
-                state_180 = 0;
+                collision_result = 0;
                 zero_velocity_acceleration();
                 state_730 = 0;
                 state_732 = 0;
@@ -349,10 +349,10 @@ void AliceActionEntryView::initialize_action_entry()
 
                 case 547:
                 case 548:
-                state_180 = 0;
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 * 0.25f);
-                velocity_y_f8 = static_cast<float>(0.25f * velocity_y_f8);
-                acceleration_y_100 = 0.5f;
+                collision_result = 0;
+                velocity_x = static_cast<float>(velocity_x * 0.25f);
+                velocity_y = static_cast<float>(0.25f * velocity_y);
+                acceleration_y = 0.5f;
                 state_730 = 0;
                 state_732 = 0;
                 state_736 = 0;
@@ -361,13 +361,13 @@ void AliceActionEntryView::initialize_action_entry()
 
                 case 560:
                 case 570:
-                state_180 = 0;
+                collision_result = 0;
                 zero_velocity_acceleration();
                 return;
 
                 case 565:
                 case 566:
-                state_180 = 0;
+                collision_result = 0;
                 zero_velocity_acceleration();
                 state_730 = 0;
                 state_732 = 0;
@@ -385,14 +385,14 @@ void AliceActionEntryView::initialize_action_entry()
                 case 609:
                 state_730 = 0;
                 state_732 = 0;
-                state_180 = 1;
+                collision_result = 1;
                 zero_velocity_acceleration();
                 return;
 
                 case 602:
                 case 605:
                 case 606:
-                state_180 = 1;
+                collision_result = 1;
                 zero_velocity_acceleration();
                 state_730 = 0;
                 state_732 = 0;
@@ -421,10 +421,10 @@ void AliceActionEntryView::initialize_action_entry()
             case 797:
                 zero_velocity_acceleration();
                 dispatch_indexed_event_member(31);
-                velocity_x_f4 = 12.0f;
+                velocity_x = 12.0f;
                 state_730 = 0;
-                velocity_y_f8 = 0.0f;
-                acceleration_y_100 = 0.5f;
+                velocity_y = 0.0f;
+                acceleration_y = 0.5f;
                 return;
 
             default:
@@ -433,10 +433,10 @@ void AliceActionEntryView::initialize_action_entry()
         } else if (action == 798) {
             zero_velocity_acceleration();
             dispatch_indexed_event_member(31);
-            velocity_x_f4 = 12.0f;
+            velocity_x = 12.0f;
             state_730 = 0;
-            velocity_y_f8 = 0.0f;
-            acceleration_y_100 = 0.5f;
+            velocity_y = 0.0f;
+            acceleration_y = 0.5f;
             return;
         }
 

@@ -25,14 +25,14 @@ void CollisionContext::resolve_fighter_body_collision()
     float first_motion;
     float second_motion;
     first_motion =
-        fighters[0]->x_scale_4dc * fighters[0]->x_velocity_f4;
+        fighters[0]->x_scale_4dc * fighters[0]->velocity_x;
     second_motion =
-        fighters[1]->x_scale_4dc * fighters[1]->x_velocity_f4;
+        fighters[1]->x_scale_4dc * fighters[1]->velocity_x;
     first_coupled_motion =
-        (fighters[1]->peer_component_6ac + fighters[0]->x_velocity_f4) *
+        (fighters[1]->peer_component_6ac + fighters[0]->velocity_x) *
         fighters[0]->x_scale_4dc;
     second_coupled_motion =
-        (fighters[0]->peer_component_6ac + fighters[1]->x_velocity_f4) *
+        (fighters[0]->peer_component_6ac + fighters[1]->velocity_x) *
         fighters[1]->x_scale_4dc;
 
     // Target +0x08 is a boundary byte until edge resolution finishes, then
@@ -87,15 +87,15 @@ void CollisionContext::resolve_fighter_body_collision()
     reset_collision_extents();
 
     if (first_scratch.boundary == -1 && g_body_collision_edge_owner_b == 0) {
-        fighters[1]->x_ec -= second_box.right - first_box.left - 1.0;
+        fighters[1]->position_x -= second_box.right - first_box.left - 1.0;
         if (!(first_coupled_motion *
-                    static_cast<signed char>(fighters[0]->facing_104) +
+                    static_cast<signed char>(fighters[0]->facing) +
                 second_coupled_motion *
-                    static_cast<signed char>(fighters[1]->facing_104) >=
+                    static_cast<signed char>(fighters[1]->facing) >=
             0.0f)) {
             return;
         }
-        if (!(static_cast<signed char>(fighters[1]->facing_104) *
+        if (!(static_cast<signed char>(fighters[1]->facing) *
                 second_coupled_motion >= 0.0f)) {
             return;
         }
@@ -105,15 +105,15 @@ void CollisionContext::resolve_fighter_body_collision()
     }
 
     if (second_boundary == -1 && g_body_collision_edge_owner_b == 1) {
-        fighters[0]->x_ec -= first_box.right - second_box.left - 1.0;
+        fighters[0]->position_x -= first_box.right - second_box.left - 1.0;
         if (!(second_coupled_motion *
-                    static_cast<signed char>(fighters[1]->facing_104) +
+                    static_cast<signed char>(fighters[1]->facing) +
                 first_coupled_motion *
-                    static_cast<signed char>(fighters[0]->facing_104) >=
+                    static_cast<signed char>(fighters[0]->facing) >=
             0.0f)) {
             return;
         }
-        if (!(static_cast<signed char>(fighters[0]->facing_104) *
+        if (!(static_cast<signed char>(fighters[0]->facing) *
                 first_coupled_motion >= 0.0f)) {
             return;
         }
@@ -123,15 +123,15 @@ void CollisionContext::resolve_fighter_body_collision()
     }
 
     if (second_boundary == 1 && g_body_collision_edge_owner_a == 1) {
-        fighters[0]->x_ec += second_box.right - first_box.left - 1.0;
+        fighters[0]->position_x += second_box.right - first_box.left - 1.0;
         if (!(second_coupled_motion *
-                    static_cast<signed char>(fighters[1]->facing_104) +
+                    static_cast<signed char>(fighters[1]->facing) +
                 first_coupled_motion *
-                    static_cast<signed char>(fighters[0]->facing_104) <=
+                    static_cast<signed char>(fighters[0]->facing) <=
             0.0f)) {
             return;
         }
-        if (!(static_cast<signed char>(fighters[0]->facing_104) *
+        if (!(static_cast<signed char>(fighters[0]->facing) *
                 first_coupled_motion <= 0.0f)) {
             return;
         }
@@ -141,15 +141,15 @@ void CollisionContext::resolve_fighter_body_collision()
     }
 
     if (first_scratch.boundary == 1 && g_body_collision_edge_owner_a == 0) {
-        fighters[1]->x_ec += first_box.right - second_box.left - 1.0;
+        fighters[1]->position_x += first_box.right - second_box.left - 1.0;
         if (!(first_coupled_motion *
-                    static_cast<signed char>(fighters[0]->facing_104) +
+                    static_cast<signed char>(fighters[0]->facing) +
                 second_coupled_motion *
-                    static_cast<signed char>(fighters[1]->facing_104) <=
+                    static_cast<signed char>(fighters[1]->facing) <=
             0.0f)) {
             return;
         }
-        if (!(static_cast<signed char>(fighters[1]->facing_104) *
+        if (!(static_cast<signed char>(fighters[1]->facing) *
                 second_coupled_motion <= 0.0f)) {
             return;
         }
@@ -173,30 +173,30 @@ void CollisionContext::resolve_fighter_body_collision()
         if (static_cast<char>(
                 fighters[0]->test_proposed_x_against_stage_height(
                     -first_scratch.separation * 0.5)) == 0) {
-            fighters[0]->x_ec -= first_scratch.separation * 0.5;
+            fighters[0]->position_x -= first_scratch.separation * 0.5;
         }
         if (static_cast<char>(
                 fighters[1]->test_proposed_x_against_stage_height(
                     first_scratch.separation * 0.5)) == 0) {
-            fighters[1]->x_ec += first_scratch.separation * 0.5;
+            fighters[1]->position_x += first_scratch.separation * 0.5;
         }
 
         if (!(second_motion *
-                  static_cast<signed char>(fighters[1]->facing_104) <=
+                  static_cast<signed char>(fighters[1]->facing) <=
               first_motion *
-                  static_cast<signed char>(fighters[0]->facing_104))) {
+                  static_cast<signed char>(fighters[0]->facing))) {
             return;
         }
         average_motion =
             (second_coupled_motion *
-                 static_cast<signed char>(fighters[1]->facing_104) +
+                 static_cast<signed char>(fighters[1]->facing) +
              first_coupled_motion *
-                 static_cast<signed char>(fighters[0]->facing_104)) * 0.5;
+                 static_cast<signed char>(fighters[0]->facing)) * 0.5;
         // Round each directional velocity before subtracting its old motion.
         second_coupled_motion =
-            average_motion * static_cast<signed char>(fighters[1]->facing_104);
+            average_motion * static_cast<signed char>(fighters[1]->facing);
         first_coupled_motion =
-            static_cast<signed char>(fighters[0]->facing_104) * average_motion;
+            static_cast<signed char>(fighters[0]->facing) * average_motion;
         first_motion = first_coupled_motion - first_motion;
         second_motion = second_coupled_motion - second_motion;
         fighters[0]->body_overlap_x_6a4 = first_motion;
@@ -211,29 +211,29 @@ void CollisionContext::resolve_fighter_body_collision()
     const double half_separation = first_scratch.separation * 0.5;
     if (static_cast<char>(
             fighters[0]->test_proposed_x_against_stage_height(half_separation)) == 0) {
-        fighters[0]->x_ec += half_separation;
+        fighters[0]->position_x += half_separation;
     }
     if (static_cast<char>(
             fighters[1]->test_proposed_x_against_stage_height(
                 -first_scratch.separation * 0.5)) == 0) {
-        fighters[1]->x_ec -= half_separation;
+        fighters[1]->position_x -= half_separation;
     }
 
-    if (!(static_cast<signed char>(fighters[0]->facing_104) * first_motion <=
-          static_cast<signed char>(fighters[1]->facing_104) * second_motion)) {
+    if (!(static_cast<signed char>(fighters[0]->facing) * first_motion <=
+          static_cast<signed char>(fighters[1]->facing) * second_motion)) {
         return;
     }
     average_motion =
         (second_coupled_motion *
-             static_cast<signed char>(fighters[1]->facing_104) +
+             static_cast<signed char>(fighters[1]->facing) +
          first_coupled_motion *
-             static_cast<signed char>(fighters[0]->facing_104)) * 0.5;
+             static_cast<signed char>(fighters[0]->facing)) * 0.5;
     second_coupled_motion =
-        average_motion * static_cast<signed char>(fighters[1]->facing_104);
+        average_motion * static_cast<signed char>(fighters[1]->facing);
     first_coupled_motion =
-        static_cast<signed char>(fighters[0]->facing_104) * average_motion;
-    fighters[0]->body_overlap_x_6a4 = first_coupled_motion - fighters[0]->x_velocity_f4;
-    fighters[1]->body_overlap_x_6a4 = second_coupled_motion - fighters[1]->x_velocity_f4;
+        static_cast<signed char>(fighters[0]->facing) * average_motion;
+    fighters[0]->body_overlap_x_6a4 = first_coupled_motion - fighters[0]->velocity_x;
+    fighters[1]->body_overlap_x_6a4 = second_coupled_motion - fighters[1]->velocity_x;
 }
 
 } // namespace th105

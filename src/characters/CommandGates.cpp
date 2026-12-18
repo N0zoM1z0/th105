@@ -48,7 +48,7 @@ unsigned char Fighter::try_dispatch_signed_gate_actions_208_210()
 {
     if (field_6b8 < 0) {
         int const product =
-            field_6b4 * static_cast<signed char>(facing_104);
+            field_6b4 * static_cast<signed char>(facing);
         if (product > 0) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 209);
@@ -72,7 +72,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
 {
     if ((field_int(this, 0x724) & 0x20) == 0 ||
         field_byte(this, 0x75a) != 0 ||
-        action_id_13c < 150 || action_id_13c > 157 ||
+        current_action < 150 || current_action > 157 ||
         (unknown_484 < 200 && state_4b8 != 0)) {
         return 0;
     }
@@ -80,7 +80,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
     if (field_6b8 > 0) {
         int const command_value = field_6b4;
         int const product =
-            static_cast<signed char>(facing_104) * command_value;
+            static_cast<signed char>(facing) * command_value;
         if (product <= 0) {
             if (product < 0) {
                 initialize_fighter_phase_631e0(this);
@@ -104,7 +104,7 @@ positive_success:
         return 1;
     }
 
-    if (static_cast<signed char>(facing_104) * field_6b4 > 0) {
+    if (static_cast<signed char>(facing) * field_6b4 > 0) {
         initialize_fighter_phase_631e0(this);
         set_fighter_action(this, 223);
     } else {
@@ -122,10 +122,10 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_225_226()
 {
     if ((field_int(this, 0x724) & 0x20) != 0 &&
         field_byte(this, 0x75a) == 0 &&
-        action_id_13c == 158 &&
+        current_action == 158 &&
         (unknown_484 >= 200 || state_4b8 == 0)) {
         int const product =
-            static_cast<signed char>(facing_104) * field_6b4;
+            static_cast<signed char>(facing) * field_6b4;
         if (product > 0) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 226);
@@ -176,7 +176,7 @@ unsigned char Fighter::try_dispatch_threshold_gated_actions_208_210(
          (field_6b8 < 0 && field_6b4 == 0 && window_value >= 40)) &&
         (window_value <= lookup_command_gate_value(208) ||
          bypass_window_gate != 0)) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -187,13 +187,13 @@ unsigned char Fighter::try_dispatch_threshold_gated_actions_208_210(
 
     if (((field_byte(this, 0x724) & 0x10) != 0 ||
          (static_cast<unsigned>(field_6c8) > 0 && field_6b8 < 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) > 0) ||
+          field_6b4 * static_cast<signed char>(facing) > 0) ||
          (field_6b8 < 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) > 0 &&
+          field_6b4 * static_cast<signed char>(facing) > 0 &&
           window_value >= 40)) &&
         (window_value <= lookup_command_gate_value(209) ||
          bypass_window_gate != 0)) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -204,13 +204,13 @@ unsigned char Fighter::try_dispatch_threshold_gated_actions_208_210(
 
     if (((field_byte(this, 0x724) & 0x08) != 0 ||
          (static_cast<unsigned>(field_6c8) > 0 && field_6b8 < 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) < 0) ||
+          field_6b4 * static_cast<signed char>(facing) < 0) ||
          (field_6b8 < 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) < 0 &&
+          field_6b4 * static_cast<signed char>(facing) < 0 &&
           window_value >= 40)) &&
         (window_value <= lookup_command_gate_value(210) ||
          bypass_window_gate != 0)) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -226,13 +226,13 @@ unsigned char Fighter::try_dispatch_mirrored_gate_actions_200_201(
     int action_201_override)
 {
     int const first_flags = field_int(this, 0x724);
-    if ((((first_flags & 1) != 0 && facing_104 == 1) ||
-         ((first_flags & 2) != 0 && facing_104 == 0xff) ||
+    if ((((first_flags & 1) != 0 && facing == 1) ||
+         ((first_flags & 2) != 0 && facing == 0xff) ||
          (static_cast<unsigned>(field_6c8) > 0 && field_6b8 == 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) > 0)) &&
-        action_id_13c != 204 &&
+          field_6b4 * static_cast<signed char>(facing) > 0)) &&
+        current_action != 204 &&
         window_value <= lookup_command_gate_value(200)) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -242,13 +242,13 @@ unsigned char Fighter::try_dispatch_mirrored_gate_actions_200_201(
     }
 
     int const second_flags = field_int(this, 0x724);
-    if ((((second_flags & 2) != 0 && facing_104 == 1) ||
-         ((second_flags & 1) != 0 && facing_104 == 0xff) ||
+    if ((((second_flags & 2) != 0 && facing == 1) ||
+         ((second_flags & 1) != 0 && facing == 0xff) ||
          (static_cast<unsigned>(field_6c8) > 0 && field_6b8 == 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) < 0)) &&
+          field_6b4 * static_cast<signed char>(facing) < 0)) &&
         (window_value <= lookup_command_gate_value(201) ||
          action_201_override != 0)) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -266,7 +266,7 @@ unsigned char Fighter::try_dispatch_action_202(
     int same_action_minimum)
 {
     if (static_cast<signed char>(field_byte(this, 0x47f)) >= repeat_limit ||
-        (action_id_13c == 202 &&
+        (current_action == 202 &&
          *reinterpret_cast<short *>(
              reinterpret_cast<unsigned char *>(this) + 0x13e) <
              same_action_minimum)) {
@@ -274,15 +274,15 @@ unsigned char Fighter::try_dispatch_action_202(
     }
 
     int const flags = field_int(this, 0x724);
-    if ((((flags & 1) == 0 || facing_104 != 1) &&
-         ((flags & 2) == 0 || facing_104 != 0xff)) ||
+    if ((((flags & 1) == 0 || facing != 1) &&
+         ((flags & 2) == 0 || facing != 0xff)) ||
         (window_value > lookup_command_gate_value(202) &&
          bypass_window_gate == 0) ||
-        (!(y_velocity_f8 <= 0.0f) && !(y_f0 > 100.0))) {
+        (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
         return 0;
     }
 
-    short const state = action_id_13c;
+    short const state = current_action;
     if ((state <= 299 || result_180 == 0 || result_180 == 3) &&
         state >= 300) {
         return 0;
@@ -303,7 +303,7 @@ unsigned char Fighter::try_dispatch_action_203(
     int same_action_minimum)
 {
     if (static_cast<signed char>(field_byte(this, 0x47f)) >= repeat_limit ||
-        (action_id_13c == 203 &&
+        (current_action == 203 &&
          *reinterpret_cast<short *>(
              reinterpret_cast<unsigned char *>(this) + 0x13e) <
              same_action_minimum)) {
@@ -311,15 +311,15 @@ unsigned char Fighter::try_dispatch_action_203(
     }
 
     int const flags = field_int(this, 0x724);
-    if ((((flags & 2) == 0 || facing_104 != 1) &&
-         ((flags & 1) == 0 || facing_104 != 0xff)) ||
+    if ((((flags & 2) == 0 || facing != 1) &&
+         ((flags & 1) == 0 || facing != 0xff)) ||
         (window_value > lookup_command_gate_value(203) &&
          bypass_window_gate == 0) ||
-        (!(y_velocity_f8 <= 0.0f) && !(y_f0 > 100.0))) {
+        (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
         return 0;
     }
 
-    short const state = action_id_13c;
+    short const state = current_action;
     if ((state <= 299 || result_180 == 0 || result_180 == 3) &&
         state >= 300) {
         return 0;
@@ -341,18 +341,18 @@ unsigned char Fighter::try_dispatch_action_214_with_direction_angle(
     if (static_cast<signed char>(field_byte(this, 0x47f)) >= maximum_count ||
         static_cast<unsigned>(field_6c8) < 1 ||
         (field_6b4 == 0 && field_6b8 == 0) ||
-        (!(y_velocity_f8 <= 0.0f) && !(y_f0 > 100.0)) ||
+        (!(velocity_y <= 0.0f) && !(position_y > 100.0)) ||
         (window_value > lookup_command_gate_value(214) &&
          bypass_window_gate == 0) ||
-        ((action_id_13c <= 299 || result_180 == 0 || result_180 == 3) &&
-         action_id_13c >= 300)) {
+        ((current_action <= 299 || result_180 == 0 || result_180 == 3) &&
+         current_action >= 300)) {
         return 0;
     }
 
     int const vertical = field_6b8;
     if (vertical > 0) {
         int const horizontal =
-            field_6b4 * static_cast<signed char>(facing_104);
+            field_6b4 * static_cast<signed char>(facing);
         if (horizontal > 0) {
             field_float(this, 0x740) = -45.0f;
         }
@@ -365,7 +365,7 @@ unsigned char Fighter::try_dispatch_action_214_with_direction_angle(
     }
     if (vertical < 0) {
         int const horizontal =
-            field_6b4 * static_cast<signed char>(facing_104);
+            field_6b4 * static_cast<signed char>(facing);
         if (horizontal > 0) {
             field_float(this, 0x740) = 45.0f;
         }
@@ -378,7 +378,7 @@ unsigned char Fighter::try_dispatch_action_214_with_direction_angle(
     }
     if (vertical == 0) {
         int const horizontal =
-            field_6b4 * static_cast<signed char>(facing_104);
+            field_6b4 * static_cast<signed char>(facing);
         if (horizontal > 0) {
             field_float(this, 0x740) = 0.0f;
         }
@@ -409,7 +409,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     if (window_value <= found->field_10 &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 >= 100 &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 <= 199) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -423,7 +423,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
 
     if (window_value <= found->field_10 &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 0) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -437,7 +437,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
 
     if (window_value <= found->field_10 &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 1) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -448,9 +448,9 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
 
     if (window_value <= lookup_command_gate_value(696) &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 2) {
-        if (action_id_13c >= 150 && action_id_13c <= 157 &&
-            ((action_id_13c > 299 && result_180 != 0 && result_180 != 3) ||
-                action_id_13c < 300)) {
+        if (current_action >= 150 && current_action <= 157 &&
+            ((current_action > 299 && result_180 != 0 && result_180 != 3) ||
+                current_action < 300)) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 696);
             return 1;
@@ -459,7 +459,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
 
     if (window_value <= lookup_command_gate_value(692) &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 3) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -470,7 +470,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
 
     if (window_value <= lookup_command_gate_value(693) &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 4) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -481,7 +481,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
 
     if (window_value <= lookup_command_gate_value(694) &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 5) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);

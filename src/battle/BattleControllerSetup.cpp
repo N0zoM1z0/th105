@@ -66,10 +66,10 @@ void BattleController::prepare_match_roster_470060()
 
     fighter_0c->reset_for_roster_45e040(fighter_10);
     g_global_battle_setup_state.copy_roster_metadata(
-        &fighter_0c->x_ec,
-        &fighter_0c->y_f0,
-        &fighter_10->x_ec,
-        &fighter_10->y_f0);
+        &fighter_0c->position_x,
+        &fighter_0c->position_y,
+        &fighter_10->position_x,
+        &fighter_10->position_y);
     frame_counter_04 = 0;
     *reinterpret_cast<int *>(unknown_08) = 0;
     fighter_0c->health_174 = fighter_0c->max_health_176;

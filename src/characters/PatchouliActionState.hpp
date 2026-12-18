@@ -48,87 +48,87 @@ public:
     __forceinline void idle_motion() {
         if(!byte_47e)zero_motion();
         else {
-        if(velocity_x_f4>0.0f) {
-            velocity_x_f4=static_cast<float>(velocity_x_f4-0.5);
-            if(velocity_x_f4<0.0f){zero_motion();byte_47e=0;}
+        if(velocity_x>0.0f) {
+            velocity_x=static_cast<float>(velocity_x-0.5);
+            if(velocity_x<0.0f){zero_motion();byte_47e=0;}
         }
-        if(velocity_x_f4<0.0f) {
-            velocity_x_f4=static_cast<float>(velocity_x_f4+0.5);
-            if(velocity_x_f4>0.0f){zero_motion();byte_47e=0;}
+        if(velocity_x<0.0f) {
+            velocity_x=static_cast<float>(velocity_x+0.5);
+            if(velocity_x>0.0f){zero_motion();byte_47e=0;}
         }
         }
     }
     __forceinline void ground_face() {
-        if(x_ec>static_cast<double>(related_170->x_ec))facing_104=-1;
-        if(x_ec<static_cast<double>(related_170->x_ec))facing_104=1;
+        if(position_x>static_cast<double>(opponent->position_x))facing=-1;
+        if(position_x<static_cast<double>(opponent->position_x))facing=1;
     }
     __forceinline void dash_dust(bool reverse) {
-        double base=x_ec+50.0;
+        double base=position_x+50.0;
         effect(124,static_cast<float>(base-static_cast<float>(patchouli_random_u32()%100u)),
-               static_cast<float>(static_cast<float>(patchouli_random_u32()%200u)+y_f0),reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104),1);
+               static_cast<float>(static_cast<float>(patchouli_random_u32()%200u)+position_y),reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
     }
     __forceinline void dash_effects(bool reverse,double height,bool ahead) {
-        effect(125,ahead?80*static_cast<signed char>(reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104))+x_ec:x_ec,
-               y_f0+height,reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104),1);
-        effect(126,x_ec,y_f0+height,
-               reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104),1);
+        effect(125,ahead?80*static_cast<signed char>(reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing))+position_x:position_x,
+               position_y+height,reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
+        effect(126,position_x,position_y+height,
+               reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
         event(31);
     }
     __forceinline void release_flight(int sequence) {
-        if(static_cast<unsigned char>(facing_104)==1) {
-            if(x_ec>related_170->x_ec) {
-                facing_104=-1;velocity_x_f4=-velocity_x_f4;
+        if(static_cast<unsigned char>(facing)==1) {
+            if(position_x>opponent->position_x) {
+                facing=-1;velocity_x=-velocity_x;
                 select_sequence(sequence);
             } else select_sequence(sequence);
         } else {
-            if(x_ec<related_170->x_ec) {
-                facing_104=-facing_104;
-                velocity_x_f4=-velocity_x_f4;
+            if(position_x<opponent->position_x) {
+                facing=-facing;
+                velocity_x=-velocity_x;
                 select_sequence(sequence);
             } else select_sequence(sequence);
         }
     }
 
     __forceinline void spawn_offset(int object,int xoff,double yoff,float *p,int count) {
-        int direction=static_cast<unsigned char>(facing_104);
-        float y=yoff==0.0?y_f0:(yoff<0.0?static_cast<float>(y_f0-(-yoff)):static_cast<float>(y_f0+yoff));
-        float x=xoff==0?x_ec:(xoff<0?
-            static_cast<float>(x_ec-static_cast<float>(-xoff*static_cast<signed char>(direction))):
-            static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(x_ec)));
+        int direction=static_cast<unsigned char>(facing);
+        float y=yoff==0.0?position_y:(yoff<0.0?static_cast<float>(position_y-(-yoff)):static_cast<float>(position_y+yoff));
+        float x=xoff==0?position_x:(xoff<0?
+            static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction))):
+            static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x)));
         spawn(object,x,y,direction,1,p,count);
     }
     __forceinline void ring820_ground(float *p,int xoff) {
         for(int angle=0;angle<360;angle+=45) {
             p[0]=static_cast<float>(patchouli_random(30)+angle);
             if(p[0]<0.0f || p[0]<180.0f)word_730=1;else word_730=-1;
-            spawn(820,patchouli_cosine(-p[0])*50.0+x_ec+static_cast<float>(xoff*facing_104),
-                  patchouli_sine(-p[0])*50.0*0.25+y_f0,
-                  static_cast<unsigned char>(facing_104),static_cast<unsigned char>(word_730),p,3);
+            spawn(820,patchouli_cosine(-p[0])*50.0+position_x+static_cast<float>(xoff*facing),
+                  patchouli_sine(-p[0])*50.0*0.25+position_y,
+                  static_cast<unsigned char>(facing),static_cast<unsigned char>(word_730),p,3);
         }
     }
 
     __forceinline void aim(float low,float high) {
-        float dx=static_cast<float>((related_170->x_ec-x_ec)*static_cast<double>(facing_104));
-        field_744=-patchouli_atan(related_170->y_f0-y_f0,dx);
+        float dx=static_cast<float>((opponent->position_x-position_x)*static_cast<double>(facing));
+        field_744=-patchouli_atan(opponent->position_y-position_y,dx);
         if(field_744<low)field_744=low;
         if(field_744>high)field_744=high;
     }
     __forceinline void charge_effect(int xoff,double height) {
-        int direction=static_cast<unsigned char>(facing_104);
-        float y=static_cast<float>(y_f0+height);
-        float x=xoff<0?static_cast<float>(x_ec-static_cast<float>(-xoff*static_cast<signed char>(direction))):
-            static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(x_ec));
+        int direction=static_cast<unsigned char>(facing);
+        float y=static_cast<float>(position_y+height);
+        float x=xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction))):
+            static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x));
         effect(62,x,y,direction,1);next_sequence_block();
     }
     __forceinline void fan800_emit(int xoff,double height,double spread) {
-        field_180=1;phase_counter(10);
+        collision_result=1;phase_counter(10);
         float p[3]={static_cast<float>(-15*word_732+static_cast<double>(field_744)+spread),12.0f,0.0f};
         spawn_offset(800,xoff,height,p,3);dispatch_character_wave_handle(0);++word_732;
     }
     __forceinline void ground_fan_tick(int xoff,double height) {
         if(word_730>0) {
             ++word_730;
-            if(!sequence_index_13e) {
+            if(!sequence_index) {
                 if(word_730%3==1 && word_732<3)fan800_emit(xoff,height,15.0);
             } else if(word_730%3==1 && word_732<5)fan800_emit(xoff,height,30.0);
         }
@@ -136,17 +136,17 @@ public:
     __forceinline void air_fan_tick(int xoff,double height) {
         if(word_730>0) {
             ++word_730;
-            if(!sequence_index_13e && word_730%3==1 && word_732<3)fan800_emit(xoff,height,15.0);
-            if(sequence_index_13e==1 && word_730%3==1 && word_732<5)fan800_emit(xoff,height,30.0);
+            if(!sequence_index && word_730%3==1 && word_732<3)fan800_emit(xoff,height,15.0);
+            if(sequence_index==1 && word_730%3==1 && word_732<5)fan800_emit(xoff,height,30.0);
         }
     }
     __forceinline void air_fan_motion() {
-        if(sequence_index_13e==2)landing();
+        if(sequence_index==2)landing();
         if(!field_6c0)byte_750=0;
-        if(sequence_index_13e<=1) {
-            velocity_y_f8-=acceleration_y_100;
+        if(sequence_index<=1) {
+            velocity_y-=acceleration_y;
             if(static_cast<unsigned char>(crossed())) {
-                zero_motion();select_sequence(2);y_f0=patchouli_surface(this);
+                zero_motion();select_sequence(2);position_y=patchouli_surface(this);
             }
         }
     }
@@ -154,14 +154,14 @@ public:
     __forceinline void burst800(int xoff,double height) {
         if(word_730>0) {
         word_730=0;
-        if(!sequence_index_13e) {
-            float p[3];float n=0.0f;field_180=1;
+        if(!sequence_index) {
+            float p[3];float n=0.0f;collision_result=1;
             for(;n<4.0f;n=static_cast<float>(n+1.0)) {
                 p[0]=static_cast<float>(n*40.0-60.0);p[1]=15.0f;p[2]=2.0f;
                 spawn_offset(800,xoff,height,p,3);
             }
         } else {
-            float p[3];float n=0.0f;field_180=1;
+            float p[3];float n=0.0f;collision_result=1;
             for(;n<7.0f;n=static_cast<float>(n+1.0)) {
                 p[0]=static_cast<float>(n*25.0-75.0);p[1]=15.0f;p[2]=2.0f;
                 spawn_offset(800,xoff,height,p,3);
@@ -170,7 +170,7 @@ public:
         }
     }
     __forceinline void pair801_emit(int bound,double center,int xoff,double height) {
-        field_180=1;phase_counter(5);
+        collision_result=1;phase_counter(5);
         float p[3]={static_cast<float>(static_cast<float>(patchouli_random(bound))-center),25.0f,6.0f};
         spawn_offset(801,xoff,height,p,3);p[2]=7.0f;spawn_offset(801,xoff,height,p,3);
         dispatch_character_wave_handle(2);++word_732;
@@ -178,9 +178,9 @@ public:
     __forceinline void pair801_tick(int xoff,double height) {
         if(word_730>0) {
             ++word_730;
-            if(!sequence_index_13e) {
+            if(!sequence_index) {
                 if(word_730%2==1 && word_732<5)pair801_emit(16,8.0,xoff,height);
-            } else if(sequence_index_13e==1 && word_730%2==1 && word_732<10)pair801_emit(30,15.0,xoff,height);
+            } else if(sequence_index==1 && word_730%2==1 && word_732<10)pair801_emit(30,15.0,xoff,height);
         }
     }
     __forceinline void circle801() {
@@ -191,9 +191,9 @@ public:
 
     __forceinline void ground810_emit(float speed,float mode) {
         float p[3]={0.0f,speed,mode};spawn_offset(810,60,114.0,p,3);
-        int direction=static_cast<unsigned char>(facing_104);
-        effect(128,static_cast<float>(200*static_cast<signed char>(direction)+static_cast<double>(x_ec)),
-               y_f0,direction,-1);
+        int direction=static_cast<unsigned char>(facing);
+        effect(128,static_cast<float>(200*static_cast<signed char>(direction)+static_cast<double>(position_x)),
+               position_y,direction,-1);
     }
     __forceinline void ring820_surface(float *p) {
         for(int angle=0;angle<360;angle+=45) {
@@ -201,67 +201,67 @@ public:
             if(p[0]<0.0f || p[0]<180.0f)word_730=1;else word_730=-1;
             double wave=patchouli_sine(-p[0])*75.0*0.25;
             spawn(820,
-                patchouli_cosine(-p[0])*75.0+x_ec,
-                patchouli_surface(this)+wave,static_cast<unsigned char>(facing_104),static_cast<unsigned char>(word_730),p,3);
+                patchouli_cosine(-p[0])*75.0+position_x,
+                patchouli_surface(this)+wave,static_cast<unsigned char>(facing),static_cast<unsigned char>(word_730),p,3);
         }
     }
     __forceinline void orbit825(float *p) {
-        spawn(825,(patchouli_cosine(-p[0])*200.0-100.0)*facing_104+x_ec,
-              patchouli_sine(-p[0])*200.0+y_f0+100.0,
-              static_cast<unsigned char>(facing_104),1,p,3);
+        spawn(825,(patchouli_cosine(-p[0])*200.0-100.0)*facing+position_x,
+              patchouli_sine(-p[0])*200.0+position_y+100.0,
+              static_cast<unsigned char>(facing),1,p,3);
     }
 
     __forceinline void spell_flash(int xoff,double height,int outcome) {
         word_48a=40;event(23);
-        int direction=static_cast<unsigned char>(facing_104);float y=static_cast<float>(y_f0+height);
-        float x=xoff<0?static_cast<float>(x_ec-static_cast<float>(-xoff*static_cast<signed char>(direction))):
-            static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(x_ec));
+        int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+height);
+        float x=xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction))):
+            static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x));
         effect(115,x,y,direction,1);sequence_window(0,outcome,60);secondary_cycle();
     }
     __forceinline void orbit852(float *p,double radius) {
-        spawn(852,patchouli_cosine(-p[0])*radius*facing_104+x_ec,
-              patchouli_sine(p[0])*radius+(static_cast<double>(y_f0)+100.0),
-              static_cast<unsigned char>(facing_104),1,p,3);
+        spawn(852,patchouli_cosine(-p[0])*radius*facing+position_x,
+              patchouli_sine(p[0])*radius+(static_cast<double>(position_y)+100.0),
+              static_cast<unsigned char>(facing),1,p,3);
     }
 
     __forceinline bool entry(short seq) {
-        return !time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e==seq;
+        return !sequence_time && !frame_timer && !frame_index && sequence_index==seq;
     }
     __forceinline void reset_action_scratch() {
         reinterpret_cast<PatchouliActionScratch *>(reinterpret_cast<unsigned char *>(this)+4)->reset();
     }
     __forceinline void orbit900(float *p,float &angle) {
-        spawn(900,patchouli_cosine(-angle)*150.0*facing_104+x_ec,
-              patchouli_sine(-angle)*150.0+(static_cast<double>(y_f0)+100.0),
-              static_cast<unsigned char>(facing_104),1,p,3);
+        spawn(900,patchouli_cosine(-angle)*150.0*facing+position_x,
+              patchouli_sine(-angle)*150.0+(static_cast<double>(position_y)+100.0),
+              static_cast<unsigned char>(facing),1,p,3);
     }
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
-    signed char facing_104;
+    float acceleration_y;
+    signed char facing;
     unsigned char unknown_105[0x37];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char unknown_148[0x20];
-    PatchouliActionStateView * field_168;
+    PatchouliActionStateView * owner_fighter;
     unsigned char unknown_16c[0x4];
-    PatchouliActionStateView * related_170;
-    short word_174;
+    PatchouliActionStateView * opponent;
+    short health;
     unsigned char unknown_176[0x6];
-    unsigned char byte_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int field_180;
-    signed char byte_184;
+    int collision_result;
+    signed char remaining_hits;
     unsigned char unknown_185[0x1];
-    short word_186;
+    short hit_stop;
     unsigned char unknown_188[0x2f6];
     unsigned char byte_47e;
     unsigned char byte_47f;
@@ -329,24 +329,24 @@ public:
     float field_7b4;
 };
 
-typedef char check_x_ec[offsetof(PatchouliActionStateView,x_ec)==0xec?1:-1];
-typedef char check_y_f0[offsetof(PatchouliActionStateView,y_f0)==0xf0?1:-1];
-typedef char check_velocity_x_f4[offsetof(PatchouliActionStateView,velocity_x_f4)==0xf4?1:-1];
-typedef char check_velocity_y_f8[offsetof(PatchouliActionStateView,velocity_y_f8)==0xf8?1:-1];
-typedef char check_acceleration_y_100[offsetof(PatchouliActionStateView,acceleration_y_100)==0x100?1:-1];
-typedef char check_facing_104[offsetof(PatchouliActionStateView,facing_104)==0x104?1:-1];
-typedef char check_action_id_13c[offsetof(PatchouliActionStateView,action_id_13c)==0x13c?1:-1];
-typedef char check_sequence_index_13e[offsetof(PatchouliActionStateView,sequence_index_13e)==0x13e?1:-1];
-typedef char check_frame_index_140[offsetof(PatchouliActionStateView,frame_index_140)==0x140?1:-1];
-typedef char check_frame_timer_142[offsetof(PatchouliActionStateView,frame_timer_142)==0x142?1:-1];
-typedef char check_time_counter_144[offsetof(PatchouliActionStateView,time_counter_144)==0x144?1:-1];
-typedef char check_field_168[offsetof(PatchouliActionStateView,field_168)==0x168?1:-1];
-typedef char check_related_170[offsetof(PatchouliActionStateView,related_170)==0x170?1:-1];
-typedef char check_word_174[offsetof(PatchouliActionStateView,word_174)==0x174?1:-1];
-typedef char check_byte_17c[offsetof(PatchouliActionStateView,byte_17c)==0x17c?1:-1];
-typedef char check_field_180[offsetof(PatchouliActionStateView,field_180)==0x180?1:-1];
-typedef char check_byte_184[offsetof(PatchouliActionStateView,byte_184)==0x184?1:-1];
-typedef char check_word_186[offsetof(PatchouliActionStateView,word_186)==0x186?1:-1];
+typedef char check_x_ec[offsetof(PatchouliActionStateView,position_x)==0xec?1:-1];
+typedef char check_y_f0[offsetof(PatchouliActionStateView,position_y)==0xf0?1:-1];
+typedef char check_velocity_x_f4[offsetof(PatchouliActionStateView,velocity_x)==0xf4?1:-1];
+typedef char check_velocity_y_f8[offsetof(PatchouliActionStateView,velocity_y)==0xf8?1:-1];
+typedef char check_acceleration_y_100[offsetof(PatchouliActionStateView,acceleration_y)==0x100?1:-1];
+typedef char check_facing_104[offsetof(PatchouliActionStateView,facing)==0x104?1:-1];
+typedef char check_action_id_13c[offsetof(PatchouliActionStateView,current_action)==0x13c?1:-1];
+typedef char check_sequence_index_13e[offsetof(PatchouliActionStateView,sequence_index)==0x13e?1:-1];
+typedef char check_frame_index_140[offsetof(PatchouliActionStateView,frame_index)==0x140?1:-1];
+typedef char check_frame_timer_142[offsetof(PatchouliActionStateView,frame_timer)==0x142?1:-1];
+typedef char check_time_counter_144[offsetof(PatchouliActionStateView,sequence_time)==0x144?1:-1];
+typedef char check_field_168[offsetof(PatchouliActionStateView,owner_fighter)==0x168?1:-1];
+typedef char check_related_170[offsetof(PatchouliActionStateView,opponent)==0x170?1:-1];
+typedef char check_word_174[offsetof(PatchouliActionStateView,health)==0x174?1:-1];
+typedef char check_byte_17c[offsetof(PatchouliActionStateView,skill_index)==0x17c?1:-1];
+typedef char check_field_180[offsetof(PatchouliActionStateView,collision_result)==0x180?1:-1];
+typedef char check_byte_184[offsetof(PatchouliActionStateView,remaining_hits)==0x184?1:-1];
+typedef char check_word_186[offsetof(PatchouliActionStateView,hit_stop)==0x186?1:-1];
 typedef char check_byte_47e[offsetof(PatchouliActionStateView,byte_47e)==0x47e?1:-1];
 typedef char check_byte_47f[offsetof(PatchouliActionStateView,byte_47f)==0x47f?1:-1];
 typedef char check_word_482[offsetof(PatchouliActionStateView,word_482)==0x482?1:-1];

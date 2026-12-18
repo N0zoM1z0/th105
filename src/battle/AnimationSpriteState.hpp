@@ -7,32 +7,46 @@
 // its own; AnimationObjectBase resets the state after the sprite member has
 // completed construction.
 struct AnimationSpriteState {
-    CEffectSprite sprite_000;
-    float object_x_0e8;
-    float object_y_0ec;
-    unsigned char unknown_0f0[0x10];
-    signed char object_facing_100;
+    CEffectSprite sprite;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
+    float acceleration_x;
+    float acceleration_y;
+    signed char facing;
     unsigned char unknown_101[0x03];
-    float reset_zero_104;
-    float reset_zero_108;
+    // Offset of the scale and rotation center from the frame pivot.
+    float center_x;
+    float center_y;
     union {
-        unsigned int color_10c;
+        unsigned int color;
         struct {
-            unsigned char color_b_10c;
-            unsigned char color_g_10d;
-            unsigned char color_r_10e;
-            unsigned char color_a_10f;
+            unsigned char color_blue;
+            unsigned char color_green;
+            unsigned char color_red;
+            unsigned char color_alpha;
         };
     };
-    int reset_zero_110;
-    unsigned char unknown_114[0x04];
-    float reset_one_118;
-    float reset_one_11c;
-    float reset_zero_120;
-    float reset_zero_124;
-    float reset_zero_128;
+    // 0 plain, 1 grayscale, 3 tint with alpha, 4 tint, 5 grayscale tint.
+    int color_mode;
+    union {
+        unsigned int tint;
+        struct {
+            unsigned char tint_blue;
+            unsigned char tint_green;
+            unsigned char tint_red;
+            unsigned char tint_alpha;
+        };
+    };
+    float scale_x;
+    float scale_y;
+    float rotation_x;
+    float rotation_y;
+    float rotation_z;
 };
 typedef char AnimationSpriteState_size[sizeof(AnimationSpriteState) == 0x12c ? 1 : -1];
-typedef char AnimationSpriteState_position_offset[offsetof(AnimationSpriteState, object_x_0e8) == 0xe8 ? 1 : -1];
-typedef char AnimationSpriteState_facing_offset[offsetof(AnimationSpriteState, object_facing_100) == 0x100 ? 1 : -1];
-typedef char AnimationSpriteState_color_a_offset[offsetof(AnimationSpriteState, color_a_10f) == 0x10f ? 1 : -1];
+typedef char AnimationSpriteState_position_offset[offsetof(AnimationSpriteState, position_x) == 0xe8 ? 1 : -1];
+typedef char AnimationSpriteState_facing_offset[offsetof(AnimationSpriteState, facing) == 0x100 ? 1 : -1];
+typedef char AnimationSpriteState_scale_offset[offsetof(AnimationSpriteState, scale_x) == 0x118 ? 1 : -1];
+typedef char AnimationSpriteState_color_a_offset[offsetof(AnimationSpriteState, color_alpha) == 0x10f ? 1 : -1];

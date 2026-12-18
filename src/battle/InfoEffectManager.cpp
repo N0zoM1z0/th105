@@ -14,9 +14,9 @@ InfoEffectObject *CEffectManager<InfoEffectObject>::spawn_effect(
     view->manager_anchor_130 = reinterpret_cast<unsigned char *>(this) + 0x64;
     view->manager_anchor_160 = reinterpret_cast<unsigned char *>(this) + 0x88;
     view->set_effect_id_08(effect_id);
-    view->x_0ec = x;
-    view->y_0f0 = y;
-    view->facing_104 = facing;
+    view->position_x = x;
+    view->position_y = y;
+    view->facing = facing;
     view->spawn_flag_16c = spawn_flag;
     view->finalize_3c();
     return object;

@@ -21,13 +21,13 @@ unsigned char Yukari::try_dispatch_mirrored_gate_actions_200_201(
     int action_201_override)
 {
     int const first_flags = field_724;
-    if ((((first_flags & 1) != 0 && facing_104 == 1) ||
-         ((first_flags & 2) != 0 && facing_104 == 0xff) ||
+    if ((((first_flags & 1) != 0 && facing == 1) ||
+         ((first_flags & 2) != 0 && facing == 0xff) ||
          (static_cast<unsigned>(field_6c8) > 0 && field_6b8 == 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) > 0)) &&
-        action_id_13c != 204 &&
+          field_6b4 * static_cast<signed char>(facing) > 0)) &&
+        current_action != 204 &&
         window_value <= lookup_command_gate_value(200)) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -37,19 +37,19 @@ unsigned char Yukari::try_dispatch_mirrored_gate_actions_200_201(
     }
 
     int const second_flags = field_724;
-    if ((((second_flags & 2) != 0 && facing_104 == 1) ||
-         ((second_flags & 1) != 0 && facing_104 == 0xff) ||
+    if ((((second_flags & 2) != 0 && facing == 1) ||
+         ((second_flags & 1) != 0 && facing == 0xff) ||
          (static_cast<unsigned>(field_6c8) > 0 && field_6b8 == 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) < 0)) &&
+          field_6b4 * static_cast<signed char>(facing) < 0)) &&
         (window_value <= lookup_command_gate_value(201) ||
          action_201_override != 0)) {
-        short const state = action_id_13c;
+        short const state = current_action;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             call_fighter_vslot(this, 2, 201);
             if (static_cast<unsigned char>(classify_fighter_x_boundary()) ==
-                facing_104) {
+                facing) {
                 call_fighter_vslot(this, 3, 4);
             }
             return 1;

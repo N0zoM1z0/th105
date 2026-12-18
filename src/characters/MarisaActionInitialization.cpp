@@ -5,23 +5,23 @@ namespace th105 {
 
 void MarisaActionEntryView::initialize_action_entry()
 {
-    switch (action_id_13c) {
+    switch (current_action) {
     case 4:
-        velocity_x_f4 = 6.0f;
+        velocity_x = 6.0f;
         return;
 
     case 5:
-        velocity_x_f4 = -5.0f;
+        velocity_x = -5.0f;
         return;
 
     case 214:
         reinterpret_cast<MarisaEntryScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
-        velocity_x_f4 = 0;
+        velocity_x = 0;
         field_736 = 0;
-        velocity_y_f8 = 0;
-        acceleration_y_100 = 0.6f;
-        field_108 = 0;
-        field_10c = 95.0f;
+        velocity_y = 0;
+        acceleration_y = 0.6f;
+        center_x = 0;
+        center_y = 95.0f;
         field_73c = 12.0f;
         field_74c = 0;
         return;
@@ -34,75 +34,75 @@ void MarisaActionEntryView::initialize_action_entry()
         if (field_47e == 0) {
             zero_motion();
         }
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         return;
 
     case 302:
         if (field_47e == 0) {
             zero_motion();
         }
-        phase_state_180 = 0;
+        collision_result = 0;
         field_47e = 0;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         field_750 = 1;
         return;
 
     case 304:
         field_47e = 0;
-        phase_index_184 = 1;
-        phase_state_180 = 0;
+        remaining_hits = 1;
+        collision_result = 0;
         zero_motion();
         field_750 = 1;
         return;
 
     case 305:
-        velocity_y_f8 = 0;
+        velocity_y = 0;
         field_47e = 0;
-        phase_state_180 = 0;
-        velocity_x_f4 = 17.5f;
-        phase_index_184 = 1;
-        acceleration_y_100 = 0;
+        collision_result = 0;
+        velocity_x = 17.5f;
+        remaining_hits = 1;
+        acceleration_y = 0;
         return;
 
     case 306:
         field_730 = 0;
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         return;
 
     case 307:
     case 308:
-        phase_index_184 = 1;
-        phase_state_180 = 0;
+        remaining_hits = 1;
+        collision_result = 0;
         field_750 = 1;
         return;
 
     case 309:
-        phase_index_184 = 1;
-        phase_state_180 = 0;
+        remaining_hits = 1;
+        collision_result = 0;
         field_750 = 1;
         zero_motion();
         return;
 
     case 310:
         field_730 = 0;
-        acceleration_y_100 = 0.5f;
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        acceleration_y = 0.5f;
+        collision_result = 0;
+        remaining_hits = 1;
         return;
 
     case 320:
         field_47e = 0;
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         return;
 
     case 400:
     case 401:
     case 402:
     case 411:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_736 = 0;
         field_732 = 0;
@@ -113,35 +113,35 @@ void MarisaActionEntryView::initialize_action_entry()
     case 404:
     case 406:
     case 415:
-        phase_state_180 = 0;
+        collision_result = 0;
         field_730 = 0;
         field_732 = 0;
         field_736 = 0;
         field_750 = 1;
-        acceleration_y_100 = 0;
-        velocity_x_f4 *= 0.2f;
-        velocity_y_f8 *= 0.2f;
+        acceleration_y = 0;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 408:
-        velocity_x_f4 = 17.5f;
+        velocity_x = 17.5f;
         field_47e = 0;
         field_730 = 0;
-        phase_state_180 = 0;
-        velocity_y_f8 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        velocity_y = 0;
+        remaining_hits = 1;
         return;
 
     case 409:
         field_47e = 0;
-        acceleration_y_100 = 0.35f;
+        acceleration_y = 0.35f;
         field_730 = 0;
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         return;
 
     case 410:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -151,7 +151,7 @@ void MarisaActionEntryView::initialize_action_entry()
         return;
 
     case 412:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -160,35 +160,35 @@ void MarisaActionEntryView::initialize_action_entry()
         return;
 
     case 414:
-        acceleration_y_100 = 0;
-        phase_state_180 = 0;
-        velocity_x_f4 *= 0.2f;
+        acceleration_y = 0;
+        collision_result = 0;
+        velocity_x *= 0.2f;
         field_730 = 0;
         field_732 = 0;
         field_736 = 0;
         field_738 = 0;
         field_750 = 1;
-        velocity_y_f8 *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 416:
-        phase_state_180 = 0;
+        collision_result = 0;
         field_738 = 0;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         return;
 
     case 418:
-        velocity_x_f4 = 17.5f;
+        velocity_x = 17.5f;
         if (field_47e == 0) {
             zero_motion();
         }
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         return;
 
     case 420:
     case 421:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -198,20 +198,20 @@ void MarisaActionEntryView::initialize_action_entry()
         return;
 
     case 422:
-        acceleration_y_100 = 0;
-        phase_state_180 = 0;
-        velocity_x_f4 *= 0.2f;
+        acceleration_y = 0;
+        collision_result = 0;
+        velocity_x *= 0.2f;
         field_730 = 0;
         field_732 = 0;
         field_736 = 0;
         field_7a8 = 0;
         field_7a4 = 0;
-        velocity_y_f8 *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 430:
     case 431:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -222,94 +222,94 @@ void MarisaActionEntryView::initialize_action_entry()
         return;
 
     case 432:
-        acceleration_y_100 = 0;
-        phase_state_180 = 0;
-        velocity_x_f4 *= 0.2f;
+        acceleration_y = 0;
+        collision_result = 0;
+        velocity_x *= 0.2f;
         field_730 = 0;
         field_732 = 0;
         field_736 = 0;
         field_738 = 0;
         field_7a8 = 0;
         field_7a4 = 0;
-        velocity_y_f8 *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 500:
-        field_17c = 0;
+        skill_index = 0;
         zero_motion();
-        phase_state_180 = 0;
-        acceleration_y_100 = 0.55f;
+        collision_result = 0;
+        acceleration_y = 0.55f;
         field_47e = 0;
         field_730 = 0;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         return;
 
     case 504:
-        field_17c = 0;
+        skill_index = 0;
         zero_motion();
-        velocity_x_f4 = 10.0f;
+        velocity_x = 10.0f;
         field_47e = 0;
-        velocity_y_f8 = 10.0f;
+        velocity_y = 10.0f;
         field_730 = 0;
-        phase_index_184 = 1;
-        acceleration_y_100 = 0.55f;
-        phase_state_180 = 1;
+        remaining_hits = 1;
+        acceleration_y = 0.55f;
+        collision_result = 1;
         return;
 
     case 505:
     case 506:
-        field_17c = 4;
+        skill_index = 4;
         zero_motion();
         field_47e = 0;
         field_730 = 0;
-        phase_index_184 = 1;
-        phase_state_180 = 1;
+        remaining_hits = 1;
+        collision_result = 1;
         return;
 
     case 510:
     case 512:
-        field_17c = 8;
+        skill_index = 8;
         zero_motion();
         field_73c = 0;
-        phase_index_184 = 0;
-        phase_state_180 = 0;
+        remaining_hits = 0;
+        collision_result = 0;
         field_47e = 0;
         return;
 
     case 520:
     case 521:
-        field_17c = 1;
+        skill_index = 1;
         zero_motion();
-        phase_index_184 = 99;
-        phase_state_180 = 0;
+        remaining_hits = 99;
+        collision_result = 0;
         field_47e = 0;
         field_730 = 0;
         return;
 
     case 525:
     case 526:
-        field_17c = 5;
+        skill_index = 5;
         zero_motion();
-        phase_index_184 = 0;
-        phase_state_180 = 0;
+        remaining_hits = 0;
+        collision_result = 0;
         field_47e = 0;
         field_730 = 0;
         return;
 
     case 530:
     case 531:
-        field_17c = 9;
+        skill_index = 9;
         zero_motion();
-        phase_index_184 = 0;
-        phase_state_180 = 0;
+        remaining_hits = 0;
+        collision_result = 0;
         field_47e = 0;
         field_730 = 0;
         return;
 
     case 540:
     case 541:
-        field_17c = 2;
-        phase_state_180 = 0;
+        skill_index = 2;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -319,15 +319,15 @@ void MarisaActionEntryView::initialize_action_entry()
         return;
 
     case 542:
-        field_17c = 2;
-        phase_index_184 = 1;
-        phase_state_180 = 0;
+        skill_index = 2;
+        remaining_hits = 1;
+        collision_result = 0;
         field_750 = 0;
         return;
 
     case 545:
-        field_17c = 6;
-        phase_state_180 = 0;
+        skill_index = 6;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -337,16 +337,16 @@ void MarisaActionEntryView::initialize_action_entry()
         return;
 
     case 547:
-        field_17c = 6;
-        phase_index_184 = 1;
-        phase_state_180 = 0;
+        skill_index = 6;
+        remaining_hits = 1;
+        collision_result = 0;
         field_750 = 0;
         return;
 
     case 550:
     case 551:
-        field_17c = 10;
-        phase_state_180 = 0;
+        skill_index = 10;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -357,8 +357,8 @@ void MarisaActionEntryView::initialize_action_entry()
 
     case 560:
     case 561:
-        field_17c = 3;
-        phase_state_180 = 0;
+        skill_index = 3;
+        collision_result = 0;
         zero_motion();
         field_736 = 0;
         field_732 = 0;
@@ -368,21 +368,21 @@ void MarisaActionEntryView::initialize_action_entry()
 
     case 562:
     case 563:
-        field_17c = 3;
-        phase_state_180 = 0;
+        skill_index = 3;
+        collision_result = 0;
         field_730 = 0;
         field_732 = 0;
         field_736 = 0;
         field_750 = 1;
-        acceleration_y_100 = 0;
-        velocity_x_f4 *= 0.2f;
-        velocity_y_f8 *= 0.2f;
+        acceleration_y = 0;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 565:
     case 566:
-        field_17c = 7;
-        phase_state_180 = 0;
+        skill_index = 7;
+        collision_result = 0;
         zero_motion();
         field_736 = 0;
         field_732 = 0;
@@ -392,21 +392,21 @@ void MarisaActionEntryView::initialize_action_entry()
 
     case 567:
     case 568:
-        field_17c = 7;
-        phase_state_180 = 0;
+        skill_index = 7;
+        collision_result = 0;
         field_730 = 0;
         field_732 = 0;
         field_736 = 0;
         field_750 = 1;
-        acceleration_y_100 = 0;
-        velocity_x_f4 *= 0.2f;
-        velocity_y_f8 *= 0.2f;
+        acceleration_y = 0;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 570:
     case 571:
-        field_17c = 11;
-        phase_state_180 = 0;
+        skill_index = 11;
+        collision_result = 0;
         zero_motion();
         field_736 = 0;
         field_732 = 0;
@@ -416,19 +416,19 @@ void MarisaActionEntryView::initialize_action_entry()
 
     case 572:
     case 573:
-        field_17c = 11;
-        phase_state_180 = 0;
+        skill_index = 11;
+        collision_result = 0;
         field_730 = 0;
         field_732 = 0;
         field_736 = 0;
         field_750 = 1;
-        acceleration_y_100 = 0;
-        velocity_x_f4 *= 0.2f;
-        velocity_y_f8 *= 0.2f;
+        acceleration_y = 0;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 599:
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -445,7 +445,7 @@ void MarisaActionEntryView::initialize_action_entry()
     case 658:
         field_730 = 0;
         field_732 = 0;
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         return;
 
@@ -453,21 +453,21 @@ void MarisaActionEntryView::initialize_action_entry()
         float payload[3];
         field_730 = 0;
         field_732 = 0;
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) == 0) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10.0f;
-            spawn_owned_object(853, x_ec, y_f0, facing_104, -1, payload, 3);
+            spawn_owned_object(853, position_x, position_y, facing, -1, payload, 3);
         }
         return;
     }
 
     case 605:
         field_730 = 0;
-        phase_state_180 = 0;
-        phase_index_184 = 6;
+        collision_result = 0;
+        remaining_hits = 6;
         zero_motion();
         field_732 = 0;
         field_734 = 0;
@@ -475,8 +475,8 @@ void MarisaActionEntryView::initialize_action_entry()
 
     case 606:
         zero_motion();
-        phase_index_184 = 99;
-        phase_state_180 = 0;
+        remaining_hits = 99;
+        collision_result = 0;
         field_47e = 0;
         field_730 = 0;
         return;
@@ -489,7 +489,7 @@ void MarisaActionEntryView::initialize_action_entry()
 
     case 612:
     case 615:
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         field_738 = 0;
         field_736 = 0;
@@ -499,7 +499,7 @@ void MarisaActionEntryView::initialize_action_entry()
         return;
 
     case 613:
-        phase_state_180 = 0;
+        collision_result = 0;
         field_750 = 1;
         return;
 
@@ -551,10 +551,10 @@ void MarisaActionEntryView::initialize_action_entry()
     case 798:
         dispatch_character_wave_handle(5);
         zero_motion();
-        velocity_x_f4 = 15.0f;
+        velocity_x = 15.0f;
         field_730 = 0;
-        velocity_y_f8 = 0;
-        acceleration_y_100 = 0.5f;
+        velocity_y = 0;
+        acceleration_y = 0.5f;
         return;
 
     default:

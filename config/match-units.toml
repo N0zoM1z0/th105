@@ -927,7 +927,7 @@ rel32_targets = [
   "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
   "_memset=0x0068A440",
   "?reset_runtime_state_469f40@EventEffectStateData@th105@@QAEXXZ=0x00469F40",
-  "?select_pair_mode_434780@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+  "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
   "?reset@PairInputState@th105@@QAEXXZ=0x00428030",
 ]
 dir32_targets = [
@@ -937,7 +937,7 @@ dir32_targets = [
   "?g_effect_sink@th105@@3PAUEffectSink@1@A=?g_effect_sink@th105@@3PAUEffectSink@1@A",
   "?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
   "?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_event_effect_state@th105@@3PAUEventEffectStateView@1@A",
-  "?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA",
+  "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
   "?g_pair_input_state@th105@@3PAUPairInputState@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
 ]
 
@@ -1827,7 +1827,7 @@ rel32_targets = [
   "?is_state_13c_in_32_95@th105@@YI_NPAUFighter@1@@Z=0x0045E0E0",
   "?step@FighterEmbeddedState3d0@th105@@QAEXXZ=0x004652F0",
 ]
-dir32_targets = ["?g_fighter_state_4b8_default@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA"]
+dir32_targets = ["?g_weather@th105@@3HA=?g_weather@th105@@3HA"]
 
 [[units.cross-v106a-fighter-continuity.functions]]
 address = "0x0045B300"
@@ -4512,7 +4512,7 @@ rel32_targets = [
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?zero_velocity_acceleration@AliceEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@AliceEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4692,7 +4692,7 @@ rel32_targets = [
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@SakuyaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@SakuyaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4716,7 +4716,7 @@ rel32_targets = [
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@ReimuEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@ReimuEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
   "?set_shared_second_target@ReimuEventView@th105@@QAEDDM@Z=0x00476AD0",
 ]
 dir32_targets = [
@@ -4741,7 +4741,7 @@ rel32_targets = [
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@MarisaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@MarisaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4765,7 +4765,7 @@ rel32_targets = [
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@PatchouliEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@PatchouliEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4789,7 +4789,7 @@ rel32_targets = [
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@YuyukoEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@YuyukoEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4814,7 +4814,7 @@ rel32_targets = [
   "?set_shared_second_target@KomachiEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@KomachiEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@KomachiEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4839,7 +4839,7 @@ rel32_targets = [
   "?set_shared_second_target@RemiliaEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@RemiliaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@RemiliaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4863,7 +4863,7 @@ rel32_targets = [
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@YoumuEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@YoumuEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4887,7 +4887,7 @@ rel32_targets = [
   "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@UdongeEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@UdongeEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4912,7 +4912,7 @@ rel32_targets = [
   "?set_shared_second_target@SuikaEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@SuikaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@SuikaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4937,7 +4937,7 @@ rel32_targets = [
   "?set_shared_second_target@AyaEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@AyaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@AyaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -4962,7 +4962,7 @@ rel32_targets = [
   "?set_shared_second_target@TenshiEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@TenshiEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@TenshiEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
   "?set_shared_scalar@TenshiEventView@th105@@QAEHM@Z=0x004359D0",
 ]
 dir32_targets = [
@@ -4989,7 +4989,7 @@ rel32_targets = [
   "?set_shared_second_target@IkuEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@IkuEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@IkuEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
   "?set_global_pair@EventSubobject130@th105@@QAEPAXMM@Z=0x00434E10",
 ]
 dir32_targets = [
@@ -5003,7 +5003,7 @@ source = "src/battle/EventSubobject130.cpp"
 object = "build/match-units/CrossV106a_EventSubobject130.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "TH105 1.06a EventSubobject130 helper family. Fourteen exact roster bridges establish the Fighter+0x130 receiver and trigger_global_effect call identity; nested lookup-as-first-argument evaluation naturally reproduces the target effect-call stack schedule. set_global_pair legitimately leaves ECX unused and writes exact-backed battle object manager +0x10C/+0x110."
+notes = "TH105 1.06a EventSubobject130 helper family. Fourteen exact roster bridges establish the Fighter+0x130 receiver and announce_weather call identity; nested lookup-as-first-argument evaluation naturally reproduces the target effect-call stack schedule. set_global_pair legitimately leaves ECX unused and writes exact-backed battle object manager +0x10C/+0x110."
 
 [[units.cross-v106a-event-subobject130.functions]]
 address = "0x00434E10"
@@ -5014,14 +5014,14 @@ dir32_targets = [
 
 [[units.cross-v106a-event-subobject130.functions]]
 address = "0x00434E90"
-symbol_base = "trigger_global_effect"
+symbol_base = "announce_weather"
 rel32_targets = [
   "?lookup_event_effect_record@th105@@YAHH@Z=0x0043C150",
   "?emit_effect@InfoEffectEmitterView@th105@@QAEPAVInfoEffectObject@@HMMHH@Z=0x0046E9D0",
   "?set_event_id@EventEffectStateData@th105@@QAEXH@Z=0x00469DF0",
 ]
 dir32_targets = [
-  "?g_event_effect_id@th105@@3HA=?g_event_effect_id@th105@@3HA",
+  "?g_announced_weather@th105@@3HA=?g_announced_weather@th105@@3HA",
   "?g_info_effect_emitter@th105@@3PAUInfoEffectEmitterView@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
   "?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_event_effect_state@th105@@3PAUEventEffectStateView@1@A",
   "__real@43a00000=__real@43a00000",
@@ -5038,13 +5038,13 @@ notes = "TH105 1.06a unused-receiver character-event forwarding family into Shar
 
 [[units.cross-v106a-event-subobject130.functions]]
 address = "0x00434E40"
-symbol_base = "trigger_secondary_event_effect"
+symbol_base = "announce_weather_forecast"
 rel32_targets = [
   "?lookup_event_effect_record@th105@@YAHH@Z=0x0043C150",
   "?emit_effect@InfoEffectEmitterView@th105@@QAEPAVInfoEffectObject@@HMMHH@Z=0x0046E9D0",
 ]
 dir32_targets = [
-  "?g_secondary_event_effect_id@th105@@3HA=?g_secondary_event_effect_id@th105@@3HA",
+  "?g_weather_forecast@th105@@3HA=?g_weather_forecast@th105@@3HA",
   "?g_info_effect_emitter@th105@@3PAUInfoEffectEmitterView@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
   "__real@43a00000=__real@43a00000",
   "__real@42000000=__real@42000000",
@@ -5233,7 +5233,7 @@ source = "src/battle/InfoEffectEmitter.cpp"
 object = "build/match-units/CrossV106a_InfoEffectEmitter.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "TH105 1.06a info-effect emitter facade. Exact trigger_global_effect resolves this member at 0x0046E9D0. The body forwards through the polymorphic subobject at this+4, vslot +0x0C, appending trailing zero; natural VC8 is 49/49 exact with no absolute relocation."
+notes = "TH105 1.06a info-effect emitter facade. Exact announce_weather resolves this member at 0x0046E9D0. The body forwards through the polymorphic subobject at this+4, vslot +0x0C, appending trailing zero; natural VC8 is 49/49 exact with no absolute relocation."
 
 [[units.cross-v106a-info-effect-emitter.functions]]
 address = "0x0046E9D0"
@@ -5248,17 +5248,17 @@ notes = "TH105 1.06a pair/event mode transition. Exact battle-pair initializatio
 
 [[units.cross-v106a-pair-embedded-mode.functions]]
 address = "0x00435CE0"
-symbol_base = "select_pair_mode_434780"
+symbol_base = "set_weather"
 rel32_targets = [
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?lookup_event_effect_record@th105@@YAHH@Z=0x0043C150",
   "?emit_effect@InfoEffectEmitterView@th105@@QAEPAVInfoEffectObject@@HMMHH@Z=0x0046E9D0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 dir32_targets = [
-  "?g_secondary_event_effect_id@th105@@3HA=?g_secondary_event_effect_id@th105@@3HA",
-  "?g_pair_mode_primary@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA",
+  "?g_weather_forecast@th105@@3HA=?g_weather_forecast@th105@@3HA",
+  "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
   "?g_info_effect_emitter@th105@@3PAUInfoEffectEmitterView@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
   "__real@43a00000=__real@43a00000",
   "__real@42000000=__real@42000000",
@@ -5276,11 +5276,11 @@ notes = "TH105 1.06a common Fighter event-cycle dispatcher. Cross-roster current
 address = "0x00473F90"
 symbol_base = "advance_secondary_event_effect_cycle"
 rel32_targets = [
-  "?trigger_secondary_event_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E40",
+  "?announce_weather_forecast@EventSubobject130@th105@@QAEXH@Z=0x00434E40",
 ]
 dir32_targets = [
-  "?g_pair_mode_primary@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA",
-  "?g_secondary_event_effect_id@th105@@3HA=?g_secondary_event_effect_id@th105@@3HA",
+  "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
+  "?g_weather_forecast@th105@@3HA=?g_weather_forecast@th105@@3HA",
 ]
 
 [units.cross-v106a-battle-manager-virtuals]
@@ -9887,7 +9887,7 @@ rel32_targets = [
 address = "0x00471580"
 symbol_base = "?update_presentation@CBattleManagerStory@th105@@UAEXXZ"
 rel32_targets = ["?update_presentation@CBattleManagerBase@th105@@UAEXXZ=0x0046B160"]
-dir32_targets = ["?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA"]
+dir32_targets = ["?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA"]
 
 [units.cross-v106a-roster-object-tracked-list]
 kind = "probe"
@@ -15457,7 +15457,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventStateSystemView@th105@@QAEEEM@Z=0x00427290",
   "?set_shared_second_target_476ad0@FighterSystemCommandView@th105@@QAEEEM@Z=0x00476AD0",
   "?set_target_28_enabled_2e@SharedEventStateSystemView@th105@@QAEEEM@Z=0x004272D0",
-  "?trigger_global_effect@FighterEvent130SystemView@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@FighterEvent130SystemView@th105@@QAEXH@Z=0x00434E90",
   "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
   "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
   "?set_global_pair@FighterEvent130SystemView@th105@@QAEXMM@Z=0x00434E10",
@@ -17396,8 +17396,8 @@ rel32_targets = [
   "?spawn_owned_object_via_manager@FighterSharedUpdate40View@th105@@QAEHHMMHEHH@Z=0x00465190",
 ]
 dir32_targets = [
-  "?g_fighter_state_4b8_default@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA",
-  "?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA",
+  "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
+  "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
 ]
 
 [units.gpt-web-udonge-control-mode]
@@ -17550,15 +17550,15 @@ rel32_targets = [
   "?stage_surface_height_at_x@th105@@YIMPAVCharacterExActionStateView@1@@Z=0x00435D60",
   "?copy_action_word_176_to_174@CharacterExActionStateView@th105@@QAEXXZ=0x0045B250",
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?select_pair_mode_434780@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+  "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?reset@FighterActionScratchView@th105@@QAEXXZ=0x00435110",
   "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = [
-  "?g_fighter_state_4b8_default@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA",
-  "?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA",
-  "?g_secondary_event_effect_id@th105@@3HA=?g_secondary_event_effect_id@th105@@3HA",
+  "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
+  "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
+  "?g_weather_forecast@th105@@3HA=?g_weather_forecast@th105@@3HA",
   "__real@0000000000000000=__real@0000000000000000",
   "__real@3e800000=__real@3e800000",
   "__real@3e82d82e=__real@3e82d82e",
@@ -18109,7 +18109,7 @@ rel32_targets = [
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?zero_velocity_acceleration@YukariEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@YukariEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
+  "?announce_weather@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
 ]
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
@@ -23805,7 +23805,7 @@ rel32_targets = [
 dir32_targets = [
     "?g_battle_stage@th105@@3EA=?g_battle_stage@th105@@3EA",
     "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
-    "?g_update_weather@th105@@3HA=_tenshi_object_update_006fa890",
+    "?g_announced_weather@th105@@3HA=?g_announced_weather@th105@@3HA",
     "__real@3c23d70a=_tenshi_object_update_006c4680",
     "__real@3d4ccccd=_tenshi_object_update_006c4668",
     "__real@3dcccccd=_tenshi_object_update_006c3450",
@@ -25789,7 +25789,7 @@ rel32_targets = [
  "?is_state_13c_below_32@th105@@YI_NPAX@Z=0x0045E0D0",
  "?is_state_13c_in_32_95@th105@@YI_NPAUFighter@1@@Z=0x0045E0E0",
  "?is_state_13c_in_96_c7@th105@@YIHPAUFighter@1@@Z=0x0045E100",
- "?select_pair_mode_434780@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+ "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
  "?rebind_selected_input_43b640@th105@@YAXHC@Z=0x0043B640",
  "?get_selected_input@th105@@YAPAVCInputManager@@I@Z=0x0043B010",
  "?get_selected_input_source@th105@@YACI@Z=0x0043B040",
@@ -25799,8 +25799,8 @@ rel32_targets = [
 dir32_targets = [
  "?g_scene_renderer@th105@@3PAUPracticeSceneView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
  "?g_battle_input_gate@th105@@3PAUPracticeBattlePolicyView@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
- "?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA",
- "?g_fighter_state_4b8_default@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA",
+ "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
+ "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
 ]
 
 [units.exact-first-practice-battle-policy.functions.switch_payload]
@@ -25883,7 +25883,7 @@ rel32_targets = [
  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
  "?is_menu_initial_press@th105@@YA_NHHHH@Z=0x0043ABD0",
- "?select_pair_mode_434780@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+ "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
  "?is_state_13c_in_32_95@th105@@YI_NPAUFighter@1@@Z=0x0045E0E0",
  "?advance_fighter_sequence_55c@Fighter@th105@@QAEXXZ=0x0045D040",
  "?set_sequence_mode@SpellDataOwner@th105@@QAEXE@Z=0x00432520",
@@ -25891,8 +25891,8 @@ rel32_targets = [
 ]
 dir32_targets = [
  "?g_scene_renderer@th105@@3PAULocalPracticeSceneView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
- "?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA",
- "?g_fighter_state_4b8_default@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA",
+ "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
+ "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
 ]
 
 [units.exact-first-info-combo-load]
@@ -33446,15 +33446,15 @@ notes = "Complete 472A70 battle event timer policy using current base layout and
 address = "0x00472A70"
 symbol_base = "?update_presentation@CBattleManager@th105@@UAEXXZ"
 rel32_targets = [
- "?select_pair_mode_434780@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
- "?trigger_secondary_event_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E40",
+ "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+ "?announce_weather_forecast@EventSubobject130@th105@@QAEXH@Z=0x00434E40",
  "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
  "?update_presentation@CBattleManagerBase@th105@@UAEXXZ=0x0046B160",
 ]
 dir32_targets = [
- "?g_pair_mode_primary@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA",
- "?g_secondary_event_effect_id@th105@@3HA=?g_secondary_event_effect_id@th105@@3HA",
- "?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA",
+ "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
+ "?g_weather_forecast@th105@@3HA=?g_weather_forecast@th105@@3HA",
+ "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
  "?g_pair_state@th105@@3HA=?g_pair_state@th105@@3HA",
 ]
 

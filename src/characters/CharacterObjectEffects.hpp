@@ -12,28 +12,28 @@ namespace th105 {
 // Concrete character objects continue beyond +0x377.
 struct CharacterObjectEffectEmitter {
     unsigned char unknown_000[0xec];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x08];
-    signed char facing_104;
+    signed char facing;
     unsigned char unknown_105[0x0e];
     unsigned char ping_pong_phase_113;
     unsigned char unknown_114[0x08];
-    float scale_x_11c;
-    float scale_y_120;
+    float scale_x;
+    float scale_y;
     unsigned char unknown_124[0x08];
-    float angle_12c;
+    float rotation_z;
     unsigned char unknown_130[0x0e];
     short update_mode_13e;
     unsigned char unknown_140[0x04];
-    int time_counter_144;
+    int sequence_time;
     unsigned char unknown_148[0x18];
     AnimationSequenceMap *sequence_tree_160;
     unsigned char unknown_164[0x08];
-    void *related_16c;
-    CharacterObjectEffectEmitter *target_170;
+    void *related_object;
+    CharacterObjectEffectEmitter *opponent;
     unsigned char unknown_174[0x1bc];
     int lifetime_330;
     unsigned char unknown_334[0x04];
@@ -95,9 +95,9 @@ typedef char CheckCharacterObjectEffectSecondaryRendererOffset[
 typedef char CheckCharacterObjectEffectOwnerOffset[
     offsetof(CharacterObjectEffectEmitter, owner_348) == 0x348 ? 1 : -1];
 typedef char CheckCharacterObjectEffectRelatedOffset[
-    offsetof(CharacterObjectEffectEmitter, related_16c) == 0x16c ? 1 : -1];
+    offsetof(CharacterObjectEffectEmitter, related_object) == 0x16c ? 1 : -1];
 typedef char CheckCharacterObjectEffectTargetOffset[
-    offsetof(CharacterObjectEffectEmitter, target_170) == 0x170 ? 1 : -1];
+    offsetof(CharacterObjectEffectEmitter, opponent) == 0x170 ? 1 : -1];
 typedef char CheckCharacterObjectEffectHeadingOffset[
     offsetof(CharacterObjectEffectEmitter, heading_340) == 0x340 ? 1 : -1];
 typedef char CheckCharacterObjectEffectModeOffset[

@@ -56,15 +56,15 @@ public:
     unsigned char flag_004;
     unsigned char flag_005;
     unsigned char unknown_006[2];
-    float battle_y_offset_138;
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
-    short frame_count_148;
+    float battle_y_offset;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
+    short sequence_frame_count;
     short field_14a;
-    short frame_limit_14c;
+    short frame_duration;
     short field_14e;
     void *frame_150;
     // Owned by replace_auxiliary_sprite45CD70:0x108, with CSpriteEx at zero.
@@ -89,47 +89,47 @@ public:
         tail_1ac[7] = 0;
         tail_1ac[8] = 0;
         tail_1ac[9] = 0;
-        flag_057 = 0;
-        flag_058 = 0;
+        attack_box_count = 0;
+        hurt_box_count = 0;
         tail_1ac[10] = 0;
-        frame_04c = 0;
+        prepared_frame = 0;
         frame_03c = 0;
-        result_028 = 0;
-        result_slot_02c = 0;
-        result_02e = 0;
+        collision_result = 0;
+        remaining_hits = 0;
+        hit_stop = 0;
         flag_030 = 0;
         flag_031 = 0;
-        result_020 = 0;
-        owner_010 = 0;
-        related_014 = 0;
-        related_018 = 0;
-        table_index_024 = -1;
+        round_damage = 0;
+        owner_fighter = 0;
+        related_object = 0;
+        opponent = 0;
+        skill_index = -1;
     }
 
     unsigned char unknown_000[0x08];
-    unsigned owner_field_008;
+    unsigned action_tree;
     unsigned char unknown_00c[0x04];
-    void *owner_010;
-    void *related_014;
-    void *related_018;
-    short value_01c;
-    short maximum_01e;
-    unsigned result_020;
-    signed char table_index_024;
+    void *owner_fighter;
+    void *related_object;
+    void *opponent;
+    short health;
+    short max_health;
+    unsigned round_damage;
+    signed char skill_index;
     unsigned char unknown_025[0x03];
-    unsigned result_028;
-    unsigned char result_slot_02c;
+    unsigned collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_02d;
-    unsigned short result_02e;
+    unsigned short hit_stop;
     unsigned char flag_030;
     unsigned char flag_031;
     unsigned char unknown_032[0x0a];
     void *frame_03c;
     unsigned char unknown_040[0x0c];
-    void *frame_04c;
+    void *prepared_frame;
     unsigned char unknown_050[0x07];
-    unsigned char flag_057;
-    unsigned char flag_058;
+    unsigned char attack_box_count;
+    unsigned char hurt_box_count;
     unsigned char unknown_059[0x153];
     unsigned tail_1ac[11];
 };
@@ -163,7 +163,7 @@ typedef char AnimationObject_effect_offset_must_be_0x04[
     offsetof(AnimationObject, effect_000) == 0x04 ? 1 : -1];
 typedef char AnimationObject_environment_flag_offset_must_be_0x134[
     offsetof(AnimationObject, flag_004) == 0x134 ? 1 : -1];
-typedef char AnimationObject_action_offset[offsetof(AnimationObject, action_id_13c) == 0x13c ? 1 : -1];
+typedef char AnimationObject_action_offset[offsetof(AnimationObject, current_action) == 0x13c ? 1 : -1];
 typedef char AnimationObject_frame_offset[offsetof(AnimationObject, frame_150) == 0x150 ? 1 : -1];
 typedef char AnimationObject_pointer_offset_must_be_0x154[
     offsetof(AnimationObject, pointer_154) == 0x154 ? 1 : -1];
@@ -172,7 +172,7 @@ typedef char AnimationObject_size_must_be_0x158[
 typedef char AttackObjectState_size_must_be_0x1d8[
     sizeof(AttackObjectState) == 0x1d8 ? 1 : -1];
 typedef char AttackObjectState_owner_field_offset_must_be_0x08[
-    offsetof(AttackObjectState, owner_field_008) == 0x08 ? 1 : -1];
+    offsetof(AttackObjectState, action_tree) == 0x08 ? 1 : -1];
 typedef char AttackObject_state_offset_must_be_0x158[
     offsetof(AttackObject, state_158) == 0x158 ? 1 : -1];
 typedef char AttackObject_size_must_be_0x330[

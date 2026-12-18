@@ -41,32 +41,32 @@ public:
         short forwarded_counter_delta, signed char use_dynamic_scalar);
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[4];
-    float acceleration_y_100;
+    float acceleration_y;
     unsigned char unknown_104[0x38];
 
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
-    short sequence_frame_count_148;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
+    short sequence_frame_count;
     unsigned char unknown_14a[0x02];
-    short frame_limit_14c;
+    short frame_duration;
     unsigned char unknown_14e[0x02];
     AnimationSequenceFrame *frame_150;
     void *unknown_154;
     AnimationSequenceFrame *frame_158;
-    AnimationSequenceBlock *sequence_15c;
+    AnimationSequenceBlock *sequence_block;
     AnimationSequenceMap *sequence_tree_160;
-    unsigned *wave_handles_164;
-    void *owner_168;
-    void *related_16c;
-    void *related_170;
+    unsigned *wave_handles;
+    void *owner_fighter;
+    void *related_object;
+    void *opponent;
 
 };
 
@@ -75,23 +75,23 @@ typedef char AnimationSequenceFrame_size_must_be_0x88[
 typedef char AnimationSequenceBlock_size_must_be_0x20[
     sizeof(AnimationSequenceBlock) == 0x20 ? 1 : -1];
 typedef char AnimationSequenceObject_action_offset_must_be_0x13c[
-    offsetof(AnimationSequenceObjectView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(AnimationSequenceObjectView, current_action) == 0x13c ? 1 : -1];
 typedef char AnimationSequenceObject_frame_offset_must_be_0x150[
     offsetof(AnimationSequenceObjectView, frame_150) == 0x150 ? 1 : -1];
 typedef char AnimationSequenceObject_tree_offset_must_be_0x160[
     offsetof(AnimationSequenceObjectView, sequence_tree_160) == 0x160 ? 1 : -1];
 typedef char AnimationSequenceObject_related_offset_must_be_0x170[
-    offsetof(AnimationSequenceObjectView, related_170) == 0x170 ? 1 : -1];
+    offsetof(AnimationSequenceObjectView, opponent) == 0x170 ? 1 : -1];
 
 typedef char AnimationSequenceObject_x_ec_offset[
-    offsetof(AnimationSequenceObjectView, x_ec) == 0xec ? 1 : -1];
+    offsetof(AnimationSequenceObjectView, position_x) == 0xec ? 1 : -1];
 typedef char AnimationSequenceObject_y_f0_offset[
-    offsetof(AnimationSequenceObjectView, y_f0) == 0xf0 ? 1 : -1];
+    offsetof(AnimationSequenceObjectView, position_y) == 0xf0 ? 1 : -1];
 typedef char AnimationSequenceObject_velocity_x_f4_offset[
-    offsetof(AnimationSequenceObjectView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(AnimationSequenceObjectView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char AnimationSequenceObject_velocity_y_f8_offset[
-    offsetof(AnimationSequenceObjectView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(AnimationSequenceObjectView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char AnimationSequenceObject_acceleration_y_100_offset[
-    offsetof(AnimationSequenceObjectView, acceleration_y_100) == 0x100 ? 1 : -1];
+    offsetof(AnimationSequenceObjectView, acceleration_y) == 0x100 ? 1 : -1];
 
 } // namespace th105

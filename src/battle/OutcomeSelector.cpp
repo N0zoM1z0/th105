@@ -69,7 +69,7 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
             }
 
             if (ready) {
-                if (other_fighter_170->x_ec - x_ec > 0.0f) {
+                if (other_fighter_170->position_x - position_x > 0.0f) {
                     field_6b4 = -1;
                 } else {
                     field_6b4 = 1;
@@ -93,7 +93,7 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
         }
 
         if (gate_4ed == 0 &&
-            ((other_fighter_170->x_ec - x_ec) * field_6b4 > 0.0f ||
+            ((other_fighter_170->position_x - position_x) * field_6b4 > 0.0f ||
              field_6b4 == 0)) {
             return 0;
         }

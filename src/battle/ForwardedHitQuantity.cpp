@@ -47,7 +47,7 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
         reinterpret_cast<CBattleManager *>(this)
             ->mark_terminal_pending_if_state_not_3_472490(fighter);
     }
-    fighter->accumulated_hit_quantity_178 += applied_quantity;
+    fighter->round_damage += applied_quantity;
 }
 
 static void add_fighter_health(Fighter *owner, short amount)

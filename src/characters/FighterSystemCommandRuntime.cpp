@@ -13,7 +13,7 @@ void __cdecl start_scene_fade_in(unsigned color, int duration);
 void __cdecl start_scene_fade_out(unsigned color, int duration);
 
 struct FighterEvent130SystemView {
-    void trigger_global_effect(int value);
+    void announce_weather(int value);
     void set_global_pair(float first, float second);
     void set_stage_music(int stage, int value);
 };
@@ -36,8 +36,8 @@ public:
     unsigned char reserved_f0[0x40];
     FighterEvent130SystemView event_130;
     unsigned char reserved_131[0x0b];
-    unsigned short state_13c;
-    unsigned short sequence_13e;
+    unsigned short current_action;
+    unsigned short sequence_index;
     unsigned char reserved_140[0x5f0];
     short value_730;
     unsigned char reserved_732[0x27];
@@ -52,7 +52,7 @@ public:
     unsigned char handle_system_command_4773a0(int command);
 };
 
-typedef char FighterSystemCommand_state[offsetof(FighterSystemCommandView,state_13c)==0x13c?1:-1];
+typedef char FighterSystemCommand_state[offsetof(FighterSystemCommandView,current_action)==0x13c?1:-1];
 typedef char FighterSystemCommand_v730[offsetof(FighterSystemCommandView,value_730)==0x730?1:-1];
 typedef char FighterSystemCommand_f776[offsetof(FighterSystemCommandView,flag_776)==0x776?1:-1];
 
@@ -78,7 +78,7 @@ unsigned char FighterSystemCommandView::handle_system_command_4773a0(int command
         flag_776 = 1;
         return 0;
     case 153:
-        event_130.trigger_global_effect(16);
+        event_130.announce_weather(16);
         return 0;
     case 160:
         start_scene_fade_in(0xff000000u, 60);
@@ -122,7 +122,7 @@ unsigned char FighterSystemCommandView::handle_system_command_4773a0(int command
         }
         return 0;
     case 200:
-        if (state_13c == 99 && sequence_13e == 2)
+        if (current_action == 99 && sequence_index == 2)
             return 0;
         return 1;
     case 201:
@@ -130,7 +130,7 @@ unsigned char FighterSystemCommandView::handle_system_command_4773a0(int command
         slot_0c(3);
         return 0;
     case 202:
-        return state_13c != 0;
+        return current_action != 0;
     default:
         return slot_60(command);
     }

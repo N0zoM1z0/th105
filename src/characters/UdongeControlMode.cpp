@@ -10,8 +10,8 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 struct UdongeControlPeerView {
     unsigned char unknown_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char unknown_f4[0x80];
     short value_174;
 };
@@ -50,16 +50,16 @@ public:
     void dispatch_character_wave_handle(unsigned index);
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
-    float acceleration_x_fc;
-    float acceleration_y_100;
-    unsigned char facing_104;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
+    float acceleration_x;
+    float acceleration_y;
+    unsigned char facing;
     unsigned char unknown_105[0x37];
-    short action_13c;
-    short sequence_13e;
+    short current_action;
+    short sequence_index;
     unsigned char unknown_140[0x30];
     UdongeControlPeerView *other_fighter_170;
     unsigned char unknown_174[0x3e6];
@@ -93,7 +93,7 @@ public:
 };
 
 typedef char UdongeControl_action_offset[
-    offsetof(UdongeControlModeView, action_13c) == 0x13c ? 1 : -1];
+    offsetof(UdongeControlModeView, current_action) == 0x13c ? 1 : -1];
 typedef char UdongeControl_sequence_offset[
     offsetof(UdongeControlModeView, sequence_controller_55c) == 0x55c ? 1 : -1];
 typedef char UdongeControl_policy_offset[
@@ -115,14 +115,14 @@ void UdongeControlModeView::update_control_mode()
     control_6cc = 0;
     control_6d0 = 0;
 
-    if (action_13c > 49 && action_13c < 150) {
+    if (current_action > 49 && current_action < 150) {
         policy_counter_76c = 0;
         policy_counter_76a = 0;
         policy_counter_766 = 0;
         policy_counter_768 = 0;
         policy_counter_764 = 0;
     }
-    if (action_13c <= 199) {
+    if (current_action <= 199) {
         policy_counter_76c = 0;
         policy_counter_764 = 0;
     }
@@ -137,14 +137,14 @@ void UdongeControlModeView::update_control_mode()
                 case 2:
                 case 3:
                     if (policy_counter_76a == 0 &&
-                        (action_13c == 700 || action_13c == 0)) {
+                        (current_action == 700 || current_action == 0)) {
                         set_action(770);
                         policy_counter_76a = 1;
                         return;
                     }
                     if (policy_counter_76a == 1) {
                         if (other_fighter_170->value_174 > 0) {
-                            if (action_13c == 700 || action_13c == 0) {
+                            if (current_action == 700 || current_action == 0) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 set_action(710);
                                 policy_counter_76a = 2;
@@ -155,7 +155,7 @@ void UdongeControlModeView::update_control_mode()
                         }
                     }
                     if (policy_counter_76a == 2 && other_fighter_170->value_174 > 0 &&
-                        (action_13c == 700 || action_13c == 0)) {
+                        (current_action == 700 || current_action == 0)) {
                         face_opponent_and_flip_horizontal_velocity();
                         policy_x_780 = static_cast<float>(
                             static_cast<unsigned int>(selector_random_roll(15)));
@@ -172,7 +172,7 @@ void UdongeControlModeView::update_control_mode()
                 case 6:
                 case 7: {
                     if (policy_counter_76a == 0) {
-                        if (action_13c == 700 || action_13c == 0) {
+                        if (current_action == 700 || current_action == 0) {
                             set_action(770);
                             policy_counter_76a = 1;
                             policy_counter_76c = 0;
@@ -180,7 +180,7 @@ void UdongeControlModeView::update_control_mode()
                         }
                     }
 
-                    if (policy_counter_76a >= 1 && action_13c != 770) {
+                    if (policy_counter_76a >= 1 && current_action != 770) {
                         ++policy_counter_76c;
                         if ((policy_counter_76c % 3) == 0) {
                             const float phase = static_cast<float>(
@@ -197,18 +197,18 @@ void UdongeControlModeView::update_control_mode()
                                 910,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(phase) * radius +
-                                    other_fighter_170->x_ec),
+                                    other_fighter_170->position_x),
                                 static_cast<float>(
                                     lookup_orientation_sine_quantized_abs(phase) * radius +
-                                    other_fighter_170->y_f0 + 100.0f),
-                                static_cast<unsigned char>(facing_104), 1,
+                                    other_fighter_170->position_y + 100.0f),
+                                static_cast<unsigned char>(facing), 1,
                                 reinterpret_cast<int>(params), 3);
                             dispatch_character_wave_handle(2);
                         }
                     }
 
                     if (policy_counter_76a == 1) {
-                        if (action_13c == 700 || action_13c == 0) {
+                        if (current_action == 700 || current_action == 0) {
                             if (static_cast<unsigned int>(selector_random_roll(100)) < 50u) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 policy_x_780 = static_cast<float>(
@@ -220,8 +220,8 @@ void UdongeControlModeView::update_control_mode()
                                 policy_counter_76a = 3;
                                 return;
                             }
-                            if (facing_104 == 1) {
-                                if (x_ec < 180.0f) {
+                            if (facing == 1) {
+                                if (position_x < 180.0f) {
                                     set_action(705);
                                     motion_x_778 = 6.0f;
                                     policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
@@ -238,7 +238,7 @@ void UdongeControlModeView::update_control_mode()
                                 policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
                                 return;
                             }
-                            if (x_ec > 1100.0f) {
+                            if (position_x > 1100.0f) {
                                 set_action(705);
                                 motion_x_778 = 5.0f;
                                 policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
@@ -254,7 +254,7 @@ void UdongeControlModeView::update_control_mode()
                             policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
                             return;
                         }
-                        if ((action_13c == 705 || action_13c == 706) &&
+                        if ((current_action == 705 || current_action == 706) &&
                             policy_counter_768 <= 0) {
                             set_action(700);
                             policy_counter_76a = 3;
@@ -267,7 +267,7 @@ void UdongeControlModeView::update_control_mode()
                             policy_counter_76a = 1;
                             return;
                         }
-                        if (action_13c == 700 || action_13c == 0) {
+                        if (current_action == 700 || current_action == 0) {
                             face_opponent_and_flip_horizontal_velocity();
                             if (static_cast<unsigned int>(selector_random_roll(100)) <= 60u)
                                 set_action(725);
@@ -284,14 +284,14 @@ void UdongeControlModeView::update_control_mode()
                 }
             } else {
                     if (policy_counter_76a == 0 &&
-                        (action_13c == 700 || action_13c == 0)) {
+                        (current_action == 700 || current_action == 0)) {
                         set_action(770);
                         policy_counter_76a = 1;
                         return;
                     }
                     if (policy_counter_76a == 1) {
                         if (other_fighter_170->value_174 > 0) {
-                            if (action_13c == 700 || action_13c == 0) {
+                            if (current_action == 700 || current_action == 0) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 set_action(730);
                                 policy_counter_76a = 2;
@@ -303,7 +303,7 @@ void UdongeControlModeView::update_control_mode()
                     }
                     if (policy_counter_76a == 2 && other_fighter_170->value_174 > 0 &&
                         policy_counter_768 <= 0 &&
-                        (action_13c == 700 || action_13c == 0)) {
+                        (current_action == 700 || current_action == 0)) {
                         face_opponent_and_flip_horizontal_velocity();
                         policy_x_780 = static_cast<float>(
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) + 10.0);
@@ -318,7 +318,7 @@ void UdongeControlModeView::update_control_mode()
         } else {
                 record_id -= 248;
                 if (static_cast<unsigned int>(record_id) <= 7u) {
-                    if (action_13c == 700)
+                    if (current_action == 700)
                         set_action(0);
                     update_cpu_action_policy();
                 }

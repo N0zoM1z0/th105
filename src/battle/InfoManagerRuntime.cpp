@@ -4,8 +4,8 @@
 namespace th105 {
 
 float __cdecl lookup_orientation_cosine(int angle);
-extern short g_info_mode_value_6fa88c;
-extern int g_fighter_state_4b8_default;
+extern short g_weather_timer;
+extern int g_weather;
 
 struct InfoRuntimeUiGate {
     unsigned char reserved_000[0x14];
@@ -54,13 +54,13 @@ void CInfoManagerNormal::update_info()
     }
 
     *reinterpret_cast<float *>(bytes(this) + 0x488) =
-        static_cast<float>(g_info_mode_value_6fa88c) / 10.0f;
+        static_cast<float>(g_weather_timer) / 10.0f;
     reinterpret_cast<InfoRuntimeUiGate *>(
         *reinterpret_cast<void **>(bytes(this) + 0x48c))->enabled_14 =
-        g_fighter_state_4b8_default == 16;
+        g_weather == 16;
     reinterpret_cast<InfoRuntimeUiGate *>(
         *reinterpret_cast<void **>(bytes(this) + 0x490))->enabled_14 =
-        g_fighter_state_4b8_default != 16;
+        g_weather != 16;
     reinterpret_cast<InfoEffectRuntimeView *>(bytes(this) + 0x04)->slot_14();
     ++*reinterpret_cast<int *>(bytes(this) + 0x484);
 }

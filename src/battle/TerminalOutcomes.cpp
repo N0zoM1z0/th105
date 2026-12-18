@@ -11,13 +11,13 @@ void CollisionContext::apply_terminal_outcome(
     reset_hit_exchange_scratch(candidate->owner_16c, fighter);
 
     candidate->result_180 = 2;
-    candidate->result_slot_184 = candidate->snapshot_result_slot_1a0 - 1;
-    candidate->result_186 = frame->result_2e;
+    candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
+    candidate->hit_stop = frame->result_2e;
     candidate->owner_16c->flag_491 |= 4;
 
-    fighter->result_186 = frame->result_30;
-    fighter->response_18c = frame->response_3c;
-    fighter->response_190 = frame->response_40;
+    fighter->hit_stop = frame->result_30;
+    fighter->hit_velocity_x = frame->response_3c;
+    fighter->hit_velocity_y = frame->response_40;
     fighter->field_49e = 0x4000;
 
     candidate->owner_16c->adjust_capped_counter_558(frame->amount_34);
@@ -31,7 +31,7 @@ void CollisionContext::apply_terminal_outcome(
 
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(0x14);
-    emit_effect_at_collision_center(0x35, fighter->facing_104);
+    emit_effect_at_collision_center(0x35, fighter->facing);
     reset_collision_extents();
 }
 

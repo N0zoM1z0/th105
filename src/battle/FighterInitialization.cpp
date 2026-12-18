@@ -14,7 +14,7 @@ extern template th105::FighterSequenceSlot &
 extern template void std::deque<th105::FighterSequenceSlot>::_Tidy();
 
 namespace th105 {
-extern int g_fighter_state_4b8_default;
+extern int g_weather;
 
 void __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
 
@@ -40,7 +40,7 @@ struct FighterPhaseSubobject710 {
 };
 
 typedef char FighterAnimation_action_offset[
-    offsetof(Fighter, action_id_13c) == offsetof(AnimationSequenceObjectView, action_id_13c) ? 1 : -1];
+    offsetof(Fighter, current_action) == offsetof(AnimationSequenceObjectView, current_action) ? 1 : -1];
 
 __forceinline FighterSequenceSlot *checked_front_sequence_slot(
     FighterSequenceController *controller)
@@ -126,25 +126,25 @@ void Fighter::initialize_fighter_battle_state()
     reset_input_snapshot_4633a0();
     initialize_fighter_phase_631e0(this);
 
-    x_ec = static_cast<float>(
+    position_x = static_cast<float>(
         (player_index_334 == 1) * 320.0 + 480.0);
-    facing_104 = static_cast<unsigned char>(
+    facing = static_cast<unsigned char>(
         1 - (player_index_334 == 1) * 2);
-    y_f0 = 0.0f;
-    x_velocity_f4 = 0.0f;
-    y_velocity_f8 = 0.0f;
+    position_y = 0.0f;
+    velocity_x = 0.0f;
+    velocity_y = 0.0f;
     body_overlap_x_6a4 = 0.0f;
     body_overlap_y_6a8 = 0.0f;
     peer_component_6ac = 0.0f;
-    response_18c = 0.0f;
-    response_190 = 0.0f;
-    x_acceleration_fc = 0.0f;
-    y_acceleration_100 = 0.0f;
+    hit_velocity_x = 0.0f;
+    hit_velocity_y = 0.0f;
+    acceleration_x = 0.0f;
+    acceleration_y = 0.0f;
     reinterpret_cast<FighterActionScratch *>(
         reinterpret_cast<unsigned char *>(this) + 4)
         ->reset_fighter_action_scratch();
 
-    result_186 = 0;
+    hit_stop = 0;
     store_word(this, 0x48a, 0);
     gate_48c = 0;
     gate_4a8 = 0;
@@ -153,7 +153,7 @@ void Fighter::initialize_fighter_battle_state()
     field_4ae = 0;
     store_word(this, 0x4b0, 0);
     store_word(this, 0x4b2, 0);
-    state_4b8 = g_fighter_state_4b8_default;
+    state_4b8 = g_weather;
     max_health_176 = 10000;
     health_174 = 10000;
     value_47c = 10000;

@@ -24,7 +24,7 @@ void Fighter::apply_deferred_counter_558(short amount)
             if (state_55a > 0) {
                 counter_558 = static_cast<short>(before - amount + 500);
                 emit_fighter_effect_433cc0(
-                    0xa0, x_ec, y_f0 + 100.0, facing_104, 1);
+                    0xa0, position_x, position_y + 100.0, facing, 1);
                 advance_fighter_sequence_55c();
                 return;
             }

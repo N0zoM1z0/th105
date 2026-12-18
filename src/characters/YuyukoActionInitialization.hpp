@@ -26,21 +26,21 @@ public:
     void initialize_common_action_entry();
 
     unsigned char unknown_004[0xec];
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
+    float acceleration_y;
     unsigned char unknown_104[0x4];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x2c];
-    short action_id_13c;
+    short current_action;
     unsigned char unknown_13e[0x3e];
-    unsigned char field_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int phase_state_180;
-    unsigned char phase_index_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x2f9];
     unsigned char field_47e;
     unsigned char unknown_47f[0x2b1];
@@ -59,25 +59,25 @@ public:
 };
 
 typedef char CheckYuyuko_y_f0[
-    offsetof(YuyukoActionEntryView, y_f0) == 0xf0 ? 1 : -1];
+    offsetof(YuyukoActionEntryView, position_y) == 0xf0 ? 1 : -1];
 typedef char CheckYuyuko_velocity_x_f4[
-    offsetof(YuyukoActionEntryView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(YuyukoActionEntryView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char CheckYuyuko_velocity_y_f8[
-    offsetof(YuyukoActionEntryView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(YuyukoActionEntryView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char CheckYuyuko_acceleration_y_100[
-    offsetof(YuyukoActionEntryView, acceleration_y_100) == 0x100 ? 1 : -1];
+    offsetof(YuyukoActionEntryView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char CheckYuyuko_field_108[
-    offsetof(YuyukoActionEntryView, field_108) == 0x108 ? 1 : -1];
+    offsetof(YuyukoActionEntryView, center_x) == 0x108 ? 1 : -1];
 typedef char CheckYuyuko_field_10c[
-    offsetof(YuyukoActionEntryView, field_10c) == 0x10c ? 1 : -1];
+    offsetof(YuyukoActionEntryView, center_y) == 0x10c ? 1 : -1];
 typedef char CheckYuyuko_action_id_13c[
-    offsetof(YuyukoActionEntryView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(YuyukoActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckYuyuko_field_17c[
-    offsetof(YuyukoActionEntryView, field_17c) == 0x17c ? 1 : -1];
+    offsetof(YuyukoActionEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckYuyuko_phase_state_180[
-    offsetof(YuyukoActionEntryView, phase_state_180) == 0x180 ? 1 : -1];
+    offsetof(YuyukoActionEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char CheckYuyuko_phase_index_184[
-    offsetof(YuyukoActionEntryView, phase_index_184) == 0x184 ? 1 : -1];
+    offsetof(YuyukoActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckYuyuko_field_47e[
     offsetof(YuyukoActionEntryView, field_47e) == 0x47e ? 1 : -1];
 typedef char CheckYuyuko_field_730[

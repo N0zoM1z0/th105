@@ -32,9 +32,9 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
                                                                               \
     void *owner = owner_64;                                                   \
     object->owner_348 = owner;                                                \
-    object->state_158.owner_010 = owner;                                      \
+    object->state_158.owner_fighter = owner;                                      \
     object->owner_field_000 = owner_field(owner, 0x130);                      \
-    object->state_158.owner_field_008 = owner_field(owner, 0x160);            \
+    object->state_158.action_tree = owner_field(owner, 0x160);            \
                                                                               \
     if (parent != 0) {                                                        \
         FighterName##Object *original_parent = parent;                        \
@@ -53,11 +53,11 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
         }                                                                     \
     }                                                                         \
                                                                               \
-    object->state_158.related_014 = related;                                  \
-    object->state_158.related_018 = related->state_158.related_018;           \
-    object->effect_000.object_x_0e8 = x;                                      \
-    object->effect_000.object_facing_100 = facing;                            \
-    object->effect_000.object_y_0ec = y;                                      \
+    object->state_158.related_object = related;                                  \
+    object->state_158.opponent = related->state_158.opponent;           \
+    object->effect_000.position_x = x;                                      \
+    object->effect_000.facing = facing;                            \
+    object->effect_000.position_y = y;                                      \
                                                                               \
     object->field_33c = field_33c;                                            \
     object->set_action(action_id);                                            \

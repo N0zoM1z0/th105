@@ -3,7 +3,7 @@
 namespace th105 {
 
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
-#define READY (action_13c == 700 || action_13c == 0)
+#define READY (current_action == 700 || current_action == 0)
 #define FRONT (*reinterpret_cast<YukariControlSequenceView *>(sequence_55c)->at(0))
 
 void YukariControlModeView::update_control_mode()
@@ -21,14 +21,14 @@ void YukariControlModeView::update_control_mode()
     control_6cc = 0;
     control_6d0 = 0;
 
-    if (action_13c > 49 && action_13c < 150) {
+    if (current_action > 49 && current_action < 150) {
         word_76c = 0;
         word_76a = 0;
         word_766 = 0;
         word_768 = 0;
         word_764 = 0;
     }
-    if (action_13c <= 199) {
+    if (current_action <= 199) {
         word_76c = 0;
         word_764 = 0;
     }
@@ -46,7 +46,7 @@ void YukariControlModeView::update_control_mode()
             return;
         }
         if (word_76a == 1) {
-            if (opponent_170->health_174 > 0) {
+            if (opponent->health_174 > 0) {
                 if (READY) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(710);
@@ -89,16 +89,16 @@ void YukariControlModeView::update_control_mode()
         if (word_76a >= 1) {
             --word_7c0;
             if (word_7c0 <= 0 &&
-                (action_13c == 700 || action_13c == 705 || action_13c == 706 ||
-                 (action_13c >= 701 && action_13c <= 703 && sequence_13e > 0) ||
-                 action_13c == 704)) {
+                (current_action == 700 || current_action == 705 || current_action == 706 ||
+                 (current_action >= 701 && current_action <= 703 && sequence_index > 0) ||
+                 current_action == 704)) {
                 face_opponent_and_flip_horizontal_velocity();
                 set_action(730);
                 return;
             }
         }
         if (word_7be > 0) {
-            if (owner_168->health_174 <= 0)
+            if (owner_fighter->health_174 <= 0)
                 word_7be = 0;
             int period;
             switch (g_battle_difficulty) {
@@ -113,9 +113,9 @@ void YukariControlModeView::update_control_mode()
                 params[2] = 0.0f;
                 spawn_owned_object_via_manager(
                     920,
-                    static_cast<float>(x_ec + (100.0 - static_cast<float>(R(300))) * static_cast<float>(facing_104)),
-                    static_cast<float>((y_f0 + 300.0) - static_cast<float>(R(400))),
-                    static_cast<unsigned char>(facing_104),
+                    static_cast<float>(position_x + (100.0 - static_cast<float>(R(300))) * static_cast<float>(facing)),
+                    static_cast<float>((position_y + 300.0) - static_cast<float>(R(400))),
+                    static_cast<unsigned char>(facing),
                     -1,
                     reinterpret_cast<int>(params),
                     3);
@@ -128,10 +128,10 @@ void YukariControlModeView::update_control_mode()
             return;
         }
         if (word_76a == 1) {
-            if (opponent_170->health_174 > 0 && READY) {
+            if (opponent->health_174 > 0 && READY) {
                 face_opponent_and_flip_horizontal_velocity();
-                if (facing_104 == 1) {
-                    if (x_ec < 180.0f) {
+                if (facing == 1) {
+                    if (position_x < 180.0f) {
                         set_action(705);
                         field_778 = 5.0f;
                         word_768 = static_cast<short>(selector_random_roll(30) + 30);
@@ -150,7 +150,7 @@ void YukariControlModeView::update_control_mode()
                         }
                     }
                 } else {
-                    if (x_ec > 1100.0f) {
+                    if (position_x > 1100.0f) {
                         set_action(705);
                         field_778 = 5.0f;
                         word_768 = static_cast<short>(selector_random_roll(30) + 30);
@@ -170,7 +170,7 @@ void YukariControlModeView::update_control_mode()
                     }
                 }
             } else {
-                if ((action_13c == 705 || action_13c == 706) && word_768 <= 0) {
+                if ((current_action == 705 || current_action == 706) && word_768 <= 0) {
                     word_76a = 2;
                     set_action(700);
                     return;
@@ -181,7 +181,7 @@ void YukariControlModeView::update_control_mode()
             face_opponent_and_flip_horizontal_velocity();
             word_76c = static_cast<short>(selector_random_roll(3));
             if (word_76c == 0) {
-                if ((x_ec >= 640.0f && facing_104 == 1) || (x_ec <= 640.0f && facing_104 == -1)) {
+                if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
                     field_780 = -static_cast<float>(R(3)) - 6.0;
                     field_784 = static_cast<float>(R(4)) + 8.0;
                     field_788 = 0.2f;
@@ -206,15 +206,15 @@ void YukariControlModeView::update_control_mode()
                 return;
             }
             if (word_76c == 2) {
-                if (x_ec <= 640.0f) {
-                    facing_104 = 1;
+                if (position_x <= 640.0f) {
+                    facing = 1;
                     field_780 = static_cast<float>(R(3)) + 6.0;
                     field_784 = static_cast<float>(R(4)) + 8.0;
                     field_788 = 0.2f;
                     word_76a = 1;
                     set_action(702);
                 } else {
-                    facing_104 = -1;
+                    facing = -1;
                     field_780 = static_cast<float>(R(3)) + 6.0;
                     field_784 = static_cast<float>(R(4)) + 8.0;
                     field_788 = 0.2f;
@@ -244,9 +244,9 @@ void YukariControlModeView::update_control_mode()
                 params[2] = 0.0f;
                 spawn_owned_object_via_manager(
                     930,
-                    opponent_170->x_ec,
-                    static_cast<float>(opponent_170->y_f0 + 100.0),
-                    static_cast<unsigned char>(facing_104),
+                    opponent->position_x,
+                    static_cast<float>(opponent->position_y + 100.0),
+                    static_cast<unsigned char>(facing),
                     1,
                     reinterpret_cast<int>(params),
                     3);
@@ -263,9 +263,9 @@ void YukariControlModeView::update_control_mode()
                 if (word_7c6 == 0) {
                     spawn_owned_object_via_manager(
                         930,
-                        static_cast<float>((facing_104 == -1) * 1280.0),
-                        static_cast<float>(y_f0 + 100.0),
-                        static_cast<unsigned char>(facing_104),
+                        static_cast<float>((facing == -1) * 1280.0),
+                        static_cast<float>(position_y + 100.0),
+                        static_cast<unsigned char>(facing),
                         1,
                         reinterpret_cast<int>(burst),
                         3);
@@ -273,17 +273,17 @@ void YukariControlModeView::update_control_mode()
                     double off = word_7c6 * 75.0;
                     spawn_owned_object_via_manager(
                         930,
-                        static_cast<float>((facing_104 == -1) * 1280.0),
-                        static_cast<float>(off + (y_f0 + 100.0)),
-                        static_cast<unsigned char>(facing_104),
+                        static_cast<float>((facing == -1) * 1280.0),
+                        static_cast<float>(off + (position_y + 100.0)),
+                        static_cast<unsigned char>(facing),
                         1,
                         reinterpret_cast<int>(burst),
                         3);
                     spawn_owned_object_via_manager(
                         930,
-                        static_cast<float>((facing_104 == -1) * 1280.0),
-                        static_cast<float>((y_f0 + 100.0) - word_7c6 * 75.0),
-                        static_cast<unsigned char>(facing_104),
+                        static_cast<float>((facing == -1) * 1280.0),
+                        static_cast<float>((position_y + 100.0) - word_7c6 * 75.0),
+                        static_cast<unsigned char>(facing),
                         1,
                         reinterpret_cast<int>(burst),
                         3);
@@ -320,7 +320,7 @@ void YukariControlModeView::update_control_mode()
             face_opponent_and_flip_horizontal_velocity();
             word_76c = static_cast<short>(selector_random_roll(3));
             if (word_76c == 0) {
-                if ((x_ec >= 640.0f && facing_104 == 1) || (x_ec <= 640.0f && facing_104 == -1)) {
+                if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
                     field_780 = -static_cast<float>(R(3)) - 6.0;
                     field_784 = static_cast<float>(R(4)) + 8.0;
                     field_788 = 0.3f;
@@ -345,12 +345,12 @@ void YukariControlModeView::update_control_mode()
                 return;
             }
             if (word_76c == 2) {
-                if (x_ec <= 640.0f) {
-                    facing_104 = 1;
+                if (position_x <= 640.0f) {
+                    facing = 1;
                     field_780 = static_cast<float>(R(3)) + 6.0;
                     field_784 = static_cast<float>(R(4)) + 8.0;
                 } else {
-                    facing_104 = -1;
+                    facing = -1;
                     field_780 = static_cast<float>(R(3)) + 6.0;
                     field_784 = static_cast<float>(R(4)) + 8.0;
                 }
@@ -371,7 +371,7 @@ void YukariControlModeView::update_control_mode()
     case 253:
     case 254:
     case 255:
-        if (action_13c == 700)
+        if (current_action == 700)
             set_action(0);
         update_cpu_action_policy();
         return;
@@ -380,7 +380,7 @@ void YukariControlModeView::update_control_mode()
     case 17:
     case 18:
     case 19:
-        if (action_13c == 750 && sequence_13e == 2) {
+        if (current_action == 750 && sequence_index == 2) {
             if (word_7c8 % 300 == 0) {
                 float count;
                 switch (g_battle_difficulty) {
@@ -396,9 +396,9 @@ void YukariControlModeView::update_control_mode()
                     params[2] = 1.0f;
                     spawn_owned_object_via_manager(
                         940,
-                        x_ec,
-                        static_cast<float>(y_f0 + 100.0),
-                        static_cast<unsigned char>(facing_104),
+                        position_x,
+                        static_cast<float>(position_y + 100.0),
+                        static_cast<unsigned char>(facing),
                         1,
                         reinterpret_cast<int>(params),
                         3);
@@ -406,9 +406,9 @@ void YukariControlModeView::update_control_mode()
                 params[2] = 5.0f;
                 spawn_owned_object_via_manager(
                     940,
-                    x_ec,
-                    static_cast<float>(y_f0 + 100.0),
-                    static_cast<unsigned char>(facing_104),
+                    position_x,
+                    static_cast<float>(position_y + 100.0),
+                    static_cast<unsigned char>(facing),
                     1,
                     reinterpret_cast<int>(params),
                     3);

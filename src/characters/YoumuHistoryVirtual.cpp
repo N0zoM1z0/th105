@@ -5,21 +5,21 @@ namespace th105 {
 
 struct YoumuHistoryBaseView {
     unsigned char unknown_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f4[0x10];
-    signed char facing_104;
+    signed char facing;
     unsigned char unknown_105[3];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x0c];
-    float field_11c;
-    float field_120;
-    float field_124;
-    float field_128;
+    float scale_x;
+    float scale_y;
+    float rotation_x;
+    float rotation_y;
     float field_12c;
     unsigned char unknown_130[0x28];
-    unsigned record_identifier_158;
+    unsigned collision_frame;
     unsigned char unknown_15c[0x648];
 
     void update_common_history();
@@ -42,17 +42,17 @@ typedef char YoumuHistoryDequeOffset[
 
 void YoumuHistoryView::update_history()
 {
-    record_7a4.identifier_00 = record_identifier_158;
-    record_7a4.x_04 = x_ec;
-    record_7a4.y_08 = y_f0;
-    record_7a4.field_0c = field_108;
-    record_7a4.field_10 = field_10c;
-    record_7a4.field_14 = field_11c;
-    record_7a4.field_18 = field_120;
-    record_7a4.field_1c = field_124;
-    record_7a4.field_20 = field_128;
+    record_7a4.identifier_00 = collision_frame;
+    record_7a4.x_04 = position_x;
+    record_7a4.y_08 = position_y;
+    record_7a4.field_0c = center_x;
+    record_7a4.field_10 = center_y;
+    record_7a4.field_14 = scale_x;
+    record_7a4.field_18 = scale_y;
+    record_7a4.field_1c = rotation_x;
+    record_7a4.field_20 = rotation_y;
     record_7a4.field_24 = field_12c;
-    record_7a4.facing_28 = static_cast<unsigned char>(facing_104);
+    record_7a4.facing_28 = static_cast<unsigned char>(facing);
     records_7d0.push_front(record_7a4);
     if (records_7d0.size() > 60)
         records_7d0.pop_back();

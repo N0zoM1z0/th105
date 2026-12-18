@@ -41,12 +41,12 @@ public:
     void face_opponent_and_flip_horizontal_velocity();
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f4[0x10];
-    signed char facing_104;
+    signed char facing;
     unsigned char unknown_105[0x37];
-    short action_13c;
+    short current_action;
     unsigned char unknown_13e[0x32];
     KomachiControlPeerView *other_fighter_170;
     unsigned char unknown_174[0x3e6];
@@ -80,7 +80,7 @@ public:
 };
 
 typedef char KomachiControl_action_offset[
-    offsetof(KomachiControlModeView, action_13c) == 0x13c ? 1 : -1];
+    offsetof(KomachiControlModeView, current_action) == 0x13c ? 1 : -1];
 typedef char KomachiControl_sequence_offset[
     offsetof(KomachiControlModeView, sequence_controller_55c) == 0x55c ? 1 : -1];
 typedef char KomachiControl_policy_offset[
@@ -102,14 +102,14 @@ void KomachiControlModeView::update_control_mode()
     control_6cc = 0;
     control_6d0 = 0;
 
-    if (action_13c > 49 && action_13c < 150) {
+    if (current_action > 49 && current_action < 150) {
         policy_counter_76c = 0;
         policy_counter_76a = 0;
         policy_counter_766 = 0;
         policy_counter_768 = 0;
         policy_counter_764 = 0;
     }
-    if (action_13c <= 199) {
+    if (current_action <= 199) {
         policy_counter_76c = 0;
         policy_counter_764 = 0;
     }
@@ -122,21 +122,21 @@ void KomachiControlModeView::update_control_mode()
         case 2:
         case 3:
             if (policy_counter_76a == 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(770);
                     policy_counter_76a = 1;
                     return;
                 }
             }
             if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(710);
                     policy_counter_76a = 2;
                     return;
                 }
             }
             if (policy_counter_76a == 2 && other_fighter_170->value_174 > 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(711);
                     policy_counter_76a = 3;
                     return;
@@ -144,10 +144,10 @@ void KomachiControlModeView::update_control_mode()
             }
             if (policy_counter_76a == 3) {
                 if (other_fighter_170->value_174 > 0 &&
-                    (action_13c == 700 || action_13c == 0)) {
+                    (current_action == 700 || current_action == 0)) {
                     face_opponent_and_flip_horizontal_velocity();
-                if (facing_104 == 1) {
-                    if (x_ec < 180.0f) {
+                if (facing == 1) {
+                    if (position_x < 180.0f) {
                         set_action(705);
                         motion_x_778 = 5.0f;
                         policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
@@ -165,7 +165,7 @@ void KomachiControlModeView::update_control_mode()
                         return;
                     }
                 } else {
-                    if (x_ec > 1100.0f) {
+                    if (position_x > 1100.0f) {
                         set_action(705);
                         motion_x_778 = 5.0f;
                         policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
@@ -184,7 +184,7 @@ void KomachiControlModeView::update_control_mode()
                     }
                 }
                 }
-                if ((action_13c == 705 || action_13c == 706) && policy_counter_768 <= 0) {
+                if ((current_action == 705 || current_action == 706) && policy_counter_768 <= 0) {
                     policy_counter_76a = 1;
                     set_action(700);
                 }
@@ -196,14 +196,14 @@ void KomachiControlModeView::update_control_mode()
         case 6:
         case 7:
             if (policy_counter_76a == 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(770);
                     policy_counter_76a = 1;
                     return;
                 }
             }
             if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x_780 = static_cast<float>(
                         10.0 - static_cast<float>(
@@ -217,7 +217,7 @@ void KomachiControlModeView::update_control_mode()
                 }
             }
             if (policy_counter_76a == 2 && other_fighter_170->value_174 > 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(720);
                     policy_counter_76a = 1;
@@ -230,14 +230,14 @@ void KomachiControlModeView::update_control_mode()
         case 10:
         case 11:
             if (policy_counter_76a == 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(770);
                     policy_counter_76a = 1;
                     return;
                 }
             }
             if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(730);
                     policy_counter_76a = 2;
                     return;
@@ -245,13 +245,13 @@ void KomachiControlModeView::update_control_mode()
             }
             if (policy_counter_76a == 2) {
                 if (other_fighter_170->value_174 > 0 &&
-                    (action_13c == 700 || action_13c == 0)) {
+                    (current_action == 700 || current_action == 0)) {
                     face_opponent_and_flip_horizontal_velocity();
                 if (static_cast<unsigned int>(selector_random_roll(100)) < 50) {
                     policy_counter_76a = 1;
                     set_action(732);
-                } else if (facing_104 == 1) {
-                    if (x_ec < 180.0f) {
+                } else if (facing == 1) {
+                    if (position_x < 180.0f) {
                         set_action(705);
                         motion_x_778 = 5.0f;
                         policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
@@ -268,7 +268,7 @@ void KomachiControlModeView::update_control_mode()
                         policy_counter_768 = static_cast<short>(selector_random_roll(60) + 30);
                         return;
                     }
-                } else if (x_ec > 1100.0f) {
+                } else if (position_x > 1100.0f) {
                     set_action(705);
                     motion_x_778 = 5.0f;
                     policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
@@ -287,7 +287,7 @@ void KomachiControlModeView::update_control_mode()
                     }
                 }
                 }
-                if ((action_13c == 705 || action_13c == 706) && policy_counter_768 <= 0) {
+                if ((current_action == 705 || current_action == 706) && policy_counter_768 <= 0) {
                     policy_counter_76a = 1;
                     set_action(700);
                 }
@@ -299,13 +299,13 @@ void KomachiControlModeView::update_control_mode()
         case 14:
         case 15:
             if (policy_counter_76a == 0) {
-                if (action_13c == 700 || action_13c == 0) {
+                if (current_action == 700 || current_action == 0) {
                     set_action(770);
                     policy_counter_76a = 1;
                     return;
                 }
             }
-            if (policy_counter_76a == 1 && (action_13c == 700 || action_13c == 0)) {
+            if (policy_counter_76a == 1 && (current_action == 700 || current_action == 0)) {
                 policy_counter_76a = 2;
                 set_action(740);
             }
@@ -319,7 +319,7 @@ void KomachiControlModeView::update_control_mode()
         case 253:
         case 254:
         case 255:
-            if (action_13c == 700)
+            if (current_action == 700)
                 set_action(0);
             update_cpu_action_policy();
             return;
@@ -328,7 +328,7 @@ void KomachiControlModeView::update_control_mode()
         case 17:
         case 18:
         case 19:
-            if (action_13c != 750)
+            if (current_action != 750)
                 command_flags_728 = 750;
             return;
         }

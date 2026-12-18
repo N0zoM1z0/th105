@@ -118,31 +118,31 @@ action_decided:
     if (static_cast<signed char>(
             is_state_13c_in_32_95(fighter)) == 0) {
         for (int i = 0; i <= action_bias && i < 3; ++i) {
-            emit_effect_at_collision_center(0xc9, fighter->facing_104);
+            emit_effect_at_collision_center(0xc9, fighter->facing);
         }
         if (action_bias >= 2) {
-            emit_effect_at_collision_center(0xc9, fighter->facing_104);
+            emit_effect_at_collision_center(0xc9, fighter->facing);
         }
     }
 
-    candidate->result_slot_184 = candidate->snapshot_result_slot_1a0 - 1;
-    candidate->result_186 = frame->source_hitstop_2a;
-    fighter->result_186 = frame->target_hitstop_2c;
+    candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
+    candidate->hit_stop = frame->source_hitstop_2a;
+    fighter->hit_stop = frame->target_hitstop_2c;
 
     short hit_quantity;
     if (boosted_path) {
         candidate->owner_16c->flag_491 |= 0x20;
-        fighter->response_18c = frame->response_3c * 1.5;
-        fighter->response_190 = frame->response_40 * 1.5;
+        fighter->hit_velocity_x = frame->response_3c * 1.5;
+        fighter->hit_velocity_y = frame->response_40 * 1.5;
         fighter->field_49e = static_cast<short>(
             ((frame->boosted_response_quantity_24 * 3) / 2) *
             candidate->owner_16c->scalar_494);
         hit_quantity = static_cast<short>(
             (static_cast<short>(candidate->calculate_descriptor_scaled_quantity_1c()) * 4) / 3);
-        emit_effect_at_collision_center(0x36, candidate->facing_104);
+        emit_effect_at_collision_center(0x36, candidate->facing);
     } else {
-        fighter->response_18c = frame->response_3c;
-        fighter->response_190 = frame->response_40;
+        fighter->hit_velocity_x = frame->response_3c;
+        fighter->hit_velocity_y = frame->response_40;
         fighter->field_49e = static_cast<short>(
             frame->boosted_response_quantity_24 *
             candidate->owner_16c->scalar_494);
@@ -174,7 +174,7 @@ action_decided:
                 hit_quantity * candidate->owner_16c->factor_4d4);
     }
 
-    fighter->accumulated_hit_quantity_178 += hit_quantity;
+    fighter->round_damage += hit_quantity;
     if (fighter->state_4ea == 0) {
         fighter->health_174 -= hit_quantity;
         if (fighter->health_174 <= 0) {
@@ -194,7 +194,7 @@ action_decided:
             ->set_action_and_finalize(static_cast<short>(selected_action));
     }
     emit_effect_at_collision_center(
-        frame->effect_46, candidate->facing_104);
+        frame->effect_46, candidate->facing);
     reset_collision_extents();
     dispatch_indexed_event(frame->indexed_event_44);
 }

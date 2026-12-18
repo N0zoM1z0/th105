@@ -7,29 +7,29 @@ void YoumuFighterActionEntryView::initialize_action_entry()
 {
     if (spawned_899_7e4 == 0) {
         float payload[3] = {0, 0, 0};
-        spawn_owned_object(899, static_cast<float>(x_ec - facing_104 * 600),
-                           static_cast<float>(y_f0 + 100.0),
-                           static_cast<unsigned char>(facing_104), -1, payload, 3);
+        spawn_owned_object(899, static_cast<float>(position_x - facing * 600),
+                           static_cast<float>(position_y + 100.0),
+                           static_cast<unsigned char>(facing), -1, payload, 3);
         spawned_899_7e4 = 1;
     }
 
     unsigned char phase;
-    switch (action_id_13c) {
+    switch (current_action) {
     case 4:
-        velocity_x_f4 = 4.0f;
+        velocity_x = 4.0f;
         return;
 
     case 5:
-        velocity_x_f4 = -4.0f;
+        velocity_x = -4.0f;
         return;
 
     case 214:
-        velocity_x_f4 = 0;
+        velocity_x = 0;
         field_736 = 0;
-        velocity_y_f8 = 0;
-        acceleration_y_100 = 0.6f;
-        field_108 = 0;
-        field_10c = 95.0f;
+        velocity_y = 0;
+        acceleration_y = 0.6f;
+        center_x = 0;
+        center_y = 95.0f;
         field_73c = 14.5f;
         field_74c = 0;
         return;
@@ -44,8 +44,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         if (field_47e == 0) {
             zero_motion();
         }
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         field_7cd = 1;
         return;
 
@@ -53,59 +53,59 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         if (field_47e == 0) {
             zero_motion();
         }
-        phase_state_180 = 0;
+        collision_result = 0;
         field_738 = 0;
         field_750 = 1;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         field_7cd = 1;
         return;
 
     case 304:
         field_47e = 0;
-        phase_state_180 = 0;
+        collision_result = 0;
         field_750 = 1;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
         return;
 
     case 305:
     case 308:
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         field_7cd = 1;
         return;
 
     case 306:
     case 309:
-        phase_state_180 = 0;
+        collision_result = 0;
         field_730 = 0;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         field_7cd = 1;
         return;
 
     case 307:
         zero_motion();
-        phase_state_180 = 0;
+        collision_result = 0;
         field_73c = 0;
         field_730 = 0;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         field_7cd = 1;
         return;
 
     case 310:
-        velocity_x_f4 = 0;
-        phase_state_180 = 0;
-        velocity_y_f8 = 0;
+        velocity_x = 0;
+        collision_result = 0;
+        velocity_y = 0;
         field_730 = 0;
-        phase_index_184 = 99;
-        acceleration_y_100 = 0.5f;
+        remaining_hits = 99;
+        acceleration_y = 0.5f;
         return;
 
     case 320:
         field_47e = 0;
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         field_7cd = 1;
         return;
 
@@ -115,7 +115,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 410:
     case 411:
     case 412:
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         field_738 = 0;
         field_736 = 0;
@@ -126,7 +126,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         return;
 
     case 404:
-        phase_state_180 = 1;
+        collision_result = 1;
         field_738 = 0;
         field_736 = 0;
         field_734 = 0;
@@ -136,23 +136,23 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         return;
 
     case 408:
-        velocity_x_f4 = 14.0f;
+        velocity_x = 14.0f;
         field_47e = 0;
-        phase_state_180 = 0;
+        collision_result = 0;
         field_730 = 0;
-        velocity_y_f8 = 0;
-        phase_index_184 = 1;
-        acceleration_y_100 = 0;
+        velocity_y = 0;
+        remaining_hits = 1;
+        acceleration_y = 0;
         field_7cd = 1;
         return;
 
     case 414:
     case 415:
     case 416:
-        acceleration_y_100 = 0;
-        phase_state_180 = 1;
-        velocity_x_f4 *= 0.2f;
-        velocity_y_f8 *= 0.2f;
+        acceleration_y = 0;
+        collision_result = 1;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
         field_738 = 0;
         field_736 = 0;
         field_734 = 0;
@@ -162,18 +162,18 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         return;
 
     case 418:
-        velocity_x_f4 = 14.0f;
+        velocity_x = 14.0f;
         field_47e = 0;
-        phase_state_180 = 0;
+        collision_result = 0;
         field_730 = 0;
-        velocity_y_f8 = 0;
-        phase_index_184 = 1;
+        velocity_y = 0;
+        remaining_hits = 1;
         field_7cd = 1;
         return;
 
     case 500:
     case 501:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_750 = 1;
         return;
@@ -188,7 +188,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 566:
     case 570:
     case 571:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_750 = 1;
@@ -199,8 +199,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 540:
     case 541:
     case 545:
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
         field_750 = 1;
@@ -208,8 +208,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
 
     case 525:
     case 526: {
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
         signed char sequence = field_609;
@@ -222,24 +222,24 @@ void YoumuFighterActionEntryView::initialize_action_entry()
 
     case 529:
         field_47e = 0;
-        phase_state_180 = 0;
+        collision_result = 0;
         field_750 = 1;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
         return;
 
     case 530:
     case 531:
-        phase_state_180 = 0;
-        phase_index_184 = 0;
+        collision_result = 0;
+        remaining_hits = 0;
         zero_motion();
         field_750 = 1;
         return;
 
     case 546:
-        phase_state_180 = 0;
-        phase_index_184 = 3;
+        collision_result = 0;
+        remaining_hits = 3;
         field_7cd = 3;
         zero_motion();
         field_730 = 0;
@@ -248,8 +248,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
 
     case 600:
     case 603:
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
         field_730 = 0;
@@ -257,8 +257,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
 
     case 601:
         phase = 5;
-        phase_state_180 = 0;
-        phase_index_184 = phase;
+        collision_result = 0;
+        remaining_hits = phase;
         field_7cd = phase;
         zero_motion();
         field_730 = 0;
@@ -266,8 +266,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
 
     case 604:
         phase = 6;
-        phase_state_180 = 0;
-        phase_index_184 = phase;
+        collision_result = 0;
+        remaining_hits = phase;
         field_7cd = phase;
         zero_motion();
         field_730 = 0;
@@ -279,14 +279,14 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 606:
     case 607:
     case 710:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         return;
 
     case 720:
     case 730:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_732 = 0;
         field_734 = 0;
@@ -296,19 +296,19 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 797:
         zero_motion();
         dispatch_event(31);
-        velocity_x_f4 = 17.5f;
+        velocity_x = 17.5f;
         field_730 = 0;
-        velocity_y_f8 = 0;
-        acceleration_y_100 = 1.2f;
+        velocity_y = 0;
+        acceleration_y = 1.2f;
         return;
 
     case 798:
         zero_motion();
         dispatch_event(31);
-        velocity_x_f4 = 17.5f;
+        velocity_x = 17.5f;
         field_730 = 0;
-        velocity_y_f8 = 0;
-        acceleration_y_100 = 1.2f;
+        velocity_y = 0;
+        acceleration_y = 1.2f;
         return;
 
     default:

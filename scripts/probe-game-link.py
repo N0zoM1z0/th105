@@ -886,7 +886,6 @@ LINK_ALIASES = (
      '?update_second@GlobalBattlePairState@th105@@QAEXXZ'),  # 0x00426DF0
     ('?g_global_battle_setup_state@th105@@3PAEA',
      '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
-    ('?g_pair_mode_primary@th105@@3HA', '?g_fighter_state_4b8_default@th105@@3HA'),  # 0x006FA880
     ('?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A',
      '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
     ('?g_battle_input_gate@th105@@3PAUPresentationInputView@1@A',
@@ -1021,8 +1020,8 @@ LINK_ALIASES = (
      '?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z'),  # 0x004272D0
     ('?set_shared_second_target_476ad0@FighterSystemCommandView@th105@@QAEEEM@Z',
      '?set_shared_second_target@SharedEventStateForwarder@th105@@QAEDDM@Z'),  # 0x00476AD0
-    ('?trigger_global_effect@FighterEvent130SystemView@th105@@QAEXH@Z',
-     '?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z'),  # 0x00434E90
+    ('?announce_weather@FighterEvent130SystemView@th105@@QAEXH@Z',
+     '?announce_weather@EventSubobject130@th105@@QAEXH@Z'),  # 0x00434E90
     ('?set_global_pair@FighterEvent130SystemView@th105@@QAEXMM@Z',
      '?set_global_pair@EventSubobject130@th105@@QAEPAXMM@Z'),  # 0x00434E10
     ('?set_stage_music@FighterEvent130SystemView@th105@@QAEXHH@Z',
@@ -2302,11 +2301,11 @@ LINK_ALIASES = (
     ('?tenshi_bgm_volume@th105@@YAXHH@Z',
      '?set_bgm_volume@th105@@YAXHH@Z'),  # 0x0043B170
     ('?pair_mode@TenshiEvent130@th105@@QAEXHE@Z',
-     '?select_pair_mode_434780@PairEmbeddedModeView@th105@@QAEXHE@Z'),  # 0x00435CE0
+     '?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z'),  # 0x00435CE0
     ('?music@TenshiEvent130@th105@@QAEXHH@Z',
      '?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z'),  # 0x00434DE0
     ('?trigger@TenshiEvent130@th105@@QAEXH@Z',
-     '?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z'),  # 0x00434E90
+     '?announce_weather@EventSubobject130@th105@@QAEXH@Z'),  # 0x00434E90
     ('?tenshi_fade_in@th105@@YAXIH@Z',
      '?start_scene_fade_in@th105@@YAXIH@Z'),  # 0x0043B280
     ('?tenshi_fade_out@th105@@YAXIH@Z',
@@ -2380,8 +2379,6 @@ LINK_ALIASES = (
      '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x00436760
     ('?g_battle_scene_renderer@th105@@3PAEA',
      '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
-    ('?g_update_weather@th105@@3HA', '?g_event_effect_id@th105@@3HA'),  # 0x006FA890
-    ('?g_tenshi_weather_counter@th105@@3FA', '?g_info_mode_value_6fa88c@th105@@3FA'),  # 0x006FA88C
     # Concrete fighter and pooled object slots, followed by each manager's
     # secondary-base preallocation and primary spawn slot. All use ECX
     # unadjusted relative to the corresponding vtable's subobject.
@@ -2895,6 +2892,7 @@ def main():
     variant.add_argument('--relocatable', action='store_true',
                          help='keep base relocations (/FIXED:NO) so absolute references can be audited')
     variant.add_argument('--base', default='0x400000', help='image base (default 0x400000)')
+    parser.add_argument('--jobs', type=int, default=12, help='parallel compiler processes (default 12)')
     args = parser.parse_args()
     if not args.variant and (args.reverse_objects or args.relocatable or args.base != '0x400000'):
         parser.error('layout options need --variant')
@@ -2945,7 +2943,7 @@ def main():
     write_battle_effect_source(effect_source)
     sources.append(effect_source)
     code = run(msvc / 'bin/cl.exe', [
-        '/nologo', '/c', '/O2', '/GL', '/Gy', '/GS', '/GR', '/EHsc', '/MT',
+        '/nologo', '/c', f'/MP{args.jobs}', '/O2', '/GL', '/Gy', '/GS', '/GR', '/EHsc', '/MT',
         '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',
         '/DTH105_DESIGN_LOOKUP_ELSEWHERE', '/DTH105_TEXTURE_LOADER_ELSEWHERE',
         '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED', '/DTH105_ARCHIVE_READER_ELSEWHERE',

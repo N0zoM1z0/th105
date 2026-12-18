@@ -92,8 +92,8 @@ unsigned char Fighter::consume_spell_sequence_entry()
                 static_cast<short>(sequence_queue(this)[0].record_id_00));
         // A bound cost temporary delays the store past the next call's setup
         // and keeps the 16-bit load.
-        const SpellRecordCopyShort &health = SpellRecordCopyShort(record->value_1e.value);
-        max_health_176 = health;
+        const SpellRecordCopyShort &record_health = SpellRecordCopyShort(record->value_1e.value);
+        max_health_176 = record_health;
         if (sequence_queue(this)[0].record_id_00 < 200) {
             const int id = sequence_queue(this)[0].record_id_00;
             post_advance_value_650 =

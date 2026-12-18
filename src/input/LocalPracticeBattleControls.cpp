@@ -14,8 +14,8 @@ struct LocalPracticeSceneView {
     Fighter *first_0c,*second_10;
 };
 extern LocalPracticeSceneView *g_scene_renderer;
-extern short g_info_mode_value_6fa88c;
-extern int g_fighter_state_4b8_default;
+extern short g_weather_timer;
+extern int g_weather;
 
 void BattleInputGate::update_local_practice_battle_controls_427190()
 {
@@ -24,16 +24,16 @@ void BattleInputGate::update_local_practice_battle_controls_427190()
     if(get_game_mode()==GAME_MODE_VS_PLAYER || get_game_mode()==GAME_MODE_NETWORK_SERVER) {
         if(is_menu_initial_press(65,0,0,0)) {
             settings->mode_lock_08=0;
-            g_info_mode_value_6fa88c=0;
-            reinterpret_cast<PairEmbeddedModeView *>(this)->select_pair_mode_434780(16,1);
+            g_weather_timer=0;
+            reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather(16,1);
         }
         if(is_menu_initial_press(64,0,0,0)) {
             settings->mode_lock_08=1;
-            reinterpret_cast<PairEmbeddedModeView *>(this)->select_pair_mode_434780((g_fighter_state_4b8_default+13)%14,1);
+            reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather((g_weather+13)%14,1);
         }
         if(is_menu_initial_press(63,0,0,0)) {
             settings->mode_lock_08=1;
-            reinterpret_cast<PairEmbeddedModeView *>(this)->select_pair_mode_434780((g_fighter_state_4b8_default+1)%14,1);
+            reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather((g_weather+1)%14,1);
         }
         if(is_menu_initial_press(59,0,0,0))
             settings->restore_04=(settings->restore_04+1)%2;

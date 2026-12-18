@@ -13,19 +13,19 @@ public:
     unsigned char opaque_000[0xe8];
 };
 
-// Pointer-only fighter view used for both owner_348 and target_170.
+// Pointer-only fighter view used for both owner_348 and opponent.
 struct SuikaUpdateOwnerView {
     unsigned char pad_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char pad_0f4[0x10];
-    signed char facing_104;
+    signed char facing;
     unsigned char pad_105[0x37];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
+    short current_action;
+    short sequence_index;
+    short frame_index;
     unsigned char pad_142[0x32];
-    short word_174;
+    short health;
     unsigned char pad_176[0x332];
     short word_4a8;
     unsigned char pad_4aa[0x2];
@@ -82,35 +82,35 @@ public:
     virtual void update_action_state();
 
     SuikaUpdateMotionView motion_004;
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char pad_0fc[0x4];
-    float acceleration_y_100;
-    signed char facing_104;
+    float acceleration_y;
+    signed char facing;
     unsigned char pad_105[0xb];
-    unsigned char color_b_110;
-    unsigned char color_g_111;
-    unsigned char color_r_112;
-    unsigned char color_a_113;
+    unsigned char color_blue;
+    unsigned char color_green;
+    unsigned char color_red;
+    unsigned char color_alpha;
     unsigned char pad_114[0x8];
-    float scale_x_11c;
-    float scale_y_120;
+    float scale_x;
+    float scale_y;
     unsigned char pad_124[0x8];
-    float rotation_12c;
+    float rotation_z;
     unsigned char pad_130[0xc];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char pad_148[0x28];
-    SuikaUpdateOwnerView *target_170;
-    short word_174;
+    SuikaUpdateOwnerView *opponent;
+    short health;
     unsigned char pad_176[0xa];
-    int field_180;
-    signed char byte_184;
+    int collision_result;
+    signed char remaining_hits;
     unsigned char pad_185[0x1ab];
 };
 
@@ -169,13 +169,13 @@ public:
 #define SUIKA_UPD_CHECK(T, M, OFF) \
     typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
-SUIKA_UPD_CHECK(SuikaUpdateOwnerView, x_ec, 0x0ec);
-SUIKA_UPD_CHECK(SuikaUpdateOwnerView, y_f0, 0x0f0);
-SUIKA_UPD_CHECK(SuikaUpdateOwnerView, facing_104, 0x104);
-SUIKA_UPD_CHECK(SuikaUpdateOwnerView, action_id_13c, 0x13c);
-SUIKA_UPD_CHECK(SuikaUpdateOwnerView, sequence_index_13e, 0x13e);
-SUIKA_UPD_CHECK(SuikaUpdateOwnerView, frame_index_140, 0x140);
-SUIKA_UPD_CHECK(SuikaUpdateOwnerView, word_174, 0x174);
+SUIKA_UPD_CHECK(SuikaUpdateOwnerView, position_x, 0x0ec);
+SUIKA_UPD_CHECK(SuikaUpdateOwnerView, position_y, 0x0f0);
+SUIKA_UPD_CHECK(SuikaUpdateOwnerView, facing, 0x104);
+SUIKA_UPD_CHECK(SuikaUpdateOwnerView, current_action, 0x13c);
+SUIKA_UPD_CHECK(SuikaUpdateOwnerView, sequence_index, 0x13e);
+SUIKA_UPD_CHECK(SuikaUpdateOwnerView, frame_index, 0x140);
+SUIKA_UPD_CHECK(SuikaUpdateOwnerView, health, 0x174);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, word_4a8, 0x4a8);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, word_4ac, 0x4ac);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, word_4b2, 0x4b2);
@@ -195,20 +195,20 @@ typedef char Check_SuikaLifetimeBase_size[sizeof(SuikaLifetimeBase) == 0x08 ? 1 
 typedef char Check_SuikaAttackBase_size[sizeof(SuikaAttackBase) == 0x330 ? 1 : -1];
 
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, motion_004, 0x004);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, x_ec, 0x0ec);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, velocity_y_f8, 0x0f8);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, acceleration_y_100, 0x100);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, facing_104, 0x104);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, color_b_110, 0x110);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, color_a_113, 0x113);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, scale_x_11c, 0x11c);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, rotation_12c, 0x12c);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, action_id_13c, 0x13c);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, time_counter_144, 0x144);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, target_170, 0x170);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, word_174, 0x174);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, field_180, 0x180);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, byte_184, 0x184);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, position_x, 0x0ec);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, velocity_y, 0x0f8);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, acceleration_y, 0x100);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, facing, 0x104);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, color_blue, 0x110);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, color_alpha, 0x113);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, scale_x, 0x11c);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, rotation_z, 0x12c);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, current_action, 0x13c);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, sequence_time, 0x144);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, opponent, 0x170);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, health, 0x174);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, collision_result, 0x180);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, remaining_hits, 0x184);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, lifetime_330, 0x330);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, params_340, 0x340);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, word_344, 0x344);

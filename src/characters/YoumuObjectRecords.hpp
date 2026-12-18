@@ -27,26 +27,26 @@ struct YoumuRecordOwner {
 
 struct YoumuObjectRecordState {
     unsigned char unknown_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f4[0x10];
-    unsigned char facing_104;
+    unsigned char facing;
     unsigned char unknown_105[0x03];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x0c];
-    float field_11c;
-    float field_120;
-    float field_124;
-    float field_128;
+    float scale_x;
+    float scale_y;
+    float rotation_x;
+    float rotation_y;
     float field_12c;
     unsigned char unknown_130[0x20];
     unsigned int field_150;
     unsigned char unknown_154[0x04];
-    unsigned int record_identifier_158;
+    unsigned int collision_frame;
     unsigned char unknown_15c[0x24];
-    unsigned int state_180;
-    unsigned char phase_184;
+    unsigned int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x1c3];
     YoumuRecordOwner *owner_348;
 
@@ -57,9 +57,9 @@ struct YoumuObjectRecordState {
 typedef char CheckYoumuObjectRecordPhaseOffset[
     offsetof(YoumuObjectRecord, phase_29) == 0x29 ? 1 : -1];
 typedef char CheckYoumuObjectRecordIdentifierOffset[
-    offsetof(YoumuObjectRecordState, record_identifier_158) == 0x158 ? 1 : -1];
+    offsetof(YoumuObjectRecordState, collision_frame) == 0x158 ? 1 : -1];
 typedef char CheckYoumuObjectRecordStateOffset[
-    offsetof(YoumuObjectRecordState, state_180) == 0x180 ? 1 : -1];
+    offsetof(YoumuObjectRecordState, collision_result) == 0x180 ? 1 : -1];
 typedef char CheckYoumuObjectRecordOwnerOffset[
     offsetof(YoumuObjectRecordState, owner_348) == 0x348 ? 1 : -1];
 

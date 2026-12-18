@@ -6,10 +6,10 @@ namespace th105 {
 class SuikaControlSequenceView { public: short *at(unsigned index); };
 struct SuikaControlPeerView {
     unsigned char unknown_000[0xec];
-    float field_0ec;
-    float field_0f0;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f4[0x80];
-    short field_174;
+    short health;
 };
 class SuikaControlModeView {
 public:
@@ -41,21 +41,21 @@ public:
     void face_opponent_and_flip_horizontal_velocity();
 
     unsigned char unknown_004[0xe8];
-    float field_0ec;
+    float position_x;
     unsigned char unknown_0f0[0x4];
-    float field_0f4;
+    float velocity_x;
     unsigned char unknown_0f8[0xc];
-    unsigned char field_104;
+    unsigned char facing;
     unsigned char unknown_105[0xe];
-    unsigned char field_113;
+    unsigned char color_alpha;
     unsigned char unknown_114[0x28];
-    short field_13c;
-    short field_13e;
+    short current_action;
+    short sequence_index;
     unsigned char unknown_140[0x30];
-    SuikaControlPeerView * field_170;
+    SuikaControlPeerView * opponent;
     unsigned char unknown_174[0xc];
-    int field_180;
-    signed char field_184;
+    int collision_result;
+    signed char remaining_hits;
     unsigned char unknown_185[0x3d5];
     signed char field_55a;
     unsigned char unknown_55b[0x159];
@@ -81,15 +81,15 @@ public:
     float field_784;
     float field_788;
 };
-typedef char SuikaControlModeView_offset_0ec[offsetof(SuikaControlModeView, field_0ec) == 0xec ? 1 : -1];
-typedef char SuikaControlModeView_offset_0f4[offsetof(SuikaControlModeView, field_0f4) == 0xf4 ? 1 : -1];
-typedef char SuikaControlModeView_offset_104[offsetof(SuikaControlModeView, field_104) == 0x104 ? 1 : -1];
-typedef char SuikaControlModeView_offset_113[offsetof(SuikaControlModeView, field_113) == 0x113 ? 1 : -1];
-typedef char SuikaControlModeView_offset_13c[offsetof(SuikaControlModeView, field_13c) == 0x13c ? 1 : -1];
-typedef char SuikaControlModeView_offset_13e[offsetof(SuikaControlModeView, field_13e) == 0x13e ? 1 : -1];
-typedef char SuikaControlModeView_offset_170[offsetof(SuikaControlModeView, field_170) == 0x170 ? 1 : -1];
-typedef char SuikaControlModeView_offset_180[offsetof(SuikaControlModeView, field_180) == 0x180 ? 1 : -1];
-typedef char SuikaControlModeView_offset_184[offsetof(SuikaControlModeView, field_184) == 0x184 ? 1 : -1];
+typedef char SuikaControlModeView_offset_0ec[offsetof(SuikaControlModeView, position_x) == 0xec ? 1 : -1];
+typedef char SuikaControlModeView_offset_0f4[offsetof(SuikaControlModeView, velocity_x) == 0xf4 ? 1 : -1];
+typedef char SuikaControlModeView_offset_104[offsetof(SuikaControlModeView, facing) == 0x104 ? 1 : -1];
+typedef char SuikaControlModeView_offset_113[offsetof(SuikaControlModeView, color_alpha) == 0x113 ? 1 : -1];
+typedef char SuikaControlModeView_offset_13c[offsetof(SuikaControlModeView, current_action) == 0x13c ? 1 : -1];
+typedef char SuikaControlModeView_offset_13e[offsetof(SuikaControlModeView, sequence_index) == 0x13e ? 1 : -1];
+typedef char SuikaControlModeView_offset_170[offsetof(SuikaControlModeView, opponent) == 0x170 ? 1 : -1];
+typedef char SuikaControlModeView_offset_180[offsetof(SuikaControlModeView, collision_result) == 0x180 ? 1 : -1];
+typedef char SuikaControlModeView_offset_184[offsetof(SuikaControlModeView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char SuikaControlModeView_offset_55a[offsetof(SuikaControlModeView, field_55a) == 0x55a ? 1 : -1];
 typedef char SuikaControlModeView_offset_6b4[offsetof(SuikaControlModeView, field_6b4) == 0x6b4 ? 1 : -1];
 typedef char SuikaControlModeView_offset_6b8[offsetof(SuikaControlModeView, field_6b8) == 0x6b8 ? 1 : -1];
@@ -109,9 +109,9 @@ typedef char SuikaControlModeView_offset_76c[offsetof(SuikaControlModeView, fiel
 typedef char SuikaControlModeView_offset_780[offsetof(SuikaControlModeView, field_780) == 0x780 ? 1 : -1];
 typedef char SuikaControlModeView_offset_784[offsetof(SuikaControlModeView, field_784) == 0x784 ? 1 : -1];
 typedef char SuikaControlModeView_offset_788[offsetof(SuikaControlModeView, field_788) == 0x788 ? 1 : -1];
-typedef char SuikaControlPeerView_offset_0ec[offsetof(SuikaControlPeerView, field_0ec) == 0xec ? 1 : -1];
-typedef char SuikaControlPeerView_offset_0f0[offsetof(SuikaControlPeerView, field_0f0) == 0xf0 ? 1 : -1];
-typedef char SuikaControlPeerView_offset_174[offsetof(SuikaControlPeerView, field_174) == 0x174 ? 1 : -1];
+typedef char SuikaControlPeerView_offset_0ec[offsetof(SuikaControlPeerView, position_x) == 0xec ? 1 : -1];
+typedef char SuikaControlPeerView_offset_0f0[offsetof(SuikaControlPeerView, position_y) == 0xf0 ? 1 : -1];
+typedef char SuikaControlPeerView_offset_174[offsetof(SuikaControlPeerView, health) == 0x174 ? 1 : -1];
 int __cdecl selector_random_roll(int limit);
 }
 #endif

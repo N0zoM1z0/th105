@@ -17,7 +17,7 @@ extern const unsigned char g_command_pattern_map_right[44] = {
 
 struct FighterCommandFlagsView {
     unsigned char reserved_000[0x104];
-    signed char facing_104;
+    signed char facing;
     unsigned char reserved_105[0x60b];
     std::deque<short> input_history_710;
     unsigned flags_primary_724;
@@ -39,7 +39,7 @@ unsigned char FighterCommandFlagsView::match_command_463500(
     const InputIterator finish = input_history_710.end();
     char translated[20];
 
-    if (facing_104 > 0) {
+    if (facing > 0) {
         for (int i = 0; i < static_cast<signed char>(length); ++i)
             translated[i] = g_command_pattern_map_right[
                 static_cast<signed char>(pattern[i]) - '0'];

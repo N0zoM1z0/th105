@@ -35,30 +35,30 @@ public:
  void initialize_common_action_entry();
 
  unsigned char unknown_004[0xe8];
- float x_ec;
- float y_f0;
- float velocity_x_f4;
- float velocity_y_f8;
+ float position_x;
+ float position_y;
+ float velocity_x;
+ float velocity_y;
  unsigned char unknown_0fc[4];
- float acceleration_y_100;
- signed char facing_104;
+ float acceleration_y;
+ signed char facing;
  unsigned char unknown_105[0x37];
- short action_id_13c;
+ short current_action;
 };
 
 typedef char ReimuActionEntry_x_ec_offset[
-    offsetof(ReimuFinalizationView, x_ec) == 0xec ? 1 : -1];
+    offsetof(ReimuFinalizationView, position_x) == 0xec ? 1 : -1];
 typedef char ReimuActionEntry_y_f0_offset[
-    offsetof(ReimuFinalizationView, y_f0) == 0xf0 ? 1 : -1];
+    offsetof(ReimuFinalizationView, position_y) == 0xf0 ? 1 : -1];
 typedef char ReimuActionEntry_velocity_x_f4_offset[
-    offsetof(ReimuFinalizationView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(ReimuFinalizationView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char ReimuActionEntry_velocity_y_f8_offset[
-    offsetof(ReimuFinalizationView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(ReimuFinalizationView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char ReimuActionEntry_acceleration_y_100_offset[
-    offsetof(ReimuFinalizationView, acceleration_y_100) == 0x100 ? 1 : -1];
+    offsetof(ReimuFinalizationView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char ReimuActionEntry_facing_104_offset[
-    offsetof(ReimuFinalizationView, facing_104) == 0x104 ? 1 : -1];
+    offsetof(ReimuFinalizationView, facing) == 0x104 ? 1 : -1];
 typedef char ReimuActionEntry_action_id_13c_offset[
-    offsetof(ReimuFinalizationView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(ReimuFinalizationView, current_action) == 0x13c ? 1 : -1];
 
 } // namespace th105

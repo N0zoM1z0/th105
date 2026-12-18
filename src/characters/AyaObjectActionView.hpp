@@ -46,34 +46,34 @@ public:
 
     AnimationSpriteState sprite_004;
     unsigned int state_130;
-    unsigned char layout_absolute_134;
-    unsigned char render_to_battle_135;
+    unsigned char screen_space;
+    unsigned char render_to_battle;
     unsigned char unknown_136[2];
-    float battle_y_offset_138;
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
-    short sequence_frame_count_148;
+    float battle_y_offset;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
+    short sequence_frame_count;
     unsigned char unknown_14a[2];
-    short frame_limit_14c;
+    short frame_duration;
     unsigned char unknown_14e[2];
     AnimationSequenceFrame *frame_150;
     void *aux_renderer_154;
     AnimationSequenceFrame *frame_158;
-    AnimationSequenceBlock *sequence_15c;
+    AnimationSequenceBlock *sequence_block;
     AnimationSequenceMap *sequence_tree_160;
-    unsigned int *wave_handles_164;
-    void *owner_168;
-    CharacterObjectEffectEmitter *related_16c;
-    CharacterObjectEffectEmitter *target_170;
+    unsigned int *wave_handles;
+    void *owner_fighter;
+    CharacterObjectEffectEmitter *related_object;
+    CharacterObjectEffectEmitter *opponent;
     short state_174;
     unsigned char unknown_176[6];
     unsigned char state_17c;
     unsigned char unknown_17d[3];
-    int phase_state_180;
-    unsigned char phase_index_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x1ab];
 };
 
@@ -110,12 +110,12 @@ public:
     short state_six_counter_384;
     short phase_counter_386;
 
-    float &velocity_x_f4()
+    float &velocity_x()
     {
         return *reinterpret_cast<float *>(
             reinterpret_cast<unsigned char *>(this) + 0xf4);
     }
-    float &velocity_y_f8()
+    float &velocity_y()
     {
         return *reinterpret_cast<float *>(
             reinterpret_cast<unsigned char *>(this) + 0xf8);
@@ -135,15 +135,15 @@ public:
 typedef char AyaObjectAction_sprite_004_offset[
     offsetof(AyaObjectActionView, sprite_004) == 0x4 ? 1 : -1];
 typedef char AyaObjectAction_action_id_13c_offset[
-    offsetof(AyaObjectActionView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(AyaObjectActionView, current_action) == 0x13c ? 1 : -1];
 typedef char AyaObjectAction_sequence_index_13e_offset[
-    offsetof(AyaObjectActionView, sequence_index_13e) == 0x13e ? 1 : -1];
+    offsetof(AyaObjectActionView, sequence_index) == 0x13e ? 1 : -1];
 typedef char AyaObjectAction_state_174_offset[
     offsetof(AyaObjectActionView, state_174) == 0x174 ? 1 : -1];
 typedef char AyaObjectAction_phase_state_180_offset[
-    offsetof(AyaObjectActionView, phase_state_180) == 0x180 ? 1 : -1];
+    offsetof(AyaObjectActionView, collision_result) == 0x180 ? 1 : -1];
 typedef char AyaObjectAction_phase_index_184_offset[
-    offsetof(AyaObjectActionView, phase_index_184) == 0x184 ? 1 : -1];
+    offsetof(AyaObjectActionView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char AyaObjectAction_lifetime_330_offset[
     offsetof(AyaObjectActionView, lifetime_330) == 0x330 ? 1 : -1];
 typedef char AyaObjectAction_heading_340_offset[

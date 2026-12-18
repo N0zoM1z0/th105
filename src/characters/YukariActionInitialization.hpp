@@ -34,33 +34,33 @@ public:
     void initialize_common_action_entry();
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
-    signed char facing_104;
+    float acceleration_y;
+    signed char facing;
     unsigned char unknown_105[0x3];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x1c];
     float field_12c;
     unsigned char unknown_130[0xc];
-    short action_id_13c;
+    short current_action;
     unsigned char unknown_13e[0x2];
-    short frame_index_140;
-    short frame_timer_142;
+    short frame_index;
+    short frame_timer;
     unsigned char unknown_144[0x38];
-    unsigned char field_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int phase_state_180;
-    unsigned char phase_index_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x1];
-    short field_186;
+    short hit_stop;
     unsigned char unknown_188[0x4];
-    float field_18c;
-    float field_190;
+    float hit_velocity_x;
+    float hit_velocity_y;
     unsigned char unknown_194[0x2ea];
     unsigned char field_47e;
     unsigned char unknown_47f[0x29];
@@ -86,41 +86,41 @@ public:
 };
 
 typedef char CheckYukari_x_ec[
-    offsetof(YukariActionEntryView, x_ec) == 0xec ? 1 : -1];
+    offsetof(YukariActionEntryView, position_x) == 0xec ? 1 : -1];
 typedef char CheckYukari_y_f0[
-    offsetof(YukariActionEntryView, y_f0) == 0xf0 ? 1 : -1];
+    offsetof(YukariActionEntryView, position_y) == 0xf0 ? 1 : -1];
 typedef char CheckYukari_velocity_x_f4[
-    offsetof(YukariActionEntryView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(YukariActionEntryView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char CheckYukari_velocity_y_f8[
-    offsetof(YukariActionEntryView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(YukariActionEntryView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char CheckYukari_acceleration_y_100[
-    offsetof(YukariActionEntryView, acceleration_y_100) == 0x100 ? 1 : -1];
+    offsetof(YukariActionEntryView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char CheckYukari_facing_104[
-    offsetof(YukariActionEntryView, facing_104) == 0x104 ? 1 : -1];
+    offsetof(YukariActionEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckYukari_field_108[
-    offsetof(YukariActionEntryView, field_108) == 0x108 ? 1 : -1];
+    offsetof(YukariActionEntryView, center_x) == 0x108 ? 1 : -1];
 typedef char CheckYukari_field_10c[
-    offsetof(YukariActionEntryView, field_10c) == 0x10c ? 1 : -1];
+    offsetof(YukariActionEntryView, center_y) == 0x10c ? 1 : -1];
 typedef char CheckYukari_field_12c[
     offsetof(YukariActionEntryView, field_12c) == 0x12c ? 1 : -1];
 typedef char CheckYukari_action_id_13c[
-    offsetof(YukariActionEntryView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(YukariActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckYukari_frame_index_140[
-    offsetof(YukariActionEntryView, frame_index_140) == 0x140 ? 1 : -1];
+    offsetof(YukariActionEntryView, frame_index) == 0x140 ? 1 : -1];
 typedef char CheckYukari_frame_timer_142[
-    offsetof(YukariActionEntryView, frame_timer_142) == 0x142 ? 1 : -1];
+    offsetof(YukariActionEntryView, frame_timer) == 0x142 ? 1 : -1];
 typedef char CheckYukari_field_17c[
-    offsetof(YukariActionEntryView, field_17c) == 0x17c ? 1 : -1];
+    offsetof(YukariActionEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckYukari_phase_state_180[
-    offsetof(YukariActionEntryView, phase_state_180) == 0x180 ? 1 : -1];
+    offsetof(YukariActionEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char CheckYukari_phase_index_184[
-    offsetof(YukariActionEntryView, phase_index_184) == 0x184 ? 1 : -1];
+    offsetof(YukariActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckYukari_field_186[
-    offsetof(YukariActionEntryView, field_186) == 0x186 ? 1 : -1];
+    offsetof(YukariActionEntryView, hit_stop) == 0x186 ? 1 : -1];
 typedef char CheckYukari_field_18c[
-    offsetof(YukariActionEntryView, field_18c) == 0x18c ? 1 : -1];
+    offsetof(YukariActionEntryView, hit_velocity_x) == 0x18c ? 1 : -1];
 typedef char CheckYukari_field_190[
-    offsetof(YukariActionEntryView, field_190) == 0x190 ? 1 : -1];
+    offsetof(YukariActionEntryView, hit_velocity_y) == 0x190 ? 1 : -1];
 typedef char CheckYukari_field_47e[
     offsetof(YukariActionEntryView, field_47e) == 0x47e ? 1 : -1];
 typedef char CheckYukari_field_4a8[

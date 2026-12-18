@@ -8,14 +8,14 @@ namespace th105 {
 // Alice pool allocates 0x38C bytes; this view covers the fields used here.
 struct AliceObjectFlightState {
     unsigned char unknown_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f4[0x10];
-    signed char facing_104;
+    signed char facing;
     unsigned char unknown_105[0x17];
     float distance_scale_11c;
     unsigned char unknown_120[0x0c];
-    float heading_12c;
+    float rotation_z;
     unsigned char unknown_130[0x0e];
     short state_13e;
     unsigned char unknown_140[0x1f0];

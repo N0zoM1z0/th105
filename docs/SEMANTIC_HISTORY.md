@@ -50,3 +50,104 @@ functions exact. The game relinks with 1,591 bindings (six fewer); the vtable
 audit, the binding audit (all 1,591 at their target addresses) and the PI
 audit of a relocatable relink pass. The renames change no code, so no runtime
 trace was needed.
+
+### Animation and attack object state — 2026-12-17
+
+Question: what do the shared fields of every animated battle object
+(`AnimationObject`, 0x000–0x158) and of every attacking object
+(`AttackObject`, 0x158–0x330) hold? Fighters and character objects derive
+from `AttackObject`; effect objects only from `AnimationObject`.
+
+Observed:
+- `AnimationObject::prepare_render_transform` (0x0043A5E0 family in
+  `AnimationRenderTransforms.cpp`) scales the sprite by +0x11C/+0x120,
+  rotates it by +0x124/+0x128/+0x12C (z multiplied by the facing sign),
+  moves the scale and rotation center by +0x108/+0x10C, and translates by
+  +0xEC/+0xF0; +0x104 is the ±1 facing; when +0x134 is set the position is
+  used without the battle-layout transform, and `render_to_battle_scene`
+  draws only while +0x135 is set and subtracts +0x138 from y.
+  `render_color_mode` switches on +0x114 (0 plain, 1 grayscale, 3/4 tint,
+  5 grayscale tint) and reads the tint bytes at +0x118.
+- The sequence virtuals in `AnimationSequenceVirtuals.cpp` keep the action
+  id at +0x13C, the sequence index at +0x13E, the frame index at +0x140, the
+  frame timer at +0x142 against the frame duration at +0x14C, and clear
+  +0x144 whenever the sequence changes; +0x148 is the sequence frame count,
+  +0x15C the current sequence block and +0x160 the action-to-sequence tree.
+- Object spawn (`RosterObjectSpawns.cpp`) stores the manager's fighter at
+  +0x168, the caller's related object at +0x16C and that object's +0x170,
+  which for a fighter is the opponent.
+- Fighter initialization sets +0x174 and +0x176 to 10000; the damage
+  formula in `HitScalars.cpp` scales by +0x174/+0x176 of the target; round
+  resolution grades the damage accumulated at +0x178 (reset each round).
+  The same formula indexes the owner's skill-level table at +0x604 with
+  +0x17C.
+- Collision outcomes write a result code to +0x180 and decrement the
+  remaining-hit count at +0x184 from the snapshot at +0x1A0; +0x186 receives
+  the frame's hit-stop and the update returns early while it is nonzero;
+  +0x18C/+0x190 receive the frame's knockback and become the velocity on
+  landing. `CollisionPreparation.cpp` snapshots health, result, remaining
+  hits, frame, sequence, action and facing at +0x198…+0x1AE and counts the
+  attack boxes (+0x1AF, the group that has rotation descriptors) and hurt
+  boxes (+0x1B0).
+
+Names: `position_x/y`, `velocity_x/y`, `acceleration_x/y`, `facing`,
+`center_x/y`, `color` with `color_blue/green/red/alpha`, `color_mode`,
+`tint` with its channels, `scale_x/y`, `rotation_x/y/z` (behavioral role);
+`screen_space`, `render_to_battle`, `battle_y_offset`, `current_action`,
+`sequence_index`, `frame_index`, `frame_timer`, `sequence_time`,
+`sequence_frame_count`, `frame_duration`, `collision_frame`,
+`sequence_block`, `action_tree`, `wave_handles`, `owner_fighter`,
+`related_object`, `opponent`, `health`, `max_health`, `round_damage`,
+`skill_index`, `collision_result`, `remaining_hits`, `hit_stop`,
+`hit_velocity_x/y`, `prepared_*`, `attack_box_count`, `hurt_box_count`.
+`current_action`, `owner_fighter` and `related_object` avoid the names of
+locals and parameters already in scope. Kept neutral: +0x130 (the owner's
+texture-handle list pointer and the `EventSubobject130` call target share
+it), +0x14A, +0x14E. Effect objects keep their own names from +0x158 on.
+
+Layout: the `AnimationSpriteState` assertions now name `position_x`,
+`facing`, `scale_x` and `color_alpha`; the 16 bytes at +0xF0 became the
+velocity and acceleration floats.
+
+Oracles: the 386 exact units the change reaches replay exact. The game
+compiles and links, and every one of the 6,786 functions of a relocatable
+relink has a byte-identical body (relocations masked) in the relink made
+before the batch (`scripts/semantic/compare_game_code.py`).
+
+Pitfalls: a local such as `double facing = facing_104;` captures the renamed
+member silently; four units caught it. Rename such locals first; the
+`rename_members.py` clash report lists the files to check. Views with an
+accessor method of the new name (`int facing()`) fail to compile.
+
+### Weather state — 2026-12-18
+
+Question: what are the battle globals at 0x006FA880, 0x006FA884,
+0x006FA88C and 0x006FA890, which the sources reached through nine names?
+
+Observed:
+- `set_weather` (0x00435CE0, formerly `select_pair_mode_434780`) stores its
+  argument to 0x006FA884 and 0x006FA880, replacing 14 by a random value
+  below 14 in 0x006FA880; with its flag set it first calls
+  `announce_weather` (0x00434E90), which stores the id to 0x006FA890, shows
+  the id's name label and sets the background event. `announce_weather_forecast`
+  (0x00434E40) stores to 0x006FA884 and shows a second label of the same id.
+- `CBattleManager::update_weather_timer` (0x00472A70, formerly
+  `update_event_timer`): while 0x006FA880 is 16 the word at 0x006FA88C counts
+  up, a random forecast is announced at 499 when none is pending, and at 999
+  `set_weather(forecast)` starts it; otherwise the word counts down every
+  other frame and `set_weather(16)` ends the weather at 0. The info HUD
+  draws the word divided by 10; practice mode pins it at 999 and cycles
+  0x006FA880 modulo 14.
+- Every fighter copies 0x006FA880 into +0x4B8 at initialization; character
+  code branches on that copy and on the global.
+
+Names: `g_weather` (current weather, 16 for none), `g_weather_forecast`,
+`g_weather_timer`, `g_announced_weather`; `set_weather`,
+`announce_weather`, `announce_weather_forecast`, `update_weather_timer`.
+The weather ids themselves are not named in this batch. Three link bindings
+and two duplicate relocation rows go away.
+
+Oracles: 389 affected units replay exact. Four non-exact game functions
+compile with a different instruction order once the aliases are one symbol
+(the compiler can now see that two names were one object); every other
+function body is unchanged.

@@ -23,18 +23,18 @@ void BattleController::publish_fighter_terminal_effect_470300(Fighter *fighter)
     if (fighter->state_72c == 2) {
         if (fighter->state_55a > one) {
             reinterpret_cast<CollisionContext *>(this)
-                ->emit_effect_at_collision_center(64, fighter->facing_104);
+                ->emit_effect_at_collision_center(64, fighter->facing);
             return;
         }
 
         g_round_counter += one;
         reinterpret_cast<CollisionContext *>(this)
-            ->emit_effect_at_collision_center(66, fighter->facing_104);
+            ->emit_effect_at_collision_center(66, fighter->facing);
         return;
     }
 
     reinterpret_cast<CollisionContext *>(this)
-        ->emit_effect_at_collision_center(67, fighter->facing_104);
+        ->emit_effect_at_collision_center(67, fighter->facing);
 }
 
 void BattleController::advance_round_resolution_470360()
@@ -73,11 +73,11 @@ void BattleController::advance_round_resolution_470360()
             return;
         }
 
-        if (fighter_0c->accumulated_hit_quantity_178 > 5000) {
+        if (fighter_0c->round_damage > 5000) {
             outcome_band_94 = -3;
-        } else if (fighter_0c->accumulated_hit_quantity_178 > 2500) {
+        } else if (fighter_0c->round_damage > 2500) {
             outcome_band_94 = -2;
-        } else if (fighter_0c->accumulated_hit_quantity_178 > 0) {
+        } else if (fighter_0c->round_damage > 0) {
             outcome_band_94 = -1;
         }
 

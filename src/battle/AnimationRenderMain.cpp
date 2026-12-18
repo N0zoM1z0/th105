@@ -15,16 +15,16 @@ void AnimationObject::render_main()
     switch (frame->render_mode_14) {
     case 0:
         g_render_mode_manager.set_blend_mode(1);
-        effect_000.sprite_000.set_color(effect_000.color_10c);
+        effect_000.sprite.set_color(effect_000.color);
         break;
     case 1:
         g_render_mode_manager.set_blend_mode(1);
-        effect_000.sprite_000.set_color(effect_000.color_10c);
+        effect_000.sprite.set_color(effect_000.color);
         break;
     case 2:
         g_render_mode_manager.set_blend_mode(frame->mode_values_18[0]);
-        effect_000.sprite_000.set_color(frame->mode_values_18[1]);
-        effect_000.sprite_000.multiply_color(effect_000.color_10c);
+        effect_000.sprite.set_color(frame->mode_values_18[1]);
+        effect_000.sprite.multiply_color(effect_000.color);
         break;
     default:
         break;

@@ -3,10 +3,10 @@
 #include "battle/SpellRuntime.hpp"
 #include <deque>
 namespace th105 {
-#define DIR static_cast<unsigned char>(facing_104)
+#define DIR static_cast<unsigned char>(facing)
 void CommonActionEntryView::initialize_common_action_entry()
 {
-    switch (action_id_13c) {
+    switch (current_action) {
     case 0:
     case 1:
     case 2:
@@ -22,26 +22,26 @@ void CommonActionEntryView::initialize_common_action_entry()
         }
         if (field_47e == 0)
             zero_motion();
-        acceleration_y_100 = 0;
+        acceleration_y = 0;
         return;
 
     case 7:
-        if ((field_724&16) || (field_6c8>0 && field_6b8 < 0 && facing_104*field_6b4>0))
+        if ((field_724&16) || (field_6c8>0 && field_6b8 < 0 && facing*field_6b4>0))
             set_action(209);
         else {
             if (field_47e == 0)
                 zero_motion();
-            acceleration_y_100 = 0;
+            acceleration_y = 0;
         }
         return;
 
     case 8:
-        if ((field_724&8) || (field_6c8>0 && field_6b8 < 0 && facing_104*field_6b4 < 0))
+        if ((field_724&8) || (field_6c8>0 && field_6b8 < 0 && facing*field_6b4 < 0))
             set_action(210);
         else {
             if (field_47e == 0)
                 zero_motion();
-            acceleration_y_100 = 0;
+            acceleration_y = 0;
         }
         return;
 
@@ -53,18 +53,18 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 50:
     case 57:
     case 63:
-        velocity_x_f4 = -15.0f;
-        velocity_y_f8 = 0;
-        field_18c = 0;
-        field_190 = 0;
+        velocity_x = -15.0f;
+        velocity_y = 0;
+        hit_velocity_x = 0;
+        hit_velocity_y = 0;
         field_12c = 0;
         return;
 
     case 51:
-        velocity_x_f4 = -20.0f;
-        velocity_y_f8 = 0;
-        field_18c = 0;
-        field_190 = 0;
+        velocity_x = -20.0f;
+        velocity_y = 0;
+        hit_velocity_x = 0;
+        hit_velocity_y = 0;
         field_12c = 0;
         return;
 
@@ -74,20 +74,20 @@ void CommonActionEntryView::initialize_common_action_entry()
         // The raw case53 prefix falls into the separate case52 literal load.
 
     case 52:
-        velocity_x_f4 = -25.0f;
-        velocity_y_f8 = 0;
-        field_18c = 0;
-        field_190 = 0;
+        velocity_x = -25.0f;
+        velocity_y = 0;
+        hit_velocity_x = 0;
+        hit_velocity_y = 0;
         field_12c = 0;
         return;
 
     case 54:
     case 60:
     case 66:
-        velocity_x_f4 = 0;
-        velocity_y_f8 = 0;
-        field_18c = 0;
-        field_190 = 0;
+        velocity_x = 0;
+        velocity_y = 0;
+        hit_velocity_x = 0;
+        hit_velocity_y = 0;
         field_12c = 0;
         return;
 
@@ -96,19 +96,19 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 61:
     case 64:
     case 67:
-        velocity_x_f4 = -20.0f;
-        velocity_y_f8 = 0;
-        field_18c = 0;
-        field_190 = 0;
+        velocity_x = -20.0f;
+        velocity_y = 0;
+        hit_velocity_x = 0;
+        hit_velocity_y = 0;
         field_12c = 0;
         return;
 
     case 56:
     case 62:
-        velocity_x_f4 = -10.0f;
-        velocity_y_f8 = 0;
-        field_18c = 0;
-        field_190 = 0;
+        velocity_x = -10.0f;
+        velocity_y = 0;
+        hit_velocity_x = 0;
+        hit_velocity_y = 0;
         field_12c = 0;
         return;
 
@@ -116,112 +116,112 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 65:
         field_730 = 0;
         field_732 = 0;
-        velocity_x_f4 = -25.0f;
-        velocity_y_f8 = 0;
-        field_18c = 0;
-        field_190 = 0;
+        velocity_x = -25.0f;
+        velocity_y = 0;
+        hit_velocity_x = 0;
+        hit_velocity_y = 0;
         field_12c = 0;
         return;
 
     case 70:
         field_730 = 0;
-        velocity_x_f4 = -field_18c;
-        velocity_y_f8 = field_190;
-        acceleration_y_100 = 0.8f;
-        if (velocity_x_f4>0)
+        velocity_x = -hit_velocity_x;
+        velocity_y = hit_velocity_y;
+        acceleration_y = 0.8f;
+        if (velocity_x>0)
             field_730 = 1;
-        if (velocity_x_f4 < 0)
+        if (velocity_x < 0)
             field_730 = -1;
         field_12c = 0;
         return;
 
     case 71:
-        velocity_x_f4 = -field_18c;
-        velocity_y_f8 = field_190;
-        acceleration_y_100 = 0.5f;
+        velocity_x = -hit_velocity_x;
+        velocity_y = hit_velocity_y;
+        acceleration_y = 0.5f;
         field_730 = 7;
         field_12c = 0;
         return;
 
     case 72:
-        velocity_x_f4 = -field_18c;
-        velocity_y_f8 = field_190;
-        acceleration_y_100 = 1.3f;
+        velocity_x = -hit_velocity_x;
+        velocity_y = hit_velocity_y;
+        acceleration_y = 1.3f;
         field_12c = 0;
         return;
 
     case 73:
     case 88:
-        velocity_x_f4 = -field_18c;
-        velocity_y_f8 = field_190;
-        acceleration_y_100 = 0.8f;
+        velocity_x = -hit_velocity_x;
+        velocity_y = hit_velocity_y;
+        acceleration_y = 0.8f;
         field_730 = 7;
         field_12c = 0;
         return;
 
     case 74:
     case 75:
-        velocity_x_f4 = -field_18c;
-        velocity_y_f8 = field_190;
-        acceleration_y_100 = 0.8f;
+        velocity_x = -hit_velocity_x;
+        velocity_y = hit_velocity_y;
+        acceleration_y = 0.8f;
         field_12c = 0;
         return;
 
     case 76:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
-            emit_effect(201, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+            emit_effect(201, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         ++field_730;
-        field_108 = field_7a0;
-        field_10c = field_7a2;
-        field_186 = 5;
-        emit_effect(38, static_cast<float>(x_ec-facing_104 * 50), static_cast<float>(y_f0 + 100.0), DIR, 1);
-        emit_effect(59, static_cast<float>(x_ec-facing_104 * 50), static_cast<float>(y_f0 + 100.0), DIR, 1);
-        velocity_x_f4 = 0;
-        velocity_y_f8 = 0;
-        acceleration_y_100 = 0;
+        center_x = field_7a0;
+        center_y = field_7a2;
+        hit_stop = 5;
+        emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
+        emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
+        velocity_x = 0;
+        velocity_y = 0;
+        acceleration_y = 0;
         publish_layout_scalar(2.0f);
         dispatch_event(22);
         field_12c = 0;
         return;
 
     case 77:
-        velocity_x_f4 = -field_18c;
-        velocity_y_f8 = field_190;
-        acceleration_y_100 = 0.8f;
-        field_108 = field_7a0;
-        field_10c = field_7a2;
+        velocity_x = -hit_velocity_x;
+        velocity_y = hit_velocity_y;
+        acceleration_y = 0.8f;
+        center_x = field_7a0;
+        center_y = field_7a2;
         field_12c = 0;
         return;
 
     case 78:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
-            emit_effect(201, x_ec, y_f0, DIR, 1);
+            emit_effect(201, position_x, position_y, DIR, 1);
         ++field_730;
-        velocity_x_f4 = 0;
-        velocity_y_f8 = 0;
-        acceleration_y_100 = 0;
+        velocity_x = 0;
+        velocity_y = 0;
+        acceleration_y = 0;
         publish_layout_scalar(4.0f);
         dispatch_event(22);
-        emit_effect(38, static_cast<float>(x_ec-facing_104 * 50), static_cast<float>(y_f0 + 100.0), DIR, 1);
-        emit_effect(59, static_cast<float>(x_ec-facing_104 * 50), static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
+        emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
         field_12c = 0;
         return;
 
     case 89:
         advance_secondary_event_effect_cycle();
-        emit_effect(58, x_ec, y_f0, DIR, -1);
+        emit_effect(58, position_x, position_y, DIR, -1);
         for (int i = 0; i < 5; ++i)
-            emit_effect(201, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+            emit_effect(201, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_12c = 0;
         return;
 
     case 97:
         advance_secondary_event_effect_cycle();
-        emit_effect(58, x_ec, y_f0, DIR, -1);
+        emit_effect(58, position_x, position_y, DIR, -1);
         for (int i = 0; i < 5; ++i)
-            emit_effect(201, x_ec, y_f0, DIR, 1);
+            emit_effect(201, position_x, position_y, DIR, 1);
         field_12c = 0;
         return;
 
@@ -247,127 +247,127 @@ void CommonActionEntryView::initialize_common_action_entry()
         return;
 
     case 140:
-        velocity_x_f4 = -11.0f;
+        velocity_x = -11.0f;
         field_730 = 0;
-        velocity_y_f8 = 0;
+        velocity_y = 0;
         field_12c = 0;
         return;
 
     case 143:
     case 144:
-        velocity_x_f4 = -12.0f;
+        velocity_x = -12.0f;
         field_730 = 0;
-        velocity_y_f8 = 0;
+        velocity_y = 0;
         field_12c = 0;
         return;
 
     case 145:
-        velocity_x_f4 = -10.0f;
-        velocity_y_f8 = 14.0f;
-        acceleration_y_100 = 0.5f;
+        velocity_x = -10.0f;
+        velocity_y = 14.0f;
+        acceleration_y = 0.5f;
         field_12c = 0;
         return;
 
     case 149:
-        velocity_x_f4 = -10.0f;
-        velocity_y_f8 = 14.0f;
-        acceleration_y_100 = 0.5f;
+        velocity_x = -10.0f;
+        velocity_y = 14.0f;
+        acceleration_y = 0.5f;
         return;
 
     case 150:
     case 154:
         field_730 = 0;
-        velocity_x_f4 = -6.0f;
-        velocity_y_f8 = 0;
-        phase_state_180 = 0;
+        velocity_x = -6.0f;
+        velocity_y = 0;
+        collision_result = 0;
         return;
 
     case 151:
     case 155:
         field_730 = 0;
-        velocity_x_f4 = -10.0f;
-        velocity_y_f8 = 0;
-        phase_state_180 = 0;
+        velocity_x = -10.0f;
+        velocity_y = 0;
+        collision_result = 0;
         return;
 
     case 152:
     case 156:
         field_730 = 0;
-        velocity_x_f4 = -13.0f;
-        velocity_y_f8 = 0;
-        phase_state_180 = 0;
+        velocity_x = -13.0f;
+        velocity_y = 0;
+        collision_result = 0;
         return;
 
     case 153:
     case 157:
         field_730 = 0;
-        velocity_x_f4 = -14.5f;
-        velocity_y_f8 = 0;
-        phase_state_180 = 0;
+        velocity_x = -14.5f;
+        velocity_y = 0;
+        collision_result = 0;
         return;
 
     case 158:
-        velocity_x_f4 = -6.0f;
+        velocity_x = -6.0f;
         field_730 = 7;
-        velocity_y_f8 = 14.0f;
+        velocity_y = 14.0f;
         field_732 = 0;
-        acceleration_y_100 = 0.75f;
+        acceleration_y = 0.75f;
         return;
 
     case 159:
     case 163:
         field_730 = 0;
-        velocity_x_f4 = -12.0f;
-        velocity_y_f8 = 0;
-        phase_state_180 = 0;
+        velocity_x = -12.0f;
+        velocity_y = 0;
+        collision_result = 0;
         return;
 
     case 160:
     case 164:
         field_730 = 0;
-        velocity_x_f4 = -20.0f;
-        velocity_y_f8 = 0;
-        phase_state_180 = 0;
+        velocity_x = -20.0f;
+        velocity_y = 0;
+        collision_result = 0;
         return;
 
     case 161:
     case 165:
         field_730 = 0;
-        velocity_x_f4 = -26.0f;
-        velocity_y_f8 = 0;
-        phase_state_180 = 0;
+        velocity_x = -26.0f;
+        velocity_y = 0;
+        collision_result = 0;
         return;
 
     case 162:
     case 166:
         field_730 = 0;
-        velocity_x_f4 = -29.0f;
-        velocity_y_f8 = 0;
-        phase_state_180 = 0;
+        velocity_x = -29.0f;
+        velocity_y = 0;
+        collision_result = 0;
         return;
 
     case 167:
-        velocity_x_f4 = -6.0f;
+        velocity_x = -6.0f;
         field_730 = 7;
-        velocity_y_f8 = 8.0f;
-        acceleration_y_100 = 0.75f;
+        velocity_y = 8.0f;
+        acceleration_y = 0.75f;
         return;
 
     case 180:
         zero_motion();
-        velocity_x_f4 = 8.0f;
-        velocity_y_f8 = 12.5f;
-        acceleration_y_100 = 0.75f;
-        emit_effect(61, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        velocity_x = 8.0f;
+        velocity_y = 12.5f;
+        acceleration_y = 0.75f;
+        emit_effect(61, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_12c = 0;
         return;
 
     case 181:
         zero_motion();
-        velocity_x_f4 = -8.0f;
-        velocity_y_f8 = 12.5f;
-        acceleration_y_100 = 0.75f;
-        emit_effect(61, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        velocity_x = -8.0f;
+        velocity_y = 12.5f;
+        acceleration_y = 0.75f;
+        emit_effect(61, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_12c = 0;
         return;
 
@@ -397,20 +397,20 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 212:
         if (field_47e == 0)
             zero_motion();
-        acceleration_y_100 = 0;
+        acceleration_y = 0;
         return;
 
     case 220:
     case 221:
     case 222:
         zero_motion();
-        emit_effect(69, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         return;
 
     case 223:
         field_47e = 1;
         zero_motion();
-        emit_effect(69, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_730 = 0;
         field_732 = 0;
         field_734 = 0;
@@ -418,7 +418,7 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 224:
         zero_motion();
-        emit_effect(69, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_730 = 0;
         field_732 = 0;
         field_734 = 0;
@@ -427,19 +427,19 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 225:
     case 226:
         zero_motion();
-        emit_effect(69, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_730 = 0;
         field_732 = 0;
         field_734 = 0;
         return;
 
     case 690: {
-        emit_effect(71, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_730 = 0;
         field_732 = 0;
         if (field_55a>0) {
             field_738 = (*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55c))[0].record_id_00;
-            phase_state_180 = 1;
+            collision_result = 1;
             zero_motion();
             switch (field_738) {
             case 100:
@@ -603,7 +603,7 @@ void CommonActionEntryView::initialize_common_action_entry()
                 break;
             }
         }
-        emit_effect(static_cast<short>(reinterpret_cast<signed char *>(this)[0x5c0 + field_738] + 130), x_ec, y_f0, 1, 1);
+        emit_effect(static_cast<short>(reinterpret_cast<signed char *>(this)[0x5c0 + field_738] + 130), position_x, position_y, 1, 1);
         dispatch_sequence_window(0, 1, 60);
         return;
     }
@@ -611,80 +611,80 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 691:
         field_730 = 0;
         field_732 = 0;
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         return;
 
     case 692:
-        emit_effect(71, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_730 = 0;
         field_732 = 0;
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         dispatch_sequence_window(0, 1, 60);
         return;
 
     case 693:
-        emit_effect(71, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_730 = 0;
         field_732 = 0;
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         dispatch_sequence_window(0, 1, 60);
         return;
 
     case 694:
-        emit_effect(71, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_730 = 0;
         field_732 = 0;
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         dispatch_sequence_window(0, 1, 60);
         return;
 
     case 695:
-        phase_index_184 = 1;
-        phase_state_180 = 0;
+        remaining_hits = 1;
+        collision_result = 0;
         zero_motion();
         dispatch_sequence_window(0, 1, 60);
         return;
 
     case 696:
-        phase_index_184 = 1;
-        phase_state_180 = 0;
+        remaining_hits = 1;
+        collision_result = 0;
         field_47e = 0;
         zero_motion();
-        emit_effect(69, x_ec, static_cast<float>(y_f0 + 100.0), DIR, 1);
+        emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_48a = 15;
         dispatch_sequence_window(0, 1, 60);
         return;
 
     case 700:
         zero_motion();
-        acceleration_y_100 = 0;
-        phase_state_180 = 1;
+        acceleration_y = 0;
+        collision_result = 1;
         return;
 
     case 701:
     case 702:
     case 703:
         zero_motion();
-        acceleration_y_100 = 0;
+        acceleration_y = 0;
         return;
 
     case 704:
-        if (acceleration_y_100 == 0.0f)
-            acceleration_y_100 = 0.5f;
+        if (acceleration_y == 0.0f)
+            acceleration_y = 0.5f;
         return;
 
     case 705:
         zero_motion();
-        velocity_x_f4 = field_778;
+        velocity_x = field_778;
         return;
 
     case 706:
         zero_motion();
-        velocity_x_f4 = field_77c;
+        velocity_x = field_77c;
         return;
 
     case 709:

@@ -24,6 +24,6 @@ TH105_DEFINE_ROSTER_CTOR(Tenshi)
 
 Iku::Iku(const th105::MatchSetup::Side *setup) : CharacterEx(setup)
 {
-    battle_y_offset_138 = -6.0f;
+    battle_y_offset = -6.0f;
     owned_manager_658 = new CharacterObjectManager<Iku, IkuObject>(this);
 }

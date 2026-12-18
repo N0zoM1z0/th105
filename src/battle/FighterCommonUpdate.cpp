@@ -36,7 +36,7 @@ void __fastcall update_common_fighter_state_window(void *fighter);
 void __fastcall run_common_character_update(void *raw_fighter)
 {
     Fighter *fighter = static_cast<Fighter *>(raw_fighter);
-    if (fighter->result_186 == 0 &&
+    if (fighter->hit_stop == 0 &&
         fighter->other_fighter_170->gate_48c == 0) {
         FighterCommonVirtualView *callbacks =
             reinterpret_cast<FighterCommonVirtualView *>(fighter);
@@ -47,9 +47,9 @@ void __fastcall run_common_character_update(void *raw_fighter)
             }
         }
 
-        if (fighter->action_id_13c >= 0x32 &&
-            fighter->action_id_13c < 0x96 &&
-            fighter->y_f0 > 0.0f) {
+        if (fighter->current_action >= 0x32 &&
+            fighter->current_action < 0x96 &&
+            fighter->position_y > 0.0f) {
             update_common_fighter_state_window(fighter);
         }
 

@@ -53,7 +53,7 @@ void CollisionContext::dispatch_family2_against_family1()
                     _invalid_parameter_noinfo();
                 }
                 if (static_cast<CollisionObject *>(
-                        source_it->payload)->remaining_hits_184 != 0) {
+                        source_it->payload)->remaining_hits != 0) {
                     Fighter *other_fighter = (*fighter)->other_fighter_170;
                     const int other_slot =
                         static_cast<int>(other_fighter->player_index_334);

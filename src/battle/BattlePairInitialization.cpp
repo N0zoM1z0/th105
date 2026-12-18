@@ -23,7 +23,7 @@ struct PairRendererView {
 
 extern EventEffectStateData *g_event_effect_state;
 extern int g_pair_state;
-extern short g_info_mode_value_6fa88c;
+extern short g_weather_timer;
 
 void BattleController::initialize_battle_fighter_pair_46a490()
 {
@@ -44,10 +44,10 @@ void BattleController::initialize_battle_fighter_pair_46a490()
     g_fighter_phase_context->finish_fighter_slot_setup(1);
 
     g_global_battle_setup_state.initialize_pair_metadata(
-        &fighter_0c->x_ec,
-        &fighter_0c->y_f0,
-        &fighter_10->x_ec,
-        &fighter_10->y_f0);
+        &fighter_0c->position_x,
+        &fighter_0c->position_y,
+        &fighter_10->position_x,
+        &fighter_10->position_y);
 
     g_effect_sink->unknown_10();
     reinterpret_cast<CollisionContext *>(this)->reset_collision_extents();
@@ -66,9 +66,9 @@ void BattleController::initialize_battle_fighter_pair_46a490()
 
     g_event_effect_state->reset_runtime_state_469f40();
 
-    g_info_mode_value_6fa88c = static_cast<short>(zero);
+    g_weather_timer = static_cast<short>(zero);
     reinterpret_cast<PairEmbeddedModeView *>(&frame_counter_04)
-        ->select_pair_mode_434780(16, 1);
+        ->set_weather(16, 1);
 
     g_pair_input_state->reset();
 

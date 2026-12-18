@@ -16,24 +16,24 @@ void AuxiliarySpriteRuntimeView::render_auxiliary()
     g_render_mode_manager.apply_render_mode(
         2, static_cast<unsigned char>(g_battle_render_pass + 2));
 
-    sprite_000.reset_transform();
-    sprite_000.scale_x(static_cast<float>(facing_104));
+    sprite.reset_transform();
+    sprite.scale_x(static_cast<float>(facing));
 
     float const scale_y = field_fc;
     float const pivot_y = frame_y_f4;
-    sprite_000.scale_x(
-        field_f8, static_cast<float>(facing_104) * frame_x_f0);
-    sprite_000.scale_y(scale_y, pivot_y);
-    sprite_000.scale_z(1.0f, 0.0f);
-    sprite_000.rotate_xyz(
-        0.0f, 0.0f, static_cast<float>(facing_104) * angle_100,
-        frame_x_f0 * static_cast<float>(facing_104), frame_y_f4, 0.0f);
-    sprite_000.translate(
-        x_e8 - static_cast<float>(facing_104) * frame_x_f0,
+    sprite.scale_x(
+        field_f8, static_cast<float>(facing) * frame_x_f0);
+    sprite.scale_y(scale_y, pivot_y);
+    sprite.scale_z(1.0f, 0.0f);
+    sprite.rotate_xyz(
+        0.0f, 0.0f, static_cast<float>(facing) * angle_100,
+        frame_x_f0 * static_cast<float>(facing), frame_y_f4, 0.0f);
+    sprite.translate(
+        x_e8 - static_cast<float>(facing) * frame_x_f0,
         -y_ec - frame_y_f4, 0.0f);
 
-    g_battle_background_layout.transform_sprite(&sprite_000);
-    sprite_000.finalize_render();
+    g_battle_background_layout.transform_sprite(&sprite);
+    sprite.finalize_render();
     g_render_mode_manager.apply_render_mode(
         3, static_cast<unsigned char>(g_battle_render_pass + 1));
 }

@@ -22,11 +22,11 @@ signed char g_fighter_phase_order_flag;
 int g_battle_difficulty;
 int g_pair_state;
 unsigned char g_round_counter;
-int g_fighter_state_4b8_default;
-int g_secondary_event_effect_id;
-short g_info_mode_value_6fa88c;
+int g_weather;
+int g_weather_forecast;
+short g_weather_timer;
 unsigned char g_battle_stage;
-int g_event_effect_id;
+int g_announced_weather;
 int g_event_runtime_state = 16;
 int g_event_runtime_zero;
 

@@ -39,16 +39,16 @@ extern InfoManager *g_info_manager;
 
 struct FighterActionScratch {
     unsigned char unknown_000[0x104];
-    float reset_zero_104;
-    float reset_zero_108;
-    int reset_minus_one_10c;
-    int reset_zero_110;
+    float center_x;
+    float center_y;
+    int color;
+    int color_mode;
     unsigned char unknown_114[0x04];
-    float reset_one_118;
-    float reset_one_11c;
-    float reset_zero_120;
-    float reset_zero_124;
-    float reset_zero_128;
+    float scale_x;
+    float scale_y;
+    float rotation_x;
+    float rotation_y;
+    float rotation_z;
 
     void reset_fighter_action_scratch();
 };
@@ -64,22 +64,22 @@ struct FighterFrame {
 
 struct AttackCandidate {
     unsigned char unknown_000[0x104];
-    unsigned char facing_104;
+    unsigned char facing;
     unsigned char unknown_105[0x53];
-    PatRecord88 *live_frame_158;
+    PatRecord88 *collision_frame;
     unsigned char unknown_15c[0x0c];
-    Fighter *source_168;
+    Fighter *owner_fighter;
     Fighter *owner_16c;
     Fighter *related_fighter_170;
     unsigned char unknown_174[0x08];
-    signed char scalar_table_index_17c;
+    signed char skill_index;
     unsigned char unknown_17d[0x03];
     unsigned result_180;
-    unsigned char result_slot_184;
+    unsigned char remaining_hits;
     unsigned char unknown_185;
-    unsigned short result_186;
+    unsigned short hit_stop;
     unsigned char unknown_188[0x18];
-    unsigned char snapshot_result_slot_1a0;
+    unsigned char prepared_remaining_hits;
     unsigned char unknown_1a1[3];
     AttackCandidateFrame *prepared_frame_1a4;
 
@@ -100,33 +100,33 @@ struct CollisionObjectClashFrame {
 
 struct CollisionObject {
     unsigned char unknown_000[0x104];
-    signed char facing_104;
+    signed char facing;
     unsigned char unknown_105[0x53];
     CollisionObjectFrame50 *frame_158;
     unsigned char unknown_15c[0x10];
     void *owner_16c;
-    void *owner_170;
+    void *opponent;
     short value_174;
     unsigned char unknown_176[0x0a];
     unsigned result_180;
     // Remaining hit budget in the collision pass.
-    unsigned char remaining_hits_184;
+    unsigned char remaining_hits;
     unsigned char unknown_185;
     unsigned short hitstop_186;
     signed char counter_188;
     signed char gate_189;
     unsigned char unknown_18a[0x16];
-    unsigned char snapshot_remaining_hits_1a0;
+    unsigned char prepared_remaining_hits;
     unsigned char unknown_1a1[0x03];
     CollisionObjectFrame4c *prepared_frame_1a4;
-    CollisionObjectClashFrame *frame_1a8;
+    CollisionObjectClashFrame *prepared_sequence;
 };
 
 typedef char CollisionObject_facing_offset[
-    offsetof(CollisionObject, facing_104) == 0x104 ? 1 : -1];
+    offsetof(CollisionObject, facing) == 0x104 ? 1 : -1];
 typedef char CollisionObject_hit_budget_offsets[
-    offsetof(CollisionObject, remaining_hits_184) == 0x184 &&
-    offsetof(CollisionObject, snapshot_remaining_hits_1a0) == 0x1a0 ? 1 : -1];
+    offsetof(CollisionObject, remaining_hits) == 0x184 &&
+    offsetof(CollisionObject, prepared_remaining_hits) == 0x1a0 ? 1 : -1];
 typedef char CollisionObject_hitstop_offset[
     offsetof(CollisionObject, hitstop_186) == 0x186 ? 1 : -1];
 typedef char CollisionObject_prepared_frame_offset[
@@ -156,32 +156,32 @@ struct FighterSequenceController {
 
 struct Fighter {
     unsigned char unknown_000[0xec];
-    float x_ec;
-    float y_f0;
-    float x_velocity_f4;
-    float y_velocity_f8;
-    float x_acceleration_fc;
-    float y_acceleration_100;
-    unsigned char facing_104;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
+    float acceleration_x;
+    float acceleration_y;
+    unsigned char facing;
     unsigned char unknown_105[0x2b];
     EventSubobject130 event_subobject_130;
-    short action_id_13c;
+    short current_action;
     unsigned char unknown_13e[0x1a];
     FighterFrame *frame_158;
     unsigned char unknown_15c[0x14];
     Fighter *other_fighter_170;
     short health_174;
     short max_health_176;
-    int accumulated_hit_quantity_178;
+    int round_damage;
     unsigned char unknown_17c[0x04];
     unsigned result_180;
     unsigned char unknown_184[0x02];
-    unsigned short result_186;
+    unsigned short hit_stop;
     unsigned char unknown_188[0x04];
-    float response_18c;
-    float response_190;
+    float hit_velocity_x;
+    float hit_velocity_y;
     unsigned char unknown_194[0x04];
-    short scalar_quantity_198;
+    short prepared_health;
     unsigned char unknown_19a[0x196];
     int record_key_330;
     signed char player_index_334;

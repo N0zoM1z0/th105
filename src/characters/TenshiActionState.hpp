@@ -6,7 +6,7 @@
 #include <deque>
 #include "characters/AnimationSequenceVirtuals.hpp"
 namespace th105 {
-#define ENTRY(seq) (time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==(seq))
+#define ENTRY(seq) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==(seq))
 
 class TenshiActionStateView;
 struct InfoManager;
@@ -24,8 +24,8 @@ void __cdecl tenshi_fade_in(unsigned,int);
 void __cdecl tenshi_fade_out(unsigned,int);
 void __cdecl tenshi_play_bgm(const char *);
 extern int g_battle_difficulty;
-extern int g_fighter_state_4b8_default;
-extern short g_tenshi_weather_counter;
+extern int g_weather;
+extern short g_weather_timer;
 extern unsigned char g_battle_stage;
 struct TenshiEvent130 {
     void trigger(int);
@@ -52,13 +52,13 @@ public:
     __forceinline void idle_motion() {
         if(!byte_47e)zero_motion();
         else {
-            if(velocity_x_f4>0.0f) {
-                velocity_x_f4=static_cast<float>(velocity_x_f4-0.5);
-                if(velocity_x_f4<0.0f){zero_motion();byte_47e=0;}
+            if(velocity_x>0.0f) {
+                velocity_x=static_cast<float>(velocity_x-0.5);
+                if(velocity_x<0.0f){zero_motion();byte_47e=0;}
             }
-            if(velocity_x_f4<0.0f) {
-                velocity_x_f4=static_cast<float>(velocity_x_f4+0.5);
-                if(velocity_x_f4>0.0f){zero_motion();byte_47e=0;}
+            if(velocity_x<0.0f) {
+                velocity_x=static_cast<float>(velocity_x+0.5);
+                if(velocity_x>0.0f){zero_motion();byte_47e=0;}
             }
         }
     }
@@ -85,25 +85,25 @@ public:
 
 
     __forceinline void dash_dust(bool reverse) {
-        double base=x_ec+50.0;
+        double base=position_x+50.0;
         effect(124,
             static_cast<float>(base-static_cast<float>(tenshi_random_u32()%100u)),
-            static_cast<float>(static_cast<float>(tenshi_random_u32()%200u)+y_f0),
-            reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104),1);
+            static_cast<float>(static_cast<float>(tenshi_random_u32()%200u)+position_y),
+            reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
     }
     __forceinline void dash_effects(bool reverse,double height,bool ahead) {
-        effect(125,ahead?80*static_cast<signed char>(reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104))+x_ec:x_ec,
-               y_f0+height,reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104),1);
-        effect(126,x_ec,y_f0+height,
-               reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104),1);
+        effect(125,ahead?80*static_cast<signed char>(reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing))+position_x:position_x,
+               position_y+height,reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
+        effect(126,position_x,position_y+height,
+               reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
         event(31);
     }
     __forceinline void ground_face() {
-        if(x_ec>related_170->x_ec) facing_104=-1;
-        if(x_ec<related_170->x_ec) facing_104=1;
+        if(position_x>opponent->position_x) facing=-1;
+        if(position_x<opponent->position_x) facing=1;
     }
     __forceinline void recover_air_sequence() {
-        y_f0=tenshi_surface(this);zero_motion();select_sequence(2);
+        position_y=tenshi_surface(this);zero_motion();select_sequence(2);
     }
     __forceinline void reset_action_scratch() {
         reinterpret_cast<TenshiActionScratch *>(reinterpret_cast<unsigned char *>(this)+4)->reset();
@@ -112,8 +112,8 @@ public:
 
 
     __forceinline void aim(float low,float high) {
-        float dx=static_cast<float>((related_170->x_ec-x_ec)*static_cast<double>(facing_104));
-        field_744=-tenshi_atan(related_170->y_f0-y_f0,dx);
+        float dx=static_cast<float>((opponent->position_x-position_x)*static_cast<double>(facing));
+        field_744=-tenshi_atan(opponent->position_y-position_y,dx);
         if(field_744<low)field_744=low;
         if(field_744>high)field_744=high;
     }
@@ -124,13 +124,13 @@ public:
             p[3]=static_cast<float>(n*36.0+18.0);
             p[0]=static_cast<float>(p[3]+90.0);p[1]=15.0f;p[2]=0.0f;
             {
-                spawn(801,tenshi_cosine(-p[3])*80.0*facing_104+x_ec,
-                      tenshi_sine(-p[3])*80.0+y_f0+height,static_cast<unsigned char>(facing_104),1,p,3);
+                spawn(801,tenshi_cosine(-p[3])*80.0*facing+position_x,
+                      tenshi_sine(-p[3])*80.0+position_y+height,static_cast<unsigned char>(facing),1,p,3);
             }
             p[2]=2.0f;
             {
-                spawn(801,tenshi_cosine(-p[3])*80.0*facing_104+x_ec,
-                      tenshi_sine(-p[3])*80.0+y_f0+height,static_cast<unsigned char>(facing_104),1,p,3);
+                spawn(801,tenshi_cosine(-p[3])*80.0*facing+position_x,
+                      tenshi_sine(-p[3])*80.0+position_y+height,static_cast<unsigned char>(facing),1,p,3);
             }
         }
     }
@@ -139,9 +139,9 @@ public:
 
     __forceinline void pair_821() {
         float p[3]={0.0f,1.0f,1.0f};
-        spawn(821,x_ec,static_cast<float>(y_f0+200.0),static_cast<unsigned char>(facing_104),1,p,3);
+        spawn(821,position_x,static_cast<float>(position_y+200.0),static_cast<unsigned char>(facing),1,p,3);
         p[1]=-1.0f;p[2]=1.0f;
-        spawn(821,x_ec,static_cast<float>(y_f0-100.0),static_cast<unsigned char>(facing_104),1,p,3);
+        spawn(821,position_x,static_cast<float>(position_y-100.0),static_cast<unsigned char>(facing),1,p,3);
         counter(200,120);phase_counter(50);
     }
 
@@ -150,14 +150,14 @@ public:
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
             p[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*45.0);
             if(p[0]>=0.0f && p[0]<=180.0f) {
-                int direction=static_cast<unsigned char>(facing_104);
-                float y=y_f0;
-                float x=static_cast<float>(offset*static_cast<signed char>(direction)+static_cast<double>(x_ec));
+                int direction=static_cast<unsigned char>(facing);
+                float y=position_y;
+                float x=static_cast<float>(offset*static_cast<signed char>(direction)+static_cast<double>(position_x));
                 spawn(848,x,y,direction,1,p,3);
             } else {
-                int direction=static_cast<unsigned char>(facing_104);
-                float y=y_f0;
-                float x=static_cast<float>(offset*static_cast<signed char>(direction)+static_cast<double>(x_ec));
+                int direction=static_cast<unsigned char>(facing);
+                float y=position_y;
+                float x=static_cast<float>(offset*static_cast<signed char>(direction)+static_cast<double>(position_x));
                 spawn(848,x,y,direction,-1,p,3);
             }
         }
@@ -166,35 +166,35 @@ public:
         float p[3];
         p[0]=static_cast<float>(tenshi_random(360));
         p[1]=static_cast<float>(tenshi_random(6));p[2]=0.0f;
-        int direction=static_cast<unsigned char>(facing_104);
-        float y=static_cast<float>(y_f0+112.0);
-        float x=static_cast<float>(36*static_cast<signed char>(direction)+static_cast<double>(x_ec));
+        int direction=static_cast<unsigned char>(facing);
+        float y=static_cast<float>(position_y+112.0);
+        float x=static_cast<float>(36*static_cast<signed char>(direction)+static_cast<double>(position_x));
         spawn(825,x,y,direction,-1,p,3);
     }
     __forceinline void spell_flash(int xoff,double yoff,int outcome) {
         word_48a=40;event(23);
-        effect(115,xoff==0?x_ec:(xoff<0?x_ec-static_cast<float>(-xoff*facing_104):
-                    xoff*facing_104+x_ec),
-               y_f0+yoff,static_cast<unsigned char>(facing_104),1);
+        effect(115,xoff==0?position_x:(xoff<0?position_x-static_cast<float>(-xoff*facing):
+                    xoff*facing+position_x),
+               position_y+yoff,static_cast<unsigned char>(facing),1);
         sequence_window(0,outcome,60);secondary_cycle();
     }
     __forceinline void burst_payload(float *p,float count,double step,int xoff,double yoff,bool surface,int object) {
         for(float n=0.0f;n<count;n=static_cast<float>(n+1.0)) {
             p[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*step);
             if(p[0]>=0.0f && p[0]<=180.0f) {
-                int direction=static_cast<unsigned char>(facing_104);
-                spawn(object,xoff==0?x_ec:static_cast<float>(xoff*facing_104+static_cast<double>(x_ec)),
-                    surface?tenshi_surface(this):(yoff==0.0?y_f0:static_cast<float>(y_f0+yoff)),direction,1,p,3);
+                int direction=static_cast<unsigned char>(facing);
+                spawn(object,xoff==0?position_x:static_cast<float>(xoff*facing+static_cast<double>(position_x)),
+                    surface?tenshi_surface(this):(yoff==0.0?position_y:static_cast<float>(position_y+yoff)),direction,1,p,3);
             } else {
-                int direction=static_cast<unsigned char>(facing_104);
-                spawn(object,xoff==0?x_ec:static_cast<float>(xoff*facing_104+static_cast<double>(x_ec)),
-                    surface?tenshi_surface(this):(yoff==0.0?y_f0:static_cast<float>(y_f0+yoff)),direction,-1,p,3);
+                int direction=static_cast<unsigned char>(facing);
+                spawn(object,xoff==0?position_x:static_cast<float>(xoff*facing+static_cast<double>(position_x)),
+                    surface?tenshi_surface(this):(yoff==0.0?position_y:static_cast<float>(position_y+yoff)),direction,-1,p,3);
             }
         }
     }
     __forceinline void effect127_pair() {
-        effect(127,x_ec,y_f0,static_cast<unsigned char>(facing_104),-1);
-        effect(127,x_ec,y_f0,static_cast<unsigned char>(-static_cast<unsigned char>(facing_104)),-1);
+        effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+        effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
     }
 
     __forceinline short card() {
@@ -206,38 +206,38 @@ public:
 
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
-    signed char facing_104;
+    float acceleration_y;
+    signed char facing;
     unsigned char unknown_105[0xe];
-    unsigned char byte_113;
+    unsigned char color_alpha;
     unsigned char unknown_114[0x18];
-    float orientation_12c;
+    float rotation_z;
     unsigned char unknown_130[0xc];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char unknown_148[0x20];
-    TenshiActionStateView *field_168;
+    TenshiActionStateView *owner_fighter;
     unsigned char unknown_16c[4];
-    TenshiActionStateView * related_170;
-    short word_174;
+    TenshiActionStateView * opponent;
+    short health;
     unsigned char unknown_176[0x6];
-    unsigned char byte_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int field_180;
-    unsigned char byte_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x1];
-    short word_186;
+    short hit_stop;
     unsigned char unknown_188[0x4];
-    float field_18c;
-    float field_190;
+    float hit_velocity_x;
+    float hit_velocity_y;
     unsigned char unknown_194[0x2ea];
     unsigned char byte_47e;
     unsigned char byte_47f;
@@ -328,27 +328,27 @@ public:
     short word_840;
 };
 
-typedef char check_x_ec[offsetof(TenshiActionStateView,x_ec)==0xec?1:-1];
-typedef char check_y_f0[offsetof(TenshiActionStateView,y_f0)==0xf0?1:-1];
-typedef char check_velocity_x_f4[offsetof(TenshiActionStateView,velocity_x_f4)==0xf4?1:-1];
-typedef char check_velocity_y_f8[offsetof(TenshiActionStateView,velocity_y_f8)==0xf8?1:-1];
-typedef char check_acceleration_y_100[offsetof(TenshiActionStateView,acceleration_y_100)==0x100?1:-1];
-typedef char check_facing_104[offsetof(TenshiActionStateView,facing_104)==0x104?1:-1];
-typedef char check_byte_113[offsetof(TenshiActionStateView,byte_113)==0x113?1:-1];
-typedef char check_orientation_12c[offsetof(TenshiActionStateView,orientation_12c)==0x12c?1:-1];
-typedef char check_action_id_13c[offsetof(TenshiActionStateView,action_id_13c)==0x13c?1:-1];
-typedef char check_sequence_index_13e[offsetof(TenshiActionStateView,sequence_index_13e)==0x13e?1:-1];
-typedef char check_frame_index_140[offsetof(TenshiActionStateView,frame_index_140)==0x140?1:-1];
-typedef char check_frame_timer_142[offsetof(TenshiActionStateView,frame_timer_142)==0x142?1:-1];
-typedef char check_time_counter_144[offsetof(TenshiActionStateView,time_counter_144)==0x144?1:-1];
-typedef char check_related_170[offsetof(TenshiActionStateView,related_170)==0x170?1:-1];
-typedef char check_word_174[offsetof(TenshiActionStateView,word_174)==0x174?1:-1];
-typedef char check_byte_17c[offsetof(TenshiActionStateView,byte_17c)==0x17c?1:-1];
-typedef char check_field_180[offsetof(TenshiActionStateView,field_180)==0x180?1:-1];
-typedef char check_byte_184[offsetof(TenshiActionStateView,byte_184)==0x184?1:-1];
-typedef char check_word_186[offsetof(TenshiActionStateView,word_186)==0x186?1:-1];
-typedef char check_field_18c[offsetof(TenshiActionStateView,field_18c)==0x18c?1:-1];
-typedef char check_field_190[offsetof(TenshiActionStateView,field_190)==0x190?1:-1];
+typedef char check_x_ec[offsetof(TenshiActionStateView,position_x)==0xec?1:-1];
+typedef char check_y_f0[offsetof(TenshiActionStateView,position_y)==0xf0?1:-1];
+typedef char check_velocity_x_f4[offsetof(TenshiActionStateView,velocity_x)==0xf4?1:-1];
+typedef char check_velocity_y_f8[offsetof(TenshiActionStateView,velocity_y)==0xf8?1:-1];
+typedef char check_acceleration_y_100[offsetof(TenshiActionStateView,acceleration_y)==0x100?1:-1];
+typedef char check_facing_104[offsetof(TenshiActionStateView,facing)==0x104?1:-1];
+typedef char check_byte_113[offsetof(TenshiActionStateView,color_alpha)==0x113?1:-1];
+typedef char check_orientation_12c[offsetof(TenshiActionStateView,rotation_z)==0x12c?1:-1];
+typedef char check_action_id_13c[offsetof(TenshiActionStateView,current_action)==0x13c?1:-1];
+typedef char check_sequence_index_13e[offsetof(TenshiActionStateView,sequence_index)==0x13e?1:-1];
+typedef char check_frame_index_140[offsetof(TenshiActionStateView,frame_index)==0x140?1:-1];
+typedef char check_frame_timer_142[offsetof(TenshiActionStateView,frame_timer)==0x142?1:-1];
+typedef char check_time_counter_144[offsetof(TenshiActionStateView,sequence_time)==0x144?1:-1];
+typedef char check_related_170[offsetof(TenshiActionStateView,opponent)==0x170?1:-1];
+typedef char check_word_174[offsetof(TenshiActionStateView,health)==0x174?1:-1];
+typedef char check_byte_17c[offsetof(TenshiActionStateView,skill_index)==0x17c?1:-1];
+typedef char check_field_180[offsetof(TenshiActionStateView,collision_result)==0x180?1:-1];
+typedef char check_byte_184[offsetof(TenshiActionStateView,remaining_hits)==0x184?1:-1];
+typedef char check_word_186[offsetof(TenshiActionStateView,hit_stop)==0x186?1:-1];
+typedef char check_field_18c[offsetof(TenshiActionStateView,hit_velocity_x)==0x18c?1:-1];
+typedef char check_field_190[offsetof(TenshiActionStateView,hit_velocity_y)==0x190?1:-1];
 typedef char check_byte_47e[offsetof(TenshiActionStateView,byte_47e)==0x47e?1:-1];
 typedef char check_byte_47f[offsetof(TenshiActionStateView,byte_47f)==0x47f?1:-1];
 typedef char check_word_482[offsetof(TenshiActionStateView,word_482)==0x482?1:-1];
@@ -411,4 +411,4 @@ typedef char check_field_838[offsetof(TenshiActionStateView,field_838)==0x838?1:
 typedef char check_word_840[offsetof(TenshiActionStateView,word_840)==0x840?1:-1];
 }
 
-namespace th105 { typedef char check_tenshi_168[offsetof(TenshiActionStateView,field_168)==0x168?1:-1]; }
+namespace th105 { typedef char check_tenshi_168[offsetof(TenshiActionStateView,owner_fighter)==0x168?1:-1]; }

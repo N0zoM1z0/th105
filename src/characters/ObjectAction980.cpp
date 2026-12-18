@@ -10,8 +10,8 @@ int __cdecl selector_random_roll(int limit);
 
 struct ObjectAction980OwnerView {
     unsigned char unknown_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
 };
 
 class ObjectAction980View {
@@ -39,8 +39,8 @@ public:
 
     AnimationSpriteState sprite_004;
     unsigned char unknown_130[0x0c];
-    short action_id_13c;
-    short sequence_index_13e;
+    short current_action;
+    short sequence_index;
     unsigned char unknown_140[0x200];
     float *heading_340;
     unsigned char unknown_344[0x04];
@@ -58,7 +58,7 @@ public:
             reinterpret_cast<unsigned char *>(this) + 4);
     }
 
-    float &velocity_y_f8()
+    float &velocity_y()
     {
         return *reinterpret_cast<float *>(
             reinterpret_cast<unsigned char *>(this) + 0xf8);
@@ -66,7 +66,7 @@ public:
 };
 
 typedef char ObjectAction980_sequence_offset[
-    offsetof(ObjectAction980View, sequence_index_13e) == 0x13e ? 1 : -1];
+    offsetof(ObjectAction980View, sequence_index) == 0x13e ? 1 : -1];
 typedef char ObjectAction980_heading_offset[
     offsetof(ObjectAction980View, heading_340) == 0x340 ? 1 : -1];
 typedef char ObjectAction980_owner_offset[
@@ -85,27 +85,27 @@ void ObjectAction980View::continue_action_980()
     if (heading_340[2] > 0.0f)
         select_sequence(static_cast<int>(heading_340[2]));
 
-    if (sequence_index_13e == 0) {
+    if (sequence_index == 0) {
         state_370 = unsigned_random_as_float(360);
         float const scaled_random = unsigned_random_as_float(10) * 0.01f;
         state_374 = scaled_random + 2.0f;
 
         ObjectAction980OwnerView *const owner = fighter_owner_348;
         state_364 = static_cast<short>(
-            static_cast<int>(sprite_004.object_x_0e8 - owner->x_ec));
+            static_cast<int>(sprite_004.position_x - owner->position_x));
         state_366 = static_cast<short>(
-            static_cast<int>(sprite_004.object_y_0ec - owner->y_f0));
+            static_cast<int>(sprite_004.position_y - owner->position_y));
     }
 
-    if (sequence_index_13e == 1) {
+    if (sequence_index == 1) {
         motion_core()->set_oriented_components_f0_f4(
             heading_340[0], heading_340[1]);
-        velocity_y_f8() = 1.0f;
+        velocity_y() = 1.0f;
         float const scale =
             unsigned_random_as_float(5) * 0.01f + 0.2f;
         reinterpret_cast<unsigned char *>(this)[0x113] = 0;
-        sprite_004.reset_one_118 = scale;
-        sprite_004.reset_one_11c = scale;
+        sprite_004.scale_x = scale;
+        sprite_004.scale_y = scale;
         state_370 = 0.0f;
     }
 }

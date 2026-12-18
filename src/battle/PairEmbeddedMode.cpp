@@ -4,17 +4,17 @@
 
 namespace th105 {
 
-extern int g_secondary_event_effect_id;
-extern int g_pair_mode_primary;
+extern int g_weather_forecast;
+extern int g_weather;
 void __cdecl dispatch_indexed_event(unsigned index);
 int __cdecl lookup_event_effect_record(int event_id);
 int __cdecl selector_random_roll(int limit);
 
-void PairEmbeddedModeView::select_pair_mode_434780(
+void PairEmbeddedModeView::set_weather(
     int mode, unsigned char publish)
 {
     if (publish)
-        reinterpret_cast<EventSubobject130 *>(this)->trigger_global_effect(mode);
+        reinterpret_cast<EventSubobject130 *>(this)->announce_weather(mode);
 
     if (mode != 16) {
         dispatch_indexed_event(0x35);
@@ -26,10 +26,10 @@ void PairEmbeddedModeView::select_pair_mode_434780(
             1);
     }
 
-    g_secondary_event_effect_id = mode;
-    g_pair_mode_primary = mode;
+    g_weather_forecast = mode;
+    g_weather = mode;
     if (mode == 14)
-        g_pair_mode_primary = selector_random_roll(14);
+        g_weather = selector_random_roll(14);
 }
 
 } // namespace th105

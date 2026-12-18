@@ -36,11 +36,11 @@ struct BattlePhaseStoryView {
     }
 };
 
-extern short g_info_mode_value_6fa88c;
+extern short g_weather_timer;
 
 void CBattleManagerStory::update_presentation()
 {
-    g_info_mode_value_6fa88c = 0;
+    g_weather_timer = 0;
     CBattleManagerBase::update_presentation();
 }
 

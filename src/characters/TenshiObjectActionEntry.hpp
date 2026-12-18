@@ -20,7 +20,7 @@ struct TenshiAuxiliaryView {
     float scale_x_f8;
     float scale_y_fc;
     unsigned char unknown_100[0x4];
-    unsigned char facing_104;
+    unsigned char facing;
 };
 
 // Pointer-only primary-vtable view. Never construct or embed this receiver.
@@ -56,33 +56,33 @@ public:
                            int layer, const unsigned *words, int count);
 
     TenshiEntryMotionView motion_004;
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x8];
-    signed char facing_104;
+    signed char facing;
     unsigned char unknown_105[0xc];
     unsigned char color_111;
     unsigned char color_112;
-    unsigned char alpha_113;
+    unsigned char color_alpha;
     unsigned char unknown_114[0x8];
-    float scale_x_11c;
-    float scale_y_120;
-    float field_124;
-    float field_128;
-    float rotation_12c;
+    float scale_x;
+    float scale_y;
+    float rotation_x;
+    float rotation_y;
+    float rotation_z;
     unsigned char unknown_130[0xc];
-    short action_id_13c;
-    short sequence_id_13e;
+    short current_action;
+    short sequence_index;
     unsigned char unknown_140[0x4];
     int int_144;
     unsigned char unknown_148[0xc];
-    TenshiAuxiliaryView *aux_154;
+    TenshiAuxiliaryView *aux_sprite;
     unsigned char unknown_158[0x24];
-    unsigned char byte_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x7];
-    unsigned char byte_184;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x1b7];
     unsigned char layer_33c;
     unsigned char unknown_33d[0x3];
@@ -111,16 +111,16 @@ public:
 
 typedef char CheckTenshiAux_x_e8[offsetof(TenshiAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
 typedef char CheckTenshiAux_scale_x_f8[offsetof(TenshiAuxiliaryView, scale_x_f8) == 0xf8 ? 1 : -1];
-typedef char CheckTenshiAux_facing_104[offsetof(TenshiAuxiliaryView, facing_104) == 0x104 ? 1 : -1];
+typedef char CheckTenshiAux_facing_104[offsetof(TenshiAuxiliaryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckTenshiObj_motion_004[offsetof(TenshiObjectEntryView, motion_004) == 0x004 ? 1 : -1];
-typedef char CheckTenshiObj_x_ec[offsetof(TenshiObjectEntryView, x_ec) == 0x0ec ? 1 : -1];
-typedef char CheckTenshiObj_facing_104[offsetof(TenshiObjectEntryView, facing_104) == 0x104 ? 1 : -1];
+typedef char CheckTenshiObj_x_ec[offsetof(TenshiObjectEntryView, position_x) == 0x0ec ? 1 : -1];
+typedef char CheckTenshiObj_facing_104[offsetof(TenshiObjectEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckTenshiObj_color_111[offsetof(TenshiObjectEntryView, color_111) == 0x111 ? 1 : -1];
-typedef char CheckTenshiObj_scale_x_11c[offsetof(TenshiObjectEntryView, scale_x_11c) == 0x11c ? 1 : -1];
-typedef char CheckTenshiObj_action_id_13c[offsetof(TenshiObjectEntryView, action_id_13c) == 0x13c ? 1 : -1];
+typedef char CheckTenshiObj_scale_x_11c[offsetof(TenshiObjectEntryView, scale_x) == 0x11c ? 1 : -1];
+typedef char CheckTenshiObj_action_id_13c[offsetof(TenshiObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckTenshiObj_int_144[offsetof(TenshiObjectEntryView, int_144) == 0x144 ? 1 : -1];
-typedef char CheckTenshiObj_aux_154[offsetof(TenshiObjectEntryView, aux_154) == 0x154 ? 1 : -1];
-typedef char CheckTenshiObj_byte_17c[offsetof(TenshiObjectEntryView, byte_17c) == 0x17c ? 1 : -1];
+typedef char CheckTenshiObj_aux_154[offsetof(TenshiObjectEntryView, aux_sprite) == 0x154 ? 1 : -1];
+typedef char CheckTenshiObj_byte_17c[offsetof(TenshiObjectEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckTenshiObj_layer_33c[offsetof(TenshiObjectEntryView, layer_33c) == 0x33c ? 1 : -1];
 typedef char CheckTenshiObj_params_340[offsetof(TenshiObjectEntryView, params_340) == 0x340 ? 1 : -1];
 typedef char CheckTenshiObj_owner_348[offsetof(TenshiObjectEntryView, owner_348) == 0x348 ? 1 : -1];
@@ -130,7 +130,7 @@ typedef char CheckTenshiObj_word_386[offsetof(TenshiObjectEntryView, word_386) =
 typedef char CheckTenshiObj_field_828[offsetof(TenshiObjectEntryView, field_828) == 0x828 ? 1 : -1];
 
 int __cdecl selector_random_roll(int limit);
-extern int g_event_effect_id;
+extern int g_announced_weather;
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 

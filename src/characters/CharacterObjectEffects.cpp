@@ -17,7 +17,7 @@ typedef void *(__thiscall *SpawnOwnedObject)(
     int action_id,
     float x,
     float y,
-    int facing,
+    int facing_value,
     int field_33c,
     const unsigned *copied_words,
     int copied_word_count);
@@ -30,7 +30,7 @@ struct CharacterObjectPairOwnedManagerView {
         int action_id,
         float x,
         float y,
-        unsigned char facing,
+        unsigned char facing_value,
         signed char layer,
         const float *params,
         int count);
@@ -66,16 +66,16 @@ unsigned char KomachiObjectPairEmitterView::emit_owner_gated_object_826_pair()
         payload[2] = 1.0f;
         reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
             object_000.owner_348)->owned_manager_658->spawn(
-            0, object_000.related_16c, 826,
-            object_000.x_ec, object_000.y_f0,
-            static_cast<unsigned char>(object_000.facing_104), 1,
+            0, object_000.related_object, 826,
+            object_000.position_x, object_000.position_y,
+            static_cast<unsigned char>(object_000.facing), 1,
             payload, 3);
         payload[2] = 2.0f;
         reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
             object_000.owner_348)->owned_manager_658->spawn(
-            0, object_000.related_16c, 826,
-            object_000.x_ec, object_000.y_f0,
-            static_cast<unsigned char>(object_000.facing_104), 1,
+            0, object_000.related_object, 826,
+            object_000.position_x, object_000.position_y,
+            static_cast<unsigned char>(object_000.facing), 1,
             payload, 3);
         return 1;
     }
@@ -88,8 +88,8 @@ void CharacterObjectEffectEmitter::turn_heading_toward_related(
     float y_offset)
 {
     y_offset = static_cast<float>(-static_cast<double>(atan2_degrees(
-        target_170->y_f0 + y_offset - y_f0,
-        (target_170->x_ec - x_ec) * static_cast<float>(facing_104))));
+        opponent->position_y + y_offset - position_y,
+        (opponent->position_x - position_x) * static_cast<float>(facing))));
     double const desired_heading = y_offset + heading_bias;
     float delta = static_cast<float>(desired_heading - *heading_340);
     delta = static_cast<float>(static_cast<int>(delta) % 360);
@@ -115,7 +115,7 @@ void *CharacterObjectEffectEmitter::spawn_unparented_related_object(
     int action_id,
     float x,
     float y,
-    int facing,
+    int facing_value,
     int field_33c,
     const unsigned *copied_words,
     int copied_word_count)
@@ -127,11 +127,11 @@ void *CharacterObjectEffectEmitter::spawn_unparented_related_object(
     return spawn(
         manager,
         0,
-        related_16c,
+        related_object,
         action_id,
         x,
         y,
-        facing,
+        facing_value,
         field_33c,
         copied_words,
         copied_word_count);
@@ -141,7 +141,7 @@ void *CharacterObjectEffectEmitter::spawn_parented_related_object(
     int action_id,
     float x,
     float y,
-    int facing,
+    int facing_value,
     int field_33c,
     const unsigned *copied_words,
     int copied_word_count)
@@ -151,11 +151,11 @@ void *CharacterObjectEffectEmitter::spawn_parented_related_object(
         (*reinterpret_cast<void ***>(manager))[1])(
             manager,
             this,
-            related_16c,
+            related_object,
             action_id,
             x,
             y,
-            facing,
+            facing_value,
             field_33c,
             copied_words,
             copied_word_count);
@@ -188,10 +188,10 @@ Fighter *CharacterObjectEffectEmitter::position_relative_to_owner_offsets(
     int x_offset, int y_offset)
 {
     Fighter *const owner = owner_348;
-    facing_104 = owner->facing_104;
-    x_ec = (velocity_x_f4 + x_offset) *
-        static_cast<signed char>(owner->facing_104) + owner->x_ec;
-    y_f0 = owner->y_f0 + y_offset + velocity_y_f8;
+    facing = owner->facing;
+    position_x = (velocity_x + x_offset) *
+        static_cast<signed char>(owner->facing) + owner->position_x;
+    position_y = owner->position_y + y_offset + velocity_y;
     return owner;
 }
 
@@ -217,19 +217,19 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
             }
         }
 
-        value = scale_x_11c + 0.0025f;
-        scale_x_11c = value;
-        scale_y_120 = value;
-        angle_12c += 2.0f;
-        velocity_x_f4 *= 0.99f;
-        velocity_y_f8 += 0.01f;
-        if (velocity_y_f8 > 2.0f) {
-            velocity_y_f8 = 2.0f;
+        value = scale_x + 0.0025f;
+        scale_x = value;
+        scale_y = value;
+        rotation_z += 2.0f;
+        velocity_x *= 0.99f;
+        velocity_y += 0.01f;
+        if (velocity_y > 2.0f) {
+            velocity_y = 2.0f;
         }
         *heading_340 += 3.0f;
         spawn_phase_370 += 0.05f;
-        x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-        y_f0 += velocity_y_f8;
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
         return;
 
     expire:
@@ -242,20 +242,20 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
         return;
     }
 
-    float time = static_cast<float>(time_counter_144);
+    float time = static_cast<float>(sequence_time);
     if (time >= heading_340[1]) {
         --lifetime_330;
         return;
     }
-    if (time_counter_144 % 2 == 0) {
+    if (sequence_time % 2 == 0) {
         copied_words[0] = time * spawn_rate_374 + spawn_phase_370;
         copied_words[1] = 1.0f;
         copied_words[2] = 1.0f;
         spawn_unparented_related_object(
             980,
-            x_ec,
-            y_f0,
-            static_cast<unsigned char>(facing_104),
+            position_x,
+            position_y,
+            static_cast<unsigned char>(facing),
             spawn_field_33c,
             reinterpret_cast<const unsigned *>(copied_words),
             3);
@@ -268,7 +268,7 @@ unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_stat
     int effect_201_count)
 {
     if (mode == 0) {
-        short const owner_state = owner_348->action_id_13c;
+        short const owner_state = owner_348->current_action;
         if (owner_state <= 49 || owner_state >= 150) {
             return 0;
         }
@@ -276,7 +276,7 @@ unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_stat
         if (mode != 1) {
             return 0;
         }
-        short const owner_state = owner_348->action_id_13c;
+        short const owner_state = owner_348->current_action;
         if (owner_state > 70) {
             if (owner_state < 150) {
                 // Accepted mode-one owner action window.
@@ -293,9 +293,9 @@ unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_stat
         do {
             emit_fighter_effect_433cc0(
                 200,
-                x_ec,
-                y_f0,
-                static_cast<unsigned char>(facing_104),
+                position_x,
+                position_y,
+                static_cast<unsigned char>(facing),
                 1);
         } while (--count != 0);
     }
@@ -304,9 +304,9 @@ unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_stat
         do {
             emit_fighter_effect_433cc0(
                 201,
-                x_ec,
-                y_f0,
-                static_cast<unsigned char>(facing_104),
+                position_x,
+                position_y,
+                static_cast<unsigned char>(facing),
                 1);
         } while (--count != 0);
     }

@@ -36,35 +36,35 @@ public:
  void advance_orbit();
 
  unsigned char unknown_004[0xe8];
- float x_ec;
- float y_f0;
- float velocity_x_f4;
- float velocity_y_f8;
+ float position_x;
+ float position_y;
+ float velocity_x;
+ float velocity_y;
  unsigned char unknown_0fc[0x04];
- float gravity_100;
- signed char facing_104;
+ float acceleration_y;
+ signed char facing;
  unsigned char unknown_105[0x0b];
  unsigned char channel_110;
  unsigned char channel_111;
  unsigned char unknown_112;
- unsigned char alpha_113;
+ unsigned char color_alpha;
  unsigned char unknown_114[0x8];
- float scale_x_11c;
- float scale_y_120;
- float field_124;
- float field_128;
- float angle_12c;
+ float scale_x;
+ float scale_y;
+ float rotation_x;
+ float rotation_y;
+ float rotation_z;
  unsigned char unknown_130[0xc];
- short action_id_13c;
- short sequence_id_13e;
- short frame_index_140;
- short frame_counter_142;
- int time_counter_144;
+ short current_action;
+ short sequence_index;
+ short frame_index;
+ short frame_timer;
+ int sequence_time;
  unsigned char unknown_148[0x28];
- SakuyaObjectUpdateView *target_170;
+ SakuyaObjectUpdateView *opponent;
  unsigned char unknown_174[0x0c];
- int phase_state_180;
- signed char phase_index_184;
+ int collision_result;
+ signed char remaining_hits;
  unsigned char unknown_185;
  unsigned short update_delay_186;
  unsigned char unknown_188[0x1a8];
@@ -89,53 +89,53 @@ public:
 };
 
 typedef char CheckSakuyaUpdate_gravity_100[
-    offsetof(SakuyaObjectUpdateView, gravity_100) == 0x100 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char CheckSakuyaUpdate_spawn_field_33c[
     offsetof(SakuyaObjectUpdateView, spawn_field_33c) == 0x33c ? 1 : -1];
 typedef char CheckSakuyaUpdate_facing_104[
-    offsetof(SakuyaObjectUpdateView, facing_104) == 0x104 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, facing) == 0x104 ? 1 : -1];
 typedef char CheckSakuyaUpdate_target_170[
-    offsetof(SakuyaObjectUpdateView, target_170) == 0x170 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, opponent) == 0x170 ? 1 : -1];
 typedef char CheckSakuyaUpdate_update_delay_186[
     offsetof(SakuyaObjectUpdateView, update_delay_186) == 0x186 ? 1 : -1];
 typedef char CheckSakuyaUpdate_x_ec[
-    offsetof(SakuyaObjectUpdateView, x_ec) == 0xec ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, position_x) == 0xec ? 1 : -1];
 typedef char CheckSakuyaUpdate_y_f0[
-    offsetof(SakuyaObjectUpdateView, y_f0) == 0xf0 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, position_y) == 0xf0 ? 1 : -1];
 typedef char CheckSakuyaUpdate_velocity_x_f4[
-    offsetof(SakuyaObjectUpdateView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char CheckSakuyaUpdate_velocity_y_f8[
-    offsetof(SakuyaObjectUpdateView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char CheckSakuyaUpdate_channel_110[
     offsetof(SakuyaObjectUpdateView, channel_110) == 0x110 ? 1 : -1];
 typedef char CheckSakuyaUpdate_channel_111[
     offsetof(SakuyaObjectUpdateView, channel_111) == 0x111 ? 1 : -1];
 typedef char CheckSakuyaUpdate_alpha_113[
-    offsetof(SakuyaObjectUpdateView, alpha_113) == 0x113 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, color_alpha) == 0x113 ? 1 : -1];
 typedef char CheckSakuyaUpdate_scale_x_11c[
-    offsetof(SakuyaObjectUpdateView, scale_x_11c) == 0x11c ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, scale_x) == 0x11c ? 1 : -1];
 typedef char CheckSakuyaUpdate_scale_y_120[
-    offsetof(SakuyaObjectUpdateView, scale_y_120) == 0x120 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, scale_y) == 0x120 ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_124[
-    offsetof(SakuyaObjectUpdateView, field_124) == 0x124 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, rotation_x) == 0x124 ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_128[
-    offsetof(SakuyaObjectUpdateView, field_128) == 0x128 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, rotation_y) == 0x128 ? 1 : -1];
 typedef char CheckSakuyaUpdate_angle_12c[
-    offsetof(SakuyaObjectUpdateView, angle_12c) == 0x12c ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, rotation_z) == 0x12c ? 1 : -1];
 typedef char CheckSakuyaUpdate_action_id_13c[
-    offsetof(SakuyaObjectUpdateView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckSakuyaUpdate_sequence_id_13e[
-    offsetof(SakuyaObjectUpdateView, sequence_id_13e) == 0x13e ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, sequence_index) == 0x13e ? 1 : -1];
 typedef char CheckSakuyaUpdate_frame_index_140[
-    offsetof(SakuyaObjectUpdateView, frame_index_140) == 0x140 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, frame_index) == 0x140 ? 1 : -1];
 typedef char CheckSakuyaUpdate_frame_counter_142[
-    offsetof(SakuyaObjectUpdateView, frame_counter_142) == 0x142 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, frame_timer) == 0x142 ? 1 : -1];
 typedef char CheckSakuyaUpdate_time_counter_144[
-    offsetof(SakuyaObjectUpdateView, time_counter_144) == 0x144 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, sequence_time) == 0x144 ? 1 : -1];
 typedef char CheckSakuyaUpdate_phase_state_180[
-    offsetof(SakuyaObjectUpdateView, phase_state_180) == 0x180 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, collision_result) == 0x180 ? 1 : -1];
 typedef char CheckSakuyaUpdate_phase_index_184[
-    offsetof(SakuyaObjectUpdateView, phase_index_184) == 0x184 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckSakuyaUpdate_lifetime_330[
     offsetof(SakuyaObjectUpdateView, lifetime_330) == 0x330 ? 1 : -1];
 typedef char CheckSakuyaUpdate_parameters_340[

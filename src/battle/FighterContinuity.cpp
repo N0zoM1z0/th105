@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-extern int g_fighter_state_4b8_default;
+extern int g_weather;
 
 struct FighterEmbeddedState3d0 {
     void step();
@@ -77,7 +77,7 @@ void __fastcall process_fighter_transient_status(Fighter *fighter)
     if (gate_4b2 != 0) {
         fighter->state_4b8 = 16;
     } else {
-        fighter->state_4b8 = g_fighter_state_4b8_default;
+        fighter->state_4b8 = g_weather;
     }
 
     signed char *entry = fighter->scalar_modifier_table_604;
@@ -159,8 +159,8 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
     if (fighter->other_fighter_170->gate_48c != 0) {
         return;
     }
-    if (fighter->result_186 != 0) {
-        --fighter->result_186;
+    if (fighter->hit_stop != 0) {
+        --fighter->hit_stop;
         return;
     }
 
@@ -173,7 +173,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
     }
 
     if (fighter->value_4a2 != 0) {
-        if (fighter->action_id_13c >= 197 && fighter->action_id_13c <= 199) {
+        if (fighter->current_action >= 197 && fighter->current_action <= 199) {
             short *raw = reinterpret_cast<short *>(fighter);
             raw[594] = 0;
             raw[593] = 0;

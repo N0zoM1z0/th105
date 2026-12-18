@@ -26,7 +26,7 @@ public:
 private:
     __forceinline unsigned char &alpha_byte()
     {
-        return reinterpret_cast<unsigned char *>(&effect_000.color_10c)[3];
+        return reinterpret_cast<unsigned char *>(&effect_000.color)[3];
     }
 };
 

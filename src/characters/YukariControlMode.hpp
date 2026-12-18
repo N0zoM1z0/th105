@@ -13,8 +13,8 @@ public:
 
 struct YukariControlPeerView {
     unsigned char pad_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char pad_0f4[0x80];
     short health_174;
 };
@@ -52,17 +52,17 @@ public:
         unsigned char direction, int variant, int params, int count);
 
     unsigned char pad_004[0xe8];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char pad_0f4[0x10];
-    signed char facing_104;
+    signed char facing;
     unsigned char pad_105[0x37];
-    short action_13c;
-    short sequence_13e;
+    short current_action;
+    short sequence_index;
     unsigned char pad_140[0x28];
-    YukariControlPeerView *owner_168;
+    YukariControlPeerView *owner_fighter;
     unsigned char pad_16c[0x4];
-    YukariControlPeerView *opponent_170;
+    YukariControlPeerView *opponent;
     short health_174;
     short max_health_176;
     unsigned char pad_178[0x3e2];
@@ -106,17 +106,17 @@ public:
 #define YUKARI_CTRL_CHECK(T, M, OFF) \
     typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
-YUKARI_CTRL_CHECK(YukariControlPeerView, x_ec, 0x0ec);
-YUKARI_CTRL_CHECK(YukariControlPeerView, y_f0, 0x0f0);
+YUKARI_CTRL_CHECK(YukariControlPeerView, position_x, 0x0ec);
+YUKARI_CTRL_CHECK(YukariControlPeerView, position_y, 0x0f0);
 YUKARI_CTRL_CHECK(YukariControlPeerView, health_174, 0x174);
 
-YUKARI_CTRL_CHECK(YukariControlModeView, x_ec, 0x0ec);
-YUKARI_CTRL_CHECK(YukariControlModeView, y_f0, 0x0f0);
-YUKARI_CTRL_CHECK(YukariControlModeView, facing_104, 0x104);
-YUKARI_CTRL_CHECK(YukariControlModeView, action_13c, 0x13c);
-YUKARI_CTRL_CHECK(YukariControlModeView, sequence_13e, 0x13e);
-YUKARI_CTRL_CHECK(YukariControlModeView, owner_168, 0x168);
-YUKARI_CTRL_CHECK(YukariControlModeView, opponent_170, 0x170);
+YUKARI_CTRL_CHECK(YukariControlModeView, position_x, 0x0ec);
+YUKARI_CTRL_CHECK(YukariControlModeView, position_y, 0x0f0);
+YUKARI_CTRL_CHECK(YukariControlModeView, facing, 0x104);
+YUKARI_CTRL_CHECK(YukariControlModeView, current_action, 0x13c);
+YUKARI_CTRL_CHECK(YukariControlModeView, sequence_index, 0x13e);
+YUKARI_CTRL_CHECK(YukariControlModeView, owner_fighter, 0x168);
+YUKARI_CTRL_CHECK(YukariControlModeView, opponent, 0x170);
 YUKARI_CTRL_CHECK(YukariControlModeView, health_174, 0x174);
 YUKARI_CTRL_CHECK(YukariControlModeView, max_health_176, 0x176);
 YUKARI_CTRL_CHECK(YukariControlModeView, sequence_state_55a, 0x55a);

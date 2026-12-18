@@ -19,8 +19,8 @@ struct PracticePlayerSlotView {
 };
 extern PracticeSceneView *g_scene_renderer;
 extern PracticeBattlePolicyView *g_battle_input_gate;
-extern short g_info_mode_value_6fa88c;
-extern int g_fighter_state_4b8_default;
+extern short g_weather_timer;
+extern int g_weather;
 
 void PracticeBattlePolicyView::update_428260()
 {
@@ -61,13 +61,13 @@ void PracticeBattlePolicyView::update_428260()
         int mode;
         if(mode_10!=0) {
             mode=mode_10-1;
-            g_info_mode_value_6fa88c=999;
+            g_weather_timer=999;
         } else {
             mode=16;
-            g_info_mode_value_6fa88c=0;
+            g_weather_timer=0;
         }
-        if(mode!=g_fighter_state_4b8_default)
-            reinterpret_cast<PairEmbeddedModeView *>(this)->select_pair_mode_434780(mode,1);
+        if(mode!=g_weather)
+            reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather(mode,1);
         if(input_18==3) {
             if(fighters[1]->field_6b0==0) {
                 rebind_selected_input_43b640(1,1);
@@ -80,7 +80,7 @@ void PracticeBattlePolicyView::update_428260()
         } else fighters[1]->field_6b0=0;
         return;
     }
-    if(mode_lock_08!=0)g_info_mode_value_6fa88c=999;
+    if(mode_lock_08!=0)g_weather_timer=999;
     if(restore_04==1) {
         for(int i=0;i<2;++i) {
             Fighter *fighter=fighters[i];

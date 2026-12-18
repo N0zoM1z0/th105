@@ -22,7 +22,7 @@ int __cdecl selector_random_roll(int limit);
 bool __fastcall is_state_13c_below_32(void *raw_fighter)
 {
     Fighter *fighter = static_cast<Fighter *>(raw_fighter);
-    return fighter->action_id_13c < 0x32;
+    return fighter->current_action < 0x32;
 }
 
 void __fastcall update_common_fighter_state_window(void *raw_fighter)
@@ -74,7 +74,7 @@ void __fastcall update_common_fighter_state_window(void *raw_fighter)
          fighter->field_6c0 | fighter->field_6bc) != 0) {
         fighter->value_4a2 = 0;
         update_fighter_facing_from_other_x(fighter);
-        if (static_cast<signed char>(fighter->facing_104) *
+        if (static_cast<signed char>(fighter->facing) *
                 fighter->field_6b4 > 0) {
             action->set_action(0xb4);
             return;

@@ -5,10 +5,10 @@ namespace th105 {
 // position integrator and in the target helper at 0x00459970.
 struct FighterMotionResetView {
     unsigned char unknown_000[0xf4];
-    float x_velocity_f4;
-    float y_velocity_f8;
-    float x_acceleration_fc;
-    float y_acceleration_100;
+    float velocity_x;
+    float velocity_y;
+    float acceleration_x;
+    float acceleration_y;
 
     void Fighter_zero_velocity_acceleration();
 };
@@ -18,10 +18,10 @@ typedef char FighterMotionResetView_size_must_be_0x104[
 
 void FighterMotionResetView::Fighter_zero_velocity_acceleration()
 {
-    x_velocity_f4 = 0.0f;
-    y_velocity_f8 = 0.0f;
-    x_acceleration_fc = 0.0f;
-    y_acceleration_100 = 0.0f;
+    velocity_x = 0.0f;
+    velocity_y = 0.0f;
+    acceleration_x = 0.0f;
+    acceleration_y = 0.0f;
 }
 
 } // namespace th105

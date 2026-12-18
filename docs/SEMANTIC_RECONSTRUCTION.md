@@ -74,6 +74,11 @@ functions) is not scanned; use IDA `get_xrefs_to` after
   `scripts/semantic/drop_self_aliases.py` removes them. Check
   `config/reccmp-relocations.csv` for duplicate rows afterwards and keep the
   one with the owner's real width.
+- `scripts/semantic/rename_members.py TSV [--apply]` renames data members
+  whose every declaring class is in a given list and holds the member at the
+  given offset; it is the tool for the per-offset names of overlay views.
+  Read its clash report: a local or accessor of the new name in a changed
+  file must be renamed first.
 - `scripts/verify-exact-units.py --units FILE --jobs 12` replays the listed
   units in parallel; `--all --jobs 12` replays every accepted function in
   about five minutes.
@@ -91,6 +96,19 @@ manifest block changed, or whose sources name a changed relocation symbol,
 and replays them with 12 jobs. A private `.cpp` change replays one unit in
 about ten seconds; a widely included header reaches a few hundred units.
 Pass `--list` to see the selection first.
+
+**Rename-only batches:** compare the whole game's machine code instead of
+replaying units. Keep a relocatable relink from before the batch, build, and
+check that every function still has an identical body:
+
+    scripts/repo-python scripts/probe-game-link.py
+    scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable
+    scripts/repo-python scripts/semantic/compare_game_code.py \
+        build/semantic/base.exe build/game-link/variants/reloc/th105-game.{exe,map}
+
+This covers the sources no exact unit compiles, in a few minutes with the
+parallel compiler (`--jobs`, default 12). Copy the new relink over
+`build/semantic/base.exe` after each accepted batch.
 
 **Checkpoint** (every few batches, and before a push): the whole-game oracle.
 

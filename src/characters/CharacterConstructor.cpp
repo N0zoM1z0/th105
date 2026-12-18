@@ -7,8 +7,8 @@ Character::Character(const MatchSetup::Side *setup)
     : texture_338(0)
 {
     // AttackObject exposes these slots through several typed runtime views.
-    state_158.related_014 = this;
-    state_158.owner_010 = this;
+    state_158.related_object = this;
+    state_158.owner_fighter = this;
 
     CharacterActionTree *tree = new CharacterActionTree;
     *reinterpret_cast<CharacterActionTree **>(reinterpret_cast<unsigned char *>(this) + 0x160) = tree;

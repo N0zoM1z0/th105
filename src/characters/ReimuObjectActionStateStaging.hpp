@@ -28,39 +28,39 @@ public:
     void *spawn_unparented_related_object(int action_id, float x, float y, char facing, char field_33c, const void *copied_words, int copied_word_count);
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
-    float acceleration_x_fc;
-    float acceleration_y_100;
-    signed char facing_104;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
+    float acceleration_x;
+    float acceleration_y;
+    signed char facing;
     unsigned char unknown_105[0x0b];
     unsigned char channel_110;
     unsigned char channel_111;
     unsigned char channel_112;
-    unsigned char alpha_113;
+    unsigned char color_alpha;
     unsigned char unknown_114[8];
-    float scale_x_11c;
-    float scale_y_120;
-    float angle_x_124;
-    float angle_y_128;
-    float heading_12c;
+    float scale_x;
+    float scale_y;
+    float rotation_x;
+    float rotation_y;
+    float rotation_z;
     unsigned char unknown_130[0x0c];
-    short action_13c;
-    short sequence_13e;
-    short frame_140;
-    short frame_timer_142;
-    int counter_144;
-    short sequence_frame_count_148;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
+    short sequence_frame_count;
     unsigned char unknown_14a[2];
-    short frame_limit_14c;
+    short frame_duration;
     unsigned char unknown_14e[0x22];
-    unsigned char *followed_actor_170;
+    unsigned char *opponent;
     short value_174;
     unsigned char unknown_176[0x0a];
-    int phase_state_180;
-    unsigned char phase_index_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x1ab];
     int state_330;
     unsigned char unknown_334[8];
@@ -88,14 +88,14 @@ public:
 };
 
 typedef char ReimuObjectUpdate_x_offset[
-    offsetof(ReimuObjectActionStateStagingView, x_ec) == 0xec ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, position_x) == 0xec ? 1 : -1];
 typedef char ReimuObjectUpdate_alpha_offset[
-    offsetof(ReimuObjectActionStateStagingView, alpha_113) == 0x113 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, color_alpha) == 0x113 ? 1 : -1];
 typedef char ReimuObjectUpdate_channel110_offset[
     offsetof(ReimuObjectActionStateStagingView, channel_110) == 0x110 ? 1 : -1];
 
 typedef char ReimuObjectUpdate_followed170_offset[
-    offsetof(ReimuObjectActionStateStagingView, followed_actor_170) == 0x170 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, opponent) == 0x170 ? 1 : -1];
 
 typedef char ReimuObjectUpdate_value174_offset[
     offsetof(ReimuObjectActionStateStagingView, value_174) == 0x174 ? 1 : -1];
@@ -105,9 +105,9 @@ typedef char ReimuObjectUpdate_channel111_offset[
 typedef char ReimuObjectUpdate_channel112_offset[
     offsetof(ReimuObjectActionStateStagingView, channel_112) == 0x112 ? 1 : -1];
 typedef char ReimuObjectUpdate_sequence_offset[
-    offsetof(ReimuObjectActionStateStagingView, sequence_13e) == 0x13e ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, sequence_index) == 0x13e ? 1 : -1];
 typedef char ReimuObjectUpdate_phase_offset[
-    offsetof(ReimuObjectActionStateStagingView, phase_state_180) == 0x180 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, collision_result) == 0x180 ? 1 : -1];
 typedef char ReimuObjectUpdate_state330_offset[
     offsetof(ReimuObjectActionStateStagingView, state_330) == 0x330 ? 1 : -1];
 typedef char ReimuObjectUpdate_direction33c_offset[

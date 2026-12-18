@@ -48,64 +48,64 @@ public:
     __forceinline void idle_motion() {
         if(!byte_47e)zero_motion();
         else {
-        if(velocity_x_f4>0.0f) {
-            velocity_x_f4=static_cast<float>(velocity_x_f4-0.5);
-            if(velocity_x_f4<0.0f){zero_motion();byte_47e=0;}
+        if(velocity_x>0.0f) {
+            velocity_x=static_cast<float>(velocity_x-0.5);
+            if(velocity_x<0.0f){zero_motion();byte_47e=0;}
         }
-        if(velocity_x_f4<0.0f) {
-            velocity_x_f4=static_cast<float>(velocity_x_f4+0.5);
-            if(velocity_x_f4>0.0f){zero_motion();byte_47e=0;}
+        if(velocity_x<0.0f) {
+            velocity_x=static_cast<float>(velocity_x+0.5);
+            if(velocity_x>0.0f){zero_motion();byte_47e=0;}
         }
         }
     }
     __forceinline void ground_face() {
-        if(x_ec>static_cast<double>(peer()->x_ec))facing_104=-1;
-        if(x_ec<static_cast<double>(peer()->x_ec))facing_104=1;
+        if(position_x>static_cast<double>(peer()->position_x))facing=-1;
+        if(position_x<static_cast<double>(peer()->position_x))facing=1;
     }
     __forceinline void dash_dust(bool reverse) {
-        double base=x_ec+50.0;
+        double base=position_x+50.0;
         effect(124,static_cast<float>(base-static_cast<float>(yuyuko_random_u32()%100u)),
-               static_cast<float>(static_cast<float>(yuyuko_random_u32()%200u)+y_f0),reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104),1);
+               static_cast<float>(static_cast<float>(yuyuko_random_u32()%200u)+position_y),reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
     }
     __forceinline void dash_effects(bool reverse,double height,bool ahead) {
-        effect(125,ahead?80*static_cast<signed char>(reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104))+x_ec:x_ec,
-               y_f0+height,reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104),1);
-        effect(126,x_ec,y_f0+height,
-               reverse?static_cast<unsigned char>(-facing_104):static_cast<unsigned char>(facing_104),1);
+        effect(125,ahead?80*static_cast<signed char>(reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing))+position_x:position_x,
+               position_y+height,reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
+        effect(126,position_x,position_y+height,
+               reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
         event(31);
     }
     __forceinline void release_flight(int sequence) {
-        if(static_cast<unsigned char>(facing_104)==1) {
-            if(x_ec>peer()->x_ec) {
-                facing_104=-1;velocity_x_f4=-velocity_x_f4;
+        if(static_cast<unsigned char>(facing)==1) {
+            if(position_x>peer()->position_x) {
+                facing=-1;velocity_x=-velocity_x;
                 select_sequence(sequence);
             } else select_sequence(sequence);
         } else {
-            if(x_ec<peer()->x_ec) {
-                facing_104=-facing_104;
-                velocity_x_f4=-velocity_x_f4;
+            if(position_x<peer()->position_x) {
+                facing=-facing;
+                velocity_x=-velocity_x;
                 select_sequence(sequence);
             } else select_sequence(sequence);
         }
     }
 
     __forceinline void spawn_offset(int object,int xoff,double yoff,float *p,int count) {
-        int direction=static_cast<unsigned char>(facing_104);
-        float y=yoff==0.0?y_f0:(yoff<0.0?static_cast<float>(y_f0-(-yoff)):static_cast<float>(y_f0+yoff));
-        float x=xoff==0?x_ec:(xoff<0?
-            static_cast<float>(x_ec-static_cast<float>(-xoff*static_cast<signed char>(direction))):
-            static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(x_ec)));
+        int direction=static_cast<unsigned char>(facing);
+        float y=yoff==0.0?position_y:(yoff<0.0?static_cast<float>(position_y-(-yoff)):static_cast<float>(position_y+yoff));
+        float x=xoff==0?position_x:(xoff<0?
+            static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction))):
+            static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x)));
         spawn(object,x,y,direction,1,p,count);
     }
-    __forceinline YuyukoActionStateView *peer() { return fighter_170; }
-    __forceinline YuyukoActionStateView *owner() { return fighter_168; }
-    __forceinline int facing() { return facing_104; }
+    __forceinline YuyukoActionStateView *peer() { return opponent; }
+    __forceinline YuyukoActionStateView *owner() { return owner_fighter; }
+    __forceinline int signed_facing() { return facing; }
     __forceinline void reset_action_scratch() {
         reinterpret_cast<YuyukoActionScratch *>(reinterpret_cast<unsigned char *>(this)+4)->reset();
     }
     __forceinline void decelerate(double amount,bool clear) {
-        velocity_x_f4=static_cast<float>(velocity_x_f4-amount);
-        if(velocity_x_f4<0.0f){velocity_x_f4=0.0f;if(clear)byte_47e=0;}
+        velocity_x=static_cast<float>(velocity_x-amount);
+        if(velocity_x<0.0f){velocity_x=0.0f;if(clear)byte_47e=0;}
     }
     __forceinline void mode848(float mode,int xoff=0,double height=0.0) {
         float p[3]={0.0f,0.0f,mode};spawn_offset(848,xoff,height,p,3);
@@ -113,28 +113,28 @@ public:
 
     __forceinline void charge_flash(int xoff,double height) {
         next_sequence_block();
-        int direction=static_cast<unsigned char>(facing_104);
-        float y=static_cast<float>(y_f0+height);
-        float x=static_cast<float>(x_ec-static_cast<float>(-xoff*static_cast<signed char>(direction)));
+        int direction=static_cast<unsigned char>(facing);
+        float y=static_cast<float>(position_y+height);
+        float x=static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction)));
         effect(62,x,y,direction,1);
     }
     __forceinline void aim_fan() {
-        float dx=static_cast<float>((peer()->x_ec-x_ec)*static_cast<double>(facing()));
-        word_734=static_cast<short>(-static_cast<short>(static_cast<int>(yuyuko_atan(peer()->y_f0-y_f0,dx))));
+        float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(signed_facing()));
+        word_734=static_cast<short>(-static_cast<short>(static_cast<int>(yuyuko_atan(peer()->position_y-position_y,dx))));
         if(word_734<-20)word_734=-20;
         if(word_734>20)word_734=20;
         word_730=1;counter(200,45);
     }
 
     __forceinline void fan_charge() {
-        effect(62,x_ec,static_cast<float>(y_f0+150.0),static_cast<unsigned char>(facing_104),1);
+        effect(62,position_x,static_cast<float>(position_y+150.0),static_cast<unsigned char>(facing),1);
         next_sequence_block();
     }
 
     __forceinline void circle801(float *p) {
-        spawn(801,static_cast<float>(yuyuko_cosine(-p[0])*100.0*facing_104+x_ec),
-              static_cast<float>(yuyuko_sine(p[0])*100.0+y_f0+100.0),
-              static_cast<unsigned char>(facing_104),1,p,3);
+        spawn(801,static_cast<float>(yuyuko_cosine(-p[0])*100.0*facing+position_x),
+              static_cast<float>(yuyuko_sine(p[0])*100.0+position_y+100.0),
+              static_cast<unsigned char>(facing),1,p,3);
     }
 
     __forceinline void spread810_loop(float *p,double base,int count) {
@@ -157,28 +157,28 @@ public:
             float p[4];p[0]=static_cast<float>(80.0-field_740*9.0);
             p[1]=static_cast<float>(yuyuko_sine(static_cast<float>(field_740*angle_scale))*speed_scale+2.0);
             p[2]=0.0f;p[3]=field_740;
-            spawn(812,static_cast<float>((yuyuko_cosine(-p[0])*100.0+(field_740*5.0-85.0))*facing_104+x_ec),
-                  static_cast<float>(yuyuko_sine(-p[0])*40.0+(static_cast<double>(y_f0)+120.0)),
-                  static_cast<unsigned char>(facing_104),1,p,4);
+            spawn(812,static_cast<float>((yuyuko_cosine(-p[0])*100.0+(field_740*5.0-85.0))*facing+position_x),
+                  static_cast<float>(yuyuko_sine(-p[0])*40.0+(static_cast<double>(position_y)+120.0)),
+                  static_cast<unsigned char>(facing),1,p,4);
         }
         field_740=static_cast<float>(field_740+1.0);
     }
 
     __forceinline void spread815(int step,double bias,bool ground_first) {
-        field_180=1;float p[3]={0.0f,0.0f,0.0f};spawn_offset(815,95,150.0,p,3);p[2]=1.0f;
+        collision_result=1;float p[3]={0.0f,0.0f,0.0f};spawn_offset(815,95,150.0,p,3);p[2]=1.0f;
         for(int n=0;n<step*5;n+=step){p[0]=static_cast<float>(n-bias);spawn_offset(815,95,150.0,p,3);}
         if(ground_first){phase_counter(50);dispatch_character_wave_handle(12);}else{dispatch_character_wave_handle(12);phase_counter(50);}
         counter(200,120);
     }
 
     __forceinline void ring820(float mode) {
-        phase_counter(50);counter(200,120);dispatch_character_wave_handle(13);field_180=1;
+        phase_counter(50);counter(200,120);dispatch_character_wave_handle(13);collision_result=1;
         float p[3];int n=0;
         for(int angle=0;angle<360;++n,angle+=60) {
             p[0]=static_cast<float>(angle);p[1]=300.0f;p[2]=mode;
-            spawn(820,static_cast<float>((yuyuko_cosine(static_cast<float>(static_cast<float>(n)*60.0))*300.0+50.0)*facing_104+x_ec),
-                  static_cast<float>(yuyuko_sine(static_cast<float>(static_cast<float>(n)-6.0))*300.0+(y_f0+170.0)),
-                  static_cast<unsigned char>(facing_104),1,p,3);
+            spawn(820,static_cast<float>((yuyuko_cosine(static_cast<float>(static_cast<float>(n)*60.0))*300.0+50.0)*facing+position_x),
+                  static_cast<float>(yuyuko_sine(static_cast<float>(static_cast<float>(n)-6.0))*300.0+(position_y+170.0)),
+                  static_cast<unsigned char>(facing),1,p,3);
         }
     }
 
@@ -188,20 +188,20 @@ public:
 
     __forceinline void spell_flash(int xoff,double height,int outcome) {
         word_48a=40;event(23);
-        effect(115,xoff==0?x_ec:xoff<0?static_cast<float>(x_ec-static_cast<float>(-xoff*facing_104)):
-               static_cast<float>(xoff*facing_104+static_cast<double>(x_ec)),
-               static_cast<float>(y_f0+height),static_cast<unsigned char>(facing_104),1);
+        effect(115,xoff==0?position_x:xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*facing)):
+               static_cast<float>(xoff*facing+static_cast<double>(position_x)),
+               static_cast<float>(position_y+height),static_cast<unsigned char>(facing),1);
         sequence_window(0,outcome,60);secondary_cycle();
     }
     __forceinline void orbit_spell(int object,float *p,bool reverse) {
         if(reverse) {
-            spawn(object,static_cast<float>(x_ec-yuyuko_cosine(-p[0])*100.0*facing_104),
-                  static_cast<float>(yuyuko_sine(-p[0])*100.0+y_f0+100.0),
-                  static_cast<unsigned char>(-facing_104),1,p,3);
+            spawn(object,static_cast<float>(position_x-yuyuko_cosine(-p[0])*100.0*facing),
+                  static_cast<float>(yuyuko_sine(-p[0])*100.0+position_y+100.0),
+                  static_cast<unsigned char>(-facing),1,p,3);
         } else {
-            spawn(object,static_cast<float>(yuyuko_cosine(-p[0])*100.0*facing_104+x_ec),
-                  static_cast<float>(yuyuko_sine(-p[0])*100.0+y_f0+100.0),
-                  static_cast<unsigned char>(facing_104),1,p,3);
+            spawn(object,static_cast<float>(yuyuko_cosine(-p[0])*100.0*facing+position_x),
+                  static_cast<float>(yuyuko_sine(-p[0])*100.0+position_y+100.0),
+                  static_cast<unsigned char>(facing),1,p,3);
         }
     }
     __forceinline void ring_spell(int object,bool growing) {
@@ -219,8 +219,8 @@ public:
         float radius=static_cast<float>(static_cast<float>(yuyuko_random(125))+50.0);
         float height=static_cast<float>(word_730*60.0+100.0);
         float p[3]={static_cast<float>(5.0-static_cast<float>(yuyuko_random(10))),35.0f,12.0f};
-        spawn(857,static_cast<float>(facing()*static_cast<double>(radius)+x_ec),air?static_cast<float>(y_f0+height):height,static_cast<unsigned char>(facing_104),-1,p,3);
-        spawn(857,static_cast<float>(x_ec-facing()*static_cast<double>(radius)),air?static_cast<float>(y_f0+height):height,static_cast<unsigned char>(facing_104),1,p,3);
+        spawn(857,static_cast<float>(signed_facing()*static_cast<double>(radius)+position_x),air?static_cast<float>(position_y+height):height,static_cast<unsigned char>(facing),-1,p,3);
+        spawn(857,static_cast<float>(position_x-signed_facing()*static_cast<double>(radius)),air?static_cast<float>(position_y+height):height,static_cast<unsigned char>(facing),1,p,3);
         dispatch_character_wave_handle(16);++word_730;
     }
     __forceinline void difficulty900(float *p,bool every_wave) {
@@ -229,21 +229,21 @@ public:
         for(int angle=0;angle<360;++n,angle+=40) {
             if(every_wave)dispatch_character_wave_handle(13);
             p[0]=static_cast<float>(static_cast<double>(angle)+phase);p[1]=700.0f;p[2]=0.0f;
-            spawn(900,static_cast<float>((yuyuko_cosine(static_cast<float>(static_cast<float>(n)*60.0))*300.0+50.0)*facing_104+x_ec),
-                  static_cast<float>(yuyuko_sine(static_cast<float>(static_cast<float>(n)-6.0))*300.0+(y_f0+170.0)),
-                  static_cast<unsigned char>(facing_104),1,p,3);
+            spawn(900,static_cast<float>((yuyuko_cosine(static_cast<float>(static_cast<float>(n)*60.0))*300.0+50.0)*facing+position_x),
+                  static_cast<float>(yuyuko_sine(static_cast<float>(static_cast<float>(n)-6.0))*300.0+(position_y+170.0)),
+                  static_cast<unsigned char>(facing),1,p,3);
         }
     }
     __forceinline void difficulty901(float *p,int period,double turn) {
-        if(!time_counter_144)field_740=static_cast<float>(yuyuko_random(360));
-        if(time_counter_144%period==0 && field_73c<=100.0f) {
+        if(!sequence_time)field_740=static_cast<float>(yuyuko_random(360));
+        if(sequence_time%period==0 && field_73c<=100.0f) {
         dispatch_character_wave_handle(10);p[0]=static_cast<float>(field_73c*turn+field_740);p[1]=6.0f;p[2]=0.0f;
         spawn_offset(901,0,120.0,p,3);p[2]=5.0f;spawn_offset(901,0,120.0,p,3);field_73c=static_cast<float>(field_73c+1.0);
         }
     }
     __forceinline void fade_alpha() {
-        if(sequence_index_13e==1){if(byte_113>=6)byte_113-=6;else byte_113=0;}
-        if(sequence_index_13e==3){if(byte_113<=249)byte_113+=6;else byte_113=255;}
+        if(sequence_index==1){if(color_alpha>=6)color_alpha-=6;else color_alpha=0;}
+        if(sequence_index==3){if(color_alpha<=249)color_alpha+=6;else color_alpha=255;}
     }
     __forceinline void finish_story_state() {
         byte_655=1;finalize(-1);texture(2,-1);copy_health();word_76c=0;word_76a=1;
@@ -251,32 +251,32 @@ public:
     }
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
-    signed char facing_104;
+    float acceleration_y;
+    signed char facing;
     unsigned char unknown_105[0xe];
-    unsigned char byte_113;
+    unsigned char color_alpha;
     unsigned char unknown_114[0x28];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char unknown_148[0x20];
-    YuyukoActionStateView * fighter_168;
+    YuyukoActionStateView * owner_fighter;
     unsigned char unknown_16c[0x4];
-    YuyukoActionStateView * fighter_170;
-    short word_174;
+    YuyukoActionStateView * opponent;
+    short health;
     unsigned char unknown_176[0x6];
-    unsigned char byte_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int field_180;
+    int collision_result;
     unsigned char unknown_184[0x2];
-    short word_186;
+    short hit_stop;
     unsigned char unknown_188[0x2f6];
     signed char byte_47e;
     unsigned char byte_47f;
@@ -330,24 +330,24 @@ public:
     short word_7a0;
     short word_7a2;
 };
-typedef char check_yuyuko_x_ec[offsetof(YuyukoActionStateView,x_ec)==0xec?1:-1];
-typedef char check_yuyuko_y_f0[offsetof(YuyukoActionStateView,y_f0)==0xf0?1:-1];
-typedef char check_yuyuko_velocity_x_f4[offsetof(YuyukoActionStateView,velocity_x_f4)==0xf4?1:-1];
-typedef char check_yuyuko_velocity_y_f8[offsetof(YuyukoActionStateView,velocity_y_f8)==0xf8?1:-1];
-typedef char check_yuyuko_acceleration_y_100[offsetof(YuyukoActionStateView,acceleration_y_100)==0x100?1:-1];
-typedef char check_yuyuko_facing_104[offsetof(YuyukoActionStateView,facing_104)==0x104?1:-1];
-typedef char check_yuyuko_byte_113[offsetof(YuyukoActionStateView,byte_113)==0x113?1:-1];
-typedef char check_yuyuko_action_id_13c[offsetof(YuyukoActionStateView,action_id_13c)==0x13c?1:-1];
-typedef char check_yuyuko_sequence_index_13e[offsetof(YuyukoActionStateView,sequence_index_13e)==0x13e?1:-1];
-typedef char check_yuyuko_frame_index_140[offsetof(YuyukoActionStateView,frame_index_140)==0x140?1:-1];
-typedef char check_yuyuko_frame_timer_142[offsetof(YuyukoActionStateView,frame_timer_142)==0x142?1:-1];
-typedef char check_yuyuko_time_counter_144[offsetof(YuyukoActionStateView,time_counter_144)==0x144?1:-1];
-typedef char check_yuyuko_fighter_168[offsetof(YuyukoActionStateView,fighter_168)==0x168?1:-1];
-typedef char check_yuyuko_fighter_170[offsetof(YuyukoActionStateView,fighter_170)==0x170?1:-1];
-typedef char check_yuyuko_word_174[offsetof(YuyukoActionStateView,word_174)==0x174?1:-1];
-typedef char check_yuyuko_byte_17c[offsetof(YuyukoActionStateView,byte_17c)==0x17c?1:-1];
-typedef char check_yuyuko_field_180[offsetof(YuyukoActionStateView,field_180)==0x180?1:-1];
-typedef char check_yuyuko_word_186[offsetof(YuyukoActionStateView,word_186)==0x186?1:-1];
+typedef char check_yuyuko_x_ec[offsetof(YuyukoActionStateView,position_x)==0xec?1:-1];
+typedef char check_yuyuko_y_f0[offsetof(YuyukoActionStateView,position_y)==0xf0?1:-1];
+typedef char check_yuyuko_velocity_x_f4[offsetof(YuyukoActionStateView,velocity_x)==0xf4?1:-1];
+typedef char check_yuyuko_velocity_y_f8[offsetof(YuyukoActionStateView,velocity_y)==0xf8?1:-1];
+typedef char check_yuyuko_acceleration_y_100[offsetof(YuyukoActionStateView,acceleration_y)==0x100?1:-1];
+typedef char check_yuyuko_facing_104[offsetof(YuyukoActionStateView,facing)==0x104?1:-1];
+typedef char check_yuyuko_byte_113[offsetof(YuyukoActionStateView,color_alpha)==0x113?1:-1];
+typedef char check_yuyuko_action_id_13c[offsetof(YuyukoActionStateView,current_action)==0x13c?1:-1];
+typedef char check_yuyuko_sequence_index_13e[offsetof(YuyukoActionStateView,sequence_index)==0x13e?1:-1];
+typedef char check_yuyuko_frame_index_140[offsetof(YuyukoActionStateView,frame_index)==0x140?1:-1];
+typedef char check_yuyuko_frame_timer_142[offsetof(YuyukoActionStateView,frame_timer)==0x142?1:-1];
+typedef char check_yuyuko_time_counter_144[offsetof(YuyukoActionStateView,sequence_time)==0x144?1:-1];
+typedef char check_yuyuko_fighter_168[offsetof(YuyukoActionStateView,owner_fighter)==0x168?1:-1];
+typedef char check_yuyuko_fighter_170[offsetof(YuyukoActionStateView,opponent)==0x170?1:-1];
+typedef char check_yuyuko_word_174[offsetof(YuyukoActionStateView,health)==0x174?1:-1];
+typedef char check_yuyuko_byte_17c[offsetof(YuyukoActionStateView,skill_index)==0x17c?1:-1];
+typedef char check_yuyuko_field_180[offsetof(YuyukoActionStateView,collision_result)==0x180?1:-1];
+typedef char check_yuyuko_word_186[offsetof(YuyukoActionStateView,hit_stop)==0x186?1:-1];
 typedef char check_yuyuko_byte_47e[offsetof(YuyukoActionStateView,byte_47e)==0x47e?1:-1];
 typedef char check_yuyuko_byte_47f[offsetof(YuyukoActionStateView,byte_47f)==0x47f?1:-1];
 typedef char check_yuyuko_word_482[offsetof(YuyukoActionStateView,word_482)==0x482?1:-1];

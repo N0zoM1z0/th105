@@ -14,9 +14,9 @@ struct ScriptedInputView {
  virtual void cpu_policy();
  virtual void alternate_policy();
  unsigned char pad_004[0x100];
- signed char facing_104;
+ signed char facing;
  unsigned char pad_105[0x37];
- short action_13c;
+ short current_action;
  unsigned char pad_13e[0x572];
  void *binding_6b0;
  int horizontal_6b4,vertical_6b8;
@@ -34,8 +34,8 @@ struct ScriptedInputView {
 };
 extern int g_battle_difficulty;
 int __cdecl selector_random_roll(int);
-typedef char FacingOffset[offsetof(ScriptedInputView,facing_104)==0x104?1:-1];
-typedef char ActionOffset[offsetof(ScriptedInputView,action_13c)==0x13c?1:-1];
+typedef char FacingOffset[offsetof(ScriptedInputView,facing)==0x104?1:-1];
+typedef char ActionOffset[offsetof(ScriptedInputView,current_action)==0x13c?1:-1];
 typedef char BindingOffset[offsetof(ScriptedInputView,binding_6b0)==0x6b0?1:-1];
 typedef char TimerOffset[offsetof(ScriptedInputView,timer_70c)==0x70c?1:-1];
 typedef char HistoryOffset[offsetof(ScriptedInputView,history_710)==0x710?1:-1];
@@ -52,9 +52,9 @@ void ScriptedInputView::update()
         packed=(packed<<1)|(buttons_6bc[0]==1);
         packed=(packed<<1)|(vertical_6b8>0);
         packed=(packed<<1)|(vertical_6b8<0);
-        packed=(packed<<1)|(horizontal_6b4*facing_104>0);
-        packed=(packed<<1)|(horizontal_6b4*facing_104<0);
-        if(action_13c>=300 &&
+        packed=(packed<<1)|(horizontal_6b4*facing>0);
+        packed=(packed<<1)|(horizontal_6b4*facing<0);
+        if(current_action>=300 &&
             (buttons_6bc[0]==1 || buttons_6bc[1]==1 || buttons_6bc[2]==1 ||
              buttons_6bc[3]==1 || buttons_6bc[4]==1 || buttons_6bc[5]==1)) {
             snapshot_6d4.horizontal=horizontal_6b4;
@@ -66,7 +66,7 @@ void ScriptedInputView::update()
             snapshot_6d4.buttons[3]=buttons_6bc[3]==1;
             snapshot_6d4.buttons[4]=buttons_6bc[4]==1;
             snapshot_6d4.buttons[5]=buttons_6bc[5]==1;
-        } else if(action_13c<300 || timer_70c<=0) {
+        } else if(current_action<300 || timer_70c<=0) {
             snapshot_6d4.horizontal=0;
             snapshot_6d4.vertical=0;
             snapshot_6d4.buttons[0]=0;

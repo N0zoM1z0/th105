@@ -8,10 +8,10 @@ namespace th105 {
 
 signed char Fighter::classify_fighter_x_boundary()
 {
-    if (x_ec - 40.0 <= 0.0) {
+    if (position_x - 40.0 <= 0.0) {
         return 1;
     }
-    if (x_ec + 40.0 >= 1280.0) {
+    if (position_x + 40.0 >= 1280.0) {
         return -1;
     }
     return 0;
@@ -19,7 +19,7 @@ signed char Fighter::classify_fighter_x_boundary()
 
 int Fighter::test_proposed_x_against_stage_height(float x_delta)
 {
-    x_delta += x_ec;
+    x_delta += position_x;
 
     if (x_delta <= 0.0) {
         x_delta = stage_surface_heights[0];
@@ -32,7 +32,7 @@ int Fighter::test_proposed_x_against_stage_height(float x_delta)
         }
     }
 
-    if (y_f0 + 5.0 < x_delta) {
+    if (position_y + 5.0 < x_delta) {
         return 1;
     }
     return 0;
@@ -58,7 +58,7 @@ void __stdcall fill_stage_surface_range(
 float __fastcall stage_surface_height_at_x(Fighter *fighter)
 {
     float result;
-    const float x = fighter->x_ec;
+    const float x = fighter->position_x;
     if (x <= 0.0f) {
         result = stage_surface_heights[0];
     } else {

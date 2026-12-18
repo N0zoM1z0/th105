@@ -13,7 +13,7 @@ address,name,module,confidence,evidence
 0x006FBCC0,global_battle_setup_state,battle,observed,Exact 0x0046AE70 and exact 0x00470880/0x00470A60 call pair/setup state helpers on this object
 0x006FCF70,g_scenario_event_name_map,battle,observed,Exact 0x0043BFD0 uses this std::map base/sentinel with head pointer at addend 4; current init/destruction xrefs agree
 0x00702798,g_title_resource_manager,assets,observed,Exact 0x00433A80 loads this manager immediately before the current title-resource release helper and broad asset/UI xrefs agree
-0x006FA880,g_fighter_state_4b8_default,battle,observed,Exact 0x0045E3D0 selects this dword as Fighter +0x4B8 default when +0x4B2 is clear; current IDA xrefs agree
+0x006FA880,g_weather,battle,observed,Exact 0x0045E3D0 selects this dword as Fighter +0x4B8 default when +0x4B2 is clear; current IDA xrefs agree
 0x006FE8B0,g_orientation_cosine_table,engine,observed,Current IDA trigonometric lookup family indexes this 3600-entry float table; exact angle-lookup recovery uses the same address
 0x00702B80,g_profile_menu_controller,ui,observed,Current IDA profile-menu/editor xrefs share this controller; exact ProfileMenu recovery uses the same address
 0x006FD2C8,g_profile_name_list,ui,observed,Current IDA profile selection/copy xrefs share this name-list object; exact ProfileMenu recovery uses the same address
@@ -45,10 +45,10 @@ address,name,module,confidence,evidence
 0x006FD288,g_ui_selection_menu_stack,ui,observed,Current 0x0043FFB0 performs VC8 checked std::list back traversal through sentinel pointer at +4 0x006FD28C and tail-calls the selected menu object virtual slot +4; current UI xrefs share this storage
 0x006E6958,g_menu_cursor_sprite,ui,observed,Current Menu::render_cursor loads this shared cursor sprite base into ECX; scale fields are at +0x88/+0x8C and current IDA shows twelve menu callers of the helper
 0x006FC618,g_global_input_state,input,observed,Current 0x0043ABD0 and 0x0043ABF0 both load this receiver before canonical-exact state-table member calls; canonical PE places it in loader-zero virtual .data tail beyond raw-backed bytes
-0x006FA890,g_event_effect_id,battle,observed,Current EventSubobject130::trigger_global_effect writes the requested event id here before effect lookup; canonical target bytes are zero
-0x006FBCAC,g_event_effect_state,battle,observed,Current trigger_global_effect and adjacent battle/event paths load this shared state-controller pointer before 0x00469DF0/0x00469D50 state publication
+0x006FA890,g_announced_weather,battle,observed,Current EventSubobject130::announce_weather writes the requested event id here before effect lookup; canonical target bytes are zero
+0x006FBCAC,g_event_effect_state,battle,observed,Current announce_weather and adjacent battle/event paths load this shared state-controller pointer before 0x00469DF0/0x00469D50 state publication
 0x006FBF14,g_bootstrap_effect_frames,battle,observed,"Shared event-effect map: bootstrap 43E2E0 writes DWORD key/value pairs; lookup 43C150 calls the 105-byte find at 45C320, whose signed comparisons read DWORD keys. Reader and writer share map<int,int>."
-0x006FA884,g_secondary_event_effect_id,battle,observed,Exact 0x00434E40 writes this id before lookup and exact 0x00435CE0 mirrors selected pair mode here; current 0x00473F90 reads it across the 15-way mode dispatch
+0x006FA884,g_weather_forecast,battle,observed,Exact 0x00434E40 writes this id before lookup and exact 0x00435CE0 mirrors selected pair mode here; current 0x00473F90 reads it across the 15-way mode dispatch
 0x006FBD48,g_async_scene_load_request,ui,observed,Current async loader 0x0043B580 switches on this request and clears it; current 0x0043B840 publishes new requests; canonical PE maps loader-zero storage
 0x006FBD50,g_scene_fade_value,ui,observed,Current frame update 0x0043B4A0 integrates/clamps this 0..1 fade scalar; exact fade setup helpers initialize it on nonpositive durations
 0x006FBD54,g_scene_fade_delta,ui,observed,Current frame update 0x0043B4A0 adds this signed fade step and clears it at the 0/1 bounds; exact predicate 0x0043B2C0 tests it against zero

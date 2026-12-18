@@ -70,11 +70,11 @@ bool CollisionContext::try_outcome_path_a(
     }
 
     candidate->result_180 = 2;
-    candidate->result_slot_184 = candidate->snapshot_result_slot_1a0 - 1;
-    candidate->result_186 = frame->result_2e;
-    fighter->result_186 = frame->result_30;
-    fighter->response_18c = frame->response_3c;
-    fighter->response_190 = frame->response_40;
+    candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
+    candidate->hit_stop = frame->result_2e;
+    fighter->hit_stop = frame->result_30;
+    fighter->hit_velocity_x = frame->response_3c;
+    fighter->hit_velocity_y = frame->response_40;
     const short adjusted_amount = static_cast<short>(
         static_cast<short>(frame->amount_34) *
         candidate->owner_16c->factor_4d0);
@@ -85,7 +85,7 @@ bool CollisionContext::try_outcome_path_a(
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(0x14);
-    emit_effect_at_collision_center(0x32, fighter->facing_104);
+    emit_effect_at_collision_center(0x32, fighter->facing);
     reset_collision_extents();
     return false;
 }
@@ -115,7 +115,7 @@ bool CollisionContext::try_outcome_path_b(
     }
 
     if ((candidate->prepared_frame_1a4->flags_50 & 0x00080000) != 0 ||
-        candidate->source_168->gate_4e4 != 0) {
+        candidate->owner_fighter->gate_4e4 != 0) {
         apply_terminal_outcome(candidate, fighter);
         return true;
     }
@@ -134,11 +134,11 @@ bool CollisionContext::try_outcome_path_b(
     }
 
     candidate->result_180 = 2;
-    candidate->result_slot_184 = candidate->snapshot_result_slot_1a0 - 1;
-    candidate->result_186 = frame->result_2e;
-    fighter->result_186 = frame->result_30;
-    fighter->response_18c = frame->response_3c;
-    fighter->response_190 = frame->response_40;
+    candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
+    candidate->hit_stop = frame->result_2e;
+    fighter->hit_stop = frame->result_30;
+    fighter->hit_velocity_x = frame->response_3c;
+    fighter->hit_velocity_y = frame->response_40;
     candidate->owner_16c->adjust_capped_counter_558(static_cast<short>(
         static_cast<short>(frame->amount_34) *
         candidate->owner_16c->factor_4d0));
@@ -149,7 +149,7 @@ bool CollisionContext::try_outcome_path_b(
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(0x15);
-    emit_effect_at_collision_center(0x33, fighter->facing_104);
+    emit_effect_at_collision_center(0x33, fighter->facing);
     reset_collision_extents();
     return false;
 }

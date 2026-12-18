@@ -11,10 +11,10 @@ namespace th105 {
 // recovered complete Fighter layout.
 struct ReimuPreludePeerView {
     unsigned char reserved_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char reserved_0f4[0x80];
-    short word_174;
+    short health;
     unsigned char reserved_176[0x316];
     short word_48c;
 };
@@ -87,41 +87,41 @@ public:
     }
 
     unsigned char reserved_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
-    float acceleration_x_fc;
-    float acceleration_y_100;
-    signed char facing_104;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
+    float acceleration_x;
+    float acceleration_y;
+    signed char facing;
     unsigned char reserved_105[3];
-    float field_108;
-    float field_10c;
-    unsigned char byte_110;
-    unsigned char byte_111;
-    unsigned char byte_112;
-    unsigned char byte_113;
+    float center_x;
+    float center_y;
+    unsigned char color_blue;
+    unsigned char color_green;
+    unsigned char color_red;
+    unsigned char color_alpha;
     unsigned char reserved_114[8];
-    float scale_11c;
-    float scale_120;
+    float scale_x;
+    float scale_y;
     unsigned char reserved_124[8];
-    float angle_12c;
+    float rotation_z;
     unsigned char reserved_130[0xc];
-    short action_13c;
-    short sequence_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int frame_counter_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char reserved_148[0x28];
     ReimuPreludePeerView *peer_170;
-    short word_174;
+    short health;
     unsigned char reserved_176[6];
-    unsigned char byte_17c;
+    unsigned char skill_index;
     unsigned char reserved_17d[3];
-    int state_180;
-    unsigned char byte_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char reserved_185;
-    short word_186;
+    short hit_stop;
     unsigned char reserved_188[0x2f6];
     unsigned char byte_47e;
     unsigned char byte_47f;
@@ -191,36 +191,36 @@ public:
     short latch_7cc;
 };
 
-typedef char ReimuPrelude_x_offset[(offsetof(ReimuActionStatePreludeView, x_ec) == 0xec) ? 1 : -1];
-typedef char ReimuPrelude_y_offset[(offsetof(ReimuActionStatePreludeView, y_f0) == 0xf0) ? 1 : -1];
-typedef char ReimuPrelude_facing_offset[(offsetof(ReimuActionStatePreludeView, facing_104) == 0x104) ? 1 : -1];
-typedef char ReimuPrelude_action_offset[(offsetof(ReimuActionStatePreludeView, action_13c) == 0x13c) ? 1 : -1];
+typedef char ReimuPrelude_x_offset[(offsetof(ReimuActionStatePreludeView, position_x) == 0xec) ? 1 : -1];
+typedef char ReimuPrelude_y_offset[(offsetof(ReimuActionStatePreludeView, position_y) == 0xf0) ? 1 : -1];
+typedef char ReimuPrelude_facing_offset[(offsetof(ReimuActionStatePreludeView, facing) == 0x104) ? 1 : -1];
+typedef char ReimuPrelude_action_offset[(offsetof(ReimuActionStatePreludeView, current_action) == 0x13c) ? 1 : -1];
 typedef char ReimuPrelude_peer_offset[(offsetof(ReimuActionStatePreludeView, peer_170) == 0x170) ? 1 : -1];
-typedef char ReimuPrelude_word174_offset[(offsetof(ReimuActionStatePreludeView, word_174) == 0x174) ? 1 : -1];
-typedef char ReimuPrelude_state_offset[(offsetof(ReimuActionStatePreludeView, state_180) == 0x180) ? 1 : -1];
-typedef char ReimuPrelude_gate_offset[(offsetof(ReimuActionStatePreludeView, word_186) == 0x186) ? 1 : -1];
+typedef char ReimuPrelude_word174_offset[(offsetof(ReimuActionStatePreludeView, health) == 0x174) ? 1 : -1];
+typedef char ReimuPrelude_state_offset[(offsetof(ReimuActionStatePreludeView, collision_result) == 0x180) ? 1 : -1];
+typedef char ReimuPrelude_gate_offset[(offsetof(ReimuActionStatePreludeView, hit_stop) == 0x186) ? 1 : -1];
 typedef char ReimuFinal_offsets[(offsetof(ReimuActionStatePreludeView, byte_655) == 0x655 && offsetof(ReimuActionStatePreludeView, word_764) == 0x764 && offsetof(ReimuActionStatePreludeView, word_766) == 0x766 && offsetof(ReimuActionStatePreludeView, word_768) == 0x768 && offsetof(ReimuActionStatePreludeView, word_76a) == 0x76a && offsetof(ReimuActionStatePreludeView, word_76c) == 0x76c) ? 1 : -1];
 typedef char ReimuStoredMotion_offsets[(offsetof(ReimuActionStatePreludeView, field_780) == 0x780 && offsetof(ReimuActionStatePreludeView, field_784) == 0x784 && offsetof(ReimuActionStatePreludeView, field_788) == 0x788) ? 1 : -1];
 typedef char ReimuHigh_offset[(offsetof(ReimuActionStatePreludeView, byte_60b) == 0x60b) ? 1 : -1];
-typedef char ReimuVisual_offsets[(offsetof(ReimuActionStatePreludeView, byte_110) == 0x110 && offsetof(ReimuActionStatePreludeView, byte_113) == 0x113 && offsetof(ReimuActionStatePreludeView, scale_11c) == 0x11c && offsetof(ReimuActionStatePreludeView, scale_120) == 0x120 && offsetof(ReimuActionStatePreludeView, byte_184) == 0x184 && offsetof(ReimuActionStatePreludeView, byte_60a) == 0x60a) ? 1 : -1];
+typedef char ReimuVisual_offsets[(offsetof(ReimuActionStatePreludeView, color_blue) == 0x110 && offsetof(ReimuActionStatePreludeView, color_alpha) == 0x113 && offsetof(ReimuActionStatePreludeView, scale_x) == 0x11c && offsetof(ReimuActionStatePreludeView, scale_y) == 0x120 && offsetof(ReimuActionStatePreludeView, remaining_hits) == 0x184 && offsetof(ReimuActionStatePreludeView, byte_60a) == 0x60a) ? 1 : -1];
 typedef char ReimuLateMid_offset[(offsetof(ReimuActionStatePreludeView, byte_609) == 0x609) ? 1 : -1];
-typedef char ReimuCharge_offsets[(offsetof(ReimuActionStatePreludeView, byte_17c) == 0x17c) ? 1 : -1];
+typedef char ReimuCharge_offsets[(offsetof(ReimuActionStatePreludeView, skill_index) == 0x17c) ? 1 : -1];
 typedef char ReimuShot_offsets[(offsetof(ReimuActionStatePreludeView, field_6c4) == 0x6c4 && offsetof(ReimuActionStatePreludeView, field_744) == 0x744) ? 1 : -1];
-typedef char ReimuProjectile_offsets[(offsetof(ReimuActionStatePreludeView, byte_47f) == 0x47f && offsetof(ReimuActionStatePreludeView, scale_4d0) == 0x4d0 && offsetof(ReimuActionStatePreludeView, counter_558) == 0x558 && offsetof(ReimuActionStatePreludeView, phase_55a) == 0x55a && offsetof(ReimuActionStatePreludeView, field_6c0) == 0x6c0 && offsetof(ReimuActionStatePreludeView, word_738) == 0x738 && offsetof(ReimuPreludePeerView, y_f0) == 0xf0) ? 1 : -1];
+typedef char ReimuProjectile_offsets[(offsetof(ReimuActionStatePreludeView, byte_47f) == 0x47f && offsetof(ReimuActionStatePreludeView, scale_4d0) == 0x4d0 && offsetof(ReimuActionStatePreludeView, counter_558) == 0x558 && offsetof(ReimuActionStatePreludeView, phase_55a) == 0x55a && offsetof(ReimuActionStatePreludeView, field_6c0) == 0x6c0 && offsetof(ReimuActionStatePreludeView, word_738) == 0x738 && offsetof(ReimuPreludePeerView, position_y) == 0xf0) ? 1 : -1];
 typedef char ReimuMid_input_offsets[(offsetof(ReimuActionStatePreludeView, field_6bc) == 0x6bc && offsetof(ReimuActionStatePreludeView, byte_750) == 0x750) ? 1 : -1];
 typedef char ReimuPrelude_effect_offset[(offsetof(ReimuActionStatePreludeView, byte_751) == 0x751) ? 1 : -1];
 typedef char ReimuPrelude_initial_words_offset[(offsetof(ReimuActionStatePreludeView, word_7a0) == 0x7a0 && offsetof(ReimuActionStatePreludeView, word_7a2) == 0x7a2) ? 1 : -1];
 typedef char ReimuPrelude_counter_offsets[(offsetof(ReimuActionStatePreludeView, timer_7c8) == 0x7c8 && offsetof(ReimuActionStatePreludeView, count_7ca) == 0x7ca && offsetof(ReimuActionStatePreludeView, latch_7cc) == 0x7cc) ? 1 : -1];
-typedef char ReimuPrelude_peer_offsets[(offsetof(ReimuPreludePeerView, word_174) == 0x174 && offsetof(ReimuPreludePeerView, word_48c) == 0x48c) ? 1 : -1];
+typedef char ReimuPrelude_peer_offsets[(offsetof(ReimuPreludePeerView, health) == 0x174 && offsetof(ReimuPreludePeerView, word_48c) == 0x48c) ? 1 : -1];
 
-typedef char ReimuStage_velocity_offsets[(offsetof(ReimuActionStatePreludeView, velocity_x_f4) == 0xf4 && offsetof(ReimuActionStatePreludeView, velocity_y_f8) == 0xf8) ? 1 : -1];
-typedef char ReimuStage_acceleration_offsets[(offsetof(ReimuActionStatePreludeView, acceleration_x_fc) == 0xfc && offsetof(ReimuActionStatePreludeView, acceleration_y_100) == 0x100) ? 1 : -1];
-typedef char ReimuStage_animation_offsets[(offsetof(ReimuActionStatePreludeView, sequence_13e) == 0x13e && offsetof(ReimuActionStatePreludeView, frame_index_140) == 0x140 && offsetof(ReimuActionStatePreludeView, frame_timer_142) == 0x142 && offsetof(ReimuActionStatePreludeView, frame_counter_144) == 0x144) ? 1 : -1];
+typedef char ReimuStage_velocity_offsets[(offsetof(ReimuActionStatePreludeView, velocity_x) == 0xf4 && offsetof(ReimuActionStatePreludeView, velocity_y) == 0xf8) ? 1 : -1];
+typedef char ReimuStage_acceleration_offsets[(offsetof(ReimuActionStatePreludeView, acceleration_x) == 0xfc && offsetof(ReimuActionStatePreludeView, acceleration_y) == 0x100) ? 1 : -1];
+typedef char ReimuStage_animation_offsets[(offsetof(ReimuActionStatePreludeView, sequence_index) == 0x13e && offsetof(ReimuActionStatePreludeView, frame_index) == 0x140 && offsetof(ReimuActionStatePreludeView, frame_timer) == 0x142 && offsetof(ReimuActionStatePreludeView, sequence_time) == 0x144) ? 1 : -1];
 typedef char ReimuStage_low_gate_offsets[(offsetof(ReimuActionStatePreludeView, byte_47e) == 0x47e && offsetof(ReimuActionStatePreludeView, field_6b8) == 0x6b8) ? 1 : -1];
 
-typedef char ReimuStage_recovery_offsets[(offsetof(ReimuActionStatePreludeView, angle_12c) == 0x12c && offsetof(ReimuActionStatePreludeView, byte_490) == 0x490 && offsetof(ReimuActionStatePreludeView, field_6ac) == 0x6ac && offsetof(ReimuActionStatePreludeView, word_730) == 0x730 && offsetof(ReimuActionStatePreludeView, word_732) == 0x732 && offsetof(ReimuActionStatePreludeView, word_7a4) == 0x7a4) ? 1 : -1];
+typedef char ReimuStage_recovery_offsets[(offsetof(ReimuActionStatePreludeView, rotation_z) == 0x12c && offsetof(ReimuActionStatePreludeView, byte_490) == 0x490 && offsetof(ReimuActionStatePreludeView, field_6ac) == 0x6ac && offsetof(ReimuActionStatePreludeView, word_730) == 0x730 && offsetof(ReimuActionStatePreludeView, word_732) == 0x732 && offsetof(ReimuActionStatePreludeView, word_7a4) == 0x7a4) ? 1 : -1];
 
-typedef char ReimuStage_movement_attack_offsets[(offsetof(ReimuPreludePeerView, x_ec) == 0xec && offsetof(ReimuActionStatePreludeView, field_108) == 0x108 && offsetof(ReimuActionStatePreludeView, field_10c) == 0x10c && offsetof(ReimuActionStatePreludeView, word_4a8) == 0x4a8 && offsetof(ReimuActionStatePreludeView, word_4ac) == 0x4ac && offsetof(ReimuActionStatePreludeView, field_6b4) == 0x6b4 && offsetof(ReimuActionStatePreludeView, byte_72c) == 0x72c) ? 1 : -1];
+typedef char ReimuStage_movement_attack_offsets[(offsetof(ReimuPreludePeerView, position_x) == 0xec && offsetof(ReimuActionStatePreludeView, center_x) == 0x108 && offsetof(ReimuActionStatePreludeView, center_y) == 0x10c && offsetof(ReimuActionStatePreludeView, word_4a8) == 0x4a8 && offsetof(ReimuActionStatePreludeView, word_4ac) == 0x4ac && offsetof(ReimuActionStatePreludeView, field_6b4) == 0x6b4 && offsetof(ReimuActionStatePreludeView, byte_72c) == 0x72c) ? 1 : -1];
 
 typedef char ReimuStage_late_low_offsets[(offsetof(ReimuActionStatePreludeView, word_482) == 0x482 && offsetof(ReimuActionStatePreludeView, word_4ae) == 0x4ae && offsetof(ReimuActionStatePreludeView, field_4b8) == 0x4b8 && offsetof(ReimuActionStatePreludeView, field_6c8) == 0x6c8 && offsetof(ReimuActionStatePreludeView, word_734) == 0x734 && offsetof(ReimuActionStatePreludeView, word_736) == 0x736 && offsetof(ReimuActionStatePreludeView, field_73c) == 0x73c && offsetof(ReimuActionStatePreludeView, field_740) == 0x740) ? 1 : -1];
 

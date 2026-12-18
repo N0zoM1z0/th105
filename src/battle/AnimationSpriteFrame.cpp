@@ -10,7 +10,7 @@ void AnimationSpriteFrameView::apply_current_frame()
     int texture_y = static_cast<short>(frame_150->texture_y_bits_0e);
     int texture_x = static_cast<short>(frame_150->texture_x_bits_0c);
     unsigned texture = texture_handles_130->at(static_cast<short>(frame_150->texture_index_bits_0a));
-    CSpriteEx *sprite = &sprite_004.sprite_000;
+    CSpriteEx *sprite = &sprite_004.sprite;
     sprite->set_texture_options(
         texture, texture_x, texture_y, texture_width, texture_height, 0, 0);
     sprite->reset_transform();

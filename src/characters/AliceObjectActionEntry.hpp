@@ -28,32 +28,32 @@ public:
     void *spawn_unparented(int action,float x,float y,unsigned char facing,int layer,const unsigned *words,int count);
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x8];
-    unsigned char facing_104;
+    unsigned char facing;
     unsigned char unknown_105[0xe];
-    unsigned char alpha_113;
+    unsigned char color_alpha;
     unsigned char unknown_114[0x8];
-    float field_11c;
-    float field_120;
-    float field_124;
-    float field_128;
+    float scale_x;
+    float scale_y;
+    float rotation_x;
+    float rotation_y;
     float field_12c;
     unsigned char unknown_130[0x5];
-    unsigned char field_135;
+    unsigned char render_to_battle;
     unsigned char unknown_136[0x6];
-    short action_id_13c;
-    short sequence_id_13e;
+    short current_action;
+    short sequence_index;
     unsigned char unknown_140[0x30];
     AliceObjectEntryView *peer_170;
     unsigned char unknown_174[0x8];
-    unsigned char field_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int phase_state_180;
-    unsigned char phase_index_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
     float *parameters_340;
     unsigned char unknown_344[0x4];
@@ -76,41 +76,41 @@ public:
 };
 
 typedef char CheckAliceObjectEntryView_x_ec[
-    offsetof(AliceObjectEntryView, x_ec) == 0xec ? 1 : -1];
+    offsetof(AliceObjectEntryView, position_x) == 0xec ? 1 : -1];
 typedef char CheckAliceObjectEntryView_y_f0[
-    offsetof(AliceObjectEntryView, y_f0) == 0xf0 ? 1 : -1];
+    offsetof(AliceObjectEntryView, position_y) == 0xf0 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_velocity_x_f4[
-    offsetof(AliceObjectEntryView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(AliceObjectEntryView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_velocity_y_f8[
-    offsetof(AliceObjectEntryView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(AliceObjectEntryView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_facing_104[
-    offsetof(AliceObjectEntryView, facing_104) == 0x104 ? 1 : -1];
+    offsetof(AliceObjectEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_alpha_113[
-    offsetof(AliceObjectEntryView, alpha_113) == 0x113 ? 1 : -1];
+    offsetof(AliceObjectEntryView, color_alpha) == 0x113 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_11c[
-    offsetof(AliceObjectEntryView, field_11c) == 0x11c ? 1 : -1];
+    offsetof(AliceObjectEntryView, scale_x) == 0x11c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_120[
-    offsetof(AliceObjectEntryView, field_120) == 0x120 ? 1 : -1];
+    offsetof(AliceObjectEntryView, scale_y) == 0x120 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_124[
-    offsetof(AliceObjectEntryView, field_124) == 0x124 ? 1 : -1];
+    offsetof(AliceObjectEntryView, rotation_x) == 0x124 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_128[
-    offsetof(AliceObjectEntryView, field_128) == 0x128 ? 1 : -1];
+    offsetof(AliceObjectEntryView, rotation_y) == 0x128 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_12c[
     offsetof(AliceObjectEntryView, field_12c) == 0x12c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_135[
-    offsetof(AliceObjectEntryView, field_135) == 0x135 ? 1 : -1];
+    offsetof(AliceObjectEntryView, render_to_battle) == 0x135 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_action_id_13c[
-    offsetof(AliceObjectEntryView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(AliceObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_sequence_id_13e[
-    offsetof(AliceObjectEntryView, sequence_id_13e) == 0x13e ? 1 : -1];
+    offsetof(AliceObjectEntryView, sequence_index) == 0x13e ? 1 : -1];
 typedef char CheckAliceObjectEntryView_peer_170[
     offsetof(AliceObjectEntryView, peer_170) == 0x170 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_17c[
-    offsetof(AliceObjectEntryView, field_17c) == 0x17c ? 1 : -1];
+    offsetof(AliceObjectEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_phase_state_180[
-    offsetof(AliceObjectEntryView, phase_state_180) == 0x180 ? 1 : -1];
+    offsetof(AliceObjectEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_phase_index_184[
-    offsetof(AliceObjectEntryView, phase_index_184) == 0x184 ? 1 : -1];
+    offsetof(AliceObjectEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_parameters_340[
     offsetof(AliceObjectEntryView, parameters_340) == 0x340 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_owner_348[

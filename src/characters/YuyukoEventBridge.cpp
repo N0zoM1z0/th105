@@ -19,12 +19,12 @@ public:
         int direction, int arg5, int arg6, int arg7);
 public:
     unsigned char unknown_004[0xe8];
-    float x_ec; float y_f0; float velocity_x_f4; float velocity_y_f8;
-    float acceleration_x_fc; float acceleration_y_100;
-    signed char facing_104;
+    float position_x; float position_y; float velocity_x; float velocity_y;
+    float acceleration_x; float acceleration_y;
+    signed char facing;
     unsigned char unknown_105[0x2b];
     EventSubobject130 event_subobject_130;
-    short state_13c;
+    short current_action;
     unsigned char unknown_13e[0x32];
     YuyukoEventView *other_fighter_170;
     unsigned char unknown_174[0x5bc];
@@ -36,7 +36,7 @@ public:
     int event_value_75c;
     int event_value_760;
 };
-typedef char Yuyuko_state_off[offsetof(YuyukoEventView,state_13c)==0x13c?1:-1];
+typedef char Yuyuko_state_off[offsetof(YuyukoEventView,current_action)==0x13c?1:-1];
 typedef char Yuyuko_other_off[offsetof(YuyukoEventView,other_fighter_170)==0x170?1:-1];
 typedef char Yuyuko_event_off[offsetof(YuyukoEventView,event_counter_730)==0x730?1:-1];
 
@@ -45,7 +45,7 @@ unsigned char YuyukoEventView::handle_event_bridge(int event_code)
     unsigned char result;
     switch (event_code) {
     case 1:
-        x_ec = 100.0f;
+        position_x = 100.0f;
         event_counter_730 = 640;
         event_timer_732 = 0;
     case 2:
@@ -69,47 +69,47 @@ unsigned char YuyukoEventView::handle_event_bridge(int event_code)
         result = 0;
         break;
     case 5:
-        x_ec = 0.0f; y_f0 = 0.0f;
+        position_x = 0.0f; position_y = 0.0f;
         zero_velocity_acceleration();
         set_action(0);
         result = 0;
         break;
     case 6:
         set_action(790); set_sequence(2);
-        x_ec = 480.0f; y_f0 = 800.0f;
-        velocity_x_f4 = 0.0f; velocity_y_f8 = 0.0f;
-        acceleration_y_100 = 0.25f;
+        position_x = 480.0f; position_y = 800.0f;
+        velocity_x = 0.0f; velocity_y = 0.0f;
+        acceleration_y = 0.25f;
         result = 0;
         break;
     case 7:
     case 51:
-        result = state_13c != 0;
+        result = current_action != 0;
         break;
     case 8: {
         set_action(139);
         float copied_words[3] = {0.0f,0.0f,0.0f};
-        spawn_owned_object_via_manager(999,x_ec,y_f0,1,1,
+        spawn_owned_object_via_manager(999,position_x,position_y,1,1,
             reinterpret_cast<int>(copied_words),3);
         result = 0;
         break;
     }
     case 9:
         set_action(795);
-        x_ec = 70.0f; y_f0 = 240.0f;
+        position_x = 70.0f; position_y = 240.0f;
         zero_velocity_acceleration();
-        velocity_x_f4 = 15.0f; velocity_y_f8 = 0.0f;
-        acceleration_y_100 = 0.5f;
+        velocity_x = 15.0f; velocity_y = 0.0f;
+        acceleration_y = 0.5f;
         result = 0;
         break;
     case 50:
-        x_ec = 480.0f; y_f0 = 960.0f;
-        acceleration_y_100 = 0.1f;
+        position_x = 480.0f; position_y = 960.0f;
+        acceleration_y = 0.1f;
         set_action(797);
         result = 0;
         break;
     case 101:
-        x_ec = 800.0f; y_f0 = 960.0f;
-        acceleration_y_100 = 0.1f;
+        position_x = 800.0f; position_y = 960.0f;
+        acceleration_y = 0.1f;
         set_action(798);
         result = 0;
         break;
@@ -117,10 +117,10 @@ unsigned char YuyukoEventView::handle_event_bridge(int event_code)
     case 106:
     case 111:
     case 121:
-        result = state_13c != 700;
+        result = current_action != 700;
         break;
     case 103:
-        event_subobject_130.trigger_global_effect(7);
+        event_subobject_130.announce_weather(7);
         event_flag_759 = 1;
         event_value_75c = 0;
         event_value_760 = 180;
@@ -128,9 +128,9 @@ unsigned char YuyukoEventView::handle_event_bridge(int event_code)
         break;
     case 105: {
         YuyukoEventView *const other = other_fighter_170;
-        y_f0 = 960.0f;
-        x_ec = other->x_ec + 250 * static_cast<signed char>(other->facing_104);
-        facing_104 = static_cast<signed char>(-other->facing_104);
+        position_y = 960.0f;
+        position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
+        facing = static_cast<signed char>(-other->facing);
         set_action(795);
         result = 0;
         break;
@@ -140,17 +140,17 @@ unsigned char YuyukoEventView::handle_event_bridge(int event_code)
         result = 0;
         break;
     case 113:
-        event_subobject_130.trigger_global_effect(7);
+        event_subobject_130.announce_weather(7);
         result = 0;
         break;
     case 120:
         set_action(796);
-        x_ec = 100.0f;
-        facing_104 = 1;
-        y_f0 = 0.0f;
-        velocity_x_f4 = 7.0f;
-        velocity_y_f8 = 15.0f;
-        acceleration_y_100 = 0.30000001f;
+        position_x = 100.0f;
+        facing = 1;
+        position_y = 0.0f;
+        velocity_x = 7.0f;
+        velocity_y = 15.0f;
+        acceleration_y = 0.30000001f;
         result = 0;
         break;
     default:

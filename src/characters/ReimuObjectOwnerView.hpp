@@ -20,19 +20,19 @@ struct MotionFields {
 // These model names do not assert original C++ nominal identities.
 class EffectSpriteView : public ::CSpriteEx {
 public:
-    float object_x_0e8, object_y_0ec;
+    float position_x, position_y;
     union {
         unsigned char unknown_0f0[0x10];
         MotionFields motion_0f0;
     };
-    signed char object_facing_100;
+    signed char facing;
     unsigned char unknown_101[3];
-    float reset_zero_104, reset_zero_108;
-    unsigned color_10c;
-    int reset_zero_110;
+    float center_x, center_y;
+    unsigned color;
+    int color_mode;
     unsigned char unknown_114[4];
-    float reset_one_118, reset_one_11c;
-    float reset_zero_120, reset_zero_124, reset_zero_128;
+    float scale_x, scale_y;
+    float rotation_x, rotation_y, rotation_z;
 };
 
 class AnimationObjectBaseView {
@@ -124,12 +124,12 @@ typedef char OwnerSize[sizeof(ReimuObject)==0x388?1:-1];
 typedef char OwnerParameters[offsetof(ReimuObject,copied_words_340)==0x340?1:-1];
 typedef char OwnerParent[offsetof(ReimuObject,parent_34c)==0x34c?1:-1];
 typedef char OwnerChildren[offsetof(ReimuObject,child_refs_350)==0x350?1:-1];
-typedef char AbsoluteX[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,object_x_0e8)==0xec?1:-1];
-typedef char AbsoluteY[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,object_y_0ec)==0xf0?1:-1];
+typedef char AbsoluteX[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,position_x)==0xec?1:-1];
+typedef char AbsoluteY[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,position_y)==0xf0?1:-1];
 typedef char AbsoluteVelocityX[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,motion_0f0)+offsetof(MotionFields,velocity_x)==0xf4?1:-1];
 typedef char AbsoluteVelocityY[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,motion_0f0)+offsetof(MotionFields,velocity_y)==0xf8?1:-1];
 typedef char AbsoluteAccelerationY[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,motion_0f0)+offsetof(MotionFields,acceleration_y)==0x100?1:-1];
-typedef char AbsoluteFacing[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,object_facing_100)==0x104?1:-1];
+typedef char AbsoluteFacing[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,facing)==0x104?1:-1];
 typedef char OwnerState[offsetof(ReimuObject,state_364)==0x364?1:-1];
 typedef char OwnerFloat[offsetof(ReimuObject,state_370)==0x370?1:-1];
 typedef char OwnerUnknown[offsetof(ReimuObject,unknown_380)==0x380?1:-1];

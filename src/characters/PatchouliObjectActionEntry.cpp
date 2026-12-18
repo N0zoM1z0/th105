@@ -6,18 +6,18 @@ namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(params_340[2]))
 #define MOVE() motion_004.set_components(params_340[0], params_340[1])
-#define SPAWN(a, l, c) spawn_parented(a, x_ec, y_f0, static_cast<unsigned char>(facing_104), l, reinterpret_cast<const unsigned *>(payload), c)
-#define UNSPAWN(a, l, c) spawn_unparented(a, x_ec, y_f0, static_cast<unsigned char>(facing_104), l, reinterpret_cast<const unsigned *>(payload), c)
-#define SCALE(n, factor, base) scale_y_120 = scale_x_11c = static_cast<float>(random_float(n) * static_cast<double>(factor) + static_cast<double>(base))
-#define ROUND_SCALE(n, factor, base) { float const product = random_float(n) * static_cast<double>(factor); scale_y_120 = scale_x_11c = static_cast<float>(product + static_cast<double>(base)); }
+#define SPAWN(a, l, c) spawn_parented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
+#define UNSPAWN(a, l, c) spawn_unparented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
+#define SCALE(n, factor, base) scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + static_cast<double>(base))
+#define ROUND_SCALE(n, factor, base) { float const product = random_float(n) * static_cast<double>(factor); scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); }
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
 }
 
 void PatchouliObjectEntryView::initialize_action_entry() {
-    velocity_x_f4 = 0;
-    velocity_y_f8 = 0;
+    velocity_x = 0;
+    velocity_y = 0;
     field_370 = 0;
     field_374 = 0;
     field_378 = 0;
@@ -25,237 +25,237 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     field_37c = 0;
     word_386 = 0;
     field_380 = 0;
-    byte_184 = 0;
+    remaining_hits = 0;
     word_364 = 0;
     word_366 = 0;
     word_368 = 0;
     word_36a = 0;
     word_36c = 0;
-    switch (action_id_13c) {
+    switch (current_action) {
     case 800:
-        rotation_12c = params_340[0];
+        rotation_z = params_340[0];
         SELECT();
-        if (sequence_id_13e == 0)
-            byte_184 = 1;
-        if (sequence_id_13e == 1)
+        if (sequence_index == 0)
+            remaining_hits = 1;
+        if (sequence_index == 1)
             ROUND_SCALE(50, 0.01f, 1.0);
-        if (sequence_id_13e == 2)
-            byte_184 = 3;
+        if (sequence_index == 2)
+            remaining_hits = 3;
         return;
     case 801:
-        byte_184 = 1;
-        rotation_12c = params_340[0];
+        remaining_hits = 1;
+        rotation_z = params_340[0];
         SELECT();
-        if (sequence_id_13e == 2)
+        if (sequence_index == 2)
             field_370 = 0.7f;
-        if (sequence_id_13e == 6)
+        if (sequence_index == 6)
             MOVE();
-        if (sequence_id_13e == 8) {
+        if (sequence_index == 8) {
             field_370 = 0.5f;
             MOVE();
             ROUND_SCALE(50, 0.01f, 1.0);
         }
-        if (sequence_id_13e == 9) {
-            byte_184 = 6;
+        if (sequence_index == 9) {
+            remaining_hits = 6;
             MOVE();
         }
-        if (sequence_id_13e == 10) {
+        if (sequence_index == 10) {
             ROUND_SCALE(50, 0.01f, 1.0);
             field_370 = random_float(10) - 5.0;
         }
-        if (sequence_id_13e == 11)
+        if (sequence_index == 11)
             ROUND_SCALE(50, 0.01f, 1.0);
         return;
     case 810: {
         float payload[3];
-        byte_184 = 1;
-        rotation_12c = params_340[0];
-        byte_17c = 0;
+        remaining_hits = 1;
+        rotation_z = params_340[0];
+        skill_index = 0;
         SELECT();
-        if (sequence_id_13e == 0 || sequence_id_13e == 6) {
+        if (sequence_index == 0 || sequence_index == 6) {
             payload[0] = params_340[0];
             payload[1] = 0;
             payload[2] = 4;
             UNSPAWN(810, 1, 3);
         }
-        if (sequence_id_13e == 0 || sequence_id_13e == 1 || sequence_id_13e == 6)
+        if (sequence_index == 0 || sequence_index == 1 || sequence_index == 6)
             MOVE();
-        if (sequence_id_13e == 5) {
+        if (sequence_index == 5) {
             SCALE(70, 0.01f, 0.8f);
             field_370 = 3.0 - random_float(6);
         }
         return;
     }
     case 811:
-        byte_184 = 1;
-        rotation_12c = params_340[0];
-        byte_17c = 5;
+        remaining_hits = 1;
+        rotation_z = params_340[0];
+        skill_index = 5;
         SELECT();
-        if (sequence_id_13e == 0) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 0) {
+            rotation_z = random_float(360);
             MOVE();
             field_370 = random_float(10) - 5.0;
         }
         return;
     case 815:
         field_370 = 0.5f;
-        rotation_12c = params_340[0];
-        byte_17c = 1;
+        rotation_z = params_340[0];
+        skill_index = 1;
         SELECT();
-        if (sequence_id_13e == 0) {
-            scale_y_120 = 1.75f;
-            byte_184 = 3;
+        if (sequence_index == 0) {
+            scale_y = 1.75f;
+            remaining_hits = 3;
             replace_auxiliary(990);
-            aux_154->x_e8 = x_ec;
-            aux_154->y_ec = stage_height();
-            aux_154->facing_104 = static_cast<unsigned char>(facing_104);
-            velocity_y_f8 = 60;
-            byte_184 = 3;
+            aux_sprite->x_e8 = position_x;
+            aux_sprite->y_ec = stage_height();
+            aux_sprite->facing = static_cast<unsigned char>(facing);
+            velocity_y = 60;
+            remaining_hits = 3;
             int_180 = 0;
         }
-        if (sequence_id_13e == 3)
-            field_124 = 85;
-        if (sequence_id_13e == 5) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 3)
+            rotation_x = 85;
+        if (sequence_index == 5) {
+            rotation_z = random_float(360);
             SCALE(50, 0.01f, 1.0);
             MOVE();
         }
         return;
     case 816:
-        byte_17c = 6;
+        skill_index = 6;
         SELECT();
-        if (sequence_id_13e == 0 || sequence_id_13e == 3) {
-            scale_y_120 = scale_x_11c = 0.1f;
-            byte_184 = 1;
+        if (sequence_index == 0 || sequence_index == 3) {
+            scale_y = scale_x = 0.1f;
+            remaining_hits = 1;
             MOVE();
-            field_370 = velocity_x_f4;
-            field_374 = velocity_y_f8;
-            velocity_x_f4 = 0;
-            velocity_y_f8 = 0;
+            field_370 = velocity_x;
+            field_374 = velocity_y;
+            velocity_x = 0;
+            velocity_y = 0;
         }
-        if (sequence_id_13e == 2) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 2) {
+            rotation_z = random_float(360);
             SCALE(75, 0.01f, 1.0);
             MOVE();
         }
-        if (sequence_id_13e == 5 || sequence_id_13e == 6) {
+        if (sequence_index == 5 || sequence_index == 6) {
             SCALE(30, 0.01f, 0.9f);
             MOVE();
-            byte_184 = 1;
+            remaining_hits = 1;
         }
         return;
     case 820:
         field_370 = random_float(10) + 5.0;
-        byte_17c = 2;
+        skill_index = 2;
         SELECT();
-        if (sequence_id_13e == 1) {
-            field_124 = random_float(80) + 50.0;
-            field_128 = random_float(80) - 40.0;
-            rotation_12c = random_float(360);
+        if (sequence_index == 1) {
+            rotation_x = random_float(80) + 50.0;
+            rotation_y = random_float(80) - 40.0;
+            rotation_z = random_float(360);
         }
-        if (sequence_id_13e == 2)
-            byte_184 = 1;
+        if (sequence_index == 2)
+            remaining_hits = 1;
         return;
     case 821:
-        byte_17c = 7;
+        skill_index = 7;
         SELECT();
-        if (sequence_id_13e == 1) {
-            alpha_113 = 0;
-            scale_y_120 = scale_x_11c = 3;
+        if (sequence_index == 1) {
+            color_alpha = 0;
+            scale_y = scale_x = 3;
         }
-        if (sequence_id_13e == 2)
-            rotation_12c = params_340[0];
-        if (sequence_id_13e == 3)
-            byte_184 = 1;
-        if (sequence_id_13e == 5) {
+        if (sequence_index == 2)
+            rotation_z = params_340[0];
+        if (sequence_index == 3)
+            remaining_hits = 1;
+        if (sequence_index == 5) {
             SCALE(100, 0.01f, 0.5);
         }
-        if (sequence_id_13e == 7) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 7) {
+            rotation_z = random_float(360);
             SCALE(50, 0.01f, 1.0);
         }
-        if (sequence_id_13e == 8)
-            byte_184 = 1;
-        if (sequence_id_13e == 9) {
-            rotation_12c = random_float(360);
-            field_128 = random_float(150) - 75.0;
-            field_124 = random_float(150) - 75.0;
+        if (sequence_index == 8)
+            remaining_hits = 1;
+        if (sequence_index == 9) {
+            rotation_z = random_float(360);
+            rotation_y = random_float(150) - 75.0;
+            rotation_x = random_float(150) - 75.0;
         }
         return;
     case 825: {
         float payload[3];
-        rotation_12c = params_340[0];
-        byte_17c = 3;
+        rotation_z = params_340[0];
+        skill_index = 3;
         SELECT();
-        if (sequence_id_13e == 0) {
-            alpha_113 = 0;
-            field_370 = x_ec - owner_348->x_ec;
-            field_374 = y_f0 - owner_348->y_f0;
+        if (sequence_index == 0) {
+            color_alpha = 0;
+            field_370 = position_x - owner_348->position_x;
+            field_374 = position_y - owner_348->position_y;
             payload[0] = params_340[0];
             payload[1] = 40;
             payload[2] = 2;
             UNSPAWN(825, 1, 3);
         }
-        if (sequence_id_13e == 2) {
-            alpha_113 = 0;
-            field_370 = x_ec - owner_348->x_ec;
-            field_374 = y_f0 - owner_348->y_f0;
-            byte_184 = 1;
+        if (sequence_index == 2) {
+            color_alpha = 0;
+            field_370 = position_x - owner_348->position_x;
+            field_374 = position_y - owner_348->position_y;
+            remaining_hits = 1;
         }
         return;
     }
     case 826: {
         float payload[3];
-        byte_17c = 8;
+        skill_index = 8;
         SELECT();
-        if (sequence_id_13e == 0) {
+        if (sequence_index == 0) {
             MOVE();
-            byte_184 = 3;
+            remaining_hits = 3;
             if (owner_348->byte_60c >= 2)
-                byte_184 = 4;
+                remaining_hits = 4;
             if (owner_348->byte_60c >= 4)
-                byte_184 = 5;
-            payload[0] = rotation_12c;
+                remaining_hits = 5;
+            payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 1;
             SPAWN(826, 1, 3);
         }
-        if (sequence_id_13e == 2)
-            rotation_12c = params_340[0];
+        if (sequence_index == 2)
+            rotation_z = params_340[0];
         return;
     }
     case 827: {
         float payload[3];
-        rotation_12c = params_340[0];
-        byte_17c = 13;
+        rotation_z = params_340[0];
+        skill_index = 13;
         SELECT();
-        if (sequence_id_13e == 0) {
-            velocity_y_f8 = 5;
-            payload[0] = rotation_12c;
+        if (sequence_index == 0) {
+            velocity_y = 5;
+            payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 3;
-            byte_184 = 1;
+            remaining_hits = 1;
             SPAWN(827, 1, 3);
             replace_auxiliary(990);
-            aux_154->scale_x_f8 = 3;
-            aux_154->scale_y_fc = 2;
-            aux_154->x_e8 = x_ec;
-            aux_154->y_ec = stage_height();
-            aux_154->facing_104 = static_cast<unsigned char>(facing_104);
+            aux_sprite->scale_x_f8 = 3;
+            aux_sprite->scale_y_fc = 2;
+            aux_sprite->x_e8 = position_x;
+            aux_sprite->y_ec = stage_height();
+            aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
     }
     case 830: {
         float payload[4];
-        byte_17c = 4;
+        skill_index = 4;
         SELECT();
-        if (sequence_id_13e == 0) {
+        if (sequence_index == 0) {
             replace_auxiliary(990);
-            aux_154->x_e8 = x_ec;
-            aux_154->y_ec = stage_height();
-            aux_154->facing_104 = static_cast<unsigned char>(facing_104);
-            velocity_y_f8 = 60;
-            byte_184 = 1;
+            aux_sprite->x_e8 = position_x;
+            aux_sprite->y_ec = stage_height();
+            aux_sprite->facing = static_cast<unsigned char>(facing);
+            velocity_y = 60;
+            remaining_hits = 1;
             payload[1] = 15;
             payload[2] = 3;
             payload[3] = 0;
@@ -264,24 +264,24 @@ void PatchouliObjectEntryView::initialize_action_entry() {
                 UNSPAWN(830, 1, 4);
             }
         }
-        if (sequence_id_13e == 2) {
+        if (sequence_index == 2) {
             field_370 = random_float(10) - 5.0;
-            byte_184 = 1;
-            rotation_12c = random_float(360);
+            remaining_hits = 1;
+            rotation_z = random_float(360);
             MOVE();
             SCALE(25, 0.01f, 1.0);
         }
-        if (sequence_id_13e == 3) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 3) {
+            rotation_z = random_float(360);
             ROUND_SCALE(60, 0.01f, 0.7f);
         }
-        if (sequence_id_13e == 4) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 4) {
+            rotation_z = random_float(360);
             ROUND_SCALE(10, 0.1f, 0.5);
         }
-        if (sequence_id_13e == 5) {
+        if (sequence_index == 5) {
             field_370 = random_float(14) - 7.0;
-            rotation_12c = random_float(360);
+            rotation_z = random_float(360);
             MOVE();
             SCALE(100, 0.01f, 0.5);
         }
@@ -289,163 +289,163 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     }
     case 831: {
         float payload[3];
-        byte_17c = 9;
+        skill_index = 9;
         SELECT();
-        if (sequence_id_13e == 0) {
-            byte_184 = 1;
+        if (sequence_index == 0) {
+            remaining_hits = 1;
             replace_auxiliary(990);
-            aux_154->x_e8 = x_ec;
-            aux_154->y_ec = static_cast<float>(y_f0 + 320.0);
-            aux_154->scale_x_f8 = 2;
-            aux_154->scale_y_fc = 2;
-            aux_154->facing_104 = static_cast<unsigned char>(facing_104);
-            velocity_y_f8 = 80;
+            aux_sprite->x_e8 = position_x;
+            aux_sprite->y_ec = static_cast<float>(position_y + 320.0);
+            aux_sprite->scale_x_f8 = 2;
+            aux_sprite->scale_y_fc = 2;
+            aux_sprite->facing = static_cast<unsigned char>(facing);
+            velocity_y = 80;
             payload[1] = 15;
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
-                spawn_unparented(831, x_ec, static_cast<float>(y_f0 + 320.0), static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented(831, position_x, static_cast<float>(position_y + 320.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
-        if (sequence_id_13e == 1) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 1) {
+            rotation_z = random_float(360);
             ROUND_SCALE(60, 0.01f, 0.7f);
             field_370 = random_float(10) - 5.0;
         }
-        if (sequence_id_13e == 2) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 2) {
+            rotation_z = random_float(360);
             ROUND_SCALE(60, 0.01f, 0.7f);
             field_370 = random_float(10) - 5.0;
         }
-        if (sequence_id_13e == 3) {
-            byte_184 = 1;
+        if (sequence_index == 3) {
+            remaining_hits = 1;
             replace_auxiliary(990);
-            aux_154->x_e8 = x_ec;
-            aux_154->y_ec = static_cast<float>(y_f0 + 480.0);
-            aux_154->scale_x_f8 = 3;
-            aux_154->scale_y_fc = 3;
-            aux_154->facing_104 = static_cast<unsigned char>(facing_104);
-            velocity_y_f8 = 80;
+            aux_sprite->x_e8 = position_x;
+            aux_sprite->y_ec = static_cast<float>(position_y + 480.0);
+            aux_sprite->scale_x_f8 = 3;
+            aux_sprite->scale_y_fc = 3;
+            aux_sprite->facing = static_cast<unsigned char>(facing);
+            velocity_y = 80;
             payload[1] = 15;
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
-                spawn_unparented(831, x_ec, static_cast<float>(y_f0 + 480.0), static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented(831, position_x, static_cast<float>(position_y + 480.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         return;
     }
     case 822:
-        byte_184 = 3;
+        remaining_hits = 3;
         replace_auxiliary(990);
-        aux_154->x_e8 = x_ec;
-        aux_154->y_ec = 0;
-        aux_154->facing_104 = static_cast<unsigned char>(facing_104);
+        aux_sprite->x_e8 = position_x;
+        aux_sprite->y_ec = 0;
+        aux_sprite->facing = static_cast<unsigned char>(facing);
         return;
     case 823:
-        byte_184 = 1;
-        scale_y_120 = scale_x_11c = 2;
+        remaining_hits = 1;
+        scale_y = scale_x = 2;
         return;
     case 848: {
         float payload[3];
         SELECT();
-        if (sequence_id_13e == 5) {
-            scale_y_120 = scale_x_11c = 0.2f;
-            field_370 = x_ec - owner_348->x_ec;
-            field_374 = y_f0 - owner_348->y_f0;
-            byte_184 = 4;
+        if (sequence_index == 5) {
+            scale_y = scale_x = 0.2f;
+            field_370 = position_x - owner_348->position_x;
+            field_374 = position_y - owner_348->position_y;
+            remaining_hits = 4;
         }
-        if (sequence_id_13e == 7 && params_340[1] == 1)
-            scale_y_120 = scale_x_11c = 1.5f;
-        if (sequence_id_13e == 8) {
-            scale_y_120 = scale_x_11c = 0.2f;
+        if (sequence_index == 7 && params_340[1] == 1)
+            scale_y = scale_x = 1.5f;
+        if (sequence_index == 8) {
+            scale_y = scale_x = 0.2f;
             word_366 = 0;
-            field_370 = x_ec - owner_348->x_ec;
-            field_374 = y_f0 - owner_348->y_f0;
-            byte_184 = 0;
+            field_370 = position_x - owner_348->position_x;
+            field_374 = position_y - owner_348->position_y;
+            remaining_hits = 0;
         }
-        if (sequence_id_13e == 9)
+        if (sequence_index == 9)
             word_364 = 1;
-        if (sequence_id_13e == 10) {
+        if (sequence_index == 10) {
             word_364 = 1;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 11;
             UNSPAWN(848, 1, 3);
         }
-        if (sequence_id_13e == 11) {
+        if (sequence_index == 11) {
             word_364 = 1;
-            field_128 = 70;
+            rotation_y = 70;
         }
-        if (sequence_id_13e == 12) {
-            byte_184 = 0;
+        if (sequence_index == 12) {
+            remaining_hits = 0;
             word_364 = 1;
         }
-        if (sequence_id_13e == 13) {
+        if (sequence_index == 13) {
             word_364 = 1;
             field_370 = random_float(10) + 5.0;
-            field_124 = random_float(80) + 50.0;
-            field_128 = random_float(80) - 40.0;
-            rotation_12c = random_float(360);
+            rotation_x = random_float(80) + 50.0;
+            rotation_y = random_float(80) - 40.0;
+            rotation_z = random_float(360);
         }
         return;
     }
     case 850:
-        byte_184 = 1;
+        remaining_hits = 1;
         SELECT();
-        if (sequence_id_13e == 0) {
+        if (sequence_index == 0) {
             word_344 = 1;
-            scale_y_120 = scale_x_11c = 0;
-            byte_184 = 1;
+            scale_y = scale_x = 0;
+            remaining_hits = 1;
         }
-        if (sequence_id_13e == 2) {
-            byte_184 = 1;
-            rotation_12c = params_340[0];
+        if (sequence_index == 2) {
+            remaining_hits = 1;
+            rotation_z = params_340[0];
         }
-        if (sequence_id_13e == 3)
+        if (sequence_index == 3)
             field_370 = 0.5f;
-        if (sequence_id_13e == 4) {
+        if (sequence_index == 4) {
             ROUND_SCALE(10, 0.1f, 0.25);
             word_364 = selector_random_roll(40);
         }
-        if (sequence_id_13e == 5) {
+        if (sequence_index == 5) {
             MOVE();
             field_370 = random_float(10) - 5.0;
         }
-        if (sequence_id_13e == 6) {
+        if (sequence_index == 6) {
             ROUND_SCALE(10, 0.1f, 0.75);
-            rotation_12c = random_float(360);
+            rotation_z = random_float(360);
         }
         return;
     case 851:
-        byte_184 = 1;
-        rotation_12c = params_340[0];
+        remaining_hits = 1;
+        rotation_z = params_340[0];
         SELECT();
-        if (sequence_id_13e == 1)
+        if (sequence_index == 1)
             MOVE();
-        if (sequence_id_13e == 3) {
+        if (sequence_index == 3) {
             field_370 = 0.5f;
             MOVE();
             ROUND_SCALE(50, 0.01f, 1.0);
         }
         return;
     case 852:
-        scale_y_120 = scale_x_11c = 0;
+        scale_y = scale_x = 0;
         SELECT();
-        if (sequence_id_13e == 3) {
+        if (sequence_index == 3) {
             ROUND_SCALE(75, 0.01f, 0.75);
-            rotation_12c = random_float(360);
+            rotation_z = random_float(360);
             field_370 = random_float(10) + 10.0;
         }
         return;
     case 853:
-        rotation_12c = params_340[0];
+        rotation_z = params_340[0];
         word_344 = 1;
         SELECT();
-        if (sequence_id_13e == 0)
+        if (sequence_index == 0)
             field_370 = 1;
-        if (sequence_id_13e == 4) {
-            scale_y_120 = 0;
+        if (sequence_index == 4) {
+            scale_y = 0;
             if (params_340[1] == 0) {
                 field_378 = 2;
                 float product = random_float(5) * static_cast<double>(0.1f);
@@ -459,17 +459,17 @@ void PatchouliObjectEntryView::initialize_action_entry() {
                 field_374 = 1;
             }
         }
-        if (sequence_id_13e == 6)
+        if (sequence_index == 6)
             ROUND_SCALE(10, 0.1f, 0.5);
-        if (sequence_id_13e == 7)
+        if (sequence_index == 7)
             ROUND_SCALE(125, 0.01f, 0.75);
         return;
     case 854: {
         float payload[3];
         SELECT();
-        if (sequence_id_13e == 0) {
+        if (sequence_index == 0) {
             field_370 = 1;
-            scale_y_120 = scale_x_11c = 0;
+            scale_y = scale_x = 0;
             word_344 = 1;
             payload[0] = 0;
             payload[1] = 0;
@@ -477,23 +477,23 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             SPAWN(854, -1, 3);
             payload[2] = 2;
             SPAWN(854, -1, 3);
-            field_124 = 75;
+            rotation_x = 75;
         }
-        if (sequence_id_13e == 1) {
-            alpha_113 = 0;
+        if (sequence_index == 1) {
+            color_alpha = 0;
             field_370 = 1;
             word_344 = 1;
-            scale_y_120 = scale_x_11c = 0;
-            field_124 = 75;
+            scale_y = scale_x = 0;
+            rotation_x = 75;
         }
-        if (sequence_id_13e == 2) {
+        if (sequence_index == 2) {
             word_344 = 1;
             field_370 = 1;
-            scale_y_120 = scale_x_11c = 0;
-            field_124 = 75;
+            scale_y = scale_x = 0;
+            rotation_x = 75;
         }
-        if (sequence_id_13e == 3) {
-            alpha_113 = 0;
+        if (sequence_index == 3) {
+            color_alpha = 0;
             field_370 = 1;
             color_111 = 0;
             color_112 = 0;
@@ -501,118 +501,118 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             field_370 = random_float(4) + 2.0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
                 field_370 = field_370 * -1.0;
-            field_124 = 75;
+            rotation_x = 75;
         }
-        if (sequence_id_13e == 4) {
+        if (sequence_index == 4) {
             if (target_34c) {
-                x_ec = lookup_orientation_cosine_quantized_abs(-params_340[0]) * params_340[1] * facing_104 + target_34c->x_ec;
-                y_f0 = lookup_orientation_sine_quantized_abs(-params_340[0]) * params_340[1] * static_cast<double>(0.2f) + target_34c->y_f0;
+                position_x = lookup_orientation_cosine_quantized_abs(-params_340[0]) * params_340[1] * facing + target_34c->position_x;
+                position_y = lookup_orientation_sine_quantized_abs(-params_340[0]) * params_340[1] * static_cast<double>(0.2f) + target_34c->position_y;
             }
-            scale_y_120 = 0.01f;
-            scale_x_11c = 0.01f;
+            scale_y = 0.01f;
+            scale_x = 0.01f;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            byte_184 = 99;
+            remaining_hits = 99;
             SPAWN(854, layer_33c, 3);
             payload[2] = 6;
             SPAWN(854, layer_33c, 3);
         }
-        if (sequence_id_13e == 5 || sequence_id_13e == 6)
-            scale_y_120 = scale_x_11c = 0.1f;
-        if (sequence_id_13e == 7)
+        if (sequence_index == 5 || sequence_index == 6)
+            scale_y = scale_x = 0.1f;
+        if (sequence_index == 7)
             ROUND_SCALE(125, 0.01f, 0.75);
-        if (sequence_id_13e == 8) {
-            field_124 = 75;
-            byte_184 = 1;
+        if (sequence_index == 8) {
+            rotation_x = 75;
+            remaining_hits = 1;
         }
-        if (sequence_id_13e == 9) {
-            alpha_113 = static_cast<unsigned char>(params_340[1]);
+        if (sequence_index == 9) {
+            color_alpha = static_cast<unsigned char>(params_340[1]);
             color_112 = static_cast<unsigned char>(params_340[1]);
             color_111 = static_cast<unsigned char>(params_340[1]);
             color_110 = static_cast<unsigned char>(params_340[1]);
-            scale_y_120 = scale_x_11c = params_340[3];
-            field_124 = 75;
+            scale_y = scale_x = params_340[3];
+            rotation_x = 75;
         }
         return;
     }
     case 855:
         SELECT();
-        if (sequence_id_13e <= 4) {
-            field_370 = x_ec;
-            field_374 = y_f0;
+        if (sequence_index <= 4) {
+            field_370 = position_x;
+            field_374 = position_y;
             field_378 = 1;
         }
-        if (sequence_id_13e >= 5 && sequence_id_13e <= 9) {
+        if (sequence_index >= 5 && sequence_index <= 9) {
             SCALE(10, 0.1f, 0.5);
         }
-        if (sequence_id_13e >= 15 && sequence_id_13e <= 19)
-            byte_184 = 1;
+        if (sequence_index >= 15 && sequence_index <= 19)
+            remaining_hits = 1;
         return;
     case 856:
         SELECT();
-        if (sequence_id_13e == 0)
-            scale_y_120 = scale_x_11c = 0.1f;
-        if (sequence_id_13e == 2 || sequence_id_13e == 4) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 0)
+            scale_y = scale_x = 0.1f;
+        if (sequence_index == 2 || sequence_index == 4) {
+            rotation_z = random_float(360);
             SCALE(75, 0.01f, 1.0);
             MOVE();
         }
-        if (sequence_id_13e == 3) {
+        if (sequence_index == 3) {
             MOVE();
-            scale_y_120 = scale_x_11c = 0.1f;
+            scale_y = scale_x = 0.1f;
         }
-        if (sequence_id_13e == 5) {
+        if (sequence_index == 5) {
             MOVE();
-            byte_184 = 1;
+            remaining_hits = 1;
             SCALE(20, 0.01f, 0.9f);
         }
         return;
     case 857:
         SELECT();
-        if (sequence_id_13e == 0 || sequence_id_13e == 1) {
-            field_370 = x_ec;
-            field_374 = y_f0;
+        if (sequence_index == 0 || sequence_index == 1) {
+            field_370 = position_x;
+            field_374 = position_y;
             field_378 = 8;
-            replace_secondary(static_cast<unsigned short>(992 + (sequence_id_13e == 1)), 20, 20, 1, 2);
+            replace_secondary(static_cast<unsigned short>(992 + (sequence_index == 1)), 20, 20, 1, 2);
         }
-        if (sequence_id_13e == 2 || sequence_id_13e == 3)
+        if (sequence_index == 2 || sequence_index == 3)
             field_370 = 1;
-        if (sequence_id_13e == 4 || sequence_id_13e == 5)
-            byte_184 = 1;
-        if (sequence_id_13e == 6 || sequence_id_13e == 7)
+        if (sequence_index == 4 || sequence_index == 5)
+            remaining_hits = 1;
+        if (sequence_index == 6 || sequence_index == 7)
             ROUND_SCALE(5, 0.1f, 1.0);
-        if (sequence_id_13e == 8 || sequence_id_13e == 9)
+        if (sequence_index == 8 || sequence_index == 9)
             field_370 = 1;
-        if (sequence_id_13e == 10 || sequence_id_13e == 11)
+        if (sequence_index == 10 || sequence_index == 11)
             ROUND_SCALE(10, 0.1f, 0.5);
         return;
     case 860:
         SELECT();
-        if (sequence_id_13e == 0) {
-            alpha_113 = 0;
+        if (sequence_index == 0) {
+            color_alpha = 0;
             field_370 = 1;
         }
         return;
     case 861:
         word_344 = 1;
-        rotation_12c = params_340[0];
+        rotation_z = params_340[0];
         SELECT();
-        if (sequence_id_13e == 0) {
-            field_124 = random_float(180) - 90.0;
-            field_128 = random_float(180) - 90.0;
-            rotation_12c = random_float(180) - 90.0;
+        if (sequence_index == 0) {
+            rotation_x = random_float(180) - 90.0;
+            rotation_y = random_float(180) - 90.0;
+            rotation_z = random_float(180) - 90.0;
         }
         return;
     case 890:
         word_344 = 1;
         return;
     case 900:
-        rotation_12c = params_340[0];
+        rotation_z = params_340[0];
         SELECT();
-        if (sequence_id_13e == 0 || sequence_id_13e == 2) {
-            byte_184 = 1;
-            rotation_12c = random_float(360);
+        if (sequence_index == 0 || sequence_index == 2) {
+            remaining_hits = 1;
+            rotation_z = random_float(360);
             MOVE();
             field_370 = random_float(10) - 5.0;
             switch (g_battle_difficulty) {
@@ -622,48 +622,48 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             case 0: word_36a = 60; break;
             }
         }
-        if (sequence_id_13e == 1 || sequence_id_13e == 3) {
+        if (sequence_index == 1 || sequence_index == 3) {
             MOVE();
-            rotation_12c = random_float(360);
+            rotation_z = random_float(360);
             field_370 = random_float(10) - 5.0;
             SCALE(10, 0.1f, 0.75);
         }
-        if (sequence_id_13e == 4 || sequence_id_13e == 5) {
+        if (sequence_index == 4 || sequence_index == 5) {
             MOVE();
-            rotation_12c = random_float(360);
+            rotation_z = random_float(360);
             field_370 = random_float(10) - 5.0;
             SCALE(10, 0.1f, 0.5);
         }
         return;
     case 910:
         SELECT();
-        if (sequence_id_13e == 0)
-            scale_y_120 = scale_x_11c = 0.1f;
-        if (sequence_id_13e == 2 || sequence_id_13e == 4) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 0)
+            scale_y = scale_x = 0.1f;
+        if (sequence_index == 2 || sequence_index == 4) {
+            rotation_z = random_float(360);
             SCALE(75, 0.01f, 1.0);
             MOVE();
         }
-        if (sequence_id_13e == 3) {
+        if (sequence_index == 3) {
             MOVE();
-            scale_y_120 = scale_x_11c = 0.1f;
+            scale_y = scale_x = 0.1f;
         }
-        if (sequence_id_13e == 5) {
+        if (sequence_index == 5) {
             MOVE();
-            byte_184 = 1;
+            remaining_hits = 1;
             SCALE(20, 0.01f, 0.9f);
         }
         return;
     case 920:
         SELECT();
-        if (sequence_id_13e == 0)
-            field_128 = 90;
-        if (sequence_id_13e == 7 || sequence_id_13e == 8) {
+        if (sequence_index == 0)
+            rotation_y = 90;
+        if (sequence_index == 7 || sequence_index == 8) {
             MOVE();
             SCALE(6, 0.1f, 0.75);
         }
-        if (sequence_id_13e == 9 || sequence_id_13e == 10) {
-            rotation_12c = random_float(360);
+        if (sequence_index == 9 || sequence_index == 10) {
+            rotation_z = random_float(360);
             MOVE();
             SCALE(6, 0.1f, 0.75);
         }
@@ -672,8 +672,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         continue_action_980();
         return;
     case 998:
-        rotation_12c = 0;
-        field_128 = 60;
+        rotation_z = 0;
+        rotation_y = 60;
         return;
     }
 }

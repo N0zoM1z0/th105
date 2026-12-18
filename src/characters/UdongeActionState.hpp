@@ -48,7 +48,7 @@ public:
     void common_update();
 
     __forceinline bool entry(short seq) {
-        return !time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == seq;
+        return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
     }
     __forceinline void reset_action_scratch() {
         reinterpret_cast<UdongeActionScratch *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
@@ -56,13 +56,13 @@ public:
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1) {
         spawn(
             object,
-            xoff == 0 ? x_ec
-                : xoff < 0 ? static_cast<float>(x_ec - (-xoff * facing_104))
-                           : static_cast<float>(xoff * facing_104 + x_ec),
-            height == 0.0 ? y_f0
-                : height < 0.0 ? static_cast<float>(y_f0 - (-height))
-                               : static_cast<float>(y_f0 + height),
-            facing_104,
+            xoff == 0 ? position_x
+                : xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
+                           : static_cast<float>(xoff * facing + position_x),
+            height == 0.0 ? position_y
+                : height < 0.0 ? static_cast<float>(position_y - (-height))
+                               : static_cast<float>(position_y + height),
+            facing,
             layer,
             p,
             count);
@@ -71,16 +71,16 @@ public:
         if (!byte_47e) {
             zero_motion();
         } else {
-            if (velocity_x_f4 > 0.0f) {
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 - 0.5);
-                if (velocity_x_f4 < 0.0f) {
+            if (velocity_x > 0.0f) {
+                velocity_x = static_cast<float>(velocity_x - 0.5);
+                if (velocity_x < 0.0f) {
                     zero_motion();
                     byte_47e = 0;
                 }
             }
-            if (velocity_x_f4 < 0.0f) {
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 + 0.5);
-                if (velocity_x_f4 > 0.0f) {
+            if (velocity_x < 0.0f) {
+                velocity_x = static_cast<float>(velocity_x + 0.5);
+                if (velocity_x > 0.0f) {
                     zero_motion();
                     byte_47e = 0;
                 }
@@ -88,35 +88,35 @@ public:
         }
     }
     __forceinline void face_without_velocity() {
-        if (x_ec > fighter_170->x_ec) facing_104 = -1;
-        if (x_ec < fighter_170->x_ec) facing_104 = 1;
+        if (position_x > opponent->position_x) facing = -1;
+        if (position_x < opponent->position_x) facing = 1;
     }
     __forceinline void dash_dust(bool reverse) {
         effect(
             124,
-            static_cast<float>(x_ec + 50.0 - static_cast<float>(udonge_random_u32() % 100u)),
-            static_cast<float>(static_cast<float>(udonge_random_u32() % 200u) + y_f0),
-            reverse ? static_cast<unsigned char>(-facing_104) : static_cast<unsigned char>(facing_104),
+            static_cast<float>(position_x + 50.0 - static_cast<float>(udonge_random_u32() % 100u)),
+            static_cast<float>(static_cast<float>(udonge_random_u32() % 200u) + position_y),
+            reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
             1);
     }
     __forceinline void dash_effects(bool reverse, double height, bool ahead) {
         effect(
             125,
-            ahead ? static_cast<float>(80 * facing_104 + x_ec) : x_ec,
-            static_cast<float>(y_f0 + height),
-            reverse ? static_cast<unsigned char>(-facing_104) : static_cast<unsigned char>(facing_104),
+            ahead ? static_cast<float>(80 * facing + position_x) : position_x,
+            static_cast<float>(position_y + height),
+            reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
             1);
         effect(
             126,
-            x_ec,
-            static_cast<float>(y_f0 + height),
-            reverse ? static_cast<unsigned char>(-facing_104) : static_cast<unsigned char>(facing_104),
+            position_x,
+            static_cast<float>(position_y + height),
+            reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
             1);
         event(31);
     }
     __forceinline void aim_to_peer() {
-        float dx = static_cast<float>((fighter_170->x_ec - x_ec) * static_cast<signed char>(facing_104));
-        field_744 = -udonge_atan(fighter_170->y_f0 - y_f0, dx);
+        float dx = static_cast<float>((opponent->position_x - position_x) * static_cast<signed char>(facing));
+        field_744 = -udonge_atan(opponent->position_y - position_y, dx);
     }
     __forceinline void fan800(int xoff, double height, bool aimed) {
         float p[3];
@@ -131,8 +131,8 @@ public:
         phase_counter(10);
     }
     __forceinline void aim_short(short lo, short hi) {
-        float dx = static_cast<float>((fighter_170->x_ec - x_ec) * static_cast<signed char>(facing_104));
-        word_734 = static_cast<short>(-static_cast<short>(static_cast<int>(udonge_atan(fighter_170->y_f0 - y_f0, dx))));
+        float dx = static_cast<float>((opponent->position_x - position_x) * static_cast<signed char>(facing));
+        word_734 = static_cast<short>(-static_cast<short>(static_cast<int>(udonge_atan(opponent->position_y - position_y, dx))));
         if (word_734 < lo) word_734 = lo;
         if (word_734 > hi) word_734 = hi;
     }
@@ -141,7 +141,7 @@ public:
         spawn_offset(801, xoff, height, p, 3); p[2] = 4.0f; spawn_offset(801, xoff, height, p, 3);
         p[0] = static_cast<float>(word_734 + (charged ? 45.0 : 15.0)); p[2] = charged ? 9.0f : 8.0f; spawn_offset(801, xoff, height, p, 3);
         p[0] = static_cast<float>(word_734 - (charged ? 45.0 : 15.0)); p[2] = charged ? 9.0f : 8.0f; spawn_offset(801, xoff, height, p, 3);
-        if (air) { dispatch_character_wave_handle(3); velocity_x_f4 = -6.0f; velocity_y_f8 = 5.0f; acceleration_y_100 = 0.6f; phase_counter(50); }
+        if (air) { dispatch_character_wave_handle(3); velocity_x = -6.0f; velocity_y = 5.0f; acceleration_y = 0.6f; phase_counter(50); }
         else { phase_counter(50); dispatch_character_wave_handle(3); }
     }
     __forceinline void expand_cone() {
@@ -152,33 +152,33 @@ public:
         }
     }
     __forceinline void spawn_at_peer(int object, float *p) {
-        spawn(object, fighter_170->x_ec, static_cast<float>(fighter_170->y_f0 + 100.0), facing_104, 1, p, 3);
+        spawn(object, opponent->position_x, static_cast<float>(opponent->position_y + 100.0), facing, 1, p, 3);
     }
     __forceinline bool peer_in_cone() {
-        if (facing_104 == 1 && fighter_170->x_ec > x_ec &&
-            fighter_170->y_f0 < udonge_tangent(field_7b0) * (fighter_170->x_ec - x_ec) + y_f0 &&
-            fighter_170->y_f0 > udonge_tangent(-field_7b0) * (fighter_170->x_ec - x_ec) + y_f0)
+        if (facing == 1 && opponent->position_x > position_x &&
+            opponent->position_y < udonge_tangent(field_7b0) * (opponent->position_x - position_x) + position_y &&
+            opponent->position_y > udonge_tangent(-field_7b0) * (opponent->position_x - position_x) + position_y)
             return true;
-        if (facing_104 == -1 && fighter_170->x_ec < x_ec &&
-            fighter_170->y_f0 < udonge_tangent(field_7b0) * (x_ec - fighter_170->x_ec) + y_f0 &&
-            fighter_170->y_f0 > udonge_tangent(-field_7b0) * (x_ec - fighter_170->x_ec) + y_f0)
+        if (facing == -1 && opponent->position_x < position_x &&
+            opponent->position_y < udonge_tangent(field_7b0) * (position_x - opponent->position_x) + position_y &&
+            opponent->position_y > udonge_tangent(-field_7b0) * (position_x - opponent->position_x) + position_y)
             return true;
         return false;
     }
     __forceinline void beam_pair826(float *p) {
-        spawn(826, x_ec, y_f0, facing_104, 1, p, 3);
-        spawn(826, x_ec, y_f0, static_cast<unsigned char>(-static_cast<signed char>(facing_104)), 1, p, 3);
+        spawn(826, position_x, position_y, facing, 1, p, 3);
+        spawn(826, position_x, position_y, static_cast<unsigned char>(-static_cast<signed char>(facing)), 1, p, 3);
     }
     __forceinline void begin_beams826(bool diagonal) {
         word_730 = 0; field_73c = 0.0f; field_740 = 40.0f;
-        dispatch_character_wave_handle(19); counter(200, 120); phase_counter(50); field_180 = 1;
+        dispatch_character_wave_handle(19); counter(200, 120); phase_counter(50); collision_result = 1;
         float p[3];
         if (diagonal) {
             p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);
             p[0] = 45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);
             if (byte_60b >= 4) {
                 p[1] = 0.0f; p[2] = 1.0f; p[0] = 90.0f; spawn_offset(826, 0, 0.0, p, 3);
-                p[0] = 90.0f; spawn(826, x_ec, y_f0, static_cast<unsigned char>(-static_cast<signed char>(facing_104)), 1, p, 3);
+                p[0] = 90.0f; spawn(826, position_x, position_y, static_cast<unsigned char>(-static_cast<signed char>(facing)), 1, p, 3);
             }
         } else {
             p[0] = 0.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);
@@ -193,19 +193,19 @@ public:
         word_48a = 40; event(23);
         effect(
             115,
-            xoff < 0 ? static_cast<float>(x_ec - (-xoff * static_cast<signed char>(facing_104)))
-                : xoff ? static_cast<float>(xoff * static_cast<signed char>(facing_104) + x_ec) : x_ec,
-            static_cast<float>(y_f0 + height),
-            facing_104,
+            xoff < 0 ? static_cast<float>(position_x - (-xoff * static_cast<signed char>(facing)))
+                : xoff ? static_cast<float>(xoff * static_cast<signed char>(facing) + position_x) : position_x,
+            static_cast<float>(position_y + height),
+            facing,
             1);
         sequence_window(0, window, 60); secondary_cycle();
     }
     __forceinline void orbit900(float *p) {
         spawn(
             900,
-            static_cast<float>(udonge_cosine(-p[0]) * 100.0 * static_cast<signed char>(facing_104) + x_ec),
-            static_cast<float>(udonge_sine(-p[0]) * 100.0 + y_f0 + 85.0),
-            facing_104,
+            static_cast<float>(udonge_cosine(-p[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
+            static_cast<float>(udonge_sine(-p[0]) * 100.0 + position_y + 85.0),
+            facing,
             1,
             p,
             3);
@@ -213,40 +213,40 @@ public:
     __forceinline void orbit852(float *p) {
         spawn(
             852,
-            static_cast<float>(udonge_cosine(-p[0]) * 100.0 * static_cast<signed char>(facing_104) + x_ec),
-            static_cast<float>(udonge_sine(-p[0]) * 100.0 + (y_f0 + 130.0)),
-            facing_104,
+            static_cast<float>(udonge_cosine(-p[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
+            static_cast<float>(udonge_sine(-p[0]) * 100.0 + (position_y + 130.0)),
+            facing,
             1,
             p,
             4);
     }
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
-    signed char facing_104;
+    float acceleration_y;
+    signed char facing;
     unsigned char unknown_105[0xe];
-    unsigned char byte_113;
+    unsigned char color_alpha;
     unsigned char unknown_114[0x18];
     float field_12c;
     unsigned char unknown_130[0xc];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char unknown_148[0x28];
-    UdongeActionStateView *fighter_170;
-    short word_174;
+    UdongeActionStateView *opponent;
+    short health;
     unsigned char unknown_176[0xa];
-    int field_180;
-    unsigned char byte_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185;
-    short word_186;
+    short hit_stop;
     unsigned char unknown_188[0x2f6];
     signed char byte_47e;
     unsigned char byte_47f;
@@ -311,24 +311,24 @@ public:
     int field_7b8;
 };
 
-typedef char check_udonge_x_ec[offsetof(UdongeActionStateView, x_ec) == 0xec ? 1 : -1];
-typedef char check_udonge_y_f0[offsetof(UdongeActionStateView, y_f0) == 0xf0 ? 1 : -1];
-typedef char check_udonge_velocity_x_f4[offsetof(UdongeActionStateView, velocity_x_f4) == 0xf4 ? 1 : -1];
-typedef char check_udonge_velocity_y_f8[offsetof(UdongeActionStateView, velocity_y_f8) == 0xf8 ? 1 : -1];
-typedef char check_udonge_acceleration_y_100[offsetof(UdongeActionStateView, acceleration_y_100) == 0x100 ? 1 : -1];
-typedef char check_udonge_facing_104[offsetof(UdongeActionStateView, facing_104) == 0x104 ? 1 : -1];
-typedef char check_udonge_byte_113[offsetof(UdongeActionStateView, byte_113) == 0x113 ? 1 : -1];
+typedef char check_udonge_x_ec[offsetof(UdongeActionStateView, position_x) == 0xec ? 1 : -1];
+typedef char check_udonge_y_f0[offsetof(UdongeActionStateView, position_y) == 0xf0 ? 1 : -1];
+typedef char check_udonge_velocity_x_f4[offsetof(UdongeActionStateView, velocity_x) == 0xf4 ? 1 : -1];
+typedef char check_udonge_velocity_y_f8[offsetof(UdongeActionStateView, velocity_y) == 0xf8 ? 1 : -1];
+typedef char check_udonge_acceleration_y_100[offsetof(UdongeActionStateView, acceleration_y) == 0x100 ? 1 : -1];
+typedef char check_udonge_facing_104[offsetof(UdongeActionStateView, facing) == 0x104 ? 1 : -1];
+typedef char check_udonge_byte_113[offsetof(UdongeActionStateView, color_alpha) == 0x113 ? 1 : -1];
 typedef char check_udonge_field_12c[offsetof(UdongeActionStateView, field_12c) == 0x12c ? 1 : -1];
-typedef char check_udonge_action_id_13c[offsetof(UdongeActionStateView, action_id_13c) == 0x13c ? 1 : -1];
-typedef char check_udonge_sequence_index_13e[offsetof(UdongeActionStateView, sequence_index_13e) == 0x13e ? 1 : -1];
-typedef char check_udonge_frame_index_140[offsetof(UdongeActionStateView, frame_index_140) == 0x140 ? 1 : -1];
-typedef char check_udonge_frame_timer_142[offsetof(UdongeActionStateView, frame_timer_142) == 0x142 ? 1 : -1];
-typedef char check_udonge_time_counter_144[offsetof(UdongeActionStateView, time_counter_144) == 0x144 ? 1 : -1];
-typedef char check_udonge_fighter_170[offsetof(UdongeActionStateView, fighter_170) == 0x170 ? 1 : -1];
-typedef char check_udonge_word_174[offsetof(UdongeActionStateView, word_174) == 0x174 ? 1 : -1];
-typedef char check_udonge_field_180[offsetof(UdongeActionStateView, field_180) == 0x180 ? 1 : -1];
-typedef char check_udonge_byte_184[offsetof(UdongeActionStateView, byte_184) == 0x184 ? 1 : -1];
-typedef char check_udonge_word_186[offsetof(UdongeActionStateView, word_186) == 0x186 ? 1 : -1];
+typedef char check_udonge_action_id_13c[offsetof(UdongeActionStateView, current_action) == 0x13c ? 1 : -1];
+typedef char check_udonge_sequence_index_13e[offsetof(UdongeActionStateView, sequence_index) == 0x13e ? 1 : -1];
+typedef char check_udonge_frame_index_140[offsetof(UdongeActionStateView, frame_index) == 0x140 ? 1 : -1];
+typedef char check_udonge_frame_timer_142[offsetof(UdongeActionStateView, frame_timer) == 0x142 ? 1 : -1];
+typedef char check_udonge_time_counter_144[offsetof(UdongeActionStateView, sequence_time) == 0x144 ? 1 : -1];
+typedef char check_udonge_fighter_170[offsetof(UdongeActionStateView, opponent) == 0x170 ? 1 : -1];
+typedef char check_udonge_word_174[offsetof(UdongeActionStateView, health) == 0x174 ? 1 : -1];
+typedef char check_udonge_field_180[offsetof(UdongeActionStateView, collision_result) == 0x180 ? 1 : -1];
+typedef char check_udonge_byte_184[offsetof(UdongeActionStateView, remaining_hits) == 0x184 ? 1 : -1];
+typedef char check_udonge_word_186[offsetof(UdongeActionStateView, hit_stop) == 0x186 ? 1 : -1];
 typedef char check_udonge_byte_47e[offsetof(UdongeActionStateView, byte_47e) == 0x47e ? 1 : -1];
 typedef char check_udonge_byte_47f[offsetof(UdongeActionStateView, byte_47f) == 0x47f ? 1 : -1];
 typedef char check_udonge_word_482[offsetof(UdongeActionStateView, word_482) == 0x482 ? 1 : -1];

@@ -20,7 +20,7 @@ void AnimationAuxiliarySpriteOwnerView::replace_auxiliary_sprite(short resource_
     int const y = static_cast<short>(frame.texture_y_bits_0e);
     int const x = static_cast<short>(frame.texture_x_bits_0c);
     unsigned const texture = texture_handles_130->at(static_cast<short>(frame.texture_index_bits_0a));
-    aux_renderer_154->sprite_000.set_texture_options(
+    aux_renderer_154->sprite.set_texture_options(
             texture, x, y, width, height, 0, 0);
     aux_renderer_154->frame_x_f0 = static_cast<short>(frame.pivot_x_bits_04);
     aux_renderer_154->frame_y_f4 = static_cast<short>(frame.pivot_y_bits_06);

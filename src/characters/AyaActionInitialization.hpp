@@ -28,24 +28,24 @@ public:
     void initialize_common_action_entry();
 
     unsigned char unknown_004[0xf0];
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
+    float acceleration_y;
     unsigned char unknown_104[0x4];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x2c];
-    short action_id_13c;
-    short field_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int field_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char unknown_148[0x34];
-    unsigned char field_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int phase_state_180;
-    unsigned char phase_index_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x2f9];
     unsigned char field_47e;
     unsigned char unknown_47f[0x2b1];
@@ -64,31 +64,31 @@ public:
 };
 
 typedef char CheckAya_velocity_x_f4[
-    offsetof(AyaActionEntryView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(AyaActionEntryView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char CheckAya_velocity_y_f8[
-    offsetof(AyaActionEntryView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(AyaActionEntryView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char CheckAya_acceleration_y_100[
-    offsetof(AyaActionEntryView, acceleration_y_100) == 0x100 ? 1 : -1];
+    offsetof(AyaActionEntryView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char CheckAya_field_108[
-    offsetof(AyaActionEntryView, field_108) == 0x108 ? 1 : -1];
+    offsetof(AyaActionEntryView, center_x) == 0x108 ? 1 : -1];
 typedef char CheckAya_field_10c[
-    offsetof(AyaActionEntryView, field_10c) == 0x10c ? 1 : -1];
+    offsetof(AyaActionEntryView, center_y) == 0x10c ? 1 : -1];
 typedef char CheckAya_action_id_13c[
-    offsetof(AyaActionEntryView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(AyaActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckAya_field_13e[
-    offsetof(AyaActionEntryView, field_13e) == 0x13e ? 1 : -1];
+    offsetof(AyaActionEntryView, sequence_index) == 0x13e ? 1 : -1];
 typedef char CheckAya_frame_index_140[
-    offsetof(AyaActionEntryView, frame_index_140) == 0x140 ? 1 : -1];
+    offsetof(AyaActionEntryView, frame_index) == 0x140 ? 1 : -1];
 typedef char CheckAya_frame_timer_142[
-    offsetof(AyaActionEntryView, frame_timer_142) == 0x142 ? 1 : -1];
+    offsetof(AyaActionEntryView, frame_timer) == 0x142 ? 1 : -1];
 typedef char CheckAya_field_144[
-    offsetof(AyaActionEntryView, field_144) == 0x144 ? 1 : -1];
+    offsetof(AyaActionEntryView, sequence_time) == 0x144 ? 1 : -1];
 typedef char CheckAya_field_17c[
-    offsetof(AyaActionEntryView, field_17c) == 0x17c ? 1 : -1];
+    offsetof(AyaActionEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckAya_phase_state_180[
-    offsetof(AyaActionEntryView, phase_state_180) == 0x180 ? 1 : -1];
+    offsetof(AyaActionEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char CheckAya_phase_index_184[
-    offsetof(AyaActionEntryView, phase_index_184) == 0x184 ? 1 : -1];
+    offsetof(AyaActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckAya_field_47e[
     offsetof(AyaActionEntryView, field_47e) == 0x47e ? 1 : -1];
 typedef char CheckAya_field_730[

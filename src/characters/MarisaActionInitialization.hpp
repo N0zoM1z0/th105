@@ -30,23 +30,23 @@ public:
     void initialize_common_action_entry();
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
-    unsigned char facing_104;
+    float acceleration_y;
+    unsigned char facing;
     unsigned char unknown_105[0x3];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x2c];
-    short action_id_13c;
+    short current_action;
     unsigned char unknown_13e[0x3e];
-    unsigned char field_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int phase_state_180;
-    unsigned char phase_index_184;
+    int collision_result;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x2f9];
     unsigned char field_47e;
     unsigned char unknown_47f[0x2b1];
@@ -67,29 +67,29 @@ public:
 };
 
 typedef char CheckMarisa_x_ec[
-    offsetof(MarisaActionEntryView, x_ec) == 0xec ? 1 : -1];
+    offsetof(MarisaActionEntryView, position_x) == 0xec ? 1 : -1];
 typedef char CheckMarisa_y_f0[
-    offsetof(MarisaActionEntryView, y_f0) == 0xf0 ? 1 : -1];
+    offsetof(MarisaActionEntryView, position_y) == 0xf0 ? 1 : -1];
 typedef char CheckMarisa_velocity_x_f4[
-    offsetof(MarisaActionEntryView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(MarisaActionEntryView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char CheckMarisa_velocity_y_f8[
-    offsetof(MarisaActionEntryView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(MarisaActionEntryView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char CheckMarisa_acceleration_y_100[
-    offsetof(MarisaActionEntryView, acceleration_y_100) == 0x100 ? 1 : -1];
+    offsetof(MarisaActionEntryView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char CheckMarisa_facing_104[
-    offsetof(MarisaActionEntryView, facing_104) == 0x104 ? 1 : -1];
+    offsetof(MarisaActionEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckMarisa_field_108[
-    offsetof(MarisaActionEntryView, field_108) == 0x108 ? 1 : -1];
+    offsetof(MarisaActionEntryView, center_x) == 0x108 ? 1 : -1];
 typedef char CheckMarisa_field_10c[
-    offsetof(MarisaActionEntryView, field_10c) == 0x10c ? 1 : -1];
+    offsetof(MarisaActionEntryView, center_y) == 0x10c ? 1 : -1];
 typedef char CheckMarisa_action_id_13c[
-    offsetof(MarisaActionEntryView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(MarisaActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckMarisa_field_17c[
-    offsetof(MarisaActionEntryView, field_17c) == 0x17c ? 1 : -1];
+    offsetof(MarisaActionEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckMarisa_phase_state_180[
-    offsetof(MarisaActionEntryView, phase_state_180) == 0x180 ? 1 : -1];
+    offsetof(MarisaActionEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char CheckMarisa_phase_index_184[
-    offsetof(MarisaActionEntryView, phase_index_184) == 0x184 ? 1 : -1];
+    offsetof(MarisaActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckMarisa_field_47e[
     offsetof(MarisaActionEntryView, field_47e) == 0x47e ? 1 : -1];
 typedef char CheckMarisa_field_730[

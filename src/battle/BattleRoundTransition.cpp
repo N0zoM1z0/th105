@@ -36,7 +36,7 @@ void BattleController::dispatch_round_phase_34(int phase)
         tally_second_98 = 0;
         tally_third_9c = 0;
         transition_flag_91 = 0;
-        fighter_0c->accumulated_hit_quantity_178 = 0;
+        fighter_0c->round_damage = 0;
         break;
     case 1:
         reinterpret_cast<FighterTransitionView *>(fighter_0c)

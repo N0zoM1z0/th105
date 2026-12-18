@@ -15,7 +15,7 @@ namespace th105 {
 struct AuxiliarySpriteRuntimeView {
     void render_auxiliary();
 
-    CSpriteEx sprite_000;
+    CSpriteEx sprite;
     float x_e8;
     float y_ec;
     float frame_x_f0;
@@ -23,7 +23,7 @@ struct AuxiliarySpriteRuntimeView {
     float field_f8;
     float field_fc;
     float angle_100;
-    signed char facing_104;
+    signed char facing;
 };
 
 struct AnimationAuxiliarySpriteOwnerView {
@@ -44,7 +44,7 @@ typedef char AuxiliarySpriteRuntimeView_x_offset[
 typedef char AuxiliarySpriteRuntimeView_frame_x_offset[
     offsetof(AuxiliarySpriteRuntimeView, frame_x_f0) == 0xf0 ? 1 : -1];
 typedef char AuxiliarySpriteRuntimeView_facing_offset[
-    offsetof(AuxiliarySpriteRuntimeView, facing_104) == 0x104 ? 1 : -1];
+    offsetof(AuxiliarySpriteRuntimeView, facing) == 0x104 ? 1 : -1];
 typedef char AnimationAuxiliarySpriteOwnerView_textures_offset[
     offsetof(AnimationAuxiliarySpriteOwnerView, texture_handles_130) == 0x130 ? 1 : -1];
 typedef char AnimationAuxiliarySpriteOwnerView_aux_offset[

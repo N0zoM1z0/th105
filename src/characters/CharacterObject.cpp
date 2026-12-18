@@ -10,8 +10,8 @@ CharacterObject::CharacterObject()
     field_338 = 0;
     field_344 = 0;
     field_346 = 0;
-    state_158.value_01c = 0;
-    state_158.maximum_01e = 0;
+    state_158.health = 0;
+    state_158.max_health = 0;
 }
 
 CharacterObject::~CharacterObject()

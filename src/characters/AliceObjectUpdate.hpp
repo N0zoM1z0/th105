@@ -14,19 +14,19 @@ struct AliceUpdateMotionView {
 
 struct AliceUpdateOwnerView {
     unsigned char pad_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char pad_0f4[0x10];
-    signed char facing_104;
+    signed char facing;
     unsigned char pad_105[0x37];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
+    short current_action;
+    short sequence_index;
+    short frame_index;
     unsigned char pad_142[0x2e];
-    AliceUpdateOwnerView *target_170;
-    short word_174;
+    AliceUpdateOwnerView *opponent;
+    short health;
     unsigned char pad_176[0xa];
-    int field_180;
+    int collision_result;
     unsigned char pad_184[0x480];
     signed char byte_604;
     unsigned char pad_605[0x2];
@@ -87,40 +87,40 @@ public:
 
     AliceUpdateMotionView motion_004;
     unsigned char pad_005[0xe7];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char pad_0fc[0x4];
-    float acceleration_y_100;
-    signed char facing_104;
+    float acceleration_y;
+    signed char facing;
     unsigned char pad_105[0xb];
-    unsigned char byte_110;
-    unsigned char byte_111;
-    unsigned char byte_112;
-    unsigned char byte_113;
+    unsigned char color_blue;
+    unsigned char color_green;
+    unsigned char color_red;
+    unsigned char color_alpha;
     unsigned char pad_114[0x8];
-    float scale_x_11c;
-    float scale_y_120;
+    float scale_x;
+    float scale_y;
     unsigned char pad_124[0x8];
-    float rotation_12c;
+    float rotation_z;
     unsigned char pad_130[0x5];
-    unsigned char byte_135;
+    unsigned char render_to_battle;
     unsigned char pad_136[0x6];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char pad_148[0x28];
-    AliceUpdateOwnerView *target_170;
-    short word_174;
+    AliceUpdateOwnerView *opponent;
+    short health;
     unsigned char pad_176[0x2];
-    int field_178;
-    unsigned char byte_17c;
+    int round_damage;
+    unsigned char skill_index;
     unsigned char pad_17d[0x3];
-    int field_180;
-    signed char byte_184;
+    int collision_result;
+    signed char remaining_hits;
     unsigned char pad_185[0x1ab];
 };
 
@@ -149,7 +149,7 @@ public:
     void *position_relative_to_owner(int, int);
     void update_ping_pong_motion();
     __forceinline bool retire_on_collision5() {
-        if (field_180 == 5) { --lifetime_330; return true; }
+        if (collision_result == 5) { --lifetime_330; return true; }
         return false;
     }
     __forceinline bool emit_or_retire(int mode, int c1, int c2) {
@@ -157,10 +157,10 @@ public:
         return false;
     }
     __forceinline bool is_oob() const {
-        return x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -160.0;
+        return position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 || position_y < -160.0;
     }
     __forceinline bool is_vx_over5() const {
-        return velocity_x_f4 > 5.0f;
+        return velocity_x > 5.0f;
     }
 
     unsigned char pad_338[0x4];
@@ -189,15 +189,15 @@ public:
 #define ALICE_OBJ_CHECK(T, M, OFF) \
     typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, x_ec, 0x0ec);
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, y_f0, 0x0f0);
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, facing_104, 0x104);
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, action_id_13c, 0x13c);
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, sequence_index_13e, 0x13e);
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, frame_index_140, 0x140);
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, target_170, 0x170);
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, word_174, 0x174);
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, field_180, 0x180);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, position_x, 0x0ec);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, position_y, 0x0f0);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, facing, 0x104);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, current_action, 0x13c);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, sequence_index, 0x13e);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, frame_index, 0x140);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, opponent, 0x170);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, health, 0x174);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, collision_result, 0x180);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, byte_604, 0x604);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, byte_607, 0x607);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, byte_608, 0x608);
@@ -223,31 +223,31 @@ typedef char Check_AliceLifetimeBase_size[sizeof(AliceLifetimeBase) == 0x08 ? 1 
 typedef char Check_AliceAttackBase_size[sizeof(AliceAttackBase) == 0x330 ? 1 : -1];
 
 ALICE_OBJ_CHECK(AliceObjectUpdateView, motion_004, 0x004);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, x_ec, 0x0ec);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, y_f0, 0x0f0);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, velocity_x_f4, 0x0f4);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, velocity_y_f8, 0x0f8);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, acceleration_y_100, 0x100);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, facing_104, 0x104);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, byte_110, 0x110);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, byte_111, 0x111);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, byte_112, 0x112);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, byte_113, 0x113);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, scale_x_11c, 0x11c);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, scale_y_120, 0x120);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, rotation_12c, 0x12c);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, byte_135, 0x135);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, action_id_13c, 0x13c);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, sequence_index_13e, 0x13e);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, frame_index_140, 0x140);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, frame_timer_142, 0x142);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, time_counter_144, 0x144);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, target_170, 0x170);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, word_174, 0x174);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, field_178, 0x178);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, byte_17c, 0x17c);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, field_180, 0x180);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, byte_184, 0x184);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, position_x, 0x0ec);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, position_y, 0x0f0);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, velocity_x, 0x0f4);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, velocity_y, 0x0f8);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, acceleration_y, 0x100);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, facing, 0x104);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, color_blue, 0x110);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, color_green, 0x111);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, color_red, 0x112);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, color_alpha, 0x113);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, scale_x, 0x11c);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, scale_y, 0x120);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, rotation_z, 0x12c);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, render_to_battle, 0x135);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, current_action, 0x13c);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, sequence_index, 0x13e);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, frame_index, 0x140);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, frame_timer, 0x142);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, sequence_time, 0x144);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, opponent, 0x170);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, health, 0x174);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, round_damage, 0x178);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, skill_index, 0x17c);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, collision_result, 0x180);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, remaining_hits, 0x184);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, lifetime_330, 0x330);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, layer_33c, 0x33c);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, params_340, 0x340);

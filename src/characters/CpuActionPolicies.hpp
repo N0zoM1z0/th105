@@ -10,16 +10,16 @@ namespace th105 {
 // opponent position, sequence front, and randomized policy counters.
 struct CpuActionPolicyView {
     unsigned char unknown_000[0xec];
-    float x_ec;
-    float y_f0;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f4[0x10];
-    signed char facing_104;
+    signed char facing;
     unsigned char unknown_105[0x37];
-    short action_13c;
+    short current_action;
     unsigned char unknown_13e[0x32];
     CpuActionPolicyView *other_fighter_170;
     unsigned char unknown_174[0x0c];
-    unsigned policy_state_180;
+    unsigned collision_result;
     unsigned char unknown_184[0x3d6];
     signed char sequence_state_55a;
     signed char sequence_state_55b;

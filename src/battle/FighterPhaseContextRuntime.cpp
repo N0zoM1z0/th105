@@ -32,7 +32,7 @@ struct FighterPhaseObjectView {
     virtual void phase_vslot_0b() = 0;
     virtual void phase_vslot_0c() = 0;
 
-    short action_13c() const
+    short current_action() const
     {
         return *reinterpret_cast<const short *>(
             reinterpret_cast<const unsigned char *>(this) + 0x13c);
@@ -59,11 +59,11 @@ struct FighterPhaseObjectView {
 
 void FighterPhaseContext::phase_463820()
 {
-    if (fighters_038[1]->action_13c() >= 300) {
-        if (fighters_038[0]->action_13c() < 300)
+    if (fighters_038[1]->current_action() >= 300) {
+        if (fighters_038[0]->current_action() < 300)
             g_fighter_phase_order_flag = 1;
     } else {
-        if (fighters_038[0]->action_13c() >= 300)
+        if (fighters_038[0]->current_action() >= 300)
             g_fighter_phase_order_flag = 0;
     }
 

@@ -57,63 +57,63 @@ public:
     void common_update();
 
     __forceinline bool entry(short seq) {
-        return !time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == seq;
+        return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
     }
     __forceinline void reset_action_scratch() {
         reinterpret_cast<SuikaActionScratch *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
     }
     __forceinline void dash_dust(bool reverse) {
         effect(124,
-            static_cast<float>(x_ec + 50.0 - static_cast<float>(suika_random_u32() % 100u)),
-            static_cast<float>(static_cast<float>(suika_random_u32() % 200u) + y_f0),
-            reverse ? static_cast<unsigned char>(-facing_104) : static_cast<unsigned char>(facing_104), 1);
+            static_cast<float>(position_x + 50.0 - static_cast<float>(suika_random_u32() % 100u)),
+            static_cast<float>(static_cast<float>(suika_random_u32() % 200u) + position_y),
+            reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
     }
     __forceinline void dash_effects(bool reverse, double height, bool ahead) {
         effect(125,
-            ahead ? static_cast<float>(80 * facing_104 + x_ec) : x_ec,
-            static_cast<float>(y_f0 + height),
-            reverse ? static_cast<unsigned char>(-facing_104) : static_cast<unsigned char>(facing_104), 1);
-        effect(126, x_ec, static_cast<float>(y_f0 + height),
-            reverse ? static_cast<unsigned char>(-facing_104) : static_cast<unsigned char>(facing_104), 1);
+            ahead ? static_cast<float>(80 * facing + position_x) : position_x,
+            static_cast<float>(position_y + height),
+            reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
+        effect(126, position_x, static_cast<float>(position_y + height),
+            reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
         event(31);
     }
     __forceinline void decelerate(double step, bool clear) {
-        velocity_x_f4 = static_cast<float>(velocity_x_f4 - step);
-        if (velocity_x_f4 < 0.0f) { velocity_x_f4 = 0.0f; if (clear) byte_47e = 0; }
+        velocity_x = static_cast<float>(velocity_x - step);
+        if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) byte_47e = 0; }
     }
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1) {
         spawn(object,
-            xoff == 0 ? x_ec : xoff < 0 ? static_cast<float>(x_ec - (-xoff * facing_104)) : static_cast<float>(xoff * facing_104 + x_ec),
-            height == 0.0 ? y_f0 : height < 0.0 ? static_cast<float>(y_f0 - (-height)) : static_cast<float>(y_f0 + height),
-            facing_104, layer, p, count);
+            xoff == 0 ? position_x : xoff < 0 ? static_cast<float>(position_x - (-xoff * facing)) : static_cast<float>(xoff * facing + position_x),
+            height == 0.0 ? position_y : height < 0.0 ? static_cast<float>(position_y - (-height)) : static_cast<float>(position_y + height),
+            facing, layer, p, count);
     }
     __forceinline void idle_motion() {
         if (!byte_47e) {
             zero_motion();
         } else {
-            if (velocity_x_f4 > 0.0f) {
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 - 0.5);
-                if (velocity_x_f4 < 0.0f) { zero_motion(); byte_47e = 0; }
+            if (velocity_x > 0.0f) {
+                velocity_x = static_cast<float>(velocity_x - 0.5);
+                if (velocity_x < 0.0f) { zero_motion(); byte_47e = 0; }
             }
-            if (velocity_x_f4 < 0.0f) {
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 + 0.5);
-                if (velocity_x_f4 > 0.0f) { zero_motion(); byte_47e = 0; }
+            if (velocity_x < 0.0f) {
+                velocity_x = static_cast<float>(velocity_x + 0.5);
+                if (velocity_x > 0.0f) { zero_motion(); byte_47e = 0; }
             }
         }
     }
     __forceinline void ground_face() {
-        if (x_ec > fighter_170->x_ec) facing_104 = -1;
-        if (x_ec < fighter_170->x_ec) facing_104 = 1;
+        if (position_x > opponent->position_x) facing = -1;
+        if (position_x < opponent->position_x) facing = 1;
     }
     __forceinline void aim_short(short low, short high) {
-        float dx = static_cast<float>((fighter_170->x_ec - x_ec) * facing_104);
-        word_734 = static_cast<short>(-static_cast<short>(static_cast<int>(suika_atan(fighter_170->y_f0 - y_f0, dx))));
+        float dx = static_cast<float>((opponent->position_x - position_x) * facing);
+        word_734 = static_cast<short>(-static_cast<short>(static_cast<int>(suika_atan(opponent->position_y - position_y, dx))));
         if (word_734 < low) word_734 = low;
         if (word_734 > high) word_734 = high;
     }
     __forceinline void aim_float(float minimum, float maximum) {
-        float dx = static_cast<float>((fighter_170->x_ec - x_ec) * facing_104);
-        field_744 = -suika_atan(fighter_170->y_f0 - y_f0, dx);
+        float dx = static_cast<float>((opponent->position_x - position_x) * facing);
+        field_744 = -suika_atan(opponent->position_y - position_y, dx);
         if (field_744 < minimum) field_744 = minimum;
         if (field_744 > maximum) field_744 = maximum;
     }
@@ -144,24 +144,24 @@ public:
         p[1] = static_cast<float>(static_cast<float>(suika_random(5)) + 5.0);
         p[2] = 5.0f;
         spawn(817,
-            static_cast<float>(static_cast<double>(static_cast<float>(suika_random(60))) + x_ec - 30.0),
-            static_cast<float>(static_cast<double>(static_cast<float>(suika_random(60))) + y_f0 + 30.0),
-            facing_104, 1, p, 3);
+            static_cast<float>(static_cast<double>(static_cast<float>(suika_random(60))) + position_x - 30.0),
+            static_cast<float>(static_cast<double>(static_cast<float>(suika_random(60))) + position_y + 30.0),
+            facing, 1, p, 3);
     }
     __forceinline void steer_cloud(double rate) {
-        velocity_x_f4 = static_cast<float>(velocity_x_f4 + facing_104 * (field_6b4 * rate));
-        velocity_y_f8 = static_cast<float>(velocity_y_f8 - field_6b8 * rate);
-        if (velocity_x_f4 > 10.0f) velocity_x_f4 = 10.0f;
-        if (velocity_x_f4 < -10.0f) velocity_x_f4 = -10.0f;
-        if (velocity_y_f8 > 10.0f) velocity_y_f8 = 10.0f;
-        if (velocity_y_f8 < -10.0f) velocity_y_f8 = -10.0f;
+        velocity_x = static_cast<float>(velocity_x + facing * (field_6b4 * rate));
+        velocity_y = static_cast<float>(velocity_y - field_6b8 * rate);
+        if (velocity_x > 10.0f) velocity_x = 10.0f;
+        if (velocity_x < -10.0f) velocity_x = -10.0f;
+        if (velocity_y > 10.0f) velocity_y = 10.0f;
+        if (velocity_y < -10.0f) velocity_y = -10.0f;
     }
     __forceinline void shot808_burst(bool air, bool phase) {
-        if (word_730 > 0 && (sequence_index_13e == 2 || sequence_index_13e == 3)) {
+        if (word_730 > 0 && (sequence_index == 2 || sequence_index == 3)) {
             if (word_730 % 4 == 1) {
                 if (phase) phase_counter(10);
-                field_180 = 1; aim_short(-10, 10); dispatch_character_wave_handle(9);
-                if (!air) effect(129, x_ec, y_f0, facing_104, -1);
+                collision_result = 1; aim_short(-10, 10); dispatch_character_wave_handle(9);
+                if (!air) effect(129, position_x, position_y, facing, -1);
                 if (air ? word_738 == 1 : byte_750 == 1) {
                     double base = word_734 + 30.0;
                     float p[3]; p[0] = static_cast<float>(base - static_cast<float>(suika_random_u32() % 60u)); p[1] = 15.0f; p[2] = static_cast<float>(suika_random(4));
@@ -178,19 +178,19 @@ public:
     __forceinline void spell_flash(int xoff, double height, int window) {
         set_counter_48a(40); event(23);
         effect(115,
-            xoff < 0 ? static_cast<float>(x_ec - (-xoff * facing_104))
-                : xoff ? static_cast<float>(xoff * facing_104 + x_ec) : x_ec,
-            static_cast<float>(y_f0 + height), facing_104, 1);
+            xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
+                : xoff ? static_cast<float>(xoff * facing + position_x) : position_x,
+            static_cast<float>(position_y + height), facing, 1);
         sequence_window(0, window, 60); secondary_cycle();
     }
     __forceinline void sync_grab_peer() {
-        fighter_170->x_ec = static_cast<float>(facing_104 * (velocity_x_f4 + 45.0) + x_ec);
-        fighter_170->y_f0 = static_cast<float>(y_f0 + 120.0 + velocity_y_f8);
+        opponent->position_x = static_cast<float>(facing * (velocity_x + 45.0) + position_x);
+        opponent->position_y = static_cast<float>(position_y + 120.0 + velocity_y);
     }
     __forceinline void pose_grab_peer(float rotation, int xoff, double height) {
-        fighter_170->field_12c = rotation;
-        fighter_170->x_ec = xoff < 0 ? static_cast<float>(x_ec - (-xoff * facing_104)) : static_cast<float>(xoff * facing_104 + x_ec);
-        fighter_170->y_f0 = static_cast<float>(y_f0 + height);
+        opponent->field_12c = rotation;
+        opponent->position_x = xoff < 0 ? static_cast<float>(position_x - (-xoff * facing)) : static_cast<float>(xoff * facing + position_x);
+        opponent->position_y = static_cast<float>(position_y + height);
     }
     __forceinline void ending_smoke999() {
         float p[3]; p[0] = static_cast<float>(suika_random(360));
@@ -222,33 +222,33 @@ public:
     __forceinline void orbit_particle930() {
         float p[3]; p[0] = static_cast<float>(suika_random(360)); p[1] = static_cast<float>(suika_random(120)); p[2] = 1.0f;
         spawn(930,
-            static_cast<float>(suika_cosine(-p[0]) * p[1] + x_ec),
-            static_cast<float>(suika_sine(-p[0]) * p[1] + y_f0),
-            facing_104, 1, p, 3);
+            static_cast<float>(suika_cosine(-p[0]) * p[1] + position_x),
+            static_cast<float>(suika_sine(-p[0]) * p[1] + position_y),
+            facing, 1, p, 3);
     }
     __forceinline void shot_particle930() {
         float p[3]; p[0] = static_cast<float>(suika_random(360)); p[1] = 0.0f; p[2] = 4.0f;
         float radius = static_cast<float>(suika_random(120));
         spawn(930,
-            static_cast<float>(suika_cosine(-p[0]) * radius + x_ec),
-            static_cast<float>(suika_sine(-p[0]) * radius + y_f0),
-            facing_104, 1, p, 3);
+            static_cast<float>(suika_cosine(-p[0]) * radius + position_x),
+            static_cast<float>(suika_sine(-p[0]) * radius + position_y),
+            facing, 1, p, 3);
     }
     __forceinline void moving_grab_pose(float rotation, double xoff, double height) {
-        fighter_170->field_12c = rotation;
-        fighter_170->x_ec = static_cast<float>(facing_104 * (velocity_x_f4 + xoff) + x_ec);
-        if (height == 0.0) fighter_170->y_f0 = static_cast<float>(velocity_y_f8 + y_f0);
-        else fighter_170->y_f0 = static_cast<float>((y_f0 + height) + velocity_y_f8);
+        opponent->field_12c = rotation;
+        opponent->position_x = static_cast<float>(facing * (velocity_x + xoff) + position_x);
+        if (height == 0.0) opponent->position_y = static_cast<float>(velocity_y + position_y);
+        else opponent->position_y = static_cast<float>((position_y + height) + velocity_y);
     }
     __forceinline void moving_grab_vertical() {
-        fighter_170->field_12c = 0.0f;
-        double offset = velocity_x_f4 * (-30.0);
-        fighter_170->x_ec = static_cast<float>(offset * facing_104 + x_ec);
-        fighter_170->y_f0 = static_cast<float>(y_f0 + 110.0 + velocity_y_f8);
-        fighter_170->set_action_and_finalize(107);
+        opponent->field_12c = 0.0f;
+        double offset = velocity_x * (-30.0);
+        opponent->position_x = static_cast<float>(offset * facing + position_x);
+        opponent->position_y = static_cast<float>(position_y + 110.0 + velocity_y);
+        opponent->set_action_and_finalize(107);
     }
     __forceinline void grab_impact_effect(int object, int xoff) {
-        effect(object, static_cast<float>(xoff * facing_104 + x_ec), static_cast<float>(y_f0 + 10.0), facing_104, 1);
+        effect(object, static_cast<float>(xoff * facing + position_x), static_cast<float>(position_y + 10.0), facing, 1);
     }
     __forceinline void giant_ring855(float *p, float count, double spacing, float speed, int xoff) {
         float n = 0.0f;
@@ -275,44 +275,44 @@ public:
     }
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
-    signed char facing_104;
+    float acceleration_y;
+    signed char facing;
     unsigned char unknown_105[0x3];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x3];
-    unsigned char byte_113;
+    unsigned char color_alpha;
     unsigned char unknown_114[0x8];
-    float scale_x_11c;
-    float scale_y_120;
+    float scale_x;
+    float scale_y;
     unsigned char unknown_124[0x8];
     float field_12c;
     unsigned char unknown_130[0xc];
-    short action_id_13c;
-    short sequence_index_13e;
-    short frame_index_140;
-    short frame_timer_142;
-    int time_counter_144;
+    short current_action;
+    short sequence_index;
+    short frame_index;
+    short frame_timer;
+    int sequence_time;
     unsigned char unknown_148[0x20];
-    SuikaActionStateView * owner_168;
+    SuikaActionStateView * owner_fighter;
     unsigned char unknown_16c[0x4];
-    SuikaActionStateView * fighter_170;
-    short word_174;
+    SuikaActionStateView * opponent;
+    short health;
     unsigned char unknown_176[0x6];
-    unsigned char byte_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x3];
-    int field_180;
-    signed char byte_184;
+    int collision_result;
+    signed char remaining_hits;
     unsigned char unknown_185;
-    short word_186;
+    short hit_stop;
     unsigned char unknown_188[0x4];
-    float field_18c;
-    float field_190;
+    float hit_velocity_x;
+    float hit_velocity_y;
     unsigned char unknown_194[0x2ea];
     signed char byte_47e;
     unsigned char byte_47f;
@@ -385,32 +385,32 @@ public:
     short word_7a6;
 };
 
-typedef char check_suika_x_ec[offsetof(SuikaActionStateView, x_ec) == 0xec ? 1 : -1];
-typedef char check_suika_y_f0[offsetof(SuikaActionStateView, y_f0) == 0xf0 ? 1 : -1];
-typedef char check_suika_velocity_x_f4[offsetof(SuikaActionStateView, velocity_x_f4) == 0xf4 ? 1 : -1];
-typedef char check_suika_velocity_y_f8[offsetof(SuikaActionStateView, velocity_y_f8) == 0xf8 ? 1 : -1];
-typedef char check_suika_acceleration_y_100[offsetof(SuikaActionStateView, acceleration_y_100) == 0x100 ? 1 : -1];
-typedef char check_suika_facing_104[offsetof(SuikaActionStateView, facing_104) == 0x104 ? 1 : -1];
-typedef char check_suika_field_108[offsetof(SuikaActionStateView, field_108) == 0x108 ? 1 : -1];
-typedef char check_suika_field_10c[offsetof(SuikaActionStateView, field_10c) == 0x10c ? 1 : -1];
-typedef char check_suika_byte_113[offsetof(SuikaActionStateView, byte_113) == 0x113 ? 1 : -1];
-typedef char check_suika_scale_x_11c[offsetof(SuikaActionStateView, scale_x_11c) == 0x11c ? 1 : -1];
-typedef char check_suika_scale_y_120[offsetof(SuikaActionStateView, scale_y_120) == 0x120 ? 1 : -1];
+typedef char check_suika_x_ec[offsetof(SuikaActionStateView, position_x) == 0xec ? 1 : -1];
+typedef char check_suika_y_f0[offsetof(SuikaActionStateView, position_y) == 0xf0 ? 1 : -1];
+typedef char check_suika_velocity_x_f4[offsetof(SuikaActionStateView, velocity_x) == 0xf4 ? 1 : -1];
+typedef char check_suika_velocity_y_f8[offsetof(SuikaActionStateView, velocity_y) == 0xf8 ? 1 : -1];
+typedef char check_suika_acceleration_y_100[offsetof(SuikaActionStateView, acceleration_y) == 0x100 ? 1 : -1];
+typedef char check_suika_facing_104[offsetof(SuikaActionStateView, facing) == 0x104 ? 1 : -1];
+typedef char check_suika_field_108[offsetof(SuikaActionStateView, center_x) == 0x108 ? 1 : -1];
+typedef char check_suika_field_10c[offsetof(SuikaActionStateView, center_y) == 0x10c ? 1 : -1];
+typedef char check_suika_byte_113[offsetof(SuikaActionStateView, color_alpha) == 0x113 ? 1 : -1];
+typedef char check_suika_scale_x_11c[offsetof(SuikaActionStateView, scale_x) == 0x11c ? 1 : -1];
+typedef char check_suika_scale_y_120[offsetof(SuikaActionStateView, scale_y) == 0x120 ? 1 : -1];
 typedef char check_suika_field_12c[offsetof(SuikaActionStateView, field_12c) == 0x12c ? 1 : -1];
-typedef char check_suika_action_id_13c[offsetof(SuikaActionStateView, action_id_13c) == 0x13c ? 1 : -1];
-typedef char check_suika_sequence_index_13e[offsetof(SuikaActionStateView, sequence_index_13e) == 0x13e ? 1 : -1];
-typedef char check_suika_frame_index_140[offsetof(SuikaActionStateView, frame_index_140) == 0x140 ? 1 : -1];
-typedef char check_suika_frame_timer_142[offsetof(SuikaActionStateView, frame_timer_142) == 0x142 ? 1 : -1];
-typedef char check_suika_time_counter_144[offsetof(SuikaActionStateView, time_counter_144) == 0x144 ? 1 : -1];
-typedef char check_suika_owner_168[offsetof(SuikaActionStateView, owner_168) == 0x168 ? 1 : -1];
-typedef char check_suika_fighter_170[offsetof(SuikaActionStateView, fighter_170) == 0x170 ? 1 : -1];
-typedef char check_suika_word_174[offsetof(SuikaActionStateView, word_174) == 0x174 ? 1 : -1];
-typedef char check_suika_byte_17c[offsetof(SuikaActionStateView, byte_17c) == 0x17c ? 1 : -1];
-typedef char check_suika_field_180[offsetof(SuikaActionStateView, field_180) == 0x180 ? 1 : -1];
-typedef char check_suika_byte_184[offsetof(SuikaActionStateView, byte_184) == 0x184 ? 1 : -1];
-typedef char check_suika_word_186[offsetof(SuikaActionStateView, word_186) == 0x186 ? 1 : -1];
-typedef char check_suika_field_18c[offsetof(SuikaActionStateView, field_18c) == 0x18c ? 1 : -1];
-typedef char check_suika_field_190[offsetof(SuikaActionStateView, field_190) == 0x190 ? 1 : -1];
+typedef char check_suika_action_id_13c[offsetof(SuikaActionStateView, current_action) == 0x13c ? 1 : -1];
+typedef char check_suika_sequence_index_13e[offsetof(SuikaActionStateView, sequence_index) == 0x13e ? 1 : -1];
+typedef char check_suika_frame_index_140[offsetof(SuikaActionStateView, frame_index) == 0x140 ? 1 : -1];
+typedef char check_suika_frame_timer_142[offsetof(SuikaActionStateView, frame_timer) == 0x142 ? 1 : -1];
+typedef char check_suika_time_counter_144[offsetof(SuikaActionStateView, sequence_time) == 0x144 ? 1 : -1];
+typedef char check_suika_owner_168[offsetof(SuikaActionStateView, owner_fighter) == 0x168 ? 1 : -1];
+typedef char check_suika_fighter_170[offsetof(SuikaActionStateView, opponent) == 0x170 ? 1 : -1];
+typedef char check_suika_word_174[offsetof(SuikaActionStateView, health) == 0x174 ? 1 : -1];
+typedef char check_suika_byte_17c[offsetof(SuikaActionStateView, skill_index) == 0x17c ? 1 : -1];
+typedef char check_suika_field_180[offsetof(SuikaActionStateView, collision_result) == 0x180 ? 1 : -1];
+typedef char check_suika_byte_184[offsetof(SuikaActionStateView, remaining_hits) == 0x184 ? 1 : -1];
+typedef char check_suika_word_186[offsetof(SuikaActionStateView, hit_stop) == 0x186 ? 1 : -1];
+typedef char check_suika_field_18c[offsetof(SuikaActionStateView, hit_velocity_x) == 0x18c ? 1 : -1];
+typedef char check_suika_field_190[offsetof(SuikaActionStateView, hit_velocity_y) == 0x190 ? 1 : -1];
 typedef char check_suika_byte_47e[offsetof(SuikaActionStateView, byte_47e) == 0x47e ? 1 : -1];
 typedef char check_suika_byte_47f[offsetof(SuikaActionStateView, byte_47f) == 0x47f ? 1 : -1];
 typedef char check_suika_word_482[offsetof(SuikaActionStateView, word_482) == 0x482 ? 1 : -1];

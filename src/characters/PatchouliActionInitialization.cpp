@@ -7,29 +7,29 @@ namespace th105 {
 
 void PatchouliActionEntryView::initialize_action_entry()
 {
-    switch (action_id_13c) {
+    switch (current_action) {
     case 4:
-        velocity_x_f4 = 4.0f;
+        velocity_x = 4.0f;
         return;
 
     case 5:
-        velocity_x_f4 = -4.0f;
+        velocity_x = -4.0f;
         return;
 
     case 197:
-        velocity_x_f4 = 11.0f;
+        velocity_x = 11.0f;
         return;
 
     case 198:
-        velocity_x_f4 = -11.0f;
+        velocity_x = -11.0f;
         return;
 
     case 214:
         reinterpret_cast<PatchouliEntryScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
-        velocity_x_f4 = 0;
+        velocity_x = 0;
         field_736 = 0;
-        velocity_y_f8 = 0;
-        acceleration_y_100 = 0.6f;
+        velocity_y = 0;
+        acceleration_y = 0.6f;
         field_73c = 9.0f;
         field_74c = 0;
         return;
@@ -39,8 +39,8 @@ void PatchouliActionEntryView::initialize_action_entry()
         if (field_47e == 0) {
             zero_motion();
         }
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         field_750 = 1;
         return;
 
@@ -48,9 +48,9 @@ void PatchouliActionEntryView::initialize_action_entry()
         if (field_47e == 0) {
             zero_motion();
         }
-        phase_state_180 = 0;
+        collision_result = 0;
         field_47e = 0;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         field_750 = 1;
         return;
 
@@ -60,74 +60,74 @@ void PatchouliActionEntryView::initialize_action_entry()
         if (field_47e == 0) {
             zero_motion();
         }
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         return;
 
     case 304:
         field_47e = 0;
-        phase_index_184 = 1;
-        phase_state_180 = 0;
+        remaining_hits = 1;
+        collision_result = 0;
         zero_motion();
         field_750 = 1;
         return;
 
     case 305:
         field_47e = 0;
-        velocity_x_f4 = 10.0f;
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        velocity_x = 10.0f;
+        collision_result = 0;
+        remaining_hits = 1;
         return;
 
     case 306:
         field_730 = 0;
-        phase_state_180 = 0;
-        phase_index_184 = 3;
+        collision_result = 0;
+        remaining_hits = 3;
         return;
 
     case 307:
-        phase_index_184 = 1;
-        phase_state_180 = 0;
-        velocity_x_f4 *= 0.2f;
-        velocity_y_f8 *= 0.2f;
+        remaining_hits = 1;
+        collision_result = 0;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
         field_750 = 1;
-        acceleration_y_100 = 0;
+        acceleration_y = 0;
         return;
 
     case 308:
-        phase_index_184 = 1;
-        phase_state_180 = 0;
+        remaining_hits = 1;
+        collision_result = 0;
         field_750 = 1;
         return;
 
     case 309:
-        phase_index_184 = 0;
-        phase_state_180 = 0;
+        remaining_hits = 0;
+        collision_result = 0;
         field_750 = 1;
         return;
 
     case 310:
-        velocity_x_f4 = 0;
+        velocity_x = 0;
         field_730 = 0;
-        velocity_y_f8 = 0;
-        phase_state_180 = 0;
-        phase_index_184 = 99;
-        acceleration_y_100 = 0.5f;
+        velocity_y = 0;
+        collision_result = 0;
+        remaining_hits = 99;
+        acceleration_y = 0.5f;
         return;
 
     case 320:
         field_730 = 0;
         zero_motion();
         field_47e = 0;
-        phase_state_180 = 0;
-        phase_index_184 = 3;
+        collision_result = 0;
+        remaining_hits = 3;
         return;
 
     case 400:
     case 401:
     case 402:
     case 407:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -139,28 +139,28 @@ void PatchouliActionEntryView::initialize_action_entry()
     case 406:
     case 409:
     case 415:
-        phase_state_180 = 0;
+        collision_result = 0;
         field_730 = 0;
         field_732 = 0;
         field_736 = 0;
         field_750 = 1;
-        acceleration_y_100 = 0;
-        velocity_x_f4 *= 0.2f;
-        velocity_y_f8 *= 0.2f;
+        acceleration_y = 0;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 408:
-        velocity_y_f8 = 0;
+        velocity_y = 0;
         field_730 = 0;
         field_47e = 0;
-        velocity_x_f4 = 10.0f;
-        phase_state_180 = 0;
-        phase_index_184 = 3;
-        acceleration_y_100 = 0;
+        velocity_x = 10.0f;
+        collision_result = 0;
+        remaining_hits = 3;
+        acceleration_y = 0;
         return;
 
     case 410:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -170,7 +170,7 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 411:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -178,7 +178,7 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 412:
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -187,30 +187,30 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 414:
-        acceleration_y_100 = 0;
-        phase_state_180 = 0;
-        velocity_x_f4 *= 0.2f;
+        acceleration_y = 0;
+        collision_result = 0;
+        velocity_x *= 0.2f;
         field_730 = 0;
         field_732 = 0;
         field_736 = 0;
         field_738 = 0;
         field_750 = 1;
-        velocity_y_f8 *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 416:
-        phase_state_180 = 0;
+        collision_result = 0;
         field_738 = 0;
-        phase_index_184 = 1;
+        remaining_hits = 1;
         return;
 
     case 418:
-        velocity_x_f4 = 8.5f;
+        velocity_x = 8.5f;
         if (field_47e == 0) {
             zero_motion();
         }
-        phase_state_180 = 0;
-        phase_index_184 = 1;
+        collision_result = 0;
+        remaining_hits = 1;
         return;
 
     case 500:
@@ -218,45 +218,45 @@ void PatchouliActionEntryView::initialize_action_entry()
     case 502:
     case 503:
         field_750 = 1;
-        field_17c = 0;
+        skill_index = 0;
         zero_motion();
         field_47e = 0;
-        phase_state_180 = 1;
+        collision_result = 1;
         return;
 
     case 505:
     case 506:
-        field_17c = 5;
+        skill_index = 5;
         field_750 = 1;
         zero_motion();
         field_47e = 0;
         field_730 = 0;
-        phase_state_180 = 1;
+        collision_result = 1;
         return;
 
     case 520:
     case 521:
-        field_17c = 1;
+        skill_index = 1;
         zero_motion();
         field_47e = 0;
         field_730 = 0;
-        phase_state_180 = 1;
+        collision_result = 1;
         return;
 
     case 525:
     case 526:
-        field_17c = 6;
+        skill_index = 6;
         zero_motion();
-        phase_index_184 = 0;
-        phase_state_180 = 0;
+        remaining_hits = 0;
+        collision_result = 0;
         field_47e = 0;
         field_730 = 0;
         return;
 
     case 540:
     case 541:
-        field_17c = 2;
-        phase_state_180 = 0;
+        skill_index = 2;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -266,24 +266,24 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 542:
-        phase_state_180 = 0;
+        collision_result = 0;
         field_750 = 0;
-        field_17c = 2;
-        phase_index_184 = 1;
+        skill_index = 2;
+        remaining_hits = 1;
         return;
 
     case 545:
     case 546:
-        field_17c = 6;
-        phase_state_180 = 0;
+        skill_index = 6;
+        collision_result = 0;
         zero_motion();
         field_750 = 1;
         return;
 
     case 560:
     case 561:
-        field_17c = 3;
-        phase_state_180 = 0;
+        skill_index = 3;
+        collision_result = 0;
         zero_motion();
         field_730 = 0;
         field_744 = 0;
@@ -293,26 +293,26 @@ void PatchouliActionEntryView::initialize_action_entry()
 
     case 565:
     case 566:
-        field_17c = 8;
-        phase_state_180 = 0;
+        skill_index = 8;
+        collision_result = 0;
         zero_motion();
         field_750 = 1;
         return;
 
     case 567:
     case 568:
-        field_17c = 8;
-        phase_state_180 = 0;
+        skill_index = 8;
+        collision_result = 0;
         field_750 = 1;
-        acceleration_y_100 = 0;
-        velocity_x_f4 *= 0.2f;
-        velocity_y_f8 *= 0.2f;
+        acceleration_y = 0;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
         return;
 
     case 580:
     case 581:
-        field_17c = 4;
-        phase_state_180 = 1;
+        skill_index = 4;
+        collision_result = 1;
         zero_motion();
         field_730 = 0;
         field_744 = 0;
@@ -322,15 +322,15 @@ void PatchouliActionEntryView::initialize_action_entry()
 
     case 585:
     case 586:
-        field_17c = 10;
-        phase_state_180 = 0;
+        skill_index = 10;
+        collision_result = 0;
         zero_motion();
         field_750 = 1;
         return;
 
     case 600:
     case 604:
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         return;
 
@@ -339,28 +339,28 @@ void PatchouliActionEntryView::initialize_action_entry()
         field_730 = 0;
         field_73c = 10.0f;
         field_732 = 0;
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         return;
 
     case 602:
         field_730 = 0;
-        phase_state_180 = 0;
-        phase_index_184 = 99;
+        collision_result = 0;
+        remaining_hits = 99;
         zero_motion();
         return;
 
     case 603:
         field_730 = 0;
         field_732 = 0;
-        phase_state_180 = 0;
+        collision_result = 0;
         zero_motion();
         return;
 
     case 605:
     case 606:
         zero_motion();
-        phase_state_180 = 0;
+        collision_result = 0;
         field_47e = 0;
         return;
 
@@ -370,13 +370,13 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 610:
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         return;
 
     case 612:
     case 615:
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         field_730 = 0;
         field_732 = 0;
@@ -386,16 +386,16 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 613:
-        phase_state_180 = 0;
+        collision_result = 0;
         field_750 = 1;
         return;
 
     case 690: {
-        emit_effect(71, x_ec, static_cast<float>(y_f0 + 100.0), static_cast<unsigned char>(facing_104), 1);
+        emit_effect(71, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         field_730 = 0;
         field_732 = 0;
         field_738 = (*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55c))[0].record_id_00;
-        phase_state_180 = 1;
+        collision_result = 1;
         zero_motion();
         const int card = field_738;
         switch (card) {
@@ -564,7 +564,7 @@ void PatchouliActionEntryView::initialize_action_entry()
             field_62d = -1;
             break;
         }
-        emit_effect(static_cast<short>(reinterpret_cast<signed char *>(this)[0x5c0 + card] + 130), x_ec, y_f0, 1, 1);
+        emit_effect(static_cast<short>(reinterpret_cast<signed char *>(this)[0x5c0 + card] + 130), position_x, position_y, 1, 1);
         dispatch_sequence_window(0, 1, 60);
         return;
     }
@@ -586,15 +586,15 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 705:
-        velocity_x_f4 = 6.0f;
+        velocity_x = 6.0f;
         return;
 
     case 706:
-        velocity_x_f4 = -6.0f;
+        velocity_x = -6.0f;
         return;
 
     case 708:
-        velocity_x_f4 = 0;
+        velocity_x = 0;
         field_730 = 0;
         return;
 
@@ -608,7 +608,7 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 720: {
-        const double y = y_f0;
+        const double y = position_y;
         if (stage_surface_height_at_x(this) >= y) {
             zero_motion();
         }
@@ -616,7 +616,7 @@ void PatchouliActionEntryView::initialize_action_entry()
     }
 
     case 721: {
-        const double y = y_f0;
+        const double y = position_y;
         if (stage_surface_height_at_x(this) >= y) {
             zero_motion();
         }
@@ -639,13 +639,13 @@ void PatchouliActionEntryView::initialize_action_entry()
 
     case 797:
         zero_motion();
-        acceleration_y_100 = 0.4f;
+        acceleration_y = 0.4f;
         field_730 = 0;
         return;
 
     case 798:
         zero_motion();
-        acceleration_y_100 = 0.4f;
+        acceleration_y = 0.4f;
         field_730 = 0;
         return;
 

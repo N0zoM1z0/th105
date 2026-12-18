@@ -6,7 +6,7 @@ void CollisionContext::resolve_attack_candidate_against_fighter(
     AttackCandidate *candidate,
     Fighter *fighter)
 {
-    if (candidate->source_168->state_4ea != 0) {
+    if (candidate->owner_fighter->state_4ea != 0) {
         return;
     }
     if (fighter->state_4ea == 2) {

@@ -44,11 +44,11 @@ int FighterScaledCounterView::add_scaled_counter(int value)
 
 struct FighterFaceFlipView {
     unsigned char unknown_000[0xec];
-    float x_ec;
+    float position_x;
     unsigned char unknown_f0[4];
-    float velocity_x_f4;
+    float velocity_x;
     unsigned char unknown_f8[0xc];
-    signed char facing_104;
+    signed char facing;
     unsigned char unknown_105[0x6b];
     FighterFaceFlipView *peer_170;
 
@@ -56,26 +56,26 @@ struct FighterFaceFlipView {
 };
 
 typedef char CheckFaceFlipX[
-    offsetof(FighterFaceFlipView, x_ec) == 0xec ? 1 : -1];
+    offsetof(FighterFaceFlipView, position_x) == 0xec ? 1 : -1];
 typedef char CheckFaceFlipVelocity[
-    offsetof(FighterFaceFlipView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(FighterFaceFlipView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char CheckFaceFlipFacing[
-    offsetof(FighterFaceFlipView, facing_104) == 0x104 ? 1 : -1];
+    offsetof(FighterFaceFlipView, facing) == 0x104 ? 1 : -1];
 typedef char CheckFaceFlipPeer[
     offsetof(FighterFaceFlipView, peer_170) == 0x170 ? 1 : -1];
 
 void FighterFaceFlipView::face_opponent_and_flip_horizontal_velocity()
 {
     signed char const negative = -1;
-    if (facing_104 == 1 && x_ec > peer_170->x_ec) {
-        float const old_velocity = velocity_x_f4;
-        facing_104 = negative;
-        velocity_x_f4 = -old_velocity;
+    if (facing == 1 && position_x > peer_170->position_x) {
+        float const old_velocity = velocity_x;
+        facing = negative;
+        velocity_x = -old_velocity;
     }
-    if (facing_104 == negative && x_ec < peer_170->x_ec) {
-        float const old_velocity = velocity_x_f4;
-        facing_104 = 1;
-        velocity_x_f4 = -old_velocity;
+    if (facing == negative && position_x < peer_170->position_x) {
+        float const old_velocity = velocity_x;
+        facing = 1;
+        velocity_x = -old_velocity;
     }
 }
 

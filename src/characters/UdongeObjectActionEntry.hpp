@@ -28,33 +28,33 @@ public:
     void *spawn_unparented(int action,float x,float y,unsigned char facing,int layer,const unsigned *words,int count);
 
     unsigned char unknown_004[0xe8];
-    float x_ec;
-    float y_f0;
-    float velocity_x_f4;
-    float velocity_y_f8;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
     unsigned char unknown_0fc[0x4];
-    float acceleration_y_100;
-    unsigned char facing_104;
+    float acceleration_y;
+    unsigned char facing;
     unsigned char unknown_105[0x3];
-    float field_108;
-    float field_10c;
+    float center_x;
+    float center_y;
     unsigned char unknown_110[0x3];
-    unsigned char alpha_113;
+    unsigned char color_alpha;
     unsigned char unknown_114[0x8];
-    float field_11c;
-    float field_120;
-    float field_124;
-    float field_128;
+    float scale_x;
+    float scale_y;
+    float rotation_x;
+    float rotation_y;
     float field_12c;
     unsigned char unknown_130[0xc];
-    short action_id_13c;
-    short sequence_id_13e;
+    short current_action;
+    short sequence_index;
     unsigned char unknown_140[0x30];
     UdongeObjectEntryView *peer_170;
     unsigned char unknown_174[0x8];
-    unsigned char field_17c;
+    unsigned char skill_index;
     unsigned char unknown_17d[0x7];
-    unsigned char phase_index_184;
+    unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
     float *parameters_340;
     unsigned char unknown_344[0x4];
@@ -76,43 +76,43 @@ public:
 };
 
 typedef char CheckUdongeObjectEntryView_x_ec[
-    offsetof(UdongeObjectEntryView, x_ec) == 0xec ? 1 : -1];
+    offsetof(UdongeObjectEntryView, position_x) == 0xec ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_y_f0[
-    offsetof(UdongeObjectEntryView, y_f0) == 0xf0 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, position_y) == 0xf0 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_velocity_x_f4[
-    offsetof(UdongeObjectEntryView, velocity_x_f4) == 0xf4 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, velocity_x) == 0xf4 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_velocity_y_f8[
-    offsetof(UdongeObjectEntryView, velocity_y_f8) == 0xf8 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_acceleration_y_100[
-    offsetof(UdongeObjectEntryView, acceleration_y_100) == 0x100 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_facing_104[
-    offsetof(UdongeObjectEntryView, facing_104) == 0x104 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_108[
-    offsetof(UdongeObjectEntryView, field_108) == 0x108 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, center_x) == 0x108 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_10c[
-    offsetof(UdongeObjectEntryView, field_10c) == 0x10c ? 1 : -1];
+    offsetof(UdongeObjectEntryView, center_y) == 0x10c ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_alpha_113[
-    offsetof(UdongeObjectEntryView, alpha_113) == 0x113 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, color_alpha) == 0x113 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_11c[
-    offsetof(UdongeObjectEntryView, field_11c) == 0x11c ? 1 : -1];
+    offsetof(UdongeObjectEntryView, scale_x) == 0x11c ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_120[
-    offsetof(UdongeObjectEntryView, field_120) == 0x120 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, scale_y) == 0x120 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_124[
-    offsetof(UdongeObjectEntryView, field_124) == 0x124 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, rotation_x) == 0x124 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_128[
-    offsetof(UdongeObjectEntryView, field_128) == 0x128 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, rotation_y) == 0x128 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_12c[
     offsetof(UdongeObjectEntryView, field_12c) == 0x12c ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_action_id_13c[
-    offsetof(UdongeObjectEntryView, action_id_13c) == 0x13c ? 1 : -1];
+    offsetof(UdongeObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_sequence_id_13e[
-    offsetof(UdongeObjectEntryView, sequence_id_13e) == 0x13e ? 1 : -1];
+    offsetof(UdongeObjectEntryView, sequence_index) == 0x13e ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_peer_170[
     offsetof(UdongeObjectEntryView, peer_170) == 0x170 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_17c[
-    offsetof(UdongeObjectEntryView, field_17c) == 0x17c ? 1 : -1];
+    offsetof(UdongeObjectEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_phase_index_184[
-    offsetof(UdongeObjectEntryView, phase_index_184) == 0x184 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_parameters_340[
     offsetof(UdongeObjectEntryView, parameters_340) == 0x340 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_owner_348[
