@@ -1,19 +1,24 @@
 #include "YukariControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 namespace th105 {
 
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action == 700 || current_action == 0)
-#define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(hand))[0].record_id_00)
+#define FRONT (hand[0].record_id_00)
 
-void YukariControlModeView::update_control_mode()
+} // namespace th105
+
+void Yukari::update_control_mode()
 {
     float params[3];
     --control_delay;
-    command_724 = 0;
-    command_728 = 0;
+    primary_command_flags = 0;
+    secondary_command_flags = 0;
     input_horizontal = 0;
     input_vertical = 0;
     input_a = 0;
@@ -48,7 +53,7 @@ void YukariControlModeView::update_control_mode()
             return;
         }
         if (control_phase == 1) {
-            if (opponent->health > 0) {
+            if (attack_state.opponent->attack_state.health > 0) {
                 if (READY) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(710);
@@ -100,7 +105,7 @@ void YukariControlModeView::update_control_mode()
             }
         }
         if (word_7be > 0) {
-            if (owner_fighter->health <= 0)
+            if (attack_state.owner_fighter->attack_state.health <= 0)
                 word_7be = 0;
             int period;
             switch (g_battle_difficulty) {
@@ -119,7 +124,7 @@ void YukariControlModeView::update_control_mode()
                     static_cast<float>((position_y + 300.0) - static_cast<float>(R(400))),
                     static_cast<unsigned char>(facing),
                     -1,
-                    reinterpret_cast<int>(params),
+                    reinterpret_cast<const unsigned *>(params),
                     3);
             }
             --word_7be;
@@ -130,7 +135,7 @@ void YukariControlModeView::update_control_mode()
             return;
         }
         if (control_phase == 1) {
-            if (opponent->health > 0 && READY) {
+            if (attack_state.opponent->attack_state.health > 0 && READY) {
                 face_opponent_and_flip_horizontal_velocity();
                 if (facing == 1) {
                     if (position_x < 180.0f) {
@@ -233,7 +238,7 @@ void YukariControlModeView::update_control_mode()
     case 13:
     case 14:
     case 15:
-        if (health <= max_health * static_cast<double>(0.33f)) {
+        if (attack_state.health <= attack_state.max_health * static_cast<double>(0.33f)) {
             if (word_7c2 <= 0) {
                 switch (g_battle_difficulty) {
                 case 3: word_7c2 = 60; break;
@@ -246,11 +251,11 @@ void YukariControlModeView::update_control_mode()
                 params[2] = 0.0f;
                 spawn_owned_object_via_manager(
                     930,
-                    opponent->position_x,
-                    static_cast<float>(opponent->position_y + 100.0),
+                    attack_state.opponent->position_x,
+                    static_cast<float>(attack_state.opponent->position_y + 100.0),
                     static_cast<unsigned char>(facing),
                     1,
-                    reinterpret_cast<int>(params),
+                    reinterpret_cast<const unsigned *>(params),
                     3);
             }
             --word_7c2;
@@ -269,7 +274,7 @@ void YukariControlModeView::update_control_mode()
                         static_cast<float>(position_y + 100.0),
                         static_cast<unsigned char>(facing),
                         1,
-                        reinterpret_cast<int>(burst),
+                        reinterpret_cast<const unsigned *>(burst),
                         3);
                 } else {
                     double off = word_7c6 * 75.0;
@@ -279,7 +284,7 @@ void YukariControlModeView::update_control_mode()
                         static_cast<float>(off + (position_y + 100.0)),
                         static_cast<unsigned char>(facing),
                         1,
-                        reinterpret_cast<int>(burst),
+                        reinterpret_cast<const unsigned *>(burst),
                         3);
                     spawn_owned_object_via_manager(
                         930,
@@ -287,7 +292,7 @@ void YukariControlModeView::update_control_mode()
                         static_cast<float>((position_y + 100.0) - word_7c6 * 75.0),
                         static_cast<unsigned char>(facing),
                         1,
-                        reinterpret_cast<int>(burst),
+                        reinterpret_cast<const unsigned *>(burst),
                         3);
                 }
                 ++word_7c6;
@@ -301,7 +306,7 @@ void YukariControlModeView::update_control_mode()
         }
         if (control_phase == 1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            if (health <= max_health * static_cast<double>(0.33f)) {
+            if (attack_state.health <= attack_state.max_health * static_cast<double>(0.33f)) {
                 ++control_count;
                 control_phase = 2;
                 set_action(741);
@@ -402,7 +407,7 @@ void YukariControlModeView::update_control_mode()
                         static_cast<float>(position_y + 100.0),
                         static_cast<unsigned char>(facing),
                         1,
-                        reinterpret_cast<int>(params),
+                        reinterpret_cast<const unsigned *>(params),
                         3);
                 }
                 params[2] = 5.0f;
@@ -412,7 +417,7 @@ void YukariControlModeView::update_control_mode()
                     static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing),
                     1,
-                    reinterpret_cast<int>(params),
+                    reinterpret_cast<const unsigned *>(params),
                     3);
                 dispatch_character_wave_handle(53);
             }
@@ -426,6 +431,8 @@ void YukariControlModeView::update_control_mode()
         return;
     }
 }
+
+namespace th105 {
 
 #undef FRONT
 #undef READY

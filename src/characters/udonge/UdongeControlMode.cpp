@@ -1,6 +1,9 @@
 #include <stddef.h>
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 namespace th105 {
 
@@ -8,100 +11,9 @@ int __cdecl selector_random_roll(int limit);
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
-struct UdongeControlPeerView {
-    unsigned char unknown_000[0xec];
-    float position_x;
-    float position_y;
-    unsigned char unknown_f4[0x80];
-    short health;
-};
+} // namespace th105
 
-class UdongeControlModeView {
-public:
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void set_action(int action);
-    virtual void slot_0c();
-    virtual void slot_10();
-    virtual void slot_14();
-    virtual void slot_18();
-    virtual void slot_1c();
-    virtual void slot_20();
-    virtual void slot_24();
-    virtual void slot_28();
-    virtual void slot_2c();
-    virtual void slot_30();
-    virtual void slot_34();
-    virtual void slot_38();
-    virtual void slot_3c();
-    virtual void slot_40();
-    virtual void slot_44();
-    virtual void slot_48();
-    virtual void slot_4c();
-    virtual void slot_50();
-    virtual void slot_54();
-    virtual void update_cpu_action_policy();
-
-    void update_control_mode();
-    void face_opponent_and_flip_horizontal_velocity();
-    int spawn_owned_object_via_manager(
-        int object_id, float x, float y, int direction, unsigned char arg5,
-        int arg6, int arg7);
-    void dispatch_character_wave_handle(unsigned index);
-
-    unsigned char unknown_004[0xe8];
-    float position_x;
-    float position_y;
-    float velocity_x;
-    float velocity_y;
-    float acceleration_x;
-    float acceleration_y;
-    unsigned char facing;
-    unsigned char unknown_105[0x37];
-    short current_action;
-    short sequence_index;
-    unsigned char unknown_140[0x30];
-    UdongeControlPeerView *opponent;
-    unsigned char unknown_174[0x3e6];
-    signed char hand_count;
-    signed char hand_size;
-    std::deque<FighterSequenceSlot> hand;
-    unsigned char unknown_570[0x144];
-    int input_horizontal;
-    int input_vertical;
-    int input_a;
-    int input_b;
-    int input_c;
-    int input_d;
-    int input_ab;
-    int input_bc;
-    unsigned char unknown_6d4[0x50];
-    int primary_command_flags;
-    int secondary_command_flags;
-    unsigned char unknown_72c[0x38];
-    short control_word_0;
-    short control_word_1;
-    short control_delay;
-    short control_phase;
-    short control_step;
-    unsigned char unknown_76e[0x0a];
-    float motion_x;
-    float motion_y;
-    float policy_x;
-    float policy_y;
-    float policy_scale;
-};
-
-typedef char UdongeControl_action_offset[
-    offsetof(UdongeControlModeView, current_action) == 0x13c ? 1 : -1];
-typedef char UdongeControl_sequence_offset[
-    offsetof(UdongeControlModeView, hand) == 0x55c ? 1 : -1];
-typedef char UdongeControl_policy_offset[
-    offsetof(UdongeControlModeView, control_word_0) == 0x764 ? 1 : -1];
-typedef char UdongeControl_motion_offset[
-    offsetof(UdongeControlModeView, motion_x) == 0x778 ? 1 : -1];
-
-void UdongeControlModeView::update_control_mode()
+void Udonge::update_control_mode()
 {
     --control_delay;
     primary_command_flags = 0;
@@ -143,7 +55,7 @@ void UdongeControlModeView::update_control_mode()
                         return;
                     }
                     if (control_phase == 1) {
-                        if (opponent->health > 0) {
+                        if (attack_state.opponent->attack_state.health > 0) {
                             if (current_action == 700 || current_action == 0) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 set_action(710);
@@ -154,7 +66,7 @@ void UdongeControlModeView::update_control_mode()
                             control_phase = 1;
                         }
                     }
-                    if (control_phase == 2 && opponent->health > 0 &&
+                    if (control_phase == 2 && attack_state.opponent->attack_state.health > 0 &&
                         (current_action == 700 || current_action == 0)) {
                         face_opponent_and_flip_horizontal_velocity();
                         policy_x = static_cast<float>(
@@ -197,12 +109,12 @@ void UdongeControlModeView::update_control_mode()
                                 910,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(phase) * radius +
-                                    opponent->position_x),
+                                    attack_state.opponent->position_x),
                                 static_cast<float>(
                                     lookup_orientation_sine_quantized_abs(phase) * radius +
-                                    opponent->position_y + 100.0f),
+                                    attack_state.opponent->position_y + 100.0f),
                                 static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<int>(params), 3);
+                                reinterpret_cast<const unsigned *>(params), 3);
                             dispatch_character_wave_handle(2);
                         }
                     }
@@ -263,7 +175,7 @@ void UdongeControlModeView::update_control_mode()
                     }
 
                     if (control_phase == 3) {
-                        if (opponent->health <= 0) {
+                        if (attack_state.opponent->attack_state.health <= 0) {
                             control_phase = 1;
                             return;
                         }
@@ -290,7 +202,7 @@ void UdongeControlModeView::update_control_mode()
                         return;
                     }
                     if (control_phase == 1) {
-                        if (opponent->health > 0) {
+                        if (attack_state.opponent->attack_state.health > 0) {
                             if (current_action == 700 || current_action == 0) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 set_action(730);
@@ -301,7 +213,7 @@ void UdongeControlModeView::update_control_mode()
                             control_phase = 1;
                         }
                     }
-                    if (control_phase == 2 && opponent->health > 0 &&
+                    if (control_phase == 2 && attack_state.opponent->attack_state.health > 0 &&
                         control_delay <= 0 &&
                         (current_action == 700 || current_action == 0)) {
                         face_opponent_and_flip_horizontal_velocity();
@@ -326,5 +238,3 @@ void UdongeControlModeView::update_control_mode()
         }
     }
 }
-
-} // namespace th105

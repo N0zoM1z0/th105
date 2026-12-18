@@ -163,7 +163,7 @@ public:
     unsigned char rotate_front_spell_sequence_entry_to_back();
     void zero_velocity_acceleration();
     CharacterObject *spawn_owned_object_via_manager(
-        int action, float x, float y, signed char facing, unsigned char group,
+        int action, float x, float y, signed char facing, int group,
         const unsigned *words, int word_count);
     void face_opponent_and_flip_horizontal_velocity();
     unsigned char resolve_stage_surface_landing_transition();

@@ -1,6 +1,9 @@
 #include "YuyukoControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 namespace th105 {
 #define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
 #define I(o) FIELD(int,o)
@@ -12,7 +15,9 @@ namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (S(0x13C)==700 || S(0x13C)==0)
 #define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
-void YuyukoControlModeView::update_control_mode()
+} // namespace th105
+
+void Yuyuko::update_control_mode()
 {
     --S(0x768);
     I(0x724)=0; I(0x728)=0;
@@ -95,7 +100,7 @@ void YuyukoControlModeView::update_control_mode()
                         for (float index=0.0f; index<12.0f; index+=1.0) {
                             params[0]=index*30.0;
                             params[2]=0.0f;
-                            spawn_owned_object_via_manager(920,x,y,B(0x104),1,reinterpret_cast<int>(params),3);
+                            spawn_owned_object_via_manager(920,x,y,B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
                         }
                         ++I(0x7AC); dispatch_character_wave_handle(13); return;
                     } else { I(0x7AC)=0; I(0x7A4)=180; return; }
@@ -109,6 +114,8 @@ void YuyukoControlModeView::update_control_mode()
         update_cpu_action_policy(); return;
     }
 }
+
+namespace th105 {
 #undef FRONT
 #undef READY
 #undef R

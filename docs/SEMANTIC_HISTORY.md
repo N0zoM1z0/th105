@@ -835,3 +835,23 @@ places its `AttackObject` base at offset zero (the non-polymorphic
 object root calls the spawner on `Character` with its signed `facing` and
 still compiles exact; the binding audit no longer needs an exemption for
 this helper.
+
+### All fifteen control modes on their fighters — 2026-12-18
+
+Iku, Patchouli, Tenshi, Udonge, Yukari and Yuyuko complete the set: every
++0x5C control mode is defined on its roster class, and no control-mode view
+or binding remains. Three facts came out on the way:
+
+- The spawn helper's `group` parameter is an `int`. Yukari and Patchouli
+  pass -1 and the target pushes a register holding -1, not `push 0xff`;
+  the helper itself compiles exact either way.
+- `AttackObjectState::owner_fighter` is a `Character *` (Yukari reads its
+  owner's health through it), and the per-roster object managers keep a
+  `Character *owner_64`.
+- Yukari's tail declares the words her control mode and action state use
+  (`word_7a4`..`word_7c8`, `byte_7a8`, `bridge_7ac`); they still carry
+  offset names.
+
+In the LTCG link the six bodies change register use; Yuyuko's also inlines
+the sound helper, which is now a direct call. 298 affected units replay
+exact.

@@ -1,6 +1,9 @@
 #include "PatchouliControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 namespace th105 {
 #define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
 #define I(o) FIELD(int,o)
@@ -12,7 +15,9 @@ namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (S(0x13C)==700 || S(0x13C)==0)
 #define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
-void PatchouliControlModeView::update_control_mode()
+} // namespace th105
+
+void Patchouli::update_control_mode()
 {
     --S(0x768);
     I(0x724)=0; I(0x728)=0;
@@ -46,7 +51,7 @@ void PatchouliControlModeView::update_control_mode()
                 params[0]=0.0f; params[1]=0.0f; params[2]=0.0f;
                 S(0x7A6)=-1;
                 spawn_owned_object_via_manager(910,F(0xEC),
-                    static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                    static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
                 dispatch_character_wave_handle(12);
             }
             --S(0x7A8);
@@ -60,7 +65,7 @@ void PatchouliControlModeView::update_control_mode()
                         params[0]=static_cast<float>(n*30.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(910,F(0xEC),
-                            static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                            static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
                     }
                     break;
                 case 2:
@@ -69,7 +74,7 @@ void PatchouliControlModeView::update_control_mode()
                         params[0]=static_cast<float>(n*40.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(910,F(0xEC),
-                            static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                            static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
                     }
                     break;
                 case 1:
@@ -78,7 +83,7 @@ void PatchouliControlModeView::update_control_mode()
                         params[0]=static_cast<float>(n*45.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(910,F(0xEC),
-                            static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                            static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
                     }
                     break;
                 case 0:
@@ -87,7 +92,7 @@ void PatchouliControlModeView::update_control_mode()
                         params[0]=static_cast<float>(n*60.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(910,F(0xEC),
-                            static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                            static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
                     }
                     break;
                 }
@@ -135,7 +140,7 @@ void PatchouliControlModeView::update_control_mode()
                         if (n==selected) params[3]=1.0f;
                         float const x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+F(0x73C));
                         float const y=static_cast<float>(lookup_orientation_sine_quantized_abs(-params[0])*params[1]+F(0x740));
-                        spawn_owned_object_via_manager(920,x,y,B(0x104),-1,reinterpret_cast<int>(params),4);
+                        spawn_owned_object_via_manager(920,x,y,B(0x104),-1,reinterpret_cast<const unsigned *>(params),4);
                         if (S(0x7AE)>=1) {
                             for (float j=0.0f;j<static_cast<float>(S(0x7AE));j+=1.0) {
                                 float child[4];
@@ -145,7 +150,7 @@ void PatchouliControlModeView::update_control_mode()
                                 spawn_owned_object_via_manager(920,
                                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-child[0])*child[1]+x),
                                     static_cast<float>(lookup_orientation_sine_quantized_abs(-child[0])*child[1]+y),
-                                    B(0x104),-1,reinterpret_cast<int>(params),4);
+                                    B(0x104),-1,reinterpret_cast<const unsigned *>(params),4);
                             }
                         }
                     }
@@ -158,6 +163,8 @@ void PatchouliControlModeView::update_control_mode()
     }
     }
 }
+
+namespace th105 {
 #undef FRONT
 #undef READY
 #undef R

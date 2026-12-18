@@ -1,6 +1,9 @@
 #include "TenshiControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 namespace th105 {
 #define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
 #define I(o) FIELD(int,o)
@@ -12,7 +15,9 @@ namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (S(0x13C)==700 || S(0x13C)==0)
 #define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
-void TenshiControlModeView::update_control_mode()
+} // namespace th105
+
+void Tenshi::update_control_mode()
 {
     --S(0x768);
     I(0x724)=0; I(0x728)=0;
@@ -74,7 +79,7 @@ void TenshiControlModeView::update_control_mode()
             params[1]=6.0f; params[2]=9.0f;
             spawn_owned_object_via_manager(920,
                 static_cast<float>(static_cast<float>(R(1000))+120.0),900.0f,
-                B(0x104),1,reinterpret_cast<int>(params),3);
+                B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
         }
         if (S(0x13C)==0 || S(0x13C)==700) { set_action(731); return; }
         ++I(0x83C); return;
@@ -107,7 +112,7 @@ void TenshiControlModeView::update_control_mode()
                 S(0x4A8)=180; S(0x4AC)=180; S(0x768)=180;
                 spawn_owned_object_via_manager(940,
                     F(0xEC)+static_cast<float>(C(0x104)*30),
-                    static_cast<float>(F(0xF0)+120.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                    static_cast<float>(F(0xF0)+120.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
             }
             if (S(0x736)==2 && S(0x174)<=5000) {
                 F(0x74C)=2.0f;
@@ -116,7 +121,7 @@ void TenshiControlModeView::update_control_mode()
                 S(0x4A8)=180; S(0x4AC)=180; S(0x768)=180;
                 spawn_owned_object_via_manager(940,
                     F(0xEC)+static_cast<float>(C(0x104)*30),
-                    static_cast<float>(F(0xF0)+120.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                    static_cast<float>(F(0xF0)+120.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
             }
             if (S(0x736)==3 && S(0x174)<=2500) {
                 F(0x74C)=2.0f;
@@ -125,7 +130,7 @@ void TenshiControlModeView::update_control_mode()
                 S(0x4A8)=180; S(0x4AC)=180; S(0x768)=180;
                 spawn_owned_object_via_manager(940,
                     F(0xEC)+static_cast<float>(C(0x104)*30),
-                    static_cast<float>(F(0xF0)+120.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                    static_cast<float>(F(0xF0)+120.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
             }
         }
         if (S(0x76A)==0) { S(0x738)=0; S(0x768)=240; }
@@ -194,6 +199,8 @@ void TenshiControlModeView::update_control_mode()
     }
     }
 }
+
+namespace th105 {
 #undef FRONT
 #undef READY
 #undef R

@@ -151,7 +151,7 @@ public:
     unsigned char unknown_004[0x04];
     unsigned action_tree;
     unsigned *wave_handles;
-    void *owner_fighter;
+    th105::Character *owner_fighter;
     void *related_object;
     th105::Character *opponent;
     short health;

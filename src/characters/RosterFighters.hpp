@@ -32,7 +32,21 @@ TH105_DECLARE_ROSTER_FIGHTER(Youmu,    0x800,
     unsigned char unknown_7e4[0x1c];);
 TH105_DECLARE_ROSTER_FIGHTER(Remilia,  0x7a4, );
 TH105_DECLARE_ROSTER_FIGHTER(Yuyuko,   0x7b4, unsigned char unknown_7a4[0x10];);
-TH105_DECLARE_ROSTER_FIGHTER(Yukari,   0x7cc, unsigned char unknown_7a4[0x28];);
+TH105_DECLARE_ROSTER_FIGHTER(Yukari,   0x7cc,
+    short word_7a4;
+    short word_7a6;
+    unsigned char byte_7a8;
+    unsigned char unknown_7a9[3];
+    float bridge_7ac;
+    unsigned char unknown_7b0[0xc];
+    short word_7bc;
+    short word_7be;
+    short word_7c0;
+    short word_7c2;
+    short word_7c4;
+    short word_7c6;
+    short word_7c8;
+    unsigned char unknown_7ca[2];);
 TH105_DECLARE_ROSTER_FIGHTER(Suika,    0x7a8, unsigned char unknown_7a4[4];);
 TH105_DECLARE_ROSTER_FIGHTER(Udonge,   0x7bc, unsigned char unknown_7a4[0x18];);
 TH105_DECLARE_ROSTER_FIGHTER(Komachi,  0x7ac, unsigned char unknown_7a4[8];);

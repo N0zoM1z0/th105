@@ -10,7 +10,7 @@ CharacterObject *Character::spawn_owned_object_via_manager(
     float x,
     float y,
     signed char facing,
-    unsigned char group,
+    int group,
     const unsigned *words,
     int word_count)
 {

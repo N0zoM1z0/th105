@@ -17410,15 +17410,15 @@ notes = "Canonical-exact current Udonge Fighter primary-vtable +0x5C control-mod
 
 [[units.gpt-web-udonge-control-mode.functions]]
 address = "0x005D06F0"
-symbol_base = "?update_control_mode@UdongeControlModeView@th105@@QAEXXZ"
+symbol_base = "Udonge_update_control_mode"
 rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?face_opponent_and_flip_horizontal_velocity@UdongeControlModeView@th105@@QAEXXZ=0x00478E60",
+  "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
-  "?spawn_owned_object_via_manager@UdongeControlModeView@th105@@QAEHHMMHEHH@Z=0x00465190",
-  "?dispatch_character_wave_handle@UdongeControlModeView@th105@@QAEXI@Z=0x0045C030",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+  "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
 ]
 
 [units.gpt-web-udonge-action-visual-state]
@@ -18065,7 +18065,7 @@ rel32_targets = [
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_velocity_polar@CharacterObjectRuntime@th105@@QAEXMM@Z=0x00435160",
-  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCEPBIH@Z=0x00465190",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
   "?spawn_unparented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
   "?update_ping_pong_motion_and_periodic_spawn@CharacterObjectEffectEmitter@th105@@QAEXXZ=0x0053CBC0",
 ]
@@ -21425,13 +21425,13 @@ notes = "Complete JP1.06a Iku slot5C root62F450;2609 callable/full2916 payload b
 
 [[units.exact-first-iku-control-mode.functions]]
 address = "0x0062F450"
-symbol_base = "?update_control_mode@IkuControlModeView@th105@@QAEXXZ"
+symbol_base = "Iku_update_control_mode"
 rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "IkuControlModeView_face_opponent_and_flip_horizontal_velocity=0x00478E60",
-    "IkuControlModeView_spawn_owned_object_via_manager=0x00465190",
-    "IkuControlModeView_dispatch_character_wave_handle=0x0045C030",
+    "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+    "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
     "lookup_orientation_cosine_quantized_abs=0x004063D0",
 ]
 
@@ -21445,12 +21445,12 @@ notes = "Complete JP1.06a Tenshi slot5C root 0x00649330; 2973 callable / 3268 pa
 
 [[units.exact-first-tenshi-control-mode.functions]]
 address = "0x00649330"
-symbol_base = "?update_control_mode@TenshiControlModeView@th105@@QAEXXZ"
+symbol_base = "Tenshi_update_control_mode"
 rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "TenshiControlModeView_face_opponent_and_flip_horizontal_velocity=0x00478E60",
-    "TenshiControlModeView_spawn_owned_object_via_manager=0x00465190",
+    "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
 ]
 dir32_targets = ["__real@41900000=tenshi_control_mode_float18"]
 
@@ -21497,13 +21497,13 @@ notes = "Complete JP1.06a Patchouli slot5C root 0x0051CB40; 2686 callable / 2736
 
 [[units.exact-first-patchouli-control-mode.functions]]
 address = "0x0051CB40"
-symbol_base = "?update_control_mode@PatchouliControlModeView@th105@@QAEXXZ"
+symbol_base = "Patchouli_update_control_mode"
 rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "PatchouliControlModeView_face_opponent_and_flip_horizontal_velocity=0x00478E60",
-    "PatchouliControlModeView_spawn_owned_object_via_manager=0x00465190",
-    "PatchouliControlModeView_dispatch_character_wave_handle=0x0045C030",
+    "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+    "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
     "lookup_orientation_cosine_quantized_abs=0x004063D0",
     "lookup_orientation_sine_quantized_abs=0x00406360",
 ]
@@ -21533,13 +21533,13 @@ notes = "Complete JP1.06a Yukari slot5C root 0x005893C0; 3934 callable / 4260 pa
 
 [[units.exact-first-yukari-control-mode.functions]]
 address = "0x005893C0"
-symbol_base = "?update_control_mode@YukariControlModeView@th105@@QAEXXZ"
+symbol_base = "Yukari_update_control_mode"
 rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "YukariControlModeView_face_opponent_and_flip_horizontal_velocity=0x00478E60",
-    "YukariControlModeView_spawn_owned_object_via_manager=0x00465190",
-    "YukariControlModeView_dispatch_character_wave_handle=0x0045C030",
+    "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+    "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
 ]
 dir32_targets = ["__real@3fd51eb860000000=yukari_control_mode_health_ratio_033f_as_double"]
 
@@ -21595,13 +21595,13 @@ notes = "Complete JP1.06a Yuyuko slot5C target56C170;1653 callable/full1688 payl
 
 [[units.exact-first-yuyuko-control-mode.functions]]
 address = "0x0056C170"
-symbol_base = "?update_control_mode@YuyukoControlModeView@th105@@QAEXXZ"
+symbol_base = "Yuyuko_update_control_mode"
 rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "YuyukoControlModeView_face_opponent_and_flip_horizontal_velocity=0x00478E60",
-    "YuyukoControlModeView_spawn_owned_object_via_manager=0x00465190",
-    "YuyukoControlModeView_dispatch_character_wave_handle=0x0045C030",
+    "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+    "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
 ]
 
 [units.exact-first-alice-cpu-policy]

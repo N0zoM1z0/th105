@@ -2,6 +2,9 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 #include <math.h>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 namespace th105 {
 #define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
 #define I(o) FIELD(int,o)
@@ -13,7 +16,9 @@ namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (S(0x13C)==700 || S(0x13C)==0)
 #define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
-void IkuControlModeView::update_control_mode()
+} // namespace th105
+
+void Iku::update_control_mode()
 {
     --S(0x768);
     I(0x724)=0; I(0x728)=0;
@@ -115,14 +120,14 @@ void IkuControlModeView::update_control_mode()
                 params[0]=static_cast<float>(n*(360.0/count)+phase);
                 params[1]=4.0f; params[2]=0.0f;
                 spawn_owned_object_via_manager(930,F(0xEC),
-                    static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                    static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
             }
             if (g_battle_difficulty==3) {
                 for (float n=0.0f;n<count;n+=1.0) {
                     params[0]=static_cast<float>(n*(360.0/count)+phase+180.0/count);
                     params[1]=6.0f; params[2]=0.0f;
                     spawn_owned_object_via_manager(930,F(0xEC),
-                        static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                        static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
                 }
             }
         }
@@ -130,7 +135,7 @@ void IkuControlModeView::update_control_mode()
             params[0]=0.0f; params[1]=0.0f; params[2]=4.0f;
             I(0x7A8)=1; I(0x7AC)=0;
             spawn_owned_object_via_manager(930,F(0xEC),
-                static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<int>(params),3);
+                static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
         }
         if (I(0x7A8)>0) {
             float limit;
@@ -147,7 +152,7 @@ void IkuControlModeView::update_control_mode()
                 spawn_owned_object_via_manager(930,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]*static_cast<float>(C(0x104))+F(0xEC)),
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+F(0xF0)+100.0),
-                    B(0x104),1,reinterpret_cast<int>(params),3);
+                    B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
                 ++I(0x7A8);
             }
             if (static_cast<float>(I(0x7A8)-1)>limit) I(0x7A8)=0;
@@ -157,6 +162,8 @@ void IkuControlModeView::update_control_mode()
     }
     }
 }
+
+namespace th105 {
 #undef FRONT
 #undef READY
 #undef R

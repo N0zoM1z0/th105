@@ -26,6 +26,7 @@ class IkuObject;
 class TenshiObject;
 
 namespace th105 {
+class Character;
 
 // Every roster-owned object exposes this prefix to its manager.  The complete
 // allocation span is character-specific (Alice is 0x38c; the others are
@@ -96,7 +97,7 @@ typedef char CheckRosterObjectManagerBaseSize[
     struct FighterName##ObjectManager {                                       \
         void *interface_vtable;                                            \
         FighterName##ObjectManagerBase base_04;                               \
-        void *owner_64;                                                       \
+        Character *owner_64;                                                  \
         ::FighterName##Object *spawn_object(                                  \
             ::FighterName##Object *parent,                                    \
             ::FighterName##Object *related,                                   \

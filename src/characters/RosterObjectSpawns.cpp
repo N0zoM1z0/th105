@@ -30,7 +30,7 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
 {                                                                             \
     FighterName##Object *object = base_04.acquire_and_link_object();          \
                                                                               \
-    void *owner = owner_64;                                                   \
+    Character *owner = owner_64;                                                 \
     object->owner_character = owner;                                                \
     object->attack_state.owner_fighter = owner;                                      \
     object->owner_field = owner_field(owner, 0x130);                      \
