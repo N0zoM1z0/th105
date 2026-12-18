@@ -65,7 +65,7 @@ public:
     unsigned char unknown_174[0x3e6];
     signed char hand_count;
     signed char hand_size;
-    FighterSequenceController hand;
+    std::deque<FighterSequenceSlot> hand;
     unsigned char unknown_570[0x144];
     int input_horizontal;
     int input_vertical;
@@ -128,7 +128,7 @@ void UdongeControlModeView::update_control_mode()
     }
 
     if (hand_count >= 1) {
-        int record_id = hand.entry_at_checked(0)->record_id_00;
+        int record_id = (&hand[0])->record_id_00;
         if (record_id <= 11) {
             if (record_id < 8) {
                 switch (record_id) {

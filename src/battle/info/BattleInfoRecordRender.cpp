@@ -35,8 +35,7 @@ void PlayerInfoPanel::render_470710(float shift)
                 x = group_88[index]->x - height_ratio_08 * primary_height;
 
             set_sprite_scale(
-                &fighter_18->hand
-                         .entry_at_checked(index)->sprite_04,
+                &fighter_18->hand[index].sprite_04,
                 height_ratio_08);
         } else {
             if (mode_00 == 0)
@@ -45,8 +44,7 @@ void PlayerInfoPanel::render_470710(float shift)
                 x = group_88[index]->x - primary_height;
 
             set_sprite_scale(
-                &fighter_18->hand
-                         .entry_at_checked(index)->sprite_04,
+                &fighter_18->hand[index].sprite_04,
                 1.0f);
         }
 

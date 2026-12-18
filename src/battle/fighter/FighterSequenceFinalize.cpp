@@ -20,7 +20,7 @@ void Fighter::finalize_sequence_entry_45bb10(int outcome)
         get_score_data()->record_sequence_result(
             opponent->record_key_330,
             record_key_330,
-            hand.entry_at_checked(0)->record_id_00);
+            (&hand[0])->record_id_00);
         reinterpret_cast<FighterSequenceEffectView *>(
             reinterpret_cast<unsigned char *>(this) + 0x3d0)
             ->reset_and_set_color();
@@ -30,7 +30,7 @@ void Fighter::finalize_sequence_entry_45bb10(int outcome)
             reinterpret_cast<unsigned char *>(g_info_manager) +
             static_cast<int>(player_index) * 0x154 + 0x1d4)
         ->invoke_indexed_record(
-            hand.entry_at_checked(0)->record_id_00,
+            (&hand[0])->record_id_00,
             outcome);
 }
 

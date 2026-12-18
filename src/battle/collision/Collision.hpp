@@ -7,6 +7,7 @@
 #include "battle/animation/PatResourceContracts.hpp"
 #include "battle/fighter/FighterInputSnapshot.hpp"
 #include "battle/spell/SpellData.hpp"
+#include "battle/spell/SpellRuntime.hpp"
 
 namespace th105 {
 
@@ -149,7 +150,6 @@ struct FighterSequenceController {
     unsigned head_0c;
     unsigned live_count;
 
-    FighterSequenceSlot *entry_at_checked(int index);
     void grow_storage(unsigned additional_slots);
     void enqueue_record(const FighterSequenceSlot *record);
 };
@@ -245,7 +245,7 @@ struct Fighter {
     short card_gauge;
     signed char hand_count;
     signed char hand_size;
-    FighterSequenceController hand;
+    std::deque<FighterSequenceSlot> hand;
     unsigned char unknown_570[0x94];
     signed char skill_levels[0x20];
     signed char skill_card_levels[4][4];

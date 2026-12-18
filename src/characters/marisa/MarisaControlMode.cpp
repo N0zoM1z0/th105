@@ -53,7 +53,7 @@ public:
     unsigned char unknown_174[0x3e6];
     signed char hand_count;
     signed char hand_size;
-    FighterSequenceController hand;
+    std::deque<FighterSequenceSlot> hand;
     unsigned char unknown_570[0x144];
     int input_horizontal;
     int input_vertical;
@@ -114,7 +114,7 @@ void MarisaControlModeView::update_control_mode()
     if (hand_count < 1)
         return;
 
-    const short record_id = hand.entry_at_checked(0)->record_id_00;
+    const short record_id = (&hand[0])->record_id_00;
     switch (record_id) {
     case 0:
     case 1:

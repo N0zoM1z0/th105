@@ -620,3 +620,24 @@ is gone.
 
 Oracles: every game function body is unchanged; the 331 affected units
 replay exact; the binding and vtable audits pass.
+
+### The hand is a deque — 2026-12-18
+
+Question: what is `FighterSequenceController`, the 0x14-byte object at
+Fighter+0x55C with its own `entry_at_checked`?
+
+Observed: it is the fighter's hand, a VC8 `std::deque<FighterSequenceSlot>`
+(same size, `Fighter` already declared it so). Its only method duplicated
+`deque::operator[]`, and the target has just one function for that,
+0x004399C0, which the natural instantiation reproduces byte for byte.
+
+Change: the controller and its handwritten accessor are gone; the control
+modes, command gates, CPU policies, info panel and initializer index `hand`
+directly and read `hand.size()`. The exact units now name the
+`operator[]` symbol for 0x004399C0.
+
+Oracles: the 293 affected units replay exact. In the LTCG game link the
+handwritten accessor had taken a custom register convention; with every
+caller on the real `operator[]`, 13 callers (control modes, CPU policies,
+info rendering, Reimu's gate) allocate registers differently. The accessor
+body itself is unchanged, and the binding and vtable audits pass.

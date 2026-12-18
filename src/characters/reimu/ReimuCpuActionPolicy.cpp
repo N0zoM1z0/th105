@@ -19,7 +19,7 @@ int __cdecl selector_random_roll(int limit);
 #define F(o) FIELD(float,o)
 #define PEER(o) (*reinterpret_cast<float *>(FIELD(unsigned char *,0x170)+(o)))
 #define PEER_S(o) (*reinterpret_cast<short *>(FIELD(unsigned char *,0x170)+(o)))
-#define FRONT (*reinterpret_cast<short *>(reinterpret_cast<FighterSequenceController *>(reinterpret_cast<unsigned char *>(this)+0x55C)->entry_at_checked(0)))
+#define FRONT (*reinterpret_cast<short *>(&(*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this)+0x55C))[0]))
 #define RNG(n) static_cast<unsigned>(selector_random_roll(n))
 #define PREPARE() if (I(0x180)==0) S(0x764)=0; else if (I(0x180)!=3 && S(0x764)==0) S(0x764)=static_cast<short>(selector_random_roll(100))
 #define RANGE(a,b) (S(0x764)>=(a) && S(0x764)<=(b))

@@ -43,9 +43,9 @@ typedef char FighterAnimation_action_offset[
     offsetof(Fighter, current_action) == offsetof(AnimationSequenceObjectView, current_action) ? 1 : -1];
 
 __forceinline FighterSequenceSlot *checked_front_sequence_slot(
-    FighterSequenceController *controller)
+    FighterSequenceDeque *controller)
 {
-    return &reinterpret_cast<FighterSequenceDeque *>(controller)->begin()[0];
+    return &controller->begin()[0];
 }
 
 __forceinline void store_word(Fighter *fighter, unsigned offset, short value)
@@ -225,7 +225,7 @@ void Fighter::initialize_fighter_battle_state()
         hand_size = static_cast<signed char>(
             spell_deck.selection_ids.size());
         hand_count = 0;
-        reinterpret_cast<FighterSequenceDeque *>(&hand)->clear();
+        hand.clear();
         for (int i = 0; i < hand_size; ++i) {
             prepare_next_spell_sequence_entry();
         }
@@ -241,7 +241,7 @@ void Fighter::initialize_fighter_battle_state()
         front = checked_front_sequence_slot(&hand);
         if (front->record_id_00 < 200) {
             const FighterSequenceSlot &selected =
-                (*reinterpret_cast<FighterSequenceDeque *>(&hand))[0];
+                hand[0];
             const int selected_id = selected.record_id_00;
             record = lookup->find_local_then_common_spell_record(selected_id);
             post_advance_value = record->value_3c;
@@ -258,7 +258,7 @@ void Fighter::initialize_fighter_battle_state()
     spell_deck.set_sequence_mode(1);
     hand_size = 5;
     hand_count = 0;
-    reinterpret_cast<FighterSequenceDeque *>(&hand)->clear();
+    hand.clear();
     byte_6a2 = 0;
     statistic_candidate = -1;
     post_advance_value = -1;

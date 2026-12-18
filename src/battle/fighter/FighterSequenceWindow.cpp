@@ -60,7 +60,7 @@ void Fighter::dispatch_indexed_sequence_window(
         iterator = sequence.erase(iterator);
     }
 
-    hand_count = static_cast<signed char>(hand.live_count);
+    hand_count = static_cast<signed char>(hand.size());
 }
 
 } // namespace th105
