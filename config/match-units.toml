@@ -2199,7 +2199,7 @@ notes = "Whole-corpus retained-source recovery of oriented CharacterObject compo
 
 [[units.cross-v106a-character-runtime-oriented.functions]]
 address = "0x00435160"
-symbol_base = "CharacterObjectRuntime_set_oriented_components_f0_f4"
+symbol_base = "CharacterObjectRuntime_set_velocity_polar"
 rel32_targets = [
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",

@@ -12,6 +12,8 @@ when
 - in every file that uses it, the stem does not already occur unqualified
   (a local, parameter or global of that name could capture the member).
 With --path, only names declared under that source prefix are considered.
+--no-capture-check skips the unqualified-stem test; use it only with a
+whole-game comparison, which shows a member captured by a local.
 --exclude names files of class names whose members get canonical per-offset
 names instead (rename_members.py); a name any of them declares is left.
 The renamed declarations keep their offset in the class layout; check the
@@ -97,7 +99,7 @@ def main() -> int:
     accepted = {}
     for name, stem in candidates.items():
         pattern = unqualified.setdefault(stem, re.compile(r'(?<![.>\w])%s\b' % re.escape(stem)))
-        if any(pattern.search(texts[p]) for p in uses[name]):
+        if '--no-capture-check' not in sys.argv and any(pattern.search(texts[p]) for p in uses[name]):
             rejected['stem already used unqualified'] += 1
             continue
         accepted[name] = stem
