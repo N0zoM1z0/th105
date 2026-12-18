@@ -3969,7 +3969,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/network/NetworkWinsockReceiveThread.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
+evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/network/transport/NetworkWinsockReceiveThread.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
 required_body_hashes = [
  { address = "0x0045FA00", size = 48, sha256 = "b52ec6f6f7210980d4596c3451faf90f9ea31306d802cd203eeb5c0f68176016" },
  { address = "0x0045F890", size = 73, sha256 = "c0e48ce202415a6576d848a10555b88bca22748e270f90abc0abb293fbeac233" },

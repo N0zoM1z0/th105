@@ -1,6 +1,6 @@
-#include "../engine/CriticalSectionWrapper.hpp"
+#include "engine/CriticalSectionWrapper.hpp"
 #include "NetworkAckInfoPacket.hpp"
-#include "NetworkWinsockSendClient.hpp"
+#include "network/transport/NetworkWinsockSendClient.hpp"
 
 #include <deque>
 #include <stddef.h>

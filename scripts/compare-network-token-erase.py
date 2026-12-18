@@ -95,11 +95,11 @@ def packet_control(unit):
     work = core.ROOT / 'build/udp-packet-joined-allocation'
     work.mkdir(exist_ok=True)
     sender = work / 'SendClientPacketProvider.cpp'
-    sender.write_text('#include "network/NetworkWinsockSendClient.hpp"\n' + PACKET_TYPE +
+    sender.write_text('#include "network/transport/NetworkWinsockSendClient.hpp"\n' + PACKET_TYPE +
         'extern template Packet *std::_Allocate(unsigned int, Packet *);\n'
-        '#include "network/NetworkWinsockSendClient.cpp"\n')
+        '#include "network/transport/NetworkWinsockSendClient.cpp"\n')
     provider = work / 'PacketAllocationProvider.cpp'
-    provider.write_text('#include "network/NetworkUdpPacketPool.hpp"\n' + PACKET_TYPE + '''
+    provider.write_text('#include "network/transport/NetworkUdpPacketPool.hpp"\n' + PACKET_TYPE + '''
 // The native private caller passes one. The public hint overload still
 // accepts zero, so the compiler must keep a real runtime count here.
 template<>

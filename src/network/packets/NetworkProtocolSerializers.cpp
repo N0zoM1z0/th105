@@ -1,5 +1,5 @@
 #include "NetworkSimplePackets.hpp"
-#include "NetworkBaseMembers.hpp"
+#include "network/NetworkBaseMembers.hpp"
 
 namespace th105 {
 

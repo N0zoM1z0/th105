@@ -1,5 +1,5 @@
-#include "NetworkSimplePackets.hpp"
-#include "NetworkWinsockSendClient.hpp"
+#include "network/packets/NetworkSimplePackets.hpp"
+#include "network/transport/NetworkWinsockSendClient.hpp"
 #include <stddef.h>
 
 namespace th105 {

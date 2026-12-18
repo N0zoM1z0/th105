@@ -39,11 +39,11 @@ path = "src/engine/Sprite.hpp"
 sha256 = "12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3"
 
 [[sources]]
-path = "src/network/NetworkInputPacket.hpp"
+path = "src/network/packets/NetworkInputPacket.hpp"
 sha256 = "7c5ef194da1e8bded84b2608ebfa272245ed6364b8618fe81ba271de7550aca9"
 
 [[sources]]
-path = "src/network/NetworkPacketBase.hpp"
+path = "src/network/packets/NetworkPacketBase.hpp"
 sha256 = "a7df6d6cb5694058e5813f8f777bba55714672acfdd383ac3b208ce9bb91d983"
 
 [[anchors]]

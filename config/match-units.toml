@@ -14839,7 +14839,7 @@ dir32_targets = [
 
 [units.gpt-web-network-winsock-scalar-dtor]
 kind = "probe"
-source = "src/network/NetworkWinsockConstructorRuntime.cpp"
+source = "src/network/transport/NetworkWinsockConstructorRuntime.cpp"
 object = "build/match-units/GptWeb_NetworkWinsockScalarDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -15072,7 +15072,7 @@ dir32_targets = ["??_7NetworkRequestReplay10@th105@@6B@=??_7NetworkRequestReplay
 
 [units.gpt-web-network-protocol-serializers]
 kind = "probe"
-source = "src/network/NetworkProtocolSerializers.cpp"
+source = "src/network/packets/NetworkProtocolSerializers.cpp"
 object = "build/match-units/GptWeb_NetworkProtocolSerializers.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15256,7 +15256,7 @@ rel32_targets = [
 
 [units.gpt-web-network-ack-info-senders-runtime]
 kind = "probe"
-source = "src/network/NetworkAckInfoSendersRuntime.cpp"
+source = "src/network/packets/NetworkAckInfoSendersRuntime.cpp"
 object = "build/match-units/GptWeb_NetworkAckInfoSendersRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -15540,7 +15540,7 @@ dir32_targets = [
 
 [units.gpt-web-network-ack-info-packet-runtime]
 kind = "probe"
-source = "src/network/NetworkAckInfoPacketRuntime.cpp"
+source = "src/network/packets/NetworkAckInfoPacketRuntime.cpp"
 object = "build/match-units/GptWeb_NetworkAckInfoPacketRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15564,7 +15564,7 @@ rel32_targets = [
 
 [units.gpt-web-network-packet-leaf-runtime]
 kind = "probe"
-source = "src/network/NetworkPacketLeafRuntime.cpp"
+source = "src/network/packets/NetworkPacketLeafRuntime.cpp"
 object = "build/match-units/GptWeb_NetworkPacketLeafRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -15700,7 +15700,7 @@ symbol_base = "?update_adaptive_delay@CNetworkServerInputPublishView@th105@@UAEX
 
 [units.gpt-web-network-replay-request-pump]
 kind = "probe"
-source = "src/network/NetworkPacketLeafRuntime.cpp"
+source = "src/network/packets/NetworkPacketLeafRuntime.cpp"
 object = "build/match-units/GptWeb_NetworkReplayRequestPump.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16587,7 +16587,7 @@ rel32_targets = [
 
 [units.gpt-web-network-send-state-check]
 kind = "probe"
-source = "src/network/NetworkSendStateCheck.cpp"
+source = "src/network/transport/NetworkSendStateCheck.cpp"
 object = "build/match-units/GptWeb_NetworkSendStateCheck.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19122,20 +19122,20 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898
 
 [units.exact-first-network-rejection]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockReceiveLinked.cpp"
+source = "src/network/transport/NetworkWinsockReceiveLinked.cpp"
 object = "build/match-units/ExactFirst_NetworkRejection.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_coff_sources = [
-  "src/network/NetworkReceiveLock.cpp",
-  "src/network/NetworkWinsockPeerRemoval.cpp",
-  "src/network/NetworkWinsockConnectionWorker.cpp",
+  "src/network/transport/NetworkReceiveLock.cpp",
+  "src/network/transport/NetworkWinsockPeerRemoval.cpp",
+  "src/network/transport/NetworkWinsockConnectionWorker.cpp",
 ]
 linked_cil_sources = [
   { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
-  { source = "src/network/NetworkWinsockConnectionStartLinked.cpp", inline_mode = "default" },
+  { source = "src/network/transport/NetworkWinsockConnectionStartLinked.cpp", inline_mode = "default" },
 ]
 preserve_public_members = ["?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z"]
 link_import_targets = [
@@ -19228,7 +19228,7 @@ symbol_base = "??1NetworkReceiveLock@th105@@QAE@XZ"
 
 [units.cross-v106a-network-winsock-receive-thread]
 kind = "probe"
-source = "src/network/NetworkWinsockReceiveThread.cpp"
+source = "src/network/transport/NetworkWinsockReceiveThread.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -19251,7 +19251,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.cross-v106a-network-winsock-connection-worker]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockConnectionWorker.cpp"
+source = "src/network/transport/NetworkWinsockConnectionWorker.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockConnectionWorker.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -19259,7 +19259,7 @@ link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_cil_sources = [
   { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
-  { source = "src/network/NetworkWinsockConnectionStart.cpp", inline_mode = "default" },
+  { source = "src/network/transport/NetworkWinsockConnectionStart.cpp", inline_mode = "default" },
 ]
 preserve_public_members = ["?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z"]
 link_import_targets = ["_socket@12=0x006898B4", "_bind@12=0x006898C0", "_closesocket@4=0x006898C6", "_sendto@24=0x006898CC", "_ntohs@4=0x006898D2", "_htons@4=0x006898D8", "_htonl@4=0x006898DE"]
@@ -19278,14 +19278,14 @@ rel32_targets = ["_memcpy=0x0068AA30", "_htonl@4=0x006898DE", "_htons@4=0x006898
 
 [units.exact-first-network-connection-start]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockConnectionStart.cpp"
+source = "src/network/transport/NetworkWinsockConnectionStart.cpp"
 object = "build/match-units/ExactFirst_NetworkConnectionStart.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_coff_sources = ["src/platform/BattleThreadHandleRuntime.cpp"]
-linked_cil_sources = [{ source = "src/network/NetworkWinsockConnectionWorker.cpp", inline_mode = "default" }]
+linked_cil_sources = [{ source = "src/network/transport/NetworkWinsockConnectionWorker.cpp", inline_mode = "default" }]
 preserve_public_members = ["??1NetworkReceiveLock@th105@@QAE@XZ"]
 link_code_addresses = ["_network_winsock_connection_thread@4=0x00415D60"]
 link_import_targets = ["_inet_addr@4=0x006898AE", "_htons@4=0x006898D8", "_gethostbyname@4=0x006898E4"]
@@ -19306,7 +19306,7 @@ rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26", "??_U@YAPAXI@Z=0x00665B8A", "_memcp
 
 [units.exact-first-network-receive-lock]
 kind = "probe"
-source = "src/network/NetworkReceiveLock.cpp"
+source = "src/network/transport/NetworkReceiveLock.cpp"
 object = "build/match-units/ExactFirst_NetworkReceiveLock.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -19318,12 +19318,12 @@ symbol_base = "??0NetworkReceiveLock@th105@@QAE@AAUCriticalSectionWrapper@1@@Z"
 
 [units.cross-v106a-network-winsock-send-client]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockSendClient.cpp"
+source = "src/network/transport/NetworkWinsockSendClient.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockSendClient.dll"
 profile = "vc8-sp1-ltcg-o2"
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }, { source = "src/network/NetworkWinsockRuntime.cpp", inline_mode = "default" }]
+linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }, { source = "src/network/transport/NetworkWinsockRuntime.cpp", inline_mode = "default" }]
 preserve_public_members = ["?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z", "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z", "??1NetworkUdpPacketPoolLock@th105@@QAE@XZ"]
 link_code_targets = ["?wait_for_exit@NetworkInitializeThread8@th105@@QAEXXZ=0x00414640", "_network_udp_service_thread@4=0x00416F40", "_network_winsock_receive_thread@4=0x0041D7B0"]
 enable_gs = true
@@ -19427,7 +19427,7 @@ rel32_targets = [
 
 [units.cross-v106a-network-winsock-runtime]
 kind = "probe"
-source = "src/network/NetworkWinsockRuntime.cpp"
+source = "src/network/transport/NetworkWinsockRuntime.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -19458,7 +19458,7 @@ rel32_targets = ["?show_winsock_error@th105@@YGXPBD@Z=0x0041DEF0"]
 
 [units.cross-v106a-network-udp-initialize-linked]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockInitializeLinked.cpp"
+source = "src/network/transport/NetworkWinsockInitializeLinked.cpp"
 object = "build/match-units/CrossV106a_NetworkUdpInitializeLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -29567,7 +29567,7 @@ rel32_targets = ["_strcpy_s=0x0068AD95", "?open@FileReaderOwner@th105@@QAE_NPBD@
 
 [units.network-winsock-base-destructor]
 kind = "probe"
-source = "src/network/NetworkWinsockConstructorRuntime.cpp"
+source = "src/network/transport/NetworkWinsockConstructorRuntime.cpp"
 object = "build/match-units/NetworkWinsockBaseDestructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -29579,7 +29579,7 @@ symbol_base = "??1NetworkWinsockPolymorphicBase@th105@@UAE@XZ"
 
 [units.exact-first-network-udp-lifetime]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockConstructorLinked.cpp"
+source = "src/network/transport/NetworkWinsockConstructorLinked.cpp"
 object = "build/match-units/ExactFirst_NetworkUdpLifetime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -33991,14 +33991,14 @@ rel32_targets = ["?compare@?$char_traits@D@std@@SAHPBD0I@Z=0x00405560"]
 
 [units.exact-first-network-udp-shutdown-linked]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockShutdown.cpp"
+source = "src/network/transport/NetworkWinsockShutdown.cpp"
 object = "build/match-units/ExactFirst_NetworkUdpShutdownLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_coff_sources = [
-  "src/network/NetworkWinsockPeerRemoval.cpp",
+  "src/network/transport/NetworkWinsockPeerRemoval.cpp",
   "src/platform/BattleThreadHandleRuntime.cpp",
 ]
 link_data_targets = [
@@ -34034,7 +34034,7 @@ rel32_targets = [
 
 [units.exact-first-network-peer-removal-linked]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockPeerRemovalLinked.cpp"
+source = "src/network/transport/NetworkWinsockPeerRemovalLinked.cpp"
 object = "build/match-units/ExactFirst_NetworkPeerRemovalLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -34066,13 +34066,13 @@ rel32_targets = [
 
 [units.exact-first-network-probe-thread-linked]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockProbeThread.cpp"
+source = "src/network/transport/NetworkWinsockProbeThread.cpp"
 object = "build/match-units/ExactFirst_NetworkProbeThreadLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-linked_coff_sources = ["src/network/NetworkWinsockPeerRemoval.cpp"]
+linked_coff_sources = ["src/network/transport/NetworkWinsockPeerRemoval.cpp"]
 link_import_targets = ["_sendto@24=0x006898CC"]
 link_data_targets = [
   "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",

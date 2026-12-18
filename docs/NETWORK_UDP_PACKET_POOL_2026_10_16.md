@@ -63,7 +63,7 @@ Three source facts recover all four:
 
 - `+0x14C` is the real `std::vector<NetworkReceiveAddress16>` used by the
   receive source, not a `vector<unsigned int>`. The 16-byte address type now
-  lives in `src/network/NetworkReceiveAddress.hpp`.
+  lives in `src/network/transport/NetworkReceiveAddress.hpp`.
 - `std::deque<unsigned int>::~deque()` keeps its ordinary ECX entry. This
   originally required COFF; the current CIL input preserves it through the
   exported `_Tidy` entry.
@@ -71,7 +71,7 @@ Three source facts recover all four:
   with inlining disabled (`src/library/NetworkWinsockTreeCleanup.cpp`).
   Instantiating the map destructors instead leaves both tree funclets in ESI.
 
-`src/network/NetworkWinsockConstructorLinked.cpp` declares those three
+`src/network/transport/NetworkWinsockConstructorLinked.cpp` declares those three
 instantiations `extern` and includes the runtime source. Both node allocations
 (`0x00412B7E`, `0x00412BEB`) replay to the folded `_Buynode` at `0x00413E80`,
 and the primary vtable binds to `.?AVCNetworkUDP@@`.

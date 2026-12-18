@@ -1,6 +1,6 @@
 #pragma once
 
-#include "network/NetworkWinsockReceiveView.hpp"
+#include "network/transport/NetworkWinsockReceiveView.hpp"
 
 typedef th105::NetworkReceivePeerMap::_Mybase ReceiveAdmissionTree;
 

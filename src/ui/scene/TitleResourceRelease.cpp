@@ -1,6 +1,6 @@
 #include "Title.hpp"
 #include "assets/ResourceHandleLookupRuntime.hpp"
-#include "network/NetworkUdpPacketPool.hpp"
+#include "network/transport/NetworkUdpPacketPool.hpp"
 #include "engine/D3DBackend.hpp"
 #include "audio/DirectSound.hpp"
 

@@ -25,7 +25,7 @@ ownership independently of the compiler/private ABI or comparison result.
 
 ## Complete behavior and source
 
-`src/network/NetworkWinsockSendClient.cpp` now contains the two senders, real
+`src/network/transport/NetworkWinsockSendClient.cpp` now contains the two senders, real
 thread entry, complete send loop and complete acquire/lookup/release members.
 The owner view names the already observed socket+28, preserving running+74,
 native token deque+168, packet manager+17C, event+1E0 and queue lock+1E4.
@@ -141,7 +141,7 @@ flag was changed.
 ## December 9: exact through the initializer's alignment (2026-12-09)
 
 Both functions are now canonical exact in `cross-v106a-network-winsock-send-client`
-after adding `src/network/NetworkWinsockRuntime.cpp` as CIL context, exporting the
+after adding `src/network/transport/NetworkWinsockRuntime.cpp` as CIL context, exporting the
 initializer (`preserve_public_members`) and binding its out-of-link callees, data
 and imports. Nothing in the send sources changed.
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../input/InputManager.hpp"
-#include "NetworkInputPacket.hpp"
+#include "network/packets/NetworkInputPacket.hpp"
 #include <deque>
 #include <stddef.h>
 

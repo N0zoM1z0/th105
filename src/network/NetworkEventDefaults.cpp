@@ -1,4 +1,4 @@
-#include "NetworkUdpEvent.hpp"
+#include "network/transport/NetworkUdpEvent.hpp"
 
 // Native INetworkUDPEventProc default callback policy. The physical base table
 // shares the three-word no-op and one-word no-op among multiple event slots.

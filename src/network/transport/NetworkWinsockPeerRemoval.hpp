@@ -1,7 +1,7 @@
 #pragma once
 
 #include "NetworkUdpEvent.hpp"
-#include "../engine/CriticalSectionWrapper.hpp"
+#include "engine/CriticalSectionWrapper.hpp"
 #include "platform/BattleThreadHandle.hpp"
 
 #include <map>

@@ -59,9 +59,9 @@ still realigns: `and esp,-8; sub esp,874`. Seeing the whole `CreateThread`
 path does not make LTCG trust the entry alignment (2026-12-09).
 
 The receive link now takes the connection-start implementation from
-[`NetworkWinsockConnectionStart.cpp`](../src/network/NetworkWinsockConnectionStart.cpp)
+[`NetworkWinsockConnectionStart.cpp`](../src/network/transport/NetworkWinsockConnectionStart.cpp)
 as ordinary COFF. It registers the checked owner and handoff with the
-worker in [`NetworkWinsockConnectionWorker.cpp`](../src/network/NetworkWinsockConnectionWorker.cpp).
+worker in [`NetworkWinsockConnectionWorker.cpp`](../src/network/transport/NetworkWinsockConnectionWorker.cpp).
 The receive caller passes all four stack arguments without exporting the
 start routine.
 

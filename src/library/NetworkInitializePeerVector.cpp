@@ -1,4 +1,4 @@
-#include "network/NetworkInitializePeer.hpp"
+#include "network/transport/NetworkInitializePeer.hpp"
 #include <vector>
 
 typedef std::vector<th105::NetworkInitializePeer20> InitializePeerVector;

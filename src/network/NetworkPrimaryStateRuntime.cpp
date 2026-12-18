@@ -1,7 +1,7 @@
-#include "NetworkWinsockSendClient.hpp"
+#include "network/transport/NetworkWinsockSendClient.hpp"
 #include "../engine/CriticalSectionWrapper.hpp"
 #include "../input/InputManager.hpp"
-#include "NetworkInputPacket.hpp"
+#include "network/packets/NetworkInputPacket.hpp"
 #include "NetworkBaseMembers.hpp"
 
 #include <deque>

@@ -96,7 +96,7 @@ Win32 stdcall thread entry, with no private register interface to invent.
 
 ## Complete recovered behavior
 
-`src/network/NetworkWinsockProbeThread.cpp` defines the initializer's existing
+`src/network/transport/NetworkWinsockProbeThread.cpp` defines the initializer's existing
 `network_udp_service_thread_416f40` symbol. Its method-specific owner view
 uses the reviewed native vector and 28-byte critical-section wrappers, and
 asserts every selected owner offset and the 32-byte peer width. It does not

@@ -1,4 +1,4 @@
-#include "NetworkReplayRequestPacket.hpp"
+#include "network/packets/NetworkReplayRequestPacket.hpp"
 #include <stddef.h>
 #include <string.h>
 

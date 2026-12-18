@@ -1,8 +1,8 @@
-#include "network/NetworkReceiveAddress.hpp"
-#include "network/NetworkReceiveLock.hpp"
-#include "network/NetworkUdpPacketPool.hpp"
-#include "network/NetworkWinsockPeerRemoval.hpp"
-#include "network/NetworkWinsockReceiveView.hpp"
+#include "network/transport/NetworkReceiveAddress.hpp"
+#include "network/transport/NetworkReceiveLock.hpp"
+#include "network/transport/NetworkUdpPacketPool.hpp"
+#include "network/transport/NetworkWinsockPeerRemoval.hpp"
+#include "network/transport/NetworkWinsockReceiveView.hpp"
 #include <map>
 #include <vector>
 #include <string.h>

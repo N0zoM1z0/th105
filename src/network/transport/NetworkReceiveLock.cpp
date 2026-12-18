@@ -1,4 +1,4 @@
-#include "network/NetworkReceiveLock.hpp"
+#include "network/transport/NetworkReceiveLock.hpp"
 
 namespace th105 {
 

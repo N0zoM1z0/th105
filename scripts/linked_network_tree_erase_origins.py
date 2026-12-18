@@ -56,7 +56,7 @@ def validate_spec(spec,selected,unit,target_sha):
         'tree erase whole typed selection differs')
     require(unit.get('kind')=='linked_candidate'and unit.get('profile')==core.PROFILE
         and unit.get('link_runtime')=='static'and unit.get('enable_gs')is True
-        and unit.get('source')=='src/network/NetworkWinsockConstructorRuntime.cpp'
+        and unit.get('source')=='src/network/transport/NetworkWinsockConstructorRuntime.cpp'
         and unit.get('linked_coff_sources')==['src/library/UnsignedIntList.cpp','src/library/UnsignedIntVector.cpp']
         and unit.get('preserve_public_members')==['?wait_for_exit@NetworkThreadHandleCtorView@th105@@QAEXXZ']
         and {f['address']for f in unit['functions']}=={'0x00413820','0x004138B0','0x00412B10','0x00412CC0','0x00413780'},

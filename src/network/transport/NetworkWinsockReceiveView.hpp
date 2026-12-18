@@ -1,8 +1,8 @@
 #pragma once
 
 #include "engine/CriticalSectionWrapper.hpp"
-#include "network/NetworkReceiveAddress.hpp"
-#include "network/NetworkUdpEvent.hpp"
+#include "network/transport/NetworkReceiveAddress.hpp"
+#include "network/transport/NetworkUdpEvent.hpp"
 #include <map>
 #include <vector>
 

@@ -1,5 +1,5 @@
-#include "network/NetworkWinsockReceiveView.hpp"
-#include "network/NetworkReceiveLock.hpp"
+#include "network/transport/NetworkWinsockReceiveView.hpp"
+#include "network/transport/NetworkReceiveLock.hpp"
 #include "platform/BattleThreadHandle.hpp"
 #include <string.h>
 #include <new>

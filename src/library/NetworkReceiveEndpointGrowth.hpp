@@ -1,6 +1,6 @@
 #pragma once
 
-#include "network/NetworkReceiveAddress.hpp"
+#include "network/transport/NetworkReceiveAddress.hpp"
 #include <vector>
 
 typedef std::vector<th105::NetworkReceiveAddress16> ReceiveAddresses;

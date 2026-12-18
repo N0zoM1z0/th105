@@ -1,9 +1,9 @@
-#include "NetworkSimplePackets.hpp"
-#include "NetworkSendState.hpp"
-#include "NetworkWinsockPeerRemoval.hpp"
-#include "NetworkWinsockSendClient.hpp"
+#include "network/packets/NetworkSimplePackets.hpp"
+#include "network/transport/NetworkSendState.hpp"
+#include "network/transport/NetworkWinsockPeerRemoval.hpp"
+#include "network/transport/NetworkWinsockSendClient.hpp"
 #include "../engine/CriticalSectionWrapper.hpp"
-#include "NetworkInputPacket.hpp"
+#include "network/packets/NetworkInputPacket.hpp"
 
 #include <stddef.h>
 

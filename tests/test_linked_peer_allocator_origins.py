@@ -61,7 +61,7 @@ class InitializeContextTests(unittest.TestCase):
         out=linked.network.extra_contexts(self.extra_fixture())
         self.assertIn('#include "library/NetworkInitializePeerGrowth.hpp"',out['initialize'])
         self.assertIn('#include "platform/BattleThreadHandle.hpp"',out['initialize'])
-        self.assertIn('#include "network/NetworkInitializePeer.hpp"',out['initialize'])
+        self.assertIn('#include "network/transport/NetworkInitializePeer.hpp"',out['initialize'])
         self.assertIn('reinterpret_cast<BattleThreadHandle *>(this)->wait_for_exit();',out['initialize'])
         self.assertNotIn('BattleThreadHandle::BattleThreadHandle() {}',out['initialize'])
     def test_missing_or_duplicate_initialize_wait_rejected(self):

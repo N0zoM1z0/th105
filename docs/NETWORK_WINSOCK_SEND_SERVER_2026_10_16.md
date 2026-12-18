@@ -55,7 +55,7 @@ side effects and this remaining return-type uncertainty are recorded separately.
 
 ## Complete behavior and native layout
 
-`src/network/NetworkWinsockSendClient.cpp` now contains both senders and the
+`src/network/transport/NetworkWinsockSendClient.cpp` now contains both senders and the
 complete acquire/release member definitions. Its method-focused CNetworkUDP
 view replaces the formerly opaque+FC..168 region with an untouched 12-byte
 prefix, native peer-record vector+108, untouched+118 bytes, critical wrapper

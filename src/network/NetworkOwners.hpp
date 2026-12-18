@@ -2,8 +2,8 @@
 
 #include "NetworkBaseMembers.hpp"
 #include "NetworkStateRecord.hpp"
-#include "NetworkUdpEvent.hpp"
-#include "NetworkWinsockOwner.hpp"
+#include "network/transport/NetworkUdpEvent.hpp"
+#include "network/transport/NetworkWinsockOwner.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "engine/CriticalSectionWrapper.hpp"
 #include <stddef.h>

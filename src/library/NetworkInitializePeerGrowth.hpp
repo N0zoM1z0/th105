@@ -2,7 +2,7 @@
 
 // VC8 checked-vector growth of the 32-byte UDP initialization records.
 // Reallocation copies from the old buffer; in-place moves keep the SDK entry.
-#include "network/NetworkInitializePeer.hpp"
+#include "network/transport/NetworkInitializePeer.hpp"
 #include <vector>
 
 typedef std::vector<th105::NetworkInitializePeer20> InitializePeers;

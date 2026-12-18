@@ -1,6 +1,6 @@
 #include "engine/CriticalSectionWrapper.hpp"
-#include "network/NetworkUdpPacketPool.hpp"
-#include "network/NetworkWinsockPeerRemoval.hpp"
+#include "network/transport/NetworkUdpPacketPool.hpp"
+#include "network/transport/NetworkWinsockPeerRemoval.hpp"
 #include <vector>
 #include <string.h>
 

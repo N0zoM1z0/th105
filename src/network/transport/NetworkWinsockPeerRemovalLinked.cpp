@@ -1,4 +1,4 @@
-#include "network/NetworkWinsockPeerRemoval.hpp"
+#include "network/transport/NetworkWinsockPeerRemoval.hpp"
 
 // LTCG entry for the peer-removal TU: the lookup calls the out-of-line
 // iterator increment, as the whole-program target does.

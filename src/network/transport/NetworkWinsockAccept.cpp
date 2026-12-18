@@ -1,5 +1,5 @@
-#include "network/NetworkUdpEvent.hpp"
-#include "network/NetworkReceiveLock.hpp"
+#include "network/transport/NetworkUdpEvent.hpp"
+#include "network/transport/NetworkReceiveLock.hpp"
 
 namespace th105 {
 struct NetworkAcceptAddress16 {

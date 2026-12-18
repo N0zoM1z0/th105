@@ -1,5 +1,5 @@
-#include "network/NetworkUdpPacketPool.hpp"
-#include "network/NetworkWinsockReceiveView.hpp"
+#include "network/transport/NetworkUdpPacketPool.hpp"
+#include "network/transport/NetworkWinsockReceiveView.hpp"
 #include <string.h>
 
 namespace th105 {

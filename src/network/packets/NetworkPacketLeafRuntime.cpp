@@ -1,9 +1,9 @@
-#include "NetworkWinsockSendClient.hpp"
+#include "network/transport/NetworkWinsockSendClient.hpp"
 #include "ui/connect/ConnectConfigFile.hpp"
 #include "NetworkInputPacket.hpp"
 #include "NetworkReplayRequestPacket.hpp"
 #include "NetworkReplayPacket.hpp"
-#include "../engine/CriticalSectionWrapper.hpp"
+#include "engine/CriticalSectionWrapper.hpp"
 
 #include <deque>
 #include <string.h>

@@ -1,6 +1,6 @@
-#include "network/NetworkWinsockPeerRemoval.hpp"
-#include "network/NetworkUdpPacketPool.hpp"
-#include "network/NetworkReceiveLock.hpp"
+#include "network/transport/NetworkWinsockPeerRemoval.hpp"
+#include "network/transport/NetworkUdpPacketPool.hpp"
+#include "network/transport/NetworkReceiveLock.hpp"
 
 namespace th105 {
 

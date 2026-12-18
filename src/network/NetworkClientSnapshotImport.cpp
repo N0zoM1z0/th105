@@ -1,7 +1,7 @@
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "engine/CriticalSectionWrapper.hpp"
 #include "input/InputSelection.hpp"
-#include "NetworkAckInfoPacket.hpp"
+#include "network/packets/NetworkAckInfoPacket.hpp"
 #include <deque>
 #include <stddef.h>
 namespace th105 {

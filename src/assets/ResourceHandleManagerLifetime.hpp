@@ -2,7 +2,7 @@
 
 // Concrete pointer-resource CHandleManager lifetimes.
 // Shared genuine critical-section member and original VC8 containers.
-#include "network/NetworkUdpPacketPool.hpp"
+#include "network/transport/NetworkUdpPacketPool.hpp"
 class CWaveBuffer;
 class CDSBuffer;
 struct IDirect3DTexture9;

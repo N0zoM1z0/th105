@@ -1,4 +1,4 @@
-#include "network/NetworkWinsockPeerRemoval.hpp"
+#include "network/transport/NetworkWinsockPeerRemoval.hpp"
 
 // Compiler-library context, excluded from authored progress. The peer lookup
 // calls the multimap iterator increment out of line with a private receiver.

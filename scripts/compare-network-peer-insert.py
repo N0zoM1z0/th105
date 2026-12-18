@@ -32,7 +32,7 @@ def build_node_control(unit):
     logic.require(source.count(marker) == 1, 'peer-node provider declaration site moved')
     main.write_text(source.replace(marker, PEER_NODE +
         'extern template PeerTreeNode *std::_Allocate(unsigned int, PeerTreeNode *);\n' + marker))
-    provider.write_text('''#include "network/NetworkWinsockReceiveView.hpp"
+    provider.write_text('''#include "network/transport/NetworkWinsockReceiveView.hpp"
 typedef th105::NetworkReceivePeerMap::_Mybase ReceiveAdmissionTree;
 ''' + PEER_NODE + '''
 // Both native internal calls pass a positive count, without a zero path.

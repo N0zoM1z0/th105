@@ -36,7 +36,7 @@ def validate_spec(spec,selected,unit,target_sha):
     require(a==dict(address='0x004179D0',size=82,symbol=SYMBOL,sha256=SHA)
         and selected[0]['address']==a['address'] and int(selected[0]['size'],0)==82,'packet deque target/type differs')
     require(unit.get('kind')=='linked_candidate' and unit.get('profile')==core.PROFILE
-        and unit.get('source')=='src/network/NetworkWinsockSendClient.cpp'
+        and unit.get('source')=='src/network/transport/NetworkWinsockSendClient.cpp'
         and unit.get('enable_gs') is True and unit.get('link_runtime')=='static'
         and unit.get('linked_coff_sources')==['src/library/UnsignedIntList.cpp','src/library/UnsignedIntDeque.cpp']
         and any(f.get('address')=='0x00417660' and f.get('symbol_base')==PARENT

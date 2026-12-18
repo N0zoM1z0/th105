@@ -1,7 +1,7 @@
 #include "engine/CriticalSectionWrapper.hpp"
-#include "NetworkAckInfoPacket.hpp"
-#include "NetworkReplayPacket.hpp"
-#include "NetworkReplayRequestPacket.hpp"
+#include "network/packets/NetworkAckInfoPacket.hpp"
+#include "network/packets/NetworkReplayPacket.hpp"
+#include "network/packets/NetworkReplayRequestPacket.hpp"
 #include <deque>
 #include <stddef.h>
 namespace th105 {

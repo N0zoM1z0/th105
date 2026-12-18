@@ -1,8 +1,8 @@
-#include "NetworkSimplePackets.hpp"
-#include "NetworkInputPacket.hpp"
-#include "NetworkReplayPacket.hpp"
+#include "network/packets/NetworkSimplePackets.hpp"
+#include "network/packets/NetworkInputPacket.hpp"
+#include "network/packets/NetworkReplayPacket.hpp"
 #include "../engine/CriticalSectionWrapper.hpp"
-#include "NetworkAckInfoPacket.hpp"
+#include "network/packets/NetworkAckInfoPacket.hpp"
 #include <deque>
 #include <stddef.h>
 

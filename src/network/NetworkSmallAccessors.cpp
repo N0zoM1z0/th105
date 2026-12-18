@@ -1,4 +1,4 @@
-#include "NetworkSendState.hpp"
+#include "network/transport/NetworkSendState.hpp"
 #include <deque>
 
 template __declspec(noinline) void std::deque<short>::_Tidy();

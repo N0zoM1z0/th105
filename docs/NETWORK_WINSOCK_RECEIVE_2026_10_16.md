@@ -17,7 +17,7 @@ loads that parameter into ECX, calls `41D7C0` at `41D7B4`, returns zero and
 executes RET4. The loop consumes ECX, has no explicit stack arguments and
 returns through plain RET. No custom register convention is needed here.
 
-Natural C++ in `src/network/NetworkWinsockReceiveThread.cpp` compiles to
+Natural C++ in `src/network/transport/NetworkWinsockReceiveThread.cpp` compiles to
 **14/14 canonical exact**, with the complete COFF extent and one named REL32
 replay. The socket+28/running+74/worker+64 fields agree with the separately
 reviewed Winsock constructor and shutdown.

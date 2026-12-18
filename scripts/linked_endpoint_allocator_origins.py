@@ -39,7 +39,7 @@ def validate_spec(spec,selected,units,target_sha):
     u=units[UNIT]
     require(u.get('kind')=='linked_candidate' and u.get('profile')==core.PROFILE
             and u.get('enable_gs')is True and u.get('link_runtime')=='static'
-            and u.get('source')=='src/network/NetworkWinsockReceiveLinked.cpp'
+            and u.get('source')=='src/network/transport/NetworkWinsockReceiveLinked.cpp'
             and '0x00415C10' in {f['address'] for f in u['functions']},
             'endpoint allocator needs the checked endpoint-list receive link')
     return u,a
