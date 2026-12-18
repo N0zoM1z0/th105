@@ -355,7 +355,7 @@ symbol_base = "AnimationObject_advance_frame_and_dispatch"
 
 [[units.cross-v106a-character-object-runtime.functions]]
 address = "0x004963A0"
-symbol_base = "?advance_state_six_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z"
+symbol_base = "?advance_state_six_counter_conditional@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z"
 
 [units.cross-v106a-input-cluster]
 kind = "probe"
@@ -484,7 +484,7 @@ rel32_targets = ["CollisionContext_accumulate_collision_extents=0x0046B3B0"]
 
 [[units.cross-v106a-character-object-runtime.functions]]
 address = "0x0064CD00"
-symbol_base = "advance_phase_counter_conditional"
+symbol_base = "?advance_phase_counter_conditional@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z"
 
 [units.cross-v106a-candidate-outcomes]
 kind = "probe"
@@ -19969,8 +19969,8 @@ symbol_base = "?dispatch_action_state@ReimuObject@reimu_object_model@th105@@UAEX
 owned_extent = true
 rel32_targets = [
   "?advance_frame_and_dispatch@AnimationObject@@QAEEXZ=0x004351C0",
-  "?advance_phase_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z=0x0064CD00",
-  "?advance_state_six_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z=0x004963A0",
+  "?advance_phase_counter_conditional@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z=0x0064CD00",
+  "?advance_state_six_counter_conditional@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z=0x004963A0",
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
   "?dispatch_character_wave_handle@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z=0x0045C030",
   "?dispatch_indexed_event_member@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z=0x004359F0",
@@ -22978,7 +22978,7 @@ rel32_targets = [
     "?replace_secondary@SakuyaObjectUpdateView@th105@@QAEXHMHHH@Z=0x00496420",
     "?release_secondary@SakuyaObjectUpdateView@th105@@QAEXXZ=0x004963F0",
     "?advance_frame_and_dispatch@AnimationObject@@QAEEXZ=0x004351C0",
-    "?advance_state_six_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z=0x004963A0",
+    "?advance_state_six_counter_conditional@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEEH@Z=0x004963A0",
     "?spawn_parented@SakuyaObjectUpdateView@th105@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
     "?set_secondary_alpha@SakuyaObjectUpdateView@th105@@QAEXE@Z=0x00496370",
     "?stage_surface_height@SakuyaObjectUpdateView@th105@@QAEMXZ=0x00435D60",

@@ -1,3 +1,4 @@
+#include "characters/RosterObjectPools.hpp"
 // Manual source hypothesis for JP1.06a SakuyaObject slot28, 4E0D30.
 #include "SakuyaObjectUpdate.hpp"
 #include "battle/GlobalBattlePairState.hpp"
@@ -6,7 +7,7 @@
 namespace th105 {
 #define AT(p,t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(p)+(o)))
 #define D(x) static_cast<double>(x)
-#define CORE reinterpret_cast<CharacterObjectRuntime *>(this)
+#define CORE reinterpret_cast< ::SakuyaObject *>(this)
 #define ANIMATION reinterpret_cast<AnimationObject *>(this)
 #define MOTION reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)
 #define MOVE() MOTION->set_velocity_polar(spawn_params[0],spawn_params[1])

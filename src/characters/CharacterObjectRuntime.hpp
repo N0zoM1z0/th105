@@ -23,8 +23,6 @@ struct CharacterObjectRuntime {
     short graze_count;
     short work_short_5;
 
-    unsigned char advance_state_six_counter_conditional(int limit);
-    unsigned char advance_phase_counter_conditional(int limit);
 };
 
 typedef char CheckCharacterObjectComponentF0Offset[

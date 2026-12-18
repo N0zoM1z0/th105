@@ -1727,7 +1727,7 @@ LINK_ALIASES = (
         '?shared_second@AyaActionStateView@th105@@QAECCM@Z',
         '?shared_second@SuikaActionStateView@th105@@QAECCM@Z',
     )),
-    *((view, '?advance_phase_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z') for view in (  # 0x0064CD00
+    *((view, object_helper('advance_phase_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x0064CD00
         '?advance_phase@AliceObjectUpdateView@th105@@QAEEH@Z',
         '?advance_phase@IkuObjectUpdateView@th105@@QAEEH@Z',
         '?advance_phase@KomachiObjectUpdateView@th105@@QAEEH@Z',
@@ -1755,7 +1755,7 @@ LINK_ALIASES = (
         '?yukari_atan@th105@@YAMMM@Z',
         '?yuyuko_atan@th105@@YAMMM@Z',
     )),
-    *((view, '?advance_state_six_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z') for view in (  # 0x004963A0
+    *((view, object_helper('advance_state_six_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x004963A0
         '?advance_six@AliceObjectUpdateView@th105@@QAEEH@Z',
         '?advance_six@IkuObjectUpdateView@th105@@QAEEH@Z',
         '?advance_six@KomachiObjectUpdateView@th105@@QAEEH@Z',

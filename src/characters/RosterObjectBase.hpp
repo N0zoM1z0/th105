@@ -51,4 +51,8 @@ public:
     void update_ping_pong_motion_and_periodic_spawn();
     unsigned char emit_repeated_effects_for_owner_state(int mode, int effect_200_count,
                                                         int effect_201_count);
+    // Count a graze (collision result 6) or a hit result (4 or 8); true once
+    // the count reaches limit, otherwise the result is cleared for another hit.
+    unsigned char advance_state_six_counter_conditional(int limit);
+    unsigned char advance_phase_counter_conditional(int limit);
 };

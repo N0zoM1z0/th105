@@ -1244,3 +1244,15 @@ instantiation symbols.
 
 Oracles: 17 affected units replay exact; the LTCG link keeps fifteen copies
 of each helper.
+
+### Object hit counters on CharacterObjectEx — 2026-12-18
+
+`advance_state_six_counter_conditional` and
+`advance_phase_counter_conditional` count a graze (collision result 6) or a
+hit result (4 or 8) in the object work words at +0x384 and +0x386 and clear
+the result while under a limit. Those words belong to `CharacterObjectEx`,
+so both are members of the template, instantiated per fighter like the
+other shared object helpers; their callers and bindings name each fighter's
+instantiation. `CharacterObjectRuntime` keeps no methods.
+
+Oracles: 23 affected units replay exact.

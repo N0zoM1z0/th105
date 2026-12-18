@@ -361,6 +361,12 @@ def main() -> int:
     for name, target in bound.items():
         if name in defined:
             continue
+        tm = re.match(r'\?(\w+)@\?\$CharacterObjectEx@V(\w+)@@V\2Object@@@@', target)
+        if tm and owner == f'{tm.group(2)}Object':
+            if tm.group(1) != name:
+                renames[name] = tm.group(1)
+            helper_keys[name] = target
+            continue
         om = re.match(r'\?(\w+)@(\w+)@(th105@)?@', target)
         owned = om and ((om.group(2) in ('Character', 'CharacterEx') and om.group(3))
                         or (om.group(2) in ('AttackObject', 'AnimationObject', 'AnimationObjectBase',

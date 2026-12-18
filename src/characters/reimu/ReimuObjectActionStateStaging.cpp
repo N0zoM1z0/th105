@@ -206,7 +206,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             if (_root_state.collision_result != 0) {
                 reinterpret_cast<float *>(spawn_params)[1] = 2.0f;
                 ++_root_state.work_short_2;
-                if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10)) {
+                if (reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(10)) {
                     select_sequence(2);
                     return;
                 }
@@ -276,7 +276,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             sprite_state.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], 35.0f);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(10);
             if (_root_state.collision_result == 1 || _root_state.collision_result == 9) {
                 reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                     set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], 2.0f);
@@ -304,7 +304,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             sprite_state.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], 35.0f);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(10);
             if (_root_state.collision_result == 2 || _root_state.collision_result == 1 || _root_state.collision_result == 9) {
                 reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                     set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], 2.0f);
@@ -364,7 +364,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
         }
         if (_root_state.sequence_index == 0 || _root_state.sequence_index == 1) {
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 10.0);
-            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(20))
+            if (reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(20))
                 _root_state.remaining_hits = 0;
             if (_root_state.sequence_time < 10 || static_cast<signed char>(_root_state.remaining_hits) > 0) {
                 sprite_state.motion.velocity_x = 20.0f;
@@ -402,7 +402,7 @@ advance_and_retire_on_completion:
         }
             sprite_state.motion.velocity_y = 5.0f;
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 5.0);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
             if (_root_state.sequence_time == 5 && sprite_state.position_y < 960.0) {
                 float copied[3] = {0.0f, 0.0f, 0.0f};
                 reinterpret_cast< ::ReimuObject *>(this)->
@@ -482,7 +482,7 @@ advance_and_retire_on_completion:
             if (_root_state.collision_result != 0) {
                 reinterpret_cast<float *>(spawn_params)[1] = 2.0f;
                 ++_root_state.work_short_2;
-                if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(20))
+                if (reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(20))
                     _root_state.remaining_hits = 0;
                 if (_root_state.remaining_hits == 0 || _root_state.collision_result == 4)
                     {
@@ -511,7 +511,7 @@ advance_and_retire_on_completion:
             if (_root_state.collision_result != 0) {
                 reinterpret_cast<float *>(spawn_params)[1] = 2.0f;
                 ++_root_state.work_short_2;
-                if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(20))
+                if (reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(20))
                     _root_state.remaining_hits = 0;
                 if (_root_state.remaining_hits == 0 || _root_state.collision_result == 4)
                     {
@@ -579,7 +579,7 @@ advance_and_retire_on_completion:
             sprite_state.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
-            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(15))
+            if (reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(15))
                 _root_state.remaining_hits = 0;
             if (_root_state.sequence_time % 4 == 0) {
                 float copied[3] = {sprite_state.rotation_z, 5.0f, 5.0f};
@@ -764,7 +764,7 @@ advance_and_retire_on_completion:
             }
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(30);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(30);
             if (_root_state.collision_result != 0)
                 {
             select_sequence(3);
@@ -791,7 +791,7 @@ advance_and_retire_on_completion:
             this->work_float_0 = static_cast<float>(this->work_float_0 - 0.25);
             if (this->work_float_0 < 0.0f)
                 this->work_float_0 = 0.0f;
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(3);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(3);
             if (_root_state.collision_result != 0) {
                 select_sequence(3);
                 return;
@@ -875,7 +875,7 @@ advance_and_retire_on_completion:
             --_root_state.active;
             return;
         }
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
             if (static_cast<signed char>(_root_state.remaining_hits) > 0) {
                 if (_root_state.collision_result == 4 || _root_state.collision_result == 8)
                     _root_state.collision_result = 0;
@@ -938,7 +938,7 @@ advance_and_retire_on_completion:
                 sprite_state.motion.velocity_x = static_cast<float>(sprite_state.motion.velocity_x + 2.5);
                 if (sprite_state.motion.velocity_x > -0.5f)
                     sprite_state.motion.velocity_x = -0.5f;
-                reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+                reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
                 if (_root_state.collision_result == 1 ||
                         (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 525 &&
                          *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 526) ||
@@ -946,7 +946,7 @@ advance_and_retire_on_completion:
                           *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 526) &&
                          *reinterpret_cast<short *>(_root_state.owner_character + 0x13e) >= 3))
                     _root_state.remaining_hits = 0;
-                reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
+                reinterpret_cast< ::ReimuObject *>(this)->advance_phase_counter_conditional(0);
             }
             if (_root_state.remaining_hits == 0 && _root_state.work_short_0 > 0) {
                 if (_root_state.work_short_0 == 1) {
@@ -1006,7 +1006,7 @@ advance_and_retire_on_completion:
                     if (sprite_state.motion.velocity_y < 1.0f)
                         sprite_state.motion.velocity_y = 1.0f;
                 }
-                reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+                reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
                 if (_root_state.collision_result == 1 ||
                         (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 525 &&
                          *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 526) ||
@@ -1014,7 +1014,7 @@ advance_and_retire_on_completion:
                           *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 526) &&
                          *reinterpret_cast<short *>(_root_state.owner_character + 0x13e) >= 3))
                     _root_state.remaining_hits = 0;
-                reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
+                reinterpret_cast< ::ReimuObject *>(this)->advance_phase_counter_conditional(0);
             }
             if (_root_state.remaining_hits == 0 && _root_state.work_short_0 > 0) {
                 if (_root_state.work_short_0 == 1) {
@@ -1186,7 +1186,7 @@ advance_and_retire_on_completion:
             --_root_state.active;
             return;
         }
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
             if (_root_state.collision_result != 0) {
                 ++_root_state.work_short_0;
                 if (_root_state.work_short_0 >= 6) {
@@ -1351,7 +1351,7 @@ advance_and_retire_on_completion:
             sprite_state.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(3);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(3);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0 && _root_state.collision_result != 1) {
                 float copied[3] = {-sprite_state.rotation_z, 0.0f, 2.0f};
                 reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
@@ -1958,7 +1958,7 @@ advance_and_retire_on_completion:
             --_root_state.active;
             return;
         }
-        reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+        reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
         if (_root_state.frame_timer == 0 && _root_state.frame_index == 1) {
             _root_state.collision_result = 0;
             _root_state.replace_secondary_animation(
@@ -2586,7 +2586,7 @@ advance_and_retire_on_completion:
             _root_state.color_red = static_cast<unsigned char>(_root_state.color_red - 15);
             break;
         case 3:
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
             sprite_state.position_x += static_cast<float>(sprite_state.facing) * sprite_state.motion.velocity_x;
             sprite_state.position_y += sprite_state.motion.velocity_y;
             if (sprite_state.position_x > 1380.0 || sprite_state.position_x < -100.0 || sprite_state.position_y > 1000.0 || sprite_state.position_y < -200.0) {
@@ -2642,8 +2642,8 @@ advance_and_retire_on_completion:
                 --_root_state.active;
                 return;
             }
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_phase_counter_conditional(0);
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (_root_state.sequence_time >= 40) {
@@ -3182,7 +3182,7 @@ advance_and_retire_on_completion:
         }
         switch (_root_state.sequence_index) {
         case 0: case 1: case 2:
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 10.0);
             if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0) {
                 packet_903_health[0] = 0.0f;
@@ -3314,7 +3314,7 @@ advance_and_retire_on_completion:
         }
         switch (_root_state.sequence_index) {
         case 0: case 1: case 2:
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 10.0);
             if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0 ||
                     static_cast<signed char>(_root_state.remaining_hits) <= 0) {
@@ -3505,8 +3505,8 @@ advance_and_retire_on_completion:
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 2.0);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_phase_counter_conditional(0);
             if (_root_state.collision_result != 0) {
                 if (_root_state.work_short_1 >= 10) {
                     _root_state.work_short_1 = 0;
@@ -3713,8 +3713,8 @@ advance_and_retire_on_completion:
                 reinterpret_cast<float *>(spawn_params)[1] = 4.0f;
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_phase_counter_conditional(0);
             if (_root_state.collision_result != 0) {
                 if (_root_state.work_short_1 >= 10) {
                     _root_state.work_short_1 = 0;
@@ -3911,7 +3911,7 @@ advance_and_retire_on_completion:
                 }
             }
             if (_root_state.work_short_0 == 1) {
-                reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+                reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
                 if (static_cast<float>(sprite_state.facing) * sprite_state.motion.velocity_x < 0.0 && sprite_state.position_x < 0.0) {
                     sprite_state.motion.velocity_x = -sprite_state.motion.velocity_x;
                     _root_state.remaining_hits = 1;
@@ -3966,7 +3966,7 @@ advance_and_retire_on_completion:
                 }
             }
             if (_root_state.work_short_0 == 1)
-                reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+                reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(0);
             if (_root_state.work_short_0 == 2) {
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -4187,7 +4187,7 @@ advance_and_retire_on_completion:
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 2.0);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(10);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0)
                 _root_state.work_short_0 = 1;
             if (_root_state.work_short_0 == 1) {
@@ -4212,7 +4212,7 @@ advance_and_retire_on_completion:
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z - 2.0);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(10);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0)
                 _root_state.work_short_0 = 1;
             if (_root_state.work_short_0 == 1) {
@@ -4238,7 +4238,7 @@ advance_and_retire_on_completion:
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 2.0);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(3);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(3);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0)
                 _root_state.work_short_0 = 1;
             if (_root_state.work_short_0 == 1) {
@@ -4264,7 +4264,7 @@ advance_and_retire_on_completion:
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z - 2.0);
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(3);
+            reinterpret_cast< ::ReimuObject *>(this)->advance_state_six_counter_conditional(3);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0)
                 _root_state.work_short_0 = 1;
             if (_root_state.work_short_0 == 1) {
