@@ -168,7 +168,7 @@ public:
     signed char skill_index;
     unsigned char unknown_025[0x03];
     unsigned collision_result;
-    unsigned char remaining_hits;
+    signed char remaining_hits;
     unsigned char unknown_02d;
     unsigned short hit_stop;
     unsigned char flag_030;

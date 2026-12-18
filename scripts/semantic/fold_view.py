@@ -96,6 +96,57 @@ def owner_members(owner: str):
     return expanded, slots
 
 
+def owner_header(owner: str) -> Path:
+    if owner in ROSTER:
+        return ROOT / 'src/characters' / owner.lower() / f'{owner}.hpp'
+    if owner in ('Character', 'CharacterEx'):
+        return ROOT / 'src/characters' / f'{owner}.hpp'
+    return ROOT / 'src/battle/animation/AttackObject.hpp'
+
+
+def hoist_inline_methods(text: str, view: str, place: bool = True):
+    """Turn methods defined inside the view's class body into out-of-class
+    `inline View::name` definitions right after the class."""
+    span = class_span(text, view)
+    if span is None:
+        return text if place else (text, [])
+    decl = text[span[0]:span[1]]
+    open_brace = decl.index('{') + 1
+    out, defs, i, depth = [decl[:open_brace]], [], open_brace, 1
+    head = re.compile(r'([ \t]*)(?:(?:public|private|protected)\s*:\s*)?((?:(?:static|inline|__forceinline|virtual)\s+)*'
+                      r'[\w:<>*&\s]+?\b(~?\w+)\s*\(([^;{}]*)\)\s*(const)?)\s*\{')
+    while i < len(decl):
+        m = head.match(decl, i) if depth == 1 else None
+        if m and m.group(3) not in ('if', 'for', 'while', 'switch'):
+            j, d = m.end(), 1
+            while d:
+                d += {'{': 1, '}': -1}.get(decl[j], 0)
+                j += 1
+            sig = m.group(2).strip()
+            name = m.group(3)
+            ret = re.sub(r'\s+', ' ', sig[:sig.rfind(name)]).strip()
+            ret = re.sub(r'^(?:(?:public|private|protected)\s*:\s*)+', '', ret)
+            params = m.group(4)
+            const = ' const' if m.group(5) else ''
+            body = decl[m.end() - 1:j]
+            out.append(f'\n    {ret} {name}({params}){const};')
+            prefix = '' if re.search(r'\b(?:inline|__forceinline)\b', ret) else 'inline '
+            def_params = re.sub(r'\s*=\s*[^,]+', '', params)
+            defs.append(f'{prefix}{ret} {view}::{name}({def_params}){const}\n{body}\n')
+            i = j
+            continue
+        ch = decl[i]
+        depth += {'{': 1, '}': -1}.get(ch, 0)
+        out.append(ch)
+        i += 1
+    new_decl = ''.join(out)
+    if not place:
+        return text[:span[0]] + new_decl + text[span[1]:], defs
+    if not defs:
+        return text
+    return text[:span[0]] + new_decl + '\n\n' + '\n'.join(defs) + text[span[1]:]
+
+
 def class_span(text: str, view: str):
     m = re.search(r'^(?:class|struct)\s+%s\b[^;{]*\{' % re.escape(view), text, re.M)
     if not m:
@@ -138,7 +189,17 @@ def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in sys.argv
     source, view, owner = ROOT / args[0], args[1], args[2]
-    text = source.read_text()
+    text = hoist_inline_methods(source.read_text(), view)
+    sibling = source.with_suffix('.hpp')
+    if class_span(text, view) is None and sibling.exists() and not dry:
+        # The view lives in the header: its inline helpers move to the source.
+        htext0 = sibling.read_text()
+        new_header, defs = hoist_inline_methods(htext0, view, place=False)
+        if defs:
+            sibling.write_text(new_header)
+            body_at = re.search(r'^\S[^\n;]*\b%s::\w+\s*\(' % re.escape(view), text, re.M)
+            insert = body_at.start() if body_at else len(text)
+            text = text[:insert] + '\n'.join(defs) + '\n' + text[insert:]
     vmembers, vslots = parse_class(report(source, view), view)
     omembers, oslots = owner_members(owner)
     by_offset: dict[int, list[tuple[str, str]]] = {}
@@ -163,8 +224,9 @@ def main() -> int:
     sizes = {'char': 1, 'signed char': 1, 'unsigned char': 1, 'short': 2, 'unsigned short': 2,
              'int': 4, 'unsigned': 4, 'unsigned int': 4, 'float': 4}
     arrays = []
-    header_text = ''.join((ROOT / 'src/characters' / h).read_text()
-                          for h in ('Character.hpp', 'CharacterEx.hpp', 'RosterFighters.hpp'))
+    header_text = ''.join(p.read_text() for p in (ROOT / 'src/characters/Character.hpp',
+                                                   ROOT / 'src/characters/CharacterEx.hpp',
+                                                   owner_header(owner)) if p.exists())
     starts = {n: o for o, t, n in omembers}
     for m in re.finditer(r'^\s*((?:signed |unsigned )?(?:char|short|int|float|unsigned))\s+(\w+)((?:\[\w+\])+);',
                          header_text, re.M):
@@ -329,8 +391,19 @@ def main() -> int:
         for old, fn in free_calls.items():
             line = re.sub(r'(?<![\w.>:])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', line)
             line = re.sub(r'(?<![\w.>:])%s\s*\(' % re.escape(old), f'{fn}(this, ', line)
-        return line
+        return fix_spawn_args(line)
     text = re.sub(r'^#define [^\n]*(?:\\\n[^\n]*)*', rename_macro, text, flags=re.M)
+    def drop_check_macros(t):
+        for mm in list(re.finditer(r'^#define (\w+)\(([^)]*)\)[^\n]*(?:\\\n[^\n]*)*', t, re.M)):
+            if 'offsetof(' in mm.group(0) and (re.search(r'\b%s\b' % re.escape(view), mm.group(0)) or
+                                               re.search(r'^%s\(\s*%s\b' % (re.escape(mm.group(1)), re.escape(view)), t, re.M)):
+                t = t.replace(mm.group(0) + '\n', '')
+                t = re.sub(r'^%s\([^\n]*\);?\n' % re.escape(mm.group(1)), '', t, flags=re.M)
+                t = re.sub(r'^#undef %s\n' % re.escape(mm.group(1)), '', t, flags=re.M)
+        return t
+    text = drop_check_macros(text)
+    if sibling.exists():
+        sibling.write_text(drop_check_macros(sibling.read_text()))
     # Delete the class and the offset checks that name it.
     if htext is None:
         span = class_span(text, view)
@@ -370,6 +443,48 @@ def main() -> int:
         text = text[:at] + '#include "characters/CharacterEx.hpp"\n\n' + text[at:]
     text = re.sub(r'\n{3,}', '\n\n', text).rstrip('\n') + '\n'
     source.write_text(text)
+
+    # Declare the moved helpers on the owner class.
+    oh = owner_header(owner)
+    otext = oh.read_text()
+    ospan = class_span(otext, owner)
+    owner_body = otext[ospan[0]:ospan[1]] if ospan else ''
+    additions = []
+    for name in sorted(defined):
+        final = owner_names.get(name, name)
+        if re.search(r'\b%s\s*\(' % re.escape(final), owner_body):
+            continue
+        for dm in re.finditer(r'^[ \t]*(?:(?:public|private|protected)\s*:\s*)?((?:(?!//)[^;{}\n:])*?\b%s\s*\([^;{}]*\)\s*(?:const)?)\s*;'
+                              % re.escape(name), decl, re.M | re.S):
+            line = re.sub(r'\s+', ' ', dm.group(1)).strip()
+            line = re.sub(r'\b%s(\s*\*)' % re.escape(view), r'Character\1', line)
+            line = re.sub(r'^(?:virtual|static)\s+', '', line)
+            if owner in ROSTER:
+                line = re.sub(r'\b(Character|CharacterEx|FighterSequenceSlot|AttackCandidate)\b', r'th105::\1', line)
+                line = line.replace('th105::th105::', 'th105::')
+            if f'    {line};' not in additions:
+                additions.append(f'    {line};')
+    known = {'th105', 'Character', 'CharacterEx', 'FighterSequenceSlot', 'AttackCandidate', 'void', 'int',
+             'char', 'short', 'float', 'double', 'unsigned', 'signed', 'const', 'bool', 'long'}
+    forwards = []
+    for k, line in enumerate(additions):
+        for t in set(re.findall(r'\b(\w+)\s*[*&]', line)) - known:
+            km = re.search(r'^\s*(struct|class)\s+%s\b' % re.escape(t), text + (sibling.read_text() if sibling.exists() else ''), re.M)
+            if km and owner in ROSTER:
+                forwards.append(f'{km.group(1)} {t};')
+                line = re.sub(r'(?<!::)\b%s\b' % re.escape(t), f'th105::{t}', line)
+        additions[k] = line
+    if forwards and owner in ROSTER:
+        first = otext.index('\n//') if '\n//' in otext else otext.index('\nclass')
+        block = '\nnamespace th105 {\n' + '\n'.join(sorted(set(forwards))) + '\n}\n'
+        otext = otext[:first] + block + otext[first:]
+        ospan = class_span(otext, owner)
+    if additions and ospan:
+        close = otext.rindex('};', ospan[0], ospan[1])
+        otext = otext[:close] + '\n'.join(additions) + '\n' + otext[close:]
+        oh.write_text(otext)
+        for a in additions:
+            print('declared', a.strip())
 
     # Exact-unit keys and link bindings.
     manifest = ROOT / 'config/match-units.toml'

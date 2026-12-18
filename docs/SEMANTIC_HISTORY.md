@@ -1073,3 +1073,27 @@ A fighter's own helpers can now be declared in its class; the large +0x28
 action-state roots need that, because their views carry inline helpers.
 
 Oracles: game bodies unchanged; 73 affected units replay exact.
+
+### Iku's action state on Iku; remaining hits are signed — 2026-12-18
+
+`Iku::update_slot_28` (0x0061FBC0 area, the +0x28 action-state root, about
+60 KB of code) is defined on `Iku`. Its view carried thirty-eight inline
+helpers (`middle_ring`, `emit_six_ring`, ...); they are `__forceinline`
+members of `Iku` now, declared in `Iku.hpp` and defined beside the root.
+`fold_view.py` does this generally: it hoists a view's in-class helpers out
+of the class (dropping default arguments from the definitions), declares
+every moved helper on the owner (all overloads), forward-declares the
+file-local types their signatures use, removes offset-check macros that
+name the view, and fixes spawn word arguments inside macros.
+
+Two facts settled on the way:
+
+- `AttackObjectState::remaining_hits` (+0x184) is `signed char`. Iku tests
+  `remaining_hits > 0` with a signed branch (`jle`); of the 49 views, 21
+  declared it signed and none of the 28 unsigned ones compares it
+  relationally.
+- Iku's short at +0x78C is the union's `word_78c`, not the dword
+  `expiry_flag` the tool matched by name.
+
+Oracles: 338 affected units replay exact; the LTCG link reallocates inside
+the root.

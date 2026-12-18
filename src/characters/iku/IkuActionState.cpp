@@ -1,4 +1,7 @@
 #include <stddef.h>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 namespace th105 {
 int __cdecl selector_random_roll(int limit);
@@ -9,9 +12,8 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 float __cdecl absolute_scalar_float(float value);
 extern int g_battle_difficulty;
 
-class IkuActionStateView;
-float __fastcall stage_surface_height_at_x(IkuActionStateView *fighter);
-int __fastcall is_y_at_or_below_stage_surface(IkuActionStateView *fighter);
+float __fastcall stage_surface_height_at_x(Character *fighter);
+int __fastcall is_y_at_or_below_stage_surface(Character *fighter);
 struct IkuEventPairView { void *set_global_pair(float first, float second); };
 struct IkuActionScratchView { void reset_transform(); };
 
@@ -25,152 +27,43 @@ struct IkuPeerView {
     short time_stop;
 };
 
-class IkuActionStateView {
-public:
-    virtual void scalar_delete_slot_00();
-    virtual int set_action_sequence_and_finalize(short action, int sequence);
-    virtual int set_action_and_finalize(short action);
-    virtual int select_sequence(int sequence);
-    virtual int reset_sequence();
-    virtual unsigned char next_sequence_block();
-    virtual int previous_sequence_block();
-    virtual int set_sequence_frame(short frame);
-    virtual unsigned char next_sequence_frame();
-    virtual int previous_sequence_frame();
-    virtual void pure_slot_28() = 0;
+} // namespace th105
 
-    void dispatch_character_wave_handle(unsigned index);
+__forceinline int Iku::signed_facing()
+{ return facing; }
 
-    unsigned char resolve_stage_surface_landing_transition();
-    int has_crossed_stage_surface_while_descending();
-    unsigned char advance_frame_and_dispatch();
-    void zero_velocity_acceleration();
-    void publish_texture_state(signed char index, short duration);
-    void face_opponent_and_flip_horizontal_velocity();
-    void finalize_sequence_entry(int outcome);
-    void copy_action_word_176_to_174();
-    void dispatch_indexed_event_member(unsigned index);
-    void dispatch_indexed_sequence_window(signed char index, int outcome, int token);
-    void advance_secondary_event_effect_cycle();
-    signed char set_shared_first_target(signed char enabled, float value);
-    signed char set_shared_second_target(signed char enabled, float value);
-    signed char set_shared_third_target(signed char enabled, float value);
-    void emit_fighter_effect_433cc0(int effect, float x, float y, unsigned char direction, int trailing);
-    int spawn_owned_object_via_manager(
-        int object_id, float x, float y, signed char direction, int variant,
-        const void *payload, int count);
+__forceinline signed char Iku::reverse_facing()
+{ return static_cast<signed char>(-facing); }
 
-    void consume_spirit(short amount, int floor_value);
-    int charge_card_gauge(int amount);
+__forceinline unsigned Iku::random_roll(int limit)
+{ return static_cast<unsigned>(selector_random_roll(limit)); }
 
-    void dispatch_action_state_vslot28();
-    void update_common_action_state();
-    unsigned char try_dispatch_directional_action_208_210(int option);
-
-    unsigned char reserved_004[0xe8];
-    float position_x;
-    float position_y;
-    float velocity_x;
-    float velocity_y;
-    unsigned char reserved_0fc[4];
-    float acceleration_y;
-    signed char facing;
-    unsigned char reserved_105[0x0b];
-    unsigned char color_blue;
-    unsigned char color_green;
-    unsigned char color_red;
-    unsigned char reserved_113[0x29];
-    short current_action;
-    short sequence_index;
-    short frame_index;
-    short frame_timer;
-    int sequence_time;
-    unsigned char reserved_148[0x28];
-    IkuPeerView *opponent;
-    short health;
-    unsigned char reserved_176[6];
-    unsigned char skill_index;
-    unsigned char reserved_17d[3];
-    int collision_result;
-    signed char remaining_hits;
-    unsigned char reserved_185;
-    short hit_stop;
-    unsigned char reserved_188[0x2f6];
-    unsigned char landing_slide;
-    unsigned char reserved_47f[3];
-    short spirit;
-    unsigned char reserved_484[6];
-    short pending_time_stop;
-    unsigned char reserved_48c[0x1c];
-    short melee_invulnerable_time;
-    unsigned char reserved_4aa[2];
-    short bullet_invulnerable_time;
-    short graze_time;
-    unsigned char reserved_4b0[8];
-    int weather;
-    unsigned char reserved_4bc[0x14a];
-    signed char skill_level_2;
-    unsigned char reserved_607[0x4e];
-    unsigned char byte_655;
-    unsigned char reserved_656[0x5e];
-    int input_horizontal;
-    int input_vertical;
-    int input_a;
-    int input_b;
-    int input_c;
-    int input_d;
-    unsigned char reserved_6cc[0x60];
-    unsigned char fighter_category;
-    unsigned char reserved_72d[3];
-    short work_short_0;
-    short work_short_1;
-    short work_short_2;
-    short work_short_3;
-    short work_short_4;
-    unsigned char reserved_73a[2];
-    float work_float_0;
-    float work_float_1;
-    float work_float_2;
-    unsigned char reserved_748[8];
-    unsigned char work_flag_0;
-    unsigned char work_flag_1;
-    unsigned char reserved_752[0x12];
-    short control_word_0;
-    short control_word_1;
-    short control_delay;
-    short control_phase;
-    short control_step;
-    unsigned char reserved_76e[0x1e];
-    short expiry_flag;
-    unsigned char reserved_78e[0x12];
-    short default_center_x;
-    short default_center_y;
-    unsigned char reserved_7a4[0x0c];
-    short word_7b0;
-    short word_7b2;
-    float field_7b4;
-
-private:
-    __forceinline int signed_facing() { return facing; }
-    __forceinline signed char reverse_facing() { return static_cast<signed char>(-facing); }
-    __forceinline unsigned random_roll(int limit) { return static_cast<unsigned>(selector_random_roll(limit)); }
-    __forceinline bool sequence_entry(short sequence) {
+__forceinline bool Iku::sequence_entry(short sequence)
+{
         return sequence_time == 0 && frame_timer == 0
             && frame_index == 0 && sequence_index == sequence;
     }
-    __forceinline void advance_or_action(short action) {
+
+__forceinline void Iku::advance_or_action(short action)
+{
         if (advance_frame_and_dispatch())
-            set_action_and_finalize(action);
+            set_action(action);
     }
-    __forceinline void begin_effect() {
+
+__forceinline void Iku::begin_effect()
+{
         pending_time_stop = 40;
         dispatch_indexed_event_member(23);
     }
-    __forceinline void finish_effect(int outcome) {
+
+__forceinline void Iku::finish_effect(int outcome)
+{
         dispatch_indexed_sequence_window(0, outcome, 60);
         advance_secondary_event_effect_cycle();
     }
-    __forceinline void emit_860_triplet(bool reverse_first) {
+
+__forceinline void Iku::emit_860_triplet(bool reverse_first)
+{
         dispatch_character_wave_handle(14);
         float payload[3];
         payload[0] = static_cast<float>(random_roll(360));
@@ -178,15 +71,17 @@ private:
         payload[2] = 0.0f;
         spawn_owned_object_via_manager(860, position_x,
             static_cast<float>(position_y + 275.0),
-            reverse_first ? reverse_facing() : facing, 1, payload, 3);
+            reverse_first ? reverse_facing() : facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
         payload[2] = 5.0f;
         spawn_owned_object_via_manager(860, position_x,
-            static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
+            static_cast<float>(position_y + 275.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
         payload[2] = 6.0f;
         spawn_owned_object_via_manager(860, position_x,
-            static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
+            static_cast<float>(position_y + 275.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
     }
-    __forceinline void emit_six_ring(float speed, bool ahead, float *payload) {
+
+__forceinline void Iku::emit_six_ring(float speed, bool ahead, float *payload)
+{
         for (int angle = 0; angle < 360; angle += 60) {
             unsigned roll = random_roll(30);
             payload[0] = static_cast<float>(angle + 30.0 + static_cast<float>(roll));
@@ -195,19 +90,23 @@ private:
             if (payload[0] >= 0.0f && payload[0] <= 180.0f) {
                 spawn_owned_object_via_manager(815,
                     ahead ? static_cast<float>(signed_facing() * 55) + position_x : position_x,
-                    position_y, facing, 1, payload, 3);
+                    position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             } else {
                 spawn_owned_object_via_manager(815,
                     ahead ? static_cast<float>(signed_facing() * 55) + position_x : position_x,
-                    position_y, facing, -1, payload, 3);
+                    position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
     }
-    __forceinline void emit_six_ring(float speed, bool ahead) {
+
+__forceinline void Iku::emit_six_ring(float speed, bool ahead)
+{
         float payload[3];
         emit_six_ring(speed, ahead, payload);
     }
-    __forceinline void emit_920_ring(float speed, double offset, float *payload) {
+
+__forceinline void Iku::emit_920_ring(float speed, double offset, float *payload)
+{
         // Unlike the integer ring above, the target stores this loop carrier
         // as float and increments it with a floating addition.
         for (float ray = 0.0f; ray < 12.0f; ray += 1.0f) {
@@ -215,23 +114,29 @@ private:
             payload[1] = speed;
             payload[2] = 7.0f;
             spawn_owned_object_via_manager(920, position_x,
-                static_cast<float>(position_y + 100.0), facing, 1, payload, 3);
+                static_cast<float>(position_y + 100.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
     }
-    __forceinline void clamp_x(float upper, float lower) {
+
+__forceinline void Iku::clamp_x(float upper, float lower)
+{
         if (velocity_x > upper) velocity_x = upper;
         if (velocity_x < lower) velocity_x = lower;
     }
-    __forceinline void clamp_y(float upper, float lower) {
+
+__forceinline void Iku::clamp_y(float upper, float lower)
+{
         if (velocity_y > upper) velocity_y = upper;
         if (velocity_y < lower) velocity_y = lower;
     }
-    __forceinline void steer(bool fixed_limit) {
+
+__forceinline void Iku::steer(bool fixed_limit)
+{
         ++work_short_2;
-        float x = static_cast<float>(signed_facing()) * (opponent->position_x - position_x);
+        float x = static_cast<float>(signed_facing()) * (attack_state.opponent->position_x - position_x);
         // Keep X's rounded argument ahead of Y evaluation. The peer Y field
         // is a reference, without an accessor-return temporary.
-        const float &peer_y = opponent->position_y;
+        const float &peer_y = attack_state.opponent->position_y;
         work_float_2 = -atan2_degrees(static_cast<float>(peer_y - position_y), x);
         // Raw code uses FCHS twice, with no subtraction/decrement by one.
         velocity_x = static_cast<float>(
@@ -257,21 +162,26 @@ private:
         }
         face_opponent_and_flip_horizontal_velocity();
     }
-    __forceinline void restore_surface_motion() {
+
+__forceinline void Iku::restore_surface_motion()
+{
         position_y = stage_surface_height_at_x(this);
         zero_velocity_acceleration();
     }
-    __forceinline void emit_object818(float *payload) {
+
+__forceinline void Iku::emit_object818(float *payload)
+{
         // The target rounds each coordinate to float before passing it. Keep
         // signed facing for the offset and its raw byte for the direction.
         spawn_owned_object_via_manager(
             818, static_cast<float>(static_cast<signed char>(facing) * 99)
                      + position_x,
             static_cast<float>(position_y + 145.0),
-            facing, 1, payload, 3);
+            facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
     }
 
-    __forceinline void emit_object818_phase(int count) {
+__forceinline void Iku::emit_object818_phase(int count)
+{
         if (work_short_1 % 6 == 0 && work_short_2 < count) {
             float payload[3];
             payload[2] = 0.0f;
@@ -310,31 +220,40 @@ private:
         ++work_short_1;
     }
 
-    __forceinline void start_object818_emission(bool second_variant) {
+__forceinline void Iku::start_object818_emission(bool second_variant)
+{
         work_short_0 = 1;
         consume_spirit(200, 120);
         // 566/568 publish +180 before the scaled-counter helper; 565/567
         // publish it afterwards. Preserve the observed call/store ordering.
         if (second_variant)
-            collision_result = 1;
+            attack_state.collision_result = 1;
         charge_card_gauge(50);
         if (!second_variant)
-            collision_result = 1;
+            attack_state.collision_result = 1;
         dispatch_character_wave_handle(18);
     }
-    __forceinline void advance_spell_frame() {
+
+__forceinline void Iku::advance_spell_frame()
+{
         if (advance_frame_and_dispatch())
-            set_action_and_finalize(0);
+            set_action(0);
     }
-    __forceinline void begin_spell_effect() {
+
+__forceinline void Iku::begin_spell_effect()
+{
         pending_time_stop = 40;
         dispatch_indexed_event_member(23);
     }
-    __forceinline void finish_spell_effect(int outcome) {
+
+__forceinline void Iku::finish_spell_effect(int outcome)
+{
         dispatch_indexed_sequence_window(0, outcome, 60);
         advance_secondary_event_effect_cycle();
     }
-    __forceinline void emit_object860_triplet(bool reverse_first) {
+
+__forceinline void Iku::emit_object860_triplet(bool reverse_first)
+{
         dispatch_character_wave_handle(14);
         float payload[3];
         payload[0] = static_cast<float>(random_roll(360));
@@ -342,23 +261,27 @@ private:
         payload[2] = 0.0f;
         spawn_owned_object_via_manager(860, position_x,
             static_cast<float>(position_y + 275.0),
-            reverse_first ? reverse_facing() : facing, 1, payload, 3);
+            reverse_first ? reverse_facing() : facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
         payload[2] = 5.0f;
         spawn_owned_object_via_manager(860, position_x,
-            static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
+            static_cast<float>(position_y + 275.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
         payload[2] = 6.0f;
         spawn_owned_object_via_manager(860, position_x,
-            static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
+            static_cast<float>(position_y + 275.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
     }
-    __forceinline void emit_upper_object(int object, float *payload) {
+
+__forceinline void Iku::emit_upper_object(int object, float *payload)
+{
         spawn_owned_object_via_manager(object,
             static_cast<float>(signed_facing() * 99) + position_x,
             static_cast<float>(position_y + 145.0),
-            facing, 1, payload, 3);
+            facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
     }
-    __forceinline void emit_813_aimed(int variant) {
-        float x = static_cast<float>(signed_facing()) * (opponent->position_x - position_x);
-        const float &peer_y = opponent->position_y;
+
+__forceinline void Iku::emit_813_aimed(int variant)
+{
+        float x = static_cast<float>(signed_facing()) * (attack_state.opponent->position_x - position_x);
+        const float &peer_y = attack_state.opponent->position_y;
         work_float_2 = -atan2_degrees(static_cast<float>(peer_y - position_y), x);
         if (variant == 1) {
             if (work_float_2 < -60.0) work_float_2 = -60.0f;
@@ -373,37 +296,49 @@ private:
         charge_card_gauge(50);
         float payload[3] = {variant == 1 ? -45.0f : variant == 2 ? 45.0f : 0.0f, 17.5f, 0.0f};
         emit_upper_object(813, payload);
-        collision_result = 1;
+        attack_state.collision_result = 1;
         dispatch_character_wave_handle(14);
         consume_spirit(200, 120);
     }
-    __forceinline void emit_823(bool second, bool wave_first) {
+
+__forceinline void Iku::emit_823(bool second, bool wave_first)
+{
         float payload[3] = {second ? -2.0f : 2.0f, 0.0f, 2.0f};
         emit_upper_object(823, payload);
-        collision_result = 1;
+        attack_state.collision_result = 1;
         // Only airborne573 publishes the wave before the scaled counter.
         if (wave_first) dispatch_character_wave_handle(22);
         charge_card_gauge(50);
         if (!wave_first) dispatch_character_wave_handle(22);
         consume_spirit(200, 120);
     }
-    __forceinline bool middle_frame(short frame) {
+
+__forceinline bool Iku::middle_frame(short frame)
+{
         return frame_timer == 0 && frame_index == frame;
     }
-    __forceinline void middle_decelerate(double amount) {
+
+__forceinline void Iku::middle_decelerate(double amount)
+{
         velocity_x = static_cast<float>(velocity_x - amount);
         if (velocity_x < 0.0f) velocity_x = 0.0f;
     }
-    __forceinline void middle_cost(int floor, int scaled) {
+
+__forceinline void Iku::middle_cost(int floor, int scaled)
+{
         consume_spirit(200, floor);
         charge_card_gauge(scaled);
     }
-    __forceinline void spawn_middle(int object, int ahead, double height, float *payload) {
+
+__forceinline void Iku::spawn_middle(int object, int ahead, double height, float *payload)
+{
         spawn_owned_object_via_manager(object,
             ahead == 0 ? position_x : static_cast<float>(signed_facing() * ahead) + position_x,
-            static_cast<float>(position_y + height), facing, 1, payload, 3);
+            static_cast<float>(position_y + height), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
     }
-    __forceinline void middle_ring(int object, int ahead, float speed, bool on_surface, float *payload) {
+
+__forceinline void Iku::middle_ring(int object, int ahead, float speed, bool on_surface, float *payload)
+{
         for (int angle = 0; angle < 360; angle += 60) {
             unsigned roll = random_roll(30);
             payload[0] = static_cast<float>(angle + 30.0 + static_cast<float>(roll));
@@ -413,30 +348,36 @@ private:
                 spawn_owned_object_via_manager(object,
                     ahead == 0 ? position_x : static_cast<float>(signed_facing() * ahead) + position_x,
                     on_surface ? stage_surface_height_at_x(this) : position_y,
-                    facing, 1, payload, 3);
+                    facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             } else {
                 spawn_owned_object_via_manager(object,
                     ahead == 0 ? position_x : static_cast<float>(signed_facing() * ahead) + position_x,
                     on_surface ? stage_surface_height_at_x(this) : position_y,
-                    facing, -1, payload, 3);
+                    facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
     }
-    __forceinline void middle_ring(int object, int ahead, float speed, bool on_surface) {
+
+__forceinline void Iku::middle_ring(int object, int ahead, float speed, bool on_surface)
+{
         float payload[3];
         middle_ring(object, ahead, speed, on_surface, payload);
     }
-    __forceinline void middle_fan800(int ahead, double height, double first, int step, int limit) {
+
+__forceinline void Iku::middle_fan800(int ahead, double height, double first, int step, int limit)
+{
         float payload[3] = {0.0f, 8.0f, 0.0f};
         for (int ray = 0; ray < limit; ray += step) {
             payload[0] = static_cast<float>(first - ray);
             spawn_owned_object_via_manager(800,
                 static_cast<float>(signed_facing() * ahead) + position_x,
                 static_cast<float>(position_y + height),
-                facing, 1, payload, 3);
+                facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
     }
-    __forceinline void middle_scatter801(bool second_sequence) {
+
+__forceinline void Iku::middle_scatter801(bool second_sequence)
+{
         float payload[3] = {second_sequence ? 15.0f : 10.0f, 35.0f, 3.0f};
         spawn_middle(801, 70, 140.0, payload);
         payload[0] = second_sequence ? 0.0f : -10.0f;
@@ -451,7 +392,8 @@ private:
         }
     }
 
-    __forceinline void opening_brake(double amount, bool clear_motion) {
+__forceinline void Iku::opening_brake(double amount, bool clear_motion)
+{
         if (velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - amount);
             if (velocity_x < 0.0f) {
@@ -470,14 +412,18 @@ private:
             }
         }
     }
-    __forceinline void opening_periodic_effect(bool reverse) {
+
+__forceinline void Iku::opening_periodic_effect(bool reverse)
+{
         emit_fighter_effect_433cc0(124,
             static_cast<float>((static_cast<double>(position_x) + 50.0) - static_cast<float>(mt19937_next_u32() % 100U)),
             static_cast<float>(mt19937_next_u32() % 200U) + position_y,
             reverse ? static_cast<unsigned char>(reverse_facing()) : static_cast<unsigned char>(facing),
             1);
     }
-    __forceinline void opening_effect_pair(bool reverse, bool ahead, double height) {
+
+__forceinline void Iku::opening_effect_pair(bool reverse, bool ahead, double height)
+{
         emit_fighter_effect_433cc0(125,
             ahead ? static_cast<float>(signed_facing() * 80) + position_x : position_x,
             static_cast<float>(position_y + height),
@@ -486,55 +432,58 @@ private:
             reverse ? static_cast<unsigned char>(reverse_facing()) : static_cast<unsigned char>(facing), 1);
         dispatch_indexed_event_member(31);
     }
-    __forceinline void opening_face_and_select_exit(int sequence) {
-        if (facing == 1) {
-            if (position_x > opponent->position_x) {
-                facing = -1;
-                velocity_x = -velocity_x;
-                select_sequence(sequence);
-            } else {
-                select_sequence(sequence);
-            }
-        } else {
-            if (position_x < opponent->position_x) {
-                facing = reverse_facing();
-                velocity_x = -velocity_x;
-                select_sequence(sequence);
-            } else {
-                select_sequence(sequence);
-            }
-        }
-    }
-    __forceinline void opening_face_and_select_exit_frame(int sequence) {
-        if (facing == 1) {
-            if (position_x > opponent->position_x) {
-                facing = -1;
-                velocity_x = -velocity_x;
-                select_sequence(sequence);
-                set_sequence_frame(work_short_0);
-            } else {
-                select_sequence(sequence);
-                set_sequence_frame(work_short_0);
-            }
-        } else {
-            if (position_x < opponent->position_x) {
-                facing = reverse_facing();
-                velocity_x = -velocity_x;
-                select_sequence(sequence);
-                set_sequence_frame(work_short_0);
-            } else {
-                select_sequence(sequence);
-                set_sequence_frame(work_short_0);
-            }
-        }
-    }
-};
 
-void IkuActionStateView::dispatch_action_state_vslot28()
+__forceinline void Iku::opening_face_and_select_exit(int sequence)
+{
+        if (facing == 1) {
+            if (position_x > attack_state.opponent->position_x) {
+                facing = -1;
+                velocity_x = -velocity_x;
+                select_sequence(sequence);
+            } else {
+                select_sequence(sequence);
+            }
+        } else {
+            if (position_x < attack_state.opponent->position_x) {
+                facing = reverse_facing();
+                velocity_x = -velocity_x;
+                select_sequence(sequence);
+            } else {
+                select_sequence(sequence);
+            }
+        }
+    }
+
+__forceinline void Iku::opening_face_and_select_exit_frame(int sequence)
+{
+        if (facing == 1) {
+            if (position_x > attack_state.opponent->position_x) {
+                facing = -1;
+                velocity_x = -velocity_x;
+                select_sequence(sequence);
+                set_sequence_frame(work_short_0);
+            } else {
+                select_sequence(sequence);
+                set_sequence_frame(work_short_0);
+            }
+        } else {
+            if (position_x < attack_state.opponent->position_x) {
+                facing = reverse_facing();
+                velocity_x = -velocity_x;
+                select_sequence(sequence);
+                set_sequence_frame(work_short_0);
+            } else {
+                select_sequence(sequence);
+                set_sequence_frame(work_short_0);
+            }
+        }
+    }
+
+void Iku::update_slot_28()
 {
     default_center_x = 0;
     default_center_y = 117;
-    if (health <= 0 || opponent->health < 0) word_7b0 = 0;
+    if (attack_state.health <= 0 || attack_state.opponent->attack_state.health < 0) word_7b0 = 0;
     if (word_7b0 > 0) --word_7b0;
     if (current_action > 149 && current_action < 159 && work_flag_1 == 0) {
         work_flag_1 = 1;
@@ -551,7 +500,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 static_cast<float>(position_y + 136.0), facing, 1, 0, 0);
         }
     }
-    if (hit_stop != 0 || opponent->time_stop != 0) return;
+    if (attack_state.hit_stop != 0 || attack_state.opponent->time_stop != 0) return;
     switch (current_action) {
     case 0: {
         resolve_stage_surface_landing_transition();
@@ -567,7 +516,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (!landing_slide) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         if (advance_frame_and_dispatch() && frame_index == 0) {
-            set_action_and_finalize(2);
+            set_action(2);
         }
         return;
     }
@@ -586,7 +535,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (!landing_slide) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         if (advance_frame_and_dispatch() && frame_index == 0) {
-            set_action_and_finalize(0);
+            set_action(0);
         }
         return;
     }
@@ -611,7 +560,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action_and_finalize(10); { restore_surface_motion(); return; }
+                set_action(10); { restore_surface_motion(); return; }
             }
         }
         advance_frame_and_dispatch();
@@ -631,7 +580,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action_and_finalize(10); { restore_surface_motion(); return; }
+                set_action(10); { restore_surface_motion(); return; }
             }
         }
         advance_frame_and_dispatch();
@@ -651,7 +600,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action_and_finalize(10); { restore_surface_motion(); return; }
+                set_action(10); { restore_surface_motion(); return; }
             }
         }
         advance_frame_and_dispatch();
@@ -666,15 +615,15 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 9: {
         if (acceleration_y == 0.0f) acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action_and_finalize(10); restore_surface_motion(); return; }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         break;
     }
 
     case 10: {
         resolve_stage_surface_landing_transition(); zero_velocity_acceleration();
         if (advance_frame_and_dispatch()) {
-            if (input_vertical == 0) { set_action_and_finalize(0); return; }
-            set_action_and_finalize(2); return;
+            if (input_vertical == 0) { set_action(0); return; }
+            set_action(2); return;
         }
         return;
     }
@@ -687,15 +636,15 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
-                set_action_and_finalize(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
+                set_action(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
                 return;
             }
-            set_action_and_finalize(0);
-            if (input_vertical > 0) set_action_and_finalize(1);
+            set_action(0);
+            if (input_vertical > 0) set_action(1);
         }
         if (sequence_index == 2 && frame_index == 3 && frame_timer == 0) {
-            if (position_x > opponent->position_x) facing = -1;
-            if (position_x < opponent->position_x) facing = 1;
+            if (position_x > attack_state.opponent->position_x) facing = -1;
+            if (position_x < attack_state.opponent->position_x) facing = 1;
         }
         if (sequence_entry(1)) velocity_x = 14.5f;
         return;
@@ -709,15 +658,15 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
-                set_action_and_finalize(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
+                set_action(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
                 return;
             }
-            set_action_and_finalize(0);
-            if (input_vertical > 0) set_action_and_finalize(1);
+            set_action(0);
+            if (input_vertical > 0) set_action(1);
         }
         if (sequence_index == 2 && frame_index == 3 && frame_timer == 0) {
-            if (position_x > opponent->position_x) facing = -1;
-            if (position_x < opponent->position_x) facing = 1;
+            if (position_x > attack_state.opponent->position_x) facing = -1;
+            if (position_x < attack_state.opponent->position_x) facing = 1;
         }
         if (sequence_entry(1)) velocity_x = -14.5f;
         return;
@@ -728,15 +677,15 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
-                set_action_and_finalize(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
+                set_action(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
                 return;
             }
-            set_action_and_finalize(0);
-            if (input_vertical > 0) set_action_and_finalize(1);
+            set_action(0);
+            if (input_vertical > 0) set_action(1);
         }
         if (sequence_index == 0 && frame_index == 5 && frame_timer == 0) {
-            if (position_x > opponent->position_x) facing = -1;
-            if (position_x < opponent->position_x) facing = 1;
+            if (position_x > attack_state.opponent->position_x) facing = -1;
+            if (position_x < attack_state.opponent->position_x) facing = 1;
         }
 
         return;
@@ -750,12 +699,12 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) opening_periodic_effect(false);
             if (input_vertical < 0) {
-                if (signed_facing() * input_horizontal > 0) { set_action_and_finalize(212); return; }
-                set_action_and_finalize(211); return;
+                if (signed_facing() * input_horizontal > 0) { set_action(212); return; }
+                set_action(211); return;
             }
             ++work_short_0;
             if ((signed_facing() * input_horizontal <= 0 && work_short_0 > (1)) || work_short_0 > 45) {
-                set_action_and_finalize(204); return;
+                set_action(204); return;
             }
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
@@ -779,7 +728,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 velocity_y = 0.0f; position_y = stage_surface_height_at_x(this); select_sequence(3); return;
             }
         }
-        if (advance_frame_and_dispatch()) { set_action_and_finalize(0); velocity_x = 0.0f; return; }
+        if (advance_frame_and_dispatch()) { set_action(0); velocity_x = 0.0f; return; }
         if (sequence_entry(1)) {
             ++work_short_0; velocity_x = -8.5f; velocity_y = 4.0f;
             acceleration_y = 0.5f;
@@ -791,7 +740,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 202: {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action_and_finalize(10); return;
+            zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(10); return;
         }
         if (word_7b0 > 0) melee_invulnerable_time = 2;
         if ((sequence_index == 1 || sequence_index == 2)
@@ -812,7 +761,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 203: {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action_and_finalize(10); return;
+            zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(10); return;
         }
         if (word_7b0 > 0) melee_invulnerable_time = 2;
         if (((sequence_index < 3))
@@ -833,13 +782,13 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         resolve_stage_surface_landing_transition();
         velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.35f));
         if (velocity_x < 0.0f) { velocity_x = 0.0f; landing_slide = 0; }
-        if (advance_frame_and_dispatch()) { set_action_and_finalize(0); landing_slide = 0; }
+        if (advance_frame_and_dispatch()) { set_action(0); landing_slide = 0; }
         return;
     }
 
     case 208: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action_and_finalize(10); restore_surface_motion(); return; }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
             if (word_7b0 > 0) melee_invulnerable_time = 2;
             graze_time = 2;
@@ -861,7 +810,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 209: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action_and_finalize(10); restore_surface_motion(); return; }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
             if (word_7b0 > 0) melee_invulnerable_time = 2;
             graze_time = 2;
@@ -883,7 +832,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 210: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action_and_finalize(10); restore_surface_motion(); return; }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
             if (word_7b0 > 0) melee_invulnerable_time = 2;
             graze_time = 2;
@@ -905,7 +854,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 211: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action_and_finalize(10); restore_surface_motion(); return; }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
             if (word_7b0 > 0) melee_invulnerable_time = 2;
             graze_time = 2;
@@ -927,7 +876,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 212: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action_and_finalize(10); restore_surface_motion(); return; }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
             if (word_7b0 > 0) melee_invulnerable_time = 2;
             graze_time = 2;
@@ -948,15 +897,15 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 214: {
-        if (advance_frame_and_dispatch()) { set_action_and_finalize(9); return; }
+        if (advance_frame_and_dispatch()) { set_action(9); return; }
         if (sequence_entry(1)) {
             dispatch_indexed_event_member(31);
             if (work_float_1 >= 135.0f || work_float_1 <= -135.0f) { select_sequence(6); return; }
             if (work_float_1 > 45.0f || work_float_1 < -45.0f) { select_sequence(4); return; }
         }
         if (sequence_entry(9)) select_sequence(5);
-        if (sequence_entry(10)) { set_action_and_finalize(9); return; }
-        if (sequence_entry(11)) { set_action_and_finalize(9); return; }
+        if (sequence_entry(10)) { set_action(9); return; }
+        if (sequence_entry(11)) { set_action(9); return; }
         if (input_vertical > 0) {
             if (signed_facing() * input_horizontal > 0) work_short_1 = -45;
             else if (signed_facing() * input_horizontal < 0) work_short_1 = -135;
@@ -1010,7 +959,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                     if (sequence_index == 8) {
                         work_short_0 = frame_index;
                         if (facing == 1) {
-                            if (position_x > opponent->position_x) {
+                            if (position_x > attack_state.opponent->position_x) {
                                 facing = -1;
                                 velocity_x = -velocity_x;
                                 select_sequence(11); set_sequence_frame(work_short_0); return;
@@ -1018,7 +967,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                                 select_sequence(11); set_sequence_frame(work_short_0); return;
                             }
                         } else {
-                            if (position_x < opponent->position_x) {
+                            if (position_x < attack_state.opponent->position_x) {
                                 facing = reverse_facing();
                                 velocity_x = -velocity_x;
                                 select_sequence(11); set_sequence_frame(work_short_0); return;
@@ -1035,9 +984,9 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             position_y = stage_surface_height_at_x(this); velocity_y = 0.0f; acceleration_y = 0.0f;
             if (sequence_index < 9) {
                 reinterpret_cast<IkuActionScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
-                set_action_and_finalize(215);
+                set_action(215);
             } else {
-                set_action_and_finalize(10); zero_velocity_acceleration();
+                set_action(10); zero_velocity_acceleration();
             }
         }
         return;
@@ -1049,7 +998,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 220: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action_and_finalize(10); { restore_surface_motion(); return; } }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); { restore_surface_motion(); return; } }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
             if (word_7b0 > 0) melee_invulnerable_time = 2;
             graze_time = 2;
@@ -1071,7 +1020,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 221: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action_and_finalize(10); restore_surface_motion(); return; }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
             if (word_7b0 > 0) melee_invulnerable_time = 2;
             graze_time = 2;
@@ -1093,7 +1042,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 222: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action_and_finalize(10); restore_surface_motion(); return; }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
             if (word_7b0 > 0) melee_invulnerable_time = 2;
             graze_time = 2;
@@ -1122,7 +1071,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
             ++work_short_0;
             if ((signed_facing() * input_horizontal <= 0 && work_short_0 > (11)) || work_short_0 > 45) {
-                set_action_and_finalize(204); return;
+                set_action(204); return;
             }
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
@@ -1146,7 +1095,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 velocity_y = 0.0f; position_y = stage_surface_height_at_x(this); select_sequence(3); return;
             }
         }
-        if (advance_frame_and_dispatch()) { set_action_and_finalize(0); velocity_x = 0.0f; return; }
+        if (advance_frame_and_dispatch()) { set_action(0); velocity_x = 0.0f; return; }
         if (sequence_entry(1)) {
             ++work_short_0; velocity_x = -8.5f; velocity_y = 4.0f;
 
@@ -1158,12 +1107,12 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 225: {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action_and_finalize(10); return;
+            zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(10); return;
         }
         if (word_7b0 > 0) melee_invulnerable_time = 2;
         if ((((frame_index <= 7)))
             && sequence_time % 5 == 0) opening_periodic_effect(true);
-        if (advance_frame_and_dispatch()) { set_action_and_finalize(9);  }
+        if (advance_frame_and_dispatch()) { set_action(9);  }
         if (sequence_entry(1)) {
             velocity_x = -7.5f;
             velocity_y = 3.5f;
@@ -1178,12 +1127,12 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 226: {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action_and_finalize(10); return;
+            zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(10); return;
         }
         if (word_7b0 > 0) melee_invulnerable_time = 2;
         if ((((sequence_index == 2)))
             && sequence_time % 5 == 0) opening_periodic_effect(false);
-        if (advance_frame_and_dispatch()) { set_action_and_finalize(9); return; }
+        if (advance_frame_and_dispatch()) { set_action(9); return; }
         if (sequence_entry(1)) {
             work_short_0 = 0;
             velocity_x = 9.0f;
@@ -1275,7 +1224,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             advance_or_action(0);
 
             {
-                if (sequence_entry(1)) { set_action_and_finalize(0); return; }
+                if (sequence_entry(1)) { set_action(0); return; }
                 if (sequence_index == 0) {
                     if (middle_frame(5)) {
                         if (work_flag_0) {
@@ -1333,7 +1282,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             advance_or_action(2);
 
             {
-                if (sequence_entry(1)) { set_action_and_finalize(2); return; }
+                if (sequence_entry(1)) { set_action(2); return; }
                 if (sequence_index == 0) {
                     if (middle_frame(3) && work_flag_0 == 1) {
                         next_sequence_block();
@@ -1374,7 +1323,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action_and_finalize(10);
+                set_action(10);
                 {
                     position_y = stage_surface_height_at_x(this);
                     acceleration_y = 0.0f;
@@ -1395,14 +1344,14 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (input_a == 0) work_flag_0 = 0;
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action_and_finalize(10);
+                set_action(10);
                 { restore_surface_motion(); return; }
             }
 
             advance_or_action(9);
 
             {
-                if (sequence_entry(1)) { set_action_and_finalize(9); return; }
+                if (sequence_entry(1)) { set_action(9); return; }
                 if (sequence_index == 0) {
                     if (middle_frame(2)) { velocity_x = 3.0f; velocity_y = 5.0f; acceleration_y = 0.3f; }
                     if (middle_frame(4)) dispatch_indexed_event_member(29);
@@ -1419,14 +1368,14 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (input_a == 0) work_flag_0 = 0;
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action_and_finalize(10);
+                set_action(10);
                 { restore_surface_motion(); return; }
             }
 
             advance_or_action(9);
 
             {
-                if (sequence_entry(1)) { set_action_and_finalize(9); return; }
+                if (sequence_entry(1)) { set_action(9); return; }
                 if (sequence_index == 0) {
                     if (middle_frame(4)) dispatch_indexed_event_member(29);
                     if (middle_frame(7)) acceleration_y = 0.6f;
@@ -1441,7 +1390,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action_and_finalize(10);
+                set_action(10);
                 { restore_surface_motion(); return; }
             }
             if (sequence_index == 1) {
@@ -1449,8 +1398,8 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 velocity_y = work_float_0;
                 work_float_0 = static_cast<float>(work_float_0 - 1.0);
                 if (work_float_0 <= 4.0f) work_float_0 = 4.0f;
-                if (static_cast<signed char>(remaining_hits) > 0 && collision_result != 0) {
-                    if (++work_short_0 >= 4) { collision_result = 0; work_short_0 = 0; }
+                if (static_cast<signed char>(attack_state.remaining_hits) > 0 && attack_state.collision_result != 0) {
+                    if (++work_short_0 >= 4) { attack_state.collision_result = 0; work_short_0 = 0; }
                 }
                 if (sequence_time >= 15) { next_sequence_block(); acceleration_y = 0.6f; return; }
             }
@@ -1464,12 +1413,12 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 310: {
-        if (collision_result != 0 && ++work_short_0 > 5) { collision_result = 0; work_short_0 = 0; }
+        if (attack_state.collision_result != 0 && ++work_short_0 > 5) { attack_state.collision_result = 0; work_short_0 = 0; }
         if (sequence_index == 1) {
             if (sequence_time == 0) velocity_x = 15.0f;
             if (sequence_time % 8 == 0) dispatch_indexed_event_member(27);
             // The second increment in sequence1 is distinct and intentional.
-            if (collision_result != 0 && ++work_short_0 > 5) { collision_result = 0; work_short_0 = 0; }
+            if (attack_state.collision_result != 0 && ++work_short_0 > 5) { attack_state.collision_result = 0; work_short_0 = 0; }
             if (sequence_time > 30) { next_sequence_block(); velocity_y = 6.0f; velocity_x = static_cast<float>(velocity_x * 0.5); }
         }
         if (sequence_index == 2) {
@@ -1477,7 +1426,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             double projected_y = static_cast<double>(velocity_y) + position_y;
             float surface = stage_surface_height_at_x(this);
             if (projected_y <= surface && velocity_y < 0.0f) {
-                velocity_y = 0.0f; position_y = stage_surface_height_at_x(this); set_action_and_finalize(9); return;
+                velocity_y = 0.0f; position_y = stage_surface_height_at_x(this); set_action(9); return;
             }
         }
         advance_or_action(9);
@@ -1511,7 +1460,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             advance_or_action(0);
 
             if (middle_frame(5)) { dispatch_indexed_event_member(28); landing_slide = 0; }
-            if (middle_frame(10)) { dispatch_indexed_event_member(29); collision_result = 0; remaining_hits = 1; }
+            if (middle_frame(10)) { dispatch_indexed_event_member(29); attack_state.collision_result = 0; attack_state.remaining_hits = 1; }
 
             return;
         }
@@ -1539,7 +1488,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         resolve_stage_surface_landing_transition();
         if (input_b == 0) work_flag_0 = 0;
         advance_or_action(0);
-        if (sequence_entry(1)) { set_action_and_finalize(0); return; }
+        if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
                 emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 112.0), facing, 1);
@@ -1548,14 +1497,14 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (middle_frame(7)) {
                 dispatch_character_wave_handle(0);
                 middle_cost(45, 30);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 middle_fan800(60, 132.0, 40.0, 20, 100);
             }
         }
         if (sequence_index == 1) {
             if (middle_frame(4)) {
                 middle_cost(45, 50);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 dispatch_character_wave_handle(0);
                 middle_fan800(60, 132.0, 60.0, 15, 135);
             }
@@ -1567,7 +1516,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         resolve_stage_surface_landing_transition();
         if (input_b == 0) work_flag_0 = 0;
         advance_or_action(0);
-        if (sequence_entry(1)) { set_action_and_finalize(0); return; }
+        if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
                 emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 112.0), facing, 1);
@@ -1575,7 +1524,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             if (middle_frame(7)) {
                 middle_cost(45, 30);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 dispatch_character_wave_handle(0);
                 middle_fan800(60, 132.0, 40.0, 20, 100);
             }
@@ -1583,7 +1532,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_index == 1) {
             if (middle_frame(4)) {
                 middle_cost(45, 50);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 dispatch_character_wave_handle(0);
                 middle_fan800(60, 132.0, 60.0, 15, 135);
             }
@@ -1595,7 +1544,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         resolve_stage_surface_landing_transition();
         if (input_b == 0) work_flag_0 = 0;
         advance_or_action(2);
-        if (sequence_entry(1)) { set_action_and_finalize(2); return; }
+        if (sequence_entry(1)) { set_action(2); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
                 emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 70.0), facing, 1);
@@ -1603,7 +1552,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             if (middle_frame(7)) {
                 middle_cost(45, 30);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 dispatch_character_wave_handle(0);
                 middle_fan800(55, 85.0, 12.0, 12, 36);
             }
@@ -1611,7 +1560,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_index == 1) {
             if (middle_frame(4)) {
                 middle_cost(45, 50);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 dispatch_character_wave_handle(0);
                 middle_fan800(55, 85.0, 10.0, 10, 50);
             }
@@ -1629,8 +1578,8 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         advance_or_action(0);
-        if (sequence_entry(1)) { set_action_and_finalize(9); return; }
-        if (sequence_entry(2)) { set_action_and_finalize(9); return; }
+        if (sequence_entry(1)) { set_action(9); return; }
+        if (sequence_entry(2)) { set_action(9); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
                 emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 135.0), facing, 1);
@@ -1638,7 +1587,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             if (middle_frame(7)) {
                 middle_cost(45, 30);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 dispatch_character_wave_handle(0);
                 middle_fan800(52, 150.0, 40.0, 20, 100);
             }
@@ -1647,7 +1596,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_index == 1) {
             if (middle_frame(4)) {
                 middle_cost(45, 50);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 dispatch_character_wave_handle(0);
                 middle_fan800(52, 150.0, 60.0, 15, 135);
             }
@@ -1666,8 +1615,8 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         advance_or_action(0);
-        if (sequence_entry(1)) { set_action_and_finalize(9); return; }
-        if (sequence_entry(2)) { set_action_and_finalize(9); return; }
+        if (sequence_entry(1)) { set_action(9); return; }
+        if (sequence_entry(2)) { set_action(9); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
                 emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 135.0), facing, 1);
@@ -1676,7 +1625,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (middle_frame(7)) {
                 dispatch_character_wave_handle(0);
                 middle_cost(45, 30);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 middle_fan800(52, 150.0, 40.0, 20, 100);
             }
             if (frame_timer == 0) { if (frame_index == 14) acceleration_y = 0.5f; }
@@ -1685,7 +1634,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (middle_frame(4)) {
                 dispatch_character_wave_handle(0);
                 middle_cost(45, 50);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 middle_fan800(52, 150.0, 60.0, 15, 135);
             }
             if (middle_frame(11)) acceleration_y = 0.5f;
@@ -1709,7 +1658,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action_and_finalize(10);
+                set_action(10);
                 {
                     zero_velocity_acceleration();
                     position_y = stage_surface_height_at_x(this);
@@ -1730,7 +1679,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
             advance_or_action(0);
             if (sequence_entry(1)) {
-                set_action_and_finalize(0); return;
+                set_action(0); return;
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0) {
@@ -1741,7 +1690,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                         next_sequence_block();
                     }
                     if (middle_frame(6)) {
-                        collision_result = 1;
+                        attack_state.collision_result = 1;
                         middle_cost(60, 50);
 
                         dispatch_character_wave_handle(1);
@@ -1755,7 +1704,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {(0.0f), 22.5f, 0.0f};
                         spawn_middle(801, (130),
@@ -1774,7 +1723,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
             advance_or_action(0);
             if (sequence_entry(1)) {
-                set_action_and_finalize(0); return;
+                set_action(0); return;
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0) {
@@ -1785,7 +1734,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                         next_sequence_block();
                     }
                     if (middle_frame(6)) {
-                        collision_result = 1;
+                        attack_state.collision_result = 1;
                         middle_cost(60, 50);
 
                         dispatch_character_wave_handle(1);
@@ -1795,7 +1744,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
                     middle_scatter801(true);
                 }
             }
@@ -1816,7 +1765,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_index == 0) {
             if (middle_frame(2)) { velocity_x = 6.0f; velocity_y = 6.0f; acceleration_y = 0.2f; }
             if (middle_frame(9)) {
-                middle_cost(60, 50); collision_result = 1; dispatch_character_wave_handle(16);
+                middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(16);
                 float payload[3] = {-20.0f, 13.0f, 0.0f}; spawn_middle(802, 75, 168.0, payload);
                 middle_ring(802, 0, 15.0f, true, payload);
             }
@@ -1836,10 +1785,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             advance_or_action(0);
             if (sequence_entry(1)) {
-                set_action_and_finalize(9); return;
+                set_action(9); return;
             }
             if (sequence_entry(2)) {
-                set_action_and_finalize(9); return;
+                set_action(9); return;
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
@@ -1849,7 +1798,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 }
                 if (middle_frame(6)) {
                         middle_cost(60, 50);
-                        collision_result = 1;
+                        attack_state.collision_result = 1;
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {0.0f, 15.0f, 0.0f};
@@ -1860,7 +1809,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {(0.0f), 22.5f, 0.0f};
                         spawn_middle(801, (130),
@@ -1885,10 +1834,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             advance_or_action(0);
             if (sequence_entry(1)) {
-                set_action_and_finalize(9); return;
+                set_action(9); return;
             }
             if (sequence_entry(2)) {
-                set_action_and_finalize(9); return;
+                set_action(9); return;
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
@@ -1897,7 +1846,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                     next_sequence_block();
                 }
                 if (middle_frame(6)) {
-                        collision_result = 1;
+                        attack_state.collision_result = 1;
                         middle_cost(60, 50);
 
                         dispatch_character_wave_handle(1);
@@ -1907,7 +1856,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
                     middle_scatter801(true);
                 }
                 if (middle_frame(5)) acceleration_y = 0.5f;
@@ -1928,10 +1877,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             advance_or_action(0);
             if (sequence_entry(1)) {
-                set_action_and_finalize(9); return;
+                set_action(9); return;
             }
             if (sequence_entry(2)) {
-                set_action_and_finalize(9); return;
+                set_action(9); return;
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 3 && work_flag_0) {
@@ -1939,7 +1888,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 }
                 if (middle_frame(4)) {
                         middle_cost(60, 50);
-                        collision_result = 1;
+                        attack_state.collision_result = 1;
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {30.0f, 15.0f, 5.0f};
@@ -1950,7 +1899,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {30.0f, 15.0f, 5.0f};
                         spawn_middle(801, 62, 114.0, payload);
@@ -1976,10 +1925,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             advance_or_action(0);
             if (sequence_entry(1)) {
-                set_action_and_finalize(9); return;
+                set_action(9); return;
             }
             if (sequence_entry(2)) {
-                set_action_and_finalize(9); return;
+                set_action(9); return;
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 3 && work_flag_0) {
@@ -1987,7 +1936,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 }
                 if (middle_frame(4)) {
                         middle_cost(60, 50);
-                        collision_result = 1;
+                        attack_state.collision_result = 1;
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {50.0f, 15.0f, 5.0f};
@@ -1998,7 +1947,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {50.0f, 15.0f, 5.0f};
                         spawn_middle(801, 46, 106.0, payload);
@@ -2029,7 +1978,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 500: {
-        resolve_stage_surface_landing_transition(); skill_index = 0;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 0;
         if (sequence_index == 0 && frame_index >= 7) {
             velocity_x = static_cast<float>(velocity_x - 0.75);
             if (frame_index <= 11) {
@@ -2037,9 +1986,9 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             } else {
                 if (velocity_x < 0.0f) velocity_x = 0.0f;
             }
-            if (collision_result != 0) {
+            if (attack_state.collision_result != 0) {
                 ++work_short_0;
-                if (remaining_hits > 0 && work_short_0 >= 5) { work_short_0 = 0; collision_result = 0; }
+                if (attack_state.remaining_hits > 0 && work_short_0 >= 5) { work_short_0 = 0; attack_state.collision_result = 0; }
             }
         }
         advance_or_action(0);
@@ -2052,7 +2001,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 501: {
-        resolve_stage_surface_landing_transition(); skill_index = 0;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 0;
         if (sequence_index == 0 && frame_index >= 7) {
             velocity_x = static_cast<float>(velocity_x - 0.75);
             if (frame_index <= 11) {
@@ -2060,9 +2009,9 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             } else {
                 if (velocity_x < 0.0f) velocity_x = 0.0f;
             }
-            if (collision_result != 0) {
+            if (attack_state.collision_result != 0) {
                 ++work_short_0;
-                if (remaining_hits > 0 && work_short_0 >= 5) { work_short_0 = 0; collision_result = 0; }
+                if (attack_state.remaining_hits > 0 && work_short_0 >= 5) { work_short_0 = 0; attack_state.collision_result = 0; }
             }
         }
         advance_or_action(0);
@@ -2076,10 +2025,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 505: {
         {
-            resolve_stage_surface_landing_transition(); skill_index = 4;
+            resolve_stage_surface_landing_transition(); attack_state.skill_index = 4;
             if (input_b == 0) work_flag_0 = 0;
             advance_or_action(0);
-            if (sequence_entry(1)) set_action_and_finalize(0);
+            if (sequence_entry(1)) set_action(0);
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 7 && work_flag_0 == 1) {
                     next_sequence_block();
@@ -2105,10 +2054,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 506: {
         {
-            resolve_stage_surface_landing_transition(); skill_index = 4;
+            resolve_stage_surface_landing_transition(); attack_state.skill_index = 4;
             if (input_c == 0) work_flag_0 = 0;
             advance_or_action(0);
-            if (sequence_entry(1)) set_action_and_finalize(0);
+            if (sequence_entry(1)) set_action(0);
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 7 && work_flag_0 == 1) {
                     next_sequence_block();
@@ -2133,7 +2082,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 520: {
-        resolve_stage_surface_landing_transition(); skill_index = 1;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 1;
         if (sequence_index == 0) {
             if (middle_frame(3)) consume_spirit(200, 120);
             if (middle_frame(10)) {
@@ -2141,7 +2090,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 middle_ring(815, 55, 25.0f, false, payload);
                 payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = 1.0f;
                 charge_card_gauge(50);
-                spawn_owned_object_via_manager(811, position_x, position_y, facing, -1, payload, 3);
+                spawn_owned_object_via_manager(811, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
                 dispatch_character_wave_handle(11);
             }
         }
@@ -2150,14 +2099,14 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 521: {
-        resolve_stage_surface_landing_transition(); skill_index = 1;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 1;
         if (sequence_index == 0) {
             if (middle_frame(3)) consume_spirit(200, 120);
             if (middle_frame(10)) {
                 float payload[3];
                 middle_ring(815, 55, 25.0f, false, payload); charge_card_gauge(50);
                 payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = 1.0f;
-                spawn_owned_object_via_manager(811, position_x, position_y, facing, -1, payload, 3);
+                spawn_owned_object_via_manager(811, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
                 dispatch_character_wave_handle(11);
             }
         }
@@ -2166,46 +2115,46 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 525: {
-        resolve_stage_surface_landing_transition(); skill_index = 5; advance_or_action(0);
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
             float payload[3] = {0.0f, 10.0f, 0.0f}; spawn_middle(816, 90, 105.0, payload);
-            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); collision_result = 1;
+            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); attack_state.collision_result = 1;
         }
         return;
     }
 
     case 526: {
-        resolve_stage_surface_landing_transition(); skill_index = 5; advance_or_action(0);
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
             float payload[3] = {0.0f, 10.0f, 6.0f}; spawn_middle(816, 90, 105.0, payload);
-            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); collision_result = 1;
+            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); attack_state.collision_result = 1;
         }
         return;
     }
 
     case 540: {
-        resolve_stage_surface_landing_transition(); skill_index = 2;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 2;
         if (input_b == 0) work_flag_0 = 0; advance_or_action(0);
-        if (sequence_entry(1)) { set_action_and_finalize(0); return; }
+        if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0) {
-            if (frame_index >= 6 && frame_index <= 13 && skill_level_2 >= 4) melee_invulnerable_time = 2;
+            if (frame_index >= 6 && frame_index <= 13 && skill_levels[2] >= 4) melee_invulnerable_time = 2;
             if (middle_frame(8)) {
                 charge_card_gauge(50); consume_spirit(200, 120);
                 float payload[3] = {0.0f, 0.0f, 1.0f};
                 spawn_owned_object_via_manager(812, position_x, static_cast<float>((position_y + 320.0) + 1000.0),
-                    facing, 1, payload, 3);
+                    facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (middle_frame(12)) {
-                collision_result = 1; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
+                attack_state.collision_result = 1; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
                 payload[2] = 3.0f;
-                spawn_owned_object_via_manager(812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1, payload, 3);
+                spawn_owned_object_via_manager(812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
                 dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
                 for (int angle = 0; angle < 360; angle += 45) {
                     payload[0] = static_cast<float>(angle + 22.5 + work_float_0); payload[1] = 30.0f; payload[2] = 4.0f;
                     if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, payload, 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                     else
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1, payload, 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
                 }
             }
         }
@@ -2216,28 +2165,28 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 541: {
-        resolve_stage_surface_landing_transition(); skill_index = 2;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 2;
         if (input_c == 0) work_flag_0 = 0; advance_or_action(0);
-        if (sequence_entry(1)) { set_action_and_finalize(0); return; }
+        if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0) {
-            if (frame_index >= 6 && frame_index <= 13 && skill_level_2 >= 4) melee_invulnerable_time = 2;
+            if (frame_index >= 6 && frame_index <= 13 && skill_levels[2] >= 4) melee_invulnerable_time = 2;
             if (middle_frame(8)) {
                 charge_card_gauge(50); consume_spirit(200, 120);
                 float payload[3] = {0.0f, 0.0f, 1.0f};
                 spawn_owned_object_via_manager(812, position_x, static_cast<float>((position_y + 320.0) + 1000.0),
-                    facing, 1, payload, 3);
+                    facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (middle_frame(12)) {
-                collision_result = 1; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
+                attack_state.collision_result = 1; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
                 payload[2] = 3.0f;
-                spawn_owned_object_via_manager(812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1, payload, 3);
+                spawn_owned_object_via_manager(812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
                 dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
                 for (int angle = 0; angle < 360; angle += 45) {
                     payload[0] = static_cast<float>(angle + 22.5 + work_float_0); payload[1] = 30.0f; payload[2] = 4.0f;
                     if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, payload, 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                     else
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1, payload, 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
                 }
             }
         }
@@ -2248,10 +2197,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 545: {
-        resolve_stage_surface_landing_transition(); skill_index = 6; advance_or_action(0);
-        if (sequence_entry(1)) { set_action_and_finalize(0); return; }
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 6; advance_or_action(0);
+        if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0 && middle_frame(12)) {
-            charge_card_gauge(50); consume_spirit(200, 120); collision_result = 1;
+            charge_card_gauge(50); consume_spirit(200, 120); attack_state.collision_result = 1;
             float payload[3] = {0.0f, 0.0f, 0.0f}; spawn_middle(817, 0, 320.0, payload);
             payload[2] = 5.0f; spawn_middle(817, 0, 320.0, payload); dispatch_character_wave_handle(17);
         }
@@ -2259,10 +2208,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     }
 
     case 546: {
-        resolve_stage_surface_landing_transition(); skill_index = 6; advance_or_action(0);
-        if (sequence_entry(1)) { set_action_and_finalize(0); return; }
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 6; advance_or_action(0);
+        if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0 && middle_frame(12)) {
-            charge_card_gauge(50); consume_spirit(200, 120); collision_result = 1;
+            charge_card_gauge(50); consume_spirit(200, 120); attack_state.collision_result = 1;
             float payload[3] = {0.0f, 1.0f, 0.0f}; spawn_middle(817, 0, 320.0, payload);
             payload[2] = 5.0f; spawn_middle(817, 0, 320.0, payload); dispatch_character_wave_handle(17);
         }
@@ -2271,7 +2220,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 547: {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
-        skill_index = 2;
+        attack_state.skill_index = 2;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             double projected_y = static_cast<double>(velocity_y) + position_y;
@@ -2282,11 +2231,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
         if (sequence_index <= 1) if (input_b == 0) work_flag_0 = 0;
         advance_or_action(9);
-        if (sequence_entry(1)) { set_action_and_finalize(9); return; }
+        if (sequence_entry(1)) { set_action(9); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 8 && work_flag_0 == 1) { next_sequence_block(); return; }
             if (frame_timer == 0 && frame_index == 6) {
-                collision_result = 1; dispatch_character_wave_handle(7); velocity_x = -4.0f; velocity_y = 8.0f; acceleration_y = 0.5f;
+                attack_state.collision_result = 1; dispatch_character_wave_handle(7); velocity_x = -4.0f; velocity_y = 8.0f; acceleration_y = 0.5f;
                 spawn_owned_object_via_manager(816, static_cast<float>(signed_facing() * 30) + position_x,
                     static_cast<float>(position_y + 62.0), facing, 1, 0, 0);
                 consume_spirit(200, 120); charge_card_gauge(50);
@@ -2297,13 +2246,13 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 560: {
         resolve_stage_surface_landing_transition();
-        skill_index = 3;
+        attack_state.skill_index = 3;
         if (input_b == 0)
             work_flag_0 = 0;
 
         advance_or_action(0);
         if (sequence_entry(1)) {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if (sequence_index == 0) {
@@ -2320,13 +2269,13 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 561: {
         resolve_stage_surface_landing_transition();
-        skill_index = 3;
+        attack_state.skill_index = 3;
         if (input_c == 0)
             work_flag_0 = 0;
 
         advance_or_action(0);
         if (sequence_entry(1)) {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if (sequence_index == 0) {
@@ -2344,7 +2293,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 562: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        skill_index = 3;
+        attack_state.skill_index = 3;
         if (input_b == 0)
             work_flag_0 = 0;
         if (sequence_index < 2) {
@@ -2358,11 +2307,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
         advance_or_action(0);
         if (sequence_entry(1)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         if (sequence_entry(2)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         if (sequence_index == 0) {
@@ -2383,7 +2332,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 563: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        skill_index = 3;
+        attack_state.skill_index = 3;
         if (input_c == 0)
             work_flag_0 = 0;
         if (sequence_index < 2) {
@@ -2397,11 +2346,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
         advance_or_action(0);
         if (sequence_entry(1)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         if (sequence_entry(2)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         if (sequence_index == 0) {
@@ -2424,7 +2373,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             resolve_stage_surface_landing_transition();
         }
 
-        skill_index = 7;
+        attack_state.skill_index = 7;
         if (input_b == 0)
             work_flag_0 = 0;
 
@@ -2436,11 +2385,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
 
         if (advance_frame_and_dispatch())
-            set_action_and_finalize(0);
+            set_action(0);
 
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
             if (sequence_index == 1) {
-                set_action_and_finalize(0);
+                set_action(0);
                 return;
             }
         }
@@ -2466,7 +2415,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             resolve_stage_surface_landing_transition();
         }
 
-        skill_index = 7;
+        attack_state.skill_index = 7;
         if (input_c == 0)
             work_flag_0 = 0;
 
@@ -2478,11 +2427,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
 
         if (advance_frame_and_dispatch())
-            set_action_and_finalize(0);
+            set_action(0);
 
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
             if (sequence_index == 1) {
-                set_action_and_finalize(0);
+                set_action(0);
                 return;
             }
         }
@@ -2516,7 +2465,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
         }
 
-        skill_index = 7;
+        attack_state.skill_index = 7;
         if (input_b == 0)
             work_flag_0 = 0;
 
@@ -2528,14 +2477,14 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
 
         if (advance_frame_and_dispatch())
-            set_action_and_finalize(0);
+            set_action(0);
 
         if (sequence_entry(1)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         if (sequence_entry(2)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
 
@@ -2572,7 +2521,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             }
         }
 
-        skill_index = 7;
+        attack_state.skill_index = 7;
         if (input_c == 0)
             work_flag_0 = 0;
 
@@ -2584,14 +2533,14 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
 
         if (advance_frame_and_dispatch())
-            set_action_and_finalize(0);
+            set_action(0);
 
         if (sequence_entry(1)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         if (sequence_entry(2)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
 
@@ -2617,7 +2566,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 570: {
         resolve_stage_surface_landing_transition();
-        skill_index = 11;
+        attack_state.skill_index = 11;
 
         advance_or_action(0);
 
@@ -2630,7 +2579,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 571: {
         resolve_stage_surface_landing_transition();
-        skill_index = 11;
+        attack_state.skill_index = 11;
 
         advance_or_action(0);
 
@@ -2644,7 +2593,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 572: {
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
-        skill_index = 11;
+        attack_state.skill_index = 11;
         if (sequence_index < 1) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2656,7 +2605,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
         advance_or_action(0);
         if (sequence_entry(1)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         if (sequence_index == 0 && frame_timer == 0) {
@@ -2671,7 +2620,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 573: {
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
-        skill_index = 11;
+        attack_state.skill_index = 11;
         if (sequence_index < 1) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2683,7 +2632,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
         advance_or_action(0);
         if (sequence_entry(1)) {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         if (sequence_index == 0 && frame_timer == 0) {
@@ -2704,13 +2653,13 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             payload[2] = 0.0f;
             spawn_owned_object_via_manager(807,
                 static_cast<float>((work_short_0 + 1) * signed_facing() * 20) + position_x,
-                position_y, facing, 1, payload, 3);
+                position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             payload[0] = static_cast<float>(mt19937_next_u32() % 360U);
             payload[1] = 0.0f;
             payload[2] = 1.0f;
             spawn_owned_object_via_manager(801,
                 static_cast<float>((work_short_0 + 1) * signed_facing() * 20) + position_x,
-                position_y, facing, 1, payload, 3);
+                position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             if (work_short_0 == 1) {
                 dispatch_character_wave_handle(0);
                 consume_spirit(200, 120);
@@ -2737,11 +2686,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             finish_spell_effect(1);
         }
         if (frame_timer == 0 && frame_index == 6) {
-            collision_result = 1;
+            attack_state.collision_result = 1;
             dispatch_character_wave_handle(50);
             float payload[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(850, static_cast<float>(signed_facing() * 130) + position_x,
-                static_cast<float>(position_y + 140.0), facing, 1, payload, 3);
+                static_cast<float>(position_y + 140.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
         return;
     }
@@ -2758,11 +2707,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             } else if (adjusted < 0.0f) {
                 velocity_x = 0.0f;
             }
-            if (collision_result) {
+            if (attack_state.collision_result) {
                 ++work_short_0;
-                if (static_cast<signed char>(remaining_hits) > 0 && work_short_0 >= 3) {
+                if (static_cast<signed char>(attack_state.remaining_hits) > 0 && work_short_0 >= 3) {
                     work_short_0 = 0;
-                    collision_result = 0;
+                    attack_state.collision_result = 0;
                 }
             }
         }
@@ -2789,10 +2738,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 payload[2] = 2.0f;
                 if (payload[0] >= 0.0f && payload[0] <= 180.0f)
                     spawn_owned_object_via_manager(815, static_cast<float>(signed_facing() * 55) + position_x,
-                        position_y, facing, 1, payload, 3);
+                        position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                 else
                     spawn_owned_object_via_manager(815, static_cast<float>(signed_facing() * 55) + position_x,
-                        position_y, facing, -1, payload, 3);
+                        position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         return;
@@ -2816,16 +2765,16 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                     float payload[3] = {0.0f, 0.0f, 1.0f};
                     spawn_owned_object_via_manager(852, position_x,
                         static_cast<float>(position_y + 320.0 + 1000.0),
-                        facing, 1, payload, 3);
+                        facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                 }
                 if (frame_timer == 0 && frame_index == 12) {
-                    collision_result = 1;
+                    attack_state.collision_result = 1;
                     float payload[3] = {0.0f, 0.0f, 2.0f};
                     spawn_owned_object_via_manager(852, position_x, position_y,
-                        facing, 1, payload, 3);
+                        facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                     payload[2] = 3.0f;
                     spawn_owned_object_via_manager(852, position_x, position_y,
-                        reverse_facing(), 1, payload, 3);
+                        reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
                     dispatch_character_wave_handle(12);
                     work_float_0 = static_cast<float>(random_roll(360));
                     for (int angle = 0; angle < 360; angle += 45) {
@@ -2834,10 +2783,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                         payload[2] = 4.0f;
                         if (payload[0] >= 0.0f && payload[0] <= 180.0f)
                             spawn_owned_object_via_manager(852, position_x, position_y,
-                                facing, 1, payload, 3);
+                                facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                         else
                             spawn_owned_object_via_manager(852, position_x, position_y,
-                                facing, -1, payload, 3);
+                                facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
                     }
                 }
             }
@@ -2849,7 +2798,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             spawn_owned_object_via_manager(852,
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(400)) - 200U) + position_x,
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(500))) + position_y,
-                facing, 1, payload, 3);
+                facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
         if (sequence_time >= 60)
             next_sequence_block();
@@ -2878,7 +2827,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             dispatch_character_wave_handle(23);
             float payload[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(853, position_x,
-                static_cast<float>(position_y + 360.0), facing, 1, payload, 3);
+                static_cast<float>(position_y + 360.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
         return;
     }
@@ -2888,7 +2837,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         resolve_stage_surface_landing_transition();
         advance_spell_frame();
         if (sequence_entry(1)) {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if (sequence_index != 0 || frame_timer != 0)
@@ -2902,8 +2851,8 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (frame_timer == 0 && frame_index == 7) {
             float payload[3] = {0.0f, 20.0f, 0.0f};
             spawn_owned_object_via_manager(856, static_cast<float>(signed_facing() * 99) + position_x,
-                static_cast<float>(position_y + 145.0), facing, 1, payload, 3);
-            collision_result = 1;
+                static_cast<float>(position_y + 145.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
+            attack_state.collision_result = 1;
             dispatch_character_wave_handle(13);
         }
         return;
@@ -2923,7 +2872,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (frame_timer == 0 && frame_index == 11) {
                 float payload[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(857, position_x, position_y,
-                    facing, 1, payload, 3);
+                    facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                 word_7b0 = 900;
                 dispatch_character_wave_handle(16);
             }
@@ -2943,10 +2892,10 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_entry(1)) {
             float payload[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(859, position_x,
-                static_cast<float>(position_y + 100.0), facing, -1, payload, 3);
+                static_cast<float>(position_y + 100.0), facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
             payload[2] = 2.0f;
             spawn_owned_object_via_manager(859, position_x,
-                static_cast<float>(position_y + 100.0), facing, -1, payload, 3);
+                static_cast<float>(position_y + 100.0), facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
             dispatch_character_wave_handle(13);
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
@@ -2985,7 +2934,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 payload[1] = 0.0f;
                 payload[2] = 4.0f;
                 spawn_owned_object_via_manager(860, position_x,
-                    static_cast<float>(position_y + 275.0), facing, 1, payload, 3);
+                    static_cast<float>(position_y + 275.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         return;
@@ -3005,7 +2954,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         }
         publish_texture_state(2, 2);
         advance_or_action(0);
-        if (sequence_entry(1)) { set_action_and_finalize(9); return; }
+        if (sequence_entry(1)) { set_action(9); return; }
         if (sequence_index != 0 || frame_timer != 0) return;
         if (frame_index == 4) {
             begin_effect();
@@ -3014,11 +2963,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             finish_effect(1);
         }
         if (frame_timer == 0 && frame_index == 6) {
-            collision_result = 1;
+            attack_state.collision_result = 1;
             dispatch_character_wave_handle(50);
             float payload[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(850, static_cast<float>(signed_facing() * 130) + position_x,
-                static_cast<float>(position_y + 145.0), facing, 1, payload, 3);
+                static_cast<float>(position_y + 145.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
         if (frame_timer == 0 && frame_index == 9) acceleration_y = 0.5f;
         return;
@@ -3032,7 +2981,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (sequence_time >= 120) { next_sequence_block(); return; }
         }
         if (advance_frame_and_dispatch()) {
-            set_action_and_finalize(9);
+            set_action(9);
             acceleration_y = 0.5f;
             return;
         }
@@ -3046,7 +2995,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (frame_timer == 0 && frame_index == 5) {
                 float payload[3] = {static_cast<float>(random_roll(360)), 0.0f, 4.0f};
                 spawn_owned_object_via_manager(860, position_x,
-                    static_cast<float>(position_y + 275.0), facing, 1, payload, 3);
+                    static_cast<float>(position_y + 275.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         return;
@@ -3082,13 +3031,13 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 710: {
         if (advance_frame_and_dispatch()) {
-            set_action_and_finalize(700);
+            set_action(700);
             face_opponent_and_flip_horizontal_velocity();
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
             float payload[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(900, static_cast<float>(signed_facing() * 99) + position_x,
-                static_cast<float>(position_y + 145.0), facing, 1, payload, 3);
+                static_cast<float>(position_y + 145.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             dispatch_character_wave_handle(13);
         }
         return;
@@ -3096,14 +3045,14 @@ void IkuActionStateView::dispatch_action_state_vslot28()
 
     case 720: {
         if (advance_frame_and_dispatch()) {
-            set_action_and_finalize(700);
+            set_action(700);
             face_opponent_and_flip_horizontal_velocity();
         }
         if (sequence_index == 1 && sequence_time >= 120) { next_sequence_block(); return; }
         if (sequence_entry(1)) {
             sequence_time = 0;
             float payload[3] = {0.0f, static_cast<float>(control_step), 0.0f};
-            spawn_owned_object_via_manager(910, position_x, position_y, facing, 1, payload, 3);
+            spawn_owned_object_via_manager(910, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             emit_six_ring(25.0f, false, payload);
         }
         return;
@@ -3120,12 +3069,12 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (velocity_x > 0.0f) { select_sequence(7); return; }
         }
         if (work_short_2 >= 360 && sequence_index <= 10) {
-            set_action_and_finalize(704);
+            set_action(704);
             acceleration_y = 0.2f;
             return;
         }
         if (advance_frame_and_dispatch()) {
-            set_action_and_finalize(700);
+            set_action(700);
             face_opponent_and_flip_horizontal_velocity();
         }
         if (sequence_time != 0) return;
@@ -3140,9 +3089,9 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_entry(5)) {
             sequence_time = 0;
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0), facing, -1, payload, 3);
+            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0), facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
             payload[2] = 2.0f;
-            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0), facing, -1, payload, 3);
+            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0), facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
             switch (g_battle_difficulty) {
             case 1:
                 emit_920_ring(6.0f, 0.0, payload);
@@ -3168,8 +3117,8 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             ++work_short_0;
             if (work_short_0 >= 60) {
                 select_sequence(4);
-                byte_655 = 1;
-                finalize_sequence_entry(-1);
+                statistic_enable_655 = 1;
+                finalize_sequence_entry_45bb10(-1);
                 publish_texture_state(2, -1);
                 copy_action_word_176_to_174();
                 dispatch_indexed_event_member(23);
@@ -3205,8 +3154,8 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     case 770: {
         advance_or_action(700);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 10) {
-            byte_655 = 1;
-            finalize_sequence_entry(-1);
+            statistic_enable_655 = 1;
+            finalize_sequence_entry_45bb10(-1);
             publish_texture_state(2, -1);
             copy_action_word_176_to_174();
             control_step = 0;
@@ -3240,7 +3189,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 if (adjusted <= stage_surface_height_at_x(this)) {
                     zero_velocity_acceleration();
                     position_y = stage_surface_height_at_x(this);
-                    set_action_and_finalize(700);
+                    set_action(700);
                     position_x = 800.0f;
                 }
             }
@@ -3261,11 +3210,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 if (work_short_0 == 1) {
                     work_short_0 = 2;
                     float payload[3] = {0.0f, 0.0f, 0.0f};
-                    spawn_owned_object_via_manager(898, 800.0f, -100.0f, facing, 1, payload, 3);
+                    spawn_owned_object_via_manager(898, 800.0f, -100.0f, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                     payload[2] = 1.0f;
-                    spawn_owned_object_via_manager(898, 800.0f, -100.0f, facing, -1, payload, 3);
+                    spawn_owned_object_via_manager(898, 800.0f, -100.0f, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
                     payload[2] = 2.0f;
-                    spawn_owned_object_via_manager(898, 800.0f, -100.0f, facing, 1, payload, 3);
+                    spawn_owned_object_via_manager(898, 800.0f, -100.0f, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                     dispatch_character_wave_handle(23);
                 }
                 if (color_red < 240) {
@@ -3298,28 +3247,28 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(640))),
                     -200.0f,
                     static_cast<signed char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) < 50)),
-                    1, payload, 3);
+                    1, reinterpret_cast<const unsigned *>(payload), 3);
                 advance_frame_and_dispatch();
                 return;
             }
         } break; case 1: {
-            expiry_flag = 1;
+            word_78c = 1;
             set_shared_first_target(1, 640.0f);
             set_shared_second_target(1, 0.0f);
             set_shared_third_target(1, 1.0f);
             if (work_short_1 == 0) {
                 double step_y = work_float_0; work_float_1 = static_cast<float>(step_y + work_float_1);
                 work_float_0 = static_cast<float>(work_float_0 - 0.5);
-                field_7b4 = work_float_1;
+                float_7b4 = work_float_1;
                 if (work_float_1 <= 0.0f) {
                     work_float_1 = 0.0f;
                     work_short_1 = 1;
-                    field_7b4 = 0.0f;
+                    float_7b4 = 0.0f;
                 }
             }
             reinterpret_cast<IkuEventPairView *>(reinterpret_cast<unsigned char *>(this) + 0x130)
-            ->set_global_pair(0.0f, field_7b4);
-            if (work_short_1 == 1) { set_action_and_finalize(700); return; }
+            ->set_global_pair(0.0f, float_7b4);
+            if (work_short_1 == 1) { set_action(700); return; }
         } break; }
         break;
     }
@@ -3359,7 +3308,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.15f));
                 velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.1f));
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action_and_finalize(10);
+                    set_action(10);
                     position_x = 480.0f;
                     { restore_surface_motion(); return; }
                 }
@@ -3392,7 +3341,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.15f));
                 velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.1f));
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action_and_finalize(709);
+                    set_action(709);
                     position_x = 800.0f;
                     { restore_surface_motion(); return; }
                 }
@@ -3409,29 +3358,8 @@ void IkuActionStateView::dispatch_action_state_vslot28()
     advance_frame_and_dispatch();
 }
 
-typedef char Iku_off_ec[(offsetof(IkuActionStateView, position_x) == 0xec) ? 1 : -1];
-typedef char Iku_off_104[(offsetof(IkuActionStateView, facing) == 0x104) ? 1 : -1];
-typedef char Iku_off_110[(offsetof(IkuActionStateView, color_blue) == 0x110) ? 1 : -1];
-typedef char Iku_off_13c[(offsetof(IkuActionStateView, current_action) == 0x13c) ? 1 : -1];
-typedef char Iku_off_170[(offsetof(IkuActionStateView, opponent) == 0x170) ? 1 : -1];
-typedef char Iku_off_186[(offsetof(IkuActionStateView, hit_stop) == 0x186) ? 1 : -1];
-typedef char Iku_off_47e[(offsetof(IkuActionStateView, landing_slide) == 0x47e) ? 1 : -1];
-typedef char Iku_off_482[(offsetof(IkuActionStateView, spirit) == 0x482) ? 1 : -1];
-typedef char Iku_off_48a[(offsetof(IkuActionStateView, pending_time_stop) == 0x48a) ? 1 : -1];
-typedef char Iku_off_4a8[(offsetof(IkuActionStateView, melee_invulnerable_time) == 0x4a8) ? 1 : -1];
-typedef char Iku_off_4b8[(offsetof(IkuActionStateView, weather) == 0x4b8) ? 1 : -1];
-typedef char Iku_off_606[(offsetof(IkuActionStateView, skill_level_2) == 0x606) ? 1 : -1];
-typedef char Iku_off_655[(offsetof(IkuActionStateView, byte_655) == 0x655) ? 1 : -1];
-typedef char Iku_off_6b4[(offsetof(IkuActionStateView, input_horizontal) == 0x6b4) ? 1 : -1];
-typedef char Iku_off_72c[(offsetof(IkuActionStateView, fighter_category) == 0x72c) ? 1 : -1];
-typedef char Iku_off_730[(offsetof(IkuActionStateView, work_short_0) == 0x730) ? 1 : -1];
-typedef char Iku_off_73c[(offsetof(IkuActionStateView, work_float_0) == 0x73c) ? 1 : -1];
-typedef char Iku_off_750[(offsetof(IkuActionStateView, work_flag_0) == 0x750) ? 1 : -1];
-typedef char Iku_off_764[(offsetof(IkuActionStateView, control_word_0) == 0x764) ? 1 : -1];
-typedef char Iku_off_78c[(offsetof(IkuActionStateView, expiry_flag) == 0x78c) ? 1 : -1];
-typedef char Iku_off_7a0[(offsetof(IkuActionStateView, default_center_x) == 0x7a0) ? 1 : -1];
-typedef char Iku_off_7b0[(offsetof(IkuActionStateView, word_7b0) == 0x7b0) ? 1 : -1];
-typedef char Iku_off_7b4[(offsetof(IkuActionStateView, field_7b4) == 0x7b4) ? 1 : -1];
+namespace th105 {
+
 typedef char IkuPeer_off[(offsetof(IkuPeerView, health) == 0x174 && offsetof(IkuPeerView, time_stop) == 0x48c) ? 1 : -1];
 
 } // namespace th105
