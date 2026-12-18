@@ -1,8 +1,6 @@
-#include "battle/collision/Collision.hpp"
+#include "battle/animation/AttackObject.hpp"
 
-namespace th105 {
-
-void FighterActionScratch::reset_fighter_action_scratch()
+void AnimationObjectBase::reset_transform()
 {
     color_mode = 0;
     center_y = 0.0f;
@@ -14,5 +12,3 @@ void FighterActionScratch::reset_fighter_action_scratch()
     rotation_y = 0.0f;
     rotation_x = 0.0f;
 }
-
-} // namespace th105

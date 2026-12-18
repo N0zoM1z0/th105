@@ -131,9 +131,7 @@ void Character::initialize_fighter_battle_state()
     attack_state.hit_velocity_y = 0.0f;
     acceleration_x = 0.0f;
     acceleration_y = 0.0f;
-    reinterpret_cast<FighterActionScratch *>(
-        reinterpret_cast<unsigned char *>(this) + 4)
-        ->reset_fighter_action_scratch();
+    reset_transform();
 
     attack_state.hit_stop = 0;
     pending_time_stop = 0;

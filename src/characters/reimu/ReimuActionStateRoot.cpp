@@ -303,7 +303,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             ? 5.0f : 71 == 76 ? 4.0f : 2.0f);
         if (71 == 76 || 71 == 77)
             reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
         if (71 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -435,7 +435,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             ? 5.0f : 72 == 76 ? 4.0f : 2.0f);
         if (72 == 76 || 72 == 77)
             reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
         if (72 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -567,7 +567,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             ? 5.0f : 73 == 76 ? 4.0f : 2.0f);
         if (73 == 76 || 73 == 77)
             reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
         if (73 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -699,7 +699,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             ? 5.0f : 74 == 76 ? 4.0f : 2.0f);
         if (74 == 76 || 74 == 77)
             reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
         if (74 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -831,7 +831,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             ? 5.0f : 75 == 76 ? 4.0f : 2.0f);
         if (75 == 76 || 75 == 77)
             reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
         if (75 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -963,7 +963,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             ? 5.0f : 76 == 76 ? 4.0f : 2.0f);
         if (76 == 76 || 76 == 77)
             reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
         if (76 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -1060,7 +1060,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             rotation_z = 0.0f;
             publish_battle_layout_scalar(2.0f);
             reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
             return;
         }
         if (sequence_time == 0 && frame_timer == 0
@@ -1122,7 +1122,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             ? 5.0f : 78 == 76 ? 4.0f : 2.0f);
         if (78 == 76 || 78 == 77)
             reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
         if (78 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -1257,7 +1257,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 rotation_z = 0.0f;
                 publish_battle_layout_scalar(2.0f);
                 reinterpret_cast<ReimuRecoverySpriteView *>(
-                    reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                    reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
                 dispatch_indexed_event_member(22);
                 return;
             }
@@ -1879,7 +1879,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                 if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                 reinterpret_cast<ReimuRecoverySpriteView *>(
-                    reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                    reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
                 if (sequence_index == 1 || sequence_index == 2) {
                     if (facing == 1) {
                         if (position_x > opponent->position_x) {
@@ -1927,7 +1927,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_y = 0.0f;
             if (sequence_index < 5) {
                 reinterpret_cast<ReimuRecoverySpriteView *>(
-                    reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                    reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
                 set_action(215);
             } else {
                 set_action(10);

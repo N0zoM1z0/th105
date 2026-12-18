@@ -1,9 +1,10 @@
 // JP1.06a554D50: complete action initializer, independently reviewed.
 #include "RemiliaActionInitialization.hpp"
+#include "characters/RosterFighters.hpp"
 
-namespace th105 {
+using namespace th105;
 
-void RemiliaActionEntryView::initialize_action_entry()
+void Remilia::finalize_action()
 {
     switch (current_action) {
     case 4:
@@ -30,81 +31,81 @@ void RemiliaActionEntryView::initialize_action_entry()
     case 303:
     case 322:
         if (landing_slide == 0) {
-            zero_motion();
+            zero_velocity_acceleration();
         }
-        collision_result = 0;
-        remaining_hits = 1;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
         return;
 
     case 302:
         if (landing_slide == 0) {
-            zero_motion();
+            zero_velocity_acceleration();
         }
-        collision_result = 0;
+        attack_state.collision_result = 0;
         landing_slide = 0;
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         work_flag_0 = 1;
         return;
 
     case 304:
         landing_slide = 0;
-        remaining_hits = 1;
-        collision_result = 0;
-        zero_motion();
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
     case 305:
         velocity_y = 0;
         landing_slide = 0;
-        collision_result = 0;
+        attack_state.collision_result = 0;
         velocity_x = 17.5f;
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         acceleration_y = 0;
         return;
 
     case 306:
     case 325:
         work_short_0 = 0;
-        collision_result = 0;
-        remaining_hits = 1;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
         return;
 
     case 307:
-        zero_motion();
-        remaining_hits = 1;
-        collision_result = 0;
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
 
     case 308:
     case 309:
-        remaining_hits = 1;
-        collision_result = 0;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
 
     case 310:
         velocity_x = 0;
         work_short_0 = 0;
-        remaining_hits = 99;
-        collision_result = 0;
+        attack_state.remaining_hits = 99;
+        attack_state.collision_result = 0;
         velocity_y = 0;
         acceleration_y = 0.5f;
         return;
 
     case 320:
         landing_slide = 0;
-        collision_result = 0;
-        remaining_hits = 1;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
         return;
 
     case 321:
         if (landing_slide == 0) {
-            zero_motion();
+            zero_velocity_acceleration();
         }
-        collision_result = 0;
-        remaining_hits = 2;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 2;
         return;
 
     case 400:
@@ -112,14 +113,14 @@ void RemiliaActionEntryView::initialize_action_entry()
     case 402:
     case 410:
     case 411:
-        collision_result = 0;
-        zero_motion();
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
     case 404:
     case 406:
-        collision_result = 0;
+        attack_state.collision_result = 0;
         acceleration_y = 0;
         work_flag_0 = 1;
         velocity_x *= 0.2f;
@@ -130,22 +131,22 @@ void RemiliaActionEntryView::initialize_action_entry()
         velocity_x = 17.5f;
         landing_slide = 0;
         work_short_0 = 0;
-        collision_result = 0;
+        attack_state.collision_result = 0;
         velocity_y = 0;
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         return;
 
     case 409:
         landing_slide = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
-        collision_result = 0;
-        remaining_hits = 1;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
         return;
 
     case 412:
-        collision_result = 0;
-        zero_motion();
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
@@ -154,7 +155,7 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 414:
         acceleration_y = 0;
-        collision_result = 0;
+        attack_state.collision_result = 0;
         velocity_x *= 0.2f;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -165,7 +166,7 @@ void RemiliaActionEntryView::initialize_action_entry()
         return;
 
     case 415:
-        collision_result = 0;
+        attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
@@ -177,34 +178,34 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 416:
         work_flag_0 = 1;
-        collision_result = 0;
+        attack_state.collision_result = 0;
         return;
 
     case 418:
         velocity_x = 17.5f;
         if (landing_slide == 0) {
-            zero_motion();
+            zero_velocity_acceleration();
         }
-        collision_result = 0;
-        remaining_hits = 1;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
         return;
 
     case 500:
     case 501:
-        skill_index = 0;
-        zero_motion();
-        remaining_hits = 1;
-        collision_result = 0;
+        attack_state.skill_index = 0;
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
         landing_slide = 0;
         return;
 
     case 505:
     case 506: {
-        skill_index = 4;
-        zero_motion();
+        attack_state.skill_index = 4;
+        zero_velocity_acceleration();
         short sequence = static_cast<unsigned short>(work_short_0);
-        remaining_hits = 1;
-        collision_result = 0;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
         landing_slide = 0;
         select_sequence(sequence);
         return;
@@ -212,55 +213,55 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 520:
     case 521:
-        skill_index = 1;
+        attack_state.skill_index = 1;
         work_flag_0 = 1;
-        zero_motion();
-        collision_result = 1;
+        zero_velocity_acceleration();
+        attack_state.collision_result = 1;
         landing_slide = 0;
         return;
 
     case 525:
     case 526:
-        skill_index = 5;
+        attack_state.skill_index = 5;
         work_flag_0 = 1;
-        zero_motion();
-        collision_result = 1;
+        zero_velocity_acceleration();
+        attack_state.collision_result = 1;
         landing_slide = 0;
         return;
 
     case 530:
     case 531:
-        skill_index = 9;
-        zero_motion();
-        remaining_hits = 0;
+        attack_state.skill_index = 9;
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 0;
         landing_slide = 0;
-        collision_result = 1;
+        attack_state.collision_result = 1;
         work_flag_0 = 1;
         return;
 
     case 540:
     case 541:
         work_short_0 = 0;
-        remaining_hits = 4;
-        skill_index = 2;
-        collision_result = 0;
-        zero_motion();
+        attack_state.remaining_hits = 4;
+        attack_state.skill_index = 2;
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
     case 542:
     case 547:
-        skill_index = 2;
-        remaining_hits = 1;
-        collision_result = 0;
+        attack_state.skill_index = 2;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
         work_flag_0 = 0;
         return;
 
     case 545:
     case 546:
-        skill_index = 6;
-        collision_result = 0;
-        zero_motion();
+        attack_state.skill_index = 6;
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
@@ -270,10 +271,10 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 560:
     case 561:
-        skill_index = 3;
-        remaining_hits = 1;
-        collision_result = 0;
-        zero_motion();
+        attack_state.skill_index = 3;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
@@ -282,16 +283,16 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 565:
     case 566:
-        skill_index = 7;
-        collision_result = 0;
-        zero_motion();
-        remaining_hits = 1;
+        attack_state.skill_index = 7;
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 1;
         work_flag_0 = 1;
         return;
 
     case 567:
-        skill_index = 7;
-        collision_result = 0;
+        attack_state.skill_index = 7;
+        attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
@@ -302,8 +303,8 @@ void RemiliaActionEntryView::initialize_action_entry()
         return;
 
     case 599:
-        collision_result = 1;
-        zero_motion();
+        attack_state.collision_result = 1;
+        zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
@@ -312,44 +313,44 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 600:
         work_float_0 = 240.0f;
-        collision_result = 1;
-        zero_motion();
+        attack_state.collision_result = 1;
+        zero_velocity_acceleration();
         return;
 
     case 601:
     case 604:
-        collision_result = 1;
-        zero_motion();
+        attack_state.collision_result = 1;
+        zero_velocity_acceleration();
         return;
 
     case 602:
     case 605:
         work_short_0 = 0;
         work_short_1 = 0;
-        collision_result = 0;
-        remaining_hits = 20;
-        zero_motion();
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 20;
+        zero_velocity_acceleration();
         return;
 
     case 603:
-        collision_result = 1;
+        attack_state.collision_result = 1;
         work_float_0 = 320.0f;
-        zero_motion();
+        zero_velocity_acceleration();
         return;
 
     case 606:
         work_short_0 = 0;
         work_short_1 = 0;
-        collision_result = 0;
-        remaining_hits = 1;
-        zero_motion();
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        zero_velocity_acceleration();
         return;
 
     case 607:
     case 710:
     case 711:
-        collision_result = 1;
-        zero_motion();
+        attack_state.collision_result = 1;
+        zero_velocity_acceleration();
         work_float_0 = 0;
         work_float_2 = 0;
         return;
@@ -359,14 +360,14 @@ void RemiliaActionEntryView::initialize_action_entry()
     case 611:
         work_short_0 = 0;
         work_short_1 = 0;
-        collision_result = 1;
-        zero_motion();
+        attack_state.collision_result = 1;
+        zero_velocity_acceleration();
         return;
 
     case 612:
     case 615:
-        collision_result = 1;
-        zero_motion();
+        attack_state.collision_result = 1;
+        zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
@@ -375,12 +376,12 @@ void RemiliaActionEntryView::initialize_action_entry()
         return;
 
     case 613:
-        collision_result = 0;
+        attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
 
     case 707:
-        zero_motion();
+        zero_velocity_acceleration();
         return;
 
     case 708:
@@ -394,24 +395,24 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 720:
     case 721:
-        collision_result = 0;
-        remaining_hits = 1;
-        zero_motion();
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        zero_velocity_acceleration();
         work_short_0 = 0;
         return;
 
     case 730:
     case 731:
     case 740:
-        collision_result = 0;
-        remaining_hits = 0;
-        zero_motion();
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 0;
+        zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
         return;
 
     case 797:
-        zero_motion();
+        zero_velocity_acceleration();
         velocity_x = 12.0f;
         work_short_0 = 0;
         velocity_y = 0;
@@ -419,7 +420,7 @@ void RemiliaActionEntryView::initialize_action_entry()
         return;
 
     case 798:
-        zero_motion();
+        zero_velocity_acceleration();
         velocity_x = 12.0f;
         work_short_0 = 0;
         velocity_y = 0;
@@ -431,5 +432,3 @@ void RemiliaActionEntryView::initialize_action_entry()
         return;
     }
 }
-
-} // namespace th105

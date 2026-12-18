@@ -53,9 +53,7 @@ threshold_done:
         fighter->limit += frame->result_accumulator_increment;
         fighter->field_4a4 = 0;
         candidate->related_object->combo_limit = fighter->limit;
-        reinterpret_cast<FighterActionScratch *>(
-            reinterpret_cast<unsigned char *>(fighter) + 4)
-            ->reset_fighter_action_scratch();
+        fighter->reset_transform();
 
         bool boost_gate =
             (fighter->attack_state.collision_frame->flags_4c & 0x40) != 0 ||

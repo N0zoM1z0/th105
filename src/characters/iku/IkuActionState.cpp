@@ -13,7 +13,7 @@ class IkuActionStateView;
 float __fastcall stage_surface_height_at_x(IkuActionStateView *fighter);
 int __fastcall is_y_at_or_below_stage_surface(IkuActionStateView *fighter);
 struct IkuEventPairView { void *set_global_pair(float first, float second); };
-struct IkuActionScratchView { void reset_fighter_action_scratch(); };
+struct IkuActionScratchView { void reset_transform(); };
 
 struct IkuPeerView {
     unsigned char reserved_000[0xec];
@@ -1034,7 +1034,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             position_y = stage_surface_height_at_x(this); velocity_y = 0.0f; acceleration_y = 0.0f;
             if (sequence_index < 9) {
-                reinterpret_cast<IkuActionScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
+                reinterpret_cast<IkuActionScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
                 set_action_and_finalize(215);
             } else {
                 set_action_and_finalize(10); zero_velocity_acceleration();

@@ -976,3 +976,24 @@ keep their casts.
 
 Oracles: 272 affected units replay exact; the LTCG link lays out the entry's
 blocks differently.
+
+### Ten action entries on the fighters; the transform reset — 2026-12-18
+
+The +0x3C action entries of Reimu, Marisa, Sakuya, Alice, Remilia, Yuyuko,
+Suika, Komachi, Iku and Tenshi are roster methods (`finalize_action`, the
+slot's name on `AttackObject`). `scripts/semantic/spawn_args.py` passes a
+spawn's word array as `const unsigned *`, which the views had declared as
+`int` or `const void *`; the folding tool applies it to every body.
+
+`FighterActionScratch` was a view of `AnimationObjectBase`, not of a sprite
+subobject: `AnimationObject` has the vptr, so its non-polymorphic base sits
+at +4, and the "this + 4" calls simply converted a fighter to that base.
+The reset (0x00435110), which `AnimationObjectBase`'s own constructor calls
+on `this`, is `AnimationObjectBase::reset_transform`. Callers write
+`fighter->reset_transform()` and the compiler adds the 4.
+
+Udonge's, Patchouli's, Youmu's, Yukari's and Aya's entries still wait on a
+sibling view or on element names inside the skill arrays.
+
+Oracles: 330 affected units replay exact; the LTCG link changes register use
+in the ten bodies.

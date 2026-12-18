@@ -30,6 +30,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from spawn_args import fix_spawn_args  # noqa: E402
 LAYOUT = ROOT / 'build/semantic/layout'
 EXPAND = {'attack_state': 'AttackObjectState', 'previous_input': 'FighterInputSnapshotValues'}
 ROSTER = set('Reimu Marisa Sakuya Alice Patchouli Youmu Remilia Yuyuko Yukari Suika Udonge '
@@ -268,9 +270,7 @@ def main() -> int:
             body = re.sub(r'(?<![\w.>:])(?:this->)?%s\b' % re.escape(old), new, body)
         for old in qualifier_drops:
             body = re.sub(r'(?<![\w.>:])%s\s*\.\s*' % re.escape(old), '', body)
-        body = re.sub(r'spawn_owned_object_via_manager\((?:[^;]*?)\);',
-                      lambda m: m.group(0).replace('reinterpret_cast<int>(', 'reinterpret_cast<const unsigned *>('),
-                      body, flags=re.S)
+        body = fix_spawn_args(body)
         for old, fn in free_calls.items():
             body = re.sub(r'(?<![\w.>:])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', body)
             body = re.sub(r'(?<![\w.>:])%s\s*\(' % re.escape(old), f'{fn}(this, ', body)

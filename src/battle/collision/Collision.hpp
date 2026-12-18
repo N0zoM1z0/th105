@@ -40,22 +40,6 @@ struct InfoManager {
 
 extern InfoManager *g_info_manager;
 
-struct FighterActionScratch {
-    unsigned char unknown_000[0x104];
-    float center_x;
-    float center_y;
-    int color;
-    int color_mode;
-    unsigned char unknown_114[0x04];
-    float scale_x;
-    float scale_y;
-    float rotation_x;
-    float rotation_y;
-    float rotation_z;
-
-    void reset_fighter_action_scratch();
-};
-
 typedef PatRecord88 AttackCandidateFrame;
 
 struct FighterFrame {

@@ -20,6 +20,9 @@ class AnimationObjectBase {
 public:
     AnimationObjectBase();
 
+    // 0x00435110: default centre, colour, scale and rotation.
+    void reset_transform();
+
     CEffectSprite sprite;
     float position_x;
     float position_y;

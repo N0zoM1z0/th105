@@ -236,7 +236,7 @@ extern int g_battle_difficulty;
 
 // The original reset receiver is the sprite subobject at fighter+4.
 struct ReimuRecoverySpriteView {
-    void reset_fighter_action_scratch();
+    void reset_transform();
 };
 
 float __fastcall reimu_stage_surface_height_at_x(ReimuActionStatePreludeView *fighter);

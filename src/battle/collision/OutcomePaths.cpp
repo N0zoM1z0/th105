@@ -21,9 +21,7 @@ void set_fighter_action(Character *fighter, short action)
 
 __forceinline void reset_fighter_action_scratch_after_outcome(Character *fighter)
 {
-    reinterpret_cast<FighterActionScratch *>(
-        reinterpret_cast<unsigned char *>(fighter) + 4)
-        ->reset_fighter_action_scratch();
+    fighter->reset_transform();
 }
 
 } // namespace
