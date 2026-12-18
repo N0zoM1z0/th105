@@ -260,6 +260,12 @@ def audit(target_pe, native_pe, native_map):
     code = Code(native_pe, by_address, abi.demangle_all(list(by_name), tool) if tool else {})
     native_by_key = {(normalize(n), off): key for key, (_, _) in native.items() for n, off in [key]}
     problems, missing, pairs, equivalent = [], [], [], []
+    # An abstract slot must stay abstract: the original's _purecall slots hold
+    # the native _purecall, not an inherited or invented body.
+    purecall_target = next((int(row.split(',')[0], 16) for row in
+                            (ROOT / 'config/functions.csv').read_text().splitlines()
+                            if row.split(',')[3:4] == ['__purecall']), None)
+    purecall_native = by_name.get('__purecall')
     for key, (vt, slots) in sorted(original.items()):
         nkey = native_by_key.get((normalize(key[0]), key[1]))
         if nkey is None:
@@ -272,6 +278,10 @@ def audit(target_pe, native_pe, native_map):
             # an abstract base whose derived tables are compared separately.
             problems.append(('short', key, len(nslots), slots[len(nslots):], None))
         for index, (orig, new) in enumerate(zip(slots, nslots)):
+            if orig == purecall_target and purecall_native is not None:
+                if new != purecall_native:
+                    problems.append(('slot', key, index * 4, orig, new, {purecall_native}))
+                continue
             expected = native_of.get(orig)
             forwarder = next((reason for pattern, reason in SOURCE_FORWARDERS.items()
                               if any(re.match(pattern, n) for n in by_address.get(new, ()))), None)
