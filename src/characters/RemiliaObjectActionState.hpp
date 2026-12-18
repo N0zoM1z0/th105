@@ -37,9 +37,9 @@ struct RemiliaUpdateOwnerView {
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class RemiliaLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -159,7 +159,7 @@ REMILIA_UPD_CHECK(RemiliaObjectUpdateView, sequence_time, 0x144);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, opponent, 0x170);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, collision_result, 0x180);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, remaining_hits, 0x184);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, lifetime_330, 0x330);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, active, 0x330);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, spawn_params, 0x340);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, owner_character, 0x348);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, parent_object, 0x34c);

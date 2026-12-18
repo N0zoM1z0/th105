@@ -63,7 +63,7 @@ struct FighterSharedUpdate40View {
     signed char gate_4e6;
     signed char unknown_4e7;
     unsigned char unknown_4e8[0x1c4];
-    float peer_component_6ac;
+    float corner_pushback;
     unsigned char unknown_6b0[0x7c];
     signed char fighter_category;
     unsigned char unknown_72d[0x26];
@@ -87,7 +87,7 @@ OFFCHECK(health,0x174); OFFCHECK(state_17c,0x17c); OFFCHECK(player_index,0x334);
 OFFCHECK(time_stop,0x48c); OFFCHECK(limit,0x4a2); OFFCHECK(field_4a4,0x4a4);
 OFFCHECK(gate_4b0,0x4b0); OFFCHECK(weather_seal_time,0x4b2); OFFCHECK(gate_4b4,0x4b4);
 OFFCHECK(trigger_4b6,0x4b6); OFFCHECK(weather,0x4b8); OFFCHECK(attack_multiplier,0x4bc);
-OFFCHECK(peer_component_6ac,0x6ac); OFFCHECK(fighter_category,0x72c);
+OFFCHECK(corner_pushback,0x6ac); OFFCHECK(fighter_category,0x72c);
 OFFCHECK(limit_effect_shown,0x753); OFFCHECK(seal_aura_active,0x759); OFFCHECK(seal_aura_period,0x75c);
 OFFCHECK(seal_aura_duration,0x760);
 #undef OFFCHECK
@@ -299,10 +299,10 @@ void FighterSharedUpdate40View::update_shared_state_40()
             else if (adjustment < -3.0f)
                 adjustment = -3.0f;
 
-            peer->peer_component_6ac =
+            peer->corner_pushback =
                 ((peer->position_x < position_x && facing == 1) ||
                  (peer->position_x > position_x && facing == 0xff))
-                    ? peer->peer_component_6ac - adjustment
+                    ? peer->corner_pushback - adjustment
                     : adjustment;
         }
         return;

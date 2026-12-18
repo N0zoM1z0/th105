@@ -33,8 +33,8 @@ struct CpuActionPolicyView {
     int input_ab;
     int input_bc;
     unsigned char unknown_6d4[0x50];
-    int command_flags_724;
-    int command_flags_728;
+    int primary_command_flags;
+    int secondary_command_flags;
     signed char fighter_category;
     unsigned char unknown_72d[0x37];
     short control_word_0;

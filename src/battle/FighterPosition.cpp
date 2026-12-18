@@ -12,8 +12,8 @@ void __fastcall integrate_and_clamp_fighter_position(void *raw_fighter)
 
     const float delta_x =
         static_cast<float>(static_cast<signed char>(fighter->facing)) *
-        (fighter->body_overlap_x_6a4 + fighter->velocity_x +
-         fighter->opponent->peer_component_6ac) *
+        (fighter->body_overlap_x + fighter->velocity_x +
+         fighter->opponent->corner_pushback) *
         fighter->x_scale_4dc;
 
     const signed char edge = fighter->classify_fighter_x_boundary();

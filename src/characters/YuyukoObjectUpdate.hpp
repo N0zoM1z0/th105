@@ -56,9 +56,9 @@ struct YuyukoUpdateOwnerView {
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class YuyukoLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -200,7 +200,7 @@ YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, health, 0x174);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, skill_index, 0x17c);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, collision_result, 0x180);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, remaining_hits, 0x184);
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, lifetime_330, 0x330);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, active, 0x330);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, draw_layer, 0x33c);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, spawn_params, 0x340);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, owner_character, 0x348);

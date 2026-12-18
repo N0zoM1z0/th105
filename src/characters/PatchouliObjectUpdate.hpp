@@ -67,9 +67,9 @@ struct PatchouliUpdateFighterView {
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class PatchouliLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -227,7 +227,7 @@ PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, opponent, 0x170);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, health, 0x174);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, collision_result, 0x180);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, remaining_hits, 0x184);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, lifetime_330, 0x330);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, active, 0x330);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, draw_layer, 0x33c);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, spawn_params, 0x340);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, owner_character, 0x348);

@@ -275,9 +275,9 @@ public:
         if(limit<work_float_0)work_float_0=static_cast<float>(limit);
     }
     __forceinline void publish822() {
-        KomachiActionStateView *other=peer();field_6ac=work_float_0;
+        KomachiActionStateView *other=peer();corner_pushback=work_float_0;
         if((other->position_x>position_x && other->facing==1) ||
-           (other->position_x<position_x && other->facing==-1))field_6ac=-work_float_0;
+           (other->position_x<position_x && other->facing==-1))corner_pushback=-work_float_0;
     }
     __forceinline void movement822(int &control,int &alternate,bool clear_first) {
         landing();skill_index=10;if(!control)work_flag_0=0;
@@ -291,7 +291,7 @@ public:
                 if(static_cast<unsigned int>(alternate)>0){select_sequence(3);collision_result=0;return;}
             }
         }
-        if(sequence_index==2){work_float_0=static_cast<float>(work_float_0-static_cast<double>(0.4f));if(work_float_0<0.0f)work_float_0=0.0f;field_6ac=work_float_0;if(facing==peer()->facing)field_6ac=-work_float_0;}
+        if(sequence_index==2){work_float_0=static_cast<float>(work_float_0-static_cast<double>(0.4f));if(work_float_0<0.0f)work_float_0=0.0f;corner_pushback=work_float_0;if(facing==peer()->facing)corner_pushback=-work_float_0;}
         if(advance())set_action_and_finalize(0);
         if(entry(1)){dispatch_character_wave_handle(20);collision_result=1;}if(entry(3))set_action_and_finalize(0);
         if(!sequence_index && !frame_timer && frame_index==5){counter(200,120);charge_card_gauge(50);}
@@ -434,7 +434,7 @@ public:
     unsigned char field_654;
     unsigned char byte_655;
     unsigned char unknown_656[0x56];
-    float field_6ac;
+    float corner_pushback;
     unsigned char unknown_6b0[0x4];
     int input_horizontal;
     int input_vertical;
@@ -517,7 +517,7 @@ typedef char check_komachi_field_644[offsetof(KomachiActionStateView,field_644)=
 typedef char check_komachi_field_648[offsetof(KomachiActionStateView,field_648)==0x648?1:-1];
 typedef char check_komachi_field_654[offsetof(KomachiActionStateView,field_654)==0x654?1:-1];
 typedef char check_komachi_byte_655[offsetof(KomachiActionStateView,byte_655)==0x655?1:-1];
-typedef char check_komachi_field_6ac[offsetof(KomachiActionStateView,field_6ac)==0x6ac?1:-1];
+typedef char check_komachi_field_6ac[offsetof(KomachiActionStateView,corner_pushback)==0x6ac?1:-1];
 typedef char check_komachi_field_6b4[offsetof(KomachiActionStateView,input_horizontal)==0x6b4?1:-1];
 typedef char check_komachi_field_6b8[offsetof(KomachiActionStateView,input_vertical)==0x6b8?1:-1];
 typedef char check_komachi_field_6bc[offsetof(KomachiActionStateView,input_a)==0x6bc?1:-1];

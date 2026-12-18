@@ -53,10 +53,10 @@ void BattleController::dispatch_round_phase_34(int phase)
         fighter_10->unknown_4ec = 0;
         break;
     case 3:
-        fighter_0c->unknown_4ec = fighter_0c->terminal_pending_4e9 == 0;
-        fighter_10->unknown_4ec = fighter_10->terminal_pending_4e9 == 0;
+        fighter_0c->unknown_4ec = fighter_0c->terminal_pending == 0;
+        fighter_10->unknown_4ec = fighter_10->terminal_pending == 0;
         field_90 = 0;
-        if (fighter_10->terminal_pending_4e9 != 0) {
+        if (fighter_10->terminal_pending != 0) {
             field_90 = reinterpret_cast<ScenarioTransitionView *>(
                 g_battle_phase_block)->consume_transition_code_458d90();
             switch (static_cast<signed char>(field_90)) {
@@ -73,13 +73,13 @@ void BattleController::dispatch_round_phase_34(int phase)
                     post_sequence_context_8c)->publish_transition_effect_46e040(17);
                 break;
             }
-        } else if (fighter_0c->terminal_pending_4e9 != 0) {
+        } else if (fighter_0c->terminal_pending != 0) {
             reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context_8c)
                 ->publish_transition_effect_46e040(22);
         }
         break;
     case 4:
-        if (fighter_0c->terminal_finalize_4eb == 0 &&
+        if (fighter_0c->terminal_finalize == 0 &&
             g_battle_phase_block != 0 &&
             *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x594) <
                 *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x595)) {
@@ -89,7 +89,7 @@ void BattleController::dispatch_round_phase_34(int phase)
             ->publish_transition_effect_46e040(17);
         break;
     case 5:
-        if (fighter_0c->terminal_finalize_4eb != 0) {
+        if (fighter_0c->terminal_finalize != 0) {
             if (g_battle_stage == 6) {
                 dispatch_round_phase_34(6);
                 break;

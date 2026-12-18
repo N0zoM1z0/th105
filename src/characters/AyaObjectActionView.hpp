@@ -18,9 +18,9 @@ namespace th105 {
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class AyaLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char unknown_334[4];
 };
 
@@ -145,7 +145,7 @@ typedef char AyaObjectAction_phase_state_180_offset[
 typedef char AyaObjectAction_phase_index_184_offset[
     offsetof(AyaObjectActionView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char AyaObjectAction_lifetime_330_offset[
-    offsetof(AyaObjectActionView, lifetime_330) == 0x330 ? 1 : -1];
+    offsetof(AyaObjectActionView, active) == 0x330 ? 1 : -1];
 typedef char AyaObjectAction_heading_340_offset[
     offsetof(AyaObjectActionView, spawn_params) == 0x340 ? 1 : -1];
 typedef char AyaObjectAction_state_344_offset[

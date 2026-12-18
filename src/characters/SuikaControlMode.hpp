@@ -68,8 +68,8 @@ public:
     int input_ab;
     int input_bc;
     unsigned char unknown_6d4[0x50];
-    int field_724;
-    int field_728;
+    int primary_command_flags;
+    int secondary_command_flags;
     unsigned char unknown_72c[0x38];
     short control_word_0;
     short control_word_1;
@@ -99,8 +99,8 @@ typedef char SuikaControlModeView_offset_6c4[offsetof(SuikaControlModeView, inpu
 typedef char SuikaControlModeView_offset_6c8[offsetof(SuikaControlModeView, input_d) == 0x6c8 ? 1 : -1];
 typedef char SuikaControlModeView_offset_6cc[offsetof(SuikaControlModeView, input_ab) == 0x6cc ? 1 : -1];
 typedef char SuikaControlModeView_offset_6d0[offsetof(SuikaControlModeView, input_bc) == 0x6d0 ? 1 : -1];
-typedef char SuikaControlModeView_offset_724[offsetof(SuikaControlModeView, field_724) == 0x724 ? 1 : -1];
-typedef char SuikaControlModeView_offset_728[offsetof(SuikaControlModeView, field_728) == 0x728 ? 1 : -1];
+typedef char SuikaControlModeView_offset_724[offsetof(SuikaControlModeView, primary_command_flags) == 0x724 ? 1 : -1];
+typedef char SuikaControlModeView_offset_728[offsetof(SuikaControlModeView, secondary_command_flags) == 0x728 ? 1 : -1];
 typedef char SuikaControlModeView_offset_764[offsetof(SuikaControlModeView, control_word_0) == 0x764 ? 1 : -1];
 typedef char SuikaControlModeView_offset_766[offsetof(SuikaControlModeView, control_word_1) == 0x766 ? 1 : -1];
 typedef char SuikaControlModeView_offset_768[offsetof(SuikaControlModeView, control_delay) == 0x768 ? 1 : -1];

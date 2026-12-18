@@ -290,7 +290,7 @@ public:
     unsigned char unknown_60e[0x47];
     unsigned char byte_655;
     unsigned char unknown_656[0x56];
-    float field_6ac;
+    float corner_pushback;
     unsigned char unknown_6b0[0x4];
     int input_horizontal;
     int input_vertical;
@@ -365,7 +365,7 @@ typedef char check_byte_609[offsetof(PatchouliActionStateView,skill_level_5)==0x
 typedef char check_byte_60a[offsetof(PatchouliActionStateView,skill_level_6)==0x60a?1:-1];
 typedef char check_byte_60d[offsetof(PatchouliActionStateView,skill_level_9)==0x60d?1:-1];
 typedef char check_byte_655[offsetof(PatchouliActionStateView,byte_655)==0x655?1:-1];
-typedef char check_field_6ac[offsetof(PatchouliActionStateView,field_6ac)==0x6ac?1:-1];
+typedef char check_field_6ac[offsetof(PatchouliActionStateView,corner_pushback)==0x6ac?1:-1];
 typedef char check_field_6b4[offsetof(PatchouliActionStateView,input_horizontal)==0x6b4?1:-1];
 typedef char check_field_6b8[offsetof(PatchouliActionStateView,input_vertical)==0x6b8?1:-1];
 typedef char check_field_6bc[offsetof(PatchouliActionStateView,input_a)==0x6bc?1:-1];

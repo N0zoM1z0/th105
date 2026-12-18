@@ -66,9 +66,9 @@ public:
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class MarisaLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -216,7 +216,7 @@ MARISA_UPD_CHECK(MarisaObjectUpdateView, skill_index, 0x17c);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, collision_result, 0x180);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, remaining_hits, 0x184);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, hit_stop, 0x186);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, lifetime_330, 0x330);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, active, 0x330);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, spawn_params, 0x340);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, owner_character, 0x348);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, parent_object, 0x34c);

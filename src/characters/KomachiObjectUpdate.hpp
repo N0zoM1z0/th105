@@ -46,9 +46,9 @@ struct KomachiUpdateOwnerView {
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class KomachiLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -169,7 +169,7 @@ KOMACHI_UPD_CHECK(KomachiObjectUpdateView, sequence_time, 0x144);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, opponent, 0x170);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, collision_result, 0x180);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, remaining_hits, 0x184);
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, lifetime_330, 0x330);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, active, 0x330);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, draw_layer, 0x33c);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, spawn_params, 0x340);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, owner_character, 0x348);

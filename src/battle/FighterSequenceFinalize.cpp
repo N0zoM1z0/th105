@@ -13,8 +13,8 @@ void Fighter::finalize_sequence_entry_45bb10(int outcome)
     }
 
     if (outcome != 0) {
-        if (post_advance_value_650 >= 0) {
-            statistic_candidate_64c = post_advance_value_650;
+        if (post_advance_value >= 0) {
+            statistic_candidate = post_advance_value;
         }
 
         get_score_data()->record_sequence_result_42c060(

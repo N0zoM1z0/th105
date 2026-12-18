@@ -311,9 +311,9 @@ case 506:
     if(entry(2)){set_action_and_finalize(0);return;}
     if(entry(3)){set_action_and_finalize(0);return;}
     if(entry(4)){set_action_and_finalize(0);return;}
-    if(!sequence_index){if(frame_index>=7 && (field_728&6)){initialize_fighter_phase_631e0(this);work_short_0=1;set_action_and_finalize(505);return;}
+    if(!sequence_index){if(frame_index>=7 && (secondary_command_flags&6)){initialize_fighter_phase_631e0(this);work_short_0=1;set_action_and_finalize(505);return;}
         if(!frame_timer){if(frame_index==4){velocity_x=30.0f;effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);}if(!frame_timer && frame_index==5){dispatch_character_wave_handle(21);velocity_x=5.0f;counter(200,120);charge_card_gauge(30);packet811(0.0f);}}}
-    if(sequence_index==1){if(frame_index>=8){if(field_728&2){initialize_fighter_phase_631e0(this);work_short_0=2;set_action_and_finalize(505);return;}if(field_728&4){initialize_fighter_phase_631e0(this);work_short_0=3;set_action_and_finalize(505);return;}}
+    if(sequence_index==1){if(frame_index>=8){if(secondary_command_flags&2){initialize_fighter_phase_631e0(this);work_short_0=2;set_action_and_finalize(505);return;}if(secondary_command_flags&4){initialize_fighter_phase_631e0(this);work_short_0=3;set_action_and_finalize(505);return;}}
         if(!frame_timer){if(frame_index==5){velocity_x=30.0f;effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);packet811(1.0f);}if(!frame_timer && frame_index==6){dispatch_character_wave_handle(21);velocity_x=5.0f;charge_card_gauge(30);}}}
     if(sequence_index==2 && !frame_timer){if(frame_index==6){velocity_x=20.0f;effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);packet811(2.0f);}if(!frame_timer && frame_index==8){dispatch_character_wave_handle(22);velocity_x=5.0f;charge_card_gauge(30);}}
     if(sequence_index==3 && !frame_timer){if(frame_index==7)velocity_x=20.0f;if(!frame_timer && frame_index==9){dispatch_character_wave_handle(22);charge_card_gauge(30);}}return;

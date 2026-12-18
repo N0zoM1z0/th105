@@ -20,7 +20,7 @@ unsigned char Yukari::try_dispatch_mirrored_gate_actions_200_201(
     int window_value,
     int action_201_override)
 {
-    int const first_flags = field_724;
+    int const first_flags = primary_command_flags;
     if ((((first_flags & 1) != 0 && facing == 1) ||
          ((first_flags & 2) != 0 && facing == 0xff) ||
          (static_cast<unsigned>(input_d) > 0 && input_vertical == 0 &&
@@ -36,7 +36,7 @@ unsigned char Yukari::try_dispatch_mirrored_gate_actions_200_201(
         }
     }
 
-    int const second_flags = field_724;
+    int const second_flags = primary_command_flags;
     if ((((second_flags & 2) != 0 && facing == 1) ||
          ((second_flags & 1) != 0 && facing == 0xff) ||
          (static_cast<unsigned>(input_d) > 0 && input_vertical == 0 &&

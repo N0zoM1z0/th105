@@ -34,16 +34,16 @@ void CBattleManager::transition_slot_34(int phase)
         fighter_10->unknown_4ec = 0;
         break;
     case 3:
-        fighter_0c->unknown_4ec = fighter_0c->terminal_pending_4e9 == 0;
-        fighter_10->unknown_4ec = fighter_10->terminal_pending_4e9 == 0;
+        fighter_0c->unknown_4ec = fighter_0c->terminal_pending == 0;
+        fighter_10->unknown_4ec = fighter_10->terminal_pending == 0;
         reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
             ->publish_transition_effect_46e040(16);
         break;
     case 4:
-        if (fighter_0c->terminal_delay_4e8 >= 2)
-            fighter_0c->unknown_4ec = fighter_0c->terminal_pending_4e9 == 0;
-        if (fighter_10->terminal_delay_4e8 >= 2)
-            fighter_10->unknown_4ec = fighter_10->terminal_pending_4e9 == 0;
+        if (fighter_0c->terminal_delay >= 2)
+            fighter_0c->unknown_4ec = fighter_0c->terminal_pending == 0;
+        if (fighter_10->terminal_delay >= 2)
+            fighter_10->unknown_4ec = fighter_10->terminal_pending == 0;
         reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
             ->publish_transition_effect_46e040(17);
         break;

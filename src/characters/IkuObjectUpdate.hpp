@@ -52,9 +52,9 @@ struct IkuUpdateFighterView {
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class IkuLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -183,7 +183,7 @@ IKU_UPD_CHECK(IkuObjectUpdateView, sequence_time, 0x144);
 IKU_UPD_CHECK(IkuObjectUpdateView, opponent, 0x170);
 IKU_UPD_CHECK(IkuObjectUpdateView, collision_result, 0x180);
 IKU_UPD_CHECK(IkuObjectUpdateView, remaining_hits, 0x184);
-IKU_UPD_CHECK(IkuObjectUpdateView, lifetime_330, 0x330);
+IKU_UPD_CHECK(IkuObjectUpdateView, active, 0x330);
 IKU_UPD_CHECK(IkuObjectUpdateView, spawn_params, 0x340);
 IKU_UPD_CHECK(IkuObjectUpdateView, owner_character, 0x348);
 IKU_UPD_CHECK(IkuObjectUpdateView, parent_object, 0x34c);

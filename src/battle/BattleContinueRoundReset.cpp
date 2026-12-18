@@ -79,7 +79,7 @@ void ContinueOwnerRuntimeView::reset_battle_round_471180()
     g_round_counter = 0;
     std::memset(stage_surface_heights, 0, sizeof(stage_surface_heights));
     post_8c->reset0c();
-    fighter_0c->terminal_delay_4e8 = 3;
+    fighter_0c->terminal_delay = 3;
     if (reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
             ->dispatch_owned_string_458e80(String28("Continue")))
         while (g_battle_phase_block->run_scenario_step()) {}

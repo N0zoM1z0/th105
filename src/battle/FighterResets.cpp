@@ -19,7 +19,7 @@ void __fastcall reset_fighter_fields_6bc_728(CollisionContext *context)
         (*fighter)->previous_input.buttons[5] = 0;
         (*fighter)->released_bc = 0;
         (*fighter)->input_bc = 0;
-        (*fighter)->field_728 = 0;
+        (*fighter)->secondary_command_flags = 0;
         ++fighter;
     } while (--count != 0);
 }
@@ -51,8 +51,8 @@ void __fastcall reset_fighter_fields_6b4_728(CollisionContext *context)
         (*fighter)->previous_input.buttons[5] = 0;
         (*fighter)->released_bc = 0;
         (*fighter)->input_bc = 0;
-        (*fighter)->field_728 = 0;
-        (*fighter)->field_724 = 0;
+        (*fighter)->secondary_command_flags = 0;
+        (*fighter)->primary_command_flags = 0;
         ++fighter;
     } while (--count != 0);
 }

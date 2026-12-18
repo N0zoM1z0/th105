@@ -5,9 +5,9 @@ namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define RF(n) static_cast<float>(R(n))
 #define TURN_TO_OWNER() do { draw_layer = -1; if (position_x - owner_character->position_x > 0.0f) facing = -1; if (position_x - owner_character->position_x < 0.0f) facing = 1; work_float_0 = 0.0f; } while (0)
-#define RETIRE() do { --lifetime_330; return; } while (0)
+#define RETIRE() do { --active; return; } while (0)
 #define MOVE() do { position_x = facing * velocity_x + position_x; position_y = velocity_y + position_y; } while (0)
-#define FINISH() do { if (advance_frame()) --lifetime_330; return; } while (0)
+#define FINISH() do { if (advance_frame()) --active; return; } while (0)
 
 void AliceObjectUpdateView::update_action_state() {
 float nextY;
@@ -78,7 +78,7 @@ case 801: {
         }
         }
     }
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {TURN_TO_OWNER();}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {TURN_TO_OWNER();}return;
 }
 
 
@@ -108,7 +108,7 @@ case 802: {
     case 6:
         if(velocity_x>5.0f) velocity_x=5.0f;if(velocity_x<-5.0f) velocity_x=-5.0f;if(velocity_y>5.0f) velocity_y=5.0f;if(velocity_y<-5.0f) velocity_y=-5.0f;velocity_y-=0.5;position_x=velocity_x+position_x;position_y+=velocity_y;rotation_z+=15.0;if(color_alpha<20) RETIRE();color_alpha-=20;break;
     }
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {TURN_TO_OWNER();}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {TURN_TO_OWNER();}return;
 }
 
 
@@ -131,7 +131,7 @@ case 803: {
         if(velocity_x>5.0f) velocity_x=5.0f;if(velocity_x<-5.0f) velocity_x=-5.0f;if(velocity_y>5.0f) velocity_y=5.0f;if(velocity_y<-5.0f) velocity_y=-5.0f;velocity_y-=0.5;position_x=velocity_x+position_x;position_y+=velocity_y;rotation_z+=15.0;if(color_alpha<20) RETIRE();color_alpha-=20;break;
     case 6:if(update_flight_state(5)) return;break;
     }
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) {TURN_TO_OWNER();}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) {TURN_TO_OWNER();}return;
 }
 
 
@@ -188,7 +188,7 @@ case 805: {
     }
     case 10:if(sequence_time>=60) {select_sequence(5);return;}break;
     }
-    if(advance_frame()) --lifetime_330;
+    if(advance_frame()) --active;
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {
         unsigned char level=static_cast<unsigned char>(owner_character->skill_level_3);short maximum=1;if(level==2 || owner_character->skill_level_11==2) maximum=2;if(level==3 || owner_character->skill_level_11==3) maximum=2;if(level==4 || owner_character->skill_level_11==4) maximum=3;
         short index=owner_character->word_7a6;if(index<=maximum) {word_388=index;++owner_character->word_7a6;owner_character->doll_x_7b0[word_388]=position_x;owner_character->doll_y_7c0[word_388]=position_y;select_sequence(8);}
@@ -237,7 +237,7 @@ case 810: {
         if(parent_object->sequence_index!=1) {if(color_alpha<20) RETIRE();scale_x+=static_cast<double>(0.1f);color_alpha-=20;color_red-=20;color_green-=20;}
         else {scale_x+=static_cast<double>(0.1f);if(scale_x>3.0f) scale_x=2.5f;scale_y=scale_x;if(color_alpha<=225) color_alpha+=30;else color_alpha=255;}
     }
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {TURN_TO_OWNER();}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {TURN_TO_OWNER();}return;
 
 
 }
@@ -369,7 +369,7 @@ case 821: {
     if(sequence_index==3) {if(velocity_x>5.0f) velocity_x=5.0f;if(velocity_x<-5.0f) velocity_x=-5.0f;if(velocity_y>5.0f) velocity_y=5.0f;if(velocity_y<-5.0f) velocity_y=-5.0f;velocity_y-=0.5;position_x=velocity_x+position_x;position_y+=velocity_y;rotation_z+=15.0;if(color_alpha<20) RETIRE();color_alpha-=20;}
     if(sequence_index==4) {scale_x+=static_cast<double>(0.05f);scale_y*=static_cast<double>(0.8f);if(scale_y<=0.01f) RETIRE();velocity_x=10.0f;position_x=static_cast<float>(static_cast<double>(facing)*10.0+position_x);}
     if(sequence_index==5) {scale_x+=static_cast<double>(0.05f);scale_y=scale_x;if(color_alpha<30) RETIRE();color_alpha-=30;}
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {velocity_x=25.0f;owner_character->dispatch_character_wave_handle(12);float packet[3]={0.0f,0.0f,4.0f};spawn_unparented(821,static_cast<float>(static_cast<double>(130*facing)+position_x),static_cast<float>(position_y+4.0),facing,draw_layer,packet,3);}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {velocity_x=25.0f;owner_character->dispatch_character_wave_handle(12);float packet[3]={0.0f,0.0f,4.0f};spawn_unparented(821,static_cast<float>(static_cast<double>(130*facing)+position_x),static_cast<float>(position_y+4.0),facing,draw_layer,packet,3);}return;
 }
 
 
@@ -394,7 +394,7 @@ case 825: {
         if(parent_object->sequence_index==1) {position_x=parent_object->position_x;position_y=parent_object->position_y;scale_x+=static_cast<double>(0.1f);if(scale_x>3.0f) scale_x=2.5f;scale_y=scale_x;if(color_alpha<=225) color_alpha+=30;else color_alpha=255;}
         else {if(color_alpha<20) RETIRE();scale_x+=static_cast<double>(0.1f);color_alpha-=20;color_red-=20;color_green-=20;}
     }
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {TURN_TO_OWNER();}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {TURN_TO_OWNER();}return;
 
 
 }
@@ -643,7 +643,7 @@ case 851: {
     if(sequence_index==3) {if(velocity_x>5.0f) velocity_x=5.0f;if(velocity_x<-5.0f) velocity_x=-5.0f;if(velocity_y>5.0f) velocity_y=5.0f;if(velocity_y<-5.0f) velocity_y=-5.0f;velocity_y-=0.5;position_x=velocity_x+position_x;position_y+=velocity_y;rotation_z+=15.0;if(color_alpha<20) RETIRE();color_alpha-=20;}
     if(sequence_index==4 && update_flight_state(3)) return;
     if(sequence_index==5) {if(!parent_object) RETIRE();if(parent_object->sequence_index==1) {if(color_alpha<=225) color_alpha+=30;else color_alpha=255;position_x=parent_object->position_x;position_y=parent_object->position_y;}else {if(color_alpha<30) RETIRE();scale_x+=static_cast<double>(0.15f);scale_y=scale_x;color_alpha-=30;}rotation_z+=25.0;}
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {TURN_TO_OWNER();}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {TURN_TO_OWNER();}return;
 
 
 }
@@ -684,7 +684,7 @@ case 853: {
     if(sequence_index==2) {advance_six(0);scale_x-=static_cast<double>(0.005f);scale_y=scale_x;}
     if(sequence_index==3) {scale_x+=static_cast<double>(0.3f);scale_y=scale_x;if(sequence_time>0) {if(color_blue<=25) {color_green-=25;color_blue-=25;}else {if(color_alpha<=25) RETIRE();color_green=0;color_blue=0;color_alpha-=25;}}}
     if(sequence_index==4) {scale_x+=static_cast<double>(0.05f);scale_y=scale_x;if(sequence_time>=0) {if(color_blue>=25) {color_green-=25;color_blue-=25;}else {color_green=0;color_blue=0;}if(color_alpha<25) RETIRE();color_alpha-=25;}}
-    if(sequence_index==5) {scale_x+=static_cast<double>(0.01f);scale_y=scale_x;sprite_state.set_components(spawn_params[0],spawn_params[1]);spawn_params[1]-=1.5;if(spawn_params[1]<0.5f) {spawn_params[1]=0.5f;if(color_alpha<5) RETIRE();color_alpha-=5;}position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y=static_cast<float>(velocity_y*static_cast<double>(0.2f)+position_y);}if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==3) --lifetime_330;return;
+    if(sequence_index==5) {scale_x+=static_cast<double>(0.01f);scale_y=scale_x;sprite_state.set_components(spawn_params[0],spawn_params[1]);spawn_params[1]-=1.5;if(spawn_params[1]<0.5f) {spawn_params[1]=0.5f;if(color_alpha<5) RETIRE();color_alpha-=5;}position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y=static_cast<float>(velocity_y*static_cast<double>(0.2f)+position_y);}if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==3) --active;return;
 
 
 }
@@ -709,7 +709,7 @@ case 854: {
     if(sequence_index==3) {if(velocity_x>5.0f) velocity_x=5.0f;if(velocity_x<-5.0f) velocity_x=-5.0f;if(velocity_y>5.0f) velocity_y=5.0f;if(velocity_y<-5.0f) velocity_y=-5.0f;velocity_y-=0.5;position_x=velocity_x+position_x;position_y+=velocity_y;rotation_z+=15.0;if(color_alpha<20) RETIRE();color_alpha-=20;}
     if(sequence_index==4 && update_flight_state(3)) return;
     if(sequence_index==5 || sequence_index==6) {if(!parent_object) RETIRE();if(parent_object->sequence_index==1) {if(color_alpha<=225) color_alpha+=30;else color_alpha=255;position_x=parent_object->position_x;position_y=parent_object->position_y;}else {if(color_alpha<30) RETIRE();scale_x+=static_cast<double>(0.15f);scale_y=scale_x;color_alpha-=30;}rotation_z+=25.0;}
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {TURN_TO_OWNER();}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {TURN_TO_OWNER();}return;
 
 
 }
@@ -762,7 +762,7 @@ case 856: {
         if(frame_index==2) {scale_y*=static_cast<double>(0.8f);if(frame_timer>=20) RETIRE();}
     }
     if(sequence_index==9) {if(!parent_object) RETIRE();if(work_short_0==0) {scale_x=static_cast<float>(static_cast<double>(sequence_time%2)*static_cast<double>(0.2f)+1.0);scale_y=scale_x;if(parent_object->frame_index==2) work_short_0=1;}if(work_short_0==1) {scale_y*=static_cast<double>(0.9f);if(frame_timer>=60) RETIRE();}}
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {TURN_TO_OWNER();}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {TURN_TO_OWNER();}return;
 }
 
 
@@ -802,7 +802,7 @@ case 857: {
     if(sequence_index==6) {if(update_owner_tracking_and_proximity()) return;position_x=velocity_x+position_x;position_y=velocity_y+position_y;}
     if(sequence_index==7 && update_flight_state(5)) return;
     if(sequence_index==8) {if(owner_character->health<=0) {select_sequence(5);return;}if(sequence_time>=30) {select_sequence(6);return;}}
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {TURN_TO_OWNER();}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {TURN_TO_OWNER();}return;
 
 
 }
@@ -925,7 +925,7 @@ case 859: {
         else {scale_x*=static_cast<double>(0.98f);scale_y=scale_x;if(color_alpha<6) RETIRE();color_alpha-=6;color_blue-=6;color_green-=6;}break;
     case 6:sprite_state.set_components(spawn_params[0],spawn_params[1]);spawn_params[1]*=static_cast<double>(0.95f);scale_x*=static_cast<double>(0.99f);scale_y=scale_x;if(color_alpha<6) RETIRE();color_alpha-=6;color_blue-=6;color_green-=6;MOVE();break;
     }
-    if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {float packet[3]={0.0f,0.0f,5.0f};spawn_parented(859,position_x,position_y,facing,-1,packet,3);}return;
+    if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2) {float packet[3]={0.0f,0.0f,5.0f};spawn_parented(859,position_x,position_y,facing,-1,packet,3);}return;
 }
 
 
@@ -1038,7 +1038,7 @@ case 999: {
     case 2:if(owner_character->word_78e==1) {next_sequence_block();facing=1;return;}break;
     case 3:case 4:if(phase>=4) velocity_y-=acceleration_y;break;
     }
-    position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;if(advance_frame()) --lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) {velocity_x=15.0f;velocity_y=15.0f;acceleration_y=0.2f;}return;
+    position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;if(advance_frame()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) {velocity_x=15.0f;velocity_y=15.0f;acceleration_y=0.2f;}return;
 }
 
 }

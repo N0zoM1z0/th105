@@ -72,7 +72,7 @@ public:
     unsigned char pad_60b[0x1];
     signed char skill_level_8;
     unsigned char pad_60d[0x9f];
-    float field_6ac;
+    float corner_pushback;
     unsigned char pad_6b0[0xa1];
     unsigned char work_flag_1;
     unsigned char pad_752[0x52];
@@ -87,9 +87,9 @@ public:
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class YukariLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -209,7 +209,7 @@ YUKARI_UPD_CHECK(YukariUpdateOwnerView, skill_level_4, 0x608);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, skill_level_5, 0x609);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, skill_level_6, 0x60a);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, skill_level_8, 0x60c);
-YUKARI_UPD_CHECK(YukariUpdateOwnerView, field_6ac, 0x6ac);
+YUKARI_UPD_CHECK(YukariUpdateOwnerView, corner_pushback, 0x6ac);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, work_flag_1, 0x751);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, word_7a4, 0x7a4);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, word_7a6, 0x7a6);
@@ -243,7 +243,7 @@ YUKARI_UPD_CHECK(YukariObjectUpdateView, aux_sprite, 0x154);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, opponent, 0x170);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, collision_result, 0x180);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, remaining_hits, 0x184);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, lifetime_330, 0x330);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, active, 0x330);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, spawn_params, 0x340);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, word_344, 0x344);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, owner_character, 0x348);

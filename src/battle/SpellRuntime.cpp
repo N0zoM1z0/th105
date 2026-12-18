@@ -82,7 +82,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
             record_key_330,
             static_cast<short>(
                 sequence_queue(this)[0].record_id_00),
-            statistic_candidate_64c);
+            statistic_candidate);
     }
 
     advance_fighter_sequence_55c();
@@ -96,18 +96,18 @@ unsigned char Fighter::consume_spell_sequence_entry()
         max_health = record_health;
         if (sequence_queue(this)[0].record_id_00 < 200) {
             const int id = sequence_queue(this)[0].record_id_00;
-            post_advance_value_650 =
+            post_advance_value =
                 spell_lookup_4f0.find_local_then_common_spell_record(id)->value_3c.value;
         } else {
-            post_advance_value_650 = -1;
+            post_advance_value = -1;
         }
-        statistic_candidate_64c = -1;
+        statistic_candidate = -1;
         statistic_enable_655 = 0;
         return 1;
     }
 
-    post_advance_value_650 = -1;
-    statistic_candidate_64c = -1;
+    post_advance_value = -1;
+    statistic_candidate = -1;
     statistic_enable_655 = 0;
     return 0;
 }

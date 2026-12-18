@@ -66,7 +66,7 @@ struct AliceUpdateOwnerView {
 // CharacterObject's non-primary lifetime subobject at +0x330.
 class AliceLifetimeBase {
 public:
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -149,11 +149,11 @@ public:
     void *position_relative_to_owner(int, int);
     void update_ping_pong_motion();
     __forceinline bool retire_on_collision5() {
-        if (collision_result == 5) { --lifetime_330; return true; }
+        if (collision_result == 5) { --active; return true; }
         return false;
     }
     __forceinline bool emit_or_retire(int mode, int c1, int c2) {
-        if (emit_repeated(mode, c1, c2)) { --lifetime_330; return true; }
+        if (emit_repeated(mode, c1, c2)) { --active; return true; }
         return false;
     }
     __forceinline bool is_oob() const {
@@ -248,7 +248,7 @@ ALICE_OBJ_CHECK(AliceObjectUpdateView, round_damage, 0x178);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, skill_index, 0x17c);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, collision_result, 0x180);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, remaining_hits, 0x184);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, lifetime_330, 0x330);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, active, 0x330);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, draw_layer, 0x33c);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, spawn_params, 0x340);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, owner_character, 0x348);

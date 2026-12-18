@@ -186,7 +186,7 @@ struct Fighter {
     int record_key_330;
     signed char player_index;
     unsigned char unknown_335[0x147];
-    short value_47c;
+    short health_bar_target;
     unsigned char unknown_47e[0x04];
     short spirit;
     short max_spirit;
@@ -227,10 +227,10 @@ struct Fighter {
     unsigned char unknown_4e5;
     unsigned char gate_4e6;
     unsigned char unknown_4e7;
-    signed char terminal_delay_4e8;
-    unsigned char terminal_pending_4e9;
+    signed char terminal_delay;
+    unsigned char terminal_pending;
     unsigned char state_4ea;
-    unsigned char terminal_finalize_4eb;
+    unsigned char terminal_finalize;
     unsigned char unknown_4ec;
     unsigned char gate_4ed;
     unsigned char unknown_4ee[0x02];
@@ -242,16 +242,16 @@ struct Fighter {
     unsigned char unknown_570[0x94];
     signed char skill_levels[0x20];
     unsigned char unknown_624[0x28];
-    int statistic_candidate_64c;
-    int post_advance_value_650;
+    int statistic_candidate;
+    int post_advance_value;
     unsigned char unknown_654;
     unsigned char statistic_enable_655;
     unsigned char unknown_656[0x02];
     void *owned_manager_658;
     unsigned char unknown_65c[0x48];
-    float body_overlap_x_6a4;
-    float body_overlap_y_6a8;
-    float peer_component_6ac;
+    float body_overlap_x;
+    float body_overlap_y;
+    float corner_pushback;
     void *input_binding;
     int input_horizontal;
     int input_vertical;
@@ -276,8 +276,8 @@ struct Fighter {
     int released_bc;
     signed char snapshot_timer_70c;
     unsigned char unknown_70d[0x17];
-    int field_724;
-    int field_728;
+    int primary_command_flags;
+    int secondary_command_flags;
     signed char fighter_category;
 
     void consume_spirit(short amount, int floor_value);

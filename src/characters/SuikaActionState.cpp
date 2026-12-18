@@ -1283,8 +1283,8 @@ case 751:
         case 1:if(work_float_0>=4.0f)work_float_0=4.0f;break;
         case 0:if(work_float_0>=3.0f)work_float_0=3.0f;break;
         }
-        field_6ac=work_float_0;
-        if((opponent->position_x>position_x && opponent->facing==1) || (opponent->position_x<position_x && opponent->facing==-1))field_6ac=-work_float_0;
+        corner_pushback=work_float_0;
+        if((opponent->position_x>position_x && opponent->facing==1) || (opponent->position_x<position_x && opponent->facing==-1))corner_pushback=-work_float_0;
         if(sequence_time>=300){next_sequence_block();return;}
     }
     if(sequence_index==2 && !frame_timer){if(frame_index==2){flip();release_fragments811();}if(!frame_timer && frame_index==9)acceleration_y=0.2f;}

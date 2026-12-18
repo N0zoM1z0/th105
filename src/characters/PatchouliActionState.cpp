@@ -13,9 +13,9 @@ void PatchouliActionStateView::dispatch_action_state_vslot28()
     if(field_7b4>0.0f) {
         field_7b4=static_cast<float>(field_7b4-(static_cast<double>(0.4f)-skill_level_2*static_cast<double>(0.05f)));
         if(field_7b4<0.0f)field_7b4=0.0f;
-        field_6ac=-field_7b4;
+        corner_pushback=-field_7b4;
         if((opponent->position_x>position_x && opponent->facing==1) ||
-           (opponent->position_x<position_x && opponent->facing==-1))field_6ac=field_7b4;
+           (opponent->position_x<position_x && opponent->facing==-1))corner_pushback=field_7b4;
     }
     if(word_7b0>0)--word_7b0;
     if(current_action>149 && current_action<159 && !work_flag_1) {

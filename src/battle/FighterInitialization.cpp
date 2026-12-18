@@ -133,9 +133,9 @@ void Fighter::initialize_fighter_battle_state()
     position_y = 0.0f;
     velocity_x = 0.0f;
     velocity_y = 0.0f;
-    body_overlap_x_6a4 = 0.0f;
-    body_overlap_y_6a8 = 0.0f;
-    peer_component_6ac = 0.0f;
+    body_overlap_x = 0.0f;
+    body_overlap_y = 0.0f;
+    corner_pushback = 0.0f;
     hit_velocity_x = 0.0f;
     hit_velocity_y = 0.0f;
     acceleration_x = 0.0f;
@@ -156,7 +156,7 @@ void Fighter::initialize_fighter_battle_state()
     weather = g_weather;
     max_health = 10000;
     health = 10000;
-    value_47c = 10000;
+    health_bar_target = 10000;
     guard_disabled_time = 0;
     untech_time = 0;
     value_4a0 = 0;
@@ -203,12 +203,12 @@ void Fighter::initialize_fighter_battle_state()
         ->set_action_and_finalize(0);
     state_4ea = 0;
     store_byte(this, 0x4e9, 0);
-    terminal_finalize_4eb = 0;
+    terminal_finalize = 0;
     store_byte(this, 0x4ec, 0);
     store_byte(this, 0x4e8, 0);
     gate_4ed = 0;
-    field_724 = 0;
-    field_728 = 0;
+    primary_command_flags = 0;
+    secondary_command_flags = 0;
     store_byte(this, 0x135, 1);
     store_byte(this, 0x688, 0);
     store_int(this, 0x670, 0);
@@ -216,7 +216,7 @@ void Fighter::initialize_fighter_battle_state()
     store_int(this, 0x644, 0);
     store_byte(this, 0x654, 0);
     statistic_enable_655 = 0;
-    statistic_candidate_64c = -1;
+    statistic_candidate = -1;
 
     if (fighter_category == 2) {
         SpellDataOwner *lookup = &spell_lookup_4f0;
@@ -243,12 +243,12 @@ void Fighter::initialize_fighter_battle_state()
                 (*reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c))[0];
             const int selected_id = selected.record_id_00;
             record = lookup->find_local_then_common_spell_record(selected_id);
-            post_advance_value_650 = record->value_3c;
+            post_advance_value = record->value_3c;
             reinterpret_cast<AnimationSequenceObjectView *>(this)
                 ->set_action_and_finalize(700);
             return;
         }
-        post_advance_value_650 = -1;
+        post_advance_value = -1;
         reinterpret_cast<AnimationSequenceObjectView *>(this)
             ->set_action_and_finalize(700);
         return;
@@ -259,8 +259,8 @@ void Fighter::initialize_fighter_battle_state()
     hand_count = 0;
     reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();
     store_byte(this, 0x6a2, 0);
-    statistic_candidate_64c = -1;
-    post_advance_value_650 = -1;
+    statistic_candidate = -1;
+    post_advance_value = -1;
 }
 
 } // namespace th105

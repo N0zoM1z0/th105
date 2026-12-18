@@ -352,7 +352,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (hit_by_melee)
-                field_6ac = 71 == 72 ? velocity_x
+                corner_pushback = 71 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
         if (71 == 73)
@@ -484,7 +484,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (hit_by_melee)
-                field_6ac = 72 == 72 ? velocity_x
+                corner_pushback = 72 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
         if (72 == 73)
@@ -616,7 +616,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (hit_by_melee)
-                field_6ac = 73 == 72 ? velocity_x
+                corner_pushback = 73 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
         if (73 == 73)
@@ -748,7 +748,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (hit_by_melee)
-                field_6ac = 74 == 72 ? velocity_x
+                corner_pushback = 74 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
         if (74 == 73)
@@ -880,7 +880,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (hit_by_melee)
-                field_6ac = 75 == 72 ? velocity_x
+                corner_pushback = 75 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
         if (75 == 73)
@@ -1012,7 +1012,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (hit_by_melee)
-                field_6ac = 76 == 72 ? velocity_x
+                corner_pushback = 76 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
         if (76 == 73)
@@ -1171,7 +1171,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (hit_by_melee)
-                field_6ac = 78 == 72 ? velocity_x
+                corner_pushback = 78 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
         if (78 == 73)
@@ -1241,7 +1241,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (hit_by_melee)
-                field_6ac = static_cast<float>(work_short_0 * -2.0);
+                corner_pushback = static_cast<float>(work_short_0 * -2.0);
         }
         return;
         case 89:
@@ -1305,7 +1305,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (hit_by_melee)
-                field_6ac = static_cast<float>(work_short_0 * -2.0);
+                corner_pushback = static_cast<float>(work_short_0 * -2.0);
         }
         advance_frame_and_dispatch();
         return;

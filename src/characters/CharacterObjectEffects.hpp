@@ -35,7 +35,7 @@ struct CharacterObjectEffectEmitter {
     void *related_object;
     CharacterObjectEffectEmitter *opponent;
     unsigned char unknown_174[0x1bc];
-    int lifetime_330;
+    int active;
     unsigned char unknown_334[0x04];
     SecondaryAnimationRenderRuntimeView *secondary_renderer_338;
     unsigned char draw_layer;
@@ -103,7 +103,7 @@ typedef char CheckCharacterObjectEffectHeadingOffset[
 typedef char CheckCharacterObjectEffectModeOffset[
     offsetof(CharacterObjectEffectEmitter, update_mode_13e) == 0x13e ? 1 : -1];
 typedef char CheckCharacterObjectEffectLifetimeOffset[
-    offsetof(CharacterObjectEffectEmitter, lifetime_330) == 0x330 ? 1 : -1];
+    offsetof(CharacterObjectEffectEmitter, active) == 0x330 ? 1 : -1];
 typedef char CheckCharacterObjectEffectDirectionOffset[
     offsetof(CharacterObjectEffectEmitter, work_short_0) == 0x364 ? 1 : -1];
 typedef char CheckCharacterObjectEffectSpawnPhaseOffset[

@@ -59,9 +59,9 @@ struct YoumuUpdateOwnerView {
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class YoumuLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -211,7 +211,7 @@ YOUMU_UPD_CHECK(YoumuObjectUpdateView, health, 0x174);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, skill_index, 0x17c);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, collision_result, 0x180);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, remaining_hits, 0x184);
-YOUMU_UPD_CHECK(YoumuObjectUpdateView, lifetime_330, 0x330);
+YOUMU_UPD_CHECK(YoumuObjectUpdateView, active, 0x330);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, draw_layer, 0x33c);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, spawn_params, 0x340);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, word_344, 0x344);

@@ -110,7 +110,7 @@ public:
     int input_b;
     int input_c;
     unsigned char pad_6c8[0x60];
-    int field_728;
+    int secondary_command_flags;
     unsigned char fighter_category;
     unsigned char pad_72d[0x3];
     short work_short_0;
@@ -466,7 +466,7 @@ TH105_REMILIA_CHECK(input_vertical, 0x6b8);
 TH105_REMILIA_CHECK(input_a, 0x6bc);
 TH105_REMILIA_CHECK(input_b, 0x6c0);
 TH105_REMILIA_CHECK(input_c, 0x6c4);
-TH105_REMILIA_CHECK(field_728, 0x728);
+TH105_REMILIA_CHECK(secondary_command_flags, 0x728);
 TH105_REMILIA_CHECK(fighter_category, 0x72c);
 TH105_REMILIA_CHECK(work_short_0, 0x730);
 TH105_REMILIA_CHECK(work_short_1, 0x732);

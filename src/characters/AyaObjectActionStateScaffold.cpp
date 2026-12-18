@@ -85,7 +85,7 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1ab];
-    int lifetime_330;
+    int active;
     unsigned char unknown_334[0x0c];
     float *spawn_params;
     short state_344;
@@ -121,7 +121,7 @@ public:
 private:
     void expire()
     {
-        --lifetime_330;
+        --active;
     }
 
     void advance_and_expire()
@@ -155,7 +155,7 @@ typedef char AyaObjectActionStateScaffold_state_174_offset[
 typedef char AyaObjectActionStateScaffold_phase_state_offset[
     offsetof(AyaObjectActionStateScaffoldView, collision_result) == 0x180 ? 1 : -1];
 typedef char AyaObjectActionStateScaffold_lifetime_offset[
-    offsetof(AyaObjectActionStateScaffoldView, lifetime_330) == 0x330 ? 1 : -1];
+    offsetof(AyaObjectActionStateScaffoldView, active) == 0x330 ? 1 : -1];
 typedef char AyaObjectActionStateScaffold_heading_offset[
     offsetof(AyaObjectActionStateScaffoldView, spawn_params) == 0x340 ? 1 : -1];
 typedef char AyaObjectActionStateScaffold_owner_offset[

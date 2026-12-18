@@ -454,3 +454,23 @@ single entries call them `skill_level_<index>`), `skill_card_levels` (+0x624,
 
 Oracles: every game function body is unchanged; the affected units outside
 the game link replay exact.
+
+### Corner pushback, command flags, KO state and the damage bar — 2026-12-18
+
+Observed: hit-stun actions 50/51 at a wall store 0.75 of the remaining
+horizontal speed in +0x6AC when the hit was melee, and body collision moves
+the attacker by it; body overlap writes +0x6A4/+0x6A8. The CPU policies and
+control modes build command bits in +0x724 and +0x728. The KO sequence counts
++0x4E8, waits on +0x4E9 and finishes on +0x4EB. The info manager lowers each
+health bar's red segment towards +0x47C by a 120th of the maximum per frame;
+initialization sets it to 10000. Object views' base-class `lifetime_330` is
+the same active flag as `CObjectBase::active`.
+
+Names: `corner_pushback`, `body_overlap_x/y`, `primary_command_flags`,
+`secondary_command_flags`, `terminal_delay`, `terminal_pending`,
+`terminal_finalize`, `health_bar_target`, `statistic_candidate`,
+`post_advance_value`, `active`. `rename_members.py --trust-suffix` takes the
+offset from the name when a base-class subobject lays itself out from zero.
+
+Oracles: every game function body is unchanged; the affected units outside
+the game link replay exact.

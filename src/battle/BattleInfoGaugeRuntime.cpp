@@ -52,7 +52,7 @@ struct FighterGaugeView {
     short health;
     short max_health;
     unsigned char reserved_178[0x304];
-    short secondary_value_47c;
+    short health_bar_target;
     unsigned char reserved_47e[0x04];
     short group24_values_482[3];
     short group38_value_488;
@@ -72,7 +72,7 @@ void BattleInfoRecordF8::bind_fighter_46fa90(Fighter *fighter)
     FighterGaugeView *values = reinterpret_cast<FighterGaugeView *>(fighter);
     record->fighter_18 = fighter;
     record->gauge_0c = values->health;
-    record->gauge_10 = values->secondary_value_47c;
+    record->gauge_10 = values->health_bar_target;
 
     GaugeBindingView *primary =
         &reinterpret_cast<GaugeUiObjectView *>(record->primary_1c)->binding_18;
@@ -133,7 +133,7 @@ typedef char GaugeBindingPointerOffset[
 typedef char GaugeBindingReceiverOffset[
     offsetof(GaugeUiObjectView, binding_18) == 0x18 ? 1 : -1];
 typedef char FighterSecondaryValueOffset[
-    offsetof(FighterGaugeView, secondary_value_47c) == 0x47c ? 1 : -1];
+    offsetof(FighterGaugeView, health_bar_target) == 0x47c ? 1 : -1];
 
 typedef char TGageValueIntPtrSize[sizeof(TGageValue<int *>) == 0x10 ? 1 : -1];
 typedef char TGageValueShortPtrSize[sizeof(TGageValue<short *>) == 0x10 ? 1 : -1];
@@ -143,7 +143,7 @@ void StoryInfoRecord80::bind_story_values_471a80()
     StoryInfoRecord80 *record=this;
     FighterGaugeView *values=reinterpret_cast<FighterGaugeView *>(record->story_fighter_1c);
     record->story_health_08=values->health;
-    record->gauge_0c=values->secondary_value_47c;
+    record->gauge_0c=values->health_bar_target;
     GaugeBindingView *primary=&reinterpret_cast<GaugeUiObjectView *>(record->secondary_20)->binding_18;
     float primary_span=static_cast<float>(values->max_health);
     release_gauge(primary);

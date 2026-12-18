@@ -38,7 +38,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
         gauge_0c = upper_target;
     }
 
-    const int lower_target = fighter->value_47c;
+    const int lower_target = fighter->health_bar_target;
     if (gauge_10 > lower_target) {
         gauge_10 = gauge_10 - fighter->max_health / 120 > lower_target
             ? gauge_10 - fighter->max_health / 120 : lower_target;
@@ -46,17 +46,17 @@ void BattleInfoRecordF8::update_runtime_46ff30()
         gauge_10 = lower_target;
     }
 
-    if (fighter->terminal_delay_4e8 > 0)
+    if (fighter->terminal_delay > 0)
         tail_ec->enabled = true;
     else if (tail_ec != 0)
         tail_ec->enabled = false;
 
-    if (fighter_18->terminal_delay_4e8 > 1)
+    if (fighter_18->terminal_delay > 1)
         tail_f0->enabled = true;
     else if (tail_f0 != 0)
         tail_f0->enabled = false;
 
-    if (fighter_18->terminal_delay_4e8 > 2)
+    if (fighter_18->terminal_delay > 2)
         tail_f4->enabled = true;
     else if (tail_f4 != 0)
         tail_f4->enabled = false;

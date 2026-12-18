@@ -19,7 +19,7 @@ struct AliceObjectFlightState {
     unsigned char unknown_130[0x0e];
     short state_13e;
     unsigned char unknown_140[0x1f0];
-    int lifetime_330;
+    int active;
     unsigned char unknown_334[0x14];
     AliceObjectFlightState *owner_character;
     AliceObjectFlightState *parent_object;

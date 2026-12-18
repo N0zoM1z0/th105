@@ -21,32 +21,32 @@ struct InfoManagerPhaseCounter494View {
 void CBattleManager::post_pipeline_slot_30()
 {
     Fighter *first = fighter_0c;
-    if (first->terminal_pending_4e9 != 0) {
+    if (first->terminal_pending != 0) {
         Fighter *second = fighter_10;
-        if (second->terminal_pending_4e9 != 0) {
-            ++first->terminal_delay_4e8;
-            ++fighter_10->terminal_delay_4e8;
+        if (second->terminal_pending != 0) {
+            ++first->terminal_delay;
+            ++fighter_10->terminal_delay;
             transition_state_5b0() = 2;
 
             second = fighter_10;
             first = fighter_0c;
-            if (first->terminal_delay_4e8 == second->terminal_delay_4e8) {
-                second->terminal_delay_4e8 = 1;
-                fighter_0c->terminal_delay_4e8 = 1;
+            if (first->terminal_delay == second->terminal_delay) {
+                second->terminal_delay = 1;
+                fighter_0c->terminal_delay = 1;
                 transition_slot_34(3);
                 return;
             }
-            if (first->terminal_delay_4e8 == 2)
-                second->terminal_finalize_4eb = 1;
+            if (first->terminal_delay == 2)
+                second->terminal_finalize = 1;
             else
-                first->terminal_finalize_4eb = 1;
+                first->terminal_finalize = 1;
             transition_slot_34(4);
             return;
         }
 
-        ++second->terminal_delay_4e8;
-        if (fighter_10->terminal_delay_4e8 == 2) {
-            fighter_0c->terminal_finalize_4eb = 1;
+        ++second->terminal_delay;
+        if (fighter_10->terminal_delay == 2) {
+            fighter_0c->terminal_finalize = 1;
             transition_state_5b0() = 2;
             transition_slot_34(4);
             return;
@@ -56,10 +56,10 @@ void CBattleManager::post_pipeline_slot_30()
         return;
     }
 
-    if (fighter_10->terminal_pending_4e9 != 0) {
-        ++first->terminal_delay_4e8;
-        if (fighter_0c->terminal_delay_4e8 == 2) {
-            fighter_10->terminal_finalize_4eb = 1;
+    if (fighter_10->terminal_pending != 0) {
+        ++first->terminal_delay;
+        if (fighter_0c->terminal_delay == 2) {
+            fighter_10->terminal_finalize = 1;
             transition_state_5b0() = 2;
             transition_slot_34(4);
             return;
@@ -77,7 +77,7 @@ int CBattleManager::constant_one_471920()
 void CBattleManager::mark_terminal_pending_if_state_not_3_472490(Fighter *fighter)
 {
     if (fighter->fighter_category != 3)
-        fighter->terminal_pending_4e9 = 1;
+        fighter->terminal_pending = 1;
 }
 
 void CBattleManager::render_battle()

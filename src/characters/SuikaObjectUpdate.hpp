@@ -44,7 +44,7 @@ struct SuikaUpdateOwnerView {
     unsigned char pad_60c[0x1];
     signed char skill_level_9;
     unsigned char pad_60e[0x9e];
-    float field_6ac;
+    float corner_pushback;
     unsigned char pad_6b0[0x80];
     short work_short_0;
     short work_short_1;
@@ -60,9 +60,9 @@ struct SuikaUpdateOwnerView {
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class SuikaLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -185,7 +185,7 @@ SUIKA_UPD_CHECK(SuikaUpdateOwnerView, skill_level_3, 0x607);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, skill_level_4, 0x608);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, skill_level_7, 0x60b);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, skill_level_9, 0x60d);
-SUIKA_UPD_CHECK(SuikaUpdateOwnerView, field_6ac, 0x6ac);
+SUIKA_UPD_CHECK(SuikaUpdateOwnerView, corner_pushback, 0x6ac);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, work_short_0, 0x730);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, work_short_1, 0x732);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, work_float_0, 0x73c);
@@ -209,7 +209,7 @@ SUIKA_UPD_CHECK(SuikaObjectUpdateView, opponent, 0x170);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, health, 0x174);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, collision_result, 0x180);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, remaining_hits, 0x184);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, lifetime_330, 0x330);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, active, 0x330);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, spawn_params, 0x340);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, word_344, 0x344);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, owner_character, 0x348);

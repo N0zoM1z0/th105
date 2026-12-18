@@ -59,9 +59,9 @@ public:
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class UdongeLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -203,7 +203,7 @@ UDONGE_UPD_CHECK(UdongeObjectUpdateView, opponent, 0x170);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, health, 0x174);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, collision_result, 0x180);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, remaining_hits, 0x184);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, lifetime_330, 0x330);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, active, 0x330);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, spawn_params, 0x340);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, owner_character, 0x348);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, parent_object, 0x34c);

@@ -148,7 +148,7 @@ public:
     unsigned char reserved_60c[0x49];
     unsigned char byte_655;
     unsigned char reserved_656[0x56];
-    float field_6ac;
+    float corner_pushback;
     unsigned char reserved_6b0[4];
     int input_horizontal;
     int input_vertical;
@@ -218,7 +218,7 @@ typedef char ReimuStage_acceleration_offsets[(offsetof(ReimuActionStatePreludeVi
 typedef char ReimuStage_animation_offsets[(offsetof(ReimuActionStatePreludeView, sequence_index) == 0x13e && offsetof(ReimuActionStatePreludeView, frame_index) == 0x140 && offsetof(ReimuActionStatePreludeView, frame_timer) == 0x142 && offsetof(ReimuActionStatePreludeView, sequence_time) == 0x144) ? 1 : -1];
 typedef char ReimuStage_low_gate_offsets[(offsetof(ReimuActionStatePreludeView, landing_slide) == 0x47e && offsetof(ReimuActionStatePreludeView, input_vertical) == 0x6b8) ? 1 : -1];
 
-typedef char ReimuStage_recovery_offsets[(offsetof(ReimuActionStatePreludeView, rotation_z) == 0x12c && offsetof(ReimuActionStatePreludeView, hit_by_melee) == 0x490 && offsetof(ReimuActionStatePreludeView, field_6ac) == 0x6ac && offsetof(ReimuActionStatePreludeView, work_short_0) == 0x730 && offsetof(ReimuActionStatePreludeView, work_short_1) == 0x732 && offsetof(ReimuActionStatePreludeView, word_7a4) == 0x7a4) ? 1 : -1];
+typedef char ReimuStage_recovery_offsets[(offsetof(ReimuActionStatePreludeView, rotation_z) == 0x12c && offsetof(ReimuActionStatePreludeView, hit_by_melee) == 0x490 && offsetof(ReimuActionStatePreludeView, corner_pushback) == 0x6ac && offsetof(ReimuActionStatePreludeView, work_short_0) == 0x730 && offsetof(ReimuActionStatePreludeView, work_short_1) == 0x732 && offsetof(ReimuActionStatePreludeView, word_7a4) == 0x7a4) ? 1 : -1];
 
 typedef char ReimuStage_movement_attack_offsets[(offsetof(ReimuPreludePeerView, position_x) == 0xec && offsetof(ReimuActionStatePreludeView, center_x) == 0x108 && offsetof(ReimuActionStatePreludeView, center_y) == 0x10c && offsetof(ReimuActionStatePreludeView, melee_invulnerable_time) == 0x4a8 && offsetof(ReimuActionStatePreludeView, bullet_invulnerable_time) == 0x4ac && offsetof(ReimuActionStatePreludeView, input_horizontal) == 0x6b4 && offsetof(ReimuActionStatePreludeView, fighter_category) == 0x72c) ? 1 : -1];
 

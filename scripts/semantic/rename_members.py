@@ -118,6 +118,7 @@ def main() -> int:
     accepted = {}
     excluded = {}
     scoped = '--scoped' in sys.argv
+    trust_suffix = '--trust-suffix' in sys.argv
     for old, new, want, allowed in rows:
         sites = declared.get(old, [])
         if not sites:
@@ -125,6 +126,8 @@ def main() -> int:
             continue
         bad = []
         for cls, path, offset in sites:
+            if trust_suffix and re.search(r'_([0-9a-f]{2,4})$', old):
+                offset = None   # a base-class subobject computes offsets from its own start
             if offset is None:
                 suffix = re.search(r'_([0-9a-f]{2,4})$', old)
                 offset = int(suffix.group(1), 16) if suffix else None

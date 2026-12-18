@@ -583,8 +583,8 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     work_float_0 += 0.25;
                     if (work_float_0 > 7.0f) work_float_0 = 7.0f;
-                    if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
-                    else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
+                    if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
+                    else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
                 } else {
                     scale_x -= static_cast<double>(0.1f);
                     scale_y = scale_x;
@@ -655,8 +655,8 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     work_float_0 += 0.25;
                     if (work_float_0 > 7.0f) work_float_0 = 7.0f;
-                    if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
-                    else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
+                    if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
+                    else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
                 }
             }
             if (sequence_index == 5) {
@@ -1460,8 +1460,8 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     work_float_0 += 0.25;
                     if (work_float_0 > 7.0f) work_float_0 = 7.0f;
-                    if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
-                    else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
+                    if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
+                    else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
                 }
             }
             if (sequence_index == 5) {
@@ -2877,8 +2877,8 @@ void SuikaObjectUpdateView::update_action_state()
                         }
                         work_float_0 += static_cast<double>(0.05f);
                         if (work_float_0 > 8.0f) work_float_0 = 8.0f;
-                        if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
-                        else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
+                        if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
+                        else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
                     } else {
                         scale_x -= static_cast<double>(0.1f);
                         scale_y = scale_x;
@@ -3014,8 +3014,8 @@ void SuikaObjectUpdateView::update_action_state()
                         }
                         work_float_0 += 0.25;
                         if (work_float_0 > 5.0f) work_float_0 = 5.0f;
-                        if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
-                        else owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
+                        if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
+                        else owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
                     } else {
                         scale_x -= static_cast<double>(0.1f);
                         scale_y = scale_x;

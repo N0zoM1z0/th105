@@ -12,8 +12,8 @@ signed char g_body_collision_edge_owner_b = -1;
 
 void CollisionContext::resolve_fighter_body_collision()
 {
-    fighters[0]->body_overlap_x_6a4 = 0.0f;
-    fighters[1]->body_overlap_x_6a4 = 0.0f;
+    fighters[0]->body_overlap_x = 0.0f;
+    fighters[1]->body_overlap_x = 0.0f;
 
     if (fighters[0]->frame_158->body_aabb_54 == 0 ||
         fighters[1]->frame_158->body_aabb_54 == 0) {
@@ -29,10 +29,10 @@ void CollisionContext::resolve_fighter_body_collision()
     second_motion =
         fighters[1]->x_scale_4dc * fighters[1]->velocity_x;
     first_coupled_motion =
-        (fighters[1]->peer_component_6ac + fighters[0]->velocity_x) *
+        (fighters[1]->corner_pushback + fighters[0]->velocity_x) *
         fighters[0]->x_scale_4dc;
     second_coupled_motion =
-        (fighters[0]->peer_component_6ac + fighters[1]->velocity_x) *
+        (fighters[0]->corner_pushback + fighters[1]->velocity_x) *
         fighters[1]->x_scale_4dc;
 
     // Target +0x08 is a boundary byte until edge resolution finishes, then
@@ -99,8 +99,8 @@ void CollisionContext::resolve_fighter_body_collision()
                 second_coupled_motion >= 0.0f)) {
             return;
         }
-        fighters[0]->body_overlap_x_6a4 = -first_coupled_motion;
-        fighters[1]->body_overlap_x_6a4 = -second_coupled_motion;
+        fighters[0]->body_overlap_x = -first_coupled_motion;
+        fighters[1]->body_overlap_x = -second_coupled_motion;
         return;
     }
 
@@ -117,8 +117,8 @@ void CollisionContext::resolve_fighter_body_collision()
                 first_coupled_motion >= 0.0f)) {
             return;
         }
-        fighters[0]->body_overlap_x_6a4 = -first_coupled_motion;
-        fighters[1]->body_overlap_x_6a4 = -second_coupled_motion;
+        fighters[0]->body_overlap_x = -first_coupled_motion;
+        fighters[1]->body_overlap_x = -second_coupled_motion;
         return;
     }
 
@@ -135,8 +135,8 @@ void CollisionContext::resolve_fighter_body_collision()
                 first_coupled_motion <= 0.0f)) {
             return;
         }
-        fighters[0]->body_overlap_x_6a4 = -first_coupled_motion;
-        fighters[1]->body_overlap_x_6a4 = -second_coupled_motion;
+        fighters[0]->body_overlap_x = -first_coupled_motion;
+        fighters[1]->body_overlap_x = -second_coupled_motion;
         return;
     }
 
@@ -153,8 +153,8 @@ void CollisionContext::resolve_fighter_body_collision()
                 second_coupled_motion <= 0.0f)) {
             return;
         }
-        fighters[0]->body_overlap_x_6a4 = -first_coupled_motion;
-        fighters[1]->body_overlap_x_6a4 = -second_coupled_motion;
+        fighters[0]->body_overlap_x = -first_coupled_motion;
+        fighters[1]->body_overlap_x = -second_coupled_motion;
         return;
     }
 
@@ -199,8 +199,8 @@ void CollisionContext::resolve_fighter_body_collision()
             static_cast<signed char>(fighters[0]->facing) * average_motion;
         first_motion = first_coupled_motion - first_motion;
         second_motion = second_coupled_motion - second_motion;
-        fighters[0]->body_overlap_x_6a4 = first_motion;
-        fighters[1]->body_overlap_x_6a4 = second_motion;
+        fighters[0]->body_overlap_x = first_motion;
+        fighters[1]->body_overlap_x = second_motion;
         return;
     }
 
@@ -232,8 +232,8 @@ void CollisionContext::resolve_fighter_body_collision()
         average_motion * static_cast<signed char>(fighters[1]->facing);
     first_coupled_motion =
         static_cast<signed char>(fighters[0]->facing) * average_motion;
-    fighters[0]->body_overlap_x_6a4 = first_coupled_motion - fighters[0]->velocity_x;
-    fighters[1]->body_overlap_x_6a4 = second_coupled_motion - fighters[1]->velocity_x;
+    fighters[0]->body_overlap_x = first_coupled_motion - fighters[0]->velocity_x;
+    fighters[1]->body_overlap_x = second_coupled_motion - fighters[1]->velocity_x;
 }
 
 } // namespace th105

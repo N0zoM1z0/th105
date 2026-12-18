@@ -55,8 +55,8 @@ public:
     CSprite sprite_570;
     unsigned char skill_levels[0x20];
     unsigned char reserved_624[0x28];
-    int statistic_candidate_64c;
-    int post_value_650;
+    int statistic_candidate;
+    int post_advance_value;
     unsigned char byte_654;
     unsigned char byte_655;
     unsigned char reserved_656[2];
@@ -75,8 +75,8 @@ public:
     void *input_binding;
     unsigned char reserved_6b4[0x5c];
     std::deque<short> history_710;
-    int field_724;
-    int field_728;
+    int primary_command_flags;
+    int secondary_command_flags;
     signed char fighter_category;
 };
 

@@ -246,7 +246,7 @@ namespace th105 {
         unsigned char pad_610[0x45];
         unsigned char byte_655;
         unsigned char pad_656[0x56];
-        float field_6ac;
+        float corner_pushback;
         unsigned char pad_6b0[0x4];
         int input_horizontal;
         int input_vertical;
@@ -320,7 +320,7 @@ namespace th105 {
     typedef char check_byte_60b[offsetof(MarisaActionStateView,skill_level_7)==0x60b?1:-1];
     typedef char check_byte_60f[offsetof(MarisaActionStateView,skill_level_11)==0x60f?1:-1];
     typedef char check_byte_655[offsetof(MarisaActionStateView,byte_655)==0x655?1:-1];
-    typedef char check_field_6ac[offsetof(MarisaActionStateView,field_6ac)==0x6ac?1:-1];
+    typedef char check_field_6ac[offsetof(MarisaActionStateView,corner_pushback)==0x6ac?1:-1];
     typedef char check_field_6b4[offsetof(MarisaActionStateView,input_horizontal)==0x6b4?1:-1];
     typedef char check_field_6b8[offsetof(MarisaActionStateView,input_vertical)==0x6b8?1:-1];
     typedef char check_field_6bc[offsetof(MarisaActionStateView,input_a)==0x6bc?1:-1];
@@ -3895,8 +3895,8 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                field_6ac=-work_float_0;
-                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))field_6ac=work_float_0;
+                corner_pushback=-work_float_0;
+                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))corner_pushback=work_float_0;
                 if(advance())set_action_and_finalize(700);
                 if(entry(1))spawn_offset(990,-80,130.0,0,0);
             }
@@ -3964,8 +3964,8 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                field_6ac=-work_float_0;
-                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))field_6ac=work_float_0;
+                corner_pushback=-work_float_0;
+                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))corner_pushback=work_float_0;
                 if(advance())set_action_and_finalize(700);
                 if(entry(1))spawn_offset(990,-80,130.0,0,0);
             }

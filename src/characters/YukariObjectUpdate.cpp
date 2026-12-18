@@ -1362,8 +1362,8 @@ void YukariObjectUpdateView::update_action_state()
                 } else {
                     work_float_0 += D(0.2f);
                     if (work_float_0 > 8.0f) work_float_0 = 8;
-                    owner_character->field_6ac = work_float_0;
-                    if ((opponent->position_x > position_x && opponent->facing == 1) || (opponent->position_x < position_x && opponent->facing == -1)) owner_character->field_6ac = -work_float_0;
+                    owner_character->corner_pushback = work_float_0;
+                    if ((opponent->position_x > position_x && opponent->facing == 1) || (opponent->position_x < position_x && opponent->facing == -1)) owner_character->corner_pushback = -work_float_0;
                 }
                 if (sequence_time%5 == 0) {
                     PACKET(p436, rotation_z, scale_x, 2);

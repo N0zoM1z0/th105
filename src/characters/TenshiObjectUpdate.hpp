@@ -105,9 +105,9 @@ struct TenshiUpdateFighterView {
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class TenshiLifetimeBase {
 public:
-    __forceinline void retire() { --lifetime_330; }
+    __forceinline void retire() { --active; }
 
-    int lifetime_330;
+    int active;
     unsigned char pad_334[0x4];
 };
 
@@ -270,7 +270,7 @@ TENSHI_UPD_CHECK(TenshiObjectUpdateView, related_object, 0x16c);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, opponent, 0x170);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, collision_result, 0x180);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, remaining_hits, 0x184);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, lifetime_330, 0x330);
+TENSHI_UPD_CHECK(TenshiObjectUpdateView, active, 0x330);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, draw_layer, 0x33c);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, spawn_params, 0x340);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, owner_character, 0x348);

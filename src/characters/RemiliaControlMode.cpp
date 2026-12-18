@@ -58,8 +58,8 @@ public:
     int input_ab;
     int input_bc;
     unsigned char unknown_6d4[0x50];
-    int command_flags_724;
-    int command_flags_728;
+    int primary_command_flags;
+    int secondary_command_flags;
     unsigned char unknown_72c[0x38];
     short control_word_0;
     short control_word_1;
@@ -84,8 +84,8 @@ typedef char RemiliaControl_derived_offset[
 void RemiliaControlModeView::update_control_mode()
 {
     --control_delay;
-    command_flags_724 = 0;
-    command_flags_728 = 0;
+    primary_command_flags = 0;
+    secondary_command_flags = 0;
     input_horizontal = 0;
     input_vertical = 0;
     input_a = 0;

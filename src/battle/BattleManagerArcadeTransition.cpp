@@ -21,9 +21,9 @@ void CBattleManagerArcade::transition_slot_34(int phase)
     case 4:
         reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
             ->publish_transition_effect_46e040(17);
-        if (fighter_10->terminal_finalize_4eb != 0) {
+        if (fighter_10->terminal_finalize != 0) {
             finalize_arcade_round_473110();
-            if (fighter_10->terminal_delay_4e8 != 0)
+            if (fighter_10->terminal_delay != 0)
                 g_round_counter += 1;
             else
                 g_round_counter += 2;

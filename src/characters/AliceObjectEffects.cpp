@@ -49,7 +49,7 @@ unsigned char AliceObjectOwnerTrackingView::update_owner_tracking_and_proximity(
             + 100.0 - object_000.position_y);
         float distance_y = static_cast<float>(fabs(static_cast<double>(delta_y)));
         if (distance_y < 20.0f) {
-            --object_000.lifetime_330;
+            --object_000.active;
             return 1;
         }
     }
@@ -86,7 +86,7 @@ unsigned char AliceObjectFlightState::update_from_owner_and_target(
         }
     }
 
-    --lifetime_330;
+    --active;
     return 1;
 }
 

@@ -8,8 +8,8 @@ namespace th105 {
 #define RND_OFFSET(n, k) static_cast<float>(static_cast<unsigned>(selector_random_roll(n) - (k)))
 #define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
 #define STEP() { position_x += facing * velocity_x; position_y = velocity_y + position_y; }
-#define RETIRE() { --lifetime_330; return; }
-#define FRAME_EXIT() { if (advance_frame()) --lifetime_330; return; }
+#define RETIRE() { --active; return; }
+#define FRAME_EXIT() { if (advance_frame()) --active; return; }
 #define FADE_GE(step) { if (color_alpha >= (step)) color_alpha -= (step); else RETIRE(); }
 #define FADE_GT(step) { if (color_alpha > (step)) color_alpha -= (step); else RETIRE(); }
 #define SCALE(expr) { scale_y = scale_x = static_cast<float>(expr); }

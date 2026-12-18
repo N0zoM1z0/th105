@@ -143,7 +143,7 @@ void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
     g_round_counter = 0;
     phase_a0 = 3;
     transition_a4 = 0;
-    fighter_0c->terminal_delay_4e8 = 3;
+    fighter_0c->terminal_delay = 3;
     g_global_battle_setup_state.update_second();
 }
 

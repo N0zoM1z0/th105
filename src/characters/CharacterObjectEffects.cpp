@@ -233,7 +233,7 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
         return;
 
     expire:
-        --lifetime_330;
+        --active;
         return;
     }
     case 0:
@@ -244,7 +244,7 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
 
     float time = static_cast<float>(sequence_time);
     if (time >= spawn_params[1]) {
-        --lifetime_330;
+        --active;
         return;
     }
     if (sequence_time % 2 == 0) {

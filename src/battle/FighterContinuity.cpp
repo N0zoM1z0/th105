@@ -48,21 +48,21 @@ void __fastcall process_fighter_transient_status(Fighter *fighter)
         fighter->pending_time_stop = 0;
     }
 
-    fighter->peer_component_6ac = 0.0f;
+    fighter->corner_pushback = 0.0f;
     fighter->x_scale_4dc = 1.0f;
     fighter->y_scale_4e0 = 1.0f;
 
     if (fighter->health < 0) {
         fighter->health = 0;
     }
-    if (fighter->value_47c < 0) {
-        fighter->value_47c = 0;
+    if (fighter->health_bar_target < 0) {
+        fighter->health_bar_target = 0;
     }
     if (fighter->health > fighter->max_health) {
         fighter->health = fighter->max_health;
     }
     if (!is_state_13c_in_32_95(fighter)) {
-        fighter->value_47c = fighter->health;
+        fighter->health_bar_target = fighter->health;
     }
 
     reinterpret_cast<FighterEmbeddedState3d0 *>(raw + 0x3d0)->step();
@@ -210,8 +210,8 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
     if (fighter->graze_time != 0) {
         --fighter->graze_time;
     }
-    if (fighter->statistic_candidate_64c > 0) {
-        --fighter->statistic_candidate_64c;
+    if (fighter->statistic_candidate > 0) {
+        --fighter->statistic_candidate;
     }
 
     short &gate_4b0 = fighter_short(fighter, 0x4b0);

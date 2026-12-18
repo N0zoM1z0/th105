@@ -341,7 +341,7 @@ public:
     unsigned char unknown_60b[0x4a];
     unsigned char byte_655;
     unsigned char unknown_656[0x56];
-    float field_6ac;
+    float corner_pushback;
     unsigned char unknown_6b0[0x4];
     int input_horizontal;
     int input_vertical;
@@ -426,7 +426,7 @@ typedef char check_suika_byte_606[offsetof(SuikaActionStateView, skill_level_2) 
 typedef char check_suika_byte_609[offsetof(SuikaActionStateView, skill_level_5) == 0x609 ? 1 : -1];
 typedef char check_suika_byte_60a[offsetof(SuikaActionStateView, skill_level_6) == 0x60a ? 1 : -1];
 typedef char check_suika_byte_655[offsetof(SuikaActionStateView, byte_655) == 0x655 ? 1 : -1];
-typedef char check_suika_field_6ac[offsetof(SuikaActionStateView, field_6ac) == 0x6ac ? 1 : -1];
+typedef char check_suika_field_6ac[offsetof(SuikaActionStateView, corner_pushback) == 0x6ac ? 1 : -1];
 typedef char check_suika_field_6b4[offsetof(SuikaActionStateView, input_horizontal) == 0x6b4 ? 1 : -1];
 typedef char check_suika_field_6b8[offsetof(SuikaActionStateView, input_vertical) == 0x6b8 ? 1 : -1];
 typedef char check_suika_field_6bc[offsetof(SuikaActionStateView, input_a) == 0x6bc ? 1 : -1];

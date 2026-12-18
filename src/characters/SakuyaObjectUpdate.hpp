@@ -68,7 +68,7 @@ public:
  unsigned char unknown_185;
  unsigned short update_delay_186;
  unsigned char unknown_188[0x1a8];
- int lifetime_330;
+ int active;
  unsigned char unknown_334[0x8];
  signed char draw_layer;
  unsigned char unknown_33d[0x3];
@@ -137,7 +137,7 @@ typedef char CheckSakuyaUpdate_phase_state_180[
 typedef char CheckSakuyaUpdate_phase_index_184[
     offsetof(SakuyaObjectUpdateView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckSakuyaUpdate_lifetime_330[
-    offsetof(SakuyaObjectUpdateView, lifetime_330) == 0x330 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, active) == 0x330 ? 1 : -1];
 typedef char CheckSakuyaUpdate_parameters_340[
     offsetof(SakuyaObjectUpdateView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_344[

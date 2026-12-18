@@ -54,7 +54,7 @@ public:
     unsigned char unknown_6bc[0xc];
     unsigned input_d;
     unsigned char unknown_6cc[0x58];
-    unsigned char field_724;
+    unsigned char primary_command_flags;
     unsigned char unknown_725[0xb];
     short work_short_0;
     short work_short_1;
@@ -122,7 +122,7 @@ typedef char CheckCommonActionEntryView_field_6b8[
 typedef char CheckCommonActionEntryView_field_6c8[
     offsetof(CommonActionEntryView, input_d) == 0x6c8 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_724[
-    offsetof(CommonActionEntryView, field_724) == 0x724 ? 1 : -1];
+    offsetof(CommonActionEntryView, primary_command_flags) == 0x724 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_730[
     offsetof(CommonActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_732[

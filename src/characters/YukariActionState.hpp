@@ -114,7 +114,7 @@ public:
     unsigned char pad_60a[0x4b];
     unsigned char byte_655;
     unsigned char pad_656[0x56];
-    float field_6ac;
+    float corner_pushback;
     unsigned char pad_6b0[0x4];
     int input_horizontal;
     int input_vertical;
@@ -231,7 +231,7 @@ public:
         if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
             velocity_x = static_cast<float>(velocity_x + step);
             if (velocity_x > 0.0f) velocity_x = 0.0f;
-            if (hit_by_melee) field_6ac = counter_velocity ? static_cast<float>(work_short_0 * -2.0) : velocity_x;
+            if (hit_by_melee) corner_pushback = counter_velocity ? static_cast<float>(work_short_0 * -2.0) : velocity_x;
         }
     }
     __forceinline bool recovery_entry_sequence() {
@@ -529,7 +529,7 @@ TH105_YUKARI_CHECK(cards_55c, 0x55c);
 TH105_YUKARI_CHECK(skill_level_1, 0x605);
 TH105_YUKARI_CHECK(skill_level_5, 0x609);
 TH105_YUKARI_CHECK(byte_655, 0x655);
-TH105_YUKARI_CHECK(field_6ac, 0x6ac);
+TH105_YUKARI_CHECK(corner_pushback, 0x6ac);
 TH105_YUKARI_CHECK(input_horizontal, 0x6b4);
 TH105_YUKARI_CHECK(input_vertical, 0x6b8);
 TH105_YUKARI_CHECK(input_a, 0x6bc);

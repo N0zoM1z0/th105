@@ -20,7 +20,7 @@ void CBattleManager::run_transition_phase_5_4724e0()
     int i = 0;
     Fighter **cursor = reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c;
     for (; i < 2; ++i, ++cursor) {
-        if ((*cursor)->terminal_finalize_4eb != 0) {
+        if ((*cursor)->terminal_finalize != 0) {
             int winner_key = reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->opponent->record_key_330;
             loser_key = reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->record_key_330;
             wsprintfA(path, "data/scenario/%s/win.txt", character_key_to_name(winner_key));
