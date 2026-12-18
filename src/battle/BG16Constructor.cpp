@@ -5,7 +5,7 @@
 namespace th105 {
 BG16::BG16() : BackgroundBase()
 {
-    initialize_common_4664a0(16,0);
+    initialize_common(16,0);
     handles_b.assign(4,0);
     { CEffectSprite fill; sprites_b.assign(4,fill); }
     unsigned width,height;

@@ -10,7 +10,7 @@ void EventEffectStateData::set_event_id(int event_id)
 {
     if (current_event_id != event_id) {
         current_event_id = event_id;
-        publish_stage_state_469d50(static_cast<signed char>(g_battle_stage));
+        publish_stage_state(static_cast<signed char>(g_battle_stage));
     }
 }
 

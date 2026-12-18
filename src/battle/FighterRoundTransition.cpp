@@ -10,7 +10,7 @@ short &fighter_short_at(Fighter *fighter, unsigned offset)
 }
 }
 
-void __fastcall reset_fighter_round_counters_45f610(Fighter *fighter)
+void __fastcall reset_fighter_round_counters(Fighter *fighter)
 {
     fighter->max_spirit = 1000;
     fighter->spirit = 1000;

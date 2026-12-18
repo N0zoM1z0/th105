@@ -14,7 +14,7 @@ static void read_design_object_position(
     *out_y = object->y;
 }
 
-void BattleInfoRecordF8::emit_group_effect_46f9f0(
+void BattleInfoRecordF8::emit_group_effect(
     int effect_id,
     int group_index)
 {

@@ -78,7 +78,7 @@ void FighterPhaseRenderState::render_45aa00()
     }
 }
 
-void FighterPhaseRenderState::enqueue_45ad40(
+void FighterPhaseRenderState::enqueue(
     const CSpriteEx *source, signed char blend)
 {
     PhaseRenderEntry entry;

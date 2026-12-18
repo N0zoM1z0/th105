@@ -16,7 +16,7 @@ void BattleObjectManager::publish_stage(int stage, int count, bool notify)
         return;
     }
 
-    dispatch_request_467380(static_cast<unsigned>(stage), scale);
+    dispatch_request(static_cast<unsigned>(stage), scale);
 }
 
 } // namespace th105

@@ -8,8 +8,8 @@ extern int g_weather;
 float __cdecl lookup_orientation_cosine_quantized_abs(float);
 float __cdecl lookup_orientation_sine_quantized_abs(float);
 struct InfoEffectUpdateView : InfoEffectState {
-    InfoEffectObject *emit_info_effect_6609c0(int, float, float, int, int);
-    void dispatch_info_state_6609f0(int);
+    InfoEffectObject *emit_info_effect(int, float, float, int, int);
+    void dispatch_info_state(int);
     void update_65cb40();
     unsigned char advance_frame_and_dispatch();
     void dispatch_indexed_event_member(unsigned);
@@ -34,7 +34,7 @@ void InfoEffectUpdateView::update_65cb40()
         if (sequence_time == 0) dispatch_indexed_event_member(47);
         if (advance_frame_and_dispatch()) --active; return;
     case 10: case 11: case 12: case 13:
-        if (sequence_time == 0) emit_info_effect_6609c0(20,position_x,position_y,1,1);
+        if (sequence_time == 0) emit_info_effect(20,position_x,position_y,1,1);
         if (sequence_time < 15) {
             scale_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(sequence_time * 6.0)) + 1.0);
             scale_y = scale_x;
@@ -42,14 +42,14 @@ void InfoEffectUpdateView::update_65cb40()
             scale_x = static_cast<float>(scale_x - 0.001f);
             scale_y = static_cast<float>(scale_y - 0.001f);
             if (sequence_time == 90) {
-                emit_info_effect_6609c0(15,position_x,position_y,1,1);
-                emit_info_effect_6609c0(21,position_x,position_y,1,1);
+                emit_info_effect(15,position_x,position_y,1,1);
+                emit_info_effect(21,position_x,position_y,1,1);
                 goto retire_before_advancing;
             }
         }
         if (advance_frame_and_dispatch()) --active; return;
     case 15: {
-        if (sequence_time == 30) dispatch_info_state_6609f0(1);
+        if (sequence_time == 30) dispatch_info_state(1);
         if (scale_x <= 1.5) {
             scale_x = static_cast<float>(scale_x + 0.2f);
             scale_y = static_cast<float>(scale_y + 0.2f);
@@ -67,7 +67,7 @@ void InfoEffectUpdateView::update_65cb40()
     }
     case 16: {
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(22,position_x,position_y,1,1);
+            emit_info_effect(22,position_x,position_y,1,1);
             dispatch_indexed_event_member(44);
         }
         if (scale_x <= 1.5) {
@@ -87,7 +87,7 @@ void InfoEffectUpdateView::update_65cb40()
     }
     case 17: {
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(22,position_x,position_y,1,1);
+            emit_info_effect(22,position_x,position_y,1,1);
         }
         if (scale_x <= 2.0) {
             scale_x = static_cast<float>(scale_x + 0.2f);
@@ -106,7 +106,7 @@ void InfoEffectUpdateView::update_65cb40()
     }
     case 18: {
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(22,position_x,position_y,1,1);
+            emit_info_effect(22,position_x,position_y,1,1);
         }
         if (scale_x <= 1.5) {
             scale_x = static_cast<float>(scale_x + 0.2f);
@@ -141,16 +141,16 @@ void InfoEffectUpdateView::update_65cb40()
     case 32: case 33: if (advance_frame_and_dispatch()) --active; return;
     case 100:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(103,position_x,static_cast<float>(position_y-10.0),1,1);
+            emit_info_effect(103,position_x,static_cast<float>(position_y-10.0),1,1);
             if (g_announced_weather == 0 && g_weather != 16 &&
                 get_game_mode() != 0) {
-                emit_info_effect_6609c0(105, 320.0f, 120.0f, 1, 1);
+                emit_info_effect(105, 320.0f, 120.0f, 1, 1);
             }
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(101,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(101,position_x,position_y,1,2);
         } else {
             if (color_alpha > 10) {
                 color_alpha -= 10;
@@ -234,13 +234,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 110:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(113,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 1) emit_info_effect_6609c0(115,320.0f,120.0f,1,1);
+            emit_info_effect(113,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 1) emit_info_effect(115,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(111,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(111,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -301,13 +301,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 120:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(123,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 2) emit_info_effect_6609c0(125,320.0f,120.0f,1,1);
+            emit_info_effect(123,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 2) emit_info_effect(125,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(121,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(121,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -368,13 +368,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 130:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(133,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 3) emit_info_effect_6609c0(135,320.0f,120.0f,1,1);
+            emit_info_effect(133,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 3) emit_info_effect(135,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(131,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(131,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -435,13 +435,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 140:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(143,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 4) emit_info_effect_6609c0(145,320.0f,120.0f,1,1);
+            emit_info_effect(143,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 4) emit_info_effect(145,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(141,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(141,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -502,13 +502,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 150:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(153,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 5) emit_info_effect_6609c0(155,320.0f,120.0f,1,1);
+            emit_info_effect(153,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 5) emit_info_effect(155,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(151,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(151,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -569,13 +569,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 160:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(163,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 6) emit_info_effect_6609c0(165,320.0f,120.0f,1,1);
+            emit_info_effect(163,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 6) emit_info_effect(165,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(161,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(161,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -636,13 +636,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 170:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(173,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 7) emit_info_effect_6609c0(175,320.0f,120.0f,1,1);
+            emit_info_effect(173,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 7) emit_info_effect(175,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(171,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(171,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -703,13 +703,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 180:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(183,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 8) emit_info_effect_6609c0(185,320.0f,120.0f,1,1);
+            emit_info_effect(183,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 8) emit_info_effect(185,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(181,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(181,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -770,13 +770,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 190:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(193,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 9) emit_info_effect_6609c0(195,320.0f,120.0f,1,1);
+            emit_info_effect(193,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 9) emit_info_effect(195,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(191,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(191,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -837,13 +837,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 200:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(203,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 17) emit_info_effect_6609c0(205,320.0f,120.0f,1,1);
+            emit_info_effect(203,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 17) emit_info_effect(205,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(201,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(201,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -904,13 +904,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 210:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(213,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_announced_weather == 10 && g_weather != 16 && get_game_mode() != 0) emit_info_effect_6609c0(215,320.0f,120.0f,1,1);
+            emit_info_effect(213,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_announced_weather == 10 && g_weather != 16 && get_game_mode() != 0) emit_info_effect(215,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(211,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(211,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -971,13 +971,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 220:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(223,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 11) emit_info_effect_6609c0(225,320.0f,120.0f,1,1);
+            emit_info_effect(223,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 11) emit_info_effect(225,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(221,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(221,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -1038,13 +1038,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 230:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(233,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 12) emit_info_effect_6609c0(235,320.0f,120.0f,1,1);
+            emit_info_effect(233,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 12) emit_info_effect(235,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(231,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(231,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -1105,13 +1105,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 240:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(243,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 13) emit_info_effect_6609c0(245,320.0f,120.0f,1,1);
+            emit_info_effect(243,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_weather == 13) emit_info_effect(245,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(241,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(241,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -1172,13 +1172,13 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 250:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(253,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_announced_weather == 14 && g_weather != 16 && get_game_mode() != 0) emit_info_effect_6609c0(255,320.0f,120.0f,1,1);
+            emit_info_effect(253,position_x,static_cast<float>(position_y-10.0),1,1);
+            if (g_announced_weather == 14 && g_weather != 16 && get_game_mode() != 0) emit_info_effect(255,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(251,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(251,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -1238,11 +1238,11 @@ void InfoEffectUpdateView::update_65cb40()
         }
         if (advance_frame_and_dispatch()) --active; return;
     case 260:
-        if (sequence_time == 0) emit_info_effect_6609c0(263,position_x,static_cast<float>(position_y-10.0),1,1);
+        if (sequence_time == 0) emit_info_effect(263,position_x,static_cast<float>(position_y-10.0),1,1);
         if (g_announced_weather == 15) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            if (sequence_time % 60 == 0) emit_info_effect_6609c0(261,position_x,position_y,1,2);
+            if (sequence_time % 60 == 0) emit_info_effect(261,position_x,position_y,1,2);
         } else {
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
@@ -1274,7 +1274,7 @@ void InfoEffectUpdateView::update_65cb40()
         if (advance_frame_and_dispatch()) --active; return;
     case 270:
         if (sequence_time == 0) {
-            emit_info_effect_6609c0(273,position_x,static_cast<float>(position_y-10.0),1,1);
+            emit_info_effect(273,position_x,static_cast<float>(position_y-10.0),1,1);
             --active;
             return;
         }

@@ -9,7 +9,7 @@ ScenarioRenderEntry9C::~ScenarioRenderEntry9C()
         resource_handle);
 }
 
-void CScenarioData::trim_render_entries_and_begin_fade_455cd0()
+void CScenarioData::trim_render_entries_and_begin_fade()
 {
     int fade_step = 20;
     if (state_511)

@@ -69,13 +69,13 @@ struct BattleObjectManager {
     void phase_466980();
     void phase_4669f0();
     void phase_466a50();
-    void update_background_runtime_466f40();
+    void update_background_runtime();
     void reset_render_state();
-    void manager_worker_loop_466c70();
-    void render_worker_loop_4677b0();
+    void manager_worker_loop();
+    void render_worker_loop();
 
-    void render_tail_4666a0();
-    void dispatch_request_467380(unsigned kind, float value);
+    void render_tail();
+    void dispatch_request(unsigned kind, float value);
     void publish_stage(int stage, int count, bool notify);
 };
 
@@ -108,9 +108,9 @@ typedef char BattleObjectManager_runtime_tick_offset_must_be_0x114[
     offsetof(BattleObjectManager, runtime_tick) == 0x114 ? 1 : -1];
 
 extern BattleObjectManager *g_battle_object_manager;
-extern const unsigned char battle_object_effect_blob_6c2db8[0x4d0];
+extern const unsigned char battle_object_effect_blob[0x4d0];
 
-DWORD WINAPI battle_object_render_worker_proc_4678d0(void *argument);
-DWORD WINAPI battle_object_manager_worker_proc_466cf0(void *argument);
+DWORD WINAPI battle_object_render_worker_proc(void *argument);
+DWORD WINAPI battle_object_manager_worker_proc(void *argument);
 
 } // namespace th105

@@ -39,7 +39,7 @@ CMenuEnd::CMenuEnd(void *owner) : owner_3c(owner)
 {
     design.load(menu_end_design_path);
     state_04 = 0;
-    initialize_runtime_4404f0();
+    initialize_runtime();
     hide_profile_message_43f8d0();
     if (get_network_session() != 0)
         g_profile_network_pair = 1;

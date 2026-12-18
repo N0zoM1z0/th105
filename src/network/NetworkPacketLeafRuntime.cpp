@@ -28,13 +28,13 @@ struct ReplayPacketDequeOwner28 {
 class NetworkInputSinkView {
 public:
     void flush_to(std::deque<short> *destination);
-    void reset_locked_44d700();
-    void append_replay_value_42b270(unsigned short value);
-    void build_replay_filename_42a560(
+    void reset_locked();
+    void append_replay_value(unsigned short value);
+    void build_replay_filename(
         char *output,
         const char *player0_name,
         const char *player1_name);
-    void save_replay_428d90(const char *path);
+    void save_replay(const char *path);
 };
 
 
@@ -46,9 +46,9 @@ class NetworkClientPacketOwnerView {
 public:
     virtual ~NetworkClientPacketOwnerView();
     int send_simple_packet(PacketSerializeView *packet, int option);
-    void pump_replay_request_44d880();
-    void flush_replay_values_44d800();
-    void save_replay_if_enabled_44e2c0();
+    void pump_replay_request();
+    void flush_replay_values();
+    void save_replay_if_enabled();
 
     char player0_name_004[0x20];
     char player1_name_024[0x20];
@@ -68,7 +68,7 @@ public:
 
 class ConnectSessionRuntimeView {
 public:
-    void apply_profile_44d7d0(const char *profile, unsigned char side);
+    void apply_profile(const char *profile, unsigned char side);
 
     unsigned char reserved_000[4];
     char profile_004[0x20];
@@ -100,7 +100,7 @@ private:
 
 class NetworkReplayStateView {
 public:
-    void reset_locked_44d700();
+    void reset_locked();
 
     unsigned char reserved_000[0x104];
     NetworkReplayBufferView *buffer_104;
@@ -253,7 +253,7 @@ int NetworkClientPacketOwnerView::send_simple_packet(
         0);
 }
 
-void NetworkClientPacketOwnerView::flush_replay_values_44d800()
+void NetworkClientPacketOwnerView::flush_replay_values()
 {
     if (input_sink != 0) {
         CriticalSectionWrapper *lock = &replay_critical;
@@ -263,7 +263,7 @@ void NetworkClientPacketOwnerView::flush_replay_values_44d800()
     }
 }
 
-void NetworkClientPacketOwnerView::pump_replay_request_44d880()
+void NetworkClientPacketOwnerView::pump_replay_request()
 {
     if (++g_replay_request_poll_counter % 4 == 0) {
         NetworkRequestReplay10 packet;
@@ -278,35 +278,35 @@ void NetworkClientPacketOwnerView::pump_replay_request_44d880()
     }
 }
 
-void NetworkClientPacketOwnerView::save_replay_if_enabled_44e2c0()
+void NetworkClientPacketOwnerView::save_replay_if_enabled()
 {
     char path[260];
-    if (g_connect_config_ini.has_file_40f0b0(connect_config_file) &&
-        g_connect_config_ini.read_uint_40f100(
+    if (g_connect_config_ini.has_file(connect_config_file) &&
+        g_connect_config_ini.read_uint(
             connect_config_section, network_save_replay_key)) {
         ScopedNetworkCriticalSection scope(&replay_critical);
-        input_sink->reset_locked_44d700();
+        input_sink->reset_locked();
         for (std::deque<short>::iterator it = replay_values.begin();
              it != replay_values.end();
              ++it) {
-            input_sink->append_replay_value_42b270(
+            input_sink->append_replay_value(
                 static_cast<unsigned short>(*it));
         }
-        input_sink->build_replay_filename_42a560(
+        input_sink->build_replay_filename(
             path, player0_name_004, player1_name_024);
-        input_sink->save_replay_428d90(path);
-        input_sink->reset_locked_44d700();
+        input_sink->save_replay(path);
+        input_sink->reset_locked();
     }
 }
 
-void ConnectSessionRuntimeView::apply_profile_44d7d0(
+void ConnectSessionRuntimeView::apply_profile(
     const char *profile, unsigned char side)
 {
     strcpy_s(profile_004, sizeof(profile_004), profile);
     side_3a8 = side;
 }
 
-void NetworkReplayStateView::reset_locked_44d700()
+void NetworkReplayStateView::reset_locked()
 {
     ScopedNetworkCriticalSection scope(&critical_124);
     buffer_104->reset_428b70();

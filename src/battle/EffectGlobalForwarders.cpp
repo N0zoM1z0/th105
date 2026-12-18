@@ -18,7 +18,7 @@ void InfoEffectGlobalCalls::set_scene_state(int state)
 {
     g_effect_scene_state->state_08=state;
 }
-WeatherEffectObject *__cdecl emit_weather_effect_665470(int id,float x,float y,int a,int b)
+WeatherEffectObject *__cdecl emit_weather_effect(int id,float x,float y,int a,int b)
 {
     return g_event_effect_state->emit_effect(id,x,y,a,b);
 }

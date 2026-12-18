@@ -10,8 +10,8 @@ struct PostSequenceTransitionView {
     unsigned int reserved_00;
     EffectEmitterSubobject emitter_04;
 
-    int publish_transition_effect_46e040(int effect_id);
-    void publish_transition_effect_at_46e130(float position);
+    int publish_transition_effect(int effect_id);
+    void publish_transition_effect_at(float position);
 };
 
 } // namespace th105

@@ -28,15 +28,15 @@ struct BattleInputReadyView {
     unsigned char published;
     unsigned char consumed;
 
-    unsigned char is_ready_4712b0();
+    unsigned char is_ready();
 };
 
-unsigned char BattleInputReadyView::is_ready_4712b0()
+unsigned char BattleInputReadyView::is_ready()
 {
     BattleInputReadyLock guard(&lock_124);
     return static_cast<unsigned char>(
         static_cast<unsigned char>(published == consumed) &
-        input_104->is_input_available_427680());
+        input_104->is_input_available());
 }
 
 typedef char BattleInputReadyInputOffset[

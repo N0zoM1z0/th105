@@ -14,7 +14,7 @@ struct FighterRosterOwner {
     virtual void bind_fighters(Fighter *previous, Fighter *current);
 };
 
-void Fighter::reset_for_roster_45e040(Fighter *other)
+void Fighter::reset_for_roster(Fighter *other)
 {
     if (opponent) {
         reinterpret_cast<FighterRosterOwner *>(owned_manager_658)

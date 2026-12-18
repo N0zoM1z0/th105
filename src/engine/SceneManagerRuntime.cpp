@@ -6,7 +6,7 @@
 
 namespace th105 {
 
-void __cdecl initialize_scene_resources_43e2e0();
+void __cdecl initialize_scene_resources();
 void __cdecl shutdown_scene_resources();
 void __cdecl update_scene_runtime();
 unsigned char __cdecl render_scene_fade_overlay();
@@ -46,6 +46,6 @@ void CSceneManager::initialize()
 
     g_bgm_service.initialize();
     g_wave_service_lifetime.initialize();
-    initialize_scene_resources_43e2e0();
+    initialize_scene_resources();
     start_async_engine_scene_load(1);
 }

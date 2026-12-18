@@ -69,7 +69,7 @@ void CBattleManager::post_pipeline_slot_30()
     }
 }
 
-int CBattleManager::constant_one_471920()
+int CBattleManager::constant_one()
 {
     return 1;
 }
@@ -87,7 +87,7 @@ void CBattleManager::render_battle()
         phase_object.render();
 }
 
-int CBattleManager::run_pipeline_and_transition_472d80()
+int CBattleManager::run_pipeline_and_transition()
 {
     run_global_action_owned_phase_view();
     resolve_fighter_body_collision();
@@ -100,7 +100,7 @@ int CBattleManager::run_pipeline_and_transition_472d80()
     return 0;
 }
 
-int CBattleManager::run_reset_pipeline_472dc0()
+int CBattleManager::run_reset_pipeline()
 {
     pre_reset_slot_40();
     reset_fighter_fields_6bc_728(this);
@@ -113,7 +113,7 @@ int CBattleManager::run_reset_pipeline_472dc0()
     return 0;
 }
 
-int CBattleManager::run_full_pipeline_471630()
+int CBattleManager::run_full_pipeline()
 {
     pre_reset_slot_40();
     run_global_action_owned_phase_view();
@@ -125,7 +125,7 @@ int CBattleManager::run_full_pipeline_471630()
     return 0;
 }
 
-int CBattleManager::run_120_frame_pipeline_472e10()
+int CBattleManager::run_120_frame_pipeline()
 {
     unsigned frame = frame_counter;
     if (frame > 120 || (static_cast<unsigned char>(frame) & 3) == 0) {
@@ -144,7 +144,7 @@ int CBattleManager::run_120_frame_pipeline_472e10()
     return 0;
 }
 
-int CBattleManager::run_180_frame_pipeline_472ea0()
+int CBattleManager::run_180_frame_pipeline()
 {
     unsigned frame = frame_counter;
     if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
@@ -166,7 +166,7 @@ int CBattleManager::run_180_frame_pipeline_472ea0()
     return 0;
 }
 
-int CBattleManager::run_info_phase_pipeline_472f10()
+int CBattleManager::run_info_phase_pipeline()
 {
     pre_reset_slot_40();
     reset_fighter_fields_6b4_728(this);

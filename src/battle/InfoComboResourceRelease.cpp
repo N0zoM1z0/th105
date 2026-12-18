@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void InfoComboResourceRuntimeView::release_combo_46a610()
+void InfoComboResourceRuntimeView::release_combo()
 {
     design.virtual_cleanup();
 }

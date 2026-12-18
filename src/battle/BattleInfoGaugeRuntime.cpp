@@ -66,7 +66,7 @@ static void release_gauge(GaugeBindingView *object)
         ::operator delete(object->gauge_a0);
 }
 
-void BattleInfoRecordF8::bind_fighter_46fa90(Fighter *fighter)
+void BattleInfoRecordF8::bind_fighter(Fighter *fighter)
 {
     BattleInfoRecordF8 *record = this;
     FighterGaugeView *values = reinterpret_cast<FighterGaugeView *>(fighter);

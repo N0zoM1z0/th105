@@ -36,7 +36,7 @@ public:
     void dispatch_indexed_event_member(unsigned index);
     void dispatch_character_wave_handle(unsigned index);
     void finalize_sequence_entry(int outcome);
-    void dispatch_indexed_sequence_window_45c8b0(signed char relative_index, int outcome, int source_token);
+    void dispatch_indexed_sequence_window(signed char relative_index, int outcome, int source_token);
     int configure_render_history(int countdown, signed char period, int color_mask);
     void publish_texture_state(signed char texture_index, short duration);
     int spawn_owned_object_via_manager(int object_id, float x, float y, signed char direction, signed char draw_layer, const void *payload, int payload_count);
@@ -3266,7 +3266,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     v201 = position_y + 107.0;
                     v352 = (double)(20 * (char)v104) + position_x;
                     emit_fighter_effect_433cc0(115, v352, v201, v104, 1);
-                    dispatch_indexed_sequence_window_45c8b0(0, 2, 0x3C);
+                    dispatch_indexed_sequence_window(0, 2, 0x3C);
                     advance_secondary_event_effect_cycle();
                 }
                 if ( !frame_timer && frame_index == 7 )
@@ -3346,7 +3346,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 v202 = position_y + 87.0;
                 v358 = (double)(63 * (char)v110) + position_x;
                 emit_fighter_effect_433cc0(115, v358, v202, v110, 1);
-                dispatch_indexed_sequence_window_45c8b0(0, 3, 0x3C);
+                dispatch_indexed_sequence_window(0, 3, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
             if ( !frame_timer )
@@ -3421,7 +3421,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 dispatch_indexed_event_member(0x17u);
                 v380 = position_y + 100.0;
                 emit_fighter_effect_433cc0(115, position_x, v380, facing, 1);
-                dispatch_indexed_sequence_window_45c8b0(0, 2, 0x3C);
+                dispatch_indexed_sequence_window(0, 2, 0x3C);
                 advance_secondary_event_effect_cycle();
                 dispatch_character_wave_handle(0x36u);
             }
@@ -3534,7 +3534,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         v204 = position_y + 107.0;
                         v386 = (double)(20 * (char)v116) + position_x;
                         emit_fighter_effect_433cc0(115, v386, v204, v116, 1);
-                        dispatch_indexed_sequence_window_45c8b0(0, 5, 0x3C);
+                        dispatch_indexed_sequence_window(0, 5, 0x3C);
                         advance_secondary_event_effect_cycle();
                     }
                     if ( !frame_timer )
@@ -3708,7 +3708,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 v205 = position_y + 87.0;
                 v399 = (double)(63 * (char)v129) + position_x;
                 emit_fighter_effect_433cc0(115, v399, v205, v129, 1);
-                dispatch_indexed_sequence_window_45c8b0(0, 4, 0x3C);
+                dispatch_indexed_sequence_window(0, 4, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
             if ( !frame_timer )
@@ -3789,7 +3789,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         dispatch_indexed_event_member(0x17u);
                         v402 = position_y + 100.0;
                         emit_fighter_effect_433cc0(115, position_x, v402, facing, 1);
-                        dispatch_indexed_sequence_window_45c8b0(0, 2, 0x3C);
+                        dispatch_indexed_sequence_window(0, 2, 0x3C);
                         advance_secondary_event_effect_cycle();
                         dispatch_character_wave_handle(0x36u);
                     }
@@ -3892,7 +3892,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 v208 = position_y + 107.0;
                 v410 = (double)(20 * (char)v134) + position_x;
                 emit_fighter_effect_433cc0(115, v410, v208, v134, 1);
-                dispatch_indexed_sequence_window_45c8b0(0, 3, 0x3C);
+                dispatch_indexed_sequence_window(0, 3, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
             if ( !frame_timer )
@@ -3958,7 +3958,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 dispatch_indexed_event_member(0x17u);
                 v412 = position_y + 90.0;
                 emit_fighter_effect_433cc0(115, position_x, v412, facing, 1);
-                dispatch_indexed_sequence_window_45c8b0(0, 4, 0x3C);
+                dispatch_indexed_sequence_window(0, 4, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
             if ( !frame_timer && frame_index == 6 )

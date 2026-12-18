@@ -43,7 +43,7 @@ typedef char ModeOffset[offsetof(ScriptedInputView,fighter_category)==0x72c?1:-1
 void ScriptedInputView::update()
 {
     if(input_binding) {
-        reinterpret_cast<FighterInputRuntimeView *>(this)->update_input_4631c0();
+        reinterpret_cast<FighterInputRuntimeView *>(this)->update_input();
         short packed=input_a[5]==1;
         packed=(packed<<1)|(input_a[4]==1);
         packed=(packed<<1)|(input_a[3]==1);
@@ -85,7 +85,7 @@ void ScriptedInputView::update()
     }
     switch(fighter_category) {
     case 2: alternate_policy();break;
-    case 3: reinterpret_cast<Fighter *>(this)->update_cpu_input_4633e0();break;
+    case 3: reinterpret_cast<Fighter *>(this)->update_cpu_input();break;
     default: cpu_policy();break;
     }
     switch(g_battle_difficulty) {

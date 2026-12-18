@@ -27,7 +27,7 @@ void CBattleManager::run_transition_phase_5_4724e0()
             CScenarioData *scenario = reinterpret_cast<CScenarioData *>(
                 reinterpret_cast<unsigned char *>(this) + 0x8c);
             scenario->configure(static_cast<CInputManager *>(get_combined_menu_input()));
-            scenario->load_story_page_4583e0(path);
+            scenario->load_story_page(path);
             scenario->install_character("win", character_key_to_name(winner_key),
                 reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->opponent->player_index,160,0,160,160,255);
             scenario->install_character("lose", character_key_to_name(loser_key),

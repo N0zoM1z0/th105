@@ -11,21 +11,21 @@ struct CMenuEndDispatchView {
 };
 
 void __cdecl install_menu_object(void *object);
-void __fastcall reset_fighter_round_counters_45f610(Fighter *fighter);
+void __fastcall reset_fighter_round_counters(Fighter *fighter);
 
 void CBattleManager::transition_slot_34(int phase)
 {
     phase_88 = phase;
     switch (phase) {
     case 1:
-        reset_fighter_round_counters_45f610(fighter_0c);
-        reset_fighter_round_counters_45f610(fighter_10);
+        reset_fighter_round_counters(fighter_0c);
+        reset_fighter_round_counters(fighter_10);
         reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-            ->publish_transition_effect_46e040(
+            ->publish_transition_effect(
             static_cast<signed char>(transition_state_5b0()) + 10);
         if (transition_state_5b0() == 0)
             reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-                ->publish_transition_effect_at_46e130(400.0f);
+                ->publish_transition_effect_at(400.0f);
         fighter_0c->health = fighter_0c->max_health;
         fighter_10->health = fighter_10->max_health;
         break;
@@ -37,7 +37,7 @@ void CBattleManager::transition_slot_34(int phase)
         fighter_0c->unknown_4ec = fighter_0c->terminal_pending == 0;
         fighter_10->unknown_4ec = fighter_10->terminal_pending == 0;
         reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-            ->publish_transition_effect_46e040(16);
+            ->publish_transition_effect(16);
         break;
     case 4:
         if (fighter_0c->terminal_delay >= 2)
@@ -45,7 +45,7 @@ void CBattleManager::transition_slot_34(int phase)
         if (fighter_10->terminal_delay >= 2)
             fighter_10->unknown_4ec = fighter_10->terminal_pending == 0;
         reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-            ->publish_transition_effect_46e040(17);
+            ->publish_transition_effect(17);
         break;
     case 5:
         run_transition_phase_5_4724e0();

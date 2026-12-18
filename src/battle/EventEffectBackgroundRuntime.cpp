@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void EventEffectStateData::update_background_entries_469b70()
+void EventEffectStateData::update_background_entries()
 {
     std::deque<BackgroundRenderEntry>::iterator entry =
         background_entries.begin();

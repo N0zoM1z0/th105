@@ -9,7 +9,7 @@ typedef char ReplayZStreamAlignment[__alignof(z_stream) == 4 ? 1 : -1];
 typedef char ReplayZStreamOutput[offsetof(z_stream, avail_out) == 16 ? 1 : -1];
 // Native early failures do not call End. Preserve this ownership policy.
 
-unsigned __cdecl encode_score_payload_4067f0(const unsigned char *input,unsigned length,unsigned char *output,unsigned capacity)
+unsigned __cdecl encode_score_payload(const unsigned char *input,unsigned length,unsigned char *output,unsigned capacity)
 {
  z_stream stream;
  stream.zalloc=0;stream.zfree=0;stream.opaque=0;
@@ -23,7 +23,7 @@ unsigned __cdecl encode_score_payload_4067f0(const unsigned char *input,unsigned
  if(deflateEnd(&stream)!=Z_OK)return 0;
  return capacity-stream.avail_out;
 }
-unsigned __cdecl decode_score_payload_406890(const unsigned char *input,unsigned length,unsigned char *output,unsigned capacity)
+unsigned __cdecl decode_score_payload(const unsigned char *input,unsigned length,unsigned char *output,unsigned capacity)
 {
  z_stream stream;
  stream.zalloc=0;stream.zfree=0;stream.opaque=0;

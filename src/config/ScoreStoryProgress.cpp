@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-void ScoreData::refresh_story_progress_42e3f0()
+void ScoreData::refresh_story_progress()
 {
     int completed = 0;
     for (int i = 0; i < 15; ++i) {
@@ -65,7 +65,7 @@ void ScoreData::refresh_story_progress_42e3f0()
     }
 }
 
-void ScoreData::record_story_event_42e750(
+void ScoreData::record_story_event(
     int event_id, int selected_column)
 {
     if (get_session_setup_option() == 2)
@@ -80,7 +80,7 @@ void ScoreData::record_story_event_42e750(
         static_cast<unsigned char>(1u << selected_column);
     secondary_available[13] = 1;
     secondary_available[14] = 1;
-    refresh_story_progress_42e3f0();
+    refresh_story_progress();
     persist_42d3f0();
 }
 

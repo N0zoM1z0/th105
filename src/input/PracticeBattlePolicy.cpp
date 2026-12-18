@@ -70,7 +70,7 @@ void PracticeBattlePolicyView::update_428260()
             reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather(mode,1);
         if(input_18==3) {
             if(fighters[1]->input_binding==0) {
-                rebind_selected_input_43b640(1,1);
+                rebind_selected_input(1,1);
                 if(get_selected_input(1)) {
                     reinterpret_cast<PracticePlayerSlotView *>(get_player_slot_record(1))
                         ->select_deck(static_cast<unsigned char>(get_selected_input_source(1)));

@@ -16,7 +16,7 @@ void FighterPhaseContext::begin_slot(unsigned slot)
         return;
 
     active_slots[slot] = 0;
-    reset_slot_state_465040();
+    reset_slot_state();
     released.push_back(handle);
     handle = 0;
     SetEvent(done);

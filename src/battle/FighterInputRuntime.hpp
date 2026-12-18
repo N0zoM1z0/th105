@@ -37,6 +37,6 @@ struct FighterInputRuntimeView {
     unsigned released_d;
     unsigned released_ab;
     unsigned released_bc;
-    void update_input_4631c0();
+    void update_input();
 };
 } // namespace th105

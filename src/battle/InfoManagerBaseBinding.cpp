@@ -14,13 +14,13 @@ void CInfoManagerNormal::bind_fighters()
     for (int i = 0; i < 2; ++i) {
         fighters[i] = g_scene_renderer->fighters_0c[i];
         short_records[i].bind_46a620(&combo, fighters[i]);
-        records[i].bind_fighter_46fa90(fighters[i]);
+        records[i].bind_fighter(fighters[i]);
         long_records[i].bind_432550(reinterpret_cast<unsigned char *>(fighters[i]) + 0x4f0, i);
         *reinterpret_cast<void **>(self + 0x47c + i * 4) = reinterpret_cast<unsigned char *>(fighters[i]) + 0x33c;
     }
 }
 void CInfoManagerNormal::emit_record_effect(int effect_id, int record_index, int group_index)
 {
-    records[record_index].emit_group_effect_46f9f0(effect_id, group_index);
+    records[record_index].emit_group_effect(effect_id, group_index);
 }
 }

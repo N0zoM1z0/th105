@@ -10,7 +10,7 @@ namespace th105 {
 
 CInputManager *get_selected_input(unsigned slot);
 signed char get_selected_input_source(unsigned slot);
-void __cdecl rebind_selected_input_43b640(int slot,signed char distinct);
+void __cdecl rebind_selected_input(int slot,signed char distinct);
 void dispatch_indexed_event(unsigned);
 extern "C" int g_scene_mode;
 int CSelect::update()
@@ -35,7 +35,7 @@ int CSelect::update()
             fields_7f8[1]=0;
         }
     } else if(fields_090[2]) {
-        rebind_selected_input_43b640(1,1);
+        rebind_selected_input(1,1);
         CInputManager *second=get_selected_input(1);
         if(second) {
             inputs[0]=get_selected_input(0);

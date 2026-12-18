@@ -6,16 +6,16 @@
 namespace th105 {
 
 struct PostSequenceContextView {
-    void update_after_sequence_consume_4712b0();
+    void update_after_sequence_consume();
 };
 
 struct PhaseTallyView {
-    void add_clamped_counts_4531a0(int first, int second, int third);
+    void add_clamped_counts(int first, int second, int third);
 };
 
 extern unsigned char g_round_counter;
 
-void BattleController::publish_fighter_terminal_effect_470300(Fighter *fighter)
+void BattleController::publish_fighter_terminal_effect(Fighter *fighter)
 {
     const signed char one = 1;
 
@@ -37,7 +37,7 @@ void BattleController::publish_fighter_terminal_effect_470300(Fighter *fighter)
         ->emit_effect_at_collision_center(67, fighter->facing);
 }
 
-void BattleController::advance_round_resolution_470360()
+void BattleController::advance_round_resolution()
 {
     unsigned char advanced_terminal_delay = 0;
 
@@ -68,7 +68,7 @@ void BattleController::advance_round_resolution_470360()
         transition_flag = 0;
 
         if (fighter_10->consume_spell_sequence_entry() != 0) {
-            post_sequence_context->update_after_sequence_consume_4712b0();
+            post_sequence_context->update_after_sequence_consume();
             dispatch_round_phase_34(3);
             return;
         }
@@ -86,7 +86,7 @@ void BattleController::advance_round_resolution_470360()
             reinterpret_cast<PhaseTallyView *>(
                 reinterpret_cast<unsigned char *>(g_battle_phase_block) +
                 0x3f8)
-                ->add_clamped_counts_4531a0(
+                ->add_clamped_counts(
                     outcome_band, tally_second, tally_third);
         }
         fighter_0c->terminal_pending = 0;

@@ -13,24 +13,24 @@ struct ReplayFilenameSlots { ReplayFilenameSlot *select_slot_4284c0(int index); 
 struct ReplayFilenameView {
     unsigned char unknown_000[0xec];
     unsigned char versus;
-    void expand_pattern_429b70(std::string *out, const char *key, const char *first, const char *second);
-    int build_filename_42a560(char *out, const char *first, const char *second);
+    void expand_pattern(std::string *out, const char *key, const char *first, const char *second);
+    int build_filename(char *out, const char *first, const char *second);
 };
 
-int ReplayFilenameView::build_filename_42a560(char *out, const char *first, const char *second)
+int ReplayFilenameView::build_filename(char *out, const char *first, const char *second)
 {
     std::string directory("Replay");
     std::string name("");
     std::string suffix(".rep");
     bool use_default = true;
     char buffer[260];
-    if (g_connect_config_ini.has_file_40f0b0("configex.ini")) {
+    if (g_connect_config_ini.has_file("configex.ini")) {
         if (!versus)
-            expand_pattern_429b70(&name, "file_story", first, second);
+            expand_pattern(&name, "file_story", first, second);
         else
-            expand_pattern_429b70(&name, "file_vs", first, second);
+            expand_pattern(&name, "file_vs", first, second);
         if (!name.empty()) use_default = false;
-        expand_pattern_429b70(&directory, "dir", first, second);
+        expand_pattern(&directory, "dir", first, second);
         if (directory.empty()) {
             directory = "Replay";
         } else {
@@ -80,7 +80,7 @@ struct ReplayPatternRecord80 {
     unsigned char unknown_02[0x4e];
 };
 #define REPLAY_PATTERN_SLOT0 (*reinterpret_cast<std::vector<ReplayPatternRecord80> *>(reinterpret_cast<unsigned char *>(this) + 0xf4))[0]
-void ReplayFilenameView::expand_pattern_429b70(
+void ReplayFilenameView::expand_pattern(
     std::string *out, const char *key, const char *first, const char *second)
 {
     if (_mbschr(reinterpret_cast<const unsigned char *>(out->c_str()), '/') ||
@@ -93,7 +93,7 @@ void ReplayFilenameView::expand_pattern_429b70(
     char buffer[260];
     _time64(&now);
     _localtime64_s(&local, &now);
-    g_connect_config_ini.read_string_40f120("replay", key, buffer, 260);
+    g_connect_config_ini.read_string("replay", key, buffer, 260);
     *out = buffer;
     std::string::size_type pos;
     while ((pos = out->find("%d1", 0, 3)) != std::string::npos) {

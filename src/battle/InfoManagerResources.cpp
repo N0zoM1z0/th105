@@ -6,7 +6,7 @@ void CInfoManagerBase::load_resources()
 {
     reinterpret_cast<InfoManagerResourceView *>(this)->effect_manager_04()
         .load_effect_resource_and_preallocate("data/infoEffect/effect.pat", 0);
-    combo.load_combo_46a8c0();
+    combo.load_combo();
 }
 
 void CInfoManagerBase::release_resources()
@@ -14,7 +14,7 @@ void CInfoManagerBase::release_resources()
     InfoManagerResourceView *view = reinterpret_cast<InfoManagerResourceView *>(this);
     view->upper_design_98().release_design();
     view->lower_design_cc().release_design();
-    combo.release_combo_46a610();
+    combo.release_combo();
     view->effect_manager_04().clear_effects_and_resources();
 }
 

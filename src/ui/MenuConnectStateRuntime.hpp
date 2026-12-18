@@ -55,7 +55,7 @@ struct ConnectStatusRuntimeView {
 };
 
 struct ConnectSessionRuntimeView {
-    void apply_profile_44d7d0(const char *source, unsigned char flag);
+    void apply_profile(const char *source, unsigned char flag);
     unsigned char reserved_00[0x3B4];
     ConnectStatusRuntimeView status_3b4;
 };
@@ -63,9 +63,9 @@ struct ConnectSessionRuntimeView {
 typedef char ConnectSessionRuntimeView_status_offset_must_be_0x3b4[
     offsetof(ConnectSessionRuntimeView, status_3b4) == 0x3B4 ? 1 : -1];
 
-ConnectSessionRuntimeView *__cdecl create_connect_session_43ce00();
-ConnectSessionRuntimeView *__cdecl create_connect_client_43ce80();
-ConnectKey16 __cdecl get_connect_key_43aba0();
+ConnectSessionRuntimeView *__cdecl create_connect_session();
+ConnectSessionRuntimeView *__cdecl create_connect_client();
+ConnectKey16 __cdecl get_connect_key();
 
 class CMenuConnectStateRuntimeView : public Menu {
 public:
@@ -78,12 +78,12 @@ public:
 
     bool update_state_one();
     unsigned int reset_state_4422f0();
-    bool finalize_state_442530();
-    char finalize_message_4425d0();
+    bool finalize_state();
+    char finalize_message();
     bool update_state_six();
 
 private:
-    int update_address_441bd0();
+    int update_address();
     void hide_profile_message_43f8d0();
 };
 

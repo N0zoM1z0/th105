@@ -9,20 +9,20 @@
 
 namespace th105 {
 
-signed char __cdecl get_active_input_source_43b050();
+signed char __cdecl get_active_input_source();
 extern "C" CInputManager *g_active_menu_input;
 bool __cdecl is_menu_initial_press(
     unsigned char key, bool modifier0, bool modifier1, bool modifier2);
 void __cdecl dispatch_indexed_event(unsigned index);
 
-void __cdecl rebind_selected_input_43b640(int slot, signed char prefer_other);
+void __cdecl rebind_selected_input(int slot, signed char prefer_other);
 
 CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     : texture_3c(0), texture_e4(0)
 {
     player_04 = player;
     input_slot_32c = input_slot;
-    signed char source = get_active_input_source_43b050();
+    signed char source = get_active_input_source();
     PlayerSlotRecord *slot = player_04;
     if (source == -1) {
         memcpy(&character, &slot->primary, sizeof(slot->primary));
@@ -149,10 +149,10 @@ bool CProfileKeyConfig::update()
 
             if (input_slot_32c == 0) {
                 invalidate_selected_input(0);
-                rebind_selected_input_43b640(input_slot_32c, 0);
+                rebind_selected_input(input_slot_32c, 0);
             } else if (input_slot_32c == 1) {
                 invalidate_selected_input(1);
-                rebind_selected_input_43b640(input_slot_32c, 1);
+                rebind_selected_input(input_slot_32c, 1);
             }
             return false;
         }

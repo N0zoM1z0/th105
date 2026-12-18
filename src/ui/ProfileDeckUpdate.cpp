@@ -16,10 +16,10 @@ typedef std::deque<DeckUpdateSpellMap::iterator> DeckUpdateIteratorDeque;
 // implementation or ownership claim for those helpers.
 // Declaration-only call receivers; no objects of these partial views are made.
 struct DeckUpdateMenuView {
-    int update_confirmation_43f870();
-    int update_message_43f6e0();
+    int update_confirmation();
+    int update_message();
     void select_filter_449e90(unsigned char category);
-    void show_spell_record_448b40(SpellRecordView *record);
+    void show_spell_record(SpellRecordView *record);
 };
 struct DeckUpdatePlayerView {
     void save_to_profile(const char *path);
@@ -36,13 +36,13 @@ bool CProfileDeckEdit::update()
     }
     if (flags_40c[1]) {
         guides[3].visible = true;
-        if (MENU_VIEW->update_confirmation_43f870())
+        if (MENU_VIEW->update_confirmation())
             flags_40c[1] = 0;
         return true;
     }
     if (flags_40c[2]) {
         guides[2].visible = true;
-        switch (MENU_VIEW->update_message_43f6e0()) {
+        switch (MENU_VIEW->update_message()) {
         case 2:
             flags_40c[2] = 0;
             return true;
@@ -66,7 +66,7 @@ bool CProfileDeckEdit::update()
     ProfileDeckCountMap::iterator count = counts.find(
         static_cast<short>(static_cast<unsigned short>(SPELL_INDEX(cursor_3e4.selection)->first)));
     if (g_active_menu_input->hold.buttons[0] == 1) {
-        if (available_count_for_index_448df0(cursor_3e4.selection)) {
+        if (available_count_for_index(cursor_3e4.selection)) {
             dispatch_indexed_event(40);
             flags_40c[3] = !flags_40c[3];
         } else if (count != counts.end() && count->second) {
@@ -91,7 +91,7 @@ bool CProfileDeckEdit::update()
                     static_cast<short>(SPELL_INDEX(cursor_3e4.selection)->first), static_cast<signed char>(0)));
                 count = counts.find(static_cast<short>(static_cast<unsigned short>(SPELL_INDEX(cursor_3e4.selection)->first)));
             }
-            if (count->second < available_count_for_index_448df0(cursor_3e4.selection) && count->second < 4) {
+            if (count->second < available_count_for_index(cursor_3e4.selection) && count->second < 4) {
                 ++count->second;
                 ++total;
             }
@@ -111,8 +111,8 @@ bool CProfileDeckEdit::update()
         }
         guides[0].visible = true;
         if (cursor_3e4.update()) {
-            if (available_count_for_index_448df0(cursor_3e4.selection))
-                MENU_VIEW->show_spell_record_448b40(&SPELL_INDEX(cursor_3e4.selection)->second);
+            if (available_count_for_index(cursor_3e4.selection))
+                MENU_VIEW->show_spell_record(&SPELL_INDEX(cursor_3e4.selection)->second);
             else {
                 objects_44[17]->enabled = false;
                 objects_44[5]->enabled = false;

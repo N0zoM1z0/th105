@@ -16,7 +16,7 @@ struct BattleNetworkUpdateSessionView {
     void *sink;
     unsigned char unknown_6c4[0x14];
     void *pending_sink;
-    void flush_replay_values_44d800();
+    void flush_replay_values();
 };
 struct BattleNetworkUpdatePeer {
     virtual void slot00();virtual void update();
@@ -44,7 +44,7 @@ int CBattleSV::update()
                     return 8;
                 }
             }
-            session->flush_replay_values_44d800();
+            session->flush_replay_values();
         } else {
             if(!session->sink)session->sink=session->pending_sink;
             return 8;
@@ -73,7 +73,7 @@ int CBattleCL::update()
                     return 9;
                 }
             }
-            session->flush_replay_values_44d800();
+            session->flush_replay_values();
         } else {
             if(!session->sink)session->sink=session->pending_sink;
             return 9;

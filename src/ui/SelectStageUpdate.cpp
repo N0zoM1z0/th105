@@ -9,7 +9,7 @@ void __cdecl dispatch_indexed_event(unsigned index);
 int __cdecl selector_random_roll(int count);
 void __cdecl fade_bgm(int duration, int target);
 
-int CSelect::update_stage_420560()
+int CSelect::update_stage()
 {
     input_018.update_player_input_counters_from_raw();
     if (extras[stage_cursor.selection] >= 0) {

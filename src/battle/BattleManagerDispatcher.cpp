@@ -48,7 +48,7 @@ int CBattleManager::dispatch_battle_state_frame_472b20()
 
     if (get_session_setup_option() == 2) {
         BattleInputGate *input = get_player2_input();
-        if (input->poll_synchronized_input_4708b0())
+        if (input->poll_synchronized_input())
             return 2;
         if (is_menu_initial_press(1, false, false, false))
             return 2;
@@ -56,13 +56,13 @@ int CBattleManager::dispatch_battle_state_frame_472b20()
 
     ++frame_counter;
     switch (phase_88) {
-    case 0: return run_pipeline_and_transition_472d80();
-    case 1: return run_reset_pipeline_472dc0();
-    case 2: return run_full_pipeline_471630();
-    case 3: return run_120_frame_pipeline_472e10();
-    case 4: return run_180_frame_pipeline_472ea0();
-    case 5: return run_info_phase_pipeline_472f10();
-    case 6: return constant_one_471920();
+    case 0: return run_pipeline_and_transition();
+    case 1: return run_reset_pipeline();
+    case 2: return run_full_pipeline();
+    case 3: return run_120_frame_pipeline();
+    case 4: return run_180_frame_pipeline();
+    case 5: return run_info_phase_pipeline();
+    case 6: return constant_one();
     default: return 0;
     }
 }

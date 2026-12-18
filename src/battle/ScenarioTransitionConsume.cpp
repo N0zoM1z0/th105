@@ -7,10 +7,10 @@ struct ScenarioTransitionConsumeView {
     unsigned char reserved_000[0x5a4];
     std::list<int> transition_codes;
 
-    int consume_transition_code_458d90();
+    int consume_transition_code();
 };
 
-int ScenarioTransitionConsumeView::consume_transition_code_458d90()
+int ScenarioTransitionConsumeView::consume_transition_code()
 {
     int value = transition_codes.front();
     transition_codes.erase(transition_codes.begin());

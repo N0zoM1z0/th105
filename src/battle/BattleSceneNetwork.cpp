@@ -50,8 +50,8 @@ struct BattleNetworkSessionView {
     virtual int transition_mode();
     virtual void slot13(); virtual void slot14();
     virtual bool disconnected();
-    void pump_watch_44d880();
-    void prepare_watch_transition_44e2c0();
+    void pump_watch();
+    void prepare_watch_transition();
 };
 
 struct PlayerSlotRecordView {
@@ -130,7 +130,7 @@ void CBattleWatch::on_scene_enter(int)
     unsigned state = read_watch_ready_state();
     if (state < 5) {
         do {
-            session->pump_watch_44d880();
+            session->pump_watch();
             if (session->disconnected())
                 break;
             event.wait();
@@ -148,20 +148,20 @@ int CBattleWatch::update()
         *reinterpret_cast<int *>(get_combined_menu_input_counters() + 0x0c) == 1)
         return 2;
 
-    session->pump_watch_44d880();
+    session->pump_watch();
     if (session->transition_mode() != 3) {
         while (session->continue_transition()) {
             int phase = g_scene_renderer->scene_phase();
             if (phase > 0 && phase <= 2)
                 return 12;
             if (g_scene_renderer->state_88() == 5) {
-                session->prepare_watch_transition_44e2c0();
+                session->prepare_watch_transition();
                 return 12;
             }
         }
         return 15;
     }
-    session->prepare_watch_transition_44e2c0();
+    session->prepare_watch_transition();
     return 12;
 }
 

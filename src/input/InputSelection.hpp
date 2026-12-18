@@ -15,7 +15,7 @@ signed char get_selected_input_source(unsigned slot);
 unsigned get_session_setup_option();
 void set_session_setup_option(unsigned value);
 CNetworkBase *get_network_session();
-void __cdecl rebind_selected_input_43b640(
+void __cdecl rebind_selected_input(
     int slot,
     signed char require_distinct);
 

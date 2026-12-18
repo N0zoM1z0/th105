@@ -25,7 +25,7 @@ struct FighterPhaseRenderState {
     int set_color_mask(int value);
     void pop_front_if_any();
     void render_45aa00();
-    void enqueue_45ad40(const CSpriteEx *source, signed char blend);
+    void enqueue(const CSpriteEx *source, signed char blend);
 };
 
 } // namespace th105

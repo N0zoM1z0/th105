@@ -33,7 +33,7 @@ struct SynchronizedInputState {
     unsigned char unknown_00[0x3c];
     ShortDeque8 controls;
 
-    unsigned char is_input_available_427680();
+    unsigned char is_input_available();
     unsigned short pop_control_word(unsigned short *output);
 };
 
@@ -61,11 +61,11 @@ struct BattleInputGate {
     unsigned char published;
     unsigned char consumed;
 
-    unsigned char poll_synchronized_input_4708b0();
+    unsigned char poll_synchronized_input();
     void update_local_practice_battle_controls_427190();
     void publish_synchronized_control_bits_427ac0();
     void save_battle_setup_slot(signed char slot, MatchSetup *setup);
-    void configure_watch_player_42bc40(signed char slot, MatchSetup *setup);
+    void configure_watch_player(signed char slot, MatchSetup *setup);
     void load_battle_setup_slot(signed char slot, MatchSetup *setup);
     void configure_session_input(signed char character_key, int game_mode);
     void queue_control_word(unsigned short packed_control_bits);
@@ -116,11 +116,11 @@ struct BattleController {
     unsigned char transition;
     unsigned char unknown_a5[3];
 
-    void initialize_or_transition_46fe80(MatchSetup *setup);
-    void prepare_match_roster_470060();
-    void initialize_round_state_4701c0();
-    void publish_fighter_terminal_effect_470300(Fighter *fighter);
-    void advance_round_resolution_470360();
+    void initialize_or_transition(MatchSetup *setup);
+    void prepare_match_roster();
+    void initialize_round_state();
+    void publish_fighter_terminal_effect(Fighter *fighter);
+    void advance_round_resolution();
     int reset_battle_round_470780();
     int dispatch_battle_state_frame_470940();
     void initialize_battle_fighter_pair_46a490();

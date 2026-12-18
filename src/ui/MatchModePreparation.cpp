@@ -30,7 +30,7 @@ void __cdecl prepare_title_match_mode(int mode, int option)
     g_selected_input_sources[0] = -2;
     g_selected_inputs[1] = 0;
     g_selected_input_sources[1] = -2;
-    rebind_selected_input_43b640(0, 0);
+    rebind_selected_input(0, 0);
     switch (g_game_mode) {
     case 4: case 5:
         reinterpret_cast<NetworkSessionResultView *>(g_network_session)->bind_result_input(g_selected_inputs[0], g_player_slot_records);

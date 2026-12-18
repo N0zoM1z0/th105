@@ -247,7 +247,7 @@ static inline void rebind_saved_token(
     }
 }
 
-void BattleInputGate::configure_watch_player_42bc40(
+void BattleInputGate::configure_watch_player(
     signed char slot, MatchSetup *setup)
 {
     BattleInputGateSetupView *owner =

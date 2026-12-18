@@ -10,15 +10,15 @@ namespace {
 
 // These are address-qualified target services, not proposed original names.
 // Their incomplete types are deliberately confined to this constructor packet.
-extern "C" void __stdcall construct_opaque_array_401250(
+extern "C" void __stdcall construct_opaque_array(
     void *destination,
     unsigned count,
     unsigned element_size,
     void (__cdecl *constructor)(void *));
 
-extern void *g_character_vtable_461ac4;
-extern void *g_sprite_vtable_461adf;
-extern void (__cdecl *g_opaque_element_ctor_461c3a)(void *);
+extern void *g_character_vtable;
+extern void *g_sprite_vtable;
+extern void (__cdecl *g_opaque_element_ctor)(void *);
 
 inline unsigned char *bytes(Fighter *fighter)
 {
@@ -48,7 +48,7 @@ struct ShortTreeHeader {
 
 struct SpellDataOwnerInitializationView {
     void initialize_42d750();
-    void initialize_input_430f70(const void *payload);
+    void initialize_input(const void *payload);
 };
 
 struct FighterSubobject674View {
@@ -56,7 +56,7 @@ struct FighterSubobject674View {
 };
 
 struct ShortTreeAllocationView {
-    void *allocate_nil_43a830();
+    void *allocate_nil();
 };
 
 struct OpaqueDwordTriplet {
@@ -72,17 +72,17 @@ Fighter *Fighter::initialize_fighter_base_from_setup(
     const MatchSetup::Side *setup)
 {
     new (this) AttackObject();
-    store_ptr(this, 0x000, g_character_vtable_461ac4);
+    store_ptr(this, 0x000, g_character_vtable);
 
     // Three embedded CSprite-compatible headers: target stores their vtable
     // and clears the observed scalar tails instead of invoking a standalone
     // constructor.
     store_u32(this, 0x338, 0);
     store_u32(this, 0x340, 0);
-    store_ptr(this, 0x33c, g_sprite_vtable_461adf);
+    store_ptr(this, 0x33c, g_sprite_vtable);
     store_u32(this, 0x3d0, 0);
     store_u32(this, 0x3d8, 0);
-    store_ptr(this, 0x3d4, g_sprite_vtable_461adf);
+    store_ptr(this, 0x3d4, g_sprite_vtable);
 
     void *spell_data = &spell_lookup_4f0;
     reinterpret_cast<SpellDataOwnerInitializationView *>(spell_data)
@@ -101,7 +101,7 @@ Fighter *Fighter::initialize_fighter_base_from_setup(
     store_u32(this, 0x568, 0);
     store_u32(this, 0x56c, 0);
     store_u32(this, 0x574, 0);
-    store_ptr(this, 0x570, g_sprite_vtable_461adf);
+    store_ptr(this, 0x570, g_sprite_vtable);
 
     store_u32(this, 0x660, 0);
     store_u32(this, 0x664, 0);
@@ -126,7 +126,7 @@ Fighter *Fighter::initialize_fighter_base_from_setup(
     ShortTreeHeader *tree = static_cast<ShortTreeHeader *>(operator new(0x0c));
     if (tree) {
         tree->sentinel =
-            reinterpret_cast<ShortTreeAllocationView *>(tree)->allocate_nil_43a830();
+            reinterpret_cast<ShortTreeAllocationView *>(tree)->allocate_nil();
         reinterpret_cast<unsigned char *>(tree->sentinel)[0x15] = 1;
         *reinterpret_cast<void **>(static_cast<unsigned char *>(tree->sentinel) + 0x04) = tree->sentinel;
         *reinterpret_cast<void **>(tree->sentinel) = tree->sentinel;
@@ -147,8 +147,8 @@ Fighter *Fighter::initialize_fighter_base_from_setup(
     // The 64 four-byte entries at +0x164 are character wave handles.
     void *opaque_array = operator new(0x100);
     if (opaque_array) {
-        construct_opaque_array_401250(
-            opaque_array, 4, 0x40, g_opaque_element_ctor_461c3a);
+        construct_opaque_array(
+            opaque_array, 4, 0x40, g_opaque_element_ctor);
     }
     store_ptr(this, 0x164, opaque_array);
 
@@ -157,7 +157,7 @@ Fighter *Fighter::initialize_fighter_base_from_setup(
     store_byte(this, 0x335, setup->fighter_option_05);
     store_byte(this, 0x334, setup->fighter_option_04);
     reinterpret_cast<SpellDataOwnerInitializationView *>(spell_data)
-        ->initialize_input_430f70(&setup->deck);
+        ->initialize_input(&setup->deck);
     store_ptr(this, 0x6b0, setup->transition_link);
     store_byte(
         this,

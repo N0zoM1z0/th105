@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-bool CScenarioData::load_story_page_4583e0(const char *path)
+bool CScenarioData::load_story_page(const char *path)
 {
     text_entries.clear();
     reset_runtime_state();

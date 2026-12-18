@@ -40,7 +40,7 @@ struct GameConfigFileReaderView {
     unsigned long bytes_read;
 };
 
-unsigned char GameConfig::load_config_427800()
+unsigned char GameConfig::load_config()
 {
     GameConfigFileReaderView reader("config.dat");
     if (reader.file == 0)

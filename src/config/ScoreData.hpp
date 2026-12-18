@@ -34,8 +34,8 @@ struct ScoreData {
     bool load_42f6f0();
     void persist_42d3f0();
     void initialize_defaults_42ed70();
-    void refresh_story_progress_42e3f0();
-    void record_story_event_42e750(int event_id, int selected_column);
+    void refresh_story_progress();
+    void record_story_event(int event_id, int selected_column);
     bool select_story_display_name(int character_key, std::string *output);
 
     unsigned char initialized;
@@ -54,7 +54,7 @@ struct ScoreData {
     std::map<int, int> character_counts[20];
     std::vector<ObservedRecord24> records[20];
 
-    void record_sequence_result_42c060(
+    void record_sequence_result(
         int range_selector,
         int key_00,
         int key_08);

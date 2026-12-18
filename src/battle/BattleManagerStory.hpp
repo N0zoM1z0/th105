@@ -13,15 +13,15 @@ struct StoryInfoPhaseCounterView {
 // The Story table at 0x006C1374 uses the common collision-list prefix. No
 // additional nontrivial members are constructed at the two allocation sites.
 struct CBattleManagerStory : CBattleManagerBase {
-    virtual void prepare_battle_setup_472110(MatchSetup *setup);
+    virtual void prepare_battle_setup(MatchSetup *setup);
     virtual int dispatch_battle_state_frame_472b20();
-    virtual int run_pipeline_and_transition_472d80();
-    virtual int run_reset_pipeline_472dc0();
-    virtual int run_full_pipeline_471630();
-    virtual int run_120_frame_pipeline_472e10();
-    virtual int run_180_frame_pipeline_472ea0();
-    virtual int run_info_phase_pipeline_472f10();
-    virtual int constant_one_471920();
+    virtual int run_pipeline_and_transition();
+    virtual int run_reset_pipeline();
+    virtual int run_full_pipeline();
+    virtual int run_120_frame_pipeline();
+    virtual int run_180_frame_pipeline();
+    virtual int run_info_phase_pipeline();
+    virtual int constant_one();
     virtual void mark_terminal_pending_if_state_not_3_472490(Fighter *fighter);
     virtual void post_pipeline_slot_30();
     virtual void transition_slot_34(int phase);
@@ -44,7 +44,7 @@ struct CBattleManagerStory : CBattleManagerBase {
 
     void reset_fighter_fields_6b4_728_view();
     void reset_fighter_fields_6bc_728_view();
-    void prepare_match_roster_470060();
+    void prepare_match_roster();
     void run_global_action_owned_phase_view();
     void resolve_fighter_body_collision();
     void run_global_position_status_timer_phase_view();

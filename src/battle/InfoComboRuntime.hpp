@@ -26,9 +26,9 @@ public:
     float value_64;
     int value_68;
 
-    void load_combo_46a8c0();
-    void release_combo_46a610();
-    void render_combo_46a660(
+    void load_combo();
+    void release_combo();
+    void render_combo(
         float x,
         float y,
         Fighter *fighter,

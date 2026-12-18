@@ -68,7 +68,7 @@ static __forceinline ScenarioCharacterView *scenario_character(int slot)
 static __forceinline void scenario_prepare_fighter(ScenarioCharacterView *fighter)
 {
     fighter->reset_character_state();
-    reinterpret_cast<Fighter *>(fighter)->reset_for_roster_45e040(
+    reinterpret_cast<Fighter *>(fighter)->reset_for_roster(
         reinterpret_cast<Fighter *>(scenario_character(0)));
 }
 
@@ -399,7 +399,7 @@ signed char CScenarioData::update()
                         scenario_next_text_entry(it);
                     }
                 }
-                s.trim_render_entries_and_begin_fade_455cd0();
+                s.trim_render_entries_and_begin_fade();
                 s.state_510 = 0;
             }
             it = s.text_entries.find(s.string_4f0);

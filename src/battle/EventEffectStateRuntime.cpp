@@ -13,7 +13,7 @@ namespace th105 {
 extern int g_event_runtime_state;
 extern int g_event_runtime_zero;
 
-void EventEffectStateData::publish_stage_state_469d50(signed char state)
+void EventEffectStateData::publish_stage_state(signed char state)
 {
     signed char next =
         stage_rows.find(state)->second[current_event_id];
@@ -29,7 +29,7 @@ void EventEffectStateData::publish_stage_state_469d50(signed char state)
     }
 }
 
-void EventEffectStateData::prepare_shutdown_469ec0()
+void EventEffectStateData::prepare_shutdown()
 {
     stage_rows.clear();
     for (unsigned i = 0; i < resources_08.size(); ++i)
@@ -45,7 +45,7 @@ void EventEffectStateData::reset_runtime_state_469f40()
     g_event_runtime_state = 16;
     g_event_runtime_zero = 0;
     background_entries.clear();
-    publish_stage_state_469d50(g_battle_stage);
+    publish_stage_state(g_battle_stage);
     runtime_x = 0.0f;
     runtime_y = 0.0f;
     runtime_z = 0.0f;

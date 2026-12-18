@@ -20,14 +20,14 @@ struct FighterRoundTransitionLink {
 
 extern BattleInputGate *g_battle_input_gate;
 
-void BattleController::initialize_round_state_4701c0()
+void BattleController::initialize_round_state()
 {
     if (get_session_setup_option() == 2) {
         get_player2_input()->publish_synchronized_control_bits_427ac0();
     }
 
-    fighter_0c->update_scripted_input_state_462e20();
-    fighter_10->update_scripted_input_state_462e20();
+    fighter_0c->update_scripted_input_state();
+    fighter_10->update_scripted_input_state();
 
     if (!get_network_session() && get_session_setup_option() != 2) {
         Fighter **fighter = &fighter_0c;

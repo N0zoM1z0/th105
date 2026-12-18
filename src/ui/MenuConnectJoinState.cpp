@@ -35,10 +35,10 @@ bool ConnectJoinStateView::update_join_state()
   case 2:field<signed char>(8)=0;break;
   case 3:
    field<signed char>(9)=3;field<unsigned char>(0x3b8)=1;
-   show_profile_result(connect_join_text_6c1d2c);finalize_message_4425d0();break;
+   show_profile_result(connect_join_text_6c1d2c);finalize_message();break;
   case 4:
    field<signed char>(9)=6;field<unsigned char>(0x3b8)=0;
-   show_profile_result(connect_join_text_6c1d2c);finalize_message_4425d0();break;
+   show_profile_result(connect_join_text_6c1d2c);finalize_message();break;
   default:break;
   }
   break;
@@ -73,7 +73,7 @@ bool ConnectJoinStateView::update_join_state()
    field<signed char>(8)=0;clear_network_session();field<void *>(4)=0;break;
   case 3:
    field<signed char>(9)=6;field<unsigned char>(0x3b8)=0;
-   show_profile_result(connect_join_text_6c1d2c);finalize_message_4425d0();break;
+   show_profile_result(connect_join_text_6c1d2c);finalize_message();break;
   default:break;
   }
   break;

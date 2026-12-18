@@ -22,7 +22,7 @@ private:
 
 typedef char BattleBaseEffectSize[sizeof(BattleBaseEffect) == 8 ? 1 : -1];
 extern BattleBaseEffect g_battle_effect;
-void __cdecl initialize_scene_auxiliary_6654a0();
-void __cdecl shutdown_scene_auxiliary_6654c0();
+void __cdecl initialize_scene_auxiliary();
+void __cdecl shutdown_scene_auxiliary();
 
 } // namespace th105

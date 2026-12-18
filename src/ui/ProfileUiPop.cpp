@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-void __cdecl pop_profile_ui_menu_43ff40()
+void __cdecl pop_profile_ui_menu()
 {
     Menu *menu = g_ui_selection_menu_stack.back();
     if (menu != 0)

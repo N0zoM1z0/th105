@@ -50,7 +50,7 @@ template __declspec(noinline) void std::deque<CInputManager *>::push_back(
 
 namespace th105 {
 
-void __cdecl initialize_scene_resources_43e2e0()
+void __cdecl initialize_scene_resources()
 {
     char names[15][16] = {
         "sfjnv", "nbsjtb", "tblvzb", "bmjdf", "qbudipvmj",
@@ -167,7 +167,7 @@ void __cdecl initialize_scene_resources_43e2e0()
     g_selected_inputs[1] = 0;
     g_selected_input_sources[1] = -2;
     initialize_profile_ui(&g_combined_menu_input);
-    initialize_scene_auxiliary_6654a0();
+    initialize_scene_auxiliary();
     initialize_player_profiles_from_game_config();
     g_bootstrap_deck_refresh.reload_common_resources(255, 96, 96);
     g_score_data.load_42f6f0();

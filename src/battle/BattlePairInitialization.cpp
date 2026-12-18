@@ -32,8 +32,8 @@ void BattleController::initialize_battle_fighter_pair_46a490()
     fighter_0c = reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(zero));
     fighter_10 = reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(1));
 
-    fighter_0c->reset_for_roster_45e040(fighter_10);
-    fighter_10->reset_for_roster_45e040(fighter_0c);
+    fighter_0c->reset_for_roster(fighter_10);
+    fighter_10->reset_for_roster(fighter_0c);
 
     reinterpret_cast<FighterVslot44>(
         (*reinterpret_cast<void ***>(fighter_0c))[17])(fighter_0c);

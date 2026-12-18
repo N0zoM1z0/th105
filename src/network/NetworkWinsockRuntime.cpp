@@ -20,7 +20,7 @@ extern "C" const char network_udp_bind_error[];
 #endif
 extern "C" unsigned long __stdcall network_winsock_send_thread(void *owner);
 extern "C" unsigned long __stdcall network_winsock_receive_thread(void *owner);
-extern "C" unsigned long __stdcall network_udp_service_thread_416f40(void *owner);
+extern "C" unsigned long __stdcall network_udp_service_thread(void *owner);
 
 struct NetworkInitializeKey16 {
     int words[4];
@@ -97,7 +97,7 @@ bool NetworkUdpInitializeView::initialize(const NetworkInitializeKey16 *key, int
     SetThreadPriority(send_worker.handle_00, 15);
     receive_worker.start(network_winsock_receive_thread, this);
     SetThreadPriority(receive_worker.handle_00, 15);
-    service_worker.start(network_udp_service_thread_416f40, this);
+    service_worker.start(network_udp_service_thread, this);
     return true;
 }
 

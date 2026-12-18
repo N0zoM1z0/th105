@@ -60,14 +60,14 @@ struct FighterSparseResetView {
     unsigned short default_center_y;
 
     void reset_base_460200();
-    int reset_sparse_4776d0();
+    int reset_sparse();
 };
 
 typedef char FighterSparseResetView_size[sizeof(FighterSparseResetView)==0x7a4?1:-1];
 typedef char FighterSparseResetView_f73c[offsetof(FighterSparseResetView,work_float_0)==0x73c?1:-1];
 typedef char FighterSparseResetView_w7a0[offsetof(FighterSparseResetView,default_center_x)==0x7a0?1:-1];
 
-int FighterSparseResetView::reset_sparse_4776d0()
+int FighterSparseResetView::reset_sparse()
 {
     reset_base_460200();
     work_float_0 = 0.0f;

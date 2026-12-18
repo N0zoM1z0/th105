@@ -52,7 +52,7 @@ public:
     void set_word_48a(short value);
     void finalize_sequence_entry(int outcome);
     void copy_action_word_176_to_174();
-    void dispatch_indexed_sequence_window_45c8b0(signed char relative_index, int outcome, int source_token);
+    void dispatch_indexed_sequence_window(signed char relative_index, int outcome, int source_token);
     void advance_secondary_event_effect_cycle();
     // True handles action0..10; false leaves other actions to later phases.
     bool try_run_checked_low_action();

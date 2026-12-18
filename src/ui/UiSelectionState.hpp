@@ -22,7 +22,7 @@ void __cdecl set_ui_selection_state_tracking_facade(char enabled);
 void __cdecl install_menu_object(void *menu);
 void push_ui_selection_menu(Menu *menu);
 void __cdecl trim_profile_ui_menu_stack();
-void __cdecl pop_profile_ui_menu_43ff40();
+void __cdecl pop_profile_ui_menu();
 void __cdecl update_profile_ui_selection();
 
 } // namespace th105

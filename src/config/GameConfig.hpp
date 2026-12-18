@@ -34,7 +34,7 @@ struct GameConfig {
     unsigned char flag_70;
     unsigned char continue_flag;
 
-    unsigned char load_config_427800();
+    unsigned char load_config();
     void save_427390();
 };
 

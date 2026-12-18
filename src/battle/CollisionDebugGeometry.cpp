@@ -9,7 +9,7 @@ struct CollisionDebugLineView {
     int draw_line(float x1, float y1, float x2, float y2, unsigned color);
 };
 // Nonconstructing receiver; accessed offsets are pinned by the target.
-struct CollisionDebugObjectView { void render_debug_geometry_45e950(); };
+struct CollisionDebugObjectView { void render_debug_geometry(); };
 template<class T> static T &debug_field(void *object, unsigned offset)
 {
     return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset);
@@ -18,7 +18,7 @@ template<class T> static T &debug_field(void *object, unsigned offset)
 #define DY(value) static_cast<float>(((value) + g_global_battle_setup_state.source_10) * g_global_battle_setup_state.mirrored_14)
 #define LINE(x1,y1,x2,y2,color) reinterpret_cast<CollisionDebugLineView *>(&g_render_mode_manager)->draw_line(DX(x1), DY(y1), DX(x2), DY(y2), color)
 
-void CollisionDebugObjectView::render_debug_geometry_45e950()
+void CollisionDebugObjectView::render_debug_geometry()
 {
     const DebugRect4 *box = debug_field<DebugRect4 *>(this, 0x32C);
     if (box != 0) {

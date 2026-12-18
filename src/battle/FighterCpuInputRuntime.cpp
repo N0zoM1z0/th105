@@ -8,7 +8,7 @@ typedef char cpu_horizontal_offset[offsetof(BattleInputGate,cpu_horizontal_mode)
 typedef char cpu_x[offsetof(Fighter,position_x)==0xec?1:-1];
 typedef char cpu_b4[offsetof(Fighter,input_horizontal)==0x6b4?1:-1];
 typedef char cpu_b8[offsetof(Fighter,input_vertical)==0x6b8?1:-1];
-void Fighter::update_cpu_input_4633e0()
+void Fighter::update_cpu_input()
 {
     switch (g_battle_input_gate->cpu_vertical_mode) {
     case 0: input_vertical = 0; break;

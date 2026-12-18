@@ -19,10 +19,10 @@ private:
     CriticalSectionWrapper *lock_;
 };
 
-unsigned char BattleInputGate::poll_synchronized_input_4708b0()
+unsigned char BattleInputGate::poll_synchronized_input()
 {
     CriticalSectionScope scope(&lock_124);
-    unsigned char available = input_104->is_input_available_427680();
+    unsigned char available = input_104->is_input_available();
     return available & (published == consumed);
 }
 

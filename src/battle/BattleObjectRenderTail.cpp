@@ -5,7 +5,7 @@
 
 namespace th105 {
 
-void BattleObjectManager::render_tail_4666a0()
+void BattleObjectManager::render_tail()
 {
     if (effect_level == 0xff)
         return;

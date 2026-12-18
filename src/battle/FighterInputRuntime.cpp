@@ -6,7 +6,7 @@ typedef char fis_bind[offsetof(FighterInputRuntimeView,input_binding)==0x6b0?1:-
 typedef char fis_fields[offsetof(FighterInputRuntimeView,input_a)==0x6bc?1:-1];
 typedef char fis_edges[offsetof(FighterInputRuntimeView,released_a)==0x6f4?1:-1];
 typedef char source_count[offsetof(FighterInputStateView,counter_38)==0x38?1:-1];
-void FighterInputRuntimeView::update_input_4631c0()
+void FighterInputRuntimeView::update_input()
 {
     FighterInputBindingView *binding = input_binding;
     if (!binding)

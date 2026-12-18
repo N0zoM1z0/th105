@@ -57,7 +57,7 @@ FighterPhaseContext::~FighterPhaseContext()
 }
 
 
-void FighterPhaseContext::pending_worker_loop_464d40()
+void FighterPhaseContext::pending_worker_loop()
 {
     while (running) {
         WaitForSingleObject(wake, INFINITE);
@@ -70,7 +70,7 @@ void FighterPhaseContext::pending_worker_loop_464d40()
     }
 }
 
-void FighterPhaseContext::release_slots_and_signal_464f90()
+void FighterPhaseContext::release_slots_and_signal()
 {
     for (int i = 0; i < 3; ++i) {
         active_slots[i] = 0;
@@ -81,7 +81,7 @@ void FighterPhaseContext::release_slots_and_signal_464f90()
     SetEvent(done);
 }
 
-void FighterPhaseContext::swap_slots_4642b0(
+void FighterPhaseContext::swap_slots(
     unsigned first,
     unsigned second)
 {
@@ -97,7 +97,7 @@ void FighterPhaseContext::swap_slots_4642b0(
 unsigned long __stdcall pending_worker_entry(void *context)
 {
     if (CoInitialize(0) >= 0) {
-        static_cast<FighterPhaseContext *>(context)->pending_worker_loop_464d40();
+        static_cast<FighterPhaseContext *>(context)->pending_worker_loop();
         CoUninitialize();
     }
     return 0;
@@ -106,13 +106,13 @@ unsigned long __stdcall pending_worker_entry(void *context)
 unsigned long __stdcall released_worker_entry(void *context)
 {
     if (CoInitialize(0) >= 0) {
-        static_cast<FighterPhaseContext *>(context)->released_worker_loop_464dd0();
+        static_cast<FighterPhaseContext *>(context)->released_worker_loop();
         CoUninitialize();
     }
     return 0;
 }
 
-void FighterPhaseContext::released_worker_loop_464dd0()
+void FighterPhaseContext::released_worker_loop()
 {
     while (running) {
         WaitForSingleObject(done, INFINITE);
@@ -125,7 +125,7 @@ void FighterPhaseContext::released_worker_loop_464dd0()
     }
 }
 
-void FighterPhaseContext::reset_slot_state_465040()
+void FighterPhaseContext::reset_slot_state()
 {
     fighters.clear();
     for (int i = 0; i < 3; ++i) {

@@ -4,18 +4,18 @@
 
 namespace th105 {
 
-char CMenuConnectStateRuntimeView::finalize_message_4425d0()
+char CMenuConnectStateRuntimeView::finalize_message()
 {
     clear_network_session();
-    field<void *>(0x04) = create_connect_client_43ce80();
+    field<void *>(0x04) = create_connect_client();
 
     unsigned int port = 0;
-    if (g_connect_config_ini.has_file_40f0b0(connect_config_file))
+    if (g_connect_config_ini.has_file(connect_config_file))
         port = static_cast<unsigned short>(
-            g_connect_config_ini.read_uint_40f100(
+            g_connect_config_ini.read_uint(
                 connect_config_section, connect_config_key_port));
 
-    ConnectKey16 key = get_connect_key_43aba0();
+    ConnectKey16 key = get_connect_key();
     reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
         ->status_3b4.configure_412e10(&key, port);
     *reinterpret_cast<int *>(

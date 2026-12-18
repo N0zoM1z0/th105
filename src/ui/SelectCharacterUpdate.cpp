@@ -31,7 +31,7 @@ struct SelectCursor2D {
 typedef char SelectCursor2DSize[
     sizeof(SelectCursor2D) == sizeof(MenuCursorState[2]) ? 1 : -1];
 
-int CSelect::update_characters_41fc90()
+int CSelect::update_characters()
 {
     bool cancelled[2] = {false, false};
     for (int i = 0; i < 2; ++i) {

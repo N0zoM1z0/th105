@@ -50,7 +50,7 @@ public:
     void finalize_sequence_entry(int outcome);
     void copy_action_word_176_to_174();
     void dispatch_indexed_event_member(unsigned index);
-    void dispatch_indexed_sequence_window_45c8b0(signed char index, int outcome, int token);
+    void dispatch_indexed_sequence_window(signed char index, int outcome, int token);
     void advance_secondary_event_effect_cycle();
     signed char set_shared_first_target(signed char enabled, float value);
     signed char set_shared_second_target(signed char enabled, float value);
@@ -167,7 +167,7 @@ private:
         dispatch_indexed_event_member(23);
     }
     __forceinline void finish_effect(int outcome) {
-        dispatch_indexed_sequence_window_45c8b0(0, outcome, 60);
+        dispatch_indexed_sequence_window(0, outcome, 60);
         advance_secondary_event_effect_cycle();
     }
     __forceinline void emit_860_triplet(bool reverse_first) {
@@ -331,7 +331,7 @@ private:
         dispatch_indexed_event_member(23);
     }
     __forceinline void finish_spell_effect(int outcome) {
-        dispatch_indexed_sequence_window_45c8b0(0, outcome, 60);
+        dispatch_indexed_sequence_window(0, outcome, 60);
         advance_secondary_event_effect_cycle();
     }
     __forceinline void emit_object860_triplet(bool reverse_first) {

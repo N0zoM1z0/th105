@@ -41,7 +41,7 @@ inline signed char current_phase_setup_slot()
     return *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x594);
 }
 
-void BattleController::prepare_match_roster_470060()
+void BattleController::prepare_match_roster()
 {
     if (get_session_setup_option() == 2) {
         get_player2_input()->load_battle_setup_slot(
@@ -53,18 +53,18 @@ void BattleController::prepare_match_roster_470060()
 
     effect_sink_for_setup()->publish_roster_fighter_20(fighter_10);
     g_fighter_phase_context->begin_slot(1);
-    g_fighter_phase_context->swap_slots_4642b0(1, 2);
+    g_fighter_phase_context->swap_slots(1, 2);
     fighter_10 =
         reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(1));
 
     if (!g_fighter_phase_context->is_slot_active(1)) {
-        fighter_10->reset_for_roster_45e040(fighter_0c);
+        fighter_10->reset_for_roster(fighter_0c);
         reinterpret_cast<FighterVslot44>(
             (*reinterpret_cast<void ***>(fighter_10))[17])(fighter_10);
         g_fighter_phase_context->finish_fighter_slot_setup(1);
     }
 
-    fighter_0c->reset_for_roster_45e040(fighter_10);
+    fighter_0c->reset_for_roster(fighter_10);
     g_global_battle_setup_state.copy_roster_metadata(
         &fighter_0c->position_x,
         &fighter_0c->position_y,
@@ -79,7 +79,7 @@ void BattleController::prepare_match_roster_470060()
     dispatch_round_phase_34(0);
 }
 
-void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
+void BattleController::initialize_or_transition(MatchSetup *setup)
 {
     char path[260];
 

@@ -44,7 +44,7 @@ void FighterRenderView::render()
     else
         sprite_state.sprite.translate(sprite_state.position_x,-sprite_state.position_y,0.0f);
     if(hit_stop==0 && opponent->time_stop==0) {
-        history_674.enqueue_45ad40(&sprite_state.sprite,2);
+        history_674.enqueue(&sprite_state.sprite,2);
         if(countdown_670<=0) {
             history_674.pop_front_if_any();
             history_674.pop_front_if_any();

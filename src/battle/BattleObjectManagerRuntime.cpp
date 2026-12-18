@@ -14,13 +14,13 @@ BattleObjectManager::BattleObjectManager()
       owned(),
       effect()
 {
-    effect.initialize(battle_object_effect_blob_6c2db8, sizeof battle_object_effect_blob_6c2db8);
+    effect.initialize(battle_object_effect_blob, sizeof battle_object_effect_blob);
 
     running = 1;
     event_a = CreateEventA(0, FALSE, FALSE, 0);
     event_b = CreateEventA(0, FALSE, FALSE, 0);
-    worker_a.start(battle_object_render_worker_proc_4678d0, this);
-    worker_b.start(battle_object_manager_worker_proc_466cf0, this);
+    worker_a.start(battle_object_render_worker_proc, this);
+    worker_b.start(battle_object_manager_worker_proc, this);
     worker_b.set_priority(-15);
 }
 
@@ -52,7 +52,7 @@ void BattleObjectManager::phase_466980()
     for (std::list<BackgroundBase *>::iterator it = renderers.begin();
          it != renderers.end(); ++it)
         (*it)->slot_10();
-    render_tail_4666a0();
+    render_tail();
 }
 
 void BattleObjectManager::phase_4669f0()
@@ -71,7 +71,7 @@ void BattleObjectManager::phase_466a50()
     g_event_effect_state->dispatch_emitter_state(1);
 }
 
-void BattleObjectManager::manager_worker_loop_466c70()
+void BattleObjectManager::manager_worker_loop()
 {
     while (running) {
         WaitForSingleObject(event_b, INFINITE);
@@ -82,12 +82,12 @@ void BattleObjectManager::manager_worker_loop_466c70()
     }
 }
 
-void BattleObjectManager::render_worker_loop_4677b0()
+void BattleObjectManager::render_worker_loop()
 {
     while (running) {
         WaitForSingleObject(event_a, INFINITE);
         while (!render_requests.empty()) {
-            dispatch_request_467380(
+            dispatch_request(
                 render_requests.front().kind_00,
                 render_requests.front().value_04);
             render_requests.pop_front();
@@ -95,19 +95,19 @@ void BattleObjectManager::render_worker_loop_4677b0()
     }
 }
 
-DWORD WINAPI battle_object_render_worker_proc_4678d0(void *argument)
+DWORD WINAPI battle_object_render_worker_proc(void *argument)
 {
     if (CoInitialize(0) >= 0) {
-        static_cast<BattleObjectManager *>(argument)->render_worker_loop_4677b0();
+        static_cast<BattleObjectManager *>(argument)->render_worker_loop();
         CoUninitialize();
     }
     return 0;
 }
 
-DWORD WINAPI battle_object_manager_worker_proc_466cf0(void *argument)
+DWORD WINAPI battle_object_manager_worker_proc(void *argument)
 {
     if (CoInitialize(0) >= 0) {
-        static_cast<BattleObjectManager *>(argument)->manager_worker_loop_466c70();
+        static_cast<BattleObjectManager *>(argument)->manager_worker_loop();
         CoUninitialize();
     }
     return 0;
@@ -117,9 +117,9 @@ DWORD WINAPI battle_object_manager_worker_proc_466cf0(void *argument)
 
 namespace th105 {
 
-void __cdecl update_background_pattern_660b30(int background_id);
+void __cdecl update_background_pattern(int background_id);
 
-void BattleObjectManager::update_background_runtime_466f40()
+void BattleObjectManager::update_background_runtime()
 {
     if (effect_level_delta != 0) {
         int level = effect_level + effect_level_delta;
@@ -130,13 +130,13 @@ void BattleObjectManager::update_background_runtime_466f40()
         else
             effect_level = static_cast<unsigned char>(level);
         effect_level_delta = 0;
-        update_background_pattern_660b30(16);
+        update_background_pattern(16);
     } else {
         if (effect_level < 245)
             effect_level += 10;
         else
             effect_level = 255;
-        update_background_pattern_660b30(g_event_effect_state->current_event_id);
+        update_background_pattern(g_event_effect_state->current_event_id);
     }
 
     drift_e0 += 0.005f;
@@ -187,7 +187,7 @@ void BattleObjectManager::update_background_runtime_466f40()
     }
 
     g_event_effect_state
-        ->update_background_entries_469b70();
+        ->update_background_entries();
 
     if (!renderers.empty()) {
         if (renderers.size() > 1) {
@@ -203,7 +203,7 @@ void BattleObjectManager::update_background_runtime_466f40()
                     background->set_runtime_offset(
                         background_offset_x, background_offset_y);
                 }
-                (*it)->step_transition_4656a0();
+                (*it)->step_transition();
 
                 if ((*it)->transition_state == 3) {
                     owned.push_back(*it);
@@ -219,7 +219,7 @@ void BattleObjectManager::update_background_runtime_466f40()
                 background_x, background_y, background_z);
             renderers.front()->set_runtime_offset(
                 background_offset_x, background_offset_y);
-            renderers.front()->step_transition_4656a0();
+            renderers.front()->step_transition();
             renderers.front()->slot_04();
         }
     }

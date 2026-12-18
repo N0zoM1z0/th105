@@ -15,7 +15,7 @@ void CInfoManagerStory::load_resources()
 
     InfoEffectManager *effect = &effect_004;
     record_498.initialize_46fd20(0, upper, lower, effect);
-    record_590.initialize_story_471c10(upper, lower, effect);
+    record_590.initialize_story(upper, lower, effect);
 }
 
 } // namespace th105

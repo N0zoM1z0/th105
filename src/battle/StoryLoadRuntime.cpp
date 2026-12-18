@@ -9,7 +9,7 @@ namespace th105 {
 
 void __cdecl apply_story_match_setup(MatchSetup *setup)
 {
-    g_scene_renderer->prepare_battle_setup_472110(setup);
+    g_scene_renderer->prepare_battle_setup(setup);
 }
 
 void __cdecl initialize_story_slot_two()
@@ -23,7 +23,7 @@ void __cdecl initialize_story_slot_two()
 void __cdecl reset_story_loading_runtime()
 {
     g_battle_object_manager->reset_render_state();
-    g_fighter_phase_context->release_slots_and_signal_464f90();
+    g_fighter_phase_context->release_slots_and_signal();
     g_scene_renderer->slot_08();
 }
 

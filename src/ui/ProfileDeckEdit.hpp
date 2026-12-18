@@ -28,7 +28,7 @@ public:
 
     void import_deck_counts(const ProfileDeckKeyDeque &source);
     void export_deck_counts(ProfileDeckKeyDeque *destination);
-    int available_count_for_index_448df0(int index);
+    int available_count_for_index(int index);
 
 private:
     void select_filter(signed char category);

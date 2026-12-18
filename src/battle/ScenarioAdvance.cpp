@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-signed char CScenarioData::advance_until_ready_454f10()
+signed char CScenarioData::advance_until_ready()
 {
     signed char ready;
     do {

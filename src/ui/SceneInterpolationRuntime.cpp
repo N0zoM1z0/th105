@@ -2,7 +2,7 @@
 #include "SceneInterpolationRuntime.hpp"
 namespace th105 {
 
-void SceneRenderCluster::interpolate_scene_byte_4501b0(
+void SceneRenderCluster::interpolate_scene_byte(
     unsigned char *output,unsigned char *current,const SceneInterpolationEntry24 *entry,unsigned elapsed)
 {
     if(elapsed>=entry->end || entry->start_04==entry->end) {
@@ -17,7 +17,7 @@ void SceneRenderCluster::interpolate_scene_byte_4501b0(
         *output=static_cast<unsigned char>(*current+(static_cast<int>(entry->target.uint_0c)-*current)*apply_easing(entry->easing,static_cast<float>(elapsed-entry->start_04)/static_cast<float>(entry->end-entry->start_04)));
     }
 }
-void SceneRenderCluster::interpolate_scene_float_450290(
+void SceneRenderCluster::interpolate_scene_float(
     float *output,float *current,const SceneInterpolationEntry24 *entry,unsigned elapsed)
 {
     if(elapsed>=entry->end || entry->start_04==entry->end) {

@@ -33,10 +33,10 @@ struct BackgroundBase {
     float transition_value;
 
     BackgroundBase();
-    void initialize_common_4664a0(int background_id, int variant);
-    void set_transition_4654f0(int state, float value);
-    void step_transition_4656a0();
-    void render_base_sprites_4659e0();
+    void initialize_common(int background_id, int variant);
+    void set_transition(int state, float value);
+    void step_transition();
+    void render_base_sprites();
 
     void set_runtime_position(float x, float y, float z)
     {

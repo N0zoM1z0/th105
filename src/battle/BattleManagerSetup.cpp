@@ -16,7 +16,7 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
 void __cdecl mt19937_seed_u32(unsigned seed);
 int __cdecl selector_random_roll(int limit);
 
-void CBattleManager::prepare_battle_setup_472110(MatchSetup *setup)
+void CBattleManager::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 

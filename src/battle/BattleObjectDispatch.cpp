@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-void BattleObjectManager::dispatch_request_467380(unsigned kind, float value)
+void BattleObjectManager::dispatch_request(unsigned kind, float value)
 {
     BackgroundBase *created;
     switch (kind) {
@@ -28,15 +28,15 @@ void BattleObjectManager::dispatch_request_467380(unsigned kind, float value)
 
     if (!renderers.empty()) {
         if (value != 0.0f)
-            created->set_transition_4654f0(0, value);
+            created->set_transition(0, value);
         else
-            created->set_transition_4654f0(1, 0.0f);
+            created->set_transition(1, 0.0f);
 
         for (std::list<BackgroundBase *>::iterator it = renderers.begin();
              it != renderers.end(); ++it)
-            (*it)->set_transition_4654f0(2, -0.01f);
+            (*it)->set_transition(2, -0.01f);
     } else {
-        created->set_transition_4654f0(1, 0.0f);
+        created->set_transition(1, 0.0f);
     }
 
     renderers.push_back(created);

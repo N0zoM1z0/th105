@@ -70,10 +70,10 @@ struct BattleInfoRecordF8 {
         InfoDesignResourceSubobject *upper,
         InfoDesignResourceSubobject *lower,
         InfoEffectManager *effect_manager);
-    void bind_fighter_46fa90(Fighter *fighter);
-    void update_runtime_46ff30();
+    void bind_fighter(Fighter *fighter);
+    void update_runtime();
     void render_470710(float shift);
-    void emit_group_effect_46f9f0(int effect_id, int group_index);
+    void emit_group_effect(int effect_id, int group_index);
 };
 
 typedef char BattleInfoRecordF8_size_must_be_0xf8[
@@ -98,12 +98,12 @@ struct StoryInfoRecord80 {
     UiDesignObject *group_60[5];
     UiDesignObject *group_74[3];
 
-    void initialize_story_471c10(InfoDesignResourceSubobject *upper,
+    void initialize_story(InfoDesignResourceSubobject *upper,
                                 InfoDesignResourceSubobject *lower,
                                 InfoEffectManager *context);
-    void attach_story_fighter_471be0(Fighter *fighter);
+    void attach_story_fighter(Fighter *fighter);
     void bind_story_values_471a80();
-    void update_story_471930();
+    void update_story();
     void render(float shift);
 };
 

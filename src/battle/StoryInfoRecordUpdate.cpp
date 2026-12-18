@@ -12,7 +12,7 @@ typedef char story_duration_offset[offsetof(Fighter, post_advance_value) == 0x65
 // The Story HUD has no extra spell-card render pass (0x0044E8E0).
 void StoryInfoRecord80::render(float) {}
 
-void StoryInfoRecord80::update_story_471930()
+void StoryInfoRecord80::update_story()
 {
     Fighter *fighter=story_fighter;
     if(story_health<fighter->health){

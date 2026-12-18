@@ -44,7 +44,7 @@ void CBattleManagerStory::update_presentation()
     CBattleManagerBase::update_presentation();
 }
 
-int CBattleManagerStory::run_pipeline_and_transition_472d80()
+int CBattleManagerStory::run_pipeline_and_transition()
 {
     reset_fighter_fields_6b4_728_view();
     if (!g_battle_phase_block->run_scenario_step())
@@ -55,7 +55,7 @@ int CBattleManagerStory::run_pipeline_and_transition_472d80()
     return 0;
 }
 
-int CBattleManagerStory::run_reset_pipeline_472dc0()
+int CBattleManagerStory::run_reset_pipeline()
 {
     if (info->counter_494 != 0)
         --info->counter_494;
@@ -70,7 +70,7 @@ int CBattleManagerStory::run_reset_pipeline_472dc0()
     return 0;
 }
 
-int CBattleManagerStory::run_120_frame_pipeline_472e10()
+int CBattleManagerStory::run_120_frame_pipeline()
 {
     unsigned threshold;
     switch (mode_90) {
@@ -107,7 +107,7 @@ int CBattleManagerStory::run_120_frame_pipeline_472e10()
     return 0;
 }
 
-int CBattleManagerStory::run_180_frame_pipeline_472ea0()
+int CBattleManagerStory::run_180_frame_pipeline()
 {
     unsigned frame = frame_counter;
     if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
@@ -142,7 +142,7 @@ int CBattleManagerStory::run_180_frame_pipeline_472ea0()
     return 0;
 }
 
-int CBattleManagerStory::run_info_phase_pipeline_472f10()
+int CBattleManagerStory::run_info_phase_pipeline()
 {
     reset_fighter_fields_6b4_728_view();
 
@@ -163,7 +163,7 @@ int CBattleManagerStory::run_info_phase_pipeline_472f10()
         StoryEventWait event;
         while (get_async_scene_load_request() != 0)
             event.wait();
-        prepare_match_roster_470060();
+        prepare_match_roster();
     }
 
     run_global_action_owned_phase_view();

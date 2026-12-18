@@ -6,7 +6,7 @@ namespace th105 {
 typedef std::map<int, SpellRecordView> SpellMap;
 typedef std::deque<SpellMap::iterator> SpellIteratorDeque;
 typedef std::map<int, int> ScoreCountMap;
-int CProfileDeckEdit::available_count_for_index_448df0(int index)
+int CProfileDeckEdit::available_count_for_index(int index)
 {
     SpellMap::iterator &spell =
         reinterpret_cast<SpellIteratorDeque &>(filtered)[index];

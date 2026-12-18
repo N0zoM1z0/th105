@@ -32,9 +32,9 @@ struct NetworkClientSideState20 {
 
 class CNetworkClientPacketContinuationView {
 public:
-    int send_packet_with_result_44e6a0(
+    int send_packet_with_result(
         NetworkPacketWithResult8 *packet, int option);
-    void import_ack_info_tail_44e6d0(
+    void import_ack_info_tail(
         const NetworkStateRecord4C *source);
 
     unsigned char reserved_000[0x200];
@@ -50,7 +50,7 @@ public:
     unsigned char packet_buffer[0x128];
 };
 
-int CNetworkClientPacketContinuationView::send_packet_with_result_44e6a0(
+int CNetworkClientPacketContinuationView::send_packet_with_result(
     NetworkPacketWithResult8 *packet, int option)
 {
     return sender.send_client(
@@ -60,7 +60,7 @@ int CNetworkClientPacketContinuationView::send_packet_with_result_44e6a0(
         &packet->result_004);
 }
 
-void CNetworkClientPacketContinuationView::import_ack_info_tail_44e6d0(
+void CNetworkClientPacketContinuationView::import_ack_info_tail(
     const NetworkStateRecord4C *source)
 {
     critical_25c.enter();
@@ -81,7 +81,7 @@ public:
     virtual void slot_04();
     virtual void slot_05();
     virtual void slot_06();
-    virtual void publish_input_frame_44f9a0();
+    virtual void publish_input_frame();
     virtual void slot_08();
     virtual void slot_09();
     virtual void slot_0a();
@@ -92,7 +92,7 @@ public:
 
 class CNetworkServerInputPublishView : public NetworkServerInputVirtualBase {
 public:
-    virtual void publish_input_frame_44f9a0();
+    virtual void publish_input_frame();
     virtual void update_adaptive_delay(int unused);
 
     unsigned char reserved_004[0x44];
@@ -152,7 +152,7 @@ void CNetworkServerInputPublishView::update_adaptive_delay(int)
     }
 }
 
-void CNetworkServerInputPublishView::publish_input_frame_44f9a0()
+void CNetworkServerInputPublishView::publish_input_frame()
 {
     CriticalSectionWrapper *lock = &critical_048;
     lock->enter();

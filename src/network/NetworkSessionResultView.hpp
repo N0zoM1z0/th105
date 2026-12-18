@@ -15,7 +15,7 @@ public:
     virtual void reset_slot_04();
 
     void bind_result_input(CInputManager *input, PlayerSlotRecord *player_records);
-    void finalize_result_binding_44dcb0();
+    void finalize_result_binding();
 
     CInputManager *primary_input() { return field<CInputManager *>(0x1f0); }
     CInputManager *alternate_input() { return field<CInputManager *>(0x1f8); }

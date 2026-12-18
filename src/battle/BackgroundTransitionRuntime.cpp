@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void BackgroundBase::set_transition_4654f0(int state, float value)
+void BackgroundBase::set_transition(int state, float value)
 {
     transition_state = state;
     switch (state) {
@@ -39,7 +39,7 @@ void BackgroundBase::set_transition_4654f0(int state, float value)
     }
 }
 
-void BackgroundBase::step_transition_4656a0()
+void BackgroundBase::step_transition()
 {
     unsigned count;
     unsigned i;

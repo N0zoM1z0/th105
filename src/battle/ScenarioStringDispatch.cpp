@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-unsigned char ScenarioTransitionView::dispatch_owned_string_458e80(
+unsigned char ScenarioTransitionView::dispatch_owned_string(
     String28 value)
 {
     return reinterpret_cast<CScenarioData *>(

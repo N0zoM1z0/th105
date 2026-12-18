@@ -73,7 +73,7 @@ void BattleInfoRecordF8::initialize_46fd20(
         static_cast<int>(object_metric_90(group_88[1]))) / primary_height;
 }
 
-void StoryInfoRecord80::initialize_story_471c10(
+void StoryInfoRecord80::initialize_story(
     InfoDesignResourceSubobject *upper,
     InfoDesignResourceSubobject *,
     InfoEffectManager *context)
@@ -91,7 +91,7 @@ void StoryInfoRecord80::initialize_story_471c10(
     upper_design->bind_object_alt(&group_74[2], 121);
 }
 
-void StoryInfoRecord80::attach_story_fighter_471be0(Fighter *fighter)
+void StoryInfoRecord80::attach_story_fighter(Fighter *fighter)
 {
     story_fighter = fighter;
     bind_story_values_471a80();

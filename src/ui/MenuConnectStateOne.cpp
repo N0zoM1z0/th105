@@ -7,7 +7,7 @@ bool CMenuConnectStateRuntimeView::update_state_one()
     switch (field<signed char>(0x09)) {
     case 0:
         field<GuideOverlay>(0xD9C).visible = true;
-        switch (update_address_441bd0()) {
+        switch (update_address()) {
         case 1:
             field<signed char>(0x09) = 1;
             *reinterpret_cast<int *>(
@@ -34,13 +34,13 @@ bool CMenuConnectStateRuntimeView::update_state_one()
             field<unsigned char>(0x3B9) = 1;
             field<signed char>(0x09) = 2;
             show_profile_result(connect_waiting_message);
-            finalize_state_442530();
+            finalize_state();
             break;
         case 4:
             field<unsigned char>(0x3B9) = 0;
             field<signed char>(0x09) = 2;
             show_profile_result(connect_waiting_message);
-            finalize_state_442530();
+            finalize_state();
             break;
         default:
             break;

@@ -14,7 +14,7 @@ typedef char ScoreSequenceRange_size[
 typedef char ScoreSequenceCount_offset[
     offsetof(ObservedRecord24, sequence_result_count) == 0x0c ? 1 : -1];
 
-void ScoreData::record_sequence_result_42c060(
+void ScoreData::record_sequence_result(
     int range_selector, int key_00, int key_08)
 {
     if (get_game_mode() != 0 || get_session_setup_option() == 2)

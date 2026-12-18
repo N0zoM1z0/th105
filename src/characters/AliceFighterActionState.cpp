@@ -25,7 +25,7 @@ public:
  void face_opponent_and_flip_horizontal_velocity();
  int spawn_owned_object_via_manager(int,float,float,signed char,int,const void *,int);
  void publish_texture_state(signed char,short);
- void dispatch_indexed_sequence_window_45c8b0(signed char,int,int);
+ void dispatch_indexed_sequence_window(signed char,int,int);
  void advance_secondary_event_effect_cycle();
  void finalize_sequence_entry(int);
  void copy_action_word_176_to_174();
@@ -2575,7 +2575,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    pending_time_stop=40; EVENT(23);
    EFFECT(115,static_cast<float>(position_x-34*facing),static_cast<float>(position_y+114.0),static_cast<unsigned char>(facing),1);
-   dispatch_indexed_sequence_window_45c8b0(0,1,60); advance_secondary_event_effect_cycle();
+   dispatch_indexed_sequence_window(0,1,60); advance_secondary_event_effect_cycle();
   }
   if(sequence_index==2 && frame_index==2 && frame_timer==0) {
    WAVE(20); float packet[3]={0,0,0};
@@ -2590,7 +2590,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(frame_timer==0 && frame_index==2) {
    pending_time_stop=40; EVENT(23);
    EFFECT(115,static_cast<float>(position_x-44*facing),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-   dispatch_indexed_sequence_window_45c8b0(0,2,60); advance_secondary_event_effect_cycle();
+   dispatch_indexed_sequence_window(0,2,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==6) {
    WAVE(22);
@@ -2610,7 +2610,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(frame_timer==0 && frame_index==3) {
    pending_time_stop=40; EVENT(23);
    EFFECT(115,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
-   dispatch_indexed_sequence_window_45c8b0(0,2,60); advance_secondary_event_effect_cycle();
+   dispatch_indexed_sequence_window(0,2,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==4) {
    float packet[3]={0,0,0};
@@ -2625,7 +2625,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    pending_time_stop=40; EVENT(23);
    EFFECT(115,static_cast<float>(position_x-34*facing),static_cast<float>(position_y+114.0),static_cast<unsigned char>(facing),1);
-   dispatch_indexed_sequence_window_45c8b0(0,3,60); advance_secondary_event_effect_cycle();
+   dispatch_indexed_sequence_window(0,3,60); advance_secondary_event_effect_cycle();
   }
   if(sequence_index==2 && frame_index==2 && frame_timer==0) {
    WAVE(24); float packet[3]={0,0,0};
@@ -2640,7 +2640,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(frame_timer==0 && frame_index==2) {
    pending_time_stop=40; EVENT(23);
    EFFECT(115,static_cast<float>(position_x-44*facing),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-   dispatch_indexed_sequence_window_45c8b0(0,4,60); advance_secondary_event_effect_cycle();
+   dispatch_indexed_sequence_window(0,4,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==6) {
    WAVE(26);
@@ -2660,7 +2660,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(frame_timer==0 && frame_index==3) {
    pending_time_stop=40; EVENT(23);
    EFFECT(115,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
-   dispatch_indexed_sequence_window_45c8b0(0,4,60); advance_secondary_event_effect_cycle();
+   dispatch_indexed_sequence_window(0,4,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==4) {
    for(int n=0;n<6;++n) {
@@ -2686,7 +2686,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
    pending_time_stop=40; EVENT(23);
    EFFECT(115,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
-   dispatch_indexed_sequence_window_45c8b0(0,2,60); advance_secondary_event_effect_cycle();
+   dispatch_indexed_sequence_window(0,2,60); advance_secondary_event_effect_cycle();
   }
   return;
  }
@@ -2695,7 +2695,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(frame_timer==0 && frame_index==4) {
    pending_time_stop=40; EVENT(23);
    EFFECT(115,static_cast<float>(position_x-63*facing),static_cast<float>(position_y+150.0),static_cast<unsigned char>(facing),1);
-   dispatch_indexed_sequence_window_45c8b0(0,4,60); advance_secondary_event_effect_cycle();
+   dispatch_indexed_sequence_window(0,4,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==9) {
    WAVE(5); float packet[3]={-30,30,0};
@@ -2710,7 +2710,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
    pending_time_stop=40; EVENT(23);
    EFFECT(115,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
-   dispatch_indexed_sequence_window_45c8b0(0,3,60); advance_secondary_event_effect_cycle();
+   dispatch_indexed_sequence_window(0,3,60); advance_secondary_event_effect_cycle();
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    float packet[3]={0,0,1};
@@ -2724,7 +2724,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
    if(frame_timer==0 && frame_index==2) {
     pending_time_stop=40; EVENT(23);
     EFFECT(115,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),1);
-    dispatch_indexed_sequence_window_45c8b0(0,2,60); advance_secondary_event_effect_cycle();
+    dispatch_indexed_sequence_window(0,2,60); advance_secondary_event_effect_cycle();
    }
    melee_invulnerable_time=6; bullet_invulnerable_time=6;
   }

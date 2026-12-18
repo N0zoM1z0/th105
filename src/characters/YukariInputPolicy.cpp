@@ -18,8 +18,8 @@ namespace th105 {
 #define UP (I(0x6B8) > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (I(0x6B4) * C(0x104) > 0 || INPUT_SNAPSHOT.horizontal * C(0x104) > 0)
 #define DISPATCH(key, flag) { B(flag) = 1; pack_input(); if (window >= 10) B(0x491) |= 8; F(0x12C) = 0.0f; set_action(key); return; }
-#define ACTION(key) { F(0x12C) = 0.0f; set_action(key); reinterpret_cast<Fighter *>(this)->reset_input_snapshot_4633a0(); return; }
-#define ACTION_KEEP(key) { set_action(key); reinterpret_cast<Fighter *>(this)->reset_input_snapshot_4633a0(); return; }
+#define ACTION(key) { F(0x12C) = 0.0f; set_action(key); reinterpret_cast<Fighter *>(this)->reset_input_snapshot(); return; }
+#define ACTION_KEEP(key) { set_action(key); reinterpret_cast<Fighter *>(this)->reset_input_snapshot(); return; }
 void YukariInputPolicyView::dispatch_input()
 {
     short const window = *reinterpret_cast<short *>(FIELD(unsigned char *, 0x15C) + 0x12);

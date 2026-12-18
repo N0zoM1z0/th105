@@ -65,7 +65,7 @@ static __forceinline void probe_peer(NetworkUdpProbeWorkerView &state, unsigned 
     }
 }
 
-extern "C" unsigned long __stdcall network_udp_service_thread_416f40(void *parameter)
+extern "C" unsigned long __stdcall network_udp_service_thread(void *parameter)
 {
     NetworkUdpProbeWorkerView *owner = static_cast<NetworkUdpProbeWorkerView *>(parameter);
     unsigned int slot;

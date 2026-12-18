@@ -10,15 +10,15 @@ namespace th105 {
 // after its +0x5B0 transition byte, without changing the common vtable slots.
 struct CBattleManager : CBattleManagerBase {
     CBattleManager();
-    virtual void prepare_battle_setup_472110(MatchSetup *setup);
+    virtual void prepare_battle_setup(MatchSetup *setup);
     virtual int dispatch_battle_state_frame_472b20();
-    virtual int run_pipeline_and_transition_472d80();
-    virtual int run_reset_pipeline_472dc0();
-    virtual int run_full_pipeline_471630();
-    virtual int run_120_frame_pipeline_472e10();
-    virtual int run_180_frame_pipeline_472ea0();
-    virtual int run_info_phase_pipeline_472f10();
-    virtual int constant_one_471920();
+    virtual int run_pipeline_and_transition();
+    virtual int run_reset_pipeline();
+    virtual int run_full_pipeline();
+    virtual int run_120_frame_pipeline();
+    virtual int run_180_frame_pipeline();
+    virtual int run_info_phase_pipeline();
+    virtual int constant_one();
     virtual void mark_terminal_pending_if_state_not_3_472490(Fighter *fighter);
     virtual void post_pipeline_slot_30();
     virtual void transition_slot_34(int value);

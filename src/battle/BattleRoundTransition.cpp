@@ -10,7 +10,7 @@
 namespace th105 {
 
 struct FighterTransitionView {
-    void reset_transition_counters_45e010();
+    void reset_transition_counters();
 };
 
 struct ContinueMenu {
@@ -40,13 +40,13 @@ void BattleController::dispatch_round_phase_34(int phase)
         break;
     case 1:
         reinterpret_cast<FighterTransitionView *>(fighter_0c)
-            ->reset_transition_counters_45e010();
+            ->reset_transition_counters();
         reinterpret_cast<FighterTransitionView *>(fighter_10)
-            ->reset_transition_counters_45e010();
+            ->reset_transition_counters();
         reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context)
-            ->publish_transition_effect_46e040(13);
+            ->publish_transition_effect(13);
         reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context)
-            ->publish_transition_effect_at_46e130(480.0f);
+            ->publish_transition_effect_at(480.0f);
         break;
     case 2:
         fighter_0c->unknown_4ec = 0;
@@ -58,24 +58,24 @@ void BattleController::dispatch_round_phase_34(int phase)
         field_90 = 0;
         if (fighter_10->terminal_pending != 0) {
             field_90 = reinterpret_cast<ScenarioTransitionView *>(
-                g_battle_phase_block)->consume_transition_code_458d90();
+                g_battle_phase_block)->consume_transition_code();
             switch (static_cast<signed char>(field_90)) {
             case 0:
                 reinterpret_cast<PostSequenceTransitionView *>(
-                    post_sequence_context)->publish_transition_effect_46e040(22);
+                    post_sequence_context)->publish_transition_effect(22);
                 break;
             case 1:
                 reinterpret_cast<PostSequenceTransitionView *>(
-                    post_sequence_context)->publish_transition_effect_46e040(18);
+                    post_sequence_context)->publish_transition_effect(18);
                 break;
             case 2:
                 reinterpret_cast<PostSequenceTransitionView *>(
-                    post_sequence_context)->publish_transition_effect_46e040(17);
+                    post_sequence_context)->publish_transition_effect(17);
                 break;
             }
         } else if (fighter_0c->terminal_pending != 0) {
             reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context)
-                ->publish_transition_effect_46e040(22);
+                ->publish_transition_effect(22);
         }
         break;
     case 4:
@@ -86,7 +86,7 @@ void BattleController::dispatch_round_phase_34(int phase)
             start_async_engine_scene_load(4);
         }
         reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context)
-            ->publish_transition_effect_46e040(17);
+            ->publish_transition_effect(17);
         break;
     case 5:
         if (fighter_0c->terminal_finalize != 0) {
@@ -95,10 +95,10 @@ void BattleController::dispatch_round_phase_34(int phase)
                 break;
             }
             reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
-                ->dispatch_owned_string_458e80(String28("Lose"));
+                ->dispatch_owned_string(String28("Lose"));
         } else {
             reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
-                ->dispatch_owned_string_458e80(String28("Win"));
+                ->dispatch_owned_string(String28("Win"));
         }
         break;
     case 6:

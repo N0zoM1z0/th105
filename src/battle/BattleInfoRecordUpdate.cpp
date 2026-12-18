@@ -23,7 +23,7 @@ struct FighterGaugeCountView {
 };
 typedef char FighterGaugeCount_offset[offsetof(FighterGaugeCountView, count_534) == 0x534 ? 1 : -1];
 typedef char NativeSequence_size[sizeof(std::deque<FighterSequenceSlot>) == sizeof(FighterSequenceController) ? 1 : -1];
-void BattleInfoRecordF8::update_runtime_46ff30()
+void BattleInfoRecordF8::update_runtime()
 {
     Fighter *fighter = fighter_18;
     const signed char direction = fighter->player_index == 0 ? 1 : -1;

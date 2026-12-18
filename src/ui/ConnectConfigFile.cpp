@@ -20,7 +20,7 @@ ConnectConfigIniView g_connect_config_ini;
 typedef char ConnectConfigIniView_path_buffer_size[
     sizeof(((ConnectConfigIniView *)0)->path_buffer) == 260 ? 1 : -1];
 
-bool ConnectConfigIniView::has_file_40f0b0(const char *path)
+bool ConnectConfigIniView::has_file(const char *path)
 {
     GetCurrentDirectoryA(260, path_buffer);
     strcat_s(path_buffer, 260, "/");
@@ -31,13 +31,13 @@ bool ConnectConfigIniView::has_file_40f0b0(const char *path)
     return false;
 }
 
-unsigned int ConnectConfigIniView::read_uint_40f100(
+unsigned int ConnectConfigIniView::read_uint(
     const char *section, const char *key)
 {
     return GetPrivateProfileIntA(section, key, -1, path_buffer);
 }
 
-unsigned long ConnectConfigIniView::read_string_40f120(
+unsigned long ConnectConfigIniView::read_string(
     const char *section, const char *key, char *output, unsigned long size)
 {
     return GetPrivateProfileStringA(

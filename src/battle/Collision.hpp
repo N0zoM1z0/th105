@@ -263,7 +263,7 @@ struct Fighter {
     int input_bc;
     FighterInputSnapshotValues previous_input;
 
-    void dispatch_indexed_sequence_window_45c8b0(
+    void dispatch_indexed_sequence_window(
         signed char relative_index,
         int outcome,
         int source_token);
@@ -291,16 +291,16 @@ struct Fighter {
         int trailing_value);
     void advance_fighter_sequence_55c();
     void finalize_sequence_entry_45bb10(int index);
-    void reset_for_roster_45e040(Fighter *other);
+    void reset_for_roster(Fighter *other);
     void copy_action_word_176_to_174();
     void advance_secondary_event_effect_cycle();
-    void update_scripted_input_state_462e20();
+    void update_scripted_input_state();
     bool is_front_sequence_entry_ready_55a(signed char index);
     unsigned char consume_spell_sequence_entry();
     void prepare_next_spell_sequence_entry();
     void set_pending_gate_48a(short value);
-    void update_cpu_input_4633e0();
-    int reset_input_snapshot_4633a0();
+    void update_cpu_input();
+    int reset_input_snapshot();
     Fighter *initialize_fighter_base_from_setup(const MatchSetup::Side *setup);
     void initialize_fighter_battle_state();
     void load_pat_data_and_palette_resources();

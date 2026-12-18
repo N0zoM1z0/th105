@@ -5,7 +5,7 @@ namespace th105 {
 BGCommon::BGCommon(int background_id, int variant)
     : BackgroundBase()
 {
-    initialize_common_4664a0(background_id, variant);
+    initialize_common(background_id, variant);
 }
 
 BG02::~BG02() {}
@@ -24,9 +24,9 @@ void BGCommon::slot_04() {}
 void BGCommon::slot_08() {}
 void BGCommon::slot_0c() {}
 
-void BG04::slot_10() { render_base_sprites_4659e0(); }
-void BG16::slot_10() { render_base_sprites_4659e0(); }
-void BGCommon::slot_10() { render_base_sprites_4659e0(); }
+void BG04::slot_10() { render_base_sprites(); }
+void BG16::slot_10() { render_base_sprites(); }
+void BGCommon::slot_10() { render_base_sprites(); }
 
 void BG02::render_sprite(CSpriteEx *sprite)
 {

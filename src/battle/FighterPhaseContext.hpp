@@ -27,17 +27,17 @@ struct FighterPhaseContext {
 
     FighterPhaseContext();
     ~FighterPhaseContext();
-    void pending_worker_loop_464d40();
-    void released_worker_loop_464dd0();
-    void release_slots_and_signal_464f90();
-    void swap_slots_4642b0(unsigned first, unsigned second);
+    void pending_worker_loop();
+    void released_worker_loop();
+    void release_slots_and_signal();
+    void swap_slots(unsigned first, unsigned second);
 
     void initialize_slot(unsigned slot, MatchSetup::Side *side, bool asynchronous);
     void begin_slot(unsigned slot);
     FighterPhaseObjectView *get_slot_character(unsigned slot) const;
     unsigned char is_slot_active(unsigned slot) const;
     unsigned char finish_fighter_slot_setup(int slot);
-    void reset_slot_state_465040();
+    void reset_slot_state();
     void phase_463820();
     void phase_463970();
     void phase_463a00(int value);

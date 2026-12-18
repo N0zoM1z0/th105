@@ -38,7 +38,7 @@ public:
     // Callers pass the stored direction byte without sign extension in the
     // int stack slot; signed facing arithmetic is a separate consumer.
     void emit_fighter_effect_433cc0(int effect_code, float x, float y, int direction, int trailing_value);
-    void dispatch_indexed_sequence_window_45c8b0(signed char relative_index, int outcome, int source_token);
+    void dispatch_indexed_sequence_window(signed char relative_index, int outcome, int source_token);
     void zero_velocity_acceleration();
     int has_crossed_stage_surface_while_descending();
     void copy_action_word_176_to_174();
@@ -1126,7 +1126,7 @@ LABEL_357:
           {
             byte_4b6 = 1;
           }
-          dispatch_indexed_sequence_window_45c8b0(0, 1, 60);
+          dispatch_indexed_sequence_window(0, 1, 60);
         }
         if ( sequence_time >= 20 && !(sequence_time % 7) )
           emit_fighter_effect_433cc0(135, position_x, position_y, static_cast<unsigned char>(facing), -1);

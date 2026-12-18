@@ -17,7 +17,7 @@ struct NetworkResultFinalizeLayout {
     CSprite sprite_310;
 };
 
-void NetworkSessionResultView::finalize_result_binding_44dcb0()
+void NetworkSessionResultView::finalize_result_binding()
 {
     NetworkResultFinalizeLayout *layout = reinterpret_cast<NetworkResultFinalizeLayout *>(this);
     TextFontOwner194 text_owner;

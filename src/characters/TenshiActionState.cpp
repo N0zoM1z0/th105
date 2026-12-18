@@ -1707,7 +1707,7 @@ case 750:
                 next_sequence_block();field_828=0.0f;event_owner()->pair(0.0f,-0.0f);work_short_0=0;return;
             }
         }
-        if(work_short_0==120){tenshi_fade_out(0xffffffffu,90);tenshi_play_bgm("data/bgm/st06.ogg");reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)->publish_transition_effect_at_46e130(480.0f);}
+        if(work_short_0==120){tenshi_fade_out(0xffffffffu,90);tenshi_play_bgm("data/bgm/st06.ogg");reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)->publish_transition_effect_at(480.0f);}
     }
     if(sequence_index==1) {
         if(work_float_4>0.0f)work_float_4=static_cast<float>(work_float_4-1.0);

@@ -19,8 +19,8 @@ void BattlePhaseBlock::advance_scenario_script_page_458d10()
 {
     char path[260];
     wsprintfA(path, scenario_page_path_format, character_name.c_str(), page_index);
-    script.load_story_page_4583e0(path);
-    script.advance_until_ready_454f10();
+    script.load_story_page(path);
+    script.advance_until_ready();
     ++page_index;
 }
 

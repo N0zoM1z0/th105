@@ -29,7 +29,7 @@ void NetworkSessionResultView::bind_result_input(
     field<int>(0x6bc) = -1;
     field<int>(0x6c4) = zero;
     field<int>(0x6c0) = zero;
-    finalize_result_binding_44dcb0();
+    finalize_result_binding();
 }
 
 } // namespace th105

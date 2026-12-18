@@ -7,7 +7,7 @@ namespace th105 {
 static const char bg04_cloud2_path[]="data/background/BG04/cloud2.bmp";
 BG04::BG04() : BackgroundBase()
 {
-    initialize_common_4664a0(4,0);
+    initialize_common(4,0);
     handles_b.assign(1,0);
     sprites_b.assign(1,CEffectSprite());
     unsigned width,height;

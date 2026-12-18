@@ -91,7 +91,7 @@ void ScoreData::initialize_defaults_42ed70()
     available_items.insert(10);
     available_items.insert(11);
     flags_04 = 0;
-    refresh_story_progress_42e3f0();
+    refresh_story_progress();
     initialized = 1;
 }
 typedef char ScoreDefaults_resources_size[sizeof(ProfileDeckResourceGroupNative20) == 0x20 ? 1 : -1];

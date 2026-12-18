@@ -88,7 +88,7 @@ void EventEffectStateData::initialize_effect_runtime()
     g_event_runtime_state = 16;
     g_event_runtime_zero = 0;
     background_entries.clear();
-    publish_stage_state_469d50(g_battle_stage);
+    publish_stage_state(g_battle_stage);
     runtime_x = 0.0f;
     runtime_y = 0.0f;
     runtime_z = 0.0f;

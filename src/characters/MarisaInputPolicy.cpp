@@ -18,8 +18,8 @@ namespace th105 {
 #define UP (I(0x6B8) > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (I(0x6B4) * C(0x104) > 0 || INPUT_SNAPSHOT.horizontal * C(0x104) > 0)
 #define DISPATCH(key, flag) { B(flag) = 1; pack_input(); if (window >= 10) B(0x491) |= 8; set_action(key); F(0x12C) = 0.0f; return; }
-#define ACTION_MODE(key, extra) { set_action(key); if (S(0x7A6) > 0) set_action(extra); reinterpret_cast<Fighter *>(this)->reset_input_snapshot_4633a0(); return; }
-#define ACTION(key) { set_action(key); reinterpret_cast<Fighter *>(this)->reset_input_snapshot_4633a0(); return; }
+#define ACTION_MODE(key, extra) { set_action(key); if (S(0x7A6) > 0) set_action(extra); reinterpret_cast<Fighter *>(this)->reset_input_snapshot(); return; }
+#define ACTION(key) { set_action(key); reinterpret_cast<Fighter *>(this)->reset_input_snapshot(); return; }
 void MarisaInputPolicyView::dispatch_input()
 {
     short const window = *reinterpret_cast<short *>(FIELD(unsigned char *, 0x15C) + 0x12);
@@ -219,13 +219,13 @@ void MarisaInputPolicyView::dispatch_input()
             if (UP && FORWARD && S(0x482) >= 200 && window <= command_window(412)) {
                 if (S(0x7A6) > 0) set_action(431);
                 else set_action(412);
-                reinterpret_cast<Fighter *>(this)->reset_input_snapshot_4633a0();
+                reinterpret_cast<Fighter *>(this)->reset_input_snapshot();
                 return;
             }
             if (UP && S(0x482) >= 200 && window <= command_window(412)) {
                 if (S(0x7A6) > 0) set_action(431);
                 else set_action(412);
-                reinterpret_cast<Fighter *>(this)->reset_input_snapshot_4633a0();
+                reinterpret_cast<Fighter *>(this)->reset_input_snapshot();
                 return;
             }
             if (I(0x6B8) == 0 && FORWARD) {

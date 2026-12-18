@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-void InfoComboResourceRuntimeView::render_combo_46a660(
+void InfoComboResourceRuntimeView::render_combo(
     float x,
     float y,
     Fighter *fighter,

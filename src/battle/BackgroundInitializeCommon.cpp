@@ -3,7 +3,7 @@
 #include <vector>
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 namespace th105 {
-void BackgroundBase::initialize_common_4664a0(int background_id, int variant)
+void BackgroundBase::initialize_common(int background_id, int variant)
 {
     char path[260];
     handles_a.assign(30, 0);

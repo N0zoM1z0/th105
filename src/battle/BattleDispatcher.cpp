@@ -22,7 +22,7 @@ int BattleController::dispatch_battle_state_frame_470940()
 
     if (get_session_setup_option() == 2) {
         BattleInputGate *input = get_player2_input();
-        if (!input->poll_synchronized_input_4708b0()) {
+        if (!input->poll_synchronized_input()) {
             do {
                 if (phase_88 == 0) {
                     ++frame_counter;
@@ -34,7 +34,7 @@ int BattleController::dispatch_battle_state_frame_470940()
                     goto dispatch_once;
                 }
                 input = get_player2_input();
-            } while (!input->poll_synchronized_input_4708b0());
+            } while (!input->poll_synchronized_input());
         }
         return 2;
     }

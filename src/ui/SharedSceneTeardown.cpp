@@ -13,7 +13,7 @@ void __cdecl destroy_scene_managers();
 void __cdecl destroy_shared_battle_runtime()
 {
     destroy_scene_managers();
-    g_event_effect_state->prepare_shutdown_469ec0();
+    g_event_effect_state->prepare_shutdown();
     g_battle_effect_pool->clear_effects_and_resources();
     operator delete(g_pair_input_state);
     delete g_battle_effect_pool;

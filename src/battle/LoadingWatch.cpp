@@ -13,7 +13,7 @@ unsigned char __cdecl start_async_engine_scene_load(int scene);
 
 struct LoadingPlayer2InputView {
     void configure_session_input_slots(signed char slot_count, signed char game_mode);
-    void configure_watch_player_42bc40(signed char slot, MatchSetup *setup);
+    void configure_watch_player(signed char slot, MatchSetup *setup);
 };
 
 struct LoadingNetworkSessionView {
@@ -34,7 +34,7 @@ struct LoadingNetworkSessionView {
     virtual void slot14();
     virtual bool disconnected();
 
-    void pump_watch_44d880();
+    void pump_watch();
 };
 
 int CLoadingWatch::update()
@@ -42,7 +42,7 @@ int CLoadingWatch::update()
     LoadingNetworkSessionView *session =
         reinterpret_cast<LoadingNetworkSessionView *>(get_network_session());
     ++timer_9c;
-    session->pump_watch_44d880();
+    session->pump_watch();
 
     int state = state_a0;
     if (state == 0) {
@@ -56,7 +56,7 @@ int CLoadingWatch::update()
                 ->configure_session_input_slots(
                     1, static_cast<signed char>(get_game_mode()));
             reinterpret_cast<LoadingPlayer2InputView *>(get_player2_input())
-                ->configure_watch_player_42bc40(0, get_match_setup());
+                ->configure_watch_player(0, get_match_setup());
             start_async_engine_scene_load(3);
             state_a0 = 1;
         }

@@ -24,7 +24,7 @@ void CBattleManagerBase::update_presentation()
         get_game_mode() != GAME_MODE_NETWORK_WATCH)
         g_battle_input_gate->update_428260();
     g_effect_sink->unknown_14();
-    g_battle_object_manager->update_background_runtime_466f40();
+    g_battle_object_manager->update_background_runtime();
     ++g_pair_state;
 }
 }

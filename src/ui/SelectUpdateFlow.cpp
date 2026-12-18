@@ -39,8 +39,8 @@ int CSelect::update_selection()
     back_images[0].set_uv_size(0.0f, static_cast<float>(field_7f4 * 0.5));
     back_images[1].set_uv_size(0.0f, static_cast<float>(-static_cast<float>(field_7f4) * 0.5));
     switch (state_008) {
-    case 0: return update_characters_41fc90();
-    case 1: return update_stage_420560();
+    case 0: return update_characters();
+    case 1: return update_stage();
     default: return 3;
     }
 }

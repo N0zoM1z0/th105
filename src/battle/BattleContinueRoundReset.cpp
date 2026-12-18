@@ -81,7 +81,7 @@ void ContinueOwnerRuntimeView::reset_battle_round_471180()
     post->reset0c();
     fighter_0c->terminal_delay = 3;
     if (reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
-            ->dispatch_owned_string_458e80(String28("Continue")))
+            ->dispatch_owned_string(String28("Continue")))
         while (g_battle_phase_block->run_scenario_step()) {}
     dispatch34(1);
 }

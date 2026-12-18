@@ -68,7 +68,7 @@ void CProfileDeckEdit::render()
     for (int row = 0; row < 15 && row + cursor_3e4.window_start < static_cast<int>(filtered.size()); ++row) {
         float x = static_cast<float>(objects_44[0]->x + 16.0);
         float y = static_cast<float>(16.0f * row + objects_44[0]->y);
-        int available = available_count_for_index_448df0(cursor_3e4.window_start + row);
+        int available = available_count_for_index(cursor_3e4.window_start + row);
         if (available != 0) {
             int width = static_cast<int>(DECK_INDEX(cursor_3e4.window_start + row)->second.name_00.size()) * 8 < 200
                 ? static_cast<int>(DECK_INDEX(cursor_3e4.window_start + row)->second.name_00.size()) * 8 : 200;
@@ -99,7 +99,7 @@ void CProfileDeckEdit::render()
             cursor_3e4.window_start + row == cursor_3e4.selection && flags_40c[3] != 0,
             owned);
     }
-    if (available_count_for_index_448df0(cursor_3e4.selection) != 0) {
+    if (available_count_for_index(cursor_3e4.selection) != 0) {
         int width = static_cast<int>(DECK_INDEX(cursor_3e4.selection)->second.name_00.size()) * 8 < 272
             ? static_cast<int>(DECK_INDEX(cursor_3e4.selection)->second.name_00.size()) * 8 : 272;
         sprite.set_texture(

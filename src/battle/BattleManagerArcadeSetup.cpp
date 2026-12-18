@@ -14,7 +14,7 @@ unsigned char __cdecl get_bgm_for_character(int character_key);
 extern unsigned char g_round_counter;
 unsigned char __cdecl start_async_engine_scene_load(int scene);
 
-void CBattleManagerArcade::finalize_arcade_round_473110()
+void CBattleManagerArcade::finalize_arcade_round()
 {
     if (opponent_progress_5b4().opponents_00.empty())
         return;
@@ -77,7 +77,7 @@ void CBattleManagerArcade::finalize_arcade_round_473110()
     start_async_engine_scene_load(4);
 }
 
-void CBattleManagerArcade::prepare_battle_setup_472110(MatchSetup *setup)
+void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
 {
     setup->sides[1].fighter_option_05 = 0;
 
@@ -133,7 +133,7 @@ void CBattleManagerArcade::prepare_battle_setup_472110(MatchSetup *setup)
         reinterpret_cast<unsigned char *>(this) + 0x5c0) = 1;
     fade_transition_pending_5c4() = 0;
     g_round_counter = 0;
-    CBattleManager::prepare_battle_setup_472110(setup);
+    CBattleManager::prepare_battle_setup(setup);
 }
 
 } // namespace th105

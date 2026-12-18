@@ -243,7 +243,7 @@ unsigned char FighterPhaseContext::finish_fighter_slot_setup(int slot)
         return 1;
     if (owned_slots[slot]) {
         active_slots[slot] = 1;
-        reset_slot_state_465040();
+        reset_slot_state();
         return 1;
     }
     return 0;

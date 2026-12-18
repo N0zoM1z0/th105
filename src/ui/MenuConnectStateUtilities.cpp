@@ -32,20 +32,20 @@ unsigned int CMenuConnectStateRuntimeView::reset_state_4422f0()
     return static_cast<unsigned int>(second.selection);
 }
 
-bool CMenuConnectStateRuntimeView::finalize_state_442530()
+bool CMenuConnectStateRuntimeView::finalize_state()
 {
     clear_network_session();
-    field<void *>(0x04) = create_connect_session_43ce00();
+    field<void *>(0x04) = create_connect_session();
 
     unsigned char *slot =
         reinterpret_cast<unsigned char *>(get_player_slot_record(0));
     MenuString28 *profile_path =
         reinterpret_cast<MenuString28 *>(slot + 0xB4);
     reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
-        ->apply_profile_44d7d0(
+        ->apply_profile(
             profile_path->c_str(), field<unsigned char>(0x3B9));
 
-    ConnectKey16 key = get_connect_key_43aba0();
+    ConnectKey16 key = get_connect_key();
     bool result =
         reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
             ->status_3b4.configure_412e10(

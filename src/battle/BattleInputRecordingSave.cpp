@@ -45,7 +45,7 @@ struct ReplayInputStorageSaveView {
     unsigned char unknown_108[0x38];
     unsigned char displayed_slot;
 
-    void save_replay_428d90(const char *path);
+    void save_replay(const char *path);
 };
 
 int __cdecl get_current_replay_header_code();
@@ -57,7 +57,7 @@ typedef char ReplayInputStorageSave_slots_offset_must_be_0xf4[
 typedef char ReplayInputStorageSave_displayed_offset_must_be_0x140[
     offsetof(ReplayInputStorageSaveView, displayed_slot) == 0x140 ? 1 : -1];
 
-void ReplayInputStorageSaveView::save_replay_428d90(const char *path)
+void ReplayInputStorageSaveView::save_replay(const char *path)
 {
     CFileWriter writer(path);
 

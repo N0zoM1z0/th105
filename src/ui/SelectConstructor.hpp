@@ -35,8 +35,8 @@ public:
  virtual int update();virtual bool render();
  virtual void on_scene_enter(int);virtual void on_scene_exit(int);
  virtual int update_selection();
- int update_characters_41fc90();
- int update_stage_420560();
+ int update_characters();
+ int update_stage();
  // Full2ED8 allocation is separately observed in the accepted scene factory.
  // Unknown uninitialized byte ranges are layout evidence, not shaping locals.
  int state_008;

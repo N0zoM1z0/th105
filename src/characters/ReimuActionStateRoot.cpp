@@ -8453,7 +8453,7 @@ reimu_action416_gravity:
             emit_fighter_effect(115,
                 static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
-            dispatch_indexed_sequence_window_45c8b0(0, 600 == 601 ? 5 : 2, 60);
+            dispatch_indexed_sequence_window(0, 600 == 601 ? 5 : 2, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
@@ -8506,7 +8506,7 @@ reimu_action416_gravity:
             emit_fighter_effect(115,
                 static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
-            dispatch_indexed_sequence_window_45c8b0(0, 601 == 601 ? 5 : 2, 60);
+            dispatch_indexed_sequence_window(0, 601 == 601 ? 5 : 2, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
@@ -8559,7 +8559,7 @@ reimu_action416_gravity:
             emit_fighter_effect(115,
                 static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
-            dispatch_indexed_sequence_window_45c8b0(0, 602 == 601 ? 5 : 2, 60);
+            dispatch_indexed_sequence_window(0, 602 == 601 ? 5 : 2, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
@@ -8579,7 +8579,7 @@ reimu_action416_gravity:
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_fighter_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
                 static_cast<float>(position_y + 226.0), direction_bits, 1);
-            dispatch_indexed_sequence_window_45c8b0(0, 604 == 604 ? 2 : 604 == 605 ? 3 : 4, 60);
+            dispatch_indexed_sequence_window(0, 604 == 604 ? 2 : 604 == 605 ? 3 : 4, 60);
             advance_secondary_event_effect_cycle();
         }
         if (advance_frame_and_dispatch())
@@ -8617,7 +8617,7 @@ reimu_action416_gravity:
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_fighter_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
                 static_cast<float>(position_y + 226.0), direction_bits, 1);
-            dispatch_indexed_sequence_window_45c8b0(0, 605 == 604 ? 2 : 605 == 605 ? 3 : 4, 60);
+            dispatch_indexed_sequence_window(0, 605 == 604 ? 2 : 605 == 605 ? 3 : 4, 60);
             advance_secondary_event_effect_cycle();
         }
         if (advance_frame_and_dispatch())
@@ -8655,7 +8655,7 @@ reimu_action416_gravity:
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_fighter_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
                 static_cast<float>(position_y + 226.0), direction_bits, 1);
-            dispatch_indexed_sequence_window_45c8b0(0, 606 == 604 ? 2 : 606 == 605 ? 3 : 4, 60);
+            dispatch_indexed_sequence_window(0, 606 == 604 ? 2 : 606 == 605 ? 3 : 4, 60);
             advance_secondary_event_effect_cycle();
         }
         if (advance_frame_and_dispatch())
@@ -8702,7 +8702,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 4) {
-                dispatch_indexed_sequence_window_45c8b0(0, 1, 60);
+                dispatch_indexed_sequence_window(0, 1, 60);
                 advance_secondary_event_effect_cycle();
                 set_word_48a(40);
                 dispatch_indexed_event_member(23);
@@ -8832,7 +8832,7 @@ reimu_action416_gravity:
         if (advance_frame_and_dispatch())
             set_action(0);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
-            dispatch_indexed_sequence_window_45c8b0(0, 2, 60);
+            dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
             set_word_48a(40);
             dispatch_indexed_event_member(23);
@@ -8873,7 +8873,7 @@ reimu_action416_gravity:
             set_action(0);
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 1) {
-                dispatch_indexed_sequence_window_45c8b0(0, 3, 60);
+                dispatch_indexed_sequence_window(0, 3, 60);
                 advance_secondary_event_effect_cycle();
                 set_word_48a(40);
                 dispatch_indexed_event_member(23);
@@ -9017,7 +9017,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(866, position_x,
                 static_cast<float>(reimu_stage_surface_height_at_x(this) + 150.0),
                 static_cast<unsigned char>(facing), -1, parameters, 3);
-            dispatch_indexed_sequence_window_45c8b0(0, 3, 60);
+            dispatch_indexed_sequence_window(0, 3, 60);
             advance_secondary_event_effect_cycle();
             set_word_48a(120);
             dispatch_indexed_event_member(23);
@@ -9045,7 +9045,7 @@ reimu_complete_action0_619:
         }
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 3) {
-                dispatch_indexed_sequence_window_45c8b0(0, 5, 60);
+                dispatch_indexed_sequence_window(0, 5, 60);
                 advance_secondary_event_effect_cycle();
                 set_word_48a(40);
                 dispatch_indexed_event_member(23);
@@ -9130,7 +9130,7 @@ reimu_complete_action0_619:
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_fighter_effect(115, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
-            dispatch_indexed_sequence_window_45c8b0(0, 650 == 650 ? 2 : 5, 60);
+            dispatch_indexed_sequence_window(0, 650 == 650 ? 2 : 5, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
@@ -9190,7 +9190,7 @@ reimu_complete_action0_619:
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_fighter_effect(115, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
-            dispatch_indexed_sequence_window_45c8b0(0, 651 == 650 ? 2 : 5, 60);
+            dispatch_indexed_sequence_window(0, 651 == 650 ? 2 : 5, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
@@ -9217,7 +9217,7 @@ reimu_complete_action0_619:
             set_action(0);
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 4) {
-                dispatch_indexed_sequence_window_45c8b0(0, 1, 60);
+                dispatch_indexed_sequence_window(0, 1, 60);
                 advance_secondary_event_effect_cycle();
                 set_word_48a(40);
                 dispatch_indexed_event_member(23);

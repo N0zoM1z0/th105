@@ -123,7 +123,7 @@ void Fighter::initialize_fighter_battle_state()
     released_d = 0;
     released_ab = 0;
     released_bc = 0;
-    reset_input_snapshot_4633a0();
+    reset_input_snapshot();
     initialize_fighter_phase_631e0(this);
 
     position_x = static_cast<float>(

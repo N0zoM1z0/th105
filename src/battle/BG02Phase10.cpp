@@ -7,7 +7,7 @@ namespace th105 {
 
 void BG02::slot_10()
 {
-    render_base_sprites_4659e0();
+    render_base_sprites();
 
     const int base = 3 * (state_64 / 6 % 16);
     g_render_mode_manager.set_blend_mode(2);

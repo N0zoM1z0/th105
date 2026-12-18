@@ -22,15 +22,15 @@ typedef char ArcadeOpponentProgress_extent[
 
 struct CBattleManagerArcade : CBattleManager {
     CBattleManagerArcade();
-    virtual void prepare_battle_setup_472110(MatchSetup *setup);
-    virtual int run_info_phase_pipeline_472f10();
+    virtual void prepare_battle_setup(MatchSetup *setup);
+    virtual int run_info_phase_pipeline();
     virtual void post_pipeline_slot_30();
     virtual void transition_slot_34(int value);
 
     ArcadeOpponentProgress progress_5b4;
 
-    void prepare_arcade_transition_473050();
-    void finalize_arcade_round_473110();
+    void prepare_arcade_transition();
+    void finalize_arcade_round();
 
     ArcadeOpponentProgress &opponent_progress_5b4()
     {

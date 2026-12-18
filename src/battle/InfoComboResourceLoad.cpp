@@ -1,7 +1,7 @@
 #include "InfoComboRuntime.hpp"
 
 namespace th105 {
-void InfoComboResourceRuntimeView::load_combo_46a8c0()
+void InfoComboResourceRuntimeView::load_combo()
 {
     design.load("data/battle/combo.dat");
     UiDesignObject *found;

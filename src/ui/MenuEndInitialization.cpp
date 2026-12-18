@@ -14,7 +14,7 @@ int __cdecl selector_random_roll(int limit);
 extern unsigned char g_round_counter;
 extern DesignTextureHandle g_profile_back_texture;
 
-void CMenuEnd::initialize_runtime_4404f0()
+void CMenuEnd::initialize_runtime()
 {
     g_title_resource_manager.release_title_resource_handle(
         g_profile_back_texture);

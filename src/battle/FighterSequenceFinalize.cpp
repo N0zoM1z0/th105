@@ -17,7 +17,7 @@ void Fighter::finalize_sequence_entry_45bb10(int outcome)
             statistic_candidate = post_advance_value;
         }
 
-        get_score_data()->record_sequence_result_42c060(
+        get_score_data()->record_sequence_result(
             opponent->record_key_330,
             record_key_330,
             sequence_controller_55c.entry_at_checked(0)->record_id_00);

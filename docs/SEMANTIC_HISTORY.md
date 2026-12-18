@@ -491,3 +491,21 @@ evidence-backed choices and were not re-derived in this pass.
 
 Oracles: every game function body is unchanged; the 89 affected units
 outside the game link replay exact.
+
+### Address suffixes on descriptive function and global names — 2026-12-18
+
+128 functions and globals whose name already described them lost the
+original-address suffix (`dispatch_indexed_sequence_window_45c8b0`,
+`emit_fighter_effect_433cc0`, `network_udp_service_thread_416f40`, ...): the
+stem had to be unused anywhere in `src` and to come from one address only,
+so the seven `connect_join_text_*` strings and other repeated stems keep
+their addresses. The renames reach the manifest, the ledgers (including
+`Class_method` keys and C-decorated `_name@N` symbols, which a whole-word
+rename misses) and the link bindings; the binding audit's exemption for
+`render_debug_geometry` follows the new name. The addresses remain in
+`config/functions.csv`.
+
+Oracles: every game function body is unchanged; the 163 units with changed
+sources or manifest blocks outside the game link replay exact; the vtable
+audit and the binding audit (1,588 bindings at their target addresses)
+pass.

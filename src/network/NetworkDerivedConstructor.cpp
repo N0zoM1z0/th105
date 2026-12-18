@@ -12,14 +12,14 @@ CNetworkClient::CNetworkClient()
     socket_3b4.publish_callback(static_cast<INetworkUDPEventProc *>(this));
 }
 
-CNetworkBase *__cdecl create_connect_session_43ce00()
+CNetworkBase *__cdecl create_connect_session()
 {
     CNetworkServer *session = new CNetworkServer;
     g_network_session = session;
     return session;
 }
 
-CNetworkBase *__cdecl create_connect_client_43ce80()
+CNetworkBase *__cdecl create_connect_client()
 {
     CNetworkClient *session = new CNetworkClient;
     g_network_session = session;

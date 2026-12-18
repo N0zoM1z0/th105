@@ -806,24 +806,24 @@ LINK_ALIASES = (
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     # The Story vtable shares two Normal slots. The other entries below use
     # the established Story receiver layout in BattleController.hpp.
-    ('?prepare_battle_setup_472110@CBattleManagerStory@th105@@UAEXPAUMatchSetup@2@@Z',
-     '?initialize_or_transition_46fe80@BattleController@th105@@QAEXPAUMatchSetup@2@@Z'),  # 0x00470880
+    ('?prepare_battle_setup@CBattleManagerStory@th105@@UAEXPAUMatchSetup@2@@Z',
+     '?initialize_or_transition@BattleController@th105@@QAEXPAUMatchSetup@2@@Z'),  # 0x00470880
     ('?dispatch_battle_state_frame_472b20@CBattleManagerStory@th105@@UAEHXZ',
      '?dispatch_battle_state_frame_470940@BattleController@th105@@QAEHXZ'),  # 0x00471340
-    ('?run_full_pipeline_471630@CBattleManagerStory@th105@@UAEHXZ',
-     '?run_full_pipeline_471630@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
-    ('?constant_one_471920@CBattleManagerStory@th105@@UAEHXZ',
-     '?constant_one_471920@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
+    ('?run_full_pipeline@CBattleManagerStory@th105@@UAEHXZ',
+     '?run_full_pipeline@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
+    ('?constant_one@CBattleManagerStory@th105@@UAEHXZ',
+     '?constant_one@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
     ('?mark_terminal_pending_if_state_not_3_472490@CBattleManagerStory@th105@@UAEXPAUFighter@2@@Z',
-     '?publish_fighter_terminal_effect_470300@BattleController@th105@@QAEXPAUFighter@2@@Z'),  # 0x00470D00
+     '?publish_fighter_terminal_effect@BattleController@th105@@QAEXPAUFighter@2@@Z'),  # 0x00470D00
     ('?post_pipeline_slot_30@CBattleManagerStory@th105@@UAEXXZ',
-     '?advance_round_resolution_470360@BattleController@th105@@QAEXXZ'),  # 0x00470D60
+     '?advance_round_resolution@BattleController@th105@@QAEXXZ'),  # 0x00470D60
     ('?transition_slot_34@CBattleManagerStory@th105@@UAEXH@Z',
      '?dispatch_round_phase_34@BattleController@th105@@UAEXH@Z'),  # 0x00470F00
     ('?pre_reset_slot_40@CBattleManagerStory@th105@@UAEXXZ',
-     '?initialize_round_state_4701c0@BattleController@th105@@QAEXXZ'),  # 0x00470BC0
-    ('?prepare_match_roster_470060@CBattleManagerStory@th105@@QAEXXZ',
-     '?prepare_match_roster_470060@BattleController@th105@@QAEXXZ'),  # 0x00470A60
+     '?initialize_round_state@BattleController@th105@@QAEXXZ'),  # 0x00470BC0
+    ('?prepare_match_roster@CBattleManagerStory@th105@@QAEXXZ',
+     '?prepare_match_roster@BattleController@th105@@QAEXXZ'),  # 0x00470A60
     ('?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ',
      '?run_global_fighter_action_owned_object_phase@th105@@YAXXZ'),  # 0x0046AF90
     ('?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ',
@@ -878,7 +878,7 @@ LINK_ALIASES = (
      '?reset_fighter_fields_6b4_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046B080
     ('?refresh_roster_state_471470@BattleRendererSetupView@th105@@QAEXXZ',
      '?refresh_roster_state_471ec0@CInfoManagerStory@th105@@QAEXXZ'),  # 0x00471EC0
-    ('?update_after_sequence_consume_4712b0@PostSequenceContextView@th105@@QAEXXZ',
+    ('?update_after_sequence_consume@PostSequenceContextView@th105@@QAEXXZ',
      '?bind_story_values_471d00@CInfoManagerStory@th105@@QAEXXZ'),  # 0x00471D00
     ('?update_global_battle_setup_state_first@th105@@YIXPAX@Z',
      '?update_first@GlobalBattlePairState@th105@@QAEXXZ'),  # 0x00426BB0
@@ -900,20 +900,20 @@ LINK_ALIASES = (
      '?update_428260@PracticeBattlePolicyView@th105@@QAEXXZ'),  # 0x00428260
     ('?configure_session_input@BattleInputGate@th105@@QAEXCH@Z',
      '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0; low byte
-    ('?poll_synchronized_input_4708b0@BattleInputGate@th105@@QAEEXZ',
-     '?is_ready_4712b0@BattleInputReadyView@th105@@QAEEXZ'),  # 0x004712B0
+    ('?poll_synchronized_input@BattleInputGate@th105@@QAEEXZ',
+     '?is_ready@BattleInputReadyView@th105@@QAEEXZ'),  # 0x004712B0
     ('?queue_control_word@BattleInputGate@th105@@QAEXG@Z',
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
     ('?push_back@ShortDeque8@th105@@QAEPAFPBF@Z',
      '?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z'),  # 0x0042AA90; return unused
-    ('?update_scripted_input_state_462e20@Fighter@th105@@QAEXXZ',
+    ('?update_scripted_input_state@Fighter@th105@@QAEXXZ',
      '?update@ScriptedInputView@th105@@QAEXXZ'),  # 0x00463E40
-    ('?reset_transition_counters_45e010@FighterTransitionView@th105@@QAEXXZ',
-     '?reset_fighter_round_counters_45f610@th105@@YIXPAUFighter@1@@Z'),  # 0x0045F610
-    ('?add_clamped_counts_4531a0@PhaseTallyView@th105@@QAEXHHH@Z',
+    ('?reset_transition_counters@FighterTransitionView@th105@@QAEXXZ',
+     '?reset_fighter_round_counters@th105@@YIXPAUFighter@1@@Z'),  # 0x0045F610
+    ('?add_clamped_counts@PhaseTallyView@th105@@QAEXHHH@Z',
      '?add_nonnegative@ScenarioResultResource@th105@@QAEXHHH@Z'),  # 0x004547E0
-    ('?consume_transition_code_458d90@ScenarioTransitionView@th105@@QAEHXZ',
-     '?consume_transition_code_458d90@ScenarioTransitionConsumeView@th105@@QAEHXZ'),  # 0x0045A360
+    ('?consume_transition_code@ScenarioTransitionView@th105@@QAEHXZ',
+     '?consume_transition_code@ScenarioTransitionConsumeView@th105@@QAEHXZ'),  # 0x0045A360
     ('?install_menu_object_thunk@th105@@YAXPAX@Z',
      '?install_menu_object@th105@@YAXPAX@Z'),  # 0x0043B0F0
     ('??0CMenuBattleDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
@@ -940,10 +940,10 @@ LINK_ALIASES = (
      '?g_replay_storage_lifetime@th105@@3UReplayStorageLifetime@1@A'),  # 0x006FBDD0
     ('?g_network_session@th105@@3PAUNetworkReplayNamesView@1@A',
      '?g_network_session@th105@@3PAUCNetworkBase@1@A'),  # 0x006FBD5C
-    ('?build_replay_filename_42a560@ReplayInputStorageView@th105@@QAEXPADPBD1@Z',
-     '?build_filename_42a560@ReplayFilenameView@th105@@QAEHPADPBD1@Z'),  # 0x0042A560; return unused
-    ('?save_replay_428d90@ReplayInputStorageView@th105@@QAEXPBD@Z',
-     '?save_replay_428d90@ReplayInputStorageSaveView@th105@@QAEXPBD@Z'),  # 0x00428D90
+    ('?build_replay_filename@ReplayInputStorageView@th105@@QAEXPADPBD1@Z',
+     '?build_filename@ReplayFilenameView@th105@@QAEHPADPBD1@Z'),  # 0x0042A560; return unused
+    ('?save_replay@ReplayInputStorageView@th105@@QAEXPBD@Z',
+     '?save_replay@ReplayInputStorageSaveView@th105@@QAEXPBD@Z'),  # 0x00428D90
     ('?serialize_fixed_slot_envelope@ReplayFixedSlotEnvelope@th105@@QAEXPAUReplayFileWriterView@2@@Z',
      '?serialize_fixed_slot_envelope@FixedSlotEnvelope@th105@@QAEXPAUFileWriter@2@@Z'),  # 0x00428B80
     ('?select_slot_4284c0@ReplayFilenameSlots@th105@@QAEPAUReplayFilenameSlot@2@H@Z',
@@ -995,7 +995,7 @@ LINK_ALIASES = (
     ('?update_common_history@YoumuHistoryBaseView@th105@@QAEXXZ',
      '?update_shared_state_40@FighterSharedUpdate40View@th105@@QAEXXZ'),  # 0x00476D10
     ('?initialize_battle_state@CharacterEx@th105@@UAEXXZ',
-     '?reset_sparse_4776d0@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0
+     '?reset_sparse@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0
     ('?reset_base_460200@FighterSparseResetView@th105@@QAEXXZ',
      '?initialize_fighter_battle_state@Fighter@th105@@QAEXXZ'),  # 0x00460200
     ('?handle_system_command@CharacterEx@th105@@UAEEH@Z',
@@ -1037,7 +1037,7 @@ LINK_ALIASES = (
     ('?render_group_callback@CharacterManagerObjectRuntimeView@th105@@QAEXC@Z',
      '?render_group_callback@AnimationRenderObjectView@th105@@QAEXC@Z'),  # 0x00493820
     ('?render_special@CharacterManagerObjectRuntimeView@th105@@QAEHXZ',
-     '?render_debug_geometry_45e950@CollisionDebugObjectView@th105@@QAEXXZ'),  # 0x0045E950; result unused
+     '?render_debug_geometry@CollisionDebugObjectView@th105@@QAEXXZ'),  # 0x0045E950; result unused
     # Shared helper calls reached from the exact fighter and object roots.
     # These groups keep the catalogued REL32 destination and call signature.
     # The no-stack-argument stage query receives the same +0xEC reader in ECX.
@@ -1453,7 +1453,7 @@ LINK_ALIASES = (
      '?load_history_list_4434b0@CMenuConnectHistoryListView@th105@@QAE_NXZ'),  # 0x004434B0
     ('?edit_combined_digits@ConnectEndpointActionView@th105@@QAEHXZ',
      '?update@ConnectDigitEditorView@th105@@QAEHXZ'),  # 0x00441E10
-    ('?update_address_441bd0@CMenuConnectStateRuntimeView@th105@@AAEHXZ',
+    ('?update_address@CMenuConnectStateRuntimeView@th105@@AAEHXZ',
      '?update_port@ConnectDigitEditorView@th105@@QAEHXZ'),  # 0x00441BD0
     ('?select_history@ConnectEndpointActionView@th105@@QAEHXZ',
      '?update_history_selection@ConnectEndpointSelectionView@th105@@QAEHXZ'),  # 0x00443030
@@ -1473,7 +1473,7 @@ LINK_ALIASES = (
      '?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z'),  # 0x00415340
     *((f'?{name}@th105@@YAPAUConnectSessionRuntimeView@1@XZ',
        f'?{name}@th105@@YAPAUCNetworkBase@1@XZ')
-      for name in ('create_connect_session_43ce00', 'create_connect_client_43ce80')),  # 0x0043CE00/0x0043CE80
+      for name in ('create_connect_session', 'create_connect_client')),  # 0x0043CE00/0x0043CE80
     ('?hide_profile_message_43f8d0@CMenuConnect@th105@@AAEXXZ',
      '?hide_profile_message@th105@@YAXXZ'),  # 0x0043F8D0; receiver unused
     ('?g_connect_profile_list@th105@@3UConnectProfileListView@1@A',
@@ -1494,13 +1494,13 @@ LINK_ALIASES = (
     *((view, '?show_record@ProfileDeckDisplayView@th105@@QAEXPAUSpellRecordView@2@@Z') for view in (
         '?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellRecordView@2@@Z',
         '?show_record@ProfileDeckFilterView@th105@@QAEXPAUSpellRecordView@2@@Z',
-        '?show_spell_record_448b40@DeckUpdateMenuView@th105@@QAEXPAUSpellRecordView@2@@Z',
+        '?show_spell_record@DeckUpdateMenuView@th105@@QAEXPAUSpellRecordView@2@@Z',
     )),  # 0x00448B40
     ('?available_count@ProfileDeckFilterView@th105@@QAEHH@Z',
-     '?available_count_for_index_448df0@CProfileDeckEdit@th105@@QAEHH@Z'),  # 0x00448DF0
+     '?available_count_for_index@CProfileDeckEdit@th105@@QAEHH@Z'),  # 0x00448DF0
     ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
-    ('?update_confirmation_43f870@DeckUpdateMenuView@th105@@QAEHXZ', '_update_profile_confirmation'),  # 0x0043F870
-    ('?update_message_43f6e0@DeckUpdateMenuView@th105@@QAEHXZ', '_update_profile_message'),  # 0x0043F6E0
+    ('?update_confirmation@DeckUpdateMenuView@th105@@QAEHXZ', '_update_profile_confirmation'),  # 0x0043F870
+    ('?update_message@DeckUpdateMenuView@th105@@QAEHXZ', '_update_profile_message'),  # 0x0043F6E0
     ('?save_to_profile@DeckUpdatePlayerView@th105@@QAEXPBD@Z',
      '?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z'),  # 0x004317A0; AL ignored
     ('?render_profile_menu_footer@DeckFooterView@th105@@QAEXXZ',
@@ -1544,7 +1544,7 @@ LINK_ALIASES = (
     ('?import_state@CNetworkServer@th105@@UAEXPBUNetworkStateRecord4C@2@@Z',
      '?import_state@CNetworkServerStateView@th105@@QAEXPBUNetworkStateRecord4C@2@@Z'),  # 0x0044FD80
     ('?import_state@CNetworkClient@th105@@UAEXPBUNetworkStateRecord4C@2@@Z',
-     '?import_ack_info_tail_44e6d0@CNetworkClientPacketContinuationView@th105@@QAEXPBUNetworkStateRecord4C@2@@Z'),  # 0x0044E6D0
+     '?import_ack_info_tail@CNetworkClientPacketContinuationView@th105@@QAEXPBUNetworkStateRecord4C@2@@Z'),  # 0x0044E6D0
     ('?export_state@CNetworkServer@th105@@UAE_NPAUNetworkStateRecord4C@2@@Z',
      '?export_state@CNetworkServerStateView@th105@@QAE_NPAUNetworkStateRecord4C@2@@Z'),  # 0x0044FFE0
     ('?export_state@CNetworkClient@th105@@UAE_NPAUNetworkStateRecord4C@2@@Z',
@@ -1562,7 +1562,7 @@ LINK_ALIASES = (
     ('?import_aux@CNetworkClient@th105@@UAEXPBX@Z',
      '?import_snapshot@ClientImportView@th105@@UAEXPBVNetworkAckInfoPacket40@2@@Z'),  # 0x0044F200
     ('?publish_input@CNetworkServer@th105@@UAEXXZ',
-     '?publish_input_frame_44f9a0@CNetworkServerInputPublishView@th105@@UAEXXZ'),  # 0x0044F9A0
+     '?publish_input_frame@CNetworkServerInputPublishView@th105@@UAEXXZ'),  # 0x0044F9A0
     ('?publish_input@CNetworkClient@th105@@UAEXXZ',
      '?publish_input_value@CNetworkClientPrimaryStateView@th105@@QAEXXZ'),  # 0x0044ED10
     ('?consume_record@CNetworkServer@th105@@UAEXPBUNetworkReplayRecord24@2@@Z',
@@ -1633,7 +1633,7 @@ LINK_ALIASES = (
     ('?send_simple_packet@NetworkClientPrimarySecondaryDispatchView@th105@@QAEHPAXH@Z',
      '?send_simple_packet@NetworkClientPacketOwnerView@th105@@QAEHPAVPacketSerializeView@2@H@Z'),  # 0x0044D770
     ('?send_scene_packet@NetworkClientPrimarySecondaryDispatchView@th105@@QAEHPAXH@Z',
-     '?send_packet_with_result_44e6a0@CNetworkClientPacketContinuationView@th105@@QAEHPAVNetworkPacketWithResult8@2@H@Z'),  # 0x0044E6A0
+     '?send_packet_with_result@CNetworkClientPacketContinuationView@th105@@QAEHPAVNetworkPacketWithResult8@2@H@Z'),  # 0x0044E6A0
     ('?reset_base@CNetworkServerSmallRuntimeView@th105@@QAEXXZ',
      '?reset_runtime@CNetworkBaseResetView@th105@@QAEXXZ'),  # 0x0043CA60
     ('?front_checked@ShortDeque8@th105@@QAEPAFXZ',
@@ -1643,24 +1643,24 @@ LINK_ALIASES = (
     ('?append@ReplayInputSinkView@th105@@QAEXG@Z',
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
     # Client watch and replay use the same packet owner and synchronized input.
-    ('?pump_watch_44d880@LoadingNetworkSessionView@th105@@QAEXXZ',
-     '?pump_replay_request_44d880@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D880
-    ('?pump_watch_44d880@BattleNetworkSessionView@th105@@QAEXXZ',
-     '?pump_replay_request_44d880@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D880
-    ('?prepare_watch_transition_44e2c0@BattleNetworkSessionView@th105@@QAEXXZ',
-     '?save_replay_if_enabled_44e2c0@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044E2C0
-    ('?flush_replay_values_44d800@BattleNetworkUpdateSessionView@th105@@QAEXXZ',
-     '?flush_replay_values_44d800@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D800
-    ('?reset_locked_44d700@NetworkInputSinkView@th105@@QAEXXZ',
-     '?reset_locked_44d700@NetworkReplayStateView@th105@@QAEXXZ'),  # 0x0044D700
-    ('?append_replay_value_42b270@NetworkInputSinkView@th105@@QAEXG@Z',
+    ('?pump_watch@LoadingNetworkSessionView@th105@@QAEXXZ',
+     '?pump_replay_request@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D880
+    ('?pump_watch@BattleNetworkSessionView@th105@@QAEXXZ',
+     '?pump_replay_request@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D880
+    ('?prepare_watch_transition@BattleNetworkSessionView@th105@@QAEXXZ',
+     '?save_replay_if_enabled@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044E2C0
+    ('?flush_replay_values@BattleNetworkUpdateSessionView@th105@@QAEXXZ',
+     '?flush_replay_values@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D800
+    ('?reset_locked@NetworkInputSinkView@th105@@QAEXXZ',
+     '?reset_locked@NetworkReplayStateView@th105@@QAEXXZ'),  # 0x0044D700
+    ('?append_replay_value@NetworkInputSinkView@th105@@QAEXG@Z',
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
-    ('?build_replay_filename_42a560@NetworkInputSinkView@th105@@QAEXPADPBD1@Z',
-     '?build_filename_42a560@ReplayFilenameView@th105@@QAEHPADPBD1@Z'),  # 0x0042A560; return unused
-    ('?save_replay_428d90@NetworkInputSinkView@th105@@QAEXPBD@Z',
-     '?save_replay_428d90@ReplayInputStorageSaveView@th105@@QAEXPBD@Z'),  # 0x00428D90
-    ('_compress_network_replay', '?encode_score_payload_4067f0@th105@@YAIPBEIPAEI@Z'),  # 0x004067F0; AL
-    ('_decompress_network_replay', '?decode_score_payload_406890@th105@@YAIPBEIPAEI@Z'),  # 0x00406890; ignored result
+    ('?build_replay_filename@NetworkInputSinkView@th105@@QAEXPADPBD1@Z',
+     '?build_filename@ReplayFilenameView@th105@@QAEHPADPBD1@Z'),  # 0x0042A560; return unused
+    ('?save_replay@NetworkInputSinkView@th105@@QAEXPBD@Z',
+     '?save_replay@ReplayInputStorageSaveView@th105@@QAEXPBD@Z'),  # 0x00428D90
+    ('_compress_network_replay', '?encode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x004067F0; AL
+    ('_decompress_network_replay', '?decode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x00406890; ignored result
     # The command and object views below keep the target's checked-deque,
     # input and spawn call boundaries. Spawn forwarding preserves all seven
     # dword argument slots; the manager consumes facing and layer as bytes.
@@ -1859,11 +1859,11 @@ LINK_ALIASES = (
         '?secondary_cycle@YukariActionStateView@th105@@QAEXXZ',
         '?secondary_cycle@YuyukoActionStateView@th105@@QAEXXZ',
     )),
-    *((view, '?dispatch_indexed_sequence_window_45c8b0@Fighter@th105@@QAEXCHH@Z') for view in (  # 0x0045DEB0
-        '?dispatch_indexed_sequence_window_45c8b0@AliceFighterActionStateView@th105@@QAEXCHH@Z',
-        '?dispatch_indexed_sequence_window_45c8b0@IkuActionStateView@th105@@QAEXCHH@Z',
-        '?dispatch_indexed_sequence_window_45c8b0@ReimuActionStatePreludeView@th105@@QAEXCHH@Z',
-        '?dispatch_indexed_sequence_window_45c8b0@YoumuActionStateView@th105@@QAEXCHH@Z',
+    *((view, '?dispatch_indexed_sequence_window@Fighter@th105@@QAEXCHH@Z') for view in (  # 0x0045DEB0
+        '?dispatch_indexed_sequence_window@AliceFighterActionStateView@th105@@QAEXCHH@Z',
+        '?dispatch_indexed_sequence_window@IkuActionStateView@th105@@QAEXCHH@Z',
+        '?dispatch_indexed_sequence_window@ReimuActionStatePreludeView@th105@@QAEXCHH@Z',
+        '?dispatch_indexed_sequence_window@YoumuActionStateView@th105@@QAEXCHH@Z',
         '?dispatch_sequence_window@PatchouliActionEntryView@th105@@QAEXCHH@Z',
         '?dispatch_sequence_window@ReimuFinalizationView@th105@@QAEXCHH@Z',
         '?sequence_window@AyaActionStateView@th105@@QAEXCHH@Z',
@@ -2285,7 +2285,7 @@ LINK_ALIASES = (
     ('?update_owner_tracking_and_proximity@AliceObjectUpdateView@th105@@QAEEXZ',
      '?update_owner_tracking_and_proximity@AliceObjectOwnerTrackingView@th105@@QAEEXZ'),  # 0x004FC900
     ('?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ',
-     '?reset_sparse_4776d0@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0
+     '?reset_sparse@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0
     ('?set_shared_third_target@IkuActionStateView@th105@@QAECCM@Z',
      '?set_shared_third_target@SharedEventStateForwarder@th105@@QAEDDM@Z'),  # 0x00476AF0
     ('?set_secondary_flags@IkuObjectUpdateView@th105@@QAEXEE@Z',
@@ -2340,7 +2340,7 @@ LINK_ALIASES = (
     ('?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ',
      '?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ'),  # 0x00434F30
     ('?dispatch_sequence_window@CommonActionEntryView@th105@@QAEXCHH@Z',
-     '?dispatch_indexed_sequence_window_45c8b0@Fighter@th105@@QAEXCHH@Z'),  # 0x0045DEB0
+     '?dispatch_indexed_sequence_window@Fighter@th105@@QAEXCHH@Z'),  # 0x0045DEB0
     ('?advance_secondary_event_effect_cycle@CommonActionEntryView@th105@@QAEXXZ',
      '?advance_secondary_event_effect_cycle@Fighter@th105@@QAEXXZ'),  # 0x00473F90
     ('?dispatch_event@CommonActionEntryView@th105@@QAEXI@Z',
@@ -2359,8 +2359,8 @@ LINK_ALIASES = (
      '?has_crossed_stage_surface_while_descending@FighterLandingTransitionView@th105@@QAEHXZ'),  # 0x005F9310; AL is 0 or 1
     ('?zero_velocity_acceleration@CharacterExActionStateView@th105@@QAEXXZ',
      '?Fighter_zero_velocity_acceleration@FighterMotionResetView@th105@@QAEXXZ'),  # 0x0045AF40
-    ('?dispatch_indexed_sequence_window_45c8b0@CharacterExActionStateView@th105@@QAEXCHH@Z',
-     '?dispatch_indexed_sequence_window_45c8b0@Fighter@th105@@QAEXCHH@Z'),  # 0x0045DEB0
+    ('?dispatch_indexed_sequence_window@CharacterExActionStateView@th105@@QAEXCHH@Z',
+     '?dispatch_indexed_sequence_window@Fighter@th105@@QAEXCHH@Z'),  # 0x0045DEB0
     ('?emit_fighter_effect_433cc0@CharacterExActionStateView@th105@@QAEXHMMHH@Z',
      '?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z'),  # 0x00435240
     ('?dispatch_indexed_event_member@CharacterExActionStateView@th105@@QAEXI@Z',
@@ -2769,11 +2769,11 @@ LINK_ALIASES = (
     ('?next_string@CsvReader@th105@@QAEPAXPAX@Z',
      '?next_string@CsvContext@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z'),  # 0x0040F580; return unused
     ('?clear_rows@CsvReader@th105@@QAEXXZ', '?clear_rows@CsvContext@th105@@QAEXXZ'),  # 0x0040FDB0
-    ('?update_background_pattern_660b30@th105@@YAXH@Z',
-     '?update_weather_emission_660b30@th105@@YAXH@Z'),  # 0x00660B30
-    ('?dispatch_info_state_6609f0@InfoEffectUpdateView@th105@@QAEXH@Z',
+    ('?update_background_pattern@th105@@YAXH@Z',
+     '?update_weather_emission@th105@@YAXH@Z'),  # 0x00660B30
+    ('?dispatch_info_state@InfoEffectUpdateView@th105@@QAEXH@Z',
      '?set_scene_state@InfoEffectGlobalCalls@th105@@QAEXH@Z'),  # 0x006609F0
-    ('?emit_info_effect_6609c0@InfoEffectUpdateView@th105@@QAEPAVInfoEffectObject@@HMMHH@Z',
+    ('?emit_info_effect@InfoEffectUpdateView@th105@@QAEPAVInfoEffectObject@@HMMHH@Z',
      '?emit@InfoEffectGlobalCalls@th105@@QAEPAVInfoEffectObject@@HMMHH@Z'),  # 0x006609C0
     ('?g_effect_scene_state@th105@@3PAUEffectSceneStateView@1@A',
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
@@ -2795,8 +2795,8 @@ LINK_ALIASES = (
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',
      '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0
-    ('?configure_watch_player_42bc40@LoadingPlayer2InputView@th105@@QAEXCPAUMatchSetup@2@@Z',
-     '?configure_watch_player_42bc40@BattleInputGate@th105@@QAEXCPAUMatchSetup@2@@Z'),  # 0x0042BC40
+    ('?configure_watch_player@LoadingPlayer2InputView@th105@@QAEXCPAUMatchSetup@2@@Z',
+     '?configure_watch_player@BattleInputGate@th105@@QAEXCPAUMatchSetup@2@@Z'),  # 0x0042BC40
 )
 
 
@@ -2847,7 +2847,7 @@ def write_battle_effect_source(path):
     declarations = []
     for name, address, size in (
         ('battle_effect_program', 0x006C69C0, 0xAC8),
-        ('battle_object_effect_blob_6c2db8', 0x006C2DB8, 0x4D0),
+        ('battle_object_effect_blob', 0x006C2DB8, 0x4D0),
     ):
         effect = target.target_bytes(address, size)
         if len(effect) != size or effect[:4] != b'\x01\x09\xff\xfe':

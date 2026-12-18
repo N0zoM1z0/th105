@@ -11,15 +11,15 @@ int __cdecl resolve_scenario_event_name(String28 value);
 
 void BattlePhaseBlock::load_story_ending_page()
 {
-    get_score_data()->record_story_event_42e750(
+    get_score_data()->record_story_event(
         resolve_scenario_event_name(
             String28(character_name, 0, static_cast<unsigned int>(-1))),
         selected_column_590);
 
     char path[260];
     wsprintfA(path, scenario_ending_path_format, character_name.c_str());
-    script.load_story_page_4583e0(path);
-    script.advance_until_ready_454f10();
+    script.load_story_page(path);
+    script.advance_until_ready();
 }
 
 } // namespace th105

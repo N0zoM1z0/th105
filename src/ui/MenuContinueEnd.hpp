@@ -26,7 +26,7 @@ public:
     virtual void render();
 
 private:
-    void initialize_runtime_4404f0();
+    void initialize_runtime();
     void hide_profile_message_43f8d0();
 
     unsigned char state_04;

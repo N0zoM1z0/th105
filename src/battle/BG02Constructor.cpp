@@ -6,7 +6,7 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 namespace th105 {
 BG02::BG02() : BackgroundBase()
 {
-    initialize_common_4664a0(2,0);
+    initialize_common(2,0);
     handles_b.assign(48,0);
     { CEffectSprite fill; sprites_b.assign(48,fill); }
     unsigned width,height;

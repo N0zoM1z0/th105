@@ -45,7 +45,7 @@ void CInfoManagerNormal::update_info()
     InfoShortRecord34Runtime *short_record = short_records;
     BattleInfoRecordF8 *battle_record = records;
     for (int count = 2; count != 0; --count) {
-        battle_record->update_runtime_46ff30();
+        battle_record->update_runtime();
         short_record->update_46ac30();
         long_record->update_4327c0();
         ++short_record;
@@ -67,8 +67,8 @@ void CInfoManagerNormal::update_info()
 
 void CInfoManagerStory::update_info()
 {
-    record_498.update_runtime_46ff30();
-    record_590.update_story_471930();
+    record_498.update_runtime();
+    record_590.update_story();
 
     InfoLongRecord154Runtime *long_record = long_records;
     InfoShortRecord34Runtime *short_record = short_records;

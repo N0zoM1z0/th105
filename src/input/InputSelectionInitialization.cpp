@@ -6,7 +6,7 @@ std::vector<CInputManagerEx>::operator[](size_type);
 
 namespace th105 {
 
-void __cdecl rebind_selected_input_43b640(
+void __cdecl rebind_selected_input(
     int slot,
     signed char require_distinct)
 {

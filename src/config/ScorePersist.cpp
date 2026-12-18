@@ -4,7 +4,7 @@
 
 namespace th105 {
 int __cdecl get_current_replay_header_code();
-unsigned __cdecl encode_score_payload_4067f0(const unsigned char *, unsigned, unsigned char *, unsigned);
+unsigned __cdecl encode_score_payload(const unsigned char *, unsigned, unsigned char *, unsigned);
 void ScoreData::persist_42d3f0()
 {
     if (!initialized)
@@ -42,7 +42,7 @@ void ScoreData::persist_42d3f0()
             serialized.write(&*it, sizeof(*it));
     }
     ScoreBuffer encoded(0x80000);
-    unsigned count = encode_score_payload_4067f0(serialized.data, serialized.position, encoded.data, 0x80000);
+    unsigned count = encode_score_payload(serialized.data, serialized.position, encoded.data, 0x80000);
     for (unsigned index = 0; index < count; ++index)
         serialized.data[count - index - 1] = encoded.data[index] ^ static_cast<unsigned char>(index * 7);
     file.write(serialized.data, count);

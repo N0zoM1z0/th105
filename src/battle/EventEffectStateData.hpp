@@ -27,12 +27,12 @@ struct EventEffectStateData {
     ~EventEffectStateData();
     WeatherEffectObject *emit_effect(int effect_id, float x, float y, int flag_a, int flag_b);
     void render_background_effects();
-    void update_background_entries_469b70();
+    void update_background_entries();
     void dispatch_emitter_state(signed char layer);
     void set_event_id(int event_id);
     void initialize_effect_runtime();
-    void publish_stage_state_469d50(signed char state);
-    void prepare_shutdown_469ec0();
+    void publish_stage_state(signed char state);
+    void prepare_shutdown();
     void reset_runtime_state_469f40();
 };
 }

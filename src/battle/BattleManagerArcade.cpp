@@ -31,7 +31,7 @@ struct InfoManagerPhaseCounter494View {
 } // namespace
 
 
-void CBattleManagerArcade::prepare_arcade_transition_473050()
+void CBattleManagerArcade::prepare_arcade_transition()
 {
     char path[260];
     MatchSetup *setup = get_match_setup();
@@ -43,7 +43,7 @@ void CBattleManagerArcade::prepare_arcade_transition_473050()
     load_bgm_source(path);
 
     g_fighter_phase_context->begin_slot(1);
-    g_fighter_phase_context->swap_slots_4642b0(1, 2);
+    g_fighter_phase_context->swap_slots(1, 2);
     *reinterpret_cast<unsigned char *>(
         reinterpret_cast<unsigned char *>(this) + 0x5b0) = 0;
     reinterpret_cast<BattleController *>(this)
@@ -55,7 +55,7 @@ void CBattleManagerArcade::prepare_arcade_transition_473050()
     list.erase(list.begin());
 }
 
-int CBattleManagerArcade::run_info_phase_pipeline_472f10()
+int CBattleManagerArcade::run_info_phase_pipeline()
 {
     ArcadeOpponentProgress &progress = opponent_progress_5b4();
     if (progress.fade_pending != 0) {
@@ -64,7 +64,7 @@ int CBattleManagerArcade::run_info_phase_pipeline_472f10()
         if (get_async_scene_load_request() != 0)
             return 0;
 
-        prepare_arcade_transition_473050();
+        prepare_arcade_transition();
         start_scene_fade_out(0xff000000u, 60);
         progress.fade_pending = 0;
         return 0;

@@ -6,7 +6,7 @@ namespace th105 {
 
 void __cdecl initialize_player_profiles_from_game_config()
 {
-    g_game_config.load_config_427800();
+    g_game_config.load_config();
 
     if (!g_player_slot_records[0].load_profile(
             g_game_config.profile_paths_00[0].c_str()) &&
