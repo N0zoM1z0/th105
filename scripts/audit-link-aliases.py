@@ -53,7 +53,7 @@ REVIEWED = {
        for helper in ('spawn_unparented_related_object', 'spawn_parented_related_object')
        for fighter in ('Reimu', 'Marisa', 'Sakuya', 'Alice', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko',
                        'Yukari', 'Suika', 'Udonge', 'Komachi', 'Aya', 'Iku', 'Tenshi')},
-    '?replace_secondary_animation@CharacterObject@@QAEXHMHHH@Z':
+    '?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z':
         'the callee truncates key to short before use',
     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z':
         'the callee truncates the control word to unsigned short before use',

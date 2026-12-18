@@ -1479,3 +1479,11 @@ With `draw_layer` a `signed char`, `YuyukoObject::update_slot_28` and
 `SuikaObject::update_slot_28` fold without hand edits.
 
 Oracles: affected units replay exact; only LTCG bodies differ in the link.
+
+### Secondary animation key is a short — 2026-12-18
+
+`CharacterObject::replace_secondary_animation` (0x00496420) takes
+`short key`. The body had truncated an `int` key itself, and Marisa's
+object entry passes `sequence_index + 991` with a plain `add` and no
+sign extension, which only a 16-bit parameter allows. The callee unit and
+104 affected units replay exact.

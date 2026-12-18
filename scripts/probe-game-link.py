@@ -1541,7 +1541,7 @@ LINK_ALIASES = (
         '?sequence_window@SakuyaActionStateView@th105@@QAEXCHH@Z',
         '?sequence_window@SuikaActionStateView@th105@@QAEXCHH@Z',
     )),
-    *((view, '?replace_secondary_animation@CharacterObject@@QAEXHMHHH@Z') for view in (  # 0x00496420
+    *((view, '?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z') for view in (  # 0x00496420
         '?replace_secondary@MarisaObjectEntryView@th105@@QAEXFMHHH@Z',
         '?replace_secondary@PatchouliObjectEntryView@th105@@QAEXFMHHH@Z',
         '?replace_secondary@PatchouliObjectUpdateView@th105@@QAEXHMHHH@Z',

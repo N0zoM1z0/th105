@@ -11,7 +11,7 @@ namespace th105 {
 using namespace th105;
 
 void CharacterObject::replace_secondary_animation(
-    int key, float half_width, int subdivision_count,
+    short key, float half_width, int subdivision_count,
     int band_count, int blend_mode)
 {
     {
@@ -20,7 +20,6 @@ void CharacterObject::replace_secondary_animation(
         secondary_renderer = new SecondaryAnimationRenderRuntimeView;
     }
 
-    key = static_cast<short>(key);
     // A real temporary checked iterator lets VC8 reuse the completed new
     // expression's cleanup slot. An explicit out-parameter facade does not.
     AnimationSequenceBlock *const block =

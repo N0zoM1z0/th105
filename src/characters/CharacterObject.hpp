@@ -54,7 +54,7 @@ public:
     void release_secondary_animation_renderer();
     void set_secondary_animation_alpha(unsigned char alpha);
     void set_secondary_animation_runtime_flags(unsigned char render_enabled, unsigned char update_step);
-    void replace_secondary_animation(int key, float half_width, int subdivision_count,
+    void replace_secondary_animation(short key, float half_width, int subdivision_count,
                                      int band_count, int blend_mode);
 
     th105::SecondaryAnimationRenderRuntimeView *secondary_renderer;
