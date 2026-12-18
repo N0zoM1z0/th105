@@ -66,17 +66,17 @@ public:
     int command_flags_724;
     int command_flags_728;
     unsigned char unknown_72c[0x38];
-    short policy_counter_764;
-    short policy_counter_766;
-    short policy_counter_768;
-    short policy_counter_76a;
-    short policy_counter_76c;
+    short control_word_0;
+    short control_word_1;
+    short control_delay;
+    short control_phase;
+    short control_step;
     unsigned char unknown_76e[0x0a];
-    float motion_x_778;
-    float motion_y_77c;
-    float policy_x_780;
-    float policy_y_784;
-    float policy_scale_788;
+    float motion_x;
+    float motion_y;
+    float policy_x;
+    float policy_y;
+    float policy_scale;
 };
 
 typedef char KomachiControl_action_offset[
@@ -84,13 +84,13 @@ typedef char KomachiControl_action_offset[
 typedef char KomachiControl_sequence_offset[
     offsetof(KomachiControlModeView, sequence_controller_55c) == 0x55c ? 1 : -1];
 typedef char KomachiControl_policy_offset[
-    offsetof(KomachiControlModeView, policy_counter_764) == 0x764 ? 1 : -1];
+    offsetof(KomachiControlModeView, control_word_0) == 0x764 ? 1 : -1];
 typedef char KomachiControl_motion_offset[
-    offsetof(KomachiControlModeView, motion_x_778) == 0x778 ? 1 : -1];
+    offsetof(KomachiControlModeView, motion_x) == 0x778 ? 1 : -1];
 
 void KomachiControlModeView::update_control_mode()
 {
-    --policy_counter_768;
+    --control_delay;
     command_flags_724 = 0;
     command_flags_728 = 0;
     input_horizontal = 0;
@@ -103,15 +103,15 @@ void KomachiControlModeView::update_control_mode()
     input_bc = 0;
 
     if (current_action > 49 && current_action < 150) {
-        policy_counter_76c = 0;
-        policy_counter_76a = 0;
-        policy_counter_766 = 0;
-        policy_counter_768 = 0;
-        policy_counter_764 = 0;
+        control_step = 0;
+        control_phase = 0;
+        control_word_1 = 0;
+        control_delay = 0;
+        control_word_0 = 0;
     }
     if (current_action <= 199) {
-        policy_counter_76c = 0;
-        policy_counter_764 = 0;
+        control_step = 0;
+        control_word_0 = 0;
     }
 
     if (hand_count >= 1) {
@@ -121,71 +121,71 @@ void KomachiControlModeView::update_control_mode()
         case 1:
         case 2:
         case 3:
-            if (policy_counter_76a == 0) {
+            if (control_phase == 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(770);
-                    policy_counter_76a = 1;
+                    control_phase = 1;
                     return;
                 }
             }
-            if (policy_counter_76a == 1 && opponent->health > 0) {
+            if (control_phase == 1 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(710);
-                    policy_counter_76a = 2;
+                    control_phase = 2;
                     return;
                 }
             }
-            if (policy_counter_76a == 2 && opponent->health > 0) {
+            if (control_phase == 2 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(711);
-                    policy_counter_76a = 3;
+                    control_phase = 3;
                     return;
                 }
             }
-            if (policy_counter_76a == 3) {
+            if (control_phase == 3) {
                 if (opponent->health > 0 &&
                     (current_action == 700 || current_action == 0)) {
                     face_opponent_and_flip_horizontal_velocity();
                 if (facing == 1) {
                     if (position_x < 180.0f) {
                         set_action(705);
-                        motion_x_778 = 5.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
+                        motion_x = 5.0f;
+                        control_delay = static_cast<short>(selector_random_roll(30) + 60);
                         return;
                     }
                     if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
                         set_action(705);
-                        motion_x_778 = 4.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(60) + 30);
+                        motion_x = 4.0f;
+                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
                         return;
                     } else {
                         set_action(706);
-                        motion_y_77c = -4.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(60) + 30);
+                        motion_y = -4.0f;
+                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
                         return;
                     }
                 } else {
                     if (position_x > 1100.0f) {
                         set_action(705);
-                        motion_x_778 = 5.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
+                        motion_x = 5.0f;
+                        control_delay = static_cast<short>(selector_random_roll(30) + 60);
                         return;
                     }
                     if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
                         set_action(705);
-                        motion_x_778 = 4.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(60) + 30);
+                        motion_x = 4.0f;
+                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
                         return;
                     } else {
                         set_action(706);
-                        motion_y_77c = -4.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(60) + 30);
+                        motion_y = -4.0f;
+                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
                         return;
                     }
                 }
                 }
-                if ((current_action == 705 || current_action == 706) && policy_counter_768 <= 0) {
-                    policy_counter_76a = 1;
+                if ((current_action == 705 || current_action == 706) && control_delay <= 0) {
+                    control_phase = 1;
                     set_action(700);
                 }
             }
@@ -195,32 +195,32 @@ void KomachiControlModeView::update_control_mode()
         case 5:
         case 6:
         case 7:
-            if (policy_counter_76a == 0) {
+            if (control_phase == 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(770);
-                    policy_counter_76a = 1;
+                    control_phase = 1;
                     return;
                 }
             }
-            if (policy_counter_76a == 1 && opponent->health > 0) {
+            if (control_phase == 1 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
-                    policy_x_780 = static_cast<float>(
+                    policy_x = static_cast<float>(
                         10.0 - static_cast<float>(
                             static_cast<unsigned int>(selector_random_roll(20))));
-                    policy_y_784 = static_cast<float>(
+                    policy_y = static_cast<float>(
                         static_cast<unsigned int>(selector_random_roll(4))) + 10.0f;
-                    policy_scale_788 = 0.5f;
+                    policy_scale = 0.5f;
                     set_action(701);
-                    policy_counter_76a = 2;
+                    control_phase = 2;
                     return;
                 }
             }
-            if (policy_counter_76a == 2 && opponent->health > 0) {
+            if (control_phase == 2 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(720);
-                    policy_counter_76a = 1;
+                    control_phase = 1;
                 }
             }
             return;
@@ -229,66 +229,66 @@ void KomachiControlModeView::update_control_mode()
         case 9:
         case 10:
         case 11:
-            if (policy_counter_76a == 0) {
+            if (control_phase == 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(770);
-                    policy_counter_76a = 1;
+                    control_phase = 1;
                     return;
                 }
             }
-            if (policy_counter_76a == 1 && opponent->health > 0) {
+            if (control_phase == 1 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(730);
-                    policy_counter_76a = 2;
+                    control_phase = 2;
                     return;
                 }
             }
-            if (policy_counter_76a == 2) {
+            if (control_phase == 2) {
                 if (opponent->health > 0 &&
                     (current_action == 700 || current_action == 0)) {
                     face_opponent_and_flip_horizontal_velocity();
                 if (static_cast<unsigned int>(selector_random_roll(100)) < 50) {
-                    policy_counter_76a = 1;
+                    control_phase = 1;
                     set_action(732);
                 } else if (facing == 1) {
                     if (position_x < 180.0f) {
                         set_action(705);
-                        motion_x_778 = 5.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
+                        motion_x = 5.0f;
+                        control_delay = static_cast<short>(selector_random_roll(30) + 60);
                         return;
                     }
                     if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
                         set_action(705);
-                        motion_x_778 = 4.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(60) + 30);
+                        motion_x = 4.0f;
+                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
                         return;
                     } else {
                         set_action(706);
-                        motion_y_77c = -4.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(60) + 30);
+                        motion_y = -4.0f;
+                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
                         return;
                     }
                 } else if (position_x > 1100.0f) {
                     set_action(705);
-                    motion_x_778 = 5.0f;
-                    policy_counter_768 = static_cast<short>(selector_random_roll(30) + 60);
+                    motion_x = 5.0f;
+                    control_delay = static_cast<short>(selector_random_roll(30) + 60);
                     return;
                 } else {
                     if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
                         set_action(705);
-                        motion_x_778 = 4.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(60) + 30);
+                        motion_x = 4.0f;
+                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
                         return;
                     } else {
                         set_action(706);
-                        motion_y_77c = -4.0f;
-                        policy_counter_768 = static_cast<short>(selector_random_roll(60) + 30);
+                        motion_y = -4.0f;
+                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
                         return;
                     }
                 }
                 }
-                if ((current_action == 705 || current_action == 706) && policy_counter_768 <= 0) {
-                    policy_counter_76a = 1;
+                if ((current_action == 705 || current_action == 706) && control_delay <= 0) {
+                    control_phase = 1;
                     set_action(700);
                 }
             }
@@ -298,15 +298,15 @@ void KomachiControlModeView::update_control_mode()
         case 13:
         case 14:
         case 15:
-            if (policy_counter_76a == 0) {
+            if (control_phase == 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(770);
-                    policy_counter_76a = 1;
+                    control_phase = 1;
                     return;
                 }
             }
-            if (policy_counter_76a == 1 && (current_action == 700 || current_action == 0)) {
-                policy_counter_76a = 2;
+            if (control_phase == 1 && (current_action == 700 || current_action == 0)) {
+                control_phase = 2;
                 set_action(740);
             }
             return;

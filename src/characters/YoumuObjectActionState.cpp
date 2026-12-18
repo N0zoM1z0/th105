@@ -829,7 +829,7 @@ void YoumuObjectUpdateView::update_action_state()
   case 3: {
    velocity_y-=D(0.1f); double const next_y=velocity_y+D(position_y);
    if(next_y<=stage_surface_height_at_x()) {
-    owner_character->word_78c=1; position_y=stage_surface_height_at_x(); velocity_x=0; velocity_y=0; acceleration_y=0; select_sequence(4); return;
+    owner_character->expiry_flag=1; position_y=stage_surface_height_at_x(); velocity_x=0; velocity_y=0; acceleration_y=0; select_sequence(4); return;
    }
    break;
   }

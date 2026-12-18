@@ -135,16 +135,16 @@ public:
     unsigned char work_flag_0;
     unsigned char work_flag_1;
     unsigned char reserved_752[0x12];
-    short word_764;
-    short word_766;
-    short word_768;
-    short word_76a;
-    short word_76c;
+    short control_word_0;
+    short control_word_1;
+    short control_delay;
+    short control_phase;
+    short control_step;
     unsigned char reserved_76e[0x1e];
-    short word_78c;
+    short expiry_flag;
     unsigned char reserved_78e[0x12];
-    short word_7a0;
-    short word_7a2;
+    short default_center_x;
+    short default_center_y;
     unsigned char reserved_7a4[0x0c];
     short word_7b0;
     short word_7b2;
@@ -532,8 +532,8 @@ private:
 
 void IkuActionStateView::dispatch_action_state_vslot28()
 {
-    word_7a0 = 0;
-    word_7a2 = 117;
+    default_center_x = 0;
+    default_center_y = 117;
     if (health <= 0 || opponent->health < 0) word_7b0 = 0;
     if (word_7b0 > 0) --word_7b0;
     if (current_action > 149 && current_action < 159 && work_flag_1 == 0) {
@@ -3102,7 +3102,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (sequence_index == 1 && sequence_time >= 120) { next_sequence_block(); return; }
         if (sequence_entry(1)) {
             sequence_time = 0;
-            float payload[3] = {0.0f, static_cast<float>(word_76c), 0.0f};
+            float payload[3] = {0.0f, static_cast<float>(control_step), 0.0f};
             spawn_owned_object_via_manager(910, position_x, position_y, facing, 1, payload, 3);
             emit_six_ring(25.0f, false, payload);
         }
@@ -3209,11 +3209,11 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             finalize_sequence_entry(-1);
             publish_texture_state(2, -1);
             copy_action_word_176_to_174();
-            word_76c = 0;
-            word_76a = 1;
-            word_766 = 0;
-            word_768 = 0;
-            word_764 = 0;
+            control_step = 0;
+            control_phase = 1;
+            control_word_1 = 0;
+            control_delay = 0;
+            control_word_0 = 0;
             dispatch_indexed_event_member(23);
         }
         return;
@@ -3303,7 +3303,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 return;
             }
         } break; case 1: {
-            word_78c = 1;
+            expiry_flag = 1;
             set_shared_first_target(1, 640.0f);
             set_shared_second_target(1, 0.0f);
             set_shared_third_target(1, 1.0f);
@@ -3427,9 +3427,9 @@ typedef char Iku_off_72c[(offsetof(IkuActionStateView, fighter_category) == 0x72
 typedef char Iku_off_730[(offsetof(IkuActionStateView, work_short_0) == 0x730) ? 1 : -1];
 typedef char Iku_off_73c[(offsetof(IkuActionStateView, work_float_0) == 0x73c) ? 1 : -1];
 typedef char Iku_off_750[(offsetof(IkuActionStateView, work_flag_0) == 0x750) ? 1 : -1];
-typedef char Iku_off_764[(offsetof(IkuActionStateView, word_764) == 0x764) ? 1 : -1];
-typedef char Iku_off_78c[(offsetof(IkuActionStateView, word_78c) == 0x78c) ? 1 : -1];
-typedef char Iku_off_7a0[(offsetof(IkuActionStateView, word_7a0) == 0x7a0) ? 1 : -1];
+typedef char Iku_off_764[(offsetof(IkuActionStateView, control_word_0) == 0x764) ? 1 : -1];
+typedef char Iku_off_78c[(offsetof(IkuActionStateView, expiry_flag) == 0x78c) ? 1 : -1];
+typedef char Iku_off_7a0[(offsetof(IkuActionStateView, default_center_x) == 0x7a0) ? 1 : -1];
 typedef char Iku_off_7b0[(offsetof(IkuActionStateView, word_7b0) == 0x7b0) ? 1 : -1];
 typedef char Iku_off_7b4[(offsetof(IkuActionStateView, field_7b4) == 0x7b4) ? 1 : -1];
 typedef char IkuPeer_off[(offsetof(IkuPeerView, health) == 0x174 && offsetof(IkuPeerView, time_stop) == 0x48c) ? 1 : -1];

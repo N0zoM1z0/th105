@@ -134,14 +134,14 @@ public:
     unsigned char work_flag_0;
     unsigned char work_flag_1;
     unsigned char pad_752[0x12];
-    short word_764;
-    short word_766;
-    short word_768;
-    short word_76a;
-    short word_76c;
+    short control_word_0;
+    short control_word_1;
+    short control_delay;
+    short control_phase;
+    short control_step;
     unsigned char pad_76e[0x32];
-    short word_7a0;
-    short word_7a2;
+    short default_center_x;
+    short default_center_y;
 };
 
 #define AYA_ASSERT_OFFSET(type, field, expected) \
@@ -201,13 +201,13 @@ AYA_ASSERT_OFFSET(AyaActionStateView, work_float_2, 0x744);
 AYA_ASSERT_OFFSET(AyaActionStateView, work_float_4, 0x74c);
 AYA_ASSERT_OFFSET(AyaActionStateView, work_flag_0, 0x750);
 AYA_ASSERT_OFFSET(AyaActionStateView, work_flag_1, 0x751);
-AYA_ASSERT_OFFSET(AyaActionStateView, word_764, 0x764);
-AYA_ASSERT_OFFSET(AyaActionStateView, word_766, 0x766);
-AYA_ASSERT_OFFSET(AyaActionStateView, word_768, 0x768);
-AYA_ASSERT_OFFSET(AyaActionStateView, word_76a, 0x76a);
-AYA_ASSERT_OFFSET(AyaActionStateView, word_76c, 0x76c);
-AYA_ASSERT_OFFSET(AyaActionStateView, word_7a0, 0x7a0);
-AYA_ASSERT_OFFSET(AyaActionStateView, word_7a2, 0x7a2);
+AYA_ASSERT_OFFSET(AyaActionStateView, control_word_0, 0x764);
+AYA_ASSERT_OFFSET(AyaActionStateView, control_word_1, 0x766);
+AYA_ASSERT_OFFSET(AyaActionStateView, control_delay, 0x768);
+AYA_ASSERT_OFFSET(AyaActionStateView, control_phase, 0x76a);
+AYA_ASSERT_OFFSET(AyaActionStateView, control_step, 0x76c);
+AYA_ASSERT_OFFSET(AyaActionStateView, default_center_x, 0x7a0);
+AYA_ASSERT_OFFSET(AyaActionStateView, default_center_y, 0x7a2);
 #undef AYA_ASSERT_OFFSET
 
 #define URAND(n) static_cast<float>(static_cast<unsigned>(aya_random(n)))
@@ -223,7 +223,7 @@ AYA_ASSERT_OFFSET(AyaActionStateView, word_7a2, 0x7a2);
 #define SMOKE(dir) do {effect(124,static_cast<float>((position_x+50.0)-static_cast<float>(aya_random_u32()%100u)),static_cast<float>(static_cast<float>(aya_random_u32()%200u)+position_y),(dir),1);}while(0)
 
 void AyaActionStateView::dispatch_action_state_vslot28() {
-word_7a0=0;word_7a2=101;
+default_center_x=0;default_center_y=101;
 if(current_action>149&&current_action<159&&!work_flag_1){
  work_flag_1=1;
  if(current_action>149&&current_action<154)spawn(998,57*facing+position_x,position_y+94.0,facing,1,0,0);
@@ -1244,7 +1244,7 @@ case 740:{
  if(ENTRY(1)){work_short_2=60;work_short_3=60;work_short_4=60;work_float_1=0.0;float packet[3]={0.0f,0.0f,0.0f};spawn(903,position_x,position_y,facing,1,packet,3);packet[2]=4.0f;spawn(903,position_x,position_y+100.0,facing,1,packet,3);packet[2]=5.0f;spawn(903,position_x,position_y+100.0,facing,1,packet,3);facing=-1;dispatch_character_wave_handle(21);}return;
 }
 
-case 770:{ADVANCE_TO(700);if(FRAME(0,7)){byte_655=1;finalize(-1);texture(2,-1);copy_action_word();word_76c=0;word_76a=1;word_766=0;word_768=0;word_764=0;event(23);}return;}
+case 770:{ADVANCE_TO(700);if(FRAME(0,7)){byte_655=1;finalize(-1);texture(2,-1);copy_action_word();control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;event(23);}return;}
 
 case 791:{advance();if(FRAME(0,5))spawn(990,position_x,position_y,facing,1,0,0);if(ENTRY(1))facing=opponent->facing;if(ENTRY(2)){float packet[3]={0.0f,0.0f,0.0f};spawn(997,position_x,position_y,facing,1,packet,3);for(int angle=0;angle<360;angle+=60){packet[0]=angle+30.0;packet[1]=15.0f;packet[2]=1.0f;if(packet[0]>=0.0f&&packet[0]<=180.0f)spawn(821,position_x,position_y,facing,1,packet,3);else spawn(821,position_x,position_y,facing,-1,packet,3);}dispatch_character_wave_handle(5);}return;}
 
@@ -1297,8 +1297,8 @@ typedef char Aya_off_730[(offsetof(AyaActionStateView, work_short_0) == 0x730) ?
 typedef char Aya_off_73c[(offsetof(AyaActionStateView, work_float_0) == 0x73c) ? 1 : -1];
 typedef char Aya_off_74c[(offsetof(AyaActionStateView, work_float_4) == 0x74c) ? 1 : -1];
 typedef char Aya_off_750[(offsetof(AyaActionStateView, work_flag_0) == 0x750) ? 1 : -1];
-typedef char Aya_off_764[(offsetof(AyaActionStateView, word_764) == 0x764) ? 1 : -1];
-typedef char Aya_off_7a0[(offsetof(AyaActionStateView, word_7a0) == 0x7a0) ? 1 : -1];
+typedef char Aya_off_764[(offsetof(AyaActionStateView, control_word_0) == 0x764) ? 1 : -1];
+typedef char Aya_off_7a0[(offsetof(AyaActionStateView, default_center_x) == 0x7a0) ? 1 : -1];
 typedef char AyaPeer_off_ec[(offsetof(AyaPeerView, position_x) == 0xec) ? 1 : -1];
 typedef char AyaPeer_off_104[(offsetof(AyaPeerView, facing) == 0x104) ? 1 : -1];
 typedef char AyaPeer_off_48c[(offsetof(AyaPeerView, time_stop) == 0x48c) ? 1 : -1];

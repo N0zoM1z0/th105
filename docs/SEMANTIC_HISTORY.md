@@ -377,5 +377,24 @@ fighter +0x4A6); `work_short_0`…`5` and `work_float_0`…`4` for the object
 work slots. `CharacterObjectEx` now declares them instead of a 0x24-byte
 block.
 
-Oracles: every game function body is unchanged; no affected unit lies
-outside the game link.
+Oracles: every game function body is unchanged; the 11 affected units
+outside the game link replay exact.
+
+### Fighter control-mode and policy fields — 2026-12-18
+
+Observed: the control-mode updates (`*ControlMode.cpp`, the scripted
+opponents) run a state machine on +0x76A (phases 0…3), count steps in
++0x76C, wait on the random countdown +0x768 (30…119 frames) and clear +0x764
+and +0x766 with it; +0x76E counts up and +0x770 is set to 255 or 0. Action
+entries set +0x778/+0x77C to small launch speeds and +0x780…+0x788 to random
+distances and a scale. +0x78C flags an expired effect that owned objects fade
+on. Action roots reset +0x7A0/+0x7A2 every frame (Reimu to 0 and 85) and
+copy them into the render center.
+
+Names: `control_phase`, `control_step`, `control_delay`, `control_count`,
+`control_word_0`…`2` (cleared with the control state; no reader in the
+recovered sources), `motion_x`, `motion_y`, `policy_x`, `policy_y`,
+`policy_scale`, `expiry_flag`, `default_center_x`, `default_center_y`.
+
+Oracles: every game function body is unchanged; the affected units outside
+the game link replay exact.

@@ -56,7 +56,7 @@ public:
     int seal_aura_period;
     int seal_aura_duration;
     unsigned char unknown_764[0x0c];
-    short word_770;
+    short control_word_2;
     unsigned char unknown_772[0x40];
     short word_7b2;
     float float_7b4;
@@ -65,7 +65,7 @@ public:
 typedef char Iku_state_offset[offsetof(IkuEventView, current_action) == 0x13c ? 1 : -1];
 typedef char Iku_counter_offset[offsetof(IkuEventView, work_short_0) == 0x730 ? 1 : -1];
 typedef char Iku_float_73c_offset[offsetof(IkuEventView, work_float_0) == 0x73c ? 1 : -1];
-typedef char Iku_word_770_offset[offsetof(IkuEventView, word_770) == 0x770 ? 1 : -1];
+typedef char Iku_word_770_offset[offsetof(IkuEventView, control_word_2) == 0x770 ? 1 : -1];
 typedef char Iku_word_7b2_offset[offsetof(IkuEventView, word_7b2) == 0x7b2 ? 1 : -1];
 
 unsigned char IkuEventView::handle_event_bridge(int event_code)
@@ -223,7 +223,7 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
         work_short_1 = 0;
         work_short_0 = 0;
         work_short_4 = 700;
-        word_770 = 255;
+        control_word_2 = 255;
         event_subobject_130.announce_weather(13);
         float_7b4 = 300.0f;
         event_subobject_130.set_global_pair(0.0f, 300.0f);
@@ -239,7 +239,7 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
         work_short_1 = 0;
         work_short_0 = 0;
         work_short_4 = 700;
-        word_770 = 255;
+        control_word_2 = 255;
         event_subobject_130.announce_weather(13);
         float_7b4 = 300.0f;
         event_subobject_130.set_global_pair(0.0f, 300.0f);

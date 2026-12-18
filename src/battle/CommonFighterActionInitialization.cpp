@@ -172,8 +172,8 @@ void CommonActionEntryView::initialize_common_action_entry()
         for (int i = 0; i < 5; ++i)
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         ++work_short_0;
-        center_x = field_7a0;
-        center_y = field_7a2;
+        center_x = default_center_x;
+        center_y = default_center_y;
         hit_stop = 5;
         emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
         emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
@@ -189,8 +189,8 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
-        center_x = field_7a0;
-        center_y = field_7a2;
+        center_x = default_center_x;
+        center_y = default_center_y;
         field_12c = 0;
         return;
 
@@ -679,12 +679,12 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 705:
         zero_motion();
-        velocity_x = field_778;
+        velocity_x = motion_x;
         return;
 
     case 706:
         zero_motion();
-        velocity_x = field_77c;
+        velocity_x = motion_y;
         return;
 
     case 709:

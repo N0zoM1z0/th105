@@ -5,8 +5,8 @@
 namespace th105 {
 
 void UdongeActionStateView::dispatch_action_state_vslot28() {
-    word_7a0 = 0;
-    word_7a2 = 95;
+    default_center_x = 0;
+    default_center_y = 95;
     if (word_7ae > 0 && !time_stop) --word_7ae;
     if (word_7ac > 0) {
         ++word_4ac;
@@ -1335,7 +1335,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (advance()) set_action_and_finalize(700);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             byte_655 = 1; finalize(-1); texture(2, -1); copy_health();
-            word_76c = 0; word_76a = 1; word_766 = 0; word_768 = 0; word_764 = 0; event(23);
+            control_step = 0; control_phase = 1; control_word_1 = 0; control_delay = 0; control_word_0 = 0; event(23);
         }
         return;
     case 795:

@@ -3,7 +3,7 @@
 // See docs/REMILIA_ACTION_STATE_2026_10_28.md.
 namespace th105 {
 void RemiliaActionStateView::dispatch_action_state_vslot28() {
-word_7a0=0;word_7a2=76;
+default_center_x=0;default_center_y=76;
 if(current_action>149 && current_action<159 && !work_flag_1) {
     work_flag_1=1;
     if(current_action>149 && current_action<154)spawn_offset(998,35,95.0,0,0);

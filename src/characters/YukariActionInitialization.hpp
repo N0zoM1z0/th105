@@ -80,8 +80,8 @@ public:
     float work_float_4;
     unsigned char work_flag_0;
     unsigned char unknown_751[0x4f];
-    short field_7a0;
-    short field_7a2;
+    short default_center_x;
+    short default_center_y;
     short field_7a4;
 };
 
@@ -146,9 +146,9 @@ typedef char CheckYukari_field_74c[
 typedef char CheckYukari_field_750[
     offsetof(YukariActionEntryView, work_flag_0) == 0x750 ? 1 : -1];
 typedef char CheckYukari_field_7a0[
-    offsetof(YukariActionEntryView, field_7a0) == 0x7a0 ? 1 : -1];
+    offsetof(YukariActionEntryView, default_center_x) == 0x7a0 ? 1 : -1];
 typedef char CheckYukari_field_7a2[
-    offsetof(YukariActionEntryView, field_7a2) == 0x7a2 ? 1 : -1];
+    offsetof(YukariActionEntryView, default_center_y) == 0x7a2 ? 1 : -1];
 typedef char CheckYukari_field_7a4[
     offsetof(YukariActionEntryView, field_7a4) == 0x7a4 ? 1 : -1];
 

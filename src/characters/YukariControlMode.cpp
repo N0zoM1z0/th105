@@ -9,7 +9,7 @@ namespace th105 {
 void YukariControlModeView::update_control_mode()
 {
     float params[3];
-    --word_768;
+    --control_delay;
     command_724 = 0;
     command_728 = 0;
     input_horizontal = 0;
@@ -22,15 +22,15 @@ void YukariControlModeView::update_control_mode()
     input_bc = 0;
 
     if (current_action > 49 && current_action < 150) {
-        word_76c = 0;
-        word_76a = 0;
-        word_766 = 0;
-        word_768 = 0;
-        word_764 = 0;
+        control_step = 0;
+        control_phase = 0;
+        control_word_1 = 0;
+        control_delay = 0;
+        control_word_0 = 0;
     }
     if (current_action <= 199) {
-        word_76c = 0;
-        word_764 = 0;
+        control_step = 0;
+        control_word_0 = 0;
     }
     if (hand_count < 1)
         return;
@@ -40,21 +40,21 @@ void YukariControlModeView::update_control_mode()
     case 1:
     case 2:
     case 3:
-        if (word_76a == 0 && READY) {
+        if (control_phase == 0 && READY) {
             set_action(770);
-            word_76a = 1;
+            control_phase = 1;
             return;
         }
-        if (word_76a == 1) {
+        if (control_phase == 1) {
             if (opponent->health > 0) {
                 if (READY) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(710);
-                    word_76a = 1;
+                    control_phase = 1;
                     return;
                 }
             } else {
-                word_76a = 1;
+                control_phase = 1;
             }
         }
         return;
@@ -63,21 +63,21 @@ void YukariControlModeView::update_control_mode()
     case 5:
     case 6:
     case 7:
-        if (word_76a == 0 && READY) {
+        if (control_phase == 0 && READY) {
             set_action(770);
-            word_76a = 1;
+            control_phase = 1;
             return;
         }
-        if (word_76a == 1 && READY) {
+        if (control_phase == 1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             set_action(720);
-            word_76a = 2;
+            control_phase = 2;
             return;
         }
-        if (word_76a == 2 && READY) {
+        if (control_phase == 2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             set_action(721);
-            word_76a = 1;
+            control_phase = 1;
             return;
         }
         return;
@@ -86,7 +86,7 @@ void YukariControlModeView::update_control_mode()
     case 9:
     case 10:
     case 11:
-        if (word_76a >= 1) {
+        if (control_phase >= 1) {
             --word_7c0;
             if (word_7c0 <= 0 &&
                 (current_action == 700 || current_action == 705 || current_action == 706 ||
@@ -122,106 +122,106 @@ void YukariControlModeView::update_control_mode()
             }
             --word_7be;
         }
-        if (word_76a == 0 && READY) {
+        if (control_phase == 0 && READY) {
             set_action(770);
-            word_76a = 1;
+            control_phase = 1;
             return;
         }
-        if (word_76a == 1) {
+        if (control_phase == 1) {
             if (opponent->health > 0 && READY) {
                 face_opponent_and_flip_horizontal_velocity();
                 if (facing == 1) {
                     if (position_x < 180.0f) {
                         set_action(705);
-                        field_778 = 5.0f;
-                        word_768 = static_cast<short>(selector_random_roll(30) + 30);
+                        motion_x = 5.0f;
+                        control_delay = static_cast<short>(selector_random_roll(30) + 30);
                         return;
                     } else {
                         if (R(100) > 50) {
                             set_action(705);
-                            field_778 = 4.0f;
-                            word_768 = static_cast<short>(selector_random_roll(30) + 30);
+                            motion_x = 4.0f;
+                            control_delay = static_cast<short>(selector_random_roll(30) + 30);
                             return;
                         } else {
                             set_action(706);
-                            field_77c = -4.0f;
-                            word_768 = static_cast<short>(selector_random_roll(30) + 30);
+                            motion_y = -4.0f;
+                            control_delay = static_cast<short>(selector_random_roll(30) + 30);
                             return;
                         }
                     }
                 } else {
                     if (position_x > 1100.0f) {
                         set_action(705);
-                        field_778 = 5.0f;
-                        word_768 = static_cast<short>(selector_random_roll(30) + 30);
+                        motion_x = 5.0f;
+                        control_delay = static_cast<short>(selector_random_roll(30) + 30);
                         return;
                     } else {
                         if (R(100) > 50) {
                             set_action(705);
-                            field_778 = 4.0f;
-                            word_768 = static_cast<short>(selector_random_roll(30) + 30);
+                            motion_x = 4.0f;
+                            control_delay = static_cast<short>(selector_random_roll(30) + 30);
                             return;
                         } else {
                             set_action(706);
-                            field_77c = -4.0f;
-                            word_768 = static_cast<short>(selector_random_roll(30) + 30);
+                            motion_y = -4.0f;
+                            control_delay = static_cast<short>(selector_random_roll(30) + 30);
                             return;
                         }
                     }
                 }
             } else {
-                if ((current_action == 705 || current_action == 706) && word_768 <= 0) {
-                    word_76a = 2;
+                if ((current_action == 705 || current_action == 706) && control_delay <= 0) {
+                    control_phase = 2;
                     set_action(700);
                     return;
                 }
             }
         }
-        if (word_76a == 2 && READY) {
+        if (control_phase == 2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            word_76c = static_cast<short>(selector_random_roll(3));
-            if (word_76c == 0) {
+            control_step = static_cast<short>(selector_random_roll(3));
+            if (control_step == 0) {
                 if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
-                    field_780 = -static_cast<float>(R(3)) - 6.0;
-                    field_784 = static_cast<float>(R(4)) + 8.0;
-                    field_788 = 0.2f;
+                    policy_x = -static_cast<float>(R(3)) - 6.0;
+                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_scale = 0.2f;
                     set_action(703);
-                    word_76a = 1;
+                    control_phase = 1;
                     return;
                 } else {
-                    field_784 = static_cast<float>(R(4)) + 8.0;
-                    field_788 = 0.2f;
-                    field_780 = static_cast<float>(R(3)) + 6.0;
+                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_scale = 0.2f;
+                    policy_x = static_cast<float>(R(3)) + 6.0;
                     set_action(702);
-                    word_76a = 1;
+                    control_phase = 1;
                     return;
                 }
             }
-            if (word_76c == 1) {
-                field_784 = static_cast<float>(R(4)) + 8.0;
-                field_788 = 0.2f;
-                field_780 = static_cast<float>(R(3)) + 6.0;
+            if (control_step == 1) {
+                policy_y = static_cast<float>(R(4)) + 8.0;
+                policy_scale = 0.2f;
+                policy_x = static_cast<float>(R(3)) + 6.0;
                 set_action(702);
-                word_76a = 1;
+                control_phase = 1;
                 return;
             }
-            if (word_76c == 2) {
+            if (control_step == 2) {
                 if (position_x <= 640.0f) {
                     facing = 1;
-                    field_780 = static_cast<float>(R(3)) + 6.0;
-                    field_784 = static_cast<float>(R(4)) + 8.0;
-                    field_788 = 0.2f;
-                    word_76a = 1;
+                    policy_x = static_cast<float>(R(3)) + 6.0;
+                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_scale = 0.2f;
+                    control_phase = 1;
                     set_action(702);
                 } else {
                     facing = -1;
-                    field_780 = static_cast<float>(R(3)) + 6.0;
-                    field_784 = static_cast<float>(R(4)) + 8.0;
-                    field_788 = 0.2f;
-                    word_76a = 1;
+                    policy_x = static_cast<float>(R(3)) + 6.0;
+                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_scale = 0.2f;
+                    control_phase = 1;
                     set_action(702);
                 }
-                word_76a = 1;
+                control_phase = 1;
                 return;
             }
         }
@@ -292,72 +292,72 @@ void YukariControlModeView::update_control_mode()
             }
             --word_7c4;
         }
-        if (word_76a == 0 && READY) {
+        if (control_phase == 0 && READY) {
             set_action(770);
-            word_76a = 1;
+            control_phase = 1;
             return;
         }
-        if (word_76a == 1 && READY) {
+        if (control_phase == 1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             if (health <= max_health * static_cast<double>(0.33f)) {
-                ++word_76e;
-                word_76a = 2;
+                ++control_count;
+                control_phase = 2;
                 set_action(741);
                 return;
             }
-            if (word_76e % 2 == 0) {
-                word_76a = 2;
-                ++word_76e;
+            if (control_count % 2 == 0) {
+                control_phase = 2;
+                ++control_count;
                 set_action(740);
                 return;
             }
-            word_76a = 2;
-            ++word_76e;
+            control_phase = 2;
+            ++control_count;
             set_action(741);
             return;
         }
-        if (word_76a == 2 && READY) {
+        if (control_phase == 2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            word_76c = static_cast<short>(selector_random_roll(3));
-            if (word_76c == 0) {
+            control_step = static_cast<short>(selector_random_roll(3));
+            if (control_step == 0) {
                 if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
-                    field_780 = -static_cast<float>(R(3)) - 6.0;
-                    field_784 = static_cast<float>(R(4)) + 8.0;
-                    field_788 = 0.3f;
+                    policy_x = -static_cast<float>(R(3)) - 6.0;
+                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_scale = 0.3f;
                     set_action(703);
-                    word_76a = 1;
+                    control_phase = 1;
                     return;
                 } else {
-                    field_784 = static_cast<float>(R(4)) + 8.0;
-                    field_788 = 0.3f;
-                    field_780 = static_cast<float>(R(3)) + 6.0;
+                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_scale = 0.3f;
+                    policy_x = static_cast<float>(R(3)) + 6.0;
                     set_action(702);
-                    word_76a = 1;
+                    control_phase = 1;
                     return;
                 }
             }
-            if (word_76c == 1) {
-                field_784 = static_cast<float>(R(4)) + 8.0;
-                field_788 = 0.3f;
-                field_780 = static_cast<float>(R(3)) + 6.0;
+            if (control_step == 1) {
+                policy_y = static_cast<float>(R(4)) + 8.0;
+                policy_scale = 0.3f;
+                policy_x = static_cast<float>(R(3)) + 6.0;
                 set_action(702);
-                word_76a = 1;
+                control_phase = 1;
                 return;
             }
-            if (word_76c == 2) {
+            if (control_step == 2) {
                 if (position_x <= 640.0f) {
                     facing = 1;
-                    field_780 = static_cast<float>(R(3)) + 6.0;
-                    field_784 = static_cast<float>(R(4)) + 8.0;
+                    policy_x = static_cast<float>(R(3)) + 6.0;
+                    policy_y = static_cast<float>(R(4)) + 8.0;
                 } else {
                     facing = -1;
-                    field_780 = static_cast<float>(R(3)) + 6.0;
-                    field_784 = static_cast<float>(R(4)) + 8.0;
+                    policy_x = static_cast<float>(R(3)) + 6.0;
+                    policy_y = static_cast<float>(R(4)) + 8.0;
                 }
-                word_76a = 1;
-                field_788 = 0.3f;
+                control_phase = 1;
+                policy_scale = 0.3f;
                 set_action(702);
-                word_76a = 1;
+                control_phase = 1;
                 return;
             }
         }
@@ -416,9 +416,9 @@ void YukariControlModeView::update_control_mode()
             }
             ++word_7c8;
         }
-        if (word_76a == 0 && READY) {
+        if (control_phase == 0 && READY) {
             set_action(771);
-            word_76a = 1;
+            control_phase = 1;
             return;
         }
         return;

@@ -629,11 +629,11 @@ void PatchouliActionEntryView::initialize_action_entry()
         finalize_sequence_entry(-1);
         publish_texture_state(2, -1);
         copy_action_word_176_to_174();
-        field_76c = 0;
-        field_76a = 1;
-        field_766 = 0;
-        field_768 = 0;
-        field_764 = 0;
+        control_step = 0;
+        control_phase = 1;
+        control_word_1 = 0;
+        control_delay = 0;
+        control_word_0 = 0;
         dispatch_event(23);
         return;
 

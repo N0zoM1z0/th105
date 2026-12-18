@@ -37,12 +37,12 @@ struct CpuActionPolicyView {
     int command_flags_728;
     signed char fighter_category;
     unsigned char unknown_72d[0x37];
-    short policy_counter_764;
-    short policy_counter_766;
-    short policy_counter_768;
-    short policy_counter_76a;
-    short policy_counter_76c;
-    short policy_random_76e;
+    short control_word_0;
+    short control_word_1;
+    short control_delay;
+    short control_phase;
+    short control_step;
+    short control_count;
 
     void update_default_cpu_action_policy();
 };
@@ -68,6 +68,6 @@ typedef char CpuActionPolicyView_size_must_be_0x770[
 typedef char CpuActionPolicyView_control_offset_must_be_0x6b4[
     offsetof(CpuActionPolicyView, input_horizontal) == 0x6b4 ? 1 : -1];
 typedef char CpuActionPolicyView_counter_offset_must_be_0x764[
-    offsetof(CpuActionPolicyView, policy_counter_764) == 0x764 ? 1 : -1];
+    offsetof(CpuActionPolicyView, control_word_0) == 0x764 ? 1 : -1];
 
 } // namespace th105

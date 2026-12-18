@@ -1034,7 +1034,7 @@ case 998: {
 case 999: {
  {
     short phase=sequence_index;switch(phase) {
-    case 0: {velocity_y-=static_cast<double>(0.3f);if(static_cast<double>(position_y)+velocity_y<=stage_surface_height()) {owner_character->word_78c=1;position_y=stage_surface_height();velocity_x=0.0f;velocity_y=0.0f;acceleration_y=0.0f;select_sequence(1);return;}break;}
+    case 0: {velocity_y-=static_cast<double>(0.3f);if(static_cast<double>(position_y)+velocity_y<=stage_surface_height()) {owner_character->expiry_flag=1;position_y=stage_surface_height();velocity_x=0.0f;velocity_y=0.0f;acceleration_y=0.0f;select_sequence(1);return;}break;}
     case 2:if(owner_character->word_78e==1) {next_sequence_block();facing=1;return;}break;
     case 3:case 4:if(phase>=4) velocity_y-=acceleration_y;break;
     }

@@ -67,12 +67,12 @@ void YukariActionEntryView::initialize_action_entry()
         }
         ++work_short_0;
         hit_stop = 5;
-        field_7a0 = 0;
-        field_7a2 = 85;
+        default_center_x = 0;
+        default_center_y = 85;
         emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        center_x = field_7a0;
-        center_y = field_7a2;
+        center_x = default_center_x;
+        center_y = default_center_y;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
@@ -82,9 +82,9 @@ void YukariActionEntryView::initialize_action_entry()
         return;
 
     case 77:
-        field_7a0 = 0;
+        default_center_x = 0;
         velocity_x = -hit_velocity_x;
-        field_7a2 = 85;
+        default_center_y = 85;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
         center_x = 0;

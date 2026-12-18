@@ -246,8 +246,8 @@ public:
         if(sequence_index==3){if(color_alpha<=249)color_alpha+=6;else color_alpha=255;}
     }
     __forceinline void finish_story_state() {
-        byte_655=1;finalize(-1);texture(2,-1);copy_health();word_76c=0;word_76a=1;
-        word_766=0;word_768=0;word_764=0;event(23);
+        byte_655=1;finalize(-1);texture(2,-1);copy_health();control_step=0;control_phase=1;
+        control_word_1=0;control_delay=0;control_word_0=0;event(23);
     }
 
     unsigned char unknown_004[0xe8];
@@ -321,14 +321,14 @@ public:
     unsigned char work_flag_0;
     unsigned char work_flag_1;
     unsigned char unknown_752[0x12];
-    short word_764;
-    short word_766;
-    short word_768;
-    short word_76a;
-    short word_76c;
+    short control_word_0;
+    short control_word_1;
+    short control_delay;
+    short control_phase;
+    short control_step;
     unsigned char unknown_76e[0x32];
-    short word_7a0;
-    short word_7a2;
+    short default_center_x;
+    short default_center_y;
 };
 typedef char check_yuyuko_x_ec[offsetof(YuyukoActionStateView,position_x)==0xec?1:-1];
 typedef char check_yuyuko_y_f0[offsetof(YuyukoActionStateView,position_y)==0xf0?1:-1];
@@ -377,11 +377,11 @@ typedef char check_yuyuko_field_740[offsetof(YuyukoActionStateView,work_float_1)
 typedef char check_yuyuko_field_744[offsetof(YuyukoActionStateView,work_float_2)==0x744?1:-1];
 typedef char check_yuyuko_byte_750[offsetof(YuyukoActionStateView,work_flag_0)==0x750?1:-1];
 typedef char check_yuyuko_byte_751[offsetof(YuyukoActionStateView,work_flag_1)==0x751?1:-1];
-typedef char check_yuyuko_word_764[offsetof(YuyukoActionStateView,word_764)==0x764?1:-1];
-typedef char check_yuyuko_word_766[offsetof(YuyukoActionStateView,word_766)==0x766?1:-1];
-typedef char check_yuyuko_word_768[offsetof(YuyukoActionStateView,word_768)==0x768?1:-1];
-typedef char check_yuyuko_word_76a[offsetof(YuyukoActionStateView,word_76a)==0x76a?1:-1];
-typedef char check_yuyuko_word_76c[offsetof(YuyukoActionStateView,word_76c)==0x76c?1:-1];
-typedef char check_yuyuko_word_7a0[offsetof(YuyukoActionStateView,word_7a0)==0x7a0?1:-1];
-typedef char check_yuyuko_word_7a2[offsetof(YuyukoActionStateView,word_7a2)==0x7a2?1:-1];
+typedef char check_yuyuko_word_764[offsetof(YuyukoActionStateView,control_word_0)==0x764?1:-1];
+typedef char check_yuyuko_word_766[offsetof(YuyukoActionStateView,control_word_1)==0x766?1:-1];
+typedef char check_yuyuko_word_768[offsetof(YuyukoActionStateView,control_delay)==0x768?1:-1];
+typedef char check_yuyuko_word_76a[offsetof(YuyukoActionStateView,control_phase)==0x76a?1:-1];
+typedef char check_yuyuko_word_76c[offsetof(YuyukoActionStateView,control_step)==0x76c?1:-1];
+typedef char check_yuyuko_word_7a0[offsetof(YuyukoActionStateView,default_center_x)==0x7a0?1:-1];
+typedef char check_yuyuko_word_7a2[offsetof(YuyukoActionStateView,default_center_y)==0x7a2?1:-1];
 }

@@ -5,8 +5,8 @@
 namespace th105 {
 void KomachiActionStateView::dispatch_action_state_vslot28() {
 
-word_7a0 = 0;
-word_7a2 = 106;
+default_center_x = 0;
+default_center_y = 106;
 
 if (fighter_category == 2 && hand_count > 0) {
     const short record_id = cards_55c[0].record_id_00;
@@ -850,7 +850,7 @@ case 732:
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;
 case 770:
     if(advance())set_action_and_finalize(700);
-    if(!sequence_index && !frame_timer && frame_index==8){byte_655=1;finalize(-1);texture(2,-1);copy_health();word_76c=0;word_76a=1;word_766=0;word_768=0;word_764=0;event(23);}return;
+    if(!sequence_index && !frame_timer && frame_index==8){byte_655=1;finalize(-1);texture(2,-1);copy_health();control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;event(23);}return;
 case 795:
     if(!sequence_index){velocity_y=static_cast<float>(velocity_y-static_cast<double>(0.3f));if(static_cast<unsigned char>(crossed())){select_sequence(1);event(30);position_y=komachi_surface(this);zero_motion();return;}}
     if(advance())set_action_and_finalize(700);return;

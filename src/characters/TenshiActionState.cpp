@@ -5,7 +5,7 @@
 namespace th105 {
 void TenshiActionStateView::dispatch_action_state_vslot28()
 {
-    word_7a0=0; word_7a2=95; word_830=0;
+    default_center_x=0; default_center_y=95; word_830=0;
     if(word_82e>0) --word_82e;
     if(field_838>0) {
         --field_838; field_4c4=0.0f;
@@ -1575,12 +1575,12 @@ case 720:
         flip();
         if(tenshi_random(100)>50u || opponent->health<=0) {
             set_action_and_finalize(701);
-            field_780=static_cast<float>(-5.0-static_cast<float>(tenshi_random(15)));
-            field_784=10.0f;field_788=0.6f;
+            policy_x=static_cast<float>(-5.0-static_cast<float>(tenshi_random(15)));
+            policy_y=10.0f;policy_scale=0.6f;
         } else {set_action_and_finalize(720);return;}
     }
     if(!sequence_time) {
-        if(ENTRY(1)){flip();velocity_x=field_780;velocity_y=field_784;acceleration_y=field_788;sequence_time=0;}
+        if(ENTRY(1)){flip();velocity_x=policy_x;velocity_y=policy_y;acceleration_y=policy_scale;sequence_time=0;}
         if(ENTRY(2))zero_motion();
     }
     return;
@@ -1604,13 +1604,13 @@ case 731:
     if(advance()) {
         flip();set_action_and_finalize(701);
         if(static_cast<unsigned char>(facing)==1) {
-            if(position_x>=480.0f)field_780=static_cast<float>(-5.0-static_cast<float>(tenshi_random(15)));
-            else field_780=static_cast<float>(static_cast<float>(tenshi_random(10))+10.0);
+            if(position_x>=480.0f)policy_x=static_cast<float>(-5.0-static_cast<float>(tenshi_random(15)));
+            else policy_x=static_cast<float>(static_cast<float>(tenshi_random(10))+10.0);
         } else {
-            if(position_x<=800.0f)field_780=static_cast<float>(-5.0-static_cast<float>(tenshi_random(15)));
-            else field_780=static_cast<float>(static_cast<float>(tenshi_random(10))+10.0);
+            if(position_x<=800.0f)policy_x=static_cast<float>(-5.0-static_cast<float>(tenshi_random(15)));
+            else policy_x=static_cast<float>(static_cast<float>(tenshi_random(10))+10.0);
         }
-        field_784=15.0f;field_788=0.6f;
+        policy_y=15.0f;policy_scale=0.6f;
     }
     if(!sequence_index && !frame_timer && frame_index==8) {
         float p[3]={-10.0f,20.0f,8.0f};int direction=static_cast<unsigned char>(facing);
@@ -1713,13 +1713,13 @@ case 750:
         if(work_float_4>0.0f)work_float_4=static_cast<float>(work_float_4-1.0);
         if(!sequence_time) {
             finalize(-1);byte_655=1;event_owner()->pair_mode(15,1);copy_health();
-            word_76a=1;word_76c=0;word_76e=0;byte_4e9=0;byte_4ec=1;
-            word_766=0;word_768=120;word_764=0;event(23);work_short_3=1;
+            control_phase=1;control_step=0;control_count=0;byte_4e9=0;byte_4ec=1;
+            control_word_1=0;control_delay=120;control_word_0=0;event(23);work_short_3=1;
         }
         position_y=static_cast<float>(tenshi_surface(this)+200.0);position_x=800.0f;
     }
     if(sequence_index==2) {
-        word_768=240;word_76a=0;work_short_4=0;
+        control_delay=240;control_phase=0;work_short_4=0;
         position_y=static_cast<float>(tenshi_surface(this)+200.0);position_x=800.0f;
         if(color_alpha<=252)color_alpha+=3;
         else {color_alpha=255;select_sequence(1);return;}
@@ -1731,8 +1731,8 @@ case 770:
     if(sequence_index || frame_timer || frame_index!=7)return;
     byte_655=1;finalize(-1);
     if(g_battle_stage==5)event_owner()->trigger(14);else texture(2,-1);
-    copy_health();word_76c=0;word_76a=1;
-    word_766=0;word_768=0;word_764=0;event(23);
+    copy_health();control_step=0;control_phase=1;
+    control_word_1=0;control_delay=0;control_word_0=0;event(23);
     return;
 case 771:
     if(sequence_index==1) {
@@ -1743,7 +1743,7 @@ case 771:
     if(ENTRY(1)) {
         byte_655=1;finalize(-1);
         if(g_battle_stage==5)event_owner()->trigger(14);
-        copy_health();word_76c=0;word_76a=1;word_766=0;word_768=0;word_764=0;event(23);
+        copy_health();control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;event(23);
     }
     return;
 case 780:
@@ -1770,7 +1770,7 @@ case 782:
     return;
 case 788:
     shared_first(1,640.0f);shared_second(1,static_cast<float>(work_short_0));work_short_0+=4;
-    if(work_short_0>=480){work_short_0=480;word_78c=1;}
+    if(work_short_0>=480){work_short_0=480;expiry_flag=1;}
     return;
 case 795:
     {

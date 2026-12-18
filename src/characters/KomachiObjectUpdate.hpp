@@ -34,7 +34,7 @@ struct KomachiUpdateOwnerView {
     unsigned char pad_732[0x6];
     short work_short_4;
     unsigned char pad_73a[0x52];
-    short word_78c;
+    short expiry_flag;
     short word_78e;
     unsigned char pad_790[0x18];
     int field_7a8;
@@ -143,7 +143,7 @@ KOMACHI_UPD_CHECK(KomachiUpdateOwnerView, byte_60a, 0x60a);
 KOMACHI_UPD_CHECK(KomachiUpdateOwnerView, byte_60b, 0x60b);
 KOMACHI_UPD_CHECK(KomachiUpdateOwnerView, work_short_0, 0x730);
 KOMACHI_UPD_CHECK(KomachiUpdateOwnerView, work_short_4, 0x738);
-KOMACHI_UPD_CHECK(KomachiUpdateOwnerView, word_78c, 0x78c);
+KOMACHI_UPD_CHECK(KomachiUpdateOwnerView, expiry_flag, 0x78c);
 KOMACHI_UPD_CHECK(KomachiUpdateOwnerView, word_78e, 0x78e);
 KOMACHI_UPD_CHECK(KomachiUpdateOwnerView, field_7a8, 0x7a8);
 

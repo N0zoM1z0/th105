@@ -3748,7 +3748,7 @@ void UdongeObjectUpdateView::update_action_state()
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
                 owner_character->set_action(700);
-                owner_character->word_768 = 60;
+                owner_character->control_delay = 60;
                 retire();
                 return;
             }

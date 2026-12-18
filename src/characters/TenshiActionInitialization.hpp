@@ -62,9 +62,9 @@ public:
     float work_float_4;
     unsigned char work_flag_0;
     unsigned char unknown_751[0x2f];
-    float field_780;
-    float field_784;
-    float field_788;
+    float policy_x;
+    float policy_y;
+    float policy_scale;
 };
 
 typedef char CheckTenshi_x_ec[
@@ -116,10 +116,10 @@ typedef char CheckTenshi_field_74c[
 typedef char CheckTenshi_field_750[
     offsetof(TenshiActionEntryView, work_flag_0) == 0x750 ? 1 : -1];
 typedef char CheckTenshi_field_780[
-    offsetof(TenshiActionEntryView, field_780) == 0x780 ? 1 : -1];
+    offsetof(TenshiActionEntryView, policy_x) == 0x780 ? 1 : -1];
 typedef char CheckTenshi_field_784[
-    offsetof(TenshiActionEntryView, field_784) == 0x784 ? 1 : -1];
+    offsetof(TenshiActionEntryView, policy_y) == 0x784 ? 1 : -1];
 typedef char CheckTenshi_field_788[
-    offsetof(TenshiActionEntryView, field_788) == 0x788 ? 1 : -1];
+    offsetof(TenshiActionEntryView, policy_scale) == 0x788 ? 1 : -1];
 
 }

@@ -45,7 +45,7 @@ struct AliceUpdateOwnerView {
     unsigned char pad_6c8[0x89];
     unsigned char work_flag_1;
     unsigned char pad_752[0x3a];
-    short word_78c;
+    short expiry_flag;
     short word_78e;
     unsigned char pad_790[0x14];
     short word_7a4;
@@ -209,7 +209,7 @@ ALICE_OBJ_CHECK(AliceUpdateOwnerView, input_a, 0x6bc);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, input_b, 0x6c0);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, input_c, 0x6c4);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, work_flag_1, 0x751);
-ALICE_OBJ_CHECK(AliceUpdateOwnerView, word_78c, 0x78c);
+ALICE_OBJ_CHECK(AliceUpdateOwnerView, expiry_flag, 0x78c);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, word_78e, 0x78e);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, word_7a4, 0x7a4);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, word_7a6, 0x7a6);

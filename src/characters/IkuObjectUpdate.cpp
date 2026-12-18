@@ -2800,7 +2800,7 @@ void IkuObjectUpdateView::update_action_state()
                 color_green = owner_character->byte_7b2;
                 color_blue = owner_character->byte_7b2;
                 set_sprite_uv_size(0, work_float_0);
-                if (owner_character->word_78c > 0) FADE(5, 5);
+                if (owner_character->expiry_flag > 0) FADE(5, 5);
             }
             break;
         case 1:
@@ -2808,7 +2808,7 @@ void IkuObjectUpdateView::update_action_state()
             {
                 color_green = owner_character->byte_7b2;
                 color_blue = owner_character->byte_7b2;
-                if (owner_character->word_78c > 0) FADE(5, 5);
+                if (owner_character->expiry_flag > 0) FADE(5, 5);
                 position_y += 30.0;
                 if (position_y > 800.0) {
                     retire();

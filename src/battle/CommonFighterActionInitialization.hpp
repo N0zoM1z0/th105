@@ -68,11 +68,11 @@ public:
     float work_float_3;
     float work_float_4;
     unsigned char unknown_750[0x28];
-    float field_778;
-    float field_77c;
+    float motion_x;
+    float motion_y;
     unsigned char unknown_780[0x20];
-    short field_7a0;
-    short field_7a2;
+    short default_center_x;
+    short default_center_y;
 };
 
 typedef char CheckCommonActionEntryView_x_ec[
@@ -144,12 +144,12 @@ typedef char CheckCommonActionEntryView_field_748[
 typedef char CheckCommonActionEntryView_field_74c[
     offsetof(CommonActionEntryView, work_float_4) == 0x74c ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_778[
-    offsetof(CommonActionEntryView, field_778) == 0x778 ? 1 : -1];
+    offsetof(CommonActionEntryView, motion_x) == 0x778 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_77c[
-    offsetof(CommonActionEntryView, field_77c) == 0x77c ? 1 : -1];
+    offsetof(CommonActionEntryView, motion_y) == 0x77c ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_7a0[
-    offsetof(CommonActionEntryView, field_7a0) == 0x7a0 ? 1 : -1];
+    offsetof(CommonActionEntryView, default_center_x) == 0x7a0 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_7a2[
-    offsetof(CommonActionEntryView, field_7a2) == 0x7a2 ? 1 : -1];
+    offsetof(CommonActionEntryView, default_center_y) == 0x7a2 ? 1 : -1];
 
 }

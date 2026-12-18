@@ -49,7 +49,7 @@ public:
     unsigned char pad_740[0x11];
     unsigned char work_flag_1;
     unsigned char pad_752[0x16];
-    short word_768;
+    short control_delay;
     unsigned char pad_76a[0x42];
     short word_7ac;
     short word_7ae;
@@ -180,7 +180,7 @@ UDONGE_UPD_CHECK(UdongeUpdateOwnerView, fighter_category, 0x72c);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, work_short_0, 0x730);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, work_float_0, 0x73c);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, work_flag_1, 0x751);
-UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_768, 0x768);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, control_delay, 0x768);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_7ac, 0x7ac);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_7ae, 0x7ae);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, field_7b0, 0x7b0);

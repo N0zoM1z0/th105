@@ -4,7 +4,7 @@
 
 namespace th105 {
 void SuikaActionStateView::dispatch_action_state_vslot28() {
-    word_7a0=0;word_7a2=80;
+    default_center_x=0;default_center_y=80;
     if(word_7a4>0){--word_7a4;if(opponent->health<=0 || health<=0)word_7a4=0;opponent->counter(2,30);}
     if(word_7a6>0){--word_7a6;if(opponent->health<=0 || health<=0)word_7a6=0;damage_taken_multiplier=static_cast<float>(damage_taken_multiplier*0.5);}
     if(hit_stop || opponent->time_stop)return;
@@ -1137,7 +1137,7 @@ case 730:
         else if((released_b>0 && released_b<3) || input_b==2 || uint_6e0>0){select_sequence(8);return;}
         else if((released_c>0 && released_c<3) || input_c==2 || uint_6e4>0){select_sequence(9);return;}
         else{
-            if(word_76c==3){flip();velocity_x=4.0f;select_sequence(2);return;}
+            if(control_step==3){flip();velocity_x=4.0f;select_sequence(2);return;}
             if(input_vertical<0){velocity_x=0.0f;velocity_y=0.0f;work_float_0=0.0f;if(input_horizontal*facing>0)work_float_0=1.0f;if(input_horizontal*facing<0)work_float_0=-1.0f;select_sequence(3);return;}
         }break;
     case 2:
@@ -1291,7 +1291,7 @@ case 751:
     if(sequence_index==2 || sequence_index==3){velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){zero_motion();position_y=suika_surface(this);select_sequence(4);return;}}return;
 case 770:
     if(advance())set_action_and_finalize(700);
-    if(!sequence_index && !frame_timer && frame_index==4){byte_655=1;finalize(-1);texture(2,-1);copy_health();word_76c=0;word_76a=1;word_766=0;word_768=0;word_764=0;event(23);}return;
+    if(!sequence_index && !frame_timer && frame_index==4){byte_655=1;finalize(-1);texture(2,-1);copy_health();control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;event(23);}return;
 case 795:
     if(!sequence_index){
         if(sequence_time%4==0)ending_smoke999();

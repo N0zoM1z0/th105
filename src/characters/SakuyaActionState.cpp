@@ -142,18 +142,18 @@ namespace th105 {
         unsigned char work_flag_0;
         unsigned char work_flag_1;
         unsigned char pad_752[0x12];
-        short word_764;
-        short word_766;
-        short word_768;
-        short word_76a;
-        short word_76c;
+        short control_word_0;
+        short control_word_1;
+        short control_delay;
+        short control_phase;
+        short control_step;
         unsigned char pad_76e[0x12];
-        float field_780;
-        float field_784;
-        float field_788;
+        float policy_x;
+        float policy_y;
+        float policy_scale;
         unsigned char pad_78c[0x14];
-        short word_7a0;
-        short word_7a2;
+        short default_center_x;
+        short default_center_y;
         short word_7a4;
         short word_7a6;
     };
@@ -208,16 +208,16 @@ namespace th105 {
     typedef char check_field_744[offsetof(SakuyaActionStateView,work_float_2)==0x744?1:-1];
     typedef char check_byte_750[offsetof(SakuyaActionStateView,work_flag_0)==0x750?1:-1];
     typedef char check_byte_751[offsetof(SakuyaActionStateView,work_flag_1)==0x751?1:-1];
-    typedef char check_word_764[offsetof(SakuyaActionStateView,word_764)==0x764?1:-1];
-    typedef char check_word_766[offsetof(SakuyaActionStateView,word_766)==0x766?1:-1];
-    typedef char check_word_768[offsetof(SakuyaActionStateView,word_768)==0x768?1:-1];
-    typedef char check_word_76a[offsetof(SakuyaActionStateView,word_76a)==0x76a?1:-1];
-    typedef char check_word_76c[offsetof(SakuyaActionStateView,word_76c)==0x76c?1:-1];
-    typedef char check_field_780[offsetof(SakuyaActionStateView,field_780)==0x780?1:-1];
-    typedef char check_field_784[offsetof(SakuyaActionStateView,field_784)==0x784?1:-1];
-    typedef char check_field_788[offsetof(SakuyaActionStateView,field_788)==0x788?1:-1];
-    typedef char check_word_7a0[offsetof(SakuyaActionStateView,word_7a0)==0x7a0?1:-1];
-    typedef char check_word_7a2[offsetof(SakuyaActionStateView,word_7a2)==0x7a2?1:-1];
+    typedef char check_word_764[offsetof(SakuyaActionStateView,control_word_0)==0x764?1:-1];
+    typedef char check_word_766[offsetof(SakuyaActionStateView,control_word_1)==0x766?1:-1];
+    typedef char check_word_768[offsetof(SakuyaActionStateView,control_delay)==0x768?1:-1];
+    typedef char check_word_76a[offsetof(SakuyaActionStateView,control_phase)==0x76a?1:-1];
+    typedef char check_word_76c[offsetof(SakuyaActionStateView,control_step)==0x76c?1:-1];
+    typedef char check_field_780[offsetof(SakuyaActionStateView,policy_x)==0x780?1:-1];
+    typedef char check_field_784[offsetof(SakuyaActionStateView,policy_y)==0x784?1:-1];
+    typedef char check_field_788[offsetof(SakuyaActionStateView,policy_scale)==0x788?1:-1];
+    typedef char check_word_7a0[offsetof(SakuyaActionStateView,default_center_x)==0x7a0?1:-1];
+    typedef char check_word_7a2[offsetof(SakuyaActionStateView,default_center_y)==0x7a2?1:-1];
     typedef char check_word_7a4[offsetof(SakuyaActionStateView,word_7a4)==0x7a4?1:-1];
     typedef char check_word_7a6[offsetof(SakuyaActionStateView,word_7a6)==0x7a6?1:-1];
 }
@@ -238,8 +238,8 @@ namespace th105 {
     void SakuyaActionStateView::dispatch_action_state_vslot28() {
         // Out-of-range difficulty retains the target's uninitialized stack read.
         int threshold;
-        word_7a0=0;
-        word_7a2=94;
+        default_center_x=0;
+        default_center_y=94;
         if(current_action>149&&current_action<159&&!work_flag_1) {
             work_flag_1=1;
             if(current_action>149&&current_action<154)spawn(998,57*facing+position_x,position_y+94.0,static_cast<unsigned char>(facing),1,0,0);
@@ -3896,9 +3896,9 @@ namespace th105 {
                     return;
                 }
                 if(ENTRY(1)) {
-                    velocity_x=field_780;
-                    velocity_y=field_784;
-                    acceleration_y=field_788;
+                    velocity_x=policy_x;
+                    velocity_y=policy_y;
+                    acceleration_y=policy_scale;
                 }
                 if(FRAME(3,7)) {
                     acceleration_y=0.0;
@@ -4110,9 +4110,9 @@ namespace th105 {
                     return;
                 }
                 if(ENTRY(1)) {
-                    velocity_x=field_780;
-                    velocity_y=field_784;
-                    acceleration_y=field_788;
+                    velocity_x=policy_x;
+                    velocity_y=policy_y;
+                    acceleration_y=policy_scale;
                 }
                 if(FRAME(3,7)) {
                     acceleration_y=0.0;
@@ -4349,11 +4349,11 @@ namespace th105 {
                 finalize(-1);
                 texture(2,-1);
                 copy_action_word();
-                word_76c=0;
-                word_76a=1;
-                word_766=0;
-                word_768=0;
-                word_764=0;
+                control_step=0;
+                control_phase=1;
+                control_word_1=0;
+                control_delay=0;
+                control_word_0=0;
                 event(23);
                 return;
             }

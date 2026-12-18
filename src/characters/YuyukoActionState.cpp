@@ -5,7 +5,7 @@ namespace th105 {
 void YuyukoActionStateView::dispatch_action_state_vslot28()
 {
     int n;
-    word_7a0=0;word_7a2=90;
+    default_center_x=0;default_center_y=90;
     if(current_action>149 && current_action<159 && !work_flag_1) {
         work_flag_1=1;
         if(current_action>149 && current_action<154)spawn(998,static_cast<float>(57*signed_facing()+static_cast<double>(position_x)),static_cast<float>(position_y+94.0),static_cast<unsigned char>(facing),1,0,0);

@@ -3,7 +3,7 @@
 // See docs/YUKARI_ACTION_STATE_2026_10_28.md.
 namespace th105 {
 void YukariActionStateView::dispatch_action_state_vslot28() {
-word_7a0=0;word_7a2=100;
+default_center_x=0;default_center_y=100;
 if(current_action>149 && current_action<159 && !work_flag_1) {
     work_flag_1=1;float p[1];
     if(current_action>149 && current_action<154) {
@@ -89,7 +89,7 @@ case 88:
     if(--work_short_0<0)work_short_0=0;recovery_slide(2.5,true);return;
 case 89:
     if(sequence_index>0){field_12c=static_cast<float>(field_12c-40.0);velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){recovery_land(97);field_12c=0.0f;layout(2.0f);reset_action_scratch();event(22);return;}}
-    advance();if(entry(1)){velocity_x=static_cast<float>(work_short_0*0.0025f);velocity_y=static_cast<float>(-work_short_1*0.0025f);acceleration_y=0.25f;word_7a0=0;word_7a2=85;center_x=static_cast<float>(word_7a0);center_y=static_cast<float>(word_7a2);}return;
+    advance();if(entry(1)){velocity_x=static_cast<float>(work_short_0*0.0025f);velocity_y=static_cast<float>(-work_short_1*0.0025f);acceleration_y=0.25f;default_center_x=0;default_center_y=85;center_x=static_cast<float>(default_center_x);center_y=static_cast<float>(default_center_y);}return;
 case 145:
     if(entry(1))ensure_recovery_object();
     if(sequence_index==1 && velocity_y<2.0f){next_sequence_block();return;}

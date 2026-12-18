@@ -114,21 +114,21 @@ public:
     float work_float_0;
     unsigned char reserved_740[0x36];
     short flag_776;
-    float motion_x_778;
-    float motion_y_77c;
-    float policy_x_780;
-    float policy_y_784;
-    float policy_scale_788;
+    float motion_x;
+    float motion_y;
+    float policy_x;
+    float policy_y;
+    float policy_scale;
     unsigned char reserved_78c[0x14];
-    short word_7a0;
-    short word_7a2;
+    short default_center_x;
+    short default_center_y;
 };
 
 #define OFFCHECK(field, off) typedef char FighterCommonActionState_##field[(offsetof(CharacterExActionStateView, field)==off)?1:-1]
 OFFCHECK(reserved_004,0x004); OFFCHECK(current_action,0x13c); OFFCHECK(sequence_time,0x144); OFFCHECK(frame_duration,0x14c);
 OFFCHECK(landing_slide,0x47e);
 OFFCHECK(sequence_controller_55c,0x55c); OFFCHECK(peer_component_6ac,0x6ac); OFFCHECK(fighter_category,0x72c);
-OFFCHECK(work_short_0,0x730); OFFCHECK(flag_776,0x776); OFFCHECK(word_7a2,0x7a2);
+OFFCHECK(work_short_0,0x730); OFFCHECK(flag_776,0x776); OFFCHECK(default_center_y,0x7a2);
 typedef char FighterCommonActionState_size[(sizeof(CharacterExActionStateView)==0x7a4)?1:-1];
 #undef OFFCHECK
 
@@ -634,8 +634,8 @@ finish_common_action:
           advance_frame_and_dispatch();
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
           {
-            v32 = word_7a0;
-            v33 = word_7a2;
+            v32 = default_center_x;
+            v33 = default_center_y;
             v85 = -work_short_1;
             velocity_x = (double)work_short_0 * 0.0025f;
             velocity_y = 0.0025f * v85;
@@ -1246,9 +1246,9 @@ LABEL_522:
           next_sequence_block();
         advance_frame_and_dispatch();
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
-          velocity_x = policy_x_780;
-          velocity_y = policy_y_784;
-          acceleration_y = policy_scale_788;
+          velocity_x = policy_x;
+          velocity_y = policy_y;
+          acceleration_y = policy_scale;
         }
         return;
         }
@@ -1263,9 +1263,9 @@ LABEL_522:
           next_sequence_block();
         advance_frame_and_dispatch();
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
-          velocity_x = policy_x_780;
-          velocity_y = policy_y_784;
-          acceleration_y = policy_scale_788;
+          velocity_x = policy_x;
+          velocity_y = policy_y;
+          acceleration_y = policy_scale;
         }
         return;
       case 704:
@@ -1284,12 +1284,12 @@ LABEL_522:
         break;
       case 705:
         resolve_stage_surface_landing_transition();
-        velocity_x = motion_x_778;
+        velocity_x = motion_x;
         advance_frame_and_dispatch();
         break;
       case 706:
         resolve_stage_surface_landing_transition();
-        velocity_x = motion_y_77c;
+        velocity_x = motion_y;
         advance_frame_and_dispatch();
         break;
       case 709:

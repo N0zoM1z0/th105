@@ -4,7 +4,7 @@
 namespace th105 {
 void PatchouliActionStateView::dispatch_action_state_vslot28()
 {
-    word_7a0=0;word_7a2=103;
+    default_center_x=0;default_center_y=103;
     if(word_7a4>0) {
         --word_7a4;
         if(current_action>=600 && current_action<=689 && (current_action!=605 || sequence_index<1))word_7a4=0;
@@ -1628,7 +1628,7 @@ case 770:
     if(advance())set_action_and_finalize(700);
     if(!sequence_index && !frame_timer && frame_index==7) {
         byte_655=1;finalize(-1);texture(2,-1);copy_health();
-        word_76c=0;word_76a=1;word_766=0;word_768=0;word_764=0;event(23);
+        control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;event(23);
     }
     return;
 case 795:

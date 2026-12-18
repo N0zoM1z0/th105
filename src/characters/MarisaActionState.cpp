@@ -271,14 +271,14 @@ namespace th105 {
         unsigned char work_flag_0;
         unsigned char work_flag_1;
         unsigned char pad_752[0x12];
-        short word_764;
-        short word_766;
-        short word_768;
-        short word_76a;
-        short word_76c;
+        short control_word_0;
+        short control_word_1;
+        short control_delay;
+        short control_phase;
+        short control_step;
         unsigned char pad_76e[0x32];
-        short word_7a0;
-        short word_7a2;
+        short default_center_x;
+        short default_center_y;
         short word_7a4;
         short word_7a6;
         short word_7a8;
@@ -340,13 +340,13 @@ namespace th105 {
     typedef char check_field_74c[offsetof(MarisaActionStateView,work_float_4)==0x74c?1:-1];
     typedef char check_byte_750[offsetof(MarisaActionStateView,work_flag_0)==0x750?1:-1];
     typedef char check_byte_751[offsetof(MarisaActionStateView,work_flag_1)==0x751?1:-1];
-    typedef char check_word_764[offsetof(MarisaActionStateView,word_764)==0x764?1:-1];
-    typedef char check_word_766[offsetof(MarisaActionStateView,word_766)==0x766?1:-1];
-    typedef char check_word_768[offsetof(MarisaActionStateView,word_768)==0x768?1:-1];
-    typedef char check_word_76a[offsetof(MarisaActionStateView,word_76a)==0x76a?1:-1];
-    typedef char check_word_76c[offsetof(MarisaActionStateView,word_76c)==0x76c?1:-1];
-    typedef char check_word_7a0[offsetof(MarisaActionStateView,word_7a0)==0x7a0?1:-1];
-    typedef char check_word_7a2[offsetof(MarisaActionStateView,word_7a2)==0x7a2?1:-1];
+    typedef char check_word_764[offsetof(MarisaActionStateView,control_word_0)==0x764?1:-1];
+    typedef char check_word_766[offsetof(MarisaActionStateView,control_word_1)==0x766?1:-1];
+    typedef char check_word_768[offsetof(MarisaActionStateView,control_delay)==0x768?1:-1];
+    typedef char check_word_76a[offsetof(MarisaActionStateView,control_phase)==0x76a?1:-1];
+    typedef char check_word_76c[offsetof(MarisaActionStateView,control_step)==0x76c?1:-1];
+    typedef char check_word_7a0[offsetof(MarisaActionStateView,default_center_x)==0x7a0?1:-1];
+    typedef char check_word_7a2[offsetof(MarisaActionStateView,default_center_y)==0x7a2?1:-1];
     typedef char check_word_7a4[offsetof(MarisaActionStateView,word_7a4)==0x7a4?1:-1];
     typedef char check_word_7a6[offsetof(MarisaActionStateView,word_7a6)==0x7a6?1:-1];
     typedef char check_word_7a8[offsetof(MarisaActionStateView,word_7a8)==0x7a8?1:-1];
@@ -357,8 +357,8 @@ namespace th105 {
 // Canonical unit: exact-first-marisa-action-state.
 namespace th105 {
     void MarisaActionStateView::dispatch_action_state_vslot28() {
-        word_7a0=0;
-        word_7a2=106;
+        default_center_x=0;
+        default_center_y=106;
         if(word_7a6>0){
             if((current_action>=600 && current_action!=615) || (current_action==615 && !frame_index)){
                 word_7a6=0;
@@ -3977,11 +3977,11 @@ namespace th105 {
                 finalize(-1);
                 texture(5,-1);
                 copy_health();
-                word_76c=0;
-                word_76a=1;
-                word_766=0;
-                word_768=0;
-                word_764=0;
+                control_step=0;
+                control_phase=1;
+                control_word_1=0;
+                control_delay=0;
+                control_word_0=0;
                 event(23);
             }
             return;

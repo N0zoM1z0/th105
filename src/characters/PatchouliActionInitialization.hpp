@@ -81,11 +81,11 @@ public:
     float work_float_4;
     unsigned char work_flag_0;
     unsigned char unknown_751[0x13];
-    short field_764;
-    short field_766;
-    short field_768;
-    short field_76a;
-    short field_76c;
+    short control_word_0;
+    short control_word_1;
+    short control_delay;
+    short control_phase;
+    short control_step;
 };
 
 typedef char CheckPatchouli_x_ec[
@@ -161,15 +161,15 @@ typedef char CheckPatchouli_field_74c[
 typedef char CheckPatchouli_field_750[
     offsetof(PatchouliActionEntryView, work_flag_0) == 0x750 ? 1 : -1];
 typedef char CheckPatchouli_field_764[
-    offsetof(PatchouliActionEntryView, field_764) == 0x764 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, control_word_0) == 0x764 ? 1 : -1];
 typedef char CheckPatchouli_field_766[
-    offsetof(PatchouliActionEntryView, field_766) == 0x766 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, control_word_1) == 0x766 ? 1 : -1];
 typedef char CheckPatchouli_field_768[
-    offsetof(PatchouliActionEntryView, field_768) == 0x768 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, control_delay) == 0x768 ? 1 : -1];
 typedef char CheckPatchouli_field_76a[
-    offsetof(PatchouliActionEntryView, field_76a) == 0x76a ? 1 : -1];
+    offsetof(PatchouliActionEntryView, control_phase) == 0x76a ? 1 : -1];
 typedef char CheckPatchouli_field_76c[
-    offsetof(PatchouliActionEntryView, field_76c) == 0x76c ? 1 : -1];
+    offsetof(PatchouliActionEntryView, control_step) == 0x76c ? 1 : -1];
 
 float __fastcall stage_surface_height_at_x(PatchouliActionEntryView *);
 }

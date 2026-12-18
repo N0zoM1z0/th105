@@ -382,7 +382,7 @@ void TenshiActionEntryView::initialize_action_entry()
         collision_result = 0;
         remaining_hits = 1;
         zero_motion();
-        field_784 = 25.0f;
+        policy_y = 25.0f;
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
@@ -390,8 +390,8 @@ void TenshiActionEntryView::initialize_action_entry()
         TenshiActionEntryView *peer = opponent;
         float distance = static_cast<float>((position_x-peer->position_x) / 45.0);
         distance = static_cast<float>(std::fabs(distance));
-        field_780 = distance;
-        field_788 = 0.5555555820465088f;
+        policy_x = distance;
+        policy_scale = 0.5555555820465088f;
         return;
     }
 

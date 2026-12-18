@@ -110,14 +110,14 @@ public:
  unsigned char work_flag_0;
  unsigned char work_flag_1;
  unsigned char unknown_752[0x12];
- short word_764;
- short word_766;
- short word_768;
- short word_76a;
- short word_76c;
+ short control_word_0;
+ short control_word_1;
+ short control_delay;
+ short control_phase;
+ short control_step;
  unsigned char unknown_76e[0x32];
- short word_7a0;
- short word_7a2;
+ short default_center_x;
+ short default_center_y;
  union {int field_7a4; struct {short word_7a4; short word_7a6;};};
  unsigned char unknown_7a8[0x4];
  short word_7ac;
@@ -179,13 +179,13 @@ typedef char check_field_73c[offsetof(AliceFighterActionStateView,work_float_0)=
 typedef char check_field_740[offsetof(AliceFighterActionStateView,work_float_1)==0x740?1:-1];
 typedef char check_byte_750[offsetof(AliceFighterActionStateView,work_flag_0)==0x750?1:-1];
 typedef char check_byte_751[offsetof(AliceFighterActionStateView,work_flag_1)==0x751?1:-1];
-typedef char check_word_764[offsetof(AliceFighterActionStateView,word_764)==0x764?1:-1];
-typedef char check_word_766[offsetof(AliceFighterActionStateView,word_766)==0x766?1:-1];
-typedef char check_word_768[offsetof(AliceFighterActionStateView,word_768)==0x768?1:-1];
-typedef char check_word_76a[offsetof(AliceFighterActionStateView,word_76a)==0x76a?1:-1];
-typedef char check_word_76c[offsetof(AliceFighterActionStateView,word_76c)==0x76c?1:-1];
-typedef char check_word_7a0[offsetof(AliceFighterActionStateView,word_7a0)==0x7a0?1:-1];
-typedef char check_word_7a2[offsetof(AliceFighterActionStateView,word_7a2)==0x7a2?1:-1];
+typedef char check_word_764[offsetof(AliceFighterActionStateView,control_word_0)==0x764?1:-1];
+typedef char check_word_766[offsetof(AliceFighterActionStateView,control_word_1)==0x766?1:-1];
+typedef char check_word_768[offsetof(AliceFighterActionStateView,control_delay)==0x768?1:-1];
+typedef char check_word_76a[offsetof(AliceFighterActionStateView,control_phase)==0x76a?1:-1];
+typedef char check_word_76c[offsetof(AliceFighterActionStateView,control_step)==0x76c?1:-1];
+typedef char check_word_7a0[offsetof(AliceFighterActionStateView,default_center_x)==0x7a0?1:-1];
+typedef char check_word_7a2[offsetof(AliceFighterActionStateView,default_center_y)==0x7a2?1:-1];
 typedef char check_word_7a4[offsetof(AliceFighterActionStateView,word_7a4)==0x7a4?1:-1];
 typedef char check_word_7a6[offsetof(AliceFighterActionStateView,word_7a6)==0x7a6?1:-1];
 typedef char check_field_7a4[offsetof(AliceFighterActionStateView,field_7a4)==0x7a4?1:-1];
@@ -218,7 +218,7 @@ void AliceFighterActionStateView::dispatch_action_state()
 {
 
 
- word_7a0=0; word_7a2=100;
+ default_center_x=0; default_center_y=100;
  ++word_7ac; if(word_7ac>=360) word_7ac=0;
  if(health<=0) field_7a4=0;
  if(current_action>149 && current_action<159 && work_flag_1==0) {
@@ -2887,25 +2887,25 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   case 3:
    for(float n=0;n<6;n+=1.0) {
     float packet[3]; packet[0]=n*60.0+heading; packet[1]=20; packet[2]=0;
-    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(word_76a==4)-1),-1,packet,3);
+    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(control_phase==4)-1),-1,packet,3);
    }
    return;
   case 2:
    for(float n=0;n<5;n+=1.0) {
     float packet[3]; packet[0]=n*72.0+heading; packet[1]=20; packet[2]=0;
-    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(word_76a==4)-1),-1,packet,3);
+    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(control_phase==4)-1),-1,packet,3);
    }
    return;
   case 1:
    for(float n=0;n<4;n+=1.0) {
     float packet[3]; packet[0]=n*90.0+heading; packet[1]=20; packet[2]=0;
-    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(word_76a==4)-1),-1,packet,3);
+    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(control_phase==4)-1),-1,packet,3);
    }
    return;
   case 0:
    for(float n=0;n<3;n+=1.0) {
     float packet[3]; packet[0]=n*120.0+heading; packet[1]=20; packet[2]=0;
-    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(word_76a==4)-1),-1,packet,3);
+    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(control_phase==4)-1),-1,packet,3);
    }
    return;
   default: return;
@@ -2915,7 +2915,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(700);
   if(sequence_index!=0 || frame_timer!=0 || frame_index!=6) return;
   byte_655=1; finalize_sequence_entry(-1); publish_texture_state(3,-1); copy_action_word_176_to_174();
-  word_76c=0; word_76a=1; word_766=0; word_768=0; word_764=0; EVENT(23); return;
+  control_step=0; control_phase=1; control_word_1=0; control_delay=0; control_word_0=0; EVENT(23); return;
  case 795:
   if(sequence_index==0) {
    velocity_y-=D(0.3f);

@@ -67,15 +67,15 @@ public:
     int command_flags_724;
     int command_flags_728;
     unsigned char unknown_72c[0x38];
-    short policy_counter_764;
-    short policy_counter_766;
-    short policy_counter_768;
-    short policy_counter_76a;
-    short policy_counter_76c;
+    short control_word_0;
+    short control_word_1;
+    short control_delay;
+    short control_phase;
+    short control_step;
     unsigned char unknown_76e[0x12];
-    float policy_x_780;
-    float policy_y_784;
-    float policy_scale_788;
+    float policy_x;
+    float policy_y;
+    float policy_scale;
 };
 
 typedef char MarisaControl_action_offset[
@@ -83,11 +83,11 @@ typedef char MarisaControl_action_offset[
 typedef char MarisaControl_sequence_offset[
     offsetof(MarisaControlModeView, sequence_controller_55c) == 0x55c ? 1 : -1];
 typedef char MarisaControl_policy_offset[
-    offsetof(MarisaControlModeView, policy_counter_764) == 0x764 ? 1 : -1];
+    offsetof(MarisaControlModeView, control_word_0) == 0x764 ? 1 : -1];
 
 void MarisaControlModeView::update_control_mode()
 {
-    --policy_counter_768;
+    --control_delay;
     command_flags_724 = 0;
     command_flags_728 = 0;
     input_horizontal = 0;
@@ -100,15 +100,15 @@ void MarisaControlModeView::update_control_mode()
     input_bc = 0;
 
     if (current_action > 49 && current_action < 150) {
-        policy_counter_76c = 0;
-        policy_counter_76a = 0;
-        policy_counter_766 = 0;
-        policy_counter_768 = 0;
-        policy_counter_764 = 0;
+        control_step = 0;
+        control_phase = 0;
+        control_word_1 = 0;
+        control_delay = 0;
+        control_word_0 = 0;
     }
     if (current_action <= 199) {
-        policy_counter_76c = 0;
-        policy_counter_764 = 0;
+        control_step = 0;
+        control_word_0 = 0;
     }
 
     if (hand_count < 1)
@@ -120,53 +120,53 @@ void MarisaControlModeView::update_control_mode()
     case 1:
     case 2:
     case 3: {
-        if (policy_counter_76a == 0) {
+        if (control_phase == 0) {
             if (current_action == 700 || current_action == 0) {
                 set_action(770);
-                policy_counter_76a = 1;
+                control_phase = 1;
                 return;
             }
         }
-        if (policy_counter_76a == 1 && opponent->health > 0 &&
+        if (control_phase == 1 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x_780 = -static_cast<float>(
+            policy_x = -static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
-            policy_y_784 = 12.0f;
-            policy_scale_788 = 0.5f;
+            policy_y = 12.0f;
+            policy_scale = 0.5f;
             set_action(703);
-            policy_counter_76a = 2;
+            control_phase = 2;
             return;
         }
-        if (policy_counter_76a == 2) {
+        if (control_phase == 2) {
             if (opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(710);
-                    policy_counter_76a = 3;
+                    control_phase = 3;
                     if (static_cast<unsigned int>(selector_random_roll(100)) < 50)
-                        policy_counter_76a = 4;
+                        control_phase = 4;
                     return;
                 }
             } else {
-                policy_counter_76a = 1;
+                control_phase = 1;
             }
         }
-        if (policy_counter_76a == 3 && opponent->health > 0 &&
+        if (control_phase == 3 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             if (position_x > 640.0f) facing = -1;
             else facing = 1;
-            policy_x_780 = static_cast<float>(
+            policy_x = static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(10))) + 10.0;
-            policy_y_784 = 12.5f;
-            policy_scale_788 = 0.4f;
+            policy_y = 12.5f;
+            policy_scale = 0.4f;
             set_action(702);
-            policy_counter_76a = 2;
+            control_phase = 2;
             return;
         }
-        if (policy_counter_76a == 4 && opponent->health > 0 &&
+        if (control_phase == 4 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             set_action(711);
-            policy_counter_76a = 3;
+            control_phase = 3;
         }
         return;
     }
@@ -175,59 +175,59 @@ void MarisaControlModeView::update_control_mode()
     case 5:
     case 6:
     case 7: {
-        if (policy_counter_76a == 0) {
+        if (control_phase == 0) {
             if (current_action == 700 || current_action == 0) {
                 set_action(770);
-                policy_counter_76a = 1;
+                control_phase = 1;
                 return;
             }
         }
-        if (policy_counter_76a == 1 && (current_action == 700 || current_action == 0)) {
+        if (control_phase == 1 && (current_action == 700 || current_action == 0)) {
             face_opponent_and_flip_horizontal_velocity();
             set_action(720);
-            policy_counter_76a = 2;
+            control_phase = 2;
             return;
         }
-        if (policy_counter_76a == 2 && current_action == 720 && sequence_index == 4) {
-            policy_counter_76a = 3;
+        if (control_phase == 2 && current_action == 720 && sequence_index == 4) {
+            control_phase = 3;
             return;
         }
-        if (policy_counter_76a == 3 && current_action == 720 && sequence_index == 4 &&
-            policy_counter_768 <= 0) {
-            policy_counter_76a = static_cast<short>(
+        if (control_phase == 3 && current_action == 720 && sequence_index == 4 &&
+            control_delay <= 0) {
+            control_phase = static_cast<short>(
                 static_cast<float>(
                     static_cast<unsigned int>(selector_random_roll(3))) + 4.0);
-            set_sequence(policy_counter_76a + 1);
-            if (policy_counter_76a == 4)
-                policy_counter_768 = 80;
-            if (policy_counter_76a == 5)
-                policy_counter_768 = 150;
-            if (policy_counter_76a == 6)
-                policy_counter_768 = 240;
+            set_sequence(control_phase + 1);
+            if (control_phase == 4)
+                control_delay = 80;
+            if (control_phase == 5)
+                control_delay = 150;
+            if (control_phase == 6)
+                control_delay = 240;
         }
-        if (policy_counter_76a == 4 && current_action == 720 && sequence_index == 5 &&
-            policy_counter_768 <= 0) {
-            policy_counter_76a = 7;
+        if (control_phase == 4 && current_action == 720 && sequence_index == 5 &&
+            control_delay <= 0) {
+            control_phase = 7;
             set_sequence(4);
-            policy_counter_768 = 80;
+            control_delay = 80;
         }
-        if (policy_counter_76a == 5 && current_action == 720 && sequence_index == 6 &&
-            policy_counter_768 <= 0) {
-            policy_counter_76a = 7;
+        if (control_phase == 5 && current_action == 720 && sequence_index == 6 &&
+            control_delay <= 0) {
+            control_phase = 7;
             set_sequence(4);
-            policy_counter_768 = 80;
+            control_delay = 80;
         }
-        if (policy_counter_76a == 6 && current_action == 720 && sequence_index == 7 &&
-            policy_counter_768 <= 0) {
-            policy_counter_76a = 7;
+        if (control_phase == 6 && current_action == 720 && sequence_index == 7 &&
+            control_delay <= 0) {
+            control_phase = 7;
             set_sequence(4);
-            policy_counter_768 = 80;
+            control_delay = 80;
         }
-        if (policy_counter_76a == 7 && current_action == 720 && sequence_index == 4 &&
-            policy_counter_768 <= 0) {
-            policy_counter_76a = 3;
+        if (control_phase == 7 && current_action == 720 && sequence_index == 4 &&
+            control_delay <= 0) {
+            control_phase = 3;
             set_sequence(2);
-            policy_counter_768 = 30;
+            control_delay = 30;
         }
         return;
     }
@@ -236,25 +236,25 @@ void MarisaControlModeView::update_control_mode()
     case 9:
     case 10:
     case 11: {
-        if (policy_counter_76a == 0) {
+        if (control_phase == 0) {
             if (current_action == 700 || current_action == 0) {
                 set_action(770);
-                policy_counter_76a = 1;
+                control_phase = 1;
                 return;
             }
         }
-        if (policy_counter_76a == 1 && opponent->health > 0 &&
+        if (control_phase == 1 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x_780 = -static_cast<float>(
+            policy_x = -static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
-            policy_y_784 = 12.0f;
-            policy_scale_788 = 0.5f;
+            policy_y = 12.0f;
+            policy_scale = 0.5f;
             set_action(703);
-            policy_counter_76a = 2;
+            control_phase = 2;
             return;
         }
-        if (policy_counter_76a == 2) {
+        if (control_phase == 2) {
             if (opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
@@ -262,33 +262,33 @@ void MarisaControlModeView::update_control_mode()
                         set_action(730);
                     else
                         set_action(732);
-                    policy_counter_76a = 3;
+                    control_phase = 3;
                     return;
                 }
             } else {
-                policy_counter_76a = 1;
+                control_phase = 1;
             }
         }
-        if (policy_counter_76a == 3 && opponent->health > 0 &&
+        if (control_phase == 3 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             if (position_x > 640.0f) facing = -1;
             else facing = 1;
-            policy_x_780 = static_cast<float>(
+            policy_x = static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(5))) + 5.0;
-            policy_y_784 = 12.5f;
-            policy_scale_788 = 0.4f;
+            policy_y = 12.5f;
+            policy_scale = 0.4f;
             set_action(702);
-            policy_counter_76a = 2;
+            control_phase = 2;
             return;
         }
-        if (policy_counter_76a == 4 && opponent->health > 0 &&
+        if (control_phase == 4 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             face_opponent_and_flip_horizontal_velocity();
             if (static_cast<unsigned int>(selector_random_roll(100)) < 50)
                 set_action(730);
             else
                 set_action(732);
-            policy_counter_76a = 3;
+            control_phase = 3;
         }
         return;
     }

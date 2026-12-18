@@ -40,7 +40,7 @@ struct IkuUpdateFighterView {
     signed char work_flag_0;
     unsigned char work_flag_1;
     unsigned char pad_752[0x3a];
-    short word_78c;
+    short expiry_flag;
     unsigned char pad_78e[0x22];
     short word_7b0;
     unsigned char byte_7b2;
@@ -162,7 +162,7 @@ IKU_UPD_CHECK(IkuUpdateFighterView, input_b, 0x6c0);
 IKU_UPD_CHECK(IkuUpdateFighterView, input_c, 0x6c4);
 IKU_UPD_CHECK(IkuUpdateFighterView, work_flag_0, 0x750);
 IKU_UPD_CHECK(IkuUpdateFighterView, work_flag_1, 0x751);
-IKU_UPD_CHECK(IkuUpdateFighterView, word_78c, 0x78c);
+IKU_UPD_CHECK(IkuUpdateFighterView, expiry_flag, 0x78c);
 IKU_UPD_CHECK(IkuUpdateFighterView, word_7b0, 0x7b0);
 IKU_UPD_CHECK(IkuUpdateFighterView, byte_7b2, 0x7b2);
 

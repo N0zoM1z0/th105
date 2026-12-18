@@ -138,14 +138,14 @@ public:
     unsigned char work_flag_0;
     unsigned char work_flag_1;
     unsigned char pad_752[0x12];
-    short word_764;
-    short word_766;
-    short word_768;
-    short word_76a;
-    short word_76c;
+    short control_word_0;
+    short control_word_1;
+    short control_delay;
+    short control_phase;
+    short control_step;
     unsigned char pad_76e[0x32];
-    short word_7a0;
-    short word_7a2;
+    short default_center_x;
+    short default_center_y;
     short word_7a4;
     unsigned char pad_7a6[0x16];
     short word_7bc;
@@ -487,7 +487,7 @@ public:
     }
     __forceinline void finish_story_state() {
         byte_655 = 1; finalize(-1); texture(2, -1); copy_health();
-        word_76c = 0; word_76a = 1; word_766 = 0; word_768 = 0; word_764 = 0; event(23);
+        control_step = 0; control_phase = 1; control_word_1 = 0; control_delay = 0; control_word_0 = 0; event(23);
     }
 };
 
@@ -547,13 +547,13 @@ TH105_YUKARI_CHECK(work_float_1, 0x740);
 TH105_YUKARI_CHECK(work_float_2, 0x744);
 TH105_YUKARI_CHECK(work_flag_0, 0x750);
 TH105_YUKARI_CHECK(work_flag_1, 0x751);
-TH105_YUKARI_CHECK(word_764, 0x764);
-TH105_YUKARI_CHECK(word_766, 0x766);
-TH105_YUKARI_CHECK(word_768, 0x768);
-TH105_YUKARI_CHECK(word_76a, 0x76a);
-TH105_YUKARI_CHECK(word_76c, 0x76c);
-TH105_YUKARI_CHECK(word_7a0, 0x7a0);
-TH105_YUKARI_CHECK(word_7a2, 0x7a2);
+TH105_YUKARI_CHECK(control_word_0, 0x764);
+TH105_YUKARI_CHECK(control_word_1, 0x766);
+TH105_YUKARI_CHECK(control_delay, 0x768);
+TH105_YUKARI_CHECK(control_phase, 0x76a);
+TH105_YUKARI_CHECK(control_step, 0x76c);
+TH105_YUKARI_CHECK(default_center_x, 0x7a0);
+TH105_YUKARI_CHECK(default_center_y, 0x7a2);
 TH105_YUKARI_CHECK(word_7a4, 0x7a4);
 TH105_YUKARI_CHECK(word_7bc, 0x7bc);
 TH105_YUKARI_CHECK(word_7be, 0x7be);

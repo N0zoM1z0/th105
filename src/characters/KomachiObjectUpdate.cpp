@@ -1536,7 +1536,7 @@ void KomachiObjectUpdateView::update_action_state() {
         case 2:
             velocity_y -= D(0.35f);
             if (D(velocity_y) + position_y <= stage_surface_height()) {
-                owner_character->word_78c = 1;
+                owner_character->expiry_flag = 1;
                 position_y = stage_surface_height();
                 velocity_x = 0;
                 velocity_y = 0;

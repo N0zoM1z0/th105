@@ -9,9 +9,9 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
 {
 // Shared source fragment; include only within the matching staging context.
     register short reimu_frame_85;
-    word_7a0 = 0;
+    default_center_x = 0;
     reimu_frame_85 = 85;
-    word_7a2 = static_cast<short>(reimu_frame_85);
+    default_center_y = static_cast<short>(reimu_frame_85);
     if (current_action > 149 && current_action < 159 && !work_flag_1) {
         work_flag_1 = 1;
         // Each call can change owner state. Preserve the three later action
@@ -1268,10 +1268,10 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_x = static_cast<float>(work_short_0 * static_cast<double>(0.0025f));
             velocity_y = static_cast<float>(static_cast<float>(-static_cast<int>(work_short_1)) * static_cast<double>(0.0025f));
             acceleration_y = 0.25f;
-            word_7a0 = 0;
-            word_7a2 = static_cast<short>(reimu_frame_85);
-            center_x = static_cast<float>(word_7a0);
-            center_y = static_cast<float>(word_7a2);
+            default_center_x = 0;
+            default_center_y = static_cast<short>(reimu_frame_85);
+            center_x = static_cast<float>(default_center_x);
+            center_y = static_cast<float>(default_center_y);
         }
         return;
         case 145:
@@ -9380,9 +9380,9 @@ reimu_complete_action0_619:
         if (advance_frame_and_dispatch())
             set_action(700);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
-            velocity_x = field_780;
-            velocity_y = field_784;
-            acceleration_y = field_788;
+            velocity_x = policy_x;
+            velocity_y = policy_y;
+            acceleration_y = policy_scale;
         }
         if (sequence_index == 3 && sequence_time >= 20) {
             next_sequence_block();
@@ -9558,9 +9558,9 @@ reimu_complete_action0_619:
         if (advance_frame_and_dispatch())
             set_action(700);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
-            velocity_x = field_780;
-            velocity_y = field_784;
-            acceleration_y = field_788;
+            velocity_x = policy_x;
+            velocity_y = policy_y;
+            acceleration_y = policy_scale;
         }
         if (sequence_index == 3 && sequence_time >= 20) {
             next_sequence_block();
@@ -10163,11 +10163,11 @@ reimu_complete_action0_619:
             finalize_sequence_entry(-1);
             publish_texture_state(6, -1);
             copy_action_word_176_to_174();
-            word_76c = 0;
-            word_76a = 1;
-            word_766 = 0;
-            word_768 = 0;
-            word_764 = 0;
+            control_step = 0;
+            control_phase = 1;
+            control_word_1 = 0;
+            control_delay = 0;
+            control_word_0 = 0;
             dispatch_indexed_event_member(23);
         }
         return;
