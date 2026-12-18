@@ -529,3 +529,23 @@ advances is `hand`; the owned-object manager at +0x658 is `object_manager`.
 
 Oracles: every game function body is unchanged; the affected units outside
 the game link replay exact.
+
+### Character declares the fighter state it owns — 2026-12-18
+
+Question: can the RTTI class `Character` describe the fighter fields that so
+far only the `Fighter` overlay and the views named?
+
+`Character` replaced three padding blocks with the fields the earlier
+batches established: +0x47C…+0x4EF (health bar target, landing slide, spirit,
+time stop, guard, combo, limit, invulnerability and graze timers, weather
+seal, weather copy, multipliers, KO state), the skill card table at +0x624
+and the input block +0x6B4…+0x70F (current axes and buttons, the previous
+frame's record, release counts), and named the body overlap and corner
+pushback at +0x6A4…+0x6AC. Offsets are asserted at +0x47C, +0x482, +0x4B8,
++0x4ED, +0x624, +0x6AC, +0x6B4, +0x6D4 and +0x708. `Character` and `Fighter`
+still differ in a few types (`skill_levels` is unsigned in one and signed in
+the other; +0x4F0 and +0x55C are typed by different helper classes), which
+blocks folding `Fighter` into `Character` for now.
+
+Oracles: every game function body is unchanged; the affected units outside
+the game link replay exact.
