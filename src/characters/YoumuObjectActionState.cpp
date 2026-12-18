@@ -3,7 +3,7 @@
 #include "characters/YoumuObjectActionState.hpp"
 namespace th105 {
 #define D(v) static_cast<double>(v)
-#define MOVE() motion_004.set_components(spawn_params[0],spawn_params[1])
+#define MOVE() sprite_state.set_components(spawn_params[0],spawn_params[1])
 #define STEP() do { position_x+=facing*velocity_x; position_y+=velocity_y; } while(0)
 #define FRAME_EXIT() do { if(advance_frame()) retire(); return; } while(0)
 #define RETIRE() do { retire(); return; } while(0)
@@ -303,7 +303,7 @@ void YoumuObjectUpdateView::update_action_state()
  case 853:
   if(collision_result==5) RETIRE();
   if(sequence_index==1) {
-   motion_004.set_components(spawn_params[0],100); scale_x+=D(0.2f); scale_y-=D(0.1f);
+   sprite_state.set_components(spawn_params[0],100); scale_x+=D(0.2f); scale_y-=D(0.1f);
    if(scale_y<=0.0f) RETIRE(); STEP();
   }
   if(sequence_index==3) {
@@ -331,7 +331,7 @@ void YoumuObjectUpdateView::update_action_state()
    scale_y=scale_x=static_cast<float>(field_374+scale_x); field_374*=D(0.9f);
    if(color_alpha>5) color_alpha-=5; else RETIRE(); break;
   case 2:
-   motion_004.set_components(spawn_params[0],6); scale_x+=D(0.05f); scale_y*=D(0.99f);
+   sprite_state.set_components(spawn_params[0],6); scale_x+=D(0.05f); scale_y*=D(0.99f);
    if(sequence_time>=10) { if(color_alpha>5) color_alpha-=5; else RETIRE(); }
    STEP(); break;
   }

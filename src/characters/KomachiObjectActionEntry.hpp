@@ -38,7 +38,7 @@ public:
     void *spawn_unparented(int action, float x, float y, unsigned char facing,
                            int layer, const unsigned *words, int count);
 
-    KomachiEntryMotionView motion_004;
+    KomachiEntryMotionView sprite_state;
     unsigned char pad_005[0xe7];
     float position_x;
     float position_y;

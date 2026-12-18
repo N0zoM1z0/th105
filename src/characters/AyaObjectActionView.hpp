@@ -44,7 +44,7 @@ public:
     virtual void render_color_mode();
     virtual void initialize_action_entry();
 
-    AnimationSpriteState sprite_004;
+    AnimationSpriteState sprite_state;
     unsigned int state_130;
     unsigned char screen_space;
     unsigned char render_to_battle;
@@ -133,7 +133,7 @@ public:
 };
 
 typedef char AyaObjectAction_sprite_004_offset[
-    offsetof(AyaObjectActionView, sprite_004) == 0x4 ? 1 : -1];
+    offsetof(AyaObjectActionView, sprite_state) == 0x4 ? 1 : -1];
 typedef char AyaObjectAction_action_id_13c_offset[
     offsetof(AyaObjectActionView, current_action) == 0x13c ? 1 : -1];
 typedef char AyaObjectAction_sequence_index_13e_offset[

@@ -10,7 +10,7 @@ namespace th105 {
 
 #define D(v) static_cast<double>(v)
 #define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-#define MOVE() motion_004.set_components(spawn_params[0], spawn_params[1])
+#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
 #define STEP() do { position_x += facing * velocity_x; position_y += velocity_y; } while (0)
 #define SCALE(v) scale_y = scale_x = static_cast<float>(v)
 #define FADE(t, d) do { if (color_alpha >= (t)) color_alpha -= (d); else { retire(); return; } } while (0)
@@ -566,7 +566,7 @@ void TenshiObjectUpdateView::update_action_state()
                         return;
                     }
                 }
-                motion_004 . set_components(0, 5);
+                sprite_state . set_components(0, 5);
                 field_378 += facing*velocity_x;
                 field_37c += velocity_y;
                 field_374 *= D(0.9f);

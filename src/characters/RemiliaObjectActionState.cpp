@@ -6,7 +6,7 @@
 namespace th105 {
 
 #define D(v) static_cast<double>(v)
-#define MOVE() motion_004.set_components(spawn_params[0], spawn_params[1])
+#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
 #define SPAWN(a, l, c) spawn_unparented(a, position_x, position_y, facing, l, reinterpret_cast<const unsigned *>(payload), c)
 #define SPAWN_AT(a, x, y, l, c) spawn_unparented(a, x, y, facing, l, reinterpret_cast<const unsigned *>(payload), c)
 #define OUTSIDE(xhi, xlo, yhi, ylo) (position_x > xhi || position_x < xlo || position_y > yhi || position_y < ylo)

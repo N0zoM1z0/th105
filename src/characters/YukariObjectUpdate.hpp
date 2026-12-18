@@ -108,7 +108,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    YukariUpdateMotionView motion_004;
+    YukariUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -220,7 +220,7 @@ YUKARI_UPD_CHECK(YukariUpdateOwnerView, word_7bc, 0x7bc);
 typedef char Check_YukariLifetimeBase_size[sizeof(YukariLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_YukariAttackBase_size[sizeof(YukariAttackBase) == 0x330 ? 1 : -1];
 
-YUKARI_UPD_CHECK(YukariObjectUpdateView, motion_004, 0x004);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, sprite_state, 0x004);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, position_x, 0x0ec);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, position_y, 0x0f0);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, velocity_x, 0x0f4);

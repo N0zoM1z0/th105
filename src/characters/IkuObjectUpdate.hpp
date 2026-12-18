@@ -73,7 +73,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    IkuUpdateMotionView motion_004;
+    IkuUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -169,7 +169,7 @@ IKU_UPD_CHECK(IkuUpdateFighterView, byte_7b2, 0x7b2);
 typedef char Check_IkuLifetimeBase_size[sizeof(IkuLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_IkuAttackBase_size[sizeof(IkuAttackBase) == 0x330 ? 1 : -1];
 
-IKU_UPD_CHECK(IkuObjectUpdateView, motion_004, 0x004);
+IKU_UPD_CHECK(IkuObjectUpdateView, sprite_state, 0x004);
 IKU_UPD_CHECK(IkuObjectUpdateView, position_x, 0x0ec);
 IKU_UPD_CHECK(IkuObjectUpdateView, velocity_y, 0x0f8);
 IKU_UPD_CHECK(IkuObjectUpdateView, facing, 0x104);

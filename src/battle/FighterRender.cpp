@@ -6,7 +6,7 @@
 namespace th105 {
 struct FighterRenderView {
  void *vptr;
- AnimationSpriteState sprite_004;
+ AnimationSpriteState sprite_state;
  unsigned char pad_130[0x28];
  const FrameData *frame_158;
  unsigned char pad_15c[0x14];
@@ -27,29 +27,29 @@ void FighterRenderView::render()
 {
     const float &frame_x = static_cast<short>(frame_158->pivot_x_bits_04);
     const float &frame_y = static_cast<short>(frame_158->pivot_y_bits_06);
-    sprite_004.sprite.reset_transform();
-    sprite_004.sprite.scale_x(static_cast<float>(sprite_004.facing));
-    sprite_004.sprite.scale_x(sprite_004.scale_x,
-        static_cast<float>((frame_x+sprite_004.center_x)*sprite_004.facing));
-    sprite_004.sprite.scale_y(sprite_004.scale_y,
-        static_cast<float>(frame_y-sprite_004.center_y));
-    sprite_004.sprite.rotate_xyz(sprite_004.rotation_x,sprite_004.rotation_y,
-        static_cast<float>(sprite_004.rotation_z*sprite_004.facing),
-        static_cast<float>((frame_x+sprite_004.center_x)*sprite_004.facing),
-        static_cast<float>(frame_y-sprite_004.center_y),0.0f);
-    sprite_004.sprite.translate(static_cast<float>(-sprite_004.facing*frame_x),-frame_y,0.0f);
+    sprite_state.sprite.reset_transform();
+    sprite_state.sprite.scale_x(static_cast<float>(sprite_state.facing));
+    sprite_state.sprite.scale_x(sprite_state.scale_x,
+        static_cast<float>((frame_x+sprite_state.center_x)*sprite_state.facing));
+    sprite_state.sprite.scale_y(sprite_state.scale_y,
+        static_cast<float>(frame_y-sprite_state.center_y));
+    sprite_state.sprite.rotate_xyz(sprite_state.rotation_x,sprite_state.rotation_y,
+        static_cast<float>(sprite_state.rotation_z*sprite_state.facing),
+        static_cast<float>((frame_x+sprite_state.center_x)*sprite_state.facing),
+        static_cast<float>(frame_y-sprite_state.center_y),0.0f);
+    sprite_state.sprite.translate(static_cast<float>(-sprite_state.facing*frame_x),-frame_y,0.0f);
     if(hit_stop>0 && is_state_13c_in_32_95(reinterpret_cast<Fighter *>(this)))
-        sprite_004.sprite.translate(static_cast<float>(sprite_004.position_x+(2-4*(hit_stop%2))),
-            -sprite_004.position_y,0.0f);
+        sprite_state.sprite.translate(static_cast<float>(sprite_state.position_x+(2-4*(hit_stop%2))),
+            -sprite_state.position_y,0.0f);
     else
-        sprite_004.sprite.translate(sprite_004.position_x,-sprite_004.position_y,0.0f);
+        sprite_state.sprite.translate(sprite_state.position_x,-sprite_state.position_y,0.0f);
     if(hit_stop==0 && opponent->time_stop==0) {
-        history_674.enqueue_45ad40(&sprite_004.sprite,2);
+        history_674.enqueue_45ad40(&sprite_state.sprite,2);
         if(countdown_670<=0) {
             history_674.pop_front_if_any();
             history_674.pop_front_if_any();
         }
     }
-    g_battle_background_layout.transform_sprite(&sprite_004.sprite);
+    g_battle_background_layout.transform_sprite(&sprite_state.sprite);
 }
 }

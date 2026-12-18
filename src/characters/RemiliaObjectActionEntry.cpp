@@ -27,7 +27,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             remaining_hits = 1;
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
             rotation_z = spawn_params[0];
             float payload[3];
             payload[0] = spawn_params[0];
@@ -41,14 +41,14 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 2 || sequence_index == 3) {
             rotation_z = random_float(360);
             scale_y = scale_x = random_float(10) * 0.05f + 1.0f;
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
         }
         return;
     case 801:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             remaining_hits = 10;
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
             rotation_z = spawn_params[0];
         }
         return;
@@ -82,7 +82,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             replace_secondary(991, 10.0f, 20, 1, 2);
             remaining_hits = 2;
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 2) {
@@ -107,7 +107,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         skill_index = 9;
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
         return;
     case 820:
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -322,7 +322,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
             return;
         case 7:
             remaining_hits = 1;
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
             return;
         case 8:
             rotation_z = spawn_params[0];
@@ -344,13 +344,13 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0 || sequence_index == 5) {
             remaining_hits = 1;
             rotation_z = spawn_params[0];
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index == 1) {
             color_alpha = 0;
             remaining_hits = 0;
             rotation_z = spawn_params[0];
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index == 2) {
             field_370 = 1.0f;
@@ -372,7 +372,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 3) {
             remaining_hits = 1;
             rotation_z = spawn_params[0];
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index == 5)
             scale_y = scale_x = random_float(15) * 0.1f + 0.25f;

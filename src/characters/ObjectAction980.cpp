@@ -37,7 +37,7 @@ public:
 
     void continue_action_980();
 
-    AnimationSpriteState sprite_004;
+    AnimationSpriteState sprite_state;
     unsigned char unknown_130[0x0c];
     short current_action;
     short sequence_index;
@@ -92,9 +92,9 @@ void ObjectAction980View::continue_action_980()
 
         ObjectAction980OwnerView *const owner = owner_character;
         state_364 = static_cast<short>(
-            static_cast<int>(sprite_004.position_x - owner->position_x));
+            static_cast<int>(sprite_state.position_x - owner->position_x));
         state_366 = static_cast<short>(
-            static_cast<int>(sprite_004.position_y - owner->position_y));
+            static_cast<int>(sprite_state.position_y - owner->position_y));
     }
 
     if (sequence_index == 1) {
@@ -104,8 +104,8 @@ void ObjectAction980View::continue_action_980()
         float const scale =
             unsigned_random_as_float(5) * 0.01f + 0.2f;
         reinterpret_cast<unsigned char *>(this)[0x113] = 0;
-        sprite_004.scale_x = scale;
-        sprite_004.scale_y = scale;
+        sprite_state.scale_x = scale;
+        sprite_state.scale_y = scale;
         state_370 = 0.0f;
     }
 }

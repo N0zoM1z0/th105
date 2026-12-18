@@ -5,7 +5,7 @@
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() motion_004.set_components(spawn_params[0], spawn_params[1])
+#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
 #define SPAWN(a, l, c) spawn_parented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
 #define UNSPAWN(a, l, c) spawn_unparented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
 #define SCALE(n, factor, base) scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + static_cast<double>(base))

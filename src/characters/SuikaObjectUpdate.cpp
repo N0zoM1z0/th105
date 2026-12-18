@@ -110,7 +110,7 @@ void SuikaObjectUpdateView::update_action_state()
                 rotation_z = field_370+rotation_z;
                 spawn_params[1] -= 0.5;
                 if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (color_alpha <= 8) {
                     retire();
                     return;
@@ -196,7 +196,7 @@ void SuikaObjectUpdateView::update_action_state()
                     return;
                 }
                 if (spawn_params[1] > 2.0f) spawn_params[1] -= 1.0;
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (remaining_hits <= 0 || sequence_time >= 60) {
                     remaining_hits = 0;
                     scale_x *= static_cast<double>(0.85f);
@@ -220,7 +220,7 @@ void SuikaObjectUpdateView::update_action_state()
             }
             if (sequence_index == 4) {
                 spawn_params[1] *= static_cast<double>(0.95f);
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (color_alpha <= 20) {
                     retire();
                     return;
@@ -297,7 +297,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
             }
             if (sequence_index == 4) {
                 if (emit_repeated(1, 3, 5)) {
@@ -368,7 +368,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 if (sequence_index == 1) {
                     spawn_params[1] *= static_cast<double>(0.9f);
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 10) {
                         retire();
                         return;
@@ -820,7 +820,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 break;
             case 5:
                 spawn_params[1] *= static_cast<double>(0.85f);
@@ -841,7 +841,7 @@ void SuikaObjectUpdateView::update_action_state()
                 {
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] <= 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (spawn_params[1] <= 6.0f) {
                         if (color_green >= 15) {
                             color_green -= 15;
@@ -1039,7 +1039,7 @@ void SuikaObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
                     field_374 += velocity_y;
                     position_x = parent_object->position_x+field_370;
@@ -1149,7 +1149,7 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     color_alpha -= 15;
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.96f);
                 if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                 MOVE();
@@ -1168,7 +1168,7 @@ void SuikaObjectUpdateView::update_action_state()
             }
             if (sequence_index == 2) {
                 spawn_params[1] *= static_cast<double>(0.9f);
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (color_alpha < 10) {
                     retire();
                     return;
@@ -1232,7 +1232,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y = field_374+velocity_y;
                     if (sequence_time >= 2) {
                         if (color_alpha < 10) {
@@ -1250,7 +1250,7 @@ void SuikaObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 {
                     spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
@@ -1276,7 +1276,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
                             retire();
@@ -1295,7 +1295,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (sequence_time <= 10) {
                         if (color_alpha <= 220) color_alpha += 30;
                         else color_alpha = 255;
@@ -1644,7 +1644,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y = field_374+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
@@ -1893,7 +1893,7 @@ void SuikaObjectUpdateView::update_action_state()
                         } else word_364 = 2;
                     }
                     if (word_364 == 1) {
-                        motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         MOVE();
                         double currentY = position_y;
                         if (stage_surface_height() >= currentY || remaining_hits <= 0) {
@@ -2231,7 +2231,7 @@ void SuikaObjectUpdateView::update_action_state()
             case 2:
                 {
                     spawn_params[1] *= static_cast<double>(0.95f);
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 4) {
                         retire();
                         return;
@@ -2293,7 +2293,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 6;
                 break;
             case 5:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (owner_character->health <= 0) {
                     retire();
                     return;
@@ -2348,7 +2348,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 break;
             }
             if (advance_frame()) {
@@ -2378,7 +2378,7 @@ void SuikaObjectUpdateView::update_action_state()
             case 1:
                 advance_phase(0);
                 turn_heading(0.0f, 360.0f, 100.0f);
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (sequence_time >= 300) {
                     retire();
                     return;
@@ -2395,7 +2395,7 @@ void SuikaObjectUpdateView::update_action_state()
                 MOVE();
                 break;
             case 2:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 {
                     spawn_params[1] -= static_cast<double>(0.1f);
                     if (spawn_params[1] <= 0.0f) spawn_params[1] = 0.0f;
@@ -2419,7 +2419,7 @@ void SuikaObjectUpdateView::update_action_state()
             case 3:
                 {
                     spawn_params[1] *= static_cast<double>(0.9f);
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 10) {
                         retire();
                         return;
@@ -2563,7 +2563,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y = field_374+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
@@ -2729,7 +2729,7 @@ void SuikaObjectUpdateView::update_action_state()
                     spawn_params[1] *= static_cast<double>(0.9f);
                     rotation_z += field_370;
                     field_370 *= static_cast<double>(0.98f);
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 5) {
                         retire();
                         return;
@@ -2781,7 +2781,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 {
                     spawn_params[1] *= static_cast<double>(0.9f);
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 }
                 MOVE();
                 break;
@@ -2793,7 +2793,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 20;
                 color_green -= 20;
                 color_blue -= 20;
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 MOVE();
                 break;
             }
@@ -2913,7 +2913,7 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     if (word_364 == 1) {
                         spawn_params[1] *= static_cast<double>(0.98f);
-                        motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         if (spawn_params[1] <= 0.1f) {
                             next_sequence_block();
                             velocity_x = 0.0f;
@@ -3213,7 +3213,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y = field_374+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
@@ -3311,7 +3311,7 @@ void SuikaObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                motion_004 . set_components(0.0f, spawn_params[1]);
+                sprite_state . set_components(0.0f, spawn_params[1]);
                 if (sequence_time%20 == 0) {
                     float packet[3];
                     switch (g_battle_difficulty) {
@@ -3374,7 +3374,7 @@ void SuikaObjectUpdateView::update_action_state()
             case 2:
                 {
                     spawn_params[1] *= static_cast<double>(0.95f);
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 4) {
                         retire();
                         return;
@@ -3466,7 +3466,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
             }
             if (sequence_index == 4) {
                 advance_six(5);
@@ -3514,7 +3514,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y = field_374+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
@@ -3558,7 +3558,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y = field_374+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
@@ -3579,7 +3579,7 @@ void SuikaObjectUpdateView::update_action_state()
                     packet[2] = 2.0f;
                     spawn_unparented(930, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*(packet[1]*5.0)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*(packet[1]*5.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.96f);
                 if (sequence_time >= 45) {
                     retire();
@@ -3607,7 +3607,7 @@ void SuikaObjectUpdateView::update_action_state()
                 if (word_364 == 1) {
                     spawn_params[1] = 0.1f;
                     turn_heading(0.0f, 360.0f, 100.0f);
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (collision_result != 0) {
                         scale_x *= 2.0;
                         scale_y *= 2.0;
@@ -3900,7 +3900,7 @@ void SuikaObjectUpdateView::update_action_state()
                     color_alpha -= 10;
                     color_blue -= 10;
                     color_green -= 10;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     break;
                 case 5:
                     spawn_params[1] *= static_cast<double>(0.85f);
@@ -3921,7 +3921,7 @@ void SuikaObjectUpdateView::update_action_state()
                     {
                         spawn_params[1] -= 0.25;
                         if (spawn_params[1] <= 1.0f) spawn_params[1] = 1.0f;
-                        motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         if (spawn_params[1] <= 6.0f) {
                             if (color_green >= 15) {
                                 color_green -= 15;
@@ -4125,7 +4125,7 @@ void SuikaObjectUpdateView::update_action_state()
                             retire();
                             return;
                         }
-                        motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
                         field_374 += velocity_y;
                         position_x = parent_object->position_x+field_370;
@@ -4361,7 +4361,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y = field_374+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
@@ -4383,7 +4383,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y = field_374+velocity_y;
                     if (sequence_time >= 2) {
                         if (color_alpha < 12) {

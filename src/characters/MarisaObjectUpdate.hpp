@@ -87,7 +87,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    MarisaUpdateMotionView motion_004;
+    MarisaUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -192,7 +192,7 @@ MARISA_UPD_CHECK(MarisaSpawnOwnerView, word_7a6, 0x7a6);
 MARISA_UPD_CHECK(MarisaSpawnOwnerView, word_7a8, 0x7a8);
 MARISA_UPD_CHECK(MarisaSpawnOwnerView, field_7ac, 0x7ac);
 
-MARISA_UPD_CHECK(MarisaObjectUpdateView, motion_004, 0x004);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, sprite_state, 0x004);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, position_x, 0x0ec);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, position_y, 0x0f0);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, velocity_x, 0x0f4);

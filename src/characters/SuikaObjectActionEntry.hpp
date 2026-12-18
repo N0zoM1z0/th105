@@ -38,7 +38,7 @@ public:
     void *spawn_unparented(int action, float x, float y, unsigned char facing,
                            int layer, const unsigned *words, int count);
 
-    SuikaEntryMotionView motion_004;
+    SuikaEntryMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -83,7 +83,7 @@ public:
     short word_386;
 };
 
-typedef char CheckSuikaObj_motion_004[offsetof(SuikaObjectEntryView, motion_004) == 0x004 ? 1 : -1];
+typedef char CheckSuikaObj_motion_004[offsetof(SuikaObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckSuikaObj_x_ec[offsetof(SuikaObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckSuikaObj_facing_104[offsetof(SuikaObjectEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckSuikaObj_color_111[offsetof(SuikaObjectEntryView, color_111) == 0x111 ? 1 : -1];

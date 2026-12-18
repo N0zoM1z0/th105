@@ -51,7 +51,7 @@ public:
                            int bands, int blend);
     void replace_auxiliary(short resource);
 
-    RemiliaEntryMotionView motion_004;
+    RemiliaEntryMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -100,7 +100,7 @@ public:
 typedef char CheckRemiliaAux_x_e8[offsetof(RemiliaAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
 typedef char CheckRemiliaAux_scale_x_f8[offsetof(RemiliaAuxiliaryView, scale_x_f8) == 0xf8 ? 1 : -1];
 typedef char CheckRemiliaAux_facing_104[offsetof(RemiliaAuxiliaryView, facing) == 0x104 ? 1 : -1];
-typedef char CheckRemiliaObj_motion_004[offsetof(RemiliaObjectEntryView, motion_004) == 0x004 ? 1 : -1];
+typedef char CheckRemiliaObj_motion_004[offsetof(RemiliaObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckRemiliaObj_x_ec[offsetof(RemiliaObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckRemiliaObj_facing_104[offsetof(RemiliaObjectEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckRemiliaObj_field_108[offsetof(RemiliaObjectEntryView, center_x) == 0x108 ? 1 : -1];

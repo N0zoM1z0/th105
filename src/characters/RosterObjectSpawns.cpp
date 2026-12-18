@@ -55,9 +55,9 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
                                                                               \
     object->state_158.related_object = related;                                  \
     object->state_158.opponent = related->state_158.opponent;           \
-    object->effect_000.position_x = x;                                      \
-    object->effect_000.facing = facing;                            \
-    object->effect_000.position_y = y;                                      \
+    object->sprite_state.position_x = x;                                      \
+    object->sprite_state.facing = facing;                            \
+    object->sprite_state.position_y = y;                                      \
                                                                               \
     object->draw_layer = draw_layer;                                            \
     object->set_action(action_id);                                            \

@@ -80,7 +80,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    UdongeUpdateMotionView motion_004;
+    UdongeUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -188,7 +188,7 @@ UDONGE_UPD_CHECK(UdongeUpdateOwnerView, field_7b0, 0x7b0);
 typedef char Check_UdongeLifetimeBase_size[sizeof(UdongeLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_UdongeAttackBase_size[sizeof(UdongeAttackBase) == 0x330 ? 1 : -1];
 
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, motion_004, 0x004);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, sprite_state, 0x004);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, position_x, 0x0ec);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, velocity_y, 0x0f8);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, acceleration_y, 0x100);

@@ -212,3 +212,13 @@ fields from +0x364 stay to be named.
 
 Oracles: every game function body is unchanged; the four affected units
 outside the game link replay exact.
+
+### Sprite state member — 2026-12-18
+
+The `AnimationSpriteState` subobject that every animated object carries at
++0x4 (`AnimationObjectBase::effect_000`, the views' `sprite_004` and the
+object views' per-character `motion_004` overlays of it) is now
+`sprite_state` everywhere, so its fields read `sprite_state.position_x`,
+`sprite_state.scale_x` and so on. The same name `sprite_004` on menu and
+scenario sprites (a `CSprite`) is untouched. Oracles: every game function
+body is unchanged; the six affected units outside the game link replay exact.

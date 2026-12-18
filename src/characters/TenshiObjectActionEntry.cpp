@@ -5,7 +5,7 @@
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() motion_004.set_components(spawn_params[0], spawn_params[1])
+#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
 #define SPAWN(a, x, y, l) spawn_parented(a, x, y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), 3)
 #define UNSPAWN(a, l) spawn_unparented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), 3)
 
@@ -468,7 +468,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = 1.5f;
             word_364 = static_cast<short>(static_cast<int>(spawn_params[0]));
             remaining_hits = 1;
-            motion_004.set_components(-90, spawn_params[1]);
+            sprite_state.set_components(-90, spawn_params[1]);
             replace_auxiliary(990);
             aux_sprite->x_e8 = position_x;
             aux_sprite->y_ec = stage_height();

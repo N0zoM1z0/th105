@@ -67,7 +67,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    KomachiUpdateMotionView motion_004;
+    KomachiUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -150,7 +150,7 @@ KOMACHI_UPD_CHECK(KomachiUpdateOwnerView, field_7a8, 0x7a8);
 typedef char Check_KomachiLifetimeBase_size[sizeof(KomachiLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_KomachiAttackBase_size[sizeof(KomachiAttackBase) == 0x330 ? 1 : -1];
 
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, motion_004, 0x004);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, sprite_state, 0x004);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, position_x, 0x0ec);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, position_y, 0x0f0);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, velocity_x, 0x0f4);

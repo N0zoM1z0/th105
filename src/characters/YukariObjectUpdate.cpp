@@ -6,7 +6,7 @@
 namespace th105 {
 #define D(v) static_cast<double>(v)
 #define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-#define MOVE() motion_004.set_components(spawn_params[0],spawn_params[1])
+#define MOVE() sprite_state.set_components(spawn_params[0],spawn_params[1])
 #define STEP() do {position_x+=facing*velocity_x;position_y+=velocity_y;}while(0)
 #define SCALE(v) scale_y=scale_x=static_cast<float>(v)
 #define FADE(t,d) do {if(color_alpha>=t)color_alpha-=d;else{retire();return;}}while(0)
@@ -414,7 +414,7 @@ void YukariObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    motion_004 . set_components(spawn_params[0], static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*10.0+20.0));
+                    sprite_state . set_components(spawn_params[0], static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*10.0+20.0));
                     advance_six(0);
                     if (remaining_hits <= 0) FADE(5, 5);
                     if (position_x > 1680.0 || position_x < -400.0) {
@@ -790,7 +790,7 @@ void YukariObjectUpdateView::update_action_state()
                 field_370 += D(0.3f);
                 double limit = 2.0+owner_character->byte_60a*2.0;
                 if (field_370 >= limit) field_370 = static_cast<float>(limit);
-                motion_004 . set_components(spawn_params[0], field_370);
+                sprite_state . set_components(spawn_params[0], field_370);
                 STEP();
             }
             break;
@@ -1162,7 +1162,7 @@ void YukariObjectUpdateView::update_action_state()
                 SCALE(scale_x+D(0.025f));
                 rotation_z -= 5.0;
                 COLORFADE(10, 10);
-                motion_004 . set_components(-30, 3);
+                sprite_state . set_components(-30, 3);
                 STEP();
             }
             break;
@@ -1403,14 +1403,14 @@ void YukariObjectUpdateView::update_action_state()
             SCALE(scale_x+D(0.025f));
             rotation_z -= 5.0;
             COLORFADE(10, 10);
-            motion_004 . set_components(-30, 10);
+            sprite_state . set_components(-30, 10);
             STEP();
             break;
         case 3:
             SCALE(scale_x-D(0.025f));
             rotation_z += 5.0;
             COLORFADE(10, 10);
-            motion_004 . set_components(-30, -10);
+            sprite_state . set_components(-30, -10);
             STEP();
             break;
         case 4:

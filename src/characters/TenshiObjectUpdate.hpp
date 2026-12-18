@@ -126,7 +126,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    TenshiUpdateMotionView motion_004;
+    TenshiUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -253,7 +253,7 @@ TENSHI_UPD_CHECK(TenshiUpdateFighterView, word_840, 0x840);
 typedef char Check_TenshiLifetimeBase_size[sizeof(TenshiLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_TenshiAttackBase_size[sizeof(TenshiAttackBase) == 0x330 ? 1 : -1];
 
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, motion_004, 0x004);
+TENSHI_UPD_CHECK(TenshiObjectUpdateView, sprite_state, 0x004);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, position_x, 0x0ec);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, velocity_y, 0x0f8);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, facing, 0x104);

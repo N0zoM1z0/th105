@@ -20,7 +20,7 @@ case 800: {
         word_364 = 0;
     }
     ++word_364;
-    motion_004.set_components(spawn_params[0], static_cast<float>(spawn_params[1] + word_364 * 0.2f));
+    sprite_state.set_components(spawn_params[0], static_cast<float>(spawn_params[1] + word_364 * 0.2f));
     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 || position_y < -100.0)
         RETIRE();
     switch (sequence_index) {
@@ -73,7 +73,7 @@ case 800: {
         break;
     }
     case 7:
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1] -= 0.4f;
         if (spawn_params[1] < 0.5) spawn_params[1] = 0.5f;
         position_x = facing*velocity_x+position_x;
@@ -106,7 +106,7 @@ case 801: {
     case 0: {
         if (collision_result==5 || emit_repeated(0,3,5)) RETIRE();
         spawn_params[1] += 0.5;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         rotation_z += 10.0;
         const double pulse = lookup_orientation_sine_quantized_abs(static_cast<float>(10*sequence_time))*0.5;
         const double next_scale = pulse+1.0;
@@ -143,7 +143,7 @@ case 801: {
     case 1: {
         if (collision_result==5 || emit_repeated(0,3,5)) RETIRE();
         spawn_params[1] += 0.5;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         rotation_z += 10.0;
         float scale = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(10*sequence_time))*0.5+1.0);
         scale_x=scale; scale_y=scale;
@@ -217,7 +217,7 @@ case 801: {
         }
         break;
     case 5:
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]-=0.4f;
         if (spawn_params[1]<0.5) spawn_params[1]=0.5f;
         MOVE();
@@ -289,7 +289,7 @@ case 802: {
         }
         break;
     case 2:
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]-=0.75;
         if(spawn_params[1]<0.25) spawn_params[1]=0.25f;
         field_370*=0.995f;
@@ -300,7 +300,7 @@ case 802: {
         if(color_red>=10) {color_red-=10;color_green-=10;}
         break;
     case 3:
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]-=0.25;
         if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
         field_370*=0.995f;
@@ -350,7 +350,7 @@ case 803: {
 case 804: {
 
     if(sequence_index==0) {
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         position_x=facing*velocity_x+position_x;
         position_y+=velocity_y;
         float scale=static_cast<float>(RF(60)*static_cast<double>(0.01f)+0.7f);
@@ -380,7 +380,7 @@ case 804: {
 }
 case 810: {
 
-    motion_004.set_components(spawn_params[0],spawn_params[1]);
+    sprite_state.set_components(spawn_params[0],spawn_params[1]);
     spawn_params[1]-=0.5;
     if(spawn_params[1]<0.0) spawn_params[1]=0.0f;
     rotation_z+=8.0;
@@ -411,7 +411,7 @@ case 811: {
         break;
     case 1:
         spawn_params[1]*=0.9f;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         MOVE();
         break;
     case 2:
@@ -424,7 +424,7 @@ case 811: {
         }
         break;
     case 3:
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]-=0.5;
         if(spawn_params[1]<0.0) spawn_params[1]=0.0f;
         scale_x*=0.95f;scale_y=scale_x;
@@ -442,7 +442,7 @@ case 811: {
         color_alpha-=20;color_red-=20;color_green-=20;
         break;
     case 5:
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]-=0.5;
         if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
         position_x=facing*velocity_x+position_x;
@@ -522,7 +522,7 @@ case 817: {
         }
         if(sequence_time<15 && remaining_hits>0) {
             spawn_params[1]*=0.9f;
-            motion_004.set_components(spawn_params[0],spawn_params[1]);
+            sprite_state.set_components(spawn_params[0],spawn_params[1]);
             MOVE();
             break;
         }
@@ -561,7 +561,7 @@ case 817: {
         color_alpha-=20;color_red-=20;color_green-=20;
         break;
     case 5: {
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]-=0.5;
         if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
         double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
@@ -730,7 +730,7 @@ case 820: {
         }
         break;
     case 5:
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]-=0.5;
         if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
         position_x=facing*velocity_x+position_x;
@@ -873,7 +873,7 @@ case 822: {
         }
         else if(state==2) {
             if(word_366==0) WAVE(32);
-            motion_004.set_components(spawn_params[0],spawn_params[1]);
+            sprite_state.set_components(spawn_params[0],spawn_params[1]);
             if(word_366%4==0) {
                 float packet[3]={0.0f,0.0f,13.0f};
                 spawn_unparented(822,position_x,position_y,static_cast<unsigned char>(facing),-1,packet,3);
@@ -922,7 +922,7 @@ case 822: {
             }
             RETIRE();
         }
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1280.0 || position_y<-200.0) RETIRE();
         break;
     }
@@ -942,7 +942,7 @@ case 822: {
     case 10: {
 
         scale_x*=0.95f;scale_y+=0.15f;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]*=0.9f;
         if(color_alpha>=20) {color_alpha-=20;color_red-=20;color_green-=20;} else RETIRE();
         break;
@@ -981,7 +981,7 @@ case 825: {
         }
 
         rotation_z+=8.0;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[0]*=0.98f;spawn_params[1]+=0.75;
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-100.0) RETIRE();
         if(frame_timer<=45 && collision_result==0) {MOVE();FINISH();}
@@ -1262,7 +1262,7 @@ case 827: {
         if(color_alpha<10) RETIRE();color_alpha-=10;
         spawn_params[1]*=0.9f;
         if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         MOVE();break;
     case 6: {
         if(sequence_time==0) replace_secondary(989,5.0f,30,1,2);
@@ -1320,7 +1320,7 @@ case 848: {
             }
         }
     } break; case 2: {
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]-=0.5;if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
         position_x=facing*velocity_x+position_x;
         position_y=static_cast<float>(velocity_y*0.25+position_y);
@@ -1459,7 +1459,7 @@ case 851: {
         if(spawn_params[1]<0.3f && spawn_params[1]>0.0) spawn_params[1]=0.3f;
         scale_y*=0.8f;scale_x+=0.2f;
         if(sequence_time==40) RETIRE();
-        motion_004.set_components(rotation_z,30.0f);
+        sprite_state.set_components(rotation_z,30.0f);
         break;
     }
     case 2: {
@@ -1495,7 +1495,7 @@ case 852: {
     if(sequence_index==1) {
         scale_y*=0.75;scale_x+=0.2f;
         if(sequence_time==40) RETIRE();
-        motion_004.set_components(-30.0f,10.0f);
+        sprite_state.set_components(-30.0f,10.0f);
         MOVE();
     }
     if(sequence_index==2) {
@@ -1517,7 +1517,7 @@ case 852: {
         if(color_alpha<=20) RETIRE();color_alpha-=20;
     }
     if(sequence_index==5) {
-        motion_004.set_components(-30.0f,60.0f);MOVE();
+        sprite_state.set_components(-30.0f,60.0f);MOVE();
         rotation_z+=30.0;scale_y+=0.4f;scale_x+=0.4f;
         if(color_alpha>20) color_alpha-=20; else RETIRE();
     }
@@ -1540,7 +1540,7 @@ case 853: {
     if(sequence_index==1) {
         scale_y*=0.75;scale_x+=0.2f;
         if(sequence_time==40) RETIRE();
-        motion_004.set_components(rotation_z,10.0f);
+        sprite_state.set_components(rotation_z,10.0f);
         MOVE();
     }
     if(sequence_index==2) {
@@ -1718,7 +1718,7 @@ case 858: {
     if(sequence_index==5) {
         spawn_params[1]-=0.5;
         if(spawn_params[1]<1.0f) spawn_params[1]=1.0f;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);rotation_z+=12.0;
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);rotation_z+=12.0;
         scale_x+=0.01f;scale_y=scale_x;
         if(color_alpha<=10) RETIRE();color_alpha-=10;
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();
@@ -1731,7 +1731,7 @@ case 859: {
     if(collision_result==5) RETIRE();
     if(frame_index==0 && sequence_index<4) {
         rotation_z=field_370+rotation_z;spawn_params[1]+=1.0;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);turn_heading(0.0f,0.2f,100.0f);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);turn_heading(0.0f,0.2f,100.0f);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-100.0) RETIRE();
         if(frame_timer%2==0) {
             float packet[4]={rotation_z,0.0f,static_cast<float>(sequence_index),1.0f};
@@ -1761,7 +1761,7 @@ case 860: {
     if(collision_result==5) RETIRE();
     if(sequence_index==0) {
         rotation_z+=field_370;field_370+=0.1f;
-        spawn_params[1]+=1.0;motion_004.set_components(spawn_params[0],spawn_params[1]);
+        spawn_params[1]+=1.0;sprite_state.set_components(spawn_params[0],spawn_params[1]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();
         if(sequence_time%10==0) {
             float packet[4]={0.0f,0.0f,1.0f,0.0f};
@@ -1790,7 +1790,7 @@ case 860: {
     if(sequence_index==2) {
         spawn_params[1]-=0.5;
         if(spawn_params[1]<0.0f) spawn_params[1]=0.0f;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);rotation_z=field_370+rotation_z;
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);rotation_z=field_370+rotation_z;
         if(color_alpha<=10) RETIRE();scale_x+=0.005f;scale_y+=0.005f;color_alpha-=10;MOVE();
     }
     if(sequence_index==3) {
@@ -1816,11 +1816,11 @@ case 861: {
         if(word_364==0) {
             rotation_z+=12.0;spawn_params[1]-=0.1f;
             if(spawn_params[1]<=0.0f) {word_364=1;spawn_params[1]=0.0f;}
-            spawn_params[0]+=1.0;motion_004.set_components(spawn_params[0],spawn_params[1]);
+            spawn_params[0]+=1.0;sprite_state.set_components(spawn_params[0],spawn_params[1]);
         }
         if(word_364==1) {
             rotation_z+=12.0;spawn_params[1]+=0.5;spawn_params[0]+=1.0;
-            motion_004.set_components(spawn_params[0],spawn_params[1]);
+            sprite_state.set_components(spawn_params[0],spawn_params[1]);
         }
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-100.0) RETIRE();
         if(frame_timer>240 || collision_result!=0) retire();MOVE();
@@ -1909,7 +1909,7 @@ case 863: {
         if(color_alpha<5) RETIRE();color_alpha-=5;color_red-=5;color_green-=5;
     }
     if(sequence_index==5) {
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         spawn_params[1]-=1.25;if(spawn_params[1]<0.5f) spawn_params[1]=0.5f;
         position_x=facing*velocity_x+position_x;position_y+=velocity_y;
         scale_x+=0.01f;scale_y+=0.01f;
@@ -1979,7 +1979,7 @@ case 865: {
             spawn_unparented(865,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);packet[2]=10.0f;
             spawn_unparented(865,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);RETIRE();
         }
-        spawn_params[1]+=0.1f;motion_004.set_components(spawn_params[0],spawn_params[1]);MOVE();
+        spawn_params[1]+=0.1f;sprite_state.set_components(spawn_params[0],spawn_params[1]);MOVE();
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();break;
     }
     case 6:case 9:
@@ -2103,7 +2103,7 @@ case 869: {
         break;
     }
     case 12:
-        motion_004.set_components(spawn_params[0],spawn_params[1]);spawn_params[1]*=0.95f;scale_x*=0.98f;scale_y=scale_x;
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);spawn_params[1]*=0.95f;scale_x*=0.98f;scale_y=scale_x;
         if(sequence_time>=10) {if(color_alpha<10) RETIRE();color_alpha-=10;}MOVE();break;
     }
     FINISH();
@@ -2141,7 +2141,7 @@ case 900: {
             RETIRE();
         }
         spawn_params[1]-=0.5;if(spawn_params[1]<6.0f) spawn_params[1]=6.0f;
-        motion_004.set_components(spawn_params[0],spawn_params[1]);
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();MOVE();break;
     }
     case 4:case 5:case 6:case 7:
@@ -2167,7 +2167,7 @@ case 900: {
     case 13:
         scale_x+=0.2f;scale_y=scale_x;if(color_alpha>10) color_alpha-=10; else RETIRE();break;
     case 14:case 15:case 16:case 17:
-        if(color_alpha<=10) RETIRE();color_alpha-=10;motion_004.set_components(spawn_params[0],spawn_params[1]);MOVE();break;
+        if(color_alpha<=10) RETIRE();color_alpha-=10;sprite_state.set_components(spawn_params[0],spawn_params[1]);MOVE();break;
     case 18:
         if(owner_character->health<=0 || remaining_hits<=0) {
             float packet[3]={0.0f,0.0f,4.0f};spawn_parented(900,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);RETIRE();
@@ -2175,7 +2175,7 @@ case 900: {
         if(sequence_time%20==0) {
             float packet[3]={0.0f,0.0f,10.0f};spawn_parented(900,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
         }
-        rotation_z+=2.0;motion_004.set_components(spawn_params[0],spawn_params[1]);
+        rotation_z+=2.0;sprite_state.set_components(spawn_params[0],spawn_params[1]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();MOVE();break;
     }
     FINISH();
@@ -2228,7 +2228,7 @@ case 901: {
     case 8: {
         advance_six(5);
         if(owner_character->health>0 && remaining_hits>0) {
-            spawn_params[1]+=0.1f;motion_004.set_components(spawn_params[0],spawn_params[1]);MOVE();
+            spawn_params[1]+=0.1f;sprite_state.set_components(spawn_params[0],spawn_params[1]);MOVE();
             if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();break;
         }
         float packet[3]={0.0f,0.0f,9.0f};spawn_unparented(901,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
@@ -2240,7 +2240,7 @@ case 901: {
             float packet[3];packet[0]=rotation_z;packet[1]=0.0f;packet[2]=static_cast<float>(sequence_index+4.0);
             spawn_unparented(901,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);RETIRE();
         }
-        motion_004.set_components(spawn_params[0],spawn_params[1]);MOVE();
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);MOVE();
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();break;
     case 15:case 16:case 17:case 18:
         scale_x+=0.2f;scale_y=scale_x;if(color_alpha>15) color_alpha-=15; else RETIRE();break;
@@ -2392,7 +2392,7 @@ case 920: {
         break;
     }
     case 12:
-        motion_004.set_components(spawn_params[0],spawn_params[1]);spawn_params[1]*=0.95f;scale_x*=0.98f;scale_y=scale_x;
+        sprite_state.set_components(spawn_params[0],spawn_params[1]);spawn_params[1]*=0.95f;scale_x*=0.98f;scale_y=scale_x;
         if(sequence_time>=10) {if(color_alpha<10) RETIRE();color_alpha-=10;}MOVE();break;
     }
     FINISH();

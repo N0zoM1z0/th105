@@ -80,7 +80,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    YoumuUpdateMotionView motion_004;
+    YoumuUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -186,7 +186,7 @@ YOUMU_UPD_CHECK(YoumuUpdateOwnerView, byte_7fc, 0x7fc);
 typedef char Check_YoumuLifetimeBase_size[sizeof(YoumuLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_YoumuAttackBase_size[sizeof(YoumuAttackBase) == 0x330 ? 1 : -1];
 
-YOUMU_UPD_CHECK(YoumuObjectUpdateView, motion_004, 0x004);
+YOUMU_UPD_CHECK(YoumuObjectUpdateView, sprite_state, 0x004);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, position_x, 0x0ec);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, position_y, 0x0f0);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, velocity_x, 0x0f4);

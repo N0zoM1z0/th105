@@ -55,7 +55,7 @@ public:
     void *spawn_unparented(int action, float x, float y, unsigned char facing,
                            int layer, const unsigned *words, int count);
 
-    TenshiEntryMotionView motion_004;
+    TenshiEntryMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -112,7 +112,7 @@ public:
 typedef char CheckTenshiAux_x_e8[offsetof(TenshiAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
 typedef char CheckTenshiAux_scale_x_f8[offsetof(TenshiAuxiliaryView, scale_x_f8) == 0xf8 ? 1 : -1];
 typedef char CheckTenshiAux_facing_104[offsetof(TenshiAuxiliaryView, facing) == 0x104 ? 1 : -1];
-typedef char CheckTenshiObj_motion_004[offsetof(TenshiObjectEntryView, motion_004) == 0x004 ? 1 : -1];
+typedef char CheckTenshiObj_motion_004[offsetof(TenshiObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckTenshiObj_x_ec[offsetof(TenshiObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckTenshiObj_facing_104[offsetof(TenshiObjectEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckTenshiObj_color_111[offsetof(TenshiObjectEntryView, color_111) == 0x111 ? 1 : -1];

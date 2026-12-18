@@ -13,14 +13,14 @@ struct AnimationSpriteFrameView {
     void prepare_select_transform();
 
     void *primary_vptr_000;
-    AnimationSpriteState sprite_004;
+    AnimationSpriteState sprite_state;
     std::vector<unsigned> *texture_handles_130;
     unsigned char unknown_134[0x1c];
     FrameData *frame_150;
 };
 
 typedef char AnimationSpriteFrameView_sprite_offset_must_be_0x04[
-    offsetof(AnimationSpriteFrameView, sprite_004) == 0x04 ? 1 : -1];
+    offsetof(AnimationSpriteFrameView, sprite_state) == 0x04 ? 1 : -1];
 typedef char AnimationSpriteFrameView_handles_offset_must_be_0x130[
     offsetof(AnimationSpriteFrameView, texture_handles_130) == 0x130 ? 1 : -1];
 typedef char AnimationSpriteFrameView_frame_offset_must_be_0x150[

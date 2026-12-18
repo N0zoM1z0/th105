@@ -5,7 +5,7 @@
 namespace th105 {
 #define D(x) static_cast<double>(x)
 #define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-#define MOVE() motion_004.set_components(spawn_params[0],spawn_params[1])
+#define MOVE() sprite_state.set_components(spawn_params[0],spawn_params[1])
 #define STEP() do {position_x+=facing*velocity_x;position_y+=velocity_y;} while(0)
 #define SCALE(v) scale_y=scale_x=static_cast<float>(v)
 #define ENTRY(p) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==p)

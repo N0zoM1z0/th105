@@ -7,9 +7,9 @@ SystemEffectObject *SystemEffectManager< ::SystemEffectObject>::spawn(const char
     SystemEffectObject *object = acquire_and_link_object();
     unsigned int width, height;
     object->resource_handle_138 = g_title_resource_manager.load_texture(path, &width, &height).value;
-    object->effect_000.sprite.set_texture_options(object->resource_handle_138, 0, 0, width, height, 0, 0);
-    object->effect_000.position_x = x;
-    object->effect_000.position_y = y;
+    object->sprite_state.sprite.set_texture_options(object->resource_handle_138, 0, 0, width, height, 0, 0);
+    object->sprite_state.position_x = x;
+    object->sprite_state.position_y = y;
     object->mode_13c = mode;
     object->reset_state();
     return object;

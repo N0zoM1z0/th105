@@ -88,7 +88,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    PatchouliUpdateMotionView motion_004;
+    PatchouliUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -211,7 +211,7 @@ PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, word_7b0, 0x7b0);
 typedef char Check_PatchouliLifetimeBase_size[sizeof(PatchouliLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_PatchouliAttackBase_size[sizeof(PatchouliAttackBase) == 0x330 ? 1 : -1];
 
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, motion_004, 0x004);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, sprite_state, 0x004);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, position_x, 0x0ec);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, velocity_y, 0x0f8);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, facing, 0x104);

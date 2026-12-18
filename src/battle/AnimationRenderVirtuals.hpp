@@ -52,7 +52,7 @@ struct AnimationRenderObjectView {
     void set_sprite_uv_size(float width, float height);
     void render_group_callback(signed char group);
 
-    AnimationSpriteState sprite_004;
+    AnimationSpriteState sprite_state;
     unsigned char unknown_130[0x20];
     AnimationRenderFrameView *frame_150;
     AuxiliarySpriteRenderView *aux_renderer_154;
@@ -64,7 +64,7 @@ struct AnimationRenderObjectView {
 typedef char AnimationRenderFrame_size_must_be_0x88[
     sizeof(AnimationRenderFrameView) == 0x88 ? 1 : -1];
 typedef char AnimationRenderObject_sprite_offset_must_be_0x04[
-    offsetof(AnimationRenderObjectView, sprite_004) == 0x04 ? 1 : -1];
+    offsetof(AnimationRenderObjectView, sprite_state) == 0x04 ? 1 : -1];
 typedef char AnimationRenderObject_frame_offset_must_be_0x150[
     offsetof(AnimationRenderObjectView, frame_150) == 0x150 ? 1 : -1];
 typedef char AnimationRenderObject_aux_offset_must_be_0x154[

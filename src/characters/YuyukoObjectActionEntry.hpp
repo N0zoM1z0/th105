@@ -45,7 +45,7 @@ public:
     void *spawn_parented(int action, float x, float y, unsigned char facing, int layer, const unsigned *words, int count);
     void *spawn_unparented(int action, float x, float y, unsigned char facing, int layer, const unsigned *words, int count);
 
-    YuyukoEntryMotionView motion_004;
+    YuyukoEntryMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -96,7 +96,7 @@ public:
 
 typedef char CheckYuyukoOwner_x_ec[offsetof(YuyukoOwnerView, position_x) == 0xec ? 1 : -1];
 typedef char CheckYuyukoOwner_byte_608[offsetof(YuyukoOwnerView, byte_608) == 0x608 ? 1 : -1];
-typedef char CheckYuyukoObj_motion_004[offsetof(YuyukoObjectEntryView, motion_004) == 0x004 ? 1 : -1];
+typedef char CheckYuyukoObj_motion_004[offsetof(YuyukoObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckYuyukoObj_x_ec[offsetof(YuyukoObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckYuyukoObj_facing_104[offsetof(YuyukoObjectEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckYuyukoObj_field_108[offsetof(YuyukoObjectEntryView, center_x) == 0x108 ? 1 : -1];

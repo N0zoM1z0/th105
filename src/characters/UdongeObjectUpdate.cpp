@@ -27,7 +27,7 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 3.0f) spawn_params[1] = 3.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f || position_y < -100.0) {
                         retire();
                         return;
@@ -74,7 +74,7 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                                         spawn_params[1] -= 1.25;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f || position_y < -100.0) {
                         retire();
                         return;
@@ -119,7 +119,7 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 3.0f) spawn_params[1] = 3.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f || position_y < -100.0) {
                         retire();
                         return;
@@ -166,7 +166,7 @@ void UdongeObjectUpdateView::update_action_state()
                 spawn_params[1] += 0.5;
                 turn_heading(0.0f, 0.2f, 100.0f);
                                 rotation_z = spawn_params[0];
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (sequence_time%4 == 0) {
                     float trail[3] = {
                         rotation_z, 0.0f, 3.0f
@@ -306,7 +306,7 @@ void UdongeObjectUpdateView::update_action_state()
                 spawn_params[1] += 0.25;
                 turn_heading(0.0f, 1.0f, 100.0f);
                                 rotation_z = spawn_params[0];
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (sequence_time%4 == 0) {
                     float trail[3] = {
                         rotation_z, 0.0f, 3.0f
@@ -366,7 +366,7 @@ void UdongeObjectUpdateView::update_action_state()
                 spawn_params[1] += 0.5;
                 turn_heading(0.0f, 0.2f, 100.0f);
                                 rotation_z = spawn_params[0];
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 position_x = velocity_x*facing+position_x;
                 position_y = velocity_y+position_y;
                 advance_six(0);
@@ -417,7 +417,7 @@ void UdongeObjectUpdateView::update_action_state()
                 spawn_params[1] += 0.25;
                 turn_heading(0.0f, 1.0f, 100.0f);
                                 rotation_z = spawn_params[0];
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 position_x = velocity_x*facing+position_x;
                 position_y = velocity_y+position_y;
                 advance_six(0);
@@ -604,7 +604,7 @@ void UdongeObjectUpdateView::update_action_state()
                         spawn_unparented(810, static_cast<float>(position_x-lookup_orientation_cosine_quantized_abs(-spawn_params[0])*static_cast<float>(35*facing)), static_cast<float>(position_y-lookup_orientation_sine_quantized_abs(-spawn_params[0])*35.0), facing, 1, packet, 3);
                     }
                     spawn_params[1] += 0.5;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
                     advance_six(0);
@@ -677,7 +677,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (sequence_time >= 15) {
                         scale_x *= 0.95f;
                         scale_y = scale_x;
@@ -698,7 +698,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     {
                         position_x = facing*velocity_x+position_x;
                         position_y = velocity_y+position_y;
@@ -790,7 +790,7 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 2.0f) spawn_params[1] = 2.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
                     advance_six(0);
@@ -890,7 +890,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     {
                         position_x = facing*velocity_x+position_x;
                         position_y = velocity_y+position_y;
@@ -911,7 +911,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] *= 0.9f;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
                     spawn_params[3] -= 1.0;
@@ -975,7 +975,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] -= 1.0;
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (sequence_time >= 5) {
                         scale_x *= 0.95f;
                         scale_y = scale_x;
@@ -1030,7 +1030,7 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                     rotation_z = -atan2_degrees(velocity_y, velocity_x);
                                         spawn_params[1] *= 0.95f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (sequence_time < 45 && collision_result == 0) {
                         position_x = facing*velocity_x+position_x;
                         position_y = position_y+velocity_y;
@@ -1170,7 +1170,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     {
                         position_x = facing*velocity_x+position_x;
                         position_y = velocity_y+position_y;
@@ -1409,7 +1409,7 @@ void UdongeObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
             }
             if (sequence_index == 1) {
                 rotation_z += 6.0;
@@ -1457,10 +1457,10 @@ void UdongeObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
             }
             if (sequence_index == 2) {
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 scale_x += 0.1f;
                 scale_y += 0.1f;
                 if (color_alpha >= 10) {
@@ -1506,7 +1506,7 @@ void UdongeObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
             }
             {
                 position_x = facing*velocity_x+position_x;
@@ -1844,7 +1844,7 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 3.0f) spawn_params[1] = 3.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f || position_y < -100.0) {
                         retire();
                         return;
@@ -1878,7 +1878,7 @@ void UdongeObjectUpdateView::update_action_state()
                     spawn_params[1] += 0.25;
                     turn_heading(0.0f, 0.2f, 100.0f);
                                         rotation_z = spawn_params[0];
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (sequence_time%4 == 0) {
                         float packet[3] = {
                             rotation_z, 0.0f, 3.0f
@@ -2243,7 +2243,7 @@ void UdongeObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 }
                 break;
             case 1:
@@ -2277,7 +2277,7 @@ void UdongeObjectUpdateView::update_action_state()
                 break;
             case 2:
                 {
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     scale_x += 0.1f;
                     scale_y += 0.1f;
                     if (color_alpha >= 10) {
@@ -2311,7 +2311,7 @@ void UdongeObjectUpdateView::update_action_state()
                         spawn_unparented(852, static_cast<float>(position_x-lookup_orientation_cosine_quantized_abs(-spawn_params[0])*static_cast<float>(35*facing)), static_cast<float>(position_y-lookup_orientation_sine_quantized_abs(-spawn_params[0])*35.0), facing, 1, packet, 3);
                     }
                                         spawn_params[1] *= 0.95f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
                     advance_six(0);
@@ -2372,7 +2372,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (sequence_time >= 15) {
                         scale_x *= 0.95f;
                         scale_y = scale_x;
@@ -2393,7 +2393,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     {
                         position_x = facing*velocity_x+position_x;
                         position_y = velocity_y+position_y;
@@ -2479,7 +2479,7 @@ void UdongeObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 }
                 break;
             case 1:
@@ -2513,7 +2513,7 @@ void UdongeObjectUpdateView::update_action_state()
                 break;
             case 2:
                 {
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     scale_x += 0.02f;
                     scale_y += 0.02f;
                     if (color_alpha >= 10) {
@@ -2622,7 +2622,7 @@ void UdongeObjectUpdateView::update_action_state()
                 position_y = position_y+velocity_y;
                 break;
             case 7:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= 0.95f;
                 if (color_alpha >= 8) {
                     color_alpha -= 8;
@@ -2639,7 +2639,7 @@ void UdongeObjectUpdateView::update_action_state()
                 break;
             case 8:
                 {
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                     position_x = facing*velocity_x+position_x;
@@ -2734,7 +2734,7 @@ void UdongeObjectUpdateView::update_action_state()
                 position_y = position_y+velocity_y;
                 break;
             case 7:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= 0.95f;
                 if (color_alpha >= 8) {
                     color_alpha -= 8;
@@ -2751,7 +2751,7 @@ void UdongeObjectUpdateView::update_action_state()
                 break;
             case 8:
                 {
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                     position_x = facing*velocity_x+position_x;
@@ -2772,7 +2772,7 @@ void UdongeObjectUpdateView::update_action_state()
             case 9:
                 {
                     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 9) replace_secondary(991, 15.0f, 5, 1, 2);
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                                         spawn_params[1] += 2.5;
                     if (spawn_params[1] >= 40.0f) spawn_params[1] = 40.0f;
                     float packet[3] = {
@@ -2822,7 +2822,7 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 12:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= 0.95f;
                 {
                     position_x = facing*velocity_x+position_x;
@@ -2906,7 +2906,7 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 2:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 scale_x += 0.1f;
                 scale_y = scale_x;
                 rotation_z = field_370+rotation_z;
@@ -3065,7 +3065,7 @@ void UdongeObjectUpdateView::update_action_state()
                     field_370 *= 0.99f;
                     scale_x += 0.01f;
                     scale_y = scale_x;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (color_alpha >= 6) {
                         color_blue -= 6;
                         color_red -= 6;
@@ -3114,7 +3114,7 @@ void UdongeObjectUpdateView::update_action_state()
                     if (spawn_params[1] <= 4.0f) spawn_params[1] = 4.0f;
                     turn_heading(0.0f, 1.0f, 100.0f);
                     rotation_z = spawn_params[0];
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
                     advance_six(0);
@@ -3188,7 +3188,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (sequence_time >= 15) {
                         scale_x *= 0.95f;
                         scale_y = scale_x;
@@ -3209,7 +3209,7 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                                         spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     {
                         position_x = facing*velocity_x+position_x;
                         position_y = velocity_y+position_y;
@@ -3277,7 +3277,7 @@ void UdongeObjectUpdateView::update_action_state()
             case 8:
                 {
                                         spawn_params[1] *= 0.95f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (color_alpha >= 4) {
                         color_alpha -= 4;
                     } else {
@@ -3324,7 +3324,7 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                                         spawn_params[1] -= 1.25;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f || position_y < -100.0) {
                         retire();
                         return;
@@ -3365,7 +3365,7 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                                         spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 4.0f) spawn_params[1] = 4.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f || position_y < -100.0) {
                         retire();
                         return;
@@ -3438,7 +3438,7 @@ void UdongeObjectUpdateView::update_action_state()
                         return;
                     }
                     if (g_battle_difficulty != 0) {
-                        motion_004 . set_components(field_374, 3.0f);
+                        sprite_state . set_components(field_374, 3.0f);
                         {
                             position_x = facing*velocity_x+position_x;
                             position_y = velocity_y+position_y;
@@ -3707,7 +3707,7 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                                         spawn_params[1] -= 1.25;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f || position_y < -100.0) {
                         retire();
                         return;

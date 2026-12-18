@@ -53,7 +53,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         field_370 = 255;
         SELECT();
         if (sequence_index == 4)
-            scale_y = scale_x = static_cast<float>(motion_004.random_range(5, 15) * static_cast<double>(0.1f));
+            scale_y = scale_x = static_cast<float>(sprite_state.random_range(5, 15) * static_cast<double>(0.1f));
         return;
     case 810:
         remaining_hits = 1;
@@ -153,7 +153,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 5) {
             rotation_z = spawn_params[0];
-            scale_y = scale_x = static_cast<float>(motion_004.random_range(5, 15) * static_cast<double>(0.1f));
+            scale_y = scale_x = static_cast<float>(sprite_state.random_range(5, 15) * static_cast<double>(0.1f));
         }
         if (sequence_index == 6) {
             field_370 = 0.25f;
@@ -322,7 +322,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
         if (sequence_index == 3) {
             remaining_hits = 1;
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index == 4) {
             scale_x = random_float(10) * static_cast<double>(0.05f) + 1.0;
@@ -342,7 +342,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             field_378 = 1;
         }
         if (sequence_index == 1) {
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
             replace_auxiliary(993);
             aux_sprite->x_e8 = position_x;
@@ -499,7 +499,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             SPAWN(910, position_x, static_cast<float>(position_y + 130.0), 1, 3);
         }
         if (sequence_index == 12) {
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
             scale_y = scale_x = static_cast<float>(random_float(6) * static_cast<double>(0.1f) + 0.75);
             for (int n = 3; n != 0; --n) {
@@ -510,7 +510,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             }
         }
         if (sequence_index == 13) {
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
             scale_y = scale_x = static_cast<float>(random_float(6) * static_cast<double>(0.1f) + 0.75);
         }
         return;
@@ -526,7 +526,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             field_378 = 1;
         }
         if (sequence_index == 1) {
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
             replace_auxiliary(993);
             aux_sprite->x_e8 = position_x;
@@ -579,7 +579,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 3) {
             remaining_hits = 1;
-            motion_004.set_components(spawn_params[0], spawn_params[1]);
+            sprite_state.set_components(spawn_params[0], spawn_params[1]);
         }
         return;
     case 980:

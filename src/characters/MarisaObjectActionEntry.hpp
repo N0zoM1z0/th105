@@ -59,7 +59,7 @@ public:
     void *spawn_parented(int action, float x, float y, unsigned char facing, int layer, const unsigned *words, int count);
     void *spawn_unparented(int action, float x, float y, unsigned char facing, int layer, const unsigned *words, int count);
 
-    MarisaEntryMotionView motion_004;
+    MarisaEntryMotionView sprite_state;
     unsigned char pad_005[0xe7];
     float position_x;
     float position_y;

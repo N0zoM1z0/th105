@@ -20,37 +20,37 @@ void AnimationObject::prepare_render_transform()
     const float &pivot_x = frame->pivot_x_04;
     const float &pivot_y = frame->pivot_y_06;
 
-    effect_000.sprite.reset_transform();
-    effect_000.sprite.scale_x(static_cast<float>(effect_000.facing));
+    sprite_state.sprite.reset_transform();
+    sprite_state.sprite.scale_x(static_cast<float>(sprite_state.facing));
 
-    effect_000.sprite.scale_x(
-        effect_000.scale_x,
-        (effect_000.center_x + pivot_x) *
-            static_cast<float>(effect_000.facing));
+    sprite_state.sprite.scale_x(
+        sprite_state.scale_x,
+        (sprite_state.center_x + pivot_x) *
+            static_cast<float>(sprite_state.facing));
 
-    effect_000.sprite.scale_y(
-        effect_000.scale_y,
-        pivot_y - effect_000.center_y);
+    sprite_state.sprite.scale_y(
+        sprite_state.scale_y,
+        pivot_y - sprite_state.center_y);
 
-    effect_000.sprite.rotate_xyz(
-        effect_000.rotation_x,
-        effect_000.rotation_y,
-        static_cast<float>(effect_000.facing) * effect_000.rotation_z,
-        (effect_000.center_x + pivot_x) *
-            static_cast<float>(effect_000.facing),
-        pivot_y - effect_000.center_y,
+    sprite_state.sprite.rotate_xyz(
+        sprite_state.rotation_x,
+        sprite_state.rotation_y,
+        static_cast<float>(sprite_state.facing) * sprite_state.rotation_z,
+        (sprite_state.center_x + pivot_x) *
+            static_cast<float>(sprite_state.facing),
+        pivot_y - sprite_state.center_y,
         0.0f);
 
-    effect_000.sprite.translate(
-        static_cast<float>(-effect_000.facing) * pivot_x,
+    sprite_state.sprite.translate(
+        static_cast<float>(-sprite_state.facing) * pivot_x,
         -pivot_y,
         0.0f);
 
     if (flag_004) {
-        effect_000.sprite.translate(effect_000.position_x, effect_000.position_y, 0.0f);
+        sprite_state.sprite.translate(sprite_state.position_x, sprite_state.position_y, 0.0f);
     } else {
-        effect_000.sprite.translate(effect_000.position_x, -effect_000.position_y, 0.0f);
-        g_battle_background_layout.transform_sprite(&effect_000.sprite);
+        sprite_state.sprite.translate(sprite_state.position_x, -sprite_state.position_y, 0.0f);
+        g_battle_background_layout.transform_sprite(&sprite_state.sprite);
     }
 }
 
@@ -63,37 +63,37 @@ void AnimationObject::render_to_battle_scene()
     const float &pivot_x = frame->pivot_x_04;
     const float &pivot_y = frame->pivot_y_06;
 
-    effect_000.sprite.reset_transform();
-    effect_000.sprite.scale_x(static_cast<float>(effect_000.facing));
+    sprite_state.sprite.reset_transform();
+    sprite_state.sprite.scale_x(static_cast<float>(sprite_state.facing));
 
-    effect_000.sprite.scale_x(
-        effect_000.scale_x,
-        (effect_000.center_x + pivot_x) *
-            static_cast<float>(effect_000.facing));
+    sprite_state.sprite.scale_x(
+        sprite_state.scale_x,
+        (sprite_state.center_x + pivot_x) *
+            static_cast<float>(sprite_state.facing));
 
-    effect_000.sprite.scale_y(
-        effect_000.scale_y,
-        pivot_y - effect_000.center_y);
+    sprite_state.sprite.scale_y(
+        sprite_state.scale_y,
+        pivot_y - sprite_state.center_y);
 
-    effect_000.sprite.rotate_xyz(
-        effect_000.rotation_x,
-        effect_000.rotation_y,
-        static_cast<float>(effect_000.facing) * effect_000.rotation_z,
-        (effect_000.center_x + pivot_x) *
-            static_cast<float>(effect_000.facing),
-        pivot_y - effect_000.center_y,
+    sprite_state.sprite.rotate_xyz(
+        sprite_state.rotation_x,
+        sprite_state.rotation_y,
+        static_cast<float>(sprite_state.facing) * sprite_state.rotation_z,
+        (sprite_state.center_x + pivot_x) *
+            static_cast<float>(sprite_state.facing),
+        pivot_y - sprite_state.center_y,
         0.0f);
 
-    effect_000.sprite.translate(
-        static_cast<float>(-effect_000.facing) * pivot_x,
+    sprite_state.sprite.translate(
+        static_cast<float>(-sprite_state.facing) * pivot_x,
         -pivot_y,
         0.0f);
-    effect_000.sprite.translate(
-        effect_000.position_x,
-        -effect_000.position_y - battle_y_offset,
+    sprite_state.sprite.translate(
+        sprite_state.position_x,
+        -sprite_state.position_y - battle_y_offset,
         0.0f);
 
-    g_battle_object_manager_render->dispatch_render_sprite(&effect_000.sprite);
-    g_battle_background_layout.transform_sprite(&effect_000.sprite);
-    effect_000.sprite.finalize_render();
+    g_battle_object_manager_render->dispatch_render_sprite(&sprite_state.sprite);
+    g_battle_background_layout.transform_sprite(&sprite_state.sprite);
+    sprite_state.sprite.finalize_render();
 }

@@ -58,7 +58,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    RemiliaUpdateMotionView motion_004;
+    RemiliaUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -138,7 +138,7 @@ REMILIA_UPD_CHECK(RemiliaUpdateOwnerView, byte_751, 0x751);
 typedef char Check_RemiliaLifetimeBase_size[sizeof(RemiliaLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_RemiliaAttackBase_size[sizeof(RemiliaAttackBase) == 0x330 ? 1 : -1];
 
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, motion_004, 0x004);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, sprite_state, 0x004);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, position_x, 0x0ec);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, position_y, 0x0f0);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, velocity_x, 0x0f4);

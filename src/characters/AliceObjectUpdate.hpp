@@ -85,7 +85,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    AliceUpdateMotionView motion_004;
+    AliceUpdateMotionView sprite_state;
     unsigned char pad_005[0xe7];
     float position_x;
     float position_y;
@@ -222,7 +222,7 @@ ALICE_OBJ_CHECK(AliceUpdateOwnerView, doll_flag_7d1, 0x7d1);
 typedef char Check_AliceLifetimeBase_size[sizeof(AliceLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_AliceAttackBase_size[sizeof(AliceAttackBase) == 0x330 ? 1 : -1];
 
-ALICE_OBJ_CHECK(AliceObjectUpdateView, motion_004, 0x004);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, sprite_state, 0x004);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, position_x, 0x0ec);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, position_y, 0x0f0);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, velocity_x, 0x0f4);

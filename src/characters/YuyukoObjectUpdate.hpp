@@ -77,7 +77,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    YuyukoUpdateMotionView motion_004;
+    YuyukoUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -177,7 +177,7 @@ YUYUKO_UPD_CHECK(YuyukoUpdateOwnerView, byte_751, 0x751);
 typedef char Check_YuyukoLifetimeBase_size[sizeof(YuyukoLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_YuyukoAttackBase_size[sizeof(YuyukoAttackBase) == 0x330 ? 1 : -1];
 
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, motion_004, 0x004);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, sprite_state, 0x004);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, position_x, 0x0ec);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, position_y, 0x0f0);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, velocity_x, 0x0f4);

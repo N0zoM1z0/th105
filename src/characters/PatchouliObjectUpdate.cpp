@@ -32,8 +32,8 @@ void PatchouliObjectUpdateView::update_action_state()
                         return;
                     }
                     turn_heading(0.0f, 0.5f, 100.0f);
-                    motion_004 . set_components(spawn_params[0], static_cast<float>(word_364*static_cast<double>(0.1f)+spawn_params[1]));
-                    scale_x = static_cast<float>((motion_004 . selector_random_range(0, 4)-2)*0.05+1.0);
+                    sprite_state . set_components(spawn_params[0], static_cast<float>(word_364*static_cast<double>(0.1f)+spawn_params[1]));
+                    scale_x = static_cast<float>((sprite_state . selector_random_range(0, 4)-2)*0.05+1.0);
                     scale_y = scale_x;
                     advance_six(3);
                     advance_phase(3);
@@ -72,7 +72,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 {
                     scale_x *= 0.95f;
                     scale_y = 0.95f*scale_y;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                     if (color_alpha >= 20) {
@@ -91,7 +91,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     if (advance_six(5)) remaining_hits = 0;
                     spawn_params[1] -= 0.75;
                     if (spawn_params[1] <= 2.0f) spawn_params[1] = 2.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (collision_result != 0 && ++word_364 >= 5) {
                         word_364 = 0;
                         collision_result = 0;
@@ -164,7 +164,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     field_370 += static_cast<double>(0.3f);
                     turn_heading(0.0f, 2.0f, 100.0f);
                     rotation_z = spawn_params[0];
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]+field_370);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]+field_370);
                     advance_six(0);
                     advance_phase(2);
                     if (frame_timer >= 180 || collision_result != 0) {
@@ -219,7 +219,7 @@ void PatchouliObjectUpdateView::update_action_state()
             case 5:
                 {
                     rotation_z = spawn_params[0];
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]+field_370);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]+field_370);
                     double nextY;
                     if (collision_result != 0 || (nextY = static_cast<double>(velocity_y)+position_y, stage_surface_height() >= nextY)) {
                         velocity_x = 0.0f;
@@ -331,7 +331,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y += field_374;
                     if (sequence_time >= 10) {
                         if (color_alpha >= 8) {
@@ -499,7 +499,7 @@ void PatchouliObjectUpdateView::update_action_state()
             if (sequence_index == 7) {
                 scale_x += static_cast<double>(0.005f);
                 scale_y = scale_x;
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.95f);
                 if (sequence_time >= 15) {
                     remaining_hits = 0;
@@ -828,7 +828,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             return;
                         }
                     }
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     spawn_params[1] *= static_cast<double>(0.9f);
                     if (spawn_params[1] < 3.0f) spawn_params[1] = 3.0f;
                     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 || position_y < -200.0f) {
@@ -861,7 +861,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             return;
                         }
                     }
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     spawn_params[1] *= static_cast<double>(0.9f);
                     if (spawn_params[1] < 6.0f) spawn_params[1] = 6.0f;
                     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 || position_y < -200.0f) {
@@ -917,7 +917,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 velocity_y *= 0.25;
             }
             if (sequence_index == 1) {
@@ -940,12 +940,12 @@ void PatchouliObjectUpdateView::update_action_state()
                     remaining_hits = 0;
                     next_sequence_block();
                     spawn_params[1] = 2.0f;
-                    motion_004 . set_components(spawn_params[0], 2.0f);
+                    sprite_state . set_components(spawn_params[0], 2.0f);
                     return;
                 }
                 spawn_params[1] *= static_cast<double>(0.95f);
                 if (spawn_params[1] <= 2.0f) spawn_params[1] = 2.0f;
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
                 retire();
@@ -1062,7 +1062,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     break;
                 }
             case 2:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (color_alpha >= 15) {
                     color_alpha -= 15;
                 } else {
@@ -1073,7 +1073,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 3:
                 {
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (emit_repeated(0, 3, 7)) {
                         retire();
                         return;
@@ -1138,7 +1138,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
             case 4:
                 {
-                    motion_004 . set_components(0.0f, spawn_params[1]);
+                    sprite_state . set_components(0.0f, spawn_params[1]);
                     scale_x = spawn_params[0]+scale_x;
                     scale_y = scale_x;
                     spawn_params[0] *= static_cast<double>(0.9f);
@@ -1153,7 +1153,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     break;
                 }
             case 5:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.98f);
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
@@ -1179,7 +1179,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     break;
                 }
             case 7:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.95f);
                 scale_x += static_cast<double>(0.005f);
                 scale_y = scale_x;
@@ -1367,7 +1367,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         ;
                         spawn_unparented(825, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
                     }
-                    motion_004 . set_components(spawn_params[0], static_cast<float>((lookup_orientation_cosine_quantized_abs(spawn_params[0])*0.5+0.5)*spawn_params[1]));
+                    sprite_state . set_components(spawn_params[0], static_cast<float>((lookup_orientation_cosine_quantized_abs(spawn_params[0])*0.5+0.5)*spawn_params[1]));
                     if (word_364 == 0) {
                         if (collision_result == 1 || collision_result == 7 || collision_result == 2) {
                             if (owner_character->byte_607 >= 4) {
@@ -1400,7 +1400,7 @@ void PatchouliObjectUpdateView::update_action_state()
             case 5:
                 if (frame_index == 0) rotation_z += 35.0;
                 else {
-                    motion_004 . set_components(field_378, field_374);
+                    sprite_state . set_components(field_378, field_374);
                     field_374 += 2.0;
                     float packet[3] = {
                         field_378, 0.0f, 4.0f
@@ -1524,7 +1524,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
             }
             if (sequence_index == 1) {
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 aux_sprite->x_e8 = position_x;
                 aux_sprite->y_ec = stage_surface_height();
                 advance_six(0);
@@ -1541,7 +1541,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 spawn_params[1] += 1.0;
                 rotation_z = spawn_params[0];
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (collision_result != 0 && collision_result == 6) {
                     ++remaining_hits;
                     collision_result = 0;
@@ -1660,7 +1660,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 velocity_y *= 0.25;
             }
             if (sequence_index == 4) {
@@ -1731,13 +1731,13 @@ void PatchouliObjectUpdateView::update_action_state()
                             retire();
                             return;
                         }
-                    } else motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    } else sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     MOVE();
                     break;
                 }
             case 1:
                 {
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
@@ -1756,7 +1756,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     break;
                 }
             case 2:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.995f);
                 MOVE();
                 rotation_z = field_370+rotation_z;
@@ -1796,7 +1796,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             retire();
                             return;
                         }
-                    } else motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    } else sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     MOVE();
                     break;
                 }
@@ -1848,7 +1848,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         scale_x += static_cast<double>(0.1f);
                         if (scale_x > 1.0f) scale_x = 1.0f;
                         scale_y = scale_x;
-                        motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         spawn_params[1] -= 3.0;
                         if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                         field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
@@ -1904,7 +1904,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         scale_x += static_cast<double>(0.1f);
                         if (scale_x > 1.0f) scale_x = 1.0f;
                         scale_y = scale_x;
-                        motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         spawn_params[1] -= 3.0;
                         if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                         field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
@@ -1975,7 +1975,7 @@ void PatchouliObjectUpdateView::update_action_state()
                                 }
                             }
                         }
-                        motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
                         field_374 = velocity_y+field_374;
                         spawn_params[1] *= static_cast<double>(0.6f);
@@ -2030,7 +2030,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 1:
                 {
-                    motion_004 . set_components(spawn_params[0], 40.0f);
+                    sprite_state . set_components(spawn_params[0], 40.0f);
                     float packet[3] = {
                         0.0f, 0.0f, 6.0f
                     }
@@ -2100,7 +2100,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         return;
                     }
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.95f);
                 MOVE();
                 break;
@@ -2113,7 +2113,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.9f);
                 rotation_z = field_370+rotation_z;
                 field_370 *= static_cast<double>(0.97f);
@@ -2410,7 +2410,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 2:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 scale_x += static_cast<double>(0.1f);
                 scale_y *= static_cast<double>(0.99f);
                 if (sequence_time >= 15) {
@@ -2463,7 +2463,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 5:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 if (sequence_time >= 15) {
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
@@ -2510,7 +2510,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     break;
                 }
             case 7:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.9f);
                 if (sequence_time >= 15) {
                     if (color_alpha >= 10) {
@@ -2756,7 +2756,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 7:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.9f);
                 MOVE();
                 if (sequence_time >= 20) {
@@ -2936,7 +2936,7 @@ void PatchouliObjectUpdateView::update_action_state()
             case 7:
             case 8:
             case 9:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.95f);
                 if (sequence_time >= 5) {
                     scale_x *= static_cast<double>(0.99f);
@@ -3013,7 +3013,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 } else {
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     MOVE();
                 }
                 break;
@@ -3197,7 +3197,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         return;
                     }
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 {
                     spawn_params[1] *= static_cast<double>(0.9f);
                     if (spawn_params[1] < 2.0f) spawn_params[1] = 2.0f;
@@ -3332,7 +3332,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 10:
             case 11:
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.9f);
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
@@ -3457,7 +3457,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     }
                     field_374 += static_cast<double>(0.2f);
                     if (field_374 > 2.0f) field_374 = 2.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y += field_374;
                     spawn_params[1] *= static_cast<double>(0.98f);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
@@ -3510,7 +3510,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 {
                     field_374 += static_cast<double>(0.2f);
                     if (field_374 > 2.0f) field_374 = 2.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y += field_374;
                     spawn_params[1] *= static_cast<double>(0.92f);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
@@ -3540,7 +3540,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     }
                     field_374 += static_cast<double>(0.2f);
                     if (field_374 > 2.0f) field_374 = 2.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y += field_374;
                     spawn_params[1] *= static_cast<double>(0.98f);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
@@ -3593,7 +3593,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 {
                     field_374 += static_cast<double>(0.2f);
                     if (field_374 > 2.0f) field_374 = 2.0f;
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     velocity_y += field_374;
                     spawn_params[1] *= static_cast<double>(0.92f);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
@@ -3822,7 +3822,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         return;
                     }
                 }
-                motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 {
                     spawn_params[1] *= static_cast<double>(0.9f);
                     if (spawn_params[1] < 2.0f) spawn_params[1] = 2.0f;
@@ -4025,7 +4025,7 @@ void PatchouliObjectUpdateView::update_action_state()
             case 7:
             case 8:
                 if (word_364 <= 2) {
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (owner_character->health <= 0) {
                         remaining_hits = 0;
                         scale_x *= 3.0;
@@ -4087,7 +4087,7 @@ void PatchouliObjectUpdateView::update_action_state()
             case 10:
                 {
                     spawn_params[1] *= static_cast<double>(0.95f);
-                    motion_004 . set_components(spawn_params[0], spawn_params[1]);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     rotation_z = field_370+rotation_z;
                     field_370 *= static_cast<double>(0.9f);
                     scale_x *= static_cast<double>(0.99f);

@@ -81,7 +81,7 @@ public:
     virtual void slot24();
     virtual void update_action_state();
 
-    SuikaUpdateMotionView motion_004;
+    SuikaUpdateMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -194,7 +194,7 @@ SUIKA_UPD_CHECK(SuikaUpdateOwnerView, byte_751, 0x751);
 typedef char Check_SuikaLifetimeBase_size[sizeof(SuikaLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_SuikaAttackBase_size[sizeof(SuikaAttackBase) == 0x330 ? 1 : -1];
 
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, motion_004, 0x004);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, sprite_state, 0x004);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, position_x, 0x0ec);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, velocity_y, 0x0f8);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, acceleration_y, 0x100);

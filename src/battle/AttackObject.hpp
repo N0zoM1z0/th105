@@ -11,7 +11,7 @@
 class AnimationObjectBase {
 public:
     AnimationObjectBase();
-    AnimationSpriteState effect_000;
+    AnimationSpriteState sprite_state;
 };
 
 
@@ -160,7 +160,7 @@ typedef char Environment_empty_base_size[sizeof(Environment) == 1 ? 1 : -1];
 typedef char AnimationObject_owned_state_offset[
     offsetof(AnimationObject, owner_field_000) == 0x130 ? 1 : -1];
 typedef char AnimationObject_effect_offset_must_be_0x04[
-    offsetof(AnimationObject, effect_000) == 0x04 ? 1 : -1];
+    offsetof(AnimationObject, sprite_state) == 0x04 ? 1 : -1];
 typedef char AnimationObject_environment_flag_offset_must_be_0x134[
     offsetof(AnimationObject, flag_004) == 0x134 ? 1 : -1];
 typedef char AnimationObject_action_offset[offsetof(AnimationObject, current_action) == 0x13c ? 1 : -1];

@@ -37,7 +37,7 @@ public:
 
     void continue_action_980_596370();
 
-    AnimationSpriteState sprite_004;
+    AnimationSpriteState sprite_state;
     unsigned int state_130;
     unsigned char screen_space;
     unsigned char render_to_battle;
@@ -161,25 +161,25 @@ void ReimuObjectActionEntryView::initialize_action_entry()
     case 804:
         remaining_hits = 5;
 angle_and_positive_sequence:
-        sprite_004.rotation_z = spawn_params[0];
+        sprite_state.rotation_z = spawn_params[0];
         if (spawn_params[2] > 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 807:
-        sprite_004.scale_x = 1.5f;
+        sprite_state.scale_x = 1.5f;
         remaining_hits = 1;
-        sprite_004.scale_y = 1.5f;
-        sprite_004.rotation_z = 0.0f;
-        sprite_004.rotation_x = 75.0f;
+        sprite_state.scale_y = 1.5f;
+        sprite_state.rotation_z = 0.0f;
+        sprite_state.rotation_x = 75.0f;
         if (spawn_params[2] > 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 808:
-        sprite_004.scale_x = 2.5f;
+        sprite_state.scale_x = 2.5f;
         remaining_hits = 1;
-        sprite_004.scale_y = 2.5f;
-        sprite_004.rotation_z = 0.0f;
-        sprite_004.rotation_x = 75.0f;
+        sprite_state.scale_y = 2.5f;
+        sprite_state.rotation_z = 0.0f;
+        sprite_state.rotation_x = 75.0f;
         if (spawn_params[2] > 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
@@ -188,41 +188,41 @@ angle_and_positive_sequence:
         state_17c = 0;
         remaining_hits = 2;
 zero_scales_angle_and_positive_sequence:
-        sprite_004.scale_x = 0.0f;
-        sprite_004.scale_y = 0.0f;
-        sprite_004.rotation_z = shared_parameters[0];
+        sprite_state.scale_x = 0.0f;
+        sprite_state.scale_y = 0.0f;
+        sprite_state.rotation_z = shared_parameters[0];
         if (shared_parameters[2] > 0.0f) {
             select_sequence(static_cast<int>(shared_parameters[2]));
-            sprite_004.scale_x = 1.0f;
-            sprite_004.scale_y = 1.0f;
+            sprite_state.scale_x = 1.0f;
+            sprite_state.scale_y = 1.0f;
         }
         return;
     case 811:
         state_17c = 4;
         remaining_hits = 1;
-        sprite_004.rotation_z = spawn_params[0];
+        sprite_state.rotation_z = spawn_params[0];
         if (spawn_params[2] > 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
-            float payload[3] = {sprite_004.rotation_z, 0.0f, 1.0f};
+            float payload[3] = {sprite_state.rotation_z, 0.0f, 1.0f};
             effect_emitter()->spawn_parented_related_object(
-                811, sprite_004.position_x, sprite_004.position_y,
-                static_cast<unsigned char>(sprite_004.facing),
+                811, sprite_state.position_x, sprite_state.position_y,
+                static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
         if (sequence_index == 4) {
-            sprite_004.scale_x = unsigned_random_as_float(20) * 0.01f + 1.0f;
-            sprite_004.scale_y = unsigned_random_as_float(20) * 0.01f + 1.0f;
+            sprite_state.scale_x = unsigned_random_as_float(20) * 0.01f + 1.0f;
+            sprite_state.scale_y = unsigned_random_as_float(20) * 0.01f + 1.0f;
         }
         return;
     case 812:
         state_17c = 8;
-        sprite_004.rotation_z = spawn_params[0];
+        sprite_state.rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             remaining_hits = 1;
-            sprite_004.scale_x = 0.0f;
-            sprite_004.scale_y = 0.0f;
+            sprite_state.scale_x = 0.0f;
+            sprite_state.scale_y = 0.0f;
         }
         if (sequence_index == 2) {
             remaining_hits = 1;
@@ -231,7 +231,7 @@ zero_scales_angle_and_positive_sequence:
         return;
     case 815:
         state_17c = 1;
-        sprite_004.rotation_z = -spawn_params[0];
+        sprite_state.rotation_z = -spawn_params[0];
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 3) {
@@ -244,7 +244,7 @@ zero_scales_angle_and_positive_sequence:
         return;
     case 816:
         state_17c = 5;
-        sprite_004.rotation_z = spawn_params[0];
+        sprite_state.rotation_z = spawn_params[0];
         if (spawn_params[2] > 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
@@ -263,8 +263,8 @@ zero_scales_angle_and_positive_sequence:
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
             effect_emitter()->spawn_parented_related_object(
-                817, sprite_004.position_x, sprite_004.position_y,
-                static_cast<unsigned char>(sprite_004.facing),
+                817, sprite_state.position_x, sprite_state.position_y,
+                static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
         if (sequence_index == 3)
@@ -276,33 +276,33 @@ zero_scales_angle_and_positive_sequence:
         }
         if (sequence_index == 8) {
             float const scale = unsigned_random_as_float(5) * 0.1f + 0.5f;
-            sprite_004.scale_x = scale;
-            sprite_004.scale_y = scale;
+            sprite_state.scale_x = scale;
+            sprite_state.scale_y = scale;
             state_370 = unsigned_random_as_float(10) + 5.0f;
             state_374 = unsigned_random_as_float(5) + 4.0f;
             if (static_cast<unsigned int>(selector_random_roll(100)) <= 50)
                 state_374 = -state_374;
-            sprite_004.rotation_z = unsigned_random_as_float(360);
+            sprite_state.rotation_z = unsigned_random_as_float(360);
         }
         if (sequence_index == 9) {
             velocity_x() = spawn_params[1];
             float payload[3] = {0.0f, 0.0f, 2.0f};
             effect_emitter()->spawn_parented_related_object(
-                817, sprite_004.position_x, sprite_004.position_y,
-                static_cast<unsigned char>(sprite_004.facing),
+                817, sprite_state.position_x, sprite_state.position_y,
+                static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
         return;
     case 821:
         state_17c = 6;
         remaining_hits = 1;
-        sprite_004.rotation_z = spawn_params[0];
+        sprite_state.rotation_z = spawn_params[0];
         if (spawn_params[2] > 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 822:
         state_17c = 10;
-        sprite_004.rotation_z = spawn_params[0];
+        sprite_state.rotation_z = spawn_params[0];
         if (spawn_params[2] > 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
@@ -310,38 +310,38 @@ zero_scales_angle_and_positive_sequence:
         if (sequence_index == 1)
             effect_emitter()->ping_pong_phase_113 = 0;
         if (sequence_index == 4) {
-            sprite_004.rotation_z = unsigned_random_as_float(360);
+            sprite_state.rotation_z = unsigned_random_as_float(360);
             float const scale = unsigned_random_as_float(100) * 0.01f + 0.5f;
-            sprite_004.scale_x = scale;
-            sprite_004.scale_y = scale;
+            sprite_state.scale_x = scale;
+            sprite_state.scale_y = scale;
             state_370 = unsigned_random_as_float(20) - 10.0f;
         }
         if (sequence_index == 5 || sequence_index == 6) {
             float const scaled_y = unsigned_random_as_float(40) * 0.1f;
             velocity_y() = scaled_y + 2.0f;
-            sprite_004.scale_y = sprite_004.scale_x =
+            sprite_state.scale_y = sprite_state.scale_x =
                 unsigned_random_as_float(50) * 0.01f + 0.5f;
         }
         return;
     case 825:
         remaining_hits = 1;
-        sprite_004.rotation_z = -spawn_params[0];
+        sprite_state.rotation_z = -spawn_params[0];
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 848:
-        sprite_004.rotation_z = spawn_params[0];
+        sprite_state.rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 3 || sequence_index == 4) {
-            sprite_004.rotation_x = static_cast<float>(35 * sprite_004.facing);
-            sprite_004.rotation_y = 75.0f;
+            sprite_state.rotation_x = static_cast<float>(35 * sprite_state.facing);
+            sprite_state.rotation_y = 75.0f;
         }
         return;
     case 850:
         state_364 = 1;
         remaining_hits = 1;
-        sprite_004.scale_x = 0.1f;
-        sprite_004.scale_y = 0.1f;
+        sprite_state.scale_x = 0.1f;
+        sprite_state.scale_y = 0.1f;
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
@@ -352,15 +352,15 @@ zero_scales_angle_and_positive_sequence:
         return;
     case 852:
         remaining_hits = 5;
-        sprite_004.scale_x = 2.0f;
-        sprite_004.scale_y = 2.0f;
+        sprite_state.scale_x = 2.0f;
+        sprite_state.scale_y = 2.0f;
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 853:
-        sprite_004.scale_x = 0.1f;
+        sprite_state.scale_x = 0.1f;
         state_364 = 1;
-        sprite_004.scale_y = 0.1f;
+        sprite_state.scale_y = 0.1f;
         state_366 = 1500;
         remaining_hits = 1;
         if (spawn_params[2] != 0.0f)
@@ -370,14 +370,14 @@ zero_scales_angle_and_positive_sequence:
         state_366 = 1500;
         state_364 = 1;
         remaining_hits = 1;
-        sprite_004.scale_x = 0.1f;
-        sprite_004.scale_y = 0.1f;
+        sprite_state.scale_x = 0.1f;
+        sprite_state.scale_y = 0.1f;
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 855:
-        sprite_004.scale_x = 0.0f;
-        sprite_004.scale_y = 0.0f;
+        sprite_state.scale_x = 0.0f;
+        sprite_state.scale_y = 0.0f;
         return;
     case 856:
         if (spawn_params[0] != 0.0f)
@@ -389,16 +389,16 @@ zero_scales_angle_and_positive_sequence:
         return;
     case 858:
         remaining_hits = 2;
-        sprite_004.rotation_z = spawn_params[1];
+        sprite_state.rotation_z = spawn_params[1];
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
             effect_emitter()->replace_secondary_animation(992, 60.0f, 20, 1, 2);
         return;
     case 859:
-        sprite_004.scale_x = 1.5f;
+        sprite_state.scale_x = 1.5f;
         remaining_hits = 99;
-        sprite_004.scale_y = 1.5f;
+        sprite_state.scale_y = 1.5f;
         return;
     case 860:
         if (spawn_params[2] != 0.0f)
@@ -418,7 +418,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 2:
-            sprite_004.rotation_z = unsigned_random_as_float(360);
+            sprite_state.rotation_z = unsigned_random_as_float(360);
             break;
         }
         return;
@@ -433,18 +433,18 @@ zero_scales_angle_and_positive_sequence:
             state_378 = 10.0f;
             break;
         case 2:
-            sprite_004.rotation_z = unsigned_random_as_float(360);
+            sprite_state.rotation_z = unsigned_random_as_float(360);
             break;
         case 3:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
             break;
         case 5:
             state_370 = 10.0f - unsigned_random_as_float(20);
             // The target writes +120 twice, with an RNG call between them.
-            sprite_004.scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
-            sprite_004.scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
+            sprite_state.scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
+            sprite_state.scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
             break;
         }
         return;
@@ -453,12 +453,12 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 0: case 1: {
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             float payload[3] = {0.0f, 0.0f, 2.0f};
             remaining_hits = 1;
             effect_emitter()->spawn_unparented_related_object(
-                900, sprite_004.position_x, sprite_004.position_y,
-                static_cast<unsigned char>(sprite_004.facing),
+                900, sprite_state.position_x, sprite_state.position_y,
+                static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
             break;
         }
@@ -484,8 +484,8 @@ zero_scales_angle_and_positive_sequence:
         }
         case 5: {
             float const scale = unsigned_random_as_float(10) * 0.1f + 0.5f;
-            sprite_004.scale_x = scale;
-            sprite_004.scale_y = scale;
+            sprite_state.scale_x = scale;
+            sprite_state.scale_y = scale;
             break;
         }
         }
@@ -498,13 +498,13 @@ zero_scales_angle_and_positive_sequence:
             state_370 = 1.0f;
             break;
         case 2: {
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             float payload[3] = {0.0f, 0.0f, 3.0f};
             remaining_hits = 1;
             effect_emitter()->spawn_unparented_related_object(
-                902, sprite_004.position_x, sprite_004.position_y,
-                static_cast<unsigned char>(sprite_004.facing),
+                902, sprite_state.position_x, sprite_state.position_y,
+                static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
             break;
         }
@@ -515,15 +515,15 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 0: case 1: case 2: {
-            sprite_004.scale_y = sprite_004.scale_x =
+            sprite_state.scale_y = sprite_state.scale_x =
                 unsigned_random_as_float(10) * 0.1f + 1.0f;
             remaining_hits = 1;
             break;
         }
         case 3: case 4: case 5: {
-            sprite_004.scale_y = sprite_004.scale_x =
+            sprite_state.scale_y = sprite_state.scale_x =
                 unsigned_random_as_float(15) * 0.1f + 0.5f;
-            sprite_004.rotation_z = unsigned_random_as_float(360);
+            sprite_state.rotation_z = unsigned_random_as_float(360);
             break;
         }
         }
@@ -533,15 +533,15 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 0: case 1: case 2: {
-            sprite_004.scale_y = sprite_004.scale_x =
+            sprite_state.scale_y = sprite_state.scale_x =
                 unsigned_random_as_float(10) * 0.1f + 1.0f;
             remaining_hits = 1;
             break;
         }
         case 3: case 4: case 5: {
-            sprite_004.scale_y = sprite_004.scale_x =
+            sprite_state.scale_y = sprite_state.scale_x =
                 unsigned_random_as_float(15) * 0.1f + 0.5f;
-            sprite_004.rotation_z = unsigned_random_as_float(360);
+            sprite_state.rotation_z = unsigned_random_as_float(360);
             break;
         }
         }
@@ -554,21 +554,21 @@ zero_scales_angle_and_positive_sequence:
             state_370 = 1.0f;
             break;
         case 2:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 3:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 4:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             spawn_params[0] = -atan2_degrees(
-                static_cast<float>((opponent->position_y + 100.0) - sprite_004.position_y),
-                static_cast<float>(sprite_004.facing) *
-                    (opponent->position_x - sprite_004.position_x));
+                static_cast<float>((opponent->position_y + 100.0) - sprite_state.position_y),
+                static_cast<float>(sprite_state.facing) *
+                    (opponent->position_x - sprite_state.position_x));
             remaining_hits = 1;
             break;
         case 5:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         }
         return;
@@ -580,17 +580,17 @@ zero_scales_angle_and_positive_sequence:
             state_370 = 1.0f;
             break;
         case 2:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 3:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 4:
             effect_emitter()->ping_pong_phase_113 = 0;
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 5:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         }
         return;
@@ -602,13 +602,13 @@ zero_scales_angle_and_positive_sequence:
             state_370 = 1.0f;
             break;
         case 2:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 3:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 4:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
             break;
@@ -622,45 +622,45 @@ zero_scales_angle_and_positive_sequence:
             state_370 = 1.0f;
             break;
         case 2:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 3:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 4:
             remaining_hits = 1;
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 5:
             remaining_hits = 1;
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 6:
             remaining_hits = 1;
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 7:
             remaining_hits = 1;
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 8:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         case 9:
-            sprite_004.rotation_z = spawn_params[0];
+            sprite_state.rotation_z = spawn_params[0];
             break;
         }
         return;
     case 951:
-        sprite_004.center_x = -45.0f;
-        sprite_004.center_y = 45.0f;
+        sprite_state.center_x = -45.0f;
+        sprite_state.center_y = 45.0f;
         return;
     case 980:
         continue_action_980_596370();
         return;
     case 998:
-        sprite_004.rotation_z = 0.0f;
-        sprite_004.rotation_y = 60.0f;
+        sprite_state.rotation_z = 0.0f;
+        sprite_state.rotation_y = 60.0f;
         return;
     case 999:
         select_sequence(static_cast<int>(spawn_params[2]));

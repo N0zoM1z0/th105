@@ -55,7 +55,7 @@ public:
     void *spawn_unparented(int action, float x, float y, unsigned char facing,
                            int layer, const unsigned *words, int count);
 
-    YukariEntryMotionView motion_004;
+    YukariEntryMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -112,7 +112,7 @@ public:
 typedef char CheckYukariAux_x_e8[offsetof(YukariAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
 typedef char CheckYukariAux_scale_x_f8[offsetof(YukariAuxiliaryView, scale_x_f8) == 0xf8 ? 1 : -1];
 typedef char CheckYukariAux_facing_104[offsetof(YukariAuxiliaryView, facing) == 0x104 ? 1 : -1];
-typedef char CheckYukariObj_motion_004[offsetof(YukariObjectEntryView, motion_004) == 0x004 ? 1 : -1];
+typedef char CheckYukariObj_motion_004[offsetof(YukariObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckYukariObj_x_ec[offsetof(YukariObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckYukariObj_facing_104[offsetof(YukariObjectEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckYukariObj_field_108[offsetof(YukariObjectEntryView, center_x) == 0x108 ? 1 : -1];

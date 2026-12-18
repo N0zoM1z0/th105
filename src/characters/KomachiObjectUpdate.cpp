@@ -6,7 +6,7 @@ namespace th105 {
 #define D(x) static_cast<double>(x)
 #define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define RND_OFFSET(n, k) static_cast<float>(static_cast<unsigned>(selector_random_roll(n) - (k)))
-#define MOVE() motion_004.set_components(spawn_params[0], spawn_params[1])
+#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
 #define STEP() { position_x += facing * velocity_x; position_y = velocity_y + position_y; }
 #define RETIRE() { --lifetime_330; return; }
 #define FRAME_EXIT() { if (advance_frame()) --lifetime_330; return; }
@@ -852,7 +852,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 float dy = opponent->position_y + 100.0 - position_y;
                 float dx = opponent->position_x - position_x;
                 spawn_params[0] = -atan2_degrees(dy, dx * D(facing));
-                motion_004.set_components(spawn_params[0], 20);
+                sprite_state.set_components(spawn_params[0], 20);
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     position_x = opponent->position_x;
                     position_y = opponent->position_y + 100.0;
@@ -909,7 +909,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 float dy = owner_character->position_y + 100.0 - position_y;
                 float dx = owner_character->position_x - position_x;
                 spawn_params[0] = -atan2_degrees(dy, dx * D(facing));
-                motion_004.set_components(spawn_params[0], 20);
+                sprite_state.set_components(spawn_params[0], 20);
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     position_x = owner_character->position_x;
                     position_y = owner_character->position_y + 100.0;
@@ -1190,7 +1190,7 @@ void KomachiObjectUpdateView::update_action_state() {
             field_370 *= D(0.7f);
             if (field_370 <= 0.25f) field_370 = 0.25f;
             turn_heading(0, 0.5f, 100);
-            motion_004.set_components(spawn_params[0], spawn_params[1] * field_370);
+            sprite_state.set_components(spawn_params[0], spawn_params[1] * field_370);
             advance_six(2);
             if (remaining_hits <= 0 || owner_character->health <= 0 || sequence_time >= 180) word_364 = 1;
             if (word_364 == 1) {

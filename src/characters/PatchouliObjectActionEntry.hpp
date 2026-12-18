@@ -58,7 +58,7 @@ public:
     void *spawn_parented(int action, float x, float y, unsigned char facing, int layer, const unsigned *words, int count);
     void *spawn_unparented(int action, float x, float y, unsigned char facing, int layer, const unsigned *words, int count);
 
-    PatchouliEntryMotionView motion_004;
+    PatchouliEntryMotionView sprite_state;
     float position_x;
     float position_y;
     float velocity_x;
@@ -115,7 +115,7 @@ typedef char CheckPatchouliAux_scale_x_f8[offsetof(PatchouliAuxiliaryView, scale
 typedef char CheckPatchouliAux_facing_104[offsetof(PatchouliAuxiliaryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckPatchouliOwner_x_ec[offsetof(PatchouliOwnerView, position_x) == 0xec ? 1 : -1];
 typedef char CheckPatchouliOwner_byte_60c[offsetof(PatchouliOwnerView, byte_60c) == 0x60c ? 1 : -1];
-typedef char CheckPatchouliObj_motion_004[offsetof(PatchouliObjectEntryView, motion_004) == 0x004 ? 1 : -1];
+typedef char CheckPatchouliObj_motion_004[offsetof(PatchouliObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckPatchouliObj_x_ec[offsetof(PatchouliObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckPatchouliObj_facing_104[offsetof(PatchouliObjectEntryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckPatchouliObj_color_110[offsetof(PatchouliObjectEntryView, color_110) == 0x110 ? 1 : -1];
