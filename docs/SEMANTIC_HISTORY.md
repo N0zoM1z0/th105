@@ -1076,7 +1076,7 @@ Oracles: game bodies unchanged; 73 affected units replay exact.
 
 ### Iku's action state on Iku; remaining hits are signed — 2026-12-18
 
-`Iku::update_slot_28` (0x0061FBC0 area, the +0x28 action-state root, about
+`Iku::update_slot_28` (0x00620920, the +0x28 action-state root, about
 60 KB of code) is defined on `Iku`. Its view carried thirty-eight inline
 helpers (`middle_ring`, `emit_six_ring`, ...); they are `__forceinline`
 members of `Iku` now, declared in `Iku.hpp` and defined beside the root.
