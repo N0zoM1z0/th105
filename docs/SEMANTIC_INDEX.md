@@ -27,10 +27,18 @@ are current. For method and acceptance rules see
 - File layout. The Rich header lists 42 objects compiled as C++ with LTCG
   (prodid 0x72, VC8 build 50727); the other C/C++ records (0x6D, 0x6E) are
   the static CRT and STL. The game was about 42 translation units; `src` has
-  935 `.cpp` files with a median of 48 lines, one or a few functions each,
-  as the per-function exact work left them. 107 sources serve only exact
-  units (most `*Linked.cpp` files repeat a function the game link compiles
-  from another file), and about 20 `.cpp` files are compiled by nothing.
+  935 `.cpp` files with a median of 48 lines, as the per-function exact work
+  left them. The sources are grouped by subsystem (`characters/<fighter>`,
+  `battle/{animation,background,collision,effects,fighter,info,input,
+  scenario,spell}`, `ui/{connect,design,menu,profile,replay,scene,select}`,
+  `network/{transport,packets}`), which changes no code. Of the 107 sources
+  only exact units compile, 24 are included by game sources and 17 hold the
+  only implementation of a function the game takes from elsewhere
+  (`TH105_*_ELSEWHERE`), so they stay beside their subsystem. About 20
+  `.cpp` files are compiled by nothing; most still hold the only source of
+  some function. Merging files towards class-sized translation units waits
+  for the view folding: per-file views would clash, and the exact units
+  compile one file without LTCG, where a merge can change inlining.
 
 ## Lookup
 
