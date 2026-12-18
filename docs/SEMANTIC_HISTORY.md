@@ -1060,3 +1060,16 @@ which were still defined on their own views:
 
 Oracles: 341 affected units replay exact; the LTCG link inlines and
 reallocates inside the shared update.
+
+### One header per fighter — 2026-12-18
+
+The fifteen fighter classes were one macro expansion each in
+`RosterFighters.hpp`. Each now has its own header next to its sources
+(`characters/iku/Iku.hpp`, ...) with the complete class: the seven virtual
+overrides, its own state past +0x7A4 and its size check. `RosterFighters.hpp`
+includes the fifteen. Sakuya's object-manager views moved from
+`sakuya/Sakuya.hpp` to `sakuya/SakuyaObjectManager.hpp` to free the name.
+A fighter's own helpers can now be declared in its class; the large +0x28
+action-state roots need that, because their views carry inline helpers.
+
+Oracles: game bodies unchanged; 73 affected units replay exact.

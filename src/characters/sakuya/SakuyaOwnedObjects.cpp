@@ -1,4 +1,4 @@
-#include "characters/sakuya/Sakuya.hpp"
+#include "characters/sakuya/SakuyaObjectManager.hpp"
 #include "characters/TObjectManagerBase.hpp"
 
 namespace th105 {
