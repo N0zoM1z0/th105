@@ -2,11 +2,15 @@
 
 #include "TObjectManagerBase.hpp"
 
+class AttackObject;
+
 class ICharacterObjectManager {
 public:
     virtual ~ICharacterObjectManager() {}
+    // `related` is the object or the fighter the new object belongs to; both
+    // are AttackObjects at offset zero.
     virtual CharacterObject *spawn_object(
-        CharacterObject *parent, CharacterObject *related, int action,
+        CharacterObject *parent, AttackObject *related, int action,
         float x, float y, signed char facing, unsigned char group,
         const unsigned *words, int word_count) = 0;
     virtual void release_all() = 0;
@@ -27,7 +31,7 @@ public:
     explicit CharacterObjectManager(FighterType *owner);
 
     virtual CharacterObject *spawn_object(
-        CharacterObject *parent, CharacterObject *related, int action,
+        CharacterObject *parent, AttackObject *related, int action,
         float x, float y, signed char facing, unsigned char group,
         const unsigned *words, int word_count);
     virtual void release_all();

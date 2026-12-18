@@ -1,4 +1,5 @@
 #include "characters/aya/AyaObjectActionView.hpp"
+#include "characters/Character.hpp"
 
 namespace th105 {
 
@@ -21,13 +22,6 @@ public:
         int action_id, float x, float y, signed char facing,
         unsigned char draw_layer, const unsigned *copied_words,
         int copied_word_count);
-};
-
-class FighterOwnedObjectSpawnView {
-public:
-    int spawn_owned_object_via_manager(
-        int object_id, float x, float y,
-        int direction, int arg5, int arg6, int arg7);
 };
 
 class AyaFighterEffectCallView {
@@ -204,11 +198,11 @@ void AyaObjectActionView::update_action_state()
             }
             if (!(sequence_time % 5)) {
                 payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = 1.0f;
-                reinterpret_cast<FighterOwnedObjectSpawnView *>(owner_character)
+                reinterpret_cast<Character *>(owner_character)
                     ->spawn_owned_object_via_manager(
                         807, sprite_state.position_x, sprite_state.position_y,
-                        static_cast<unsigned char>(sprite_state.facing),
-                        1, reinterpret_cast<int>(payload), 3);
+                        sprite_state.facing, 1,
+                        reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         if (sequence_index == 1) {

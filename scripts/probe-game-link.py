@@ -1012,7 +1012,7 @@ LINK_ALIASES = (
     ('?stage_surface_height_at_x@th105@@YIMPAUFighterSharedUpdateView@1@@Z',
      '?stage_surface_height_at_x@th105@@YIMPAVCharacter@1@@Z'),  # 0x00435D60
     ('?spawn_owned_object_via_manager@FighterSharedUpdateView@th105@@QAEHHMMHEHH@Z',
-     '?spawn_owned_object_via_manager@FighterOwnedObjectSpawnView@th105@@QAEHHMMHHHH@Z'),  # 0x00465190
+     '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCEPBIH@Z'),  # 0x00465190
     ('?set_target_20_enabled_2c@SharedEventStateSystemView@th105@@QAEEEM@Z',
      '?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z'),  # 0x00427290
     ('?set_target_28_enabled_2e@SharedEventStateSystemView@th105@@QAEEEM@Z',
@@ -1686,7 +1686,7 @@ LINK_ALIASES = (
         ('front_ready', 'InputPolicyView', 'QAEEC@Z',
          '?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z', False),  # 0x0045D1B0
       ) if not (skip_yukari and fighter == 'Yukari')),
-    *((view, '?spawn_owned_object_via_manager@FighterOwnedObjectSpawnView@th105@@QAEHHMMHHHH@Z') for view in (  # 0x00465190
+    *((view, '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCEPBIH@Z') for view in (  # 0x00465190
         '?spawn@AyaActionStateView@th105@@QAEHHMMCHPBXH@Z',
         '?spawn@KomachiActionStateView@th105@@QAEHHMMCHPBXH@Z',
         '?spawn@MarisaActionStateView@th105@@QAEHHMMCHPBXH@Z',
@@ -2610,63 +2610,63 @@ LINK_ALIASES = (
      '?initialize_action_entry@YuyukoObjectEntryView@th105@@UAEXXZ'),  # 0x00578000
     ('?preallocate_object_pool@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@ReimuObjectManagerBase@th105@@QAEXI@Z'),  # 0x004936D0
-    ('?spawn_object@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@ReimuObjectManager@th105@@QAEPAVReimuObject@@PAV3@0HMMCEPBIH@Z'),  # 0x004938D0
     ('?preallocate_object_pool@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@MarisaObjectManagerBase@th105@@QAEXI@Z'),  # 0x004B9C90
-    ('?spawn_object@?$CharacterObjectManager@VMarisa@@VMarisaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VMarisa@@VMarisaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@MarisaObjectManager@th105@@QAEPAVMarisaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x004B9DB0
     ('?preallocate_object_pool@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@SakuyaObjectManagerBase@th105@@QAEXI@Z'),  # 0x004DF1B0
-    ('?spawn_object@?$CharacterObjectManager@VSakuya@@VSakuyaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VSakuya@@VSakuyaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@SakuyaObjectManager@th105@@QAEPAVSakuyaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x004DF2C0
     ('?preallocate_object_pool@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@AliceObjectManagerBase@th105@@QAEXI@Z'),  # 0x004FA9C0
-    ('?spawn_object@?$CharacterObjectManager@VAlice@@VAliceObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VAlice@@VAliceObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@AliceObjectManager@th105@@QAEPAVAliceObject@@PAV3@0HMMCEPBIH@Z'),  # 0x004FAAD0
     ('?preallocate_object_pool@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@PatchouliObjectManagerBase@th105@@QAEXI@Z'),  # 0x0051EC60
-    ('?spawn_object@?$CharacterObjectManager@VPatchouli@@VPatchouliObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VPatchouli@@VPatchouliObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@PatchouliObjectManager@th105@@QAEPAVPatchouliObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0051ED70
     ('?preallocate_object_pool@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@YoumuObjectManagerBase@th105@@QAEXI@Z'),  # 0x0053B020
-    ('?spawn_object@?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@YoumuObjectManager@th105@@QAEPAVYoumuObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0053B1C0
     ('?preallocate_object_pool@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@RemiliaObjectManagerBase@th105@@QAEXI@Z'),  # 0x00555D70
-    ('?spawn_object@?$CharacterObjectManager@VRemilia@@VRemiliaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VRemilia@@VRemiliaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@RemiliaObjectManager@th105@@QAEPAVRemiliaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x00555E80
     ('?preallocate_object_pool@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@YuyukoObjectManagerBase@th105@@QAEXI@Z'),  # 0x0056DBA0
-    ('?spawn_object@?$CharacterObjectManager@VYuyuko@@VYuyukoObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VYuyuko@@VYuyukoObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@YuyukoObjectManager@th105@@QAEPAVYuyukoObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0056DCB0
     ('?preallocate_object_pool@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@YukariObjectManagerBase@th105@@QAEXI@Z'),  # 0x0058BD00
-    ('?spawn_object@?$CharacterObjectManager@VYukari@@VYukariObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VYukari@@VYukariObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@YukariObjectManager@th105@@QAEPAVYukariObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0058BF80
     ('?preallocate_object_pool@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@SuikaObjectManagerBase@th105@@QAEXI@Z'),  # 0x005AEA00
-    ('?spawn_object@?$CharacterObjectManager@VSuika@@VSuikaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VSuika@@VSuikaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@SuikaObjectManager@th105@@QAEPAVSuikaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x005AEB10
     ('?preallocate_object_pool@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@UdongeObjectManagerBase@th105@@QAEXI@Z'),  # 0x005D2950
-    ('?spawn_object@?$CharacterObjectManager@VUdonge@@VUdongeObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VUdonge@@VUdongeObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@UdongeObjectManager@th105@@QAEPAVUdongeObject@@PAV3@0HMMCEPBIH@Z'),  # 0x005D2A80
     ('?preallocate_object_pool@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@KomachiObjectManagerBase@th105@@QAEXI@Z'),  # 0x005F77B0
-    ('?spawn_object@?$CharacterObjectManager@VKomachi@@VKomachiObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VKomachi@@VKomachiObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@KomachiObjectManager@th105@@QAEPAVKomachiObject@@PAV3@0HMMCEPBIH@Z'),  # 0x005F78C0
     ('?preallocate_object_pool@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@AyaObjectManagerBase@th105@@QAEXI@Z'),  # 0x00618180
-    ('?spawn_object@?$CharacterObjectManager@VAya@@VAyaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VAya@@VAyaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@AyaObjectManager@th105@@QAEPAVAyaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x00618470
     ('?preallocate_object_pool@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@IkuObjectManagerBase@th105@@QAEXI@Z'),  # 0x00631030
-    ('?spawn_object@?$CharacterObjectManager@VIku@@VIkuObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VIku@@VIkuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@IkuObjectManager@th105@@QAEPAVIkuObject@@PAV3@0HMMCEPBIH@Z'),  # 0x00631140
     ('?preallocate_object_pool@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@TenshiObjectManagerBase@th105@@QAEXI@Z'),  # 0x0064B400
-    ('?spawn_object@?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+    ('?spawn_object@?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@TenshiObjectManager@th105@@QAEPAVTenshiObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0064B580
     ('?set_action@AnimationObject@@UAEXF@Z',
      '?set_action@AnimationSequenceObjectView@th105@@QAEXF@Z'),  # 0x00435200

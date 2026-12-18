@@ -819,3 +819,19 @@ named it so), `AttackObjectState` names the table `wave_handles`, and the
 `Character`, so its reset call is `initialize_battle_state`.
 
 Oracles: game bodies unchanged; 295 affected units replay exact.
+
+### The fighter's object spawner — 2026-12-18
+
+`Character::spawn_owned_object_via_manager` (0x00465190) replaces
+`FighterOwnedObjectSpawnView`. It takes the manager's own parameter types,
+`(int action, float x, float y, signed char facing, unsigned char group,
+const unsigned *words, int count)`, returns the `CharacterObject *`, and
+passes the fighter itself as the related object; the unit stays exact.
+
+The manager interface types that argument `AttackObject *`. A related
+object is either another object or the fighter, and `CharacterObject`
+places its `AttackObject` base at offset zero (the non-polymorphic
+`CObjectBase` follows at +0x330), so both are the same pointer. Aya's
+object root calls the spawner on `Character` with its signed `facing` and
+still compiles exact; the binding audit no longer needs an exemption for
+this helper.

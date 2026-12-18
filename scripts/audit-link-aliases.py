@@ -53,9 +53,6 @@ REVIEWED = {
     '?spawn_parented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z':
         'facing/group dwords are forwarded unchanged to ICharacterObjectManager::spawn_object '
         '(signed char facing, unsigned char group)',
-    '?spawn_owned_object_via_manager@FighterOwnedObjectSpawnView@th105@@QAEHHMMHHHH@Z':
-        'arguments are forwarded unchanged to manager slot +4, ICharacterObjectManager::spawn_object '
-        '(signed char facing, unsigned char group)',
     '?replace_secondary_animation@CharacterObjectEffectEmitter@th105@@QAEXHMHHH@Z':
         'the callee truncates key to short before use',
     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z':

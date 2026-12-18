@@ -65,7 +65,7 @@ notes = "TH105 1.06a exact Fighter-to-owned-object-manager spawn adapter."
 
 [[units.fighter-owned-object-spawn.functions]]
 address = "0x00465190"
-symbol_base = "spawn_owned_object_via_manager"
+symbol_base = "Character_spawn_owned_object_via_manager"
 
 [units.cross-v106a-file-reader]
 kind = "probe"
@@ -18065,7 +18065,7 @@ rel32_targets = [
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_velocity_polar@CharacterObjectRuntime@th105@@QAEXMM@Z=0x00435160",
-  "?spawn_owned_object_via_manager@FighterOwnedObjectSpawnView@th105@@QAEHHMMHHHH@Z=0x00465190",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCEPBIH@Z=0x00465190",
   "?spawn_unparented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
   "?update_ping_pong_motion_and_periodic_spawn@CharacterObjectEffectEmitter@th105@@QAEXXZ=0x0053CBC0",
 ]
