@@ -286,10 +286,10 @@ public:
     short pending_time_stop;
     short time_stop;
     unsigned char unknown_48e[0x1a];
-    short word_4a8;
+    short melee_invulnerable_time;
     unsigned char unknown_4aa[0x2];
-    short word_4ac;
-    short word_4ae;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char unknown_4b0[0x8];
     int weather;
     unsigned char unknown_4bc[0x148];
@@ -353,9 +353,9 @@ typedef char check_yuyuko_byte_47f[offsetof(YuyukoActionStateView,byte_47f)==0x4
 typedef char check_yuyuko_word_482[offsetof(YuyukoActionStateView,spirit)==0x482?1:-1];
 typedef char check_yuyuko_word_48a[offsetof(YuyukoActionStateView,pending_time_stop)==0x48a?1:-1];
 typedef char check_yuyuko_word_48c[offsetof(YuyukoActionStateView,time_stop)==0x48c?1:-1];
-typedef char check_yuyuko_word_4a8[offsetof(YuyukoActionStateView,word_4a8)==0x4a8?1:-1];
-typedef char check_yuyuko_word_4ac[offsetof(YuyukoActionStateView,word_4ac)==0x4ac?1:-1];
-typedef char check_yuyuko_word_4ae[offsetof(YuyukoActionStateView,word_4ae)==0x4ae?1:-1];
+typedef char check_yuyuko_word_4a8[offsetof(YuyukoActionStateView,melee_invulnerable_time)==0x4a8?1:-1];
+typedef char check_yuyuko_word_4ac[offsetof(YuyukoActionStateView,bullet_invulnerable_time)==0x4ac?1:-1];
+typedef char check_yuyuko_word_4ae[offsetof(YuyukoActionStateView,graze_time)==0x4ae?1:-1];
 typedef char check_yuyuko_field_4b8[offsetof(YuyukoActionStateView,weather)==0x4b8?1:-1];
 typedef char check_yuyuko_byte_604[offsetof(YuyukoActionStateView,byte_604)==0x604?1:-1];
 typedef char check_yuyuko_byte_60a[offsetof(YuyukoActionStateView,byte_60a)==0x60a?1:-1];

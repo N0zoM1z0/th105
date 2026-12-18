@@ -2025,8 +2025,8 @@ void SuikaObjectUpdateView::update_action_state()
             case 0:
                 {
                     if (work_short_0 == 0) {
-                        opponent->word_4a8 = 2;
-                        opponent->word_4ac = 2;
+                        opponent->melee_invulnerable_time = 2;
+                        opponent->bullet_invulnerable_time = 2;
                         if (owner_character->current_action == 603) {
                             if (owner_character->sequence_index == 4) {
                                 if (owner_character->frame_index == 0) {
@@ -2082,8 +2082,8 @@ void SuikaObjectUpdateView::update_action_state()
                         } else work_short_0 = 2;
                     }
                     if (work_short_0 == 1) {
-                        opponent->word_4a8 = 2;
-                        opponent->word_4ac = 2;
+                        opponent->melee_invulnerable_time = 2;
+                        opponent->bullet_invulnerable_time = 2;
                         position_x = opponent->position_x;
                         position_y = static_cast<float>(opponent->position_y+100.0);
                         if (opponent->current_action != 88) {

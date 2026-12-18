@@ -109,7 +109,7 @@ public:
     __forceinline void recovery_jump(float vx) {
         if(!sequence_index || sequence_index==3)landing();
         else{velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){position_y=komachi_surface(this);zero_motion();select_sequence(3);return;}}
-        if(advance()){if(fighter_category==2){set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}set_action_and_finalize(0);if(input_vertical>0)set_action_and_finalize(1);}
+        if(advance()){if(fighter_category==2){set_action_and_finalize(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action_and_finalize(0);if(input_vertical>0)set_action_and_finalize(1);}
         if(sequence_index==3 && frame_index==1 && !frame_timer)face_peer();
         if(entry(1)){velocity_y=6.0f;velocity_x=vx;acceleration_y=0.5f;}
     }
@@ -127,14 +127,14 @@ public:
         }
 
         if (!floor_after && (komachi_on_surface(this) || velocity_y > 0.0f))
-            word_4ae = 2;
+            graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
             if (clamp && velocity_y < -20.0f)
                 velocity_y = -20.0f;
         }
         if (floor_after && (komachi_on_surface(this) || velocity_y > 0.0f))
-            word_4ae = 2;
+            graze_time = 2;
 
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
@@ -406,10 +406,10 @@ public:
     short pending_time_stop;
     short time_stop;
     unsigned char unknown_48e[0x1a];
-    short word_4a8;
+    short melee_invulnerable_time;
     unsigned char unknown_4aa[0x2];
-    short word_4ac;
-    short word_4ae;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char unknown_4b0[0x8];
     int weather;
     unsigned char unknown_4bc[0x9e];
@@ -499,9 +499,9 @@ typedef char check_komachi_byte_47f[offsetof(KomachiActionStateView,byte_47f)==0
 typedef char check_komachi_word_482[offsetof(KomachiActionStateView,spirit)==0x482?1:-1];
 typedef char check_komachi_word_48a[offsetof(KomachiActionStateView,pending_time_stop)==0x48a?1:-1];
 typedef char check_komachi_word_48c[offsetof(KomachiActionStateView,time_stop)==0x48c?1:-1];
-typedef char check_komachi_word_4a8[offsetof(KomachiActionStateView,word_4a8)==0x4a8?1:-1];
-typedef char check_komachi_word_4ac[offsetof(KomachiActionStateView,word_4ac)==0x4ac?1:-1];
-typedef char check_komachi_word_4ae[offsetof(KomachiActionStateView,word_4ae)==0x4ae?1:-1];
+typedef char check_komachi_word_4a8[offsetof(KomachiActionStateView,melee_invulnerable_time)==0x4a8?1:-1];
+typedef char check_komachi_word_4ac[offsetof(KomachiActionStateView,bullet_invulnerable_time)==0x4ac?1:-1];
+typedef char check_komachi_word_4ae[offsetof(KomachiActionStateView,graze_time)==0x4ae?1:-1];
 typedef char check_komachi_field_4b8[offsetof(KomachiActionStateView,weather)==0x4b8?1:-1];
 typedef char check_komachi_byte_55a[offsetof(KomachiActionStateView,hand_count)==0x55a?1:-1];
 typedef char check_komachi_cards_55c[offsetof(KomachiActionStateView,cards_55c)==0x55c?1:-1];

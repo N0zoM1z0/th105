@@ -194,8 +194,8 @@ struct Fighter {
     short accumulated_counter_488;
     unsigned short pending_time_stop;
     short time_stop;
-    short blocker_48e;
-    unsigned char unknown_490;
+    short guard_disabled_time;
+    unsigned char hit_by_melee;
     unsigned char combo_modifiers;
     unsigned char unknown_492[0x02];
     float combo_rate;
@@ -207,10 +207,10 @@ struct Fighter {
     short limit;
     short field_4a4;
     short graze_count;
-    short gate_4a8;
-    short gate_4aa;
-    short gate_4ac;
-    short field_4ae;
+    short melee_invulnerable_time;
+    short grab_invulnerable_time;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char unknown_4b0[0x08];
     int weather;
     float attack_multiplier;

@@ -271,10 +271,10 @@ public:
     short pending_time_stop;
     short time_stop;
     unsigned char unknown_48e[0x1a];
-    short word_4a8;
+    short melee_invulnerable_time;
     unsigned char unknown_4aa[0x2];
-    short word_4ac;
-    short word_4ae;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char unknown_4b0[0x8];
     int weather;
     unsigned char unknown_4bc[0x148];
@@ -352,9 +352,9 @@ typedef char check_byte_47f[offsetof(PatchouliActionStateView,byte_47f)==0x47f?1
 typedef char check_word_482[offsetof(PatchouliActionStateView,spirit)==0x482?1:-1];
 typedef char check_word_48a[offsetof(PatchouliActionStateView,pending_time_stop)==0x48a?1:-1];
 typedef char check_word_48c[offsetof(PatchouliActionStateView,time_stop)==0x48c?1:-1];
-typedef char check_word_4a8[offsetof(PatchouliActionStateView,word_4a8)==0x4a8?1:-1];
-typedef char check_word_4ac[offsetof(PatchouliActionStateView,word_4ac)==0x4ac?1:-1];
-typedef char check_word_4ae[offsetof(PatchouliActionStateView,word_4ae)==0x4ae?1:-1];
+typedef char check_word_4a8[offsetof(PatchouliActionStateView,melee_invulnerable_time)==0x4a8?1:-1];
+typedef char check_word_4ac[offsetof(PatchouliActionStateView,bullet_invulnerable_time)==0x4ac?1:-1];
+typedef char check_word_4ae[offsetof(PatchouliActionStateView,graze_time)==0x4ae?1:-1];
 typedef char check_field_4b8[offsetof(PatchouliActionStateView,weather)==0x4b8?1:-1];
 typedef char check_byte_604[offsetof(PatchouliActionStateView,byte_604)==0x604?1:-1];
 typedef char check_byte_605[offsetof(PatchouliActionStateView,byte_605)==0x605?1:-1];

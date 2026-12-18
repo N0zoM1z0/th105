@@ -14,7 +14,7 @@ bool CollisionContext::try_candidate_flag_outcome(
         return false;
     }
     if ((fighter->frame_158->flags_4c & 0x400) == 0 &&
-        fighter->field_4ae == 0) {
+        fighter->graze_time == 0) {
         return false;
     }
     if ((flags & 0x01000000) != 0) {

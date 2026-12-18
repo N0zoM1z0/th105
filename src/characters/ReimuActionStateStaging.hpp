@@ -128,12 +128,12 @@ public:
     unsigned char reserved_480[2];
     short spirit;
     unsigned char reserved_484[0xc];
-    unsigned char byte_490;
+    unsigned char hit_by_melee;
     unsigned char reserved_491[0x17];
-    short word_4a8;
+    short melee_invulnerable_time;
     unsigned char reserved_4aa[2];
-    short word_4ac;
-    short word_4ae;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char reserved_4b0[8];
     int weather;
     unsigned char reserved_4bc[0x14];
@@ -218,11 +218,11 @@ typedef char ReimuStage_acceleration_offsets[(offsetof(ReimuActionStatePreludeVi
 typedef char ReimuStage_animation_offsets[(offsetof(ReimuActionStatePreludeView, sequence_index) == 0x13e && offsetof(ReimuActionStatePreludeView, frame_index) == 0x140 && offsetof(ReimuActionStatePreludeView, frame_timer) == 0x142 && offsetof(ReimuActionStatePreludeView, sequence_time) == 0x144) ? 1 : -1];
 typedef char ReimuStage_low_gate_offsets[(offsetof(ReimuActionStatePreludeView, landing_slide) == 0x47e && offsetof(ReimuActionStatePreludeView, input_vertical) == 0x6b8) ? 1 : -1];
 
-typedef char ReimuStage_recovery_offsets[(offsetof(ReimuActionStatePreludeView, rotation_z) == 0x12c && offsetof(ReimuActionStatePreludeView, byte_490) == 0x490 && offsetof(ReimuActionStatePreludeView, field_6ac) == 0x6ac && offsetof(ReimuActionStatePreludeView, work_short_0) == 0x730 && offsetof(ReimuActionStatePreludeView, work_short_1) == 0x732 && offsetof(ReimuActionStatePreludeView, word_7a4) == 0x7a4) ? 1 : -1];
+typedef char ReimuStage_recovery_offsets[(offsetof(ReimuActionStatePreludeView, rotation_z) == 0x12c && offsetof(ReimuActionStatePreludeView, hit_by_melee) == 0x490 && offsetof(ReimuActionStatePreludeView, field_6ac) == 0x6ac && offsetof(ReimuActionStatePreludeView, work_short_0) == 0x730 && offsetof(ReimuActionStatePreludeView, work_short_1) == 0x732 && offsetof(ReimuActionStatePreludeView, word_7a4) == 0x7a4) ? 1 : -1];
 
-typedef char ReimuStage_movement_attack_offsets[(offsetof(ReimuPreludePeerView, position_x) == 0xec && offsetof(ReimuActionStatePreludeView, center_x) == 0x108 && offsetof(ReimuActionStatePreludeView, center_y) == 0x10c && offsetof(ReimuActionStatePreludeView, word_4a8) == 0x4a8 && offsetof(ReimuActionStatePreludeView, word_4ac) == 0x4ac && offsetof(ReimuActionStatePreludeView, input_horizontal) == 0x6b4 && offsetof(ReimuActionStatePreludeView, fighter_category) == 0x72c) ? 1 : -1];
+typedef char ReimuStage_movement_attack_offsets[(offsetof(ReimuPreludePeerView, position_x) == 0xec && offsetof(ReimuActionStatePreludeView, center_x) == 0x108 && offsetof(ReimuActionStatePreludeView, center_y) == 0x10c && offsetof(ReimuActionStatePreludeView, melee_invulnerable_time) == 0x4a8 && offsetof(ReimuActionStatePreludeView, bullet_invulnerable_time) == 0x4ac && offsetof(ReimuActionStatePreludeView, input_horizontal) == 0x6b4 && offsetof(ReimuActionStatePreludeView, fighter_category) == 0x72c) ? 1 : -1];
 
-typedef char ReimuStage_late_low_offsets[(offsetof(ReimuActionStatePreludeView, spirit) == 0x482 && offsetof(ReimuActionStatePreludeView, word_4ae) == 0x4ae && offsetof(ReimuActionStatePreludeView, weather) == 0x4b8 && offsetof(ReimuActionStatePreludeView, input_d) == 0x6c8 && offsetof(ReimuActionStatePreludeView, work_short_2) == 0x734 && offsetof(ReimuActionStatePreludeView, work_short_3) == 0x736 && offsetof(ReimuActionStatePreludeView, work_float_0) == 0x73c && offsetof(ReimuActionStatePreludeView, work_float_1) == 0x740) ? 1 : -1];
+typedef char ReimuStage_late_low_offsets[(offsetof(ReimuActionStatePreludeView, spirit) == 0x482 && offsetof(ReimuActionStatePreludeView, graze_time) == 0x4ae && offsetof(ReimuActionStatePreludeView, weather) == 0x4b8 && offsetof(ReimuActionStatePreludeView, input_d) == 0x6c8 && offsetof(ReimuActionStatePreludeView, work_short_2) == 0x734 && offsetof(ReimuActionStatePreludeView, work_short_3) == 0x736 && offsetof(ReimuActionStatePreludeView, work_float_0) == 0x73c && offsetof(ReimuActionStatePreludeView, work_float_1) == 0x740) ? 1 : -1];
 
 // The complete VC8 object comparisons establish the float-return ABI for
 // both quantized orientation table lookups.

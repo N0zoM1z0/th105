@@ -3025,8 +3025,8 @@ void PatchouliObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    owner_character->word_4a8 = 3;
-                    owner_character->word_4ac = 3;
+                    owner_character->melee_invulnerable_time = 3;
+                    owner_character->bullet_invulnerable_time = 3;
                     position_x = owner_character->position_x;
                     position_y = static_cast<float>(owner_character->position_y+100.0);
                     if (owner_character->health <= 0 || opponent->health <= 0 || sequence_time >= 600) {
@@ -3632,8 +3632,8 @@ void PatchouliObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    owner_character->word_4a8 = 3;
-                    owner_character->word_4ac = 3;
+                    owner_character->melee_invulnerable_time = 3;
+                    owner_character->bullet_invulnerable_time = 3;
                     position_x = owner_character->position_x;
                     position_y = static_cast<float>(owner_character->position_y+100.0);
                     if (owner_character->health <= 0) {

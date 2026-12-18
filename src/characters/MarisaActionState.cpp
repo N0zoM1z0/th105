@@ -231,10 +231,10 @@ namespace th105 {
         short pending_time_stop;
         short time_stop;
         unsigned char pad_48e[0x1a];
-        short word_4a8;
+        short melee_invulnerable_time;
         unsigned char pad_4aa[0x2];
-        short word_4ac;
-        short word_4ae;
+        short bullet_invulnerable_time;
+        short graze_time;
         unsigned char pad_4b0[0x8];
         int weather;
         unsigned char pad_4bc[0x14d];
@@ -312,9 +312,9 @@ namespace th105 {
     typedef char check_word_482[offsetof(MarisaActionStateView,spirit)==0x482?1:-1];
     typedef char check_word_48a[offsetof(MarisaActionStateView,pending_time_stop)==0x48a?1:-1];
     typedef char check_word_48c[offsetof(MarisaActionStateView,time_stop)==0x48c?1:-1];
-    typedef char check_word_4a8[offsetof(MarisaActionStateView,word_4a8)==0x4a8?1:-1];
-    typedef char check_word_4ac[offsetof(MarisaActionStateView,word_4ac)==0x4ac?1:-1];
-    typedef char check_word_4ae[offsetof(MarisaActionStateView,word_4ae)==0x4ae?1:-1];
+    typedef char check_word_4a8[offsetof(MarisaActionStateView,melee_invulnerable_time)==0x4a8?1:-1];
+    typedef char check_word_4ac[offsetof(MarisaActionStateView,bullet_invulnerable_time)==0x4ac?1:-1];
+    typedef char check_word_4ae[offsetof(MarisaActionStateView,graze_time)==0x4ae?1:-1];
     typedef char check_field_4b8[offsetof(MarisaActionStateView,weather)==0x4b8?1:-1];
     typedef char check_byte_609[offsetof(MarisaActionStateView,byte_609)==0x609?1:-1];
     typedef char check_byte_60b[offsetof(MarisaActionStateView,byte_60b)==0x60b?1:-1];
@@ -609,8 +609,8 @@ namespace th105 {
             if(advance()){
                 if(fighter_category==2){
                     set_action_and_finalize(700);
-                    word_4a8=3;
-                    word_4ac=3;
+                    melee_invulnerable_time=3;
+                    bullet_invulnerable_time=3;
                     return;
                 }
                 set_action_and_finalize(0);
@@ -635,8 +635,8 @@ namespace th105 {
             if(advance()){
                 if(fighter_category==2){
                     set_action_and_finalize(700);
-                    word_4a8=3;
-                    word_4ac=3;
+                    melee_invulnerable_time=3;
+                    bullet_invulnerable_time=3;
                     return;
                 }
                 set_action_and_finalize(0);
@@ -654,8 +654,8 @@ namespace th105 {
             if(advance()){
                 if(fighter_category==2){
                     set_action_and_finalize(700);
-                    word_4a8=3;
-                    word_4ac=3;
+                    melee_invulnerable_time=3;
+                    bullet_invulnerable_time=3;
                     return;
                 }
                 set_action_and_finalize(0);
@@ -776,7 +776,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(marisa_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+                if(marisa_on_surface(this) || velocity_y>0.0f)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -802,7 +802,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(marisa_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+                if(marisa_on_surface(this) || velocity_y>0.0f)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -828,7 +828,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(marisa_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+                if(marisa_on_surface(this) || velocity_y>0.0f)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -979,7 +979,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(marisa_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+                if(marisa_on_surface(this) || velocity_y>0.0f)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -1004,7 +1004,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(marisa_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+                if(marisa_on_surface(this) || velocity_y>0.0f)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -1029,7 +1029,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(marisa_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+                if(marisa_on_surface(this) || velocity_y>0.0f)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0f)velocity_y=-20.0f;

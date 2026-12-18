@@ -13,7 +13,7 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
     if ((frame_flags & 0x10) != 0) {
         return 0;
     }
-    if (blocker_48e != 0) {
+    if (guard_disabled_time != 0) {
         return 0;
     }
 

@@ -256,10 +256,10 @@ public:
     short pending_time_stop;
     short time_stop;
     unsigned char unknown_48e[0x1a];
-    short word_4a8;
+    short melee_invulnerable_time;
     unsigned char unknown_4aa[0x2];
-    short word_4ac;
-    short word_4ae;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char unknown_4b0[0x8];
     int weather;
     float attack_multiplier;
@@ -334,9 +334,9 @@ typedef char check_udonge_byte_47f[offsetof(UdongeActionStateView, byte_47f) == 
 typedef char check_udonge_word_482[offsetof(UdongeActionStateView, spirit) == 0x482 ? 1 : -1];
 typedef char check_udonge_word_48a[offsetof(UdongeActionStateView, pending_time_stop) == 0x48a ? 1 : -1];
 typedef char check_udonge_word_48c[offsetof(UdongeActionStateView, time_stop) == 0x48c ? 1 : -1];
-typedef char check_udonge_word_4a8[offsetof(UdongeActionStateView, word_4a8) == 0x4a8 ? 1 : -1];
-typedef char check_udonge_word_4ac[offsetof(UdongeActionStateView, word_4ac) == 0x4ac ? 1 : -1];
-typedef char check_udonge_word_4ae[offsetof(UdongeActionStateView, word_4ae) == 0x4ae ? 1 : -1];
+typedef char check_udonge_word_4a8[offsetof(UdongeActionStateView, melee_invulnerable_time) == 0x4a8 ? 1 : -1];
+typedef char check_udonge_word_4ac[offsetof(UdongeActionStateView, bullet_invulnerable_time) == 0x4ac ? 1 : -1];
+typedef char check_udonge_word_4ae[offsetof(UdongeActionStateView, graze_time) == 0x4ae ? 1 : -1];
 typedef char check_udonge_field_4b8[offsetof(UdongeActionStateView, weather) == 0x4b8 ? 1 : -1];
 typedef char check_udonge_field_4bc[offsetof(UdongeActionStateView, attack_multiplier) == 0x4bc ? 1 : -1];
 typedef char check_udonge_field_4c0[offsetof(UdongeActionStateView, damage_taken_multiplier) == 0x4c0 ? 1 : -1];

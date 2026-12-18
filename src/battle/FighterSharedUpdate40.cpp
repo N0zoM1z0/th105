@@ -38,7 +38,7 @@ struct FighterSharedUpdate40View {
     signed char player_index;
     unsigned char unknown_335[0x157];
     short time_stop;
-    short blocker_48e;
+    short guard_disabled_time;
     unsigned char unknown_490[0x12];
     short limit;
     short field_4a4;
@@ -231,7 +231,7 @@ void FighterSharedUpdate40View::update_shared_state_40()
     source_modifier_4cc = 1.0f;
     unknown_4e7 = 0;
     source_modifier_4c8 = 1.0f;
-    blocker_48e = 0;
+    guard_disabled_time = 0;
     threshold_scale_4c4 = 1.0f;
     factor_4d4 = zero;
     scale_4d8 = zero;
@@ -309,7 +309,7 @@ void FighterSharedUpdate40View::update_shared_state_40()
 
     case 13:
         threshold_scale_4c4 = zero;
-        blocker_48e = 1;
+        guard_disabled_time = 1;
         return;
 
     default:

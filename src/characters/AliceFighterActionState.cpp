@@ -75,10 +75,10 @@ public:
  short pending_time_stop;
  short time_stop;
  unsigned char unknown_48e[0x1a];
- short word_4a8;
+ short melee_invulnerable_time;
  unsigned char unknown_4aa[0x2];
- short word_4ac;
- unsigned short word_4ae;
+ short bullet_invulnerable_time;
+ unsigned short graze_time;
  unsigned char unknown_4b0[0x8];
  unsigned weather;
  unsigned char unknown_4bc[0x149];
@@ -155,9 +155,9 @@ typedef char check_byte_47e[offsetof(AliceFighterActionStateView,landing_slide)=
 typedef char check_word_482[offsetof(AliceFighterActionStateView,spirit)==0x482?1:-1];
 typedef char check_word_48a[offsetof(AliceFighterActionStateView,pending_time_stop)==0x48a?1:-1];
 typedef char check_word_48c[offsetof(AliceFighterActionStateView,time_stop)==0x48c?1:-1];
-typedef char check_word_4a8[offsetof(AliceFighterActionStateView,word_4a8)==0x4a8?1:-1];
-typedef char check_word_4ac[offsetof(AliceFighterActionStateView,word_4ac)==0x4ac?1:-1];
-typedef char check_word_4ae[offsetof(AliceFighterActionStateView,word_4ae)==0x4ae?1:-1];
+typedef char check_word_4a8[offsetof(AliceFighterActionStateView,melee_invulnerable_time)==0x4a8?1:-1];
+typedef char check_word_4ac[offsetof(AliceFighterActionStateView,bullet_invulnerable_time)==0x4ac?1:-1];
+typedef char check_word_4ae[offsetof(AliceFighterActionStateView,graze_time)==0x4ae?1:-1];
 typedef char check_field_4b8[offsetof(AliceFighterActionStateView,weather)==0x4b8?1:-1];
 typedef char check_byte_605[offsetof(AliceFighterActionStateView,byte_605)==0x605?1:-1];
 typedef char check_byte_609[offsetof(AliceFighterActionStateView,byte_609)==0x609?1:-1];
@@ -356,8 +356,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
                 set_action_and_finalize(700);
-                word_4a8 = 3;
-                word_4ac = 3;
+                melee_invulnerable_time = 3;
+                bullet_invulnerable_time = 3;
                 return;
             }
             set_action_and_finalize(0);
@@ -382,8 +382,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
                 set_action_and_finalize(700);
-                word_4a8 = 3;
-                word_4ac = 3;
+                melee_invulnerable_time = 3;
+                bullet_invulnerable_time = 3;
                 return;
             }
             set_action_and_finalize(0);
@@ -408,8 +408,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
                 set_action_and_finalize(700);
-                word_4a8 = 3;
-                word_4ac = 3;
+                melee_invulnerable_time = 3;
+                bullet_invulnerable_time = 3;
                 return;
             }
             set_action_and_finalize(0);
@@ -644,7 +644,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
@@ -678,7 +678,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
@@ -837,7 +837,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
@@ -873,7 +873,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
@@ -908,7 +908,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
@@ -2726,7 +2726,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
     EFFECT(115,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),1);
     dispatch_indexed_sequence_window_45c8b0(0,2,60); advance_secondary_event_effect_cycle();
    }
-   word_4a8=6; word_4ac=6;
+   melee_invulnerable_time=6; bullet_invulnerable_time=6;
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) WAVE(35);
   publish_texture_state(3,2); publish_texture_state(3,2);

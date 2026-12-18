@@ -10,7 +10,7 @@ void TenshiActionStateView::dispatch_action_state_vslot28()
     if(field_838>0) {
         --field_838; field_4c4=0.0f;
         damage_taken_multiplier=static_cast<float>(damage_taken_multiplier*0.75);
-        word_48e=1;
+        guard_disabled_time=1;
     }
     if((current_action>=50 && current_action<=149) ||
        field_834<=0 || opponent->health<=0) word_82e=0;
@@ -161,7 +161,7 @@ case 197:
         if(static_cast<unsigned char>(crossed())) {recover_air_sequence();return;}
     }
     if(advance()) {
-        if(fighter_category==2) {set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}
+        if(fighter_category==2) {set_action_and_finalize(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action_and_finalize(0);if(input_vertical>0) set_action_and_finalize(1);
     }
     if(sequence_index==2 && frame_index==2 && !frame_timer) ground_face();
@@ -176,7 +176,7 @@ case 198:
         if(static_cast<unsigned char>(crossed())) {recover_air_sequence();return;}
     }
     if(advance()) {
-        if(fighter_category==2) {set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}
+        if(fighter_category==2) {set_action_and_finalize(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action_and_finalize(0);if(input_vertical>0) set_action_and_finalize(1);
     }
     if(sequence_index==2 && frame_index==2 && !frame_timer) ground_face();
@@ -187,7 +187,7 @@ case 198:
 case 199:
     landing();
     if(advance()) {
-        if(fighter_category==2) {set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}
+        if(fighter_category==2) {set_action_and_finalize(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action_and_finalize(0);if(input_vertical>0) set_action_and_finalize(1);
     }
     if(sequence_index==0 && frame_index==10 && !frame_timer) ground_face();
@@ -248,7 +248,7 @@ case 204:
 case 208: {
         if(sequence_index==0) landing();
         if(static_cast<unsigned char>(crossed())) {set_action_and_finalize(10);position_y=tenshi_surface(this);zero_motion();return;}
-        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) word_4ae=2;
+        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f) velocity_y=-20.0f;
@@ -267,7 +267,7 @@ case 208: {
 case 209: {
         if(sequence_index==0) landing();
         if(static_cast<unsigned char>(crossed())) {set_action_and_finalize(10);position_y=tenshi_surface(this);zero_motion();return;}
-        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) word_4ae=2;
+        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f) velocity_y=-20.0f;
@@ -286,7 +286,7 @@ case 209: {
 case 210: {
         if(sequence_index==0) landing();
         if(static_cast<unsigned char>(crossed())) {set_action_and_finalize(10);position_y=tenshi_surface(this);zero_motion();return;}
-        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) word_4ae=2;
+        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f) velocity_y=-20.0f;
@@ -305,7 +305,7 @@ case 210: {
 case 211: {
         if(sequence_index==0) landing();
         if(static_cast<unsigned char>(crossed())) {set_action_and_finalize(10);position_y=tenshi_surface(this);zero_motion();return;}
-        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) word_4ae=2;
+        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f) velocity_y=-20.0f;
@@ -324,7 +324,7 @@ case 211: {
 case 212: {
         if(sequence_index==0) landing();
         if(static_cast<unsigned char>(crossed())) {set_action_and_finalize(10);position_y=tenshi_surface(this);zero_motion();return;}
-        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) word_4ae=2;
+        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f) velocity_y=-20.0f;
@@ -454,7 +454,7 @@ case 215:
 case 220: {
         if(sequence_index==0) landing();
         if(static_cast<unsigned char>(crossed())) {set_action_and_finalize(10);position_y=tenshi_surface(this);zero_motion();return;}
-        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) word_4ae=2;
+        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f) velocity_y=-20.0f;
@@ -472,7 +472,7 @@ case 220: {
 case 221: {
         if(sequence_index==0) landing();
         if(static_cast<unsigned char>(crossed())) {set_action_and_finalize(10);position_y=tenshi_surface(this);zero_motion();return;}
-        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) word_4ae=2;
+        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f) velocity_y=-20.0f;
@@ -490,7 +490,7 @@ case 221: {
 case 222: {
         if(sequence_index==0) landing();
         if(static_cast<unsigned char>(crossed())) {set_action_and_finalize(10);position_y=tenshi_surface(this);zero_motion();return;}
-        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) word_4ae=2;
+        if(static_cast<unsigned char>(tenshi_on_surface(this)) || velocity_y>0.0f) graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f) velocity_y=-20.0f;

@@ -64,7 +64,7 @@ public:
     unsigned char unknown_194[0x2ea];
     unsigned char landing_slide;
     unsigned char unknown_47f[0x29];
-    short field_4a8;
+    short melee_invulnerable_time;
     unsigned char unknown_4aa[0x15b];
     signed char field_605;
     unsigned char unknown_606[0x12a];
@@ -124,7 +124,7 @@ typedef char CheckYukari_field_190[
 typedef char CheckYukari_field_47e[
     offsetof(YukariActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckYukari_field_4a8[
-    offsetof(YukariActionEntryView, field_4a8) == 0x4a8 ? 1 : -1];
+    offsetof(YukariActionEntryView, melee_invulnerable_time) == 0x4a8 ? 1 : -1];
 typedef char CheckYukari_field_605[
     offsetof(YukariActionEntryView, field_605) == 0x605 ? 1 : -1];
 typedef char CheckYukari_field_730[

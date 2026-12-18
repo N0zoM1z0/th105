@@ -83,7 +83,7 @@ case 197: {
     if(!sequence_index || sequence_index==3)landing();
     if(sequence_index<3){velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){position_y=yuyuko_surface(this);zero_motion();select_sequence(3);return;}}
     if(advance()) {
-        if(fighter_category==2){set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}
+        if(fighter_category==2){set_action_and_finalize(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action_and_finalize(0);if(input_vertical>0)set_action_and_finalize(1);
     }
     if(sequence_index==3 && frame_index==2 && !frame_timer)ground_face();
@@ -94,7 +94,7 @@ case 198: {
     if(!sequence_index || sequence_index==3)landing();
     if(sequence_index<3){velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){position_y=yuyuko_surface(this);zero_motion();select_sequence(3);return;}}
     if(advance()) {
-        if(fighter_category==2){set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}
+        if(fighter_category==2){set_action_and_finalize(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action_and_finalize(0);if(input_vertical>0)set_action_and_finalize(1);
     }
     if(sequence_index==3 && frame_index==2 && !frame_timer)ground_face();
@@ -104,7 +104,7 @@ case 198: {
 case 199:
     landing();
     if(advance()) {
-        if(fighter_category==2){set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}
+        if(fighter_category==2){set_action_and_finalize(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action_and_finalize(2);if(input_vertical>0)set_action_and_finalize(1);
     }
     if(!sequence_index && frame_index==3 && !frame_timer)ground_face();return;
@@ -152,7 +152,7 @@ case 208:{
         if(static_cast<unsigned char>(crossed())) {
             set_action_and_finalize(10);position_y=yuyuko_surface(this);zero_motion();return;
         }
-        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)word_4ae=2;
+        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -170,7 +170,7 @@ case 209:{
         if(static_cast<unsigned char>(crossed())) {
             set_action_and_finalize(10);position_y=yuyuko_surface(this);zero_motion();return;
         }
-        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)word_4ae=2;
+        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -188,7 +188,7 @@ case 210:{
         if(static_cast<unsigned char>(crossed())) {
             set_action_and_finalize(10);position_y=yuyuko_surface(this);zero_motion();return;
         }
-        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)word_4ae=2;
+        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -206,7 +206,7 @@ case 211:{
         if(static_cast<unsigned char>(crossed())) {
             set_action_and_finalize(10);position_y=yuyuko_surface(this);zero_motion();return;
         }
-        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)word_4ae=2;
+        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -224,7 +224,7 @@ case 212:{
         if(static_cast<unsigned char>(crossed())) {
             set_action_and_finalize(10);position_y=yuyuko_surface(this);zero_motion();return;
         }
-        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)word_4ae=2;
+        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -354,7 +354,7 @@ case 220:{
         if(static_cast<unsigned char>(crossed())) {
             set_action_and_finalize(10);position_y=yuyuko_surface(this);zero_motion();return;
         }
-        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)word_4ae=2;
+        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -372,7 +372,7 @@ case 221:{
         if(static_cast<unsigned char>(crossed())) {
             set_action_and_finalize(10);position_y=yuyuko_surface(this);zero_motion();return;
         }
-        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)word_4ae=2;
+        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f)velocity_y=-20.0f;
@@ -390,7 +390,7 @@ case 222:{
         if(static_cast<unsigned char>(crossed())) {
             set_action_and_finalize(10);position_y=yuyuko_surface(this);zero_motion();return;
         }
-        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)word_4ae=2;
+        if(static_cast<unsigned char>(yuyuko_on_surface(this)) || velocity_y>0.0f)graze_time=2;
         if(sequence_index>0) {
             velocity_y-=acceleration_y;
             if(velocity_y<-20.0f)velocity_y=-20.0f;

@@ -321,10 +321,10 @@ public:
     unsigned char unknown_484[0x8];
     short time_stop;
     unsigned char unknown_48e[0x1a];
-    short word_4a8;
+    short melee_invulnerable_time;
     unsigned char unknown_4aa[0x2];
-    short word_4ac;
-    short word_4ae;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char unknown_4b0[0x2];
     short weather_seal_time;
     unsigned char unknown_4b4[0x4];
@@ -415,9 +415,9 @@ typedef char check_suika_byte_47e[offsetof(SuikaActionStateView, landing_slide) 
 typedef char check_suika_byte_47f[offsetof(SuikaActionStateView, byte_47f) == 0x47f ? 1 : -1];
 typedef char check_suika_word_482[offsetof(SuikaActionStateView, spirit) == 0x482 ? 1 : -1];
 typedef char check_suika_word_48c[offsetof(SuikaActionStateView, time_stop) == 0x48c ? 1 : -1];
-typedef char check_suika_word_4a8[offsetof(SuikaActionStateView, word_4a8) == 0x4a8 ? 1 : -1];
-typedef char check_suika_word_4ac[offsetof(SuikaActionStateView, word_4ac) == 0x4ac ? 1 : -1];
-typedef char check_suika_word_4ae[offsetof(SuikaActionStateView, word_4ae) == 0x4ae ? 1 : -1];
+typedef char check_suika_word_4a8[offsetof(SuikaActionStateView, melee_invulnerable_time) == 0x4a8 ? 1 : -1];
+typedef char check_suika_word_4ac[offsetof(SuikaActionStateView, bullet_invulnerable_time) == 0x4ac ? 1 : -1];
+typedef char check_suika_word_4ae[offsetof(SuikaActionStateView, graze_time) == 0x4ae ? 1 : -1];
 typedef char check_suika_word_4b2[offsetof(SuikaActionStateView, weather_seal_time) == 0x4b2 ? 1 : -1];
 typedef char check_suika_field_4b8[offsetof(SuikaActionStateView, weather) == 0x4b8 ? 1 : -1];
 typedef char check_suika_field_4c0[offsetof(SuikaActionStateView, damage_taken_multiplier) == 0x4c0 ? 1 : -1];

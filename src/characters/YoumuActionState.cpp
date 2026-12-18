@@ -118,10 +118,10 @@ public:
     short pending_time_stop;
     short time_stop;
     unsigned char pad_48e[0x1a];
-    short word_4a8;
+    short melee_invulnerable_time;
     unsigned char pad_4aa[0x2];
-    short word_4ac;
-    short word_4ae;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char pad_4b0[0x8];
     int weather;
     unsigned char pad_4bc[0x14];
@@ -198,9 +198,9 @@ YOUMU_OFFSET(YoumuActionStateView, landing_slide, 0x47e);
 YOUMU_OFFSET(YoumuActionStateView, byte_47f, 0x47f);
 YOUMU_OFFSET(YoumuActionStateView, spirit, 0x482);
 YOUMU_OFFSET(YoumuActionStateView, pending_time_stop, 0x48a);
-YOUMU_OFFSET(YoumuActionStateView, word_4a8, 0x4a8);
-YOUMU_OFFSET(YoumuActionStateView, word_4ac, 0x4ac);
-YOUMU_OFFSET(YoumuActionStateView, word_4ae, 0x4ae);
+YOUMU_OFFSET(YoumuActionStateView, melee_invulnerable_time, 0x4a8);
+YOUMU_OFFSET(YoumuActionStateView, bullet_invulnerable_time, 0x4ac);
+YOUMU_OFFSET(YoumuActionStateView, graze_time, 0x4ae);
 YOUMU_OFFSET(YoumuActionStateView, weather, 0x4b8);
 YOUMU_OFFSET(YoumuActionStateView, card_gain_multiplier, 0x4d0);
 YOUMU_OFFSET(YoumuActionStateView, byte_608, 0x608);
@@ -616,8 +616,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( fighter_category == 2 )
         {
             set_action_and_finalize(700);
-            word_4a8 = 3;
-            word_4ac = 3;
+            melee_invulnerable_time = 3;
+            bullet_invulnerable_time = 3;
             return;
         }
         set_action_and_finalize(0);
@@ -662,8 +662,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( fighter_category == 2 )
         {
             set_action_and_finalize(700);
-            word_4a8 = 3;
-            word_4ac = 3;
+            melee_invulnerable_time = 3;
+            bullet_invulnerable_time = 3;
             return;
         }
         else
@@ -695,8 +695,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( fighter_category == 2 )
         {
             set_action_and_finalize(700);
-            word_4a8 = 3;
-            word_4ac = 3;
+            melee_invulnerable_time = 3;
+            bullet_invulnerable_time = 3;
         }
         else
         {
@@ -884,7 +884,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         if ( (unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0 )
-            word_4ae = 2;
+            graze_time = 2;
         if ( sequence_index > 0 )
         {
             velocity_y = velocity_y - acceleration_y;
@@ -918,7 +918,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         if ( (unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0 )
-            word_4ae = 2;
+            graze_time = 2;
         if ( sequence_index > 0 )
         {
             velocity_y = velocity_y - acceleration_y;
@@ -952,7 +952,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         if ( (unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0 )
-            word_4ae = 2;
+            graze_time = 2;
         if ( sequence_index > 0 )
         {
             velocity_y = velocity_y - acceleration_y;
@@ -990,7 +990,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         if ( (unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0 )
-            word_4ae = 2;
+            graze_time = 2;
         if ( sequence_index > 0 )
         {
             velocity_y = velocity_y - acceleration_y;
@@ -1029,7 +1029,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         if ( (unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0 )
-            word_4ae = 2;
+            graze_time = 2;
         if ( sequence_index > 0 )
         {
             velocity_y = velocity_y - acceleration_y;
@@ -1189,7 +1189,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0 )
-            word_4ae = 2;
+            graze_time = 2;
         if ( sequence_index > 0 )
         {
             velocity_y = velocity_y - acceleration_y;
@@ -1220,7 +1220,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         if ( (unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0 )
-            word_4ae = 2;
+            graze_time = 2;
         if ( sequence_index > 0 )
         {
             velocity_y = velocity_y - acceleration_y;

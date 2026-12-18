@@ -192,23 +192,23 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
         }
     }
 
-    if (fighter->gate_4a8 != 0) {
-        --fighter->gate_4a8;
+    if (fighter->melee_invulnerable_time != 0) {
+        --fighter->melee_invulnerable_time;
     }
-    if (fighter->gate_4aa != 0) {
-        --fighter->gate_4aa;
+    if (fighter->grab_invulnerable_time != 0) {
+        --fighter->grab_invulnerable_time;
     }
     if ((fighter->frame_158->flags_4c & 0x1000) != 0) {
-        fighter->gate_4aa = 10;
+        fighter->grab_invulnerable_time = 10;
     }
-    if (fighter->gate_4ac != 0) {
-        --fighter->gate_4ac;
+    if (fighter->bullet_invulnerable_time != 0) {
+        --fighter->bullet_invulnerable_time;
     }
-    if (fighter->blocker_48e != 0) {
-        --fighter->blocker_48e;
+    if (fighter->guard_disabled_time != 0) {
+        --fighter->guard_disabled_time;
     }
-    if (fighter->field_4ae != 0) {
-        --fighter->field_4ae;
+    if (fighter->graze_time != 0) {
+        --fighter->graze_time;
     }
     if (fighter->statistic_candidate_64c > 0) {
         --fighter->statistic_candidate_64c;

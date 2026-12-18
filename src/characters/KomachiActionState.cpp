@@ -109,7 +109,7 @@ case 10:
 case 197:recovery_jump(14.5f);return;
 case 198:recovery_jump(-14.5f);return;
 case 199:
-    landing();if(advance()){if(fighter_category==2){set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}set_action_and_finalize(0);if(input_vertical>0)set_action_and_finalize(1);}
+    landing();if(advance()){if(fighter_category==2){set_action_and_finalize(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action_and_finalize(0);if(input_vertical>0)set_action_and_finalize(1);}
     if(!sequence_index && frame_index==12 && !frame_timer)face_peer();return;
 
 case 200:
@@ -141,7 +141,7 @@ case 204:
 case 208:{
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=komachi_surface(this);zero_motion();return;}
-    if(komachi_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(komachi_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -150,7 +150,7 @@ case 208:{
 case 209:{
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=komachi_surface(this);zero_motion();return;}
-    if(komachi_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(komachi_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0)velocity_y-=acceleration_y;
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -159,7 +159,7 @@ case 209:{
 case 210:{
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=komachi_surface(this);zero_motion();return;}
-    if(komachi_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(komachi_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0)velocity_y-=acceleration_y;
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -168,7 +168,7 @@ case 210:{
 case 211:{
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=komachi_surface(this);zero_motion();return;}
-    if(komachi_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(komachi_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0)velocity_y-=acceleration_y;
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -177,7 +177,7 @@ case 211:{
 case 212:{
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=komachi_surface(this);zero_motion();return;}
-    if(komachi_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(komachi_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0)velocity_y-=acceleration_y;
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -452,7 +452,7 @@ case 540:{
             p[1]=1.0f;spawn(820,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,p,3);
             p[1]=0.0f;p[2]=2.0f;spawn_offset(820,0,100.0,p,3);
             p[1]=1.0f;spawn(820,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,p,3);
-            if(byte_606!=4){peer()->word_4a8=15;peer()->word_4ac=15;}
+            if(byte_606!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             if(komachi_on_surface(this)){
                 for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(p[0]>=0.0f && p[0]<=180.0f)spawn(817,position_x,position_y,facing,1,p,3);
@@ -498,7 +498,7 @@ case 541:{
                           static_cast<float>(komachi_sine(angle)*200.0+(static_cast<double>(position_y)+100.0)),
                           static_cast<unsigned char>(facing),1,ring,3);
                 }
-            }else{peer()->word_4a8=15;peer()->word_4ac=15;}
+            }else{peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             work_float_0=position_x;work_float_1=position_y;position_x=peer()->position_x;position_y=peer()->position_y;peer()->position_x=work_float_0;peer()->position_y=work_float_1;
         }
         dispatch_character_wave_handle(13);counter(200,120);charge_card_gauge(50);work_short_4=1;
@@ -525,7 +525,7 @@ case 542:{
                     if(!(p[0]>=0.0f && p[0]<=180.0f))spawn(817,peer()->position_x,peer()->position_y,facing,-1,p,3);
                     else spawn(817,peer()->position_x,peer()->position_y,facing,1,p,3);}
             }
-            if(byte_60a!=4){peer()->word_4a8=15;peer()->word_4ac=15;}
+            if(byte_60a!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             work_float_0=position_x;work_float_1=position_y;position_x=peer()->position_x;position_y=peer()->position_y;peer()->position_x=work_float_0;peer()->position_y=work_float_1;
         }
         dispatch_character_wave_handle(13);counter(200,120);charge_card_gauge(50);work_short_4=1;
@@ -561,7 +561,7 @@ case 543:{
                           static_cast<float>(komachi_sine(angle)*200.0+(static_cast<double>(position_y)+100.0)),
                           static_cast<unsigned char>(facing),1,ring,3);
                 }
-            }else{peer()->word_4a8=15;peer()->word_4ac=15;}
+            }else{peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             work_float_0=position_x;work_float_1=position_y;position_x=peer()->position_x;position_y=peer()->position_y;peer()->position_x=work_float_0;peer()->position_y=work_float_1;
         }
         dispatch_character_wave_handle(13);counter(200,120);charge_card_gauge(50);work_short_4=1;

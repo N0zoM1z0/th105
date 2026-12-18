@@ -95,12 +95,12 @@ public:
     short pending_time_stop;
     short time_stop;
     unsigned char pad_48e[0x2];
-    unsigned char byte_490;
+    unsigned char hit_by_melee;
     unsigned char pad_491[0x17];
-    short word_4a8;
+    short melee_invulnerable_time;
     unsigned char pad_4aa[0x2];
-    short word_4ac;
-    short word_4ae;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char pad_4b0[0x8];
     int weather;
     unsigned char pad_4bc[0x9e];
@@ -231,7 +231,7 @@ public:
         if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
             velocity_x = static_cast<float>(velocity_x + step);
             if (velocity_x > 0.0f) velocity_x = 0.0f;
-            if (byte_490) field_6ac = counter_velocity ? static_cast<float>(work_short_0 * -2.0) : velocity_x;
+            if (hit_by_melee) field_6ac = counter_velocity ? static_cast<float>(work_short_0 * -2.0) : velocity_x;
         }
     }
     __forceinline bool recovery_entry_sequence() {
@@ -247,7 +247,7 @@ public:
     }
     __forceinline bool recover_action() {
         if (!advance()) return false;
-        if (fighter_category == 2) { set_action_and_finalize(700); word_4a8 = 3; word_4ac = 3; return true; }
+        if (fighter_category == 2) { set_action_and_finalize(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3; return true; }
         set_action_and_finalize(0); if (input_vertical > 0) set_action_and_finalize(1); return false;
     }
     __forceinline void decelerate(double amount, bool clear) {
@@ -392,7 +392,7 @@ public:
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3 && work_short_0 == 1) { remaining_hits = 1; ++work_short_0; }
-        if (entry(1)) { if (!work_short_0) { dispatch_character_wave_handle(16); float p[3] = {0.0f, 0.0f, 1.0f}; spawn(825, static_cast<float>(70 * facing + static_cast<double>(position_x)), static_cast<float>(position_y + 100.0), facing, -1, p, 3); sequence_time = 0; scale_x = 1.0f; velocity_x = 20.0f; word_4a8 = 6; word_4ac = 6; } ++work_short_0; }
+        if (entry(1)) { if (!work_short_0) { dispatch_character_wave_handle(16); float p[3] = {0.0f, 0.0f, 1.0f}; spawn(825, static_cast<float>(70 * facing + static_cast<double>(position_x)), static_cast<float>(position_y + 100.0), facing, -1, p, 3); sequence_time = 0; scale_x = 1.0f; velocity_x = 20.0f; melee_invulnerable_time = 6; bullet_invulnerable_time = 6; } ++work_short_0; }
     }
     __forceinline void diving825() {
         if (sequence_index == 2) landing(); skill_index = 3; if (!sequence_index && frame_index >= 5) vanish825();
@@ -407,7 +407,7 @@ public:
             }
         }
         if (sequence_index == 1 && sequence_time == 6) { remaining_hits = 1; ++work_short_0; }
-        if (entry(1)) { if (!work_short_0) { dispatch_character_wave_handle(16); float p[3] = {0.0f, 0.0f, 2.0f}; spawn(825, position_x, position_y, facing, -1, p, 3); sequence_time = 0; scale_x = 1.0f; velocity_x = 0.0f; velocity_y = -25.0f; velocity_x = static_cast<float>(work_float_1 * 25.0); word_4a8 = 6; word_4ac = 6; } ++work_short_0; }
+        if (entry(1)) { if (!work_short_0) { dispatch_character_wave_handle(16); float p[3] = {0.0f, 0.0f, 2.0f}; spawn(825, position_x, position_y, facing, -1, p, 3); sequence_time = 0; scale_x = 1.0f; velocity_x = 0.0f; velocity_y = -25.0f; velocity_x = static_cast<float>(work_float_1 * 25.0); melee_invulnerable_time = 6; bullet_invulnerable_time = 6; } ++work_short_0; }
     }
     __forceinline void opening826() {
         center_x = 0.0f; center_y = 135.0f; float p[3] = {0.0f, 0.0f, 1.0f}; spawn(826, position_x, position_y, facing, -1, p, 3);
@@ -519,10 +519,10 @@ TH105_YUKARI_CHECK(byte_47f, 0x47f);
 TH105_YUKARI_CHECK(spirit, 0x482);
 TH105_YUKARI_CHECK(pending_time_stop, 0x48a);
 TH105_YUKARI_CHECK(time_stop, 0x48c);
-TH105_YUKARI_CHECK(byte_490, 0x490);
-TH105_YUKARI_CHECK(word_4a8, 0x4a8);
-TH105_YUKARI_CHECK(word_4ac, 0x4ac);
-TH105_YUKARI_CHECK(word_4ae, 0x4ae);
+TH105_YUKARI_CHECK(hit_by_melee, 0x490);
+TH105_YUKARI_CHECK(melee_invulnerable_time, 0x4a8);
+TH105_YUKARI_CHECK(bullet_invulnerable_time, 0x4ac);
+TH105_YUKARI_CHECK(graze_time, 0x4ae);
 TH105_YUKARI_CHECK(weather, 0x4b8);
 TH105_YUKARI_CHECK(hand_count, 0x55a);
 TH105_YUKARI_CHECK(cards_55c, 0x55c);

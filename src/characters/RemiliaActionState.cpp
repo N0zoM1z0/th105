@@ -64,7 +64,7 @@ case 204:
 case 208:
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=remilia_surface(this);zero_motion();return;}
-    if(remilia_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(remilia_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -73,7 +73,7 @@ case 208:
 case 209:
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=remilia_surface(this);zero_motion();return;}
-    if(remilia_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(remilia_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -82,7 +82,7 @@ case 209:
 case 210:
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=remilia_surface(this);zero_motion();return;}
-    if(remilia_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(remilia_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -91,7 +91,7 @@ case 210:
 case 211:
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=remilia_surface(this);zero_motion();return;}
-    if(remilia_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(remilia_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -100,7 +100,7 @@ case 211:
 case 212:
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=remilia_surface(this);zero_motion();return;}
-    if(remilia_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(remilia_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -122,7 +122,7 @@ case 215:
 case 220:
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=remilia_surface(this);zero_motion();return;}
-    if(remilia_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(remilia_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -131,7 +131,7 @@ case 220:
 case 221:
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=remilia_surface(this);zero_motion();return;}
-    if(remilia_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(remilia_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();
@@ -140,7 +140,7 @@ case 221:
 case 222:
     if(!sequence_index)landing();
     if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=remilia_surface(this);zero_motion();return;}
-    if(remilia_on_surface(this) || velocity_y>0.0f)word_4ae=2;
+    if(remilia_on_surface(this) || velocity_y>0.0f)graze_time=2;
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance();

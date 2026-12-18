@@ -87,10 +87,10 @@ public:
     short pending_time_stop;
     short time_stop;
     unsigned char pad_48e[0x1a];
-    short word_4a8;
+    short melee_invulnerable_time;
     unsigned char pad_4aa[0x2];
-    short word_4ac;
-    short word_4ae;
+    short bullet_invulnerable_time;
+    short graze_time;
     unsigned char pad_4b0[0x8];
     int weather;
     unsigned char pad_4bc[0x149];
@@ -204,7 +204,7 @@ public:
     __forceinline void recovery_jump(float vx, float vy) {
         if (!sequence_index || sequence_index == 3) landing();
         else { velocity_y -= acceleration_y; if (static_cast<unsigned char>(crossed())) { position_y = remilia_surface(this); zero_motion(); select_sequence(3); return; } }
-        if (advance()) { if (fighter_category == 2) { set_action_and_finalize(700); word_4a8 = 3; word_4ac = 3; return; } set_action_and_finalize(0); if (input_vertical > 0) set_action_and_finalize(1); }
+        if (advance()) { if (fighter_category == 2) { set_action_and_finalize(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3; return; } set_action_and_finalize(0); if (input_vertical > 0) set_action_and_finalize(1); }
         if (sequence_index == 3 && frame_index == 2 && !frame_timer) ground_face();
         if (entry(1)) { velocity_y = vy; velocity_x = vx; acceleration_y = 0.75f; }
     }
@@ -451,9 +451,9 @@ TH105_REMILIA_CHECK(landing_slide, 0x47e);
 TH105_REMILIA_CHECK(byte_47f, 0x47f);
 TH105_REMILIA_CHECK(pending_time_stop, 0x48a);
 TH105_REMILIA_CHECK(time_stop, 0x48c);
-TH105_REMILIA_CHECK(word_4a8, 0x4a8);
-TH105_REMILIA_CHECK(word_4ac, 0x4ac);
-TH105_REMILIA_CHECK(word_4ae, 0x4ae);
+TH105_REMILIA_CHECK(melee_invulnerable_time, 0x4a8);
+TH105_REMILIA_CHECK(bullet_invulnerable_time, 0x4ac);
+TH105_REMILIA_CHECK(graze_time, 0x4ae);
 TH105_REMILIA_CHECK(weather, 0x4b8);
 TH105_REMILIA_CHECK(byte_605, 0x605);
 TH105_REMILIA_CHECK(byte_609, 0x609);

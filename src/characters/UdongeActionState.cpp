@@ -9,7 +9,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     default_center_y = 95;
     if (word_7ae > 0 && !time_stop) --word_7ae;
     if (word_7ac > 0) {
-        ++word_4ac;
+        ++bullet_invulnerable_time;
         if (!time_stop) --word_7ac;
         if (field_7a8 >= 0.5f) {
             field_7a8 = static_cast<float>(field_7a8 - static_cast<double>(0.05f));
@@ -178,7 +178,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
             }
         }
         if (advance()) {
-            if (fighter_category == 2) { set_action_and_finalize(700); word_4a8 = 3; word_4ac = 3; return; }
+            if (fighter_category == 2) { set_action_and_finalize(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3; return; }
             set_action_and_finalize(0);
             if (input_vertical > 0) set_action_and_finalize(1);
         }
@@ -197,7 +197,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
             }
         }
         if (advance()) {
-            if (fighter_category == 2) { set_action_and_finalize(700); word_4a8 = 3; word_4ac = 3; return; }
+            if (fighter_category == 2) { set_action_and_finalize(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3; return; }
             set_action_and_finalize(0);
             if (input_vertical > 0) set_action_and_finalize(1);
         }
@@ -207,7 +207,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     case 199:
         landing();
         if (advance()) {
-            if (fighter_category == 2) { set_action_and_finalize(700); word_4a8 = 3; word_4ac = 3; return; }
+            if (fighter_category == 2) { set_action_and_finalize(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3; return; }
             set_action_and_finalize(0);
             if (input_vertical > 0) set_action_and_finalize(1);
         }
@@ -273,7 +273,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     case 208:
         if (!sequence_index) landing();
         if (static_cast<unsigned char>(crossed())) { set_action_and_finalize(10); position_y = udonge_surface(this); zero_motion(); return; }
-        if (udonge_on_surface(this) || velocity_y > 0.0f) word_4ae = 2;
+        if (udonge_on_surface(this) || velocity_y > 0.0f) graze_time = 2;
         if (sequence_index > 0) { velocity_y -= acceleration_y; if (velocity_y < -20.0f) velocity_y = -20.0f; }
         if (sequence_index == 1 && velocity_y < 4.0f) select_sequence(2);
         advance();
@@ -282,7 +282,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     case 211:
         if (!sequence_index) landing();
         if (static_cast<unsigned char>(crossed())) { set_action_and_finalize(10); position_y = udonge_surface(this); zero_motion(); return; }
-        if (udonge_on_surface(this) || velocity_y > 0.0f) word_4ae = 2;
+        if (udonge_on_surface(this) || velocity_y > 0.0f) graze_time = 2;
         if (sequence_index > 0) { velocity_y -= acceleration_y; if (velocity_y < -20.0f) velocity_y = -20.0f; }
         if (sequence_index == 1 && velocity_y < 4.0f) select_sequence(2);
         advance();
@@ -291,7 +291,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     case 212:
         if (!sequence_index) landing();
         if (static_cast<unsigned char>(crossed())) { set_action_and_finalize(10); position_y = udonge_surface(this); zero_motion(); return; }
-        if (udonge_on_surface(this) || velocity_y > 0.0f) word_4ae = 2;
+        if (udonge_on_surface(this) || velocity_y > 0.0f) graze_time = 2;
         if (sequence_index > 0) { velocity_y -= acceleration_y; if (velocity_y < -20.0f) velocity_y = -20.0f; }
         if (sequence_index == 1 && velocity_y < 4.0f) select_sequence(2);
         advance();
@@ -377,7 +377,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     case 220:
         if (!sequence_index) landing();
         if (static_cast<unsigned char>(crossed())) { set_action_and_finalize(10); position_y = udonge_surface(this); zero_motion(); return; }
-        if (udonge_on_surface(this) || velocity_y > 0.0f) word_4ae = 2;
+        if (udonge_on_surface(this) || velocity_y > 0.0f) graze_time = 2;
         if (sequence_index > 0) { velocity_y -= acceleration_y; if (velocity_y < -20.0f) velocity_y = -20.0f; }
         if (sequence_index == 1 && velocity_y < 4.0f) select_sequence(2);
         advance();
@@ -387,7 +387,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     case 221:
         if (!sequence_index) landing();
         if (static_cast<unsigned char>(crossed())) { set_action_and_finalize(10); position_y = udonge_surface(this); zero_motion(); return; }
-        if (udonge_on_surface(this) || velocity_y > 0.0f) word_4ae = 2;
+        if (udonge_on_surface(this) || velocity_y > 0.0f) graze_time = 2;
         if (sequence_index > 0) { velocity_y -= acceleration_y; if (velocity_y < -20.0f) velocity_y = -20.0f; }
         if (sequence_index == 1 && velocity_y < 4.0f) select_sequence(2);
         advance();
@@ -397,7 +397,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     case 222:
         if (!sequence_index) landing();
         if (static_cast<unsigned char>(crossed())) { set_action_and_finalize(10); position_y = udonge_surface(this); zero_motion(); return; }
-        if (udonge_on_surface(this) || velocity_y > 0.0f) word_4ae = 2;
+        if (udonge_on_surface(this) || velocity_y > 0.0f) graze_time = 2;
         if (sequence_index > 0) { velocity_y -= acceleration_y; if (velocity_y < -20.0f) velocity_y = -20.0f; }
         if (sequence_index == 1 && velocity_y < 4.0f) select_sequence(2);
         advance();
@@ -991,7 +991,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 550:
-        landing(); if (!input_b) work_flag_0 = 0; if (work_short_3 && !sequence_index) word_4ae = 2;
+        landing(); if (!input_b) work_flag_0 = 0; if (work_short_3 && !sequence_index) graze_time = 2;
         if (advance()) set_action_and_finalize(0);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
@@ -1000,7 +1000,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (sequence_index == 1 && sequence_time >= 25) next_sequence_block();
         return;
     case 551:
-        landing(); if (!input_b) work_flag_0 = 0; if (work_short_3 && !sequence_index) word_4ae = 2;
+        landing(); if (!input_b) work_flag_0 = 0; if (work_short_3 && !sequence_index) graze_time = 2;
         if (advance()) set_action_and_finalize(0);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;

@@ -418,3 +418,22 @@ the game link replay exact.
 
 Oracles: every game function body is unchanged; the affected units outside
 the game link replay exact.
+
+### Fighter invulnerability and guard timers — 2026-12-18
+
+Observed: `resolve_attack_candidate_against_fighter` skips a bullet frame
+(attack flag 0x400000) while the target's +0x4AC is nonzero or its frame has
+flag 0x4000, a melee frame while +0x4A8 is nonzero or flag 0x2000, and a grab
+(attack flag 0x80, tested against the collision box) while +0x4AA is nonzero
+or flags 0x1800; it then records in +0x490 whether the hit was not a bullet.
+Continuity counts all three down, sets +0x4AA to 10 on frame flag 0x1000,
+and counts down +0x48E, which makes the outcome selector refuse to guard, and
++0x4AE, which allows a graze without the frame's graze flag; landing sets
++0x4AE to 2 and +0x4A8/+0x4AC to 2 or 3.
+
+Names: `melee_invulnerable_time`, `bullet_invulnerable_time`,
+`grab_invulnerable_time`, `guard_disabled_time`, `graze_time`,
+`hit_by_melee`.
+
+Oracles: every game function body is unchanged; the 21 affected units
+outside the game link replay exact.

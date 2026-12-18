@@ -351,7 +351,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 (71 == 73 ? 2.5 : 1.0));
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (byte_490)
+            if (hit_by_melee)
                 field_6ac = 71 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
@@ -483,7 +483,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 (72 == 73 ? 2.5 : 1.0));
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (byte_490)
+            if (hit_by_melee)
                 field_6ac = 72 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
@@ -615,7 +615,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 (73 == 73 ? 2.5 : 1.0));
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (byte_490)
+            if (hit_by_melee)
                 field_6ac = 73 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
@@ -747,7 +747,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 (74 == 73 ? 2.5 : 1.0));
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (byte_490)
+            if (hit_by_melee)
                 field_6ac = 74 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
@@ -879,7 +879,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 (75 == 73 ? 2.5 : 1.0));
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (byte_490)
+            if (hit_by_melee)
                 field_6ac = 75 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
@@ -1011,7 +1011,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 (76 == 73 ? 2.5 : 1.0));
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (byte_490)
+            if (hit_by_melee)
                 field_6ac = 76 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
@@ -1170,7 +1170,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 (78 == 73 ? 2.5 : 1.0));
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (byte_490)
+            if (hit_by_melee)
                 field_6ac = 78 == 72 ? velocity_x
                     : static_cast<float>(work_short_0 * -2.0);
         }
@@ -1240,7 +1240,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_x = static_cast<float>(velocity_x + 2.5);
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (byte_490)
+            if (hit_by_melee)
                 field_6ac = static_cast<float>(work_short_0 * -2.0);
         }
         return;
@@ -1304,7 +1304,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_x = static_cast<float>(velocity_x + 1.0);
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (byte_490)
+            if (hit_by_melee)
                 field_6ac = static_cast<float>(work_short_0 * -2.0);
         }
         advance_frame_and_dispatch();
@@ -1327,8 +1327,8 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
                 set_action(700);
-                word_4a8 = 3;
-                word_4ac = 3;
+                melee_invulnerable_time = 3;
+                bullet_invulnerable_time = 3;
                 return;
             }
             set_action(0);
@@ -1367,8 +1367,8 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
                 set_action(700);
-                word_4a8 = 3;
-                word_4ac = 3;
+                melee_invulnerable_time = 3;
+                bullet_invulnerable_time = 3;
                 return;
             }
             set_action(0);
@@ -1396,8 +1396,8 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
                 set_action(700);
-                word_4a8 = 3;
-                word_4ac = 3;
+                melee_invulnerable_time = 3;
+                bullet_invulnerable_time = 3;
                 return;
             }
             set_action(0);
@@ -1595,7 +1595,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             return;
         }
         if (is_at_stage_surface() || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (velocity_y < -20.0f)
@@ -1636,7 +1636,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             return;
         }
         if (is_at_stage_surface() || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (velocity_y < -20.0f)
@@ -1678,7 +1678,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             return;
         }
         if (is_at_stage_surface() || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (velocity_y < -20.0f)
@@ -1720,7 +1720,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             return;
         }
         if (is_at_stage_surface() || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (velocity_y < -20.0f)
@@ -1761,7 +1761,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             return;
         }
         if (is_at_stage_surface() || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (velocity_y < -20.0f)
@@ -1961,7 +1961,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             return;
         }
         if (is_at_stage_surface() || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (velocity_y < -20.0f)
@@ -2002,7 +2002,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             return;
         }
         if (is_at_stage_surface() || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (velocity_y < -20.0f)
@@ -2043,7 +2043,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             return;
         }
         if (is_at_stage_surface() || velocity_y > 0.0f)
-            word_4ae = 2;
+            graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (velocity_y < -20.0f)
@@ -9941,8 +9941,8 @@ reimu_complete_action0_619:
         } else if (sequence_index == 5) {
             if (work_short_3 > 0) {
                 work_short_3 = static_cast<short>(work_short_3 - 1);
-                word_4a8 = 3;
-                word_4ac = 3;
+                melee_invulnerable_time = 3;
+                bullet_invulnerable_time = 3;
             }
             if (work_short_4 == 0 && health <= 7500) {
                 work_short_4 = 1;
@@ -10136,8 +10136,8 @@ reimu_complete_action0_619:
         } else if (sequence_index == 5) {
             if (work_short_3 > 0) {
                 work_short_3 = static_cast<short>(work_short_3 - 1);
-                word_4a8 = 3;
-                word_4ac = 3;
+                melee_invulnerable_time = 3;
+                bullet_invulnerable_time = 3;
             }
             if (work_short_4 == 0 && health <= 7500) {
                 work_short_4 = 1;

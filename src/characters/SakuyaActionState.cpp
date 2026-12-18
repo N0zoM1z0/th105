@@ -105,10 +105,10 @@ namespace th105 {
         short pending_time_stop;
         short time_stop;
         unsigned char pad_48e[0x1a];
-        short word_4a8;
+        short melee_invulnerable_time;
         unsigned char pad_4aa[0x2];
-        short word_4ac;
-        short word_4ae;
+        short bullet_invulnerable_time;
+        short graze_time;
         unsigned char pad_4b0[0x8];
         int weather;
         unsigned char pad_4bc[0x149];
@@ -182,9 +182,9 @@ namespace th105 {
     typedef char check_word_482[offsetof(SakuyaActionStateView,spirit)==0x482?1:-1];
     typedef char check_word_48a[offsetof(SakuyaActionStateView,pending_time_stop)==0x48a?1:-1];
     typedef char check_word_48c[offsetof(SakuyaActionStateView,time_stop)==0x48c?1:-1];
-    typedef char check_word_4a8[offsetof(SakuyaActionStateView,word_4a8)==0x4a8?1:-1];
-    typedef char check_word_4ac[offsetof(SakuyaActionStateView,word_4ac)==0x4ac?1:-1];
-    typedef char check_word_4ae[offsetof(SakuyaActionStateView,word_4ae)==0x4ae?1:-1];
+    typedef char check_word_4a8[offsetof(SakuyaActionStateView,melee_invulnerable_time)==0x4a8?1:-1];
+    typedef char check_word_4ac[offsetof(SakuyaActionStateView,bullet_invulnerable_time)==0x4ac?1:-1];
+    typedef char check_word_4ae[offsetof(SakuyaActionStateView,graze_time)==0x4ae?1:-1];
     typedef char check_field_4b8[offsetof(SakuyaActionStateView,weather)==0x4b8?1:-1];
     typedef char check_byte_605[offsetof(SakuyaActionStateView,byte_605)==0x605?1:-1];
     typedef char check_byte_606[offsetof(SakuyaActionStateView,byte_606)==0x606?1:-1];
@@ -261,8 +261,8 @@ namespace th105 {
                 word_7a4=0;
                 opponent->color_mode=0;
             }
-            word_4a8=2;
-            word_4ac=2;
+            melee_invulnerable_time=2;
+            bullet_invulnerable_time=2;
             pending_time_stop=2;
             opponent->color_mode=1;
             --word_7a4;
@@ -391,8 +391,8 @@ namespace th105 {
                 if(advance()) {
                     if(fighter_category==2) {
                         set_action_and_finalize(700);
-                        word_4a8=3;
-                        word_4ac=3;
+                        melee_invulnerable_time=3;
+                        bullet_invulnerable_time=3;
                         return;
                     }
                     set_action_and_finalize(0);
@@ -424,8 +424,8 @@ namespace th105 {
                 if(advance()) {
                     if(fighter_category==2) {
                         set_action_and_finalize(700);
-                        word_4a8=3;
-                        word_4ac=3;
+                        melee_invulnerable_time=3;
+                        bullet_invulnerable_time=3;
                         return;
                     }
                     set_action_and_finalize(0);
@@ -448,8 +448,8 @@ namespace th105 {
                 if(advance()) {
                     if(fighter_category==2) {
                         set_action_and_finalize(700);
-                        word_4a8=3;
-                        word_4ac=3;
+                        melee_invulnerable_time=3;
+                        bullet_invulnerable_time=3;
                         return;
                     }
                     set_action_and_finalize(0);
@@ -608,7 +608,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)word_4ae=2;
+                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0)velocity_y=-20.0;
@@ -632,7 +632,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)word_4ae=2;
+                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0)velocity_y=-20.0;
@@ -656,7 +656,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)word_4ae=2;
+                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0)velocity_y=-20.0;
@@ -680,7 +680,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)word_4ae=2;
+                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0)velocity_y=-20.0;
@@ -830,7 +830,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)word_4ae=2;
+                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0)velocity_y=-20.0;
@@ -855,7 +855,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)word_4ae=2;
+                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0)velocity_y=-20.0;
@@ -880,7 +880,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)word_4ae=2;
+                if(static_cast<unsigned char>(sakuya_on_surface(this))||velocity_y>0.0)graze_time=2;
                 if(sequence_index>0) {
                     velocity_y-=acceleration_y;
                     if(velocity_y<-20.0)velocity_y=-20.0;
@@ -3070,7 +3070,7 @@ namespace th105 {
                         }
                     }
                 }
-                if(sequence_index>=3&&byte_607>=4)word_4a8=2;
+                if(sequence_index>=3&&byte_607>=4)melee_invulnerable_time=2;
                 return;
             }
             case 561:
@@ -3131,7 +3131,7 @@ namespace th105 {
                         }
                     }
                 }
-                if(sequence_index>=3&&byte_607>=4)word_4a8=2;
+                if(sequence_index>=3&&byte_607>=4)melee_invulnerable_time=2;
                 return;
             }
             case 562:

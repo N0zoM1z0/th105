@@ -80,7 +80,7 @@ public:
     unsigned char reserved_486[2];
     short word_488;
     unsigned char reserved_48a[6];
-    unsigned char unknown_490;
+    unsigned char hit_by_melee;
     unsigned char reserved_491[0x23];
     short word_4b4;
     unsigned char byte_4b6;
@@ -194,7 +194,7 @@ void CharacterExActionStateView::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 3.0)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -208,7 +208,7 @@ void CharacterExActionStateView::update_common_action_state()
           if (adjusted > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -223,7 +223,7 @@ void CharacterExActionStateView::update_common_action_state()
           if (adjusted > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -265,7 +265,7 @@ void CharacterExActionStateView::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x - 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -279,7 +279,7 @@ void CharacterExActionStateView::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -291,7 +291,7 @@ void CharacterExActionStateView::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -303,7 +303,7 @@ void CharacterExActionStateView::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -315,7 +315,7 @@ void CharacterExActionStateView::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -333,7 +333,7 @@ void CharacterExActionStateView::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x - 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -357,7 +357,7 @@ void CharacterExActionStateView::update_common_action_state()
         if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
           if ((velocity_x = static_cast<float>(velocity_x + 1.0)) > 0.0f)
             velocity_x = 0.0f;
-          if (unknown_490)
+          if (hit_by_melee)
             peer_component_6ac = velocity_x;
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -396,7 +396,7 @@ void CharacterExActionStateView::update_common_action_state()
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 1.0)) > 0.0f)
             velocity_x = 0.0f;
-          if (unknown_490)
+          if (hit_by_melee)
             peer_component_6ac = static_cast<float>((double)work_short_0 * -2.0);
         }
         advance_frame_and_dispatch();
@@ -421,7 +421,7 @@ void CharacterExActionStateView::update_common_action_state()
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 1.0)) > 0.0f)
             velocity_x = 0.0f;
-          if (unknown_490)
+          if (hit_by_melee)
             peer_component_6ac = velocity_x;
         }
         advance_frame_and_dispatch();
@@ -451,7 +451,7 @@ void CharacterExActionStateView::update_common_action_state()
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;
-          if (unknown_490)
+          if (hit_by_melee)
             peer_component_6ac = static_cast<float>((double)work_short_0 * -2.0);
         }
         return;
@@ -609,7 +609,7 @@ finish_common_action:
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;
-          if (unknown_490)
+          if (hit_by_melee)
             peer_component_6ac = static_cast<float>((double)work_short_0 * -2.0);
         }
         return;
@@ -758,7 +758,7 @@ finish_common_action:
           if ( v87 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -772,7 +772,7 @@ finish_common_action:
           if ( v88 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -786,7 +786,7 @@ finish_common_action:
           if ( v89 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -834,7 +834,7 @@ finish_common_action:
           if ( v90 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -848,7 +848,7 @@ finish_common_action:
           if ( v91 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -862,7 +862,7 @@ finish_common_action:
           if ( v92 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -876,7 +876,7 @@ finish_common_action:
           if ( v93 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -890,7 +890,7 @@ finish_common_action:
           if ( v94 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -904,7 +904,7 @@ finish_common_action:
           if ( v95 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -918,7 +918,7 @@ finish_common_action:
           if ( v96 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -932,7 +932,7 @@ finish_common_action:
           if ( v97 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && unknown_490 )
+        if ( classify_fighter_x_boundary() && hit_by_melee )
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -955,7 +955,7 @@ finish_common_action:
           velocity_x = v98;
           if ( v98 > 0.0 )
             velocity_x = 0.0;
-          if ( unknown_490 )
+          if ( hit_by_melee )
             peer_component_6ac = (double)work_short_0 * -2.0;
         }
         if (advance_frame_and_dispatch())
@@ -969,7 +969,7 @@ finish_common_action:
           if ((velocity_x = second_step) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -982,7 +982,7 @@ finish_common_action:
           if ((velocity_x = second_step) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -995,7 +995,7 @@ finish_common_action:
           if ((velocity_x = second_step) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -1008,7 +1008,7 @@ finish_common_action:
           if ((velocity_x = second_step) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -1021,7 +1021,7 @@ finish_common_action:
           if ((velocity_x = v108) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -1034,7 +1034,7 @@ finish_common_action:
           if ((velocity_x = v110) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -1047,7 +1047,7 @@ finish_common_action:
           if ((velocity_x = v112) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -1060,7 +1060,7 @@ finish_common_action:
           if ((velocity_x = v114) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && unknown_490)
+        if (classify_fighter_x_boundary() && hit_by_melee)
           peer_component_6ac = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
@@ -1083,7 +1083,7 @@ finish_common_action:
           velocity_x = v115;
           if ( v115 > 0.0 )
             velocity_x = 0.0;
-          if ( unknown_490 )
+          if ( hit_by_melee )
             peer_component_6ac = (double)work_short_0 * -2.0;
         }
         if (advance_frame_and_dispatch())
