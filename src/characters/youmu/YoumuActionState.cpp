@@ -1,4 +1,7 @@
 #include <stddef.h>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 namespace th105 {
 
@@ -7,48 +10,16 @@ unsigned int __cdecl mt19937_next_u32(void);
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
-class YoumuActionStateView;
-float __fastcall stage_surface_height_at_x(YoumuActionStateView *fighter);
-int __fastcall is_y_at_or_below_stage_surface(void *fighter);
 
 struct FighterActionScratchView { void reset(); void set_velocity_polar(float, float); };
 
 // Target-pinned Character prefix and sequence slots +8/+0C/+14/+1C.
 // The opponent uses the same accessed layout; offsets below are checked by VC8.
-class YoumuActionStateView {
-public:
-    virtual void scalar_delete_slot_00();
-    virtual int set_action_sequence_and_finalize(short, int);
-    virtual int set_action_and_finalize(short);
-    virtual int select_sequence(int);
-    virtual int reset_sequence();
-    virtual unsigned char next_sequence_block();
-    virtual int previous_sequence_block();
-    virtual int set_sequence_frame(short);
 
-    unsigned char resolve_stage_surface_landing_transition();
-    unsigned char advance_frame_and_dispatch();
-    int has_crossed_stage_surface_while_descending();
-    void zero_velocity_acceleration();
-    void set_velocity_polar(float angle, float magnitude);
-    void emit_fighter_effect_433cc0(int effect_code, float x, float y, unsigned char direction, int trailing_value);
-    void publish_battle_layout_scalar(float value);
-    void dispatch_indexed_event_member(unsigned index);
-    void dispatch_character_wave_handle(unsigned index);
-    void finalize_sequence_entry(int outcome);
-    void dispatch_indexed_sequence_window(signed char relative_index, int outcome, int source_token);
-    int configure_render_history(int countdown, signed char period, int color_mask);
-    void publish_texture_state(signed char texture_index, short duration);
-    int spawn_owned_object_via_manager(int object_id, float x, float y, signed char direction, signed char draw_layer, const void *payload, int payload_count);
-    void consume_spirit(short amount, int floor_value);
-    void advance_secondary_event_effect_cycle();
-    int charge_card_gauge(int value);
-    void face_opponent_and_flip_horizontal_velocity();
-    unsigned char try_dispatch_directional_action_208_210(int option);
-    void copy_action_word_176_to_174();
-    void update_common_action_state();
+} // namespace th105
 
-    __forceinline void opening_brake(double amount, bool clear_motion) {
+__forceinline void Youmu::opening_brake(double amount, bool clear_motion)
+{
         if (velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - amount);
             if (velocity_x < 0.0f) {
@@ -68,174 +39,19 @@ public:
         }
     }
 
-    __forceinline bool sequence_entry(short sequence) {
+__forceinline bool Youmu::sequence_entry(short sequence)
+{
         return sequence_time == 0 && frame_timer == 0
         && frame_index == 0 && sequence_index == sequence;
     }
-    void dispatch_action_state_vslot28();
 
-    unsigned char pad_004[0xe8];
-    float position_x;
-    float position_y;
-    float velocity_x;
-    float velocity_y;
-    unsigned char pad_0fc[0x4];
-    float acceleration_y;
-    signed char facing;
-    unsigned char pad_105[0x3];
-    float center_x;
-    float center_y;
-    unsigned char pad_110[0xc];
-    float scale_x;
-    float scale_y;
-    unsigned char pad_124[0x8];
-    float rotation_z;
-    unsigned char pad_130[0xc];
-    short current_action;
-    short sequence_index;
-    short frame_index;
-    short frame_timer;
-    int sequence_time;
-    unsigned char pad_148[0x28];
-    YoumuActionStateView * opponent;
-    short health;
-    unsigned char pad_176[0x6];
-    unsigned char skill_index;
-    unsigned char pad_17d[0x3];
-    int collision_result;
-    signed char remaining_hits;
-    unsigned char pad_185[0x1];
-    short hit_stop;
-    unsigned char pad_188[4];
-    float hit_velocity_x;
-    float hit_velocity_y;
-    unsigned char pad_194[0x2ea];
-    unsigned char landing_slide;
-    unsigned char byte_47f;
-    unsigned char pad_480[0x2];
-    short spirit;
-    unsigned char pad_484[0x6];
-    short pending_time_stop;
-    short time_stop;
-    unsigned char pad_48e[0x1a];
-    short melee_invulnerable_time;
-    unsigned char pad_4aa[0x2];
-    short bullet_invulnerable_time;
-    short graze_time;
-    unsigned char pad_4b0[0x8];
-    int weather;
-    unsigned char pad_4bc[0x14];
-    float card_gain_multiplier;
-    unsigned char pad_4d4[0x134];
-    signed char skill_level_4;
-    unsigned char pad_609[0x4c];
-    unsigned char byte_655;
-    unsigned char pad_656[0x5e];
-    int input_horizontal;
-    int input_vertical;
-    unsigned int input_a;
-    unsigned int input_b;
-    unsigned int input_c;
-    int input_d;
-    unsigned char pad_6cc[0x60];
-    unsigned char fighter_category;
-    unsigned char pad_72d[0x3];
-    short work_short_0;
-    short work_short_1;
-    short work_short_2;
-    short work_short_3;
-    unsigned char pad_738[0x4];
-    float work_float_0;
-    float work_float_1;
-    unsigned char pad_744[0xc];
-    unsigned char work_flag_0;
-    unsigned char pad_751[0x13];
-    short control_word_0;
-    short control_word_1;
-    short control_delay;
-    short control_phase;
-    short control_step;
-    unsigned char pad_76e[0x32];
-    short default_center_x;
-    short default_center_y;
-    unsigned char pad_7a4[0x29];
-    unsigned char byte_7cd;
-    unsigned char pad_7ce[0x17];
-    unsigned char byte_7e5;
-    short word_7e6;
-    short word_7e8;
-    short word_7ea;
-    short word_7ec;
-};
-
-#define YOUMU_OFFSET(type, member, offset) typedef char offset_##type##_##member[offsetof(type, member) == offset ? 1 : -1]
-YOUMU_OFFSET(YoumuActionStateView, position_x, 0xec);
-YOUMU_OFFSET(YoumuActionStateView, position_y, 0xf0);
-YOUMU_OFFSET(YoumuActionStateView, velocity_x, 0xf4);
-YOUMU_OFFSET(YoumuActionStateView, velocity_y, 0xf8);
-YOUMU_OFFSET(YoumuActionStateView, acceleration_y, 0x100);
-YOUMU_OFFSET(YoumuActionStateView, facing, 0x104);
-YOUMU_OFFSET(YoumuActionStateView, center_x, 0x108);
-YOUMU_OFFSET(YoumuActionStateView, center_y, 0x10c);
-YOUMU_OFFSET(YoumuActionStateView, scale_x, 0x11c);
-YOUMU_OFFSET(YoumuActionStateView, scale_y, 0x120);
-YOUMU_OFFSET(YoumuActionStateView, rotation_z, 0x12c);
-YOUMU_OFFSET(YoumuActionStateView, current_action, 0x13c);
-YOUMU_OFFSET(YoumuActionStateView, sequence_index, 0x13e);
-YOUMU_OFFSET(YoumuActionStateView, frame_index, 0x140);
-YOUMU_OFFSET(YoumuActionStateView, frame_timer, 0x142);
-YOUMU_OFFSET(YoumuActionStateView, sequence_time, 0x144);
-YOUMU_OFFSET(YoumuActionStateView, opponent, 0x170);
-YOUMU_OFFSET(YoumuActionStateView, health, 0x174);
-YOUMU_OFFSET(YoumuActionStateView, skill_index, 0x17c);
-YOUMU_OFFSET(YoumuActionStateView, collision_result, 0x180);
-YOUMU_OFFSET(YoumuActionStateView, remaining_hits, 0x184);
-YOUMU_OFFSET(YoumuActionStateView, hit_stop, 0x186);
-YOUMU_OFFSET(YoumuActionStateView, hit_velocity_x, 0x18c);
-YOUMU_OFFSET(YoumuActionStateView, hit_velocity_y, 0x190);
-YOUMU_OFFSET(YoumuActionStateView, time_stop, 0x48c);
-YOUMU_OFFSET(YoumuActionStateView, landing_slide, 0x47e);
-YOUMU_OFFSET(YoumuActionStateView, byte_47f, 0x47f);
-YOUMU_OFFSET(YoumuActionStateView, spirit, 0x482);
-YOUMU_OFFSET(YoumuActionStateView, pending_time_stop, 0x48a);
-YOUMU_OFFSET(YoumuActionStateView, melee_invulnerable_time, 0x4a8);
-YOUMU_OFFSET(YoumuActionStateView, bullet_invulnerable_time, 0x4ac);
-YOUMU_OFFSET(YoumuActionStateView, graze_time, 0x4ae);
-YOUMU_OFFSET(YoumuActionStateView, weather, 0x4b8);
-YOUMU_OFFSET(YoumuActionStateView, card_gain_multiplier, 0x4d0);
-YOUMU_OFFSET(YoumuActionStateView, skill_level_4, 0x608);
-YOUMU_OFFSET(YoumuActionStateView, byte_655, 0x655);
-YOUMU_OFFSET(YoumuActionStateView, input_horizontal, 0x6b4);
-YOUMU_OFFSET(YoumuActionStateView, input_vertical, 0x6b8);
-YOUMU_OFFSET(YoumuActionStateView, input_a, 0x6bc);
-YOUMU_OFFSET(YoumuActionStateView, input_b, 0x6c0);
-YOUMU_OFFSET(YoumuActionStateView, input_c, 0x6c4);
-YOUMU_OFFSET(YoumuActionStateView, input_d, 0x6c8);
-YOUMU_OFFSET(YoumuActionStateView, fighter_category, 0x72c);
-YOUMU_OFFSET(YoumuActionStateView, work_short_0, 0x730);
-YOUMU_OFFSET(YoumuActionStateView, work_short_1, 0x732);
-YOUMU_OFFSET(YoumuActionStateView, work_short_2, 0x734);
-YOUMU_OFFSET(YoumuActionStateView, work_short_3, 0x736);
-YOUMU_OFFSET(YoumuActionStateView, work_float_0, 0x73c);
-YOUMU_OFFSET(YoumuActionStateView, work_float_1, 0x740);
-YOUMU_OFFSET(YoumuActionStateView, work_flag_0, 0x750);
-YOUMU_OFFSET(YoumuActionStateView, control_word_0, 0x764);
-YOUMU_OFFSET(YoumuActionStateView, control_word_1, 0x766);
-YOUMU_OFFSET(YoumuActionStateView, control_delay, 0x768);
-YOUMU_OFFSET(YoumuActionStateView, control_phase, 0x76a);
-YOUMU_OFFSET(YoumuActionStateView, control_step, 0x76c);
-YOUMU_OFFSET(YoumuActionStateView, default_center_x, 0x7a0);
-YOUMU_OFFSET(YoumuActionStateView, default_center_y, 0x7a2);
-YOUMU_OFFSET(YoumuActionStateView, byte_7cd, 0x7cd);
-YOUMU_OFFSET(YoumuActionStateView, byte_7e5, 0x7e5);
-YOUMU_OFFSET(YoumuActionStateView, word_7e6, 0x7e6);
-YOUMU_OFFSET(YoumuActionStateView, word_7e8, 0x7e8);
-YOUMU_OFFSET(YoumuActionStateView, word_7ea, 0x7ea);
-YOUMU_OFFSET(YoumuActionStateView, word_7ec, 0x7ec);
+namespace th105 {
 
 extern int g_battle_difficulty;
 
-void YoumuActionStateView::dispatch_action_state_vslot28()
+} // namespace th105
+
+void Youmu::update_slot_28()
 {
     unsigned char *raw = reinterpret_cast<unsigned char *>(this);
     short v2;
@@ -439,7 +255,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if (word_7ec > 0)
             card_gain_multiplier = 0.0;
         --word_7ea;
-        if (health <= 0 || opponent->health <= 0)
+        if (attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0)
             word_7ea = 0;
         if (current_action >= 600)
         {
@@ -461,7 +277,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     {
         word_7ec = 0;
     }
-    if (hit_stop || opponent->time_stop) return;
+    if (attack_state.hit_stop || attack_state.opponent->time_stop) return;
     v5 = current_action;
     switch (v5)
     {
@@ -475,7 +291,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         resolve_stage_surface_landing_transition();
         if (!landing_slide) zero_velocity_acceleration();
         else opening_brake(0.5, true);
-        if (advance_frame_and_dispatch() && frame_index == 0) set_action_and_finalize(2);
+        if (advance_frame_and_dispatch() && frame_index == 0) set_action(2);
         return;
     case 2:
         resolve_stage_surface_landing_transition();
@@ -486,7 +302,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         resolve_stage_surface_landing_transition();
         if (!landing_slide) zero_velocity_acceleration();
         else opening_brake(0.5, true);
-        if (advance_frame_and_dispatch() && frame_index == 0) set_action_and_finalize(0);
+        if (advance_frame_and_dispatch() && frame_index == 0) set_action(0);
         return;
     case 4:
         resolve_stage_surface_landing_transition();
@@ -508,7 +324,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                set_action_and_finalize(10);
+                set_action(10);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -534,7 +350,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                set_action_and_finalize(10);
+                set_action(10);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -560,7 +376,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                set_action_and_finalize(10);
+                set_action(10);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -580,7 +396,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -592,9 +408,9 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( (unsigned char)advance_frame_and_dispatch() )
         {
             if ( !input_vertical )
-                set_action_and_finalize(0);
+                set_action(0);
             else
-                set_action_and_finalize(2);
+                set_action(2);
         }
         return;
     case 197:
@@ -615,20 +431,20 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             goto LABEL_117;
         if ( fighter_category == 2 )
         {
-            set_action_and_finalize(700);
+            set_action(700);
             melee_invulnerable_time = 3;
             bullet_invulnerable_time = 3;
             return;
         }
-        set_action_and_finalize(0);
+        set_action(0);
         if ( input_vertical > 0 )
-            set_action_and_finalize(1);
+            set_action(1);
     LABEL_117:
         if ( sequence_index == 3 && frame_index == 2 && !frame_timer )
         {
-            if ( position_x > (double)opponent->position_x )
+            if ( position_x > (double)attack_state.opponent->position_x )
                 facing = -1;
-            if ( position_x < (double)opponent->position_x )
+            if ( position_x < (double)attack_state.opponent->position_x )
                 facing = 1;
         }
         if ( sequence_time
@@ -661,22 +477,22 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             goto LABEL_140;
         if ( fighter_category == 2 )
         {
-            set_action_and_finalize(700);
+            set_action(700);
             melee_invulnerable_time = 3;
             bullet_invulnerable_time = 3;
             return;
         }
         else
         {
-            set_action_and_finalize(0);
+            set_action(0);
             if ( input_vertical > 0 )
-                set_action_and_finalize(1);
+                set_action(1);
         LABEL_140:
             if ( sequence_index == 3 && frame_index == 2 && !frame_timer )
             {
-                if ( position_x > (double)opponent->position_x )
+                if ( position_x > (double)attack_state.opponent->position_x )
                     facing = -1;
-                if ( position_x < (double)opponent->position_x )
+                if ( position_x < (double)attack_state.opponent->position_x )
                     facing = 1;
             }
             if ( sequence_entry(1) )
@@ -694,21 +510,21 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             goto LABEL_156;
         if ( fighter_category == 2 )
         {
-            set_action_and_finalize(700);
+            set_action(700);
             melee_invulnerable_time = 3;
             bullet_invulnerable_time = 3;
         }
         else
         {
-            set_action_and_finalize(0);
+            set_action(0);
             if ( input_vertical > 0 )
-                set_action_and_finalize(1);
+                set_action(1);
         LABEL_156:
             if ( !sequence_index && frame_index == 6 && !frame_timer )
             {
-                if ( position_x > (double)opponent->position_x )
+                if ( position_x > (double)attack_state.opponent->position_x )
                     facing = -1;
-                if ( position_x < (double)opponent->position_x )
+                if ( position_x < (double)attack_state.opponent->position_x )
                     facing = 1;
             }
         }
@@ -732,15 +548,15 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( input_vertical < 0 )
         {
             if ( input_horizontal * facing > 0 )
-                set_action_and_finalize(212);
+                set_action(212);
             else
-                set_action_and_finalize(211);
+                set_action(211);
             return;
         }
         ++work_short_0;
         if ((input_horizontal * facing <= 0 && work_short_0 > 5) || work_short_0 > 60)
         {
-            set_action_and_finalize(204);
+            set_action(204);
             return;
         }
     LABEL_174:
@@ -770,7 +586,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             velocity_x = 0.0;
             return;
         }
@@ -790,7 +606,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action_and_finalize(10);
+            set_action(10);
             return;
         }
         if ( (sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5) )
@@ -827,7 +643,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action_and_finalize(10);
+            set_action(10);
             return;
         }
         if ( sequence_index < 3 && !(sequence_time % 5) )
@@ -869,7 +685,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             landing_slide = 0;
         }
         return;
@@ -878,7 +694,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -912,7 +728,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -946,7 +762,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -984,7 +800,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -1023,7 +839,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -1055,12 +871,12 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             return;
         }
     case 214: {
-            if (advance_frame_and_dispatch()) { set_action_and_finalize(9); return; }
+            if (advance_frame_and_dispatch()) { set_action(9); return; }
             if (!sequence_time) {
                 if (!frame_timer && !frame_index && sequence_index == 1)
                     dispatch_indexed_event_member(31);
                 if (sequence_entry(6)) {
-                    set_action_and_finalize(9); return;
+                    set_action(9); return;
                 }
             }
             if (input_vertical > 0) {
@@ -1112,13 +928,13 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
                         if (sequence_index == 1 || sequence_index == 2) {
                             if (facing == 1) {
-                                if (position_x > opponent->position_x) {
+                                if (position_x > attack_state.opponent->position_x) {
                                     facing = -1;
                                     velocity_x = -velocity_x;
                                     select_sequence(6);
                                 } else select_sequence(5);
                             } else {
-                                if (position_x < opponent->position_x) {
+                                if (position_x < attack_state.opponent->position_x) {
                                     facing = -facing;
                                     velocity_x = -velocity_x;
                                     select_sequence(6);
@@ -1127,14 +943,14 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         }
                         if (sequence_index == 3 || sequence_index == 4) {
                             if (facing == 1) {
-                                if (position_x > opponent->position_x) {
+                                if (position_x > attack_state.opponent->position_x) {
                                     facing = -1;
                                     velocity_x = -velocity_x;
                                     select_sequence(5);
                                 } else select_sequence(6);
                                 return;
                             }
-                            if (position_x < opponent->position_x) {
+                            if (position_x < attack_state.opponent->position_x) {
                                 facing = -facing;
                                 velocity_x = -velocity_x;
                                 select_sequence(5);
@@ -1150,9 +966,9 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 velocity_y = 0.0f;
                 if (sequence_index < 5) {
                     reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
-                    set_action_and_finalize(215);
+                    set_action(215);
                 } else {
-                    set_action_and_finalize(10);
+                    set_action(10);
                     zero_velocity_acceleration();
                 }
             }
@@ -1173,7 +989,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 velocity_x = 0.0;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         return;
     case 220:
         if ( !sequence_index )
@@ -1181,7 +997,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
         LABEL_99:
-            set_action_and_finalize(10);
+            set_action(10);
             {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -1214,7 +1030,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -1267,7 +1083,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 && work_short_0 > 15)
                 || work_short_0 > 60 )
             {
-                set_action_and_finalize(204);
+                set_action(204);
                 return;
             }
         }
@@ -1313,7 +1129,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         }
         else if ( (unsigned char)advance_frame_and_dispatch() )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             velocity_x = 0.0;
         }
         else if ( sequence_entry(1) )
@@ -1334,7 +1150,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action_and_finalize(10);
+            set_action(10);
             return;
         }
         else
@@ -1349,7 +1165,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     1);
             }
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(9);
+                set_action(9);
             if ( !sequence_index && !frame_timer && frame_index == 1 )
             {
                 work_short_0 = 0;
@@ -1384,7 +1200,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     1);
             }
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(9);
+                set_action(9);
             if ( !sequence_time )
             {
                 if ( !frame_timer && !frame_index && sequence_index == 1 )
@@ -1409,7 +1225,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action_and_finalize(10);
+            set_action(10);
             return;
         }
     case 300:
@@ -1426,7 +1242,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 }
             }
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(0);
+                set_action(0);
             if ( !frame_timer && frame_index == 2 )
             {
                 dispatch_indexed_event_member(0x1Cu);
@@ -1458,7 +1274,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 velocity_x = 0.0;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !frame_timer && frame_index == 4 )
             velocity_x = 5.0;
         if ( !frame_timer && frame_index == 3 )
@@ -1488,8 +1304,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 landing_slide = 0;
             }
         }
-        if (advance_frame_and_dispatch()) { set_action_and_finalize(0); return; }
-        if (sequence_entry(1)) { set_action_and_finalize(0); return; }
+        if (advance_frame_and_dispatch()) { set_action(0); return; }
+        if (sequence_entry(1)) { set_action(0); return; }
         if ( !sequence_index )
         {
             if ( !frame_timer && frame_index == 4 )
@@ -1519,7 +1335,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     position_y,
                     (unsigned char)facing,
                     1,
-                    v475,
+                    reinterpret_cast<const unsigned *>(v475),
                     3);
             }
             if ( frame_index >= 5 )
@@ -1544,7 +1360,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 position_y,
                 (unsigned char)facing,
                 1,
-                v469,
+                reinterpret_cast<const unsigned *>(v469),
                 3);
         }
         if ( frame_index >= 2 )
@@ -1568,7 +1384,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 }
             }
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(2);
+                set_action(2);
             if ( !frame_timer && frame_index == 1 )
                 dispatch_indexed_event_member(0x1Cu);
         }
@@ -1590,12 +1406,12 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( sequence_entry(1) )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( !sequence_index )
@@ -1627,7 +1443,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     position_y,
                     (unsigned char)facing,
                     1,
-                    v483,
+                    reinterpret_cast<const unsigned *>(v483),
                     3);
             }
             if ( frame_index >= 5 )
@@ -1655,7 +1471,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 position_y,
                 (unsigned char)facing,
                 1,
-                v471,
+                reinterpret_cast<const unsigned *>(v471),
                 3);
         }
         if ( frame_index >= 2 )
@@ -1680,11 +1496,11 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             landing_slide = 0;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_entry(1) )
         {
             {
-                set_action_and_finalize(0);
+                set_action(0);
                 return;
             }
         }
@@ -1719,13 +1535,13 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(9);
+            set_action(9);
         if ( !frame_timer && frame_index == 3 )
             dispatch_indexed_event_member(0x1Bu);
         return;
@@ -1741,10 +1557,10 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             || (velocity_y = velocity_y - acceleration_y, !(unsigned char)has_crossed_stage_surface_while_descending()) )
         {
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(0);
+                set_action(0);
             if ( sequence_entry(1) )
             {
-                set_action_and_finalize(9);
+                set_action(9);
             }
             if ( !sequence_index )
             {
@@ -1782,7 +1598,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                set_action_and_finalize(10);
+                set_action(10);
                 {
                     position_y = stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
@@ -1800,7 +1616,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index && !frame_timer && frame_index == 4 )
         {
             dispatch_indexed_event_member(0x1Du);
@@ -1812,13 +1628,13 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(9);
+            set_action(9);
         if ( !frame_timer && frame_index == 3 )
         {
             dispatch_indexed_event_member(0x1Du);
@@ -1828,7 +1644,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         }
         if ( sequence_index == 1 && sequence_time >= 15 )
         {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         return;
@@ -1842,14 +1658,14 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             velocity_y = 0.0;
             acceleration_y = 0.5;
             work_short_0 = 0;
-            remaining_hits = 99;
-            collision_result = 0;
+            attack_state.remaining_hits = 99;
+            attack_state.collision_result = 0;
         }
-        if ( collision_result )
+        if ( attack_state.collision_result )
         {
             if ( (short)++work_short_0 > 5 )
             {
-                collision_result = 0;
+                attack_state.collision_result = 0;
                 work_short_0 = 0;
             }
         }
@@ -1859,11 +1675,11 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 velocity_x = 17.5;
             if ( !(sequence_time % 8) )
                 dispatch_indexed_event_member(0x1Bu);
-            if ( collision_result )
+            if ( attack_state.collision_result )
             {
                 if ( (short)++work_short_0 > 5 )
                 {
-                    collision_result = 0;
+                    attack_state.collision_result = 0;
                     work_short_0 = 0;
                 }
             }
@@ -1882,13 +1698,13 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             {
                 velocity_y = 0.0;
                 position_y = stage_surface_height_at_x(this);
-                set_action_and_finalize(9);
+                set_action(9);
                 return;
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
         {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         return;
@@ -1906,7 +1722,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(2);
+            set_action(2);
         if ( !frame_timer && frame_index == 2 )
         {
             dispatch_indexed_event_member(0x1Du);
@@ -1930,7 +1746,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 velocity_x = 0.0;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !frame_timer && frame_index == 2 )
         {
             dispatch_indexed_event_member(0x1Cu);
@@ -1948,7 +1764,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     velocity_x = 0.0;
             }
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(0);
+                set_action(0);
             if ( !frame_timer && frame_index == 3 )
             {
                 dispatch_indexed_event_member(0x1Cu);
@@ -1968,7 +1784,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     velocity_x = 0.0;
             }
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(0);
+                set_action(0);
             if ( !frame_timer )
             {
                 if ( frame_index == 5 )
@@ -1992,7 +1808,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 velocity_x = 0.0;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( frame_timer )
             return;
         if ( frame_index == 3 )
@@ -2007,14 +1823,14 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index < 2 && !input_b )
             work_flag_0 = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_time )
             goto LABEL_778;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
     LABEL_778:
@@ -2030,7 +1846,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             v174 = (unsigned char)facing;
             v153 = position_y + 210.0;
             v311 = position_x - 80 * (char)v174;
-            spawn_owned_object_via_manager(800, v311, v153, v174, 1, v495, 5);
+            spawn_owned_object_via_manager(800, v311, v153, v174, 1, reinterpret_cast<const unsigned *>(v495), 5);
         }
         return;
     case 401:
@@ -2038,14 +1854,14 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index < 2 && !input_b )
             work_flag_0 = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_time )
             goto LABEL_790;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
     LABEL_790:
@@ -2061,7 +1877,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             v67 = (unsigned char)facing;
             v154 = position_y + 25.0;
             v313 = position_x - 150 * (char)v67;
-            spawn_owned_object_via_manager(800, v313, v154, v67, 1, v492, 5);
+            spawn_owned_object_via_manager(800, v313, v154, v67, 1, reinterpret_cast<const unsigned *>(v492), 5);
         }
         return;
     case 402:
@@ -2069,14 +1885,14 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index < 2 && !input_b )
             work_flag_0 = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(2);
+            set_action(2);
         if ( sequence_time )
             goto LABEL_802;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
     LABEL_802:
@@ -2092,7 +1908,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             v68 = (unsigned char)facing;
             v155 = position_y + 25.0;
             v315 = (double)(170 * (char)v68) + position_x;
-            spawn_owned_object_via_manager(800, v315, v155, v68, 1, v493, 5);
+            spawn_owned_object_via_manager(800, v315, v155, v68, 1, reinterpret_cast<const unsigned *>(v493), 5);
         }
         return;
     case 404:
@@ -2111,11 +1927,11 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_entry(1) )
         {
             {
-                set_action_and_finalize(9);
+                set_action(9);
                 return;
             }
         }
@@ -2131,7 +1947,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             v69 = (unsigned char)facing;
             v156 = position_y + 225.0;
             v317 = position_x - 45 * (char)v69;
-            spawn_owned_object_via_manager(800, v317, v156, v69, 1, v494, 5);
+            spawn_owned_object_via_manager(800, v317, v156, v69, 1, reinterpret_cast<const unsigned *>(v494), 5);
         }
         return;
     case 406:
@@ -2152,11 +1968,11 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_entry(1) )
         {
             {
-                set_action_and_finalize(9);
+                set_action(9);
                 return;
             }
         }
@@ -2172,7 +1988,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             v70 = (unsigned char)facing;
             v157 = position_y + 225.0;
             v319 = position_x - 45 * (char)v70;
-            spawn_owned_object_via_manager(800, v319, v157, v70, 1, v496, 5);
+            spawn_owned_object_via_manager(800, v319, v157, v70, 1, reinterpret_cast<const unsigned *>(v496), 5);
         }
         return;
     case 408:
@@ -2181,7 +1997,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( velocity_x < 0.0 )
             velocity_x = 0.0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !frame_timer )
         {
             if ( frame_index == 4 )
@@ -2194,21 +2010,21 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action_and_finalize(10);
+            set_action(10);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             return;
         }
         if ( !(unsigned char)advance_frame_and_dispatch() )
             return;
-        set_action_and_finalize(9);
+        set_action(9);
         return;
     case 410:
         resolve_stage_surface_landing_transition();
         if ( sequence_index == 2 && sequence_time >= 24 )
         { next_sequence_block(); return; }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_entry(1) )
         {
             charge_card_gauge(50);
@@ -2222,7 +2038,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index == 1 && sequence_time >= 15 )
         { next_sequence_block(); return; }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
             charge_card_gauge(50);
@@ -2234,7 +2050,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 412:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
             charge_card_gauge(50);
@@ -2262,7 +2078,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index < 2 && !input_c )
             work_flag_0 = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_entry(1) )
         {
             charge_card_gauge(50);
@@ -2281,7 +2097,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
     case 415:
@@ -2310,7 +2126,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index < 2 && !input_c )
             work_flag_0 = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index && !frame_timer && frame_index == 4 )
         {
             charge_card_gauge(50);
@@ -2326,7 +2142,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             return;
         }
         {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
     case 416:
@@ -2348,7 +2164,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index < 2 && !input_c )
             work_flag_0 = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_entry(1) )
         {
             charge_card_gauge(50);
@@ -2359,7 +2175,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         v73 = sequence_time;
         if ( !v73 && !frame_timer && !frame_index && sequence_index == 4 )
         {
-            set_action_and_finalize(9);
+            set_action(9);
             return;
         }
         if ( sequence_index == 2 && v73 >= 24 )
@@ -2377,16 +2193,16 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 velocity_x = 0.0;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !frame_timer && frame_index == 6 )
     LABEL_843:
         dispatch_indexed_event_member(0x1Du);
         return;
     case 500:
         resolve_stage_surface_landing_transition();
-        skill_index = 0;
+        attack_state.skill_index = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( frame_timer || frame_index != 3 )
             return;
         *(float *)&v462 = 0.0;
@@ -2396,8 +2212,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         v323 = (double)(30 * (char)v175) + position_x;
         v76 = v323;
         v147 = v76;
-        spawn_owned_object_via_manager(810, v147, v158, v175, 1, v224, 1);
-        collision_result = 1;
+        spawn_owned_object_via_manager(810, v147, v158, v175, 1, reinterpret_cast<const unsigned *>(v224), 1);
+        attack_state.collision_result = 1;
         dispatch_character_wave_handle(3);
         emit_fighter_effect_433cc0(127,
             position_x,
@@ -2409,9 +2225,9 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         return;
     case 501:
         resolve_stage_surface_landing_transition();
-        skill_index = 0;
+        attack_state.skill_index = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( frame_timer || frame_index != 3 )
             return;
         v461 = 0.0;
@@ -2421,8 +2237,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         v325 = (double)(30 * (char)v175) + position_x;
         v76 = v325;
         v147 = v76;
-        spawn_owned_object_via_manager(810, v147, v158, v175, 1, v224, 1);
-        collision_result = 1;
+        spawn_owned_object_via_manager(810, v147, v158, v175, 1, reinterpret_cast<const unsigned *>(v224), 1);
+        attack_state.collision_result = 1;
         dispatch_character_wave_handle(3);
         emit_fighter_effect_433cc0(127,
             position_x,
@@ -2434,15 +2250,15 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         return;
     case 505:
         resolve_stage_surface_landing_transition();
-        skill_index = 4;
+        attack_state.skill_index = 4;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( frame_timer || frame_index != 6 )
             return;
         payload_463[0] = 15.0;
         payload_463[1] = 0.0;
         payload_463[2] = 0.0;
-        if ( skill_level_4 >= 2 )
+        if ( skill_levels[4] >= 2 )
             payload_463[2] = 3.0;
         v225 = (int *)payload_463;
         v176 = (unsigned char)facing;
@@ -2450,8 +2266,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         v326 = (double)(80 * (char)v176) + position_x;
         v77 = v326;
         v148 = v77;
-        spawn_owned_object_via_manager(815, v148, v159, v176, 1, v225, 3);
-        collision_result = 1;
+        spawn_owned_object_via_manager(815, v148, v159, v176, 1, reinterpret_cast<const unsigned *>(v225), 3);
+        attack_state.collision_result = 1;
         dispatch_character_wave_handle(7);
         emit_fighter_effect_433cc0(127,
             position_x,
@@ -2463,15 +2279,15 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         return;
     case 506:
         resolve_stage_surface_landing_transition();
-        skill_index = 4;
+        attack_state.skill_index = 4;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( frame_timer || frame_index != 6 )
             return;
         payload_465[0] = 25.0;
         payload_465[1] = 0.0;
         payload_465[2] = 0.0;
-        if ( skill_level_4 >= 2 )
+        if ( skill_levels[4] >= 2 )
             payload_465[2] = 3.0;
         v225 = (int *)payload_465;
         v176 = (unsigned char)facing;
@@ -2479,8 +2295,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         v327 = (double)(80 * (char)v176) + position_x;
         v77 = v327;
         v148 = v77;
-        spawn_owned_object_via_manager(815, v148, v159, v176, 1, v225, 3);
-        collision_result = 1;
+        spawn_owned_object_via_manager(815, v148, v159, v176, 1, reinterpret_cast<const unsigned *>(v225), 3);
+        attack_state.collision_result = 1;
         dispatch_character_wave_handle(7);
         emit_fighter_effect_433cc0(127,
             position_x,
@@ -2493,7 +2309,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 510:
     case 511:
         resolve_stage_surface_landing_transition();
-        skill_index = 8;
+        attack_state.skill_index = 8;
         if ( sequence_index == 1 || sequence_index == 2 )
         {
             if ( !work_short_0 )
@@ -2507,17 +2323,17 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 v80 = (unsigned char)facing;
                 v160 = position_y + 74.0;
                 v329 = (double)(170 * (char)v80) + position_x;
-                spawn_owned_object_via_manager(820, v329, v160, v80, 1, v489, 2);
+                spawn_owned_object_via_manager(820, v329, v160, v80, 1, reinterpret_cast<const unsigned *>(v489), 2);
             }
             ++work_short_0;
         }
         if ( sequence_index == 1 && sequence_time >= 16 || sequence_index == 2 && sequence_time >= 16 )
         { next_sequence_block(); return; }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_entry(4) )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         return;
@@ -2526,7 +2342,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             resolve_stage_surface_landing_transition();
         }
-        skill_index = 1;
+        attack_state.skill_index = 1;
         if ( !input_b )
             work_flag_0 = 0;
         if ( sequence_index == 1 || sequence_index == 2 )
@@ -2544,7 +2360,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index && !frame_timer && frame_index == 3 )
         {
             v473[0] = 0.0;
@@ -2555,7 +2371,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 position_y,
                 (unsigned char)facing,
                 1,
-                v473,
+                reinterpret_cast<const unsigned *>(v473),
                 3);
         }
         if ( sequence_entry(1) )
@@ -2578,7 +2394,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             resolve_stage_surface_landing_transition();
         }
-        skill_index = 1;
+        attack_state.skill_index = 1;
         if ( !input_b )
             work_flag_0 = 0;
         if ( sequence_time || frame_timer || frame_index )
@@ -2615,7 +2431,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
         LABEL_1770:
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(0);
+                set_action(0);
             if ( !sequence_index && !frame_timer )
             {
                 if ( frame_index == 3 )
@@ -2629,7 +2445,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         position_y,
                         (unsigned char)facing,
                         1,
-                        v488,
+                        reinterpret_cast<const unsigned *>(v488),
                         3);
                 }
                 if ( !frame_timer && frame_index == 14 )
@@ -2642,16 +2458,16 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         position_y,
                         (unsigned char)facing,
                         1,
-                        v467,
+                        reinterpret_cast<const unsigned *>(v467),
                         3);
                 }
             }
             if ( sequence_entry(1) )
             {
                 dispatch_character_wave_handle(4u);
-                collision_result = 0;
-                remaining_hits = 1;
-                byte_7cd = 1;
+                attack_state.collision_result = 0;
+                attack_state.remaining_hits = 1;
+                record.phase_29 = 1;
                 velocity_x = 15.0;
                 velocity_y = 17.5;
                 acceleration_y = 0.75;
@@ -2666,32 +2482,32 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 525:
         if ( !sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 || sequence_index == 1 && frame_index >= 6 )
             resolve_stage_surface_landing_transition();
-        skill_index = 5;
+        attack_state.skill_index = 5;
         if ( !input_b )
             work_flag_0 = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( sequence_entry(1) )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( sequence_entry(2) )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( sequence_entry(3) )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( sequence_entry(4) )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( !sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 )
@@ -2700,73 +2516,73 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             {
                 consume_spirit(200, 120);
                 charge_card_gauge(25);
-                if ( !(unsigned char)is_y_at_or_below_stage_surface(reinterpret_cast<void *>(opponent)) )
-                    remaining_hits = 0;
+                if ( !(unsigned char)is_y_at_or_below_stage_surface(attack_state.opponent) )
+                    attack_state.remaining_hits = 0;
             }
-            if ( collision_result == 1 )
+            if ( attack_state.collision_result == 1 )
             {
                 next_sequence_block();
-                opponent->set_action_and_finalize(100);
-                opponent->zero_velocity_acceleration();
-                opponent->facing = -facing;
+                attack_state.opponent->set_action(100);
+                attack_state.opponent->zero_velocity_acceleration();
+                attack_state.opponent->facing = -facing;
                 v334 = (double)(95 * facing) + position_x;
-                opponent->position_x = v334;
-                opponent->position_y = position_y;
+                attack_state.opponent->position_x = v334;
+                attack_state.opponent->position_y = position_y;
             }
         }
         if ( sequence_index == 1 && !frame_timer )
         {
             if ( frame_index == 1 )
             {
-                opponent->set_action_and_finalize(102);
+                attack_state.opponent->set_action(102);
                 v335 = (double)(55 * facing) + position_x;
-                opponent->position_x = v335;
+                attack_state.opponent->position_x = v335;
             }
             if ( !frame_timer )
             {
                 if ( frame_index == 2 )
                 {
                     v336 = (double)(25 * facing) + position_x;
-                    opponent->position_x = v336;
+                    attack_state.opponent->position_x = v336;
                 }
                 if ( !frame_timer )
                 {
                     if ( frame_index == 3 )
                     {
                         v337 = (double)(20 * facing) + position_x;
-                        opponent->position_x = v337;
+                        attack_state.opponent->position_x = v337;
                     }
                     if ( !frame_timer )
                     {
                         if ( frame_index == 4 )
                         {
-                            opponent->set_action_and_finalize(100);
+                            attack_state.opponent->set_action(100);
                             v338 = (double)(25 * facing) + position_x;
-                            opponent->position_x = v338;
+                            attack_state.opponent->position_x = v338;
                         }
                         if ( !frame_timer )
                         {
                             if ( frame_index == 5 )
                             {
-                                if ( opponent->health <= 0 )
+                                if ( attack_state.opponent->attack_state.health <= 0 )
                                 {
-                                    opponent->position_x = (double)(45 * facing) + position_x;
-                                    opponent->hit_velocity_x = -10.0;
-                                    opponent->hit_velocity_y = 7.5;
-                                    opponent->set_action_and_finalize(71);
-                                    opponent->facing = -facing;
+                                    attack_state.opponent->position_x = (double)(45 * facing) + position_x;
+                                    attack_state.opponent->attack_state.hit_velocity_x = -10.0;
+                                    attack_state.opponent->attack_state.hit_velocity_y = 7.5;
+                                    attack_state.opponent->set_action(71);
+                                    attack_state.opponent->facing = -facing;
                                 }
                                 else
                                 {
-                                    opponent->set_action_and_finalize(53);
+                                    attack_state.opponent->set_action(53);
                                     v339 = (double)(45 * facing) + position_x;
-                                    opponent->position_x = v339;
+                                    attack_state.opponent->position_x = v339;
                                 }
                             }
                             if ( !frame_timer && frame_index == 7 && work_flag_0 )
                             {
                                 face_opponent_and_flip_horizontal_velocity();
-                                set_action_and_finalize(529);
+                                set_action(529);
                             }
                         }
                     }
@@ -2777,68 +2593,68 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 526:
         if ( !sequence_index || sequence_index == 1 && frame_index >= 6 )
             resolve_stage_surface_landing_transition();
-        skill_index = 5;
+        attack_state.skill_index = 5;
         if ( !input_c )
             work_flag_0 = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
 
         if ( sequence_entry(1) )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( sequence_entry(2) )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
-        if (sequence_entry(3)) { set_action_and_finalize(0); return; }
-        if (sequence_entry(4)) { set_action_and_finalize(0); return; }
+        if (sequence_entry(3)) { set_action(0); return; }
+        if (sequence_entry(4)) { set_action(0); return; }
         if ( !sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 )
         {
             if ( !frame_timer && frame_index == 2 )
             {
                 consume_spirit(200, 120);
                 charge_card_gauge(25);
-                if ( !(unsigned char)is_y_at_or_below_stage_surface(reinterpret_cast<void *>(opponent)) )
-                    remaining_hits = 0;
+                if ( !(unsigned char)is_y_at_or_below_stage_surface(attack_state.opponent) )
+                    attack_state.remaining_hits = 0;
             }
-            if ( collision_result == 1 )
+            if ( attack_state.collision_result == 1 )
             {
                 next_sequence_block();
-                opponent->set_action_and_finalize(100);
-                opponent->zero_velocity_acceleration();
-                opponent->facing = -facing;
+                attack_state.opponent->set_action(100);
+                attack_state.opponent->zero_velocity_acceleration();
+                attack_state.opponent->facing = -facing;
                 v340 = (double)(95 * facing) + position_x;
-                opponent->position_x = v340;
-                opponent->position_y = position_y;
+                attack_state.opponent->position_x = v340;
+                attack_state.opponent->position_y = position_y;
             }
         }
         if ( sequence_index == 1 && !frame_timer )
         {
             if ( frame_index == 1 )
             {
-                opponent->set_action_and_finalize(102);
+                attack_state.opponent->set_action(102);
                 v341 = (double)(55 * facing) + position_x;
-                opponent->position_x = v341;
+                attack_state.opponent->position_x = v341;
             }
             if ( !frame_timer )
             {
                 if ( frame_index == 2 )
                 {
                     v342 = (double)(25 * facing) + position_x;
-                    opponent->position_x = v342;
+                    attack_state.opponent->position_x = v342;
                 }
                 if ( !frame_timer )
                 {
                     if ( frame_index == 3 )
                     {
                         v343 = (double)(20 * facing) + position_x;
-                        opponent->position_x = v343;
+                        attack_state.opponent->position_x = v343;
                     }
                     if ( !frame_timer )
                     {
@@ -2846,32 +2662,32 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         {
                             // Target keeps the signed facing_value product as an integer FISUB operand.
                             v344 = position_x - (5 * facing);
-                            opponent->position_x = v344;
-                            opponent->facing = facing;
+                            attack_state.opponent->position_x = v344;
+                            attack_state.opponent->facing = facing;
                         }
                         if ( !frame_timer )
                         {
                             if ( frame_index == 5 )
                             {
-                                if ( opponent->health <= 0 )
+                                if ( attack_state.opponent->attack_state.health <= 0 )
                                 {
-                                    opponent->position_x = position_x - (25 * facing);
-                                    opponent->hit_velocity_x = -10.0;
-                                    opponent->hit_velocity_y = 7.5;
-                                    opponent->set_action_and_finalize(71);
-                                    opponent->facing = facing;
+                                    attack_state.opponent->position_x = position_x - (25 * facing);
+                                    attack_state.opponent->attack_state.hit_velocity_x = -10.0;
+                                    attack_state.opponent->attack_state.hit_velocity_y = 7.5;
+                                    attack_state.opponent->set_action(71);
+                                    attack_state.opponent->facing = facing;
                                 }
                                 else
                                 {
-                                    opponent->set_action_and_finalize(53);
+                                    attack_state.opponent->set_action(53);
                                     v345 = position_x - (25 * facing);
-                                    opponent->position_x = v345;
+                                    attack_state.opponent->position_x = v345;
                                 }
                             }
                             if ( !frame_timer && frame_index == 7 && work_flag_0 )
                             {
                                 face_opponent_and_flip_horizontal_velocity();
-                                set_action_and_finalize(529);
+                                set_action(529);
                             }
                         }
                     }
@@ -2902,7 +2718,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_time )
             goto LABEL_1174;
         if ( !frame_timer && !frame_index && sequence_index == 1 )
@@ -2918,7 +2734,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             if ( !frame_index && sequence_index == 2 )
             {
-                set_action_and_finalize(9);
+                set_action(9);
                 return;
             }
         LABEL_1174:
@@ -2929,7 +2745,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 530:
     case 531:
         resolve_stage_surface_landing_transition();
-        skill_index = 9;
+        attack_state.skill_index = 9;
         if ( !sequence_index )
         {
             if ( !frame_timer && frame_index == 2 )
@@ -2938,17 +2754,17 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 charge_card_gauge(30);
                 dispatch_character_wave_handle(0xAu);
             }
-            if ( collision_result == 3 )
+            if ( attack_state.collision_result == 3 )
             {
-                remaining_hits = 1;
-                collision_result = 0;
+                attack_state.remaining_hits = 1;
+                attack_state.collision_result = 0;
                 next_sequence_block();
                 dispatch_character_wave_handle(0xBu);
                 return;
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_time || frame_timer || frame_index )
         {
             if ( sequence_index == 1 && !frame_timer )
@@ -2961,9 +2777,9 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     {
                         velocity_x = 0.0;
                         dispatch_character_wave_handle(0xCu);
-                        collision_result = 0;
-                        remaining_hits = 1;
-                        byte_7cd = 1;
+                        attack_state.collision_result = 0;
+                        attack_state.remaining_hits = 1;
+                        record.phase_29 = 1;
                     }
                     if ( !frame_timer && frame_index == 12 )
                     {
@@ -2973,7 +2789,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         v95 = (unsigned char)facing;
                         v161 = position_y + 115.0;
                         v348 = (double)(150 * (char)v95) + position_x;
-                        spawn_owned_object_via_manager(821, v348, v161, v95, 1, v486, 3);
+                        spawn_owned_object_via_manager(821, v348, v161, v95, 1, reinterpret_cast<const unsigned *>(v486), 3);
                     }
                 }
             }
@@ -2982,18 +2798,18 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index != 1 )
             return;
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
     case 540: {
             if (sequence_index == 0 || sequence_index == 1 ||
                 (sequence_index == 2 && frame_index <= 2) || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-            skill_index = 2;
+            attack_state.skill_index = 2;
             if (!input_b) work_flag_0 = 0;
-            if (advance_frame_and_dispatch()) set_action_and_finalize(0);
+            if (advance_frame_and_dispatch()) set_action(0);
             if (sequence_entry(1) || sequence_entry(2) || sequence_entry(5)) {
-                set_action_and_finalize(0); return;
+                set_action(0); return;
             }
             if (sequence_index == 0) {
                 if (frame_index >= 6) velocity_x -= 0.5;
@@ -3002,7 +2818,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     consume_spirit(200, 120);
                     charge_card_gauge(25);
                     v477[0] = 0.0f; v477[1] = 0.0f; v477[2] = 0.0f;
-                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, v477, 3);
+                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(v477), 3);
                     velocity_x = 12.5f;
                     emit_fighter_effect_433cc0(128,
                         static_cast<float>(100 * facing) + position_x, position_y, facing, -1);
@@ -3014,7 +2830,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 if (velocity_x < 0.0f) velocity_x = 0.0f;
                 if (!frame_timer && frame_index == 3) {
                     v484[0] = 0.0f; v484[1] = 0.0f; v484[2] = 1.0f;
-                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, v484, 3);
+                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(v484), 3);
                     velocity_x = 12.5f;
                     emit_fighter_effect_433cc0(127, position_x, position_y, facing, -1);
                     charge_card_gauge(25);
@@ -3038,7 +2854,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
                         v479[0] = 0.0f; v479[1] = 0.0f; v479[2] = 2.0f;
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, v479, 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(v479), 3);
                     }
                 }
             }
@@ -3060,7 +2876,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
                         v485[0] = 0.0f; v485[1] = 0.0f; v485[2] = 2.0f;
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, v485, 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(v485), 3);
                     }
                 }
             }
@@ -3068,15 +2884,15 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         }
     case 545:
         resolve_stage_surface_landing_transition();
-        skill_index = 6;
+        attack_state.skill_index = 6;
         if ( !input_b )
             work_flag_0 = 0;
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         v101 = sequence_time;
         if ( !v101 && !frame_timer && !frame_index && sequence_index == 1 )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( !sequence_index )
@@ -3108,7 +2924,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         position_y,
                         (unsigned char)facing,
                         1,
-                        v490,
+                        reinterpret_cast<const unsigned *>(v490),
                         4);
                 }
                 if ( !frame_timer && frame_index == 7 )
@@ -3118,24 +2934,24 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         return;
     case 546:
         resolve_stage_surface_landing_transition();
-        skill_index = 6;
+        attack_state.skill_index = 6;
         if ( frame_index == 6 )
         {
-            if ( collision_result )
+            if ( attack_state.collision_result )
             {
-                if ( remaining_hits > 0 && (short)++work_short_0 >= 6 )
+                if ( attack_state.remaining_hits > 0 && (short)++work_short_0 >= 6 )
                 {
-                    collision_result = 0;
+                    attack_state.collision_result = 0;
                     work_short_0 = 0;
                 }
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         v102 = sequence_time;
         if ( !v102 && !frame_timer && !frame_index && sequence_index == 1 )
         {
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( !sequence_index )
@@ -3167,7 +2983,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         position_y,
                         (unsigned char)facing,
                         1,
-                        v491,
+                        reinterpret_cast<const unsigned *>(v491),
                         4);
                 }
                 if ( !frame_timer && frame_index == 7 )
@@ -3185,13 +3001,13 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         else
         {
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(0);
+                set_action(0);
             if ( !sequence_index && !frame_timer && frame_index == 5 )
             {
                 byte_7e5 = 1;
                 word_7e6 = 4;
                 consume_spirit(200, 120);
-                collision_result = 1;
+                attack_state.collision_result = 1;
                 charge_card_gauge(50);
             }
         }
@@ -3203,13 +3019,13 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index == 2 && sequence_time >= 24 )
         { next_sequence_block(); return; }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_entry(1) )
         {
             byte_7e5 = 1;
             word_7e6 = 5;
             consume_spirit(200, 120);
-            collision_result = 1;
+            attack_state.collision_result = 1;
             charge_card_gauge(50);
         }
         return;
@@ -3219,13 +3035,13 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index == 2 && sequence_time >= 24 )
         { next_sequence_block(); return; }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_entry(1) )
         {
             byte_7e5 = 1;
             word_7e6 = 6;
             consume_spirit(200, 120);
-            collision_result = 1;
+            attack_state.collision_result = 1;
             charge_card_gauge(50);
         }
         return;
@@ -3235,7 +3051,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         publish_texture_state(3, 2);
         if ( work_short_0 )
             goto LABEL_1769;
-        if ( collision_result == 1 )
+        if ( attack_state.collision_result == 1 )
         {
             work_short_0 = 1;
             v481[0] = 0.0;
@@ -3247,15 +3063,15 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 v350,
                 (unsigned char)facing,
                 1,
-                v481,
+                reinterpret_cast<const unsigned *>(v481),
                 3);
             dispatch_character_wave_handle(0x33u);
         }
-        if ( work_short_0 || !collision_result )
+        if ( work_short_0 || !attack_state.collision_result )
         {
         LABEL_1769:
             if ( (unsigned char)advance_frame_and_dispatch() )
-                set_action_and_finalize(0);
+                set_action(0);
             if ( !sequence_index )
             {
                 if ( !frame_timer && frame_index == 5 )
@@ -3326,16 +3142,16 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 601:
         resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
-        if ( collision_result )
+        if ( attack_state.collision_result )
         {
-            if ( remaining_hits > 0 && (short)++work_short_0 >= 2 )
+            if ( attack_state.remaining_hits > 0 && (short)++work_short_0 >= 2 )
             {
                 work_short_0 = 0;
-                collision_result = 0;
+                attack_state.collision_result = 0;
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index && !frame_timer )
         {
             if ( frame_index == 2 )
@@ -3361,7 +3177,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         position_y,
                         (unsigned char)facing,
                         1,
-                        v487,
+                        reinterpret_cast<const unsigned *>(v487),
                         3);
                 }
                 if ( !frame_timer )
@@ -3384,7 +3200,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                                 spawn_owned_object_via_manager(821,
                                     (float)((double)(175 * (char)v177) + position_x),
                                     position_y,
-                                    v177, -1, v458, 3);
+                                    v177, -1, reinterpret_cast<const unsigned *>(v458), 3);
                             }
                             else
                             {
@@ -3392,7 +3208,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                                 spawn_owned_object_via_manager(821,
                                     (float)((double)(150 * (char)v177) + position_x),
                                     position_y,
-                                    v177, 1, v458, 3);
+                                    v177, 1, reinterpret_cast<const unsigned *>(v458), 3);
                             }
                             v359 = v359 + 1.0;
                         }
@@ -3411,7 +3227,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             { next_sequence_block(); return; }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_time )
         {
             if ( !frame_timer && !frame_index && sequence_index == 1 )
@@ -3438,7 +3254,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     v381,
                     (unsigned char)facing,
                     1,
-                    payload_446,
+                    reinterpret_cast<const unsigned *>(payload_446),
                     3);
                 // Target converts each roll as unsigned before the float payload store.
                 payload_446[0] = (float)(unsigned int)selector_random_roll(0x168u);
@@ -3449,7 +3265,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     v382,
                     (unsigned char)facing,
                     1,
-                    payload_446,
+                    reinterpret_cast<const unsigned *>(payload_446),
                     3);
                 payload_446[0] = (float)(unsigned int)selector_random_roll(0x168u);
                 v383 = position_y + 100.0;
@@ -3458,7 +3274,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     v383,
                     (unsigned char)-(unsigned char)facing,
                     1,
-                    payload_446,
+                    reinterpret_cast<const unsigned *>(payload_446),
                     3);
                 // Target keeps one rounded float counter through this six-step loop.
                 v360 = 0.0;
@@ -3474,7 +3290,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         position_y,
                         (unsigned char)facing,
                         -1,
-                        payload_446,
+                        reinterpret_cast<const unsigned *>(payload_446),
                         3);
                     else
                         spawn_owned_object_via_manager(821,
@@ -3482,7 +3298,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         position_y,
                         (unsigned char)facing,
                         1,
-                        payload_446,
+                        reinterpret_cast<const unsigned *>(payload_446),
                         3);
                     v360 = v360 + 1.0;
                 }
@@ -3494,11 +3310,11 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             publish_texture_state(3, 2);
             if ( sequence_index == 5 || !sequence_index && ((v114 = frame_index, v114 <= 6) || v114 >= 10) )
                 resolve_stage_surface_landing_transition();
-            if (advance_frame_and_dispatch()) { set_action_and_finalize(0); return; }
-            if (sequence_entry(1)) { set_action_and_finalize(0); return; }
+            if (advance_frame_and_dispatch()) { set_action(0); return; }
+            if (sequence_entry(1)) { set_action(0); return; }
             if (sequence_index == 0) {
 
-                if ( collision_result == 1 )
+                if ( attack_state.collision_result == 1 )
                 {
                     v468[0] = 0.0;
                     v468[1] = 0.0;
@@ -3508,15 +3324,15 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         static_cast<float>(position_y + 100.0),
                         facing,
                         1,
-                        v468,
+                        reinterpret_cast<const unsigned *>(v468),
                         3);
                     zero_velocity_acceleration();
                     next_sequence_block();
-                    position_x = opponent->position_x;
+                    position_x = attack_state.opponent->position_x;
                     reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
-                    collision_result = 0;
+                    attack_state.collision_result = 0;
                 }
-                if ( frame_index <= 8 && collision_result )
+                if ( frame_index <= 8 && attack_state.collision_result )
                 {
                     set_sequence_frame(9);
                     velocity_x = 25.0;
@@ -3593,11 +3409,11 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         payload_444[1] = 0.0;
                         payload_444[2] = 2.0;
                         spawn_owned_object_via_manager(853,
-                            opponent->position_x,
-                            static_cast<float>(opponent->position_y + 100.0),
+                            attack_state.opponent->position_x,
+                            static_cast<float>(attack_state.opponent->position_y + 100.0),
                             (unsigned char)facing,
                             1,
-                            payload_444,
+                            reinterpret_cast<const unsigned *>(payload_444),
                             3);
                         payload_444[2] = 1.0;
                         v120 = work_short_0;
@@ -3626,23 +3442,23 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                             payload_444[0] = 315.0;
                         v389 = 90.0 - payload_444[0];
                         // Target adds peerY+100 before adding the sine contribution.
-                        double v442 = lookup_orientation_sine_quantized_abs(v389) * 200.0 + (opponent->position_y + 100.0);
+                        double v442 = lookup_orientation_sine_quantized_abs(v389) * 200.0 + (attack_state.opponent->position_y + 100.0);
                         v390 = 90.0 - payload_444[0];
                         double v364 = lookup_orientation_cosine_quantized_abs(v390) * 200.0;
                         // Target prepares trailing spawn arguments before the remaining sine-Y/cosine-X calls.
                         spawn_owned_object_via_manager(853,
                             (v364 - lookup_orientation_cosine_quantized_abs(-payload_444[0]) * 150.0) * (double)facing
-                            + opponent->position_x,
+                            + attack_state.opponent->position_x,
                             v442 - lookup_orientation_sine_quantized_abs(-payload_444[0]) * 150.0,
-                            facing, 1, payload_444, 3);
+                            facing, 1, reinterpret_cast<const unsigned *>(payload_444), 3);
                         payload_444[2] = 3.0;
                         // Target computes these coordinates within the spawn argument schedule.
                         spawn_owned_object_via_manager(853,
                             lookup_orientation_cosine_quantized_abs((float)(90.0 - payload_444[0])) * 250.0 * (double)facing
-                            + opponent->position_x,
+                            + attack_state.opponent->position_x,
                             lookup_orientation_sine_quantized_abs((float)(90.0 - payload_444[0])) * 250.0
-                            + (opponent->position_y + 100.0),
-                            facing, 1, payload_444, 3);
+                            + (attack_state.opponent->position_y + 100.0),
+                            facing, 1, reinterpret_cast<const unsigned *>(payload_444), 3);
                         ++work_short_0;
                     }
                 }
@@ -3652,12 +3468,12 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             {
                 if ( !frame_timer && frame_index == 1 )
                 {
-                    remaining_hits = 1;
-                    collision_result = 0;
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
                     velocity_x = 0.0;
                     velocity_y = 60.0;
                 }
-                if ( collision_result == 1 )
+                if ( attack_state.collision_result == 1 )
                 {
                     v470[0] = -90.0;
                     v470[1] = 0.0;
@@ -3667,10 +3483,10 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         static_cast<float>(position_y + 100.0),
                         (unsigned char)facing,
                         1,
-                        v470,
+                        reinterpret_cast<const unsigned *>(v470),
                         3);
-                    collision_result = 0;
-                    remaining_hits = 0;
+                    attack_state.collision_result = 0;
+                    attack_state.remaining_hits = 0;
                 }
                 if ( frame_index >= 3 )
                     velocity_y = velocity_y - 1.0;
@@ -3688,16 +3504,16 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 604:
         resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
-        if ( collision_result )
+        if ( attack_state.collision_result )
         {
-            if ( remaining_hits > 0 && (short)++work_short_0 >= 2 )
+            if ( attack_state.remaining_hits > 0 && (short)++work_short_0 >= 2 )
             {
                 work_short_0 = 0;
-                collision_result = 0;
+                attack_state.collision_result = 0;
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index && !frame_timer )
         {
             if ( frame_index == 2 )
@@ -3723,7 +3539,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         position_y,
                         (unsigned char)facing,
                         1,
-                        v472,
+                        reinterpret_cast<const unsigned *>(v472),
                         3);
                 }
                 if ( !frame_timer )
@@ -3747,7 +3563,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                                     position_y,
                                     (unsigned char)facing,
                                     -1,
-                                    v459,
+                                    reinterpret_cast<const unsigned *>(v459),
                                     3);
                             }
                             else
@@ -3757,7 +3573,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                                     position_y,
                                     (unsigned char)facing,
                                     1,
-                                    v459,
+                                    reinterpret_cast<const unsigned *>(v459),
                                     3);
                             }
                             v365 = v365 + 1.0;
@@ -3779,7 +3595,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             else
             {
                 if ( (unsigned char)advance_frame_and_dispatch() )
-                    set_action_and_finalize(0);
+                    set_action(0);
                 if ( !sequence_time )
                 {
                     if ( !frame_timer && !frame_index && sequence_index == 1 )
@@ -3805,7 +3621,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                             v403,
                             (unsigned char)facing,
                             1,
-                            payload_452,
+                            reinterpret_cast<const unsigned *>(payload_452),
                             3);
                         payload_452[0] = (float)(unsigned int)selector_random_roll(0x258u);
                         payload_452[2] = 1.0;
@@ -3815,7 +3631,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                             v404,
                             (unsigned char)facing,
                             1,
-                            payload_452,
+                            reinterpret_cast<const unsigned *>(payload_452),
                             3);
                         payload_452[0] = (float)(unsigned int)selector_random_roll(0x168u);
                         v405 = position_y + 100.0;
@@ -3824,7 +3640,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                             v405,
                             (unsigned char)-(unsigned char)facing,
                             1,
-                            payload_452,
+                            reinterpret_cast<const unsigned *>(payload_452),
                             3);
                         v366 = 0.0;
                         do
@@ -3838,7 +3654,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                                 v406,
                                 (unsigned char)facing,
                                 1,
-                                payload_452,
+                                reinterpret_cast<const unsigned *>(payload_452),
                                 3);
                             v366 = v366 + 1.0;
                         }
@@ -3866,7 +3682,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     work_float_0,
                     facing,
                     (unsigned char)(2 * (position_y >= work_float_0) - 1),
-                    payload_455, 3);
+                    reinterpret_cast<const unsigned *>(payload_455), 3);
                 payload_455[0] = 0.0;
                 payload_455[1] = (double)work_short_0 * 0.0 + 45.0;
                 payload_455[2] = 5.0;
@@ -3875,13 +3691,13 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     position_y,
                     (unsigned char)facing,
                     1,
-                    payload_455,
+                    reinterpret_cast<const unsigned *>(payload_455),
                     3);
             }
             ++work_short_0;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index )
         {
             if ( !frame_timer && frame_index == 5 )
@@ -3949,7 +3765,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index && !frame_timer )
         {
             if ( frame_index == 3 )
@@ -3969,7 +3785,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 v182 = (unsigned char)facing;
                 v168 = position_y - 20.0;
                 v414 = (double)(50 * (char)v182) + position_x;
-                spawn_owned_object_via_manager(857, v414, v168, v182, 1, v474, 3);
+                spawn_owned_object_via_manager(857, v414, v168, v182, 1, reinterpret_cast<const unsigned *>(v474), 3);
                 dispatch_character_wave_handle(0x37u);
                 publish_battle_layout_scalar(10.0);
             }
@@ -3978,7 +3794,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 695:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
             dispatch_indexed_event_member(0x37u);
@@ -4003,7 +3819,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             || sequence_entry(1) )
         {
 
-            set_action_and_finalize(0);
+            set_action(0);
             return;
         }
         if ( sequence_index )
@@ -4023,21 +3839,21 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 710: {
             float payload_449[3];
             resolve_stage_surface_landing_transition();
-            if (advance_frame_and_dispatch()) set_action_and_finalize(700);
+            if (advance_frame_and_dispatch()) set_action(700);
             if (!sequence_index && !frame_timer && frame_index == 7) {
                 payload_449[0] = -120.0f;
                 payload_449[1] = 0.0f;
                 payload_449[2] = 0.0f;
                 spawn_owned_object_via_manager(900,
                     static_cast<float>(140 * facing) + position_x,
-                    static_cast<float>(position_y + 20.0), facing, 1, payload_449, 3);
+                    static_cast<float>(position_y + 20.0), facing, 1, reinterpret_cast<const unsigned *>(payload_449), 3);
                 if (g_battle_difficulty == 3) {
                     payload_449[0] = -95.0f;
                     payload_449[1] = 0.0f;
                     payload_449[2] = 0.0f;
                     spawn_owned_object_via_manager(900,
                         static_cast<float>(140 * facing) + position_x,
-                        static_cast<float>(position_y + 20.0), facing, 1, payload_449, 3);
+                        static_cast<float>(position_y + 20.0), facing, 1, reinterpret_cast<const unsigned *>(payload_449), 3);
                 }
                 dispatch_character_wave_handle(12);
                 for (float ray = 0.0f; ray < 8.0f; ray += 1.0f) {
@@ -4047,11 +3863,11 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     if (payload_449[0] >= 0.0f && payload_449[0] <= 180.0f) {
                         spawn_owned_object_via_manager(900,
                             static_cast<float>(140 * facing) + position_x,
-                            position_y, facing, 1, payload_449, 3);
+                            position_y, facing, 1, reinterpret_cast<const unsigned *>(payload_449), 3);
                     } else {
                         spawn_owned_object_via_manager(900,
                             static_cast<float>(140 * facing) + position_x,
-                            position_y, facing, -1, payload_449, 3);
+                            position_y, facing, -1, reinterpret_cast<const unsigned *>(payload_449), 3);
                     }
                 }
             }
@@ -4064,9 +3880,9 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     v460[1] = 20.0f;
                     v460[2] = 5.0f;
                     if (v460[0] >= 0.0f && v460[0] <= 180.0f)
-                        spawn_owned_object_via_manager(900, position_x, position_y, facing, 1, v460, 3);
+                        spawn_owned_object_via_manager(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(v460), 3);
                     else
-                        spawn_owned_object_via_manager(900, position_x, position_y, facing, -1, v460, 3);
+                        spawn_owned_object_via_manager(900, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(v460), 3);
                 }
             }
             return;
@@ -4083,13 +3899,13 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 v476[0] = 0.0;
                 v476[1] = 20.0;
                 v476[2] = 6.0;
-                v425 = opponent->position_y + 100.0;
+                v425 = attack_state.opponent->position_y + 100.0;
                 spawn_owned_object_via_manager(901,
-                    opponent->position_x,
+                    attack_state.opponent->position_x,
                     v425,
                     (unsigned char)facing,
                     1,
-                    v476,
+                    reinterpret_cast<const unsigned *>(v476),
                     3);
             }
             velocity_x = velocity_x - 1.0;
@@ -4119,7 +3935,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     (float)(unsigned int)selector_random_roll(0x280u) + 100.0,
                     (unsigned char)facing,
                     1,
-                    v478,
+                    reinterpret_cast<const unsigned *>(v478),
                     3);
                 ++work_short_0;
             }
@@ -4134,7 +3950,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(700);
+            set_action(700);
         if ( sequence_time )
             goto LABEL_1674;
         if ( !frame_timer
@@ -4172,7 +3988,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_entry(4) )
         {
             {
-                set_action_and_finalize(700);
+                set_action(700);
                 return;
             }
         }
@@ -4233,7 +4049,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 730:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(700);
+            set_action(700);
         if ( !sequence_index && !frame_timer && frame_index == 11 )
         {
             v480[0] = 0.0;
@@ -4246,7 +4062,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 position_y,
                 facing_value,
                 1,
-                v480,
+                reinterpret_cast<const unsigned *>(v480),
                 3);
             dispatch_character_wave_handle(0x34u);
             goto LABEL_1593;
@@ -4255,7 +4071,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     case 731:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(700);
+            set_action(700);
         if ( !sequence_index && !frame_timer && frame_index == 6 )
         {
             v482[0] = 0.0;
@@ -4264,7 +4080,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             v185 = (unsigned char)facing;
             v173 = position_y - 20.0;
             v431 = (double)(100 * (char)v185) + position_x;
-            spawn_owned_object_via_manager(902, v431, v173, v185, 1, v482, 3);
+            spawn_owned_object_via_manager(902, v431, v173, v185, 1, reinterpret_cast<const unsigned *>(v482), 3);
             dispatch_character_wave_handle(0x37u);
         LABEL_1593:
             publish_battle_layout_scalar(10.0);
@@ -4272,7 +4088,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         return;
     case 740:
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         if ( sequence_index )
             goto LABEL_1720;
         if ( frame_timer )
@@ -4324,11 +4140,11 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         return;
     case 770:
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(700);
+            set_action(700);
         if ( !sequence_index && !frame_timer && frame_index == 7 )
         {
-            byte_655 = 1;
-            finalize_sequence_entry(-1);
+            statistic_enable_655 = 1;
+            finalize_sequence_entry_45bb10(-1);
             publish_texture_state(2, -1);
             copy_action_word_176_to_174();
             control_step = 0;
@@ -4350,7 +4166,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) set_action_and_finalize(700);
+        if (advance_frame_and_dispatch()) set_action(700);
         return;
     case 797:
         if ( !sequence_index )
@@ -4377,7 +4193,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(0);
+            set_action(0);
         return;
     case 798:
         if ( !sequence_index )
@@ -4404,7 +4220,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
-            set_action_and_finalize(700);
+            set_action(700);
         return;
     default:
         update_common_action_state();
@@ -4412,5 +4228,3 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     }
     advance_frame_and_dispatch();
 }
-
-} // namespace th105

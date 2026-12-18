@@ -290,8 +290,14 @@ def main() -> int:
     # Members that point at another view of the same object (an opponent
     # view, say): map that view's fields onto the owner's names as well.
     peer_renames: dict[str, dict[str, str]] = {}
+    self_renames: dict[str, str] = {}
     for ptype, pname in re.findall(r'^\s*(\w+View)\s*\*\s*(\w+);', decl, re.M):
-        if ptype == view or pname not in renames and not re.search(r'\b%s\s*->' % pname, used_text):
+        if ptype == view:
+            # A pointer to another object of the same layout: its members
+            # take the same names as this one's.
+            self_renames[renames.get(pname, pname)] = pname
+            continue
+        if pname not in renames and not re.search(r'\b%s\s*->' % pname, used_text):
             continue
         pmembers, _ = parse_class(report(source, ptype), ptype)
         pmap = {}
@@ -305,6 +311,7 @@ def main() -> int:
             if cands[0][1] != n:
                 pmap[n] = cands[0][1]
         peer_renames[renames.get(pname, pname)] = pmap
+
 
     for slot, name in vslots.items():
         if slot in oslots and oslots[slot] != name and re.search(r'\b%s\s*\(' % name, used_text):
@@ -346,6 +353,19 @@ def main() -> int:
         elif re.search(r'\b%s\s*\(' % name, used_text):
             problems.append(f'helper {name} is bound to {target}')
 
+    for pointer in self_renames:
+        peer_renames[pointer] = dict(renames)
+
+    # Free functions declared on a view pointer and bound to the same function
+    # on Character: call the target by its own name.
+    free_renames = {}
+    for v, o in aliases():
+        vm = re.match(r'\?(\w+)@th105@@(Y\w+?)PA[UV]%s@1@@Z$' % re.escape(view), v)
+        om = re.match(r'\?(\w+)@th105@@(Y\w+?)PAVCharacter@1@@Z$', o)
+        if vm and om and vm.group(1) != om.group(1):
+            free_renames[vm.group(1)] = om.group(1)
+    renames.update(free_renames)
+
     for name in renames:
         for fn, s, e in bodies:
             if re.search(r'\b(?:int|unsigned|short|float|double|char|bool|auto)\s+(?:const\s+)?%s\b' % name, text[s:e]):
@@ -366,13 +386,13 @@ def main() -> int:
         chunk = text[s:e]
         head, brace, body = chunk.partition('{')
         for old, new in renames.items():
-            body = re.sub(r'(?<![\w.>:])(?:this->)?%s\b' % re.escape(old), new, body)
+            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])(?:this->)?%s\b' % re.escape(old), new, body)
         for old in qualifier_drops:
-            body = re.sub(r'(?<![\w.>:])%s\s*\.\s*' % re.escape(old), '', body)
+            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\.\s*' % re.escape(old), '', body)
         body = fix_spawn_args(body)
         for old, fn in free_calls.items():
-            body = re.sub(r'(?<![\w.>:])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', body)
-            body = re.sub(r'(?<![\w.>:])%s\s*\(' % re.escape(old), f'{fn}(this, ', body)
+            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', body)
+            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(' % re.escape(old), f'{fn}(this, ', body)
         for pointer, pmap in peer_renames.items():
             for old, new in pmap.items():
                 body = re.sub(r'(%s\s*->\s*)%s\b' % (re.escape(pointer), re.escape(old)), r'\g<1>' + new, body)
@@ -387,10 +407,10 @@ def main() -> int:
     def rename_macro(m):
         line = m.group(0)
         for old, new in renames.items():
-            line = re.sub(r'(?<![\w.>:])%s\b' % re.escape(old), new, line)
+            line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\b' % re.escape(old), new, line)
         for old, fn in free_calls.items():
-            line = re.sub(r'(?<![\w.>:])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', line)
-            line = re.sub(r'(?<![\w.>:])%s\s*\(' % re.escape(old), f'{fn}(this, ', line)
+            line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', line)
+            line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(' % re.escape(old), f'{fn}(this, ', line)
         return fix_spawn_args(line)
     text = re.sub(r'^#define [^\n]*(?:\\\n[^\n]*)*', rename_macro, text, flags=re.M)
     def drop_check_macros(t):
@@ -401,8 +421,15 @@ def main() -> int:
                 t = re.sub(r'^%s\([^\n]*\);?\n' % re.escape(mm.group(1)), '', t, flags=re.M)
                 t = re.sub(r'^#undef %s\n' % re.escape(mm.group(1)), '', t, flags=re.M)
         return t
+    for old_name in free_renames:
+        pattern = r'^[^\n;{}]*\b%s\s*\([^;{}]*\);\n' % re.escape(old_name)
+        text = re.sub(pattern, '', text, flags=re.M)
+        if htext is not None:
+            htext = re.sub(pattern, '', htext, flags=re.M)
     text = drop_check_macros(text)
-    if sibling.exists():
+    if htext is not None:
+        htext = drop_check_macros(htext)
+    elif sibling.exists():
         sibling.write_text(drop_check_macros(sibling.read_text()))
     # Delete the class and the offset checks that name it.
     if htext is None:
@@ -501,6 +528,8 @@ def main() -> int:
             block = block.replace(f'"{view}_{name}"', f'"{owner}_{final}"')
             block = block.replace(f'symbol_base = "{name}"', f'symbol_base = "{owner}_{final}"')
         block = re.sub(r'PA[UV]%s@' % re.escape(view), 'PAVCharacter@', block)
+        for old_name, new_name in free_renames.items():
+            block = block.replace(f'"?{old_name}@th105@@', f'"?{new_name}@th105@@')
         for name, key in helper_keys.items():
             block = re.sub(r'"\?%s@%s@th105@@[^"=]*=' % (re.escape(name), re.escape(view)), f'"{key}=', block)
             block = block.replace(f'"{view}_{name}=', f'"{key}=')

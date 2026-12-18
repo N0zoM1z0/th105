@@ -32,6 +32,8 @@ public:
     float field_7f8;
     unsigned char byte_7fc;
     unsigned char unknown_7fd[3];
+    __forceinline void opening_brake(double amount, bool clear_motion);
+    __forceinline bool sequence_entry(short sequence);
 };
 
 typedef char YoumuAllocationSize[sizeof(Youmu) == 0x800 ? 1 : -1];

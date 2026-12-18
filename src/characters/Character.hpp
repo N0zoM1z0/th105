@@ -239,6 +239,10 @@ public:
 
 // 0x00464200: fill the 90-entry input history with the current packed input.
 void __fastcall reset_input_history(Character *fighter);
+// The stage surface under a fighter: its height at the fighter's x, and
+// whether the fighter is at or below it.
+float __fastcall stage_surface_height_at_x(Character *fighter);
+int __fastcall is_y_at_or_below_stage_surface(Character *fighter);
 
 typedef char CharacterSpriteResourceSize[sizeof(CharacterSpriteResource98) == 0x98 &&
     offsetof(CharacterSpriteResource98, sprite) == 4 ? 1 : -1];

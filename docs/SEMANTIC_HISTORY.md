@@ -1097,3 +1097,30 @@ Two facts settled on the way:
 
 Oracles: 338 affected units replay exact; the LTCG link reallocates inside
 the root.
+
+### Patchouli's and Youmu's action states — 2026-12-18
+
+`Patchouli::update_slot_28` and `Youmu::update_slot_28` are defined on their
+classes, with their views' helpers as members. The folding tool learned
+three more cases from them:
+
+- A `>` before a member name can be a comparison (`x>opponent->x`), and a
+  `:` can end a `default:` label; only `->`, `.` and `::` mark a qualified
+  name now.
+- A view member that points at another object of the same layout
+  (`owner_fighter`, `opponent` typed as the view) takes the view's own
+  renames after `->`, slots included (`set_action_and_finalize` becomes
+  `set_action` on the opponent too).
+- Free functions the views declared on their own pointer type
+  (`patchouli_surface`, `patchouli_on_surface`) were bindings to
+  `stage_surface_height_at_x` and `is_y_at_or_below_stage_surface`; the
+  calls use those names, which `Character.hpp` now declares. Youmu's
+  `void *` declaration of the latter is gone with its cast.
+
+Alice's +0x28 root stays on its view for now: with every member, helper and
+call renamed, four spawn calls still schedule one x87 load and the `this`
+setup differently from the target, and none of the single-property trials
+(member access path, parameter and return types, base-class call, a byte
+union) reproduced the target order.
+
+Oracles: 290 affected units replay exact.
