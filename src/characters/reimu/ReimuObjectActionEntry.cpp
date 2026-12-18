@@ -1,3 +1,4 @@
+#include "characters/CharacterObject.hpp"
 // Original Japanese 1.06a ReimuObject vslot+3C, 0x004A1CE0 (canonical exact).
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "engine/AngleAtan2.hpp"
@@ -393,7 +394,7 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
-            effect_emitter()->replace_secondary_animation(992, 60.0f, 20, 1, 2);
+            reinterpret_cast<CharacterObject *>(this)->replace_secondary_animation(992, 60.0f, 20, 1, 2);
         return;
     case 859:
         sprite_state.scale_x = 1.5f;

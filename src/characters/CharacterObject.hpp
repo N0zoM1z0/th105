@@ -4,6 +4,10 @@
 
 #include <stddef.h>
 
+namespace th105 {
+class SecondaryAnimationRenderRuntimeView;
+}
+
 
 // Initialization-bearing four-byte handle view. The ordinary unsigned API is
 // preserved while construction belongs to the value, before the base body.
@@ -41,10 +45,19 @@ public:
     virtual ~CharacterObject();
     virtual void on_manager_callback(); // +0x40
 
-    unsigned field_338;
+    // Turn the heading in spawn_params[0] toward the opponent, by at most
+    // max_step degrees.
+    void turn_heading_toward_related(float heading_bias, float max_step, float y_offset);
+    void release_secondary_animation_renderer();
+    void set_secondary_animation_alpha(unsigned char alpha);
+    void set_secondary_animation_runtime_flags(unsigned char render_enabled, unsigned char update_step);
+    void replace_secondary_animation(int key, float half_width, int subdivision_count,
+                                     int band_count, int blend_mode);
+
+    th105::SecondaryAnimationRenderRuntimeView *secondary_renderer;
     unsigned char draw_layer;
     unsigned char unknown_33d[0x03];
-    unsigned *spawn_params;
+    float *spawn_params;
     short field_344;
     short field_346;
 };

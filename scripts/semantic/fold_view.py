@@ -35,8 +35,10 @@ from spawn_args import fix_spawn_args  # noqa: E402
 LAYOUT = ROOT / 'build/semantic/layout'
 EXPAND = {'attack_state': 'AttackObjectState', 'previous_input': 'FighterInputSnapshotValues',
           'record': 'YoumuObjectRecord'}
-ROSTER = set('Reimu Marisa Sakuya Alice Patchouli Youmu Remilia Yuyuko Yukari Suika Udonge '
-             'Komachi Aya Iku Tenshi'.split())
+FIGHTERS = set('Reimu Marisa Sakuya Alice Patchouli Youmu Remilia Yuyuko Yukari Suika Udonge '
+               'Komachi Aya Iku Tenshi'.split())
+# Global classes: the fighters and their object classes.
+ROSTER = FIGHTERS | {f'{n}Object' for n in FIGHTERS}
 FILLER = re.compile(r'^(unknown|pad|reserved|opaque|gap|storage|raw)_?')
 
 
@@ -79,7 +81,8 @@ def parse_class(text: str, cls: str):
 
 def owner_members(owner: str):
     probe = LAYOUT / f'owner_{owner}.cpp'
-    header = 'characters/RosterFighters.hpp' if owner in ROSTER else 'characters/CharacterEx.hpp'
+    header = ('characters/RosterObjectPools.hpp' if owner.endswith('Object') and owner in ROSTER
+              else 'characters/RosterFighters.hpp' if owner in ROSTER else 'characters/CharacterEx.hpp')
     probe.write_text(f'#include "{header}"\nint probe_size = sizeof(th105::{owner}) ;\n'
                      if owner not in ROSTER else f'#include "{header}"\nint probe_size = sizeof({owner});\n')
     members, slots = parse_class(report(probe, owner), owner)
@@ -116,7 +119,8 @@ def wrap_byte_calls(text: str, name: str) -> str:
 
 def owner_header(owner: str) -> Path:
     if owner in ROSTER:
-        return ROOT / 'src/characters' / owner.lower() / f'{owner}.hpp'
+        fighter = owner[:-len('Object')] if owner.endswith('Object') else owner
+        return ROOT / 'src/characters' / fighter.lower() / f'{owner}.hpp'
     if owner in ('Character', 'CharacterEx'):
         return ROOT / 'src/characters' / f'{owner}.hpp'
     return ROOT / 'src/battle/animation/AttackObject.hpp'
@@ -359,8 +363,8 @@ def main() -> int:
             continue
         om = re.match(r'\?(\w+)@(\w+)@(th105@)?@', target)
         owned = om and ((om.group(2) in ('Character', 'CharacterEx') and om.group(3))
-                        or (om.group(2) in ('AttackObject', 'AnimationObject', 'AnimationObjectBase')
-                            and not om.group(3))
+                        or (om.group(2) in ('AttackObject', 'AnimationObject', 'AnimationObjectBase',
+                                            'CharacterObject') and not om.group(3))
                         or (om.group(2) == owner and (owner in ROSTER) != bool(om.group(3))))
         if owned:
             if om.group(1) != name:

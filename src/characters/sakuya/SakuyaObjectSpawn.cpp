@@ -40,7 +40,7 @@ SakuyaObject *SakuyaObjectManager::spawn_object(
     }
 
     if (copied_word_count > 0) {
-        object->spawn_params = new unsigned[copied_word_count];
+        object->spawn_params = new float[copied_word_count];
         if (copied_words != 0) {
             memcpy(
                 object->spawn_params,

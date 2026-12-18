@@ -1,4 +1,6 @@
 #include "CharacterObjectEffects.hpp"
+#include "characters/CharacterObject.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "AnimationSequenceVirtuals.hpp"
 
@@ -82,35 +84,6 @@ unsigned char KomachiObjectPairEmitterView::emit_owner_gated_object_826_pair()
     return 0;
 }
 
-void CharacterObjectEffectEmitter::turn_heading_toward_related(
-    float heading_bias,
-    float max_step,
-    float y_offset)
-{
-    y_offset = static_cast<float>(-static_cast<double>(atan2_degrees(
-        opponent->position_y + y_offset - position_y,
-        (opponent->position_x - position_x) * static_cast<float>(facing))));
-    double const desired_heading = y_offset + heading_bias;
-    float delta = static_cast<float>(desired_heading - *spawn_params);
-    delta = static_cast<float>(static_cast<int>(delta) % 360);
-
-    if (delta > 180.0f) {
-        delta -= 360.0f;
-    }
-    if (delta < -180.0f) {
-        delta += 360.0f;
-    }
-
-    float const absolute_delta = static_cast<float>(fabs(delta));
-    if (absolute_delta <= max_step) {
-        *spawn_params = desired_heading;
-    } else if (delta < 0.0f) {
-        *spawn_params -= max_step;
-    } else if (delta > 0.0f) {
-        *spawn_params += max_step;
-    }
-}
-
 void *CharacterObjectEffectEmitter::spawn_unparented_related_object(
     int action_id,
     float x,
@@ -159,29 +132,6 @@ void *CharacterObjectEffectEmitter::spawn_parented_related_object(
             draw_layer,
             copied_words,
             copied_word_count);
-}
-
-void CharacterObjectEffectEmitter::set_secondary_animation_alpha(unsigned char alpha)
-{
-    if (secondary_renderer_338)
-        secondary_renderer_338->set_vertex_color(
-            (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
-}
-
-void CharacterObjectEffectEmitter::set_secondary_animation_runtime_flags(
-    unsigned char render_enabled, unsigned char update_step)
-{
-    SecondaryAnimationRenderRuntimeView *const renderer = secondary_renderer_338;
-    if (renderer)
-        renderer->set_runtime_flags(render_enabled, update_step);
-}
-
-void CharacterObjectEffectEmitter::release_secondary_animation_renderer()
-{
-    if (secondary_renderer_338) {
-        delete secondary_renderer_338;
-        secondary_renderer_338 = 0;
-    }
 }
 
 Character *CharacterObjectEffectEmitter::position_relative_to_owner_offsets(
@@ -314,3 +264,57 @@ unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_stat
 }
 
 } // namespace th105
+
+using namespace th105;
+
+void CharacterObject::turn_heading_toward_related(
+    float heading_bias,
+    float max_step,
+    float y_offset)
+{
+    y_offset = static_cast<float>(-static_cast<double>(atan2_degrees(
+        attack_state.opponent->position_y + y_offset - position_y,
+        (attack_state.opponent->position_x - position_x) * static_cast<float>(facing))));
+    double const desired_heading = y_offset + heading_bias;
+    float delta = static_cast<float>(desired_heading - *spawn_params);
+    delta = static_cast<float>(static_cast<int>(delta) % 360);
+
+    if (delta > 180.0f) {
+        delta -= 360.0f;
+    }
+    if (delta < -180.0f) {
+        delta += 360.0f;
+    }
+
+    float const absolute_delta = static_cast<float>(fabs(delta));
+    if (absolute_delta <= max_step) {
+        *spawn_params = desired_heading;
+    } else if (delta < 0.0f) {
+        *spawn_params -= max_step;
+    } else if (delta > 0.0f) {
+        *spawn_params += max_step;
+    }
+}
+
+void CharacterObject::set_secondary_animation_alpha(unsigned char alpha)
+{
+    if (secondary_renderer)
+        secondary_renderer->set_vertex_color(
+            (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
+}
+
+void CharacterObject::set_secondary_animation_runtime_flags(
+    unsigned char render_enabled, unsigned char update_step)
+{
+    SecondaryAnimationRenderRuntimeView *const renderer = secondary_renderer;
+    if (renderer)
+        renderer->set_runtime_flags(render_enabled, update_step);
+}
+
+void CharacterObject::release_secondary_animation_renderer()
+{
+    if (secondary_renderer) {
+        delete secondary_renderer;
+        secondary_renderer = 0;
+    }
+}

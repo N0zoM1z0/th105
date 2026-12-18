@@ -53,7 +53,7 @@ REVIEWED = {
     '?spawn_parented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z':
         'facing/group dwords are forwarded unchanged to ICharacterObjectManager::spawn_object '
         '(signed char facing, unsigned char group)',
-    '?replace_secondary_animation@CharacterObjectEffectEmitter@th105@@QAEXHMHHH@Z':
+    '?replace_secondary_animation@CharacterObject@@QAEXHMHHH@Z':
         'the callee truncates key to short before use',
     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z':
         'the callee truncates the control word to unsigned short before use',

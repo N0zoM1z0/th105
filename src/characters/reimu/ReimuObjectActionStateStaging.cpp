@@ -1,5 +1,6 @@
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
+#include "characters/CharacterObject.hpp"
 #include "ReimuObjectOwnerView.hpp"
 // ReimuObject update root at 0x00496540 in the original Japanese v1.06a.
 // The 17-slot receiver view preserves observed float lifetimes; its original
@@ -138,7 +139,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             }
         }
         if (_root_state.collision_result != 0 && _root_state.sequence_index == 0) {
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
+            reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
             next_sequence_block();
             float copied[3] = {-sprite_state.rotation_z, 0.0f, 2.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->
@@ -186,7 +187,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             if (reinterpret_cast<float *>(spawn_params)[3] == 0.0f)
                 _root_state.work_short_4 = 1;
             if (_root_state.work_short_4 == 0) {
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast<CharacterObject *>(this)->
                     turn_heading_toward_related(0.0f, 2.5f, 100.0f);
                 if (_root_state.sequence_time % 5 == 0) {
                     float copied[3] = {sprite_state.rotation_z, 0.0f, 3.0f};
@@ -196,7 +197,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                             reinterpret_cast<const unsigned *>(copied), 3);
                 }
             } else {
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast<CharacterObject *>(this)->
                     turn_heading_toward_related(0.0f, 0.5f, 100.0f);
             }
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
@@ -287,7 +288,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             if (_root_state.collision_result == 2 || _root_state.collision_result == 4) {
                 select_sequence(2);
                 _root_state.remaining_hits = 0;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
+                reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
                 sprite_state.motion.velocity_x = static_cast<float>(8.0 -
                     static_cast<float>(mt19937_next_u32() % 20u) * static_cast<double>(0.1f));
                 sprite_state.motion.velocity_y = static_cast<float>(
@@ -316,7 +317,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                     static_cast<signed char>(_root_state.remaining_hits) <= 0) {
                 select_sequence(2);
                 _root_state.remaining_hits = 0;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
+                reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
                 sprite_state.motion.velocity_x = static_cast<float>(8.0 -
                     static_cast<float>(mt19937_next_u32() % 20u) * static_cast<double>(0.1f));
                 sprite_state.motion.velocity_y = static_cast<float>(
@@ -495,7 +496,7 @@ advance_and_retire_on_completion:
         }
         if (_root_state.sequence_index == 2) {
             reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + 0.75);
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+            reinterpret_cast<CharacterObject *>(this)->
                 turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             if (_root_state.sequence_time % 5 == 0) {
                 float copied[3] = {sprite_state.rotation_z, 0.0f, 4.0f};
@@ -590,7 +591,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<const unsigned *>(copied), 3);
             }
             if (_root_state.remaining_hits == 0) {
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
+                reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
                 select_sequence(2);
                 sprite_state.scale_y = 2.0f;
                 float copied[3] = {0.0f, 0.0f, 3.0f};
@@ -1167,7 +1168,7 @@ advance_and_retire_on_completion:
             reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60)) + 40u);
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->set_secondary_animation_alpha(static_cast<unsigned char>(this->work_float_0));
+            reinterpret_cast<CharacterObject *>(this)->set_secondary_animation_alpha(static_cast<unsigned char>(this->work_float_0));
             if (!(this->work_float_0 >= 5.0f))
                 {
             --_root_state.active;
@@ -1355,7 +1356,7 @@ advance_and_retire_on_completion:
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     821, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
+                reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
                 next_sequence_block();
                 sprite_state.motion.velocity_x = static_cast<float>(-sprite_state.motion.velocity_x * 0.5);
                 const float launch = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) * static_cast<double>(0.1f));
@@ -1367,7 +1368,7 @@ advance_and_retire_on_completion:
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     821, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
+                reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
                 next_sequence_block();
                 sprite_state.motion.velocity_x = static_cast<float>(sprite_state.motion.velocity_x * 0.25);
                 const float launch = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) * static_cast<double>(0.1f));
@@ -1476,7 +1477,7 @@ advance_and_retire_on_completion:
                     _root_state.remaining_hits = 1;
                     _root_state.collision_result = 0;
                     reinterpret_cast<float *>(spawn_params)[1] = 5.0f;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 360.0f, 100.0f);
+                    reinterpret_cast<CharacterObject *>(this)->turn_heading_toward_related(0.0f, 360.0f, 100.0f);
                     const float heading = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) - 15.0 + reinterpret_cast<float *>(spawn_params)[0]);
                     reinterpret_cast<float *>(spawn_params)[0] = heading;
                     sprite_state.rotation_z = heading;
@@ -1508,7 +1509,7 @@ advance_and_retire_on_completion:
                     --_root_state.active;
                     return;
                 }
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 0.1f, 100.0f);
+                reinterpret_cast<CharacterObject *>(this)->turn_heading_toward_related(0.0f, 0.1f, 100.0f);
                 sprite_state.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
                 reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + 1.5);
                 reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
@@ -1787,7 +1788,7 @@ advance_and_retire_on_completion:
             return;
         }
         if (_root_state.frame_index == 0) {
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(
+            reinterpret_cast<CharacterObject *>(this)->turn_heading_toward_related(
                 0.0f, static_cast<float>(this->work_float_0 + 1.0), 100.0f);
             this->work_float_0 = static_cast<float>(this->work_float_0 + static_cast<double>(0.05f));
             if (this->work_float_0 >= 2.5f)
@@ -1806,7 +1807,7 @@ advance_and_retire_on_completion:
         }
         if (_root_state.frame_index == 1) {
             _root_state.work_short_1 = static_cast<short>(_root_state.work_short_1 + 75);
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 2.0f, 100.0f);
+            reinterpret_cast<CharacterObject *>(this)->turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.work_short_1 * static_cast<double>(0.01f)));
         }
@@ -1984,7 +1985,7 @@ advance_and_retire_on_completion:
             return;
         }
         if (_root_state.frame_index == 0) {
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 2.0f, 100.0f);
+            reinterpret_cast<CharacterObject *>(this)->turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             _root_state.work_short_1 = static_cast<short>(_root_state.work_short_1 - 50);
             if (_root_state.work_short_1 < 0) {
                 _root_state.work_short_1 = 0;
@@ -2004,7 +2005,7 @@ advance_and_retire_on_completion:
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.work_short_1 * static_cast<double>(0.01f)));
         }
         if (_root_state.frame_index == 1) {
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 4.5f, 100.0f);
+            reinterpret_cast<CharacterObject *>(this)->turn_heading_toward_related(0.0f, 4.5f, 100.0f);
             _root_state.work_short_1 = static_cast<short>(_root_state.work_short_1 + 75);
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.work_short_1 * static_cast<double>(0.01f)));
@@ -2071,7 +2072,7 @@ advance_and_retire_on_completion:
             }
         }
         if (_root_state.frame_index < 2) {
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 0.25f, 50.0f);
+            reinterpret_cast<CharacterObject *>(this)->turn_heading_toward_related(0.0f, 0.25f, 50.0f);
             _root_state.work_short_1 = static_cast<short>(_root_state.work_short_1 + 50);
             reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_velocity_polar(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.work_short_1 * static_cast<double>(0.01f) + 10.0));
@@ -2234,7 +2235,7 @@ advance_and_retire_on_completion:
             sprite_state.motion.velocity_y = static_cast<float>(sprite_state.motion.velocity_y - 0.5);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 _root_state.work_short_0 = static_cast<short>(_root_state.work_short_0 + 1);
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
+                reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
                 sprite_state.motion.velocity_y = -sprite_state.motion.velocity_y;
                 if (sprite_state.motion.velocity_y > 17.5f)
                     sprite_state.motion.velocity_y = 17.5f;
@@ -2254,7 +2255,7 @@ advance_and_retire_on_completion:
             if (_root_state.frame_index == 0 && _root_state.remaining_hits == 0) {
                 next_sequence_frame();
                 _root_state.sequence_time = 0;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
+                reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
             }
             if (_root_state.frame_index == 1 && _root_state.sequence_time >= 30) {
                 sprite_state.scale_x = static_cast<float>(sprite_state.scale_x - static_cast<double>(0.1f));
@@ -2300,7 +2301,7 @@ advance_and_retire_on_completion:
         if (reinterpret_cast<AnimationObject *>(this)->advance_frame_and_dispatch())
             --_root_state.active;
         if (_root_state.sequence_index == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 1)
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
+            reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
         return;
 
     case 859:

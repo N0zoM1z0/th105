@@ -1195,3 +1195,18 @@ The fifteen `XObject` classes (each fighter's projectiles and effects, RTTI
 into classes that can take their helpers.
 
 Oracles: game bodies unchanged; the affected units replay exact.
+
+### Object helpers on CharacterObject — 2026-12-18
+
+`CharacterObjectEffectEmitter` mixed two owners. Five of its methods only
+touch `CharacterObject` state and are `CharacterObject` methods now:
+`turn_heading_toward_related` (turns the heading in `spawn_params[0]`
+toward the opponent) and the four secondary-animation helpers. The field
+they share at +0x338, which the destructor already deleted as a
+`SecondaryAnimationRenderRuntimeView *`, is `secondary_renderer`, and
+`spawn_params` is a `float *` (32 views declared it so, 3 as `unsigned *`;
+the spawn code allocates and copies the same words). The other five methods
+use `owner_character` and the work slots of `CharacterObjectEx`, which the
+RTTI shows is a class template with fifteen instantiations; they come next.
+
+Oracles: game bodies unchanged; 86 affected units replay exact.

@@ -7,7 +7,7 @@
 CharacterObject::CharacterObject()
 {
     spawn_params = 0;
-    field_338 = 0;
+    secondary_renderer = 0;
     field_344 = 0;
     field_346 = 0;
     attack_state.health = 0;
@@ -20,9 +20,9 @@ CharacterObject::~CharacterObject()
         delete[] spawn_params;
         spawn_params = 0;
     }
-    if (field_338 != 0) {
-        delete reinterpret_cast<th105::SecondaryAnimationRenderRuntimeView *>(field_338);
-        field_338 = 0;
+    if (secondary_renderer != 0) {
+        delete secondary_renderer;
+        secondary_renderer = 0;
     }
 }
 
