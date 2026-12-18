@@ -2265,6 +2265,10 @@ LINK_ALIASES = (
      '?initialize_action_entry@AyaActionEntryView@th105@@UAEXXZ'),  # 0x00617000
     ('?initialize_battle_state@Aya@@UAEXXZ',
      '?initialize_battle_state@Remilia@@UAEXXZ'),  # 0x00616FE0, linker-folded with Remilia's
+    # Eleven identical +0x58 CPU policies were folded into Komachi's body.
+    *((f'?update_cpu_action_policy@{fighter}@@UAEXXZ', '?update_cpu_action_policy@Komachi@@UAEXXZ')
+      for fighter in ('Sakuya', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko', 'Yukari', 'Suika',
+                      'Udonge', 'Iku', 'Tenshi')),  # 0x005F1F80
     ('?update_slot_28@Iku@@UAEXXZ',
      '?dispatch_action_state_vslot28@IkuActionStateView@th105@@QAEXXZ'),  # 0x00620920
     ('?finalize_action@Iku@@UAEXXZ',

@@ -17816,7 +17816,7 @@ notes = "Canonical exact JP1.06a shared Fighter primary slot+0x58 default CPU ro
 
 [[units.gpt-web-default-cpu-action-policy.functions]]
 address = "0x005F1F80"
-symbol_base = "CharacterEx_update_cpu_action_policy"
+symbol_base = "Komachi_update_cpu_action_policy"
 rel32_targets = [
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",

@@ -14,8 +14,6 @@ public:
     virtual void initialize_battle_state();
     virtual unsigned char handle_system_command(int command);
     virtual unsigned char build_command_flags();
-    // The default CPU policy (+0x58); Reimu, Marisa, Alice and Aya override it.
-    virtual void update_cpu_action_policy();
     virtual unsigned char handle_character_event(int event_code) = 0; // +0x60
 
     // Work slots: every action and event handler gives them its own meaning

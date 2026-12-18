@@ -13,6 +13,7 @@
         virtual void finalize_action();                                        \
         virtual void initialize_battle_state();                                \
         virtual void dispatch_input();                                         \
+        virtual void update_cpu_action_policy();                               \
         virtual void update_control_mode();                                    \
         virtual unsigned char handle_character_event(int event_code);          \
         Tail                                                                   \
@@ -20,7 +21,6 @@
     typedef char Name##AllocationSize[sizeof(Name) == Extent ? 1 : -1]
 
 TH105_DECLARE_ROSTER_FIGHTER(Reimu, 0x7d0,
-    virtual void update_cpu_action_policy();
     short word_7a4;
     unsigned char unknown_7a6[2];
     float x_lower_0;
@@ -36,7 +36,6 @@ TH105_DECLARE_ROSTER_FIGHTER(Reimu, 0x7d0,
     short word_7cc;
     unsigned char unknown_7ce[2];);
 TH105_DECLARE_ROSTER_FIGHTER(Marisa, 0x7b4,
-    virtual void update_cpu_action_policy();
     short word_7a4;
     short word_7a6;
     short word_7a8;
@@ -47,7 +46,6 @@ TH105_DECLARE_ROSTER_FIGHTER(Sakuya, 0x7a8,
     short word_7a4;
     short word_7a6;);
 TH105_DECLARE_ROSTER_FIGHTER(Alice, 0x7d8,
-    virtual void update_cpu_action_policy();
     short doll_counters[4];
     short word_7ac;
     unsigned char unknown_7ae[2];
@@ -122,8 +120,7 @@ TH105_DECLARE_ROSTER_FIGHTER(Komachi, 0x7ac,
     short word_7a4;
     unsigned char unknown_7a6[2];
     int field_7a8;);
-TH105_DECLARE_ROSTER_FIGHTER(Aya,      0x7a4,
-    virtual void update_cpu_action_policy(); );
+TH105_DECLARE_ROSTER_FIGHTER(Aya,      0x7a4, );
 TH105_DECLARE_ROSTER_FIGHTER(Iku, 0x7b8,
     int field_7a4;
     int field_7a8;

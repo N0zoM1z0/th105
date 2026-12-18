@@ -938,15 +938,22 @@ With the tails in place:
 
 Oracles: game bodies unchanged; 52 affected units replay exact.
 
-### The default CPU policy belongs to CharacterEx — 2026-12-18
+### One CPU policy body for eleven fighters — 2026-12-18
 
 Eleven fighters' +0x58 slot points at one function, 0x005F1F80, bound from
 each roster class to `CpuActionPolicyView::update_default_cpu_action_policy`.
-In C++ terms that is an inherited default: it is
-`CharacterEx::update_cpu_action_policy`, the roster macro no longer
-declares the slot, and only Reimu, Marisa, Alice and Aya override it. Their
-four policies moved off their views as well, so `CpuActionPolicies.hpp` and
-its views are gone. The vtable audit still pairs all 316 tables; the eleven
-bindings are no longer needed.
+A first fold made it `CharacterEx::update_cpu_action_policy`, an inherited
+default. The target disagrees: `CharacterEx`'s own table holds `_purecall`
+in that slot (and in +0x3C), so each fighter overrides it. The eleven
+overrides were identical and the linker kept one body, which sits beside
+Komachi's other code (0x005F6020, 0x005F66D0, 0x005F6700). The body is
+`Komachi::update_cpu_action_policy`, and the other ten roster slots are
+bound to it, as Aya's reset is to Remilia's. Reimu, Marisa, Alice and Aya
+define their own policies on their classes; `CpuActionPolicies.hpp` and its
+views are gone.
+
+The vtable audit had passed the first version because it skipped every
+`_purecall` slot as library code. It now requires such a slot to hold the
+native `_purecall`, and reports the CharacterEx variant when it is put back.
 
 Oracles: game bodies unchanged; 58 affected units replay exact.
