@@ -209,12 +209,13 @@ def main() -> int:
     source, view, owner = ROOT / args[0], args[1], args[2]
     text = hoist_inline_methods(source.read_text(), view)
     sibling = source.with_suffix('.hpp')
+    pending_header = None
     if class_span(text, view) is None and sibling.exists() and not dry:
         # The view lives in the header: its inline helpers move to the source.
         htext0 = sibling.read_text()
         new_header, defs = hoist_inline_methods(htext0, view, place=False)
         if defs:
-            sibling.write_text(new_header)
+            pending_header = new_header
             body_at = re.search(r'^\S[^\n;]*\b%s::\w+\s*\(' % re.escape(view), text, re.M)
             insert = body_at.start() if body_at else len(text)
             text = text[:insert] + '\n'.join(defs) + '\n' + text[insert:]
@@ -228,7 +229,7 @@ def main() -> int:
     span = class_span(text, view)
     htext = None
     if span is None and header.exists():
-        htext = header.read_text()
+        htext = pending_header if pending_header is not None else header.read_text()
         hspan = class_span(htext, view)
         if hspan is None:
             raise SystemExit(f'{view} is defined in neither {source.name} nor {header.name}')
@@ -396,10 +397,12 @@ def main() -> int:
                 narrow_calls.add(om.group(1))
     renames.update({k: v for k, v in free_renames.items() if k != v})
 
-    for name in renames:
+    for name, target in list(renames.items()):
         for fn, s, e in bodies:
-            if re.search(r'\b(?:int|unsigned|short|float|double|char|bool|auto)\s+(?:const\s+)?%s\b' % name, text[s:e]):
-                problems.append(f'{fn} declares a local {name}')
+            for local in {name, target.split('.')[0]}:
+                if re.search(r'\b(?:int|unsigned|short|float|double|char|bool|auto)\s+(?:const\s+)?%s\b' % re.escape(local),
+                             text[s:e]):
+                    problems.append(f'{fn} declares a local {local} (renaming {name} to {target})')
 
     hard = [p for p in problems if not p.startswith('note:')]
     for p in problems:

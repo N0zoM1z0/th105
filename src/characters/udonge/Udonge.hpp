@@ -15,13 +15,32 @@ public:
     virtual unsigned char handle_character_event(int event_code);
 
     short word_7a4;
-    unsigned short opacity;
+    short opacity;
     float scale;
     short word_7ac;
     short word_7ae;
     float value_7b0;
     float value_7b4;
     int field_7b8;
+    __forceinline void aim_short(short lo, short hi);
+    __forceinline void aim_to_peer();
+    __forceinline void beam_pair826(float *p);
+    __forceinline void begin_beams826(bool diagonal);
+    __forceinline void dash_dust(bool reverse);
+    __forceinline void dash_effects(bool reverse, double height, bool ahead);
+    __forceinline bool entry(short seq);
+    __forceinline void expand_cone();
+    __forceinline void face_without_velocity();
+    __forceinline void fan800(int xoff, double height, bool aimed);
+    __forceinline void fan801(int xoff, double height, bool charged, bool air = false);
+    __forceinline void idle_motion();
+    __forceinline void orbit852(float *p);
+    __forceinline void orbit900(float *p);
+    __forceinline bool peer_in_cone();
+    __forceinline void reset_action_scratch();
+    __forceinline void spawn_at_peer(int object, float *p);
+    __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1);
+    __forceinline void spell_flash(int xoff, double height, int window);
 };
 
 typedef char UdongeAllocationSize[sizeof(Udonge) == 0x7bc ? 1 : -1];

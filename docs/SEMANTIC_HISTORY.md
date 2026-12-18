@@ -1157,3 +1157,16 @@ and accessors (`peer()`, `owner()`), and wraps calls in
 function that returns `int`.
 
 Oracles: 293 affected units replay exact.
+
+### Yuyuko's and Udonge's action states — 2026-12-18
+
+Both +0x28 roots are fighter members. Udonge's `opacity` (+0x7A6) is a
+signed `short`; her root sign-extends it. Her root copied `scale` into a
+local of the same name before multiplying; renaming the view's
+`field_7a8` to `scale` turned that into `float scale = scale;`, which the
+exact unit caught. The local is `current_scale` now, and `fold_view.py`
+stops when a rename's target is also a local's name. The tool also no
+longer writes a header before its checks pass: a stopped run had already
+moved the header's inline helpers out and lost them.
+
+Oracles: 78 affected units replay exact.
