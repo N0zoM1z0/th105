@@ -1,18 +1,24 @@
 #include "characters/komachi/KomachiObjectActionEntry.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 // JP1.06a 0x00600390: KomachiObject primary slot +0x3C action entry initializer.
 // Evidence: docs/KOMACHI_OBJECT_ENTRY_2026_10_24.md.
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
-#define SPAWN(a) spawn_unparented(a, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3)
+#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
+#define SPAWN(a) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
 }
 
-void KomachiObjectEntryView::initialize_action_entry() {
+} // namespace th105
+
+void KomachiObject::finalize_action() {
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -22,7 +28,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
     work_float_3 = 0;
     work_short_5 = 0;
     work_float_4 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -30,14 +36,14 @@ void KomachiObjectEntryView::initialize_action_entry() {
     work_short_4 = 0;
     switch (current_action) {
     case 800:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         return;
     case 801:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            replace_secondary(991, 20, 30, 2, 2);
+            replace_secondary_animation(991, 20, 30, 2, 2);
             work_float_0 = position_x;
             work_float_1 = position_y;
             MOVE();
@@ -56,12 +62,12 @@ void KomachiObjectEntryView::initialize_action_entry() {
         }
         return;
     case 810:
-        skill_index = 0;
+        attack_state.skill_index = 0;
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 1 || sequence_index == 4 || sequence_index == 5) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_0 = 2;
         }
         if (sequence_index == 2) {
@@ -77,16 +83,16 @@ void KomachiObjectEntryView::initialize_action_entry() {
         }
         return;
     case 811:
-        skill_index = 4;
-        remaining_hits = 1;
+        attack_state.skill_index = 4;
+        attack_state.remaining_hits = 1;
         SELECT();
         return;
     case 812:
-        skill_index = 8;
+        attack_state.skill_index = 8;
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
-            position_y = stage_height();
+            attack_state.remaining_hits = 1;
+            position_y = stage_surface_height_at_x(this);
         }
         if (sequence_index == 1) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
@@ -95,8 +101,8 @@ void KomachiObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
         }
         if (sequence_index == 2) {
-            remaining_hits = 1;
-            position_y = stage_height();
+            attack_state.remaining_hits = 1;
+            position_y = stage_surface_height_at_x(this);
         }
         if (sequence_index == 3) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
@@ -106,8 +112,8 @@ void KomachiObjectEntryView::initialize_action_entry() {
         }
         return;
     case 815:
-        skill_index = 1;
-        remaining_hits = 1;
+        attack_state.skill_index = 1;
+        attack_state.remaining_hits = 1;
         scale_y = scale_x = static_cast<float>(random_float(40) * static_cast<double>(0.01f) + static_cast<double>(0.8f));
         rotation_z = static_cast<float>(mt19937_next_u32() % 360);
         SELECT();
@@ -122,7 +128,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         }
         return;
     case 817:
-        skill_index = 5;
+        attack_state.skill_index = 5;
         SELECT();
         if (sequence_index == 0) {
             double scale = static_cast<float>(random_float(50) * static_cast<double>(0.01f));
@@ -141,7 +147,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         return;
     case 820: {
         float payload[3];
-        skill_index = 2;
+        attack_state.skill_index = 2;
         SELECT();
         if (sequence_index == 0)
             color_alpha = 0;
@@ -156,16 +162,16 @@ void KomachiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 3)
             scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 0.5);
         if (sequence_index == 4)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 5)
             velocity_y = 4;
         return;
     }
     case 821:
-        skill_index = 6;
+        attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 1) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_0 = 1;
         }
         if (sequence_index == 4)
@@ -174,7 +180,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
             scale_x = spawn_params[0];
         return;
     case 822:
-        skill_index = 10;
+        attack_state.skill_index = 10;
         SELECT();
         if (sequence_index == 0) {
             work_float_0 = static_cast<float>(10.0 - random_float(20));
@@ -184,11 +190,11 @@ void KomachiObjectEntryView::initialize_action_entry() {
         }
         return;
     case 825:
-        remaining_hits = 1;
-        skill_index = 3;
+        attack_state.remaining_hits = 1;
+        attack_state.skill_index = 3;
         SELECT();
         if (sequence_index == 0) {
-            replace_secondary(994, 20, 30, 2, 2);
+            replace_secondary_animation(994, 20, 30, 2, 2);
             work_float_0 = position_x;
             work_float_1 = position_y;
             MOVE();
@@ -204,7 +210,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
         return;
     case 826:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 1) {
             MOVE();
@@ -216,7 +222,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
     case 827:
         SELECT();
         if (sequence_index == 0) {
-            replace_secondary(993, 20, 30, 2, 2);
+            replace_secondary_animation(993, 20, 30, 2, 2);
             MOVE();
         }
         if (sequence_index == 1) {
@@ -237,10 +243,10 @@ void KomachiObjectEntryView::initialize_action_entry() {
         }
         return;
     case 852:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            replace_secondary(991, 20, 30, 2, 2);
+            replace_secondary_animation(991, 20, 30, 2, 2);
             work_float_0 = position_x;
             work_float_1 = position_y;
             MOVE();
@@ -256,7 +262,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             velocity_x = spawn_params[0];
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
             float scale = static_cast<float>(random_float(50) * static_cast<double>(0.01f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
@@ -290,7 +296,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
     case 855:
         SELECT();
         if (sequence_index == 0) {
-            replace_secondary(993, 20, 30, 2, 2);
+            replace_secondary_animation(993, 20, 30, 2, 2);
             MOVE();
         }
         if (sequence_index == 1) {
@@ -303,7 +309,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
     case 856:
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             velocity_y = spawn_params[1];
         }
         if (sequence_index == 1) {
@@ -327,7 +333,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
     case 861:
         SELECT();
         if (sequence_index == 1) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_0 = 1;
         }
         if (sequence_index == 4)
@@ -344,11 +350,11 @@ void KomachiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
         if (sequence_index == 2)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 3)
             rotation_z = spawn_params[0];
         if (sequence_index == 4) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_0 = 1;
         }
         if (sequence_index == 5)
@@ -376,7 +382,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
         }
         if (sequence_index >= 10 && sequence_index <= 13) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             velocity_y = spawn_params[1];
         }
         return;
@@ -384,7 +390,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = spawn_params[0];
             payload[0] = 0;
             payload[1] = 0;
@@ -408,7 +414,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
     }
     case 930: {
         float payload[3];
-        skill_index = 2;
+        attack_state.skill_index = 2;
         SELECT();
         if (sequence_index == 0)
             color_alpha = 0;
@@ -436,6 +442,8 @@ void KomachiObjectEntryView::initialize_action_entry() {
         return;
     }
 }
+
+namespace th105 {
 
 #undef SPAWN
 #undef MOVE

@@ -1318,3 +1318,19 @@ breaks 24 units) does not reproduce, even with explicit casts at the use.
 Oracles: 2 affected units replay exact. In the game link the folded entries
 now call `continue_action_980` through LTCG's custom convention, so those
 two instantiations no longer fold with the others; the units are unchanged.
+
+### Iku and Komachi object entries — 2026-12-18
+
+Both object action entries are `finalize_action` overrides on `IkuObject`
+and `KomachiObject`. Their `stage_height()` helpers are calls to
+`stage_surface_height_at_x(this)`, and Iku's skill gate reads
+`owner_character->skill_levels[11]` (the byte at fighter +0x60F) rather
+than doing byte arithmetic on the owner pointer.
+
+Sakuya's object update (0x004E0D30) folds and compiles, but case 804 then
+allocates registers differently (zero in `ebx` instead of `edi`, so the
+constant 1 is no longer hoisted). Switching `collision_result` to `int`
+did not change that; the view stays for now.
+
+Oracles: 2 affected units replay exact. The game link now inlines a helper
+into both entries with an aligned frame, an LTCG difference.

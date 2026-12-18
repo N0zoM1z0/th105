@@ -409,7 +409,7 @@ def main() -> int:
             if om.group(1) != name:
                 renames[name] = om.group(1)
             helper_keys[name] = target
-        elif re.match(r'\?(\w+)@th105@@YI\w*PAVCharacter@1@', target):
+        elif re.match(r'\?(\w+)@th105@@YI\w*PAV(?:Character@1|AnimationObject@)@', target):
             free_calls[name] = re.match(r'\?(\w+)@', target).group(1)
             helper_keys[name] = target
         elif re.search(r'\b%s\s*\(' % name, used_text):

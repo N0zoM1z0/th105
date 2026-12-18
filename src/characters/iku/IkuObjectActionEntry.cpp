@@ -1,14 +1,21 @@
 #include "IkuObjectActionEntry.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
+
 // JP1.06a 0x0063B310, exact.
 namespace th105 {
-#define SKILL (*reinterpret_cast<signed char *>(owner_character+0x60F))
+#define SKILL (owner_character->skill_levels[11])
 #define MOTION reinterpret_cast<IkuEntryMotionView *>(reinterpret_cast<unsigned char *>(this)+4)
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() MOTION->set_components(spawn_params[0],spawn_params[1])
-#define SPAWN(a,x,y,layer) spawn_parented(a,x,y,facing,layer,reinterpret_cast<const unsigned *>(payload),3)
-#define UNSPAWN(a) spawn_unparented(a,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(payload),3)
+#define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
+#define SPAWN(a,x,y,layer) spawn_parented_related_object(a,x,y,static_cast<unsigned char>(facing),layer,reinterpret_cast<const unsigned *>(payload),3)
+#define UNSPAWN(a) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(payload),3)
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
-void IkuObjectEntryView::initialize_action_entry()
+} // namespace th105
+
+void IkuObject::finalize_action()
 {
     velocity_x = 0;
     velocity_y = 0;
@@ -19,7 +26,7 @@ void IkuObjectEntryView::initialize_action_entry()
     graze_count = 0;
     work_float_4 = 0;
     work_short_5 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -27,31 +34,31 @@ void IkuObjectEntryView::initialize_action_entry()
     work_short_4 = 0;
     switch (current_action) {
     case 800:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         return;
 
     case 801: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 3;
+            attack_state.remaining_hits = 3;
         if (sequence_index == 3) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             SPAWN(801, position_x, position_y, 1);
         }
         if (sequence_index == 4) {
             work_short_0 = 255;
-            replace_secondary(991, 32, 30, 1, 2);
+            replace_secondary_animation(991, 32, 30, 1, 2);
         }
         if (sequence_index == 5) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         if (sequence_index == 6)
@@ -66,7 +73,7 @@ void IkuObjectEntryView::initialize_action_entry()
             payload[0] = -20;
             payload[1] = 0;
             payload[2] = 3;
-            remaining_hits = 3;
+            attack_state.remaining_hits = 3;
             SPAWN(802, position_x, position_y, 1);
         }
         if (sequence_index == 2) {
@@ -97,7 +104,7 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 810:
         scale_x = 2;
-        skill_index = 0;
+        attack_state.skill_index = 0;
         scale_y = 0.75f;
         return;
 
@@ -110,19 +117,19 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 812:
         rotation_z = spawn_params[0];
-        remaining_hits = 3;
-        skill_index = 2;
+        attack_state.remaining_hits = 3;
+        attack_state.skill_index = 2;
         SELECT();
         work_float_0 = 1000;
         if (sequence_index == 2)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
 
     case 813: {
         float payload[3];
         rotation_z = spawn_params[0];
-        remaining_hits = 1;
-        skill_index = 3;
+        attack_state.remaining_hits = 1;
+        attack_state.skill_index = 3;
         SELECT();
         if (sequence_index == 0) {
             payload[0] = random_float(360);
@@ -134,12 +141,12 @@ void IkuObjectEntryView::initialize_action_entry()
     }
 
     case 815:
-        skill_index = 4;
+        attack_state.skill_index = 4;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3)
-            remaining_hits = 4;
+            attack_state.remaining_hits = 4;
         if (sequence_index == 1 || sequence_index == 4)
-            remaining_hits = 5;
+            attack_state.remaining_hits = 5;
         if (sequence_index == 2) {
             rotation_z = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
@@ -151,13 +158,13 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 816: {
         float payload[3];
-        skill_index = 5;
+        attack_state.skill_index = 5;
         SELECT();
         if (sequence_index == 0 || sequence_index == 6) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             SPAWN(816, position_x, position_y, 1);
         }
         if (sequence_index == 2) {
@@ -186,12 +193,12 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 817: {
         float payload[3];
-        skill_index = 6;
+        attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 0)
             work_float_0 = 0.5f;
         if (sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 3)
@@ -210,7 +217,7 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 818: {
         float payload[3];
-        skill_index = 7;
+        attack_state.skill_index = 7;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
@@ -227,7 +234,7 @@ void IkuObjectEntryView::initialize_action_entry()
         }
         if (sequence_index == 1) {
             work_short_0 = 255;
-            replace_secondary(990, 15, 30, 1, 2);
+            replace_secondary_animation(990, 15, 30, 1, 2);
         }
         if (sequence_index == 2) {
             float scale = random_float(5)*static_cast<double>(0.1f);
@@ -251,15 +258,15 @@ void IkuObjectEntryView::initialize_action_entry()
     case 823: {
         float payload[3];
         rotation_z = spawn_params[0];
-        skill_index = 11;
+        attack_state.skill_index = 11;
         SELECT();
         if (sequence_index == 2) {
             scale_x = 0;
-            remaining_hits = 2;
+            attack_state.remaining_hits = 2;
             if (SKILL >= 2)
-                remaining_hits = 3;
+                attack_state.remaining_hits = 3;
             if (SKILL >= 4)
-                remaining_hits = 4;
+                attack_state.remaining_hits = 4;
             payload[0] = 0;
             payload[1] = 1;
             payload[2] = 0;
@@ -277,11 +284,11 @@ void IkuObjectEntryView::initialize_action_entry()
     }
 
     case 850:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 3;
+            attack_state.remaining_hits = 3;
         if (sequence_index == 1) {
             work_float_0 = position_x;
             work_float_1 = position_y;
@@ -306,11 +313,11 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 852: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         work_float_0 = 1000;
         if (sequence_index == 2)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 5) {
             payload[0] = 0;
             payload[1] = 0;
@@ -331,14 +338,14 @@ void IkuObjectEntryView::initialize_action_entry()
             scale_y = 4;
         if (sequence_index == 2) {
             work_float_0 = 1;
-            remaining_hits = 99;
+            attack_state.remaining_hits = 99;
         }
         return;
 
     case 856: {
         float payload[3];
         rotation_z = spawn_params[0];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             payload[0] = random_float(360);
@@ -364,16 +371,16 @@ void IkuObjectEntryView::initialize_action_entry()
         float payload[3];
         SELECT();
         if (sequence_index == 1) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 2) {
-            collision_result = 0;
-            remaining_hits = 1;
+            attack_state.collision_result = 0;
+            attack_state.remaining_hits = 1;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            SPAWN(859, position_x, stage_height(), -1);
+            SPAWN(859, position_x, stage_surface_height_at_x(this), -1);
             payload[2] = 5;
             SPAWN(859, position_x, position_y, 1);
             payload[2] = 6;
@@ -391,7 +398,7 @@ void IkuObjectEntryView::initialize_action_entry()
             float scale = random_float(50)*static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             rotation_z = random_float(360);
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         return;
     }
@@ -407,7 +414,7 @@ void IkuObjectEntryView::initialize_action_entry()
             MOVE();
         }
         if (sequence_index == 2)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 3) {
             float scale = random_float(10)*static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(scale + 0.5);
@@ -417,7 +424,7 @@ void IkuObjectEntryView::initialize_action_entry()
             scale_y = 0;
         }
         if (sequence_index == 6)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
 
     case 898:
@@ -443,7 +450,7 @@ void IkuObjectEntryView::initialize_action_entry()
             payload[0] = 0;
             payload[1] = 1;
             payload[2] = 0;
-            remaining_hits = 4;
+            attack_state.remaining_hits = 4;
             SPAWN(900, position_x, position_y, 1);
             payload[0] = 0;
             payload[1] = -1;
@@ -456,7 +463,7 @@ void IkuObjectEntryView::initialize_action_entry()
         }
         if (sequence_index == 4) {
             scale_y = 4;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_x = 0.25f;
         }
         if (sequence_index == 5) {
@@ -466,7 +473,7 @@ void IkuObjectEntryView::initialize_action_entry()
             SPAWN(900, position_x, position_y, 1);
         }
         if (sequence_index == 7)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     }
 
@@ -474,7 +481,7 @@ void IkuObjectEntryView::initialize_action_entry()
         float payload[3];
         SELECT();
         if (sequence_index == 1) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 2)
@@ -492,7 +499,7 @@ void IkuObjectEntryView::initialize_action_entry()
             float scale = random_float(50)*static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             rotation_z = random_float(360);
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         return;
     }
@@ -501,15 +508,15 @@ void IkuObjectEntryView::initialize_action_entry()
         float payload[3];
         SELECT();
         if (sequence_index == 1) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            SPAWN(920, position_x, stage_height(), -1);
+            SPAWN(920, position_x, stage_surface_height_at_x(this), -1);
             payload[2] = 5;
             SPAWN(920, position_x, position_y, 1);
             payload[2] = 6;
@@ -527,7 +534,7 @@ void IkuObjectEntryView::initialize_action_entry()
             float scale = random_float(50)*static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             rotation_z = random_float(360);
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         return;
     }
@@ -536,9 +543,9 @@ void IkuObjectEntryView::initialize_action_entry()
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z += 90.0;
             scale_x = 15;
             scale_y = 0;
@@ -550,7 +557,7 @@ void IkuObjectEntryView::initialize_action_entry()
         return;
 
     case 995:
-        screen_space = 1;
+        flag_004 = 1;
         if (spawn_params[2]>0.0f)
             SELECT();
         if (sequence_index == 1) {
@@ -565,6 +572,8 @@ void IkuObjectEntryView::initialize_action_entry()
         return;
     }
 }
+
+namespace th105 {
 #undef UNSPAWN
 #undef SPAWN
 #undef MOVE
