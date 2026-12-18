@@ -1,0 +1,32 @@
+# Semantic index
+
+Where the current declarations and their evidence live. The batch records in
+[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md) are dated; the sources linked here
+are current. For method and acceptance rules see
+[SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md).
+
+| Subsystem | Declarations | Evidence | Key distinction |
+| --- | --- | --- | --- |
+| Animated objects | [AttackObject.hpp](../src/battle/AttackObject.hpp) (`AnimationObjectBase`, `AnimationObject`, `AttackObjectState`, `AttackObject`), [AnimationSpriteState.hpp](../src/battle/AnimationSpriteState.hpp) | [Animation and attack object state](SEMANTIC_HISTORY.md#animation-and-attack-object-state--2026-12-17); [flat animation state](SEMANTIC_HISTORY.md#flat-animation-state-named-attack-state--2026-12-18) | Animation fields are plain members; attack fields stay in `attack_state` because its inlined constructor orders the vptr store first. |
+| Collision | [Collision.hpp](../src/battle/Collision.hpp), [CollisionPreparation.cpp](../src/battle/CollisionPreparation.cpp), [CandidateFighterResolver.cpp](../src/battle/CandidateFighterResolver.cpp) | [Collision boxes](SEMANTIC_HISTORY.md#collision-boxes-hand-and-object-manager--2026-12-18); [invulnerability timers](SEMANTIC_HISTORY.md#fighter-invulnerability-and-guard-timers--2026-12-18) | Attack boxes carry rotation descriptors; hurt boxes do not. Collision result 6 is a graze. |
+| Fighter | [Character.hpp](../src/characters/Character.hpp), [CharacterEx.hpp](../src/characters/CharacterEx.hpp), [RosterFighters.hpp](../src/characters/RosterFighters.hpp); overlay `Fighter` in [Collision.hpp](../src/battle/Collision.hpp) | [Gauges and combo](SEMANTIC_HISTORY.md#fighter-gauges-combo-and-weather-copy--2026-12-18); [cards](SEMANTIC_HISTORY.md#card-gauge-hand-and-spirit-orbs--2026-12-18); [input](SEMANTIC_HISTORY.md#fighter-input-landing-slide-and-category--2026-12-18); [work slots](SEMANTIC_HISTORY.md#fighter-work-slots-and-the-weather-seal--2026-12-18); [skills](SEMANTIC_HISTORY.md#skill-levels-and-skill-card-levels--2026-12-18) | `Fighter` and the per-file views overlay the same object as `Character`; the work slots are per-action scratch kept as scalars. |
+| Character objects | [CharacterObject.hpp](../src/characters/CharacterObject.hpp), [RosterObjectPools.hpp](../src/characters/RosterObjectPools.hpp) | [Object links](SEMANTIC_HISTORY.md#character-object-links--2026-12-18); [work slots and grazing](SEMANTIC_HISTORY.md#character-object-work-slots-and-grazing--2026-12-18) | `CObjectBase` sits at +0x330 behind the polymorphic `AttackObject`. |
+| Effect objects | [EffectObjectHierarchy.hpp](../src/battle/EffectObjectHierarchy.hpp) | [Effect object state](SEMANTIC_HISTORY.md#effect-object-state--2026-12-18) | Effects derive from `AnimationObject` only; their `CObjectBase` sits at +0x158. |
+| Weather | [BattleSetupStateStorage.cpp](../src/battle/BattleSetupStateStorage.cpp), [PairEmbeddedMode.cpp](../src/battle/PairEmbeddedMode.cpp), [BattleManagerEventTimer.cpp](../src/battle/BattleManagerEventTimer.cpp), [FighterSharedUpdate40.cpp](../src/battle/FighterSharedUpdate40.cpp) | [Weather state](SEMANTIC_HISTORY.md#weather-state--2026-12-18); [weather seal](SEMANTIC_HISTORY.md#fighter-work-slots-and-the-weather-seal--2026-12-18) | 16 means no weather; 14 is resolved to a random weather. The weather ids are not named yet. |
+| Battle setup | [GameMode.hpp](../src/battle/GameMode.hpp), [GameConfig.hpp](../src/config/GameConfig.hpp) | [Battle difficulty and stage](SEMANTIC_HISTORY.md#battle-difficulty-and-stage--2026-12-17) | Difficulty comes from the configuration; the stage byte from `publish_stage`. |
+
+## Open structure
+
+- 533 `*View` overlays and about 1,580 link bindings remain. Most views are
+  per-file partial layouts of the fighter or of a character object; folding
+  them needs the `Fighter`/`Character` type differences resolved first (see
+  the Character batch) and an owner for methods that ignore `this`.
+- Generic member stems (`color`, `cursor`, `config`, ...) keep offset
+  suffixes where a base class or local makes the plain name unsafe.
+
+## Lookup
+
+    rg -n "0x00702A1C|g_main_window" src config docs
+
+The address disambiguates names; `config/functions.csv` keeps every function
+address after a rename.
