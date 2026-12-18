@@ -11127,7 +11127,7 @@ rel32_targets = [
 
 [units.cross-v106a-family2-dispatch]
 kind = "probe"
-source = "src/battle/Family2Dispatch.cpp"
+source = "src/battle/ObjectAttacks.cpp"
 object = "build/match-units/CrossV106a_Family2Dispatch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11135,7 +11135,7 @@ notes = "Current TH105 1.06a family-2-vs-family-1 collision pass. Real checked e
 
 [[units.cross-v106a-family2-dispatch.functions]]
 address = "0x0046DB30"
-symbol_base = "dispatch_family2_against_family1"
+symbol_base = "resolve_attacks_on_objects"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?try_group_b_pair_response@CollisionContext@th105@@QAE_NPAUCollisionObject@2@0@Z=0x0046C9E0",
@@ -19932,15 +19932,15 @@ rel32_targets = [
   "?_Buynode@?$list@PAXV?$allocator@PAX@std@@@std@@IAEPAU_Node@?$_List_nod@PAXV?$allocator@PAX@std@@@2@PAU342@0ABQAX@Z=0x00421F30",
   "?_Incsize@?$list@PAXV?$allocator@PAX@std@@@std@@IAEXI@Z=0x00440370",
   "?prepare_collision_geometry_from_frame@th105@@YIXPAX@Z=0x0045C500",
-  "?dispatch_family1_object_clashes@CollisionPhase@th105@@QAEXXZ=0x0046DD40",
-  "?dispatch_family2_against_family1@CollisionPhase@th105@@QAEXXZ=0x0046DB30",
+  "?resolve_object_clashes@CollisionPhase@th105@@QAEXXZ=0x0046DD40",
+  "?resolve_attacks_on_objects@CollisionPhase@th105@@QAEXXZ=0x0046DB30",
   "?resolve_attack_candidate_against_fighter@CollisionPhase@th105@@QAEXPAXPAUPhaseFighter@2@@Z=0x0046DA10",
   "?reduce_card_gauge@PhaseFighter@th105@@QAEXF@Z=0x0045D510",
 ]
 
 [units.gpt-web-family1-object-clashes]
 kind = "probe"
-source = "src/battle/Family1Clashes.cpp"
+source = "src/battle/ObjectClashes.cpp"
 object = "build/match-units/GptWeb_Family1ObjectClashes.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19948,7 +19948,7 @@ notes = "Complete native checked-list family1 dispatcher46DD40:686 target bytes,
 
 [[units.gpt-web-family1-object-clashes.functions]]
 address = "0x0046DD40"
-symbol_base = "?dispatch_family1_object_clashes@ClashContext@th105@@QAEXXZ"
+symbol_base = "?resolve_object_clashes@ClashContext@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?resolve_group_b_object_clash@ClashContext@th105@@QAEXPAX0@Z=0x0046CA80",

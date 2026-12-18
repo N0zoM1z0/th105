@@ -13,7 +13,7 @@ unsigned frame_flags_50(const CollisionObject *object)
 
 } // namespace
 
-void CollisionContext::dispatch_family2_against_family1()
+void CollisionContext::resolve_attacks_on_objects()
 {
     Fighter **fighter = fighters;
     struct CheckedEndIterator {
@@ -30,8 +30,8 @@ void CollisionContext::dispatch_family2_against_family1()
     do {
         const int source_slot =
             static_cast<int>((*fighter)->player_index);
-        CollisionList *source_begin_list = &family_2[source_slot];
-        CollisionList *source_end_list = &family_2[source_slot];
+        CollisionList *source_begin_list = &object_attackers[source_slot];
+        CollisionList *source_end_list = &object_attackers[source_slot];
         CollisionListNode *source_it = source_begin_list->sentinel->next;
         ends.source.owner = source_end_list;
         ends.source.node = source_end_list->sentinel;
@@ -57,8 +57,8 @@ void CollisionContext::dispatch_family2_against_family1()
                     Fighter *other_fighter = (*fighter)->opponent;
                     const int other_slot =
                         static_cast<int>(other_fighter->player_index);
-                    CollisionList *other_begin_list = &family_1[other_slot];
-                    CollisionList *other_end_list = &family_1[other_slot];
+                    CollisionList *other_begin_list = &hittable_objects[other_slot];
+                    CollisionList *other_end_list = &hittable_objects[other_slot];
                     CollisionListNode *other_it =
                         other_begin_list->sentinel->next;
                     ends.other.owner = other_end_list;
@@ -105,8 +105,8 @@ void CollisionContext::dispatch_family2_against_family1()
                     }
                     if ((frame_flags_50(static_cast<CollisionObject *>(
                             source_it->payload)) & 0x100000) != 0) {
-                        CollisionList *same_begin_list = &family_1[source_slot];
-                        CollisionList *same_end_list = &family_1[source_slot];
+                        CollisionList *same_begin_list = &hittable_objects[source_slot];
+                        CollisionList *same_end_list = &hittable_objects[source_slot];
                         CollisionListNode *same_it =
                             same_begin_list->sentinel->next;
                         ends.same.owner = same_end_list;

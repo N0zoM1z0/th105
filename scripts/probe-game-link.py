@@ -228,8 +228,8 @@ battle/BodyCollision.cpp
 battle/Collision.cpp
 battle/CollisionPhase.cpp
 battle/CollisionPreparation.cpp
-battle/Family1Clashes.cpp
-battle/Family2Dispatch.cpp
+battle/ObjectClashes.cpp
+battle/ObjectAttacks.cpp
 battle/CandidateFighterResolver.cpp
 battle/FloatCollisionExtents.cpp
 battle/ForwardedHitQuantity.cpp
@@ -839,10 +839,10 @@ LINK_ALIASES = (
      '?resolve_fighter_body_collision@CollisionContext@th105@@QAEXXZ'),  # 0x0046CCA0
     ('?run_attack_projectile_collision_phase@CollisionContext@th105@@QAEXXZ',
      '?run_attack_projectile_collision_phase@CollisionPhase@th105@@QAEXXZ'),  # 0x0046DFF0
-    ('?dispatch_family1_object_clashes@CollisionPhase@th105@@QAEXXZ',
-     '?dispatch_family1_object_clashes@ClashContext@th105@@QAEXXZ'),  # 0x0046DD40
-    ('?dispatch_family2_against_family1@CollisionPhase@th105@@QAEXXZ',
-     '?dispatch_family2_against_family1@CollisionContext@th105@@QAEXXZ'),  # 0x0046DB30
+    ('?resolve_object_clashes@CollisionPhase@th105@@QAEXXZ',
+     '?resolve_object_clashes@ClashContext@th105@@QAEXXZ'),  # 0x0046DD40
+    ('?resolve_attacks_on_objects@CollisionPhase@th105@@QAEXXZ',
+     '?resolve_attacks_on_objects@CollisionContext@th105@@QAEXXZ'),  # 0x0046DB30
     ('?resolve_attack_candidate_against_fighter@CollisionPhase@th105@@QAEXPAXPAUPhaseFighter@2@@Z',
      '?resolve_attack_candidate_against_fighter@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAUFighter@2@@Z'),  # 0x0046DA10
     ('?resolve_group_b_object_clash@ClashContext@th105@@QAEXPAX0@Z',

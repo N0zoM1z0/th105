@@ -374,9 +374,9 @@ struct CollisionContext {
     int overlap_top;
     int overlap_right;
     int overlap_bottom;
-    CollisionList family_0[2];
-    CollisionList family_1[2];
-    CollisionList family_2[2];
+    CollisionList fighter_attackers[2];
+    CollisionList hittable_objects[2];
+    CollisionList object_attackers[2];
     int deferred_74[2];
     int deferred_7c[2];
 
@@ -460,8 +460,8 @@ struct CollisionContext {
     void resolve_attack_candidate_against_fighter(
         AttackCandidate *candidate,
         Fighter *fighter);
-    void dispatch_family2_against_family1();
-    void dispatch_family1_object_clashes();
+    void resolve_attacks_on_objects();
+    void resolve_object_clashes();
     void resolve_fighter_body_collision();
     void run_attack_projectile_collision_phase();
 };

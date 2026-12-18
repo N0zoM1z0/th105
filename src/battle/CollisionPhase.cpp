@@ -36,7 +36,7 @@ struct PhaseFighter {
     int collision_result;
     signed char remaining_hits;
     unsigned char unknown_185[0x2a];
-    unsigned char active_1af;
+    unsigned char attack_box_count;
     unsigned char unknown_1b0[0x184];
     signed char player_index;
     unsigned char unknown_335[0x1b4];
@@ -50,17 +50,17 @@ struct CollisionPhase {
     unsigned char unknown_00[0x0c];
     PhaseFighter *fighters[2];
     unsigned char unknown_14[0x18];
-    std::list<void *> family_0[2], family_1[2], family_2[2];
+    std::list<void *> fighter_attackers[2], hittable_objects[2], object_attackers[2];
     int deferred_74[2], deferred_7c[2];
     void run_attack_projectile_collision_phase();
-    void dispatch_family1_object_clashes();
-    void dispatch_family2_against_family1();
+    void resolve_object_clashes();
+    void resolve_attacks_on_objects();
     void resolve_attack_candidate_against_fighter(void *candidate, PhaseFighter *fighter);
 };
 typedef char CheckCollisionPhaseSize[sizeof(CollisionPhase) == 0x84 ? 1 : -1];
-typedef char CheckCollisionFamily0Offset[offsetof(CollisionPhase, family_0) == 0x2c ? 1 : -1];
-typedef char CheckCollisionFamily1Offset[offsetof(CollisionPhase, family_1) == 0x44 ? 1 : -1];
-typedef char CheckCollisionFamily2Offset[offsetof(CollisionPhase, family_2) == 0x5c ? 1 : -1];
+typedef char CheckCollisionFamily0Offset[offsetof(CollisionPhase, fighter_attackers) == 0x2c ? 1 : -1];
+typedef char CheckCollisionFamily1Offset[offsetof(CollisionPhase, hittable_objects) == 0x44 ? 1 : -1];
+typedef char CheckCollisionFamily2Offset[offsetof(CollisionPhase, object_attackers) == 0x5c ? 1 : -1];
 typedef char CheckDeferredOffset[offsetof(CollisionPhase, deferred_74) == 0x74 ? 1 : -1];
 typedef char CheckManagerOffset[offsetof(PhaseFighter, object_manager) == 0x658 ? 1 : -1];
 typedef char CheckFighterPlayerOffset[offsetof(PhaseFighter, player_index) == 0x334 ? 1 : -1];
@@ -73,9 +73,9 @@ void CollisionPhase::run_attack_projectile_collision_phase()
 {
     int slot;
     for (slot=0;slot<2;++slot) {
-        family_0[slot].clear();
-        family_1[slot].clear();
-        family_2[slot].clear();
+        fighter_attackers[slot].clear();
+        hittable_objects[slot].clear();
+        object_attackers[slot].clear();
         deferred_74[slot]=0;
         deferred_7c[slot]=0;
     }
@@ -97,28 +97,28 @@ void CollisionPhase::run_attack_projectile_collision_phase()
             }
             if (group_a_count!=0 && (*it)->collision_result==0 && (*it)->remaining_hits>0) {
                 prepare_collision_geometry_from_frame(*it);
-                family_0[player].push_back(*it);
-                if (group_b_count!=0)family_1[player].push_back(*it);
-                family_2[player].push_back(*it);
+                fighter_attackers[player].push_back(*it);
+                if (group_b_count!=0)hittable_objects[player].push_back(*it);
+                object_attackers[player].push_back(*it);
             } else if (group_b_count!=0) {
                 prepare_collision_geometry_from_frame(*it);
-                family_1[player].push_back(*it);
-                family_2[player].push_back(*it);
+                hittable_objects[player].push_back(*it);
+                object_attackers[player].push_back(*it);
             }
         }
     }
     for (slot=0;slot<2;++slot) {
-        if (fighters[slot]->active_1af!=0 && fighters[slot]->collision_result==0 && fighters[slot]->remaining_hits>0) {
-            family_0[slot].push_back(fighters[slot]);
-            family_2[slot].push_back(fighters[slot]);
+        if (fighters[slot]->attack_box_count!=0 && fighters[slot]->collision_result==0 && fighters[slot]->remaining_hits>0) {
+            fighter_attackers[slot].push_back(fighters[slot]);
+            object_attackers[slot].push_back(fighters[slot]);
         }
     }
-    dispatch_family1_object_clashes();
-    dispatch_family2_against_family1();
+    resolve_object_clashes();
+    resolve_attacks_on_objects();
     for (slot=0;slot<2;++slot) {
         PhaseFighter *other=fighters[slot]->opponent;
-        std::list<void *>::iterator it=family_0[slot].begin();
-        std::list<void *>::iterator end=family_0[slot].end();
+        std::list<void *>::iterator it=fighter_attackers[slot].begin();
+        std::list<void *>::iterator end=fighter_attackers[slot].end();
         for (;it!=end;++it) {
             resolve_attack_candidate_against_fighter(*it,other);
             if ((static_cast<PhaseObject *>(*it)->prepared_frame->flags_50 & 0x100000)!=0)
