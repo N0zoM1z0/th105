@@ -10,7 +10,7 @@
 #include "ScoreData.hpp"
 namespace th105 {
 const char *__cdecl character_key_to_name(int);
-int __cdecl resolve_scenario_event_name(String28);
+int __cdecl resolve_scenario_event_name(std::string);
 void ScoreData::initialize_defaults_42ed70()
 {
     PlayerSlotRecord defaults;
@@ -48,7 +48,7 @@ void ScoreData::initialize_defaults_42ed70()
         records[character].clear();
         ObservedRecord24 record;
         CsvContext reader;
-        String28 path("data/csv/");
+        std::string path("data/csv/");
         path.append(character_key_to_name(character));
         path.append("/story.csv", 10);
         reader.load(path.c_str());
@@ -56,7 +56,7 @@ void ScoreData::initialize_defaults_42ed70()
         reader.advance_row();
         for (int group = 0; group < groups; ++group) {
             reader.next_int();
-            String28 name;
+            std::string name;
             reader.next_string(name);
             record.key_00 = resolve_scenario_event_name(name);
             int rows = reader.next_int();

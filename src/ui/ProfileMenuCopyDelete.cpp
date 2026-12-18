@@ -5,7 +5,7 @@ extern "C" const char profile_delete_prompt_suffix[] = " \x82\xf0\x8d\xed\x8f\x9
 extern "C" int __cdecl update_profile_confirmation();
 extern "C" int __cdecl update_profile_message();
 th105::ProfileStringTemporary __cdecl concatenate_profile_string(
-    const th105::MenuString28 &value,
+    const th105::MenuString &value,
     const char *suffix);
 
 namespace th105 {
@@ -17,9 +17,9 @@ bool CProfileMenu::update_copy()
         guides[4].visible = true;
         switch (select_profile(&string_518, &string_534)) {
         case 1:
-            reinterpret_cast<MenuString28 *>(&string_588)->assign(
+            reinterpret_cast<MenuString *>(&string_588)->assign(
                 concatenate_profile_string(
-                    *reinterpret_cast<MenuString28 *>(&string_534),
+                    *reinterpret_cast<MenuString *>(&string_534),
                     profile_copy_prompt_suffix));
             show_profile_message(string_588.c_str(), 0);
             substate = 3;
@@ -60,9 +60,9 @@ bool CProfileMenu::update_delete()
         guides[4].visible = true;
         switch (select_profile(&string_518, &string_534)) {
         case 1:
-            reinterpret_cast<MenuString28 *>(&string_588)->assign(
+            reinterpret_cast<MenuString *>(&string_588)->assign(
                 concatenate_profile_string(
-                    *reinterpret_cast<MenuString28 *>(&string_534),
+                    *reinterpret_cast<MenuString *>(&string_534),
                     profile_delete_prompt_suffix));
             show_profile_message(string_588.c_str(), 0);
             substate = 3;

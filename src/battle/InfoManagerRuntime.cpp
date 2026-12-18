@@ -43,7 +43,7 @@ void CInfoManagerNormal::update_info()
 {
     InfoLongRecord154Runtime *long_record = long_records;
     InfoShortRecord34Runtime *short_record = short_records;
-    BattleInfoRecordF8 *battle_record = records;
+    PlayerInfoPanel *battle_record = records;
     for (int count = 2; count != 0; --count) {
         battle_record->update_runtime();
         short_record->update_46ac30();

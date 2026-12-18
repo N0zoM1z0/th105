@@ -1,4 +1,4 @@
-#include "assets/String28.hpp"
+#include <string>
 #include "battle/BattlePhaseBlock.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/Collision.hpp"
@@ -95,10 +95,10 @@ void BattleController::dispatch_round_phase_34(int phase)
                 break;
             }
             reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
-                ->dispatch_owned_string(String28("Lose"));
+                ->dispatch_owned_string(std::string("Lose"));
         } else {
             reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
-                ->dispatch_owned_string(String28("Win"));
+                ->dispatch_owned_string(std::string("Win"));
         }
         break;
     case 6:

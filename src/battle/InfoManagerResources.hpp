@@ -19,9 +19,9 @@ struct InfoDesignResourceSubobject {
     virtual int release_design();
 };
 
-struct BattleInfoRecordF8 {
-    BattleInfoRecordF8();
-    ~BattleInfoRecordF8();
+struct PlayerInfoPanel {
+    PlayerInfoPanel();
+    ~PlayerInfoPanel();
 
     signed char mode_00;
     unsigned char align[3];
@@ -76,12 +76,12 @@ struct BattleInfoRecordF8 {
     void emit_group_effect(int effect_id, int group_index);
 };
 
-typedef char BattleInfoRecordF8_size_must_be_0xf8[
-    sizeof(BattleInfoRecordF8) == 0xf8 ? 1 : -1];
-typedef char BattleInfoRecordF8_group_24_offset_must_be_0x24[
-    offsetof(BattleInfoRecordF8, group_24) == 0x24 ? 1 : -1];
-typedef char BattleInfoRecordF8_owned_effect_offset_must_be_0xd8[
-    offsetof(BattleInfoRecordF8, owned_effect) == 0xd8 ? 1 : -1];
+typedef char PlayerInfoPanel_size_must_be_0xf8[
+    sizeof(PlayerInfoPanel) == 0xf8 ? 1 : -1];
+typedef char PlayerInfoPanel_group_24_offset_must_be_0x24[
+    offsetof(PlayerInfoPanel, group_24) == 0x24 ? 1 : -1];
+typedef char PlayerInfoPanel_owned_effect_offset_must_be_0xd8[
+    offsetof(PlayerInfoPanel, owned_effect) == 0xd8 ? 1 : -1];
 
 struct StoryInfoRecord80 {
     unsigned char reserved_00[8];

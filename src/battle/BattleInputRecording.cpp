@@ -2,7 +2,7 @@
 #include "assets/FileReader.cpp"
 #endif
 #include "assets/FileReader.hpp"
-#include "assets/String28.hpp"
+#include <string>
 
 #include <cstring>
 #include <deque>
@@ -18,14 +18,14 @@ struct FileReader {
 typedef std::deque<short> SidePayload;
 
 // The current target retains string assign4021C0 out of line. The call view
-// preserves that ordinary method boundary; String28 owns its real storage.
-struct String28CallGate {
+// preserves that ordinary method boundary; std::string owns its real storage.
+struct StringAssignCallGate {
     void assign(const char *source, unsigned source_size);
 };
 
-static String28CallGate *string_gate(String28 *value)
+static StringAssignCallGate *string_gate(std::string *value)
 {
-    return reinterpret_cast<String28CallGate *>(value);
+    return reinterpret_cast<StringAssignCallGate *>(value);
 }
 
 // Paired scalar words agree with BattleInputSlotConfig and slot-copy stores.
@@ -71,7 +71,7 @@ struct BattleInputRecordingView {
     unsigned char unknown_0f2[2];
     std::vector<FixedSlotEnvelope> slots;
     void *selected_slot;
-    String28 source_path;
+    std::string source_path;
     unsigned char unknown_124[0x1c];
     unsigned char displayed_slot;
 
@@ -99,7 +99,7 @@ typedef char CFileReader_size_must_be_0x0c[
 
 bool BattleInputRecordingView::load_battle_input_recording(const char *path)
 {
-    String28 open_path("");
+    std::string open_path("");
     open_path.append(path, std::strlen(path));
     CFileReader reader(open_path.c_str());
     if (reinterpret_cast<CFileReaderAccess *>(&reader)->file == 0) {

@@ -19,7 +19,7 @@ void ConnectEndpointActionView::update_clipboard_action()
  switch(update_profile_message()) {
  case 2:case 4:field<signed char>(8)=0;break;
  case 3:
-  swprintf(field<wchar_t[260]>(0x448),260,L"%S",field<MenuString28>(0x42c).c_str());
+  swprintf(field<wchar_t[260]>(0x448),260,L"%S",field<MenuString>(0x42c).c_str());
   field<signed char>(9)=1;
   break;
  default:break;
@@ -31,7 +31,7 @@ void ConnectEndpointActionView::update_history_action()
  switch(select_history()) {
  case 2:field<signed char>(8)=0;break;
  case 1:
-  swprintf(field<wchar_t[260]>(0x448),260,L"%S",field<MenuString28>(0x42c).c_str());
+  swprintf(field<wchar_t[260]>(0x448),260,L"%S",field<MenuString>(0x42c).c_str());
   field<signed char>(9)=1;
   break;
  default:break;
@@ -50,7 +50,7 @@ void ConnectEndpointActionView::update_digits_action()
   wsprintfA(text,"%d.%d.%d.%d",
    field<unsigned short>(0x420),field<unsigned short>(0x422),
    field<unsigned short>(0x424),field<unsigned short>(0x426));
-  reinterpret_cast<EndpointAssignView *>(&field<MenuString28>(0x42c))->assign_bytes(text,strlen(text));
+  reinterpret_cast<EndpointAssignView *>(&field<MenuString>(0x42c))->assign_bytes(text,strlen(text));
   for(int i=0;i<4;++i)
    field<EndpointConfigView *>(0xc48)->address[i]=field<unsigned short[4]>(0x420)[i];
   field<EndpointConfigView *>(0xc48)->port=field<unsigned>(0x428);

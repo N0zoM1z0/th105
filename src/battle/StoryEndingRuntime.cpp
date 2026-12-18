@@ -7,13 +7,13 @@ extern "C" const char scenario_ending_path_format[] = "data/scenario/%s/ed.txt";
 
 namespace th105 {
 
-int __cdecl resolve_scenario_event_name(String28 value);
+int __cdecl resolve_scenario_event_name(std::string value);
 
 void BattlePhaseBlock::load_story_ending_page()
 {
     get_score_data()->record_story_event(
         resolve_scenario_event_name(
-            String28(character_name, 0, static_cast<unsigned int>(-1))),
+            std::string(character_name, 0, static_cast<unsigned int>(-1))),
         selected_column_590);
 
     char path[260];

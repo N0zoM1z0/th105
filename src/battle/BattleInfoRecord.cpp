@@ -24,7 +24,7 @@ static __forceinline void release_reference_158(void *object)
         reinterpret_cast<unsigned char *>(object) + 0x158);
 }
 
-void BattleInfoRecordF8::initialize_46fd20(
+void PlayerInfoPanel::initialize_46fd20(
     int index,
     InfoDesignResourceSubobject *upper,
     InfoDesignResourceSubobject *lower,

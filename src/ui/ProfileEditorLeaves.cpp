@@ -19,7 +19,7 @@ struct ProfileReadStringAssignView {
     void assign_bytes(const char *source, unsigned int size);
 };
 
-void ProfileEditor168::read_profile_name(MenuString28 *output)
+void ProfileEditor168::read_profile_name(MenuString *output)
 {
     char *text = g_profile_menu_controller.take_primary_text();
     reinterpret_cast<ProfileReadStringAssignView *>(output)->assign_bytes(

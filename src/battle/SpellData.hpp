@@ -4,7 +4,7 @@
 #include <deque>
 #include <map>
 
-#include "assets/String28.hpp"
+#include <string>
 
 namespace th105 {
 
@@ -30,10 +30,10 @@ struct SpellRecordCopyShort {
 };
 
 struct SpellRecordView {
-    String28 name_00;
+    std::string name_00;
     signed char selector;
     SpellRecordCopyShort value_1e;
-    String28 description;
+    std::string description;
     SpellRecordCopyShort value_3c;
     short value_3e;
     th105::DesignTextureHandle batch_texture_handle;

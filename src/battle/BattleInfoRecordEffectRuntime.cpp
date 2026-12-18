@@ -14,7 +14,7 @@ static void read_design_object_position(
     *out_y = object->y;
 }
 
-void BattleInfoRecordF8::emit_group_effect(
+void PlayerInfoPanel::emit_group_effect(
     int effect_id,
     int group_index)
 {
@@ -30,8 +30,8 @@ void BattleInfoRecordF8::emit_group_effect(
 }
 
 typedef char BattleInfoRecordEmitterOffset[
-    offsetof(BattleInfoRecordF8, effect_manager_14) == 0x14 ? 1 : -1];
+    offsetof(PlayerInfoPanel, effect_manager_14) == 0x14 ? 1 : -1];
 typedef char BattleInfoRecordGroupsOffset[
-    offsetof(BattleInfoRecordF8, group_60) == 0x60 ? 1 : -1];
+    offsetof(PlayerInfoPanel, group_60) == 0x60 ? 1 : -1];
 
 } // namespace th105

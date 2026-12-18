@@ -39,8 +39,8 @@ bool CMenuConnectStateRuntimeView::finalize_state()
 
     unsigned char *slot =
         reinterpret_cast<unsigned char *>(get_player_slot_record(0));
-    MenuString28 *profile_path =
-        reinterpret_cast<MenuString28 *>(slot + 0xB4);
+    MenuString *profile_path =
+        reinterpret_cast<MenuString *>(slot + 0xB4);
     reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
         ->apply_profile(
             profile_path->c_str(), field<unsigned char>(0x3B9));

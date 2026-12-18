@@ -53,7 +53,7 @@ void SpellDataOwner::parse_spell_csv_via_325b0(
     for (unsigned index = 0; index < queued_ids->size(); ++index)
         selected_ids.insert((*queued_ids)[index]);
 
-    String28 composite_paths;
+    std::string composite_paths;
     int batch_count = 0;
     bool has_next_row;
     do {

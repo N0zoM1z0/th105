@@ -21,7 +21,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
     CsvContext reader;
     reader.load(path);
 
-    String28 composite_paths;
+    std::string composite_paths;
     int batch_count = 0;
     bool has_next_row;
 

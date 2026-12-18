@@ -1,4 +1,4 @@
-#include "assets/String28.hpp"
+#include <string>
 #include "CharacterPolicyMaps.hpp"
 
 #include <string.h>
@@ -10,7 +10,7 @@ const char *__cdecl character_key_to_name(int character_key)
     return g_scenario_event_name_map.find(character_key)->second.c_str();
 }
 
-int __cdecl resolve_scenario_event_name(String28 value)
+int __cdecl resolve_scenario_event_name(std::string value)
 {
     for (CharacterNameMap::iterator it =
              g_scenario_event_name_map.begin();

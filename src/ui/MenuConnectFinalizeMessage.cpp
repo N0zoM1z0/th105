@@ -24,7 +24,7 @@ char CMenuConnectStateRuntimeView::finalize_message()
     ConnectPacket40 packet;
     if (field<unsigned char>(0x3B8)) {
         packet.include_profile = 1;
-        MenuString28 *profile = reinterpret_cast<MenuString28 *>(
+        MenuString *profile = reinterpret_cast<MenuString *>(
             reinterpret_cast<unsigned char *>(get_player_slot_record(0)) +
             0xB4);
         strcpy_s(packet.profile, 0x20, profile->c_str());
@@ -35,7 +35,7 @@ char CMenuConnectStateRuntimeView::finalize_message()
         packet.profile_length = 0;
     }
 
-    MenuString28 &endpoint = field<MenuString28>(0x42C);
+    MenuString &endpoint = field<MenuString>(0x42C);
     return reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
         ->status_3b4.send_415340(
             endpoint.c_str(),

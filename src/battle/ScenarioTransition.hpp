@@ -1,6 +1,6 @@
 #pragma once
 
-#include "assets/String28.hpp"
+#include <string>
 
 namespace th105 {
 
@@ -8,7 +8,7 @@ namespace th105 {
 // paths.  The target passes the phase block in ECX for both calls.
 struct ScenarioTransitionView {
     int consume_transition_code();
-    unsigned char dispatch_owned_string(String28 value);
+    unsigned char dispatch_owned_string(std::string value);
 };
 
 } // namespace th105

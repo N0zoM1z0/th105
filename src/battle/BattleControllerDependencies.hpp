@@ -6,7 +6,7 @@ namespace th105 {
 
 struct Fighter;
 struct FileReader;
-struct String28;
+struct std::string;
 
 typedef std::deque<short> SidePayload;
 

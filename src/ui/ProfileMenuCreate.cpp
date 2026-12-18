@@ -8,7 +8,7 @@ extern "C" int __cdecl update_profile_message();
 extern template bool std::operator==(const std::string &, const char *);
 extern "C" void __cdecl dispatch_indexed_event(unsigned);
 th105::ProfileStringTemporary __cdecl concatenate_profile_string(
-    const th105::MenuString28 &, const char *);
+    const th105::MenuString &, const char *);
 namespace th105 {
 bool CProfileMenu::update_create()
 {
@@ -19,13 +19,13 @@ bool CProfileMenu::update_create()
         if (result > 0) {
             dispatch_indexed_event(0x28);
             label->enabled = false;
-            editor.read_profile_name(reinterpret_cast<MenuString28 *>(&string_56c));
+            editor.read_profile_name(reinterpret_cast<MenuString *>(&string_56c));
             if (!(string_56c == profile_name_empty)) {
-                reinterpret_cast<MenuString28 *>(&string_550)->assign(
-                    concatenate_profile_string(*reinterpret_cast<MenuString28 *>(&string_56c), profile_file_extension));
-                if (g_profile_name_list.contains(reinterpret_cast<MenuString28 *>(&string_550))) {
-                    reinterpret_cast<MenuString28 *>(&string_588)->assign(
-                        concatenate_profile_string(*reinterpret_cast<MenuString28 *>(&string_56c), profile_copy_suffix));
+                reinterpret_cast<MenuString *>(&string_550)->assign(
+                    concatenate_profile_string(*reinterpret_cast<MenuString *>(&string_56c), profile_file_extension));
+                if (g_profile_name_list.contains(reinterpret_cast<MenuString *>(&string_550))) {
+                    reinterpret_cast<MenuString *>(&string_588)->assign(
+                        concatenate_profile_string(*reinterpret_cast<MenuString *>(&string_56c), profile_copy_suffix));
                     show_profile_message(string_588.c_str(), 0);
                     substate = 3;
                 } else {

@@ -38,7 +38,7 @@ struct CInfoManagerNormal : CInfoManagerBase {
     virtual void render_info();
     virtual void emit_record_effect(int effect_id, int side, int index);
 
-    BattleInfoRecordF8 records[2];
+    PlayerInfoPanel records[2];
 };
 
 struct CInfoManagerStory : CInfoManagerBase {
@@ -52,7 +52,7 @@ struct CInfoManagerStory : CInfoManagerBase {
     void bind_story_values_471d00();
     void refresh_roster_state_471ec0();
 
-    BattleInfoRecordF8 record_498;
+    PlayerInfoPanel record_498;
     StoryInfoRecord80 record_590;
 };
 

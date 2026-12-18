@@ -1039,7 +1039,7 @@ source = "src/battle/ScenarioStringDispatch.cpp"
 object = "build/match-units/CrossV106a_ScenarioStringDispatch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "TH105 1.06a full-boundary exact owned String28 dispatch; current 130-byte body supersedes the stale historical 127-byte ledger boundary."
+notes = "TH105 1.06a full-boundary exact owned std::string dispatch; current 130-byte body supersedes the stale historical 127-byte ledger boundary."
 
 [[units.cross-v106a-scenario-string-dispatch.functions]]
 address = "0x0045A450"
@@ -1060,7 +1060,7 @@ source = "src/battle/ScenarioEventNameResolver.cpp"
 object = "build/match-units/CrossV106a_ScenarioEventNameResolver.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "TH105 1.06a scenario-event name map accessors. Current exact callers establish the key-to-name accessor; the same exact-backed std::map<int,String28> supports the full-boundary case-insensitive reverse resolver. Fresh VC8 reproduces both bodies, while the map::find specialization is separately classified compiler-generated."
+notes = "TH105 1.06a scenario-event name map accessors. Current exact callers establish the key-to-name accessor; the same exact-backed std::map<int,std::string> supports the full-boundary case-insensitive reverse resolver. Fresh VC8 reproduces both bodies, while the map::find specialization is separately classified compiler-generated."
 
 [[units.cross-v106a-scenario-event-name-resolver.functions]]
 address = "0x0043BF80"
@@ -2333,13 +2333,13 @@ rel32_targets = [
   "?select_profile@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z=0x0040EB90",
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
   "_dispatch_indexed_event=0x0043B1A0",
-  "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString28@2@@Z=0x0044C0E0",
+  "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString@2@@Z=0x0044C0E0",
   "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z=0x00412A20",
-  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
-  "?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
+  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z=0x00408C40",
+  "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
   "__stricmp=0x0068B038",
-  "?contains@ProfileNameList@th105@@QBE_NPBUMenuString28@2@@Z=0x00439810",
+  "?contains@ProfileNameList@th105@@QBE_NPBUMenuString@2@@Z=0x00439810",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_confirmation=0x0043F870",
   "_update_profile_message=0x0043F6E0",
@@ -3412,7 +3412,7 @@ source = "src/ui/ProfileMenu.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuScalarDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "TH105 1.06a CProfileMenu lifetime completion. Current vtable 0x006C2484 owns the 422-byte normal destructor and 30-byte scalar wrapper. Recovering the five +0x518..+0x588 members as real VC8 std::string storage makes the normal reverse lifetime canonical exact while existing ctor/render/state/commit TUs remain exact through ABI-compatible MenuString28 call views."
+notes = "TH105 1.06a CProfileMenu lifetime completion. Current vtable 0x006C2484 owns the 422-byte normal destructor and 30-byte scalar wrapper. Recovering the five +0x518..+0x588 members as real VC8 std::string storage makes the normal reverse lifetime canonical exact while existing ctor/render/state/commit TUs remain exact through ABI-compatible MenuString call views."
 
 [[units.cross-v106a-profile-menu-scalar-dtor.functions]]
 address = "0x0044D340"
@@ -5572,7 +5572,7 @@ address = "0x00471E50"
 symbol_base = "?load_resources@CInfoManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?load_resources@CInfoManagerBase@th105@@UAEXXZ=0x0046E960",
-  "?initialize_46fd20@BattleInfoRecordF8@th105@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
+  "?initialize_46fd20@PlayerInfoPanel@th105@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
   "?initialize_story@StoryInfoRecord80@th105@@QAEXPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x00471C10",
 ]
 dir32_targets = [
@@ -7265,8 +7265,8 @@ address = "0x0044CC50"
 symbol_base = "?update_copy@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
-  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
-  "?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
+  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z=0x00408C40",
+  "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_confirmation=0x0043F870",
@@ -7284,8 +7284,8 @@ address = "0x0044CDE0"
 symbol_base = "?update_delete@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
-  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
-  "?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
+  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z=0x00408C40",
+  "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_confirmation=0x0043F870",
@@ -7346,15 +7346,15 @@ source = "src/ui/ProfileMenuCommit.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuCommit.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CProfileMenu copy/delete/rename commit helpers. File/string workflows use the exact-backed ProfileMenu layout, target-backed Win32 IATs/text literals, MenuString28 prefix/concatenation contracts, and caller-specific inline temporary destructor visibility proven by current 0x00429970/0x00408C40 bodies."
+notes = "Current CProfileMenu copy/delete/rename commit helpers. File/string workflows use the exact-backed ProfileMenu layout, target-backed Win32 IATs/text literals, MenuString prefix/concatenation contracts, and caller-specific inline temporary destructor visibility proven by current 0x00429970/0x00408C40 bodies."
 
 [[units.cross-v106a-profile-menu-file-commits.functions]]
 address = "0x0044C380"
 symbol_base = "commit_copy"
 rel32_targets = [
-  "?concatenate_profile_prefix@th105@@YA?AUMenuString28@1@PBDABU21@@Z=0x00429970",
-  "?concatenate_profile_commit_string@th105@@YA?AUMenuString28@1@ABU21@PBD@Z=0x00408C40",
-  "?assign@MenuString28@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
+  "?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z=0x00429970",
+  "?concatenate_profile_commit_string@th105@@YA?AUMenuString@1@ABU21@PBD@Z=0x00408C40",
+  "?assign@MenuString@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
   "??3@YAXPAX@Z=0x006898EA",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
@@ -7377,8 +7377,8 @@ dir32_targets = [
 address = "0x0044C710"
 symbol_base = "commit_delete"
 rel32_targets = [
-  "?concatenate_profile_prefix@th105@@YA?AUMenuString28@1@PBDABU21@@Z=0x00429970",
-  "?assign@MenuString28@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
+  "?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z=0x00429970",
+  "?assign@MenuString@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
   "??3@YAXPAX@Z=0x006898EA",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
@@ -7399,7 +7399,7 @@ address = "0x0044C860"
 symbol_base = "commit_profile_change"
 rel32_targets = [
   "__mbschr=0x0068A6A9",
-  "?concatenate_profile_prefix@th105@@YA?AUMenuString28@1@PBDABU21@@Z=0x00429970",
+  "?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z=0x00429970",
   "??3@YAXPAX@Z=0x006898EA",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
@@ -7424,8 +7424,8 @@ rel32_targets = [
   "??0PlayerSlotRecord@th105@@QAE@XZ=0x0042D260",
   "?initialize_defaults@PlayerSlotRecord@th105@@QAEXXZ=0x00432050",
   "?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x004317A0",
-  "?concatenate_profile_commit_string@th105@@YA?AUMenuString28@1@ABU21@PBD@Z=0x00408C40",
-  "?assign@MenuString28@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
+  "?concatenate_profile_commit_string@th105@@YA?AUMenuString@1@ABU21@PBD@Z=0x00408C40",
+  "?assign@MenuString@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
   "??3@YAXPAX@Z=0x006898EA",
   "operator_delete=0x006898EA",
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
@@ -8260,7 +8260,7 @@ source = "src/ui/ProfileList.cpp"
 object = "build/match-units/CrossV106a_ProfileList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CProfileList RTTI/vtable closes the retained ProfileNameList facade as a CFileList-derived 0xB4 object. The ctor uses the current target-owned profile/*.dat pattern through the observed out-of-line String28/std::string assign ABI, while the slot-1 override repopulates once after creating a default profile if the inherited row deque is empty."
+notes = "Current CProfileList RTTI/vtable closes the retained ProfileNameList facade as a CFileList-derived 0xB4 object. The ctor uses the current target-owned profile/*.dat pattern through the observed out-of-line std::string/std::string assign ABI, while the slot-1 override repopulates once after creating a default profile if the inherited row deque is empty."
 
 [[units.cross-v106a-profile-list.functions]]
 address = "0x004313F0"
@@ -9703,7 +9703,7 @@ notes = "TH105 1.06a battle-info record core. Current callers and runtime access
 
 [[units.cross-v106a-battle-info-record-core.functions]]
 address = "0x0046FD20"
-symbol_base = "?initialize_46fd20@BattleInfoRecordF8@th105@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z"
+symbol_base = "?initialize_46fd20@PlayerInfoPanel@th105@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z"
 rel32_targets = [
   "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
   "__ftol2_sse=0x0068A1A0",
@@ -9735,7 +9735,7 @@ notes = "TH105 1.06a CInfoManagerBase runtime core. The recovered +0x498/+0x590 
 address = "0x0046E5A0"
 symbol_base = "?update_info@CInfoManagerNormal@th105@@UAEXXZ"
 rel32_targets = [
-  "?update_runtime@BattleInfoRecordF8@th105@@QAEXXZ=0x0046FF30",
+  "?update_runtime@PlayerInfoPanel@th105@@QAEXXZ=0x0046FF30",
   "?update_46ac30@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046AC30",
   "?update_4327c0@InfoLongRecord154Runtime@th105@@QAEXXZ=0x004327C0",
 ]
@@ -9744,7 +9744,7 @@ rel32_targets = [
 address = "0x00471C90"
 symbol_base = "?update_info@CInfoManagerStory@th105@@UAEXXZ"
 rel32_targets = [
-  "?update_runtime@BattleInfoRecordF8@th105@@QAEXXZ=0x0046FF30",
+  "?update_runtime@PlayerInfoPanel@th105@@QAEXXZ=0x0046FF30",
   "?update_story@StoryInfoRecord80@th105@@QAEXXZ=0x00471930",
   "?update_46ac30@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046AC30",
   "?update_4327c0@InfoLongRecord154Runtime@th105@@QAEXXZ=0x004327C0",
@@ -9765,7 +9765,7 @@ rel32_targets = [
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
   "?render_46a800@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046A800",
-  "?render_470710@BattleInfoRecordF8@th105@@QAEXM@Z=0x00470710",
+  "?render_470710@PlayerInfoPanel@th105@@QAEXM@Z=0x00470710",
   "?render@StoryInfoRecord80@th105@@QAEXM@Z=0x0044E8E0",
   "?render_4325c0@InfoLongRecord154Runtime@th105@@QAEXXZ=0x004325C0",
 ]
@@ -9782,11 +9782,11 @@ source = "src/battle/BattleInfoRecordRender.cpp"
 object = "build/match-units/CrossV106a_BattleInfoRecordRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current BattleInfoRecordF8 render consumer. Target-backed Fighter sequence storage is a native checked std::deque<FighterSequenceSlot>; direct deque-element sprite receiver lifetime, branch-local out-of-line scale lookup, and reverse group_88 pointer walk reproduce all 353 bytes without register or assembly forcing."
+notes = "Current PlayerInfoPanel render consumer. Target-backed Fighter sequence storage is a native checked std::deque<FighterSequenceSlot>; direct deque-element sprite receiver lifetime, branch-local out-of-line scale lookup, and reverse group_88 pointer walk reproduce all 353 bytes without register or assembly forcing."
 
 [[units.cross-v106a-battle-info-record-render.functions]]
 address = "0x00470710"
-symbol_base = "?render_470710@BattleInfoRecordF8@th105@@QAEXM@Z"
+symbol_base = "?render_470710@PlayerInfoPanel@th105@@QAEXM@Z"
 rel32_targets = [
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?entry_at_checked@FighterSequenceController@th105@@QAEPAUFighterSequenceSlot@2@H@Z=0x004399C0",
@@ -11457,14 +11457,14 @@ source = "src/battle/InfoManagerStoryLifetime.cpp"
 object = "build/match-units/CrossV106a_InfoManagerStoryLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CInfoManagerStory derived lifetime. The exact/new base lifetime stays out of line, one physical BattleInfoRecordF8 member lives at +0x498, and the ctor/dtor call the already exact Story resource initialize/release members in target order."
+notes = "Current CInfoManagerStory derived lifetime. The exact/new base lifetime stays out of line, one physical PlayerInfoPanel member lives at +0x498, and the ctor/dtor call the already exact Story resource initialize/release members in target order."
 
 [[units.cross-v106a-info-manager-story-lifetime.functions]]
 address = "0x00471FF0"
 symbol_base = "??0CInfoManagerStory@th105@@QAE@XZ"
 rel32_targets = [
   "??0CInfoManagerBase@th105@@QAE@XZ=0x0046F5D0",
-  "??0BattleInfoRecordF8@th105@@QAE@XZ=0x0046F940",
+  "??0PlayerInfoPanel@th105@@QAE@XZ=0x0046F940",
   "?load_resources@CInfoManagerStory@th105@@UAEXXZ=0x00471E50",
 ]
 dir32_targets = [
@@ -11478,7 +11478,7 @@ address = "0x00472080"
 symbol_base = "??1CInfoManagerStory@th105@@UAE@XZ"
 rel32_targets = [
   "?release_resources@CInfoManagerBase@th105@@UAEXXZ=0x0046E990",
-  "??1BattleInfoRecordF8@th105@@QAE@XZ=0x0046F970",
+  "??1PlayerInfoPanel@th105@@QAE@XZ=0x0046F970",
   "??1CInfoManagerBase@th105@@UAE@XZ=0x0046F6A0",
 ]
 dir32_targets = [
@@ -11497,19 +11497,19 @@ rel32_targets = [
 
 [units.cross-v106a-battle-info-record-lifetime]
 kind = "probe"
-source = "src/battle/BattleInfoRecordF8Lifetime.cpp"
+source = "src/battle/PlayerInfoPanelLifetime.cpp"
 object = "build/match-units/CrossV106a_BattleInfoRecordF8Lifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current BattleInfoRecordF8 lifetime used by exact CInfoManagerStory at +0x498. Five retained effect pointers at record +0xD8..+0xE8 are zero-constructed and released by decrementing the referenced +0x158 ownership count before clearing each pointer."
+notes = "Current PlayerInfoPanel lifetime used by exact CInfoManagerStory at +0x498. Five retained effect pointers at record +0xD8..+0xE8 are zero-constructed and released by decrementing the referenced +0x158 ownership count before clearing each pointer."
 
 [[units.cross-v106a-battle-info-record-lifetime.functions]]
 address = "0x0046F940"
-symbol_base = "??0BattleInfoRecordF8@th105@@QAE@XZ"
+symbol_base = "??0PlayerInfoPanel@th105@@QAE@XZ"
 
 [[units.cross-v106a-battle-info-record-lifetime.functions]]
 address = "0x0046F970"
-symbol_base = "??1BattleInfoRecordF8@th105@@QAE@XZ"
+symbol_base = "??1PlayerInfoPanel@th105@@QAE@XZ"
 
 [units.cross-v106a-info-short-record-binding]
 kind = "probe"
@@ -11537,7 +11537,7 @@ symbol_base = "?bind_fighters@CInfoManagerNormal@th105@@UAEXXZ"
 rel32_targets = [
   "?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "?bind_46a620@InfoShortRecord34Runtime@th105@@QAEXPAVInfoComboResourceRuntimeView@2@PAUFighter@2@@Z=0x0046A620",
-  "?bind_fighter@BattleInfoRecordF8@th105@@QAEXPAUFighter@2@@Z=0x0046FA90",
+  "?bind_fighter@PlayerInfoPanel@th105@@QAEXPAUFighter@2@@Z=0x0046FA90",
   "?bind_432550@InfoLongRecord154Runtime@th105@@QAEXPAXE@Z=0x00432550",
 ]
 dir32_targets = [
@@ -11548,7 +11548,7 @@ dir32_targets = [
 address = "0x0046F820"
 symbol_base = "?emit_record_effect@CInfoManagerNormal@th105@@UAEXHHH@Z"
 rel32_targets = [
-  "?emit_group_effect@BattleInfoRecordF8@th105@@QAEXHH@Z=0x0046F9F0",
+  "?emit_group_effect@PlayerInfoPanel@th105@@QAEXHH@Z=0x0046F9F0",
 ]
 
 [units.cross-v106a-info-manager-story-binding]
@@ -11577,7 +11577,7 @@ symbol_base = "?bind_fighters@CInfoManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "?bind_46a620@InfoShortRecord34Runtime@th105@@QAEXPAVInfoComboResourceRuntimeView@2@PAUFighter@2@@Z=0x0046A620",
-  "?bind_fighter@BattleInfoRecordF8@th105@@QAEXPAUFighter@2@@Z=0x0046FA90",
+  "?bind_fighter@PlayerInfoPanel@th105@@QAEXPAUFighter@2@@Z=0x0046FA90",
   "?bind_432550@InfoLongRecord154Runtime@th105@@QAEXPAXE@Z=0x00432550",
   "?attach_story_fighter@StoryInfoRecord80@th105@@QAEXPAUFighter@2@@Z=0x00471BE0",
 ]
@@ -11589,7 +11589,7 @@ dir32_targets = [
 address = "0x00472060"
 symbol_base = "?emit_record_effect@CInfoManagerStory@th105@@UAEXHHH@Z"
 rel32_targets = [
-  "?emit_group_effect@BattleInfoRecordF8@th105@@QAEXHH@Z=0x0046F9F0",
+  "?emit_group_effect@PlayerInfoPanel@th105@@QAEXHH@Z=0x0046F9F0",
 ]
 
 [units.cross-v106a-info-manager-normal-lifetime]
@@ -11598,7 +11598,7 @@ source = "src/battle/InfoManagerNormalLifetime.cpp"
 object = "build/match-units/CrossV106a_InfoManagerNormalLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current RTTI-owned CInfoManager normal lifetime. Exact base + two physical BattleInfoRecordF8 members naturally select VC8 EH-vector construction/destruction; scalar wrapper comes from the same TU."
+notes = "Current RTTI-owned CInfoManager normal lifetime. Exact base + two physical PlayerInfoPanel members naturally select VC8 EH-vector construction/destruction; scalar wrapper comes from the same TU."
 
 [[units.cross-v106a-info-manager-normal-lifetime.functions]]
 address = "0x0046F7A0"
@@ -11611,8 +11611,8 @@ rel32_targets = [
 dir32_targets = [
   "__ehhandler$??0CInfoManagerNormal@th105@@QAE@XZ=__ehhandler$??0CInfoManagerNormalLifecycle@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
-  "??1BattleInfoRecordF8@th105@@QAE@XZ=??1BattleInfoRecordF8NormalDependency@th105@@QAE@XZ",
-  "??0BattleInfoRecordF8@th105@@QAE@XZ=??0BattleInfoRecordF8NormalDependency@th105@@QAE@XZ",
+  "??1PlayerInfoPanel@th105@@QAE@XZ=??1PlayerInfoPanelNormalDependency@th105@@QAE@XZ",
+  "??0PlayerInfoPanel@th105@@QAE@XZ=??0PlayerInfoPanelNormalDependency@th105@@QAE@XZ",
   "??_7CInfoManagerNormal@th105@@6B@=??_7CInfoManagerNormalLifecycle@th105@@6B@",
 ]
 
@@ -11628,7 +11628,7 @@ dir32_targets = [
   "__ehhandler$??1CInfoManagerNormal@th105@@UAE@XZ=__ehhandler$??1CInfoManagerNormalLifecycle@th105@@UAE@XZ",
   "___security_cookie=___security_cookie",
   "??_7CInfoManagerNormal@th105@@6B@=??_7CInfoManagerNormalLifecycle@th105@@6B@",
-  "??1BattleInfoRecordF8@th105@@QAE@XZ=??1BattleInfoRecordF8NormalDependency@th105@@QAE@XZ",
+  "??1PlayerInfoPanel@th105@@QAE@XZ=??1PlayerInfoPanelNormalDependency@th105@@QAE@XZ",
 ]
 
 [[units.cross-v106a-info-manager-normal-lifetime.functions]]
@@ -11646,7 +11646,7 @@ address = "0x0046EB90"
 symbol_base = "?load_resources@CInfoManagerNormal@th105@@UAEXXZ"
 rel32_targets = [
   "?load_combo@InfoComboResourceRuntimeView@th105@@QAEXXZ=0x0046A8C0",
-  "?initialize_46fd20@BattleInfoRecordF8@th105@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
+  "?initialize_46fd20@PlayerInfoPanel@th105@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
   "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
   "??2@YAPAXI@Z=0x00689DCB",
   "??3@YAXPAX@Z=0x006898EA",
@@ -11709,7 +11709,7 @@ rel32_targets = [
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "?render_46a800@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046A800",
-  "?render_470710@BattleInfoRecordF8@th105@@QAEXM@Z=0x00470710",
+  "?render_470710@PlayerInfoPanel@th105@@QAEXM@Z=0x00470710",
   "?render_4325c0@InfoLongRecord154Runtime@th105@@QAEXXZ=0x004325C0",
 ]
 dir32_targets = [
@@ -12043,7 +12043,7 @@ source = "src/audio/BgmPlayback.cpp"
 object = "build/match-units/CrossV106a_BgmPlayback.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current BGM load/play/hash trio at the exact-backed service/global. The load/play pair preserves out-of-line String28 assignment and BGM service calls. A real four-byte BgmHandleResult value return naturally reuses the dead path argument slot as hidden return storage; play_bgm keeps the non-null path as hot fallthrough and the null schedule path at the cold tail. The hash accessor exposes the VC8 String28 +0x04 storage, +0x14 size and +0x18 capacity layout before exact case-insensitive CRC32."
+notes = "Current BGM load/play/hash trio at the exact-backed service/global. The load/play pair preserves out-of-line std::string assignment and BGM service calls. A real four-byte BgmHandleResult value return naturally reuses the dead path argument slot as hidden return storage; play_bgm keeps the non-null path as hot fallthrough and the null schedule path at the cold tail. The hash accessor exposes the VC8 std::string +0x04 storage, +0x14 size and +0x18 capacity layout before exact case-insensitive CRC32."
 
 [[units.cross-v106a-bgm-playback.functions]]
 address = "0x0043D030"
@@ -12059,7 +12059,7 @@ rel32_targets = [
   "?publish_bgm_path@ScoreData@th105@@QAEXPBD@Z=0x0042DEB0",
 ]
 dir32_targets = [
-  "?g_bgm_source_path@th105@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=?g_bgm_source_path@th105@@3UString28CallGate@1@A",
+  "?g_bgm_source_path@th105@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=?g_bgm_source_path@th105@@3UStringAssignCallGate@1@A",
   "?g_bgm_service@th105@@3UBgmLoadServiceView@1@A=?g_bgm_service@th105@@3UBgmServiceView@1@A",
   "?g_score_data@th105@@3UScoreData@1@A=?g_score_data@th105@@3UScoreData@1@A",
 ]
@@ -12075,7 +12075,7 @@ rel32_targets = [
   "?publish_bgm_path@ScoreData@th105@@QAEXPBD@Z=0x0042DEB0",
 ]
 dir32_targets = [
-  "?g_bgm_source_path@th105@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=?g_bgm_source_path@th105@@3UString28CallGate@1@A",
+  "?g_bgm_source_path@th105@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=?g_bgm_source_path@th105@@3UStringAssignCallGate@1@A",
   "?g_bgm_service@th105@@3UBgmLoadServiceView@1@A=?g_bgm_service@th105@@3UBgmServiceView@1@A",
   "?g_score_data@th105@@3UScoreData@1@A=?g_score_data@th105@@3UScoreData@1@A",
 ]
@@ -12092,7 +12092,7 @@ rel32_targets = [
   "?publish_bgm_path@ScoreData@th105@@QAEXPBD@Z=0x0042DEB0",
 ]
 dir32_targets = [
-  "?g_bgm_source_path@th105@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=?g_bgm_source_path@th105@@3UString28CallGate@1@A",
+  "?g_bgm_source_path@th105@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=?g_bgm_source_path@th105@@3UStringAssignCallGate@1@A",
   "?g_bgm_service@th105@@3UBgmLoadServiceView@1@A=?g_bgm_service@th105@@3UBgmServiceView@1@A",
   "?g_score_data@th105@@3UScoreData@1@A=?g_score_data@th105@@3UScoreData@1@A",
 ]
@@ -12185,7 +12185,7 @@ source = "src/battle/StoryScriptRuntime.cpp"
 object = "build/match-units/CrossV106a_StoryScriptRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current BattlePhaseBlock Story-script runtime. Exact setup callers own the two member addresses. Target fields prove String28 begins at +0, CsvReader at +0x38, the script subobject at +0x68, selected input/column at +0x58C/+0x590, and page/story bytes +0x594/+0x595. A real 260-byte path buffer owns /GS; the CSV path must remain one chained String28 expression so only the first operator+ result is a temporary."
+notes = "Current BattlePhaseBlock Story-script runtime. Exact setup callers own the two member addresses. Target fields prove std::string begins at +0, CsvReader at +0x38, the script subobject at +0x68, selected input/column at +0x58C/+0x590, and page/story bytes +0x594/+0x595. A real 260-byte path buffer owns /GS; the CSV path must remain one chained std::string expression so only the first operator+ result is a temporary."
 
 [[units.cross-v106a-story-script-runtime.functions]]
 address = "0x0045A2E0"
@@ -14557,7 +14557,7 @@ source = "src/ui/MenuConnectStateSix.cpp"
 object = "build/match-units/GptWeb_MenuConnectStateSix.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CMenuConnect private state-six profile selection runtime at 0x004428E0. Exact CMenuConnect::update dispatches this state. Two real MenuString28 locals, profile load/color publication, config-close handling and natural /GS EH cleanup reproduce all 284 bytes."
+notes = "Current CMenuConnect private state-six profile selection runtime at 0x004428E0. Exact CMenuConnect::update dispatches this state. Two real MenuString locals, profile load/color publication, config-close handling and natural /GS EH cleanup reproduce all 284 bytes."
 
 [[units.gpt-web-menu-connect-state-six.functions]]
 address = "0x004428E0"
@@ -16338,7 +16338,7 @@ source = "src/battle/StoryEndingRuntime.cpp"
 object = "build/match-units/GptWeb_StoryEndingRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current BattlePhaseBlock story-ending bootstrap. The exact scenario-name resolver fixes the by-value String28 copy shape; selected-column ScoreData publication is followed by canonical ed.txt path formatting and the existing story-page/effect continuation."
+notes = "Current BattlePhaseBlock story-ending bootstrap. The exact scenario-name resolver fixes the by-value std::string copy shape; selected-column ScoreData publication is followed by canonical ed.txt path formatting and the existing story-page/effect continuation."
 
 [[units.gpt-web-story-ending-runtime.functions]]
 address = "0x0045A3A0"
@@ -16531,11 +16531,11 @@ source = "src/ui/ProfileEditorLeaves.cpp"
 object = "build/match-units/GptWeb_ProfileEditorLeaves.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Two exact ProfileEditor168 leaves on the exact-backed 0x168 layout: read_profile_name consumes current controller primary text into a caller-supplied MenuString28, while shutdown releases the two texture handles at +0/+4."
+notes = "Two exact ProfileEditor168 leaves on the exact-backed 0x168 layout: read_profile_name consumes current controller primary text into a caller-supplied MenuString, while shutdown releases the two texture handles at +0/+4."
 
 [[units.gpt-web-profile-editor-leaves.functions]]
 address = "0x0044C0E0"
-symbol_base = "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString28@2@@Z"
+symbol_base = "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString@2@@Z"
 rel32_targets = [
   "?take_primary_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
   "?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z=0x004021C0",
@@ -18627,11 +18627,11 @@ source = "src/battle/BattleInfoRecordEffectRuntime.cpp"
 object = "build/match-units/GptWeb_BattleInfoRecordEffectRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Two canonical-exact CInfoManager/CInfoManagerStory wrappers own BattleInfoRecordF8 group-effect entry 0x0046F9F0. Exact 85/85 canonical bytes with out-parameter position read and if/else signed direction."
+notes = "Two canonical-exact CInfoManager/CInfoManagerStory wrappers own PlayerInfoPanel group-effect entry 0x0046F9F0. Exact 85/85 canonical bytes with out-parameter position read and if/else signed direction."
 
 [[units.gpt-web-battle-info-record-effect-runtime.functions]]
 address = "0x0046F9F0"
-symbol_base = "?emit_group_effect@BattleInfoRecordF8@th105@@QAEXHH@Z"
+symbol_base = "?emit_group_effect@PlayerInfoPanel@th105@@QAEXHH@Z"
 
 
 [units.gpt-web-profile-render-list-color-runtime]
@@ -18701,7 +18701,7 @@ source = "src/battle/BattleInfoGaugeRuntime.cpp"
 object = "build/match-units/GptWeb_BattleInfoGaugeRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Game TGageValue int*/short* virtuals20/27 and complete BattleInfoRecordF8 bind648 are canonical exact. Binding reads signed16-bit fighter inputs, releases each old gauge with scalar delete before scalar new, captures the real per-stage pointer/span lifetimes and uses the observed UI binding receiver+18/gauge+A0 layout. Double loop endpoints retain the target float rounding. The class identity behind that bounded UI view remains unknown. Story binder 0x00471A80 is also canonical exact at 351 bytes using its typed integer-health owner view."
+notes = "Game TGageValue int*/short* virtuals20/27 and complete PlayerInfoPanel bind648 are canonical exact. Binding reads signed16-bit fighter inputs, releases each old gauge with scalar delete before scalar new, captures the real per-stage pointer/span lifetimes and uses the observed UI binding receiver+18/gauge+A0 layout. Double loop endpoints retain the target float rounding. The class identity behind that bounded UI view remains unknown. Story binder 0x00471A80 is also canonical exact at 351 bytes using its typed integer-health owner view."
 
 [[units.gpt-web-battle-info-gauge-runtime.functions]]
 address = "0x0046FA50"
@@ -18713,7 +18713,7 @@ symbol_base = "?value@?$TGageValue@PAF@th105@@UAEMXZ"
 
 [[units.gpt-web-battle-info-gauge-runtime.functions]]
 address = "0x0046FA90"
-symbol_base = "?bind_fighter@BattleInfoRecordF8@th105@@QAEXPAUFighter@2@@Z"
+symbol_base = "?bind_fighter@PlayerInfoPanel@th105@@QAEXPAUFighter@2@@Z"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
   "??3@YAXPAX@Z=0x006898EA",
@@ -29807,7 +29807,7 @@ symbol_base = "?load_battle_input_recording@BattleInputRecordingView@th105@@QAE_
 rel32_targets = [
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
- "?assign@String28CallGate@th105@@QAEXPBDI@Z=0x004021C0",
+ "?assign@StringAssignCallGate@th105@@QAEXPBDI@Z=0x004021C0",
  "?battle_input_recording_format_marker@th105@@YAIXZ=0x0043AA40",
  "?deserialize_fixed_slot_envelope@FixedSlotEnvelope@th105@@QAE_NPAUFileReader@2@@Z=0x0042B2F0",
  "?clear@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@QAEXXZ=0x0042C020",
@@ -33156,12 +33156,12 @@ symbol_base = "?update_create@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
   "_dispatch_indexed_event=0x0043B1A0",
-  "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString28@2@@Z=0x0044C0E0",
+  "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString@2@@Z=0x0044C0E0",
   "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z=0x00412A20",
-  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
-  "?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
+  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z=0x00408C40",
+  "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
-  "?contains@ProfileNameList@th105@@QBE_NPBUMenuString28@2@@Z=0x00439810",
+  "?contains@ProfileNameList@th105@@QBE_NPBUMenuString@2@@Z=0x00439810",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_confirmation=0x0043F870",
   "_update_profile_message=0x0043F6E0",
@@ -33256,7 +33256,7 @@ notes = "Exact 2005-byte HUD update with three real checked deque validations. S
 
 [[units.exact-first-battle-info-record-update.functions]]
 address = "0x0046FF30"
-symbol_base = "?update_runtime@BattleInfoRecordF8@th105@@QAEXXZ"
+symbol_base = "?update_runtime@PlayerInfoPanel@th105@@QAEXXZ"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-system-effect-manager-spawn]

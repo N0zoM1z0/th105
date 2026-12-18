@@ -42,7 +42,7 @@ struct ProfileEditor168 {
     void initialize(void *records, int record_size);
     void shutdown();
     signed char update_selection();
-    void read_profile_name(MenuString28 *output);
+    void read_profile_name(MenuString *output);
     void render(float x, float y);
 };
 
@@ -50,9 +50,9 @@ struct ProfileNameList {
     void reset();
     int item_count();
     void render_item(float x, float y, unsigned int index);
-    bool contains(const MenuString28 *profile) const;
-    MenuString28 *row_at(unsigned int index);
-    void trim_item_text(MenuString28 *value);
+    bool contains(const MenuString *profile) const;
+    MenuString *row_at(unsigned int index);
+    void trim_item_text(MenuString *value);
 };
 
 class CProfileMenu : public Menu {

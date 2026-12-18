@@ -30,7 +30,7 @@ void CMenuConnectHistoryView::finish_transition_443d70()
     wsprintfA(
         source,
         connect_endpoint_port_format,
-        field<MenuString28>(0x42C).c_str(),
+        field<MenuString>(0x42C).c_str(),
         field<unsigned int>(0x428));
 
     std::string key(source);

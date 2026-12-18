@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-BattleInfoRecordF8::BattleInfoRecordF8()
+PlayerInfoPanel::PlayerInfoPanel()
 {
     owned_effect[0] = 0;
     owned_effect[1] = 0;
@@ -19,7 +19,7 @@ static __forceinline void release_effect(void *&effect)
     }
 }
 
-BattleInfoRecordF8::~BattleInfoRecordF8()
+PlayerInfoPanel::~PlayerInfoPanel()
 {
     release_effect(owned_effect[0]);
     release_effect(owned_effect[1]);

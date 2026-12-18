@@ -1,7 +1,7 @@
 #include "battle/BattleController.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "assets/CsvReader.hpp"
-#include "assets/String28.hpp"
+#include <string>
 #include <stddef.h>
 #include <string.h>
 
@@ -33,7 +33,7 @@ void BattlePhaseBlock::initialize_character_story_script_458f10(
     selected_column_590 = selected_column;
     page_index = 0;
 
-    String28 full_path = scenario_csv_prefix + character_name + scenario_story_suffix;
+    std::string full_path = scenario_csv_prefix + character_name + scenario_story_suffix;
     reader.load(full_path.c_str());
     story_character = static_cast<signed char>(reader.next_int());
     reader.advance_row();

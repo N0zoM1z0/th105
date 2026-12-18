@@ -2,7 +2,7 @@
 
 #include "ScenarioData.hpp"
 #include "assets/CsvReader.hpp"
-#include "assets/String28.hpp"
+#include <string>
 
 namespace th105 {
 
@@ -18,8 +18,8 @@ struct BattlePhaseBlock {
     void parse_scenario_event_row_4591d0(void *destination);
     void load_story_ending_page();
 
-    String28 character_name;
-    String28 secondary_name;
+    std::string character_name;
+    std::string secondary_name;
     CsvReader reader;
     CScenarioData script;
     void *selected_input_58c;

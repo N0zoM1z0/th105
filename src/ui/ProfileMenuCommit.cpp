@@ -26,29 +26,29 @@ extern template __declspec(noinline) std::string &std::string::assign(const char
 namespace th105 {
 
 // Current 0x00429970 initializes its hidden return slot as a 0x1c-byte
-// MenuString28 (capacity 15, size zero, inline buffer) before appending the
+// MenuString (capacity 15, size zero, inline buffer) before appending the
 // supplied value.  Keep that concrete return contract here instead of the
 // different temporary-dtor view used by other translation units.
-MenuString28 __cdecl concatenate_profile_prefix(
-    const char *prefix, const MenuString28 &value);
+MenuString __cdecl concatenate_profile_prefix(
+    const char *prefix, const MenuString &value);
 
-// Current 0x00408C40 has the same hidden-return MenuString28 layout.  This
+// Current 0x00408C40 has the same hidden-return MenuString layout.  This
 // ProfileMenu commit TU inlines that temporary's SSO destructor; the accepted
 // state-six TU deliberately retains its out-of-line temporary-dtor view because
 // that caller has a different visibility/codegen boundary.
-MenuString28 __cdecl concatenate_profile_commit_string(
-    const MenuString28 &value, const char *suffix);
+MenuString __cdecl concatenate_profile_commit_string(
+    const MenuString &value, const char *suffix);
 
 bool CProfileMenu::commit_create()
 {
-    MenuString28 message;
+    MenuString message;
 
     if (_mbschr(
             reinterpret_cast<const unsigned char *>(string_56c.c_str()), '/') ||
         _mbschr(
             reinterpret_cast<const unsigned char *>(string_56c.c_str()), '\\')) {
         message.assign(concatenate_profile_commit_string(
-            *reinterpret_cast<MenuString28 *>(&string_56c), profile_commit_failure_suffix));
+            *reinterpret_cast<MenuString *>(&string_56c), profile_commit_failure_suffix));
         show_profile_result(message.c_str());
         return false;
     }
@@ -58,29 +58,29 @@ bool CProfileMenu::commit_create()
 
     if (data.save_to_profile(string_550.c_str())) {
         message.assign(concatenate_profile_commit_string(
-            *reinterpret_cast<MenuString28 *>(&string_56c), profile_commit_success_suffix));
+            *reinterpret_cast<MenuString *>(&string_56c), profile_commit_success_suffix));
         show_profile_result(message.c_str());
         initialize_profile_menu();
         return true;
     }
 
     message.assign(concatenate_profile_commit_string(
-        *reinterpret_cast<MenuString28 *>(&string_56c), profile_commit_failure_suffix));
+        *reinterpret_cast<MenuString *>(&string_56c), profile_commit_failure_suffix));
     show_profile_result(message.c_str());
     return false;
 }
 
 bool CProfileMenu::commit_copy()
 {
-    MenuString28 source_path;
-    MenuString28 destination_path;
-    MenuString28 destination_stem;
+    MenuString source_path;
+    MenuString destination_path;
+    MenuString destination_stem;
 
     source_path.assign(concatenate_profile_prefix(
-        profile_directory_prefix, *reinterpret_cast<MenuString28 *>(&string_518)));
+        profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_518)));
 
     destination_stem.assign(concatenate_profile_commit_string(
-        concatenate_profile_prefix(profile_directory_prefix, *reinterpret_cast<MenuString28 *>(&string_534)),
+        concatenate_profile_prefix(profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_534)),
         profile_copy_stem_suffix));
 
     destination_path.assign(concatenate_profile_commit_string(
@@ -106,9 +106,9 @@ bool CProfileMenu::commit_copy()
 
 bool CProfileMenu::commit_delete()
 {
-    MenuString28 path;
+    MenuString path;
     path.assign(concatenate_profile_prefix(
-        profile_directory_prefix, *reinterpret_cast<MenuString28 *>(&string_518)));
+        profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_518)));
 
     if (DeleteFileA(path.c_str())) {
         string_588.assign(profile_delete_success_text, 12);
@@ -133,10 +133,10 @@ signed char CProfileMenu::commit_profile_change()
         return 0;
     }
 
-    MenuString28 new_path = concatenate_profile_prefix(
-        profile_directory_prefix, *reinterpret_cast<MenuString28 *>(&string_550));
-    MenuString28 old_path = concatenate_profile_prefix(
-        profile_directory_prefix, *reinterpret_cast<MenuString28 *>(&string_518));
+    MenuString new_path = concatenate_profile_prefix(
+        profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_550));
+    MenuString old_path = concatenate_profile_prefix(
+        profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_518));
 
     DeleteFileA(string_518.c_str());
     if (MoveFileA(old_path.c_str(), new_path.c_str())) {

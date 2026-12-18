@@ -12,7 +12,7 @@ namespace th105 {
 
 struct ProfileStringTemporary;
 
-struct MenuString28 {
+struct MenuString {
     unsigned int allocator_state;
     union {
         char buffer[16];
@@ -21,14 +21,14 @@ struct MenuString28 {
     unsigned int size;
     unsigned int capacity;
 
-    MenuString28()
+    MenuString()
     {
         capacity = 15;
         size = 0;
         storage.buffer[0] = 0;
     }
 
-    ~MenuString28()
+    ~MenuString()
     {
         if (capacity >= 16)
             operator delete(storage.allocation);
@@ -47,18 +47,18 @@ struct MenuString28 {
         return result;
     }
 
-    MenuString28 &assign(
-        const MenuString28 &source,
+    MenuString &assign(
+        const MenuString &source,
         unsigned int offset = 0,
         unsigned int count = ~0u);
-    MenuString28 &assign(
+    MenuString &assign(
         const ProfileStringTemporary &source,
         unsigned int offset = 0,
         unsigned int count = ~0u);
 };
 
-typedef char MenuString28_size_must_be_0x1c[
-    sizeof(MenuString28) == 0x1C ? 1 : -1];
+typedef char MenuString_size_must_be_0x1c[
+    sizeof(MenuString) == 0x1C ? 1 : -1];
 
 class CMenuSelect : public Menu {
 public:

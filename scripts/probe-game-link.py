@@ -301,7 +301,7 @@ battle/InfoShortRecordRuntime.cpp
 battle/InfoLongRecordBinding.cpp
 battle/InfoLongRecordRuntime.cpp
 battle/BattleInfoRecord.cpp
-battle/BattleInfoRecordF8Lifetime.cpp
+battle/PlayerInfoPanelLifetime.cpp
 battle/BattleInfoRecordEffectRuntime.cpp
 battle/BattleInfoGaugeRuntime.cpp
 battle/BattleInfoRecordRender.cpp
@@ -1506,19 +1506,19 @@ LINK_ALIASES = (
      '?render_profile_menu_footer@Menu@th105@@IAEXXZ'),  # 0x0043F970
     ('_reset_profile_menu_data', '?initialize_default_player_profiles@th105@@YAXXZ'),  # 0x0043AF30
     ('_g_profile_name_list', '?g_profile_ui_files@th105@@3VCProfileList@1@A'),  # 0x006FD2C8
-    ('?contains@ProfileNameList@th105@@QBE_NPBUMenuString28@2@@Z',
+    ('?contains@ProfileNameList@th105@@QBE_NPBUMenuString@2@@Z',
      '?contains@CFileList@th105@@QBE_NPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z'),  # 0x00439810
     ('?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0
     *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z') for view in (
-        '?assign@MenuString28@th105@@QAEAAU12@ABU12@II@Z',
-        '?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z',
+        '?assign@MenuString@th105@@QAEAAU12@ABU12@II@Z',
+        '?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z',
     )),  # 0x004020D0
     *((view, '??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z') for view in (
-        '?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z',
-        '?concatenate_profile_commit_string@th105@@YA?AUMenuString28@1@ABU21@PBD@Z',
+        '?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z',
+        '?concatenate_profile_commit_string@th105@@YA?AUMenuString@1@ABU21@PBD@Z',
     )),  # 0x00408C40; all three return a checked 0x1C string via sret
-    ('?concatenate_profile_prefix@th105@@YA?AUMenuString28@1@PBDABU21@@Z',
+    ('?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z',
      '??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z'),  # 0x00429970
     # Replay and result menus use the existing title options and replay input owners.
     ('?get_replay_header_service@th105@@YAPAUReplayHeaderServiceView@1@XZ',
@@ -1527,7 +1527,7 @@ LINK_ALIASES = (
      '?load_battle_input_recording@BattleInputRecordingView@th105@@QAE_NPBD@Z'),  # 0x0042C5C0
     ('?load_texture@ResultTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
-    ('?assign@String28CallGate@th105@@QAEXPBDI@Z',
+    ('?assign@StringAssignCallGate@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0; same storage, result unused
     ('?battle_input_recording_format_marker@th105@@YAIXZ',
      '?get_current_replay_header_code@th105@@YAHXZ'),  # 0x0043AA40

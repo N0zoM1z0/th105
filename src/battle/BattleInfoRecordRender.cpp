@@ -16,7 +16,7 @@ static __forceinline void set_sprite_scale(
     sprite->scale_y = scale;
 }
 
-void BattleInfoRecordF8::render_470710(float shift)
+void PlayerInfoPanel::render_470710(float shift)
 {
     if (fighter_18->unknown_4e7 != 0)
         return;
