@@ -112,11 +112,11 @@ namespace th105 {
         unsigned char pad_4b0[0x8];
         int weather;
         unsigned char pad_4bc[0x149];
-        signed char byte_605;
-        signed char byte_606;
-        signed char byte_607;
+        signed char skill_level_1;
+        signed char skill_level_2;
+        signed char skill_level_3;
         unsigned char pad_608[0x2];
-        signed char byte_60a;
+        signed char skill_level_6;
         unsigned char pad_60b[0x4a];
         unsigned char byte_655;
         unsigned char pad_656[0x5e];
@@ -186,10 +186,10 @@ namespace th105 {
     typedef char check_word_4ac[offsetof(SakuyaActionStateView,bullet_invulnerable_time)==0x4ac?1:-1];
     typedef char check_word_4ae[offsetof(SakuyaActionStateView,graze_time)==0x4ae?1:-1];
     typedef char check_field_4b8[offsetof(SakuyaActionStateView,weather)==0x4b8?1:-1];
-    typedef char check_byte_605[offsetof(SakuyaActionStateView,byte_605)==0x605?1:-1];
-    typedef char check_byte_606[offsetof(SakuyaActionStateView,byte_606)==0x606?1:-1];
-    typedef char check_byte_607[offsetof(SakuyaActionStateView,byte_607)==0x607?1:-1];
-    typedef char check_byte_60a[offsetof(SakuyaActionStateView,byte_60a)==0x60a?1:-1];
+    typedef char check_byte_605[offsetof(SakuyaActionStateView,skill_level_1)==0x605?1:-1];
+    typedef char check_byte_606[offsetof(SakuyaActionStateView,skill_level_2)==0x606?1:-1];
+    typedef char check_byte_607[offsetof(SakuyaActionStateView,skill_level_3)==0x607?1:-1];
+    typedef char check_byte_60a[offsetof(SakuyaActionStateView,skill_level_6)==0x60a?1:-1];
     typedef char check_byte_655[offsetof(SakuyaActionStateView,byte_655)==0x655?1:-1];
     typedef char check_field_6b4[offsetof(SakuyaActionStateView,input_horizontal)==0x6b4?1:-1];
     typedef char check_field_6b8[offsetof(SakuyaActionStateView,input_vertical)==0x6b8?1:-1];
@@ -2263,9 +2263,9 @@ namespace th105 {
                 if(!input_b)work_flag_0=0;
                 if(work_short_0==1) {
                     float limit;
-                    if(byte_605==0)limit=3.0f;
-                    if(byte_605>=1)limit=4.0f;
-                    if(byte_605>=4)limit=5.0f;
+                    if(skill_level_1==0)limit=3.0f;
+                    if(skill_level_1>=1)limit=4.0f;
+                    if(skill_level_1>=4)limit=5.0f;
                     if(!(work_short_1%2)&&(work_float_0<limit)) {
                         float request[3];
                         request[1]=14.0-work_float_0;
@@ -2280,9 +2280,9 @@ namespace th105 {
                 }
                 if(work_short_0==2) {
                     float limit;
-                    if(byte_605==0)limit=3.0f;
-                    if(byte_605>=1)limit=4.0f;
-                    if(byte_605>=4)limit=5.0f;
+                    if(skill_level_1==0)limit=3.0f;
+                    if(skill_level_1>=1)limit=4.0f;
+                    if(skill_level_1>=4)limit=5.0f;
                     if(!(work_short_1%2)&&(work_float_0<limit)) {
                         float request[3];
                         for(float i=0.0f;i<4.0f;i+=1.0) {
@@ -2328,9 +2328,9 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 if(work_short_0==1) {
                     float limit;
-                    if(byte_605==0)limit=3.0f;
-                    if(byte_605>=1)limit=4.0f;
-                    if(byte_605>=4)limit=5.0f;
+                    if(skill_level_1==0)limit=3.0f;
+                    if(skill_level_1>=1)limit=4.0f;
+                    if(skill_level_1>=4)limit=5.0f;
                     if(!(work_short_1%2)&&(work_float_0<limit)) {
                         float request[3];
                         request[1]=14.0-work_float_0;
@@ -2345,9 +2345,9 @@ namespace th105 {
                 }
                 if(work_short_0==2) {
                     float limit;
-                    if(byte_605==0)limit=3.0f;
-                    if(byte_605>=1)limit=4.0f;
-                    if(byte_605>=4)limit=5.0f;
+                    if(skill_level_1==0)limit=3.0f;
+                    if(skill_level_1>=1)limit=4.0f;
+                    if(skill_level_1>=4)limit=5.0f;
                     if(!(work_short_1%2)&&(work_float_0<limit)) {
                         float request[3];
                         request[1]=14.0-work_float_0;
@@ -2476,7 +2476,7 @@ namespace th105 {
                     collision_result=1;
                     float request[3];
                     request[2]=0.0f;
-                    if(byte_606>=4)work_float_0=1.15f;
+                    if(skill_level_2>=4)work_float_0=1.15f;
                     else work_float_0=1.0f;
                     {
                         request[0]=2.0f;
@@ -2542,7 +2542,7 @@ namespace th105 {
                     collision_result=1;
                     float request[3];
                     request[2]=0.0f;
-                    if(byte_606>=4)work_float_0=1.15f;
+                    if(skill_level_2>=4)work_float_0=1.15f;
                     else work_float_0=1.0f;
                     {
                         request[0]=3.0f;
@@ -2616,7 +2616,7 @@ namespace th105 {
                     collision_result=1;
                     float request[3];
                     request[2]=0.0f;
-                    if(byte_606>=4)work_float_0=1.15f;
+                    if(skill_level_2>=4)work_float_0=1.15f;
                     else work_float_0=1.0f;
                     {
                         request[0]=2.0f;
@@ -2687,7 +2687,7 @@ namespace th105 {
                     collision_result=1;
                     float request[3];
                     request[2]=0.0f;
-                    if(byte_606>=4)work_float_0=1.15f;
+                    if(skill_level_2>=4)work_float_0=1.15f;
                     else work_float_0=1.0f;
                     {
                         request[0]=3.0f;
@@ -2747,7 +2747,7 @@ namespace th105 {
                 float request[3]= {
                     0.0f,15.0f,0.0f
                 };
-                switch(byte_60a) {
+                switch(skill_level_6) {
                     case 1:
                     {
                         for(float i=0.0f;i<3.0f;i+=1.0) {
@@ -2805,7 +2805,7 @@ namespace th105 {
                 float request[3]= {
                     0.0f,15.0f,0.0f
                 };
-                switch(byte_60a) {
+                switch(skill_level_6) {
                     case 1:
                     {
                         for(float i=0.0f;i<4.0;i+=1.0) {
@@ -2886,7 +2886,7 @@ namespace th105 {
                 float request[3]= {
                     0.0f,15.0f,0.0f
                 };
-                switch(byte_60a) {
+                switch(skill_level_6) {
                     case 1:
                     {
                         for(float i=0.0f;i<3.0f;i+=1.0) {
@@ -2959,7 +2959,7 @@ namespace th105 {
                 float request[3]= {
                     0.0f,15.0f,0.0f
                 };
-                switch(byte_60a) {
+                switch(skill_level_6) {
                     case 1:
                     {
                         for(float i=0.0f;i<4.0;i+=1.0) {
@@ -3031,7 +3031,7 @@ namespace th105 {
                     next_sequence_block();
                     velocity_x=750.0;
                     velocity_y=30.0;
-                    if(byte_607>=4)velocity_y=15.0;
+                    if(skill_level_3>=4)velocity_y=15.0;
                     acceleration_y=0.25f;
                     dispatch_character_wave_handle(13);
                     return;
@@ -3070,7 +3070,7 @@ namespace th105 {
                         }
                     }
                 }
-                if(sequence_index>=3&&byte_607>=4)melee_invulnerable_time=2;
+                if(sequence_index>=3&&skill_level_3>=4)melee_invulnerable_time=2;
                 return;
             }
             case 561:
@@ -3092,7 +3092,7 @@ namespace th105 {
                     next_sequence_block();
                     velocity_x=-750.0;
                     velocity_y=30.0;
-                    if(byte_607>=4)velocity_y=15.0;
+                    if(skill_level_3>=4)velocity_y=15.0;
                     acceleration_y=0.25f;
                     dispatch_character_wave_handle(13);
                     return;
@@ -3131,7 +3131,7 @@ namespace th105 {
                         }
                     }
                 }
-                if(sequence_index>=3&&byte_607>=4)melee_invulnerable_time=2;
+                if(sequence_index>=3&&skill_level_3>=4)melee_invulnerable_time=2;
                 return;
             }
             case 562:

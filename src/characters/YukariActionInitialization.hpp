@@ -66,7 +66,7 @@ public:
     unsigned char unknown_47f[0x29];
     short melee_invulnerable_time;
     unsigned char unknown_4aa[0x15b];
-    signed char field_605;
+    signed char skill_level_1;
     unsigned char unknown_606[0x12a];
     short work_short_0;
     short work_short_1;
@@ -126,7 +126,7 @@ typedef char CheckYukari_field_47e[
 typedef char CheckYukari_field_4a8[
     offsetof(YukariActionEntryView, melee_invulnerable_time) == 0x4a8 ? 1 : -1];
 typedef char CheckYukari_field_605[
-    offsetof(YukariActionEntryView, field_605) == 0x605 ? 1 : -1];
+    offsetof(YukariActionEntryView, skill_level_1) == 0x605 ? 1 : -1];
 typedef char CheckYukari_field_730[
     offsetof(YukariActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckYukari_field_732[

@@ -395,7 +395,7 @@ void YukariObjectUpdateView::update_action_state()
                 }
                 if (work_short_0 == 1 && (sequence_time >= 20 || owner_character->current_action != 505)) {
                     work_short_0 = 2;
-                    if (sequence_time >= 20 && owner_character->byte_608 >= 4 && work_short_4 == 2) {
+                    if (sequence_time >= 20 && owner_character->skill_level_4 >= 4 && work_short_4 == 2) {
                         work_short_0 = 3;
                         remaining_hits = 1;
                         collision_result = 0;
@@ -444,7 +444,7 @@ void YukariObjectUpdateView::update_action_state()
                     PACKET(p84, rotation_z, scale_x, 3);
                     SPAWN(812, 1, p84);
                 }
-                if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 || (sequence_time == 55 && owner_character->byte_60c >= 4)) {
+                if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 || (sequence_time == 55 && owner_character->skill_level_8 >= 4)) {
                     PACKET(p460, RND(360), 80.0-static_cast<float>(sequence_time), 1);
                     spawn_unparented(812, lookup_orientation_cosine_quantized_abs(180.0f-p460[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p460[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p460), 3);
                     owner_character->dispatch_character_wave_handle(22);
@@ -505,7 +505,7 @@ void YukariObjectUpdateView::update_action_state()
                     PACKET(p300, rotation_z, scale_x, 3);
                     SPAWN(812, 1, p300);
                 }
-                if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 || sequence_time == 55 || sequence_time == 60 || (sequence_time == 65 && owner_character->byte_60c >= 4)) {
+                if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 || sequence_time == 55 || sequence_time == 60 || (sequence_time == 65 && owner_character->skill_level_8 >= 4)) {
                     PACKET(p484, RND(360), 80.0-static_cast<float>(sequence_time), 1);
                     spawn_unparented(812, lookup_orientation_cosine_quantized_abs(180.0f-p484[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p484[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p484), 3);
                     owner_character->dispatch_character_wave_handle(22);
@@ -564,9 +564,9 @@ void YukariObjectUpdateView::update_action_state()
             if (owner_character->sequence_index == 1 || (owner_character->sequence_index == 2 && owner_character->frame_index <= 7)) position_relative(0, 135);
             if (owner_character->sequence_index == 2 && owner_character->frame_index == 8) {
                 collision_result = 0;
-                if (owner_character->byte_609 >= 4) remaining_hits = 5;
-                if (owner_character->byte_609 <= 3) remaining_hits = 4;
-                if (owner_character->byte_609 <= 1) remaining_hits = 3;
+                if (owner_character->skill_level_5 >= 4) remaining_hits = 5;
+                if (owner_character->skill_level_5 <= 3) remaining_hits = 4;
+                if (owner_character->skill_level_5 <= 1) remaining_hits = 3;
                 sequence_time = 0;
                 next_sequence_block();
                 return;
@@ -626,10 +626,10 @@ void YukariObjectUpdateView::update_action_state()
                     collision_result = 0;
                     remaining_hits = 1;
                     ++owner_character->word_7a6;
-                    if (owner_character->byte_606 >= 4) ++owner_character->word_7a6;
+                    if (owner_character->skill_level_2 >= 4) ++owner_character->word_7a6;
                     if (owner_character->word_7a6 >= 14) owner_character->word_7a6 = 13;
                 }
-                if (sequence_time >= (owner_character->byte_606+4)*15) {
+                if (sequence_time >= (owner_character->skill_level_2+4)*15) {
                     next_sequence_block();
                     return;
                 }
@@ -788,7 +788,7 @@ void YukariObjectUpdateView::update_action_state()
                     }
                 }
                 work_float_0 += D(0.3f);
-                double limit = 2.0+owner_character->byte_60a*2.0;
+                double limit = 2.0+owner_character->skill_level_6*2.0;
                 if (work_float_0 >= limit) work_float_0 = static_cast<float>(limit);
                 sprite_state . set_components(spawn_params[0], work_float_0);
                 STEP();
@@ -814,7 +814,7 @@ void YukariObjectUpdateView::update_action_state()
                     sequence_time = 0;
                 }
             } else {
-                if (remaining_hits <= 0 || sequence_time >= ((owner_character->byte_60a >= 4)+2)*30) {
+                if (remaining_hits <= 0 || sequence_time >= ((owner_character->skill_level_6 >= 4)+2)*30) {
                     next_sequence_block();
                     return;
                 }

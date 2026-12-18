@@ -443,163 +443,163 @@ void CommonActionEntryView::initialize_common_action_entry()
             zero_motion();
             switch (work_short_4) {
             case 100:
-                if (++skill_levels_624[0][0] == 0)
-                    skill_levels_624[0][0] = 1;
-                if (skill_levels_624[0][0] >= 5)
-                    skill_levels_624[0][0] = 4;
-                skill_levels_624[1][0] = -1;
-                skill_levels_624[2][0] = -1;
-                skill_levels_624[3][0] = -1;
+                if (++skill_card_levels[0][0] == 0)
+                    skill_card_levels[0][0] = 1;
+                if (skill_card_levels[0][0] >= 5)
+                    skill_card_levels[0][0] = 4;
+                skill_card_levels[1][0] = -1;
+                skill_card_levels[2][0] = -1;
+                skill_card_levels[3][0] = -1;
                 break;
 
             case 101:
-                if (++skill_levels_624[0][1] == 0)
-                    skill_levels_624[0][1] = 1;
-                if (skill_levels_624[0][1] >= 5)
-                    skill_levels_624[0][1] = 4;
-                skill_levels_624[1][1] = -1;
-                skill_levels_624[2][1] = -1;
-                skill_levels_624[3][1] = -1;
+                if (++skill_card_levels[0][1] == 0)
+                    skill_card_levels[0][1] = 1;
+                if (skill_card_levels[0][1] >= 5)
+                    skill_card_levels[0][1] = 4;
+                skill_card_levels[1][1] = -1;
+                skill_card_levels[2][1] = -1;
+                skill_card_levels[3][1] = -1;
                 break;
 
             case 102:
-                if (++skill_levels_624[0][2] == 0)
-                    skill_levels_624[0][2] = 1;
-                if (skill_levels_624[0][2] >= 5)
-                    skill_levels_624[0][2] = 4;
-                skill_levels_624[1][2] = -1;
-                skill_levels_624[2][2] = -1;
-                skill_levels_624[3][2] = -1;
+                if (++skill_card_levels[0][2] == 0)
+                    skill_card_levels[0][2] = 1;
+                if (skill_card_levels[0][2] >= 5)
+                    skill_card_levels[0][2] = 4;
+                skill_card_levels[1][2] = -1;
+                skill_card_levels[2][2] = -1;
+                skill_card_levels[3][2] = -1;
                 break;
 
             case 103:
-                if (++skill_levels_624[0][3] == 0)
-                    skill_levels_624[0][3] = 1;
-                if (skill_levels_624[0][3] >= 5)
-                    skill_levels_624[0][3] = 4;
-                skill_levels_624[1][3] = -1;
-                skill_levels_624[2][3] = -1;
-                skill_levels_624[3][3] = -1;
+                if (++skill_card_levels[0][3] == 0)
+                    skill_card_levels[0][3] = 1;
+                if (skill_card_levels[0][3] >= 5)
+                    skill_card_levels[0][3] = 4;
+                skill_card_levels[1][3] = -1;
+                skill_card_levels[2][3] = -1;
+                skill_card_levels[3][3] = -1;
                 break;
 
             case 104:
-                if (++skill_levels_624[1][0] == 0)
-                    skill_levels_624[1][0] = 1;
-                if (skill_levels_624[1][0] >= 5)
-                    skill_levels_624[1][0] = 4;
-                skill_levels_624[0][0] = -1;
-                skill_levels_624[2][0] = -1;
-                skill_levels_624[3][0] = -1;
+                if (++skill_card_levels[1][0] == 0)
+                    skill_card_levels[1][0] = 1;
+                if (skill_card_levels[1][0] >= 5)
+                    skill_card_levels[1][0] = 4;
+                skill_card_levels[0][0] = -1;
+                skill_card_levels[2][0] = -1;
+                skill_card_levels[3][0] = -1;
                 break;
 
             case 105:
-                if (++skill_levels_624[1][1] == 0)
-                    skill_levels_624[1][1] = 1;
-                if (skill_levels_624[1][1] >= 5)
-                    skill_levels_624[1][1] = 4;
-                skill_levels_624[0][1] = -1;
-                skill_levels_624[2][1] = -1;
-                skill_levels_624[3][1] = -1;
+                if (++skill_card_levels[1][1] == 0)
+                    skill_card_levels[1][1] = 1;
+                if (skill_card_levels[1][1] >= 5)
+                    skill_card_levels[1][1] = 4;
+                skill_card_levels[0][1] = -1;
+                skill_card_levels[2][1] = -1;
+                skill_card_levels[3][1] = -1;
                 break;
 
             case 106:
-                if (++skill_levels_624[1][2] == 0)
-                    skill_levels_624[1][2] = 1;
-                if (skill_levels_624[1][2] >= 5)
-                    skill_levels_624[1][2] = 4;
-                skill_levels_624[0][2] = -1;
-                skill_levels_624[2][2] = -1;
-                skill_levels_624[3][2] = -1;
+                if (++skill_card_levels[1][2] == 0)
+                    skill_card_levels[1][2] = 1;
+                if (skill_card_levels[1][2] >= 5)
+                    skill_card_levels[1][2] = 4;
+                skill_card_levels[0][2] = -1;
+                skill_card_levels[2][2] = -1;
+                skill_card_levels[3][2] = -1;
                 break;
 
             case 107:
-                if (++skill_levels_624[1][3] == 0)
-                    skill_levels_624[1][3] = 1;
-                if (skill_levels_624[1][3] >= 5)
-                    skill_levels_624[1][3] = 4;
-                skill_levels_624[0][3] = -1;
-                skill_levels_624[2][3] = -1;
-                skill_levels_624[3][3] = -1;
+                if (++skill_card_levels[1][3] == 0)
+                    skill_card_levels[1][3] = 1;
+                if (skill_card_levels[1][3] >= 5)
+                    skill_card_levels[1][3] = 4;
+                skill_card_levels[0][3] = -1;
+                skill_card_levels[2][3] = -1;
+                skill_card_levels[3][3] = -1;
                 break;
 
             case 108:
-                if (++skill_levels_624[2][0] == 0)
-                    skill_levels_624[2][0] = 1;
-                if (skill_levels_624[2][0] >= 5)
-                    skill_levels_624[2][0] = 4;
-                skill_levels_624[0][0] = -1;
-                skill_levels_624[1][0] = -1;
-                skill_levels_624[3][0] = -1;
+                if (++skill_card_levels[2][0] == 0)
+                    skill_card_levels[2][0] = 1;
+                if (skill_card_levels[2][0] >= 5)
+                    skill_card_levels[2][0] = 4;
+                skill_card_levels[0][0] = -1;
+                skill_card_levels[1][0] = -1;
+                skill_card_levels[3][0] = -1;
                 break;
 
             case 109:
-                if (++skill_levels_624[2][1] == 0)
-                    skill_levels_624[2][1] = 1;
-                if (skill_levels_624[2][1] >= 5)
-                    skill_levels_624[2][1] = 4;
-                skill_levels_624[0][1] = -1;
-                skill_levels_624[1][1] = -1;
-                skill_levels_624[3][1] = -1;
+                if (++skill_card_levels[2][1] == 0)
+                    skill_card_levels[2][1] = 1;
+                if (skill_card_levels[2][1] >= 5)
+                    skill_card_levels[2][1] = 4;
+                skill_card_levels[0][1] = -1;
+                skill_card_levels[1][1] = -1;
+                skill_card_levels[3][1] = -1;
                 break;
 
             case 110:
-                if (++skill_levels_624[2][2] == 0)
-                    skill_levels_624[2][2] = 1;
-                if (skill_levels_624[2][2] >= 5)
-                    skill_levels_624[2][2] = 4;
-                skill_levels_624[0][2] = -1;
-                skill_levels_624[1][2] = -1;
-                skill_levels_624[3][2] = -1;
+                if (++skill_card_levels[2][2] == 0)
+                    skill_card_levels[2][2] = 1;
+                if (skill_card_levels[2][2] >= 5)
+                    skill_card_levels[2][2] = 4;
+                skill_card_levels[0][2] = -1;
+                skill_card_levels[1][2] = -1;
+                skill_card_levels[3][2] = -1;
                 break;
 
             case 111:
-                if (++skill_levels_624[2][3] == 0)
-                    skill_levels_624[2][3] = 1;
-                if (skill_levels_624[2][3] >= 5)
-                    skill_levels_624[2][3] = 4;
-                skill_levels_624[0][3] = -1;
-                skill_levels_624[1][3] = -1;
-                skill_levels_624[3][3] = -1;
+                if (++skill_card_levels[2][3] == 0)
+                    skill_card_levels[2][3] = 1;
+                if (skill_card_levels[2][3] >= 5)
+                    skill_card_levels[2][3] = 4;
+                skill_card_levels[0][3] = -1;
+                skill_card_levels[1][3] = -1;
+                skill_card_levels[3][3] = -1;
                 break;
 
             case 112:
-                if (++skill_levels_624[3][0] == 0)
-                    skill_levels_624[3][0] = 1;
-                if (skill_levels_624[3][0] >= 5)
-                    skill_levels_624[3][0] = 4;
-                skill_levels_624[0][0] = -1;
-                skill_levels_624[1][0] = -1;
-                skill_levels_624[2][0] = -1;
+                if (++skill_card_levels[3][0] == 0)
+                    skill_card_levels[3][0] = 1;
+                if (skill_card_levels[3][0] >= 5)
+                    skill_card_levels[3][0] = 4;
+                skill_card_levels[0][0] = -1;
+                skill_card_levels[1][0] = -1;
+                skill_card_levels[2][0] = -1;
                 break;
 
             case 113:
-                if (++skill_levels_624[3][1] == 0)
-                    skill_levels_624[3][1] = 1;
-                if (skill_levels_624[3][1] >= 5)
-                    skill_levels_624[3][1] = 4;
-                skill_levels_624[0][1] = -1;
-                skill_levels_624[1][1] = -1;
-                skill_levels_624[2][1] = -1;
+                if (++skill_card_levels[3][1] == 0)
+                    skill_card_levels[3][1] = 1;
+                if (skill_card_levels[3][1] >= 5)
+                    skill_card_levels[3][1] = 4;
+                skill_card_levels[0][1] = -1;
+                skill_card_levels[1][1] = -1;
+                skill_card_levels[2][1] = -1;
                 break;
 
             case 114:
-                if (++skill_levels_624[3][2] == 0)
-                    skill_levels_624[3][2] = 1;
-                if (skill_levels_624[3][2] >= 5)
-                    skill_levels_624[3][2] = 4;
-                skill_levels_624[0][2] = -1;
-                skill_levels_624[1][2] = -1;
-                skill_levels_624[2][2] = -1;
+                if (++skill_card_levels[3][2] == 0)
+                    skill_card_levels[3][2] = 1;
+                if (skill_card_levels[3][2] >= 5)
+                    skill_card_levels[3][2] = 4;
+                skill_card_levels[0][2] = -1;
+                skill_card_levels[1][2] = -1;
+                skill_card_levels[2][2] = -1;
                 break;
 
             case 115:
-                if (++skill_levels_624[3][3] == 0)
-                    skill_levels_624[3][3] = 1;
-                if (skill_levels_624[3][3] >= 5)
-                    skill_levels_624[3][3] = 4;
-                skill_levels_624[0][3] = -1;
-                skill_levels_624[1][3] = -1;
-                skill_levels_624[2][3] = -1;
+                if (++skill_card_levels[3][3] == 0)
+                    skill_card_levels[3][3] = 1;
+                if (skill_card_levels[3][3] >= 5)
+                    skill_card_levels[3][3] = 4;
+                skill_card_levels[0][3] = -1;
+                skill_card_levels[1][3] = -1;
+                skill_card_levels[2][3] = -1;
                 break;
             }
         }

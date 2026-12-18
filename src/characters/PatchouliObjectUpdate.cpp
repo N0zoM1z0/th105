@@ -459,7 +459,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (owner_character->byte_604 <= 3) {
+                if (owner_character->skill_level_0 <= 3) {
                     if (sequence_time%6 == 0) {
                         float packet[3];
                         packet[0] = RF(360);
@@ -590,7 +590,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     work_short_1 = 0;
                     collision_result = 0;
                 }
-                if (sequence_time > 10*(owner_character->byte_605+5) || ((owner_character->current_action == 520 || owner_character->current_action == 521) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
+                if (sequence_time > 10*(owner_character->skill_level_1+5) || ((owner_character->current_action == 520 || owner_character->current_action == 521) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
                     next_sequence_block();
                     remaining_hits = 0;
                 }
@@ -707,7 +707,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             packet[2] = 2.0f;
                             spawn_unparented(816, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
                         }
-                        if (owner_character->byte_60a >= 2) {
+                        if (owner_character->skill_level_6 >= 2) {
                             for (float index = 0.0f;index < 6.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(static_cast<double>(RF(40))+index*60.0);
                                 packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
@@ -1086,7 +1086,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     packet[0] = RF(360);
                     packet[1] = 1.0f;
                     spawn_unparented(821, position_x-50*facing, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
-                    if (owner_character->byte_60b >= 3 && (collision_result == 4 || collision_result == 8)) {
+                    if (owner_character->skill_level_7 >= 3 && (collision_result == 4 || collision_result == 8)) {
                         float burst[3] = {
                             0.0f, 0.5f, 6.0f
                         }
@@ -1094,7 +1094,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
                         burst[0] = 40.0f;
                         burst[1] = 15.0f;
-                        if (owner_character->byte_60b >= 4) burst[1] = 30.0f;
+                        if (owner_character->skill_level_7 >= 4) burst[1] = 30.0f;
                         burst[2] = 8.0f;
                         spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
                         for (float index = 0.0f;index < 3.0f;index += 1.0) {
@@ -1370,7 +1370,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     sprite_state . set_components(spawn_params[0], static_cast<float>((lookup_orientation_cosine_quantized_abs(spawn_params[0])*0.5+0.5)*spawn_params[1]));
                     if (work_short_0 == 0) {
                         if (collision_result == 1 || collision_result == 7 || collision_result == 2) {
-                            if (owner_character->byte_607 >= 4) {
+                            if (owner_character->skill_level_3 >= 4) {
                                 owner_character->word_7b0 = 2;
                                 work_short_0 = 1;
                             }

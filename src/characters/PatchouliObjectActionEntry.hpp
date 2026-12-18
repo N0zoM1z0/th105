@@ -28,7 +28,7 @@ struct PatchouliOwnerView {
     float position_x;
     float position_y;
     unsigned char unknown_0f4[0x518];
-    signed char byte_60c;
+    signed char skill_level_8;
 };
 
 // Pointer-only partial primary call view. Never construct or embed this receiver.
@@ -114,7 +114,7 @@ typedef char CheckPatchouliAux_x_e8[offsetof(PatchouliAuxiliaryView, position_x)
 typedef char CheckPatchouliAux_scale_x_f8[offsetof(PatchouliAuxiliaryView, scale_x) == 0xf8 ? 1 : -1];
 typedef char CheckPatchouliAux_facing_104[offsetof(PatchouliAuxiliaryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckPatchouliOwner_x_ec[offsetof(PatchouliOwnerView, position_x) == 0xec ? 1 : -1];
-typedef char CheckPatchouliOwner_byte_60c[offsetof(PatchouliOwnerView, byte_60c) == 0x60c ? 1 : -1];
+typedef char CheckPatchouliOwner_byte_60c[offsetof(PatchouliOwnerView, skill_level_8) == 0x60c ? 1 : -1];
 typedef char CheckPatchouliObj_motion_004[offsetof(PatchouliObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckPatchouliObj_x_ec[offsetof(PatchouliObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckPatchouliObj_facing_104[offsetof(PatchouliObjectEntryView, facing) == 0x104 ? 1 : -1];

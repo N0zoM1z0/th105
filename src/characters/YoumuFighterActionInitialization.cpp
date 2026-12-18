@@ -212,7 +212,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
-        signed char sequence = field_609;
+        signed char sequence = skill_level_5;
         work_flag_0 = 1;
         if (sequence >= 2) {
             select_sequence(static_cast<short>(sequence));

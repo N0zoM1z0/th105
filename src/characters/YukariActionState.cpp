@@ -423,10 +423,10 @@ case 510:ground812(input_b,200,120.0);return;
 case 511:ground812(input_c,400,360.0);return;
 case 520:
     if(!sequence_index || sequence_index==4)landing();skill_index=1;
-    if(!sequence_index && byte_605>=4)melee_invulnerable_time=2;
+    if(!sequence_index && skill_level_1>=4)melee_invulnerable_time=2;
     if(sequence_index>=1 && sequence_index<=3){velocity_y-=acceleration_y;if(sequence_index==1){if(sequence_time%12==0)event(29);rotation_z=static_cast<float>(rotation_z-40.0);if(velocity_y<10.0f)velocity_y=10.0f;if(collision_result){if(++work_short_0>=6){collision_result=0;work_short_0=0;}}}if(static_cast<unsigned char>(crossed())){reset_action_scratch();position_y=yukari_surface(this);zero_motion();select_sequence(4);}}
     if(advance())set_action_and_finalize(0);
-    if(entry(1)){counter(200,120);charge_card_gauge(50);center_x=0.0f;center_y=135.0f;if(byte_605>=4)melee_invulnerable_time=5;float p[3]={0.0f,0.0f,1.0f};spawn_offset(815,0,135.0,p,3);velocity_y=20.0f;acceleration_y=0.75f;dispatch_character_wave_handle(12);}
+    if(entry(1)){counter(200,120);charge_card_gauge(50);center_x=0.0f;center_y=135.0f;if(skill_level_1>=4)melee_invulnerable_time=5;float p[3]={0.0f,0.0f,1.0f};spawn_offset(815,0,135.0,p,3);velocity_y=20.0f;acceleration_y=0.75f;dispatch_character_wave_handle(12);}
     if(entry(2))reset_action_scratch();return;
 case 521:
     landing();skill_index=1;

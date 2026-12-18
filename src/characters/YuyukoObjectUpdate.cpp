@@ -413,7 +413,7 @@ void YuyukoObjectUpdateView::update_action_state()
             if (sequence_time >= 90) {
                 p540[0] = 0;
                 p540[1] = 0;
-                p540[2] = owner_character->byte_60c >= 4 ? 5.0f : owner_character->byte_60c >= 3 ? 4.0f : 1.0f;
+                p540[2] = owner_character->skill_level_8 >= 4 ? 5.0f : owner_character->skill_level_8 >= 3 ? 4.0f : 1.0f;
                 SPAWN(812, 1, p540);
                 for (int count = 0; count < 2; ++count) {
                     PACKET(p540, RND(360), RND(50)*D(0.1f)+5.0, 2);
@@ -643,14 +643,14 @@ void YuyukoObjectUpdateView::update_action_state()
                     PACKET(p552, 0, scale_x, 15);
                     SPAWN(816, 1, p552);
                 }
-                if (owner_character->byte_609 <= 2) {
+                if (owner_character->skill_level_5 <= 2) {
                     if (sequence_time%3 == 0) {
                         PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 4, 16);
                         spawn_unparented(816, facing*(scale_x*100.0)+position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p552), 3);
                         PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 4, 16);
                         spawn_unparented(816, facing*(scale_x*100.0)+position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p552), 3);
                     }
-                } else if (owner_character->byte_609 <= 3) {
+                } else if (owner_character->skill_level_5 <= 3) {
                     if (sequence_time%2 == 0) {
                         PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 7, 16);
                         spawn_unparented(816, facing*(scale_x*100.0)+position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p552), 3);
@@ -757,7 +757,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 work_short_0 = 0;
                 collision_result = 0;
             }
-            if (owner_character->byte_606 >= 4) {
+            if (owner_character->skill_level_2 >= 4) {
                 if (sequence_time >= 90) {
                     next_sequence_block();
                     return;
@@ -816,7 +816,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 select_sequence(2);
                 return;
             }
-            if (owner_character->byte_606 >= 4) {
+            if (owner_character->skill_level_2 >= 4) {
                 if (sequence_time >= 90) {
                     select_sequence(2);
                     return;

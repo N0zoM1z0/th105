@@ -23,7 +23,7 @@ namespace th105 {
 typedef char CheckSakuyaOwnerHealth[offsetof(Fighter, health) == 0x174 ? 1 : -1];
 typedef char CheckSakuyaOwnerGate[offsetof(Fighter, time_stop) == 0x48c ? 1 : -1];
 typedef char CheckSakuyaOwnerScalarModifiers[
-    offsetof(Fighter, scalar_modifier_table_604) == 0x604 ? 1 : -1];
+    offsetof(Fighter, skill_levels) == 0x604 ? 1 : -1];
 
 static __forceinline const Fighter &fighter_of(const SakuyaObjectUpdateView *owner)
 {
@@ -492,7 +492,7 @@ void SakuyaObjectUpdateView::update_action_state()
 
    if (frame_index == 0) {
     if (CORE->advance_state_six_counter_conditional(15)) remaining_hits = 0;
-    if (fighter_of(owner_character).scalar_modifier_table_604[5] <= 1 &&
+    if (fighter_of(owner_character).skill_levels[5] <= 1 &&
         collision_result != 0) {
      remaining_hits = 0;
     }

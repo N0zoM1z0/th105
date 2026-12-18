@@ -17,7 +17,7 @@ struct YuyukoOwnerView {
     float position_x;
     float position_y;
     unsigned char unknown_0f4[0x514];
-    signed char byte_608;
+    signed char skill_level_4;
 };
 
 // Pointer-only partial primary call view. Never construct or embed this receiver.
@@ -95,7 +95,7 @@ public:
 };
 
 typedef char CheckYuyukoOwner_x_ec[offsetof(YuyukoOwnerView, position_x) == 0xec ? 1 : -1];
-typedef char CheckYuyukoOwner_byte_608[offsetof(YuyukoOwnerView, byte_608) == 0x608 ? 1 : -1];
+typedef char CheckYuyukoOwner_byte_608[offsetof(YuyukoOwnerView, skill_level_4) == 0x608 ? 1 : -1];
 typedef char CheckYuyukoObj_motion_004[offsetof(YuyukoObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckYuyukoObj_x_ec[offsetof(YuyukoObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckYuyukoObj_facing_104[offsetof(YuyukoObjectEntryView, facing) == 0x104 ? 1 : -1];

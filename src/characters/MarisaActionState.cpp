@@ -238,11 +238,11 @@ namespace th105 {
         unsigned char pad_4b0[0x8];
         int weather;
         unsigned char pad_4bc[0x14d];
-        signed char byte_609;
+        signed char skill_level_5;
         unsigned char pad_60a[0x1];
-        signed char byte_60b;
+        signed char skill_level_7;
         unsigned char pad_60c[0x3];
-        signed char byte_60f;
+        signed char skill_level_11;
         unsigned char pad_610[0x45];
         unsigned char byte_655;
         unsigned char pad_656[0x56];
@@ -316,9 +316,9 @@ namespace th105 {
     typedef char check_word_4ac[offsetof(MarisaActionStateView,bullet_invulnerable_time)==0x4ac?1:-1];
     typedef char check_word_4ae[offsetof(MarisaActionStateView,graze_time)==0x4ae?1:-1];
     typedef char check_field_4b8[offsetof(MarisaActionStateView,weather)==0x4b8?1:-1];
-    typedef char check_byte_609[offsetof(MarisaActionStateView,byte_609)==0x609?1:-1];
-    typedef char check_byte_60b[offsetof(MarisaActionStateView,byte_60b)==0x60b?1:-1];
-    typedef char check_byte_60f[offsetof(MarisaActionStateView,byte_60f)==0x60f?1:-1];
+    typedef char check_byte_609[offsetof(MarisaActionStateView,skill_level_5)==0x609?1:-1];
+    typedef char check_byte_60b[offsetof(MarisaActionStateView,skill_level_7)==0x60b?1:-1];
+    typedef char check_byte_60f[offsetof(MarisaActionStateView,skill_level_11)==0x60f?1:-1];
     typedef char check_byte_655[offsetof(MarisaActionStateView,byte_655)==0x655?1:-1];
     typedef char check_field_6ac[offsetof(MarisaActionStateView,field_6ac)==0x6ac?1:-1];
     typedef char check_field_6b4[offsetof(MarisaActionStateView,input_horizontal)==0x6b4?1:-1];
@@ -2155,9 +2155,9 @@ namespace th105 {
                 float p[3];
                 p[0]=-85.0f;
                 p[1]=0.0f;
-                if(byte_609>=4)p[2]=5.0f;
-                if(byte_609<=3)p[2]=4.0f;
-                if(byte_609<=1)p[2]=3.0f;
+                if(skill_level_5>=4)p[2]=5.0f;
+                if(skill_level_5<=3)p[2]=4.0f;
+                if(skill_level_5<=1)p[2]=3.0f;
                 spawn_offset(849,61,232.0,p,3);
                 effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(28);
@@ -2586,7 +2586,7 @@ namespace th105 {
                     float p[3];
                     p[0]=0.0f;
                     p[1]=0.0f;
-                    if(byte_60b<=3)p[2]=0.0f;
+                    if(skill_level_7<=3)p[2]=0.0f;
                     else p[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
@@ -2622,7 +2622,7 @@ namespace th105 {
                     float p[3];
                     p[0]=0.0f;
                     p[1]=0.0f;
-                    if(byte_60b<=3)p[2]=0.0f;
+                    if(skill_level_7<=3)p[2]=0.0f;
                     else p[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
@@ -2667,7 +2667,7 @@ namespace th105 {
                     float p[3];
                     p[0]=0.0f;
                     p[1]=0.0f;
-                    if(byte_60b<=3)p[2]=0.0f;
+                    if(skill_level_7<=3)p[2]=0.0f;
                     else p[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
@@ -2717,7 +2717,7 @@ namespace th105 {
                     float p[3];
                     p[0]=0.0f;
                     p[1]=0.0f;
-                    if(byte_60b<=3)p[2]=0.0f;
+                    if(skill_level_7<=3)p[2]=0.0f;
                     else p[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
@@ -2760,7 +2760,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+10.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2771,7 +2771,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2785,7 +2785,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+10.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2796,7 +2796,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2829,7 +2829,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+20.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2840,7 +2840,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2854,7 +2854,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+20.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2865,7 +2865,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2908,7 +2908,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+10.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2919,7 +2919,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2933,7 +2933,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+10.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2944,7 +2944,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2992,7 +2992,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+20.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -3003,7 +3003,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -3017,7 +3017,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+20.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -3028,7 +3028,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(byte_60f<=3)p[2]=0.0f;
+                                if(skill_level_11<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(827,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);

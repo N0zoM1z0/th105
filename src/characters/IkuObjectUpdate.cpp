@@ -486,13 +486,13 @@ void IkuObjectUpdateView::update_action_state()
             advance_phase(3);
             if (sequence_time <= 10) {
                 remaining_hits = 0;
-                if (owner_character->byte_607 >= 4) sequence_time = 10;
+                if (owner_character->skill_level_3 >= 4) sequence_time = 10;
                 if (sequence_time == 10) {
                     spawn_params[0] = -atan2_degrees(opponent->position_y+100.0-position_y, facing*(opponent->position_x-position_x));
                     remaining_hits = 1;
                     PACKET(p556, RND(360), 0, 1);
                     SPAWN(813, 1, p556);
-                    if (owner_character->byte_607 >= 4) {
+                    if (owner_character->skill_level_3 >= 4) {
                         PACKET(p556, spawn_params[0]+20.0, spawn_params[1], 5);
                         SPAWN(813, 1, p556);
                         PACKET(p556, spawn_params[0]-20.0, spawn_params[1], 5);
@@ -726,7 +726,7 @@ void IkuObjectUpdateView::update_action_state()
                 }
                 rotation_z += 38.0;
                 advance_six(0);
-                if (collision_result != 0 || sequence_time >= (owner_character->byte_609+6)*10) {
+                if (collision_result != 0 || sequence_time >= (owner_character->skill_level_5+6)*10) {
                     for (int angle = 0; angle < 360; angle += 60) {
                         PACKET(p456, angle+30.0+RND(30), 20, 2);
                         if (p456[0] >= 0.0 && p456[0] <= 180.0f) {
@@ -932,7 +932,7 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (sequence_time >= owner_character->byte_60a*40+180 || (owner_character->input_b == 0 && spawn_params[1] == 0.0) || (owner_character->input_c == 0 && spawn_params[1] == 1.0)) {
+            if (sequence_time >= owner_character->skill_level_6*40+180 || (owner_character->input_b == 0 && spawn_params[1] == 0.0) || (owner_character->input_c == 0 && spawn_params[1] == 1.0)) {
                 PACKET(p444, 0, 0, 6);
                 if (spawn_params[1] == 0.0) {
                     spawn_unparented(817, opponent->position_x, 640, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p444), 3);
@@ -966,10 +966,10 @@ void IkuObjectUpdateView::update_action_state()
         case 0:
             if (sequence_time == 12) {
                 turn_heading(0, 360, 100);
-                if (owner_character->byte_60b <= 1) {
+                if (owner_character->skill_level_7 <= 1) {
                     if (spawn_params[0] > 30.0) spawn_params[0] = 30;
                     if (spawn_params[0] < -30.0) spawn_params[0] = -30;
-                } else if (owner_character->byte_60b <= 3) {
+                } else if (owner_character->skill_level_7 <= 3) {
                     if (spawn_params[0] > 45.0f) spawn_params[0] = 45;
                     if (spawn_params[0] < -45.0f) spawn_params[0] = -45;
                 } else {
@@ -980,7 +980,7 @@ void IkuObjectUpdateView::update_action_state()
                 MOVE();
                 remaining_hits = 1;
             }
-            if (sequence_time >= 12 && owner_character->byte_60b >= 4 && velocity_y < 0.0 && position_y <= 0.0) {
+            if (sequence_time >= 12 && owner_character->skill_level_7 >= 4 && velocity_y < 0.0 && position_y <= 0.0) {
                 velocity_y = -velocity_y;
                 velocity_x *= 0.5;
             }

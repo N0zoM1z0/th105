@@ -260,7 +260,7 @@ void TenshiObjectUpdateView::update_action_state()
         case 0:
             {
                 MOVE();
-                signed char level = owner_character->byte_604;
+                signed char level = owner_character->skill_level_0;
                 int limit = 20;
                 if (level >= 2) limit = 25;
                 if (level >= 4) limit = 35;
@@ -428,7 +428,7 @@ void TenshiObjectUpdateView::update_action_state()
         case 6:
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = stage_surface_height();
-            if (((owner_character->current_action == 520 || owner_character->current_action == 521) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) || sequence_time >= owner_character->byte_605*20+90) {
+            if (((owner_character->current_action == 520 || owner_character->current_action == 521) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) || sequence_time >= owner_character->skill_level_1*20+90) {
                 select_sequence(7);
                 return;
             }
@@ -714,14 +714,14 @@ void TenshiObjectUpdateView::update_action_state()
                 position_y = owner_character->position_y+work_float_1;
                 if (sequence_time%2 == 0 && work_float_2 < 180.0f) {
                     PACKET(p544, lookup_orientation_sine_quantized_abs(work_float_2)*(-3.0), 0, 1);
-                    if (owner_character->byte_606 >= 4) p544[2] = 5;
+                    if (owner_character->skill_level_2 >= 4) p544[2] = 5;
                     if (work_float_2 <= 90.0f) {
                         spawn_parented(820, (lookup_orientation_cosine_quantized_abs(work_float_2)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(work_float_2)*60.0+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p544), 3);
                     } else {
                         spawn_parented(820, (lookup_orientation_cosine_quantized_abs(work_float_2)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(work_float_2)*60.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p544), 3);
                     }
                     PACKET(p544, lookup_orientation_sine_quantized_abs(work_float_2+180.0)*(-3.0), 0, 1);
-                    if (owner_character->byte_606 >= 4) p544[2] = 5;
+                    if (owner_character->skill_level_2 >= 4) p544[2] = 5;
                     if (work_float_2 <= -90.0f || work_float_2 >= 90.0f) {
                         spawn_parented(820, (lookup_orientation_cosine_quantized_abs(work_float_2+180.0)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(work_float_2+180.0)*60.0+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p544), 3);
                     } else {

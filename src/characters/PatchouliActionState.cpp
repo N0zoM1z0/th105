@@ -11,7 +11,7 @@ void PatchouliActionStateView::dispatch_action_state_vslot28()
         if(owner_fighter->health<=0 || opponent->health<=0)word_7a4=0;
     }
     if(field_7b4>0.0f) {
-        field_7b4=static_cast<float>(field_7b4-(static_cast<double>(0.4f)-byte_606*static_cast<double>(0.05f)));
+        field_7b4=static_cast<float>(field_7b4-(static_cast<double>(0.4f)-skill_level_2*static_cast<double>(0.05f)));
         if(field_7b4<0.0f)field_7b4=0.0f;
         field_6ac=-field_7b4;
         if((opponent->position_x>position_x && opponent->facing==1) ||
@@ -912,7 +912,7 @@ case 500:{
         if(advance())set_action_and_finalize(0);
         if(entry(1)){set_action_and_finalize(0);return;}
         if(!sequence_index && !frame_timer && frame_index==7) {
-            if(byte_604>=3)ground810_emit(15.0f,6.0f);
+            if(skill_level_0>=3)ground810_emit(15.0f,6.0f);
             else ground810_emit(15.0f,0.0f);
             charge_card_gauge(50);counter(200,60);dispatch_character_wave_handle(3);
         }
@@ -931,7 +931,7 @@ case 501:{
         if(advance())set_action_and_finalize(0);
         if(entry(1)){set_action_and_finalize(0);return;}
         if(!sequence_index && !frame_timer && frame_index==7) {
-            if(byte_604>=3)ground810_emit(25.0f,6.0f);
+            if(skill_level_0>=3)ground810_emit(25.0f,6.0f);
             else ground810_emit(25.0f,0.0f);
             charge_card_gauge(50);counter(200,60);dispatch_character_wave_handle(3);
         }
@@ -955,7 +955,7 @@ case 502:{
         if(entry(1)){set_action_and_finalize(9);return;}
         if(entry(2)){set_action_and_finalize(9);return;}
         if(!sequence_index && !frame_timer && frame_index==3) {
-            if(byte_604>=3){float upgraded[3]={60.0f,15.0f,6.0f};spawn_offset(810,40,45.0,upgraded,3);}
+            if(skill_level_0>=3){float upgraded[3]={60.0f,15.0f,6.0f};spawn_offset(810,40,45.0,upgraded,3);}
             else {float ordinary[3]={60.0f,15.0f,0.0f};spawn_offset(810,40,45.0,ordinary,3);}
             counter(200,60);charge_card_gauge(50);dispatch_character_wave_handle(3);
             velocity_x=-6.0f;velocity_y=8.0f;acceleration_y=0.45f;
@@ -979,7 +979,7 @@ case 503:{
         if(entry(1)){set_action_and_finalize(9);return;}
         if(entry(2)){set_action_and_finalize(9);return;}
         if(!sequence_index && !frame_timer && frame_index==3) {
-            if(byte_604>=3){float upgraded[3]={45.0f,15.0f,6.0f};spawn_offset(810,40,45.0,upgraded,3);}
+            if(skill_level_0>=3){float upgraded[3]={45.0f,15.0f,6.0f};spawn_offset(810,40,45.0,upgraded,3);}
             else {float ordinary[3]={45.0f,15.0f,0.0f};spawn_offset(810,40,45.0,ordinary,3);}
             counter(200,60);charge_card_gauge(50);dispatch_character_wave_handle(3);
             velocity_x=-6.0f;velocity_y=8.0f;acceleration_y=0.45f;
@@ -998,7 +998,7 @@ case 505:
             float p[3]={static_cast<float>(patchouli_sine(static_cast<float>(10*sequence_time))*20.0+10.0),18.0f,0.0f};
             spawn_offset(811,66,117.0,p,3);
         }
-        if(sequence_time>=10*(byte_609+4) || (sequence_time>=20 && !work_flag_0)){next_sequence_block();return;}
+        if(sequence_time>=10*(skill_level_5+4) || (sequence_time>=20 && !work_flag_0)){next_sequence_block();return;}
     }
     if(advance())set_action_and_finalize(0);
     if(entry(1)){counter(200,60);charge_card_gauge(50);collision_result=1;dispatch_character_wave_handle(11);}
@@ -1010,7 +1010,7 @@ case 506:
             float p[3]={static_cast<float>(patchouli_sine(static_cast<float>(10*sequence_time))*20.0-45.0),20.0f,0.0f};
             spawn_offset(811,66,117.0,p,3);
         }
-        if(sequence_time>=10*(byte_609+4) || (sequence_time>=20 && !work_flag_0)){next_sequence_block();return;}
+        if(sequence_time>=10*(skill_level_5+4) || (sequence_time>=20 && !work_flag_0)){next_sequence_block();return;}
     }
     if(advance())set_action_and_finalize(0);
     if(entry(1)){counter(200,60);charge_card_gauge(50);collision_result=1;dispatch_character_wave_handle(11);}
@@ -1023,11 +1023,11 @@ case 520:
     {
         float p[3]={0.0f,30.0f,4.0f};
         spawn(815,opponent->position_x,patchouli_surface(opponent),static_cast<unsigned char>(facing),1,p,3);
-        if(byte_605>=3) {
+        if(skill_level_1>=3) {
             p[1]=40.0f;p[2]=4.0f;
             spawn(815,opponent->position_x-100.0,patchouli_surface(opponent),static_cast<unsigned char>(facing),1,p,3);
         }
-        if(byte_605>=4) {
+        if(skill_level_1>=4) {
             p[1]=40.0f;p[2]=4.0f;
             spawn(815,opponent->position_x+100.0,patchouli_surface(opponent),static_cast<unsigned char>(facing),1,p,3);
         }
@@ -1042,11 +1042,11 @@ case 521:
     {
         float p[3]={0.0f,30.0f,4.0f};
         spawn(815,opponent->position_x,patchouli_surface(opponent),static_cast<unsigned char>(facing),1,p,3);
-        if(byte_605>=3) {
+        if(skill_level_1>=3) {
             p[1]=40.0f;p[2]=4.0f;
             spawn(815,opponent->position_x+100.0,patchouli_surface(opponent),static_cast<unsigned char>(facing),1,p,3);
         }
-        if(byte_605>=4) {
+        if(skill_level_1>=4) {
             p[1]=40.0f;p[2]=4.0f;
             spawn(815,opponent->position_x-100.0,patchouli_surface(opponent),static_cast<unsigned char>(facing),1,p,3);
         }
@@ -1057,7 +1057,7 @@ case 525:
     landing();skill_index=6;
     if(advance())set_action_and_finalize(0);
     if(!sequence_index && !frame_timer && frame_index==5) {
-        float p[3]={-10.0f,5.0f,0.0f};if(byte_60a>=4)p[2]=3.0f;
+        float p[3]={-10.0f,5.0f,0.0f};if(skill_level_6>=4)p[2]=3.0f;
         spawn_offset(816,62,118.0,p,3);counter(200,60);charge_card_gauge(50);dispatch_character_wave_handle(12);collision_result=1;
     }
     return;
@@ -1065,7 +1065,7 @@ case 526:
     landing();skill_index=6;
     if(advance())set_action_and_finalize(0);
     if(!sequence_index && !frame_timer && frame_index==5) {
-        float p[3]={-30.0f,5.0f,0.0f};if(byte_60a>=4)p[2]=3.0f;
+        float p[3]={-30.0f,5.0f,0.0f};if(skill_level_6>=4)p[2]=3.0f;
         spawn_offset(816,62,118.0,p,3);counter(200,60);charge_card_gauge(50);dispatch_character_wave_handle(12);collision_result=1;
     }
     return;
@@ -1150,10 +1150,10 @@ case 560:
     if(sequence_index<=1) {
         if(work_short_0==1) {
             float limit;
-            if(byte_607<=3)limit=4.0f;
-            if(byte_607<=2)limit=3.0f;
-            if(byte_607<=0)limit=2.0f;
-            if(byte_607>=4)limit=5.0f;
+            if(skill_level_3<=3)limit=4.0f;
+            if(skill_level_3<=2)limit=3.0f;
+            if(skill_level_3<=0)limit=2.0f;
+            if(skill_level_3>=4)limit=5.0f;
             if(work_short_1%7==0 && work_float_2<=limit) {
                 dispatch_character_wave_handle(work_short_1%7);
                 if(work_float_2==0.0f) {
@@ -1180,10 +1180,10 @@ case 561:
     if(sequence_index<=1) {
         if(work_short_0==1) {
             float limit;
-            if(byte_607<=3)limit=4.0f;
-            if(byte_607<=2)limit=3.0f;
-            if(byte_607<=0)limit=2.0f;
-            if(byte_607>=4)limit=5.0f;
+            if(skill_level_3<=3)limit=4.0f;
+            if(skill_level_3<=2)limit=3.0f;
+            if(skill_level_3<=0)limit=2.0f;
+            if(skill_level_3>=4)limit=5.0f;
             if(work_short_1%7==0 && work_float_2<=limit) {
                 dispatch_character_wave_handle(work_short_1%7);
                 if(work_float_2==0.0f) {
@@ -1298,10 +1298,10 @@ case 580:
     landing();skill_index=4;
     if(work_short_0==1) {
         float limit=4.0f;
-        if(byte_608==4)limit=7.0f;
-        if(byte_608<=3)limit=6.0f;
-        if(byte_608<=2)limit=5.0f;
-        if(byte_608<=0)limit=4.0f;
+        if(skill_level_4==4)limit=7.0f;
+        if(skill_level_4<=3)limit=6.0f;
+        if(skill_level_4<=2)limit=5.0f;
+        if(skill_level_4<=0)limit=4.0f;
         if(work_short_1%5==0 && work_float_2<=limit) {
             float p[4]={0.0f,0.0f,0.0f,static_cast<float>(work_float_2*4.0)};
             spawn(830,
@@ -1322,10 +1322,10 @@ case 581:
     if(work_short_0==1) {
         // Native leaves the scratch cap undefined for skill levels greater than4.
         float limit;
-        if(byte_608==4)limit=7.0f;
-        if(byte_608<=3)limit=6.0f;
-        if(byte_608<=2)limit=5.0f;
-        if(byte_608<=0)limit=4.0f;
+        if(skill_level_4==4)limit=7.0f;
+        if(skill_level_4<=3)limit=6.0f;
+        if(skill_level_4<=2)limit=5.0f;
+        if(skill_level_4<=0)limit=4.0f;
         if(work_short_1%5==0 && work_float_2<=limit) {
             float p[4]={0.0f,0.0f,0.0f,static_cast<float>(work_float_2*4.0)};
             spawn(830,
@@ -1348,7 +1348,7 @@ case 586:
     if(advance())set_action_and_finalize(0);
     if(!sequence_index && !frame_timer && frame_index==3) {
         layout(5.0f);dispatch_character_wave_handle(17);float p[3];p[0]=-95.0f;p[1]=100.0f;
-        if(byte_60d>=4) {
+        if(skill_level_9>=4) {
             p[2]=3.0f;spawn_offset(831,-110,-480.0,p,3);
             int direction=static_cast<unsigned char>(-static_cast<unsigned char>(facing));
             float y=static_cast<float>(position_y-480.0);

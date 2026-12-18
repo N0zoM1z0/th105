@@ -121,7 +121,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         return;
     case 816:
         remaining_hits = 0;
-        if (owner_character->byte_609 >= 3)
+        if (owner_character->skill_level_5 >= 3)
             remaining_hits = 1;
         int_180 = 0;
         skill_index = 5;

@@ -358,7 +358,7 @@ void SuikaObjectUpdateView::update_action_state()
                         collision_result = 0;
                         ++remaining_hits;
                     }
-                    if (sequence_time == 6 && owner_character->byte_605 >= 4) {
+                    if (sequence_time == 6 && owner_character->skill_level_1 >= 4) {
                         float packet[3] = {
                             0.0f, 0.0f, 3.0f
                         }
@@ -398,7 +398,7 @@ void SuikaObjectUpdateView::update_action_state()
                         collision_result = 0;
                         ++remaining_hits;
                     }
-                    if (sequence_time == 6 && owner_character->byte_605 >= 4) {
+                    if (sequence_time == 6 && owner_character->skill_level_1 >= 4) {
                         float packet[3] = {
                             0.0f, 0.0f, 4.0f
                         }
@@ -555,7 +555,7 @@ void SuikaObjectUpdateView::update_action_state()
                 if (sequence_time >= 40) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
-                    work_short_1 = static_cast<short>(20*(owner_character->byte_607+3));
+                    work_short_1 = static_cast<short>(20*(owner_character->skill_level_3+3));
                     next_sequence_block();
                     owner_character->dispatch_character_wave_handle(15);
                     scale_x = 0.0f;
@@ -886,7 +886,7 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         spawn_parented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
-                    if (sequence_time >= 15*(3-(owner_character->byte_608 >= 4))) {
+                    if (sequence_time >= 15*(3-(owner_character->skill_level_4 >= 4))) {
                         float packet[3] = {
                             0.0f, 0.0f, 12.0f
                         }
@@ -939,7 +939,7 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         spawn_parented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
-                    if (sequence_time >= 20*(3-(owner_character->byte_608 >= 4))) {
+                    if (sequence_time >= 20*(3-(owner_character->skill_level_4 >= 4))) {
                         float packet[3] = {
                             0.0f, 0.0f, 12.0f
                         }
@@ -1366,12 +1366,12 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
-                    signed char level = owner_character->byte_60b;
+                    signed char level = owner_character->skill_level_7;
                     if (level <= 2) {
                         if (sequence_time%5 == 0) {
                             float packet[3];
                             packet[0] = RF(360);
-                            packet[1] = static_cast<float>(owner_character->byte_60b*1.5+13.0);
+                            packet[1] = static_cast<float>(owner_character->skill_level_7*1.5+13.0);
                             packet[2] = 7.0f;
                             spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                         }
@@ -1379,14 +1379,14 @@ void SuikaObjectUpdateView::update_action_state()
                         if (sequence_time%4 == 0) {
                             float packet[3];
                             packet[0] = RF(360);
-                            packet[1] = static_cast<float>(owner_character->byte_60b*1.5+13.0);
+                            packet[1] = static_cast<float>(owner_character->skill_level_7*1.5+13.0);
                             packet[2] = 7.0f;
                             spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                         }
                     } else if (sequence_time%3 == 0) {
                         float packet[3];
                         packet[0] = RF(360);
-                        packet[1] = static_cast<float>(owner_character->byte_60b*1.5+13.0);
+                        packet[1] = static_cast<float>(owner_character->skill_level_7*1.5+13.0);
                         packet[2] = 7.0f;
                         spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
@@ -1577,7 +1577,7 @@ void SuikaObjectUpdateView::update_action_state()
                     packet[0] = -130.0f;
                     packet[1] = 12.0f;
                     spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
-                    if (owner_character->byte_60d >= 4) {
+                    if (owner_character->skill_level_9 >= 4) {
                         packet[0] = -150.0f;
                         packet[1] = 11.0f;
                         spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);

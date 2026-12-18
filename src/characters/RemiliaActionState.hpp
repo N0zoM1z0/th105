@@ -94,13 +94,13 @@ public:
     unsigned char pad_4b0[0x8];
     int weather;
     unsigned char pad_4bc[0x149];
-    signed char byte_605;
+    signed char skill_level_1;
     unsigned char pad_606[0x3];
-    signed char byte_609;
-    signed char byte_60a;
-    signed char byte_60b;
+    signed char skill_level_5;
+    signed char skill_level_6;
+    signed char skill_level_7;
     unsigned char pad_60c[0x1];
-    signed char byte_60d;
+    signed char skill_level_9;
     unsigned char pad_60e[0x47];
     unsigned char byte_655;
     unsigned char pad_656[0x5e];
@@ -266,7 +266,7 @@ public:
     }
     __forceinline void ring815(float speed, bool charged) {
         dispatch_character_wave_handle(11); collision_result = 1; counter(200, 120); charge_card_gauge(50);
-        switch (byte_605) { case 0: work_float_1 = charged ? 5.0f : 3.0f; break; case 1: case 2: case 3: work_float_1 = charged ? 6.0f : 4.0f; break; case 4: work_float_1 = charged ? 7.0f : 5.0f; break; }
+        switch (skill_level_1) { case 0: work_float_1 = charged ? 5.0f : 3.0f; break; case 1: case 2: case 3: work_float_1 = charged ? 6.0f : 4.0f; break; case 4: work_float_1 = charged ? 7.0f : 5.0f; break; }
         float p[4]; for (float n = 0.0f; static_cast<double>(n) < work_float_1; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(360.0 * n / work_float_1); p[1] = speed; p[2] = 0.0f; p[3] = static_cast<float>(n * 5.0 + 60.0); spawn_offset(815, 40, 102.0, p, 4); }
         p[2] = 2.0f; spawn_offset(815, 40, 102.0, p, 3); p[2] = 3.0f; spawn_offset(815, 40, 102.0, p, 3);
     }
@@ -280,7 +280,7 @@ public:
     }
     __forceinline void ground816(int &control) {
         landing(); skill_index = 5; if (!control) work_flag_0 = 0;
-        if (sequence_index == 2 && (sequence_time >= 10 * (byte_609 + 1) || !work_flag_0)) { next_sequence_block(); return; }
+        if (sequence_index == 2 && (sequence_time >= 10 * (skill_level_5 + 1) || !work_flag_0)) { next_sequence_block(); return; }
         if (advance()) set_action_and_finalize(0); if (entry(1)) { float p[4] = {0.0f, 0.0f, 0.0f, 0.0f}; spawn_offset(816, 20, 100.0, p, 4); p[2] = 1.0f; spawn_offset(816, 20, 100.0, p, 4); dispatch_character_wave_handle(16); counter(200, 120); charge_card_gauge(50); }
     }
     __forceinline void fan817(double offset, bool charged) {
@@ -295,7 +295,7 @@ public:
                     facing, 1, p, 4);
             }
         } else {
-            for (float n = 0.0f; n < byte_60d + 1; n = static_cast<float>(n + 1.0)) {
+            for (float n = 0.0f; n < skill_level_9 + 1; n = static_cast<float>(n + 1.0)) {
                 p[0] = offset == 0.0 ? static_cast<float>(work_float_2 - n * 6.0) : static_cast<float>(work_float_2 - n * 6.0 - offset); p[1] = 35.0f; p[2] = 0.0f;
                 spawn(817,
                     static_cast<float>((remilia_cosine(-p[0]) * 200.0 - 120.0) * facing + position_x),
@@ -314,7 +314,7 @@ public:
     }
     __forceinline void ground821(float angle) {
         landing(); skill_index = 6; if (advance()) set_action_and_finalize(0);
-        if (!sequence_index && !frame_timer && frame_index == 2) { charge_card_gauge(50); counter(200, 120); collision_result = 1; float p[3] = {angle, 20.0f, 4.0f}; if (byte_60a <= 3) p[2] = 3.0f; if (byte_60a <= 1) p[2] = 0.0f; spawn_offset(821, 110, 227.0, p, 3);
+        if (!sequence_index && !frame_timer && frame_index == 2) { charge_card_gauge(50); counter(200, 120); collision_result = 1; float p[3] = {angle, 20.0f, 4.0f}; if (skill_level_6 <= 3) p[2] = 3.0f; if (skill_level_6 <= 1) p[2] = 0.0f; spawn_offset(821, 110, 227.0, p, 3);
             p[0] = 0.0f; p[1] = 0.5f; p[2] = 2.0f; spawn(821, static_cast<float>(80 * facing + static_cast<double>(position_x)), position_y, facing, -1, p, 3); dispatch_character_wave_handle(23); }
     }
     __forceinline void diving826(float vx) {
@@ -332,8 +332,8 @@ public:
                     else spawn(826, position_x, position_y, facing, -1, p, 3);
                 }
                 p[0] = 0.0f; p[1] = 50.0f; p[2] = 6.0f;
-                if (byte_60b <= 3) { p[1] = 42.5f; p[2] = 4.0f; }
-                if (byte_60b <= 1) { p[1] = 35.0f; p[2] = 4.0f; }
+                if (skill_level_7 <= 3) { p[1] = 42.5f; p[2] = 4.0f; }
+                if (skill_level_7 <= 1) { p[1] = 35.0f; p[2] = 4.0f; }
                 spawn(826, static_cast<float>(50 * facing + static_cast<double>(position_x)), position_y, facing, 1, p, 3);
                 spawn(826, static_cast<float>(50 * facing + static_cast<double>(position_x)), position_y, static_cast<signed char>(-facing), 1, p, 3);
             }
@@ -455,11 +455,11 @@ TH105_REMILIA_CHECK(melee_invulnerable_time, 0x4a8);
 TH105_REMILIA_CHECK(bullet_invulnerable_time, 0x4ac);
 TH105_REMILIA_CHECK(graze_time, 0x4ae);
 TH105_REMILIA_CHECK(weather, 0x4b8);
-TH105_REMILIA_CHECK(byte_605, 0x605);
-TH105_REMILIA_CHECK(byte_609, 0x609);
-TH105_REMILIA_CHECK(byte_60a, 0x60a);
-TH105_REMILIA_CHECK(byte_60b, 0x60b);
-TH105_REMILIA_CHECK(byte_60d, 0x60d);
+TH105_REMILIA_CHECK(skill_level_1, 0x605);
+TH105_REMILIA_CHECK(skill_level_5, 0x609);
+TH105_REMILIA_CHECK(skill_level_6, 0x60a);
+TH105_REMILIA_CHECK(skill_level_7, 0x60b);
+TH105_REMILIA_CHECK(skill_level_9, 0x60d);
 TH105_REMILIA_CHECK(byte_655, 0x655);
 TH105_REMILIA_CHECK(input_horizontal, 0x6b4);
 TH105_REMILIA_CHECK(input_vertical, 0x6b8);

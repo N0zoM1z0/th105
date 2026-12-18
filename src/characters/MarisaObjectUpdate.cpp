@@ -528,7 +528,7 @@ case 817: {
         }
         WAVE(31);
         float packet[3];packet[0]=0.0f;packet[1]=0.0f;
-        packet[2]=owner_character->byte_60d>=4?6.0f:1.0f;
+        packet[2]=owner_character->skill_level_9>=4?6.0f:1.0f;
         spawn_unparented(817,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
         packet[2]=2.0f;
         spawn_unparented(817,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
@@ -542,7 +542,7 @@ case 817: {
         RETIRE();
     }
     case 1: case 6:
-        if(remaining_hits>0 && sequence_time<=20*((owner_character->byte_60d>=4)+3)) {
+        if(remaining_hits>0 && sequence_time<=20*((owner_character->skill_level_9>=4)+3)) {
             if(collision_result==6) {collision_result=0;++remaining_hits;}
             if(collision_result) {
                 if(++work_short_0>=10) {work_short_0=0;collision_result=0;}
@@ -608,8 +608,8 @@ case 820: {
             emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
             emit_effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
             packet[2]=8.0f;
-            if(owner_character->byte_606>=2) packet[2]=9.0f;
-            if(owner_character->byte_606>=4) packet[2]=10.0f;
+            if(owner_character->skill_level_2>=2) packet[2]=9.0f;
+            if(owner_character->skill_level_2>=4) packet[2]=10.0f;
             SPAWN_OWNED(820,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             packet[2]=6.0f;
             SPAWN_OWNED(820,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
@@ -627,7 +627,7 @@ case 820: {
         break;
     }
     case 2:
-        if(sequence_time==5 && owner_character->byte_606>=1) {
+        if(sequence_time==5 && owner_character->skill_level_2>=1) {
             float packet[3];
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
             SPAWN_OWNED(820,static_cast<float>(position_x-100.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
@@ -654,7 +654,7 @@ case 820: {
                 SPAWN_OWNED(820,static_cast<float>(position_x+100.0),position_y,static_cast<unsigned char>(facing),static_cast<unsigned char>(work_short_0),packet,3);
             }
         }
-        if(sequence_time==10 && owner_character->byte_606>=4) {
+        if(sequence_time==10 && owner_character->skill_level_2>=4) {
             float packet[3];
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
             SPAWN_OWNED(820,static_cast<float>(position_x-200.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
@@ -790,16 +790,16 @@ case 821: {
         position_x=facing*velocity_x+position_x;
     }
     if(sequence_index==3) {
-        signed char level=owner_character->byte_60a;
+        signed char level=owner_character->skill_level_6;
         int limit=2;
         if(level>=2) limit=3;
         if(level>=4) ++limit;
         if(sequence_time%6==0 && work_short_0<=limit) {
             WAVE(27);
             float packet[2]={5.0f,9.0f};
-            if(owner_character->byte_60a>=2) packet[1]=11.0f;
-            if(owner_character->byte_60a>=3) packet[1]=13.0f;
-            if(owner_character->byte_60a>=4) packet[1]=18.0f;
+            if(owner_character->skill_level_6>=2) packet[1]=11.0f;
+            if(owner_character->skill_level_6>=3) packet[1]=13.0f;
+            if(owner_character->skill_level_6>=4) packet[1]=18.0f;
             spawn_unparented(821,static_cast<float>(20*sequence_time*facing+position_x),position_y,static_cast<unsigned char>(facing),1,packet,2);
             ++work_short_0;
         }
@@ -886,7 +886,7 @@ case 822: {
             if(++work_short_1>=60) {work_short_1=0;work_short_0=4;}
         }
         else if(state==4) {
-            int level=owner_character->byte_60e;
+            int level=owner_character->skill_level_10;
             if(work_short_1%(2*(10-level))==0 && work_short_2<level+2) {
                 ++work_short_2;
                 WAVE(33);

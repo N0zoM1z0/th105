@@ -46,7 +46,7 @@ public:
     unsigned char unknown_185[0x2f9];
     unsigned char landing_slide;
     unsigned char unknown_47f[0x18a];
-    signed char field_609;
+    signed char skill_level_5;
     unsigned char unknown_60a[0x126];
     short work_short_0;
     short work_short_1;
@@ -89,7 +89,7 @@ typedef char CheckYoumu_phase_index_184[
 typedef char CheckYoumu_field_47e[
     offsetof(YoumuFighterActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckYoumu_field_609[
-    offsetof(YoumuFighterActionEntryView, field_609) == 0x609 ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, skill_level_5) == 0x609 ? 1 : -1];
 typedef char CheckYoumu_field_730[
     offsetof(YoumuFighterActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckYoumu_field_732[

@@ -988,7 +988,7 @@ case 520:
     if(!sequence_index && !frame_timer && frame_index==6) {
         float p[3]={90.0f,30.0f,0.0f};
         spawn(815,static_cast<float>(position_x-static_cast<float>(150*facing)),1000.0f,static_cast<unsigned char>(facing),1,p,3);
-        if(byte_605>=4) {
+        if(skill_level_1>=4) {
             int direction=static_cast<unsigned char>(facing);
             float x=static_cast<float>(150*static_cast<signed char>(direction)+static_cast<double>(position_x));
             spawn(815,x,1000.0f,direction,1,p,3);
@@ -1001,7 +1001,7 @@ case 521:
     if(!sequence_index && !frame_timer && frame_index==6) {
         float p[3]={90.0f,30.0f,0.0f};
         spawn(815,static_cast<float>(static_cast<double>(150*facing)+position_x),1000.0f,static_cast<unsigned char>(facing),1,p,3);
-        if(byte_605>=4) {
+        if(skill_level_1>=4) {
             int direction=static_cast<unsigned char>(facing);
             float x=static_cast<float>(position_x-static_cast<float>(150*static_cast<signed char>(direction)));
             spawn(815,x,1000.0f,direction,1,p,3);
@@ -1019,9 +1019,9 @@ case 525:
                   tenshi_sine(-p[0])*(p[1]*0.25)+position_y,static_cast<unsigned char>(facing),1,p,3);
             ++field_834;
         }
-        word_82e=static_cast<short>(60*(byte_609+2));counter(200,45);charge_card_gauge(50);dispatch_character_wave_handle(16);
+        word_82e=static_cast<short>(60*(skill_level_5+2));counter(200,45);charge_card_gauge(50);dispatch_character_wave_handle(16);
     }
-    if(frame_index>=6)word_82e=static_cast<short>(60*(byte_609+2));
+    if(frame_index>=6)word_82e=static_cast<short>(60*(skill_level_5+2));
     return;
 case 526:
     landing();skill_index=5;if(advance())set_action_and_finalize(0);
@@ -1138,11 +1138,11 @@ case 560:
     if(ENTRY(3)){set_action_and_finalize(0);return;}
     if(!sequence_index && !frame_timer && frame_index==1) {
         counter(200,120);charge_card_gauge(50);velocity_x=10.0f;
-        if(byte_607>=2)velocity_x=11.5f;if(byte_607>=4)velocity_x=13.0f;
+        if(skill_level_3>=2)velocity_x=11.5f;if(skill_level_3>=4)velocity_x=13.0f;
         dispatch_character_wave_handle(19);effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     if(sequence_index==1) {
-        if(byte_607>=4)dash825();
+        if(skill_level_3>=4)dash825();
         float delta=position_x-opponent->position_x;
         float distance=static_cast<float>(fabs(static_cast<double>(delta)));
         if(distance<=200.0f) {
@@ -1152,7 +1152,7 @@ case 560:
     }
     if(sequence_index==2 && !frame_timer) {
         if(frame_index==1)dispatch_character_wave_handle(14);
-        if(!frame_timer && frame_index==2 && byte_607>=4) {
+        if(!frame_timer && frame_index==2 && skill_level_3>=4) {
         float p[3];p[1]=20.0f;p[2]=3.0f;
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
             p[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*45.0);
@@ -1179,11 +1179,11 @@ case 561:
     if(ENTRY(3)){set_action_and_finalize(0);return;}
     if(!sequence_index && !frame_timer && frame_index==1) {
         counter(200,120);charge_card_gauge(50);velocity_x=15.0f;
-        if(byte_607>=2)velocity_x=17.0f;if(byte_607>=4)velocity_x=19.0f;
+        if(skill_level_3>=2)velocity_x=17.0f;if(skill_level_3>=4)velocity_x=19.0f;
         dispatch_character_wave_handle(19);effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     if(sequence_index==1) {
-        if(byte_607>=4)dash825();
+        if(skill_level_3>=4)dash825();
         float delta=position_x-opponent->position_x;
         float distance=static_cast<float>(fabs(static_cast<double>(delta)));
         if(distance<=200.0f) {
@@ -1193,7 +1193,7 @@ case 561:
     }
     if(sequence_index==2 && !frame_timer) {
         if(frame_index==1)dispatch_character_wave_handle(14);
-        if(!frame_timer && frame_index==2 && byte_607>=4) {
+        if(!frame_timer && frame_index==2 && skill_level_3>=4) {
         float p[3];p[1]=20.0f;p[2]=3.0f;
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
             p[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*45.0);

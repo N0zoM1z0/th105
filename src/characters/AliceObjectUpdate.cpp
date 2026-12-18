@@ -190,7 +190,7 @@ case 805: {
     }
     if(advance_frame()) --lifetime_330;
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==5) {
-        unsigned char level=static_cast<unsigned char>(owner_character->byte_607);short maximum=1;if(level==2 || owner_character->byte_60f==2) maximum=2;if(level==3 || owner_character->byte_60f==3) maximum=2;if(level==4 || owner_character->byte_60f==4) maximum=3;
+        unsigned char level=static_cast<unsigned char>(owner_character->skill_level_3);short maximum=1;if(level==2 || owner_character->skill_level_11==2) maximum=2;if(level==3 || owner_character->skill_level_11==3) maximum=2;if(level==4 || owner_character->skill_level_11==4) maximum=3;
         short index=owner_character->word_7a6;if(index<=maximum) {word_388=index;++owner_character->word_7a6;owner_character->doll_x_7b0[word_388]=position_x;owner_character->doll_y_7c0[word_388]=position_y;select_sequence(8);}
     }return;
 }
@@ -227,7 +227,7 @@ case 810: {
     if(sequence_index==1) {
         if(sequence_time==0) {float packet[3]={0.0f,0.0f,5.0f};spawn_parented(810,position_x,position_y,facing,1,packet,3);}if(sequence_time%15==0) owner_character->dispatch_character_wave_handle(4);advance_six(0);if(round_damage>0) {select_sequence(3);return;}
         if(collision_result!=0 && ++work_short_0>=4) {work_short_0=0;collision_result=0;}
-        if(sequence_time>=10*(owner_character->byte_604+8) || remaining_hits<=0) {next_sequence_block();draw_layer = -1;if(position_x-owner_character->position_x>0.0f) facing=-1;if(position_x-owner_character->position_x<0.0f) facing=1;return;}
+        if(sequence_time>=10*(owner_character->skill_level_0+8) || remaining_hits<=0) {next_sequence_block();draw_layer = -1;if(position_x-owner_character->position_x>0.0f) facing=-1;if(position_x-owner_character->position_x<0.0f) facing=1;return;}
     }
     if(sequence_index==2) {if(update_owner_tracking_and_proximity()) return;position_x=velocity_x+position_x;position_y=velocity_y+position_y;}
     if(sequence_index==3) {if(velocity_x>5.0f) velocity_x=5.0f;if(velocity_x<-5.0f) velocity_x=-5.0f;if(velocity_y>5.0f) velocity_y=5.0f;if(velocity_y<-5.0f) velocity_y=-5.0f;velocity_y-=0.5;position_x=velocity_x+position_x;position_y+=velocity_y;rotation_z+=15.0;if(color_alpha<20) RETIRE();color_alpha-=20;}
@@ -247,7 +247,7 @@ case 811: {
         if(emit_repeated(0,1,3) || health<=-500) select_sequence(1);
         if(sequence_time==0) {float packet[3]={0.0f,0.0f,3.0f};spawn_parented(811,position_x,position_y,facing,1,packet,3);}advance_six(0);
         if(work_short_0==0) {spawn_params[1]-=0.5;if(spawn_params[1]<0.0f) {spawn_params[1]=0.0f;work_short_0=1;}sprite_state.set_components(spawn_params[0],spawn_params[1]);MOVE();}
-        if(work_short_0==1 && ++work_short_1>=30) {if(owner_character->byte_608>=3) {remaining_hits=1;collision_result=0;}work_short_0=2;}
+        if(work_short_0==1 && ++work_short_1>=30) {if(owner_character->skill_level_4>=3) {remaining_hits=1;collision_result=0;}work_short_0=2;}
         if(work_short_0==2) {
             spawn_params[0]=-atan2_degrees(static_cast<float>(owner_character->position_y+100.0-position_y),owner_character->position_x-position_x);spawn_params[1]+=0.5;if(work_float_0>20.0f) work_float_0=20.0f;sprite_state.set_components(spawn_params[0],spawn_params[1]);AliceUpdateOwnerView *owner=owner_character;position_x=velocity_x+position_x;nextY=velocity_y+position_y;position_y=nextY;if(absolute_scalar_float(owner->position_x-position_x)<20.0f && absolute_scalar_float(static_cast<float>(owner->position_y+100.0-nextY))<20.0f) RETIRE();
         }
@@ -307,8 +307,8 @@ case 817: {
     case 1: {
         if((owner_character->current_action==530 || owner_character->current_action==531) && owner_character->sequence_index==0 && owner_character->frame_index==0) {select_sequence(6);velocity_x=0.0f;velocity_y=7.5f;return;}
         if(emit_repeated(0,3,5)) RETIRE();velocity_x=2.0f;velocity_y=0.0f;if(position_y>stage_surface_height()) {select_sequence(0);return;}
-        if(owner_character->byte_60d>=2 && work_short_0==0) {AliceUpdateOwnerView *target = opponent;double dx=(target->position_x-static_cast<double>(position_x))*facing;if(dx<=200.0 && dx>=0.0 && target->position_y>position_y) {
-            work_short_0=1;select_sequence(7);velocity_x=4.0f;velocity_y=static_cast<float>((static_cast<double>(owner_character->byte_60d)-2.0)*4.0+7.0);return;
+        if(owner_character->skill_level_9>=2 && work_short_0==0) {AliceUpdateOwnerView *target = opponent;double dx=(target->position_x-static_cast<double>(position_x))*facing;if(dx<=200.0 && dx>=0.0 && target->position_y>position_y) {
+            work_short_0=1;select_sequence(7);velocity_x=4.0f;velocity_y=static_cast<float>((static_cast<double>(owner_character->skill_level_9)-2.0)*4.0+7.0);return;
         }}
         if((square_float_value(position_x-opponent->position_x)<=2500.0 && square_float_value(position_y-opponent->position_y)<=10000.0) || position_y<stage_surface_height() || health<0) {
             publish_battle_layout_scalar(10.0f);select_sequence(6);render_to_battle=0;float packet[3]={0.0f,0.0f,2.0f};spawn_unparented(817,position_x,position_y,facing,1,packet,3);owner_character->dispatch_character_wave_handle(6);position_y=stage_surface_height();velocity_y=12.0f;velocity_x=-10.0f;return;
@@ -337,8 +337,8 @@ case 817: {
     }
     case 10: {
         if((owner_character->current_action==530 || owner_character->current_action==531) && owner_character->sequence_index==0 && owner_character->frame_index==0) {select_sequence(6);velocity_x=0.0f;velocity_y=7.5f;return;}
-        if(emit_repeated(0,3,5)) RETIRE();velocity_x=static_cast<float>(owner_character->byte_60d+3.0);velocity_y=0.0f;if(position_y>stage_surface_height()) {select_sequence(0);return;}
-        if(owner_character->byte_60d>=2) {AliceUpdateOwnerView *target = opponent;double dx=(target->position_x-static_cast<double>(position_x))*facing;if(dx<=200.0 && dx>=0.0 && target->position_y<=position_y) {
+        if(emit_repeated(0,3,5)) RETIRE();velocity_x=static_cast<float>(owner_character->skill_level_9+3.0);velocity_y=0.0f;if(position_y>stage_surface_height()) {select_sequence(0);return;}
+        if(owner_character->skill_level_9>=2) {AliceUpdateOwnerView *target = opponent;double dx=(target->position_x-static_cast<double>(position_x))*facing;if(dx<=200.0 && dx>=0.0 && target->position_y<=position_y) {
             select_sequence(8);emit_effect(1,position_x,position_y,facing,1);owner_character->dispatch_indexed_event_member(1);velocity_x+=3.0;velocity_y=4.0f;return;
         }}
         if((square_float_value(position_x-opponent->position_x)<=2500.0 && square_float_value(position_y-opponent->position_y)<=10000.0) || position_y<stage_surface_height() || health<0) {
@@ -383,7 +383,7 @@ case 825: {
         AliceUpdateOwnerView *target = opponent;work_float_2=-atan2_degrees(static_cast<float>(target->position_y+100.0-position_y),static_cast<float>((target->position_x-static_cast<double>(position_x))*facing));sprite_state.set_components(work_float_2,2.0f);
         if(sequence_time==0) {float packet[3]={0.0f,0.0f,5.0f};spawn_parented(825,position_x,position_y,facing,1,packet,3);}if(sequence_time%15==0) owner_character->dispatch_character_wave_handle(4);advance_six(0);if(round_damage>0) {select_sequence(3);return;}
         if(collision_result!=0 && ++work_short_0>=4) {work_short_0=0;collision_result=0;}
-        if(sequence_time>=5*(owner_character->byte_607+18) || remaining_hits<=0) {next_sequence_block();draw_layer = -1;if(position_x-owner_character->position_x>0.0f) facing=-1;if(position_x-owner_character->position_x<0.0f) facing=1;return;}
+        if(sequence_time>=5*(owner_character->skill_level_3+18) || remaining_hits<=0) {next_sequence_block();draw_layer = -1;if(position_x-owner_character->position_x>0.0f) facing=-1;if(position_x-owner_character->position_x<0.0f) facing=1;return;}
         position_x=static_cast<float>(velocity_x*static_cast<double>(facing)+position_x);position_y=velocity_y+position_y;
     }
     if(sequence_index==2) {if(update_owner_tracking_and_proximity()) return;position_x=velocity_x+position_x;position_y=velocity_y+position_y;}

@@ -211,9 +211,9 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             MOVE();
             remaining_hits = 3;
-            if (owner_character->byte_60c >= 2)
+            if (owner_character->skill_level_8 >= 2)
                 remaining_hits = 4;
-            if (owner_character->byte_60c >= 4)
+            if (owner_character->skill_level_8 >= 4)
                 remaining_hits = 5;
             payload[0] = rotation_z;
             payload[1] = 0;

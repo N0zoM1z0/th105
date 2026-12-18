@@ -228,7 +228,7 @@ public:
     __forceinline void skill_cost(int wave) {counter(200,120);charge_card_gauge(50);dispatch_character_wave_handle(wave);}
     __forceinline void shot811(float mode,float extra) {
         float p[3]={0.0f,0.0f,mode};spawn(811,position_x,position_y,ufacing(),1,p,3);
-        if(byte_608>=4){p[2]=extra;spawn(811,position_x,position_y,ufacing(),1,p,3);}skill_cost(16);
+        if(skill_level_4>=4){p[2]=extra;spawn(811,position_x,position_y,ufacing(),1,p,3);}skill_cost(16);
     }
     __forceinline void ground811(float mode,float extra) {
         landing();skill_index=4;if(advance())set_action_and_finalize(0);if(entry(1)){set_action_and_finalize(0);return;}
@@ -237,7 +237,7 @@ public:
     __forceinline void stream815(double speed) {
         landing();skill_index=1;
         if(work_short_0==1){
-            int limit=5;if(byte_605>=2)limit=6;if(byte_605>=4)limit=8;
+            int limit=5;if(skill_level_1>=2)limit=6;if(skill_level_1>=4)limit=8;
             if(work_short_1<limit){
                 if(!(work_short_2%3)){float p[3];p[0]=static_cast<float>(-80.0-static_cast<double>(static_cast<float>(komachi_random(20))));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(50)))*static_cast<double>(0.1f)+speed);p[2]=0.0f;
                     spawn(815,static_cast<float>(113*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,p,3);++work_short_1;}
@@ -271,7 +271,7 @@ public:
         if(sequence_index==1 && !frame_timer && frame_index==4)pair821(2.0f);
     }
     __forceinline void accelerate822() {
-        work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.2f));double limit=byte_60e*1.5+4.0;
+        work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.2f));double limit=skill_level_10*1.5+4.0;
         if(limit<work_float_0)work_float_0=static_cast<float>(limit);
     }
     __forceinline void publish822() {
@@ -304,9 +304,9 @@ public:
     __forceinline void ground825(int &control) {
         landing();skill_index=3;if(sequence_index<2 && !control)work_flag_0=0;
         if(work_short_0==1){
-            if(!sequence_index){if(!(work_short_1%6)){collision_result=1;if(work_short_2<(byte_607>=4)+3)primary825();}}
+            if(!sequence_index){if(!(work_short_1%6)){collision_result=1;if(work_short_2<(skill_level_3>=4)+3)primary825();}}
             else if(!(work_short_1%6)){
-                collision_result=1;int high=byte_607>=4;
+                collision_result=1;int high=skill_level_3>=4;
                 if(work_short_2<high+3)primary825();
                 else if(work_short_3<high+2){dispatch_character_wave_handle(14);float p[3]={static_cast<float>(work_float_2-work_short_3*25.0+12.5),7.0f,0.0f};spawn_offset(825,90,180.0,p,3);++work_short_3;}
             }++work_short_1;
@@ -417,16 +417,16 @@ public:
     unsigned char unknown_55b;
     std::deque<FighterSequenceSlot> cards_55c;
     unsigned char unknown_570[0x95];
-    signed char byte_605;
-    unsigned char byte_606;
-    signed char byte_607;
-    signed char byte_608;
-    signed char byte_609;
-    unsigned char byte_60a;
+    signed char skill_level_1;
+    unsigned char skill_level_2;
+    signed char skill_level_3;
+    signed char skill_level_4;
+    signed char skill_level_5;
+    unsigned char skill_level_6;
     unsigned char unknown_60b;
-    signed char byte_60c;
+    signed char skill_level_8;
     unsigned char unknown_60d;
-    signed char byte_60e;
+    signed char skill_level_10;
     unsigned char unknown_60f[0x35];
     int field_644;
     int field_648;
@@ -505,14 +505,14 @@ typedef char check_komachi_word_4ae[offsetof(KomachiActionStateView,graze_time)=
 typedef char check_komachi_field_4b8[offsetof(KomachiActionStateView,weather)==0x4b8?1:-1];
 typedef char check_komachi_byte_55a[offsetof(KomachiActionStateView,hand_count)==0x55a?1:-1];
 typedef char check_komachi_cards_55c[offsetof(KomachiActionStateView,cards_55c)==0x55c?1:-1];
-typedef char check_komachi_byte_605[offsetof(KomachiActionStateView,byte_605)==0x605?1:-1];
-typedef char check_komachi_byte_606[offsetof(KomachiActionStateView,byte_606)==0x606?1:-1];
-typedef char check_komachi_byte_607[offsetof(KomachiActionStateView,byte_607)==0x607?1:-1];
-typedef char check_komachi_byte_608[offsetof(KomachiActionStateView,byte_608)==0x608?1:-1];
-typedef char check_komachi_byte_609[offsetof(KomachiActionStateView,byte_609)==0x609?1:-1];
-typedef char check_komachi_byte_60a[offsetof(KomachiActionStateView,byte_60a)==0x60a?1:-1];
-typedef char check_komachi_byte_60c[offsetof(KomachiActionStateView,byte_60c)==0x60c?1:-1];
-typedef char check_komachi_byte_60e[offsetof(KomachiActionStateView,byte_60e)==0x60e?1:-1];
+typedef char check_komachi_byte_605[offsetof(KomachiActionStateView,skill_level_1)==0x605?1:-1];
+typedef char check_komachi_byte_606[offsetof(KomachiActionStateView,skill_level_2)==0x606?1:-1];
+typedef char check_komachi_byte_607[offsetof(KomachiActionStateView,skill_level_3)==0x607?1:-1];
+typedef char check_komachi_byte_608[offsetof(KomachiActionStateView,skill_level_4)==0x608?1:-1];
+typedef char check_komachi_byte_609[offsetof(KomachiActionStateView,skill_level_5)==0x609?1:-1];
+typedef char check_komachi_byte_60a[offsetof(KomachiActionStateView,skill_level_6)==0x60a?1:-1];
+typedef char check_komachi_byte_60c[offsetof(KomachiActionStateView,skill_level_8)==0x60c?1:-1];
+typedef char check_komachi_byte_60e[offsetof(KomachiActionStateView,skill_level_10)==0x60e?1:-1];
 typedef char check_komachi_field_644[offsetof(KomachiActionStateView,field_644)==0x644?1:-1];
 typedef char check_komachi_field_648[offsetof(KomachiActionStateView,field_648)==0x648?1:-1];
 typedef char check_komachi_field_654[offsetof(KomachiActionStateView,field_654)==0x654?1:-1];

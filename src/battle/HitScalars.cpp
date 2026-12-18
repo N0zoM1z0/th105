@@ -19,7 +19,7 @@ float AttackCandidate::calculate_forwarded_quantity()
 
     if (skill_index >= 0 && skill_index < 0x20) {
         result =
-            ((static_cast<float>(owner_fighter->scalar_modifier_table_604[
+            ((static_cast<float>(owner_fighter->skill_levels[
                   skill_index]) / 10.0f) + 1.0f) * result;
     }
 
@@ -67,7 +67,7 @@ float AttackCandidate::calculate_base_hit_quantity()
 
     if (skill_index >= 0 && skill_index < 0x20) {
         result =
-            ((static_cast<float>(owner_fighter->scalar_modifier_table_604[
+            ((static_cast<float>(owner_fighter->skill_levels[
                   skill_index]) / 10.0f) + 1.0f) * result;
     }
 

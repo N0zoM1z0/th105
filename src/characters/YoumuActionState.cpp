@@ -127,7 +127,7 @@ public:
     unsigned char pad_4bc[0x14];
     float card_gain_multiplier;
     unsigned char pad_4d4[0x134];
-    signed char byte_608;
+    signed char skill_level_4;
     unsigned char pad_609[0x4c];
     unsigned char byte_655;
     unsigned char pad_656[0x5e];
@@ -203,7 +203,7 @@ YOUMU_OFFSET(YoumuActionStateView, bullet_invulnerable_time, 0x4ac);
 YOUMU_OFFSET(YoumuActionStateView, graze_time, 0x4ae);
 YOUMU_OFFSET(YoumuActionStateView, weather, 0x4b8);
 YOUMU_OFFSET(YoumuActionStateView, card_gain_multiplier, 0x4d0);
-YOUMU_OFFSET(YoumuActionStateView, byte_608, 0x608);
+YOUMU_OFFSET(YoumuActionStateView, skill_level_4, 0x608);
 YOUMU_OFFSET(YoumuActionStateView, byte_655, 0x655);
 YOUMU_OFFSET(YoumuActionStateView, input_horizontal, 0x6b4);
 YOUMU_OFFSET(YoumuActionStateView, input_vertical, 0x6b8);
@@ -2442,7 +2442,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         payload_463[0] = 15.0;
         payload_463[1] = 0.0;
         payload_463[2] = 0.0;
-        if ( byte_608 >= 2 )
+        if ( skill_level_4 >= 2 )
             payload_463[2] = 3.0;
         v225 = (int *)payload_463;
         v176 = (unsigned char)facing;
@@ -2471,7 +2471,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         payload_465[0] = 25.0;
         payload_465[1] = 0.0;
         payload_465[2] = 0.0;
-        if ( byte_608 >= 2 )
+        if ( skill_level_4 >= 2 )
             payload_465[2] = 3.0;
         v225 = (int *)payload_465;
         v176 = (unsigned char)facing;

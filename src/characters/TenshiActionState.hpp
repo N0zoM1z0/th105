@@ -269,11 +269,11 @@ public:
     unsigned char unknown_55b[0x1];
     std::deque<FighterSequenceSlot> cards_55c;
     unsigned char unknown_570[0x95];
-    signed char byte_605;
+    signed char skill_level_1;
     unsigned char unknown_606[0x1];
-    signed char byte_607;
+    signed char skill_level_3;
     unsigned char unknown_608[0x1];
-    signed char byte_609;
+    signed char skill_level_5;
     unsigned char unknown_60a[0x4b];
     unsigned char byte_655;
     unsigned char unknown_656[0x5e];
@@ -367,9 +367,9 @@ typedef char check_byte_4eb[offsetof(TenshiActionStateView,byte_4eb)==0x4eb?1:-1
 typedef char check_byte_4ec[offsetof(TenshiActionStateView,byte_4ec)==0x4ec?1:-1];
 typedef char check_byte_55a[offsetof(TenshiActionStateView,hand_count)==0x55a?1:-1];
 typedef char check_cards_55c[offsetof(TenshiActionStateView,cards_55c)==0x55c?1:-1];
-typedef char check_byte_605[offsetof(TenshiActionStateView,byte_605)==0x605?1:-1];
-typedef char check_byte_607[offsetof(TenshiActionStateView,byte_607)==0x607?1:-1];
-typedef char check_byte_609[offsetof(TenshiActionStateView,byte_609)==0x609?1:-1];
+typedef char check_byte_605[offsetof(TenshiActionStateView,skill_level_1)==0x605?1:-1];
+typedef char check_byte_607[offsetof(TenshiActionStateView,skill_level_3)==0x607?1:-1];
+typedef char check_byte_609[offsetof(TenshiActionStateView,skill_level_5)==0x609?1:-1];
 typedef char check_byte_655[offsetof(TenshiActionStateView,byte_655)==0x655?1:-1];
 typedef char check_field_6b4[offsetof(TenshiActionStateView,input_horizontal)==0x6b4?1:-1];
 typedef char check_field_6b8[offsetof(TenshiActionStateView,input_vertical)==0x6b8?1:-1];

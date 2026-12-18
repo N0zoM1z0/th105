@@ -486,7 +486,7 @@ void YoumuObjectUpdateView::update_action_state()
   case 8:
    owner_character->word_7e6=0; advance_six(0);
    if(collision_result==1) owner_character->word_7e8=180;
-   if(sequence_time>=14 || position_x>1380.0f || position_x<-100.0 || health<=(-1-owner_character->byte_607)*500) {
+   if(sequence_time>=14 || position_x>1380.0f || position_x<-100.0 || health<=(-1-owner_character->skill_level_3)*500) {
     remaining_hits=0; spawn_params[1]=0; velocity_x=0; velocity_y=0; select_sequence(0); draw_layer=-1; owner_character->byte_7e5=0; return;
    }
    payload[0]=spawn_params[1]; payload[1]=0; payload[2]=1; SPAWN(813,1,3);
@@ -501,7 +501,7 @@ void YoumuObjectUpdateView::update_action_state()
     velocity_x=0; velocity_y=0;
     if(work_short_0<=4) {
      if(sequence_time%7==0) {
-      payload[0]=static_cast<float>(work_short_0*20); payload[1]=0.5f; if(owner_character->byte_60b>=3) payload[1]=0.6f;
+      payload[0]=static_cast<float>(work_short_0*20); payload[1]=0.5f; if(owner_character->skill_level_7>=3) payload[1]=0.6f;
       payload[2]=0; SPAWN(818,1,3); ++work_short_0;
      }
      if(sequence_time%10==0) { payload[0]=random_float(360); payload[1]=0; payload[2]=1; SPAWN(818,1,3); }
@@ -515,9 +515,9 @@ void YoumuObjectUpdateView::update_action_state()
    if(sequence_time>=5) {
     velocity_x=0; velocity_y=0;
     int limit;
-    if(owner_character->byte_60f<=3) limit=3;
-    if(owner_character->byte_60f<=1) limit=2;
-    if(owner_character->byte_60f>=4) limit=4;
+    if(owner_character->skill_level_11<=3) limit=3;
+    if(owner_character->skill_level_11<=1) limit=2;
+    if(owner_character->skill_level_11>=4) limit=4;
     if(work_short_0<=limit && sequence_time%7==0) {
      payload[0]=30.0-work_float_0; payload[1]=15; payload[2]=0; SPAWN(823,1,3);
      ++work_short_0; work_float_0+=10.0; owner_character->dispatch_character_wave_handle(0);

@@ -359,7 +359,7 @@ void YukariActionEntryView::initialize_action_entry()
         remaining_hits = 4;
         collision_result = 0;
         zero_motion();
-        if (current_action == 520 && field_605 >= 4) {
+        if (current_action == 520 && skill_level_1 >= 4) {
             melee_invulnerable_time = 2;
         }
         return;

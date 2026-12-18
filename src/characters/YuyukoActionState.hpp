@@ -142,8 +142,8 @@ public:
     }
     __forceinline void spread810(double base) {
         float p[3];p[1]=6.0f;p[2]=12.0f;
-        if(byte_604>=4)spread810_loop(p,base,6);
-        else if(byte_604>=1)spread810_loop(p,base,5);
+        if(skill_level_0>=4)spread810_loop(p,base,6);
+        else if(skill_level_0>=1)spread810_loop(p,base,5);
         else spread810_loop(p,base,4);
         charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(10);
     }
@@ -293,9 +293,9 @@ public:
     unsigned char unknown_4b0[0x8];
     int weather;
     unsigned char unknown_4bc[0x148];
-    signed char byte_604;
+    signed char skill_level_0;
     unsigned char unknown_605[0x5];
-    signed char byte_60a;
+    signed char skill_level_6;
     unsigned char unknown_60b[0x4a];
     unsigned char byte_655;
     unsigned char unknown_656[0x5e];
@@ -357,8 +357,8 @@ typedef char check_yuyuko_word_4a8[offsetof(YuyukoActionStateView,melee_invulner
 typedef char check_yuyuko_word_4ac[offsetof(YuyukoActionStateView,bullet_invulnerable_time)==0x4ac?1:-1];
 typedef char check_yuyuko_word_4ae[offsetof(YuyukoActionStateView,graze_time)==0x4ae?1:-1];
 typedef char check_yuyuko_field_4b8[offsetof(YuyukoActionStateView,weather)==0x4b8?1:-1];
-typedef char check_yuyuko_byte_604[offsetof(YuyukoActionStateView,byte_604)==0x604?1:-1];
-typedef char check_yuyuko_byte_60a[offsetof(YuyukoActionStateView,byte_60a)==0x60a?1:-1];
+typedef char check_yuyuko_byte_604[offsetof(YuyukoActionStateView,skill_level_0)==0x604?1:-1];
+typedef char check_yuyuko_byte_60a[offsetof(YuyukoActionStateView,skill_level_6)==0x60a?1:-1];
 typedef char check_yuyuko_byte_655[offsetof(YuyukoActionStateView,byte_655)==0x655?1:-1];
 typedef char check_yuyuko_field_6b4[offsetof(YuyukoActionStateView,input_horizontal)==0x6b4?1:-1];
 typedef char check_yuyuko_field_6b8[offsetof(YuyukoActionStateView,input_vertical)==0x6b8?1:-1];

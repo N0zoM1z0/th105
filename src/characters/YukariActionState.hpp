@@ -108,9 +108,9 @@ public:
     unsigned char pad_55b[0x1];
     std::deque<FighterSequenceSlot> cards_55c;
     unsigned char pad_570[0x95];
-    signed char byte_605;
+    signed char skill_level_1;
     unsigned char pad_606[0x3];
-    signed char byte_609;
+    signed char skill_level_5;
     unsigned char pad_60a[0x4b];
     unsigned char byte_655;
     unsigned char pad_656[0x56];
@@ -352,7 +352,7 @@ public:
         landing(); skill_index = 5; if (!control) work_flag_0 = 0;
         if (sequence_index == 1) { rotation_z = static_cast<float>(rotation_z - 40.0); if ((work_short_0 >= 15 && !work_flag_0) || work_short_0 >= 120) { next_sequence_block(); rotation_z = 0.0f; return; } ++work_short_0; }
         if (advance()) set_action_and_finalize(0);
-        if (entry(1) && !work_short_0) { counter(200, 120); charge_card_gauge(50); float p[3] = {angle, 15.0f, 0.0f}; if (byte_609 >= 4) p[2] = 2.0f; spawn_offset(816, 0, 135.0, p, 3); center_x = 0.0f; center_y = 135.0f; dispatch_character_wave_handle(12); }
+        if (entry(1) && !work_short_0) { counter(200, 120); charge_card_gauge(50); float p[3] = {angle, 15.0f, 0.0f}; if (skill_level_5 >= 4) p[2] = 2.0f; spawn_offset(816, 0, 135.0, p, 3); center_x = 0.0f; center_y = 135.0f; dispatch_character_wave_handle(12); }
         if (sequence_index == 2 && !frame_timer && frame_index == 8) { dispatch_character_wave_handle(18); collision_result = 1; }
     }
     __forceinline void projectile820(bool air, float mode, int wave) {
@@ -526,8 +526,8 @@ TH105_YUKARI_CHECK(graze_time, 0x4ae);
 TH105_YUKARI_CHECK(weather, 0x4b8);
 TH105_YUKARI_CHECK(hand_count, 0x55a);
 TH105_YUKARI_CHECK(cards_55c, 0x55c);
-TH105_YUKARI_CHECK(byte_605, 0x605);
-TH105_YUKARI_CHECK(byte_609, 0x609);
+TH105_YUKARI_CHECK(skill_level_1, 0x605);
+TH105_YUKARI_CHECK(skill_level_5, 0x609);
 TH105_YUKARI_CHECK(byte_655, 0x655);
 TH105_YUKARI_CHECK(field_6ac, 0x6ac);
 TH105_YUKARI_CHECK(input_horizontal, 0x6b4);

@@ -233,13 +233,13 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             if ((fabsf(position_x - opponent->position_x) < 60.0 && opponent->position_y > position_y) || position_y != stage_surface_height()) {
                 float pkt[3];
-                if (owner_character->byte_604 <= 2) {
+                if (owner_character->skill_level_0 <= 2) {
                     pkt[0] = -90;
                     pkt[1] = 0;
                     pkt[2] = 1;
                     SPAWN(810, 1, pkt);
                 }
-                if (owner_character->byte_604 == 3) {
+                if (owner_character->skill_level_0 == 3) {
                     pkt[0] = -70;
                     pkt[1] = 0;
                     pkt[2] = 4;
@@ -248,7 +248,7 @@ void KomachiObjectUpdateView::update_action_state() {
                     pkt[2] = 4;
                     SPAWN(810, 1, pkt);
                 }
-                if (owner_character->byte_604 == 4) {
+                if (owner_character->skill_level_0 == 4) {
                     pkt[0] = -70;
                     pkt[1] = 0;
                     pkt[2] = 4;
@@ -570,7 +570,7 @@ void KomachiObjectUpdateView::update_action_state() {
             work_float_0 += 2.0;
             work_float_0 += (spawn_params[0] - scale_x) * 10.0;
             set_sprite_uv_size(0, work_float_0);
-            if (work_short_0 == 0 && (sequence_time >= (owner_character->byte_60a + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
+            if (work_short_0 == 0 && (sequence_time >= (owner_character->skill_level_6 + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
                 work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
@@ -583,7 +583,7 @@ void KomachiObjectUpdateView::update_action_state() {
             work_float_0 += 8.0;
             work_float_0 += (spawn_params[0] - scale_x) * 30.0;
             set_sprite_uv_size(0, work_float_0);
-            if (work_short_0 == 0 && (sequence_time >= (owner_character->byte_60a + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
+            if (work_short_0 == 0 && (sequence_time >= (owner_character->skill_level_6 + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
                 work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
@@ -713,7 +713,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 velocity_y += D(0.2f);
                 if (velocity_y > 6.0f) velocity_y = 6.0f;
             }
-            if (sequence_time >= (owner_character->byte_60b + 3) * 60 || ((owner_character->current_action == 565 || owner_character->current_action == 566) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
+            if (sequence_time >= (owner_character->skill_level_7 + 3) * 60 || ((owner_character->current_action == 565 || owner_character->current_action == 566) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
                 BURST_AND_VEL(827, 50, 5.0, 1);
                 RETIRE();
             }

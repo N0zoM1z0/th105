@@ -195,7 +195,7 @@ void Fighter::initialize_fighter_battle_state()
     y_scale_4e0 = 1.0f;
 
     std::memset(unknown_624, -1, 0x20);
-    std::memset(scalar_modifier_table_604, 0, sizeof(scalar_modifier_table_604));
+    std::memset(skill_levels, 0, sizeof(skill_levels));
 
     unknown_184[0] = 0;
     collision_result = 0;

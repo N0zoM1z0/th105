@@ -240,7 +240,7 @@ struct Fighter {
     signed char hand_size;
     FighterSequenceController sequence_controller_55c;
     unsigned char unknown_570[0x94];
-    signed char scalar_modifier_table_604[0x20];
+    signed char skill_levels[0x20];
     unsigned char unknown_624[0x28];
     int statistic_candidate_64c;
     int post_advance_value_650;

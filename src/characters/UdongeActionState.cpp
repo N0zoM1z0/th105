@@ -964,28 +964,28 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         return;
     case 540:
         landing(); if (!input_b) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
-        if (entry(1)) { dispatch_character_wave_handle(8); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {2.5f, static_cast<float>(byte_606 * 45.0 + 120.0), 0.0f}; spawn_offset(820, -8, 120.0, p, 3); }
+        if (entry(1)) { dispatch_character_wave_handle(8); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {2.5f, static_cast<float>(skill_level_2 * 45.0 + 120.0), 0.0f}; spawn_offset(820, -8, 120.0, p, 3); }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 541:
         landing(); if (!input_b) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
-        if (entry(1)) { dispatch_character_wave_handle(8); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {1.5f, static_cast<float>(byte_606 * 20.0 + 60.0), 0.0f}; spawn(820, opponent->position_x, static_cast<float>(opponent->position_y + 120.0), facing, 1, p, 3); }
+        if (entry(1)) { dispatch_character_wave_handle(8); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {1.5f, static_cast<float>(skill_level_2 * 20.0 + 60.0), 0.0f}; spawn(820, opponent->position_x, static_cast<float>(opponent->position_y + 120.0), facing, 1, p, 3); }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 545:
         landing(); if (!input_b) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
-        if (entry(1)) { dispatch_character_wave_handle(17); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {static_cast<float>(byte_60a * static_cast<double>(0.3f) + static_cast<double>(2.2f)), 180.0f, 0.0f}; spawn_offset(821, -8, 120.0, p, 3); }
+        if (entry(1)) { dispatch_character_wave_handle(17); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {static_cast<float>(skill_level_6 * static_cast<double>(0.3f) + static_cast<double>(2.2f)), 180.0f, 0.0f}; spawn_offset(821, -8, 120.0, p, 3); }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 546:
         landing(); if (!input_c) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
-        if (entry(1)) { dispatch_character_wave_handle(8); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {static_cast<float>(byte_60a * 0.25 + 1.5), 90.0f, 0.0f}; spawn(821, opponent->position_x, static_cast<float>(opponent->position_y + 120.0), facing, 1, p, 3); }
+        if (entry(1)) { dispatch_character_wave_handle(8); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {static_cast<float>(skill_level_6 * 0.25 + 1.5), 90.0f, 0.0f}; spawn(821, opponent->position_x, static_cast<float>(opponent->position_y + 120.0), facing, 1, p, 3); }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();

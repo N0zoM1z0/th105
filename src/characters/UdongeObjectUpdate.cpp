@@ -920,8 +920,8 @@ void UdongeObjectUpdateView::update_action_state()
                         float packet[3];
                         packet[0] = 0.0f;
                         packet[1] = 0.0f;
-                        if (owner_character->byte_608 <= 1) packet[2] = 8.0f;
-                        else if (owner_character->byte_608 <= 3) packet[2] = 10.0f;
+                        if (owner_character->skill_level_4 <= 1) packet[2] = 8.0f;
+                        else if (owner_character->skill_level_4 <= 3) packet[2] = 10.0f;
                         else packet[2] = 11.0f;
                         spawn_unparented(811, position_x, position_y, facing, 1, packet, 3);
                         packet[2] = 9.0f;
@@ -1048,7 +1048,7 @@ void UdongeObjectUpdateView::update_action_state()
                         packet[2] = 6.0f;
                         spawn_unparented(812, position_x, position_y, facing, 1, packet, 3);
                         packet[2] = 1.0f;
-                        float count = static_cast<float>(owner_character->byte_60c+8.0);
+                        float count = static_cast<float>(owner_character->skill_level_8+8.0);
                         for (float index = 0.0f; index < count; index += 1.0f) {
                             packet[0] = static_cast<float>(RF(40)+index*360.0/count);
                             packet[1] = static_cast<float>(RF(20)*static_cast<double>(0.1f)+8.0);
@@ -1386,7 +1386,7 @@ void UdongeObjectUpdateView::update_action_state()
                             spawn_params[0], 1.0f, 2.0f, scale_x
                         }
                         ;
-                        if (owner_character->byte_60d >= 4) packet[2] = 3.0f;
+                        if (owner_character->skill_level_9 >= 4) packet[2] = 3.0f;
                         spawn_unparented(817, position_x, position_y, facing, 1, packet, 4);
                     }
                     advance_six(0);
@@ -1426,7 +1426,7 @@ void UdongeObjectUpdateView::update_action_state()
                             spawn_params[0], 1.0f, 2.0f, scale_x
                         }
                         ;
-                        if (owner_character->byte_60d >= 4) packet[2] = 3.0f;
+                        if (owner_character->skill_level_9 >= 4) packet[2] = 3.0f;
                         spawn_unparented(817, position_x, position_y, facing, 1, packet, 4);
                     }
                     advance_six(0);
@@ -1540,7 +1540,7 @@ void UdongeObjectUpdateView::update_action_state()
                     double y_squared = square_float_value(static_cast<float>(position_y-(opponent->position_y+100.0)));
                     double distance_squared = square_float_value(position_x-opponent->position_x)+y_squared;
                     if (square_float_value(static_cast<float>(scale_x*100.0)) > distance_squared) {
-                                                owner_character->word_7ac = static_cast<short>(5*((owner_character->byte_606 >= 1)+(owner_character->byte_606 >= 3)+2*(owner_character->byte_606 >= 4)+1));
+                                                owner_character->word_7ac = static_cast<short>(5*((owner_character->skill_level_2 >= 1)+(owner_character->skill_level_2 >= 3)+2*(owner_character->skill_level_2 >= 4)+1));
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
@@ -1601,7 +1601,7 @@ void UdongeObjectUpdateView::update_action_state()
                     double y_squared = square_float_value(static_cast<float>(position_y-(opponent->position_y+100.0)));
                     double distance_squared = square_float_value(position_x-opponent->position_x)+y_squared;
                     if (square_float_value(static_cast<float>(scale_x*100.0)) > distance_squared) {
-                                                owner_character->word_7ae = static_cast<short>(20*(owner_character->byte_60a >= 4)+30*(owner_character->byte_60a >= 2)+15);
+                                                owner_character->word_7ae = static_cast<short>(20*(owner_character->skill_level_6 >= 4)+30*(owner_character->skill_level_6 >= 2)+15);
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {

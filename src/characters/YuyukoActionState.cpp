@@ -1079,7 +1079,7 @@ case 545:{
             charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(18);collision_result=1;
             float p[3]={0.0f,10.0f,0.0f};spawn_offset(821,55,180.0,p,3);
         }
-        if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(byte_60a+3))next_sequence_block();}
+        if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(skill_level_6+3))next_sequence_block();}
 
     return;
 }
@@ -1090,7 +1090,7 @@ case 546:{
             charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(18);collision_result=1;
             float p[3]={-90.0f,10.0f,0.0f};spawn_offset(821,55,180.0,p,3);
         }
-        if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(byte_60a+3))next_sequence_block();}
+        if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(skill_level_6+3))next_sequence_block();}
 
     return;
 }

@@ -437,3 +437,20 @@ Names: `melee_invulnerable_time`, `bullet_invulnerable_time`,
 
 Oracles: every game function body is unchanged; the 21 affected units
 outside the game link replay exact.
+
+### Skill levels and skill card levels — 2026-12-18
+
+Observed: the damage formula indexes the 32-byte table at +0x604 with the
+attack's skill index (+0x17C) and adds a tenth of the entry; action code
+tests single entries against 0…4 to choose a move's strength. Using a skill
+card (common action 690 in `CommonFighterActionInitialization.cpp`) takes
+the front hand entry's id 100…115, raises entry `[id / 4 - 25][id % 4]` of the
+4×4 table at +0x624 (from -1 to 1, capped at 4) and sets the other three
+entries of that column to -1: each skill slot holds one of four variants.
+
+Names: `skill_levels` (+0x604, indexed by skill index; views that declare
+single entries call them `skill_level_<index>`), `skill_card_levels` (+0x624,
+`[variant][slot]`, -1 when the variant is not equipped).
+
+Oracles: every game function body is unchanged; the affected units outside
+the game link replay exact.

@@ -416,7 +416,7 @@ case 508:
 case 510:
     landing();skill_index=8;if(advance())set_action_and_finalize(0);if(entry(1))set_action_and_finalize(0);
     if(!sequence_index && !frame_timer && frame_index==10){
-        float p[3]={0.0f,10.0f,0.0f};if(byte_60c>=4)p[2]=2.0f;
+        float p[3]={0.0f,10.0f,0.0f};if(skill_level_8>=4)p[2]=2.0f;
         if(facing==1)spawn(812,static_cast<float>(g_global_battle_setup_state.viewport_right_64+100.0),position_y,-1,1,p,3);
         else spawn(812,static_cast<float>(g_global_battle_setup_state.viewport_left_5c-100.0),position_y,static_cast<signed char>(-facing),1,p,3);
         skill_cost(10);
@@ -424,7 +424,7 @@ case 510:
 case 511:
     landing();skill_index=8;if(advance())set_action_and_finalize(0);if(entry(1))set_action_and_finalize(0);
     if(!sequence_index && !frame_timer && frame_index==10){
-        float p[3]={0.0f,10.0f,0.0f};if(byte_60c>=4)p[2]=2.0f;
+        float p[3]={0.0f,10.0f,0.0f};if(skill_level_8>=4)p[2]=2.0f;
         if(facing==-1)spawn(812,static_cast<float>(g_global_battle_setup_state.viewport_right_64+100.0),position_y,-1,1,p,3);
         else spawn(812,static_cast<float>(g_global_battle_setup_state.viewport_left_5c-100.0),position_y,facing,1,p,3);
         skill_cost(10);
@@ -436,13 +436,13 @@ case 525:
     if(sequence_index==1 && sweep817(1.0f,10.0,40))return;
     if(sequence_index==3 && sweep817(1.5f,20.0,40))return;
     if(advance())set_action_and_finalize(0);if(entry(3)){set_action_and_finalize(0);return;}
-    if(entry(1)){sweep_entry();if(byte_609>=4)select_sequence(3);}return;
+    if(entry(1)){sweep_entry();if(skill_level_5>=4)select_sequence(3);}return;
 case 526:
     landing();skill_index=5;decelerate(0.25,false);
     if(sequence_index==1 && sweep817(1.0f,10.0,65))return;
     if(sequence_index==3 && sweep817(1.5f,20.0,65))return;
     if(advance())set_action_and_finalize(0);if(entry(3)){set_action_and_finalize(0);return;}
-    if(entry(1)){sweep_entry();if(byte_609>=4){select_sequence(3);return;}}
+    if(entry(1)){sweep_entry();if(skill_level_5>=4){select_sequence(3);return;}}
     if(!sequence_index && !frame_timer && frame_index==5)velocity_x=10.0f;return;
 case 540:{
     skill_index=2;if(sequence_index==3)landing();if(advance())set_action_and_finalize(9);
@@ -452,7 +452,7 @@ case 540:{
             p[1]=1.0f;spawn(820,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,p,3);
             p[1]=0.0f;p[2]=2.0f;spawn_offset(820,0,100.0,p,3);
             p[1]=1.0f;spawn(820,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,p,3);
-            if(byte_606!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
+            if(skill_level_2!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             if(komachi_on_surface(this)){
                 for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(p[0]>=0.0f && p[0]<=180.0f)spawn(817,position_x,position_y,facing,1,p,3);
@@ -489,7 +489,7 @@ case 541:{
                     if(!(p[0]>=0.0f && p[0]<=180.0f))spawn(817,peer()->position_x,peer()->position_y,facing,-1,p,3);
                     else spawn(817,peer()->position_x,peer()->position_y,facing,1,p,3);}
             }
-            if(byte_606==4){
+            if(skill_level_2==4){
                 float ring[3]={0.0f,0.0f,4.0f};
                 for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
                     float angle=static_cast<float>(-n*60.0);
@@ -525,7 +525,7 @@ case 542:{
                     if(!(p[0]>=0.0f && p[0]<=180.0f))spawn(817,peer()->position_x,peer()->position_y,facing,-1,p,3);
                     else spawn(817,peer()->position_x,peer()->position_y,facing,1,p,3);}
             }
-            if(byte_60a!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
+            if(skill_level_6!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             work_float_0=position_x;work_float_1=position_y;position_x=peer()->position_x;position_y=peer()->position_y;peer()->position_x=work_float_0;peer()->position_y=work_float_1;
         }
         dispatch_character_wave_handle(13);counter(200,120);charge_card_gauge(50);work_short_4=1;
@@ -552,7 +552,7 @@ case 543:{
                     if(!(p[0]>=0.0f && p[0]<=180.0f))spawn(817,peer()->position_x,peer()->position_y,facing,-1,p,3);
                     else spawn(817,peer()->position_x,peer()->position_y,facing,1,p,3);}
             }
-            if(byte_606==4){
+            if(skill_level_2==4){
                 float ring[3]={0.0f,0.0f,4.0f};
                 for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
                     float angle=static_cast<float>(-n*60.0);

@@ -106,7 +106,7 @@ public:
     short graze_count;
     short work_short_5;
     unsigned char unknown_388[0x281];
-    signed char byte_609;
+    signed char skill_level_5;
 };
 
 typedef char CheckYukariAux_x_e8[offsetof(YukariAuxiliaryView, position_x) == 0xe8 ? 1 : -1];
@@ -127,7 +127,7 @@ typedef char CheckYukariObj_owner_348[offsetof(YukariObjectEntryView, owner_char
 typedef char CheckYukariObj_word_364[offsetof(YukariObjectEntryView, work_short_0) == 0x364 ? 1 : -1];
 typedef char CheckYukariObj_field_370[offsetof(YukariObjectEntryView, work_float_0) == 0x370 ? 1 : -1];
 typedef char CheckYukariObj_word_386[offsetof(YukariObjectEntryView, work_short_5) == 0x386 ? 1 : -1];
-typedef char CheckYukariObj_byte_609[offsetof(YukariObjectEntryView, byte_609) == 0x609 ? 1 : -1];
+typedef char CheckYukariObj_byte_609[offsetof(YukariObjectEntryView, skill_level_5) == 0x609 ? 1 : -1];
 
 int __cdecl selector_random_roll(int limit);
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);

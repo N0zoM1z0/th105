@@ -80,7 +80,7 @@ void __fastcall process_fighter_transient_status(Fighter *fighter)
         fighter->weather = g_weather;
     }
 
-    signed char *entry = fighter->scalar_modifier_table_604;
+    signed char *entry = fighter->skill_levels;
     if (fighter->unknown_4e5 != 0) {
         int remaining = 32;
         do {

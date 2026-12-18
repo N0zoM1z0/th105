@@ -109,7 +109,7 @@ public:
     unsigned char reserved_4b0[8];
     int weather;
     unsigned char reserved_4bc[0x14a];
-    signed char byte_606;
+    signed char skill_level_2;
     unsigned char reserved_607[0x4e];
     unsigned char byte_655;
     unsigned char reserved_656[0x5e];
@@ -2188,7 +2188,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (input_b == 0) work_flag_0 = 0; advance_or_action(0);
         if (sequence_entry(1)) { set_action_and_finalize(0); return; }
         if (sequence_index == 0) {
-            if (frame_index >= 6 && frame_index <= 13 && byte_606 >= 4) melee_invulnerable_time = 2;
+            if (frame_index >= 6 && frame_index <= 13 && skill_level_2 >= 4) melee_invulnerable_time = 2;
             if (middle_frame(8)) {
                 charge_card_gauge(50); consume_spirit(200, 120);
                 float payload[3] = {0.0f, 0.0f, 1.0f};
@@ -2220,7 +2220,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
         if (input_c == 0) work_flag_0 = 0; advance_or_action(0);
         if (sequence_entry(1)) { set_action_and_finalize(0); return; }
         if (sequence_index == 0) {
-            if (frame_index >= 6 && frame_index <= 13 && byte_606 >= 4) melee_invulnerable_time = 2;
+            if (frame_index >= 6 && frame_index <= 13 && skill_level_2 >= 4) melee_invulnerable_time = 2;
             if (middle_frame(8)) {
                 charge_card_gauge(50); consume_spirit(200, 120);
                 float payload[3] = {0.0f, 0.0f, 1.0f};
@@ -3420,7 +3420,7 @@ typedef char Iku_off_482[(offsetof(IkuActionStateView, spirit) == 0x482) ? 1 : -
 typedef char Iku_off_48a[(offsetof(IkuActionStateView, pending_time_stop) == 0x48a) ? 1 : -1];
 typedef char Iku_off_4a8[(offsetof(IkuActionStateView, melee_invulnerable_time) == 0x4a8) ? 1 : -1];
 typedef char Iku_off_4b8[(offsetof(IkuActionStateView, weather) == 0x4b8) ? 1 : -1];
-typedef char Iku_off_606[(offsetof(IkuActionStateView, byte_606) == 0x606) ? 1 : -1];
+typedef char Iku_off_606[(offsetof(IkuActionStateView, skill_level_2) == 0x606) ? 1 : -1];
 typedef char Iku_off_655[(offsetof(IkuActionStateView, byte_655) == 0x655) ? 1 : -1];
 typedef char Iku_off_6b4[(offsetof(IkuActionStateView, input_horizontal) == 0x6b4) ? 1 : -1];
 typedef char Iku_off_72c[(offsetof(IkuActionStateView, fighter_category) == 0x72c) ? 1 : -1];

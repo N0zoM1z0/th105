@@ -7157,7 +7157,7 @@ reimu_action416_gravity:
                     static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
-            if (525 == 526 || byte_609 >= 4) {
+            if (525 == 526 || skill_level_5 >= 4) {
                 parameters[0] = 90.0f;
                 parameters[1] = 30.0f;
                 parameters[2] = 4.0f;
@@ -7169,7 +7169,7 @@ reimu_action416_gravity:
                     static_cast<float>(opponent->position_y + 150.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
             }
-            if (525 == 526 && byte_609 >= 4) {
+            if (525 == 526 && skill_level_5 >= 4) {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
@@ -7213,7 +7213,7 @@ reimu_action416_gravity:
                     static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
-            if (526 == 526 || byte_609 >= 4) {
+            if (526 == 526 || skill_level_5 >= 4) {
                 parameters[0] = 90.0f;
                 parameters[1] = 30.0f;
                 parameters[2] = 4.0f;
@@ -7225,7 +7225,7 @@ reimu_action416_gravity:
                     static_cast<float>(opponent->position_y + 150.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
             }
-            if (526 == 526 && byte_609 >= 4) {
+            if (526 == 526 && skill_level_5 >= 4) {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
@@ -7445,7 +7445,7 @@ reimu_action416_gravity:
                 charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
-                    if (byte_60a >= 4 && i <= 4) {
+                    if (skill_level_6 >= 4 && i <= 4) {
                         parameters[0] = static_cast<float>(540 == 546 ? 35.5 - i * 9.0 : i * 9.0 + 34.5);
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
@@ -7640,7 +7640,7 @@ reimu_action416_gravity:
                 charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
-                    if (byte_60a >= 4 && i <= 4) {
+                    if (skill_level_6 >= 4 && i <= 4) {
                         parameters[0] = static_cast<float>(541 == 546 ? 35.5 - i * 9.0 : i * 9.0 + 34.5);
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
@@ -7835,7 +7835,7 @@ reimu_action416_gravity:
                 charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
-                    if (byte_60a >= 4 && i <= 4) {
+                    if (skill_level_6 >= 4 && i <= 4) {
                         parameters[0] = static_cast<float>(545 == 546 ? 35.5 - i * 9.0 : i * 9.0 + 34.5);
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
@@ -8030,7 +8030,7 @@ reimu_action416_gravity:
                 charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
-                    if (byte_60a >= 4 && i <= 4) {
+                    if (skill_level_6 >= 4 && i <= 4) {
                         parameters[0] = static_cast<float>(546 == 546 ? 35.5 - i * 9.0 : i * 9.0 + 34.5);
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
@@ -8284,7 +8284,7 @@ reimu_action416_gravity:
             charge_card_gauge(50);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
-                && work_flag_0 != 0 && byte_60b >= 4) {
+                && work_flag_0 != 0 && skill_level_7 >= 4) {
             set_sequence(7);
             collision_result = 0;
             remaining_hits = 1;
@@ -8375,7 +8375,7 @@ reimu_action416_gravity:
             charge_card_gauge(50);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
-                && work_flag_0 != 0 && byte_60b >= 4) {
+                && work_flag_0 != 0 && skill_level_7 >= 4) {
             set_sequence(7);
             collision_result = 0;
             remaining_hits = 1;

@@ -53,7 +53,7 @@ public:
     signed char hand_size;
     std::deque<FighterSequenceSlot> sequence_55c;
     CSprite sprite_570;
-    unsigned char scalar_table_604[0x20];
+    unsigned char skill_levels[0x20];
     unsigned char reserved_624[0x28];
     int statistic_candidate_64c;
     int post_value_650;
