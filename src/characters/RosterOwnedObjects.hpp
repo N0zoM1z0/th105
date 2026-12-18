@@ -8,8 +8,23 @@
 #include <vector>
 
 
-class ReimuObject;
 class CharacterObject;
+class Reimu;
+class Marisa;
+class Sakuya;
+class Alice;
+class Patchouli;
+class Youmu;
+class Remilia;
+class Yuyuko;
+class Yukari;
+class Suika;
+class Udonge;
+class Komachi;
+class Aya;
+class Iku;
+class Tenshi;
+class ReimuObject;
 class MarisaObject;
 class SakuyaObject;
 class AliceObject;
@@ -97,7 +112,7 @@ typedef char CheckRosterObjectManagerBaseSize[
     struct FighterName##ObjectManager {                                       \
         void *interface_vtable;                                            \
         FighterName##ObjectManagerBase base_04;                               \
-        Character *owner_64;                                                  \
+        ::FighterName *owner_64;                                              \
         ::FighterName##Object *spawn_object(                                  \
             ::FighterName##Object *parent,                                    \
             ::FighterName##Object *related,                                   \

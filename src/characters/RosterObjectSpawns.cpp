@@ -1,4 +1,4 @@
-#include "characters/Character.hpp"
+#include "characters/RosterFighters.hpp"
 #include "RosterObjectPools.hpp"
 
 #include <cstring>
@@ -21,7 +21,7 @@ namespace th105 {
 {                                                                             \
     FighterName##Object *object = base_04.acquire_and_link_object();          \
                                                                               \
-    Character *owner = owner_64;                                                 \
+    ::FighterName *owner = owner_64;                                          \
     object->owner_character = owner;                                                \
     object->attack_state.owner_fighter = owner;                                      \
     object->texture_handles = owner->texture_handles;                      \

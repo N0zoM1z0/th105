@@ -1334,3 +1334,19 @@ did not change that; the view stays for now.
 
 Oracles: 2 affected units replay exact. The game link now inlines a helper
 into both entries with an aligned frame, an LTCG difference.
+
+### Objects know their fighter's class — 2026-12-18
+
+`CharacterObjectEx<FighterType, ObjectType>::owner_character` is a
+`FighterType *`, and each roster object manager's `owner_64` is the
+concrete fighter, as Sakuya's and the template manager's already were.
+Object code reads fighter-specific fields past 0x730 (work slots, skill
+cancels and the like), which only the concrete class declares. The partial
+`th105::Sakuya : Character` view that stood in for `::Sakuya` in the Sakuya
+object manager is gone.
+
+`fold_view.py` now maps fields read through a peer pointer onto the class
+the owner member actually points to (including array elements such as
+`skill_levels[5]`), rather than onto the owner's own layout.
+
+Oracles: game bodies unchanged; 24 affected units replay exact.

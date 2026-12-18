@@ -210,6 +210,67 @@ def aliases():
     return module.LINK_ALIASES
 
 
+DECL_HEADERS = ['src/characters/Character.hpp', 'src/characters/CharacterEx.hpp',
+                'src/characters/RosterObjectBase.hpp', 'src/characters/CharacterObject.hpp',
+                'src/battle/animation/AttackObject.hpp',
+                'src/battle/animation/AnimationAuxiliarySprite.hpp']
+SCALAR_SIZES = {'char': 1, 'signed char': 1, 'unsigned char': 1, 'short': 2, 'unsigned short': 2,
+                'int': 4, 'unsigned': 4, 'unsigned int': 4, 'float': 4}
+
+
+def declared_pointee(member: str, extra: str = '') -> str | None:
+    """The class a member pointer is declared to point at, from the headers."""
+    last = member.split('.')[-1]
+    text = extra + ''.join((ROOT / p).read_text() for p in DECL_HEADERS if (ROOT / p).exists())
+    m = re.search(r'^\s*(?:const\s+)?(?:class\s+|struct\s+)?([\w:]+)\s*\*\s*%s\s*;' % re.escape(last), text, re.M)
+    return m.group(1).split('::')[-1] if m else None
+
+
+_LAYOUTS = {}
+
+
+def class_layout(cls: str):
+    """(by_offset, array_element) for a class the owner points at."""
+    if cls in _LAYOUTS:
+        return _LAYOUTS[cls]
+    if cls in ('Character', 'CharacterEx') or cls in ROSTER:
+        members, _ = owner_members(cls)
+    else:
+        probe = LAYOUT / f'pointee_{cls}.cpp'
+        qualified = cls if cls in ('AttackObject', 'AnimationObject', 'AnimationObjectBase') else f'th105::{cls}'
+        probe.write_text('#include "characters/RosterObjectPools.hpp"\n'
+                         '#include "characters/RosterFighters.hpp"\n'
+                         '#include "battle/animation/AnimationAuxiliarySprite.hpp"\n'
+                         f'int probe_size = sizeof({qualified});\n')
+        members, _ = parse_class(report(probe, cls), cls)
+    by_offset = {}
+    for o, t, n in members:
+        by_offset.setdefault(o, []).append((t, n))
+    starts = {n: o for o, t, n in members}
+    text = ''.join((ROOT / p).read_text() for p in DECL_HEADERS if (ROOT / p).exists())
+    arrays = []
+    for m in re.finditer(r'^\s*((?:signed |unsigned )?(?:char|short|int|float|unsigned))\s+(\w+)((?:\[\w+\])+);',
+                         text, re.M):
+        if m.group(2) in starts:
+            dims = [int(d, 0) for d in re.findall(r'\[(\w+)\]', m.group(3))]
+            arrays.append((starts[m.group(2)], m.group(2), SCALAR_SIZES[m.group(1)], dims))
+
+    def element(offset):
+        for base, name, size, dims in arrays:
+            total = size
+            for d in dims:
+                total *= d
+            if base <= offset < base + total and (offset - base) % size == 0:
+                index, parts = (offset - base) // size, []
+                for d in reversed(dims):
+                    parts.append(index % d)
+                    index //= d
+                return name + ''.join(f'[{p}]' for p in reversed(parts))
+        return None
+    _LAYOUTS[cls] = (by_offset, element)
+    return _LAYOUTS[cls]
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in sys.argv
@@ -356,13 +417,26 @@ def main() -> int:
         if pname not in renames and not re.search(r'\b%s\s*->' % pname, used_text):
             continue
         pmembers, _ = parse_class(report(source, ptype), ptype)
+        pointee = declared_pointee(renames.get(pname, pname), header_text)
+        if pointee == 'FighterType' and owner.endswith('Object'):
+            pointee = owner[:-len('Object')]
+        if pointee and pointee != owner:
+            p_by_offset, p_element = class_layout(pointee)
+        else:
+            p_by_offset, p_element = by_offset, array_element
         pmap = {}
         for o, t, n in pmembers:
             if FILLER.match(n) or not re.search(r'%s\s*->\s*%s\b' % (pname, n), used_text):
                 continue
-            cands = [c for c in by_offset.get(o, []) if not c[1].endswith(('attack_state', 'previous_input'))]
+            cands = [c for c in p_by_offset.get(o, []) if not c[1].endswith(('attack_state', 'previous_input'))]
+            named = [c for c in cands if c[1] == n or c[1].endswith('.' + n)]
+            cands = named or cands
             if not cands:
-                problems.append(f'peer {ptype}.{n} at {o:#x} has no owner member')
+                element = p_element(o)
+                if element:
+                    pmap[n] = element
+                    continue
+                problems.append(f'peer {ptype}.{n} at {o:#x} has no member in {pointee or owner}')
                 continue
             if cands[0][1] != n:
                 pmap[n] = cands[0][1]

@@ -1,4 +1,5 @@
 #include "SakuyaObjectManager.hpp"
+#include "Sakuya.hpp"
 
 #include <string.h>
 
@@ -17,7 +18,7 @@ SakuyaObject *SakuyaObjectManager::spawn_object(
 {
     SakuyaObject *object = base_04.acquire_and_link_object();
 
-    Sakuya *owner = owner_64;
+    ::Sakuya *owner = owner_64;
     object->owner_character = owner;
     object->attack_state.owner_fighter = owner;
     object->texture_handles = owner->texture_handles;

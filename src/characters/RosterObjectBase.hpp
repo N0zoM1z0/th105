@@ -21,7 +21,7 @@ public:
     }
     virtual ~CharacterObjectEx();
 
-    th105::Character *owner_character;
+    FighterType *owner_character;
     ObjectType *parent_object;
     std::deque<ObjectType *> child_objects;
     // Work slots: each action of the object gives them its own meaning.
