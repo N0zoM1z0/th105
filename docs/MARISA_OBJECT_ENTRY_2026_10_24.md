@@ -1,7 +1,7 @@
 # MarisaObject action initializer (`0x004C8050`): canonical exact
 
 `0x004C8050`, MarisaObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/MarisaObjectActionEntry.cpp/.hpp` (`exact-first-marisa-object-entry`,
+`src/characters/marisa/MarisaObjectActionEntry.cpp/.hpp` (`exact-first-marisa-object-entry`,
 commit `d7e6e77e`) across all **10,126 callable bytes** and all **10,532
 switch-payload bytes** (2 tables, 51 destination words, 200 action remap bytes,
 2-byte `8bff` alignment, tail jump to `0x00596370`).
@@ -28,7 +28,7 @@ scripts/repo-python scripts/build.py --unit exact-first-marisa-object-entry --co
 ## Historical note (prior nonexact checkpoint)
 
 `0x004C8050`, MarisaObject primary slot+3C, now has complete selected source in
-`src/characters/MarisaObjectActionEntry.cpp/.hpp`. Formal and independent cold
+`src/characters/marisa/MarisaObjectActionEntry.cpp/.hpp`. Formal and independent cold
 objects give the same 10536-byte payload against 10532. The full audit retains 5019
 unmasked differing bytes, including shifted code/metadata and the four-byte
 length difference. First mismatch+80 (`0x004C80D0`, target 02/source05) is the
@@ -45,7 +45,7 @@ still requires equality of the whole callable and complete emitted payload.
 taskset -c 0 nice -n 10 python3 scripts/build.py \
   --unit exact-first-marisa-object-entry --compare --json
 taskset -c 0 nice -n 10 bash scripts/compile-unit.sh \
-  src/characters/MarisaObjectActionEntry.cpp \
+  src/characters/marisa/MarisaObjectActionEntry.cpp \
   build/exact-first-marisa-object-entry-20261024/cold.obj
 python3 scripts/compare-unit-object.py exact-first-marisa-object-entry \
   build/exact-first-marisa-object-entry-20261024/cold.obj --json
@@ -241,8 +241,8 @@ fresh aggregate replay after these nonexact source additions.
 
 ## Exact resolution (2026-11-28)
 
-Promoting `src/characters/MarisaObjectActionEntry.hpp` and
-`src/characters/MarisaObjectActionEntry.cpp` from raw `unsigned char *` offset
+Promoting `src/characters/marisa/MarisaObjectActionEntry.hpp` and
+`src/characters/marisa/MarisaObjectActionEntry.cpp` from raw `unsigned char *` offset
 macros to a checked typed view (`MarisaObjectEntryView`, `MarisaOwnerView`,
 `MarisaAuxiliaryView`, `MarisaEntryMotionView`), declaring `replace_secondary`
 with its native 16-bit `short` key (`?replace_secondary@MarisaObjectEntryView@th105@@QAEXFMHHH@Z`),

@@ -2,7 +2,7 @@
 
 `Sakuya_dispatch_action_state_vslot28` is canonically exact under VC8 SP1
 `/O2 /GS- /GR /EHsc /MT` in `exact-first-sakuya-action-state`. The standalone
-[typed source](../src/characters/SakuyaActionState.cpp) has 62 checked member
+[typed source](../src/characters/sakuya/SakuyaActionState.cpp) has 62 checked member
 offsets and replaces the old raw-access header.
 
 The target is original Japanese TH10.5 v1.06a, SHA-256

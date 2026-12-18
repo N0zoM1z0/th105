@@ -3,8 +3,8 @@
 `YukariObject_update_action_state` (primary Object slot `+0x28`, cell `0x006C596C`)
 is **canonically exact** under standalone VC8 SP1 (`/O2 /GS- /GR /EHsc /MT`) in
 `exact-first-yukari-object-update`
-([YukariObjectUpdate.cpp](../src/characters/YukariObjectUpdate.cpp),
-[YukariObjectUpdate.hpp](../src/characters/YukariObjectUpdate.hpp)).
+([YukariObjectUpdate.cpp](../src/characters/yukari/YukariObjectUpdate.cpp),
+[YukariObjectUpdate.hpp](../src/characters/yukari/YukariObjectUpdate.hpp)).
 
 - **Callable code** `[0x0058DB80, 0x00596034)`: **33,972** bytes (33,972 reachable),
   SHA-256 `8b43493cedfa766b141c4834245b7a8c2d68a63900d0da6734657ba3dde5678e`.

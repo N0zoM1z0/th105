@@ -9,7 +9,7 @@
 ## Result and reproduction
 
 Aya Fighter primary slot `+0x5C @0x00616800` has complete reviewed source in
-`src/characters/AyaControlMode.cpp/.hpp`. The target owns **1726 callable
+`src/characters/aya/AyaControlMode.cpp/.hpp`. The target owns **1726 callable
 bytes /2004 complete emitted bytes**. Selected source emits 2020 complete bytes
 and remains **nonexact** at `+0xA1 /0x006168A1`, an early return displacement
 caused by downstream layout. Source-present credit is added; no exact/match

@@ -15,8 +15,8 @@
 WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-yuyuko-object-update --compare --json
 ```
 
-Source: [YuyukoObjectUpdate.cpp](../src/characters/YuyukoObjectUpdate.cpp) and
-[YuyukoObjectUpdate.hpp](../src/characters/YuyukoObjectUpdate.hpp).
+Source: [YuyukoObjectUpdate.cpp](../src/characters/yuyuko/YuyukoObjectUpdate.cpp) and
+[YuyukoObjectUpdate.hpp](../src/characters/yuyuko/YuyukoObjectUpdate.hpp).
 
 ## What closed it
 

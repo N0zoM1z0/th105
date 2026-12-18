@@ -1,0 +1,4155 @@
+// Complete JP1.06a PatchouliObject update candidate, 00520890.
+#include "characters/patchouli/PatchouliObjectUpdate.hpp"
+
+namespace th105 {
+
+#define D(x) static_cast<double>(x)
+#define F(x) static_cast<float>(x)
+#define R(n) static_cast<unsigned>(selector_random_roll(n))
+#define RF(n) static_cast<float>(R(n))
+#define MOVE() do { position_x = facing * velocity_x + position_x; position_y = velocity_y + position_y; } while (0)
+#define STEP() do { if (advance_frame()) { retire(); return; } } while (0)
+
+void PatchouliObjectUpdateView::update_action_state()
+{
+    switch (current_action) {
+    case 800:
+        {
+            if (position_x > 1380.0f) {
+                retire();
+                return;
+            }
+            if (position_x < -100.0 || position_y > 1240.0 || position_y < -240.0 || collision_result == 5) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) replace_secondary(991, 10.0f, 10, 1, 2);
+            switch (sequence_index) {
+            case 0:
+                if (frame_index <= 1) {
+                    if (emit_repeated(0, 0, 5)) {
+                        retire();
+                        return;
+                    }
+                    turn_heading(0.0f, 0.5f, 100.0f);
+                    sprite_state . set_components(spawn_params[0], static_cast<float>(work_short_0*static_cast<double>(0.1f)+spawn_params[1]));
+                    scale_x = static_cast<float>((sprite_state . selector_random_range(0, 4)-2)*0.05+1.0);
+                    scale_y = scale_x;
+                    advance_six(3);
+                    advance_phase(3);
+                    if (collision_result != 0 && frame_index == 1) {
+                        velocity_x = 0.0f;
+                        velocity_y = 0.0f;
+                        select_frame(2);
+                        release_secondary();
+                        for (int count = 0;count < 6;++count) {
+                            float packet[3];
+                            packet[0] = RF(360);
+                            packet[1] = static_cast<float>(static_cast<float>(RF(70)*static_cast<double>(0.1f))+8.0);
+                            packet[2] = 1.0f;
+                            spawn_unparented(800, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        return;
+                    }
+                }
+                if (frame_index == 2) {
+                    velocity_x = 0.0f;
+                    velocity_y = 0.0f;
+                    scale_x *= 0.99f;
+                    scale_y = 0.99f*scale_y;
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                    } else {
+                        color_alpha = 0;
+                        retire();
+                        return;
+                    }
+                }
+                work_short_0 += 2;
+                MOVE();
+                break;
+            case 1:
+                {
+                    scale_x *= 0.95f;
+                    scale_y = 0.95f*scale_y;
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    spawn_params[1] -= 0.25;
+                    if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+                    if (color_alpha >= 20) {
+                        color_alpha -= 20;
+                    } else {
+                        color_alpha = 0;
+                        retire();
+                        return;
+                    }
+                    MOVE();
+                    break;
+                }
+            case 2:
+                {
+                    rotation_z += 12.5;
+                    if (advance_six(5)) remaining_hits = 0;
+                    spawn_params[1] -= 0.75;
+                    if (spawn_params[1] <= 2.0f) spawn_params[1] = 2.0f;
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    if (collision_result != 0 && ++work_short_0 >= 5) {
+                        work_short_0 = 0;
+                        collision_result = 0;
+                    }
+                    if (remaining_hits <= 0) {
+                        scale_x *= 0.9f;
+                        scale_y = scale_x;
+                        if (color_alpha >= 20) {
+                            color_alpha -= 20;
+                        } else {
+                            color_alpha = 0;
+                            retire();
+                            return;
+                        }
+                    } else {
+                        if (emit_repeated(0, 0, 5)) {
+                            retire();
+                            return;
+                        }
+                        if (sequence_time >= 60) remaining_hits = 0;
+                        if (sequence_time%10 == 0) {
+                            float packet[3] = {
+                                rotation_z, 0.2f, 3.0f
+                            }
+                            ;
+                            spawn_unparented(800, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                    }
+                    MOVE();
+                    break;
+                }
+            case 3:
+                scale_x += 0.1f;
+                scale_y = scale_x;
+                rotation_z += 12.5;
+                if (color_alpha >= 20) {
+                    color_alpha -= 20;
+                } else {
+                    color_alpha = 0;
+                    retire();
+                    return;
+                }
+                MOVE();
+                break;
+            }
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
+            return;
+        }
+    case 801:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
+                retire();
+                return;
+            }
+            switch (sequence_index) {
+            case 0:
+                {
+                    if (emit_repeated(0, 0, 4)) {
+                        retire();
+                        return;
+                    }
+                    work_float_0 += static_cast<double>(0.3f);
+                    turn_heading(0.0f, 2.0f, 100.0f);
+                    rotation_z = spawn_params[0];
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]+work_float_0);
+                    advance_six(0);
+                    advance_phase(2);
+                    if (frame_timer >= 180 || collision_result != 0) {
+                        velocity_x = 0.0f;
+                        velocity_y = 0.0f;
+                        select_sequence(3);
+                        float packet[3] = {
+                            0.0f, 0.0f, 4.0f
+                        }
+                        ;
+                        spawn_unparented(801, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    break;
+                }
+            case 2:
+                scale_x = work_float_0+scale_x;
+                scale_y = scale_x;
+                work_float_0 *= static_cast<double>(0.8f);
+                if (color_alpha >= 15) {
+                    color_alpha -= 15;
+                    color_green -= 15;
+                    color_blue -= 15;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 3:
+                scale_x -= static_cast<double>(0.02f);
+                scale_y = scale_x;
+                if (color_alpha >= 15) {
+                    color_alpha -= 15;
+                    color_green -= 15;
+                    color_blue -= 15;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 4:
+                scale_x += static_cast<double>(0.2f);
+                scale_y = scale_x;
+                if (color_alpha >= 25) {
+                    color_alpha -= 25;
+                    color_green -= 25;
+                    color_blue -= 25;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 5:
+                {
+                    rotation_z = spawn_params[0];
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]+work_float_0);
+                    double nextY;
+                    if (collision_result != 0 || (nextY = static_cast<double>(velocity_y)+position_y, stage_surface_height() >= nextY)) {
+                        velocity_x = 0.0f;
+                        velocity_y = 0.0f;
+                        select_sequence(3);
+                        float packet[3] = {
+                            0.0f, 0.0f, 4.0f
+                        }
+                        ;
+                        spawn_unparented(801, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    break;
+                }
+            case 6:
+                if (frame_index == 0) {
+                    if (emit_repeated(0, 0, 4)) {
+                        retire();
+                        return;
+                    }
+                    advance_six(3);
+                    if (collision_result != 0) {
+                        velocity_x = 0.0f;
+                        velocity_y = 0.0f;
+                        select_frame(1);
+                        scale_x = 2.0f;
+                        scale_y = 2.0f;
+                        float packet[3];
+                        packet[2] = 8.0f;
+                        for (int count = 0;count < 3;++count) {
+                            packet[0] = RF(360);
+                            float speed = static_cast<float>(RF(20)*static_cast<double>(0.1f));
+                            packet[1] = static_cast<float>(speed+4.0);
+                            spawn_unparented(801, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        return;
+                    }
+                }
+                if (frame_index == 1) {
+                    scale_x *= 0.99f;
+                    scale_y = 0.99f*scale_y;
+                    if (color_alpha >= 30) {
+                        color_alpha -= 30;
+                    } else {
+                        color_alpha = 0;
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 7:
+                scale_x += static_cast<double>(0.01f);
+                scale_y = scale_x;
+                if (color_alpha >= 30) {
+                    color_alpha -= 30;
+                    color_green -= 30;
+                    color_red -= 30;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 8:
+                scale_x = work_float_0+scale_x;
+                scale_y = scale_x;
+                velocity_y -= static_cast<double>(0.3f);
+                work_float_0 -= static_cast<double>(0.3f);
+                if (work_float_0 < 0.05f) work_float_0 = 0.05f;
+                if (sequence_time >= 30) {
+                    if (color_alpha >= 15) {
+                        color_alpha -= 15;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 9:
+                if (emit_repeated(0, 3, 5)) {
+                    retire();
+                    return;
+                }
+                advance_six(0);
+                velocity_x -= 0.25;
+                if (velocity_x < 1.0f) velocity_x = 1.0f;
+                velocity_y += static_cast<double>(0.2f);
+                if (velocity_y > 2.0f) velocity_y = 2.0f;
+                if (sequence_time >= 60 || remaining_hits <= 0) {
+                    retire();
+                    return;
+                }
+                if (collision_result != 0 && ++work_short_0 >= 5) {
+                    work_short_0 = 0;
+                    collision_result = 0;
+                }
+                if (sequence_time%2 == 0) {
+                    float packet[3];
+                    packet[0] = RF(360);
+                    packet[1] = static_cast<float>(static_cast<double>(RF(5))+5.0);
+                    packet[2] = 10.0f;
+                    spawn_unparented(801, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                }
+                break;
+            case 10:
+                {
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_1 += static_cast<double>(0.1f);
+                    work_float_0 *= static_cast<double>(0.95f);
+                    scale_x += static_cast<double>(0.005f);
+                    scale_y = scale_x;
+                    spawn_params[1] -= 0.25;
+                    if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    velocity_y += work_float_1;
+                    if (sequence_time >= 10) {
+                        if (color_alpha >= 8) {
+                            color_alpha -= 8;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            }
+            MOVE();
+            STEP();
+            return;
+        }
+    case 810:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            if (sequence_index == 0) {
+                if (emit_repeated(0, 3, 5)) {
+                    retire();
+                    return;
+                }
+                if (sequence_time%6 == 0) {
+                    float packet[3];
+                    packet[0] = RF(360);
+                    packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f));
+                    packet[2] = 5.0f;
+                    spawn_unparented(810, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, packet, 3);
+                }
+                advance_six(0);
+                advance_phase(10);
+                double currentY;
+                if (collision_result != 0 || (currentY = position_y, stage_surface_height() >= currentY)) {
+                    owner_character->dispatch_character_wave_handle(4);
+                    float packet[3] = {
+                        0.0f, 0.0f, 2.0f
+                    }
+                    ;
+                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    packet[2] = 3.0f;
+                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            if (sequence_index == 1) {
+                if (emit_repeated(0, 3, 5)) {
+                    retire();
+                    return;
+                }
+                advance_six(0);
+                advance_phase(3);
+                double currentY;
+                if (collision_result != 0 || (currentY = position_y, stage_surface_height() >= currentY)) {
+                    owner_character->dispatch_character_wave_handle(4);
+                    float packet[3] = {
+                        0.0f, 0.0f, 2.0f
+                    }
+                    ;
+                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    packet[2] = 3.0f;
+                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            if (sequence_index == 2) {
+                scale_x -= static_cast<double>(0.01f);
+                scale_y -= static_cast<double>(0.01f);
+                if (sequence_time > 10) {
+                    if (color_alpha > 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                    if (color_blue > 20) {
+                        color_blue -= 20;
+                        color_green -= 20;
+                    }
+                }
+            }
+            if (sequence_index == 3) {
+                scale_x = static_cast<float>(lookup_orientation_cosine(3*sequence_time)*static_cast<double>(0.1f)+scale_x);
+                scale_y = scale_x;
+                if (color_green > 10) {
+                    color_blue -= 10;
+                    color_green -= 10;
+                }
+                if (sequence_time > 10) {
+                    if (color_alpha > 15) {
+                        color_alpha -= 15;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            if (sequence_index == 5) {
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= static_cast<double>(0.92f);
+                scale_x += static_cast<double>(0.05f);
+                scale_y = scale_x;
+                if (color_alpha >= 8) {
+                    color_alpha -= 8;
+                    color_green -= 8;
+                    color_blue -= 8;
+                } else {
+                    retire();
+                    return;
+                }
+                velocity_y += static_cast<double>(0.1f);
+            }
+            if (sequence_index == 6) {
+                if (emit_repeated(0, 3, 5)) {
+                    retire();
+                    return;
+                }
+                if (owner_character->skill_level_0 <= 3) {
+                    if (sequence_time%6 == 0) {
+                        float packet[3];
+                        packet[0] = RF(360);
+                        packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f));
+                        packet[2] = 5.0f;
+                        spawn_unparented(810, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                } else if (sequence_time%5 == 0) {
+                    float packet[3];
+                    packet[0] = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*6.0))*70.0-rotation_z);
+                    packet[1] = 15.0f;
+                    packet[2] = 7.0f;
+                    spawn_unparented(810, position_x, static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*6.0))*50.0+position_y), static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1, packet, 3);
+                    packet[0] = -packet[0]-rotation_z;
+                    packet[1] = 15.0f;
+                    packet[2] = 7.0f;
+                    spawn_unparented(810, position_x, static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-static_cast<float>(sequence_time))*6.0f)*50.0+position_y), static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1, packet, 3);
+                }
+                advance_six(0);
+                advance_phase(10);
+                double currentY;
+                if (collision_result != 0 || (currentY = position_y, stage_surface_height() >= currentY)) {
+                    owner_character->dispatch_character_wave_handle(4);
+                    float packet[3] = {
+                        0.0f, 0.0f, 2.0f
+                    }
+                    ;
+                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    packet[2] = 3.0f;
+                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            if (sequence_index == 7) {
+                scale_x += static_cast<double>(0.005f);
+                scale_y = scale_x;
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.95f);
+                if (sequence_time >= 15) {
+                    remaining_hits = 0;
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                        color_green -= 10;
+                        color_blue -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
+                retire();
+                return;
+            }
+            MOVE();
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) retire();
+            return;
+        }
+    case 811:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            if (sequence_index == 0) {
+                int lower = static_cast<int>(scale_x*-20.0);
+                publish_bounds_descriptor(lower, static_cast<int>(scale_x*20.0), static_cast<int>(scale_x*20.0), lower, 0, 0, 0);
+                if (emit_repeated(0, 0, 2)) {
+                    retire();
+                    return;
+                }
+                velocity_x -= 0.25;
+                if (velocity_x < 1.0f) velocity_x = 1.0f;
+                velocity_y += static_cast<double>(0.2f);
+                if (velocity_y > 4.0f) velocity_y = 4.0f;
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= static_cast<double>(0.95f);
+                if (sequence_time < 45 && remaining_hits > 0) {
+                    scale_x += static_cast<double>(0.05f);
+                    scale_y = scale_x;
+                } else {
+                    remaining_hits = 0;
+                    if (color_green >= 10) {
+                        color_green -= 10;
+                        color_blue -= 10;
+                    } else {
+                        if (color_alpha < 10) {
+                            retire();
+                            return;
+                        }
+                        color_alpha -= 10;
+                    }
+                }
+                MOVE();
+            }
+            STEP();
+            return;
+        }
+    case 815:
+        {
+            if (sequence_index == 0) {
+                if (velocity_y > 0.0f) {
+                    velocity_y -= 2.0;
+                    if (velocity_y < 0.0f) velocity_y = 0.0f;
+                }
+                if (emit_repeated(0, 0, 0)) {
+                    next_sequence_block();
+                    remaining_hits = 0;
+                }
+                if (sequence_time%15 == 0) {
+                    float packet[3] = {
+                        0.0f, 0.0f, 2.0f
+                    }
+                    ;
+                    spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), 1, packet, 3);
+                    packet[2] = 3.0f;
+                    spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, packet, 3);
+                }
+                advance_six(0);
+                if (collision_result != 0 && remaining_hits > 0 && ++work_short_1 > 15) {
+                    work_short_1 = 0;
+                    collision_result = 0;
+                }
+                if (sequence_time > 10*(owner_character->skill_level_1+5) || ((owner_character->current_action == 520 || owner_character->current_action == 521) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
+                    next_sequence_block();
+                    remaining_hits = 0;
+                }
+            }
+            if (sequence_index == 1) {
+                scale_x *= static_cast<double>(0.95f);
+                velocity_y = -2.0f;
+                if (color_alpha < 15) {
+                    retire();
+                    return;
+                }
+                color_alpha -= 15;
+            }
+            if (sequence_index == 2) {
+                scale_x += static_cast<double>(0.05f);
+                if (work_float_0 > 0.0f) work_float_0 -= static_cast<double>(0.1f);
+                if (work_float_0 <= 0.0f) {
+                    work_float_0 = 0.0f;
+                    if (color_alpha >= 5) {
+                        color_alpha -= 5;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                double scale = scale_y;
+                float rounded = static_cast<float>(scale+work_float_0);
+                scale_y = static_cast<float>(rounded*static_cast<double>(0.98f));
+            }
+            if (sequence_index == 3) {
+                scale_x += static_cast<double>(0.025f);
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+            }
+            if (sequence_index == 4) {
+                if (emit_repeated(0, 0, 0)) {
+                    retire();
+                    return;
+                }
+                velocity_x = 0.0f;
+                velocity_y = 0.0f;
+                if (sequence_time%10 == 0) {
+                    float packet[3] = {
+                        0.0f, 0.0f, 3.0f
+                    }
+                    ;
+                    spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, packet, 3);
+                }
+                if (sequence_time > spawn_params[1]) {
+                    owner_character->dispatch_character_wave_handle(5);
+                    float packet[3] = {
+                        0.0f, 0.0f, 0.0f
+                    }
+                    ;
+                    spawn_unparented(815, position_x, static_cast<float>(stage_surface_height()-800.0), static_cast<unsigned char>(facing), -1, packet, 3);
+                    for (int count = 0;count < 6;++count) {
+                        packet[0] = static_cast<float>(-60.0-static_cast<double>(RF(60)));
+                        packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
+                        packet[2] = 5.0f;
+                        spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, packet, 3);
+                    }
+                    {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            if (sequence_index == 5) {
+                velocity_x *= static_cast<double>(0.95f);
+                velocity_y -= static_cast<double>(0.35f);
+                if (color_alpha >= 5) {
+                    color_alpha -= 5;
+                    color_red -= 5;
+                    color_green -= 5;
+                } else {
+                    retire();
+                    return;
+                }
+            }
+            MOVE();
+            if (advance_frame()) retire();
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) retire();
+            return;
+        }
+    case 816:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            switch (sequence_index) {
+            case 0:
+                {
+                    velocity_x = work_float_0;
+                    velocity_y = static_cast<float>(lookup_orientation_sine(2*sequence_time)*2.0+work_float_1);
+                    work_float_0 *= static_cast<double>(0.98f);
+                    work_float_1 = static_cast<float>(static_cast<double>(0.98f)*work_float_1);
+                    if (frame_index == 0) {
+                        scale_x += static_cast<double>(0.1f);
+                        if (scale_x > 1.0f) scale_x = 1.0f;
+                        scale_y = scale_x;
+                    }
+                    if (frame_index == 1 && ++work_short_4 >= 180) {
+                        owner_character->dispatch_character_wave_handle(13);
+                        float packet[3];
+                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
+                            packet[2] = 2.0f;
+                            spawn_unparented(816, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        if (owner_character->skill_level_6 >= 2) {
+                            for (float index = 0.0f;index < 6.0f;index += 1.0) {
+                                packet[0] = static_cast<float>(static_cast<double>(RF(40))+index*60.0);
+                                packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
+                                packet[2] = 5.0f;
+                                spawn_unparented(816, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                        }
+                        retire();
+                        return;
+                    }
+                    if (health < 0) {
+                        owner_character->dispatch_character_wave_handle(13);
+                        next_sequence_block();
+                        float packet[3];
+                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                            packet[2] = 2.0f;
+                            spawn_unparented(816, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        velocity_x = 0.0f;
+                        velocity_y = 0.0f;
+                        return;
+                    }
+                    break;
+                }
+            case 1:
+            case 4:
+                scale_x += static_cast<double>(0.2f);
+                scale_y = scale_x;
+                if (color_alpha >= 20) {
+                    color_alpha -= 20;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 2:
+                if (sequence_time >= 20) {
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                velocity_y -= 0.25;
+                velocity_x *= static_cast<double>(0.98f);
+                break;
+            case 3:
+                {
+                    velocity_x = work_float_0;
+                    velocity_y = static_cast<float>(lookup_orientation_sine(2*sequence_time)*2.0+work_float_1);
+                    work_float_0 *= static_cast<double>(0.98f);
+                    work_float_1 = static_cast<float>(static_cast<double>(0.98f)*work_float_1);
+                    if (frame_index == 0) {
+                        scale_x += static_cast<double>(0.1f);
+                        if (scale_x > 1.0f) scale_x = 1.0f;
+                        scale_y = scale_x;
+                    }
+                    if (frame_index == 1 && ++work_short_4 >= 180) {
+                        owner_character->dispatch_character_wave_handle(13);
+                        float packet[3];
+                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
+                            packet[2] = 2.0f;
+                            spawn_unparented(816, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        for (float index = 0.0f;index < 8.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(40))+index*45.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
+                            packet[2] = 6.0f;
+                            spawn_unparented(816, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                    if (health < 0) {
+                        owner_character->dispatch_character_wave_handle(13);
+                        next_sequence_block();
+                        float packet[3];
+                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                            packet[2] = 2.0f;
+                            spawn_unparented(816, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        velocity_x = 0.0f;
+                        velocity_y = 0.0f;
+                        return;
+                    }
+                    break;
+                }
+            case 5:
+                {
+                    if (frame_index == 0) {
+                        if (emit_repeated(0, 0, 4)) {
+                            retire();
+                            return;
+                        }
+                        if (owner_character->health <= 0 || collision_result != 0) {
+                            next_sequence_frame();
+                            return;
+                        }
+                    }
+                    if (frame_index == 1) {
+                        velocity_x = 0.0f;
+                        velocity_y = 0.0f;
+                        scale_x += static_cast<double>(0.2f);
+                        scale_y = scale_x;
+                        if (color_alpha >= 20) {
+                            color_alpha -= 20;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    spawn_params[1] *= static_cast<double>(0.9f);
+                    if (spawn_params[1] < 3.0f) spawn_params[1] = 3.0f;
+                    if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 || position_y < -200.0f) {
+                        retire();
+                        return;
+                    }
+                    break;
+                }
+            case 6:
+                {
+                    if (frame_index == 0) {
+                        if (emit_repeated(0, 0, 4)) {
+                            retire();
+                            return;
+                        }
+                        if (owner_character->health <= 0 || collision_result != 0) {
+                            next_sequence_frame();
+                            return;
+                        }
+                    }
+                    if (frame_index == 1) {
+                        velocity_x = 0.0f;
+                        velocity_y = 0.0f;
+                        scale_x += static_cast<double>(0.2f);
+                        scale_y = scale_x;
+                        if (color_alpha >= 20) {
+                            color_alpha -= 20;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    spawn_params[1] *= static_cast<double>(0.9f);
+                    if (spawn_params[1] < 6.0f) spawn_params[1] = 6.0f;
+                    if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 || position_y < -200.0f) {
+                        retire();
+                        return;
+                    }
+                    break;
+                }
+            }
+            position_x = static_cast<float>(velocity_x*static_cast<double>(facing)+position_x);
+            position_y = velocity_y+position_y;
+            if (advance_frame()) retire();
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+                owner_character->dispatch_character_wave_handle(13);
+                float packet[3];
+                for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                    packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                    packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
+                    packet[2] = 2.0f;
+                    spawn_unparented(816, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                }
+                {
+                    retire();
+                    return;
+                }
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) retire();
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+                owner_character->dispatch_character_wave_handle(13);
+                float packet[3];
+                for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                    packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                    packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
+                    packet[2] = 2.0f;
+                    spawn_unparented(816, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                }
+                retire();
+            }
+            return;
+        }
+    case 820:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            if (sequence_index == 0) {
+                scale_x += static_cast<double>(0.01f);
+                scale_y += static_cast<double>(0.01f);
+                if (color_alpha > 5) {
+                    color_alpha -= 5;
+                } else {
+                    retire();
+                    return;
+                }
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                velocity_y *= 0.25;
+            }
+            if (sequence_index == 1) {
+                velocity_x = 0.0f;
+                velocity_y = 0.0f;
+                if (work_float_0 < 0.5f) work_float_0 = 0.5f;
+                rotation_z = work_float_0+rotation_z;
+                scale_x += static_cast<double>(0.03f);
+                scale_y = scale_x;
+                if (color_alpha > 10) {
+                    color_alpha -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+            }
+            if (sequence_index == 2) {
+                advance_six(6);
+                if (remaining_hits <= 0 || sequence_time >= 60) {
+                    remaining_hits = 0;
+                    next_sequence_block();
+                    spawn_params[1] = 2.0f;
+                    sprite_state . set_components(spawn_params[0], 2.0f);
+                    return;
+                }
+                spawn_params[1] *= static_cast<double>(0.95f);
+                if (spawn_params[1] <= 2.0f) spawn_params[1] = 2.0f;
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+            }
+            if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
+                retire();
+                return;
+            }
+            MOVE();
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) retire();
+            return;
+        }
+    case 821:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            switch (sequence_index) {
+            case 0:
+                {
+                    position_relative_to_owner(100, 110);
+                    rotation_z += 5.0;
+                    if (sequence_time%5 == 0) {
+                        float packet[3] = {
+                            RF(360), 15.0f, 2.0f
+                        }
+                        ;
+                        spawn_parented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    if (sequence_time%20 == 0) {
+                        float packet[3] = {
+                            static_cast<float>(sequence_time), 0.0f, 1.0f
+                        }
+                        ;
+                        spawn_parented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    short action = owner_character->current_action;
+                    if (action == 545 || action == 546) {
+                        if (owner_character->sequence_index == 3) {
+                            float packet[3] = {
+                                0.2f, 0.0f, 4.0f
+                            }
+                            ;
+                            spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            {
+                                retire();
+                                return;
+                            }
+                        }
+                    } else {
+                        float packet[3] = {
+                            0.2f, 0.0f, 4.0f
+                        }
+                        ;
+                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                    if (owner_character->sequence_index == 2) {
+                        float packet[3] = {
+                            0.2f, 5.0f, 4.0f
+                        }
+                        ;
+                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        packet[0] = 0.4f;
+                        packet[1] = 7.0f;
+                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        packet[0] = 0.6f;
+                        packet[1] = 9.0f;
+                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        packet[0] = 0.0f;
+                        packet[1] = 100.0f;
+                        packet[2] = 3.0f;
+                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        owner_character->dispatch_character_wave_handle(15);
+                        for (float index = 0.0f;index < 8.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*45.0);
+                            packet[1] = 15.0f;
+                            packet[2] = 7.0f;
+                            if (packet[0] <= 180.0f) spawn_unparented(821, position_x, stage_surface_height(), static_cast<unsigned char>(facing), 1, packet, 3);
+                            else spawn_unparented(821, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, packet, 3);
+                        }
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            case 1:
+                {
+                    if (!parent_object) {
+                        retire();
+                        return;
+                    }
+                    position_x = parent_object->position_x;
+                    position_y = parent_object->position_y;
+                    rotation_z -= 5.0;
+                    scale_x -= static_cast<double>(0.1f);
+                    scale_y = scale_x;
+                    if (color_alpha <= 245) color_alpha += 10;
+                    if (scale_x < 0.1f) {
+                        retire();
+                        return;
+                    }
+                    break;
+                }
+            case 2:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                if (color_alpha >= 15) {
+                    color_alpha -= 15;
+                } else {
+                    retire();
+                    return;
+                }
+                MOVE();
+                break;
+            case 3:
+                {
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    if (emit_repeated(0, 3, 7)) {
+                        retire();
+                        return;
+                    }
+                    float packet[3] = {
+                        RF(360), 2.0f, 5.0f
+                    }
+                    ;
+                    spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    packet[0] = RF(360);
+                    packet[1] = 1.0f;
+                    spawn_unparented(821, position_x-50*facing, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    if (owner_character->skill_level_7 >= 3 && (collision_result == 4 || collision_result == 8)) {
+                        float burst[3] = {
+                            0.0f, 0.5f, 6.0f
+                        }
+                        ;
+                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                        burst[0] = 40.0f;
+                        burst[1] = 15.0f;
+                        if (owner_character->skill_level_7 >= 4) burst[1] = 30.0f;
+                        burst[2] = 8.0f;
+                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                        for (float index = 0.0f;index < 3.0f;index += 1.0) {
+                            burst[1] = 3.0f;
+                            burst[2] = 9.0f;
+                            spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                        }
+                        for (float index = 0.0f;index < 8.0f;index += 1.0) {
+                            burst[0] = static_cast<float>(static_cast<double>(RF(20))+index*45.0);
+                            burst[1] = 15.0f;
+                            burst[2] = 7.0f;
+                            if (burst[0] <= 180.0f) spawn_unparented(821, position_x, stage_surface_height(), static_cast<unsigned char>(facing), 1, burst, 3);
+                            else spawn_unparented(821, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, burst, 3);
+                        }
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                    if (collision_result != 0) {
+                        float burst[3] = {
+                            0.0f, 0.5f, 6.0f
+                        }
+                        ;
+                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                        for (float index = 0.0f;index < 8.0f;index += 1.0) {
+                            burst[0] = static_cast<float>(static_cast<double>(RF(20))+index*45.0);
+                            burst[1] = 15.0f;
+                            burst[2] = 7.0f;
+                            if (burst[0] <= 180.0f) spawn_unparented(821, position_x, stage_surface_height(), static_cast<unsigned char>(facing), 1, burst, 3);
+                            else spawn_unparented(821, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, burst, 3);
+                        }
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                    position_x = static_cast<float>(velocity_x*static_cast<double>(facing)+position_x);
+                    position_y = velocity_y+position_y;
+                    break;
+                }
+            case 4:
+                {
+                    sprite_state . set_components(0.0f, spawn_params[1]);
+                    scale_x = spawn_params[0]+scale_x;
+                    scale_y = scale_x;
+                    spawn_params[0] *= static_cast<double>(0.9f);
+                    spawn_params[1] = static_cast<float>(static_cast<double>(0.9f)*spawn_params[1]);
+                    if (color_alpha >= 5) {
+                        color_alpha -= 5;
+                    } else {
+                        retire();
+                        return;
+                    }
+                    MOVE();
+                    break;
+                }
+            case 5:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.98f);
+                if (color_alpha >= 5) {
+                    color_alpha -= 5;
+                } else {
+                    retire();
+                    return;
+                }
+                MOVE();
+                break;
+            case 6:
+                {
+                    rotation_z += 20.0;
+                    scale_x = spawn_params[1]+scale_x;
+                    scale_y = scale_x;
+                    spawn_params[1] *= static_cast<double>(0.9f);
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                    MOVE();
+                    break;
+                }
+            case 7:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.95f);
+                scale_x += static_cast<double>(0.005f);
+                scale_y = scale_x;
+                if (sequence_time >= 10) {
+                    if (color_alpha >= 5) {
+                        color_alpha -= 5;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
+                position_y = static_cast<float>(velocity_y*static_cast<double>(0.2f)+position_y);
+                break;
+            case 8:
+                {
+                    float dir = facing;
+                    position_x = dir*spawn_params[1]+position_x;
+                    spawn_params[1] *= static_cast<double>(0.85f);
+                    if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+                    if (frame_index >= 1) {
+                        retire();
+                        return;
+                    }
+                    if (sequence_time >= spawn_params[0]) {
+                        next_sequence_frame();
+                        return;
+                    }
+                    if (sequence_time%15 == 0) {
+                        float packet[3] = {
+                            0.0f, 3.0f, 9.0f
+                        }
+                        ;
+                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    advance_six(0);
+                    advance_phase(0);
+                    break;
+                }
+            case 9:
+                {
+                    scale_x = static_cast<float>(4.0-spawn_params[1]);
+                    scale_y = scale_x;
+                    spawn_params[1] *= static_cast<double>(0.95f);
+                    rotation_z -= 27.0;
+                    if (sequence_time >= 5) {
+                        if (color_alpha >= 10) {
+                            color_alpha -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            }
+            if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
+                retire();
+                return;
+            }
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
+            return;
+        }
+    case 825:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            switch (sequence_index) {
+            case 0:
+                {
+                    if (emit_repeated(0, 0, 0)) work_short_0 = 2;
+                    short action = owner_character->current_action;
+                    if ((action != 560 && action != 561) || owner_character->work_short_0 == 2) work_short_0 = 2;
+                    if (work_short_0 <= 1) {
+                        position_x = owner_character->position_x+work_float_0;
+                        position_y = owner_character->position_y+work_float_1;
+                    }
+                    if (work_short_0 == 0) {
+                        if (color_alpha <= 235) color_alpha += 20;
+                        else {
+                            color_alpha = 255;
+                            work_short_0 = 1;
+                        }
+                    }
+                    if (work_short_0 == 1) {
+                        if (color_alpha >= 5) {
+                            color_alpha -= 5;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    if (work_short_0 == 2) {
+                        if (color_alpha >= 10) {
+                            color_alpha -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            case 1:
+                scale_x += static_cast<double>(0.15f);
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 2:
+                {
+                    if (emit_repeated(0, 1, 2)) {
+                        retire();
+                        return;
+                    }
+                    short action = owner_character->current_action;
+                    if (action == 560 || action == 561) {
+                        if (owner_character->work_short_0 == 2) {
+                            float packet[3] = {
+                                spawn_params[0], 0.0f, 1.0f
+                            }
+                            ;
+                            spawn_unparented(825, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            next_sequence_block();
+                            color_alpha = 255;
+                            return;
+                        }
+                    } else work_short_0 = 2;
+                    if (work_short_0 <= 1) {
+                        position_x = owner_character->position_x+work_float_0;
+                        position_y = owner_character->position_y+work_float_1;
+                    }
+                    if (work_short_0 == 0) {
+                        if (color_alpha <= 235) color_alpha += 20;
+                        else color_alpha = 255;
+                    }
+                    if (work_short_0 == 1) {
+                        if (color_alpha >= 5) {
+                            color_alpha -= 5;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    if (work_short_0 == 2) {
+                        if (color_alpha >= 20) {
+                            color_alpha -= 20;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            case 3:
+                {
+                    advance_six(0);
+                    if (emit_repeated(0, 1, 2)) {
+                        retire();
+                        return;
+                    }
+                    if (remaining_hits <= 0) {
+                        scale_y *= static_cast<double>(0.9f);
+                        scale_x += static_cast<double>(0.1f);
+                        if (color_alpha >= 15) {
+                            color_alpha -= 15;
+                        } else {
+                            retire();
+                            return;
+                        }
+                        spawn_params[1] *= static_cast<double>(0.95f);
+                    } else {
+                        float packet[3] = {
+                            spawn_params[0], 0.0f, 4.0f
+                        }
+                        ;
+                        spawn_unparented(825, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
+                    }
+                    sprite_state . set_components(spawn_params[0], static_cast<float>((lookup_orientation_cosine_quantized_abs(spawn_params[0])*0.5+0.5)*spawn_params[1]));
+                    if (work_short_0 == 0) {
+                        if (collision_result == 1 || collision_result == 7 || collision_result == 2) {
+                            if (owner_character->skill_level_3 >= 4) {
+                                owner_character->word_7b0 = 2;
+                                work_short_0 = 1;
+                            }
+                        }
+                        if (work_short_0 == 0 && owner_character->word_7b0 != 0) {
+                            select_sequence(5);
+                            remaining_hits = 0;
+                            collision_result = 0;
+                            velocity_x = 0.0f;
+                            velocity_y = 0.0f;
+                            return;
+                        }
+                    }
+                    MOVE();
+                    break;
+                }
+            case 4:
+                scale_x += static_cast<double>(0.05f);
+                scale_y = scale_x;
+                if (color_alpha >= 20) {
+                    color_alpha -= 20;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 5:
+                if (frame_index == 0) rotation_z += 35.0;
+                else {
+                    sprite_state . set_components(work_float_2, work_float_1);
+                    work_float_1 += 2.0;
+                    float packet[3] = {
+                        work_float_2, 0.0f, 4.0f
+                    }
+                    ;
+                    spawn_unparented(825, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
+                }
+                MOVE();
+                break;
+            }
+            if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
+                retire();
+                return;
+            }
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (sequence_index == 5 && frame_timer == 0 && frame_index == 1) {
+                float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
+                work_float_2 = -atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y), dx);
+                rotation_z = work_float_2;
+                work_float_1 = 20.0f;
+                remaining_hits = 1;
+                collision_result = 0;
+            }
+            return;
+        }
+    case 826:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            switch (sequence_index) {
+            case 0:
+                {
+                    rotation_z += 60.0;
+                    if (emit_repeated(0, 1, 5)) {
+                        retire();
+                        return;
+                    }
+                    if (sequence_time%5 == 0) {
+                        float packet[3] = {
+                            rotation_z, 0.0f, 2.0f
+                        }
+                        ;
+                        spawn_unparented(826, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
+                    }
+                    if (position_y <= 0.0f && velocity_y < 0.0f) velocity_y = -velocity_y;
+                    advance_six(0);
+                    if (remaining_hits <= 0) {
+                        retire();
+                        return;
+                    }
+                    if (collision_result != 0) collision_result = 0;
+                    MOVE();
+                }
+                break;
+            case 1:
+                {
+                    if (!parent_object) {
+                        retire();
+                        return;
+                    }
+                    position_x = parent_object->position_x;
+                    position_y = parent_object->position_y;
+                    rotation_z = parent_object->rotation_z;
+                }
+                break;
+            case 2:
+                {
+                    rotation_z += 60.0;
+                    scale_x += static_cast<double>(0.05f);
+                    scale_y = scale_x;
+                    if (color_red >= 25) {
+                        color_red -= 25;
+                        color_green -= 25;
+                    } else {
+                        if (color_alpha >= 25) {
+                            color_alpha -= 25;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                }
+                break;
+            }
+            if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
+                retire();
+                return;
+            }
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
+            return;
+        }
+    case 827:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            if (sequence_index == 0) {
+                velocity_y -= static_cast<double>(0.1f);
+                if (velocity_y <= 0.0f) velocity_y = 0.0f;
+                if (emit_repeated(0, 0, 5)) {
+                    retire();
+                    return;
+                }
+                work_float_0 += 3.0;
+                if (work_float_0 > 90.0f) work_float_0 = 90.0f;
+                rotation_z = static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_0)*360.0+spawn_params[0]);
+                if (sequence_time >= 60) {
+                    velocity_y = 0.0f;
+                    next_sequence_block();
+                    return;
+                }
+            }
+            if (sequence_index == 1) {
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                aux_sprite->position_x = position_x;
+                aux_sprite->position_y = stage_surface_height();
+                advance_six(0);
+                double currentY = position_y;
+                if (stage_surface_height() >= currentY) {
+                    velocity_y = 0.0f;
+                    velocity_x = 0.0f;
+                    next_sequence_block();
+                    return;
+                }
+                if (emit_repeated(0, 0, 5)) {
+                    retire();
+                    return;
+                }
+                spawn_params[1] += 1.0;
+                rotation_z = spawn_params[0];
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                if (collision_result != 0 && collision_result == 6) {
+                    ++remaining_hits;
+                    collision_result = 0;
+                }
+            }
+            if (sequence_index == 2) {
+                aux_sprite->position_x = position_x;
+                aux_sprite->position_y = stage_surface_height();
+                if (color_alpha >= 5) {
+                    color_alpha -= 5;
+                } else {
+                    retire();
+                    return;
+                }
+            }
+            if (sequence_index == 3) {
+                if (!parent_object) {
+                    retire();
+                    return;
+                }
+                position_x = static_cast<float>(static_cast<double>(parent_object->facing)*parent_object->velocity_x+parent_object->position_x);
+                position_y = parent_object->velocity_y+parent_object->position_y;
+                rotation_z = parent_object->rotation_z;
+                if (color_alpha >= 5) {
+                    color_alpha -= 5;
+                } else {
+                    retire();
+                    return;
+                }
+            }
+            if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
+                retire();
+                return;
+            }
+            MOVE();
+            STEP();
+            return;
+        }
+    case 830:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            if (sequence_index == 0) {
+                if (emit_repeated(0, 1, 5)) {
+                    retire();
+                    return;
+                }
+                if (position_y >= 1300.0f) {
+                    if (spawn_params[3] <= 0.0f) {
+                        next_sequence_block();
+                        position_y = 1300.0f;
+                        rotation_z = 0.0f;
+                        velocity_y = -20.0f;
+                        release_auxiliary();
+                        return;
+                    }
+                    spawn_params[3] -= 1.0;
+                }
+            }
+            if (sequence_index == 1) {
+                velocity_y -= 0.75;
+                if (emit_repeated(0, 1, 5)) {
+                    retire();
+                    return;
+                }
+                advance_six(0);
+                double nextY = static_cast<double>(velocity_y)+position_y;
+                if (stage_surface_height()+50.0 >= nextY || collision_result != 0) {
+                    owner_character->dispatch_character_wave_handle(10);
+                    for (float index = 0.0f;index < 4.0f;index += 1.0) {
+                        float packet[3];
+                        packet[0] = static_cast<float>(static_cast<double>(RF(10))-(index*40.0+20.0)-5.0);
+                        packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
+                        packet[2] = 5.0f;
+                        spawn_unparented(830, position_x, static_cast<float>(position_y-50.0), static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    {
+                        retire();
+                        return;
+                    }
+                }
+                if (static_cast<unsigned>(selector_random_roll(100)) <= 5) {
+                    float packet[3];
+                    packet[0] = 0.0f;
+                    packet[1] = static_cast<float>(3.0-RF(60)*static_cast<double>(0.1f));
+                    packet[2] = 4.0f;
+                    spawn_unparented(830, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(150))+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                }
+            }
+            if (sequence_index == 2) {
+                velocity_y -= static_cast<double>(0.85f);
+                rotation_z = work_float_0+rotation_z;
+                velocity_x *= static_cast<double>(0.95f);
+                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) || remaining_hits <= 0) {
+                    for (float index = 0.0f;index < 4.0f;index += 1.0) {
+                        float packet[3];
+                        packet[0] = static_cast<float>(static_cast<double>(RF(10))-(index*40.0+20.0)-5.0);
+                        packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
+                        packet[2] = 5.0f;
+                        spawn_unparented(830, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            if (sequence_index == 3) {
+                scale_x += static_cast<double>(0.01f);
+                scale_y += static_cast<double>(0.01f);
+                if (color_alpha > 5) {
+                    color_alpha -= 5;
+                } else {
+                    retire();
+                    return;
+                }
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                velocity_y *= 0.25;
+            }
+            if (sequence_index == 4) {
+                rotation_z = spawn_params[1]+rotation_z;
+                spawn_params[1] *= static_cast<double>(0.98f);
+                scale_x -= static_cast<double>(0.005f);
+                scale_y -= static_cast<double>(0.005f);
+                if (color_alpha > 5) {
+                    color_alpha -= 5;
+                } else {
+                    retire();
+                    return;
+                }
+                velocity_y -= static_cast<double>(0.05f);
+            }
+            if (sequence_index == 5) {
+                velocity_x = static_cast<float>(static_cast<double>(0.98f)*velocity_x);
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+                velocity_y -= 0.5;
+                rotation_z = work_float_0+rotation_z;
+                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                    retire();
+                    return;
+                }
+            }
+            MOVE();
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) retire();
+            return;
+        }
+    case 831:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            switch (sequence_index) {
+            case 0:
+                {
+                    if (position_y >= aux_sprite->position_y-200.0) spawn_params[1] *= 0.5;
+                    if (position_y >= aux_sprite->position_y) spawn_params[1] = 0.0f;
+                    if (spawn_params[1] <= 10.0f) remaining_hits = 0;
+                    else {
+                        float packet[3] = {
+                            RF(360), 1.0f, 2.0f
+                        }
+                        ;
+                        double centerX = position_x+100.0;
+                        spawn_unparented(831, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(static_cast<double>(RF(200))+(static_cast<double>(position_y)+150.0)), static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    advance_six(0);
+                    advance_phase(0);
+                    if (sequence_time >= 50) {
+                        rotation_z -= work_float_0;
+                        work_float_0 += static_cast<double>(0.01f);
+                        velocity_y -= static_cast<double>(0.05f);
+                        if (color_alpha >= 5) {
+                            color_alpha -= 5;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    } else sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    MOVE();
+                    break;
+                }
+            case 1:
+                {
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    spawn_params[1] -= 0.5;
+                    if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+                    position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
+                    position_y = static_cast<float>(velocity_y*0.25+position_y);
+                    rotation_z = work_float_0+rotation_z;
+                    scale_x += static_cast<double>(0.02f);
+                    scale_y = scale_x;
+                    if (sequence_time >= 0) {
+                        if (color_alpha > 5) {
+                            color_alpha -= 5;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            case 2:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.995f);
+                MOVE();
+                rotation_z = work_float_0+rotation_z;
+                scale_x += static_cast<double>(0.001f);
+                scale_y = scale_x;
+                if (sequence_time >= 0) {
+                    if (color_alpha > 5) {
+                        color_alpha -= 5;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 3:
+                {
+                    if (position_y >= aux_sprite->position_y-150.0) spawn_params[1] *= 0.5;
+                    if (position_y >= aux_sprite->position_y) spawn_params[1] = 0.0f;
+                    if (spawn_params[1] <= 10.0f) remaining_hits = 0;
+                    else {
+                        float packet[3] = {
+                            RF(360), 1.0f, 2.0f
+                        }
+                        ;
+                        double centerX = position_x+100.0;
+                        spawn_unparented(831, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(static_cast<double>(RF(200))+(static_cast<double>(position_y)+150.0)), static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    advance_six(0);
+                    advance_phase(0);
+                    if (sequence_time >= 50) {
+                        rotation_z -= work_float_0;
+                        work_float_0 += static_cast<double>(0.01f);
+                        velocity_y -= static_cast<double>(0.05f);
+                        if (color_alpha >= 5) {
+                            color_alpha -= 5;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    } else sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    MOVE();
+                    break;
+                }
+            }
+            STEP();
+            return;
+        }
+    case 848:
+        {
+            {
+                int collision = collision_result;
+                if (collision == 5) {
+                    retire();
+                    return;
+                }
+                switch (sequence_index) {
+                case 0:
+                    {
+                        short action = owner_character->current_action;
+                        if ((action != 301 && action != 696 && action != 418) || owner_character->sequence_index != 0 || owner_character->frame_index < 1) {
+                            retire();
+                            return;
+                        }
+                        position_x = owner_character->position_x;
+                        position_y = owner_character->position_y;
+                        break;
+                    }
+                case 1:
+                    {
+                        if (owner_character->current_action != 301 || owner_character->sequence_index != 1 || owner_character->frame_index < 1) {
+                            retire();
+                            return;
+                        }
+                        position_x = owner_character->position_x;
+                        position_y = owner_character->position_y;
+                        break;
+                    }
+                case 5:
+                    {
+                        if (owner_character->current_action != 307 || owner_character->frame_index < 5 || owner_character->frame_index > 12) {
+                            retire();
+                            return;
+                        }
+                        owner_character->collision_result = collision;
+                        if (collision_result != 0 && remaining_hits > 0 && ++work_short_1 >= 8) {
+                            work_short_1 = 0;
+                            collision_result = 0;
+                        }
+                        scale_x += static_cast<double>(0.1f);
+                        if (scale_x > 1.0f) scale_x = 1.0f;
+                        scale_y = scale_x;
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                        spawn_params[1] -= 3.0;
+                        if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        work_float_1 = velocity_y+work_float_1;
+                        position_x = owner_character->position_x+work_float_0;
+                        position_y = owner_character->position_y+work_float_1;
+                        break;
+                    }
+                case 6:
+                    {
+                        work_short_0 = 1;
+                        short action = owner_character->current_action;
+                        if (action == 305 && owner_character->frame_index >= 5 && owner_character->frame_index <= 12) {
+                            facing = owner_character->facing;
+                            position_x = static_cast<float>(static_cast<double>(110*facing)+owner_character->position_x);
+                            position_y = static_cast<float>(owner_character->position_y+86.0);
+                        } else if (action == 306 && owner_character->frame_index >= 2 && owner_character->frame_index <= 8) {
+                            facing = owner_character->facing;
+                            position_x = static_cast<float>(static_cast<double>(63*facing)+owner_character->position_x);
+                            position_y = static_cast<float>(owner_character->position_y+53.0);
+                        } else {
+                            retire();
+                            return;
+                        }
+                        break;
+                    }
+                case 7:
+                    {
+                        if (owner_character->current_action != 308) {
+                            retire();
+                            return;
+                        }
+                        if (owner_character->sequence_index == 0 && owner_character->frame_index >= 3 && owner_character->frame_index <= 5) {
+                            facing = owner_character->facing;
+                            position_x = static_cast<float>(static_cast<double>(40*facing)+owner_character->position_x);
+                            position_y = static_cast<float>(owner_character->position_y+47.0);
+                        } else if (owner_character->sequence_index == 1 && owner_character->frame_index >= 1 && owner_character->frame_index <= 3) {
+                            facing = owner_character->facing;
+                            position_x = static_cast<float>(static_cast<double>(40*facing)+owner_character->position_x);
+                            position_y = static_cast<float>(owner_character->position_y+47.0);
+                        } else {
+                            retire();
+                            return;
+                        }
+                        break;
+                    }
+                case 8:
+                    {
+                        if (owner_character->current_action != 408 || owner_character->frame_index < 4 || owner_character->frame_index > 12) {
+                            retire();
+                            return;
+                        }
+                        scale_x += static_cast<double>(0.1f);
+                        if (scale_x > 1.0f) scale_x = 1.0f;
+                        scale_y = scale_x;
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                        spawn_params[1] -= 3.0;
+                        if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        work_float_1 = velocity_y+work_float_1;
+                        position_x = owner_character->position_x+work_float_0;
+                        position_y = owner_character->position_y+work_float_1;
+                        if (owner_character->hit_stop > 0) return;
+                        break;
+                    }
+                case 9:
+                    {
+                        if (owner_character->current_action != 320 || owner_character->frame_index > 11 || owner_character->frame_index < 1) {
+                            retire();
+                            return;
+                        }
+                        position_relative_to_owner(122, 133);
+                        if (owner_character->hit_stop > 0) return;
+                        break;
+                    }
+                case 10:
+                    rotation_z += 10.0;
+                    scale_x *= static_cast<double>(0.99f);
+                    scale_y = scale_x;
+                    if (sequence_time >= 10) {
+                        if (color_alpha >= 10) {
+                            color_alpha -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                case 11:
+                    rotation_z -= 10.0;
+                    scale_x += static_cast<double>(0.1f);
+                    scale_y = scale_x;
+                    if (color_alpha >= 15) {
+                        color_alpha -= 15;
+                    } else {
+                        retire();
+                        return;
+                    }
+                    break;
+                case 12:
+                    {
+                        if (owner_character->current_action != 309) {
+                            retire();
+                            return;
+                        }
+                        if (owner_character->sequence_index >= 2) {
+                            remaining_hits = 0;
+                            spawn_params[0] = 90.0f;
+                            spawn_params[1] = 15.0f;
+                            if (owner_character->frame_timer >= 1) {
+                                retire();
+                                return;
+                            }
+                        } else {
+                            owner_character->collision_result = collision;
+                            if (sequence_time >= 3) {
+                                if (sequence_time == 3) remaining_hits = 1;
+                                if (sequence_time%5 == 0) {
+                                    float packet[3] = {
+                                        0.0f, 0.0f, 13.0f
+                                    }
+                                    ;
+                                    spawn_unparented(848, position_x, static_cast<float>(position_y+90.0), static_cast<unsigned char>(facing), 1, packet, 3);
+                                }
+                            }
+                        }
+                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        work_float_1 = velocity_y+work_float_1;
+                        spawn_params[1] *= static_cast<double>(0.6f);
+                        position_relative_to_owner(static_cast<int>(work_float_0)+34, static_cast<int>(work_float_1)+122);
+                        break;
+                    }
+                case 13:
+                    velocity_x = 0.0f;
+                    velocity_y = 0.0f;
+                    if (work_float_0 < 0.5f) work_float_0 = 0.5f;
+                    rotation_z = work_float_0+rotation_z;
+                    scale_x += static_cast<double>(0.03f);
+                    scale_y = scale_x;
+                    if (color_alpha > 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                    break;
+                }
+                if (advance_frame()) {
+                    retire();
+                    return;
+                }
+                if (frame_index == 0 && frame_timer == 0 && work_short_0 == 0) retire();
+                return;
+            }
+        }
+    case 850:
+        {
+            switch (sequence_index) {
+            case 0:
+                scale_x += static_cast<double>(0.1f);
+                scale_y += static_cast<double>(0.1f);
+                if (scale_x > 2.0f) scale_x = 2.0f;
+                if (scale_y > 2.0f) scale_y = 2.0f;
+                if (owner_character->current_action != 600) {
+                    retire();
+                    return;
+                }
+                position_relative_to_owner(-55, 230);
+                if (owner_character->frame_index == 8) {
+                    next_sequence_block();
+                    float groundX = static_cast<float>(opponent->position_x-lookup_orientation_ratio_quantized_abs(-20)*opponent->position_y*(-facing));
+                    float dx = static_cast<float>((groundX-static_cast<double>(position_x))*facing);
+                    float angle = -atan2_degrees(-position_y, dx);
+                    spawn_params[0] = angle;
+                    if (angle >= 60.0f) spawn_params[0] = 60.0f;
+                    if (spawn_params[0] <= 10.0f) spawn_params[0] = 10.0f;
+                }
+                break;
+            case 1:
+                {
+                    sprite_state . set_components(spawn_params[0], 40.0f);
+                    float packet[3] = {
+                        0.0f, 0.0f, 6.0f
+                    }
+                    ;
+                    double centerY = position_y+40.0;
+                    double centerX = position_x+40.0;
+                    spawn_unparented(850, static_cast<float>(centerX-static_cast<double>(RF(80))), static_cast<float>(centerY-static_cast<double>(RF(80))), static_cast<unsigned char>(facing), 1, packet, 3);
+                    double currentY = position_y;
+                    if (stage_surface_height() >= currentY) {
+                        owner_character->dispatch_character_wave_handle(51);
+                        publish_battle_layout_scalar(10.0f);
+                        float burst[3] = {
+                            15.0f, 0.0f, 2.0f
+                        }
+                        ;
+                        spawn_unparented(850, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                        burst[0] = 0.0f;
+                        burst[1] = 0.0f;
+                        burst[2] = 3.0f;
+                        spawn_unparented(850, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                        for (int count = 0;count < 16;++count) {
+                            burst[0] = RF(360);
+                            burst[1] = static_cast<float>(static_cast<double>(RF(25))+5.0);
+                            burst[2] = 4.0f;
+                            spawn_unparented(850, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                        }
+                        for (int angle = 0;angle < 360;angle += 45) {
+                            burst[0] = static_cast<float>(static_cast<unsigned>(angle+selector_random_roll(40)));
+                            burst[1] = 22.0f;
+                            burst[2] = 5.0f;
+                            spawn_unparented(850, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                        }
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                    position_x = static_cast<float>(velocity_x*static_cast<double>(facing)+position_x);
+                    position_y = velocity_y+position_y;
+                    break;
+                }
+            case 2:
+                advance_six(0);
+                advance_phase(5);
+                break;
+            case 3:
+                scale_x = work_float_0+scale_x;
+                scale_y = scale_x;
+                work_float_0 *= static_cast<double>(0.9f);
+                if (color_alpha >= 8) {
+                    color_alpha -= 8;
+                    color_green -= 8;
+                    color_blue -= 8;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 4:
+                if (sequence_time >= work_short_0) {
+                    if (color_alpha >= 8) {
+                        color_alpha -= 8;
+                        color_green -= 8;
+                        color_blue -= 8;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.95f);
+                MOVE();
+                break;
+            case 5:
+                if (color_alpha >= 8) {
+                    color_alpha -= 8;
+                    color_green -= 8;
+                    color_blue -= 8;
+                } else {
+                    retire();
+                    return;
+                }
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.9f);
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= static_cast<double>(0.97f);
+                position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
+                position_y = static_cast<float>(velocity_y*static_cast<double>(0.2f)+position_y);
+                break;
+            case 6:
+                if (color_alpha >= 8) {
+                    color_alpha -= 8;
+                    color_green -= 8;
+                    color_blue -= 8;
+                } else {
+                    retire();
+                    return;
+                }
+                scale_x += static_cast<double>(0.02f);
+                scale_y = scale_x;
+                velocity_y -= static_cast<double>(0.3f);
+                position_y = velocity_y+position_y;
+                break;
+            }
+            if (advance_frame()) retire();
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) retire();
+            return;
+        }
+    case 851:
+        {
+            {
+                int collision = collision_result;
+                if (collision == 5) {
+                    retire();
+                    return;
+                }
+                if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
+                    retire();
+                    return;
+                }
+                switch (sequence_index) {
+                case 1:
+                    {
+                        if (frame_index == 0 && collision != 0) {
+                            advance_six(0);
+                            if (static_cast<unsigned char>(remaining_hits) == 0 || collision_result != 0) {
+                                velocity_x = 0.0f;
+                                velocity_y = 0.0f;
+                                select_frame(1);
+                                scale_x = 2.0f;
+                                scale_y = 2.0f;
+                                float packet[3];
+                                packet[2] = 3.0f;
+                                for (int count = 0;count < 2;++count) {
+                                    packet[0] = RF(360);
+                                    float speed = static_cast<float>(RF(20)*static_cast<double>(0.1f));
+                                    packet[1] = static_cast<float>(speed+4.0);
+                                    spawn_unparented(851, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                                }
+                                return;
+                            }
+                        }
+                        if (frame_index == 1) {
+                            scale_x *= 0.99f;
+                            scale_y = 0.99f*scale_y;
+                            if (color_alpha >= 30) {
+                                color_alpha -= 30;
+                            } else {
+                                color_alpha = 0;
+                                retire();
+                                return;
+                            }
+                        }
+                    }
+                    break;
+                case 2:
+                    {
+                        scale_x += static_cast<double>(0.01f);
+                        scale_y = scale_x;
+                        if (color_alpha >= 30) {
+                            color_alpha -= 30;
+                            color_green -= 30;
+                            color_red -= 30;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                case 3:
+                    {
+                        scale_x = work_float_0+scale_x;
+                        scale_y = scale_x;
+                        velocity_y -= static_cast<double>(0.3f);
+                        work_float_0 -= static_cast<double>(0.3f);
+                        if (work_float_0 < 0.05f) work_float_0 = 0.05f;
+                        if (sequence_time >= 10) {
+                            if (color_alpha >= 15) {
+                                color_alpha -= 15;
+                            } else {
+                                retire();
+                                return;
+                            }
+                        }
+                    }
+                    break;
+                }
+                MOVE();
+                STEP();
+                return;
+            }
+        }
+    case 852:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            switch (sequence_index) {
+            case 0:
+                rotation_z -= 15.0;
+                if (work_short_0 == 0) {
+                    scale_x += static_cast<double>(0.1f);
+                    if (scale_x >= 1.0f) scale_x = 1.0f;
+                    scale_y = scale_x;
+                    if (owner_character->current_action == 602 && owner_character->sequence_index == 1) {
+                        position_x = owner_character->position_x;
+                        position_y = static_cast<float>(owner_character->position_y+100.0);
+                    } else work_short_0 = 1;
+                }
+                if (work_short_0 == 1) {
+                    scale_x -= static_cast<double>(0.1f);
+                    scale_y = scale_x;
+                    if (scale_x <= 0.0f) {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 1:
+                rotation_z += 15.0;
+                if (work_short_0 == 0) {
+                    scale_x += static_cast<double>(0.1f);
+                    if (scale_x >= 1.0f) scale_x = 1.0f;
+                    scale_y = scale_x;
+                    if (owner_character->current_action == 602 && owner_character->sequence_index == 1) {
+                        position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(sequence_time*6.0-spawn_params[0]))*150.0*static_cast<double>(facing)+owner_character->position_x);
+                        position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*6.0-spawn_params[0]))*150.0+(owner_character->position_y+100.0));
+                    } else work_short_0 = 1;
+                }
+                if (work_short_0 == 1) {
+                    scale_x -= static_cast<double>(0.1f);
+                    scale_y = scale_x;
+                    if (scale_x <= 0.0f) {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 2:
+                rotation_z -= 20.0;
+                if (work_short_0 == 0) {
+                    scale_x += static_cast<double>(0.1f);
+                    if (scale_x >= 1.0f) scale_x = 1.0f;
+                    scale_y = scale_x;
+                    if (owner_character->current_action == 602 && owner_character->sequence_index == 1) {
+                        position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(-spawn_params[0]-sequence_time*9.0))*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
+                        position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-spawn_params[0]-sequence_time*9.0))*spawn_params[1]+(owner_character->position_y+100.0));
+                    } else work_short_0 = 1;
+                }
+                if (work_short_0 == 1) {
+                    scale_x -= static_cast<double>(0.1f);
+                    scale_y = scale_x;
+                    if (scale_x <= 0.0f) {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 3:
+                rotation_z -= work_float_0;
+                work_float_0 *= static_cast<double>(0.98f);
+                scale_x += static_cast<double>(0.005f);
+                scale_y = scale_x;
+                if (color_alpha >= 15) {
+                    color_alpha -= 15;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            }
+            STEP();
+            return;
+        }
+    case 853:
+        {
+            switch (sequence_index) {
+            case 0:
+                {
+                    position_x = static_cast<float>(static_cast<double>(20*owner_character->facing)+owner_character->position_x);
+                    if (sequence_time%5 == 0) {
+                        float packet[3] = {
+                            RF(360), 12.0f, 5.0f
+                        }
+                        ;
+                        spawn_unparented(853, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    if (sequence_time%3 == 0) {
+                        float packet[3];
+                        packet[0] = RF(360);
+                        packet[1] = static_cast<float>(static_cast<double>(RF(200))+60.0);
+                        packet[2] = 6.0f;
+                        spawn_parented(853, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*packet[1]*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*packet[1]+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    position_y += 0.5;
+                    if (owner_character->current_action != 603) {
+                        retire();
+                        return;
+                    }
+                    if (owner_character->sequence_index == 1) {
+                        owner_character->dispatch_character_wave_handle(54);
+                        next_sequence_block();
+                        remaining_hits = 99;
+                        collision_result = 0;
+                        float packet[3];
+                        for (float index = 0.0f;index < 3.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(40))+index*120.0);
+                            packet[1] = 0.0f;
+                            packet[2] = 4.0f;
+                            spawn_parented(853, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        for (float index = 0.0f;index < 4.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(45))+index*90.0+160.0);
+                            packet[1] = 1.0f;
+                            packet[2] = 4.0f;
+                            spawn_parented(853, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                    }
+                    break;
+                }
+            case 1:
+                if (work_short_0 == 0) {
+                    scale_x = static_cast<float>((1.0-work_float_0)*25.0+1.0);
+                    scale_y = scale_x;
+                    work_float_0 *= static_cast<double>(0.95f);
+                    int lower = static_cast<int>(scale_x*-70.0);
+                    publish_bounds_descriptor(lower, static_cast<int>(scale_x*70.0), static_cast<int>(scale_x*70.0), lower, 0, 0, 0);
+                    advance_six(0);
+                    if (sequence_time%2 == 0) {
+                        float packet[3];
+                        packet[0] = RF(360);
+                        packet[1] = static_cast<float>(static_cast<double>(RF(40))+20.0);
+                        packet[2] = 2.0f;
+                        spawn_unparented(853, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    if (sequence_time%2 == 0) {
+                        float packet[3];
+                        packet[0] = RF(360);
+                        packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
+                        packet[2] = 7.0f;
+                        spawn_unparented(853, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    if (sequence_time%15 == 0) {
+                        float packet[3] = {
+                            0.0f, 0.0f, 3.0f
+                        }
+                        ;
+                        spawn_unparented(853, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    if (collision_result != 0 && ++work_short_1 >= 3) {
+                        work_short_1 = 0;
+                        collision_result = 0;
+                    }
+                    if (color_alpha >= 196) {
+                        color_alpha -= 8;
+                        color_green -= 8;
+                        color_blue -= 8;
+                    } else {
+                        color_alpha = 196;
+                        color_green = 196;
+                        color_blue = 196;
+                    }
+                    if (owner_character->current_action == 603 && owner_character->sequence_index == 1) position_x = static_cast<float>(static_cast<double>(20*owner_character->facing)+owner_character->position_x);
+                    else work_short_0 = 1;
+                }
+                if (work_short_0 == 1) {
+                    remaining_hits = 0;
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                        color_blue -= 10;
+                        color_green -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 2:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                scale_x += static_cast<double>(0.1f);
+                scale_y *= static_cast<double>(0.99f);
+                if (sequence_time >= 15) {
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                        color_green -= 10;
+                        color_blue -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                MOVE();
+                break;
+            case 3:
+                scale_x += 1.0;
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                    color_blue -= 10;
+                    color_green -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 4:
+                rotation_z = work_float_2+rotation_z;
+                if (work_short_0 == 0) {
+                    scale_y = static_cast<float>((1.0-work_float_1)*work_float_0);
+                    work_float_1 *= static_cast<double>(0.9f);
+                    if (!parent_object) work_short_0 = 1;
+                    else {
+                        position_x = parent_object->position_x;
+                        position_y = parent_object->position_y;
+                        if (parent_object->work_short_0 == 1) work_short_0 = 1;
+                    }
+                }
+                if (work_short_0 == 1) {
+                    work_float_2 *= static_cast<double>(0.98f);
+                    scale_y *= static_cast<double>(0.85f);
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                        color_green -= 10;
+                        color_blue -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 5:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                if (sequence_time >= 15) {
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                        color_green -= 10;
+                        color_blue -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                MOVE();
+                break;
+            case 6:
+                {
+                    if (!parent_object) {
+                        retire();
+                        return;
+                    }
+                    position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(facing)+parent_object->position_x);
+                    position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+parent_object->position_y);
+                    spawn_params[1] *= static_cast<double>(0.95f);
+                    if (work_short_0 == 0) {
+                        if (color_alpha <= 235) {
+                            color_alpha += 20;
+                            color_green += 20;
+                            color_blue += 20;
+                        } else {
+                            color_alpha = 255;
+                            color_green = 255;
+                            color_blue = 255;
+                        }
+                        if (sequence_time >= 30) work_short_0 = 1;
+                    }
+                    if (work_short_0 == 1) {
+                        if (color_alpha >= 5) {
+                            color_alpha -= 5;
+                            color_green -= 5;
+                            color_blue -= 5;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            case 7:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.9f);
+                if (sequence_time >= 15) {
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                        color_green -= 10;
+                        color_blue -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                MOVE();
+                break;
+            }
+            STEP();
+            return;
+        }
+    case 854:
+        {
+            switch (sequence_index) {
+            case 0:
+                rotation_z -= 1.0;
+                if (work_short_0 == 0) {
+                    if (owner_character->current_action != 604 || owner_character->sequence_index >= 3) {
+                        work_short_0 = 2;
+                        return;
+                    }
+                    scale_x = static_cast<float>((1.0-work_float_0)*2.0);
+                    scale_y = scale_x;
+                    work_float_0 *= static_cast<double>(0.97f);
+                    if (work_float_0 <= 0.01f) work_float_0 = 0.0f;
+                    position_relative_to_owner(0, 0);
+                    short phase = owner_character->sequence_index;
+                    if (phase == 1 || phase == 2) {
+                        if (sequence_time%10 == 0) {
+                            float packet[3];
+                            packet[0] = RF(360);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(250))+50.0);
+                            packet[2] = 4.0f;
+                            if (work_short_1%2 == 0) {
+                                if (packet[0] <= 180.0f) spawn_parented(854, position_x, position_y, 1, 1, packet, 3);
+                                else spawn_parented(854, position_x, position_y, 1, -1, packet, 3);
+                            } else {
+                                if (packet[0] <= 180.0f) spawn_parented(854, position_x, position_y, -1, 1, packet, 3);
+                                else spawn_parented(854, position_x, position_y, -1, -1, packet, 3);
+                            }
+                            owner_character->dispatch_character_wave_handle(56);
+                            ++work_short_1;
+                        }
+                        if (sequence_time%20 == 0) {
+                            float packet[3] = {
+                                RF(360), 0.0f, 3.0f
+                            }
+                            ;
+                            if (work_short_2%2 == 0) spawn_parented(854, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            else spawn_parented(854, position_x, position_y, static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1, packet, 3);
+                            ++work_short_2;
+                        }
+                    }
+                }
+                if (work_short_0 == 2) {
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                        color_green -= 10;
+                        color_red -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 1:
+                {
+                    if (!parent_object) {
+                        retire();
+                        return;
+                    }
+                    rotation_z = parent_object->rotation_z;
+                    if (parent_object->work_short_0 == 0) {
+                        scale_x = parent_object->scale_x;
+                        scale_y = scale_x;
+                        position_relative_to_owner(0, 0);
+                        color_alpha = static_cast<unsigned char>(static_cast<int>(127.0-lookup_orientation_cosine_quantized_abs(static_cast<float>(4*sequence_time))*127.0));
+                    }
+                    if (parent_object->work_short_0 == 2) {
+                        if (color_alpha >= 10) {
+                            color_alpha -= 10;
+                            color_green -= 10;
+                            color_red -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            case 2:
+                {
+                    if (!parent_object) {
+                        retire();
+                        return;
+                    }
+                    rotation_z = -parent_object->rotation_z;
+                    if (parent_object->work_short_0 == 0) {
+                        scale_x = parent_object->scale_x;
+                        scale_y = scale_x;
+                        position_relative_to_owner(0, 0);
+                    }
+                    if (parent_object->work_short_0 == 2) {
+                        if (color_alpha >= 10) {
+                            color_alpha -= 10;
+                            color_green -= 10;
+                            color_red -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            case 3:
+                if (parent_object) {
+                    scale_x = parent_object->scale_x;
+                    scale_y = scale_x;
+                    rotation_z = work_float_0+rotation_z;
+                    if (work_short_0 == 0) {
+                        if (color_alpha <= 235) {
+                            color_alpha += 20;
+                            color_green += 20;
+                            color_red += 20;
+                        } else {
+                            color_alpha = 255;
+                            color_green = 255;
+                            color_red = 255;
+                            sequence_time = 0;
+                            work_short_0 = 1;
+                            return;
+                        }
+                    }
+                    if (work_short_0 == 1 && sequence_time >= 40) work_short_0 = 2;
+                    if (work_short_0 == 2) {
+                        if (color_alpha >= 10) {
+                            color_alpha -= 10;
+                            color_green -= 10;
+                            color_red -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                } else {
+                    rotation_z = work_float_0+rotation_z;
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                        color_green -= 10;
+                        color_red -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 4:
+                if (parent_object) {
+                    scale_y += 2.0;
+                    if (scale_y >= 40.0f) scale_y = 40.0f;
+                    scale_x += static_cast<double>(0.05f);
+                    if (scale_x >= 0.75f) scale_x = 0.75f;
+                    publish_bounds_descriptor(static_cast<int>(scale_x*-30.0), static_cast<int>(scale_y*-32.0), static_cast<int>(scale_x*30.0), 0, 0, 0, 0);
+                    spawn_params[0] += 3.0;
+                    position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(facing)+parent_object->position_x);
+                    double orbitY = lookup_orientation_sine_quantized_abs(-spawn_params[0]);
+                    position_y = static_cast<float>(orbitY*spawn_params[1]*static_cast<double>(0.2f)+parent_object->position_y);
+                    draw_layer = (static_cast<int>(spawn_params[0])%360 <= 180) ? 1 : -1;
+                    advance_six(0);
+                    advance_phase(0);
+                    if (collision_result != 0 && ++work_short_0 >= 6) {
+                        work_short_0 = 0;
+                        remaining_hits = 1;
+                        collision_result = 0;
+                    }
+                    if (sequence_time >= 60) {
+                        remaining_hits = 0;
+                        scale_x *= static_cast<double>(0.9f);
+                        if (color_alpha >= 6) {
+                            color_alpha -= 6;
+                            color_green -= 6;
+                            color_red -= 6;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                } else {
+                    remaining_hits = 0;
+                    scale_x *= static_cast<double>(0.8f);
+                    if (scale_x < 0.01f) {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 5:
+                if (parent_object) {
+                    position_x = parent_object->position_x;
+                    position_y = parent_object->position_y;
+                    scale_x = parent_object->scale_x;
+                    scale_y = scale_x;
+                    draw_layer = parent_object->draw_layer;
+                } else {
+                    remaining_hits = 0;
+                    scale_x *= static_cast<double>(0.8f);
+                    scale_y = scale_x;
+                    if (scale_x < 0.01f) {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 6:
+                if (parent_object) {
+                    if (sequence_time%2 == 0 && position_y <= 960.0f) {
+                        float packet[3];
+                        packet[0] = RF(360);
+                        float speed = static_cast<float>(RF(60)*static_cast<double>(0.1f));
+                        packet[1] = static_cast<float>(speed+2.0);
+                        packet[2] = 7.0f;
+                        spawn_unparented(854, position_x, position_y, static_cast<unsigned char>(facing), draw_layer, packet, 3);
+                    }
+                    position_x = parent_object->position_x;
+                    position_y = static_cast<float>(parent_object->scale_y*32.0+parent_object->position_y);
+                    scale_x = parent_object->scale_x;
+                    scale_y = scale_x;
+                    draw_layer = parent_object->draw_layer;
+                } else {
+                    remaining_hits = 0;
+                    scale_x *= static_cast<double>(0.8f);
+                    scale_y = scale_x;
+                    if (scale_x < 0.01f) {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 7:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.9f);
+                MOVE();
+                if (sequence_time >= 20) {
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                        color_green -= 10;
+                        color_red -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 8:
+                {
+                    position_relative_to_owner(0, 0);
+                    scale_x = spawn_params[1]+scale_x;
+                    scale_y = scale_x;
+                    spawn_params[1] *= static_cast<double>(0.96f);
+                    if (spawn_params[1] <= 0.05f) spawn_params[1] = 0.05f;
+                    rotation_z += 2.0;
+                    if (sequence_time%8 == 0) {
+                        float packet[4] = {
+                            rotation_z, static_cast<float>(color_alpha), 9.0f, scale_x
+                        }
+                        ;
+                        spawn_unparented(854, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    }
+                    if (sequence_time >= 20) {
+                        if (color_alpha >= 10) {
+                            color_alpha -= 10;
+                            color_green -= 10;
+                            color_red -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                    break;
+                }
+            case 9:
+                rotation_z -= 2.0;
+                if (color_alpha >= 7) {
+                    color_alpha -= 7;
+                    color_green -= 7;
+                    color_red -= 7;
+                } else {
+                    retire();
+                    return;
+                }
+                position_y += 12.0;
+                break;
+            }
+            STEP();
+            return;
+        }
+    case 855:
+        {
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            switch (sequence_index) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+                {
+                    spawn_params[0] += 2.0;
+                    if (work_short_0 == 0) {
+                        if (owner_character->word_7a4 <= 0) {
+                            work_short_0 = 3;
+                            return;
+                        }
+                        if (color_alpha < 245) color_alpha += 10;
+                        else {
+                            color_alpha = 255;
+                            work_short_0 = 1;
+                        }
+                        if (lookup_orientation_sine_quantized_abs(-spawn_params[0]) >= 0.0) draw_layer = -1;
+                        else draw_layer = 1;
+                        spawn_params[1] = static_cast<float>(150.0-work_float_2*150.0);
+                        work_float_2 *= static_cast<double>(0.98f);
+                        double orbitX = lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
+                        position_x = static_cast<float>(orbitX*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
+                        position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(0.2f)+(owner_character->position_y+100.0));
+                    }
+                    if (work_short_0 == 1) {
+                        if (owner_character->word_7a4 <= 0) {
+                            work_short_0 = 3;
+                            return;
+                        }
+                        if (lookup_orientation_sine_quantized_abs(-spawn_params[0]) >= 0.0) draw_layer = -1;
+                        else draw_layer = 1;
+                        spawn_params[1] = static_cast<float>(150.0-work_float_2*150.0);
+                        work_float_2 *= static_cast<double>(0.95f);
+                        double orbitX = lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
+                        position_x = static_cast<float>(orbitX*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
+                        position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(0.2f)+(owner_character->position_y+100.0));
+                        if ((sequence_index == 0 && owner_character->current_action >= 500 && owner_character->current_action <= 519)
+                            || (sequence_index == 1 && owner_character->current_action >= 520 && owner_character->current_action <= 539)
+                            || (sequence_index == 2 && owner_character->current_action >= 540 && owner_character->current_action <= 559)
+                            || (sequence_index == 3 && owner_character->current_action >= 560 && owner_character->current_action <= 579)
+                            || (sequence_index == 4 && owner_character->current_action >= 580 && owner_character->current_action <= 599)) {
+                            float packet[3];
+                            for (int count = 0;count < 8;++count) {
+                                packet[0] = RF(360);
+                                packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
+                                packet[2] = static_cast<float>(sequence_index+5.0);
+                                spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                            packet[0] = 0.0f;
+                            packet[1] = 0.25f;
+                            packet[2] = static_cast<float>(sequence_index+10.0);
+                            for (float index = 0.0f;index < 8.0f;index += 1.0) {
+                                packet[0] = static_cast<float>(index*45.0);
+                                packet[1] = 35.0f;
+                                packet[2] = static_cast<float>(sequence_index+15.0);
+                                spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                            spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            owner_character->dispatch_character_wave_handle(60);
+                            color_alpha = 0;
+                            work_short_1 = 0;
+                            work_short_0 = 2;
+                        }
+                    }
+                    if (work_short_0 == 2) {
+                        if (owner_character->word_7a4 <= 0) {
+                            work_short_0 = 3;
+                            return;
+                        }
+                        if (++work_short_1 >= 210) {
+                            work_short_1 = 0;
+                            float packet[3];
+                            for (int count = 0;count < 8;++count) {
+                                packet[0] = RF(360);
+                                packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
+                                packet[2] = static_cast<float>(sequence_index+5.0);
+                                spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                            packet[0] = 0.0f;
+                            packet[1] = 0.25f;
+                            packet[2] = static_cast<float>(sequence_index+10.0);
+                            spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            color_alpha = 255;
+                            work_short_0 = 1;
+                        }
+                        if (lookup_orientation_sine_quantized_abs(-spawn_params[0]) >= 0.0) draw_layer = -1;
+                        else draw_layer = 1;
+                        spawn_params[1] = static_cast<float>(100.0-work_float_2*100.0);
+                        work_float_2 *= static_cast<double>(0.95f);
+                        double orbitX = lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
+                        position_x = static_cast<float>(orbitX*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
+                        position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(0.2f)+(owner_character->position_y+100.0));
+                    }
+                    if (work_short_0 == 3) {
+                        float packet[3];
+                        for (int count = 0;count < 8;++count) {
+                            packet[0] = RF(360);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
+                            packet[2] = static_cast<float>(sequence_index+5.0);
+                            spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        packet[0] = 0.0f;
+                        packet[1] = 0.5f;
+                        packet[2] = static_cast<float>(sequence_index+10.0);
+                        spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        retire();
+                        return;
+                    }
+                    break;
+                }
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.95f);
+                if (sequence_time >= 5) {
+                    scale_x *= static_cast<double>(0.99f);
+                    scale_y = scale_x;
+                    if (color_alpha >= 7) {
+                        color_alpha -= 7;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                MOVE();
+                break;
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+                {
+                    scale_x = spawn_params[1]+scale_x;
+                    scale_y = scale_x;
+                    spawn_params[1] *= static_cast<double>(0.95f);
+                    if (spawn_params[1] < 0.05f) spawn_params[1] = 0.05f;
+                    if (color_alpha >= 20) {
+                        color_alpha -= 20;
+                    } else {
+                        retire();
+                        return;
+                    }
+                    break;
+                }
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+                if (owner_character->health <= 0) work_short_0 = 2;
+                if (work_short_0 == 0) {
+                    spawn_params[1] *= static_cast<double>(0.8f);
+                    turn_heading(0.0f, 0.25f, 100.0f);
+                    if (spawn_params[1] <= 0.1f) {
+                        spawn_params[1] = 0.0f;
+                        work_short_0 = 1;
+                        turn_heading(0.0f, 360.0f, 100.0f);
+                        if (sequence_index == 15) replace_secondary(994, 10.0f, 15, 1, 2);
+                        if (sequence_index == 16) replace_secondary(991, 10.0f, 15, 1, 2);
+                        if (sequence_index == 17) replace_secondary(993, 10.0f, 15, 1, 2);
+                        if (sequence_index == 18) replace_secondary(992, 10.0f, 15, 1, 2);
+                        if (sequence_index == 19) replace_secondary(995, 10.0f, 15, 1, 2);
+                    }
+                }
+                if (work_short_0 == 1) {
+                    spawn_params[1] += 0.75;
+                    if (spawn_params[1] >= 30.0f) spawn_params[1] = 30.0f;
+                    turn_heading(0.0f, 0.5f, 100.0f);
+                    if (remaining_hits <= 0) work_short_0 = 2;
+                    if (position_x > 1480.0f || position_x < -200.0 || position_y > 1000.0 || position_y < -300.0) {
+                        retire();
+                        return;
+                    }
+                }
+                if (work_short_0 == 2) {
+                    float packet[3];
+                    for (int count = 0;count < 4;++count) {
+                        packet[0] = RF(360);
+                        packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
+                        packet[2] = static_cast<float>(sequence_index+-10.0);
+                        spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    packet[0] = 0.0f;
+                    packet[1] = 0.25f;
+                    packet[2] = static_cast<float>(sequence_index-5.0);
+                    spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    retire();
+                    return;
+                } else {
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    MOVE();
+                }
+                break;
+            }
+            return;
+        }
+    case 856:
+        {
+            switch (sequence_index) {
+            case 0:
+                {
+                    owner_character->melee_invulnerable_time = 3;
+                    owner_character->bullet_invulnerable_time = 3;
+                    position_x = owner_character->position_x;
+                    position_y = static_cast<float>(owner_character->position_y+100.0);
+                    if (owner_character->health <= 0 || opponent->health <= 0 || sequence_time >= 600) {
+                        float packet[3];
+                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                            packet[2] = 2.0f;
+                            spawn_unparented(856, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        select_sequence(2);
+                        return;
+                    }
+                    short action = owner_character->current_action;
+                    if (action < 600 || opponent->current_action > 689 || (action == 606 && owner_character->sequence_index >= 1)) {
+                        if (frame_index == 0) {
+                            scale_x += static_cast<double>(0.1f);
+                            if (scale_x > 1.0f) scale_x = 1.0f;
+                            scale_y = scale_x;
+                        }
+                        if (frame_index == 1) {
+                            scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0))*work_float_0+1.0);
+                            scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0+90.0))*work_float_0+1.0);
+                            scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*static_cast<double>(0.1f)+scale_x);
+                            scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0+90.0))*static_cast<double>(0.1f)+scale_y);
+                            if (work_float_0 > 0.0f) {
+                                work_float_0 -= static_cast<double>(0.025f);
+                                if (work_float_0 < 0.0f) work_float_0 = 0.0f;
+                            }
+                            if (work_short_1 != health) {
+                                work_short_1 = health;
+                                work_float_0 = 0.3f;
+                            }
+                            if (static_cast<double>(health) < -3000.0) {
+                                owner_character->dispatch_character_wave_handle(13);
+                                next_sequence_block();
+                                float packet[3];
+                                for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                                    packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                                    packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                                    packet[2] = 2.0f;
+                                    spawn_unparented(856, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                }
+                                return;
+                            }
+                        }
+                    } else {
+                        float packet[3];
+                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                            packet[2] = 2.0f;
+                            spawn_unparented(856, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        select_sequence(2);
+                        return;
+                    }
+                    break;
+                }
+            case 1:
+                scale_x += static_cast<double>(0.2f);
+                scale_y = scale_x;
+                if (color_alpha >= 20) {
+                    color_alpha -= 20;
+                } else {
+                    owner_character->word_7a6 = 360;
+                    retire();
+                    return;
+                }
+                break;
+            case 2:
+            case 4:
+                if (sequence_time >= 20) {
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                velocity_y -= 0.25;
+                velocity_x *= static_cast<double>(0.98f);
+                break;
+            case 3:
+                if (work_short_0 == 0) {
+                    advance_six(0);
+                    advance_phase(3);
+                    if (scale_x < 1.0f) {
+                        scale_x += 0.5;
+                        if (scale_x > 1.0f) {
+                            scale_x = 1.0f;
+                            remaining_hits = 1;
+                        }
+                        scale_y = scale_x;
+                    }
+                    if (owner_character->health <= 0 || collision_result != 0) {
+                        work_short_0 = 1;
+                        float packet[3];
+                        for (float index = 0.0f;index < 4.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                            packet[2] = 4.0f;
+                            spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                    }
+                    if (position_x < 0.0f || position_x > 1280.0 || position_y < 0.0f || position_y > 900.0) {
+                        work_short_0 = 1;
+                        float packet[3];
+                        for (float index = 0.0f;index < 4.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                            packet[2] = 4.0f;
+                            spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        switch (g_battle_difficulty) {
+                        case 3:
+                            for (float index = 0.0f;index < 4.0f;index += 1.0) {
+                                packet[0] = static_cast<float>(RF(360));
+                                packet[1] = static_cast<float>(static_cast<double>(RF(10))+5.0);
+                                packet[2] = 5.0f;
+                                spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                            break;
+                        case 2:
+                            for (float index = 0.0f;index < 2.0f;index += 1.0) {
+                                packet[0] = static_cast<float>(RF(360));
+                                packet[1] = static_cast<float>(static_cast<double>(RF(5))+4.0);
+                                packet[2] = 5.0f;
+                                spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                            break;
+                        }
+                    }
+                }
+                if (work_short_0 == 1) {
+                    velocity_x = 0.0f;
+                    velocity_y = 0.0f;
+                    scale_x += static_cast<double>(0.2f);
+                    scale_y = scale_x;
+                    if (color_alpha >= 20) {
+                        color_alpha -= 20;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 5:
+                if (work_short_0 == 0 && (owner_character->health <= 0 || collision_result != 0 || sequence_time >= 120)) {
+                    work_short_0 = 1;
+                    float packet[3];
+                    for (float index = 0.0f;index < 3.0f;index += 1.0) {
+                        packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
+                        packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                        packet[2] = 4.0f;
+                        spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                }
+                if (work_short_0 == 1) {
+                    velocity_x = 0.0f;
+                    velocity_y = 0.0f;
+                    scale_x += static_cast<double>(0.2f);
+                    scale_y = scale_x;
+                    if (color_alpha >= 20) {
+                        color_alpha -= 20;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                {
+                    spawn_params[1] *= static_cast<double>(0.9f);
+                    if (spawn_params[1] < 2.0f) spawn_params[1] = 2.0f;
+                }
+                if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 || position_y < -200.0) {
+                    retire();
+                    return;
+                }
+                break;
+            }
+            MOVE();
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) retire();
+            return;
+        }
+    case 857:
+        {
+            switch (sequence_index) {
+            case 0:
+            case 1:
+                {
+                    position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(facing)+work_float_0);
+                    position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*(spawn_params[1]*static_cast<double>(0.15f))+work_float_1);
+                    double scale = 2.0-lookup_orientation_cosine_quantized_abs(static_cast<float>(6*sequence_time));
+                    scale_x = static_cast<float>(scale);
+                    scale_y = scale_x;
+                    spawn_params[0] -= 3.0;
+                    spawn_params[1] = static_cast<float>(work_float_2+static_cast<double>(1.7f)+spawn_params[1]);
+                    work_float_1 += 2.0;
+                    work_float_2 *= static_cast<double>(0.95f);
+                    int phaseAge = sequence_time%60;
+                    if (phaseAge == 30 || phaseAge == 33 || phaseAge == 36 || phaseAge == 39 || phaseAge == 42 || phaseAge == 45) {
+                        float packet[3] = {
+                            0.0f, static_cast<float>(7.0-(static_cast<double>(sequence_time%60)-30.0)*static_cast<double>(0.2f)), static_cast<float>((sequence_index == 1)+4.0)
+                        }
+                        ;
+                        spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        owner_character->dispatch_character_wave_handle(0);
+                    }
+                    phaseAge = sequence_time%60;
+                    if (phaseAge == 30 || phaseAge == 0) {
+                        float packet[3] = {
+                            0.0f, 0.0f, 2.0f+static_cast<float>(sequence_index == 1)
+                        }
+                        ;
+                        spawn_parented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    if (opponent->health > 0 && owner_character->health > 0 && sequence_time < 360) break;
+                    float packet[3] = {
+                        0.0f, 0.0f, static_cast<float>((sequence_index == 1)+8.0)
+                    }
+                    ;
+                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    for (int count = 0;count < 12;++count) {
+                        packet[0] = RF(360);
+                        float speed = static_cast<float>(RF(50)*static_cast<double>(0.1f));
+                        packet[1] = static_cast<float>(speed+5.0);
+                        packet[2] = static_cast<float>((sequence_index == 1)+10.0);
+                        spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    {
+                        retire();
+                        return;
+                    }
+                }
+            case 2:
+            case 3:
+                if (parent_object) {
+                    position_x = parent_object->position_x;
+                    position_y = parent_object->position_y;
+                }
+                scale_x = static_cast<float>(2.0-work_float_0);
+                scale_y = scale_x;
+                work_float_0 *= static_cast<double>(0.98f);
+                if (color_alpha >= 5) {
+                    color_alpha -= 5;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 4:
+            case 5:
+                {
+                    position_y -= spawn_params[1];
+                    advance_six(3);
+                    if (!(position_y <= 0.0f) && remaining_hits > 0 && sequence_time < 600) break;
+                    float packet[3] = {
+                        0.0f, 0.0f, static_cast<float>((sequence_index == 5)+6.0)
+                    }
+                    ;
+                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    for (int count = 0;count < 4;++count) {
+                        packet[0] = RF(360);
+                        float speed = static_cast<float>(RF(40)*static_cast<double>(0.1f));
+                        packet[1] = static_cast<float>(speed+3.0);
+                        packet[2] = static_cast<float>((sequence_index == 5)+10.0);
+                        spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                    {
+                        retire();
+                        return;
+                    }
+                }
+            case 6:
+            case 7:
+                scale_x *= static_cast<double>(0.7f);
+                scale_y = scale_x;
+                if (scale_x <= 0.5f) {
+                    if (color_alpha >= 15) {
+                        color_alpha -= 15;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 8:
+            case 9:
+                scale_x = static_cast<float>(2.5-work_float_0*1.5);
+                scale_y = scale_x;
+                work_float_0 *= static_cast<double>(0.94f);
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 10:
+            case 11:
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                spawn_params[1] *= static_cast<double>(0.9f);
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+                MOVE();
+                break;
+            }
+            STEP();
+            return;
+        }
+    case 860:
+        {
+            if (sequence_index == 0) {
+                if (work_short_0 == 0) {
+                    scale_x = static_cast<float>(1.0-work_float_0*0.75);
+                    work_float_0 *= static_cast<double>(0.92f);
+                    if (color_alpha <= 250) color_alpha += 5;
+                    else {
+                        color_alpha = 255;
+                        scale_x = 1.0f;
+                        work_short_0 = 1;
+                    }
+                }
+                if (work_short_0 == 1) {
+                    work_float_1 += 1.0;
+                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_0)*static_cast<double>(0.1f)+1.0);
+                    ++work_short_1;
+                    if (opponent->health <= 0) {
+                        work_short_0 = 2;
+                        return;
+                    }
+                    PatchouliUpdateFighterView *owner = owner_character;
+                    if (owner->health <= 0 || work_short_1 >= 480 || (owner->current_action >= 600 && owner->current_action <= 699 && (owner->current_action != 610 || owner->sequence_index == 0))) {
+                        work_short_0 = 2;
+                        return;
+                    }
+                    if (absolute_scalar_float(owner->position_x-position_x) <= 100.0f) owner->spirit += 10;
+                }
+                if (work_short_0 == 2) {
+                    scale_x *= static_cast<double>(0.97f);
+                    if (color_alpha >= 5) {
+                        color_alpha -= 5;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            STEP();
+            return;
+        }
+    case 861:
+        {
+            if (sequence_index == 0) {
+                scale_x += 1.0;
+                scale_y += 1.0;
+                if (frame_timer > 0) {
+                    if (color_alpha > 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            if (sequence_index == 1) {
+                scale_x += static_cast<double>(0.1f);
+                scale_y += 1.0;
+                rotation_z = static_cast<float>(spawn_params[1]*0.5+rotation_z);
+                if (color_green > 2) {
+                    color_blue -= 2;
+                    color_green -= 2;
+                }
+                if (frame_timer > 10) {
+                    if (color_alpha > 2) {
+                        color_alpha -= 2;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+            }
+            if (advance_frame()) retire();
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
+            return;
+        }
+    case 890:
+        {
+            if (owner_character->current_action != 600) {
+                retire();
+                return;
+            }
+            position_relative_to_owner(66, 67);
+            if (owner_character->frame_index >= 13) {
+                retire();
+                return;
+            }
+            STEP();
+            return;
+        }
+    case 900:
+        {
+            if (collision_result == 5) {
+                retire();
+                return;
+            }
+            switch (sequence_index) {
+            case 0:
+                if (position_x > 1580.0f || position_x < -300.0 || position_y > 1000.0) {
+                    retire();
+                    return;
+                }
+                if (work_short_0 == 0) {
+                    int lower = static_cast<int>(scale_x*-20.0);
+                    publish_bounds_descriptor(lower, static_cast<int>(scale_x*20.0), static_cast<int>(scale_x*20.0), lower, 0, 0, 0);
+                    if (owner_character->health <= 0) {
+                        work_short_0 = 2;
+                        return;
+                    }
+                    work_float_1 += static_cast<double>(0.2f);
+                    if (work_float_1 > 2.0f) work_float_1 = 2.0f;
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    velocity_y += work_float_1;
+                    spawn_params[1] *= static_cast<double>(0.98f);
+                    if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
+                    advance_six(0);
+                    advance_phase(3);
+                    if (sequence_time >= work_short_3 || remaining_hits <= 0) {
+                        work_short_0 = 2;
+                        return;
+                    }
+                    scale_x += static_cast<double>(0.05f);
+                    scale_y = scale_x;
+                    double currentY = position_y;
+                    if (stage_surface_height() >= currentY) {
+                        for (int count = 0;count < 3;++count) {
+                            float packet[3];
+                            packet[0] = RF(360);
+                            packet[1] = static_cast<float>(RF(30)*static_cast<double>(0.1f)+spawn_params[1]);
+                            packet[2] = 1.0f;
+                            spawn_unparented(900, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                }
+                if (work_short_0 == 2) {
+                    velocity_x *= static_cast<double>(0.9f);
+                    velocity_y = static_cast<float>(static_cast<double>(0.9f)*velocity_y);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
+                    remaining_hits = 0;
+                    if (color_green >= 10) {
+                        color_green -= 10;
+                        color_blue -= 10;
+                    } else {
+                        if (color_alpha >= 10) {
+                            color_alpha -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                }
+                MOVE();
+                break;
+            case 1:
+                {
+                    work_float_1 += static_cast<double>(0.2f);
+                    if (work_float_1 > 2.0f) work_float_1 = 2.0f;
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    velocity_y += work_float_1;
+                    spawn_params[1] *= static_cast<double>(0.92f);
+                    if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                    position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
+                    position_y = static_cast<float>(velocity_y*static_cast<double>(0.2f)+position_y);
+                    break;
+                }
+            case 2:
+                if (position_x > 1580.0f || position_x < -300.0 || position_y > 1000.0) {
+                    retire();
+                    return;
+                }
+                if (work_short_0 == 0) {
+                    int lower = static_cast<int>(scale_x*-20.0);
+                    publish_bounds_descriptor(lower, static_cast<int>(scale_x*20.0), static_cast<int>(scale_x*20.0), lower, 0, 0, 0);
+                    if (owner_character->health <= 0) {
+                        work_short_0 = 2;
+                        return;
+                    }
+                    work_float_1 += static_cast<double>(0.2f);
+                    if (work_float_1 > 2.0f) work_float_1 = 2.0f;
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    velocity_y += work_float_1;
+                    spawn_params[1] *= static_cast<double>(0.98f);
+                    if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
+                    advance_six(0);
+                    advance_phase(3);
+                    if (sequence_time >= 75 || remaining_hits <= 0) {
+                        work_short_0 = 2;
+                        return;
+                    }
+                    scale_x += static_cast<double>(0.05f);
+                    scale_y = scale_x;
+                    double currentY = position_y;
+                    if (stage_surface_height() >= currentY) {
+                        for (int count = 0;count < 3;++count) {
+                            float packet[3];
+                            packet[0] = RF(360);
+                            packet[1] = static_cast<float>(RF(30)*static_cast<double>(0.1f)+spawn_params[1]);
+                            packet[2] = 3.0f;
+                            spawn_unparented(900, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                }
+                if (work_short_0 == 2) {
+                    velocity_x *= static_cast<double>(0.9f);
+                    velocity_y = static_cast<float>(static_cast<double>(0.9f)*velocity_y);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
+                    remaining_hits = 0;
+                    if (color_green >= 10) {
+                        color_green -= 10;
+                        color_red -= 10;
+                    } else {
+                        if (color_alpha >= 10) {
+                            color_alpha -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
+                    }
+                }
+                MOVE();
+                break;
+            case 3:
+                {
+                    work_float_1 += static_cast<double>(0.2f);
+                    if (work_float_1 > 2.0f) work_float_1 = 2.0f;
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    velocity_y += work_float_1;
+                    spawn_params[1] *= static_cast<double>(0.92f);
+                    if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                    position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
+                    position_y = static_cast<float>(velocity_y*static_cast<double>(0.2f)+position_y);
+                    break;
+                }
+            case 4:
+            case 5:
+                velocity_x *= static_cast<double>(0.95f);
+                velocity_y *= static_cast<double>(0.95f);
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 = static_cast<float>(static_cast<double>(0.95f)*work_float_0);
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+                MOVE();
+                break;
+            }
+            STEP();
+            return;
+        }
+    case 910:
+        {
+            switch (sequence_index) {
+            case 0:
+                {
+                    owner_character->melee_invulnerable_time = 3;
+                    owner_character->bullet_invulnerable_time = 3;
+                    position_x = owner_character->position_x;
+                    position_y = static_cast<float>(owner_character->position_y+100.0);
+                    if (owner_character->health <= 0) {
+                        float packet[3];
+                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                            packet[2] = 2.0f;
+                            spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                    }
+                    if (frame_index == 0) {
+                        scale_x += static_cast<double>(0.1f);
+                        if (scale_x > 1.0f) scale_x = 1.0f;
+                        scale_y = scale_x;
+                    }
+                    if (frame_index == 1) {
+                        scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0))*work_float_0+1.0);
+                        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0+90.0))*work_float_0+1.0);
+                        scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*static_cast<double>(0.1f)+scale_x);
+                        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0+90.0))*static_cast<double>(0.1f)+scale_y);
+                        if (work_float_0 > 0.0f) {
+                            work_float_0 -= static_cast<double>(0.025f);
+                            if (work_float_0 < 0.0f) work_float_0 = 0.0f;
+                        }
+                        if (work_short_1 != health) {
+                            work_short_1 = health;
+                            work_float_0 = 0.3f;
+                        }
+                        int count;
+                        float threshold;
+                        switch (g_battle_difficulty) {
+                        case 3:
+                            count = 6;
+                            threshold = -4000.0f;
+                            break;
+                        case 2:
+                            count = 4;
+                            threshold = -2750.0f;
+                            break;
+                        case 1:
+                            count = 2;
+                            threshold = -1200.0f;
+                            break;
+                        case 0:
+                            count = 1;
+                            threshold = -600.0f;
+                            break;
+                        }
+                        if (health < -500*work_short_2) {
+                            ++work_short_2;
+                            for (int i = 0;i < count;++i) {
+                                float packet[3];
+                                packet[0] = RF(360);
+                                packet[1] = static_cast<float>(RF(60)*static_cast<double>(0.1f)+4.0);
+                                packet[2] = 3.0f;
+                                spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                        }
+                        if (health < threshold) {
+                            owner_character->dispatch_character_wave_handle(13);
+                            next_sequence_block();
+                            float packet[3];
+                            for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                                packet[0] = static_cast<float>(static_cast<double>(RF(20))+index*30.0);
+                                packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                                packet[2] = 2.0f;
+                                spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                        } else {
+                            if (frame_index != 1) break;
+                            ++sequence_time;
+                        }
+                        return;
+                    }
+                    break;
+                }
+            case 1:
+                scale_x += static_cast<double>(0.2f);
+                scale_y = scale_x;
+                if (color_alpha >= 20) {
+                    color_alpha -= 20;
+                } else {
+                    owner_character->word_7a6 = 360;
+                    retire();
+                    return;
+                }
+                break;
+            case 2:
+            case 4:
+                if (sequence_time >= 20) {
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                velocity_y -= 0.25;
+                velocity_x *= static_cast<double>(0.98f);
+                break;
+            case 3:
+                if (work_short_0 == 0) {
+                    advance_six(0);
+                    advance_phase(3);
+                    if (scale_x < 1.0f) {
+                        scale_x += 0.5;
+                        if (scale_x > 1.0f) {
+                            scale_x = 1.0f;
+                            remaining_hits = 1;
+                        }
+                        scale_y = scale_x;
+                    }
+                    if (owner_character->health <= 0 || collision_result != 0) {
+                        work_short_0 = 1;
+                        float packet[3];
+                        for (float index = 0.0f;index < 4.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                            packet[2] = 4.0f;
+                            spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                    }
+                    if (position_x < 0.0f || position_x > 1280.0 || position_y < 0.0f || position_y > 900.0) {
+                        work_short_0 = 1;
+                        float packet[3];
+                        for (float index = 0.0f;index < 4.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                            packet[2] = 4.0f;
+                            spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        switch (g_battle_difficulty) {
+                        case 3:
+                            for (float index = 0.0f;index < 4.0f;index += 1.0) {
+                                packet[0] = static_cast<float>(RF(360));
+                                packet[1] = static_cast<float>(static_cast<double>(RF(10))+5.0);
+                                packet[2] = 5.0f;
+                                spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                            break;
+                        case 2:
+                            for (float index = 0.0f;index < 2.0f;index += 1.0) {
+                                packet[0] = static_cast<float>(RF(360));
+                                packet[1] = static_cast<float>(static_cast<double>(RF(5))+4.0);
+                                packet[2] = 5.0f;
+                                spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                            }
+                            break;
+                        }
+                    }
+                }
+                if (work_short_0 == 1) {
+                    velocity_x = 0.0f;
+                    velocity_y = 0.0f;
+                    scale_x += static_cast<double>(0.2f);
+                    scale_y = scale_x;
+                    if (color_alpha >= 20) {
+                        color_alpha -= 20;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 5:
+                if (work_short_0 == 0 && (owner_character->health <= 0 || collision_result != 0 || sequence_time >= 120)) {
+                    work_short_0 = 1;
+                    float packet[3];
+                    for (float index = 0.0f;index < 3.0f;index += 1.0) {
+                        packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
+                        packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
+                        packet[2] = 4.0f;
+                        spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                    }
+                }
+                if (work_short_0 == 1) {
+                    velocity_x = 0.0f;
+                    velocity_y = 0.0f;
+                    scale_x += static_cast<double>(0.2f);
+                    scale_y = scale_x;
+                    if (color_alpha >= 20) {
+                        color_alpha -= 20;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                {
+                    spawn_params[1] *= static_cast<double>(0.9f);
+                    if (spawn_params[1] < 2.0f) spawn_params[1] = 2.0f;
+                }
+                if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 || position_y < -200.0) {
+                    retire();
+                    return;
+                }
+                break;
+            }
+            MOVE();
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) retire();
+            return;
+        }
+    case 920:
+        {
+            switch (sequence_index) {
+            case 0:
+                if (work_short_0 == 0) {
+                    rotation_y *= static_cast<double>(0.8f);
+                    if (rotation_y <= 1.0f) {
+                        rotation_y = 0.0f;
+                        work_short_0 = 1;
+                        float packet[3];
+                        if (spawn_params[3] == 0.0f) {
+                            packet[0] = 0.0f;
+                            packet[1] = 0.0f;
+                            packet[2] = 1.0f;
+                            spawn_unparented(920, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
+                        } else {
+                            packet[0] = 0.0f;
+                            packet[1] = 0.0f;
+                            packet[2] = 2.0f;
+                            spawn_unparented(920, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
+                        }
+                    }
+                    if (owner_character->health <= 0) {
+                        work_short_0 = 1;
+                        return;
+                    }
+                }
+                if (work_short_0 == 1) {
+                    draw_layer = 1;
+                    scale_x += static_cast<double>(0.1f);
+                    scale_y = scale_x;
+                    if (color_alpha >= 20) {
+                        color_alpha -= 20;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                break;
+            case 1:
+                if (work_short_0 == 0) {
+                    if (sequence_time >= 90 || owner_character->health <= 0) {
+                        float packet[3] = {
+                            0.0f, 0.0f, 3.0f
+                        }
+                        ;
+                        spawn_unparented(920, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        packet[2] = 9.0f;
+                        for (int count = 0;count < 6;++count) {
+                            packet[0] = RF(360);
+                            packet[1] = static_cast<float>(RF(10)*static_cast<double>(0.1f)+10.0);
+                            spawn_unparented(920, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        owner_character->dispatch_character_wave_handle(62);
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                    if (health < 0) {
+                        float packet[3] = {
+                            0.0f, 0.0f, 3.0f
+                        }
+                        ;
+                        spawn_unparented(920, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        float count, speed;
+                        switch (g_battle_difficulty) {
+                        case 3:
+                            count = 4.0f;
+                            speed = 15.0f;
+                            break;
+                        case 2:
+                            count = 4.0f;
+                            speed = 12.0f;
+                            break;
+                        case 1:
+                            count = 4.0f;
+                            speed = 9.0f;
+                            break;
+                        case 0:
+                            count = 4.0f;
+                            speed = 6.0f;
+                            break;
+                        }
+                        packet[2] = 7.0f;
+                        double limit = count;
+                        for (int index = 0;index < limit;++index) {
+                            packet[0] = RF(360);
+                            packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+speed);
+                            spawn_unparented(920, static_cast<float>(static_cast<double>(RF(200))+position_x-100.0), static_cast<float>(static_cast<double>(RF(200))+position_y-100.0), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        owner_character->dispatch_character_wave_handle(62);
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                }
+                break;
+            case 2:
+                if (work_short_0 == 0) {
+                    if (sequence_time >= 90) {
+                        float packet[3] = {
+                            0.0f, 0.0f, 5.0f
+                        }
+                        ;
+                        spawn_unparented(920, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        float count, speed;
+                        switch (g_battle_difficulty) {
+                        case 3:
+                            count = 4.0f;
+                            speed = 15.0f;
+                            break;
+                        case 2:
+                            count = 4.0f;
+                            speed = 12.0f;
+                            break;
+                        case 1:
+                            count = 4.0f;
+                            speed = 9.0f;
+                            break;
+                        case 0:
+                            count = 4.0f;
+                            speed = 6.0f;
+                            break;
+                        }
+                        packet[2] = 8.0f;
+                        double limit = count;
+                        for (int index = 0;index < limit;++index) {
+                            packet[0] = RF(360);
+                            packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+speed);
+                            spawn_unparented(920, static_cast<float>(static_cast<double>(RF(200))+position_x-100.0), static_cast<float>(static_cast<double>(RF(200))+position_y-100.0), static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        owner_character->dispatch_character_wave_handle(62);
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                    if (health < 0 || owner_character->health <= 0) {
+                        float packet[3] = {
+                            0.0f, 0.0f, 5.0f
+                        }
+                        ;
+                        spawn_unparented(920, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        packet[2] = 10.0f;
+                        for (int count = 0;count < 6;++count) {
+                            packet[0] = RF(360);
+                            packet[1] = static_cast<float>(static_cast<double>(RF(10))+10.0);
+                            spawn_unparented(920, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        }
+                        owner_character->dispatch_character_wave_handle(62);
+                        {
+                            retire();
+                            return;
+                        }
+                    }
+                }
+                break;
+            case 3:
+            case 5:
+                scale_x += static_cast<double>(0.1f);
+                scale_y = scale_x;
+                if (color_alpha >= 15) {
+                    color_alpha -= 15;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 4:
+            case 6:
+                scale_x += static_cast<double>(0.3f);
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+                break;
+            case 7:
+            case 8:
+                if (work_short_0 <= 2) {
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    if (owner_character->health <= 0) {
+                        remaining_hits = 0;
+                        scale_x *= 3.0;
+                        scale_y = static_cast<float>(3.0*scale_y);
+                        work_short_0 = 3;
+                        return;
+                    }
+                }
+                if (work_short_0 == 0) {
+                    spawn_params[1] *= static_cast<double>(0.9f);
+                    if (spawn_params[1] <= 0.1f) {
+                        spawn_params[1] = 0.0f;
+                        work_short_0 = 1;
+                        return;
+                    }
+                }
+                if (work_short_0 == 1 && ++work_short_1 >= 10) {
+                    work_short_0 = 2;
+                    remaining_hits = 1;
+                    turn_heading(0.0f, 360.0f, 100.0f);
+                    spawn_params[0] = static_cast<float>(static_cast<double>(RF(30))-15.0+spawn_params[0]);
+                    rotation_z = spawn_params[0];
+                    work_float_2 = 0.3f;
+                    return;
+                }
+                if (work_short_0 == 2) {
+                    spawn_params[1] += 0.75;
+                    scale_x = work_float_2 + scale_x;
+                    work_float_2 = static_cast<float>(static_cast<double>(0.9f)*work_float_2);
+                    scale_y *= static_cast<double>(0.95f);
+                    if (scale_y < 0.25f) scale_y = 0.25f;
+                    advance_six(1);
+                    if (collision_result != 0) {
+                        remaining_hits = 0;
+                        scale_x *= 3.0;
+                        scale_y = static_cast<float>(3.0*scale_y);
+                        work_short_0 = 3;
+                        return;
+                    }
+                }
+                if (work_short_0 == 3) {
+                    velocity_x = 0.0f;
+                    velocity_y = 0.0f;
+                    scale_x = static_cast<float>(static_cast<double>(0.9f)*scale_x);
+                    scale_y = scale_x;
+                    if (color_alpha >= 15) {
+                        color_alpha -= 15;
+                    } else {
+                        retire();
+                        return;
+                    }
+                }
+                if (position_x > 1380.0f || position_x < -100.0 || position_y > 960.0 || position_y < -200.0f) {
+                    retire();
+                    return;
+                }
+                break;
+            case 9:
+            case 10:
+                {
+                    spawn_params[1] *= static_cast<double>(0.95f);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.9f);
+                    scale_x *= static_cast<double>(0.99f);
+                    scale_y = scale_x;
+                    if (color_alpha >= 10) {
+                        color_alpha -= 10;
+                    } else {
+                        retire();
+                        return;
+                    }
+                    break;
+                }
+            }
+            MOVE();
+            STEP();
+            return;
+        }
+    case 980:
+        {
+            update_ping_pong_motion();
+            STEP();
+            return;
+        }
+    case 998:
+        {
+            rotation_z += 1.0;
+            if (sequence_index == 0) {
+                if (owner_character->current_action > 153) {
+                    if (owner_character->current_action < 158) {
+                        position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
+                        position_y = static_cast<float>(owner_character->position_y+60.0);
+                    }
+                }
+                if (owner_character->current_action > 149) {
+                    if (owner_character->current_action < 154) {
+                        position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
+                        position_y = static_cast<float>(owner_character->position_y+94.0);
+                    }
+                }
+                if (owner_character->current_action == 158) {
+                    position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
+                    position_y = static_cast<float>(owner_character->position_y+100.0);
+                }
+                if (owner_character->current_action < 150 || owner_character->current_action > 158) {
+                    next_sequence_block();
+                    owner_character->work_flag_1 = 0;
+                }
+            }
+            if (sequence_index == 1) {
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+            }
+            STEP();
+            return;
+        }
+    default:
+        advance_frame();
+        return;
+    }
+}
+}

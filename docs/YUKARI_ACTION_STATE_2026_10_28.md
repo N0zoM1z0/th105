@@ -30,8 +30,8 @@ scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-yuka
 ### Key source-shape recoveries that closed the root
 
 - **Typed checked receiver**: replaced `at<T>()` offset casts in
-  [YukariActionState.hpp](../src/characters/YukariActionState.hpp) and
-  [YukariActionState.cpp](../src/characters/YukariActionState.cpp) with checked
+  [YukariActionState.hpp](../src/characters/yukari/YukariActionState.hpp) and
+  [YukariActionState.cpp](../src/characters/yukari/YukariActionState.cpp) with checked
   typed members (`offsetof` static assertions), `signed char` facing on `spawn`,
   `unsigned char` facing on `effect`, member `dispatch_character_wave_handle`,
   and `+0x04` `YukariActionScratch::reset`.

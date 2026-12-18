@@ -1,7 +1,7 @@
 # YuyukoObject action initializer (`0x00578000`): canonical exact
 
 `0x00578000`, YuyukoObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/YuyukoObjectActionEntry.cpp/.hpp` (`exact-first-yuyuko-object-entry`)
+`src/characters/yuyuko/YuyukoObjectActionEntry.cpp/.hpp` (`exact-first-yuyuko-object-entry`)
 across all **10,828 callable bytes** and all **11,143 switch-payload bytes** (1 table,
 29 destination words, 199 action remap bytes, tail jump to `0x00596370`).
 
@@ -23,7 +23,7 @@ scripts/repo-python scripts/build.py --unit exact-first-yuyuko-object-entry --co
 ## Historical note (prior nonexact checkpoint)
 
 `0x00578000`, YuyukoObject primary slot+3C, now has complete selected source in
-`src/characters/YuyukoObjectActionEntry.cpp/.hpp`. Formal and independent cold
+`src/characters/yuyuko/YuyukoObjectActionEntry.cpp/.hpp`. Formal and independent cold
 objects reproduce the same 11139-byte canonical payload against 11143. All 169
 direct calls,26 virtual selectors,29 RET 0 exits and the real 980 tail remain.
 The 199 action-remap bytes compare equal. The complete unmasked comparison still
@@ -41,7 +41,7 @@ difference nor local instruction agreement establishes whole-function equality.
 taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py \
   --unit exact-first-yuyuko-object-entry --compare --json
 taskset -c 0 nice -n 10 bash scripts/compile-unit.sh \
-  src/characters/YuyukoObjectActionEntry.cpp \
+  src/characters/yuyuko/YuyukoObjectActionEntry.cpp \
   build/exact-first-yuyuko-object-entry-20261024/cold.obj
 scripts/repo-python scripts/compare-unit-object.py exact-first-yuyuko-object-entry \
   build/exact-first-yuyuko-object-entry-20261024/cold.obj --json

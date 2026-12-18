@@ -3,8 +3,8 @@
 ## Status and scope
 
 `exact-first-suika-action-state` is **canonical exact** from the
-character-scoped [source](../src/characters/SuikaActionState.cpp) and
-[checked receiver](../src/characters/SuikaActionState.hpp), under VC8 SP1
+character-scoped [source](../src/characters/suika/SuikaActionState.cpp) and
+[checked receiver](../src/characters/suika/SuikaActionState.hpp), under VC8 SP1
 `/O2 /GS- /GR /EHsc /MT`.
 
 - All **79,435 physical callable bytes** (`[0x00598990, 0x005ABFDB)`) and the

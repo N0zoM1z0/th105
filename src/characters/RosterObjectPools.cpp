@@ -1,4 +1,4 @@
-#include "Sakuya.hpp"
+#include "characters/sakuya/Sakuya.hpp"
 
 #include <new>
 

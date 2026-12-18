@@ -5,8 +5,8 @@
 `exact-first-remilia-action-state` matches the original Japanese TH10.5 v1.06a
 Remilia Fighter `+0x28` root (`0x00545090`) with zero byte differences under
 VC8 SP1 `/O2 /GS- /GR /EHsc /MT` from the character-scoped
-[source](../src/characters/RemiliaActionState.cpp) and checked typed receiver
-[header](../src/characters/RemiliaActionState.hpp).
+[source](../src/characters/remilia/RemiliaActionState.cpp) and checked typed receiver
+[header](../src/characters/remilia/RemiliaActionState.hpp).
 
 - Callable code: **61,962 physical bytes** (`[0x00545090, 0x0055429A)`),
   SHA-256 `cffbd3c34e8a10be85f5236a16afad7e035227df15bf420b9eb30599fce0092b`.

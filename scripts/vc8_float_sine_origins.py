@@ -39,7 +39,7 @@ def validate_spec(spec,selected,units,target_sha):
             and r['address']==a['address']and int(r['size'],0)==18,'float sine typed whole anchor differs')
     u=units[UNIT]
     require(u.get('kind')=='probe'and u.get('profile')=='vc8-sp1-probe-o2'and u.get('enable_gs')is False
-            and u.get('source')=='src/characters/TenshiActionState.cpp'
+            and u.get('source')=='src/characters/tenshi/TenshiActionState.cpp'
             and {f['address']for f in u['functions']}=={'0x0063D3E0','0x0063D3C0'}
             and len(u['functions'])==2,'float sine needs its actual caller unit and pinned profile')
     f=next(f for f in u['functions']if f['address']=='0x0063D3C0')

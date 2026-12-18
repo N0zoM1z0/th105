@@ -4,8 +4,8 @@
 
 `Patchouli_dispatch_action_state_vslot28` (`0x0050F200`) is canonically exact
 under VC8 SP1 `/O2 /GS- /GR /EHsc /MT` (`exact-first-patchouli-action-state`)
-from the character-scoped [source](../src/characters/PatchouliActionState.cpp)
-and [checked receiver](../src/characters/PatchouliActionState.hpp) against JP
+from the character-scoped [source](../src/characters/patchouli/PatchouliActionState.cpp)
+and [checked receiver](../src/characters/patchouli/PatchouliActionState.hpp) against JP
 TH10.5 v1.06a SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 

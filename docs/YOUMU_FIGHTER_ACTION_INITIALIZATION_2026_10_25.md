@@ -1,6 +1,6 @@
 # Youmu Fighter action initialization at `0x0053A1D0`
 
-The [initializer](../src/characters/YoumuFighterActionInitialization.cpp)
+The [initializer](../src/characters/youmu/YoumuFighterActionInitialization.cpp)
 matches all 1,424 callable bytes and the complete 1,874-byte envelope
 with both compact switches and all 60 relocations. The [tail comparison
 trace](#case-order-preserves-both-tail-merges) shows how case 601 retains

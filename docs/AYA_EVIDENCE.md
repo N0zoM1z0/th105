@@ -21,7 +21,7 @@ with 584 index bytes, 4 direct jump tables of 4/4/4/8 entries, original
 `8d4900`/`90`/`8bff` alignment padding, and 2,133 relocations across 33 direct
 call targets) under VC8 SP1 `/O2 /GS- /GR /EHsc /MT` in
 `exact-first-aya-action-state`
-([AyaActionState.cpp](../src/characters/AyaActionState.cpp)):
+([AyaActionState.cpp](../src/characters/aya/AyaActionState.cpp)):
 
 - **Callable SHA-256**: `04c7620574e00d6f05bb615a095188ee2c60e94cc9d94dbad2eed56b92ab7fd5`
 - **Envelope SHA-256**: `42401b4701e475fbaab7d19a542aec6edbe503082a2a0dc2a2e22407e71903a3`
@@ -41,8 +41,8 @@ unused `AyaActionState.hpp` were removed; Git history retains them.
 ## Object action state `0x0061A290` (exact)
 
 `AyaObjectActionView::update_action_state` (`gpt-web-aya-object-vslot28-full-root`,
-[AyaObjectActionState.cpp](../src/characters/AyaObjectActionState.cpp),
-[AyaObjectActionView.hpp](../src/characters/AyaObjectActionView.hpp)) now matches
+[AyaObjectActionState.cpp](../src/characters/aya/AyaObjectActionState.cpp),
+[AyaObjectActionView.hpp](../src/characters/aya/AyaObjectActionView.hpp)) now matches
 all **19,522** callable code bytes and all **19,992** switch-payload bytes
 (7 switch tables, 67 table entries, 199 index bytes, zero byte differences)
 under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:

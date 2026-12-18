@@ -1,6 +1,6 @@
 # SakuyaObject complete update: 2026-10-25
 
-Current status (2026-12-01): [SakuyaObjectUpdate.cpp](../src/characters/SakuyaObjectUpdate.cpp)
+Current status (2026-12-01): [SakuyaObjectUpdate.cpp](../src/characters/sakuya/SakuyaObjectUpdate.cpp)
 for `0x004E0D30` matches the exact target size (`28,985` callable bytes /
 `29,476` full switch-payload bytes, `delta = +0`) with **zero instruction,
 register, or spill hunks across all 34 segments** (`object_compared_sha256`
@@ -191,7 +191,7 @@ comparison commands intentionally return 1:
 ```sh
 taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-sakuya-object-update --compare --json
 TH105_ENABLE_GS=0 TH105_FP_MODE=default TH105_INLINE_MODE=default \
-  taskset -c 0 nice -n 10 scripts/compile-unit.sh src/characters/SakuyaObjectUpdate.cpp build/sakuya-object-update-cold.obj
+  taskset -c 0 nice -n 10 scripts/compile-unit.sh src/characters/sakuya/SakuyaObjectUpdate.cpp build/sakuya-object-update-cold.obj
 ```
 
 Only the local source/interface/unit,79 exclusively named literal aliases and
@@ -1100,7 +1100,7 @@ Still nonexact; no exact credit is claimed.
 
 ## Zero-instruction-hunk checkpoint (2026-12-01)
 
-Three natural source updates in [SakuyaObjectUpdate.cpp](../src/characters/SakuyaObjectUpdate.cpp)
+Three natural source updates in [SakuyaObjectUpdate.cpp](../src/characters/sakuya/SakuyaObjectUpdate.cpp)
 eliminated every remaining instruction, register, spill, and size difference
 under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
@@ -1137,7 +1137,7 @@ complete 29,476-byte switch payload
 (`453a7abb8a48642f5852078059893f8611d26b07c77ae67d8747c4fadcd42ce3`, 7 switch
 tables, 72 destination words, 200 primary remap bytes).
 
-Two natural control-flow updates in [SakuyaObjectUpdate.cpp](../src/characters/SakuyaObjectUpdate.cpp)
+Two natural control-flow updates in [SakuyaObjectUpdate.cpp](../src/characters/sakuya/SakuyaObjectUpdate.cpp)
 closed the last three identical-block branch-target displacements:
 
 1. Writing `if (parent_object_34c) { ... } else { RETIRE(); }` in `case 816`

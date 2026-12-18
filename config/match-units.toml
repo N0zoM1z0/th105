@@ -714,7 +714,7 @@ rel32_targets = [
 
 [units.cross-v106a-youmu-object-record]
 kind = "probe"
-source = "src/characters/YoumuObjectRecords.cpp"
+source = "src/characters/youmu/YoumuObjectRecords.cpp"
 object = "build/match-units/CrossV106a_YoumuObjectRecords.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -2240,7 +2240,7 @@ rel32_targets = [
 
 [units.cross-v106a-alice-flight-state]
 kind = "probe"
-source = "src/characters/AliceObjectEffects.cpp"
+source = "src/characters/alice/AliceObjectEffects.cpp"
 object = "build/match-units/CrossV106a_AliceObjectEffects.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2841,7 +2841,7 @@ dir32_targets = [
 
 [units.cross-v106a-yukari-command-gates]
 kind = "probe"
-source = "src/characters/YukariCommandGates.cpp"
+source = "src/characters/yukari/YukariCommandGates.cpp"
 object = "build/match-units/CrossV106a_YukariCommandGates.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -3556,7 +3556,7 @@ rel32_targets = [
 
 [units.cross-v106a-alice-constructor]
 kind = "probe"
-source = "src/characters/AliceConstructor.cpp"
+source = "src/characters/alice/AliceConstructor.cpp"
 object = "build/match-units/CrossV106a_AliceConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -4495,7 +4495,7 @@ dir32_targets = [
 
 [units.cross-v106a-alice-event-bridge]
 kind = "probe"
-source = "src/characters/AliceEventBridge.cpp"
+source = "src/characters/alice/AliceEventBridge.cpp"
 object = "build/match-units/CrossV106a_AliceEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4676,7 +4676,7 @@ dir32_targets = [
 
 [units.cross-v106a-sakuya-event-bridge]
 kind = "probe"
-source = "src/characters/SakuyaEventBridge.cpp"
+source = "src/characters/sakuya/SakuyaEventBridge.cpp"
 object = "build/match-units/CrossV106a_SakuyaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4700,7 +4700,7 @@ dir32_targets = [
 
 [units.cross-v106a-reimu-event-bridge]
 kind = "probe"
-source = "src/characters/ReimuEventBridge.cpp"
+source = "src/characters/reimu/ReimuEventBridge.cpp"
 object = "build/match-units/CrossV106a_ReimuEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4725,7 +4725,7 @@ dir32_targets = [
 
 [units.cross-v106a-marisa-event-bridge]
 kind = "probe"
-source = "src/characters/MarisaEventBridge.cpp"
+source = "src/characters/marisa/MarisaEventBridge.cpp"
 object = "build/match-units/CrossV106a_MarisaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4749,7 +4749,7 @@ dir32_targets = [
 
 [units.cross-v106a-patchouli-event-bridge]
 kind = "probe"
-source = "src/characters/PatchouliEventBridge.cpp"
+source = "src/characters/patchouli/PatchouliEventBridge.cpp"
 object = "build/match-units/CrossV106a_PatchouliEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4773,7 +4773,7 @@ dir32_targets = [
 
 [units.cross-v106a-yuyuko-event-bridge]
 kind = "probe"
-source = "src/characters/YuyukoEventBridge.cpp"
+source = "src/characters/yuyuko/YuyukoEventBridge.cpp"
 object = "build/match-units/CrossV106a_YuyukoEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4797,7 +4797,7 @@ dir32_targets = [
 
 [units.cross-v106a-komachi-event-bridge]
 kind = "probe"
-source = "src/characters/KomachiEventBridge.cpp"
+source = "src/characters/komachi/KomachiEventBridge.cpp"
 object = "build/match-units/CrossV106a_KomachiEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4822,7 +4822,7 @@ dir32_targets = [
 
 [units.cross-v106a-remilia-event-bridge]
 kind = "probe"
-source = "src/characters/RemiliaEventBridge.cpp"
+source = "src/characters/remilia/RemiliaEventBridge.cpp"
 object = "build/match-units/CrossV106a_RemiliaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4847,7 +4847,7 @@ dir32_targets = [
 
 [units.cross-v106a-youmu-event-bridge]
 kind = "probe"
-source = "src/characters/YoumuEventBridge.cpp"
+source = "src/characters/youmu/YoumuEventBridge.cpp"
 object = "build/match-units/CrossV106a_YoumuEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4871,7 +4871,7 @@ dir32_targets = [
 
 [units.cross-v106a-udonge-event-bridge]
 kind = "probe"
-source = "src/characters/UdongeEventBridge.cpp"
+source = "src/characters/udonge/UdongeEventBridge.cpp"
 object = "build/match-units/CrossV106a_UdongeEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4895,7 +4895,7 @@ dir32_targets = [
 
 [units.cross-v106a-suika-event-bridge]
 kind = "probe"
-source = "src/characters/SuikaEventBridge.cpp"
+source = "src/characters/suika/SuikaEventBridge.cpp"
 object = "build/match-units/CrossV106a_SuikaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4920,7 +4920,7 @@ dir32_targets = [
 
 [units.cross-v106a-aya-event-bridge]
 kind = "probe"
-source = "src/characters/AyaEventBridge.cpp"
+source = "src/characters/aya/AyaEventBridge.cpp"
 object = "build/match-units/CrossV106a_AyaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4945,7 +4945,7 @@ dir32_targets = [
 
 [units.cross-v106a-tenshi-event-bridge]
 kind = "probe"
-source = "src/characters/TenshiEventBridge.cpp"
+source = "src/characters/tenshi/TenshiEventBridge.cpp"
 object = "build/match-units/CrossV106a_TenshiEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4972,7 +4972,7 @@ dir32_targets = [
 
 [units.cross-v106a-iku-event-bridge]
 kind = "probe"
-source = "src/characters/IkuEventBridge.cpp"
+source = "src/characters/iku/IkuEventBridge.cpp"
 object = "build/match-units/CrossV106a_IkuEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -8779,7 +8779,7 @@ dir32_targets = [
 
 [units.cross-v106a-sakuya-object-spawn]
 kind = "probe"
-source = "src/characters/SakuyaObjectSpawn.cpp"
+source = "src/characters/sakuya/SakuyaObjectSpawn.cpp"
 object = "build/match-units/CrossV106a_SakuyaObjectSpawn.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10039,7 +10039,7 @@ rel32_targets = [
 
 [units.cross-v106a-sakuya-object-tracked-list]
 kind = "probe"
-source = "src/characters/SakuyaOwnedObjects.cpp"
+source = "src/characters/sakuya/SakuyaOwnedObjects.cpp"
 object = "build/match-units/CrossV106a_SakuyaObjectTrackedList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17205,7 +17205,7 @@ symbol_base = "?initialize_texture_rectangle@th105@@YGXPAVCSpriteEx@@MMMMMM@Z"
 
 [units.gpt-web-youmu-history-virtual]
 kind = "probe"
-source = "src/characters/YoumuHistoryVirtual.cpp"
+source = "src/characters/youmu/YoumuHistoryVirtual.cpp"
 object = "build/match-units/GptWeb_YoumuHistoryVirtual.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17221,7 +17221,7 @@ rel32_targets = [
 
 [units.gpt-web-remilia-control-mode]
 kind = "probe"
-source = "src/characters/RemiliaControlMode.cpp"
+source = "src/characters/remilia/RemiliaControlMode.cpp"
 object = "build/match-units/GptWeb_RemiliaControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17238,7 +17238,7 @@ rel32_targets = [
 
 [units.gpt-web-youmu-control-mode]
 kind = "probe"
-source = "src/characters/YoumuControlMode.cpp"
+source = "src/characters/youmu/YoumuControlMode.cpp"
 object = "build/match-units/GptWeb_YoumuControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17255,7 +17255,7 @@ rel32_targets = [
 
 [units.gpt-web-komachi-control-mode]
 kind = "probe"
-source = "src/characters/KomachiControlMode.cpp"
+source = "src/characters/komachi/KomachiControlMode.cpp"
 object = "build/match-units/GptWeb_KomachiControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17288,7 +17288,7 @@ rel32_targets = [
 
 [units.gpt-web-alice-action-entry]
 kind = "probe"
-source = "src/characters/AliceActionEntry.cpp"
+source = "src/characters/alice/AliceActionEntry.cpp"
 object = "build/match-units/GptWeb_AliceActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17402,7 +17402,7 @@ dir32_targets = [
 
 [units.gpt-web-udonge-control-mode]
 kind = "probe"
-source = "src/characters/UdongeControlMode.cpp"
+source = "src/characters/udonge/UdongeControlMode.cpp"
 object = "build/match-units/GptWeb_UdongeControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17423,7 +17423,7 @@ rel32_targets = [
 
 [units.gpt-web-udonge-action-visual-state]
 kind = "probe"
-source = "src/characters/UdongeActionVisualState.cpp"
+source = "src/characters/udonge/UdongeActionVisualState.cpp"
 object = "build/match-units/GptWeb_UdongeActionVisualState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17447,7 +17447,7 @@ symbol_base = "?try_dispatch_directional_action_208_210@FighterDirectionalAction
 
 [units.gpt-web-reimu-control-mode]
 kind = "probe"
-source = "src/characters/ReimuControlMode.cpp"
+source = "src/characters/reimu/ReimuControlMode.cpp"
 object = "build/match-units/GptWeb_ReimuControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17463,7 +17463,7 @@ rel32_targets = [
 
 [units.gpt-web-marisa-control-mode]
 kind = "probe"
-source = "src/characters/MarisaControlMode.cpp"
+source = "src/characters/marisa/MarisaControlMode.cpp"
 object = "build/match-units/GptWeb_MarisaControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17480,7 +17480,7 @@ rel32_targets = [
 
 [units.gpt-web-sakuya-control-mode]
 kind = "probe"
-source = "src/characters/SakuyaControlMode.cpp"
+source = "src/characters/sakuya/SakuyaControlMode.cpp"
 object = "build/match-units/GptWeb_SakuyaControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17497,7 +17497,7 @@ dir32_targets = ["?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3H
 
 [units.gpt-web-aya-control-mode]
 kind = "probe"
-source = "src/characters/AyaControlMode.cpp"
+source = "src/characters/aya/AyaControlMode.cpp"
 object = "build/match-units/GptWeb_AyaControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17637,7 +17637,7 @@ symbol_base = "?face_opponent_and_flip_horizontal_velocity@FighterFaceFlipView@t
 
 [units.gpt-web-youmu-vslot28-full-root]
 kind = "probe"
-source = "src/characters/YoumuActionState.cpp"
+source = "src/characters/youmu/YoumuActionState.cpp"
 object = "build/match-units/GptWeb_YoumuActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17845,7 +17845,7 @@ additional_tables = [
 
 [units.gpt-web-reimu-cpu-action-policy]
 kind = "probe"
-source = "src/characters/ReimuCpuActionPolicy.cpp"
+source = "src/characters/reimu/ReimuCpuActionPolicy.cpp"
 object = "build/match-units/GptWeb_ReimuCpuActionPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17880,7 +17880,7 @@ additional_tables = [
 
 [units.gpt-web-aya-cpu-action-policy]
 kind = "probe"
-source = "src/characters/AyaCpuActionPolicy.cpp"
+source = "src/characters/aya/AyaCpuActionPolicy.cpp"
 object = "build/match-units/GptWeb_AyaCpuActionPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17918,7 +17918,7 @@ additional_tables = [
 
 [units.gpt-web-youmu-object-action-entry]
 kind = "probe"
-source = "src/characters/YoumuObjectActionEntry.cpp"
+source = "src/characters/youmu/YoumuObjectActionEntry.cpp"
 object = "build/match-units/GptWeb_YoumuObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18006,7 +18006,7 @@ rel32_targets = [
 
 [units.gpt-web-aya-object-action-entry]
 kind = "probe"
-source = "src/characters/AyaObjectActionEntry.cpp"
+source = "src/characters/aya/AyaObjectActionEntry.cpp"
 object = "build/match-units/GptWeb_AyaObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18040,7 +18040,7 @@ tail_jumps = [4418]
 
 [units.gpt-web-aya-object-vslot28-full-root]
 kind = "probe"
-source = "src/characters/AyaObjectActionState.cpp"
+source = "src/characters/aya/AyaObjectActionState.cpp"
 object = "build/match-units/GptWeb_AyaObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18091,7 +18091,7 @@ additional_tables = [
 
 [units.gpt-web-yukari-event-bridge]
 kind = "probe"
-source = "src/characters/YukariEventBridge.cpp"
+source = "src/characters/yukari/YukariEventBridge.cpp"
 object = "build/match-units/GptWeb_YukariEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19515,7 +19515,7 @@ rel32_targets = [
 
 [units.gpt-web-iku-action-state]
 kind = "probe"
-source = "src/characters/IkuActionState.cpp"
+source = "src/characters/iku/IkuActionState.cpp"
 object = "build/match-units/GptWeb_IkuActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19716,7 +19716,7 @@ rel32_targets = [
 
 [units.gpt-web-reimu-object-action-entry]
 kind = "probe"
-source = "src/characters/ReimuObjectActionEntry.cpp"
+source = "src/characters/reimu/ReimuObjectActionEntry.cpp"
 object = "build/match-units/GptWeb_ReimuObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19956,7 +19956,7 @@ rel32_targets = [
 
 [units.gpt-web-reimu-object-action-state]
 kind = "probe"
-source = "src/characters/ReimuObjectActionStateStaging.cpp"
+source = "src/characters/reimu/ReimuObjectActionStateStaging.cpp"
 object = "build/match-units/GptWeb_ReimuObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20875,7 +20875,7 @@ dir32_targets = [
 
 [units.exact-first-remilia-object-entry]
 kind = "probe"
-source = "src/characters/RemiliaObjectActionEntry.cpp"
+source = "src/characters/remilia/RemiliaObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_RemiliaObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20912,7 +20912,7 @@ additional_tables = [
 
 [units.exact-first-remilia-input-policy]
 kind = "probe"
-source = "src/characters/RemiliaInputPolicy.cpp"
+source = "src/characters/remilia/RemiliaInputPolicy.cpp"
 object = "build/match-units/ExactFirst_RemiliaInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20943,7 +20943,7 @@ rel32_targets = [
 
 [units.exact-first-tenshi-input-policy]
 kind = "probe"
-source = "src/characters/TenshiInputPolicy.cpp"
+source = "src/characters/tenshi/TenshiInputPolicy.cpp"
 object = "build/match-units/ExactFirst_TenshiInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20974,7 +20974,7 @@ rel32_targets = [
 
 [units.exact-first-sakuya-input-policy]
 kind = "probe"
-source = "src/characters/SakuyaInputPolicy.cpp"
+source = "src/characters/sakuya/SakuyaInputPolicy.cpp"
 object = "build/match-units/ExactFirst_SakuyaInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21005,7 +21005,7 @@ rel32_targets = [
 
 [units.exact-first-suika-input-policy]
 kind = "probe"
-source = "src/characters/SuikaInputPolicy.cpp"
+source = "src/characters/suika/SuikaInputPolicy.cpp"
 object = "build/match-units/ExactFirst_SuikaInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21036,7 +21036,7 @@ rel32_targets = [
 
 [units.exact-first-youmu-input-policy]
 kind = "probe"
-source = "src/characters/YoumuInputPolicy.cpp"
+source = "src/characters/youmu/YoumuInputPolicy.cpp"
 object = "build/match-units/ExactFirst_YoumuInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21067,7 +21067,7 @@ rel32_targets = [
 
 [units.exact-first-marisa-input-policy]
 kind = "probe"
-source = "src/characters/MarisaInputPolicy.cpp"
+source = "src/characters/marisa/MarisaInputPolicy.cpp"
 object = "build/match-units/ExactFirst_MarisaInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21098,7 +21098,7 @@ rel32_targets = [
 
 [units.exact-first-yuyuko-input-policy]
 kind = "probe"
-source = "src/characters/YuyukoInputPolicy.cpp"
+source = "src/characters/yuyuko/YuyukoInputPolicy.cpp"
 object = "build/match-units/ExactFirst_YuyukoInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21129,7 +21129,7 @@ rel32_targets = [
 
 [units.exact-first-yukari-input-policy]
 kind = "probe"
-source = "src/characters/YukariInputPolicy.cpp"
+source = "src/characters/yukari/YukariInputPolicy.cpp"
 object = "build/match-units/ExactFirst_YukariInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21160,7 +21160,7 @@ rel32_targets = [
 
 [units.exact-first-iku-input-policy]
 kind = "probe"
-source = "src/characters/IkuInputPolicy.cpp"
+source = "src/characters/iku/IkuInputPolicy.cpp"
 object = "build/match-units/ExactFirst_IkuInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21191,7 +21191,7 @@ rel32_targets = [
 
 [units.exact-first-komachi-input-policy]
 kind = "probe"
-source = "src/characters/KomachiInputPolicy.cpp"
+source = "src/characters/komachi/KomachiInputPolicy.cpp"
 object = "build/match-units/ExactFirst_KomachiInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21222,7 +21222,7 @@ rel32_targets = [
 
 [units.exact-first-aya-input-policy]
 kind = "probe"
-source = "src/characters/AyaInputPolicy.cpp"
+source = "src/characters/aya/AyaInputPolicy.cpp"
 object = "build/match-units/ExactFirst_AyaInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21253,7 +21253,7 @@ rel32_targets = [
 
 [units.exact-first-alice-input-policy]
 kind = "probe"
-source = "src/characters/AliceInputPolicy.cpp"
+source = "src/characters/alice/AliceInputPolicy.cpp"
 object = "build/match-units/ExactFirst_AliceInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21284,7 +21284,7 @@ rel32_targets = [
 
 [units.exact-first-reimu-input-policy]
 kind = "probe"
-source = "src/characters/ReimuInputPolicy.cpp"
+source = "src/characters/reimu/ReimuInputPolicy.cpp"
 object = "build/match-units/ExactFirst_ReimuInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21315,7 +21315,7 @@ rel32_targets = [
 
 [units.exact-first-udonge-input-policy]
 kind = "probe"
-source = "src/characters/UdongeInputPolicy.cpp"
+source = "src/characters/udonge/UdongeInputPolicy.cpp"
 object = "build/match-units/ExactFirst_UdongeInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21347,7 +21347,7 @@ rel32_targets = [
 
 [units.exact-first-patchouli-input-policy]
 kind = "probe"
-source = "src/characters/PatchouliInputPolicy.cpp"
+source = "src/characters/patchouli/PatchouliInputPolicy.cpp"
 object = "build/match-units/ExactFirst_PatchouliInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21378,7 +21378,7 @@ rel32_targets = [
 
 [units.exact-first-marisa-cpu-policy]
 kind = "probe"
-source = "src/characters/MarisaCpuPolicy.cpp"
+source = "src/characters/marisa/MarisaCpuPolicy.cpp"
 object = "build/match-units/ExactFirst_MarisaCpuPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21417,7 +21417,7 @@ additional_tables = [
 
 [units.exact-first-iku-control-mode]
 kind = "probe"
-source = "src/characters/IkuControlMode.cpp"
+source = "src/characters/iku/IkuControlMode.cpp"
 object = "build/match-units/ExactFirst_IkuControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21437,7 +21437,7 @@ rel32_targets = [
 
 [units.exact-first-tenshi-control-mode]
 kind = "probe"
-source = "src/characters/TenshiControlMode.cpp"
+source = "src/characters/tenshi/TenshiControlMode.cpp"
 object = "build/match-units/ExactFirst_TenshiControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21472,7 +21472,7 @@ additional_tables = [
 
 [units.exact-first-alice-control-mode]
 kind = "probe"
-source = "src/characters/AliceControlMode.cpp"
+source = "src/characters/alice/AliceControlMode.cpp"
 object = "build/match-units/ExactFirst_AliceControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21489,7 +21489,7 @@ rel32_targets = [
 
 [units.exact-first-patchouli-control-mode]
 kind = "probe"
-source = "src/characters/PatchouliControlMode.cpp"
+source = "src/characters/patchouli/PatchouliControlMode.cpp"
 object = "build/match-units/ExactFirst_PatchouliControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21525,7 +21525,7 @@ additional_tables = [
 
 [units.exact-first-yukari-control-mode]
 kind = "probe"
-source = "src/characters/YukariControlMode.cpp"
+source = "src/characters/yukari/YukariControlMode.cpp"
 object = "build/match-units/ExactFirst_YukariControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21562,7 +21562,7 @@ additional_tables = [
 
 [units.exact-first-suika-control-mode]
 kind = "probe"
-source = "src/characters/SuikaControlMode.cpp"
+source = "src/characters/suika/SuikaControlMode.cpp"
 object = "build/match-units/ExactFirst_SuikaControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21587,7 +21587,7 @@ switch_payload = { size = 3568, sha256 = "8373a0300127bccbc3f2dd49057dacd9264ff6
 
 [units.exact-first-yuyuko-control-mode]
 kind = "probe"
-source = "src/characters/YuyukoControlMode.cpp"
+source = "src/characters/yuyuko/YuyukoControlMode.cpp"
 object = "build/match-units/ExactFirst_YuyukoControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21606,7 +21606,7 @@ rel32_targets = [
 
 [units.exact-first-alice-cpu-policy]
 kind = "probe"
-source = "src/characters/AliceCpuPolicy.cpp"
+source = "src/characters/alice/AliceCpuPolicy.cpp"
 object = "build/match-units/ExactFirst_AliceCpuPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21646,7 +21646,7 @@ additional_tables = [
 
 [units.exact-first-sakuya-object-entry]
 kind = "probe"
-source = "src/characters/SakuyaObjectActionEntry.cpp"
+source = "src/characters/sakuya/SakuyaObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_SakuyaObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21679,7 +21679,7 @@ tail_jumps = [6448]
 
 [units.exact-first-udonge-action-entry]
 kind = "probe"
-source = "src/characters/UdongeActionEntry.cpp"
+source = "src/characters/udonge/UdongeActionEntry.cpp"
 object = "build/match-units/ExactFirst_UdongeActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21717,7 +21717,7 @@ additional_tables = [
 
 [units.exact-first-yukari-object-entry]
 kind = "probe"
-source = "src/characters/YukariObjectActionEntry.cpp"
+source = "src/characters/yukari/YukariObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_YukariObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21754,7 +21754,7 @@ tail_jumps = [7341]
 
 [units.exact-first-komachi-object-entry]
 kind = "probe"
-source = "src/characters/KomachiObjectActionEntry.cpp"
+source = "src/characters/komachi/KomachiObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_KomachiObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21791,7 +21791,7 @@ additional_tables = [
 
 [units.exact-first-iku-object-entry]
 kind = "probe"
-source = "src/characters/IkuObjectActionEntry.cpp"
+source = "src/characters/iku/IkuObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_IkuObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21825,7 +21825,7 @@ tail_jumps = [6019]
 
 [units.exact-first-tenshi-object-entry]
 kind = "probe"
-source = "src/characters/TenshiObjectActionEntry.cpp"
+source = "src/characters/tenshi/TenshiObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_TenshiObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21862,7 +21862,7 @@ tail_jumps = [8355]
 
 [units.exact-first-suika-object-entry]
 kind = "probe"
-source = "src/characters/SuikaObjectActionEntry.cpp"
+source = "src/characters/suika/SuikaObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_SuikaObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21895,7 +21895,7 @@ tail_jumps = [8568]
 
 [units.exact-first-marisa-object-entry]
 kind = "probe"
-source = "src/characters/MarisaObjectActionEntry.cpp"
+source = "src/characters/marisa/MarisaObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_MarisaObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21936,7 +21936,7 @@ additional_tables = [
 
 [units.exact-first-alice-object-entry]
 kind = "probe"
-source = "src/characters/AliceObjectActionEntry.cpp"
+source = "src/characters/alice/AliceObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_AliceObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -21971,7 +21971,7 @@ tail_jumps = [10626]
 
 [units.exact-first-patchouli-object-entry]
 kind = "probe"
-source = "src/characters/PatchouliObjectActionEntry.cpp"
+source = "src/characters/patchouli/PatchouliObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_PatchouliObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22012,7 +22012,7 @@ additional_tables = [
 
 [units.exact-first-yuyuko-object-entry]
 kind = "probe"
-source = "src/characters/YuyukoObjectActionEntry.cpp"
+source = "src/characters/yuyuko/YuyukoObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_YuyukoObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22048,7 +22048,7 @@ tail_jumps = [10790]
 
 [units.exact-first-udonge-object-entry]
 kind = "probe"
-source = "src/characters/UdongeObjectActionEntry.cpp"
+source = "src/characters/udonge/UdongeObjectActionEntry.cpp"
 object = "build/match-units/ExactFirst_UdongeObjectActionEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22086,7 +22086,7 @@ additional_tables = [
 
 [units.exact-first-remilia-object-update]
 kind = "probe"
-source = "src/characters/RemiliaObjectActionState.cpp"
+source = "src/characters/remilia/RemiliaObjectActionState.cpp"
 object = "build/match-units/ExactFirst_RemiliaObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22140,7 +22140,7 @@ additional_tables = [
 
 [units.exact-first-youmu-object-update]
 kind = "probe"
-source = "src/characters/YoumuObjectActionState.cpp"
+source = "src/characters/youmu/YoumuObjectActionState.cpp"
 object = "build/match-units/ExactFirst_YoumuObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22213,7 +22213,7 @@ dir32_targets = ["??_7CSprite@@6B@=_select_sprite_vtable_anchor", "??1CSprite@@U
 
 [units.exact-first-reimu-action-initialization]
 kind = "probe"
-source = "src/characters/ReimuActionInitialization.cpp"
+source = "src/characters/reimu/ReimuActionInitialization.cpp"
 object = "build/match-units/ExactFirst_ReimuActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22339,7 +22339,7 @@ additional_tables = [
 
 [units.exact-first-yukari-action-initialization]
 kind = "probe"
-source = "src/characters/YukariActionInitialization.cpp"
+source = "src/characters/yukari/YukariActionInitialization.cpp"
 object = "build/match-units/ExactFirst_YukariActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22406,7 +22406,7 @@ additional_tables = [
 
 [units.exact-first-patchouli-action-initialization]
 kind = "probe"
-source = "src/characters/PatchouliActionInitialization.cpp"
+source = "src/characters/patchouli/PatchouliActionInitialization.cpp"
 object = "build/match-units/ExactFirst_PatchouliActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22463,7 +22463,7 @@ additional_tables = [
 
 [units.exact-first-suika-action-initialization]
 kind = "probe"
-source = "src/characters/SuikaActionInitialization.cpp"
+source = "src/characters/suika/SuikaActionInitialization.cpp"
 object = "build/match-units/ExactFirst_SuikaActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22524,7 +22524,7 @@ additional_tables = [
 
 [units.exact-first-tenshi-action-initialization]
 kind = "probe"
-source = "src/characters/TenshiActionInitialization.cpp"
+source = "src/characters/tenshi/TenshiActionInitialization.cpp"
 object = "build/match-units/ExactFirst_TenshiActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22576,7 +22576,7 @@ additional_tables = [
 
 [units.exact-first-marisa-action-initialization]
 kind = "probe"
-source = "src/characters/MarisaActionInitialization.cpp"
+source = "src/characters/marisa/MarisaActionInitialization.cpp"
 object = "build/match-units/ExactFirst_MarisaActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22626,7 +22626,7 @@ additional_tables = [
 
 [units.exact-first-sakuya-action-initialization]
 kind = "probe"
-source = "src/characters/SakuyaActionInitialization.cpp"
+source = "src/characters/sakuya/SakuyaActionInitialization.cpp"
 object = "build/match-units/ExactFirst_SakuyaActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22679,7 +22679,7 @@ jump_offset = 1151
 
 [units.exact-first-yuyuko-action-initialization]
 kind = "probe"
-source = "src/characters/YuyukoActionInitialization.cpp"
+source = "src/characters/yuyuko/YuyukoActionInitialization.cpp"
 object = "build/match-units/ExactFirst_YuyukoActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22726,7 +22726,7 @@ additional_tables = [
 
 [units.exact-first-aya-action-initialization]
 kind = "probe"
-source = "src/characters/AyaActionInitialization.cpp"
+source = "src/characters/aya/AyaActionInitialization.cpp"
 object = "build/match-units/ExactFirst_AyaActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22775,7 +22775,7 @@ additional_tables = [
 
 [units.exact-first-komachi-action-initialization]
 kind = "probe"
-source = "src/characters/KomachiActionInitialization.cpp"
+source = "src/characters/komachi/KomachiActionInitialization.cpp"
 object = "build/match-units/ExactFirst_KomachiActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22820,7 +22820,7 @@ additional_tables = [
 
 [units.exact-first-iku-action-initialization]
 kind = "probe"
-source = "src/characters/IkuActionInitialization.cpp"
+source = "src/characters/iku/IkuActionInitialization.cpp"
 object = "build/match-units/ExactFirst_IkuActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22869,7 +22869,7 @@ additional_tables = [
 
 [units.exact-first-remilia-action-initialization]
 kind = "probe"
-source = "src/characters/RemiliaActionInitialization.cpp"
+source = "src/characters/remilia/RemiliaActionInitialization.cpp"
 object = "build/match-units/ExactFirst_RemiliaActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22914,7 +22914,7 @@ additional_tables = [
 
 [units.exact-first-youmu-fighter-action-initialization]
 kind = "probe"
-source = "src/characters/YoumuFighterActionInitialization.cpp"
+source = "src/characters/youmu/YoumuFighterActionInitialization.cpp"
 object = "build/match-units/ExactFirst_YoumuFighterActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -22960,7 +22960,7 @@ additional_tables = [
 
 [units.exact-first-sakuya-object-update]
 kind = "probe"
-source = "src/characters/SakuyaObjectUpdate.cpp"
+source = "src/characters/sakuya/SakuyaObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_SakuyaObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -23095,7 +23095,7 @@ additional_tables = [
 
 [units.exact-first-komachi-object-update]
 kind = "probe"
-source = "src/characters/KomachiObjectUpdate.cpp"
+source = "src/characters/komachi/KomachiObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_KomachiObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -23236,7 +23236,7 @@ additional_tables = [
 
 [units.exact-first-iku-object-update]
 kind = "probe"
-source = "src/characters/IkuObjectUpdate.cpp"
+source = "src/characters/iku/IkuObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_IkuObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -23422,7 +23422,7 @@ additional_tables = [
 
 [units.exact-first-yukari-object-update]
 kind = "probe"
-source = "src/characters/YukariObjectUpdate.cpp"
+source = "src/characters/yukari/YukariObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_YukariObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -23603,7 +23603,7 @@ additional_tables = [
 
 [units.exact-first-yuyuko-object-update]
 kind = "probe"
-source = "src/characters/YuyukoObjectUpdate.cpp"
+source = "src/characters/yuyuko/YuyukoObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_YuyukoObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -23767,7 +23767,7 @@ additional_tables = [
 
 [units.exact-first-tenshi-object-update]
 kind = "probe"
-source = "src/characters/TenshiObjectUpdate.cpp"
+source = "src/characters/tenshi/TenshiObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_TenshiObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -23964,7 +23964,7 @@ additional_tables = [
 
 [units.exact-first-alice-fighter-update]
 kind = "probe"
-source = "src/characters/AliceFighterActionState.cpp"
+source = "src/characters/alice/AliceFighterActionState.cpp"
 object = "build/match-units/ExactFirst_AliceFighterActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25093,7 +25093,7 @@ rel32_targets = [
 
 [units.exact-first-tenshi-action-state]
 kind = "probe"
-source = "src/characters/TenshiActionState.cpp"
+source = "src/characters/tenshi/TenshiActionState.cpp"
 object = "build/match-units/ExactFirst_TenshiActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25168,7 +25168,7 @@ additional_tables = [
 
 [units.exact-first-patchouli-action-state]
 kind = "probe"
-source = "src/characters/PatchouliActionState.cpp"
+source = "src/characters/patchouli/PatchouliActionState.cpp"
 object = "build/match-units/ExactFirst_PatchouliActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25224,7 +25224,7 @@ additional_tables = [
 
 [units.exact-first-yuyuko-action-state]
 kind = "probe"
-source = "src/characters/YuyukoActionState.cpp"
+source = "src/characters/yuyuko/YuyukoActionState.cpp"
 object = "build/match-units/ExactFirst_YuyukoActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25282,7 +25282,7 @@ additional_tables = [
 
 [units.exact-first-yukari-action-state]
 kind = "probe"
-source = "src/characters/YukariActionState.cpp"
+source = "src/characters/yukari/YukariActionState.cpp"
 object = "build/match-units/ExactFirst_YukariActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25349,7 +25349,7 @@ additional_tables = [
 
 [units.exact-first-remilia-action-state]
 kind = "probe"
-source = "src/characters/RemiliaActionState.cpp"
+source = "src/characters/remilia/RemiliaActionState.cpp"
 object = "build/match-units/ExactFirst_RemiliaActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25422,7 +25422,7 @@ additional_tables = [
 
 [units.exact-first-komachi-action-state]
 kind = "probe"
-source = "src/characters/KomachiActionState.cpp"
+source = "src/characters/komachi/KomachiActionState.cpp"
 object = "build/match-units/ExactFirst_KomachiActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25485,7 +25485,7 @@ additional_tables = [
 
 [units.exact-first-marisa-action-state]
 kind = "probe"
-source = "src/characters/MarisaActionState.cpp"
+source = "src/characters/marisa/MarisaActionState.cpp"
 object = "build/match-units/ExactFirst_MarisaActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25546,7 +25546,7 @@ additional_tables = [
 
 [units.exact-first-suika-action-state]
 kind = "probe"
-source = "src/characters/SuikaActionState.cpp"
+source = "src/characters/suika/SuikaActionState.cpp"
 object = "build/match-units/ExactFirst_SuikaActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -25629,7 +25629,7 @@ additional_tables = [
 
 [units.exact-first-udonge-action-state]
 kind = "probe"
-source = "src/characters/UdongeActionState.cpp"
+source = "src/characters/udonge/UdongeActionState.cpp"
 object = "build/match-units/ExactFirst_UdongeActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26404,7 +26404,7 @@ dir32_targets = [
 
 [units.exact-first-youmu-constructor]
 kind = "probe"
-source = "src/characters/YoumuConstructor.cpp"
+source = "src/characters/youmu/YoumuConstructor.cpp"
 object = "build/match-units/ExactFirst_YoumuConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26478,7 +26478,7 @@ rel32_targets = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640"]
 
 [units.exact-first-marisa-object-update]
 kind = "probe"
-source = "src/characters/MarisaObjectUpdate.cpp"
+source = "src/characters/marisa/MarisaObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_MarisaObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26675,7 +26675,7 @@ additional_tables = [
 
 [units.exact-first-udonge-object-update]
 kind = "probe"
-source = "src/characters/UdongeObjectUpdate.cpp"
+source = "src/characters/udonge/UdongeObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_UdongeObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26845,7 +26845,7 @@ additional_tables = [
 
 [units.exact-first-patchouli-object-update]
 kind = "probe"
-source = "src/characters/PatchouliObjectUpdate.cpp"
+source = "src/characters/patchouli/PatchouliObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_PatchouliObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -27052,7 +27052,7 @@ additional_tables = [
 
 [units.exact-first-suika-object-update]
 kind = "probe"
-source = "src/characters/SuikaObjectUpdate.cpp"
+source = "src/characters/suika/SuikaObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_SuikaObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -27257,7 +27257,7 @@ additional_tables = [
 
 [units.exact-first-alice-object-update]
 kind = "probe"
-source = "src/characters/AliceObjectUpdate.cpp"
+source = "src/characters/alice/AliceObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_AliceObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -27515,7 +27515,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.exact-first-aya-action-state]
 kind = "probe"
-source = "src/characters/AyaActionState.cpp"
+source = "src/characters/aya/AyaActionState.cpp"
 object = "build/match-units/ExactFirst_AyaActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -27717,7 +27717,7 @@ switch_payload = { size = 66704, sha256 = "42401b4701e475fbaab7d19a542aec6edbe50
 
 [units.exact-first-sakuya-action-state]
 kind = "probe"
-source = "src/characters/SakuyaActionState.cpp"
+source = "src/characters/sakuya/SakuyaActionState.cpp"
 object = "build/match-units/ExactFirst_SakuyaActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33746,7 +33746,7 @@ dir32_targets = [
 
 [units.neon-reimu-action-state-root]
 kind = "probe"
-source = "src/characters/ReimuActionStateRoot.cpp"
+source = "src/characters/reimu/ReimuActionStateRoot.cpp"
 object = "build/match-units/Neon_ReimuActionStateRoot.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false

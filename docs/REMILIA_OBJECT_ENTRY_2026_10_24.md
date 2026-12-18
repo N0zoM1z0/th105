@@ -1,7 +1,7 @@
 # RemiliaObject action initializer (`0x0055BE70`): canonical exact
 
 `0x0055BE70`, RemiliaObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/RemiliaObjectActionEntry.cpp/.hpp` (`exact-first-remilia-object-entry`)
+`src/characters/remilia/RemiliaObjectActionEntry.cpp/.hpp` (`exact-first-remilia-object-entry`)
 across all **4,997 callable bytes** and all **5,384 switch-payload bytes** (3 tables,
 46 destination words, 199 action remap bytes, tail jump to `0x00596370`).
 
@@ -26,7 +26,7 @@ scripts/repo-python scripts/build.py --unit exact-first-remilia-object-entry --c
 ## Result and reproducible scope
 
 `0x0055BE70` now has one complete natural source body in
-`src/characters/RemiliaObjectActionEntry.cpp` and a pointer-only declaration
+`src/characters/remilia/RemiliaObjectActionEntry.cpp` and a pointer-only declaration
 view in the adjacent header. The selected unit is
 `exact-first-remilia-object-entry`. It is **nonexact**, not a new match:
 

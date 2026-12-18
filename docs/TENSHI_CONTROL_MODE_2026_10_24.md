@@ -3,7 +3,7 @@
 ## Result and reproduction
 
 Tenshi Fighter primary slot `+0x5C @0x00649330` now has complete source in
-`src/characters/TenshiControlMode.cpp` with a pointer-only declaration header.
+`src/characters/tenshi/TenshiControlMode.cpp` with a pointer-only declaration header.
 The target owns **2973 callable bytes** and a **3268-byte emitted payload**.
 The first complete source emits 3252 bytes and remains **nonexact** at
 `+0xA6 /0x006493D6`: a branch displacement changes because downstream code

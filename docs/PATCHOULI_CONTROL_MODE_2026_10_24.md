@@ -3,7 +3,7 @@
 ## Result and reproduction
 
 Patchouli Fighter primary slot `+0x5C @0x0051CB40` now has complete source in
-`src/characters/PatchouliControlMode.cpp/.hpp`. Target and selected source both
+`src/characters/patchouli/PatchouliControlMode.cpp/.hpp`. Target and selected source both
 have **2686 callable bytes /2736 complete emitted bytes**. Strict comparison
 remains **nonexact** at `+8 /0x0051CB48`: native frame immediate 4C versus
 source 44. There is no matches row and no additional exact credit.

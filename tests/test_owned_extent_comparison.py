@@ -219,14 +219,14 @@ class ManifestOwnedExtentTests(unittest.TestCase):
         path.write_text(
             'schema_version = 1\ntarget_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"\n'
             '[units.probe]\nkind = "probe"\nprofile = "vc8-sp1-probe-o2"\nenable_gs = false\n'
-            'source = "src/characters/ReimuObjectActionStateStaging.cpp"\nobject = "build/test-owned-extent.obj"\n'
+            'source = "src/characters/reimu/ReimuObjectActionStateStaging.cpp"\nobject = "build/test-owned-extent.obj"\n'
             '[[units.probe.functions]]\naddress = "' + address + '"\n' + options + "\n"
         )
         return path
 
     def test_owned_provenance_includes_boundary_ledger_and_validator(self):
         unit = dict(
-            source="src/characters/ReimuObjectActionStateStaging.cpp",
+            source="src/characters/reimu/ReimuObjectActionStateStaging.cpp",
             kind="probe",
             profile="vc8-sp1-probe-o2",
             enable_gs=False,

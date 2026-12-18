@@ -225,7 +225,7 @@ Detailed proofs live in [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS
 `Youmu_dispatch_action_state_vslot28` at `0x00530200` now matches all
 37,692 callable bytes and its complete 38,816-byte envelope under VC8 SP1
 `/O2 /GS- /GR /EHsc /MT`, in unit `gpt-web-youmu-vslot28-full-root`.
-[The source](../src/characters/YoumuActionState.cpp) and its
+[The source](../src/characters/youmu/YoumuActionState.cpp) and its
 [manifest contract](../config/match-units.toml) reproduce four switches,
 707 index bytes, 1,126 relocations and 98/98 instruction/edge-identical owners.
 Callable SHA-256 is

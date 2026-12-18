@@ -111,7 +111,7 @@ callback read epochs or source lifetimes without instruction review.
 ## First complete source and early comparison
 
 The complete manual compiling hypothesis is now retained in
-`src/characters/YoumuObjectActionState.cpp/.hpp`, using numeric states,
+`src/characters/youmu/YoumuObjectActionState.cpp/.hpp`, using numeric states,
 typed offsets and declaration-only helpers. It includes all 28 non-default
 actions plus the default continuation; it is not pasted decompiler output.
 The durable role mapping is `YoumuObject_update_action_state`. The ledger

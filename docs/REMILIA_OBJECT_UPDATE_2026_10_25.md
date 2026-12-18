@@ -28,9 +28,9 @@ declarations add no callee implementation or matching credit.
 
 ## Complete first source and comparison
 
-[The source](../src/characters/RemiliaObjectActionState.cpp) covers all 27
+[The source](../src/characters/remilia/RemiliaObjectActionState.cpp) covers all 27
 nondefault actions and the real default animation call. Its
-[receiver](../src/characters/RemiliaObjectActionState.hpp) is a declaration-only
+[receiver](../src/characters/remilia/RemiliaObjectActionState.hpp) is a declaration-only
 primary call view: never construct or embed it. Working `void` return views,
 double lookup returns and the low-WORD secondary key express observed physical
 use; original nominal types, full owner layout and TU identity remain unknown.

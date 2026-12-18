@@ -1,7 +1,7 @@
 # YoumuObject action initializer (`0x00543670`): canonical exact
 
 `0x00543670`, YoumuObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/YoumuObjectActionEntry.cpp` (`gpt-web-youmu-object-action-entry`,
+`src/characters/youmu/YoumuObjectActionEntry.cpp` (`gpt-web-youmu-object-action-entry`,
 commit `7e1d1c14`) across all **5,159 callable bytes** and all **5,492
 switch-payload bytes** (2 tables, 33 destination words, 200 action remap bytes,
 1-byte `90` alignment, tail jump to `0x00596370`).

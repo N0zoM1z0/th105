@@ -1,7 +1,7 @@
 # SakuyaObject action initializer (`0x004E8060`): canonical exact
 
 `0x004E8060`, SakuyaObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/SakuyaObjectActionEntry.cpp/.hpp` (`exact-first-sakuya-object-entry`)
+`src/characters/sakuya/SakuyaObjectActionEntry.cpp/.hpp` (`exact-first-sakuya-object-entry`)
 across all **6,538 callable bytes** and all **6,868 switch-payload bytes** (1 table,
 32 destination words, 200 action remap bytes, tail jump to `0x00596370`).
 
@@ -23,7 +23,7 @@ scripts/repo-python scripts/build.py --unit exact-first-sakuya-object-entry --co
 ## Historical note (prior 13-byte residual)
 
 `0x004E8060` now has complete selected source in
-`src/characters/SakuyaObjectActionEntry.cpp/.hpp`. It is an authored RTTI-owned
+`src/characters/sakuya/SakuyaObjectActionEntry.cpp/.hpp`. It is an authored RTTI-owned
 SakuyaObject primary slot+3C initializer, separate from Fighter input/CPU/control
 roots. The receiver uses checked members for fixed offsets, the shared motion
 and object spawn declarations, and a local view of the virtual selector.

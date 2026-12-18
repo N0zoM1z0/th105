@@ -1,7 +1,7 @@
 # PatchouliObject action initializer (`0x0052D200`): canonical exact
 
 `0x0052D200`, PatchouliObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/PatchouliObjectActionEntry.cpp/.hpp` (`exact-first-patchouli-object-entry`)
+`src/characters/patchouli/PatchouliObjectActionEntry.cpp/.hpp` (`exact-first-patchouli-object-entry`)
 across all **10,831 callable bytes** and all **11,180 switch-payload bytes** (2 tables,
 37 destination words, 199 action remap bytes, tail jump to `0x00596370`).
 
@@ -24,7 +24,7 @@ scripts/repo-python scripts/build.py --unit exact-first-patchouli-object-entry -
 ## Historical note (prior nonexact checkpoint)
 
 `0x0052D200`, PatchouliObject primary slot+3C, now has complete selected source
-in `src/characters/PatchouliObjectActionEntry.cpp/.hpp`. Formal and independent
+in `src/characters/patchouli/PatchouliObjectActionEntry.cpp/.hpp`. Formal and independent
 cold objects reproduce the same 11180-byte payload against 11180, but retain 3127
 unmasked differing bytes, including shifted code and table destinations. First
 mismatch+7F (`0x0052D27F`, targetC4/sourceC2) is the entry branch displacement
@@ -41,7 +41,7 @@ payload length and local diagnostics do not establish canonical equality.
 taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py \
   --unit exact-first-patchouli-object-entry --compare --json
 taskset -c 0 nice -n 10 bash scripts/compile-unit.sh \
-  src/characters/PatchouliObjectActionEntry.cpp \
+  src/characters/patchouli/PatchouliObjectActionEntry.cpp \
   build/exact-first-patchouli-object-entry-20261024/cold.obj
 scripts/repo-python scripts/compare-unit-object.py exact-first-patchouli-object-entry \
   build/exact-first-patchouli-object-entry-20261024/cold.obj --json

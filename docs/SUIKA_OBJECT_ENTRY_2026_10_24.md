@@ -1,7 +1,7 @@
 # SuikaObject action initializer (`0x005BD380`): canonical exact
 
 `0x005BD380`, SuikaObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/SuikaObjectActionEntry.cpp/.hpp` (`exact-first-suika-object-entry`)
+`src/characters/suika/SuikaObjectActionEntry.cpp/.hpp` (`exact-first-suika-object-entry`)
 across all **8,956 callable bytes** and all **9,284 switch-payload bytes** (1 table,
 32 destination words, 200 action remap bytes, tail jump to `0x00596370`).
 
@@ -24,7 +24,7 @@ scripts/repo-python scripts/build.py --unit exact-first-suika-object-entry --com
 ## Historical note (prior nonexact checkpoint)
 
 `0x005BD380`, SuikaObject primary slot+3C, now has complete selected source in
-`src/characters/SuikaObjectActionEntry.cpp/.hpp`. Formal and independent cold
+`src/characters/suika/SuikaObjectActionEntry.cpp/.hpp`. Formal and independent cold
 objects give the same 9268-byte payload against 9284. Both full audits retain 6664
 unmasked differing bytes, including layout-shifted regions and the 16-byte length
 difference. First mismatch+80 (`0x005BD400`, target 70/source5F) is the entry branch
@@ -41,7 +41,7 @@ semantic controls and instruction alignment are diagnostics, not acceptance.
 taskset -c 0 nice -n 10 python3 scripts/build.py \
   --unit exact-first-suika-object-entry --compare --json
 taskset -c 0 nice -n 10 bash scripts/compile-unit.sh \
-  src/characters/SuikaObjectActionEntry.cpp \
+  src/characters/suika/SuikaObjectActionEntry.cpp \
   build/exact-first-suika-object-entry-20261024/cold.obj
 python3 scripts/compare-unit-object.py exact-first-suika-object-entry \
   build/exact-first-suika-object-entry-20261024/cold.obj --json

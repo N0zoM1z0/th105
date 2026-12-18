@@ -343,7 +343,7 @@ comparisons intentionally return 1 while nonexact:
 ```sh
 taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-komachi-object-update --compare --json
 TH105_ENABLE_GS=0 TH105_FP_MODE=default TH105_INLINE_MODE=default \
-  taskset -c 0 nice -n 10 scripts/compile-unit.sh src/characters/KomachiObjectUpdate.cpp build/komachi-object-update-cold.obj
+  taskset -c 0 nice -n 10 scripts/compile-unit.sh src/characters/komachi/KomachiObjectUpdate.cpp build/komachi-object-update-cold.obj
 ```
 
 Changes are local source/header/audit/tests, one nonexact unit, mapping/source
@@ -485,8 +485,8 @@ No origin pin or pending input-migration file is changed by this work.
 
 ## MI typed-view rewrite and LTCG stack-overlap finding (2026-11-28)
 
-[KomachiObjectUpdate.hpp](../src/characters/KomachiObjectUpdate.hpp) and
-[KomachiObjectUpdate.cpp](../src/characters/KomachiObjectUpdate.cpp) now use
+[KomachiObjectUpdate.hpp](../src/characters/komachi/KomachiObjectUpdate.hpp) and
+[KomachiObjectUpdate.cpp](../src/characters/komachi/KomachiObjectUpdate.cpp) now use
 the verified multiple-inheritance layout (`KomachiLifetimeBase` at `+0x330`
 with `__forceinline void retire()`, `KomachiAttackBase` at `+0x000..+0x330`,
 `KomachiUpdateMotionView`, `KomachiUpdateOwnerView`), `offsetof` checks,

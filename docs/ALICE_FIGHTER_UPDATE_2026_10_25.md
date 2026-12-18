@@ -3,7 +3,7 @@
 Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 Root `0x004E9F50` is Alice's primary vtable slot `+0x28` at `0x006C4C04`.
-The standalone [typed source](../src/characters/AliceFighterActionState.cpp)
+The standalone [typed source](../src/characters/alice/AliceFighterActionState.cpp)
 matches under VC8 SP1 `/O2 /GS- /GR /EHsc /MT`.
 
 ## Canonical exact result

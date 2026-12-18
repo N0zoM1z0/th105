@@ -4,9 +4,8 @@
 usage: scripts/repo-python scripts/semantic/rename_file.py OLD=NEW... [--dry-run]
 
 Paths are relative to src/ (`battle/BG02Phase10.cpp=battle/BG02RenderBack.cpp`).
-The file is moved with `git mv`; `#include` lines in src, the manifest's
-source paths, the game link's source list, the ledgers and Markdown links in
-docs are rewritten. An include is matched by the path it resolves to, so
+The file is moved with `git mv`; `#include` lines in src and every mention of
+the path in config, docs, scripts and tests are rewritten. An include is matched by the path it resolves to, so
 `"X.hpp"` from the same directory and `"battle/X.hpp"` both follow the move.
 """
 from __future__ import annotations
@@ -74,8 +73,10 @@ def main() -> int:
         if new_text != text:
             edits[path] = new_text
     pairs = [(o.relative_to(SRC).as_posix(), n.relative_to(SRC).as_posix()) for o, n in moves.items()]
-    others = [ROOT / 'config/match-units.toml', ROOT / 'scripts/probe-game-link.py']
-    others += sorted((ROOT / 'config').glob('*.csv')) + sorted((ROOT / 'docs').rglob('*.md'))
+    others = sorted((ROOT / 'config').glob('*.toml')) + sorted((ROOT / 'config').glob('*.csv'))
+    others += sorted((ROOT / 'docs').rglob('*.md')) + sorted((ROOT / 'tests').rglob('*.py'))
+    others += sorted(p for p in (ROOT / 'scripts').rglob('*.py') if p.name != 'rename_file.py')
+    others += sorted((ROOT / 'scripts').rglob('*.sh'))
     others += [ROOT / 'README.md']
     for path in others:
         if not path.is_file():
@@ -85,7 +86,7 @@ def main() -> int:
         for old, new in pairs:
             new_text = re.sub(r'(?<![\w/.])((?:\.\./)?src/|)%s(?![\w])' % re.escape(old),
                               lambda m: m.group(1) + new, new_text)
-            if path.name == 'probe-game-link.py':
+            if path.suffix == '.py':
                 new_text = re.sub(r"(?<![\w/])%s(?![\w])" % re.escape(old), new, new_text)
         if new_text != text:
             edits[path] = new_text

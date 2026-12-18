@@ -14,8 +14,8 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 ```
 
 Key source properties that closed the root on the MI typed view
-([TenshiObjectUpdate.hpp](../src/characters/TenshiObjectUpdate.hpp),
-[TenshiObjectUpdate.cpp](../src/characters/TenshiObjectUpdate.cpp)):
+([TenshiObjectUpdate.hpp](../src/characters/tenshi/TenshiObjectUpdate.hpp),
+[TenshiObjectUpdate.cpp](../src/characters/tenshi/TenshiObjectUpdate.cpp)):
 
 - **MI `TenshiLifetimeBase` (`+0x330` `retire()`) + `TenshiAttackBase` (`+0x000`)**
   with **`TenshiSurfaceView::fill_stage_surface_range(float, float, float)`**
@@ -93,7 +93,7 @@ the dataflow is not permission to add artificial alignment storage.
 
 ## Complete source and first comparison
 
-`src/characters/TenshiObjectUpdate.cpp/.hpp` manually reconstruct all 28 actions
+`src/characters/tenshi/TenshiObjectUpdate.cpp/.hpp` manually reconstruct all 28 actions
 and the default. Numeric states, typed offsets and declaration-only call views
 remain deliberate. The declaration-only providers receive no implementation
 credit. `config/functions.csv` retains 41001 callable bytes and inclusive end

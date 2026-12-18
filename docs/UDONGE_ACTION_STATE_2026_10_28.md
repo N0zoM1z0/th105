@@ -3,8 +3,8 @@
 ## Status and scope
 
 `exact-first-udonge-action-state` is **canonical exact** from the
-character-scoped [source](../src/characters/UdongeActionState.cpp) and
-[checked receiver](../src/characters/UdongeActionState.hpp), under VC8 SP1
+character-scoped [source](../src/characters/udonge/UdongeActionState.cpp) and
+[checked receiver](../src/characters/udonge/UdongeActionState.hpp), under VC8 SP1
 `/O2 /GS- /GR /EHsc /MT`.
 
 - All **66,787 callable code bytes** (`[0x005BFD50, 0x005D0233)`) and the

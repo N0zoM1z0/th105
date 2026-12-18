@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CharacterEx.hpp"
-#include "YoumuObjectRecords.hpp"
+#include "characters/youmu/YoumuObjectRecords.hpp"
 
 // The current RTTI names the concrete fighters at global scope. Keep their
 // complete allocation extents while leaving unobserved tail fields unnamed.

@@ -1,7 +1,7 @@
 # KomachiObject action initializer (`0x00600390`): canonical exact
 
 `0x00600390`, KomachiObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/KomachiObjectActionEntry.cpp/.hpp` (`exact-first-komachi-object-entry`)
+`src/characters/komachi/KomachiObjectActionEntry.cpp/.hpp` (`exact-first-komachi-object-entry`)
 across all **6,216 callable bytes** and all **6,540 switch-payload bytes** (2 tables,
 31 destination words, 200 action remap bytes, tail jump to `0x00596370`).
 
@@ -27,7 +27,7 @@ scripts/repo-python scripts/build.py --unit exact-first-komachi-object-entry --c
 ## Historical note (prior 7-byte residual)
 
 `0x00600390`, KomachiObject primary slot+3C, now has complete selected source in
-`src/characters/KomachiObjectActionEntry.cpp/.hpp`. The pointer-only receiver
+`src/characters/komachi/KomachiObjectActionEntry.cpp/.hpp`. The pointer-only receiver
 views must never be constructed or embedded. Numeric states and typed offset
 accesses intentionally precede naming and abstraction work.
 
