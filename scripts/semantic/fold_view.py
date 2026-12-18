@@ -33,7 +33,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spawn_args import fix_spawn_args  # noqa: E402
 LAYOUT = ROOT / 'build/semantic/layout'
-EXPAND = {'attack_state': 'AttackObjectState', 'previous_input': 'FighterInputSnapshotValues'}
+EXPAND = {'attack_state': 'AttackObjectState', 'previous_input': 'FighterInputSnapshotValues',
+          'record': 'YoumuObjectRecord'}
 ROSTER = set('Reimu Marisa Sakuya Alice Patchouli Youmu Remilia Yuyuko Yukari Suika Udonge '
              'Komachi Aya Iku Tenshi'.split())
 FILLER = re.compile(r'^(unknown|pad|reserved|opaque|gap|storage|raw)_?')
@@ -158,6 +159,32 @@ def main() -> int:
     bodies = body_spans(text, view)
     used_text = ''.join(text[s:e] for _, s, e in bodies)
 
+    # Owner arrays of scalars, for view members that name one element.
+    sizes = {'char': 1, 'signed char': 1, 'unsigned char': 1, 'short': 2, 'unsigned short': 2,
+             'int': 4, 'unsigned': 4, 'unsigned int': 4, 'float': 4}
+    arrays = []
+    header_text = ''.join((ROOT / 'src/characters' / h).read_text()
+                          for h in ('Character.hpp', 'CharacterEx.hpp', 'RosterFighters.hpp'))
+    starts = {n: o for o, t, n in omembers}
+    for m in re.finditer(r'^\s*((?:signed |unsigned )?(?:char|short|int|float|unsigned))\s+(\w+)((?:\[\w+\])+);',
+                         header_text, re.M):
+        if m.group(2) in starts:
+            dims = [int(d, 0) for d in re.findall(r'\[(\w+)\]', m.group(3))]
+            arrays.append((starts[m.group(2)], m.group(2), sizes[m.group(1)], dims))
+
+    def array_element(offset):
+        for base, name, size, dims in arrays:
+            total = size
+            for d in dims:
+                total *= d
+            if base <= offset < base + total and (offset - base) % size == 0:
+                index, parts = (offset - base) // size, []
+                for d in reversed(dims):
+                    parts.append(index % d)
+                    index //= d
+                return name + ''.join(f'[{p}]' for p in reversed(parts))
+        return None
+
     renames: dict[str, str] = {}
     qualifier_drops: set[str] = set()
     problems = []
@@ -176,6 +203,10 @@ def main() -> int:
         same = [c for c in cands if c[0] == t]
         pick = (same or cands or [None])[0]
         if pick is None:
+            element = array_element(o)
+            if element:
+                renames[n] = element
+                continue
             problems.append(f'member {n} at {o:#x} ({t}) has no owner member')
             continue
         # prefer the most nested name of matching type (a field inside attack_state over the subobject)
@@ -184,6 +215,11 @@ def main() -> int:
         if same:
             nested_same = [c for c in same if '.' in c[1]]
             pick = nested_same[0] if nested_same else same[0]
+        if pick[1] in {a[1] for a in arrays} and not re.search(r'\b%s\s*\[' % re.escape(n), decl):
+            element = array_element(o)
+            if element and element != n:
+                renames[n] = element
+            continue
         if pick[1] != n:
             renames[n] = pick[1]
         if pick[0] != t:
@@ -235,7 +271,8 @@ def main() -> int:
             continue
         om = re.match(r'\?(\w+)@(\w+)@(th105@)?@', target)
         owned = om and ((om.group(2) in ('Character', 'CharacterEx') and om.group(3))
-                        or (om.group(2) in ('AttackObject', 'AnimationObject') and not om.group(3))
+                        or (om.group(2) in ('AttackObject', 'AnimationObject', 'AnimationObjectBase')
+                            and not om.group(3))
                         or (om.group(2) == owner and (owner in ROSTER) != bool(om.group(3))))
         if owned:
             if om.group(1) != name:
@@ -303,6 +340,9 @@ def main() -> int:
         htext = htext[:hspan[0]] + htext[hspan[1]:]
         htext = re.sub(r'^\s*//[^\n]*\n(?=\s*(?:int|void|float|unsigned|\}|class|struct))', '', htext, count=1, flags=re.M)
         htext = re.sub(r'typedef char \w+\s*\[[^;]*?\b%s\b[^;]*?\];\n?' % re.escape(view), '', htext, flags=re.S)
+        if re.search(r'\b%s\s*\*' % re.escape(view), htext):
+            htext = re.sub(r'\b%s(\s*\*)' % re.escape(view), r'Character\1', htext)
+            htext = htext.replace('namespace th105 {\n', 'namespace th105 {\nclass Character;\n', 1)
         header.write_text(htext)
     text = re.sub(r'typedef char \w+\s*\[[^;]*?\b%s\b[^;]*?\];\n?' % re.escape(view), '', text, flags=re.S)
     text = re.sub(r'^(?:class|struct) %s;\n' % re.escape(view), '', text, flags=re.M)
@@ -345,12 +385,14 @@ def main() -> int:
                            f'"{owner}_{final}', block)
             block = block.replace(f'"{view}_{name}"', f'"{owner}_{final}"')
             block = block.replace(f'symbol_base = "{name}"', f'symbol_base = "{owner}_{final}"')
+        block = re.sub(r'PA[UV]%s@' % re.escape(view), 'PAVCharacter@', block)
         for name, key in helper_keys.items():
             block = re.sub(r'"\?%s@%s@th105@@[^"=]*=' % (re.escape(name), re.escape(view)), f'"{key}=', block)
             block = block.replace(f'"{view}_{name}=', f'"{key}=')
         blocks[i] = block
     manifest.write_text(''.join(blocks))
     drop = [v for v, o in aliases() if re.match(r'\?\w+@%s@th105@@' % re.escape(view), v)
+            or re.search(r'PA[UV]%s@' % re.escape(view), v)
             or (re.match(r'\?(\w+)@%s@(?:th105@)?@' % owner, v)
                 and re.match(r'\?\w+@%s@th105@@' % re.escape(view), o))]
     subprocess.run([sys.executable, str(ROOT / 'scripts/semantic/drop_aliases.py'), *drop], check=True)

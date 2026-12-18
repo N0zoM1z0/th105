@@ -1017,3 +1017,21 @@ The object views' `motion_core()` accessors and `+4` casts now yield an
 `CharacterObjectRuntime`, an object-side view.
 
 Oracles: game bodies unchanged; 332 affected units replay exact.
+
+### Four more action entries; element names — 2026-12-18
+
+Patchouli's, Yukari's, Aya's and Youmu's +0x3C entries are roster methods.
+Their views had named single elements of `Character`'s arrays as fields
+(`skill_level_5` at +0x609, `field_625` at +0x625) and Youmu's record byte
+at +0x7CD; `fold_view.py` now maps such a member to `skill_levels[5]`,
+`skill_card_levels[0][1]` or `record.phase_29`, and rewrites free-function
+declarations and unit keys that took a view pointer (`stage_surface_height_at_x`)
+to `Character *`.
+
+A cleanup pass meant to drop bindings whose view no longer exists misread
+decorated names (`YIMPAV...View`) and removed live ones; the link caught it,
+the pass was redone with proper name parsing, and only the four folded
+views' bindings went. Udonge's entry still calls a sibling view.
+
+Oracles: the affected units replay exact; the audits pass with 1,130
+bindings.
