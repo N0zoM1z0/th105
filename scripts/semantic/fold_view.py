@@ -444,7 +444,27 @@ def main() -> int:
                 free_symbols_base[f'{typ}_{vm.group(1)}'] = o
                 helper_members_used.add(acc)
 
+    def byte_offset_fields(chunk):
+        # *reinterpret_cast<T *>(pointer + 0xNNN) on an owner pointer member
+        # whose class is known: name the field (the view had a byte pointer).
+        def field(m):
+            pointer, offset = m.group(2), int(m.group(3), 16)
+            pointee = declared_pointee(renames.get(pointer, pointer), header_text)
+            if pointee == 'FighterType' and owner.endswith('Object'):
+                pointee = owner[:-len('Object')]
+            if not pointee:
+                return m.group(0)
+            p_by_offset, p_element = class_layout(pointee)
+            element = p_element(offset)
+            if element:
+                return f'{pointer}->{element}'
+            cands = [c for c in p_by_offset.get(offset, []) if '.' not in c[1] or c[1].startswith('attack_state.')]
+            return f'{pointer}->{cands[0][1]}' if cands else m.group(0)
+        return re.sub(r'\*\s*reinterpret_cast<((?:signed |unsigned )?\w+)\s*\*>\(\s*(\w+)\s*\+\s*(0x[0-9a-fA-F]+)\s*\)',
+                      field, chunk)
+
     def apply_base_calls(chunk):
+        chunk = byte_offset_fields(chunk)
         for pattern, replacement in base_calls:
             chunk = re.sub(pattern, replacement, chunk)
         return chunk

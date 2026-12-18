@@ -21655,14 +21655,14 @@ notes = "Complete JP1.06a SakuyaObject slot3C 0x004E8060; 6538 callable / full 6
 
 [[units.exact-first-sakuya-object-entry.functions]]
 address = "0x004E8060"
-symbol_base = "?initialize_action_entry@SakuyaObjectEntryView@th105@@UAEXXZ"
+symbol_base = "SakuyaObject_finalize_action"
 rel32_targets = [
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
     "?spawn_parented_related_object@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEPAXHMMECPBIH@Z=0x004FCA60",
     "?spawn_unparented_related_object@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEPAXHMMECPBIH@Z=0x0064CCB0",
-    "?continue_action_980@SakuyaObjectEntryView@th105@@QAEXXZ=0x00596370",
+    "?continue_action_980@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
 

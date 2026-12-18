@@ -1493,3 +1493,11 @@ sign extension, which only a 16-bit parameter allows. The callee unit and
 With the short secondary-animation key, `MarisaObject::finalize_action`
 and `PatchouliObject::finalize_action` fold without hand edits. Affected
 units replay exact.
+
+### Sakuya object entry — 2026-12-18
+
+`SakuyaObject::finalize_action` replaces its view; its skill gate reads
+`owner_character->skill_levels[5]` instead of the byte at owner +0x609.
+`fold_view.py` now rewrites `*reinterpret_cast<T *>(pointer + 0xNNN)` on
+an owner pointer member into the named field or array element of the class
+it points at. Affected units replay exact.

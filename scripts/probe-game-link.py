@@ -1593,7 +1593,6 @@ LINK_ALIASES = (
         '?resolve_stage_surface_landing_transition@ReimuActionStatePreludeView@th105@@QAEEXZ',
     )),
     *((view, object_helper('continue_action_980', 'QAEXXZ', view)) for view in (  # 0x00596370
-        '?continue_action_980@SakuyaObjectEntryView@th105@@QAEXXZ',
         '?continue_action_980@TenshiObjectEntryView@th105@@QAEXXZ',
         '?continue_action_980@YukariObjectEntryView@th105@@QAEXXZ',
         '?continue_action_980_596370@AyaObjectActionView@th105@@QAEXXZ',
@@ -1856,8 +1855,6 @@ LINK_ALIASES = (
      '?initialize_action_entry@ReimuObjectActionEntryView@th105@@UAEXXZ'),  # 0x004A1CE0
     ('?update_slot_28@SakuyaObject@@UAEXXZ',
      '?update_action_state@SakuyaObjectUpdateView@th105@@UAEXXZ'),  # 0x004E0D30
-    ('?finalize_action@SakuyaObject@@UAEXXZ',
-     '?initialize_action_entry@SakuyaObjectEntryView@th105@@UAEXXZ'),  # 0x004E8060
     ('?finalize_action@TenshiObject@@UAEXXZ',
      '?initialize_action_entry@TenshiObjectEntryView@th105@@UAEXXZ'),  # 0x00657150
     ('?update_slot_28@YoumuObject@@UAEXXZ',
