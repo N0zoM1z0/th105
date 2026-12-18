@@ -1277,3 +1277,14 @@ Four more object helpers belong to the shared bases:
   object itself, not the sprite base at +4.
 
 Oracles: game bodies unchanged; 352 affected units replay exact.
+
+### Object action 980 on CharacterObjectEx — 2026-12-18
+
+The shared entry of object action 980 (0x00596370), which every fighter's
+object entry falls through to, uses the owner and the work slots, so it is
+`CharacterObjectEx::continue_action_980`, instantiated per fighter. Its
+source no longer needs a view: it reads `position_x`, `color_alpha`,
+`scale_x` and `velocity_y` directly and calls the inherited
+`set_velocity_polar` and `select_sequence`.
+
+Oracles: 19 affected units replay exact.

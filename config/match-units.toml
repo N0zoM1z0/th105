@@ -17997,7 +17997,7 @@ notes = "Canonical exact323/323 @596370 after changing only the local virtual+0C
 
 [[units.gpt-web-object-action-980.functions]]
 address = "0x00596370"
-symbol_base = "?continue_action_980@ObjectAction980View@th105@@QAEXXZ"
+symbol_base = "?continue_action_980@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEXXZ"
 rel32_targets = [
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",

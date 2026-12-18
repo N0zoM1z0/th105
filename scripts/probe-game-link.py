@@ -1661,7 +1661,7 @@ LINK_ALIASES = (
         '?resolve_stage_surface_landing_transition@AliceFighterActionStateView@th105@@QAEEXZ',
         '?resolve_stage_surface_landing_transition@ReimuActionStatePreludeView@th105@@QAEEXZ',
     )),
-    *((view, '?continue_action_980@ObjectAction980View@th105@@QAEXXZ') for view in (  # 0x00596370
+    *((view, object_helper('continue_action_980', 'QAEXXZ', view)) for view in (  # 0x00596370
         '?continue_action_980@AliceObjectEntryView@th105@@QAEXXZ',
         '?continue_action_980@IkuObjectEntryView@th105@@QAEXXZ',
         '?continue_action_980@KomachiObjectEntryView@th105@@QAEXXZ',

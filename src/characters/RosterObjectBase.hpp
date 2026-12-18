@@ -55,4 +55,7 @@ public:
     // the count reaches limit, otherwise the result is cleared for another hit.
     unsigned char advance_state_six_counter_conditional(int limit);
     unsigned char advance_phase_counter_conditional(int limit);
+    // The shared entry of object action 980: random spin and speed, offsets
+    // from the owner, then the launch at the spawn heading.
+    void continue_action_980();
 };
