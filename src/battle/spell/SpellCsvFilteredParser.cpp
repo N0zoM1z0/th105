@@ -19,7 +19,7 @@ extern unsigned g_spell_texture_load_state;
 extern unsigned g_spell_texture_upload_state;
 extern TextFontOwner194 g_spell_composite_upload_state;
 
-void SpellDataOwner::parse_spell_csv_via_325b0(
+void SpellDeck::parse_spell_csv_via_325b0(
     const char *character_name,
     const char *path,
     DwordDeque4 *image_owner,

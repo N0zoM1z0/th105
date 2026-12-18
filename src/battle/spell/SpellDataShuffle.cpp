@@ -7,7 +7,7 @@ namespace th105 {
 int __cdecl selector_random_roll(int modulus);
 typedef std::deque<short> NativeShortDeque;
 
-void SpellDataOwner::shuffle_selection()
+void SpellDeck::shuffle_selection()
 {
     const unsigned count = selection_ids.size();
     if (count != 0) {

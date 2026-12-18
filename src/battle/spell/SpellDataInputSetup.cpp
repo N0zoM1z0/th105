@@ -1,5 +1,4 @@
 #include "SpellData.hpp"
-#include "characters/CharacterSpellResource.hpp"
 
 #include <deque>
 
@@ -10,18 +9,18 @@ typedef std::deque<short> NativeShortDeque;
 // 0x004324F0 preserves a nullable Side+0x08 payload boundary.  The two
 // destination fields are the native 0x14-byte VC8 deque representation; use
 // its real assignment rather than a raw-header copy so ownership is retained.
-void CharacterSpellResources::initialize_side_payload(
+void SpellDeck::initialize_side_payload(
     const ShortDeque8 *payload)
 {
     if (payload) {
-        loaded =
+        loaded_spell_ids =
             *reinterpret_cast<const NativeShortDeque *>(payload);
-        selection =
+        selection_ids =
             *reinterpret_cast<const NativeShortDeque *>(payload);
     }
 }
 
-void SpellDataOwner::set_sequence_mode(unsigned char value)
+void SpellDeck::set_sequence_mode(unsigned char value)
 {
     selection_ids = loaded_spell_ids;
     if (value != 0)

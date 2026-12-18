@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-short SpellDataOwner::select_spell_record_id()
+short SpellDeck::select_spell_record_id()
 {
     if (!selection_ids.empty()) {
         short result = selection_ids.front();

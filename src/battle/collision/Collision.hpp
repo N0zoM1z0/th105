@@ -241,7 +241,7 @@ struct Fighter {
     unsigned char unknown_4ec;
     unsigned char gate_4ed;
     unsigned char unknown_4ee[0x02];
-    SpellDataOwner spell_lookup_4f0;
+    SpellDeck spell_deck;
     short card_gauge;
     signed char hand_count;
     signed char hand_size;
@@ -358,8 +358,8 @@ struct Fighter {
 };
 
 typedef char Fighter_spell_owner_layout[
-    sizeof(SpellDataOwner) == 0x68 &&
-    offsetof(Fighter, spell_lookup_4f0) == 0x4f0 &&
+    sizeof(SpellDeck) == 0x68 &&
+    offsetof(Fighter, spell_deck) == 0x4f0 &&
     offsetof(Fighter, card_gauge) == 0x558 &&
     offsetof(Fighter, hand) == 0x55c ? 1 : -1];
 

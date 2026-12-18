@@ -6,7 +6,7 @@
 #include "battle/animation/PatResourceContracts.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/fighter/FighterInputSnapshot.hpp"
-#include "CharacterSpellResource.hpp"
+#include "battle/spell/SpellData.hpp"
 
 #include <deque>
 #include <map>
@@ -101,7 +101,7 @@ public:
     unsigned char unknown_4ec;
     unsigned char gate_4ed;
     unsigned char unknown_4ee[2];
-    CharacterSpellResources spell_data_4f0;
+    SpellDeck spell_deck;
     short card_gauge;
     signed char hand_count;
     signed char hand_size;
@@ -154,7 +154,7 @@ public:
 typedef char CharacterSpriteResourceSize[sizeof(CharacterSpriteResource98) == 0x98 &&
     offsetof(CharacterSpriteResource98, sprite) == 4 ? 1 : -1];
 typedef char CharacterPhaseSize[sizeof(FighterPhaseRenderState) == 0x14 ? 1 : -1];
-typedef char CharacterSpellSize[sizeof(CharacterSpellResources) == 0x68 ? 1 : -1];
+typedef char CharacterSpellSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];
 typedef char CharacterSize[sizeof(Character) == 0x730 ? 1 : -1];
 #define TH105_CHARACTER_OFFSET(member, offset) \
     typedef char CharacterOffset_##member[offsetof(Character, member) == offset ? 1 : -1]
@@ -165,7 +165,7 @@ TH105_CHARACTER_OFFSET(health_bar_target, 0x47c);
 TH105_CHARACTER_OFFSET(spirit, 0x482);
 TH105_CHARACTER_OFFSET(weather, 0x4b8);
 TH105_CHARACTER_OFFSET(gate_4ed, 0x4ed);
-TH105_CHARACTER_OFFSET(spell_data_4f0, 0x4f0);
+TH105_CHARACTER_OFFSET(spell_deck, 0x4f0);
 TH105_CHARACTER_OFFSET(skill_card_levels, 0x624);
 TH105_CHARACTER_OFFSET(corner_pushback, 0x6ac);
 TH105_CHARACTER_OFFSET(input_horizontal, 0x6b4);

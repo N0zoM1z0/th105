@@ -1,5 +1,5 @@
 #include "battle/fighter/CharacterWaveHandle.hpp"
-#include "CharacterSpellResource.hpp"
+#include "battle/spell/SpellData.hpp"
 #include "battle/animation/AttackObjectLifetime.cpp"
 #include "battle/animation/PatResourceContracts.hpp"
 #include "ui/scene/Title.hpp"

@@ -3,7 +3,7 @@
 #include <cstring>
 
 namespace th105 {
-void SpellDataOwner::finalize_loaded_spell_data()
+void SpellDeck::finalize_loaded_spell_data()
 {
     std::memset(selected_value_by_index, 0, sizeof(selected_value_by_index));
     for (std::deque<short>::iterator it =

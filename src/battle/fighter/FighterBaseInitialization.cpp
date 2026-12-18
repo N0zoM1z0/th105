@@ -84,7 +84,7 @@ Fighter *Fighter::initialize_fighter_base_from_setup(
     store_u32(this, 0x3d8, 0);
     store_ptr(this, 0x3d4, g_sprite_vtable);
 
-    void *spell_data = &spell_lookup_4f0;
+    void *spell_data = &spell_deck;
     reinterpret_cast<SpellDataOwnerInitializationView *>(spell_data)
         ->initialize_42d750();
     store_u32(this, 0x514, 0);

@@ -87,7 +87,7 @@ void Fighter::initialize_fighter_spell_resources()
     load_pat_data_and_palette_resources();
     load_indexed_character_wave_resources();
 
-    spell_lookup_4f0.load_spell_data(
+    spell_deck.load_spell_data(
         record_key_330,
         fighter_category == 2,
         0);

@@ -6,7 +6,7 @@
 namespace th105 {
 
 struct PlayerIndexedCallbackView {
-    SpellDataOwner *spell_data;
+    SpellDeck *spell_data;
     unsigned char unknown_004[0x94];
     CSprite display_sprite;
     void *source;

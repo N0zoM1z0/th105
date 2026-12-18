@@ -47,7 +47,7 @@ void Fighter::advance_fighter_sequence_55c()
         }
 
         int record_id = controller[0].record_id_00;
-        SpellDataOwner *lookup = &spell_lookup_4f0;
+        SpellDeck *lookup = &spell_deck;
         const SpellRecordView *record =
             lookup->find_local_then_common_spell_record(record_id);
         if (static_cast<unsigned char>(record->selector) == 0xff) {
@@ -88,7 +88,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
     advance_fighter_sequence_55c();
     if (hand_count > 0) {
         SpellRecordView *record =
-            spell_lookup_4f0.find_local_then_common_spell_record(
+            spell_deck.find_local_then_common_spell_record(
                 static_cast<short>(sequence_queue(this)[0].record_id_00));
         // A bound cost temporary delays the store past the next call's setup
         // and keeps the 16-bit load.
@@ -97,7 +97,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
         if (sequence_queue(this)[0].record_id_00 < 200) {
             const int id = sequence_queue(this)[0].record_id_00;
             post_advance_value =
-                spell_lookup_4f0.find_local_then_common_spell_record(id)->value_3c.value;
+                spell_deck.find_local_then_common_spell_record(id)->value_3c.value;
         } else {
             post_advance_value = -1;
         }
@@ -118,11 +118,11 @@ extern unsigned g_spell_texture_upload_state;
 void Fighter::prepare_next_spell_sequence_entry()
 {
     if (static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&hand)->size()) >= hand_size ||
-        spell_lookup_4f0.selection_ids.size() == 0)
+        spell_deck.selection_ids.size() == 0)
         return;
     card_gauge=0;
     FighterSequenceSlot sequence_record;
-    SpellDataOwner *lookup = &spell_lookup_4f0;
+    SpellDeck *lookup = &spell_deck;
     sequence_record.record_id_00=lookup->select_spell_record_id();
     SpellRecordView *record=lookup->find_local_then_common_spell_record(sequence_record.record_id_00);
     if (!record)return;

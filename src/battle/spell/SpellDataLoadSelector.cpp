@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-unsigned char SpellDataOwner::load_spell_data(
+unsigned char SpellDeck::load_spell_data(
     int character_key,
     signed char arg2,
     unsigned char alternate_loader)

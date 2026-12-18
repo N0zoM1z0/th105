@@ -600,3 +600,23 @@ before it; they are left for the owners of those proofs.
 
 Oracles: every game function body is unchanged; all 423 units built from
 moved or edited sources replay exact; the binding and vtable audits pass.
+
+### One spell deck type — 2026-12-18
+
+Question: are `Character`'s `CharacterSpellResources` and the `Fighter`
+overlay's `SpellDataOwner` at +0x4F0 the same object?
+
+Observed: both are the 0x20-byte spell resource group followed by two
+`deque<short>` (loaded card ids and the deck order that `shuffle_selection`
+permutes and `select_spell_record_id` draws from) and a 32-byte table; one
+held the group as a member, the other as its base, which gives the same
+layout and the same construction and destruction order. `Character`'s
+constructor fills both queues from the setup side (`initialize_side_payload`)
+and its destructor clears the spell entries (`clear_resources`).
+
+Names: one type `SpellDeck` with all eight methods; the member is
+`spell_deck` in both `Character` and `Fighter`. `CharacterSpellResource.hpp`
+is gone.
+
+Oracles: every game function body is unchanged; the 331 affected units
+replay exact; the binding and vtable audits pass.

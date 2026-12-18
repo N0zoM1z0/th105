@@ -26,7 +26,7 @@ typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;
 typedef char FighterSequenceDeque_size[
     sizeof(FighterSequenceDeque) == sizeof(FighterSequenceController) ? 1 : -1];
 typedef char FighterSelectionCount_offset[
-    offsetof(Fighter, spell_lookup_4f0) + offsetof(SpellDataOwner, selection_ids) +
+    offsetof(Fighter, spell_deck) + offsetof(SpellDeck, selection_ids) +
         offsetof(ShortDeque8, live_count) == 0x534 ? 1 : -1];
 
 struct OwnedManagerInitializationView {
@@ -220,10 +220,10 @@ void Fighter::initialize_fighter_battle_state()
     statistic_candidate = -1;
 
     if (fighter_category == 2) {
-        SpellDataOwner *lookup = &spell_lookup_4f0;
+        SpellDeck *lookup = &spell_deck;
         lookup->set_sequence_mode(0);
         hand_size = static_cast<signed char>(
-            spell_lookup_4f0.selection_ids.size());
+            spell_deck.selection_ids.size());
         hand_count = 0;
         reinterpret_cast<FighterSequenceDeque *>(&hand)->clear();
         for (int i = 0; i < hand_size; ++i) {
@@ -255,7 +255,7 @@ void Fighter::initialize_fighter_battle_state()
         return;
     }
 
-    spell_lookup_4f0.set_sequence_mode(1);
+    spell_deck.set_sequence_mode(1);
     hand_size = 5;
     hand_count = 0;
     reinterpret_cast<FighterSequenceDeque *>(&hand)->clear();
