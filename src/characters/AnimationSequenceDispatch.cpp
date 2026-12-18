@@ -12,11 +12,6 @@ struct SceneRendererView;
 extern OpaqueWaveHandleService g_wave_handle_service;
 extern SceneRendererView *g_scene_renderer;
 
-void AnimationSequenceObjectView::dispatch_character_wave_handle(unsigned index)
-{
-    if (index <= 0x3f)
-        g_wave_handle_service.dispatch_wave_handle(wave_handles[index]);
-}
 
 void AnimationSequenceObjectView::forward_hit_quantity(
     int quantity,
@@ -35,3 +30,9 @@ void AnimationSequenceObjectView::forward_hit_quantity(
 }
 
 } // namespace th105
+
+void AttackObject::dispatch_character_wave_handle(unsigned index)
+{
+    if (index <= 0x3f)
+        th105::g_wave_handle_service.dispatch_wave_handle(attack_state.wave_handles[index]);
+}

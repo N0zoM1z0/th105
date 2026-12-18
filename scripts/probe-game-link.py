@@ -1087,7 +1087,7 @@ LINK_ALIASES = (
         '?zero_velocity_acceleration@YukariEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@YuyukoEventView@th105@@QAEXXZ',
     )),
-    *((view, '?dispatch_character_wave_handle@AnimationSequenceObjectView@th105@@QAEXI@Z') for view in (  # 0x0045C030
+    *((view, '?dispatch_character_wave_handle@AttackObject@@QAEXI@Z') for view in (  # 0x0045C030
         '?dispatch_character_wave_handle@AliceFighterActionStateView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@AliceObjectEntryView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@AliceUpdateOwnerView@th105@@QAEXI@Z',

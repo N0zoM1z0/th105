@@ -150,7 +150,7 @@ public:
     th105::FighterFrame *collision_frame;
     unsigned char unknown_004[0x04];
     unsigned action_tree;
-    unsigned char unknown_00c[0x04];
+    unsigned *wave_handles;
     void *owner_fighter;
     void *related_object;
     th105::Character *opponent;
@@ -194,6 +194,9 @@ public:
     virtual unsigned char next_sequence_frame();
     virtual void previous_sequence_frame();
     virtual void finalize_action() = 0;
+
+    // Plays the object's sound effect `index` (at most 0x3F).
+    void dispatch_character_wave_handle(unsigned index);
 
     AttackObjectState attack_state;
 };

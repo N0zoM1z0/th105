@@ -807,3 +807,15 @@ no casts, `AnimationSequenceObjectView::select_sequence` and
 `EffectObjectBase::select_sequence` still compile exact. `AnimationObject`,
 `AttackObject` and the effect hierarchy now declare
 `select_sequence(short)`.
+
+### The sound helper belongs to AttackObject — 2026-12-18
+
+`dispatch_character_wave_handle` (0x0045C030) plays sound `index` from the
+handle table at +0x164, which characters and their objects both carry in
+`attack_state`. It is an `AttackObject` method now (the ledger already
+named it so), `AttackObjectState` names the table `wave_handles`, and the
+43 view bindings name the new owner. The scenario runner's
+`ScenarioCharacterView` (four virtuals at Character's slots 16..19) is
+`Character`, so its reset call is `initialize_battle_state`.
+
+Oracles: game bodies unchanged; 295 affected units replay exact.

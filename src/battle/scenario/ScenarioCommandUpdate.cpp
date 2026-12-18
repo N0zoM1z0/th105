@@ -41,15 +41,6 @@ namespace th105 {
 
 extern int g_pair_state;
 
-// The roster's primary animation slots precede these shared Character slots.
-class ScenarioCharacterView : public AnimationSequenceObjectView {
-public:
-    virtual void update_shared_state_slot();
-    virtual int reset_character_state();
-    virtual void update_movement_action_state();
-    virtual unsigned char handle_system_command(int command);
-};
-
 typedef std::map<std::string, ScenarioTextEntryDC> ScenarioTextMap;
 struct ScenarioEventHandle {
     void *handle;
@@ -59,17 +50,16 @@ struct ScenarioEventHandle {
     void wait() { WaitForSingleObject(handle, wait_ms); }
 };
 
-static __forceinline ScenarioCharacterView *scenario_character(int slot)
+static __forceinline Character *scenario_character(int slot)
 {
-    return reinterpret_cast<ScenarioCharacterView *>(
+    return reinterpret_cast<Character *>(
         g_fighter_phase_context->get_slot_character(slot));
 }
 
-static __forceinline void scenario_prepare_fighter(ScenarioCharacterView *fighter)
+static __forceinline void scenario_prepare_fighter(Character *fighter)
 {
-    fighter->reset_character_state();
-    reinterpret_cast<Character *>(fighter)->reset_for_roster(
-        reinterpret_cast<Character *>(scenario_character(0)));
+    fighter->initialize_battle_state();
+    fighter->reset_for_roster(scenario_character(0));
 }
 
 // The synchronization state still exposes a layout view of the native deque.
@@ -483,7 +473,7 @@ signed char CScenarioData::update()
                     it->second.flag_0d4 != 1)
                     goto keep_running;
                 const signed char slot = scenario_text_entry(it).flag_0d4;
-                ScenarioCharacterView *fighter = scenario_character(slot);
+                Character *fighter = scenario_character(slot);
                 scenario_text_entry(it).flag_0d8 = fighter->handle_system_command(
                     scenario_text_entry(it).value_0d0);
                 if (scenario_text_entry(it).flag_0d8)

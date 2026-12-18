@@ -35,7 +35,6 @@ public:
     int apply_sequence_frame();
     int apply_current_frame();
 
-    void dispatch_character_wave_handle(unsigned index);
     void forward_hit_quantity(
         int quantity, int scalar_per_thousand,
         short forwarded_counter_delta, signed char use_dynamic_scalar);
