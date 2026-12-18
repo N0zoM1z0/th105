@@ -561,3 +561,18 @@ close only when those views fold into their owners.
 
 Oracles: every game function body is unchanged; the five affected units
 replay exact.
+
+### Fighter initialization without byte-offset stores — 2026-12-18
+
+`Fighter::initialize_fighter_battle_state` cleared 19 fields through
+`store_word/byte/int(this, offset, value)`. The `Fighter` overlay now
+declares those fields (landing slide, the 0x4B0 timer block with
+`weather_seal_time`, the skill card table, +0x644…+0x6A3), and the
+initializer assigns them by name; the byte stores compile to the same code.
+The `memset` of +0x624 clears 0x20 bytes, the 4×4 skill card table and the 16
+bytes after it, and now says so. One store (+0x135, inside the
+`Environment` subobject's placeholder storage) keeps its offset.
+
+Oracles: every game function body is unchanged; both units built from
+`FighterInitialization.cpp` and the affected units outside the game link
+replay exact.

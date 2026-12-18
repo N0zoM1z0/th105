@@ -145,14 +145,14 @@ void Fighter::initialize_fighter_battle_state()
         ->reset_fighter_action_scratch();
 
     hit_stop = 0;
-    store_word(this, 0x48a, 0);
+    pending_time_stop = 0;
     time_stop = 0;
     melee_invulnerable_time = 0;
     grab_invulnerable_time = 0;
     bullet_invulnerable_time = 0;
     graze_time = 0;
-    store_word(this, 0x4b0, 0);
-    store_word(this, 0x4b2, 0);
+    gate_4b0 = 0;
+    weather_seal_time = 0;
     weather = g_weather;
     max_health = 10000;
     health = 10000;
@@ -164,17 +164,17 @@ void Fighter::initialize_fighter_battle_state()
     graze_count = 0;
     field_4a4 = 0;
     hit_by_melee = 0;
-    store_byte(this, 0x47e, 0);
-    store_byte(this, 0x47f, 0);
-    store_byte(this, 0x480, 0);
-    store_word(this, 0x4b4, 0);
+    landing_slide = 0;
+    byte_47f = 0;
+    byte_480 = 0;
+    gate_4b4 = 0;
     card_gauge = 0;
     max_spirit = 1000;
     spirit = 1000;
     spirit_regen_delay = 0;
     combo_rate = 1.0f;
-    store_word(this, 0x488, 0);
-    store_word(this, 0x6a0, 0);
+    accumulated_counter_488 = 0;
+    word_6a0 = 0;
     attack_multiplier = 1.0f;
     combo_hits = 0;
     damage_taken_multiplier = 1.0f;
@@ -194,7 +194,8 @@ void Fighter::initialize_fighter_battle_state()
     x_scale_4dc = 1.0f;
     y_scale_4e0 = 1.0f;
 
-    std::memset(unknown_624, -1, 0x20);
+    // Clears the 4x4 skill card table and the 16 bytes after it.
+    std::memset(skill_card_levels, -1, 0x20);
     std::memset(skill_levels, 0, sizeof(skill_levels));
 
     unknown_184[0] = 0;
@@ -202,19 +203,19 @@ void Fighter::initialize_fighter_battle_state()
     reinterpret_cast<AnimationSequenceObjectView *>(this)
         ->set_action_and_finalize(0);
     state_4ea = 0;
-    store_byte(this, 0x4e9, 0);
+    terminal_pending = 0;
     terminal_finalize = 0;
-    store_byte(this, 0x4ec, 0);
-    store_byte(this, 0x4e8, 0);
+    unknown_4ec = 0;
+    terminal_delay = 0;
     gate_4ed = 0;
     primary_command_flags = 0;
     secondary_command_flags = 0;
     store_byte(this, 0x135, 1);
-    store_byte(this, 0x688, 0);
-    store_int(this, 0x670, 0);
-    store_int(this, 0x648, 0);
-    store_int(this, 0x644, 0);
-    store_byte(this, 0x654, 0);
+    field_688 = 0;
+    field_670 = 0;
+    field_648 = 0;
+    field_644 = 0;
+    byte_654 = 0;
     statistic_enable_655 = 0;
     statistic_candidate = -1;
 
@@ -235,7 +236,7 @@ void Fighter::initialize_fighter_battle_state()
         SpellRecordView *record =
             lookup->find_local_then_common_spell_record(first_id);
         health = max_health = record->value_1e;
-        store_byte(this, 0x6a2, 0);
+        byte_6a2 = 0;
 
         front = checked_front_sequence_slot(&hand);
         if (front->record_id_00 < 200) {
@@ -258,7 +259,7 @@ void Fighter::initialize_fighter_battle_state()
     hand_size = 5;
     hand_count = 0;
     reinterpret_cast<FighterSequenceDeque *>(&hand)->clear();
-    store_byte(this, 0x6a2, 0);
+    byte_6a2 = 0;
     statistic_candidate = -1;
     post_advance_value = -1;
 }
