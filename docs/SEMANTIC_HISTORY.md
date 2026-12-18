@@ -1451,3 +1451,24 @@ paths. `signed char draw_layer` and `int collision_result` (the view types)
 did not restore it, so the view stays.
 
 Oracles: 312 affected units replay exact.
+
+### Tenshi object update; stage surface fill on Environment — 2026-12-18
+
+`TenshiObject::update_slot_28` replaces its view. Three findings made it
+exact:
+
+- `fill_stage_surface_range` (0x00434EE0) is a member of `Environment`, the
+  empty base at +0x130: Tenshi's calls load `ecx` with the object's +0x130
+  before calling, and the callee ignores it. It was a free `__stdcall`
+  function, which produced the same callee bytes but not those callers.
+- `CharacterObject::draw_layer` is a `signed char`. Tenshi stores both
+  `color_alpha = 255` and `draw_layer = -1`; with an unsigned layer both are
+  0xFF and the compiler keeps that byte in a register.
+- The spawn helpers' layer parameter is a `signed char` too. Every unit
+  accepts it; it pairs with the byte facing, as Iku's and Yuyuko's views
+  declared.
+
+Tenshi's call into its owner's object manager now reads
+`owner_character->object_manager->spawn_object(...)`.
+
+Oracles: 362 affected units replay exact.

@@ -58,7 +58,7 @@ public:
                                      int band_count, int blend_mode);
 
     th105::SecondaryAnimationRenderRuntimeView *secondary_renderer;
-    unsigned char draw_layer;
+    signed char draw_layer;
     unsigned char unknown_33d[0x03];
     float *spawn_params;
     short field_344;

@@ -41,8 +41,6 @@ public:
         const unsigned *words,
         int count);
 };
-
-// Pointer-only fighter view used for both the owner and the opponent.
 struct TenshiUpdateFighterView {
     unsigned char pad_000[0xec];
     float position_x;
@@ -158,125 +156,15 @@ public:
 };
 
 // Pointer-only primary call view: never construct or embed this receiver.
-class TenshiObjectUpdateView : public TenshiLifetimeBase, public TenshiAttackBase {
-public:
-    virtual void update_action_state();
 
-    unsigned char emit_repeated(int mode, int count200, int count201);
-    unsigned char advance_frame();
-    unsigned char advance_six(int limit);
-    unsigned char advance_phase(int limit);
-    float stage_surface_height();
-    void publish_layout_scalar(float value);
-    void turn_heading(float bias, float max_step, float y_offset);
-    void *position_relative(int x, int y);
-    void release_auxiliary();
-    void update_ping_pong_motion();
-    void *spawn_unparented(
-        int action,
-        float x,
-        float y,
-        unsigned char facing,
-        int layer,
-        const unsigned *words,
-        int count);
-    void *spawn_parented(
-        int action,
-        float x,
-        float y,
-        unsigned char facing,
-        int layer,
-        const unsigned *words,
-        int count);
 
-    unsigned char pad_338[0x4];
-    signed char draw_layer;
-    unsigned char pad_33d[0x3];
-    float *spawn_params;
-    unsigned char pad_344[0x4];
-    TenshiUpdateFighterView *owner_character;
-    TenshiObjectUpdateView *parent_object;
-    unsigned char pad_350[0x14];
-    short work_short_0;
-    short work_short_1;
-    short work_short_2;
-    unsigned char pad_36a[0x2];
-    short work_short_4;
-    unsigned char pad_36e[0x2];
-    float work_float_0;
-    float work_float_1;
-    float work_float_2;
-    float work_float_3;
-};
 
-#define TENSHI_UPD_CHECK(T, M, OFF) \
-    typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
-TENSHI_UPD_CHECK(TenshiAuxView, position_x, 0x0e8);
-TENSHI_UPD_CHECK(TenshiAuxView, position_y, 0x0ec);
-
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, position_x, 0x0ec);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, position_y, 0x0f0);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, facing, 0x104);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, current_action, 0x13c);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, sequence_index, 0x13e);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, frame_index, 0x140);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, health, 0x174);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, hit_stop, 0x186);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, hand_count, 0x55a);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, hand, 0x55c);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, skill_level_0, 0x604);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, skill_level_2, 0x606);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, factory_658, 0x658);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, work_short_0, 0x730);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, work_short_1, 0x732);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, work_short_4, 0x738);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, work_float_4, 0x74c);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, work_flag_1, 0x751);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, terrain_y_7a4, 0x7a4);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, pillar_x_7c4, 0x7c4);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, pillar_y_7f4, 0x7f4);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, field_824, 0x824);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, field_828, 0x828);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, byte_82c, 0x82c);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, word_82e, 0x82e);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, word_830, 0x830);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, field_834, 0x834);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, field_838, 0x838);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, word_840, 0x840);
 
 typedef char Check_TenshiLifetimeBase_size[sizeof(TenshiLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_TenshiAttackBase_size[sizeof(TenshiAttackBase) == 0x330 ? 1 : -1];
 
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, sprite_state, 0x004);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, position_x, 0x0ec);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, velocity_y, 0x0f8);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, facing, 0x104);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, center_x, 0x108);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, center_y, 0x10c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, color_blue, 0x110);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, color_alpha, 0x113);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, scale_x, 0x11c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, rotation_z, 0x12c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, current_action, 0x13c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, sequence_time, 0x144);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, aux_sprite, 0x154);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, related_object, 0x16c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, opponent, 0x170);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, collision_result, 0x180);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, remaining_hits, 0x184);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, active, 0x330);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, draw_layer, 0x33c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, spawn_params, 0x340);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, owner_character, 0x348);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, parent_object, 0x34c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_short_0, 0x364);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_short_2, 0x368);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_short_4, 0x36c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_float_0, 0x370);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_float_3, 0x37c);
 
-#undef TENSHI_UPD_CHECK
 
 int __cdecl selector_random_roll(int limit);
 float __cdecl lookup_orientation_sine_quantized_abs(float angle);

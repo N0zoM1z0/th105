@@ -406,9 +406,16 @@ def main() -> int:
     # A helper view at +4 (a member, or a MOTION-style macro casting this+4)
     # whose methods bind to AnimationObjectBase: call the base's own method.
     base4 = {}
+    member_types = {name: typ for typ, name in re.findall(r'^\s*(\w+View)\s+(\w+)\s*;', decl + text + (htext or ''), re.M)}
     for o, t, n in vmembers:
         if o == 4 and not t.endswith('AnimationSpriteState'):
             base4[r'(?<![\w.>])%s\s*\.\s*' % re.escape(n)] = t.split('::')[-1]
+    # Any other embedded helper view whose methods bind to plain free functions.
+    free_helper_members = {}
+    for o, t, n in vmembers:
+        mt = member_types.get(n)
+        if o != 4 and mt:
+            free_helper_members[r'(?<![\w.>])%s\s*\.\s*' % re.escape(n)] = mt
     base4_macros = []
     for m in re.finditer(r'^#define (\w+)\s+reinterpret_cast<(\w+)\s*\*>\(\s*reinterpret_cast<unsigned char\s*\*>\(this\)\s*\+\s*4\s*\)[ \t]*$',
                          text, re.M):
@@ -416,6 +423,7 @@ def main() -> int:
         base4_macros.append(m.group(1))
     base_calls = []
     free_symbols_base = {}
+    helper_members_used = set()
     for acc, typ in base4.items():
         for v, o in aliases():
             vm = re.match(r'\?(\w+)@%s@(?:th105@)?@' % re.escape(typ), v)
@@ -425,6 +433,16 @@ def main() -> int:
                 base_calls.append((acc + re.escape(vm.group(1)) + r'\s*\(', om.group(1) + '('))
                 free_symbols_base[v] = o
                 free_symbols_base[f'{typ}_{vm.group(1)}'] = o
+
+    for acc, typ in free_helper_members.items():
+        for v, o in aliases():
+            vm = re.match(r'\?(\w+)@%s@(?:th105@)?@' % re.escape(typ), v)
+            om = re.match(r'\?(\w+)@th105@@Y[AG](?!\w*PAV)', o)
+            if vm and om:
+                base_calls.append((acc + re.escape(vm.group(1)) + r'\s*\(', om.group(1) + '('))
+                free_symbols_base[v] = o
+                free_symbols_base[f'{typ}_{vm.group(1)}'] = o
+                helper_members_used.add(acc)
 
     def apply_base_calls(chunk):
         for pattern, replacement in base_calls:

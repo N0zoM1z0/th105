@@ -12,6 +12,8 @@ public:
     // 0x00435CE0: set the weather (14 picks one at random), announcing it
     // when publish is set.
     void set_weather(int mode, unsigned char publish);
+    // 0x00434EE0: set the stage surface height over [begin_x, end_x].
+    void fill_stage_surface_range(float begin_x, float end_x, float height);
 };
 
 namespace th105 {

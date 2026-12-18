@@ -42,10 +42,10 @@ public:
     // Shared by every fighter's objects; each instantiation compiles to the
     // same code, and the linker keeps one body per helper.
     void *spawn_unparented_related_object(int action_id, float x, float y, unsigned char facing,
-                                          int draw_layer, const unsigned *copied_words,
+                                          signed char draw_layer, const unsigned *copied_words,
                                           int copied_word_count);
     void *spawn_parented_related_object(int action_id, float x, float y, unsigned char facing,
-                                        int draw_layer, const unsigned *copied_words,
+                                        signed char draw_layer, const unsigned *copied_words,
                                         int copied_word_count);
     th105::Character *position_relative_to_owner_offsets(int x_offset, int y_offset);
     void update_ping_pong_motion_and_periodic_spawn();
