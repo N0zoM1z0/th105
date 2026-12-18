@@ -578,10 +578,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             return true;
         }
         CharacterObjectEffectEmitter *const owner = owner_character;
-        short const owner_action = *reinterpret_cast<short *>(
-            reinterpret_cast<unsigned char *>(owner) + 0x13c);
-        short const owner_sequence = *reinterpret_cast<short *>(
-            reinterpret_cast<unsigned char *>(owner) + 0x13e);
+        short const owner_action = owner->current_action;
+        short const owner_sequence = owner->sequence_index;
         if (owner_action >= 520 && owner_action <= 524) {
             if (owner_sequence > 1 && sequence_index <= 1) {
                 select_sequence(2);
@@ -608,10 +606,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             return true;
         }
         CharacterObjectEffectEmitter *const owner = owner_character;
-        short const owner_action = *reinterpret_cast<short *>(
-            reinterpret_cast<unsigned char *>(owner) + 0x13c);
-        short const owner_sequence = *reinterpret_cast<short *>(
-            reinterpret_cast<unsigned char *>(owner) + 0x13e);
+        short const owner_action = owner->current_action;
+        short const owner_sequence = owner->sequence_index;
         if (owner_action < 525 || owner_action > 529) {
             if (sequence_index < 2) {
                 select_sequence(2);
@@ -740,10 +736,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
             }
-            short const owner_action = *reinterpret_cast<short *>(
-                reinterpret_cast<unsigned char *>(owner) + 0x13c);
-            short const owner_sequence = *reinterpret_cast<short *>(
-                reinterpret_cast<unsigned char *>(owner) + 0x13e);
+            short const owner_action = owner->current_action;
+            short const owner_sequence = owner->sequence_index;
             if (owner_action != 540 || owner_sequence > 1)
                 next_sequence_block();
         }
@@ -845,8 +839,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         }
         if (sequence == 2) {
             CharacterObjectEffectEmitter *const owner = owner_character;
-            short const owner_action = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c);
-            short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
+            short const owner_action = owner->current_action;
+            short const owner_sequence = owner->sequence_index;
             if (owner_action != 545 || owner_sequence == 2) { expire(); return true; }
             sprite_state.position_x = static_cast<float>(static_cast<double>(owner->position_x) + 20 * static_cast<signed char>(sprite_state.facing));
             sprite_state.position_y = owner->position_y;
@@ -1010,10 +1004,10 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         short const sequence = sequence_index;
         if (sequence == 0) {
             CharacterObjectEffectEmitter *const owner = owner_character;
-            short const owner_action = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c);
+            short const owner_action = owner->current_action;
             if (owner_action == 565 || owner_action == 567) {
-                short const owner_frame = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x140);
-                short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
+                short const owner_frame = owner->frame_index;
+                short const owner_sequence = owner->sequence_index;
                 if (!owner_frame && !owner_sequence) { expire(); return true; }
             } else {
                 if (owner_action >= 50 && owner_action <= 149) { expire(); return true; }
@@ -1144,10 +1138,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             collision_result = 0;
         }
         CharacterObjectEffectEmitter *const owner = owner_character;
-        short const owner_action = *reinterpret_cast<short *>(
-            reinterpret_cast<unsigned char *>(owner) + 0x13c);
-        short const owner_sequence = *reinterpret_cast<short *>(
-            reinterpret_cast<unsigned char *>(owner) + 0x13e);
+        short const owner_action = owner->current_action;
+        short const owner_sequence = owner->sequence_index;
         if (owner_action != 601) {
             next_sequence_block();
             return true;
@@ -1184,13 +1176,13 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             if (sequence_time >= 240) { work_float_1 = static_cast<float>(work_float_1 - 0.5); if (work_float_1 < 0.0f) work_float_1 = 0.0f; }
             else { work_float_1 = static_cast<float>(work_float_1 + 0.5); if (work_float_1 > 7.0f) work_float_1 = 7.0f; }
             if (sequence_time == 240) { expire(); return true; }
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(opponent) + 0x174) <= 0) { expire(); return true; }
+            if (opponent->health <= 0) { expire(); return true; }
             CharacterObjectEffectEmitter *const owner = owner_character;
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x174) <= 0) { expire(); return true; }
+            if (owner->health <= 0) { expire(); return true; }
             CharacterObjectEffectEmitter *const owner_target = owner->opponent;
-            signed char const nested_facing = *reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_target) + 0x104);
+            signed char const nested_facing = owner_target->facing;
             float const rate = sprite_state.facing == -1 ? static_cast<float>(-static_cast<double>(nested_facing) * work_float_1) : static_cast<float>(static_cast<double>(nested_facing) * work_float_1);
-            *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(owner) + 0x6ac) = rate;
+            owner->corner_pushback = rate;
         }
         if (sequence_index == 1) {
             motion_core()->set_velocity_polar(-10.0f, 100.0f);
@@ -1217,8 +1209,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                 float payload[3] = {0.0f, 0.0f, static_cast<float>((mt19937_next_u32() & 1u) + 2u)};
                 effect_emitter()->spawn_unparented_related_object(853, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
-            short const owner_action = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c);
-            short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
+            short const owner_action = owner->current_action;
+            short const owner_sequence = owner->sequence_index;
             if (owner_action != 603 || owner_sequence > 1) next_sequence_block();
         }
         short sequence = sequence_index;
@@ -1401,8 +1393,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
     case 861: {
         if (sequence_index == 0) {
             CharacterObjectEffectEmitter *const owner = owner_character;
-            short const owner_action = *reinterpret_cast<short *>(
-                reinterpret_cast<unsigned char *>(owner) + 0x13c);
+            short const owner_action = owner->current_action;
             if (owner_action >= 50 && owner_action <= 149) {
                 expire();
                 return true;
@@ -1463,10 +1454,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
 
     case 862: {
         CharacterObjectEffectEmitter *const owner = owner_character;
-        short const owner_action = *reinterpret_cast<short *>(
-            reinterpret_cast<unsigned char *>(owner) + 0x13c);
-        short const owner_sequence = *reinterpret_cast<short *>(
-            reinterpret_cast<unsigned char *>(owner) + 0x13e);
+        short const owner_action = owner->current_action;
+        short const owner_sequence = owner->sequence_index;
         if (owner_action == 612 || owner_action == 662) {
             if (owner_sequence > 1 && sequence_index <= 1) {
                 select_sequence(2);
@@ -1496,8 +1485,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         switch (sequence_index) {
         case 0: {
             CharacterObjectEffectEmitter *const owner = owner_character;
-            short const owner_action = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c);
-            short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
+            short const owner_action = owner->current_action;
+            short const owner_sequence = owner->sequence_index;
             if (owner_action != 710 || (owner_sequence != 1 && owner_sequence != 2)) { expire(); return true; }
             if (!*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x186))
                 sprite_state.position_x = static_cast<float>(static_cast<double>(spawn_params[1]) * sprite_state.facing + sprite_state.position_x);
@@ -1517,7 +1506,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                 float i = 0.0f; do { float payload[3] = {static_cast<float>(i * 20.0f + 120.0f), 6.0f, 3.0f}; effect_emitter()->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 6.0f); break; }
             default: break;
             }
-                if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e) == 1)
+                if (owner->sequence_index == 1)
                     reinterpret_cast<AyaObjectActionStateScaffoldView *>(owner)->next_sequence_block();
                 work_short_0 = 1;
             }
@@ -1536,7 +1525,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         case 3:
             motion_core()->advance_phase_counter_conditional(2);
             if (collision_result == 6 && ++graze_count < 5) { ++remaining_hits; collision_result = 0; }
-            if (collision_result || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { next_sequence_block(); return true; }
+            if (collision_result || owner_character->health <= 0) { next_sequence_block(); return true; }
             if (sprite_state.position_x > 1380.0f || sprite_state.position_x < -100.0f || sprite_state.position_y > 1000.0f || sprite_state.position_y < -160.0f) { expire(); return true; }
             motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             advance_position();
@@ -1578,7 +1567,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             if (work_float_1 < 0.0f) work_float_1 = 0.0f;
             if (collision_result == 6 && ++graze_count < 5) { ++remaining_hits; collision_result = 0; }
             motion_core()->advance_phase_counter_conditional(5);
-            if (collision_result || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) next_sequence_block();
+            if (collision_result || owner_character->health <= 0) next_sequence_block();
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
             if (spawn_params[1] < 5.0f) spawn_params[1] = 5.0f;
             motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
@@ -1605,7 +1594,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             }
             if (collision_result == 6 && ++graze_count < 20) { ++remaining_hits; collision_result = 0; }
             motion_core()->advance_phase_counter_conditional(5);
-            if (collision_result || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) next_sequence_block();
+            if (collision_result || owner_character->health <= 0) next_sequence_block();
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
             if (spawn_params[1] < 5.0f) spawn_params[1] = 5.0f;
             motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
@@ -1645,7 +1634,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                 else motion_core()->component_f0 = 0.0f;
             }
             if (static_cast<signed char>(remaining_hits) <= 0) next_sequence_block();
-            short const owner_state = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174);
+            short const owner_state = owner_character->health;
             switch (g_battle_difficulty) {
             case 0:
                 if (sequence_time > 180 || owner_state <= 0) { remaining_hits = 0; next_sequence_block(); }
@@ -1678,14 +1667,14 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             break;
         case 1:
         case 6:
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { expire(); return true; }
+            if (owner_character->health <= 0) { expire(); return true; }
             if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             advance_position();
             if (sequence_time >= 180) { expire(); return true; }
             break;
         case 2: {
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { expire(); return true; }
+            if (owner_character->health <= 0) { expire(); return true; }
             if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             bool const initial_phase = work_short_0 == 0;
@@ -1704,7 +1693,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             break;
         }
         case 3: {
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { expire(); return true; }
+            if (owner_character->health <= 0) { expire(); return true; }
             if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             bool const initial_phase = work_short_0 == 0;
@@ -1725,8 +1714,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         case 4:
         case 5: {
             CharacterObjectEffectEmitter *const owner = owner_character;
-            short const owner_action = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c);
-            short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
+            short const owner_action = owner->current_action;
+            short const owner_sequence = owner->sequence_index;
             if (owner_action != 740 || (owner_sequence != 1 && owner_sequence != 2)) { expire(); return true; }
             sprite_state.position_x = owner->position_x;
             sprite_state.position_y = static_cast<float>(static_cast<double>(owner->position_y) + 100.0);
@@ -1800,8 +1789,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             static_cast<float>(sprite_state.rotation_z + 15.0);
         if (sequence_index == 0) {
             CharacterObjectEffectEmitter *const owner = owner_character;
-            short const owner_action = *reinterpret_cast<short *>(
-                reinterpret_cast<unsigned char *>(owner) + 0x13c);
+            short const owner_action = owner->current_action;
             if (owner_action >= 154 && owner_action <= 157) {
                 sprite_state.position_x = owner->position_x
                     + 57.0f * static_cast<float>(sprite_state.facing);
