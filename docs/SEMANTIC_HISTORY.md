@@ -1541,3 +1541,8 @@ body ignores it. Its address sits with the other `AnimationObjectBase`
 methods (0x00435110–0x00435160). It was a free `__stdcall` function, which
 gave the same callee but would drop that `lea ecx` from folded callers.
 368 affected units replay exact.
+
+### Yukari object entry — 2026-12-18
+
+With the random range on `AnimationObjectBase`, `YukariObject::finalize_action`
+folds without hand edits. Affected units replay exact.

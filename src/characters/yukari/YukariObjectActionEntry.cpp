@@ -1,4 +1,8 @@
 #include "characters/yukari/YukariObjectActionEntry.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 // JP1.06a 0x005964C0: YukariObject primary slot +0x3C action entry initializer.
 // Evidence and finite trials: docs/YUKARI_OBJECT_ENTRY_2026_10_24.md.
@@ -6,14 +10,16 @@ namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define MAYSELECT() if (spawn_params[2] != 0.0f) SELECT()
-#define SPAWN(a, x, y, layer, count) spawn_parented(a, x, y, static_cast<unsigned char>(facing), layer, reinterpret_cast<const unsigned *>(payload), count)
-#define UNSPAWN(a, x, y, layer, count) spawn_unparented(a, x, y, static_cast<unsigned char>(facing), layer, reinterpret_cast<const unsigned *>(payload), count)
+#define SPAWN(a, x, y, layer, count) spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, reinterpret_cast<const unsigned *>(payload), count)
+#define UNSPAWN(a, x, y, layer, count) spawn_unparented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, reinterpret_cast<const unsigned *>(payload), count)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
 }
 
-void YukariObjectEntryView::initialize_action_entry() {
+} // namespace th105
+
+void YukariObject::finalize_action() {
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -23,7 +29,7 @@ void YukariObjectEntryView::initialize_action_entry() {
     graze_count = 0;
     work_float_4 = 0;
     work_short_5 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -31,52 +37,52 @@ void YukariObjectEntryView::initialize_action_entry() {
     work_short_4 = 0;
     switch (current_action) {
     case 800:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1) {
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = static_cast<float>(stage_height() - 3.0);
+            aux_sprite->position_y = static_cast<float>(stage_surface_height_at_x(this) - 3.0);
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 2) {
-            replace_auxiliary(990);
+            replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = static_cast<float>(position_y - 10.0);
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
     case 801:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         work_float_0 = 255;
         SELECT();
         if (sequence_index == 4)
-            scale_y = scale_x = static_cast<float>(sprite_state.random_range(5, 15) * static_cast<double>(0.1f));
+            scale_y = scale_x = static_cast<float>(selector_random_range(5, 15) * static_cast<double>(0.1f));
         return;
     case 810:
-        remaining_hits = 1;
-        skill_index = 0;
+        attack_state.remaining_hits = 1;
+        attack_state.skill_index = 0;
         SELECT();
         if (sequence_index == 0)
-            position_y = stage_height() + 650.0;
+            position_y = stage_surface_height_at_x(this) + 650.0;
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3) {
             velocity_y = -25;
-            replace_auxiliary(990);
+            replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = position_y;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
     case 811:
-        remaining_hits = 1;
-        skill_index = 4;
+        attack_state.remaining_hits = 1;
+        attack_state.skill_index = 4;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1) {
             velocity_y = -25;
-            replace_auxiliary(993);
+            replace_auxiliary_sprite(993);
             aux_sprite->position_x = static_cast<float>(position_x - (lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 100.0 - 105.0) * facing);
             aux_sprite->position_y = static_cast<float>(position_y - lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 100.0);
             aux_sprite->scale_x = 4;
@@ -86,7 +92,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         return;
     case 812: {
         float payload[3];
-        skill_index = 8;
+        attack_state.skill_index = 8;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
@@ -101,7 +107,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1)
             work_float_0 = 18;
         if (sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 4) {
@@ -116,20 +122,20 @@ void YukariObjectEntryView::initialize_action_entry() {
         return;
     }
     case 815:
-        skill_index = 1;
+        attack_state.skill_index = 1;
         SELECT();
         return;
     case 816:
-        remaining_hits = 0;
-        if (owner_character->skill_level_5 >= 3)
-            remaining_hits = 1;
-        int_180 = 0;
-        skill_index = 5;
+        attack_state.remaining_hits = 0;
+        if (owner_character->skill_levels[5] >= 3)
+            attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        attack_state.skill_index = 5;
         SELECT();
         return;
     case 820:
-        skill_index = 2;
-        remaining_hits = 1;
+        attack_state.skill_index = 2;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3)
             scale_x = 0;
@@ -142,10 +148,10 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         return;
     case 821:
-        skill_index = 6;
+        attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 2)
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
         if (sequence_index == 4) {
             rotation_z = spawn_params[0];
             scale_x = 0.25f;
@@ -153,7 +159,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 5) {
             rotation_z = spawn_params[0];
-            scale_y = scale_x = static_cast<float>(sprite_state.random_range(5, 15) * static_cast<double>(0.1f));
+            scale_y = scale_x = static_cast<float>(selector_random_range(5, 15) * static_cast<double>(0.1f));
         }
         if (sequence_index == 6) {
             work_float_0 = 0.25f;
@@ -163,7 +169,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         return;
     case 825:
-        skill_index = 3;
+        attack_state.skill_index = 3;
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
@@ -172,7 +178,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             scale_x = 0;
             work_float_0 = 0.1f;
-            owner_character->replace_auxiliary(993);
+            owner_character->replace_auxiliary_sprite(993);
             owner_character->aux_sprite->position_x = position_x;
             owner_character->aux_sprite->position_y = position_y;
             owner_character->aux_sprite->scale_x = 2;
@@ -180,7 +186,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             owner_character->aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 2) {
-            owner_character->replace_auxiliary(990);
+            owner_character->replace_auxiliary_sprite(990);
             owner_character->aux_sprite->position_x = position_x;
             owner_character->aux_sprite->position_y = position_y;
             owner_character->aux_sprite->scale_x = 4;
@@ -192,7 +198,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
             aux_sprite->scale_x = 10;
@@ -205,7 +211,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             work_float_0 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = position_y;
             aux_sprite->scale_x = 2;
@@ -215,11 +221,11 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 9) {
             center_x = 0;
             center_y = 135;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             velocity_x = 6;
             velocity_y = 30;
             work_float_0 = -230;
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
             aux_sprite->scale_x = 10;
@@ -233,9 +239,9 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 10) {
             center_x = 0;
             center_y = 135;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_0 = -250;
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
             aux_sprite->scale_x = 10;
@@ -276,7 +282,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         MAYSELECT();
         if (sequence_index == 0) {
             work_float_0 = 1;
-            word_344 = 1;
+            field_344 = 1;
             scale_x = 0;
             scale_y = 3;
         }
@@ -284,7 +290,7 @@ void YukariObjectEntryView::initialize_action_entry() {
     case 852:
         MAYSELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     case 853:
         rotation_z = spawn_params[0];
@@ -310,9 +316,9 @@ void YukariObjectEntryView::initialize_action_entry() {
         MAYSELECT();
         if (sequence_index == 0) {
             work_float_0 = 1;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_x = 0;
-            word_344 = 1;
+            field_344 = 1;
             scale_y = 3;
         }
         return;
@@ -321,8 +327,8 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
         if (sequence_index == 3) {
-            remaining_hits = 1;
-            sprite_state.set_components(spawn_params[0], spawn_params[1]);
+            attack_state.remaining_hits = 1;
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index == 4) {
             scale_x = random_float(10) * static_cast<double>(0.05f) + 1.0;
@@ -335,16 +341,16 @@ void YukariObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
-            word_344 = 1;
+            field_344 = 1;
             scale_y = 0;
             work_float_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
             work_float_1 = 1;
             work_float_2 = 1;
         }
         if (sequence_index == 1) {
-            sprite_state.set_components(spawn_params[0], spawn_params[1]);
-            remaining_hits = 1;
-            replace_auxiliary(993);
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            attack_state.remaining_hits = 1;
+            replace_auxiliary_sprite(993);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = position_y;
             aux_sprite->facing = static_cast<unsigned char>(facing);
@@ -370,7 +376,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1)
             work_float_0 = 18;
         if (sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 4) {
@@ -385,13 +391,13 @@ void YukariObjectEntryView::initialize_action_entry() {
         return;
     }
     case 865:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0)
             work_float_0 = 0.3f;
         if (sequence_index == 1) {
-            render_to_battle = 1;
-            replace_auxiliary(993);
+            flag_005 = 1;
+            replace_auxiliary_sprite(993);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = position_y;
             aux_sprite->scale_x = 20;
@@ -404,7 +410,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             scale_x = 0;
             work_float_0 = 0.1f;
-            owner_character->replace_auxiliary(993);
+            owner_character->replace_auxiliary_sprite(993);
             owner_character->aux_sprite->position_x = position_x;
             owner_character->aux_sprite->position_y = position_y;
             owner_character->aux_sprite->scale_x = 2;
@@ -417,7 +423,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             work_float_0 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = position_y;
             aux_sprite->scale_x = 2;
@@ -428,14 +434,14 @@ void YukariObjectEntryView::initialize_action_entry() {
     case 900:
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_2 = 10;
             work_float_0 = position_x;
             work_float_1 = position_y;
         }
         if (sequence_index == 1) {
             work_float_2 = 12;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_0 = position_x;
             work_float_1 = position_y;
         }
@@ -444,7 +450,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
             aux_sprite->scale_x = 10;
@@ -457,7 +463,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             work_float_0 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = position_y;
             aux_sprite->scale_x = 2;
@@ -466,12 +472,12 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 9) {
             center_x = 0;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             center_y = 135;
             velocity_x = 0;
             velocity_y = 20;
             work_float_0 = -230;
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
             aux_sprite->scale_x = 10;
@@ -484,10 +490,10 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 10) {
             center_x = 0;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             center_y = 135;
             work_float_0 = -250;
-            replace_auxiliary(992);
+            replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
             aux_sprite->scale_x = 10;
@@ -499,8 +505,8 @@ void YukariObjectEntryView::initialize_action_entry() {
             SPAWN(910, position_x, static_cast<float>(position_y + 130.0), 1, 3);
         }
         if (sequence_index == 12) {
-            sprite_state.set_components(spawn_params[0], spawn_params[1]);
-            remaining_hits = 1;
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            attack_state.remaining_hits = 1;
             scale_y = scale_x = static_cast<float>(random_float(6) * static_cast<double>(0.1f) + 0.75);
             for (int n = 3; n != 0; --n) {
                 payload[0] = -10.0 - random_float(80);
@@ -510,7 +516,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             }
         }
         if (sequence_index == 13) {
-            sprite_state.set_components(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
             scale_y = scale_x = static_cast<float>(random_float(6) * static_cast<double>(0.1f) + 0.75);
         }
         return;
@@ -526,9 +532,9 @@ void YukariObjectEntryView::initialize_action_entry() {
             work_float_2 = 1;
         }
         if (sequence_index == 1) {
-            sprite_state.set_components(spawn_params[0], spawn_params[1]);
-            remaining_hits = 1;
-            replace_auxiliary(993);
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            attack_state.remaining_hits = 1;
+            replace_auxiliary_sprite(993);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = position_y;
             aux_sprite->facing = static_cast<unsigned char>(facing);
@@ -554,7 +560,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1)
             work_float_0 = 18;
         if (sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 4) {
@@ -578,8 +584,8 @@ void YukariObjectEntryView::initialize_action_entry() {
             scale_y = 0.1f;
         }
         if (sequence_index == 3) {
-            remaining_hits = 1;
-            sprite_state.set_components(spawn_params[0], spawn_params[1]);
+            attack_state.remaining_hits = 1;
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
         return;
     case 980:
@@ -599,11 +605,13 @@ void YukariObjectEntryView::initialize_action_entry() {
         return;
     case 999:
         center_x = 60;
-        screen_space = 0;
+        flag_004 = 0;
         center_y = 135;
         return;
     }
 }
+
+namespace th105 {
 
 #undef UNSPAWN
 #undef SPAWN
