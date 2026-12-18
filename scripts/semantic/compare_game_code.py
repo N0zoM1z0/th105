@@ -49,6 +49,7 @@ def main() -> int:
         if m and new_rva <= int(m.group(2), 16) - base < new_rva + len(new):
             names.setdefault(int(m.group(2), 16) - base, m.group(1))
     starts = sorted(names) + [new_rva + len(new)]
+    function_starts = set(names)
     # Relocated dwords are zeroed on both sides, so they compare equal only to each other.
     def zeroed(text, rva, where):
         out = bytearray(text)
@@ -93,7 +94,22 @@ def main() -> int:
                         hole = address - first + size - 4
                         pattern += re.escape(chunk[cursor:hole]) + b'.{4}'
                         cursor = hole + 4
-            pattern += re.escape(chunk[cursor:])
+            tail = chunk[cursor:]
+            if piece is pieces[-1] and last_end - start < len(body):
+                # Code after an embedded table is not decoded: mask rel32
+                # calls and jumps whose target is a function start.
+                decoded = last_end - first - cursor
+                at = max(decoded, 0)
+                while at + 5 <= len(tail):
+                    if tail[at] in (0xe8, 0xe9):
+                        target = first + cursor + at + 5 + struct.unpack_from('<i', tail, at + 1)[0]
+                        if target in function_starts:
+                            pattern += re.escape(tail[:at + 1]) + b'.{4}'
+                            tail = tail[at + 5:]
+                            at = 0
+                            continue
+                    at += 1
+            pattern += re.escape(tail)
             if not re.search(pattern, old, re.S):
                 missing.append((names[start], len(body)))
                 break

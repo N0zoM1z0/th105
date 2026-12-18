@@ -2,10 +2,11 @@
 # Build the game, relink it relocatable and check that every function body is
 # unchanged against build/semantic/base.exe. With --accept, a passing build
 # becomes the new base.
-set -e
+set -eo pipefail
 cd "$(dirname "$0")/../.."
 base=build/semantic/base.exe
 [ -f "$base" ] || { echo "missing $base: copy a relocatable relink there first" >&2; exit 2; }
+rm -f build/game-link/application/th105-game.exe build/game-link/variants/reloc/th105-game.exe
 scripts/repo-python scripts/probe-game-link.py | tail -2
 scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable | tail -1
 new=build/game-link/variants/reloc/th105-game

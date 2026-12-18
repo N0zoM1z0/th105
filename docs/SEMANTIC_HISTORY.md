@@ -246,3 +246,22 @@ Oracles: every game function body is unchanged; the six affected units
 outside the game link replay exact. `compare_game_code.py` now splits a
 function at alignment padding, because a reordered link can place unnamed
 library code (the head of `_strchr`) after a named function.
+
+### Rejected: fighter work area as arrays — 2026-12-18
+
+Question: should the fighter work area (+0x730…+0x75A: five shorts, five
+floats, eleven bytes) be declared as arrays?
+
+Observed: `FighterSparseReset` (0x00460200 family) clears all of it slot by
+slot, and the event handlers and action roots use each slot for their own
+counter, timer or flag. Rewriting the 69 views as `action_counters[5]`,
+`action_values[5]` and `action_flags[11]` compiled, but four action roots
+changed, among them the exact `Alice_dispatch_action_state_vslot28`
+(0x004E9F50) and `Yuyuko_dispatch_action_state_vslot28` (0x0055D850): VC8
+weights an array element differently from a scalar member when it orders
+x87 operands, so `x * field_744` and `x * action_values[2]` schedule
+differently. The original declares these slots as scalar members.
+
+Result: reverted. The slots keep scalar declarations; their names remain
+open (each action gives them its own meaning). `compare_game_code.py` now
+also masks calls in code that follows an embedded switch table.
