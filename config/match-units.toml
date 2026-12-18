@@ -2451,7 +2451,7 @@ notes = "Whole-corpus retained-source recovery of deferred counter handling; cur
 address = "0x0045D510"
 symbol_base = "reduce_card_gauge"
 rel32_targets = [
-  "?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z=0x00435240",
+  "?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMEH@Z=0x00435240",
   "?advance_fighter_sequence_55c@Fighter@th105@@QAEXXZ=0x0045D040",
 ]
 dir32_targets = ["__real@4059000000000000=__real@4059000000000000"]

@@ -655,3 +655,28 @@ view declares the 0x14-byte deque at +0x55C.
 Oracles: the 26 affected units replay exact. The game link reassigns
 registers in the 52 functions that call the accessor, as in the previous
 step; the audits pass with 1,576 bindings.
+
+### Fighter and Character agree on field types — 2026-12-18
+
+Fighter (the overlay in `Collision.hpp`) and Character describe the same
+object. Before merging them, every field both declare must have one type.
+The VC8 layout reports (`/d1reportSingleClassLayout`) of both classes
+listed the differences; each was settled by the instructions that read it.
+
+- `player_index` (+0x334) and `skill_levels` (+0x604): Fighter's code reads
+  them with `movsx`, so both are `signed char` in Character too.
+- `field_688`: the battle-state initializer stores one byte, so Character
+  declares `unsigned char` and three unknown bytes.
+- `facing` (+0x104): signed, as in `AnimationObjectBase`. The command gates
+  that compared it with `0xff` now compare with `-1`, and Yukari's gate
+  compares `classify_fighter_x_boundary()` with it directly.
+- `Fighter::emit_fighter_effect_433cc0` takes the direction as
+  `unsigned char`, which is what the 26 views calling it already declared
+  and what `reduce_card_gauge` needs (it zero-extends `facing`). The wrapper
+  itself still compiles exact.
+- `field_670` is `unsigned` in both.
+
+The full replay caught the `reduce_card_gauge` sign extension that the
+game-wide comparison did not (the LTCG link folded it either way).
+
+Oracles: game bodies unchanged; 293 affected units replay exact.

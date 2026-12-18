@@ -65,7 +65,7 @@ struct FighterFrame {
 
 struct AttackCandidate {
     unsigned char unknown_000[0x104];
-    unsigned char facing;
+    signed char facing;
     unsigned char unknown_105[0x53];
     PatRecord88 *collision_frame;
     unsigned char unknown_15c[0x0c];
@@ -162,7 +162,7 @@ struct Fighter {
     float velocity_y;
     float acceleration_x;
     float acceleration_y;
-    unsigned char facing;
+    signed char facing;
     unsigned char unknown_105[0x2b];
     BattleEnvironment environment;
     short current_action;
@@ -259,7 +259,7 @@ struct Fighter {
     unsigned char unknown_656[0x02];
     void *object_manager;
     unsigned char groups_65c[0x14];
-    int field_670;
+    unsigned field_670;
     unsigned char phase_674[0x14];
     unsigned char field_688;
     unsigned char unknown_689[3];
@@ -305,7 +305,7 @@ struct Fighter {
         int effect_code,
         float x,
         float y,
-        int direction,
+        unsigned char direction,
         int trailing_value);
     void advance_fighter_sequence_55c();
     void finalize_sequence_entry_45bb10(int index);
@@ -501,7 +501,7 @@ struct ActorPosition {
     float x;
     float y;
     unsigned char unknown_f4[0x10];
-    unsigned char facing;
+    signed char facing;
 };
 
 struct LocalAabb {

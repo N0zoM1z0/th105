@@ -19,7 +19,7 @@ void Fighter::emit_fighter_effect_433cc0(
     int effect_code,
     float x,
     float y,
-    int direction,
+    unsigned char direction,
     int trailing_value)
 {
     g_effect_sink->emit_effect(

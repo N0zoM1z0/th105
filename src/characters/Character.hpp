@@ -41,7 +41,7 @@ public:
     virtual void update_control_mode() = 0;
 
     int character_key_330;
-    unsigned char player_index;
+    signed char player_index;
     unsigned char option_335;
     unsigned char reserved_336[2];
     unsigned texture_338;
@@ -107,7 +107,7 @@ public:
     signed char hand_size;
     std::deque<FighterSequenceSlot> hand;
     CSprite sprite_570;
-    unsigned char skill_levels[0x20];
+    signed char skill_levels[0x20];
     signed char skill_card_levels[4][4];
     unsigned char unknown_634[0x18];
     int statistic_candidate;
@@ -119,7 +119,8 @@ public:
     std::deque<PatGroup> groups_65c;
     unsigned field_670;
     FighterPhaseRenderState phase_674;
-    unsigned field_688;
+    unsigned char field_688;
+    unsigned char unknown_689[3];
     std::deque<unsigned> textures_68c;
     short word_6a0;
     unsigned char byte_6a2;
