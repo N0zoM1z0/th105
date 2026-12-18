@@ -64,15 +64,15 @@ class AnimationObject : public AnimationObjectBase, public Environment {
 public:
     AnimationObject()
     {
-        pointer_154 = 0;
+        aux_sprite = 0;
         flag_004 = 0;
         flag_005 = 0;
     }
     virtual ~AnimationObject() throw()
     {
-        if (pointer_154 != 0) {
-            delete pointer_154;
-            pointer_154 = 0;
+        if (aux_sprite != 0) {
+            delete aux_sprite;
+            aux_sprite = 0;
         }
     }
     virtual void set_action_sequence(short action, int sequence);
@@ -105,9 +105,9 @@ public:
     short field_14a;
     short frame_duration;
     short field_14e;
-    void *frame_150;
+    void *render_frame;
     // Owned by replace_auxiliary_sprite45CD70:0x108, with CSpriteEx at zero.
-    th105::AuxiliarySpriteRuntimeView *pointer_154;
+    th105::AuxiliarySpriteRuntimeView *aux_sprite;
 };
 
 
@@ -203,9 +203,9 @@ typedef char AnimationObject_position_offset_must_be_0xec[
 typedef char AnimationObject_environment_flag_offset_must_be_0x134[
     offsetof(AnimationObject, flag_004) == 0x134 ? 1 : -1];
 typedef char AnimationObject_action_offset[offsetof(AnimationObject, current_action) == 0x13c ? 1 : -1];
-typedef char AnimationObject_frame_offset[offsetof(AnimationObject, frame_150) == 0x150 ? 1 : -1];
+typedef char AnimationObject_frame_offset[offsetof(AnimationObject, render_frame) == 0x150 ? 1 : -1];
 typedef char AnimationObject_pointer_offset_must_be_0x154[
-    offsetof(AnimationObject, pointer_154) == 0x154 ? 1 : -1];
+    offsetof(AnimationObject, aux_sprite) == 0x154 ? 1 : -1];
 typedef char AnimationObject_size_must_be_0x158[
     sizeof(AnimationObject) == 0x158 ? 1 : -1];
 typedef char AttackObjectState_size_must_be_0x1d8[

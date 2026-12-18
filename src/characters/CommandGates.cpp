@@ -407,8 +407,8 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
             reinterpret_cast<unsigned char *>(this) + 0x160))->find(690)->second;
 
     if (window_value <= found->field_10 &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 >= 100 &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 <= 199) {
+        hand.entry_at_checked(0)->record_id_00 >= 100 &&
+        hand.entry_at_checked(0)->record_id_00 <= 199) {
         short const state = current_action;
         if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
@@ -422,7 +422,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
         reinterpret_cast<unsigned char *>(this) + 0x160))->find(691)->second;
 
     if (window_value <= found->field_10 &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 0) {
+        hand.entry_at_checked(0)->record_id_00 == 0) {
         short const state = current_action;
         if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
@@ -436,7 +436,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
         reinterpret_cast<unsigned char *>(this) + 0x160))->find(695)->second;
 
     if (window_value <= found->field_10 &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 1) {
+        hand.entry_at_checked(0)->record_id_00 == 1) {
         short const state = current_action;
         if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
@@ -447,7 +447,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     }
 
     if (window_value <= lookup_command_gate_value(696) &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 2) {
+        hand.entry_at_checked(0)->record_id_00 == 2) {
         if (current_action >= 150 && current_action <= 157 &&
             ((current_action > 299 && collision_result != 0 && collision_result != 3) ||
                 current_action < 300)) {
@@ -458,7 +458,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     }
 
     if (window_value <= lookup_command_gate_value(692) &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 3) {
+        hand.entry_at_checked(0)->record_id_00 == 3) {
         short const state = current_action;
         if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
@@ -469,7 +469,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     }
 
     if (window_value <= lookup_command_gate_value(693) &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 4) {
+        hand.entry_at_checked(0)->record_id_00 == 4) {
         short const state = current_action;
         if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
@@ -480,7 +480,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     }
 
     if (window_value <= lookup_command_gate_value(694) &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 5) {
+        hand.entry_at_checked(0)->record_id_00 == 5) {
         short const state = current_action;
         if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {

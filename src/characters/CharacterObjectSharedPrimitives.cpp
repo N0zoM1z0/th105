@@ -30,7 +30,7 @@ public:
     void release_auxiliary_renderer();
 
     unsigned char reserved_000[0x154];
-    AuxiliarySpriteRuntimeView *auxiliary_renderer_154;
+    AuxiliarySpriteRuntimeView *aux_sprite;
 };
 
 typedef char CharacterObjectBoundsDescriptor_size[
@@ -38,7 +38,7 @@ typedef char CharacterObjectBoundsDescriptor_size[
 typedef char CharacterObjectBoundsView_bounds_offset[
     offsetof(CharacterObjectBoundsView, bounds_194) == 0x194 ? 1 : -1];
 typedef char CharacterObjectAuxiliaryRendererSlotView_renderer_offset[
-    offsetof(CharacterObjectAuxiliaryRendererSlotView, auxiliary_renderer_154) == 0x154 ? 1 : -1];
+    offsetof(CharacterObjectAuxiliaryRendererSlotView, aux_sprite) == 0x154 ? 1 : -1];
 
 void CharacterObjectBoundsView::publish_bounds_descriptor(
     int x1, int y1, int x2, int y2,
@@ -70,9 +70,9 @@ void CharacterObjectBoundsView::publish_bounds_descriptor(
 
 void CharacterObjectAuxiliaryRendererSlotView::release_auxiliary_renderer()
 {
-    if (auxiliary_renderer_154) {
-        delete auxiliary_renderer_154;
-        auxiliary_renderer_154 = 0;
+    if (aux_sprite) {
+        delete aux_sprite;
+        aux_sprite = 0;
     }
 }
 

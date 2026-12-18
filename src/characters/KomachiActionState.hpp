@@ -415,7 +415,7 @@ public:
     unsigned char unknown_4bc[0x9e];
     signed char hand_count;
     unsigned char unknown_55b;
-    std::deque<FighterSequenceSlot> cards_55c;
+    std::deque<FighterSequenceSlot> hand;
     unsigned char unknown_570[0x95];
     signed char skill_level_1;
     unsigned char skill_level_2;
@@ -504,7 +504,7 @@ typedef char check_komachi_word_4ac[offsetof(KomachiActionStateView,bullet_invul
 typedef char check_komachi_word_4ae[offsetof(KomachiActionStateView,graze_time)==0x4ae?1:-1];
 typedef char check_komachi_field_4b8[offsetof(KomachiActionStateView,weather)==0x4b8?1:-1];
 typedef char check_komachi_byte_55a[offsetof(KomachiActionStateView,hand_count)==0x55a?1:-1];
-typedef char check_komachi_cards_55c[offsetof(KomachiActionStateView,cards_55c)==0x55c?1:-1];
+typedef char check_komachi_cards_55c[offsetof(KomachiActionStateView,hand)==0x55c?1:-1];
 typedef char check_komachi_byte_605[offsetof(KomachiActionStateView,skill_level_1)==0x605?1:-1];
 typedef char check_komachi_byte_606[offsetof(KomachiActionStateView,skill_level_2)==0x606?1:-1];
 typedef char check_komachi_byte_607[offsetof(KomachiActionStateView,skill_level_3)==0x607?1:-1];

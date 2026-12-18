@@ -16,7 +16,7 @@ struct AnimationSpriteFrameView {
     AnimationSpriteState sprite_state;
     std::vector<unsigned> *texture_handles;
     unsigned char unknown_134[0x1c];
-    FrameData *frame_150;
+    FrameData *render_frame;
 };
 
 typedef char AnimationSpriteFrameView_sprite_offset_must_be_0x04[
@@ -24,6 +24,6 @@ typedef char AnimationSpriteFrameView_sprite_offset_must_be_0x04[
 typedef char AnimationSpriteFrameView_handles_offset_must_be_0x130[
     offsetof(AnimationSpriteFrameView, texture_handles) == 0x130 ? 1 : -1];
 typedef char AnimationSpriteFrameView_frame_offset_must_be_0x150[
-    offsetof(AnimationSpriteFrameView, frame_150) == 0x150 ? 1 : -1];
+    offsetof(AnimationSpriteFrameView, render_frame) == 0x150 ? 1 : -1];
 
 } // namespace th105

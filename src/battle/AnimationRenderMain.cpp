@@ -6,12 +6,12 @@ using namespace th105;
 
 void AnimationObject::render_main()
 {
-    if (pointer_154)
-        pointer_154->render_auxiliary();
+    if (aux_sprite)
+        aux_sprite->render_auxiliary();
 
     prepare_render_transform();
 
-    AnimationRenderFrameView *const frame = static_cast<AnimationRenderFrameView *>(frame_150);
+    AnimationRenderFrameView *const frame = static_cast<AnimationRenderFrameView *>(render_frame);
     switch (frame->render_mode) {
     case 0:
         g_render_mode_manager.set_blend_mode(1);
@@ -32,7 +32,7 @@ void AnimationObject::render_main()
 
     render_color_mode();
 
-    if (pointer_154) {
+    if (aux_sprite) {
         g_render_mode_manager.apply_render_mode(1, 0);
         g_battle_render_pass += 2;
     }

@@ -198,7 +198,7 @@ public:
     }
 
     __forceinline short card() {
-        return cards_55c[0].record_id_00;
+        return hand[0].record_id_00;
     }
     __forceinline TenshiEvent130 *event_owner() {
         return reinterpret_cast<TenshiEvent130 *>(reinterpret_cast<unsigned char *>(this)+0x130);
@@ -267,7 +267,7 @@ public:
     unsigned char unknown_4ed[0x6d];
     unsigned char hand_count;
     unsigned char unknown_55b[0x1];
-    std::deque<FighterSequenceSlot> cards_55c;
+    std::deque<FighterSequenceSlot> hand;
     unsigned char unknown_570[0x95];
     signed char skill_level_1;
     unsigned char unknown_606[0x1];
@@ -366,7 +366,7 @@ typedef char check_byte_4e9[offsetof(TenshiActionStateView,byte_4e9)==0x4e9?1:-1
 typedef char check_byte_4eb[offsetof(TenshiActionStateView,byte_4eb)==0x4eb?1:-1];
 typedef char check_byte_4ec[offsetof(TenshiActionStateView,byte_4ec)==0x4ec?1:-1];
 typedef char check_byte_55a[offsetof(TenshiActionStateView,hand_count)==0x55a?1:-1];
-typedef char check_cards_55c[offsetof(TenshiActionStateView,cards_55c)==0x55c?1:-1];
+typedef char check_cards_55c[offsetof(TenshiActionStateView,hand)==0x55c?1:-1];
 typedef char check_byte_605[offsetof(TenshiActionStateView,skill_level_1)==0x605?1:-1];
 typedef char check_byte_607[offsetof(TenshiActionStateView,skill_level_3)==0x607?1:-1];
 typedef char check_byte_609[offsetof(TenshiActionStateView,skill_level_5)==0x609?1:-1];

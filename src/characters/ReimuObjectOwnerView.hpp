@@ -62,7 +62,7 @@ public:
     unsigned char flag_004;
     unsigned char flag_005;
     unsigned char unknown_006[0x1e];
-    void *pointer_154;
+    void *aux_sprite;
 };
 
 class AttackObjectView : public AnimationObjectView {

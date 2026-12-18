@@ -7,9 +7,9 @@ namespace th105 {
 
 void AnimationAuxiliarySpriteOwnerView::replace_auxiliary_sprite(short resource_id)
 {
-    if (aux_renderer_154)
-        delete aux_renderer_154;
-    aux_renderer_154 = new AuxiliarySpriteRuntimeView;
+    if (aux_sprite)
+        delete aux_sprite;
+    aux_sprite = new AuxiliarySpriteRuntimeView;
 
     // The checked iterator remains alive through the frame access. Splitting
     // off a sequence pointer changes its lifetime and the target stack reuse.
@@ -20,13 +20,13 @@ void AnimationAuxiliarySpriteOwnerView::replace_auxiliary_sprite(short resource_
     int const y = static_cast<short>(frame.texture_y_bits);
     int const x = static_cast<short>(frame.texture_x_bits);
     unsigned const texture = texture_handles->at(static_cast<short>(frame.texture_index_bits));
-    aux_renderer_154->sprite.set_texture_options(
+    aux_sprite->sprite.set_texture_options(
             texture, x, y, width, height, 0, 0);
-    aux_renderer_154->pivot_x = static_cast<short>(frame.pivot_x_bits);
-    aux_renderer_154->pivot_y = static_cast<short>(frame.pivot_y_bits);
-    aux_renderer_154->scale_y = 1.0f;
-    aux_renderer_154->scale_x = 1.0f;
-    aux_renderer_154->rotation = 0.0f;
+    aux_sprite->pivot_x = static_cast<short>(frame.pivot_x_bits);
+    aux_sprite->pivot_y = static_cast<short>(frame.pivot_y_bits);
+    aux_sprite->scale_y = 1.0f;
+    aux_sprite->scale_x = 1.0f;
+    aux_sprite->rotation = 0.0f;
 }
 
 } // namespace th105

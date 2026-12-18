@@ -198,7 +198,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
     if (fighter->grab_invulnerable_time != 0) {
         --fighter->grab_invulnerable_time;
     }
-    if ((fighter->frame_158->flags_4c & 0x1000) != 0) {
+    if ((fighter->collision_frame->flags_4c & 0x1000) != 0) {
         fighter->grab_invulnerable_time = 10;
     }
     if (fighter->bullet_invulnerable_time != 0) {

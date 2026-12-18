@@ -31,7 +31,7 @@ Character::~Character()
     for (unsigned i = 0; i < 64; ++i)
         g_wave_service_lifetime.release_handle(resources->waves[i].value);
     delete[] resources->waves;
-    delete owned_manager_658;
+    delete object_manager;
     delete resources->textures;
     delete resources->actions;
 }

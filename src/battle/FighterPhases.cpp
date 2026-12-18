@@ -39,7 +39,7 @@ struct CharacterExPhaseView {
     virtual void slot_40();
 
     unsigned char unknown_004[0x654];
-    OwnedObjectManagerView *owned_manager_658;
+    OwnedObjectManagerView *object_manager;
 };
 
 struct FighterPhaseContextView {
@@ -63,7 +63,7 @@ void __fastcall run_active_character_and_owned_object_callbacks(
         context->fighters[index]->slot_40();
     }
     for (index = 0; index < context->fighters.size(); ++index) {
-        context->fighters[index]->owned_manager_658->slot_0c();
+        context->fighters[index]->object_manager->slot_0c();
     }
     for (index = 0; index < context->fighters.size(); ++index) {
         context->fighters[index]->dispatch_action_state();
@@ -72,7 +72,7 @@ void __fastcall run_active_character_and_owned_object_callbacks(
         run_common_character_update(context->fighters[index]);
     }
     for (index = 0; index < context->fighters.size(); ++index) {
-        context->fighters[index]->owned_manager_658->slot_10();
+        context->fighters[index]->object_manager->slot_10();
     }
 }
 

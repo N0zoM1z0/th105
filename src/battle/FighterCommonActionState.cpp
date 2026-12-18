@@ -93,7 +93,7 @@ public:
     short card_gauge;
     signed char hand_count;
     signed char hand_size;
-    CommonNativeSequenceDeque sequence_controller_55c;
+    CommonNativeSequenceDeque hand;
     unsigned char reserved_570[0x13c];
     float corner_pushback;
     unsigned char reserved_6b0[4];
@@ -127,7 +127,7 @@ public:
 #define OFFCHECK(field, off) typedef char FighterCommonActionState_##field[(offsetof(CharacterExActionStateView, field)==off)?1:-1]
 OFFCHECK(reserved_004,0x004); OFFCHECK(current_action,0x13c); OFFCHECK(sequence_time,0x144); OFFCHECK(frame_duration,0x14c);
 OFFCHECK(landing_slide,0x47e);
-OFFCHECK(sequence_controller_55c,0x55c); OFFCHECK(corner_pushback,0x6ac); OFFCHECK(fighter_category,0x72c);
+OFFCHECK(hand,0x55c); OFFCHECK(corner_pushback,0x6ac); OFFCHECK(fighter_category,0x72c);
 OFFCHECK(work_short_0,0x730); OFFCHECK(flag_776,0x776); OFFCHECK(default_center_y,0x7a2);
 typedef char FighterCommonActionState_size[(sizeof(CharacterExActionStateView)==0x7a4)?1:-1];
 #undef OFFCHECK
@@ -740,7 +740,7 @@ finish_common_action:
         {
           if ( hand_count > 0
             && fighter_category == 2
-            && sequence_controller_55c[0].record_id_00 >= 248 )
+            && hand[0].record_id_00 >= 248 )
           {
             copy_action_word_176_to_174();
           }

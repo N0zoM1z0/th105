@@ -7,5 +7,5 @@
 Youmu::Youmu(const th105::MatchSetup::Side *setup)
     : CharacterEx(setup)
 {
-    owned_manager_658 = new CharacterObjectManager<Youmu, YoumuObject>(this);
+    object_manager = new CharacterObjectManager<Youmu, YoumuObject>(this);
 }

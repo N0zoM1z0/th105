@@ -106,7 +106,7 @@ public:
     unsigned char pad_4bc[0x9e];
     signed char hand_count;
     unsigned char pad_55b[0x1];
-    std::deque<FighterSequenceSlot> cards_55c;
+    std::deque<FighterSequenceSlot> hand;
     unsigned char pad_570[0x95];
     signed char skill_level_1;
     unsigned char pad_606[0x3];
@@ -525,7 +525,7 @@ TH105_YUKARI_CHECK(bullet_invulnerable_time, 0x4ac);
 TH105_YUKARI_CHECK(graze_time, 0x4ae);
 TH105_YUKARI_CHECK(weather, 0x4b8);
 TH105_YUKARI_CHECK(hand_count, 0x55a);
-TH105_YUKARI_CHECK(cards_55c, 0x55c);
+TH105_YUKARI_CHECK(hand, 0x55c);
 TH105_YUKARI_CHECK(skill_level_1, 0x605);
 TH105_YUKARI_CHECK(skill_level_5, 0x609);
 TH105_YUKARI_CHECK(byte_655, 0x655);

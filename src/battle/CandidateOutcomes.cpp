@@ -6,14 +6,14 @@ bool CollisionContext::try_candidate_flag_outcome(
     AttackCandidate *candidate,
     Fighter *fighter)
 {
-    const unsigned flags = candidate->prepared_frame_1a4->flags_50;
+    const unsigned flags = candidate->prepared_frame->flags_50;
     if ((flags & 0x00400000) == 0) {
         return false;
     }
     if ((flags & 0x00800000) != 0) {
         return false;
     }
-    if ((fighter->frame_158->flags_4c & 0x400) == 0 &&
+    if ((fighter->collision_frame->flags_4c & 0x400) == 0 &&
         fighter->graze_time == 0) {
         return false;
     }

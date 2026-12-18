@@ -38,13 +38,13 @@ struct CharacterObjectPairOwnedManagerView {
 
 struct CharacterObjectPairSpawnOwnerView {
     unsigned char reserved_000[0x658];
-    CharacterObjectPairOwnedManagerView *owned_manager_658;
+    CharacterObjectPairOwnedManagerView *object_manager;
     unsigned char reserved_65c[0x7a8 - 0x65c];
     int object_826_spawn_gate_7a8;
 };
 
 typedef char CheckCharacterObjectPairSpawnManagerOffset[
-    offsetof(CharacterObjectPairSpawnOwnerView, owned_manager_658) == 0x658 ? 1 : -1];
+    offsetof(CharacterObjectPairSpawnOwnerView, object_manager) == 0x658 ? 1 : -1];
 typedef char CheckCharacterObjectPairSpawnGateOffset[
     offsetof(CharacterObjectPairSpawnOwnerView, object_826_spawn_gate_7a8) == 0x7a8 ? 1 : -1];
 
@@ -65,14 +65,14 @@ unsigned char KomachiObjectPairEmitterView::emit_owner_gated_object_826_pair()
         payload[1] = 1.0f;
         payload[2] = 1.0f;
         reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_character)->owned_manager_658->spawn(
+            object_000.owner_character)->object_manager->spawn(
             0, object_000.related_object, 826,
             object_000.position_x, object_000.position_y,
             static_cast<unsigned char>(object_000.facing), 1,
             payload, 3);
         payload[2] = 2.0f;
         reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_character)->owned_manager_658->spawn(
+            object_000.owner_character)->object_manager->spawn(
             0, object_000.related_object, 826,
             object_000.position_x, object_000.position_y,
             static_cast<unsigned char>(object_000.facing), 1,
@@ -120,7 +120,7 @@ void *CharacterObjectEffectEmitter::spawn_unparented_related_object(
     const unsigned *copied_words,
     int copied_word_count)
 {
-    void *manager = owner_character->owned_manager_658;
+    void *manager = owner_character->object_manager;
     SpawnOwnedObject const spawn =
         reinterpret_cast<SpawnOwnedObject>(
             (*reinterpret_cast<void ***>(manager))[1]);
@@ -146,7 +146,7 @@ void *CharacterObjectEffectEmitter::spawn_parented_related_object(
     const unsigned *copied_words,
     int copied_word_count)
 {
-    void *manager = owner_character->owned_manager_658;
+    void *manager = owner_character->object_manager;
     return reinterpret_cast<SpawnOwnedObject>(
         (*reinterpret_cast<void ***>(manager))[1])(
             manager,

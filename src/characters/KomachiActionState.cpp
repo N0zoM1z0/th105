@@ -9,7 +9,7 @@ default_center_x = 0;
 default_center_y = 106;
 
 if (fighter_category == 2 && hand_count > 0) {
-    const short record_id = cards_55c[0].record_id_00;
+    const short record_id = hand[0].record_id_00;
     switch (record_id) {
     case 0:
     case 1:

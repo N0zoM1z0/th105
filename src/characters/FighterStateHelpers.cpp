@@ -17,7 +17,7 @@ struct FighterRosterOwner {
 void Fighter::reset_for_roster(Fighter *other)
 {
     if (opponent) {
-        reinterpret_cast<FighterRosterOwner *>(owned_manager_658)
+        reinterpret_cast<FighterRosterOwner *>(object_manager)
             ->bind_fighters(opponent, other);
     }
     opponent = other;

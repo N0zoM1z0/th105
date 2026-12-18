@@ -6,22 +6,22 @@ bool CollisionContext::try_frame_flag_pair_outcome(
     AttackCandidate *candidate,
     Fighter *fighter)
 {
-    const unsigned candidate_flags = candidate->prepared_frame_1a4->flags_50;
+    const unsigned candidate_flags = candidate->prepared_frame->flags_50;
 
     if ((candidate_flags & 0x2000) &&
-        (fighter->frame_158->flags_4c & 0x8000)) {
+        (fighter->collision_frame->flags_4c & 0x8000)) {
         goto matched;
     }
     if ((candidate_flags & 0x4000) &&
-        (fighter->frame_158->flags_4c & 0x10000)) {
+        (fighter->collision_frame->flags_4c & 0x10000)) {
         goto matched;
     }
     if ((candidate_flags & 0x8000) &&
-        (fighter->frame_158->flags_4c & 0x20000)) {
+        (fighter->collision_frame->flags_4c & 0x20000)) {
         goto matched;
     }
     if ((candidate_flags & 0x10000) &&
-        (fighter->frame_158->flags_4c & 0x40000)) {
+        (fighter->collision_frame->flags_4c & 0x40000)) {
         goto matched;
     }
     return false;

@@ -23,7 +23,7 @@ struct OwnedObjectManagerSpawnView {
 
 struct FighterOwnedObjectSpawnView {
     unsigned char unknown_000[0x658];
-    OwnedObjectManagerSpawnView *owned_manager_658;
+    OwnedObjectManagerSpawnView *object_manager;
 
     int spawn_owned_object_via_manager(
         int object_id,
@@ -36,7 +36,7 @@ struct FighterOwnedObjectSpawnView {
 };
 
 typedef char CheckFighterOwnedObjectManagerOffset[
-    offsetof(FighterOwnedObjectSpawnView, owned_manager_658) == 0x658 ? 1 : -1];
+    offsetof(FighterOwnedObjectSpawnView, object_manager) == 0x658 ? 1 : -1];
 
 int FighterOwnedObjectSpawnView::spawn_owned_object_via_manager(
     int object_id,
@@ -47,7 +47,7 @@ int FighterOwnedObjectSpawnView::spawn_owned_object_via_manager(
     int arg6,
     int arg7)
 {
-    return owned_manager_658->spawn_owned_object(
+    return object_manager->spawn_owned_object(
         0, this, object_id, x, y, direction, arg5, arg6, arg7);
 }
 

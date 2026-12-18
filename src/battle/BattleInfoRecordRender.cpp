@@ -35,7 +35,7 @@ void BattleInfoRecordF8::render_470710(float shift)
                 x = group_88[index]->x - height_ratio_08 * primary_height;
 
             set_sprite_scale(
-                &fighter_18->sequence_controller_55c
+                &fighter_18->hand
                          .entry_at_checked(index)->sprite_04,
                 height_ratio_08);
         } else {
@@ -45,14 +45,14 @@ void BattleInfoRecordF8::render_470710(float shift)
                 x = group_88[index]->x - primary_height;
 
             set_sprite_scale(
-                &fighter_18->sequence_controller_55c
+                &fighter_18->hand
                          .entry_at_checked(index)->sprite_04,
                 1.0f);
         }
 
         typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
         NativeSequenceDeque *sequence = reinterpret_cast<NativeSequenceDeque *>(
-            &fighter_18->sequence_controller_55c);
+            &fighter_18->hand);
         (*sequence)[static_cast<unsigned>(index)].sprite_04.render(
             x, group_88[index]->y + shift);
 

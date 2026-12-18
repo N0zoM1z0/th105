@@ -6,7 +6,7 @@ float AttackCandidate::calculate_forwarded_quantity()
 {
     float result = owner_fighter->attack_multiplier *
         related_fighter_170->damage_taken_multiplier;
-    result = result * owner_16c->combo_rate;
+    result = result * related_object->combo_rate;
 
     if (related_fighter_170->health < 0) {
         result = result * 0.7f;
@@ -31,7 +31,7 @@ float AttackCandidate::calculate_forwarded_quantity()
         result = owner_fighter->source_modifier_4cc * result;
     }
 
-    const unsigned char modifiers = owner_16c->combo_modifiers;
+    const unsigned char modifiers = related_object->combo_modifiers;
     if ((modifiers & 1) != 0) {
         result = result * 0.8f;
     }
@@ -54,7 +54,7 @@ float AttackCandidate::calculate_base_hit_quantity()
 {
     float result = owner_fighter->attack_multiplier *
         related_fighter_170->damage_taken_multiplier;
-    result = result * owner_16c->combo_rate;
+    result = result * related_object->combo_rate;
 
     if (related_fighter_170->prepared_health < 0) {
         result = result * 0.7f;
@@ -71,7 +71,7 @@ float AttackCandidate::calculate_base_hit_quantity()
                   skill_index]) / 10.0f) + 1.0f) * result;
     }
 
-    const unsigned flags = prepared_frame_1a4->flags_50;
+    const unsigned flags = prepared_frame->flags_50;
     if ((flags & 0x1000) != 0) {
         result = owner_fighter->source_modifier_4c8 * result;
     }
@@ -79,7 +79,7 @@ float AttackCandidate::calculate_base_hit_quantity()
         result = owner_fighter->source_modifier_4cc * result;
     }
 
-    const unsigned char modifiers = owner_16c->combo_modifiers;
+    const unsigned char modifiers = related_object->combo_modifiers;
     if ((modifiers & 1) != 0) {
         result = result * 0.8f;
     }

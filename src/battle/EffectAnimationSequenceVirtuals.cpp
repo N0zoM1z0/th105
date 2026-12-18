@@ -7,9 +7,9 @@ void EffectObjectBase::apply_sequence_frame()
 {
     EffectResourceGroup *const block = sequence_block;
     unsigned int const index = static_cast<unsigned int>(frame_index);
-    frame_150 = &block->frames[index];
+    render_frame = &block->frames[index];
     frame_timer = 0;
-    frame_duration = static_cast<short>(static_cast<FrameData *>(frame_150)->duration_bits);
+    frame_duration = static_cast<short>(static_cast<FrameData *>(render_frame)->duration_bits);
     apply_current_frame();
 }
 

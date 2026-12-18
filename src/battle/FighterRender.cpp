@@ -8,7 +8,7 @@ struct FighterRenderView {
  void *vptr;
  AnimationSpriteState sprite_state;
  unsigned char pad_130[0x28];
- const FrameData *frame_158;
+ const FrameData *collision_frame;
  unsigned char pad_15c[0x14];
  FighterRenderView *opponent;
  unsigned char pad_174[0x12];
@@ -20,13 +20,13 @@ struct FighterRenderView {
  FighterPhaseRenderState history_674;
  void render();
 };
-typedef char FrameOffset[offsetof(FighterRenderView,frame_158)==0x158?1:-1];
+typedef char FrameOffset[offsetof(FighterRenderView,collision_frame)==0x158?1:-1];
 typedef char HistoryOffset[offsetof(FighterRenderView,history_674)==0x674?1:-1];
 typedef char HistorySize[sizeof(FighterPhaseRenderState)==0x14?1:-1];
 void FighterRenderView::render()
 {
-    const float &frame_x = static_cast<short>(frame_158->pivot_x_bits);
-    const float &frame_y = static_cast<short>(frame_158->pivot_y_bits);
+    const float &frame_x = static_cast<short>(collision_frame->pivot_x_bits);
+    const float &frame_y = static_cast<short>(collision_frame->pivot_y_bits);
     sprite_state.sprite.reset_transform();
     sprite_state.sprite.scale_x(static_cast<float>(sprite_state.facing));
     sprite_state.sprite.scale_x(sprite_state.scale_x,

@@ -20,23 +20,23 @@ void CollisionContext::resolve_attack_candidate_against_fighter(
         return;
     }
 
-    const unsigned flags = candidate->prepared_frame_1a4->flags_50;
+    const unsigned flags = candidate->prepared_frame->flags_50;
     if ((flags & 0x00400000) != 0) {
         if ((flags & 0x00040000) == 0) {
             if (fighter->bullet_invulnerable_time != 0 ||
-                (fighter->frame_158->flags_4c & 0x4000) != 0) {
+                (fighter->collision_frame->flags_4c & 0x4000) != 0) {
                 return;
             }
         }
     } else if (fighter->melee_invulnerable_time != 0 ||
-               (fighter->frame_158->flags_4c & 0x2000) != 0) {
+               (fighter->collision_frame->flags_4c & 0x2000) != 0) {
         return;
     }
 
     int overlap;
     if ((flags & 0x80) != 0) {
         if (fighter->grab_invulnerable_time != 0 ||
-            (fighter->frame_158->flags_4c & 0x1800) != 0) {
+            (fighter->collision_frame->flags_4c & 0x1800) != 0) {
             return;
         }
         overlap = test_group_a_against_primary_box(
@@ -52,7 +52,7 @@ void CollisionContext::resolve_attack_candidate_against_fighter(
     }
 
     fighter->hit_by_melee = static_cast<unsigned char>(
-        ~(candidate->prepared_frame_1a4->flags_50 >> 22) & 1);
+        ~(candidate->prepared_frame->flags_50 >> 22) & 1);
     if (try_frame_flag_pair_outcome(candidate, fighter)) {
         return;
     }

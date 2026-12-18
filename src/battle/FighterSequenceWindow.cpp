@@ -30,7 +30,7 @@ void Fighter::dispatch_indexed_sequence_window(
         return;
 
     FighterSequenceDeque &sequence =
-        *reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c);
+        *reinterpret_cast<FighterSequenceDeque *>(&hand);
     FighterSequenceDeque::iterator iterator =
         sequence.begin() + relative_index;
 
@@ -60,7 +60,7 @@ void Fighter::dispatch_indexed_sequence_window(
         iterator = sequence.erase(iterator);
     }
 
-    hand_count = static_cast<signed char>(sequence_controller_55c.live_count);
+    hand_count = static_cast<signed char>(hand.live_count);
 }
 
 } // namespace th105

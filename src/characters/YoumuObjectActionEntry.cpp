@@ -53,9 +53,9 @@ public:
     unsigned char unknown_14a[2];
     short frame_duration;
     unsigned char unknown_14e[2];
-    AnimationSequenceFrame *frame_150;
-    YoumuObjectAuxRendererView *aux_renderer_154;
-    AnimationSequenceFrame *frame_158;
+    AnimationSequenceFrame *render_frame;
+    YoumuObjectAuxRendererView *aux_sprite;
+    AnimationSequenceFrame *collision_frame;
     AnimationSequenceBlock *sequence_block;
     AnimationSequenceMap *action_tree;
     unsigned int *wave_handles;
@@ -113,7 +113,7 @@ public:
 typedef char YoumuObjectActionEntry_action_offset[
     offsetof(YoumuObjectActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char YoumuObjectActionEntry_frame_offset[
-    offsetof(YoumuObjectActionEntryView, frame_150) == 0x150 ? 1 : -1];
+    offsetof(YoumuObjectActionEntryView, render_frame) == 0x150 ? 1 : -1];
 typedef char YoumuObjectActionEntry_phase_offset[
     offsetof(YoumuObjectActionEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char YoumuObjectActionEntry_heading_offset[
@@ -399,11 +399,11 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_state.scale_y = scaled_y + 0.1f;
             reinterpret_cast<AnimationAuxiliarySpriteOwnerView *>(this)->
                 replace_auxiliary_sprite(991);
-            aux_renderer_154->scale_x = 10.0f;
-            aux_renderer_154->scale_y = 10.0f;
-            aux_renderer_154->position_x = sprite_state.position_x;
-            aux_renderer_154->position_y = sprite_state.position_y;
-            aux_renderer_154->facing = sprite_state.facing;
+            aux_sprite->scale_x = 10.0f;
+            aux_sprite->scale_y = 10.0f;
+            aux_sprite->position_x = sprite_state.position_x;
+            aux_sprite->position_y = sprite_state.position_y;
+            aux_sprite->facing = sprite_state.facing;
         }
         if (sequence_index == 4)
             remaining_hits = 1;
@@ -548,11 +548,11 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_state.scale_y = scaled_y + 0.1f;
             reinterpret_cast<AnimationAuxiliarySpriteOwnerView *>(this)->
                 replace_auxiliary_sprite(991);
-            aux_renderer_154->scale_x = 10.0f;
-            aux_renderer_154->scale_y = 10.0f;
-            aux_renderer_154->position_x = sprite_state.position_x;
-            aux_renderer_154->position_y = sprite_state.position_y;
-            aux_renderer_154->facing = sprite_state.facing;
+            aux_sprite->scale_x = 10.0f;
+            aux_sprite->scale_y = 10.0f;
+            aux_sprite->position_x = sprite_state.position_x;
+            aux_sprite->position_y = sprite_state.position_y;
+            aux_sprite->facing = sprite_state.facing;
         }
         if (sequence_index == 4)
             remaining_hits = 1;

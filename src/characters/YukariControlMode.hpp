@@ -68,7 +68,7 @@ public:
     unsigned char pad_178[0x3e2];
     signed char hand_count;
     unsigned char pad_55b[0x1];
-    unsigned char sequence_55c[0x14];
+    unsigned char hand[0x14];
     unsigned char pad_570[0x144];
     int input_horizontal;
     int input_vertical;
@@ -120,7 +120,7 @@ YUKARI_CTRL_CHECK(YukariControlModeView, opponent, 0x170);
 YUKARI_CTRL_CHECK(YukariControlModeView, health, 0x174);
 YUKARI_CTRL_CHECK(YukariControlModeView, max_health, 0x176);
 YUKARI_CTRL_CHECK(YukariControlModeView, hand_count, 0x55a);
-YUKARI_CTRL_CHECK(YukariControlModeView, sequence_55c, 0x55c);
+YUKARI_CTRL_CHECK(YukariControlModeView, hand, 0x55c);
 YUKARI_CTRL_CHECK(YukariControlModeView, input_horizontal, 0x6b4);
 YUKARI_CTRL_CHECK(YukariControlModeView, command_724, 0x724);
 YUKARI_CTRL_CHECK(YukariControlModeView, control_word_0, 0x764);

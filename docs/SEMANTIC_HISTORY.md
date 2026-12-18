@@ -515,3 +515,17 @@ qualified member or in another role; trying the remaining 192 broke the
 build where the stem was a method of the same class (`start`, `transition`)
 or a parameter (`path`), so they stay for review. The pass now also counts a
 class's methods when it checks for collisions.
+
+### Collision boxes, hand and object manager — 2026-12-18
+
+`CollisionPreparation.cpp` builds the prepared hurt boxes at +0x1B4, attack
+boxes at +0x204, their rotated shapes at +0x254/+0x2A4, the collision box at
++0x2F4 and pointer tables at +0x304/+0x318/+0x32C; the collision code's own
+views now use those names (`hurt_boxes`, `attack_boxes`, `attack_box_shapes`,
+`hurt_box_shapes`, `collision_box`, `*_ptrs`) and the canonical
+`collision_frame`, `prepared_frame`, `render_frame`, `aux_sprite` and
+`related_object`. The deque of card records at +0x55C that `reduce_card_gauge`
+advances is `hand`; the owned-object manager at +0x658 is `object_manager`.
+
+Oracles: every game function body is unchanged; the affected units outside
+the game link replay exact.

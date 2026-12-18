@@ -65,7 +65,7 @@ public:
     unsigned char unknown_174[0x3e6];
     signed char hand_count;
     signed char hand_size;
-    FighterSequenceController sequence_controller_55c;
+    FighterSequenceController hand;
     unsigned char unknown_570[0x144];
     int input_horizontal;
     int input_vertical;
@@ -95,7 +95,7 @@ public:
 typedef char UdongeControl_action_offset[
     offsetof(UdongeControlModeView, current_action) == 0x13c ? 1 : -1];
 typedef char UdongeControl_sequence_offset[
-    offsetof(UdongeControlModeView, sequence_controller_55c) == 0x55c ? 1 : -1];
+    offsetof(UdongeControlModeView, hand) == 0x55c ? 1 : -1];
 typedef char UdongeControl_policy_offset[
     offsetof(UdongeControlModeView, control_word_0) == 0x764 ? 1 : -1];
 typedef char UdongeControl_motion_offset[
@@ -128,7 +128,7 @@ void UdongeControlModeView::update_control_mode()
     }
 
     if (hand_count >= 1) {
-        int record_id = sequence_controller_55c.entry_at_checked(0)->record_id_00;
+        int record_id = hand.entry_at_checked(0)->record_id_00;
         if (record_id <= 11) {
             if (record_id < 8) {
                 switch (record_id) {

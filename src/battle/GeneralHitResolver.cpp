@@ -12,22 +12,22 @@ void CollisionContext::resolve_general_attack_hit(
     AttackCandidate *candidate,
     Fighter *fighter)
 {
-    AttackCandidateFrame *frame = candidate->prepared_frame_1a4;
+    AttackCandidateFrame *frame = candidate->prepared_frame;
     bool boosted_path = false;
 
     if (static_cast<signed char>(
             is_state_13c_in_32_95(fighter)) == 0 &&
         fighter->field_4a4 == 0) {
-        reset_hit_exchange_scratch(candidate->owner_16c, fighter);
+        reset_hit_exchange_scratch(candidate->related_object, fighter);
     }
 
     if (fighter->threshold_scale_4c4 != 0.0f) {
         double increment;
         unsigned current_flags;
-        if ((candidate->prepared_frame_1a4->flags_50 & 0x20) != 0) {
+        if ((candidate->prepared_frame->flags_50 & 0x20) != 0) {
             increment = static_cast<float>(frame->threshold_increment);
         } else {
-            current_flags = fighter->frame_158->flags_4c;
+            current_flags = fighter->collision_frame->flags_4c;
             if ((current_flags & 0x80) != 0) {
                 goto threshold_done;
             }
@@ -52,21 +52,21 @@ threshold_done:
         fighter->value_4a0 = 0;
         fighter->limit += frame->result_accumulator_increment;
         fighter->field_4a4 = 0;
-        candidate->owner_16c->combo_limit = fighter->limit;
+        candidate->related_object->combo_limit = fighter->limit;
         reinterpret_cast<FighterActionScratch *>(
             reinterpret_cast<unsigned char *>(fighter) + 4)
             ->reset_fighter_action_scratch();
 
         bool boost_gate =
-            (fighter->frame_158->flags_4c & 0x40) != 0 ||
+            (fighter->collision_frame->flags_4c & 0x40) != 0 ||
             (fighter->gate_4e6 != 0 &&
-             candidate->owner_16c->combo_hits == 0);
+             candidate->related_object->combo_hits == 0);
         if (get_game_mode() == GAME_MODE_PRACTICE &&
             *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_battle_input_gate) + 0x24) == 0 &&
-            candidate->owner_16c->combo_hits == 0) {
+            candidate->related_object->combo_hits == 0) {
             boost_gate = true;
         }
-        if ((candidate->prepared_frame_1a4->flags_50 & 0x400) != 0 && boost_gate) {
+        if ((candidate->prepared_frame->flags_50 & 0x400) != 0 && boost_gate) {
             boosted_path = true;
             ++action_bias;
             if (action_bias > 3) {
@@ -78,7 +78,7 @@ threshold_done:
             unsigned short action = frame->action_code;
             selected_action = action == 0x46 ? 0x47 : action;
         } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
-                   (fighter->frame_158->flags_4c & 4) == 0) {
+                   (fighter->collision_frame->flags_4c & 4) == 0) {
             unsigned short action = frame->alternate_action_code;
             if (action != 0) {
                 if (boosted_path) {
@@ -89,12 +89,12 @@ threshold_done:
                     selected_action = action;
                     goto action_decided;
                 }
-            } else if ((fighter->frame_158->flags_4c & 1) != 0) {
-                if ((candidate->prepared_frame_1a4->flags_50 & 1) != 0)
+            } else if ((fighter->collision_frame->flags_4c & 1) != 0) {
+                if ((candidate->prepared_frame->flags_50 & 1) != 0)
                     selected_action = static_cast<unsigned short>(action_bias + 0x38);
                 else
                     selected_action = static_cast<unsigned short>(action_bias + 0x32);
-            } else if ((fighter->frame_158->flags_4c & 2) != 0) {
+            } else if ((fighter->collision_frame->flags_4c & 2) != 0) {
                 selected_action = static_cast<unsigned short>(action_bias + 0x3e);
             }
         } else {
@@ -110,7 +110,7 @@ threshold_done:
     } else {
         candidate->collision_result = 7;
         fighter->limit += frame->result_accumulator_increment;
-        candidate->owner_16c->combo_limit = fighter->limit;
+        candidate->related_object->combo_limit = fighter->limit;
         fighter->field_4a4 = 0x14;
     }
 
@@ -131,12 +131,12 @@ action_decided:
 
     short hit_quantity;
     if (boosted_path) {
-        candidate->owner_16c->combo_modifiers |= 0x20;
+        candidate->related_object->combo_modifiers |= 0x20;
         fighter->hit_velocity_x = frame->response_3c * 1.5;
         fighter->hit_velocity_y = frame->response_40 * 1.5;
         fighter->untech_time = static_cast<short>(
             ((frame->boosted_response_quantity * 3) / 2) *
-            candidate->owner_16c->combo_rate);
+            candidate->related_object->combo_rate);
         hit_quantity = static_cast<short>(
             (static_cast<short>(candidate->calculate_descriptor_scaled_quantity_1c()) * 4) / 3);
         emit_effect_at_collision_center(0x36, candidate->facing);
@@ -145,33 +145,33 @@ action_decided:
         fighter->hit_velocity_y = frame->response_40;
         fighter->untech_time = static_cast<short>(
             frame->boosted_response_quantity *
-            candidate->owner_16c->combo_rate);
+            candidate->related_object->combo_rate);
         hit_quantity = static_cast<short>(
             candidate->calculate_descriptor_scaled_quantity_1c());
     }
 
     // Native low-16-bit resource quantity is distinct from hit_quantity.
     short resource_amount = static_cast<short>(
-        candidate->owner_16c->card_gain_multiplier *
+        candidate->related_object->card_gain_multiplier *
             frame->owner_capped_counter_quantity);
-    candidate->owner_16c->add_card_gauge(static_cast<unsigned short>(resource_amount));
-    if (candidate->owner_16c->scale_4d8 > 0.0f) {
+    candidate->related_object->add_card_gauge(static_cast<unsigned short>(resource_amount));
+    if (candidate->related_object->scale_4d8 > 0.0f) {
         float resource_quantity = static_cast<float>(resource_amount);
         deferred_7c[fighter->player_index] += static_cast<short>(
-            resource_quantity * candidate->owner_16c->scale_4d8);
+            resource_quantity * candidate->related_object->scale_4d8);
     } else {
         fighter->add_card_gauge(hit_quantity / 20);
     }
 
-    ++candidate->owner_16c->combo_hits;
-    candidate->owner_16c->combo_rate *=
+    ++candidate->related_object->combo_hits;
+    candidate->related_object->combo_rate *=
         static_cast<float>(frame->owner_multiplier_per) / 1000.0;
-    candidate->owner_16c->combo_modifiers |= frame->owner_flag_bits;
-    candidate->owner_16c->combo_damage += hit_quantity;
-    if (candidate->owner_16c->factor_4d4 > 0.0f) {
-        deferred_74[candidate->owner_16c->player_index] +=
+    candidate->related_object->combo_modifiers |= frame->owner_flag_bits;
+    candidate->related_object->combo_damage += hit_quantity;
+    if (candidate->related_object->factor_4d4 > 0.0f) {
+        deferred_74[candidate->related_object->player_index] +=
             static_cast<short>(
-                hit_quantity * candidate->owner_16c->factor_4d4);
+                hit_quantity * candidate->related_object->factor_4d4);
     }
 
     fighter->round_damage += hit_quantity;

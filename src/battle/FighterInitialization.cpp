@@ -106,7 +106,7 @@ void Fighter::initialize_fighter_battle_state()
         reinterpret_cast<CInputManager *>(
             *reinterpret_cast<void **>(input_binding))->reset_counters();
     }
-    reinterpret_cast<OwnedManagerInitializationView *>(owned_manager_658)
+    reinterpret_cast<OwnedManagerInitializationView *>(object_manager)
         ->reset_08();
 
     input_horizontal = 0;
@@ -224,23 +224,23 @@ void Fighter::initialize_fighter_battle_state()
         hand_size = static_cast<signed char>(
             spell_lookup_4f0.selection_ids.size());
         hand_count = 0;
-        reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();
+        reinterpret_cast<FighterSequenceDeque *>(&hand)->clear();
         for (int i = 0; i < hand_size; ++i) {
             prepare_next_spell_sequence_entry();
         }
 
         FighterSequenceSlot *front =
-            checked_front_sequence_slot(&sequence_controller_55c);
+            checked_front_sequence_slot(&hand);
         const int first_id = front->record_id_00;
         SpellRecordView *record =
             lookup->find_local_then_common_spell_record(first_id);
         health = max_health = record->value_1e;
         store_byte(this, 0x6a2, 0);
 
-        front = checked_front_sequence_slot(&sequence_controller_55c);
+        front = checked_front_sequence_slot(&hand);
         if (front->record_id_00 < 200) {
             const FighterSequenceSlot &selected =
-                (*reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c))[0];
+                (*reinterpret_cast<FighterSequenceDeque *>(&hand))[0];
             const int selected_id = selected.record_id_00;
             record = lookup->find_local_then_common_spell_record(selected_id);
             post_advance_value = record->value_3c;
@@ -257,7 +257,7 @@ void Fighter::initialize_fighter_battle_state()
     spell_lookup_4f0.set_sequence_mode(1);
     hand_size = 5;
     hand_count = 0;
-    reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();
+    reinterpret_cast<FighterSequenceDeque *>(&hand)->clear();
     store_byte(this, 0x6a2, 0);
     statistic_candidate = -1;
     post_advance_value = -1;

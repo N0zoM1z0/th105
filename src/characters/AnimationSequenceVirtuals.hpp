@@ -58,9 +58,9 @@ public:
     unsigned char unknown_14a[0x02];
     short frame_duration;
     unsigned char unknown_14e[0x02];
-    AnimationSequenceFrame *frame_150;
+    AnimationSequenceFrame *render_frame;
     void *unknown_154;
-    AnimationSequenceFrame *frame_158;
+    AnimationSequenceFrame *collision_frame;
     AnimationSequenceBlock *sequence_block;
     AnimationSequenceMap *action_tree;
     unsigned *wave_handles;
@@ -77,7 +77,7 @@ typedef char AnimationSequenceBlock_size_must_be_0x20[
 typedef char AnimationSequenceObject_action_offset_must_be_0x13c[
     offsetof(AnimationSequenceObjectView, current_action) == 0x13c ? 1 : -1];
 typedef char AnimationSequenceObject_frame_offset_must_be_0x150[
-    offsetof(AnimationSequenceObjectView, frame_150) == 0x150 ? 1 : -1];
+    offsetof(AnimationSequenceObjectView, render_frame) == 0x150 ? 1 : -1];
 typedef char AnimationSequenceObject_tree_offset_must_be_0x160[
     offsetof(AnimationSequenceObjectView, action_tree) == 0x160 ? 1 : -1];
 typedef char AnimationSequenceObject_related_offset_must_be_0x170[

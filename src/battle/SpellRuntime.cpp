@@ -16,7 +16,7 @@ extern "C" void __cdecl _invalid_parameter_noinfo(void);
 static inline std::deque<FighterSequenceSlot> &sequence_queue(Fighter *fighter)
 {
     return reinterpret_cast<std::deque<FighterSequenceSlot> &>(
-        fighter->sequence_controller_55c);
+        fighter->hand);
 }
 
 bool Fighter::is_front_sequence_entry_ready_55a(signed char index)
@@ -117,7 +117,7 @@ extern unsigned g_spell_texture_upload_state;
 
 void Fighter::prepare_next_spell_sequence_entry()
 {
-    if (static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&sequence_controller_55c)->size()) >= hand_size ||
+    if (static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&hand)->size()) >= hand_size ||
         spell_lookup_4f0.selection_ids.size() == 0)
         return;
     card_gauge=0;
@@ -133,8 +133,8 @@ void Fighter::prepare_next_spell_sequence_entry()
             record->card_texture_handle,0,0,
             g_spell_texture_load_state,g_spell_texture_upload_state);
     reinterpret_cast<std::deque<FighterSequenceSlot> *>(
-        &sequence_controller_55c)->push_back(sequence_record);
-    hand_count=static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&sequence_controller_55c)->size());
+        &hand)->push_back(sequence_record);
+    hand_count=static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&hand)->size());
 }
 
 } // namespace th105

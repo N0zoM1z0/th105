@@ -20,9 +20,9 @@ int AnimationSequenceObjectView::apply_sequence_frame()
 {
     AnimationSequenceBlock *const block = sequence_block;
     unsigned int const index = static_cast<unsigned int>(frame_index);
-    frame_150 = frame_158 = &block->records[index];
+    render_frame = collision_frame = &block->records[index];
     frame_timer = 0;
-    frame_duration = static_cast<short>(frame_150->duration_bits);
+    frame_duration = static_cast<short>(render_frame->duration_bits);
     return apply_current_frame();
 }
 

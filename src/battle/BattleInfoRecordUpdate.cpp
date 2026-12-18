@@ -109,7 +109,7 @@ void BattleInfoRecordF8::update_runtime()
     if (sequence_fighter->hand_count != 0) {
         typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
         const NativeSequenceDeque *sequence = reinterpret_cast<const NativeSequenceDeque *>(
-            &sequence_fighter->sequence_controller_55c);
+            &sequence_fighter->hand);
         // Indexed iterator access retains the native offset-range validation.
         visible_count = (sequence->begin() + 0)->field_02;
         if (fighter_18->weather == 2 && visible_count > 1)

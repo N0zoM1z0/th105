@@ -69,7 +69,7 @@ struct AttackCandidate {
     PatRecord88 *collision_frame;
     unsigned char unknown_15c[0x0c];
     Fighter *owner_fighter;
-    Fighter *owner_16c;
+    Fighter *related_object;
     Fighter *related_fighter_170;
     unsigned char unknown_174[0x08];
     signed char skill_index;
@@ -81,7 +81,7 @@ struct AttackCandidate {
     unsigned char unknown_188[0x18];
     unsigned char prepared_remaining_hits;
     unsigned char unknown_1a1[3];
-    AttackCandidateFrame *prepared_frame_1a4;
+    AttackCandidateFrame *prepared_frame;
 
     float calculate_forwarded_quantity();
     float calculate_base_hit_quantity();
@@ -102,9 +102,9 @@ struct CollisionObject {
     unsigned char unknown_000[0x104];
     signed char facing;
     unsigned char unknown_105[0x53];
-    CollisionObjectFrame50 *frame_158;
+    CollisionObjectFrame50 *collision_frame;
     unsigned char unknown_15c[0x10];
-    void *owner_16c;
+    void *related_object;
     void *opponent;
     short health;
     unsigned char unknown_176[0x0a];
@@ -118,7 +118,7 @@ struct CollisionObject {
     unsigned char unknown_18a[0x16];
     unsigned char prepared_remaining_hits;
     unsigned char unknown_1a1[0x03];
-    CollisionObjectFrame4c *prepared_frame_1a4;
+    CollisionObjectFrame4c *prepared_frame;
     CollisionObjectClashFrame *prepared_sequence;
 };
 
@@ -130,7 +130,7 @@ typedef char CollisionObject_hit_budget_offsets[
 typedef char CollisionObject_hitstop_offset[
     offsetof(CollisionObject, hit_stop) == 0x186 ? 1 : -1];
 typedef char CollisionObject_prepared_frame_offset[
-    offsetof(CollisionObject, prepared_frame_1a4) == 0x1a4 ? 1 : -1];
+    offsetof(CollisionObject, prepared_frame) == 0x1a4 ? 1 : -1];
 
 struct ByteStrideRange {
     unsigned char unknown_00[0x04];
@@ -167,7 +167,7 @@ struct Fighter {
     EventSubobject130 environment;
     short current_action;
     unsigned char unknown_13e[0x1a];
-    FighterFrame *frame_158;
+    FighterFrame *collision_frame;
     unsigned char unknown_15c[0x14];
     Fighter *opponent;
     short health;
@@ -238,7 +238,7 @@ struct Fighter {
     short card_gauge;
     signed char hand_count;
     signed char hand_size;
-    FighterSequenceController sequence_controller_55c;
+    FighterSequenceController hand;
     unsigned char unknown_570[0x94];
     signed char skill_levels[0x20];
     unsigned char unknown_624[0x28];
@@ -247,7 +247,7 @@ struct Fighter {
     unsigned char unknown_654;
     unsigned char statistic_enable_655;
     unsigned char unknown_656[0x02];
-    void *owned_manager_658;
+    void *object_manager;
     unsigned char unknown_65c[0x48];
     float body_overlap_x;
     float body_overlap_y;
@@ -343,7 +343,7 @@ typedef char Fighter_spell_owner_layout[
     sizeof(SpellDataOwner) == 0x68 &&
     offsetof(Fighter, spell_lookup_4f0) == 0x4f0 &&
     offsetof(Fighter, card_gauge) == 0x558 &&
-    offsetof(Fighter, sequence_controller_55c) == 0x55c ? 1 : -1];
+    offsetof(Fighter, hand) == 0x55c ? 1 : -1];
 
 bool __fastcall update_fighter_facing_from_other_x(Fighter *fighter);
 

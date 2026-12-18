@@ -23,7 +23,7 @@ struct CpuActionPolicyView {
     unsigned char unknown_184[0x3d6];
     signed char hand_count;
     signed char hand_size;
-    unsigned char sequence_controller_55c[0x158];
+    unsigned char hand[0x158];
     int input_horizontal;
     int input_vertical;
     int input_a;

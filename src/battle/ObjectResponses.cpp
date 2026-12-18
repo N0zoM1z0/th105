@@ -6,7 +6,7 @@ bool CollisionContext::try_group_a_vs_group_b_interaction(
     CollisionObject *source,
     CollisionObject *other)
 {
-    if ((other->frame_158->flags_4c & 0x40) == 0) {
+    if ((other->collision_frame->flags_4c & 0x40) == 0) {
         return false;
     }
     if (!test_group_a_against_group_b(source, other)) {
@@ -15,11 +15,11 @@ bool CollisionContext::try_group_a_vs_group_b_interaction(
 
     source->collision_result = 9;
     source->remaining_hits = source->prepared_remaining_hits - 1;
-    source->hit_stop = source->prepared_frame_1a4->source_hitstop;
-    other->health -= source->prepared_frame_1a4->quantity_1c;
-    dispatch_indexed_event(source->prepared_frame_1a4->indexed_event);
+    source->hit_stop = source->prepared_frame->source_hitstop;
+    other->health -= source->prepared_frame->quantity_1c;
+    dispatch_indexed_event(source->prepared_frame->indexed_event);
     emit_effect_at_collision_center(
-        source->prepared_frame_1a4->effect,
+        source->prepared_frame->effect,
         static_cast<unsigned char>(source->facing));
     reset_collision_extents();
     return true;
@@ -29,10 +29,10 @@ bool CollisionContext::try_group_b_pair_response(
     CollisionObject *source,
     CollisionObject *other)
 {
-    if ((source->prepared_frame_1a4->flags_4c & 0x80000) == 0) {
+    if ((source->prepared_frame->flags_4c & 0x80000) == 0) {
         return false;
     }
-    if ((other->frame_158->flags_50 & 0x20000) != 0) {
+    if ((other->collision_frame->flags_50 & 0x20000) != 0) {
         return false;
     }
     if (other->gate_189 != 0) {
@@ -43,7 +43,7 @@ bool CollisionContext::try_group_b_pair_response(
     }
 
     other->facing = -other->facing;
-    other->owner_16c = source->owner_16c;
+    other->related_object = source->related_object;
     other->opponent = source->opponent;
     ++source->counter_188;
     ++other->counter_188;

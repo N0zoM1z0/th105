@@ -48,7 +48,7 @@ public:
     unsigned char unknown_174[0x3e6];
     signed char hand_count;
     signed char hand_size;
-    FighterSequenceController sequence_controller_55c;
+    FighterSequenceController hand;
     unsigned char unknown_570[0x144];
     int input_horizontal;
     int input_vertical;
@@ -76,7 +76,7 @@ public:
 typedef char YoumuControl_action_offset[
     offsetof(YoumuControlModeView, current_action) == 0x13c ? 1 : -1];
 typedef char YoumuControl_sequence_offset[
-    offsetof(YoumuControlModeView, sequence_controller_55c) == 0x55c ? 1 : -1];
+    offsetof(YoumuControlModeView, hand) == 0x55c ? 1 : -1];
 typedef char YoumuControl_control_offset[
     offsetof(YoumuControlModeView, input_horizontal) == 0x6b4 ? 1 : -1];
 typedef char YoumuControl_policy_offset[
@@ -112,7 +112,7 @@ void YoumuControlModeView::update_control_mode()
     }
 
     if (hand_count >= 1) {
-        const short record_id = sequence_controller_55c.entry_at_checked(0)->record_id_00;
+        const short record_id = hand.entry_at_checked(0)->record_id_00;
         switch (record_id) {
     case 0:
     case 1:

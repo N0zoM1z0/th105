@@ -5,5 +5,5 @@ Alice::Alice(const th105::MatchSetup::Side *setup)
     : CharacterEx(setup)
 {
     battle_y_offset = -6.0f;
-    owned_manager_658 = new CharacterObjectManager<Alice, AliceObject>(this);
+    object_manager = new CharacterObjectManager<Alice, AliceObject>(this);
 }

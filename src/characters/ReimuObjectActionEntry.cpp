@@ -52,9 +52,9 @@ public:
     unsigned char unknown_14a[2];
     short frame_duration;
     unsigned char unknown_14e[2];
-    AnimationSequenceFrame *frame_150;
-    void *aux_renderer_154;
-    AnimationSequenceFrame *frame_158;
+    AnimationSequenceFrame *render_frame;
+    void *aux_sprite;
+    AnimationSequenceFrame *collision_frame;
     AnimationSequenceBlock *sequence_block;
     AnimationSequenceMap *action_tree;
     unsigned int *wave_handles;

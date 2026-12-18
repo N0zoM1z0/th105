@@ -4,7 +4,7 @@ namespace th105 {
 
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action == 700 || current_action == 0)
-#define FRONT (*reinterpret_cast<YukariControlSequenceView *>(sequence_55c)->at(0))
+#define FRONT (*reinterpret_cast<YukariControlSequenceView *>(hand)->at(0))
 
 void YukariControlModeView::update_control_mode()
 {

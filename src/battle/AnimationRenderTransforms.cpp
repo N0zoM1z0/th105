@@ -16,7 +16,7 @@ using namespace th105;
 
 void AnimationObject::prepare_render_transform()
 {
-    AnimationRenderFrame *const frame = static_cast<AnimationRenderFrame *>(frame_150);
+    AnimationRenderFrame *const frame = static_cast<AnimationRenderFrame *>(render_frame);
     const float &pivot_x = frame->pivot_x_04;
     const float &pivot_y = frame->pivot_y_06;
 
@@ -59,7 +59,7 @@ void AnimationObject::render_to_battle_scene()
     if (!flag_005)
         return;
 
-    AnimationRenderFrame *const frame = static_cast<AnimationRenderFrame *>(frame_150);
+    AnimationRenderFrame *const frame = static_cast<AnimationRenderFrame *>(render_frame);
     const float &pivot_x = frame->pivot_x_04;
     const float &pivot_y = frame->pivot_y_06;
 

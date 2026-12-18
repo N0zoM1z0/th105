@@ -20,16 +20,16 @@ typedef char sequence_deque_extent[
 // reproduce the native checked-front/pop/push and generated cleanup structure.
 unsigned char Fighter::rotate_front_spell_sequence_entry_to_back()
 {
-    unsigned count = sequence_controller_55c.live_count;
+    unsigned count = hand.live_count;
     if (count > 0) {
         std::deque<SequenceRotateCard> &cards =
             *reinterpret_cast<std::deque<SequenceRotateCard> *>(
-                &sequence_controller_55c);
+                &hand);
         SequenceRotateCard card = cards.front();
         cards.pop_front();
         cards.push_back(card);
         unsigned char updated_count = static_cast<unsigned char>(
-            sequence_controller_55c.live_count);
+            hand.live_count);
         hand_count = static_cast<signed char>(updated_count);
         return updated_count;
     }
