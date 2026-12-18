@@ -670,10 +670,11 @@ listed the differences; each was settled by the instructions that read it.
 - `facing` (+0x104): signed, as in `AnimationObjectBase`. The command gates
   that compared it with `0xff` now compare with `-1`, and Yukari's gate
   compares `classify_fighter_x_boundary()` with it directly.
-- `Fighter::emit_fighter_effect_433cc0` takes the direction as
-  `unsigned char`, which is what the 26 views calling it already declared
-  and what `reduce_card_gauge` needs (it zero-extends `facing`). The wrapper
-  itself still compiles exact.
+- `Fighter::emit_fighter_effect_433cc0` takes `(short, float, float,
+  unsigned char, int)`, the types of the `EffectSink::emit_effect` call it
+  forwards to. `reduce_card_gauge` needs the byte direction (it
+  zero-extends `facing`), and the short effect code clears the binding
+  audit's three narrow-argument warnings. The wrapper still compiles exact.
 - `field_670` is `unsigned` in both.
 
 The full replay caught the `reduce_card_gauge` sign extension that the

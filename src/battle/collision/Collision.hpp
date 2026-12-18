@@ -302,7 +302,7 @@ struct Fighter {
     void add_card_gauge(short amount);
     void reduce_card_gauge(short amount);
     void emit_fighter_effect_433cc0(
-        int effect_code,
+        short effect_code,
         float x,
         float y,
         unsigned char direction,
