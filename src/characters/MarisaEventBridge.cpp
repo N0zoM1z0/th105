@@ -41,14 +41,14 @@ public:
     unsigned char unknown_13e[0x32];
     MarisaEventView *opponent;
     unsigned char unknown_174[0x5bc];
-    short event_counter_730;
-    short event_timer_732;
-    short event_value_734;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
     unsigned char unknown_736[0x23];
-    unsigned char event_flag_759;
+    unsigned char seal_aura_active;
     unsigned char unknown_75a[2];
-    int event_value_75c;
-    int event_value_760;
+    int seal_aura_period;
+    int seal_aura_duration;
 };
 
 typedef char MarisaEventView_state_13c_offset[
@@ -56,17 +56,17 @@ typedef char MarisaEventView_state_13c_offset[
 typedef char MarisaEventView_other_offset[
     offsetof(MarisaEventView, opponent) == 0x170 ? 1 : -1];
 typedef char MarisaEventView_event_counter_offset[
-    offsetof(MarisaEventView, event_counter_730) == 0x730 ? 1 : -1];
+    offsetof(MarisaEventView, work_short_0) == 0x730 ? 1 : -1];
 typedef char MarisaEventView_event_flag_offset[
-    offsetof(MarisaEventView, event_flag_759) == 0x759 ? 1 : -1];
+    offsetof(MarisaEventView, seal_aura_active) == 0x759 ? 1 : -1];
 
 unsigned char MarisaEventView::handle_event_bridge(int event_code)
 {
     switch (event_code) {
     case 1:
-        event_counter_730 = 640;
+        work_short_0 = 640;
         position_x = 100.0f;
-        event_timer_732 = 0;
+        work_short_1 = 0;
         // fall through
     case 2:
     case 11:
@@ -152,9 +152,9 @@ unsigned char MarisaEventView::handle_event_bridge(int event_code)
 
     case 103:
         event_subobject_130.announce_weather(1);
-        event_flag_759 = 1;
-        event_value_75c = 0;
-        event_value_760 = 180;
+        seal_aura_active = 1;
+        seal_aura_period = 0;
+        seal_aura_duration = 180;
         return false;
 
     case 105: {
@@ -168,7 +168,7 @@ unsigned char MarisaEventView::handle_event_bridge(int event_code)
     }
 
     case 107:
-        event_value_734 = 1;
+        work_short_2 = 1;
         return false;
 
     case 110:

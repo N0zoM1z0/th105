@@ -68,17 +68,17 @@ public:
     unsigned char unknown_4aa[0x15b];
     signed char field_605;
     unsigned char unknown_606[0x12a];
-    short field_730;
-    short field_732;
-    short field_734;
-    short field_736;
-    short field_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
-    float field_740;
+    float work_float_0;
+    float work_float_1;
     unsigned char unknown_744[0x8];
-    float field_74c;
-    unsigned char field_750;
+    float work_float_4;
+    unsigned char work_flag_0;
     unsigned char unknown_751[0x4f];
     short field_7a0;
     short field_7a2;
@@ -128,23 +128,23 @@ typedef char CheckYukari_field_4a8[
 typedef char CheckYukari_field_605[
     offsetof(YukariActionEntryView, field_605) == 0x605 ? 1 : -1];
 typedef char CheckYukari_field_730[
-    offsetof(YukariActionEntryView, field_730) == 0x730 ? 1 : -1];
+    offsetof(YukariActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckYukari_field_732[
-    offsetof(YukariActionEntryView, field_732) == 0x732 ? 1 : -1];
+    offsetof(YukariActionEntryView, work_short_1) == 0x732 ? 1 : -1];
 typedef char CheckYukari_field_734[
-    offsetof(YukariActionEntryView, field_734) == 0x734 ? 1 : -1];
+    offsetof(YukariActionEntryView, work_short_2) == 0x734 ? 1 : -1];
 typedef char CheckYukari_field_736[
-    offsetof(YukariActionEntryView, field_736) == 0x736 ? 1 : -1];
+    offsetof(YukariActionEntryView, work_short_3) == 0x736 ? 1 : -1];
 typedef char CheckYukari_field_738[
-    offsetof(YukariActionEntryView, field_738) == 0x738 ? 1 : -1];
+    offsetof(YukariActionEntryView, work_short_4) == 0x738 ? 1 : -1];
 typedef char CheckYukari_field_73c[
-    offsetof(YukariActionEntryView, field_73c) == 0x73c ? 1 : -1];
+    offsetof(YukariActionEntryView, work_float_0) == 0x73c ? 1 : -1];
 typedef char CheckYukari_field_740[
-    offsetof(YukariActionEntryView, field_740) == 0x740 ? 1 : -1];
+    offsetof(YukariActionEntryView, work_float_1) == 0x740 ? 1 : -1];
 typedef char CheckYukari_field_74c[
-    offsetof(YukariActionEntryView, field_74c) == 0x74c ? 1 : -1];
+    offsetof(YukariActionEntryView, work_float_4) == 0x74c ? 1 : -1];
 typedef char CheckYukari_field_750[
-    offsetof(YukariActionEntryView, field_750) == 0x750 ? 1 : -1];
+    offsetof(YukariActionEntryView, work_flag_0) == 0x750 ? 1 : -1];
 typedef char CheckYukari_field_7a0[
     offsetof(YukariActionEntryView, field_7a0) == 0x7a0 ? 1 : -1];
 typedef char CheckYukari_field_7a2[

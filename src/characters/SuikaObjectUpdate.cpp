@@ -897,7 +897,7 @@ void SuikaObjectUpdateView::update_action_state()
                         next_sequence_block();
                         return;
                     }
-                    if (owner_character->word_732 != 1) break;
+                    if (owner_character->work_short_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 0.0f;
@@ -950,7 +950,7 @@ void SuikaObjectUpdateView::update_action_state()
                         next_sequence_block();
                         return;
                     }
-                    if (owner_character->word_732 != 1) break;
+                    if (owner_character->work_short_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 1.0f;
@@ -994,7 +994,7 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         spawn_parented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
-                    if (owner_character->word_732 != 1) break;
+                    if (owner_character->work_short_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 2.0f;
@@ -1207,8 +1207,8 @@ void SuikaObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[0])*owner_character->field_73c+owner_character->position_x);
-                    position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[0])*owner_character->field_73c+owner_character->position_y+100.0);
+                    position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[0])*owner_character->work_float_0+owner_character->position_x);
+                    position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[0])*owner_character->work_float_0+owner_character->position_y+100.0);
                     if (sequence_time%8 == 0) {
                         float packet[3];
                         packet[0] = RF(360);
@@ -1216,7 +1216,7 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[2] = 1.0f;
                         spawn_unparented(817, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
-                    if (owner_character->field_73c <= 0.0f) {
+                    if (owner_character->work_float_0 <= 0.0f) {
                         retire();
                         return;
                     }
@@ -1860,7 +1860,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     position_x = owner_character->position_x-7*facing;
                                     position_y = static_cast<float>(owner_character->position_y+155.0);
                                 }
-                                if (sequence_time%3 == 0 && owner_character->word_730 <= 50) {
+                                if (sequence_time%3 == 0 && owner_character->work_short_0 <= 50) {
                                     float packet[3];
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(20))+80.0);
@@ -2057,7 +2057,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     position_x = owner_character->position_x-15*facing;
                                     position_y = static_cast<float>(owner_character->position_y+210.0);
                                 }
-                                if (sequence_time%3 == 0 && owner_character->word_730 <= 100) {
+                                if (sequence_time%3 == 0 && owner_character->work_short_0 <= 100) {
                                     float packet[3];
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(20))+80.0);
@@ -2087,7 +2087,7 @@ void SuikaObjectUpdateView::update_action_state()
                         position_x = opponent->position_x;
                         position_y = static_cast<float>(opponent->position_y+100.0);
                         if (opponent->current_action != 88) {
-                            if (ownerMode == 1 && owner_character->word_4b2 == 0)
+                            if (ownerMode == 1 && owner_character->weather_seal_time == 0)
                                 forward_hit_quantity(6250, 700, 1, 1);
                             else
                                 forward_hit_quantity(5000, 700, 1, 1);
@@ -4328,7 +4328,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 if (owner_character->current_action < 150 || owner_character->current_action > 158) {
                     next_sequence_block();
-                    owner_character->byte_751 = 0;
+                    owner_character->work_flag_1 = 0;
                 }
             }
             if (sequence_index == 1) {

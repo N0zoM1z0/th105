@@ -40,21 +40,21 @@ public:
     unsigned char unknown_13e[0x32];
     IkuEventView *opponent;
     unsigned char unknown_174[0x5bc];
-    short event_counter_730;
-    short event_timer_732;
-    short word_734;
-    short word_736;
-    short word_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[2];
-    float float_73c;
-    float float_740;
-    float float_744;
-    float float_748;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
     unsigned char unknown_74c[0x0d];
-    unsigned char event_flag_759;
+    unsigned char seal_aura_active;
     unsigned char unknown_75a[2];
-    int event_value_75c;
-    int event_value_760;
+    int seal_aura_period;
+    int seal_aura_duration;
     unsigned char unknown_764[0x0c];
     short word_770;
     unsigned char unknown_772[0x40];
@@ -63,8 +63,8 @@ public:
 };
 
 typedef char Iku_state_offset[offsetof(IkuEventView, current_action) == 0x13c ? 1 : -1];
-typedef char Iku_counter_offset[offsetof(IkuEventView, event_counter_730) == 0x730 ? 1 : -1];
-typedef char Iku_float_73c_offset[offsetof(IkuEventView, float_73c) == 0x73c ? 1 : -1];
+typedef char Iku_counter_offset[offsetof(IkuEventView, work_short_0) == 0x730 ? 1 : -1];
+typedef char Iku_float_73c_offset[offsetof(IkuEventView, work_float_0) == 0x73c ? 1 : -1];
 typedef char Iku_word_770_offset[offsetof(IkuEventView, word_770) == 0x770 ? 1 : -1];
 typedef char Iku_word_7b2_offset[offsetof(IkuEventView, word_7b2) == 0x7b2 ? 1 : -1];
 
@@ -75,22 +75,22 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
     switch (event_code) {
     case 1:
         position_x = 100.0f;
-        event_counter_730 = 640;
-        event_timer_732 = 0;
+        work_short_0 = 640;
+        work_short_1 = 0;
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(event_counter_730));
+        set_shared_second_target(1, static_cast<float>(work_short_0));
         g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
         g_shared_event_state.synchronize_targets();
         return false;
     case 2:
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(event_counter_730));
+        set_shared_second_target(1, static_cast<float>(work_short_0));
         g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
-        event_counter_730 -= 5;
-        if (event_counter_730 <= 0) {
-            ++event_timer_732;
-            event_counter_730 = 0;
-            if (event_timer_732 >= 60)
+        work_short_0 -= 5;
+        if (work_short_0 <= 0) {
+            ++work_short_1;
+            work_short_0 = 0;
+            if (work_short_1 >= 60)
                 return false;
         }
         return true;
@@ -161,9 +161,9 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
         return current_action != 700;
     case 103:
         event_subobject_130.announce_weather(13);
-        event_flag_759 = 1;
-        event_value_75c = 0;
-        event_value_760 = 180;
+        seal_aura_active = 1;
+        seal_aura_period = 0;
+        seal_aura_duration = 180;
         return false;
     case 105: {
         IkuEventView *const other = opponent;
@@ -185,15 +185,15 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
         color_green = 32;
         position_y = 640.0f;
         color_blue = 32;
-        float_740 = 100.0f;
-        event_counter_730 = 0;
+        work_float_1 = 100.0f;
+        work_short_0 = 0;
         set_action(780);
         return false;
     case 131:
-        event_counter_730 = 1;
+        work_short_0 = 1;
         return false;
     case 132:
-        event_counter_730 = 3;
+        work_short_0 = 3;
         return false;
     case 133:
         event_subobject_130.announce_weather(16);
@@ -214,15 +214,15 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
     case 138:
         position_x = 0.0f;
         set_action(0);
-        float_73c = 0.0f;
-        float_740 = 100.0f;
-        float_744 = 800.0f;
-        float_748 = 0.0f;
-        word_736 = 0;
-        word_734 = 0;
-        event_timer_732 = 0;
-        event_counter_730 = 0;
-        word_738 = 700;
+        work_float_0 = 0.0f;
+        work_float_1 = 100.0f;
+        work_float_2 = 800.0f;
+        work_float_3 = 0.0f;
+        work_short_3 = 0;
+        work_short_2 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_short_4 = 700;
         word_770 = 255;
         event_subobject_130.announce_weather(13);
         float_7b4 = 300.0f;
@@ -231,14 +231,14 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
     case 139:
         position_x = 1280.0f;
         set_action(700);
-        float_73c = 0.0f;
-        float_740 = 100.0f;
-        float_744 = 800.0f;
-        word_736 = 0;
-        word_734 = 0;
-        event_timer_732 = 0;
-        event_counter_730 = 0;
-        word_738 = 700;
+        work_float_0 = 0.0f;
+        work_float_1 = 100.0f;
+        work_float_2 = 800.0f;
+        work_short_3 = 0;
+        work_short_2 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_short_4 = 700;
         word_770 = 255;
         event_subobject_130.announce_weather(13);
         float_7b4 = 300.0f;

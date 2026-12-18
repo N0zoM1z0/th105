@@ -2494,7 +2494,7 @@ void YukariObjectUpdateView::update_action_state()
             }
             if (owner_character->current_action < 150 || owner_character->current_action > 158) {
                 next_sequence_block();
-                owner_character->byte_751 = 0;
+                owner_character->work_flag_1 = 0;
             }
         }
         if (sequence_index == 1) FADE(10, 10);

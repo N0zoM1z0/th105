@@ -15,19 +15,19 @@ void SuikaActionEntryView::initialize_action_entry()
         return;
 
     case 214:
-        field_736 = 0;
+        work_short_3 = 0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 72.0f;
-        field_73c = 9.0f;
-        field_74c = 0;
+        work_float_0 = 9.0f;
+        work_float_4 = 0;
         return;
 
     case 300:
     case 301:
-        field_750 = 1;
+        work_flag_0 = 1;
         if (landing_slide == 0) {
             zero_motion();
         }
@@ -40,7 +40,7 @@ void SuikaActionEntryView::initialize_action_entry()
         collision_result = 0;
         landing_slide = 0;
         remaining_hits = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 303:
@@ -49,7 +49,7 @@ void SuikaActionEntryView::initialize_action_entry()
         }
         collision_result = 0;
         remaining_hits = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 304:
@@ -57,7 +57,7 @@ void SuikaActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 305:
@@ -69,7 +69,7 @@ void SuikaActionEntryView::initialize_action_entry()
         return;
 
     case 306:
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -77,7 +77,7 @@ void SuikaActionEntryView::initialize_action_entry()
     case 307:
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -86,7 +86,7 @@ void SuikaActionEntryView::initialize_action_entry()
     case 308:
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 309:
@@ -98,12 +98,12 @@ void SuikaActionEntryView::initialize_action_entry()
         if (velocity_x < -8.0f) {
             velocity_x = -8.0f;
         }
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 310:
         velocity_x = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         collision_result = 0;
         remaining_hits = 99;
@@ -141,39 +141,39 @@ void SuikaActionEntryView::initialize_action_entry()
     case 400:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_flag_0 = 1;
         return;
 
     case 401:
         collision_result = 0;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 402:
         collision_result = 0;
         remaining_hits = 1;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 404:
     case 405:
     case 406:
         collision_result = 0;
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_flag_0 = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -182,7 +182,7 @@ void SuikaActionEntryView::initialize_action_entry()
     case 408:
         velocity_x = 10.0f;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         velocity_y = 0;
         remaining_hits = 3;
@@ -191,7 +191,7 @@ void SuikaActionEntryView::initialize_action_entry()
     case 409:
         landing_slide = 0;
         acceleration_y = 0.35f;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -201,9 +201,9 @@ void SuikaActionEntryView::initialize_action_entry()
     case 412:
         collision_result = 0;
         zero_motion();
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 414:
@@ -213,9 +213,9 @@ void SuikaActionEntryView::initialize_action_entry()
         collision_result = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 418:
@@ -229,14 +229,14 @@ void SuikaActionEntryView::initialize_action_entry()
 
     case 500:
     case 501:
-        field_750 = 1;
+        work_flag_0 = 1;
         skill_index = 0;
         zero_motion();
         collision_result = 0;
         landing_slide = 0;
         remaining_hits = 1;
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         return;
 
     case 505:
@@ -244,12 +244,12 @@ void SuikaActionEntryView::initialize_action_entry()
     case 507:
     case 508:
         skill_index = 4;
-        field_750 = 1;
+        work_flag_0 = 1;
         zero_motion();
         remaining_hits = 0;
         landing_slide = 0;
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         return;
 
@@ -262,7 +262,7 @@ void SuikaActionEntryView::initialize_action_entry()
         collision_result = 0;
         remaining_hits = 1;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 525:
@@ -272,7 +272,7 @@ void SuikaActionEntryView::initialize_action_entry()
         collision_result = 0;
         landing_slide = 0;
         remaining_hits = 1;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 530:
@@ -289,27 +289,27 @@ void SuikaActionEntryView::initialize_action_entry()
         skill_index = 2;
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 0;
         return;
 
     case 542:
         collision_result = 0;
         skill_index = 2;
         remaining_hits = 1;
-        field_750 = 0;
+        work_flag_0 = 0;
         return;
 
     case 545:
     case 546:
-        field_730 = 0;
+        work_short_0 = 0;
         skill_index = 6;
         collision_result = 0;
         zero_motion();
-        field_750 = 0;
+        work_flag_0 = 0;
         return;
 
     case 560:
@@ -317,7 +317,7 @@ void SuikaActionEntryView::initialize_action_entry()
         skill_index = 3;
         collision_result = 1;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 565:
@@ -325,19 +325,19 @@ void SuikaActionEntryView::initialize_action_entry()
         skill_index = 7;
         collision_result = 1;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 567:
         skill_index = 7;
         collision_result = 0;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -346,17 +346,17 @@ void SuikaActionEntryView::initialize_action_entry()
     case 599:
         collision_result = 1;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         return;
 
     case 600:
     case 650:
         collision_result = 1;
         zero_motion();
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 601:
@@ -367,16 +367,16 @@ void SuikaActionEntryView::initialize_action_entry()
         return;
 
     case 602:
-        field_730 = 0;
-        field_73c = 1;
+        work_short_0 = 0;
+        work_float_0 = 1;
         collision_result = 0;
         remaining_hits = 1;
         zero_motion();
         return;
 
     case 603:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 0;
         remaining_hits = 1;
         zero_motion();
@@ -384,8 +384,8 @@ void SuikaActionEntryView::initialize_action_entry()
 
     case 605:
     case 730:
-        field_730 = 0;
-        field_73c = 2;
+        work_short_0 = 0;
+        work_float_0 = 2;
         collision_result = 0;
         remaining_hits = 1;
         zero_motion();
@@ -400,12 +400,12 @@ void SuikaActionEntryView::initialize_action_entry()
     case 607:
         zero_motion();
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 608:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         remaining_hits = 0;
         collision_result = 0;
         zero_motion();
@@ -413,8 +413,8 @@ void SuikaActionEntryView::initialize_action_entry()
 
     case 610:
     case 611:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         return;
@@ -423,16 +423,16 @@ void SuikaActionEntryView::initialize_action_entry()
     case 615:
         collision_result = 1;
         zero_motion();
-        field_738 = 0;
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 613:
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 700:
@@ -463,21 +463,21 @@ void SuikaActionEntryView::initialize_action_entry()
         return;
 
     case 708:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = 0;
         return;
 
     case 709:
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 740:
-        field_73c = 0;
-        field_730 = 0;
-        field_740 = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_748 = 0;
+        work_float_0 = 0;
+        work_short_0 = 0;
+        work_float_1 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_float_3 = 0;
         remaining_hits = 0;
         collision_result = 0;
         zero_motion();
@@ -485,17 +485,17 @@ void SuikaActionEntryView::initialize_action_entry()
 
     case 751:
         zero_motion();
-        field_73c = 0;
+        work_float_0 = 0;
         remaining_hits = 0;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         return;
 
     case 795:
-        field_73c = 200.0f;
-        field_734 = 0;
+        work_float_0 = 200.0f;
+        work_short_2 = 0;
         dispatch_character_wave_handle(19);
         return;
 
@@ -503,7 +503,7 @@ void SuikaActionEntryView::initialize_action_entry()
     case 798: {
         float payload[3];
         velocity_y = 3.0f;
-        field_734 = 0;
+        work_short_2 = 0;
         acceleration_y = 0.1f;
         dispatch_character_wave_handle(19);
         for (float index = 0; index < 8.0f; index += 1.0f) {

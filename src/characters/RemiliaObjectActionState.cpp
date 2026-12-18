@@ -1231,7 +1231,7 @@ void RemiliaObjectUpdateView::update_action_state() {
                 scale_y = (1.0f - field_370) * D(0.8f) + D(0.2f);
                 field_370 *= D(0.95f);
                 if (owner_character->health <= 0) word_364 = 1;
-                if (owner_character->word_730 == 2) {
+                if (owner_character->work_short_0 == 2) {
                     word_364 = 1;
                     float payload[3];
                     payload[0] = spawn_params[0];
@@ -1328,7 +1328,7 @@ void RemiliaObjectUpdateView::update_action_state() {
         case 7:
             scale_y = scale_x = static_cast<float>(1.0f - field_370);
             field_370 *= D(0.95f);
-            if (owner_character->word_730 != 1 || owner_character->current_action != 741) word_364 = 1;
+            if (owner_character->work_short_0 != 1 || owner_character->current_action != 741) word_364 = 1;
             if (word_364 == 0) {
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;
@@ -1365,7 +1365,7 @@ void RemiliaObjectUpdateView::update_action_state() {
         }
         if (advance_frame()) {
             retire();
-            owner_character->byte_751 = 0;
+            owner_character->work_flag_1 = 0;
         }
         return;
 

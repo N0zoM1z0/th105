@@ -17,13 +17,13 @@ void IkuActionEntryView::initialize_action_entry()
     case 214:
         reinterpret_cast<IkuEntryScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
         velocity_x = 0;
-        field_736 = 0;
+        work_short_3 = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 95.0f;
-        field_73c = 10.0f;
-        field_74c = 0;
+        work_float_0 = 10.0f;
+        work_float_4 = 0;
         return;
 
     case 300:
@@ -45,7 +45,7 @@ void IkuActionEntryView::initialize_action_entry()
         collision_result = 0;
         landing_slide = 0;
         remaining_hits = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 304:
@@ -53,7 +53,7 @@ void IkuActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 305:
@@ -67,7 +67,7 @@ void IkuActionEntryView::initialize_action_entry()
 
     case 306:
         collision_result = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
         return;
 
@@ -75,20 +75,20 @@ void IkuActionEntryView::initialize_action_entry()
     case 308:
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 309:
         remaining_hits = 4;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 310:
         velocity_x = 0;
         collision_result = 0;
         velocity_y = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 99;
         acceleration_y = 0.5f;
         return;
@@ -104,14 +104,14 @@ void IkuActionEntryView::initialize_action_entry()
     case 402:
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 404:
     case 406:
         collision_result = 0;
         acceleration_y = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -122,7 +122,7 @@ void IkuActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         landing_slide = 0;
         collision_result = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 409:
@@ -130,69 +130,69 @@ void IkuActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         landing_slide = 0;
         collision_result = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 410:
         collision_result = 0;
         zero_motion();
-        field_736 = 0;
-        field_738 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 411:
         collision_result = 0;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 412:
         collision_result = 0;
         zero_motion();
-        field_736 = 0;
-        field_738 = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         return;
 
     case 414:
         acceleration_y = 0;
         collision_result = 0;
         velocity_x *= 0.2f;
-        field_736 = 0;
-        field_738 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         velocity_y *= 0.2f;
         return;
 
     case 415:
-        field_736 = 0;
+        work_short_3 = 0;
         acceleration_y = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         velocity_x *= 0.2f;
         collision_result = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         velocity_y *= 0.2f;
         return;
 
     case 416:
     case 417:
         acceleration_y = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         velocity_x *= 0.15f;
         collision_result = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         velocity_y *= 0.15f;
         return;
 
@@ -207,7 +207,7 @@ void IkuActionEntryView::initialize_action_entry()
         zero_motion();
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 4;
         return;
 
@@ -216,7 +216,7 @@ void IkuActionEntryView::initialize_action_entry()
         zero_motion();
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 6;
         return;
 
@@ -226,9 +226,9 @@ void IkuActionEntryView::initialize_action_entry()
         zero_motion();
         remaining_hits = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 520:
@@ -237,7 +237,7 @@ void IkuActionEntryView::initialize_action_entry()
         zero_motion();
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
         return;
 
@@ -248,7 +248,7 @@ void IkuActionEntryView::initialize_action_entry()
         remaining_hits = 0;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 540:
@@ -256,7 +256,7 @@ void IkuActionEntryView::initialize_action_entry()
         skill_index = 2;
         collision_result = 0;
         zero_motion();
-        field_750 = 0;
+        work_flag_0 = 0;
         return;
 
     case 545:
@@ -268,7 +268,7 @@ void IkuActionEntryView::initialize_action_entry()
 
     case 547:
         collision_result = 0;
-        field_750 = 0;
+        work_flag_0 = 0;
         skill_index = 2;
         remaining_hits = 1;
         return;
@@ -280,7 +280,7 @@ void IkuActionEntryView::initialize_action_entry()
         skill_index = 3;
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 565:
@@ -288,22 +288,22 @@ void IkuActionEntryView::initialize_action_entry()
         skill_index = 7;
         collision_result = 0;
         zero_motion();
-        field_734 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_2 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 567:
     case 568:
         skill_index = 7;
-        field_734 = 0;
+        work_short_2 = 0;
         acceleration_y = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         velocity_x *= 0.2f;
         collision_result = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         velocity_y *= 0.2f;
         return;
 
@@ -314,16 +314,16 @@ void IkuActionEntryView::initialize_action_entry()
         skill_index = 11;
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 599:
         collision_result = 1;
         zero_motion();
-        field_736 = 0;
-        field_738 = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         return;
 
     case 600:
@@ -340,7 +340,7 @@ void IkuActionEntryView::initialize_action_entry()
         zero_motion();
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 99;
         return;
 
@@ -350,18 +350,18 @@ void IkuActionEntryView::initialize_action_entry()
         return;
 
     case 605:
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 6;
         zero_motion();
-        field_732 = 0;
-        field_734 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         return;
 
     case 607:
         zero_motion();
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 608:
@@ -369,8 +369,8 @@ void IkuActionEntryView::initialize_action_entry()
     case 610:
     case 611:
     case 660:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         return;
@@ -379,30 +379,30 @@ void IkuActionEntryView::initialize_action_entry()
     case 615:
         collision_result = 1;
         zero_motion();
-        field_736 = 0;
-        field_738 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 613:
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 730:
         collision_result = 0;
         zero_motion();
-        field_734 = 0;
+        work_short_2 = 0;
         return;
 
     case 740:
         zero_motion();
-        field_736 = 0;
-        field_738 = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         return;
 
     case 780:
@@ -410,10 +410,10 @@ void IkuActionEntryView::initialize_action_entry()
         return;
 
     case 781:
-        field_73c = 13.0f;
-        field_732 = 0;
-        field_740 = 200.0f;
-        field_730 = 0;
+        work_float_0 = 13.0f;
+        work_short_1 = 0;
+        work_float_1 = 200.0f;
+        work_short_0 = 0;
         return;
 
     case 797:

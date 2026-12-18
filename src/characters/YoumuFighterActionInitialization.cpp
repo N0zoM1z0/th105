@@ -25,13 +25,13 @@ void YoumuFighterActionEntryView::initialize_action_entry()
 
     case 214:
         velocity_x = 0;
-        field_736 = 0;
+        work_short_3 = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 95.0f;
-        field_73c = 14.5f;
-        field_74c = 0;
+        work_float_0 = 14.5f;
+        work_float_4 = 0;
         return;
 
     case 300:
@@ -54,8 +54,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
             zero_motion();
         }
         collision_result = 0;
-        field_738 = 0;
-        field_750 = 1;
+        work_short_4 = 0;
+        work_flag_0 = 1;
         remaining_hits = 1;
         field_7cd = 1;
         return;
@@ -63,7 +63,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 304:
         landing_slide = 0;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
@@ -79,7 +79,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 306:
     case 309:
         collision_result = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
         field_7cd = 1;
         return;
@@ -87,8 +87,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 307:
         zero_motion();
         collision_result = 0;
-        field_73c = 0;
-        field_730 = 0;
+        work_float_0 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
         field_7cd = 1;
         return;
@@ -97,7 +97,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         velocity_x = 0;
         collision_result = 0;
         velocity_y = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 99;
         acceleration_y = 0.5f;
         return;
@@ -117,29 +117,29 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 412:
         collision_result = 1;
         zero_motion();
-        field_738 = 0;
-        field_736 = 0;
-        field_734 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_2 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 404:
         collision_result = 1;
-        field_738 = 0;
-        field_736 = 0;
-        field_734 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_2 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 408:
         velocity_x = 14.0f;
         landing_slide = 0;
         collision_result = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         remaining_hits = 1;
         acceleration_y = 0;
@@ -153,19 +153,19 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         collision_result = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
-        field_738 = 0;
-        field_736 = 0;
-        field_734 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_2 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 418:
         velocity_x = 14.0f;
         landing_slide = 0;
         collision_result = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         remaining_hits = 1;
         field_7cd = 1;
@@ -175,7 +175,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 501:
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 505:
@@ -190,8 +190,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 571:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 520:
@@ -203,7 +203,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 525:
@@ -213,7 +213,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         field_7cd = 1;
         zero_motion();
         signed char sequence = field_609;
-        field_750 = 1;
+        work_flag_0 = 1;
         if (sequence >= 2) {
             select_sequence(static_cast<short>(sequence));
         }
@@ -223,7 +223,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 529:
         landing_slide = 0;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
@@ -234,7 +234,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         collision_result = 0;
         remaining_hits = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 546:
@@ -242,8 +242,8 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         remaining_hits = 3;
         field_7cd = 3;
         zero_motion();
-        field_730 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 600:
@@ -252,7 +252,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         field_7cd = 1;
         zero_motion();
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 601:
@@ -261,7 +261,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         remaining_hits = phase;
         field_7cd = phase;
         zero_motion();
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 604:
@@ -270,7 +270,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         remaining_hits = phase;
         field_7cd = phase;
         zero_motion();
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     // Keep the reset-only cases after both phase changes for VC8 tail merging.
@@ -281,23 +281,23 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 710:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 720:
     case 730:
         collision_result = 0;
         zero_motion();
-        field_732 = 0;
-        field_734 = 0;
-        field_730 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_short_0 = 0;
         return;
 
     case 797:
         zero_motion();
         dispatch_event(31);
         velocity_x = 17.5f;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         acceleration_y = 1.2f;
         return;
@@ -306,7 +306,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         zero_motion();
         dispatch_event(31);
         velocity_x = 17.5f;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         acceleration_y = 1.2f;
         return;

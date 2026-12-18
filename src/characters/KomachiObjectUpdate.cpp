@@ -458,7 +458,7 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             if (word_364 <= 1) {
                 SCALE(scale_x + D(0.005f));
-                if ((owner_character->current_action <= 539 || (owner_character->current_action >= 545 && owner_character->current_action != 731)) || owner_character->word_738 == 1) {
+                if ((owner_character->current_action <= 539 || (owner_character->current_action >= 545 && owner_character->current_action != 731)) || owner_character->work_short_4 == 1) {
                     word_364 = 2;
                     return;
                 }
@@ -856,7 +856,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     position_x = opponent->position_x;
                     position_y = opponent->position_y + 100.0;
-                    if (owner_character->word_730 == 0) owner_character->word_730 = 1;
+                    if (owner_character->work_short_0 == 0) owner_character->work_short_0 = 1;
                     RETIRE();
                 }
                 STEP();
@@ -1141,7 +1141,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 position_x = static_cast<float>(position_x + facing_value * velocity_x);
                 position_y = velocity_y + position_y;
             }
-            if (owner_character->current_action == 711 && owner_character->word_730 == 1) word_364 = 1;
+            if (owner_character->current_action == 711 && owner_character->work_short_0 == 1) word_364 = 1;
             if (word_364 == 1) {
                 ++word_366;
                 if (word_366 >= spawn_params[1] * 2.0f) {
@@ -1474,7 +1474,7 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             if (word_364 <= 1) {
                 SCALE(scale_x + D(0.005f));
-                if (owner_character->current_action != 732 || owner_character->word_738 == 1) {
+                if (owner_character->current_action != 732 || owner_character->work_short_4 == 1) {
                     word_364 = 2;
                     return;
                 }

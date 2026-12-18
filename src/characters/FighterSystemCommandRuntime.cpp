@@ -39,12 +39,12 @@ public:
     unsigned short current_action;
     unsigned short sequence_index;
     unsigned char reserved_140[0x5f0];
-    short value_730;
+    short work_short_0;
     unsigned char reserved_732[0x27];
-    unsigned char flag_759;
+    unsigned char seal_aura_active;
     unsigned char reserved_75a[2];
-    unsigned value_75c;
-    unsigned value_760;
+    unsigned seal_aura_period;
+    unsigned seal_aura_duration;
     unsigned char reserved_764[0x12];
     unsigned short flag_776;
 
@@ -53,7 +53,7 @@ public:
 };
 
 typedef char FighterSystemCommand_state[offsetof(FighterSystemCommandView,current_action)==0x13c?1:-1];
-typedef char FighterSystemCommand_v730[offsetof(FighterSystemCommandView,value_730)==0x730?1:-1];
+typedef char FighterSystemCommand_v730[offsetof(FighterSystemCommandView,work_short_0)==0x730?1:-1];
 typedef char FighterSystemCommand_f776[offsetof(FighterSystemCommandView,flag_776)==0x776?1:-1];
 
 unsigned char FighterSystemCommandView::handle_system_command_4773a0(int command)
@@ -65,7 +65,7 @@ unsigned char FighterSystemCommandView::handle_system_command_4773a0(int command
         return 0;
     case 150: {
         g_shared_event_state_system.set_target_20_enabled_2c(1, 640.0f);
-        float value = static_cast<float>(value_730);
+        float value = static_cast<float>(work_short_0);
         set_shared_second_target_476ad0(1, value);
         g_shared_event_state_system.set_target_28_enabled_2e(1, 1.0f);
         set_action(799);
@@ -93,12 +93,12 @@ unsigned char FighterSystemCommandView::handle_system_command_4773a0(int command
         start_scene_fade_out(0xffffffffu, 180);
         return 0;
     case 170:
-        flag_759 = 1;
-        value_75c = 0;
-        value_760 = 120;
+        seal_aura_active = 1;
+        seal_aura_period = 0;
+        seal_aura_duration = 120;
         return 0;
     case 171:
-        flag_759 = 0;
+        seal_aura_active = 0;
         return 0;
     case 180:
         event_130.set_global_pair(0.0f, 0.0f);

@@ -48,7 +48,7 @@ struct YuyukoUpdateOwnerView {
     int input_horizontal;
     int input_vertical;
     unsigned char pad_6bc[0x95];
-    unsigned char byte_751;
+    unsigned char work_flag_1;
 
     void dispatch_character_wave_handle(unsigned index);
 };
@@ -172,7 +172,7 @@ YUYUKO_UPD_CHECK(YuyukoUpdateOwnerView, byte_609, 0x609);
 YUYUKO_UPD_CHECK(YuyukoUpdateOwnerView, byte_60c, 0x60c);
 YUYUKO_UPD_CHECK(YuyukoUpdateOwnerView, input_horizontal, 0x6b4);
 YUYUKO_UPD_CHECK(YuyukoUpdateOwnerView, input_vertical, 0x6b8);
-YUYUKO_UPD_CHECK(YuyukoUpdateOwnerView, byte_751, 0x751);
+YUYUKO_UPD_CHECK(YuyukoUpdateOwnerView, work_flag_1, 0x751);
 
 typedef char Check_YuyukoLifetimeBase_size[sizeof(YuyukoLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_YuyukoAttackBase_size[sizeof(YuyukoAttackBase) == 0x330 ? 1 : -1];

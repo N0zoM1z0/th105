@@ -74,7 +74,7 @@ public:
     unsigned char pad_60d[0x9f];
     float field_6ac;
     unsigned char pad_6b0[0xa1];
-    unsigned char byte_751;
+    unsigned char work_flag_1;
     unsigned char pad_752[0x52];
     short word_7a4;
     short word_7a6;
@@ -210,7 +210,7 @@ YUKARI_UPD_CHECK(YukariUpdateOwnerView, byte_609, 0x609);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, byte_60a, 0x60a);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, byte_60c, 0x60c);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, field_6ac, 0x6ac);
-YUKARI_UPD_CHECK(YukariUpdateOwnerView, byte_751, 0x751);
+YUKARI_UPD_CHECK(YukariUpdateOwnerView, work_flag_1, 0x751);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, word_7a4, 0x7a4);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, word_7a6, 0x7a6);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, byte_7a8, 0x7a8);

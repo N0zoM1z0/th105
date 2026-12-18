@@ -72,9 +72,9 @@ void __fastcall process_fighter_transient_status(Fighter *fighter)
         --countdown_670;
     }
 
-    unsigned short const gate_4b2 =
+    unsigned short const weather_seal_time =
         *reinterpret_cast<unsigned short *>(raw + 0x4b2);
-    if (gate_4b2 != 0) {
+    if (weather_seal_time != 0) {
         fighter->weather = 16;
     } else {
         fighter->weather = g_weather;
@@ -215,12 +215,12 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
     }
 
     short &gate_4b0 = fighter_short(fighter, 0x4b0);
-    short &gate_4b2 = fighter_short(fighter, 0x4b2);
+    short &weather_seal_time = fighter_short(fighter, 0x4b2);
     if (gate_4b0 > 0) {
         --gate_4b0;
     }
-    if (gate_4b2 > 0) {
-        --gate_4b2;
+    if (weather_seal_time > 0) {
+        --weather_seal_time;
     }
 
     signed char threshold_state = 5;

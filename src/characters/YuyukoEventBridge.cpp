@@ -28,17 +28,17 @@ public:
     unsigned char unknown_13e[0x32];
     YuyukoEventView *opponent;
     unsigned char unknown_174[0x5bc];
-    short event_counter_730;
-    short event_timer_732;
+    short work_short_0;
+    short work_short_1;
     unsigned char unknown_734[0x25];
-    unsigned char event_flag_759;
+    unsigned char seal_aura_active;
     unsigned char unknown_75a[2];
-    int event_value_75c;
-    int event_value_760;
+    int seal_aura_period;
+    int seal_aura_duration;
 };
 typedef char Yuyuko_state_off[offsetof(YuyukoEventView,current_action)==0x13c?1:-1];
 typedef char Yuyuko_other_off[offsetof(YuyukoEventView,opponent)==0x170?1:-1];
-typedef char Yuyuko_event_off[offsetof(YuyukoEventView,event_counter_730)==0x730?1:-1];
+typedef char Yuyuko_event_off[offsetof(YuyukoEventView,work_short_0)==0x730?1:-1];
 
 unsigned char YuyukoEventView::handle_event_bridge(int event_code)
 {
@@ -46,8 +46,8 @@ unsigned char YuyukoEventView::handle_event_bridge(int event_code)
     switch (event_code) {
     case 1:
         position_x = 100.0f;
-        event_counter_730 = 640;
-        event_timer_732 = 0;
+        work_short_0 = 640;
+        work_short_1 = 0;
     case 2:
     case 11:
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
@@ -121,9 +121,9 @@ unsigned char YuyukoEventView::handle_event_bridge(int event_code)
         break;
     case 103:
         event_subobject_130.announce_weather(7);
-        event_flag_759 = 1;
-        event_value_75c = 0;
-        event_value_760 = 180;
+        seal_aura_active = 1;
+        seal_aura_period = 0;
+        seal_aura_duration = 180;
         result = 0;
         break;
     case 105: {

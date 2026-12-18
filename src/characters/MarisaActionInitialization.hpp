@@ -50,16 +50,16 @@ public:
     unsigned char unknown_185[0x2f9];
     unsigned char landing_slide;
     unsigned char unknown_47f[0x2b1];
-    short field_730;
-    short field_732;
-    short field_734;
-    short field_736;
-    short field_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
+    float work_float_0;
     unsigned char unknown_740[0xc];
-    float field_74c;
-    unsigned char field_750;
+    float work_float_4;
+    unsigned char work_flag_0;
     unsigned char unknown_751[0x53];
     short field_7a4;
     unsigned char unknown_7a6[0x2];
@@ -93,21 +93,21 @@ typedef char CheckMarisa_phase_index_184[
 typedef char CheckMarisa_field_47e[
     offsetof(MarisaActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckMarisa_field_730[
-    offsetof(MarisaActionEntryView, field_730) == 0x730 ? 1 : -1];
+    offsetof(MarisaActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckMarisa_field_732[
-    offsetof(MarisaActionEntryView, field_732) == 0x732 ? 1 : -1];
+    offsetof(MarisaActionEntryView, work_short_1) == 0x732 ? 1 : -1];
 typedef char CheckMarisa_field_734[
-    offsetof(MarisaActionEntryView, field_734) == 0x734 ? 1 : -1];
+    offsetof(MarisaActionEntryView, work_short_2) == 0x734 ? 1 : -1];
 typedef char CheckMarisa_field_736[
-    offsetof(MarisaActionEntryView, field_736) == 0x736 ? 1 : -1];
+    offsetof(MarisaActionEntryView, work_short_3) == 0x736 ? 1 : -1];
 typedef char CheckMarisa_field_738[
-    offsetof(MarisaActionEntryView, field_738) == 0x738 ? 1 : -1];
+    offsetof(MarisaActionEntryView, work_short_4) == 0x738 ? 1 : -1];
 typedef char CheckMarisa_field_73c[
-    offsetof(MarisaActionEntryView, field_73c) == 0x73c ? 1 : -1];
+    offsetof(MarisaActionEntryView, work_float_0) == 0x73c ? 1 : -1];
 typedef char CheckMarisa_field_74c[
-    offsetof(MarisaActionEntryView, field_74c) == 0x74c ? 1 : -1];
+    offsetof(MarisaActionEntryView, work_float_4) == 0x74c ? 1 : -1];
 typedef char CheckMarisa_field_750[
-    offsetof(MarisaActionEntryView, field_750) == 0x750 ? 1 : -1];
+    offsetof(MarisaActionEntryView, work_flag_0) == 0x750 ? 1 : -1];
 typedef char CheckMarisa_field_7a4[
     offsetof(MarisaActionEntryView, field_7a4) == 0x7a4 ? 1 : -1];
 typedef char CheckMarisa_field_7a8[

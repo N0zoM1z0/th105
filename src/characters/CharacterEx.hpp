@@ -16,21 +16,34 @@ public:
     virtual unsigned char build_command_flags();
     virtual unsigned char handle_character_event(int event_code) = 0; // +0x60
 
-    short word_730;
-    short word_732;
-    short word_734;
-    short word_736;
-    short word_738;
+    // Work slots: every action and event handler gives them its own meaning
+    // and clears them on entry. They are separate members in the target; an
+    // array changes how VC8 orders x87 operands in the action roots.
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char reserved_73a[2];
-    float float_73c;
-    float float_740;
-    float float_744;
-    float float_748;
-    float float_74c;
-    unsigned char bytes_750[11];
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    unsigned char work_flag_0;
+    unsigned char work_flag_1;
+    unsigned char work_flag_2;
+    unsigned char limit_effect_shown;
+    unsigned char skill_cancel_0;
+    unsigned char skill_cancel_1;
+    unsigned char skill_cancel_2;
+    unsigned char skill_cancel_3;
+    unsigned char skill_cancel_4;
+    unsigned char seal_aura_active;
+    unsigned char opponent_in_spell;
     unsigned char reserved_75b;
-    unsigned dword_75c;
-    unsigned dword_760;
+    unsigned seal_aura_period;
+    unsigned seal_aura_duration;
     unsigned short word_764;
     unsigned short word_766;
     unsigned short word_768;
@@ -57,7 +70,7 @@ public:
 };
 
 typedef char CharacterExSize[sizeof(CharacterEx) == 0x7a4 ? 1 : -1];
-typedef char CharacterExFirstField[offsetof(CharacterEx, word_730) == 0x730 ? 1 : -1];
+typedef char CharacterExFirstField[offsetof(CharacterEx, work_short_0) == 0x730 ? 1 : -1];
 typedef char CharacterExMotionOffset[offsetof(CharacterEx, motion_x_778) == 0x778 ? 1 : -1];
 typedef char CharacterExLastWord[offsetof(CharacterEx, word_7a2) == 0x7a2 ? 1 : -1];
 

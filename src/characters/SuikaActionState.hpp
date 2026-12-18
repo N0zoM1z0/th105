@@ -107,23 +107,23 @@ public:
     }
     __forceinline void aim_short(short low, short high) {
         float dx = static_cast<float>((opponent->position_x - position_x) * facing);
-        word_734 = static_cast<short>(-static_cast<short>(static_cast<int>(suika_atan(opponent->position_y - position_y, dx))));
-        if (word_734 < low) word_734 = low;
-        if (word_734 > high) word_734 = high;
+        work_short_2 = static_cast<short>(-static_cast<short>(static_cast<int>(suika_atan(opponent->position_y - position_y, dx))));
+        if (work_short_2 < low) work_short_2 = low;
+        if (work_short_2 > high) work_short_2 = high;
     }
     __forceinline void aim_float(float minimum, float maximum) {
         float dx = static_cast<float>((opponent->position_x - position_x) * facing);
-        field_744 = -suika_atan(opponent->position_y - position_y, dx);
-        if (field_744 < minimum) field_744 = minimum;
-        if (field_744 > maximum) field_744 = maximum;
+        work_float_2 = -suika_atan(opponent->position_y - position_y, dx);
+        if (work_float_2 < minimum) work_float_2 = minimum;
+        if (work_float_2 > maximum) work_float_2 = maximum;
     }
     __forceinline void release_fragments811() {
-        word_732 = 1; float p[3]; p[2] = 1.0f; float n = 0.0f;
+        work_short_1 = 1; float p[3]; p[2] = 1.0f; float n = 0.0f;
         do {
             p[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(suika_random(40)));
             p[1] = static_cast<float>(static_cast<float>(suika_random(8)) + 30.0);
-            if (p[0] < 0.0f || p[0] > 180.0f) word_730 = -1; else word_730 = 1;
-            spawn_offset(811, 40, 0.0, p, 3, static_cast<unsigned char>(word_730));
+            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
+            spawn_offset(811, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 6.0f);
     }
@@ -133,8 +133,8 @@ public:
         do {
             p[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(suika_random(40)));
             p[1] = static_cast<float>(static_cast<float>(suika_random(8)) + 30.0);
-            if (p[0] < 0.0f || p[0] > 180.0f) word_730 = -1; else word_730 = 1;
-            spawn_offset(811, 40, 0.0, p, 3, static_cast<unsigned char>(word_730));
+            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
+            spawn_offset(811, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 6.0f);
     }
@@ -157,22 +157,22 @@ public:
         if (velocity_y < -10.0f) velocity_y = -10.0f;
     }
     __forceinline void shot808_burst(bool air, bool phase) {
-        if (word_730 > 0 && (sequence_index == 2 || sequence_index == 3)) {
-            if (word_730 % 4 == 1) {
+        if (work_short_0 > 0 && (sequence_index == 2 || sequence_index == 3)) {
+            if (work_short_0 % 4 == 1) {
                 if (phase) charge_card_gauge(10);
                 collision_result = 1; aim_short(-10, 10); dispatch_character_wave_handle(9);
                 if (!air) effect(129, position_x, position_y, facing, -1);
-                if (air ? word_738 == 1 : byte_750 == 1) {
-                    double base = word_734 + 30.0;
+                if (air ? work_short_4 == 1 : work_flag_0 == 1) {
+                    double base = work_short_2 + 30.0;
                     float p[3]; p[0] = static_cast<float>(base - static_cast<float>(suika_random_u32() % 60u)); p[1] = 15.0f; p[2] = static_cast<float>(suika_random(4));
                     spawn_offset(808, 44, 85.0, p, 3);
                 } else {
-                    double base = word_734 + 30.0;
+                    double base = work_short_2 + 30.0;
                     float p[3]; p[0] = static_cast<float>(base - static_cast<float>(suika_random_u32() % 60u)); p[1] = 15.0f; p[2] = static_cast<float>(suika_random(4));
                     spawn_offset(808, 44, 85.0, p, 3);
                 }
             }
-            ++word_730;
+            ++work_short_0;
         }
     }
     __forceinline void spell_flash(int xoff, double height, int window) {
@@ -204,8 +204,8 @@ public:
             p[0] = static_cast<float>((n * 36.0 - 20.0) + static_cast<float>(suika_random(40)));
             p[1] = static_cast<float>(static_cast<float>(suika_random(8)) + 30.0);
             p[2] = 1.0f;
-            if (p[0] < 0.0f || p[0] > 180.0f) word_730 = -1; else word_730 = 1;
-            spawn_offset(811, 40, 0.0, p, 3, static_cast<unsigned char>(word_730));
+            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
+            spawn_offset(811, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 10.0f);
     }
@@ -255,8 +255,8 @@ public:
         do {
             p[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(suika_random(40)));
             p[1] = speed; p[2] = 2.0f;
-            if (p[0] < 0.0f || p[0] > 180.0f) word_730 = -1; else word_730 = 1;
-            spawn_offset(855, xoff, 0.0, p, 3, static_cast<unsigned char>(word_730));
+            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
+            spawn_offset(855, xoff, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
             n = static_cast<float>(n + 1.0);
         } while (n < count);
     }
@@ -265,13 +265,13 @@ public:
         do {
             p[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(suika_random(40)));
             p[1] = speed; p[2] = 2.0f;
-            if (p[0] < 0.0f || p[0] > 180.0f) word_730 = -1; else word_730 = 1;
-            spawn_offset(object, xoff, 0.0, p, 3, static_cast<unsigned char>(word_730));
+            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
+            spawn_offset(object, xoff, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
             n = static_cast<float>(n + 1.0);
         } while (n < count);
     }
     __forceinline void update_oriented_velocity() {
-        reinterpret_cast<SuikaActionScratch *>(reinterpret_cast<unsigned char *>(this) + 4)->oriented_components(field_744, field_740);
+        reinterpret_cast<SuikaActionScratch *>(reinterpret_cast<unsigned char *>(this) + 4)->oriented_components(work_float_2, work_float_1);
     }
 
     unsigned char unknown_004[0xe8];
@@ -326,7 +326,7 @@ public:
     short word_4ac;
     short word_4ae;
     unsigned char unknown_4b0[0x2];
-    short word_4b2;
+    short weather_seal_time;
     unsigned char unknown_4b4[0x4];
     int weather;
     unsigned char unknown_4bc[0x4];
@@ -360,18 +360,18 @@ public:
     unsigned char unknown_700[0x2c];
     unsigned char fighter_category;
     unsigned char unknown_72d[0x3];
-    short word_730;
-    short word_732;
-    short word_734;
-    short word_736;
-    short word_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
-    float field_740;
-    float field_744;
-    float field_748;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
     unsigned char unknown_74c[0x4];
-    unsigned char byte_750;
+    unsigned char work_flag_0;
     unsigned char unknown_751[0x13];
     short word_764;
     short word_766;
@@ -418,7 +418,7 @@ typedef char check_suika_word_48c[offsetof(SuikaActionStateView, time_stop) == 0
 typedef char check_suika_word_4a8[offsetof(SuikaActionStateView, word_4a8) == 0x4a8 ? 1 : -1];
 typedef char check_suika_word_4ac[offsetof(SuikaActionStateView, word_4ac) == 0x4ac ? 1 : -1];
 typedef char check_suika_word_4ae[offsetof(SuikaActionStateView, word_4ae) == 0x4ae ? 1 : -1];
-typedef char check_suika_word_4b2[offsetof(SuikaActionStateView, word_4b2) == 0x4b2 ? 1 : -1];
+typedef char check_suika_word_4b2[offsetof(SuikaActionStateView, weather_seal_time) == 0x4b2 ? 1 : -1];
 typedef char check_suika_field_4b8[offsetof(SuikaActionStateView, weather) == 0x4b8 ? 1 : -1];
 typedef char check_suika_field_4c0[offsetof(SuikaActionStateView, damage_taken_multiplier) == 0x4c0 ? 1 : -1];
 typedef char check_suika_byte_604[offsetof(SuikaActionStateView, byte_604) == 0x604 ? 1 : -1];
@@ -440,16 +440,16 @@ typedef char check_suika_uint_6f4[offsetof(SuikaActionStateView, released_a) == 
 typedef char check_suika_uint_6f8[offsetof(SuikaActionStateView, released_b) == 0x6f8 ? 1 : -1];
 typedef char check_suika_uint_6fc[offsetof(SuikaActionStateView, released_c) == 0x6fc ? 1 : -1];
 typedef char check_suika_byte_72c[offsetof(SuikaActionStateView, fighter_category) == 0x72c ? 1 : -1];
-typedef char check_suika_word_730[offsetof(SuikaActionStateView, word_730) == 0x730 ? 1 : -1];
-typedef char check_suika_word_732[offsetof(SuikaActionStateView, word_732) == 0x732 ? 1 : -1];
-typedef char check_suika_word_734[offsetof(SuikaActionStateView, word_734) == 0x734 ? 1 : -1];
-typedef char check_suika_word_736[offsetof(SuikaActionStateView, word_736) == 0x736 ? 1 : -1];
-typedef char check_suika_word_738[offsetof(SuikaActionStateView, word_738) == 0x738 ? 1 : -1];
-typedef char check_suika_field_73c[offsetof(SuikaActionStateView, field_73c) == 0x73c ? 1 : -1];
-typedef char check_suika_field_740[offsetof(SuikaActionStateView, field_740) == 0x740 ? 1 : -1];
-typedef char check_suika_field_744[offsetof(SuikaActionStateView, field_744) == 0x744 ? 1 : -1];
-typedef char check_suika_field_748[offsetof(SuikaActionStateView, field_748) == 0x748 ? 1 : -1];
-typedef char check_suika_byte_750[offsetof(SuikaActionStateView, byte_750) == 0x750 ? 1 : -1];
+typedef char check_suika_word_730[offsetof(SuikaActionStateView, work_short_0) == 0x730 ? 1 : -1];
+typedef char check_suika_word_732[offsetof(SuikaActionStateView, work_short_1) == 0x732 ? 1 : -1];
+typedef char check_suika_word_734[offsetof(SuikaActionStateView, work_short_2) == 0x734 ? 1 : -1];
+typedef char check_suika_word_736[offsetof(SuikaActionStateView, work_short_3) == 0x736 ? 1 : -1];
+typedef char check_suika_word_738[offsetof(SuikaActionStateView, work_short_4) == 0x738 ? 1 : -1];
+typedef char check_suika_field_73c[offsetof(SuikaActionStateView, work_float_0) == 0x73c ? 1 : -1];
+typedef char check_suika_field_740[offsetof(SuikaActionStateView, work_float_1) == 0x740 ? 1 : -1];
+typedef char check_suika_field_744[offsetof(SuikaActionStateView, work_float_2) == 0x744 ? 1 : -1];
+typedef char check_suika_field_748[offsetof(SuikaActionStateView, work_float_3) == 0x748 ? 1 : -1];
+typedef char check_suika_byte_750[offsetof(SuikaActionStateView, work_flag_0) == 0x750 ? 1 : -1];
 typedef char check_suika_word_764[offsetof(SuikaActionStateView, word_764) == 0x764 ? 1 : -1];
 typedef char check_suika_word_766[offsetof(SuikaActionStateView, word_766) == 0x766 ? 1 : -1];
 typedef char check_suika_word_768[offsetof(SuikaActionStateView, word_768) == 0x768 ? 1 : -1];

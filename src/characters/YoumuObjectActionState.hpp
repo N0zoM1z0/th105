@@ -38,7 +38,7 @@ struct YoumuUpdateOwnerView {
     unsigned char pad_60c[0x3];
     signed char byte_60f;
     unsigned char pad_610[0x120];
-    short word_730;
+    short work_short_0;
     unsigned char pad_732[0x5a];
     short word_78c;
     short word_78e;
@@ -171,7 +171,7 @@ YOUMU_UPD_CHECK(YoumuUpdateOwnerView, hit_stop, 0x186);
 YOUMU_UPD_CHECK(YoumuUpdateOwnerView, byte_607, 0x607);
 YOUMU_UPD_CHECK(YoumuUpdateOwnerView, byte_60b, 0x60b);
 YOUMU_UPD_CHECK(YoumuUpdateOwnerView, byte_60f, 0x60f);
-YOUMU_UPD_CHECK(YoumuUpdateOwnerView, word_730, 0x730);
+YOUMU_UPD_CHECK(YoumuUpdateOwnerView, work_short_0, 0x730);
 YOUMU_UPD_CHECK(YoumuUpdateOwnerView, word_78c, 0x78c);
 YOUMU_UPD_CHECK(YoumuUpdateOwnerView, word_78e, 0x78e);
 YOUMU_UPD_CHECK(YoumuUpdateOwnerView, byte_7e5, 0x7e5);

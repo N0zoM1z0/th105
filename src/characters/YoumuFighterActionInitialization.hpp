@@ -48,16 +48,16 @@ public:
     unsigned char unknown_47f[0x18a];
     signed char field_609;
     unsigned char unknown_60a[0x126];
-    short field_730;
-    short field_732;
-    short field_734;
-    short field_736;
-    short field_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
+    float work_float_0;
     unsigned char unknown_740[0xc];
-    float field_74c;
-    unsigned char field_750;
+    float work_float_4;
+    unsigned char work_flag_0;
     unsigned char unknown_751[0x7c];
     unsigned char field_7cd;
     unsigned char unknown_7ce[0x16];
@@ -91,21 +91,21 @@ typedef char CheckYoumu_field_47e[
 typedef char CheckYoumu_field_609[
     offsetof(YoumuFighterActionEntryView, field_609) == 0x609 ? 1 : -1];
 typedef char CheckYoumu_field_730[
-    offsetof(YoumuFighterActionEntryView, field_730) == 0x730 ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckYoumu_field_732[
-    offsetof(YoumuFighterActionEntryView, field_732) == 0x732 ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, work_short_1) == 0x732 ? 1 : -1];
 typedef char CheckYoumu_field_734[
-    offsetof(YoumuFighterActionEntryView, field_734) == 0x734 ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, work_short_2) == 0x734 ? 1 : -1];
 typedef char CheckYoumu_field_736[
-    offsetof(YoumuFighterActionEntryView, field_736) == 0x736 ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, work_short_3) == 0x736 ? 1 : -1];
 typedef char CheckYoumu_field_738[
-    offsetof(YoumuFighterActionEntryView, field_738) == 0x738 ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, work_short_4) == 0x738 ? 1 : -1];
 typedef char CheckYoumu_field_73c[
-    offsetof(YoumuFighterActionEntryView, field_73c) == 0x73c ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, work_float_0) == 0x73c ? 1 : -1];
 typedef char CheckYoumu_field_74c[
-    offsetof(YoumuFighterActionEntryView, field_74c) == 0x74c ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, work_float_4) == 0x74c ? 1 : -1];
 typedef char CheckYoumu_field_750[
-    offsetof(YoumuFighterActionEntryView, field_750) == 0x750 ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, work_flag_0) == 0x750 ? 1 : -1];
 typedef char CheckYoumu_field_7cd[
     offsetof(YoumuFighterActionEntryView, field_7cd) == 0x7cd ? 1 : -1];
 typedef char CheckYoumu_spawned_899_7e4[

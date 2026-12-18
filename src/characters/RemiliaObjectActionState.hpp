@@ -27,9 +27,9 @@ struct RemiliaUpdateOwnerView {
     unsigned char pad_176[0x10];
     short hit_stop;
     unsigned char pad_188[0x5a8];
-    short word_730;
+    short work_short_0;
     unsigned char pad_732[0x1f];
-    unsigned char byte_751;
+    unsigned char work_flag_1;
 
     void dispatch_character_wave_handle(unsigned index);
 };
@@ -132,8 +132,8 @@ REMILIA_UPD_CHECK(RemiliaUpdateOwnerView, sequence_index, 0x13e);
 REMILIA_UPD_CHECK(RemiliaUpdateOwnerView, frame_index, 0x140);
 REMILIA_UPD_CHECK(RemiliaUpdateOwnerView, health, 0x174);
 REMILIA_UPD_CHECK(RemiliaUpdateOwnerView, hit_stop, 0x186);
-REMILIA_UPD_CHECK(RemiliaUpdateOwnerView, word_730, 0x730);
-REMILIA_UPD_CHECK(RemiliaUpdateOwnerView, byte_751, 0x751);
+REMILIA_UPD_CHECK(RemiliaUpdateOwnerView, work_short_0, 0x730);
+REMILIA_UPD_CHECK(RemiliaUpdateOwnerView, work_flag_1, 0x751);
 
 typedef char Check_RemiliaLifetimeBase_size[sizeof(RemiliaLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_RemiliaAttackBase_size[sizeof(RemiliaAttackBase) == 0x330 ? 1 : -1];

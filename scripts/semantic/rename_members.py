@@ -47,7 +47,7 @@ def class_members(text: str):
             elif ch == '}':
                 depth -= 1
                 if depth == 0:
-                    flat.append(';')
+                    flat.append('; __nested_body__;')
             elif depth == 0:
                 flat.append(ch)
         decls = [s.strip() for s in ''.join(flat).split(';') if s.strip()]
@@ -57,6 +57,9 @@ def class_members(text: str):
         members = []
         for decl in decls:
             decl = re.sub(r'^(public|private|protected)\s*:\s*', '', decl).strip()
+            if decl == '__nested_body__':
+                offset = None   # an anonymous union or struct: later offsets come from name suffixes
+                continue
             if not decl or '(' in decl or re.match(r'(typedef|using|friend|enum|static|template|class|struct|union)\b', decl):
                 continue
             parts = [p.strip() for p in decl.split(',')] if ',' in decl else [decl]

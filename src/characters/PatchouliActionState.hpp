@@ -100,18 +100,18 @@ public:
     __forceinline void ring820_ground(float *p,int xoff) {
         for(int angle=0;angle<360;angle+=45) {
             p[0]=static_cast<float>(patchouli_random(30)+angle);
-            if(p[0]<0.0f || p[0]<180.0f)word_730=1;else word_730=-1;
+            if(p[0]<0.0f || p[0]<180.0f)work_short_0=1;else work_short_0=-1;
             spawn(820,patchouli_cosine(-p[0])*50.0+position_x+static_cast<float>(xoff*facing),
                   patchouli_sine(-p[0])*50.0*0.25+position_y,
-                  static_cast<unsigned char>(facing),static_cast<unsigned char>(word_730),p,3);
+                  static_cast<unsigned char>(facing),static_cast<unsigned char>(work_short_0),p,3);
         }
     }
 
     __forceinline void aim(float low,float high) {
         float dx=static_cast<float>((opponent->position_x-position_x)*static_cast<double>(facing));
-        field_744=-patchouli_atan(opponent->position_y-position_y,dx);
-        if(field_744<low)field_744=low;
-        if(field_744>high)field_744=high;
+        work_float_2=-patchouli_atan(opponent->position_y-position_y,dx);
+        if(work_float_2<low)work_float_2=low;
+        if(work_float_2>high)work_float_2=high;
     }
     __forceinline void charge_effect(int xoff,double height) {
         int direction=static_cast<unsigned char>(facing);
@@ -122,27 +122,27 @@ public:
     }
     __forceinline void fan800_emit(int xoff,double height,double spread) {
         collision_result=1;charge_card_gauge(10);
-        float p[3]={static_cast<float>(-15*word_732+static_cast<double>(field_744)+spread),12.0f,0.0f};
-        spawn_offset(800,xoff,height,p,3);dispatch_character_wave_handle(0);++word_732;
+        float p[3]={static_cast<float>(-15*work_short_1+static_cast<double>(work_float_2)+spread),12.0f,0.0f};
+        spawn_offset(800,xoff,height,p,3);dispatch_character_wave_handle(0);++work_short_1;
     }
     __forceinline void ground_fan_tick(int xoff,double height) {
-        if(word_730>0) {
-            ++word_730;
+        if(work_short_0>0) {
+            ++work_short_0;
             if(!sequence_index) {
-                if(word_730%3==1 && word_732<3)fan800_emit(xoff,height,15.0);
-            } else if(word_730%3==1 && word_732<5)fan800_emit(xoff,height,30.0);
+                if(work_short_0%3==1 && work_short_1<3)fan800_emit(xoff,height,15.0);
+            } else if(work_short_0%3==1 && work_short_1<5)fan800_emit(xoff,height,30.0);
         }
     }
     __forceinline void air_fan_tick(int xoff,double height) {
-        if(word_730>0) {
-            ++word_730;
-            if(!sequence_index && word_730%3==1 && word_732<3)fan800_emit(xoff,height,15.0);
-            if(sequence_index==1 && word_730%3==1 && word_732<5)fan800_emit(xoff,height,30.0);
+        if(work_short_0>0) {
+            ++work_short_0;
+            if(!sequence_index && work_short_0%3==1 && work_short_1<3)fan800_emit(xoff,height,15.0);
+            if(sequence_index==1 && work_short_0%3==1 && work_short_1<5)fan800_emit(xoff,height,30.0);
         }
     }
     __forceinline void air_fan_motion() {
         if(sequence_index==2)landing();
-        if(!input_b)byte_750=0;
+        if(!input_b)work_flag_0=0;
         if(sequence_index<=1) {
             velocity_y-=acceleration_y;
             if(static_cast<unsigned char>(crossed())) {
@@ -152,8 +152,8 @@ public:
     }
 
     __forceinline void burst800(int xoff,double height) {
-        if(word_730>0) {
-        word_730=0;
+        if(work_short_0>0) {
+        work_short_0=0;
         if(!sequence_index) {
             float p[3];float n=0.0f;collision_result=1;
             for(;n<4.0f;n=static_cast<float>(n+1.0)) {
@@ -173,14 +173,14 @@ public:
         collision_result=1;charge_card_gauge(5);
         float p[3]={static_cast<float>(static_cast<float>(patchouli_random(bound))-center),25.0f,6.0f};
         spawn_offset(801,xoff,height,p,3);p[2]=7.0f;spawn_offset(801,xoff,height,p,3);
-        dispatch_character_wave_handle(2);++word_732;
+        dispatch_character_wave_handle(2);++work_short_1;
     }
     __forceinline void pair801_tick(int xoff,double height) {
-        if(word_730>0) {
-            ++word_730;
+        if(work_short_0>0) {
+            ++work_short_0;
             if(!sequence_index) {
-                if(word_730%2==1 && word_732<5)pair801_emit(16,8.0,xoff,height);
-            } else if(sequence_index==1 && word_730%2==1 && word_732<10)pair801_emit(30,15.0,xoff,height);
+                if(work_short_0%2==1 && work_short_1<5)pair801_emit(16,8.0,xoff,height);
+            } else if(sequence_index==1 && work_short_0%2==1 && work_short_1<10)pair801_emit(30,15.0,xoff,height);
         }
     }
     __forceinline void circle801() {
@@ -198,11 +198,11 @@ public:
     __forceinline void ring820_surface(float *p) {
         for(int angle=0;angle<360;angle+=45) {
             p[0]=static_cast<float>(patchouli_random(30)+angle);
-            if(p[0]<0.0f || p[0]<180.0f)word_730=1;else word_730=-1;
+            if(p[0]<0.0f || p[0]<180.0f)work_short_0=1;else work_short_0=-1;
             double wave=patchouli_sine(-p[0])*75.0*0.25;
             spawn(820,
                 patchouli_cosine(-p[0])*75.0+position_x,
-                patchouli_surface(this)+wave,static_cast<unsigned char>(facing),static_cast<unsigned char>(word_730),p,3);
+                patchouli_surface(this)+wave,static_cast<unsigned char>(facing),static_cast<unsigned char>(work_short_0),p,3);
         }
     }
     __forceinline void orbit825(float *p) {
@@ -301,18 +301,18 @@ public:
     unsigned char unknown_6cc[0x60];
     unsigned char fighter_category;
     unsigned char unknown_72d[0x3];
-    short word_730;
-    short word_732;
-    short word_734;
-    short word_736;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
     unsigned char unknown_738[0x4];
-    float field_73c;
-    float field_740;
-    float field_744;
-    float field_748;
-    float field_74c;
-    unsigned char byte_750;
-    unsigned char byte_751;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    unsigned char work_flag_0;
+    unsigned char work_flag_1;
     unsigned char unknown_752[0x12];
     short word_764;
     short word_766;
@@ -373,17 +373,17 @@ typedef char check_field_6c0[offsetof(PatchouliActionStateView,input_b)==0x6c0?1
 typedef char check_field_6c4[offsetof(PatchouliActionStateView,input_c)==0x6c4?1:-1];
 typedef char check_field_6c8[offsetof(PatchouliActionStateView,input_d)==0x6c8?1:-1];
 typedef char check_byte_72c[offsetof(PatchouliActionStateView,fighter_category)==0x72c?1:-1];
-typedef char check_word_730[offsetof(PatchouliActionStateView,word_730)==0x730?1:-1];
-typedef char check_word_732[offsetof(PatchouliActionStateView,word_732)==0x732?1:-1];
-typedef char check_word_734[offsetof(PatchouliActionStateView,word_734)==0x734?1:-1];
-typedef char check_word_736[offsetof(PatchouliActionStateView,word_736)==0x736?1:-1];
-typedef char check_field_73c[offsetof(PatchouliActionStateView,field_73c)==0x73c?1:-1];
-typedef char check_field_740[offsetof(PatchouliActionStateView,field_740)==0x740?1:-1];
-typedef char check_field_744[offsetof(PatchouliActionStateView,field_744)==0x744?1:-1];
-typedef char check_field_748[offsetof(PatchouliActionStateView,field_748)==0x748?1:-1];
-typedef char check_field_74c[offsetof(PatchouliActionStateView,field_74c)==0x74c?1:-1];
-typedef char check_byte_750[offsetof(PatchouliActionStateView,byte_750)==0x750?1:-1];
-typedef char check_byte_751[offsetof(PatchouliActionStateView,byte_751)==0x751?1:-1];
+typedef char check_word_730[offsetof(PatchouliActionStateView,work_short_0)==0x730?1:-1];
+typedef char check_word_732[offsetof(PatchouliActionStateView,work_short_1)==0x732?1:-1];
+typedef char check_word_734[offsetof(PatchouliActionStateView,work_short_2)==0x734?1:-1];
+typedef char check_word_736[offsetof(PatchouliActionStateView,work_short_3)==0x736?1:-1];
+typedef char check_field_73c[offsetof(PatchouliActionStateView,work_float_0)==0x73c?1:-1];
+typedef char check_field_740[offsetof(PatchouliActionStateView,work_float_1)==0x740?1:-1];
+typedef char check_field_744[offsetof(PatchouliActionStateView,work_float_2)==0x744?1:-1];
+typedef char check_field_748[offsetof(PatchouliActionStateView,work_float_3)==0x748?1:-1];
+typedef char check_field_74c[offsetof(PatchouliActionStateView,work_float_4)==0x74c?1:-1];
+typedef char check_byte_750[offsetof(PatchouliActionStateView,work_flag_0)==0x750?1:-1];
+typedef char check_byte_751[offsetof(PatchouliActionStateView,work_flag_1)==0x751?1:-1];
 typedef char check_word_764[offsetof(PatchouliActionStateView,word_764)==0x764?1:-1];
 typedef char check_word_766[offsetof(PatchouliActionStateView,word_766)==0x766?1:-1];
 typedef char check_word_768[offsetof(PatchouliActionStateView,word_768)==0x768?1:-1];

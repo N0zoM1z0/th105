@@ -14,14 +14,14 @@ void SakuyaActionEntryView::initialize_action_entry()
         return;
 
     case 214:
-        field_736 = 0;
+        work_short_3 = 0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 75.0f;
-        field_73c = 10.5f;
-        field_74c = 0;
+        work_float_0 = 10.5f;
+        work_float_4 = 0;
         return;
 
     case 300:
@@ -41,7 +41,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         collision_result = 0;
         landing_slide = 0;
         remaining_hits = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 304:
@@ -49,7 +49,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         remaining_hits = 2;
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 305:
@@ -64,7 +64,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         return;
 
     case 306:
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -73,7 +73,7 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 309:
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 308:
@@ -82,12 +82,12 @@ void SakuyaActionEntryView::initialize_action_entry()
         acceleration_y = 0;
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 310:
         velocity_x = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         collision_result = 0;
         remaining_hits = 99;
@@ -105,21 +105,21 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 402:
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
+        work_flag_0 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         return;
 
     case 404:
     case 405:
     case 406:
-        field_734 = 0;
-        field_732 = 0;
+        work_short_2 = 0;
+        work_short_1 = 0;
         acceleration_y = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -127,7 +127,7 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 408:
         velocity_x = 12.5f;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         velocity_y = 0;
         remaining_hits = 3;
@@ -136,7 +136,7 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 409:
         landing_slide = 0;
         acceleration_y = 0.35f;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -144,40 +144,40 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 410:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_73c = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_float_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_flag_0 = 1;
         return;
 
     case 411:
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_flag_0 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         return;
 
     case 412:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         return;
 
     case 414:
-        field_73c = 0;
+        work_float_0 = 0;
         collision_result = 0;
         acceleration_y = 0;
         velocity_x *= 0.2f;
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_flag_0 = 1;
         velocity_y *= 0.2f;
         return;
 
@@ -185,11 +185,11 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 416:
         acceleration_y = 0;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         velocity_x *= 0.2f;
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         velocity_y *= 0.2f;
         return;
 
@@ -210,7 +210,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         remaining_hits = 4;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 501:
@@ -219,7 +219,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         remaining_hits = 5;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 502:
@@ -229,7 +229,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         remaining_hits = 4;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 503:
@@ -239,7 +239,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         remaining_hits = 5;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 504:
@@ -248,7 +248,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         velocity_x = 10.0f;
         landing_slide = 0;
         velocity_y = 10.0f;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
         acceleration_y = 0.55f;
         collision_result = 1;
@@ -267,24 +267,24 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 521:
         skill_index = 1;
         zero_motion();
-        field_73c = 0;
+        work_float_0 = 0;
         landing_slide = 0;
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 525:
     case 526:
         skill_index = 5;
         zero_motion();
-        field_73c = 0;
+        work_float_0 = 0;
         landing_slide = 0;
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 540:
@@ -292,11 +292,11 @@ void SakuyaActionEntryView::initialize_action_entry()
         skill_index = 2;
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 0;
         return;
 
     case 542:
@@ -304,11 +304,11 @@ void SakuyaActionEntryView::initialize_action_entry()
         acceleration_y = 0;
         collision_result = 0;
         velocity_x *= 0.2f;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 0;
         skill_index = 2;
         velocity_y *= 0.2f;
         return;
@@ -318,11 +318,11 @@ void SakuyaActionEntryView::initialize_action_entry()
         skill_index = 6;
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 0;
         return;
 
     case 547:
@@ -332,11 +332,11 @@ void SakuyaActionEntryView::initialize_action_entry()
         collision_result = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 0;
         return;
 
     case 560:
@@ -344,20 +344,20 @@ void SakuyaActionEntryView::initialize_action_entry()
         skill_index = 3;
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_flag_0 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         return;
 
     case 562:
         skill_index = 3;
-        field_736 = 0;
-        field_732 = 0;
+        work_short_3 = 0;
+        work_short_1 = 0;
         acceleration_y = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -367,19 +367,19 @@ void SakuyaActionEntryView::initialize_action_entry()
         skill_index = 7;
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_flag_0 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         return;
 
     case 599:
         collision_result = 1;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         return;
 
     case 600:
@@ -391,8 +391,8 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 602:
     case 605:
     case 607:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 0;
         zero_motion();
         return;
@@ -404,8 +404,8 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 610:
     case 611:
     case 720:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         return;
@@ -422,16 +422,16 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 615:
         collision_result = 1;
         zero_motion();
-        field_750 = 1;
-        field_738 = 0;
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_flag_0 = 1;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         return;
 
     case 613:
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 707:
@@ -439,13 +439,13 @@ void SakuyaActionEntryView::initialize_action_entry()
         return;
 
     case 708:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = 0;
         return;
 
     case 721:
-        field_740 = 0;
-        field_730 = 0;
+        work_float_1 = 0;
+        work_short_0 = 0;
         zero_motion();
         landing_slide = 0;
         return;
@@ -454,31 +454,31 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 730:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
         return;
 
     case 740:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_73c = 0;
-        field_732 = 0;
-        field_736 = 0;
+        work_short_0 = 0;
+        work_float_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
         return;
 
     case 797:
         zero_motion();
         velocity_x = 12.0f;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         acceleration_y = 0.5f;
         return;
 
     case 798:
         zero_motion();
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     default:

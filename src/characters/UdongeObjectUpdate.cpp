@@ -2054,11 +2054,11 @@ void UdongeObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    position_x = static_cast<float>(owner_character->position_x + lookup_orientation_cosine_quantized_abs(spawn_params[0])*(owner_character->field_73c*static_cast<double>(facing)));
-                    position_y = static_cast<float>(owner_character->position_y + lookup_orientation_sine_quantized_abs(spawn_params[0])*(owner_character->field_73c*static_cast<double>(facing)));
-                    if (sequence_index == 1 && owner_character->word_730 == 1) next_sequence_block();
-                    if (sequence_index == 2 && owner_character->word_730 >= 20) next_sequence_block();
-                                        if (sequence_index == 3 && owner_character->field_73c == 0.0f) {
+                    position_x = static_cast<float>(owner_character->position_x + lookup_orientation_cosine_quantized_abs(spawn_params[0])*(owner_character->work_float_0*static_cast<double>(facing)));
+                    position_y = static_cast<float>(owner_character->position_y + lookup_orientation_sine_quantized_abs(spawn_params[0])*(owner_character->work_float_0*static_cast<double>(facing)));
+                    if (sequence_index == 1 && owner_character->work_short_0 == 1) next_sequence_block();
+                    if (sequence_index == 2 && owner_character->work_short_0 >= 20) next_sequence_block();
+                                        if (sequence_index == 3 && owner_character->work_float_0 == 0.0f) {
                         retire();
                         return;
                     }
@@ -3786,7 +3786,7 @@ void UdongeObjectUpdateView::update_action_state()
                 if (word_364 == 0) {
                                         if (owner_character->current_action < 150 || owner_character->current_action > 158) {
                         word_364 = 1;
-                        if (spawn_params[1] == 0.0f) owner_character->byte_751 = 0;
+                        if (spawn_params[1] == 0.0f) owner_character->work_flag_1 = 0;
                     }
                 }
                 if (word_364 == 1) {

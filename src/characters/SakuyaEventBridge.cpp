@@ -41,13 +41,13 @@ public:
     unsigned char unknown_13e[0x32];
     SakuyaEventView *opponent;
     unsigned char unknown_174[0x5bc];
-    short event_counter_730;
-    short event_timer_732;
+    short work_short_0;
+    short work_short_1;
     unsigned char unknown_734[0x25];
-    unsigned char event_flag_759;
+    unsigned char seal_aura_active;
     unsigned char unknown_75a[2];
-    int event_value_75c;
-    int event_value_760;
+    int seal_aura_period;
+    int seal_aura_duration;
 };
 
 typedef char SakuyaEvent_state_offset[
@@ -55,17 +55,17 @@ typedef char SakuyaEvent_state_offset[
 typedef char SakuyaEvent_other_offset[
     offsetof(SakuyaEventView, opponent) == 0x170 ? 1 : -1];
 typedef char SakuyaEvent_counter_offset[
-    offsetof(SakuyaEventView, event_counter_730) == 0x730 ? 1 : -1];
+    offsetof(SakuyaEventView, work_short_0) == 0x730 ? 1 : -1];
 typedef char SakuyaEvent_flag_offset[
-    offsetof(SakuyaEventView, event_flag_759) == 0x759 ? 1 : -1];
+    offsetof(SakuyaEventView, seal_aura_active) == 0x759 ? 1 : -1];
 
 unsigned char SakuyaEventView::handle_event_bridge(int event_code)
 {
     switch (event_code) {
     case 1:
-        event_counter_730 = 640;
+        work_short_0 = 640;
         position_x = 100.0f;
-        event_timer_732 = 0;
+        work_short_1 = 0;
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
         g_shared_event_state.set_target_24_enabled_2d(1, 0.0f);
         g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
@@ -156,9 +156,9 @@ unsigned char SakuyaEventView::handle_event_bridge(int event_code)
 
     case 103:
         event_subobject_130.announce_weather(2);
-        event_flag_759 = 1;
-        event_value_75c = 0;
-        event_value_760 = 180;
+        seal_aura_active = 1;
+        seal_aura_period = 0;
+        seal_aura_duration = 180;
         return 0;
 
     case 105: {

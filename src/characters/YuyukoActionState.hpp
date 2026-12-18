@@ -120,10 +120,10 @@ public:
     }
     __forceinline void aim_fan() {
         float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(signed_facing()));
-        word_734=static_cast<short>(-static_cast<short>(static_cast<int>(yuyuko_atan(peer()->position_y-position_y,dx))));
-        if(word_734<-20)word_734=-20;
-        if(word_734>20)word_734=20;
-        word_730=1;counter(200,45);
+        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(yuyuko_atan(peer()->position_y-position_y,dx))));
+        if(work_short_2<-20)work_short_2=-20;
+        if(work_short_2>20)work_short_2=20;
+        work_short_0=1;counter(200,45);
     }
 
     __forceinline void fan_charge() {
@@ -153,15 +153,15 @@ public:
     }
 
     __forceinline void arc812_emit(float limit,double angle_scale,double speed_scale) {
-        if(field_740<limit) {
-            float p[4];p[0]=static_cast<float>(80.0-field_740*9.0);
-            p[1]=static_cast<float>(yuyuko_sine(static_cast<float>(field_740*angle_scale))*speed_scale+2.0);
-            p[2]=0.0f;p[3]=field_740;
-            spawn(812,static_cast<float>((yuyuko_cosine(-p[0])*100.0+(field_740*5.0-85.0))*facing+position_x),
+        if(work_float_1<limit) {
+            float p[4];p[0]=static_cast<float>(80.0-work_float_1*9.0);
+            p[1]=static_cast<float>(yuyuko_sine(static_cast<float>(work_float_1*angle_scale))*speed_scale+2.0);
+            p[2]=0.0f;p[3]=work_float_1;
+            spawn(812,static_cast<float>((yuyuko_cosine(-p[0])*100.0+(work_float_1*5.0-85.0))*facing+position_x),
                   static_cast<float>(yuyuko_sine(-p[0])*40.0+(static_cast<double>(position_y)+120.0)),
                   static_cast<unsigned char>(facing),1,p,4);
         }
-        field_740=static_cast<float>(field_740+1.0);
+        work_float_1=static_cast<float>(work_float_1+1.0);
     }
 
     __forceinline void spread815(int step,double bias,bool ground_first) {
@@ -208,20 +208,20 @@ public:
         float p[3];
         for(float n=0.0f;n<12.0f;n=static_cast<float>(n+1.0)) {
             double angle=n*30.0;
-            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(field_740+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,false);
-            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(field_740+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,true);
-            p[0]=static_cast<float>(angle+15.0);p[1]=growing?static_cast<float>(field_740+7.0):7.0f;p[2]=2.0f;orbit_spell(object,p,false);
-            p[0]=static_cast<float>(angle+15.0);p[1]=growing?static_cast<float>(field_740+7.0):7.0f;p[2]=2.0f;orbit_spell(object,p,true);
+            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(work_float_1+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,false);
+            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(work_float_1+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,true);
+            p[0]=static_cast<float>(angle+15.0);p[1]=growing?static_cast<float>(work_float_1+7.0):7.0f;p[2]=2.0f;orbit_spell(object,p,false);
+            p[0]=static_cast<float>(angle+15.0);p[1]=growing?static_cast<float>(work_float_1+7.0):7.0f;p[2]=2.0f;orbit_spell(object,p,true);
         }
         dispatch_character_wave_handle(50);
     }
     __forceinline void pair857(bool air) {
         float radius=static_cast<float>(static_cast<float>(yuyuko_random(125))+50.0);
-        float height=static_cast<float>(word_730*60.0+100.0);
+        float height=static_cast<float>(work_short_0*60.0+100.0);
         float p[3]={static_cast<float>(5.0-static_cast<float>(yuyuko_random(10))),35.0f,12.0f};
         spawn(857,static_cast<float>(signed_facing()*static_cast<double>(radius)+position_x),air?static_cast<float>(position_y+height):height,static_cast<unsigned char>(facing),-1,p,3);
         spawn(857,static_cast<float>(position_x-signed_facing()*static_cast<double>(radius)),air?static_cast<float>(position_y+height):height,static_cast<unsigned char>(facing),1,p,3);
-        dispatch_character_wave_handle(16);++word_730;
+        dispatch_character_wave_handle(16);++work_short_0;
     }
     __forceinline void difficulty900(float *p,bool every_wave) {
         float phase=static_cast<float>(yuyuko_random(360));if(!every_wave)dispatch_character_wave_handle(13);
@@ -235,10 +235,10 @@ public:
         }
     }
     __forceinline void difficulty901(float *p,int period,double turn) {
-        if(!sequence_time)field_740=static_cast<float>(yuyuko_random(360));
-        if(sequence_time%period==0 && field_73c<=100.0f) {
-        dispatch_character_wave_handle(10);p[0]=static_cast<float>(field_73c*turn+field_740);p[1]=6.0f;p[2]=0.0f;
-        spawn_offset(901,0,120.0,p,3);p[2]=5.0f;spawn_offset(901,0,120.0,p,3);field_73c=static_cast<float>(field_73c+1.0);
+        if(!sequence_time)work_float_1=static_cast<float>(yuyuko_random(360));
+        if(sequence_time%period==0 && work_float_0<=100.0f) {
+        dispatch_character_wave_handle(10);p[0]=static_cast<float>(work_float_0*turn+work_float_1);p[1]=6.0f;p[2]=0.0f;
+        spawn_offset(901,0,120.0,p,3);p[2]=5.0f;spawn_offset(901,0,120.0,p,3);work_float_0=static_cast<float>(work_float_0+1.0);
         }
     }
     __forceinline void fade_alpha() {
@@ -308,18 +308,18 @@ public:
     unsigned char unknown_6cc[0x60];
     unsigned char fighter_category;
     unsigned char unknown_72d[0x3];
-    short word_730;
-    short word_732;
-    short word_734;
-    short word_736;
-    short word_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
-    float field_740;
-    float field_744;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
     unsigned char unknown_748[0x8];
-    unsigned char byte_750;
-    unsigned char byte_751;
+    unsigned char work_flag_0;
+    unsigned char work_flag_1;
     unsigned char unknown_752[0x12];
     short word_764;
     short word_766;
@@ -367,16 +367,16 @@ typedef char check_yuyuko_field_6c0[offsetof(YuyukoActionStateView,input_b)==0x6
 typedef char check_yuyuko_field_6c4[offsetof(YuyukoActionStateView,input_c)==0x6c4?1:-1];
 typedef char check_yuyuko_field_6c8[offsetof(YuyukoActionStateView,input_d)==0x6c8?1:-1];
 typedef char check_yuyuko_byte_72c[offsetof(YuyukoActionStateView,fighter_category)==0x72c?1:-1];
-typedef char check_yuyuko_word_730[offsetof(YuyukoActionStateView,word_730)==0x730?1:-1];
-typedef char check_yuyuko_word_732[offsetof(YuyukoActionStateView,word_732)==0x732?1:-1];
-typedef char check_yuyuko_word_734[offsetof(YuyukoActionStateView,word_734)==0x734?1:-1];
-typedef char check_yuyuko_word_736[offsetof(YuyukoActionStateView,word_736)==0x736?1:-1];
-typedef char check_yuyuko_word_738[offsetof(YuyukoActionStateView,word_738)==0x738?1:-1];
-typedef char check_yuyuko_field_73c[offsetof(YuyukoActionStateView,field_73c)==0x73c?1:-1];
-typedef char check_yuyuko_field_740[offsetof(YuyukoActionStateView,field_740)==0x740?1:-1];
-typedef char check_yuyuko_field_744[offsetof(YuyukoActionStateView,field_744)==0x744?1:-1];
-typedef char check_yuyuko_byte_750[offsetof(YuyukoActionStateView,byte_750)==0x750?1:-1];
-typedef char check_yuyuko_byte_751[offsetof(YuyukoActionStateView,byte_751)==0x751?1:-1];
+typedef char check_yuyuko_word_730[offsetof(YuyukoActionStateView,work_short_0)==0x730?1:-1];
+typedef char check_yuyuko_word_732[offsetof(YuyukoActionStateView,work_short_1)==0x732?1:-1];
+typedef char check_yuyuko_word_734[offsetof(YuyukoActionStateView,work_short_2)==0x734?1:-1];
+typedef char check_yuyuko_word_736[offsetof(YuyukoActionStateView,work_short_3)==0x736?1:-1];
+typedef char check_yuyuko_word_738[offsetof(YuyukoActionStateView,work_short_4)==0x738?1:-1];
+typedef char check_yuyuko_field_73c[offsetof(YuyukoActionStateView,work_float_0)==0x73c?1:-1];
+typedef char check_yuyuko_field_740[offsetof(YuyukoActionStateView,work_float_1)==0x740?1:-1];
+typedef char check_yuyuko_field_744[offsetof(YuyukoActionStateView,work_float_2)==0x744?1:-1];
+typedef char check_yuyuko_byte_750[offsetof(YuyukoActionStateView,work_flag_0)==0x750?1:-1];
+typedef char check_yuyuko_byte_751[offsetof(YuyukoActionStateView,work_flag_1)==0x751?1:-1];
 typedef char check_yuyuko_word_764[offsetof(YuyukoActionStateView,word_764)==0x764?1:-1];
 typedef char check_yuyuko_word_766[offsetof(YuyukoActionStateView,word_766)==0x766?1:-1];
 typedef char check_yuyuko_word_768[offsetof(YuyukoActionStateView,word_768)==0x768?1:-1];

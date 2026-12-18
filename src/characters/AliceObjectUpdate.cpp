@@ -1025,7 +1025,7 @@ case 998: {
         if(owner_character->current_action>153 && owner_character->current_action<158) {position_x=static_cast<float>(static_cast<double>(60*facing)+owner_character->position_x);position_y=static_cast<float>(owner_character->position_y+60.0);}
         if(owner_character->current_action>149 && owner_character->current_action<154) {position_x=static_cast<float>(static_cast<double>(60*facing)+owner_character->position_x);position_y=static_cast<float>(owner_character->position_y+110.0);}
         if(owner_character->current_action==158) {position_x=static_cast<float>(static_cast<double>(60*facing)+owner_character->position_x);position_y=static_cast<float>(owner_character->position_y+100.0);}
-        if(owner_character->current_action<150 || owner_character->current_action>158) {next_sequence_block();owner_character->byte_751=0;}
+        if(owner_character->current_action<150 || owner_character->current_action>158) {next_sequence_block();owner_character->work_flag_1=0;}
     }
     if(sequence_index==1) {if(color_alpha<10) RETIRE();color_green-=10;color_blue-=10;color_alpha-=10;}FINISH();
 

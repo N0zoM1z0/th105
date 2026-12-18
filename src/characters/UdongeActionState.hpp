@@ -116,39 +116,39 @@ public:
     }
     __forceinline void aim_to_peer() {
         float dx = static_cast<float>((opponent->position_x - position_x) * static_cast<signed char>(facing));
-        field_744 = -udonge_atan(opponent->position_y - position_y, dx);
+        work_float_2 = -udonge_atan(opponent->position_y - position_y, dx);
     }
     __forceinline void fan800(int xoff, double height, bool aimed) {
         float p[3];
-        if (aimed) field_744 = static_cast<float>((static_cast<float>(udonge_random(9)) - 4.0) + field_744);
-        else field_744 = static_cast<float>(static_cast<float>(udonge_random(9)) - 4.0);
-        p[0] = field_744; p[1] = 25.0f; p[2] = 0.0f; spawn_offset(800, xoff, height, p, 3);
+        if (aimed) work_float_2 = static_cast<float>((static_cast<float>(udonge_random(9)) - 4.0) + work_float_2);
+        else work_float_2 = static_cast<float>(static_cast<float>(udonge_random(9)) - 4.0);
+        p[0] = work_float_2; p[1] = 25.0f; p[2] = 0.0f; spawn_offset(800, xoff, height, p, 3);
         p[2] = 1.0f; spawn_offset(800, xoff, height, p, 3);
-        p[0] = static_cast<float>(field_744 + 5.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
-        p[0] = static_cast<float>(field_744 - 5.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
-        p[0] = static_cast<float>(field_744 + 10.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
-        p[0] = static_cast<float>(field_744 - 10.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
+        p[0] = static_cast<float>(work_float_2 + 5.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
+        p[0] = static_cast<float>(work_float_2 - 5.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
+        p[0] = static_cast<float>(work_float_2 + 10.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
+        p[0] = static_cast<float>(work_float_2 - 10.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
         charge_card_gauge(10);
     }
     __forceinline void aim_short(short lo, short hi) {
         float dx = static_cast<float>((opponent->position_x - position_x) * static_cast<signed char>(facing));
-        word_734 = static_cast<short>(-static_cast<short>(static_cast<int>(udonge_atan(opponent->position_y - position_y, dx))));
-        if (word_734 < lo) word_734 = lo;
-        if (word_734 > hi) word_734 = hi;
+        work_short_2 = static_cast<short>(-static_cast<short>(static_cast<int>(udonge_atan(opponent->position_y - position_y, dx))));
+        if (work_short_2 < lo) work_short_2 = lo;
+        if (work_short_2 > hi) work_short_2 = hi;
     }
     __forceinline void fan801(int xoff, double height, bool charged, bool air = false) {
-        float p[3]; p[0] = static_cast<float>(word_734); p[1] = 5.0f; p[2] = charged ? 7.0f : 0.0f;
+        float p[3]; p[0] = static_cast<float>(work_short_2); p[1] = 5.0f; p[2] = charged ? 7.0f : 0.0f;
         spawn_offset(801, xoff, height, p, 3); p[2] = 4.0f; spawn_offset(801, xoff, height, p, 3);
-        p[0] = static_cast<float>(word_734 + (charged ? 45.0 : 15.0)); p[2] = charged ? 9.0f : 8.0f; spawn_offset(801, xoff, height, p, 3);
-        p[0] = static_cast<float>(word_734 - (charged ? 45.0 : 15.0)); p[2] = charged ? 9.0f : 8.0f; spawn_offset(801, xoff, height, p, 3);
+        p[0] = static_cast<float>(work_short_2 + (charged ? 45.0 : 15.0)); p[2] = charged ? 9.0f : 8.0f; spawn_offset(801, xoff, height, p, 3);
+        p[0] = static_cast<float>(work_short_2 - (charged ? 45.0 : 15.0)); p[2] = charged ? 9.0f : 8.0f; spawn_offset(801, xoff, height, p, 3);
         if (air) { dispatch_character_wave_handle(3); velocity_x = -6.0f; velocity_y = 5.0f; acceleration_y = 0.6f; charge_card_gauge(50); }
         else { charge_card_gauge(50); dispatch_character_wave_handle(3); }
     }
     __forceinline void expand_cone() {
-        if (field_73c > 0.0f) {
-            field_7b0 += field_73c;
-            field_73c = static_cast<float>(field_73c - static_cast<double>(0.2f));
-            if (field_73c < 0.25f) field_73c = 0.25f;
+        if (work_float_0 > 0.0f) {
+            field_7b0 += work_float_0;
+            work_float_0 = static_cast<float>(work_float_0 - static_cast<double>(0.2f));
+            if (work_float_0 < 0.25f) work_float_0 = 0.25f;
         }
     }
     __forceinline void spawn_at_peer(int object, float *p) {
@@ -170,7 +170,7 @@ public:
         spawn(826, position_x, position_y, static_cast<unsigned char>(-static_cast<signed char>(facing)), 1, p, 3);
     }
     __forceinline void begin_beams826(bool diagonal) {
-        word_730 = 0; field_73c = 0.0f; field_740 = 40.0f;
+        work_short_0 = 0; work_float_0 = 0.0f; work_float_1 = 40.0f;
         dispatch_character_wave_handle(19); counter(200, 120); charge_card_gauge(50); collision_result = 1;
         float p[3];
         if (diagonal) {
@@ -281,17 +281,17 @@ public:
     unsigned char unknown_6cc[0x60];
     signed char fighter_category;
     unsigned char unknown_72d[0x3];
-    short word_730;
-    short word_732;
-    short word_734;
-    short word_736;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
     unsigned char unknown_738[0x4];
-    float field_73c;
-    float field_740;
-    float field_744;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
     unsigned char unknown_748[0x8];
-    unsigned char byte_750;
-    unsigned char byte_751;
+    unsigned char work_flag_0;
+    unsigned char work_flag_1;
     unsigned char unknown_752[0x12];
     short word_764;
     short word_766;
@@ -351,15 +351,15 @@ typedef char check_udonge_field_6c0[offsetof(UdongeActionStateView, input_b) == 
 typedef char check_udonge_field_6c4[offsetof(UdongeActionStateView, input_c) == 0x6c4 ? 1 : -1];
 typedef char check_udonge_field_6c8[offsetof(UdongeActionStateView, input_d) == 0x6c8 ? 1 : -1];
 typedef char check_udonge_byte_72c[offsetof(UdongeActionStateView, fighter_category) == 0x72c ? 1 : -1];
-typedef char check_udonge_word_730[offsetof(UdongeActionStateView, word_730) == 0x730 ? 1 : -1];
-typedef char check_udonge_word_732[offsetof(UdongeActionStateView, word_732) == 0x732 ? 1 : -1];
-typedef char check_udonge_word_734[offsetof(UdongeActionStateView, word_734) == 0x734 ? 1 : -1];
-typedef char check_udonge_word_736[offsetof(UdongeActionStateView, word_736) == 0x736 ? 1 : -1];
-typedef char check_udonge_field_73c[offsetof(UdongeActionStateView, field_73c) == 0x73c ? 1 : -1];
-typedef char check_udonge_field_740[offsetof(UdongeActionStateView, field_740) == 0x740 ? 1 : -1];
-typedef char check_udonge_field_744[offsetof(UdongeActionStateView, field_744) == 0x744 ? 1 : -1];
-typedef char check_udonge_byte_750[offsetof(UdongeActionStateView, byte_750) == 0x750 ? 1 : -1];
-typedef char check_udonge_byte_751[offsetof(UdongeActionStateView, byte_751) == 0x751 ? 1 : -1];
+typedef char check_udonge_word_730[offsetof(UdongeActionStateView, work_short_0) == 0x730 ? 1 : -1];
+typedef char check_udonge_word_732[offsetof(UdongeActionStateView, work_short_1) == 0x732 ? 1 : -1];
+typedef char check_udonge_word_734[offsetof(UdongeActionStateView, work_short_2) == 0x734 ? 1 : -1];
+typedef char check_udonge_word_736[offsetof(UdongeActionStateView, work_short_3) == 0x736 ? 1 : -1];
+typedef char check_udonge_field_73c[offsetof(UdongeActionStateView, work_float_0) == 0x73c ? 1 : -1];
+typedef char check_udonge_field_740[offsetof(UdongeActionStateView, work_float_1) == 0x740 ? 1 : -1];
+typedef char check_udonge_field_744[offsetof(UdongeActionStateView, work_float_2) == 0x744 ? 1 : -1];
+typedef char check_udonge_byte_750[offsetof(UdongeActionStateView, work_flag_0) == 0x750 ? 1 : -1];
+typedef char check_udonge_byte_751[offsetof(UdongeActionStateView, work_flag_1) == 0x751 ? 1 : -1];
 typedef char check_udonge_word_764[offsetof(UdongeActionStateView, word_764) == 0x764 ? 1 : -1];
 typedef char check_udonge_word_766[offsetof(UdongeActionStateView, word_766) == 0x766 ? 1 : -1];
 typedef char check_udonge_word_768[offsetof(UdongeActionStateView, word_768) == 0x768 ? 1 : -1];

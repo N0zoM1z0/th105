@@ -56,17 +56,17 @@ public:
     unsigned char unknown_6cc[0x58];
     unsigned char field_724;
     unsigned char unknown_725[0xb];
-    short field_730;
-    short field_732;
-    short field_734;
-    short field_736;
-    short field_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
-    float field_740;
-    float field_744;
-    float field_748;
-    float field_74c;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
     unsigned char unknown_750[0x28];
     float field_778;
     float field_77c;
@@ -124,25 +124,25 @@ typedef char CheckCommonActionEntryView_field_6c8[
 typedef char CheckCommonActionEntryView_field_724[
     offsetof(CommonActionEntryView, field_724) == 0x724 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_730[
-    offsetof(CommonActionEntryView, field_730) == 0x730 ? 1 : -1];
+    offsetof(CommonActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_732[
-    offsetof(CommonActionEntryView, field_732) == 0x732 ? 1 : -1];
+    offsetof(CommonActionEntryView, work_short_1) == 0x732 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_734[
-    offsetof(CommonActionEntryView, field_734) == 0x734 ? 1 : -1];
+    offsetof(CommonActionEntryView, work_short_2) == 0x734 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_736[
-    offsetof(CommonActionEntryView, field_736) == 0x736 ? 1 : -1];
+    offsetof(CommonActionEntryView, work_short_3) == 0x736 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_738[
-    offsetof(CommonActionEntryView, field_738) == 0x738 ? 1 : -1];
+    offsetof(CommonActionEntryView, work_short_4) == 0x738 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_73c[
-    offsetof(CommonActionEntryView, field_73c) == 0x73c ? 1 : -1];
+    offsetof(CommonActionEntryView, work_float_0) == 0x73c ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_740[
-    offsetof(CommonActionEntryView, field_740) == 0x740 ? 1 : -1];
+    offsetof(CommonActionEntryView, work_float_1) == 0x740 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_744[
-    offsetof(CommonActionEntryView, field_744) == 0x744 ? 1 : -1];
+    offsetof(CommonActionEntryView, work_float_2) == 0x744 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_748[
-    offsetof(CommonActionEntryView, field_748) == 0x748 ? 1 : -1];
+    offsetof(CommonActionEntryView, work_float_3) == 0x748 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_74c[
-    offsetof(CommonActionEntryView, field_74c) == 0x74c ? 1 : -1];
+    offsetof(CommonActionEntryView, work_float_4) == 0x74c ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_778[
     offsetof(CommonActionEntryView, field_778) == 0x778 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_77c[

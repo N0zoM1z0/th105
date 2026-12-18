@@ -1258,7 +1258,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 {
                     if (emit_repeated(0, 0, 0)) word_364 = 2;
                     short action = owner_character->current_action;
-                    if ((action != 560 && action != 561) || owner_character->word_730 == 2) word_364 = 2;
+                    if ((action != 560 && action != 561) || owner_character->work_short_0 == 2) word_364 = 2;
                     if (word_364 <= 1) {
                         position_x = owner_character->position_x+field_370;
                         position_y = owner_character->position_y+field_374;
@@ -1306,7 +1306,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     }
                     short action = owner_character->current_action;
                     if (action == 560 || action == 561) {
-                        if (owner_character->word_730 == 2) {
+                        if (owner_character->work_short_0 == 2) {
                             float packet[3] = {
                                 spawn_params[0], 0.0f, 1.0f
                             }
@@ -4133,7 +4133,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 if (owner_character->current_action < 150 || owner_character->current_action > 158) {
                     next_sequence_block();
-                    owner_character->byte_751 = 0;
+                    owner_character->work_flag_1 = 0;
                 }
             }
             if (sequence_index == 1) {

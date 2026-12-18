@@ -44,7 +44,7 @@ struct FighterSharedUpdate40View {
     short field_4a4;
     unsigned char unknown_4a6[0x0a];
     short gate_4b0;
-    short gate_4b2;
+    short weather_seal_time;
     short gate_4b4;
     signed char trigger_4b6;
     unsigned char unknown_4b7;
@@ -67,13 +67,17 @@ struct FighterSharedUpdate40View {
     unsigned char unknown_6b0[0x7c];
     signed char fighter_category;
     unsigned char unknown_72d[0x26];
-    signed char effect_gate_753;
-    signed char state_flags_754[5];
-    signed char active_759;
-    signed char peer_action_600_689_75a;
+    signed char limit_effect_shown;
+    signed char skill_cancel_0;
+    signed char skill_cancel_1;
+    signed char skill_cancel_2;
+    signed char skill_cancel_3;
+    signed char skill_cancel_4;
+    signed char seal_aura_active;
+    signed char opponent_in_spell;
     unsigned char unknown_75b;
-    int spawn_period_75c;
-    int active_duration_760;
+    int seal_aura_period;
+    int seal_aura_duration;
 };
 
 #define OFFCHECK(name, off) typedef char offcheck_##name[offsetof(FighterSharedUpdate40View, name)==off?1:-1]
@@ -81,36 +85,36 @@ OFFCHECK(position_x,0xec); OFFCHECK(position_y,0xf0); OFFCHECK(facing,0x104);
 OFFCHECK(current_action,0x13c); OFFCHECK(opponent,0x170);
 OFFCHECK(health,0x174); OFFCHECK(state_17c,0x17c); OFFCHECK(player_index,0x334);
 OFFCHECK(time_stop,0x48c); OFFCHECK(limit,0x4a2); OFFCHECK(field_4a4,0x4a4);
-OFFCHECK(gate_4b0,0x4b0); OFFCHECK(gate_4b2,0x4b2); OFFCHECK(gate_4b4,0x4b4);
+OFFCHECK(gate_4b0,0x4b0); OFFCHECK(weather_seal_time,0x4b2); OFFCHECK(gate_4b4,0x4b4);
 OFFCHECK(trigger_4b6,0x4b6); OFFCHECK(weather,0x4b8); OFFCHECK(attack_multiplier,0x4bc);
 OFFCHECK(peer_component_6ac,0x6ac); OFFCHECK(fighter_category,0x72c);
-OFFCHECK(effect_gate_753,0x753); OFFCHECK(active_759,0x759); OFFCHECK(spawn_period_75c,0x75c);
-OFFCHECK(active_duration_760,0x760);
+OFFCHECK(limit_effect_shown,0x753); OFFCHECK(seal_aura_active,0x759); OFFCHECK(seal_aura_period,0x75c);
+OFFCHECK(seal_aura_duration,0x760);
 #undef OFFCHECK
 
 void FighterSharedUpdate40View::update_shared_state_40()
 {
-    if (gate_4b2 > 0 && time_stop == 0) {
-        active_759 = 1;
-    } else if (active_duration_760 <= 0) {
-        active_759 = 0;
+    if (weather_seal_time > 0 && time_stop == 0) {
+        seal_aura_active = 1;
+    } else if (seal_aura_duration <= 0) {
+        seal_aura_active = 0;
     }
 
     FighterSharedUpdate40View *const peer = opponent;
     if (peer->current_action >= 600 && peer->current_action <= 689)
-        peer_action_600_689_75a = 1;
+        opponent_in_spell = 1;
     else
-        peer_action_600_689_75a = 0;
+        opponent_in_spell = 0;
 
     const short current_health = health;
     if (current_health <= 0) {
         gate_4b0 = 0;
-        gate_4b2 = 0;
+        weather_seal_time = 0;
         gate_4b4 = 0;
     }
     if (peer->health <= 0) {
         gate_4b0 = 0;
-        gate_4b2 = 0;
+        weather_seal_time = 0;
     }
 
     if (current_health <= 0 && fighter_category == 2 &&
@@ -154,28 +158,28 @@ void FighterSharedUpdate40View::update_shared_state_40()
         }
     }
 
-    if (limit >= 100 && effect_gate_753 == 0) {
+    if (limit >= 100 && limit_effect_shown == 0) {
         const float effect_y_112 = static_cast<float>(position_y + 100.0);
         emit_fighter_effect_433cc0(
             112, position_x, effect_y_112, facing, -1);
         const float effect_y_137 = static_cast<float>(position_y + 100.0);
         emit_fighter_effect_433cc0(
             137, position_x, effect_y_137, facing, -1);
-        effect_gate_753 = 1;
+        limit_effect_shown = 1;
     }
 
     if ((current_action < 50 || current_action > 149) && field_4a4 <= 0)
-        effect_gate_753 = 0;
+        limit_effect_shown = 0;
 
     float zero = 0.0f;
-    if (active_759) {
-        if (active_duration_760 > 0)
-            --active_duration_760;
+    if (seal_aura_active) {
+        if (seal_aura_duration > 0)
+            --seal_aura_duration;
         else
-            active_759 = 0;
+            seal_aura_active = 0;
 
-        if (spawn_period_75c <= 0) {
-            spawn_period_75c = selector_random_roll(60) + 60;
+        if (seal_aura_period <= 0) {
+            seal_aura_period = selector_random_roll(60) + 60;
 
             float parameters[3];
             parameters[0] = static_cast<float>(
@@ -203,19 +207,19 @@ void FighterSharedUpdate40View::update_shared_state_40()
                 3);
             zero = 0.0f;
                 } else {
-            --spawn_period_75c;
+            --seal_aura_period;
                 }
     }
 
     const int mode = weather;
     state_17c = -1;
 
-    if (mode != 3 || gate_4b2 > 0) {
-        state_flags_754[0] = 1;
-        state_flags_754[1] = 1;
-        state_flags_754[2] = 1;
-        state_flags_754[3] = 1;
-        state_flags_754[4] = 1;
+    if (mode != 3 || weather_seal_time > 0) {
+        skill_cancel_0 = 1;
+        skill_cancel_1 = 1;
+        skill_cancel_2 = 1;
+        skill_cancel_3 = 1;
+        skill_cancel_4 = 1;
     }
 
     card_gain_multiplier = 1.0f;
@@ -232,7 +236,7 @@ void FighterSharedUpdate40View::update_shared_state_40()
     factor_4d4 = zero;
     scale_4d8 = zero;
 
-    if (gate_4b2 != 0)
+    if (weather_seal_time != 0)
         return;
 
     switch (mode) {
@@ -246,11 +250,11 @@ void FighterSharedUpdate40View::update_shared_state_40()
 
     case 3:
         if (current_action <= 499 || current_action >= 600) {
-            state_flags_754[0] = 0;
-            state_flags_754[1] = 0;
-            state_flags_754[2] = 0;
-            state_flags_754[3] = 0;
-            state_flags_754[4] = 0;
+            skill_cancel_0 = 0;
+            skill_cancel_1 = 0;
+            skill_cancel_2 = 0;
+            skill_cancel_3 = 0;
+            skill_cancel_4 = 0;
         }
         return;
 

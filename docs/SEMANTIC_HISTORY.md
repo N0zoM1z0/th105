@@ -331,3 +331,32 @@ attack subobject `attack_state` like `AttackObject`.
 
 Oracles: every game function body is unchanged; the affected units outside
 the game link replay exact.
+
+### Fighter work slots and the weather seal — 2026-12-18
+
+Question: what are the fighter fields +0x730…+0x760?
+
+Observed:
+- +0x730…+0x752 (five shorts, five floats, three bytes) are cleared on action
+  entry and by `FighterSparseReset`, and every action root and event handler
+  uses them for its own counters, angles and once-only flags. The array form
+  was rejected earlier because the target declares them separately.
+- The shared update (vslot +0x40) sets +0x753 when the limit reaches 100 and
+  the effect is shown, and clears it outside hit states; it sets
+  +0x754…+0x758 to 1 every frame and clears them under weather 3 outside the
+  500…599 actions (Sakuya's code calls three of them skill cancels); it sets
+  +0x75A while the opponent's action is in 600…689.
+- Tenshi's move sets the opponent's +0x4B2 to 900; it counts down, and while
+  it is nonzero the shared update skips every weather modifier and keeps
+  +0x759 set, spawning an effect every +0x75C frames (60…119) while +0x760
+  counts down.
+
+Names: `work_short_0`…`4`, `work_float_0`…`4`, `work_flag_0`…`2` (neutral by
+design: the meaning belongs to each action), `limit_effect_shown`,
+`skill_cancel_0`…`4`, `opponent_in_spell`, `weather_seal_time`,
+`seal_aura_active`, `seal_aura_period`, `seal_aura_duration`.
+`rename_members.py` now takes offsets after an anonymous union from the
+member names.
+
+Oracles: every game function body is unchanged; the affected units outside
+the game link replay exact.

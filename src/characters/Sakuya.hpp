@@ -47,21 +47,21 @@ struct SakuyaObjectManager {
 // Partial derived view.  The target establishes only the fields below; the
 // concrete class continues beyond this observed prefix.
 struct Sakuya : Fighter {
-    short field_730;
-    short field_732;
-    short field_734;
-    short field_736;
-    short field_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x02];
-    float field_73c;
-    float field_740;
+    float work_float_0;
+    float work_float_1;
     unsigned char unknown_744[0x08];
-    float field_74c;
-    unsigned char field_750;
+    float work_float_4;
+    unsigned char work_flag_0;
     unsigned char unknown_751[0x03];
-    unsigned char skill_cancel_754;
-    unsigned char skill_cancel_755;
-    unsigned char skill_cancel_756;
+    unsigned char skill_cancel_0;
+    unsigned char skill_cancel_1;
+    unsigned char skill_cancel_2;
     unsigned char unknown_757;
 
     Sakuya(int base_argument);
@@ -70,9 +70,9 @@ struct Sakuya : Fighter {
 };
 
 typedef char CheckSakuyaField730Offset[
-    offsetof(Sakuya, field_730) == 0x730 ? 1 : -1];
+    offsetof(Sakuya, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckSakuyaSkillCancel754Offset[
-    offsetof(Sakuya, skill_cancel_754) == 0x754 ? 1 : -1];
+    offsetof(Sakuya, skill_cancel_0) == 0x754 ? 1 : -1];
 typedef char CheckSakuyaObjectManagerSize[
     sizeof(SakuyaObjectManager) == 0x68 ? 1 : -1];
 typedef char CheckSakuyaObjectManagerOwnerOffset[

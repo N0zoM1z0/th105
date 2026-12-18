@@ -17,14 +17,14 @@ void TenshiActionEntryView::initialize_action_entry()
         return;
 
     case 214:
-        field_736 = 0;
+        work_short_3 = 0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 95.0f;
-        field_73c = 12.0f;
-        field_74c = 0;
+        work_float_0 = 12.0f;
+        work_float_4 = 0;
         return;
 
     case 300:
@@ -44,7 +44,7 @@ void TenshiActionEntryView::initialize_action_entry()
         }
         collision_result = 0;
         remaining_hits = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 304:
@@ -52,7 +52,7 @@ void TenshiActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 305:
@@ -65,33 +65,33 @@ void TenshiActionEntryView::initialize_action_entry()
         return;
 
     case 306:
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
 
     case 307:
         collision_result = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 308:
         zero_motion();
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 309:
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 310:
-        field_730 = 0;
+        work_short_0 = 0;
         acceleration_y = 0.5f;
         collision_result = 0;
         remaining_hits = 4;
@@ -113,31 +113,31 @@ void TenshiActionEntryView::initialize_action_entry()
     case 400:
         collision_result = 0;
         zero_motion();
-        field_73c = 0;
-        field_730 = 0;
-        field_732 = 0;
-        field_744 = 0;
-        field_750 = 1;
+        work_float_0 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_float_2 = 0;
+        work_flag_0 = 1;
         return;
 
     case 401:
     case 402:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         return;
 
     case 404: {
         acceleration_y = 0;
         collision_result = 0;
         velocity_x *= 0.2f;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         velocity_y *= 0.2f;
         payload404[0] = 0;
         payload404[1] = 0;
@@ -152,10 +152,10 @@ void TenshiActionEntryView::initialize_action_entry()
         collision_result = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 2;
@@ -166,7 +166,7 @@ void TenshiActionEntryView::initialize_action_entry()
     case 408:
         velocity_x = 13.5f;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         velocity_y = 0;
         remaining_hits = 4;
@@ -175,7 +175,7 @@ void TenshiActionEntryView::initialize_action_entry()
     case 409:
         landing_slide = 0;
         acceleration_y = 0.35f;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -184,7 +184,7 @@ void TenshiActionEntryView::initialize_action_entry()
     case 411:
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 412:
@@ -197,7 +197,7 @@ void TenshiActionEntryView::initialize_action_entry()
         acceleration_y = 0;
         collision_result = 0;
         velocity_x *= 0.2f;
-        field_750 = 1;
+        work_flag_0 = 1;
         velocity_y *= 0.2f;
         payload[0] = 0;
         payload[1] = 0;
@@ -210,7 +210,7 @@ void TenshiActionEntryView::initialize_action_entry()
         float payload[3];
         collision_result = 0;
         acceleration_y = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         payload[0] = 0;
@@ -242,7 +242,7 @@ void TenshiActionEntryView::initialize_action_entry()
         zero_motion();
         landing_slide = 0;
         acceleration_y = 0.55f;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
         collision_result = 1;
         return;
@@ -252,7 +252,7 @@ void TenshiActionEntryView::initialize_action_entry()
         zero_motion();
         remaining_hits = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 1;
         return;
 
@@ -261,7 +261,7 @@ void TenshiActionEntryView::initialize_action_entry()
         skill_index = 1;
         zero_motion();
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 99;
         collision_result = 1;
         return;
@@ -273,7 +273,7 @@ void TenshiActionEntryView::initialize_action_entry()
         zero_motion();
         remaining_hits = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 1;
         return;
 
@@ -281,18 +281,18 @@ void TenshiActionEntryView::initialize_action_entry()
         skill_index = 2;
         collision_result = 1;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 0;
         return;
 
     case 542:
         skill_index = 2;
         remaining_hits = 1;
         collision_result = 1;
-        field_750 = 0;
+        work_flag_0 = 0;
         return;
 
     case 545:
@@ -302,7 +302,7 @@ void TenshiActionEntryView::initialize_action_entry()
         skill_index = 6;
         collision_result = 1;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         if (current_action == 547 || current_action == 548) {
             float payload[3];
             payload[0] = 0;
@@ -319,10 +319,10 @@ void TenshiActionEntryView::initialize_action_entry()
         collision_result = 0;
         remaining_hits = 1;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         return;
 
     case 565:
@@ -336,10 +336,10 @@ void TenshiActionEntryView::initialize_action_entry()
     case 599:
         collision_result = 1;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         return;
 
     case 600:
@@ -372,7 +372,7 @@ void TenshiActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 700:
@@ -383,10 +383,10 @@ void TenshiActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         zero_motion();
         field_784 = 25.0f;
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_736 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_short_3 = 0;
         TenshiActionEntryView *peer = opponent;
         float distance = static_cast<float>((position_x-peer->position_x) / 45.0);
         distance = static_cast<float>(std::fabs(distance));
@@ -399,38 +399,38 @@ void TenshiActionEntryView::initialize_action_entry()
         face_opponent_and_flip_horizontal_velocity();
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_73c = 0;
+        work_short_0 = 0;
+        work_float_0 = 0;
         return;
 
     case 731:
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         return;
 
     case 740:
     case 741:
         collision_result = 1;
         zero_motion();
-        field_73c = 0;
-        field_730 = 0;
-        field_740 = 0;
+        work_float_0 = 0;
+        work_short_0 = 0;
+        work_float_1 = 0;
         return;
 
     case 750: {
         float payload[3];
-        field_74c = 0;
+        work_float_4 = 0;
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 0;
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         spawn_owned_object(940, static_cast<float>(position_x + facing * 30), static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), 1, payload, 3);
         return;
     }
@@ -440,13 +440,13 @@ void TenshiActionEntryView::initialize_action_entry()
         return;
 
     case 788:
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 795:
     case 797:
     case 798:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = 0;
         velocity_y = -15.0f;
         acceleration_y = 0.5f;

@@ -42,18 +42,18 @@ public:
     unsigned char unknown_185[0x2f9];
     unsigned char landing_slide;
     unsigned char unknown_47f[0x2b1];
-    short field_730;
-    short field_732;
+    short work_short_0;
+    short work_short_1;
     unsigned char unknown_734[0x2];
-    short field_736;
-    short field_738;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
+    float work_float_0;
     unsigned char unknown_740[0x4];
-    float field_744;
+    float work_float_2;
     unsigned char unknown_748[0x4];
-    float field_74c;
-    unsigned char field_750;
+    float work_float_4;
+    unsigned char work_flag_0;
 };
 
 typedef char CheckRemilia_velocity_x_f4[
@@ -77,20 +77,20 @@ typedef char CheckRemilia_phase_index_184[
 typedef char CheckRemilia_field_47e[
     offsetof(RemiliaActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckRemilia_field_730[
-    offsetof(RemiliaActionEntryView, field_730) == 0x730 ? 1 : -1];
+    offsetof(RemiliaActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckRemilia_field_732[
-    offsetof(RemiliaActionEntryView, field_732) == 0x732 ? 1 : -1];
+    offsetof(RemiliaActionEntryView, work_short_1) == 0x732 ? 1 : -1];
 typedef char CheckRemilia_field_736[
-    offsetof(RemiliaActionEntryView, field_736) == 0x736 ? 1 : -1];
+    offsetof(RemiliaActionEntryView, work_short_3) == 0x736 ? 1 : -1];
 typedef char CheckRemilia_field_738[
-    offsetof(RemiliaActionEntryView, field_738) == 0x738 ? 1 : -1];
+    offsetof(RemiliaActionEntryView, work_short_4) == 0x738 ? 1 : -1];
 typedef char CheckRemilia_field_73c[
-    offsetof(RemiliaActionEntryView, field_73c) == 0x73c ? 1 : -1];
+    offsetof(RemiliaActionEntryView, work_float_0) == 0x73c ? 1 : -1];
 typedef char CheckRemilia_field_744[
-    offsetof(RemiliaActionEntryView, field_744) == 0x744 ? 1 : -1];
+    offsetof(RemiliaActionEntryView, work_float_2) == 0x744 ? 1 : -1];
 typedef char CheckRemilia_field_74c[
-    offsetof(RemiliaActionEntryView, field_74c) == 0x74c ? 1 : -1];
+    offsetof(RemiliaActionEntryView, work_float_4) == 0x74c ? 1 : -1];
 typedef char CheckRemilia_field_750[
-    offsetof(RemiliaActionEntryView, field_750) == 0x750 ? 1 : -1];
+    offsetof(RemiliaActionEntryView, work_flag_0) == 0x750 ? 1 : -1];
 
 }

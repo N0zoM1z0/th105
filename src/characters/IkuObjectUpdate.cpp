@@ -456,7 +456,7 @@ void IkuObjectUpdateView::update_action_state()
                     PACKET(p336, RND(360), RND(10)+2.0, 4);
                     SPAWN(813, 1, p336);
                 }
-                if (sequence_time >= 25 && owner_character->byte_750 != 0 && word_364 == 0) {
+                if (sequence_time >= 25 && owner_character->work_flag_0 != 0 && word_364 == 0) {
                     remaining_hits = 0;
                     collision_result = 0;
                     select_sequence(3);
@@ -2836,7 +2836,7 @@ void IkuObjectUpdateView::update_action_state()
         }
         if (sequence_index == 1) FADE(10, 10);
         if (advance_frame()) retire();
-        if (ENTRY(1)) owner_character->byte_751 = 0;
+        if (ENTRY(1)) owner_character->work_flag_1 = 0;
         return;
     }
     return;

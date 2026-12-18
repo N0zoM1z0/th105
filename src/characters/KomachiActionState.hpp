@@ -96,12 +96,12 @@ public:
     }
     __forceinline void card_expiration() {
         field_644 = field_648 - round_damage;
-        if (field_644 <= 0 && current_action >= 700 && field_752 == 1) {
+        if (field_644 <= 0 && current_action >= 700 && work_flag_2 == 1) {
             if ((facing == 1 && position_x > peer()->position_x) ||
                 (facing == -1 && position_x < peer()->position_x))
                 facing = static_cast<signed char>(-facing);
             set_action_and_finalize(149);
-            field_752 = 0;
+            work_flag_2 = 0;
             field_654 = 0;
             effect(68, position_x, static_cast<float>(position_y + 100.0), ufacing(), 1);
         }
@@ -179,28 +179,28 @@ public:
     }
     __forceinline void aim(float low,float high) {
         float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(facing));
-        field_744=-komachi_atan(peer()->position_y-position_y,dx);
-        if(field_744<low)field_744=low;if(field_744>high)field_744=high;
+        work_float_2=-komachi_atan(peer()->position_y-position_y,dx);
+        if(work_float_2<low)work_float_2=low;if(work_float_2>high)work_float_2=high;
     }
     __forceinline void start800(float low,float high,bool early_flag) {
-        charge_card_gauge(30);if(early_flag)word_730=1;aim(low,high);word_730=1;counter(200,45);
+        charge_card_gauge(30);if(early_flag)work_short_0=1;aim(low,high);work_short_0=1;counter(200,45);
     }
     __forceinline void stream800(int limit,double bias,int x,double y,bool reverse,bool narrow) {
-        if(word_732%2==0 && word_734<limit){
+        if(work_short_1%2==0 && work_short_2<limit){
             dispatch_character_wave_handle(0);float p[3];
-            if(narrow){p[0]=static_cast<float>(field_744-static_cast<double>(word_734)+6.0);p[1]=static_cast<float>(word_734*1.5+9.0);}
-            else if(reverse){p[0]=static_cast<float>(field_744-word_734*5.0+bias);p[1]=static_cast<float>(static_cast<double>(word_734)+10.0);}
-            else{double step=word_734*5.0;p[0]=static_cast<float>(step+field_744-bias);p[1]=static_cast<float>(static_cast<double>(word_734)+10.0);}
-            p[2]=static_cast<float>(word_734%3);spawn_offset(800,x,y,p,3);++word_734;
+            if(narrow){p[0]=static_cast<float>(work_float_2-static_cast<double>(work_short_2)+6.0);p[1]=static_cast<float>(work_short_2*1.5+9.0);}
+            else if(reverse){p[0]=static_cast<float>(work_float_2-work_short_2*5.0+bias);p[1]=static_cast<float>(static_cast<double>(work_short_2)+10.0);}
+            else{double step=work_short_2*5.0;p[0]=static_cast<float>(step+work_float_2-bias);p[1]=static_cast<float>(static_cast<double>(work_short_2)+10.0);}
+            p[2]=static_cast<float>(work_short_2%3);spawn_offset(800,x,y,p,3);++work_short_2;
         }
-        ++word_732;
+        ++work_short_1;
     }
     __forceinline void ground800(bool reverse,float low,float high) {
-        landing();if(!input_b)byte_750=0;
-        if(word_730==1){if(!sequence_index)stream800(6,15.0,113,128.0,reverse,false);if(sequence_index==1)stream800(10,25.0,113,128.0,reverse,false);}
+        landing();if(!input_b)work_flag_0=0;
+        if(work_short_0==1){if(!sequence_index)stream800(6,15.0,113,128.0,reverse,false);if(sequence_index==1)stream800(10,25.0,113,128.0,reverse,false);}
         if(advance())set_action_and_finalize(0);if(entry(1)){set_action_and_finalize(0);return;}
         if(!sequence_index){
-            if(!frame_timer && frame_index==3 && byte_750==1){charge(-35,155.0);return;}
+            if(!frame_timer && frame_index==3 && work_flag_0==1){charge(-35,155.0);return;}
             if(!frame_timer && frame_index==5)start800(low,high,false);
         }
         if(sequence_index==1 && !frame_timer && frame_index==3)start800(low,high,false);
@@ -220,9 +220,9 @@ public:
     }
     __forceinline void fan801(double spread,double second,float second_speed,double xoff,double yoff,bool charged,float low,float high) {
         charge_card_gauge(50);dispatch_character_wave_handle(2);collision_result=1;counter(200,60);aim(low,high);
-        float p[3]={static_cast<float>(field_744+spread),20.0f,2.0f};emit801(p,xoff,yoff);
-        p[0]=static_cast<float>(field_744-spread);emit801(p,xoff,yoff);
-        if(charged){p[0]=static_cast<float>(field_744+second);p[1]=second_speed;p[2]=2.0f;emit801(p,xoff,yoff);p[0]=static_cast<float>(field_744-second);emit801(p,xoff,yoff);}
+        float p[3]={static_cast<float>(work_float_2+spread),20.0f,2.0f};emit801(p,xoff,yoff);
+        p[0]=static_cast<float>(work_float_2-spread);emit801(p,xoff,yoff);
+        if(charged){p[0]=static_cast<float>(work_float_2+second);p[1]=second_speed;p[2]=2.0f;emit801(p,xoff,yoff);p[0]=static_cast<float>(work_float_2-second);emit801(p,xoff,yoff);}
     }
 
     __forceinline void skill_cost(int wave) {counter(200,120);charge_card_gauge(50);dispatch_character_wave_handle(wave);}
@@ -236,19 +236,19 @@ public:
     }
     __forceinline void stream815(double speed) {
         landing();skill_index=1;
-        if(word_730==1){
+        if(work_short_0==1){
             int limit=5;if(byte_605>=2)limit=6;if(byte_605>=4)limit=8;
-            if(word_732<limit){
-                if(!(word_734%3)){float p[3];p[0]=static_cast<float>(-80.0-static_cast<double>(static_cast<float>(komachi_random(20))));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(50)))*static_cast<double>(0.1f)+speed);p[2]=0.0f;
-                    spawn(815,static_cast<float>(113*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,p,3);++word_732;}
-                ++word_734;
+            if(work_short_1<limit){
+                if(!(work_short_2%3)){float p[3];p[0]=static_cast<float>(-80.0-static_cast<double>(static_cast<float>(komachi_random(20))));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(50)))*static_cast<double>(0.1f)+speed);p[2]=0.0f;
+                    spawn(815,static_cast<float>(113*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,p,3);++work_short_1;}
+                ++work_short_2;
             }
         }
         if(advance())set_action_and_finalize(0);
-        if(!frame_timer && frame_index==10){word_730=1;dispatch_character_wave_handle(12);counter(200,120);charge_card_gauge(50);}
+        if(!frame_timer && frame_index==10){work_short_0=1;dispatch_character_wave_handle(12);counter(200,120);charge_card_gauge(50);}
     }
     __forceinline bool sweep817(float mode,double speed,int timeout) {
-        if(remaining_hits>0 && collision_result && ++word_730>=5){collision_result=0;word_730=0;}
+        if(remaining_hits>0 && collision_result && ++work_short_0>=5){collision_result=0;work_short_0=0;}
         if(!(sequence_time%5)){dispatch_character_wave_handle(29);float p[3]={mode,static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(5)))+speed),0.0f};spawn_offset(817,120,140.0,p,3);}
         if(!(sequence_time%15)){
             for(int angle=0;angle<360;angle+=60){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(30)))+(static_cast<double>(angle)+30.0)),10.0f,2.0f};
@@ -263,35 +263,35 @@ public:
         p[2]=4.0f;spawn(821,static_cast<float>(200*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),-1,p,3);skill_cost(19);
     }
     __forceinline void ground821(int &control) {
-        landing();skill_index=6;if(!control)byte_750=0;if(advance())set_action_and_finalize(0);if(entry(1))set_action_and_finalize(0);
+        landing();skill_index=6;if(!control)work_flag_0=0;if(advance())set_action_and_finalize(0);if(entry(1))set_action_and_finalize(0);
         if(!sequence_index){
-            if(!frame_timer && frame_index==7 && byte_750){charge(-100,164.0);return;}
+            if(!frame_timer && frame_index==7 && work_flag_0){charge(-100,164.0);return;}
             if(!frame_timer && frame_index==10)pair821(1.0f);
         }
         if(sequence_index==1 && !frame_timer && frame_index==4)pair821(2.0f);
     }
     __forceinline void accelerate822() {
-        field_73c=static_cast<float>(field_73c+static_cast<double>(0.2f));double limit=byte_60e*1.5+4.0;
-        if(limit<field_73c)field_73c=static_cast<float>(limit);
+        work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.2f));double limit=byte_60e*1.5+4.0;
+        if(limit<work_float_0)work_float_0=static_cast<float>(limit);
     }
     __forceinline void publish822() {
-        KomachiActionStateView *other=peer();field_6ac=field_73c;
+        KomachiActionStateView *other=peer();field_6ac=work_float_0;
         if((other->position_x>position_x && other->facing==1) ||
-           (other->position_x<position_x && other->facing==-1))field_6ac=-field_73c;
+           (other->position_x<position_x && other->facing==-1))field_6ac=-work_float_0;
     }
     __forceinline void movement822(int &control,int &alternate,bool clear_first) {
-        landing();skill_index=10;if(!control)byte_750=0;
+        landing();skill_index=10;if(!control)work_flag_0=0;
         if(!sequence_index && frame_index>=4){accelerate822();publish822();}
         if(sequence_index==1){
             accelerate822();
             if(!(sequence_time%3)){float p[3]={static_cast<float>(komachi_random(360)),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(150)))+250.0),0.0f};spawn(822,position_x,position_y,facing,1,p,3);}
             publish822();
             if(sequence_time>=10){
-                if(!byte_750 || sequence_time>=90){if(clear_first){collision_result=0;next_sequence_block();}else{next_sequence_block();collision_result=0;}return;}
+                if(!work_flag_0 || sequence_time>=90){if(clear_first){collision_result=0;next_sequence_block();}else{next_sequence_block();collision_result=0;}return;}
                 if(static_cast<unsigned int>(alternate)>0){select_sequence(3);collision_result=0;return;}
             }
         }
-        if(sequence_index==2){field_73c=static_cast<float>(field_73c-static_cast<double>(0.4f));if(field_73c<0.0f)field_73c=0.0f;field_6ac=field_73c;if(facing==peer()->facing)field_6ac=-field_73c;}
+        if(sequence_index==2){work_float_0=static_cast<float>(work_float_0-static_cast<double>(0.4f));if(work_float_0<0.0f)work_float_0=0.0f;field_6ac=work_float_0;if(facing==peer()->facing)field_6ac=-work_float_0;}
         if(advance())set_action_and_finalize(0);
         if(entry(1)){dispatch_character_wave_handle(20);collision_result=1;}if(entry(3))set_action_and_finalize(0);
         if(!sequence_index && !frame_timer && frame_index==5){counter(200,120);charge_card_gauge(50);}
@@ -300,44 +300,44 @@ public:
         }
     }
 
-    __forceinline void primary825() {dispatch_character_wave_handle(14);float p[3]={static_cast<float>(field_744-word_734*25.0+25.0),7.0f,0.0f};spawn_offset(825,90,180.0,p,3);++word_734;}
+    __forceinline void primary825() {dispatch_character_wave_handle(14);float p[3]={static_cast<float>(work_float_2-work_short_2*25.0+25.0),7.0f,0.0f};spawn_offset(825,90,180.0,p,3);++work_short_2;}
     __forceinline void ground825(int &control) {
-        landing();skill_index=3;if(sequence_index<2 && !control)byte_750=0;
-        if(word_730==1){
-            if(!sequence_index){if(!(word_732%6)){collision_result=1;if(word_734<(byte_607>=4)+3)primary825();}}
-            else if(!(word_732%6)){
+        landing();skill_index=3;if(sequence_index<2 && !control)work_flag_0=0;
+        if(work_short_0==1){
+            if(!sequence_index){if(!(work_short_1%6)){collision_result=1;if(work_short_2<(byte_607>=4)+3)primary825();}}
+            else if(!(work_short_1%6)){
                 collision_result=1;int high=byte_607>=4;
-                if(word_734<high+3)primary825();
-                else if(word_736<high+2){dispatch_character_wave_handle(14);float p[3]={static_cast<float>(field_744-word_736*25.0+12.5),7.0f,0.0f};spawn_offset(825,90,180.0,p,3);++word_736;}
-            }++word_732;
+                if(work_short_2<high+3)primary825();
+                else if(work_short_3<high+2){dispatch_character_wave_handle(14);float p[3]={static_cast<float>(work_float_2-work_short_3*25.0+12.5),7.0f,0.0f};spawn_offset(825,90,180.0,p,3);++work_short_3;}
+            }++work_short_1;
         }
         if(advance())set_action_and_finalize(0);if(entry(1)){set_action_and_finalize(0);return;}
         if(!sequence_index){
-            if(!frame_timer && frame_index==3 && byte_750){charge(10,135.0);return;}
-            if(!frame_timer && frame_index==5){word_730=1;counter(200,120);charge_card_gauge(50);aim(-20.0f,10.0f);}
+            if(!frame_timer && frame_index==3 && work_flag_0){charge(10,135.0);return;}
+            if(!frame_timer && frame_index==5){work_short_0=1;counter(200,120);charge_card_gauge(50);aim(-20.0f,10.0f);}
         }
-        if(sequence_index==1 && !frame_timer && frame_index==2){word_730=1;counter(200,120);charge_card_gauge(50);aim(-20.0f,10.0f);}
+        if(sequence_index==1 && !frame_timer && frame_index==2){work_short_0=1;counter(200,120);charge_card_gauge(50);aim(-20.0f,10.0f);}
     }
     __forceinline void aim_short() {
         float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(facing));
-        word_734=static_cast<short>(-static_cast<short>(static_cast<int>(komachi_atan(peer()->position_y-position_y,dx))));
-        if(word_734<-10)word_734=-10;if(word_734>10)word_734=10;
+        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(komachi_atan(peer()->position_y-position_y,dx))));
+        if(work_short_2<-10)work_short_2=-10;if(work_short_2>10)work_short_2=10;
     }
     __forceinline void burst808() {
-        float p[3];p[0]=static_cast<float>(static_cast<double>(word_734)+30.0-static_cast<double>(static_cast<float>(komachi_random_u32()%60u)));p[1]=15.0f;p[2]=static_cast<float>(komachi_random(4));spawn_offset(808,44,85.0,p,3);
+        float p[3];p[0]=static_cast<float>(static_cast<double>(work_short_2)+30.0-static_cast<double>(static_cast<float>(komachi_random_u32()%60u)));p[1]=15.0f;p[2]=static_cast<float>(komachi_random(4));spawn_offset(808,44,85.0,p,3);
     }
     __forceinline void ground827(int &control) {
-        landing();if(!control)byte_750=0;
-        if(word_730==1){
-            if(!sequence_index){if(!(word_732%5) && word_734<1){dispatch_character_wave_handle(14);float p[3]={static_cast<float>(word_734*-60.0),7.0f,0.0f};spawn_offset(827,90,180.0,p,3);++word_734;}++word_732;}
-            if(sequence_index==1){if(!(word_732%5) && word_734<2){dispatch_character_wave_handle(14);float p[3]={static_cast<float>(45.0-word_734*90.0),7.0f,0.0f};spawn_offset(827,90,180.0,p,3);++word_734;}++word_732;}
+        landing();if(!control)work_flag_0=0;
+        if(work_short_0==1){
+            if(!sequence_index){if(!(work_short_1%5) && work_short_2<1){dispatch_character_wave_handle(14);float p[3]={static_cast<float>(work_short_2*-60.0),7.0f,0.0f};spawn_offset(827,90,180.0,p,3);++work_short_2;}++work_short_1;}
+            if(sequence_index==1){if(!(work_short_1%5) && work_short_2<2){dispatch_character_wave_handle(14);float p[3]={static_cast<float>(45.0-work_short_2*90.0),7.0f,0.0f};spawn_offset(827,90,180.0,p,3);++work_short_2;}++work_short_1;}
         }
         if(advance())set_action_and_finalize(0);if(entry(1))set_action_and_finalize(0);
         if(!sequence_index){
-            if(!frame_timer && frame_index==3 && byte_750){charge(10,135.0);return;}
-            if(!frame_timer && frame_index==4){word_730=1;counter(200,120);charge_card_gauge(50);}
+            if(!frame_timer && frame_index==3 && work_flag_0){charge(10,135.0);return;}
+            if(!frame_timer && frame_index==4){work_short_0=1;counter(200,120);charge_card_gauge(50);}
         }
-        if(sequence_index==1 && !frame_timer && frame_index==2){word_730=1;counter(200,120);charge_card_gauge(50);}
+        if(sequence_index==1 && !frame_timer && frame_index==2){work_short_0=1;counter(200,120);charge_card_gauge(50);}
     }
 
     __forceinline void spell_flash(int xoff,double height,int outcome) {
@@ -445,19 +445,19 @@ public:
     unsigned char unknown_6cc[0x60];
     unsigned char fighter_category;
     unsigned char unknown_72d[0x3];
-    short word_730;
-    short word_732;
-    short word_734;
-    short word_736;
-    short word_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
-    float field_740;
-    float field_744;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
     unsigned char unknown_748[0x8];
-    unsigned char byte_750;
+    unsigned char work_flag_0;
     unsigned char unknown_751;
-    unsigned char field_752;
+    unsigned char work_flag_2;
     unsigned char unknown_753[0x11];
     short word_764;
     short word_766;
@@ -525,16 +525,16 @@ typedef char check_komachi_field_6c0[offsetof(KomachiActionStateView,input_b)==0
 typedef char check_komachi_field_6c4[offsetof(KomachiActionStateView,input_c)==0x6c4?1:-1];
 typedef char check_komachi_field_6c8[offsetof(KomachiActionStateView,input_d)==0x6c8?1:-1];
 typedef char check_komachi_byte_72c[offsetof(KomachiActionStateView,fighter_category)==0x72c?1:-1];
-typedef char check_komachi_word_730[offsetof(KomachiActionStateView,word_730)==0x730?1:-1];
-typedef char check_komachi_word_732[offsetof(KomachiActionStateView,word_732)==0x732?1:-1];
-typedef char check_komachi_word_734[offsetof(KomachiActionStateView,word_734)==0x734?1:-1];
-typedef char check_komachi_word_736[offsetof(KomachiActionStateView,word_736)==0x736?1:-1];
-typedef char check_komachi_word_738[offsetof(KomachiActionStateView,word_738)==0x738?1:-1];
-typedef char check_komachi_field_73c[offsetof(KomachiActionStateView,field_73c)==0x73c?1:-1];
-typedef char check_komachi_field_740[offsetof(KomachiActionStateView,field_740)==0x740?1:-1];
-typedef char check_komachi_field_744[offsetof(KomachiActionStateView,field_744)==0x744?1:-1];
-typedef char check_komachi_byte_750[offsetof(KomachiActionStateView,byte_750)==0x750?1:-1];
-typedef char check_komachi_field_752[offsetof(KomachiActionStateView,field_752)==0x752?1:-1];
+typedef char check_komachi_word_730[offsetof(KomachiActionStateView,work_short_0)==0x730?1:-1];
+typedef char check_komachi_word_732[offsetof(KomachiActionStateView,work_short_1)==0x732?1:-1];
+typedef char check_komachi_word_734[offsetof(KomachiActionStateView,work_short_2)==0x734?1:-1];
+typedef char check_komachi_word_736[offsetof(KomachiActionStateView,work_short_3)==0x736?1:-1];
+typedef char check_komachi_word_738[offsetof(KomachiActionStateView,work_short_4)==0x738?1:-1];
+typedef char check_komachi_field_73c[offsetof(KomachiActionStateView,work_float_0)==0x73c?1:-1];
+typedef char check_komachi_field_740[offsetof(KomachiActionStateView,work_float_1)==0x740?1:-1];
+typedef char check_komachi_field_744[offsetof(KomachiActionStateView,work_float_2)==0x744?1:-1];
+typedef char check_komachi_byte_750[offsetof(KomachiActionStateView,work_flag_0)==0x750?1:-1];
+typedef char check_komachi_field_752[offsetof(KomachiActionStateView,work_flag_2)==0x752?1:-1];
 typedef char check_komachi_word_764[offsetof(KomachiActionStateView,word_764)==0x764?1:-1];
 typedef char check_komachi_word_766[offsetof(KomachiActionStateView,word_766)==0x766?1:-1];
 typedef char check_komachi_word_768[offsetof(KomachiActionStateView,word_768)==0x768?1:-1];

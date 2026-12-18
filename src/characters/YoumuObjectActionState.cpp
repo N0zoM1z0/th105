@@ -592,7 +592,7 @@ void YoumuObjectUpdateView::update_action_state()
     publish_bounds_descriptor(0,10,static_cast<int>(scale_x*330.0),-10,static_cast<short>(static_cast<int>(spawn_params[0])),0,0);
     advance_six(0); advance_phase(0);
     if(collision_result!=0 && ++word_366>=10) { word_366=0; remaining_hits=1; collision_result=0; }
-    if(word_368==0 && owner_character->current_action==710 && owner_character->word_730==1) {
+    if(word_368==0 && owner_character->current_action==710 && owner_character->work_short_0==1) {
      word_368=1;
      float x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*(scale_x*300.0)*facing+position_x);
      float y=static_cast<float>(scale_x*300.0*lookup_orientation_sine_quantized_abs(-spawn_params[0])+position_y);

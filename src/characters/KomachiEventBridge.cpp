@@ -45,13 +45,13 @@ public:
     unsigned char unknown_13e[0x32];
     KomachiEventView *opponent;
     unsigned char unknown_174[0x5bc];
-    short event_counter_730;
-    short event_timer_732;
+    short work_short_0;
+    short work_short_1;
     unsigned char unknown_734[0x25];
-    unsigned char event_flag_759;
+    unsigned char seal_aura_active;
     unsigned char unknown_75a[2];
-    int event_value_75c;
-    int event_value_760;
+    int seal_aura_period;
+    int seal_aura_duration;
 };
 
 typedef char KomachiEventView_state_13c_offset[
@@ -59,32 +59,32 @@ typedef char KomachiEventView_state_13c_offset[
 typedef char KomachiEventView_other_offset[
     offsetof(KomachiEventView, opponent) == 0x170 ? 1 : -1];
 typedef char KomachiEventView_event_counter_offset[
-    offsetof(KomachiEventView, event_counter_730) == 0x730 ? 1 : -1];
+    offsetof(KomachiEventView, work_short_0) == 0x730 ? 1 : -1];
 typedef char KomachiEventView_event_flag_offset[
-    offsetof(KomachiEventView, event_flag_759) == 0x759 ? 1 : -1];
+    offsetof(KomachiEventView, seal_aura_active) == 0x759 ? 1 : -1];
 
 unsigned char KomachiEventView::handle_event_bridge(int event_code)
 {
     switch (event_code) {
     case 1:
         position_x = 100.0f;
-        event_counter_730 = 640;
-        event_timer_732 = 0;
+        work_short_0 = 640;
+        work_short_1 = 0;
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(event_counter_730));
+        set_shared_second_target(1, static_cast<float>(work_short_0));
         g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
         g_shared_event_state.synchronize_targets();
         return false;
 
     case 2:
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(event_counter_730));
+        set_shared_second_target(1, static_cast<float>(work_short_0));
         g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
-        event_counter_730 -= 5;
-        if (event_counter_730 <= 0) {
-            ++event_timer_732;
-            event_counter_730 = 0;
-            if (event_timer_732 >= 60)
+        work_short_0 -= 5;
+        if (work_short_0 <= 0) {
+            ++work_short_1;
+            work_short_0 = 0;
+            if (work_short_1 >= 60)
                 return false;
         }
         return true;
@@ -168,9 +168,9 @@ unsigned char KomachiEventView::handle_event_bridge(int event_code)
 
     case 103:
         event_subobject_130.announce_weather(12);
-        event_flag_759 = 1;
-        event_value_75c = 0;
-        event_value_760 = 180;
+        seal_aura_active = 1;
+        seal_aura_period = 0;
+        seal_aura_duration = 180;
         return false;
 
     case 105: {

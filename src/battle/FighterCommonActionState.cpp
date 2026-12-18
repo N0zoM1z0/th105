@@ -106,12 +106,12 @@ public:
     unsigned char reserved_6cc[0x60];
     unsigned char fighter_category;
     unsigned char reserved_72d[3];
-    short word_730;
-    short word_732;
+    short work_short_0;
+    short work_short_1;
     unsigned char reserved_734[4];
-    short word_738;
+    short work_short_4;
     unsigned char reserved_73a[2];
-    float float_73c;
+    float work_float_0;
     unsigned char reserved_740[0x36];
     short flag_776;
     float motion_x_778;
@@ -128,7 +128,7 @@ public:
 OFFCHECK(reserved_004,0x004); OFFCHECK(current_action,0x13c); OFFCHECK(sequence_time,0x144); OFFCHECK(frame_duration,0x14c);
 OFFCHECK(landing_slide,0x47e);
 OFFCHECK(sequence_controller_55c,0x55c); OFFCHECK(peer_component_6ac,0x6ac); OFFCHECK(fighter_category,0x72c);
-OFFCHECK(word_730,0x730); OFFCHECK(flag_776,0x776); OFFCHECK(word_7a2,0x7a2);
+OFFCHECK(work_short_0,0x730); OFFCHECK(flag_776,0x776); OFFCHECK(word_7a2,0x7a2);
 typedef char FighterCommonActionState_size[(sizeof(CharacterExActionStateView)==0x7a4)?1:-1];
 #undef OFFCHECK
 
@@ -233,17 +233,17 @@ void CharacterExActionStateView::update_common_action_state()
       case 59:
       case 65:
         resolve_stage_surface_landing_transition();
-        if (velocity_x < 0.0 && word_732 == 0) {
+        if (velocity_x < 0.0 && work_short_1 == 0) {
           if ((velocity_x = static_cast<float>(velocity_x + 1.5)) > 0.0)
             velocity_x = 0.0f;
         }
-        if (velocity_x > 0.0 && word_732 == 1) {
+        if (velocity_x > 0.0 && work_short_1 == 1) {
           if ((velocity_x = static_cast<float>(velocity_x - 0.75)) < 0.0)
             velocity_x = 0.0f;
         }
         if (classify_fighter_x_boundary() && velocity_x < -8.0f) {
           velocity_x = -velocity_x;
-          word_732 = 1;
+          work_short_1 = 1;
           publish_battle_layout_scalar(2.0f);
           dispatch_indexed_event_member(0x16u);
         }
@@ -340,7 +340,7 @@ void CharacterExActionStateView::update_common_action_state()
         break;
 
       case 70: {
-        const short direction = word_730;
+        const short direction = work_short_0;
         if (direction > 0) {
           if (velocity_x > 2.0f)
             velocity_x = static_cast<float>(velocity_x - 0.5);
@@ -382,8 +382,8 @@ void CharacterExActionStateView::update_common_action_state()
         if (v80 > 0.0)
           velocity_y = v80 - acceleration_y;
         if ((unsigned __int8)has_crossed_stage_surface_while_descending()) {
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(97);
@@ -391,13 +391,13 @@ void CharacterExActionStateView::update_common_action_state()
           dispatch_indexed_event_member(0x16u);
           break;
         }
-        if (word_730 > 0)
-          --word_730;
+        if (work_short_0 > 0)
+          --work_short_0;
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 1.0)) > 0.0f)
             velocity_x = 0.0f;
           if (unknown_490)
-            peer_component_6ac = static_cast<float>((double)word_730 * -2.0);
+            peer_component_6ac = static_cast<float>((double)work_short_0 * -2.0);
         }
         advance_frame_and_dispatch();
         return;
@@ -409,8 +409,8 @@ void CharacterExActionStateView::update_common_action_state()
         }
         velocity_y -= acceleration_y;
         if ((unsigned __int8)has_crossed_stage_surface_while_descending()) {
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(97);
@@ -429,8 +429,8 @@ void CharacterExActionStateView::update_common_action_state()
 
       case 73:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(97);
@@ -446,13 +446,13 @@ void CharacterExActionStateView::update_common_action_state()
             set_sequence(2);
           break;
         }
-        if (--word_730 < 0)
-          word_730 = 0;
+        if (--work_short_0 < 0)
+          work_short_0 = 0;
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;
           if (unknown_490)
-            peer_component_6ac = static_cast<float>((double)word_730 * -2.0);
+            peer_component_6ac = static_cast<float>((double)work_short_0 * -2.0);
         }
         return;
 
@@ -471,8 +471,8 @@ void CharacterExActionStateView::update_common_action_state()
         }
         velocity_y -= acceleration_y;
         if ((unsigned __int8)has_crossed_stage_surface_while_descending()) {
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(97);
@@ -485,8 +485,8 @@ void CharacterExActionStateView::update_common_action_state()
 
       case 75:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(97);
@@ -527,8 +527,8 @@ finish_common_action:
         velocity_y -= acceleration_y;
         if ((unsigned __int8)has_crossed_stage_surface_while_descending()) {
           dispatch_indexed_event_member(0x16u);
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(97);
@@ -551,8 +551,8 @@ finish_common_action:
         velocity_y -= acceleration_y;
         if ((unsigned __int8)has_crossed_stage_surface_while_descending()) {
           dispatch_indexed_event_member(0x16u);
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(97);
@@ -568,8 +568,8 @@ finish_common_action:
         velocity_y -= acceleration_y;
         if ((unsigned __int8)has_crossed_stage_surface_while_descending()) {
           dispatch_indexed_event_member(0x16u);
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(97);
@@ -587,8 +587,8 @@ finish_common_action:
 
       case 88:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(89);
@@ -604,13 +604,13 @@ finish_common_action:
             set_sequence(2);
           break;
         }
-        if (--word_730 < 0)
-          word_730 = 0;
+        if (--work_short_0 < 0)
+          work_short_0 = 0;
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;
           if (unknown_490)
-            peer_component_6ac = static_cast<float>((double)word_730 * -2.0);
+            peer_component_6ac = static_cast<float>((double)work_short_0 * -2.0);
         }
         return;
       case 89:
@@ -620,8 +620,8 @@ finish_common_action:
               (unsigned __int8)has_crossed_stage_surface_while_descending()) )
         {
           v30 = velocity_y;
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)v30;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)v30;
           zero_velocity_acceleration();position_y = 0.0;
           set_action(97);
           rotation_z = 0.0;
@@ -636,8 +636,8 @@ finish_common_action:
           {
             v32 = word_7a0;
             v33 = word_7a2;
-            v85 = -word_732;
-            velocity_x = (double)word_730 * 0.0025f;
+            v85 = -work_short_1;
+            velocity_x = (double)work_short_0 * 0.0025f;
             velocity_y = 0.0025f * v85;
             acceleration_y = 0.25;
             center_x = (float)v32;
@@ -657,7 +657,7 @@ finish_common_action:
             || static_cast<unsigned>(input_c) > 0
             || static_cast<unsigned>(input_d) > 0) )
         {
-          word_730 = 1;
+          work_short_0 = 1;
         }
         if ( v34 < 0
           && (static_cast<unsigned>(input_a) > 0
@@ -665,7 +665,7 @@ finish_common_action:
             || static_cast<unsigned>(input_c) > 0
             || static_cast<unsigned>(input_d) > 0) )
         {
-          word_730 = 2;
+          work_short_0 = 2;
         }
         v35 = sequence_index;
         if ( (v35 == 1 || v35 == 2)
@@ -685,8 +685,8 @@ finish_common_action:
           }
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
           {
-            v86 = -word_732;
-            velocity_x = (double)word_730 * 0.005f;
+            v86 = -work_short_1;
+            velocity_x = (double)work_short_0 * 0.005f;
             velocity_y = 0.005f * v86;
             acceleration_y = 2.0;
           }
@@ -701,7 +701,7 @@ finish_common_action:
             || static_cast<unsigned>(input_c) > 0
             || static_cast<unsigned>(input_d) > 0) )
         {
-          word_730 = 1;
+          work_short_0 = 1;
         }
         if ( v36 < 0
           && (static_cast<unsigned>(input_a) > 0
@@ -709,14 +709,14 @@ finish_common_action:
             || static_cast<unsigned>(input_c) > 0
             || static_cast<unsigned>(input_d) > 0) )
         {
-          word_730 = 2;
+          work_short_0 = 2;
         }
         if (advance_frame_and_dispatch())
         {
           set_action(199);
-          if ( word_730 == 1 )
+          if ( work_short_0 == 1 )
             set_action(197);
-          if ( word_730 == 2 )
+          if ( work_short_0 == 2 )
             set_action(198);
         }
         return;
@@ -798,8 +798,8 @@ finish_common_action:
         }
         velocity_y = velocity_y - acceleration_y;
         if ((unsigned __int8)has_crossed_stage_surface_while_descending()) {
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0f;
           set_action(97);
@@ -815,8 +815,8 @@ finish_common_action:
         }
         velocity_y = velocity_y - acceleration_y;
         if ((unsigned __int8)has_crossed_stage_surface_while_descending()) {
-          word_730 = 100 * (int)velocity_x;
-          word_732 = 100 * (int)velocity_y;
+          work_short_0 = 100 * (int)velocity_x;
+          work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0f;
           set_action(97);
@@ -946,9 +946,9 @@ finish_common_action:
           zero_velocity_acceleration();
           return;
         }
-        v40 = word_730;
+        v40 = work_short_0;
         if ( v40 > 0 )
-          word_730 = v40 - 1;
+          work_short_0 = v40 - 1;
         if ( classify_fighter_x_boundary() && velocity_x < 0.0 )
         {
           v98 = velocity_x + 1.0;
@@ -956,7 +956,7 @@ finish_common_action:
           if ( v98 > 0.0 )
             velocity_x = 0.0;
           if ( unknown_490 )
-            peer_component_6ac = (double)word_730 * -2.0;
+            peer_component_6ac = (double)work_short_0 * -2.0;
         }
         if (advance_frame_and_dispatch())
           set_action(9);
@@ -1074,9 +1074,9 @@ finish_common_action:
           zero_velocity_acceleration();
           return;
         }
-        v41 = word_730;
+        v41 = work_short_0;
         if ( v41 > 0 )
-          word_730 = v41 - 1;
+          work_short_0 = v41 - 1;
         if ( classify_fighter_x_boundary() && velocity_x < 0.0 )
         {
           v115 = velocity_x + 1.0;
@@ -1084,7 +1084,7 @@ finish_common_action:
           if ( v115 > 0.0 )
             velocity_x = 0.0;
           if ( unknown_490 )
-            peer_component_6ac = (double)word_730 * -2.0;
+            peer_component_6ac = (double)work_short_0 * -2.0;
         }
         if (advance_frame_and_dispatch())
           set_action(9);
@@ -1314,7 +1314,7 @@ LABEL_522:
             velocity_y = 0.0;
             position_y = 1580.0;
           }
-          if ( word_730 == 1 )
+          if ( work_short_0 == 1 )
           {facing = 1;
             next_sequence_block();
           }
@@ -1338,7 +1338,7 @@ LABEL_522:
             v52 = static_cast<unsigned char>(facing);
             velocity_y = 25.0;
             v53 = position_y;
-            word_738 = 0;
+            work_short_4 = 0;
             v65 = v53;
             emit_fighter_effect_433cc0(63, position_x, v65, v52, 1);
           }
@@ -1365,7 +1365,7 @@ LABEL_522:
           v58 = 800.0 - position_x;
           landing_slide = 0;
           v119 = v58;
-          float_73c = v119;
+          work_float_0 = v119;
           velocity_x = v119 / 90.0 * (double)v57;
           velocity_y = 11.5;
           acceleration_y = 0.25555557;
@@ -1392,7 +1392,7 @@ LABEL_522:
           v63 = 480.0 - position_x;
           landing_slide = 0;
           v120 = v63;
-          float_73c = v120;
+          work_float_0 = v120;
           velocity_x = v120 / 90.0 * (double)v62;
           velocity_y = 11.5;
           acceleration_y = 0.25555557;

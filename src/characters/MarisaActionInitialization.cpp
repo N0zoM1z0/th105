@@ -17,13 +17,13 @@ void MarisaActionEntryView::initialize_action_entry()
     case 214:
         reinterpret_cast<MarisaEntryScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
         velocity_x = 0;
-        field_736 = 0;
+        work_short_3 = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 95.0f;
-        field_73c = 12.0f;
-        field_74c = 0;
+        work_float_0 = 12.0f;
+        work_float_4 = 0;
         return;
 
     case 300:
@@ -45,7 +45,7 @@ void MarisaActionEntryView::initialize_action_entry()
         collision_result = 0;
         landing_slide = 0;
         remaining_hits = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 304:
@@ -53,7 +53,7 @@ void MarisaActionEntryView::initialize_action_entry()
         remaining_hits = 1;
         collision_result = 0;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 305:
@@ -66,7 +66,7 @@ void MarisaActionEntryView::initialize_action_entry()
         return;
 
     case 306:
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -75,18 +75,18 @@ void MarisaActionEntryView::initialize_action_entry()
     case 308:
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 309:
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         zero_motion();
         return;
 
     case 310:
-        field_730 = 0;
+        work_short_0 = 0;
         acceleration_y = 0.5f;
         collision_result = 0;
         remaining_hits = 1;
@@ -104,20 +104,20 @@ void MarisaActionEntryView::initialize_action_entry()
     case 411:
         collision_result = 0;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 404:
     case 406:
     case 415:
         collision_result = 0;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -126,7 +126,7 @@ void MarisaActionEntryView::initialize_action_entry()
     case 408:
         velocity_x = 17.5f;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         velocity_y = 0;
         remaining_hits = 1;
@@ -135,7 +135,7 @@ void MarisaActionEntryView::initialize_action_entry()
     case 409:
         landing_slide = 0;
         acceleration_y = 0.35f;
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -143,37 +143,37 @@ void MarisaActionEntryView::initialize_action_entry()
     case 410:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 1;
         return;
 
     case 412:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         return;
 
     case 414:
         acceleration_y = 0;
         collision_result = 0;
         velocity_x *= 0.2f;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 1;
         velocity_y *= 0.2f;
         return;
 
     case 416:
         collision_result = 0;
-        field_738 = 0;
+        work_short_4 = 0;
         remaining_hits = 1;
         return;
 
@@ -190,9 +190,9 @@ void MarisaActionEntryView::initialize_action_entry()
     case 421:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
         field_7a8 = 0;
         field_7a4 = 0;
         return;
@@ -201,9 +201,9 @@ void MarisaActionEntryView::initialize_action_entry()
         acceleration_y = 0;
         collision_result = 0;
         velocity_x *= 0.2f;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
         field_7a8 = 0;
         field_7a4 = 0;
         velocity_y *= 0.2f;
@@ -213,10 +213,10 @@ void MarisaActionEntryView::initialize_action_entry()
     case 431:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         field_7a8 = 0;
         field_7a4 = 0;
         return;
@@ -225,10 +225,10 @@ void MarisaActionEntryView::initialize_action_entry()
         acceleration_y = 0;
         collision_result = 0;
         velocity_x *= 0.2f;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         field_7a8 = 0;
         field_7a4 = 0;
         velocity_y *= 0.2f;
@@ -240,7 +240,7 @@ void MarisaActionEntryView::initialize_action_entry()
         collision_result = 0;
         acceleration_y = 0.55f;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
         return;
 
@@ -250,7 +250,7 @@ void MarisaActionEntryView::initialize_action_entry()
         velocity_x = 10.0f;
         landing_slide = 0;
         velocity_y = 10.0f;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
         acceleration_y = 0.55f;
         collision_result = 1;
@@ -261,7 +261,7 @@ void MarisaActionEntryView::initialize_action_entry()
         skill_index = 4;
         zero_motion();
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 1;
         collision_result = 1;
         return;
@@ -270,7 +270,7 @@ void MarisaActionEntryView::initialize_action_entry()
     case 512:
         skill_index = 8;
         zero_motion();
-        field_73c = 0;
+        work_float_0 = 0;
         remaining_hits = 0;
         collision_result = 0;
         landing_slide = 0;
@@ -283,7 +283,7 @@ void MarisaActionEntryView::initialize_action_entry()
         remaining_hits = 99;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 525:
@@ -293,7 +293,7 @@ void MarisaActionEntryView::initialize_action_entry()
         remaining_hits = 0;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 530:
@@ -303,7 +303,7 @@ void MarisaActionEntryView::initialize_action_entry()
         remaining_hits = 0;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 540:
@@ -311,36 +311,36 @@ void MarisaActionEntryView::initialize_action_entry()
         skill_index = 2;
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 0;
         return;
 
     case 542:
         skill_index = 2;
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 0;
+        work_flag_0 = 0;
         return;
 
     case 545:
         skill_index = 6;
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 0;
         return;
 
     case 547:
         skill_index = 6;
         remaining_hits = 1;
         collision_result = 0;
-        field_750 = 0;
+        work_flag_0 = 0;
         return;
 
     case 550:
@@ -348,11 +348,11 @@ void MarisaActionEntryView::initialize_action_entry()
         skill_index = 10;
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
-        field_750 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        work_flag_0 = 0;
         return;
 
     case 560:
@@ -360,20 +360,20 @@ void MarisaActionEntryView::initialize_action_entry()
         skill_index = 3;
         collision_result = 0;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 562:
     case 563:
         skill_index = 3;
         collision_result = 0;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -384,20 +384,20 @@ void MarisaActionEntryView::initialize_action_entry()
         skill_index = 7;
         collision_result = 0;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 567:
     case 568:
         skill_index = 7;
         collision_result = 0;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -408,20 +408,20 @@ void MarisaActionEntryView::initialize_action_entry()
         skill_index = 11;
         collision_result = 0;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 572:
     case 573:
         skill_index = 11;
         collision_result = 0;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_flag_0 = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -430,10 +430,10 @@ void MarisaActionEntryView::initialize_action_entry()
     case 599:
         collision_result = 1;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         return;
 
     case 600:
@@ -443,16 +443,16 @@ void MarisaActionEntryView::initialize_action_entry()
     case 610:
     case 611:
     case 658:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         return;
 
     case 603: {
         float payload[3];
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) == 0) {
@@ -465,12 +465,12 @@ void MarisaActionEntryView::initialize_action_entry()
     }
 
     case 605:
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 6;
         zero_motion();
-        field_732 = 0;
-        field_734 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         return;
 
     case 606:
@@ -478,36 +478,36 @@ void MarisaActionEntryView::initialize_action_entry()
         remaining_hits = 99;
         collision_result = 0;
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 607:
         zero_motion();
         landing_slide = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 612:
     case 615:
         collision_result = 1;
         zero_motion();
-        field_738 = 0;
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 613:
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 619:
     case 730:
     case 732:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         zero_motion();
         return;
 
@@ -519,7 +519,7 @@ void MarisaActionEntryView::initialize_action_entry()
 
     case 708:
         zero_motion();
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 710:
@@ -530,21 +530,21 @@ void MarisaActionEntryView::initialize_action_entry()
 
     case 721:
         zero_motion();
-        field_732 = 0;
-        field_738 = 0;
-        field_736 = 0;
+        work_short_1 = 0;
+        work_short_4 = 0;
+        work_short_3 = 0;
         return;
 
     case 731:
     case 733:
-        field_730 = 0;
-        field_73c = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_float_0 = 0;
+        work_short_1 = 0;
         zero_motion();
         return;
 
     case 797:
-        field_730 = 0;
+        work_short_0 = 0;
         dispatch_character_wave_handle(5);
         return;
 
@@ -552,7 +552,7 @@ void MarisaActionEntryView::initialize_action_entry()
         dispatch_character_wave_handle(5);
         zero_motion();
         velocity_x = 15.0f;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         acceleration_y = 0.5f;
         return;

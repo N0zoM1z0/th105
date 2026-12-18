@@ -46,16 +46,16 @@ public:
     unsigned char unknown_140[0x30];
     SuikaEventView *opponent;
     unsigned char unknown_174[0x5bc];
-    short event_counter_730;
-    short event_timer_732;
-    short event_value_734;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
     unsigned char unknown_736[0x0A];
-    float special_x_740;
+    float work_float_1;
     unsigned char unknown_744[0x15];
-    unsigned char event_flag_759;
+    unsigned char seal_aura_active;
     unsigned char unknown_75a[2];
-    int event_value_75c;
-    int event_value_760;
+    int seal_aura_period;
+    int seal_aura_duration;
 };
 
 typedef char SuikaEventView_state_13c_offset[
@@ -63,32 +63,32 @@ typedef char SuikaEventView_state_13c_offset[
 typedef char SuikaEventView_other_offset[
     offsetof(SuikaEventView, opponent) == 0x170 ? 1 : -1];
 typedef char SuikaEventView_event_counter_offset[
-    offsetof(SuikaEventView, event_counter_730) == 0x730 ? 1 : -1];
+    offsetof(SuikaEventView, work_short_0) == 0x730 ? 1 : -1];
 typedef char SuikaEventView_event_flag_offset[
-    offsetof(SuikaEventView, event_flag_759) == 0x759 ? 1 : -1];
+    offsetof(SuikaEventView, seal_aura_active) == 0x759 ? 1 : -1];
 
 unsigned char SuikaEventView::handle_event_bridge(int event_code)
 {
     switch (event_code) {
     case 1:
         position_x = 100.0f;
-        event_counter_730 = 640;
-        event_timer_732 = 0;
+        work_short_0 = 640;
+        work_short_1 = 0;
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(event_counter_730));
+        set_shared_second_target(1, static_cast<float>(work_short_0));
         g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
         g_shared_event_state.synchronize_targets();
         return false;
 
     case 2:
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(event_counter_730));
+        set_shared_second_target(1, static_cast<float>(work_short_0));
         g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
-        event_counter_730 -= 5;
-        if (event_counter_730 <= 0) {
-            ++event_timer_732;
-            event_counter_730 = 0;
-            if (event_timer_732 >= 60)
+        work_short_0 -= 5;
+        if (work_short_0 <= 0) {
+            ++work_short_1;
+            work_short_0 = 0;
+            if (work_short_1 >= 60)
                 return false;
         }
         return true;
@@ -172,19 +172,19 @@ unsigned char SuikaEventView::handle_event_bridge(int event_code)
 
     case 103:
         event_subobject_130.announce_weather(9);
-        event_flag_759 = 1;
-        event_value_75c = 0;
-        event_value_760 = 180;
+        seal_aura_active = 1;
+        seal_aura_period = 0;
+        seal_aura_duration = 180;
         return false;
 
     case 105: {
         SuikaEventView *const other = opponent;
         position_y = 960.0f;
-        special_x_740 = other->position_x +
+        work_float_1 = other->position_x +
             250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);
         set_action(795);
-        event_value_734 = 0;
+        work_short_2 = 0;
         return false;
     }
 
@@ -192,7 +192,7 @@ unsigned char SuikaEventView::handle_event_bridge(int event_code)
         return current_action != 795 || sequence_index != 1;
 
     case 107:
-        event_value_734 = 1;
+        work_short_2 = 1;
         return false;
 
     case 110:

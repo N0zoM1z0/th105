@@ -68,18 +68,18 @@ public:
     unsigned char unknown_633[0x22];
     unsigned char field_655;
     unsigned char unknown_656[0xda];
-    short field_730;
-    short field_732;
+    short work_short_0;
+    short work_short_1;
     unsigned char unknown_734[0x2];
-    short field_736;
-    short field_738;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
-    float field_740;
-    float field_744;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
     unsigned char unknown_748[0x4];
-    float field_74c;
-    unsigned char field_750;
+    float work_float_4;
+    unsigned char work_flag_0;
     unsigned char unknown_751[0x13];
     short field_764;
     short field_766;
@@ -143,23 +143,23 @@ typedef char CheckPatchouli_field_632[
 typedef char CheckPatchouli_field_655[
     offsetof(PatchouliActionEntryView, field_655) == 0x655 ? 1 : -1];
 typedef char CheckPatchouli_field_730[
-    offsetof(PatchouliActionEntryView, field_730) == 0x730 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckPatchouli_field_732[
-    offsetof(PatchouliActionEntryView, field_732) == 0x732 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, work_short_1) == 0x732 ? 1 : -1];
 typedef char CheckPatchouli_field_736[
-    offsetof(PatchouliActionEntryView, field_736) == 0x736 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, work_short_3) == 0x736 ? 1 : -1];
 typedef char CheckPatchouli_field_738[
-    offsetof(PatchouliActionEntryView, field_738) == 0x738 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, work_short_4) == 0x738 ? 1 : -1];
 typedef char CheckPatchouli_field_73c[
-    offsetof(PatchouliActionEntryView, field_73c) == 0x73c ? 1 : -1];
+    offsetof(PatchouliActionEntryView, work_float_0) == 0x73c ? 1 : -1];
 typedef char CheckPatchouli_field_740[
-    offsetof(PatchouliActionEntryView, field_740) == 0x740 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, work_float_1) == 0x740 ? 1 : -1];
 typedef char CheckPatchouli_field_744[
-    offsetof(PatchouliActionEntryView, field_744) == 0x744 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, work_float_2) == 0x744 ? 1 : -1];
 typedef char CheckPatchouli_field_74c[
-    offsetof(PatchouliActionEntryView, field_74c) == 0x74c ? 1 : -1];
+    offsetof(PatchouliActionEntryView, work_float_4) == 0x74c ? 1 : -1];
 typedef char CheckPatchouli_field_750[
-    offsetof(PatchouliActionEntryView, field_750) == 0x750 ? 1 : -1];
+    offsetof(PatchouliActionEntryView, work_flag_0) == 0x750 ? 1 : -1];
 typedef char CheckPatchouli_field_764[
     offsetof(PatchouliActionEntryView, field_764) == 0x764 ? 1 : -1];
 typedef char CheckPatchouli_field_766[

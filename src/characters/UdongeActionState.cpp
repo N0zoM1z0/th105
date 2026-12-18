@@ -21,8 +21,8 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
             if (field_7a8 > 1.0f) field_7a8 = 1.0f;
         }
     }
-    if (current_action > 149 && current_action < 159 && !byte_751) {
-        byte_751 = 1;
+    if (current_action > 149 && current_action < 159 && !work_flag_1) {
+        work_flag_1 = 1;
         float p[3];
         p[0] = 0.0f;
         p[2] = 0.0f;
@@ -221,8 +221,8 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
                 if (input_horizontal * facing > 0) { set_action_and_finalize(212); return; }
                 set_action_and_finalize(211); return;
             }
-            ++word_730;
-            if ((input_horizontal * facing <= 0 && word_730 > 5) || word_730 > 45) {
+            ++work_short_0;
+            if ((input_horizontal * facing <= 0 && work_short_0 > 5) || work_short_0 > 45) {
                 set_action_and_finalize(204); return;
             }
         }
@@ -252,7 +252,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0) dash_dust(false);
         advance();
         if (!sequence_index && !frame_timer && frame_index == 3) {
-            word_730 = 0; velocity_x = 9.0f; velocity_y = 4.0f; acceleration_y = 0.5f; dash_effects(false, 110.0, true);
+            work_short_0 = 0; velocity_x = 9.0f; velocity_y = 4.0f; acceleration_y = 0.5f; dash_effects(false, 110.0, true);
         }
         if (entry(2)) flip();
         return;
@@ -301,32 +301,32 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (advance()) { flip(); set_action_and_finalize(9); return; }
         if (entry(6)) { flip(); set_action_and_finalize(9); return; }
         if (entry(1)) event(31);
-        if (input_vertical > 0) { if (input_horizontal * facing > 0) word_732 = -45; else if (input_horizontal * facing < 0) word_732 = -135; else word_732 = -90; }
-        else if (input_vertical < 0) { if (input_horizontal * facing > 0) word_732 = 45; else if (input_horizontal * facing < 0) word_732 = 135; else word_732 = 90; }
-        else { if (input_horizontal * facing > 0) word_732 = 0; else if (input_horizontal * facing < 0) word_732 = 180; }
+        if (input_vertical > 0) { if (input_horizontal * facing > 0) work_short_1 = -45; else if (input_horizontal * facing < 0) work_short_1 = -135; else work_short_1 = -90; }
+        else if (input_vertical < 0) { if (input_horizontal * facing > 0) work_short_1 = 45; else if (input_horizontal * facing < 0) work_short_1 = 135; else work_short_1 = 90; }
+        else { if (input_horizontal * facing > 0) work_short_1 = 0; else if (input_horizontal * facing < 0) work_short_1 = 180; }
         if (sequence_index == 5 || sequence_index == 6) velocity_y -= acceleration_y;
         if (sequence_index > 0 && sequence_index < 5) {
-            ++word_736;
-            word_734 = static_cast<short>(word_732 - static_cast<short>(static_cast<int>(field_740)));
-            if (word_734 > 180) word_734 = static_cast<short>(word_734 - 360);
-            if (word_734 < -180) word_734 = static_cast<short>(word_734 + 360);
-            if (word_734 > 0) {
-                if (!weather) field_740 = static_cast<float>(field_740 + 1.5);
-                else field_740 = static_cast<float>(field_740 + 0.5);
+            ++work_short_3;
+            work_short_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(work_float_1)));
+            if (work_short_2 > 180) work_short_2 = static_cast<short>(work_short_2 - 360);
+            if (work_short_2 < -180) work_short_2 = static_cast<short>(work_short_2 + 360);
+            if (work_short_2 > 0) {
+                if (!weather) work_float_1 = static_cast<float>(work_float_1 + 1.5);
+                else work_float_1 = static_cast<float>(work_float_1 + 0.5);
             }
-            if (word_734 < 0) {
-                if (!weather) field_740 = static_cast<float>(field_740 - 1.5);
-                else field_740 = static_cast<float>(field_740 - 0.5);
+            if (work_short_2 < 0) {
+                if (!weather) work_float_1 = static_cast<float>(work_float_1 - 1.5);
+                else work_float_1 = static_cast<float>(work_float_1 - 0.5);
             }
-            velocity_x = static_cast<float>(udonge_cosine(field_740) * field_73c);
-            velocity_y = static_cast<float>(udonge_sine(field_740) * field_73c);
+            velocity_x = static_cast<float>(udonge_cosine(work_float_1) * work_float_0);
+            velocity_y = static_cast<float>(udonge_sine(work_float_1) * work_float_0);
             if (position_y > 680.0f && velocity_y > 0.0f) velocity_y = 0.0f;
-            field_73c = static_cast<float>(field_73c + static_cast<double>(0.3f));
-            if (field_73c > 12.0f) field_73c = 12.0f;
+            work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
+            if (work_float_0 > 12.0f) work_float_0 = 12.0f;
             if (!weather) counter(5, 1);
             else counter(10, 1);
-            field_12c = -field_740;
-            if (velocity_x < 0.0f) field_12c = static_cast<float>(180.0 - field_740);
+            field_12c = -work_float_1;
+            if (velocity_x < 0.0f) field_12c = static_cast<float>(180.0 - work_float_1);
             if (velocity_x < 0.0f && sequence_index == 1) select_sequence(3);
             if (velocity_x >= 0.0f && sequence_index == 3) select_sequence(1);
             if (velocity_x < 0.0f && sequence_index == 2) select_sequence(4);
@@ -334,12 +334,12 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
             if (sequence_time % 5 == 1) {
                 effect(
                     125,
-                    static_cast<float>(udonge_cosine(field_740) * 100.0 * static_cast<signed char>(facing) + position_x),
-                    static_cast<float>(udonge_sine(field_740) * 100.0 + position_y + 100.0),
+                    static_cast<float>(udonge_cosine(work_float_1) * 100.0 * static_cast<signed char>(facing) + position_x),
+                    static_cast<float>(udonge_sine(work_float_1) * 100.0 + position_y + 100.0),
                     facing,
                     1);
             }
-            if ((!input_d && word_736 > 10) || spirit <= 0) {
+            if ((!input_d && work_short_3 > 10) || spirit <= 0) {
                 reset_action_scratch();
                 if (sequence_index == 1 || sequence_index == 2) {
                     if (facing == 1) {
@@ -407,8 +407,8 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         landing(); landing_slide = 1; advance();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) dash_dust(false);
-            ++word_730;
-            if ((input_horizontal * facing <= 0 && word_730 > 15) || word_730 > 45) {
+            ++work_short_0;
+            if ((input_horizontal * facing <= 0 && work_short_0 > 15) || work_short_0 > 45) {
                 set_action_and_finalize(204); return;
             }
         }
@@ -446,7 +446,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0) dash_dust(false);
         advance();
         if (!sequence_index && !frame_timer && frame_index == 3) {
-            word_730 = 0; velocity_x = 9.0f; velocity_y = 4.0f; acceleration_y = 0.5f; dash_effects(false, 110.0, true);
+            work_short_0 = 0; velocity_x = 9.0f; velocity_y = 4.0f; acceleration_y = 0.5f; dash_effects(false, 110.0, true);
         }
         if (entry(2)) flip();
         return;
@@ -466,12 +466,12 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         return;
     case 302:
         landing(); if (directional(1)) return;
-        if (!input_a) byte_750 = 0;
+        if (!input_a) work_flag_0 = 0;
         if (entry(1)) velocity_x = 17.5f;
         if (!sequence_index) { if (velocity_x > 0.0f) velocity_x = static_cast<float>(velocity_x - 0.75); if (velocity_x < 0.0f) velocity_x = 0.0f; }
         if (advance()) set_action_and_finalize(0);
         if (entry(1)) {
-            if (byte_750 == 1) { select_sequence(3); effect(62, static_cast<float>(position_x - 86 * facing), static_cast<float>(position_y + 108.0), facing, 1); remaining_hits = 1; return; }
+            if (work_flag_0 == 1) { select_sequence(3); effect(62, static_cast<float>(position_x - 86 * facing), static_cast<float>(position_y + 108.0), facing, 1); remaining_hits = 1; return; }
             event(29); float p[3] = {0.0f, 0.0f, 4.0f}; spawn_offset(848, 0, 0.0, p, 3); word_7a6 = 0; color_alpha = 0; velocity_x = -250.0f;
         }
         if (entry(3)) set_action_and_finalize(0);
@@ -494,9 +494,9 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         return;
     case 304:
         landing(); if (directional(1)) return;
-        if (entry(0)) { landing_slide = 0; remaining_hits = 1; collision_result = 0; zero_motion(); byte_750 = 1; }
-        if (entry(3)) { velocity_x = field_73c; remaining_hits = 1; }
-        if (!input_a) byte_750 = 0;
+        if (entry(0)) { landing_slide = 0; remaining_hits = 1; collision_result = 0; zero_motion(); work_flag_0 = 1; }
+        if (entry(3)) { velocity_x = work_float_0; remaining_hits = 1; }
+        if (!input_a) work_flag_0 = 0;
         if ((!sequence_index || sequence_index == 2 || sequence_index == 4) && velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - 1.0); if (velocity_x < 0.0f) velocity_x = 0.0f;
         }
@@ -504,9 +504,9 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (entry(3)) { set_action_and_finalize(0); return; }
         if (!sequence_index && !frame_timer && frame_index == 3) { velocity_x = 12.5f; event(28); }
         if (sequence_index == 1 && sequence_time > 16) {
-            if (!byte_750) { next_sequence_block(); return; }
+            if (!work_flag_0) { next_sequence_block(); return; }
             float p[3] = {0.0f, velocity_x, 10.0f}; spawn_offset(848, 0, 0.0, p, 3);
-            word_7a6 = 0; color_alpha = 0; remaining_hits = 0; collision_result = 0; field_73c = velocity_x; velocity_x = -280.0f; select_sequence(3);
+            word_7a6 = 0; color_alpha = 0; remaining_hits = 0; collision_result = 0; work_float_0 = velocity_x; velocity_x = -280.0f; select_sequence(3);
             effect(62, static_cast<float>(position_x - 15 * facing), static_cast<float>(position_y + 60.0), facing, 1);
             return;
         }
@@ -526,7 +526,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (!frame_timer && frame_index == 4) event(28);
         return;
     case 307:
-        if (!input_a) byte_750 = 0;
+        if (!input_a) work_flag_0 = 0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(crossed())) { set_action_and_finalize(10); position_y = udonge_surface(this); zero_motion(); return; }
         if (advance()) set_action_and_finalize(9);
@@ -538,18 +538,18 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { dispatch_character_wave_handle(1); velocity_x = -7.0f; velocity_y = 6.0f; acceleration_y = 0.5f; }
         return;
     case 308:
-        ++word_730; if (word_730 <= 10) word_7a6 = 0;
+        ++work_short_0; if (work_short_0 <= 10) word_7a6 = 0;
         if (!sequence_index) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(crossed())) { select_sequence(1); position_y = udonge_surface(this); zero_motion(); return; }
         }
-        if (!input_a) byte_750 = 0;
+        if (!input_a) work_flag_0 = 0;
         if (advance()) { set_action_and_finalize(0); return; }
         if (entry(1)) { set_action_and_finalize(9); return; }
         if (!sequence_index && !frame_timer && frame_index == 9) event(28);
         return;
     case 309:
-        if (!input_a) byte_750 = 0;
+        if (!input_a) work_flag_0 = 0;
         if (sequence_index != 1) velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(crossed())) { set_action_and_finalize(10); position_y = udonge_surface(this); zero_motion(); return; }
         if (advance()) set_action_and_finalize(9);
@@ -560,12 +560,12 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         }
         return;
     case 310:
-        if (entry(0)) { velocity_x = 0.0f; velocity_y = 0.0f; acceleration_y = 0.5f; word_730 = 0; remaining_hits = 99; collision_result = 0; }
-        if (collision_result) { ++word_730; if (word_730 > 5) { collision_result = 0; word_730 = 0; } }
+        if (entry(0)) { velocity_x = 0.0f; velocity_y = 0.0f; acceleration_y = 0.5f; work_short_0 = 0; remaining_hits = 99; collision_result = 0; }
+        if (collision_result) { ++work_short_0; if (work_short_0 > 5) { collision_result = 0; work_short_0 = 0; } }
         if (sequence_index == 1) {
             if (!sequence_time) velocity_x = 15.0f;
             if (sequence_time % 8 == 0) event(27);
-            if (collision_result) { ++word_730; if (word_730 > 5) { collision_result = 0; word_730 = 0; } }
+            if (collision_result) { ++work_short_0; if (work_short_0 > 5) { collision_result = 0; work_short_0 = 0; } }
             if (sequence_time > 30) { next_sequence_block(); velocity_y = 6.0f; velocity_x = static_cast<float>(velocity_x * 0.5); }
         }
         if (sequence_index == 2) {
@@ -598,44 +598,44 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (!frame_timer && frame_index == 5) { dispatch_character_wave_handle(1); velocity_x = 5.0f; landing_slide = 0; }
         return;
     case 400:
-        landing(); if (!input_b) byte_750 = 0; if (advance()) { set_action_and_finalize(0); return; }
+        landing(); if (!input_b) work_flag_0 = 0; if (advance()) { set_action_and_finalize(0); return; }
         if (entry(1)) { set_action_and_finalize(0); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750) { next_sequence_block(); effect(62, static_cast<float>(80 * facing + position_x), static_cast<float>(position_y + 108.0), facing, 1); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0) { next_sequence_block(); effect(62, static_cast<float>(80 * facing + position_x), static_cast<float>(position_y + 108.0), facing, 1); return; }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { counter(200, 45); collision_result = 1; }
-                aim_to_peer(); if (field_744 < -20.0f) field_744 = -20.0f; if (field_744 > 20.0f) field_744 = 20.0f;
+                aim_to_peer(); if (work_float_2 < -20.0f) work_float_2 = -20.0f; if (work_float_2 > 20.0f) work_float_2 = 20.0f;
                 fan800(76, 106.0, true);
             }
         }
         if (sequence_index == 1 && !frame_timer && (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13)) {
             if (frame_index == 1) { counter(200, 45); collision_result = 1; }
-            aim_to_peer(); if (field_744 < -20.0f) field_744 = -20.0f; if (field_744 > 20.0f) field_744 = 20.0f;
+            aim_to_peer(); if (work_float_2 < -20.0f) work_float_2 = -20.0f; if (work_float_2 > 20.0f) work_float_2 = 20.0f;
             fan800(76, 106.0, true);
         }
         return;
     case 401:
-        landing(); if (!input_b) byte_750 = 0; if (advance()) { set_action_and_finalize(0); return; }
+        landing(); if (!input_b) work_flag_0 = 0; if (advance()) { set_action_and_finalize(0); return; }
         if (entry(1)) { set_action_and_finalize(0); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750) { next_sequence_block(); effect(62, static_cast<float>(72 * facing + position_x), static_cast<float>(position_y + 136.0), facing, 1); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0) { next_sequence_block(); effect(62, static_cast<float>(72 * facing + position_x), static_cast<float>(position_y + 136.0), facing, 1); return; }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { counter(200, 45); collision_result = 1; }
-                aim_to_peer(); if (field_744 < -60.0) field_744 = -60.0f; if (field_744 > -20.0f) field_744 = -20.0f;
+                aim_to_peer(); if (work_float_2 < -60.0) work_float_2 = -60.0f; if (work_float_2 > -20.0f) work_float_2 = -20.0f;
                 fan800(73, 138.0, true);
             }
         }
         if (sequence_index == 1 && !frame_timer && (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13)) {
             if (frame_index == 1) { counter(200, 45); collision_result = 1; }
-            aim_to_peer(); if (field_744 < -60.0) field_744 = -60.0f; if (field_744 > -20.0f) field_744 = -20.0f;
+            aim_to_peer(); if (work_float_2 < -60.0) work_float_2 = -60.0f; if (work_float_2 > -20.0f) work_float_2 = -20.0f;
             fan800(73, 138.0, true);
         }
         return;
     case 402:
-        landing(); if (!input_b) byte_750 = 0; if (advance()) set_action_and_finalize(2);
+        landing(); if (!input_b) work_flag_0 = 0; if (advance()) set_action_and_finalize(2);
         if (entry(1)) { set_action_and_finalize(2); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750) { next_sequence_block(); effect(62, static_cast<float>(70 * facing + position_x), static_cast<float>(position_y + 64.0), facing, 1); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0) { next_sequence_block(); effect(62, static_cast<float>(70 * facing + position_x), static_cast<float>(position_y + 64.0), facing, 1); return; }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { counter(200, 45); collision_result = 1; }
                 fan800(70, 64.0, false);
@@ -647,80 +647,80 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         }
         return;
     case 404:
-        if (sequence_index == 2) landing(); if (!input_b) byte_750 = 0;
+        if (sequence_index == 2) landing(); if (!input_b) work_flag_0 = 0;
         if (sequence_index < 2) { velocity_y -= acceleration_y; if (static_cast<unsigned char>(crossed())) { select_sequence(2); byte_47f = 0; position_y = udonge_surface(this); zero_motion(); return; } }
         if (advance()) { set_action_and_finalize(0); return; }
         if (entry(1)) { set_action_and_finalize(9); return; }
         if (entry(2)) { set_action_and_finalize(9); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750) { next_sequence_block(); effect(62, static_cast<float>(66 * facing + position_x), static_cast<float>(position_y + 129.0), facing, 1); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0) { next_sequence_block(); effect(62, static_cast<float>(66 * facing + position_x), static_cast<float>(position_y + 129.0), facing, 1); return; }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { counter(200, 45); collision_result = 1; }
-                aim_to_peer(); if (field_744 < -20.0f) field_744 = -20.0f; if (field_744 > 20.0f) field_744 = 20.0f; fan800(67, 130.0, true);
+                aim_to_peer(); if (work_float_2 < -20.0f) work_float_2 = -20.0f; if (work_float_2 > 20.0f) work_float_2 = 20.0f; fan800(67, 130.0, true);
             }
             if (!frame_timer && frame_index == 12) acceleration_y = 0.6f;
         }
         if (sequence_index == 1) {
             if (!frame_timer && (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13)) {
                 if (frame_index == 1) { counter(200, 45); collision_result = 1; }
-                aim_to_peer(); if (field_744 < -20.0f) field_744 = -20.0f; if (field_744 > 20.0f) field_744 = 20.0f; fan800(67, 130.0, true);
+                aim_to_peer(); if (work_float_2 < -20.0f) work_float_2 = -20.0f; if (work_float_2 > 20.0f) work_float_2 = 20.0f; fan800(67, 130.0, true);
             }
             if (!frame_timer && frame_index == 15) acceleration_y = 0.6f;
         }
         return;
     case 406:
-        if (sequence_index == 2) landing(); if (!input_b) byte_750 = 0;
+        if (sequence_index == 2) landing(); if (!input_b) work_flag_0 = 0;
         if (sequence_index < 2) { velocity_y -= acceleration_y; if (static_cast<unsigned char>(crossed())) { select_sequence(2); byte_47f = 0; position_y = udonge_surface(this); zero_motion(); return; } }
         if (advance()) { set_action_and_finalize(0); return; }
         if (entry(1)) { set_action_and_finalize(9); return; }
         if (entry(2)) { set_action_and_finalize(9); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 4 && byte_750) { next_sequence_block(); effect(62, static_cast<float>(56 * facing + position_x), static_cast<float>(position_y + 100.0), facing, 1); return; }
+            if (!frame_timer && frame_index == 4 && work_flag_0) { next_sequence_block(); effect(62, static_cast<float>(56 * facing + position_x), static_cast<float>(position_y + 100.0), facing, 1); return; }
             if (!frame_timer && (frame_index == 4 || frame_index == 7 || frame_index == 10)) {
                 if (frame_index == 4) { counter(200, 45); collision_result = 1; }
-                aim_to_peer(); if (field_744 < 20.0f) field_744 = 20.0f; if (field_744 > 60.0) field_744 = 60.0f; fan800(56, 100.0, true);
+                aim_to_peer(); if (work_float_2 < 20.0f) work_float_2 = 20.0f; if (work_float_2 > 60.0) work_float_2 = 60.0f; fan800(56, 100.0, true);
             }
             if (!frame_timer && frame_index == 12) acceleration_y = 0.6f;
         }
         if (sequence_index == 1) {
             if (!frame_timer && (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13)) {
                 if (frame_index == 1) { counter(200, 45); collision_result = 1; }
-                aim_to_peer(); if (field_744 < 20.0f) field_744 = 20.0f; if (field_744 > 60.0) field_744 = 60.0f; fan800(56, 100.0, true);
+                aim_to_peer(); if (work_float_2 < 20.0f) work_float_2 = 20.0f; if (work_float_2 > 60.0) work_float_2 = 60.0f; fan800(56, 100.0, true);
             }
             if (!frame_timer && frame_index == 15) acceleration_y = 0.6f;
         }
         return;
     case 408:
         landing();
-        if (entry(0)) { landing_slide = 0; remaining_hits = 1; velocity_x = 12.0f; collision_result = 0; zero_motion(); byte_750 = 1; }
-        if (!input_a) byte_750 = 0;
+        if (entry(0)) { landing_slide = 0; remaining_hits = 1; velocity_x = 12.0f; collision_result = 0; zero_motion(); work_flag_0 = 1; }
+        if (!input_a) work_flag_0 = 0;
         if (sequence_index == 2 && velocity_x > 0.0f) { velocity_x = static_cast<float>(velocity_x - 1.0); if (velocity_x < 0.0f) velocity_x = 0.0f; }
         if (advance()) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 1) { velocity_x = 12.0f; float p[3] = {0.0f, 0.0f, 3.0f}; spawn_offset(848, 0, 0.0, p, 3); color_alpha = 0; word_7a6 = 0; }
         if (sequence_index == 1) { if (!sequence_time) event(29); if (sequence_time > 12) { next_sequence_block(); return; } }
         return;
     case 409:
-        if (entry(0)) { acceleration_y = 0.35f; landing_slide = 0; word_730 = 0; remaining_hits = 1; collision_result = 0; }
+        if (entry(0)) { acceleration_y = 0.35f; landing_slide = 0; work_short_0 = 0; remaining_hits = 1; collision_result = 0; }
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(crossed())) { set_action_and_finalize(10); zero_motion(); position_y = udonge_surface(this); return; }
         if (advance()) set_action_and_finalize(9);
         return;
     case 410:
-        if (entry(0)) { collision_result = 1; zero_motion(); word_730 = 0; word_732 = 0; word_736 = 0; byte_750 = 1; }
-        if (!input_c) byte_750 = 0;
+        if (entry(0)) { collision_result = 1; zero_motion(); work_short_0 = 0; work_short_1 = 0; work_short_3 = 0; work_flag_0 = 1; }
+        if (!input_c) work_flag_0 = 0;
         if (advance() || entry(1)) { set_action_and_finalize(0); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750 == 1) { effect(62, static_cast<float>(position_x - 46 * facing), static_cast<float>(position_y + 128.0), facing, 1); next_sequence_block(); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) { effect(62, static_cast<float>(position_x - 46 * facing), static_cast<float>(position_y + 128.0), facing, 1); next_sequence_block(); return; }
             if (!frame_timer && frame_index == 4) { counter(200, 60); aim_short(-10, 10); fan801(72, 95.0, false); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { counter(200, 60); aim_short(-10, 10); fan801(72, 95.0, true); }
         return;
     case 411:
-        if (entry(0)) { collision_result = 1; zero_motion(); word_730 = 0; word_732 = 0; word_736 = 0; byte_750 = 1; }
-        if (!input_c) byte_750 = 0;
+        if (entry(0)) { collision_result = 1; zero_motion(); work_short_0 = 0; work_short_1 = 0; work_short_3 = 0; work_flag_0 = 1; }
+        if (!input_c) work_flag_0 = 0;
         if (advance() || entry(1)) { set_action_and_finalize(0); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750 == 1) { effect(62, static_cast<float>(position_x - 46 * facing), static_cast<float>(position_y + 128.0), facing, 1); next_sequence_block(); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) { effect(62, static_cast<float>(position_x - 46 * facing), static_cast<float>(position_y + 128.0), facing, 1); next_sequence_block(); return; }
             if (!frame_timer && frame_index == 4) { counter(200, 60); aim_short(-50, -20); fan801(66, 128.0, false); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { counter(200, 60); aim_short(-50, -20); fan801(66, 128.0, true); }
@@ -730,37 +730,37 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (advance()) set_action_and_finalize(2);
         return;
     case 414:
-        if (!input_c) byte_750 = 0;
+        if (!input_c) work_flag_0 = 0;
         if (sequence_index < 2) { velocity_y -= acceleration_y; if (static_cast<unsigned char>(crossed())) { select_sequence(2); zero_motion(); position_y = udonge_surface(this); return; } }
         if (advance()) { set_action_and_finalize(0); return; }
         if (entry(1)) { set_action_and_finalize(9); return; }
         if (entry(2)) { set_action_and_finalize(9); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750 == 1) { effect(62, static_cast<float>(position_x - 47 * facing), static_cast<float>(position_y + 142.0), facing, 1); next_sequence_block(); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) { effect(62, static_cast<float>(position_x - 47 * facing), static_cast<float>(position_y + 142.0), facing, 1); next_sequence_block(); return; }
             if (!frame_timer && frame_index == 4) { counter(200, 60); aim_short(-10, 10); fan801(62, 127.0, false, true); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { counter(200, 60); aim_short(-10, 10); fan801(62, 127.0, true, true); }
         return;
     case 415:
-        if (!input_c) byte_750 = 0;
+        if (!input_c) work_flag_0 = 0;
         if (sequence_index < 2) { velocity_y -= acceleration_y; if (static_cast<unsigned char>(crossed())) { select_sequence(2); zero_motion(); position_y = udonge_surface(this); return; } }
         if (advance()) { set_action_and_finalize(0); return; }
         if (entry(1)) { set_action_and_finalize(9); return; }
         if (entry(2)) { set_action_and_finalize(9); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750 == 1) { effect(62, static_cast<float>(position_x - 47 * facing), static_cast<float>(position_y + 142.0), facing, 1); next_sequence_block(); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) { effect(62, static_cast<float>(position_x - 47 * facing), static_cast<float>(position_y + 142.0), facing, 1); next_sequence_block(); return; }
             if (!frame_timer && frame_index == 4) { counter(200, 60); aim_short(-10, 10); fan801(62, 127.0, false, true); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { counter(200, 60); aim_short(-10, 10); fan801(62, 127.0, true, true); }
         return;
     case 416:
-        if (!input_c) byte_750 = 0;
+        if (!input_c) work_flag_0 = 0;
         if (sequence_index < 2) { velocity_y -= acceleration_y; if (static_cast<unsigned char>(crossed())) { select_sequence(2); zero_motion(); position_y = udonge_surface(this); return; } }
         if (advance()) { set_action_and_finalize(0); return; }
         if (entry(1)) { set_action_and_finalize(9); return; }
         if (entry(2)) { set_action_and_finalize(9); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750 == 1) { next_sequence_block(); effect(62, static_cast<float>(position_x - 47 * facing), static_cast<float>(position_y + 142.0), facing, 1); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) { next_sequence_block(); effect(62, static_cast<float>(position_x - 47 * facing), static_cast<float>(position_y + 142.0), facing, 1); return; }
             if (!frame_timer && frame_index == 4) { counter(200, 60); aim_short(20, 50); fan801(64, 105.0, false, true); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { counter(200, 60); aim_short(-10, 10); fan801(64, 105.0, true, true); }
@@ -786,51 +786,51 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (sequence_index == 4 && !frame_timer && frame_index == 3) { acceleration_y = 0.5f; velocity_x = -10.0f; velocity_y = 7.0f; }
         return;
     case 500:
-        landing(); if (!input_b) byte_750 = 0;
+        landing(); if (!input_b) work_flag_0 = 0;
         if (advance()) set_action_and_finalize(0); if (entry(1)) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            collision_result = 1; counter(200, 120); charge_card_gauge(50); aim_to_peer(); if (field_744 < -10.0f) field_744 = -10.0f; if (field_744 > 10.0f) field_744 = 10.0f;
-            float p[3] = {field_744, 1.0f, 0.0f}; spawn_offset(810, 72, 95.0, p, 3);
+            collision_result = 1; counter(200, 120); charge_card_gauge(50); aim_to_peer(); if (work_float_2 < -10.0f) work_float_2 = -10.0f; if (work_float_2 > 10.0f) work_float_2 = 10.0f;
+            float p[3] = {work_float_2, 1.0f, 0.0f}; spawn_offset(810, 72, 95.0, p, 3);
             p[2] = 5.0f; spawn_offset(810, 72, 95.0, p, 3);
             dispatch_character_wave_handle(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { collision_result = 1; dispatch_character_wave_handle(5); }
         return;
     case 501:
-        landing(); if (!input_c) byte_750 = 0;
+        landing(); if (!input_c) work_flag_0 = 0;
         if (advance()) set_action_and_finalize(0); if (entry(1)) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            collision_result = 1; counter(200, 120); charge_card_gauge(50); aim_to_peer(); if (field_744 < -50.0) field_744 = -50.0f; if (field_744 > -30.0) field_744 = -30.0f;
-            float p[3] = {field_744, 1.0f, 0.0f}; spawn_offset(810, 68, 127.0, p, 3);
+            collision_result = 1; counter(200, 120); charge_card_gauge(50); aim_to_peer(); if (work_float_2 < -50.0) work_float_2 = -50.0f; if (work_float_2 > -30.0) work_float_2 = -30.0f;
+            float p[3] = {work_float_2, 1.0f, 0.0f}; spawn_offset(810, 68, 127.0, p, 3);
             p[2] = 5.0f; spawn_offset(810, 68, 127.0, p, 3);
             dispatch_character_wave_handle(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { collision_result = 1; dispatch_character_wave_handle(5); }
         return;
     case 505:
-        landing(); if (!input_b) byte_750 = 0;
+        landing(); if (!input_b) work_flag_0 = 0;
         if (advance()) set_action_and_finalize(0); if (entry(1)) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            collision_result = 1; counter(200, 120); charge_card_gauge(50); aim_to_peer(); if (field_744 < -10.0f) field_744 = -10.0f; if (field_744 > 10.0f) field_744 = 10.0f;
-            float p[3] = {field_744, 20.0f, 0.0f}; spawn_offset(811, 72, 95.0, p, 3);
+            collision_result = 1; counter(200, 120); charge_card_gauge(50); aim_to_peer(); if (work_float_2 < -10.0f) work_float_2 = -10.0f; if (work_float_2 > 10.0f) work_float_2 = 10.0f;
+            float p[3] = {work_float_2, 20.0f, 0.0f}; spawn_offset(811, 72, 95.0, p, 3);
             p[2] = 4.0f; spawn_offset(811, 72, 95.0, p, 3);
             dispatch_character_wave_handle(15);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { collision_result = 1; dispatch_character_wave_handle(5); }
         return;
     case 506:
-        landing(); if (!input_c) byte_750 = 0;
+        landing(); if (!input_c) work_flag_0 = 0;
         if (advance()) set_action_and_finalize(0); if (entry(1)) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            collision_result = 1; counter(200, 120); charge_card_gauge(50); aim_to_peer(); if (field_744 < -50.0) field_744 = -50.0f; if (field_744 > -30.0) field_744 = -30.0f;
-            float p[3] = {field_744, 20.0f, 0.0f}; spawn_offset(811, 68, 127.0, p, 3);
+            collision_result = 1; counter(200, 120); charge_card_gauge(50); aim_to_peer(); if (work_float_2 < -50.0) work_float_2 = -50.0f; if (work_float_2 > -30.0) work_float_2 = -30.0f;
+            float p[3] = {work_float_2, 20.0f, 0.0f}; spawn_offset(811, 68, 127.0, p, 3);
             p[2] = 4.0f;
             dispatch_character_wave_handle(15);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { collision_result = 1; dispatch_character_wave_handle(5); }
         return;
     case 510:
-        landing(); if (!input_b) byte_750 = 0;
+        landing(); if (!input_b) work_flag_0 = 0;
         if (advance()) set_action_and_finalize(0); if (entry(1)) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             collision_result = 1; counter(200, 120); charge_card_gauge(50);
@@ -841,7 +841,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { collision_result = 1; dispatch_character_wave_handle(5); }
         return;
     case 511:
-        landing(); if (!input_c) byte_750 = 0;
+        landing(); if (!input_c) work_flag_0 = 0;
         if (advance()) set_action_and_finalize(0); if (entry(1)) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             collision_result = 1; counter(200, 120); charge_card_gauge(50);
@@ -852,64 +852,64 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { collision_result = 1; dispatch_character_wave_handle(5); }
         return;
     case 520:
-        landing(); if (!input_b) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
+        landing(); if (!input_b) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 8) { dispatch_character_wave_handle(7); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(815, 60, 108.0, p, 3); }
         if (sequence_index == 2 && sequence_time >= 20) next_sequence_block();
         if (sequence_index == 4 && !frame_timer && frame_index == 6) { dispatch_character_wave_handle(7); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 521:
-        landing(); if (!input_c) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
+        landing(); if (!input_c) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 4) { dispatch_character_wave_handle(7); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {-25.0f, -0.5f, 0.0f}; spawn_offset(815, 20, 145.0, p, 3); }
         if (sequence_index == 2 && sequence_time >= 30) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(7); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 525:
-        landing(); if (!input_b) byte_750 = 0; expand_cone();
+        landing(); if (!input_b) work_flag_0 = 0; expand_cone();
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) { float p[3] = {0.0f, 1.0f, 4.0f}; spawn_offset(816, 50, 110.0, p, 3); p[1] = -1.0f; p[2] = 4.0f; spawn_offset(816, 50, 110.0, p, 3); }
-            if (!byte_750 || sequence_time >= 180) { next_sequence_block(); word_730 = 0; return; }
+            if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); work_short_0 = 0; return; }
         }
-        if (word_730 == 1) { if (word_732 % 60 == 0) dispatch_character_wave_handle(13); ++word_732; }
+        if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
             float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
             if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(816, p); }
         }
         if (advance()) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            word_730 = 1; counter(200, 120); charge_card_gauge(50); collision_result = 1;
+            work_short_0 = 1; counter(200, 120); charge_card_gauge(50); collision_result = 1;
             float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(816, 50, 110.0, p, 3); p[1] = 1.0f; p[2] = 0.0f; spawn_offset(816, 50, 110.0, p, 3);
-            field_7b0 = 0.0f; field_73c = 1.2f;
+            field_7b0 = 0.0f; work_float_0 = 1.2f;
         }
         return;
     case 526:
-        landing(); if (!input_c) byte_750 = 0; expand_cone();
+        landing(); if (!input_c) work_flag_0 = 0; expand_cone();
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) { float p[3] = {0.0f, 1.0f, 4.0f}; spawn_offset(816, 50, 110.0, p, 3); p[1] = -1.0f; p[2] = 4.0f; spawn_offset(816, 50, 110.0, p, 3); }
-            if (!byte_750 || sequence_time >= 180) { next_sequence_block(); word_730 = 0; return; }
+            if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); work_short_0 = 0; return; }
         }
-        if (word_730 == 1) { if (word_732 % 60 == 0) dispatch_character_wave_handle(13); ++word_732; }
+        if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
             float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
             if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(816, p); }
         }
         if (advance()) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            word_730 = 1; counter(200, 120); charge_card_gauge(50); collision_result = 1;
+            work_short_0 = 1; counter(200, 120); charge_card_gauge(50); collision_result = 1;
             float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(816, 50, 110.0, p, 3); p[1] = 1.0f; p[2] = 0.0f; spawn_offset(816, 50, 110.0, p, 3);
-            field_7b0 = 0.0f; field_73c = 1.2f;
+            field_7b0 = 0.0f; work_float_0 = 1.2f;
         }
         return;
     case 527:
-        if (!input_b) byte_750 = 0; expand_cone();
+        if (!input_b) work_flag_0 = 0; expand_cone();
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(crossed())) { zero_motion(); position_y = udonge_surface(this); set_action_and_finalize(529); return; }
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) { float p[3] = {0.0f, 1.0f, 4.0f}; spawn_offset(816, 50, 140.0, p, 3); p[1] = -1.0f; p[2] = 4.0f; spawn_offset(816, 50, 140.0, p, 3); }
-            if (!byte_750 || sequence_time >= 180) { next_sequence_block(); word_730 = 0; return; }
+            if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); work_short_0 = 0; return; }
         }
-        if (word_730 == 1) { if (word_732 % 60 == 0) dispatch_character_wave_handle(13); ++word_732; }
+        if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
             float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
             if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(816, p); }
@@ -917,20 +917,20 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (advance()) set_action_and_finalize(9);
         if (entry(3)) acceleration_y = 0.5f;
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            word_730 = 1; counter(200, 120); charge_card_gauge(50); collision_result = 1;
+            work_short_0 = 1; counter(200, 120); charge_card_gauge(50); collision_result = 1;
             float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(816, 50, 140.0, p, 3); p[1] = 1.0f; p[2] = 0.0f; spawn_offset(816, 50, 140.0, p, 3);
-            field_7b0 = 0.0f; field_73c = 1.2f;
+            field_7b0 = 0.0f; work_float_0 = 1.2f;
         }
         return;
     case 528:
-        if (!input_c) byte_750 = 0; expand_cone();
+        if (!input_c) work_flag_0 = 0; expand_cone();
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(crossed())) { zero_motion(); position_y = udonge_surface(this); set_action_and_finalize(529); return; }
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) { float p[3] = {0.0f, 1.0f, 4.0f}; spawn_offset(816, 50, 140.0, p, 3); p[1] = -1.0f; p[2] = 4.0f; spawn_offset(816, 50, 140.0, p, 3); }
-            if (!byte_750 || sequence_time >= 180) { next_sequence_block(); word_730 = 0; return; }
+            if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); work_short_0 = 0; return; }
         }
-        if (word_730 == 1) { if (word_732 % 60 == 0) dispatch_character_wave_handle(13); ++word_732; }
+        if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
             float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
             if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(816, p); }
@@ -938,60 +938,60 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (advance()) set_action_and_finalize(9);
         if (entry(3)) acceleration_y = 0.5f;
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            word_730 = 1; counter(200, 120); charge_card_gauge(50); collision_result = 1;
+            work_short_0 = 1; counter(200, 120); charge_card_gauge(50); collision_result = 1;
             float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(816, 50, 140.0, p, 3); p[1] = 1.0f; p[2] = 0.0f; spawn_offset(816, 50, 140.0, p, 3);
-            field_7b0 = 0.0f; field_73c = 1.2f;
+            field_7b0 = 0.0f; work_float_0 = 1.2f;
         }
         return;
     case 529:
         landing(); if (advance()) set_action_and_finalize(0);
         return;
     case 530:
-        landing(); if (!input_b) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(1)) { set_action_and_finalize(0); return; }
+        landing(); if (!input_b) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(1)) { set_action_and_finalize(0); return; }
         if (!sequence_index && !frame_timer) {
-            if (frame_index == 4 && byte_750 == 1) { next_sequence_block(); effect(62, static_cast<float>(position_x - 45 * facing), static_cast<float>(position_y + 132.0), facing, 1); }
+            if (frame_index == 4 && work_flag_0 == 1) { next_sequence_block(); effect(62, static_cast<float>(position_x - 45 * facing), static_cast<float>(position_y + 132.0), facing, 1); }
             if (!frame_timer && frame_index == 6) { float p[3] = {0.0f, 10.0f, 0.0f}; spawn_offset(817, 60, 100.0, p, 3); collision_result = 1; counter(200, 120); charge_card_gauge(50); dispatch_character_wave_handle(12); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) { float p[3] = {0.0f, 10.0f, 1.0f}; spawn_offset(817, 60, 100.0, p, 3); collision_result = 1; counter(200, 120); charge_card_gauge(50); dispatch_character_wave_handle(12); }
         return;
     case 531:
-        landing(); if (!input_c) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(1)) { set_action_and_finalize(0); return; }
+        landing(); if (!input_c) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(1)) { set_action_and_finalize(0); return; }
         if (!sequence_index && !frame_timer) {
-            if (frame_index == 3 && byte_750 == 1) { next_sequence_block(); effect(62, static_cast<float>(32 * facing + position_x), static_cast<float>(position_y + 57.0), facing, 1); }
+            if (frame_index == 3 && work_flag_0 == 1) { next_sequence_block(); effect(62, static_cast<float>(32 * facing + position_x), static_cast<float>(position_y + 57.0), facing, 1); }
             if (!frame_timer && frame_index == 5) { float p[3] = {-30.0f, 10.0f, 0.0f}; spawn_offset(817, 25, 145.0, p, 3); collision_result = 1; counter(200, 120); charge_card_gauge(50); dispatch_character_wave_handle(12); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) { float p[3] = {-30.0f, 10.0f, 1.0f}; spawn_offset(817, 25, 145.0, p, 3); collision_result = 1; counter(200, 120); charge_card_gauge(50); dispatch_character_wave_handle(12); }
         return;
     case 540:
-        landing(); if (!input_b) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
+        landing(); if (!input_b) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
         if (entry(1)) { dispatch_character_wave_handle(8); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {2.5f, static_cast<float>(byte_606 * 45.0 + 120.0), 0.0f}; spawn_offset(820, -8, 120.0, p, 3); }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 541:
-        landing(); if (!input_b) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
+        landing(); if (!input_b) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
         if (entry(1)) { dispatch_character_wave_handle(8); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {1.5f, static_cast<float>(byte_606 * 20.0 + 60.0), 0.0f}; spawn(820, opponent->position_x, static_cast<float>(opponent->position_y + 120.0), facing, 1, p, 3); }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 545:
-        landing(); if (!input_b) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
+        landing(); if (!input_b) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
         if (entry(1)) { dispatch_character_wave_handle(17); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {static_cast<float>(byte_60a * static_cast<double>(0.3f) + static_cast<double>(2.2f)), 180.0f, 0.0f}; spawn_offset(821, -8, 120.0, p, 3); }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 546:
-        landing(); if (!input_c) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
+        landing(); if (!input_c) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(4)) set_action_and_finalize(0);
         if (entry(1)) { dispatch_character_wave_handle(8); collision_result = 1; counter(200, 120); charge_card_gauge(50); float p[3] = {static_cast<float>(byte_60a * 0.25 + 1.5), 90.0f, 0.0f}; spawn(821, opponent->position_x, static_cast<float>(opponent->position_y + 120.0), facing, 1, p, 3); }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); collision_result = 1; }
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case 550:
-        landing(); if (!input_b) byte_750 = 0; if (word_736 && !sequence_index) word_4ae = 2;
+        landing(); if (!input_b) work_flag_0 = 0; if (work_short_3 && !sequence_index) word_4ae = 2;
         if (advance()) set_action_and_finalize(0);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
@@ -1000,7 +1000,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (sequence_index == 1 && sequence_time >= 25) next_sequence_block();
         return;
     case 551:
-        landing(); if (!input_b) byte_750 = 0; if (word_736 && !sequence_index) word_4ae = 2;
+        landing(); if (!input_b) work_flag_0 = 0; if (work_short_3 && !sequence_index) word_4ae = 2;
         if (advance()) set_action_and_finalize(0);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
@@ -1009,7 +1009,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (sequence_index == 1 && sequence_time >= 25) next_sequence_block();
         return;
     case 560:
-        if (!input_b) byte_750 = 0; if (!sequence_index) landing();
+        if (!input_b) work_flag_0 = 0; if (!sequence_index) landing();
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(crossed())) { zero_motion(); position_y = udonge_surface(this); set_action_and_finalize(10); return; }
         if (sequence_index == 1 || sequence_index == 2) { if (color_alpha <= 245) color_alpha += 10; else color_alpha = 255; }
@@ -1017,42 +1017,42 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (entry(1)) { color_alpha = 0; dispatch_character_wave_handle(9); collision_result = 1; velocity_x = -4.0f; velocity_y = 12.5f; acceleration_y = 0.45f; counter(200, 120); charge_card_gauge(50); float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(825, 0, 0.0, p, 3); }
         return;
     case 561:
-        landing(); if (!input_b) byte_750 = 0;
+        landing(); if (!input_b) work_flag_0 = 0;
         if (sequence_index == 1 || sequence_index == 2) { if (color_alpha <= 245) color_alpha += 10; else color_alpha = 255; }
         if (advance()) set_action_and_finalize(0);
         if (entry(1)) { dispatch_character_wave_handle(9); collision_result = 1; color_alpha = 0; counter(200, 120); charge_card_gauge(50); float p[3] = {0.0f, 0.0f, 2.0f}; spawn_offset(825, 0, 0.0, p, 3); }
         return;
     case 565:
-        if (!input_b) byte_750 = 0;
+        if (!input_b) work_flag_0 = 0;
         if (sequence_index == 2) landing();
         if (sequence_index == 1) {
-            if (!word_730) { field_73c = field_740 + field_73c; if (field_73c >= 200.0) { field_73c = 200.0f; word_730 = 1; } }
-            if (word_730 >= 1 && word_730 < 20) { field_73c += field_740; field_740 = static_cast<float>(field_740 - 8.0); if (field_740 < 1.0) { field_740 = 1.0f; ++word_730; } }
-            if (word_730 >= 20) { field_73c = static_cast<float>(field_73c - 40.0); if (field_73c < 0.0f) { field_73c = 0.0f; next_sequence_block(); return; } }
+            if (!work_short_0) { work_float_0 = work_float_1 + work_float_0; if (work_float_0 >= 200.0) { work_float_0 = 200.0f; work_short_0 = 1; } }
+            if (work_short_0 >= 1 && work_short_0 < 20) { work_float_0 += work_float_1; work_float_1 = static_cast<float>(work_float_1 - 8.0); if (work_float_1 < 1.0) { work_float_1 = 1.0f; ++work_short_0; } }
+            if (work_short_0 >= 20) { work_float_0 = static_cast<float>(work_float_0 - 40.0); if (work_float_0 < 0.0f) { work_float_0 = 0.0f; next_sequence_block(); return; } }
         }
         if (advance()) set_action_and_finalize(0);
         if (entry(1)) begin_beams826(false);
         return;
     case 566:
-        if (!input_b) byte_750 = 0;
+        if (!input_b) work_flag_0 = 0;
         if (sequence_index == 2) landing();
         if (sequence_index == 1) {
-            if (!word_730) { field_73c = field_740 + field_73c; if (field_73c >= 200.0) { field_73c = 200.0f; word_730 = 1; } }
-            if (word_730 >= 1 && word_730 < 20) { field_73c += field_740; field_740 = static_cast<float>(field_740 - 8.0); if (field_740 < 1.0) { field_740 = 1.0f; ++word_730; } }
-            if (word_730 >= 20) { field_73c = static_cast<float>(field_73c - 40.0); if (field_73c < 0.0f) { field_73c = 0.0f; next_sequence_block(); return; } }
+            if (!work_short_0) { work_float_0 = work_float_1 + work_float_0; if (work_float_0 >= 200.0) { work_float_0 = 200.0f; work_short_0 = 1; } }
+            if (work_short_0 >= 1 && work_short_0 < 20) { work_float_0 += work_float_1; work_float_1 = static_cast<float>(work_float_1 - 8.0); if (work_float_1 < 1.0) { work_float_1 = 1.0f; ++work_short_0; } }
+            if (work_short_0 >= 20) { work_float_0 = static_cast<float>(work_float_0 - 40.0); if (work_float_0 < 0.0f) { work_float_0 = 0.0f; next_sequence_block(); return; } }
         }
         if (advance()) set_action_and_finalize(0);
         if (entry(1)) begin_beams826(true);
         return;
     case 567:
-        if (!input_b) byte_750 = 0;
+        if (!input_b) work_flag_0 = 0;
         if (sequence_index == 4) landing();
         velocity_y -= acceleration_y;
         if (sequence_index < 4 && static_cast<unsigned char>(crossed())) { zero_motion(); position_y = udonge_surface(this); select_sequence(4); return; }
         if (sequence_index == 1) {
-            if (!word_730) { field_73c = field_740 + field_73c; if (field_73c >= 200.0) { field_73c = 200.0f; word_730 = 1; } }
-            if (word_730 >= 1 && word_730 < 20) { field_73c += field_740; field_740 = static_cast<float>(field_740 - 8.0); if (field_740 < 1.0) { field_740 = 1.0f; ++word_730; } }
-            if (word_730 >= 20) { field_73c = static_cast<float>(field_73c - 40.0); if (field_73c < 0.0f) { field_73c = 0.0f; next_sequence_block(); return; } }
+            if (!work_short_0) { work_float_0 = work_float_1 + work_float_0; if (work_float_0 >= 200.0) { work_float_0 = 200.0f; work_short_0 = 1; } }
+            if (work_short_0 >= 1 && work_short_0 < 20) { work_float_0 += work_float_1; work_float_1 = static_cast<float>(work_float_1 - 8.0); if (work_float_1 < 1.0) { work_float_1 = 1.0f; ++work_short_0; } }
+            if (work_short_0 >= 20) { work_float_0 = static_cast<float>(work_float_0 - 40.0); if (work_float_0 < 0.0f) { work_float_0 = 0.0f; next_sequence_block(); return; } }
         }
         if (advance()) set_action_and_finalize(0);
         if (entry(1)) begin_beams826(false);
@@ -1060,14 +1060,14 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (sequence_index == 2 && !frame_timer && frame_index == 6) acceleration_y = 0.5f;
         return;
     case 568:
-        if (!input_b) byte_750 = 0;
+        if (!input_b) work_flag_0 = 0;
         if (sequence_index == 4) landing();
         velocity_y -= acceleration_y;
         if (sequence_index < 4 && static_cast<unsigned char>(crossed())) { zero_motion(); position_y = udonge_surface(this); select_sequence(4); return; }
         if (sequence_index == 1) {
-            if (!word_730) { field_73c = field_740 + field_73c; if (field_73c >= 200.0) { field_73c = 200.0f; word_730 = 1; } }
-            if (word_730 >= 1 && word_730 < 20) { field_73c += field_740; field_740 = static_cast<float>(field_740 - 8.0); if (field_740 < 1.0) { field_740 = 1.0f; ++word_730; } }
-            if (word_730 >= 20) { field_73c = static_cast<float>(field_73c - 40.0); if (field_73c < 0.0f) { field_73c = 0.0f; next_sequence_block(); return; } }
+            if (!work_short_0) { work_float_0 = work_float_1 + work_float_0; if (work_float_0 >= 200.0) { work_float_0 = 200.0f; work_short_0 = 1; } }
+            if (work_short_0 >= 1 && work_short_0 < 20) { work_float_0 += work_float_1; work_float_1 = static_cast<float>(work_float_1 - 8.0); if (work_float_1 < 1.0) { work_float_1 = 1.0f; ++work_short_0; } }
+            if (work_short_0 >= 20) { work_float_0 = static_cast<float>(work_float_0 - 40.0); if (work_float_0 < 0.0f) { work_float_0 = 0.0f; next_sequence_block(); return; } }
         }
         if (advance()) set_action_and_finalize(0);
         if (entry(1)) begin_beams826(true);
@@ -1094,7 +1094,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     case 603:
         landing(); texture(0, 2);
         if (sequence_index == 1) {
-            if (sequence_time % 10 == 0 && word_730 < 10) { float p[3] = {0.0f, 25.0f, 0.0f}; spawn_offset(853, 60, 100.0, p, 3); dispatch_character_wave_handle(12); ++word_730; }
+            if (sequence_time % 10 == 0 && work_short_0 < 10) { float p[3] = {0.0f, 25.0f, 0.0f}; spawn_offset(853, 60, 100.0, p, 3); dispatch_character_wave_handle(12); ++work_short_0; }
             if (sequence_time >= 120) { next_sequence_block(); return; }
         }
         if (advance()) set_action_and_finalize(0);
@@ -1107,10 +1107,10 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
             if (sequence_time >= 120) { next_sequence_block(); return; }
             if (sequence_time % 5 == 0) {
                 if (!sequence_time) dispatch_character_wave_handle(50);
-                if (word_730 <= 15) {
+                if (work_short_0 <= 15) {
                     float p[3] = {0.0f, 0.0f, 0.0f};
-                    if (word_730 == 15) { dispatch_character_wave_handle(51); p[2] = 1.0f; }
-                    spawn_offset(855, 0, 130.0, p, 3); ++word_730;
+                    if (work_short_0 == 15) { dispatch_character_wave_handle(51); p[2] = 1.0f; }
+                    spawn_offset(855, 0, 130.0, p, 3); ++work_short_0;
                 }
             }
         }
@@ -1167,14 +1167,14 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         else {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(crossed())) {
-                word_730 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-                word_732 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_motion(); position_y = 0.0f; set_action_and_finalize(97); layout(5.0f); event(22); return;
             }
         }
         if (sequence_index > 0 || (!sequence_index && frame_index >= 7)) texture(0, 2);
         if (sequence_index == 1 && sequence_time >= 45) {
-            if (word_730 == 1) {
+            if (work_short_0 == 1) {
                 field_7b4 = 0.0f; layout(10.0f); float p[3] = {0.0f, 0.0f, 6.0f}; spawn_offset(859, 0, 100.0, p, 3);
                 select_sequence(3); dispatch_character_wave_handle(56); velocity_x = -30.0f; velocity_y = 15.0f; acceleration_y = 0.5f; return;
             }
@@ -1185,7 +1185,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (!sequence_time) {
             if (!frame_timer && !frame_index && sequence_index == 1) {
                 if (field_7b4 <= 2.0f) field_7b4 = static_cast<float>(field_7b4 + 1.0);
-                else word_730 = 1;
+                else work_short_0 = 1;
                 dispatch_character_wave_handle(54); float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(859, 0, 100.0, p, 3);
             }
             if (entry(3)) { set_action_and_finalize(0); return; }
@@ -1217,10 +1217,10 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
             if (sequence_time >= 120) { next_sequence_block(); acceleration_y = 0.5f; return; }
             if (sequence_time % 5 == 0) {
                 if (!sequence_time) dispatch_character_wave_handle(50);
-                if (word_730 <= 15) {
+                if (work_short_0 <= 15) {
                     float p[3] = {0.0f, 0.0f, 0.0f};
-                    if (word_730 == 15) { dispatch_character_wave_handle(51); p[2] = 1.0f; }
-                    spawn_offset(855, 0, 130.0, p, 3); ++word_730;
+                    if (work_short_0 == 15) { dispatch_character_wave_handle(51); p[2] = 1.0f; }
+                    spawn_offset(855, 0, 130.0, p, 3); ++work_short_0;
                 }
             }
         }
@@ -1253,21 +1253,21 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         landing(); if (advance()) set_action_and_finalize(700);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
-            field_73c = 90.0f;
+            work_float_0 = 90.0f;
             switch (g_battle_difficulty) {
-            case 3: word_730 = 8; break;
-            case 2: word_730 = 6; break;
-            case 1: word_730 = 4; break;
-            case 0: word_730 = 2; break;
+            case 3: work_short_0 = 8; break;
+            case 2: work_short_0 = 6; break;
+            case 1: work_short_0 = 4; break;
+            case 0: work_short_0 = 2; break;
             }
         }
         if (sequence_index != 1) return;
-        if (sequence_time % 12 == 0 && word_730 > 0) {
-            float p[3] = {field_73c, 20.0f, 0.0f}; orbit900(p);
-            p[0] = -field_73c; p[1] = 20.0f; p[2] = 0.0f; orbit900(p);
-            dispatch_character_wave_handle(5); --word_730; field_73c = static_cast<float>(field_73c + 10.0);
+        if (sequence_time % 12 == 0 && work_short_0 > 0) {
+            float p[3] = {work_float_0, 20.0f, 0.0f}; orbit900(p);
+            p[0] = -work_float_0; p[1] = 20.0f; p[2] = 0.0f; orbit900(p);
+            dispatch_character_wave_handle(5); --work_short_0; work_float_0 = static_cast<float>(work_float_0 + 10.0);
         }
-        if (!word_730) { ++word_732; if (word_732 >= 90) next_sequence_block(); }
+        if (!work_short_0) { ++work_short_1; if (work_short_1 >= 90) next_sequence_block(); }
         return;
     case 725:
         landing(); if (advance()) set_action_and_finalize(0);
@@ -1291,42 +1291,42 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
                 p[1] = -1.0f; p[2] = 4.0f; spawn_offset(912, 50, 110.0, p, 3);
             }
             if (peer_in_cone()) word_7ae = 3;
-            if (sequence_time >= 180) { next_sequence_block(); word_730 = 0; return; }
+            if (sequence_time >= 180) { next_sequence_block(); work_short_0 = 0; return; }
         }
-        if (word_730 == 1) { if (word_732 % 60 == 0) dispatch_character_wave_handle(13); ++word_732; }
+        if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
             float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(912, p); dispatch_character_wave_handle(14);
         }
         if (advance()) set_action_and_finalize(0);
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            word_730 = 1; float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(912, 50, 110.0, p, 3);
+            work_short_0 = 1; float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(912, 50, 110.0, p, 3);
             p[1] = 1.0f; p[2] = 0.0f; spawn_offset(912, 50, 110.0, p, 3); field_7b0 = 0.0f;
             switch (g_battle_difficulty) {
-            case 3: field_73c = 1.5f; return;
-            case 2: field_73c = 1.2f; return;
-            case 1: field_73c = 0.8f; return;
-            case 0: field_73c = 0.6f; return;
+            case 3: work_float_0 = 1.5f; return;
+            case 2: work_float_0 = 1.2f; return;
+            case 1: work_float_0 = 0.8f; return;
+            case 0: work_float_0 = 0.6f; return;
             }
         }
         return;
     case 730:
         if (sequence_index == 1) {
             switch (g_battle_difficulty) {
-            case 3: word_736 = 6; break;
-            case 2: word_736 = 5; break;
-            case 1: word_736 = 4; break;
-            case 0: word_736 = 2; break;
+            case 3: work_short_3 = 6; break;
+            case 2: work_short_3 = 5; break;
+            case 1: work_short_3 = 4; break;
+            case 0: work_short_3 = 2; break;
             }
-            if (entry(1)) word_732 = static_cast<short>(udonge_random(word_736));
-            if (word_730 >= word_736) { if (word_7a6 < 30) { next_sequence_block(); return; } word_7a6 = static_cast<short>(word_7a6 - 30); }
-            if (sequence_time % 15 == 0 && word_730 < word_736) {
+            if (entry(1)) work_short_1 = static_cast<short>(udonge_random(work_short_3));
+            if (work_short_0 >= work_short_3) { if (word_7a6 < 30) { next_sequence_block(); return; } word_7a6 = static_cast<short>(word_7a6 - 30); }
+            if (sequence_time % 15 == 0 && work_short_0 < work_short_3) {
                 dispatch_character_wave_handle(19);
                 float p[4]; p[0] = static_cast<float>(-45.0 - static_cast<float>(udonge_random(40)));
                 p[1] = static_cast<float>(static_cast<float>(udonge_random(5)) + 20.0); p[2] = 1.0f; p[3] = 0.0f;
-                if (word_732 == word_730) p[3] = 1.0f;
-                if (word_730 % 2 == 0) spawn(920, position_x, position_y, facing, 1, p, 4);
+                if (work_short_1 == work_short_0) p[3] = 1.0f;
+                if (work_short_0 % 2 == 0) spawn(920, position_x, position_y, facing, 1, p, 4);
                 else spawn(920, position_x, position_y, static_cast<unsigned char>(-facing), 1, p, 4);
-                ++word_730;
+                ++work_short_0;
             }
         }
         if (advance()) set_action_and_finalize(0);
@@ -1347,15 +1347,15 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         return;
     case 797:
         velocity_x = 3.0f;
-        if (word_730 < 252) word_730 = static_cast<short>(word_730 + 3); else word_730 = 255;
-        word_7a6 = word_730;
+        if (work_short_0 < 252) work_short_0 = static_cast<short>(work_short_0 + 3); else work_short_0 = 255;
+        word_7a6 = work_short_0;
         if (position_x >= 480.0) { position_x = 480.0f; word_7a6 = 255; zero_motion(); set_action_and_finalize(0); return; }
         if (advance()) set_action_and_finalize(0);
         return;
     case 798:
         velocity_x = 3.0f;
-        if (word_730 < 252) word_730 = static_cast<short>(word_730 + 3); else word_730 = 255;
-        word_7a6 = word_730;
+        if (work_short_0 < 252) work_short_0 = static_cast<short>(work_short_0 + 3); else work_short_0 = 255;
+        word_7a6 = work_short_0;
         if (position_x <= 800.0) { position_x = 800.0f; word_7a6 = 255; zero_motion(); set_action_and_finalize(700); return; }
         if (advance()) set_action_and_finalize(700);
         return;

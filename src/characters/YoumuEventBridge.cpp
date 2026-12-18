@@ -44,13 +44,13 @@ public:
     unsigned char unknown_13e[0x32];
     YoumuEventView *opponent;
     unsigned char unknown_174[0x5bc];
-    short event_counter_730;
-    short event_timer_732;
+    short work_short_0;
+    short work_short_1;
     unsigned char unknown_734[0x25];
-    unsigned char event_flag_759;
+    unsigned char seal_aura_active;
     unsigned char unknown_75a[2];
-    int event_value_75c;
-    int event_value_760;
+    int seal_aura_period;
+    int seal_aura_duration;
 };
 
 typedef char YoumuEventView_state_13c_offset[
@@ -58,17 +58,17 @@ typedef char YoumuEventView_state_13c_offset[
 typedef char YoumuEventView_other_offset[
     offsetof(YoumuEventView, opponent) == 0x170 ? 1 : -1];
 typedef char YoumuEventView_event_counter_offset[
-    offsetof(YoumuEventView, event_counter_730) == 0x730 ? 1 : -1];
+    offsetof(YoumuEventView, work_short_0) == 0x730 ? 1 : -1];
 typedef char YoumuEventView_event_flag_offset[
-    offsetof(YoumuEventView, event_flag_759) == 0x759 ? 1 : -1];
+    offsetof(YoumuEventView, seal_aura_active) == 0x759 ? 1 : -1];
 
 unsigned char YoumuEventView::handle_event_bridge(int event_code)
 {
     switch (event_code) {
     case 1:
         position_x = 100.0f;
-        event_counter_730 = 640;
-        event_timer_732 = 0;
+        work_short_0 = 640;
+        work_short_1 = 0;
     case 2:
     case 11:
         g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
@@ -149,9 +149,9 @@ unsigned char YoumuEventView::handle_event_bridge(int event_code)
 
     case 103:
         event_subobject_130.announce_weather(3);
-        event_flag_759 = 1;
-        event_value_75c = 0;
-        event_value_760 = 180;
+        seal_aura_active = 1;
+        seal_aura_period = 0;
+        seal_aura_duration = 180;
         return false;
 
     case 104:

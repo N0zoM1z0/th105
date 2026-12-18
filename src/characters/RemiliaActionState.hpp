@@ -113,16 +113,16 @@ public:
     int field_728;
     unsigned char fighter_category;
     unsigned char pad_72d[0x3];
-    short word_730;
-    short word_732;
-    short word_734;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
     unsigned char pad_736[0x6];
-    float field_73c;
-    float field_740;
-    float field_744;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
     unsigned char pad_748[0x8];
-    unsigned char byte_750;
-    unsigned char byte_751;
+    unsigned char work_flag_0;
+    unsigned char work_flag_1;
     unsigned char pad_752[0x12];
     short word_764;
     short word_766;
@@ -216,12 +216,12 @@ public:
         float p[3] = {0.0f, 0.0f, mode}; spawn(848, position_x, position_y, facing, 1, p, 3);
     }
     __forceinline void interval_clear() {
-        if (collision_result && ++word_730 > 5) { collision_result = 0; word_730 = 0; }
+        if (collision_result && ++work_short_0 > 5) { collision_result = 0; work_short_0 = 0; }
     }
     __forceinline void aim800(float low, float high) {
-        field_744 = -remilia_atan(opponent->position_y - position_y, static_cast<float>((opponent->position_x - position_x) * static_cast<double>(facing)));
-        if (field_744 < static_cast<double>(low)) field_744 = low;
-        if (field_744 > high) field_744 = high;
+        work_float_2 = -remilia_atan(opponent->position_y - position_y, static_cast<float>((opponent->position_x - position_x) * static_cast<double>(facing)));
+        if (work_float_2 < static_cast<double>(low)) work_float_2 = low;
+        if (work_float_2 > high) work_float_2 = high;
     }
     __forceinline void charge(int xoff, double y) {
         effect(62,
@@ -231,7 +231,7 @@ public:
     }
     __forceinline void fan800(int count, int random_range, double bias, double speed, int x, double y) {
         float p[3];
-        for (int n = 0; n < count; ++n) { p[0] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(random_range))) + (field_744 - bias)); p[1] = static_cast<float>(n + speed); p[2] = 0.0f; spawn_offset(800, x, y, p, 3); }
+        for (int n = 0; n < count; ++n) { p[0] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(random_range))) + (work_float_2 - bias)); p[1] = static_cast<float>(n + speed); p[2] = 0.0f; spawn_offset(800, x, y, p, 3); }
     }
     __forceinline void shot800(float low, float high, int count, int range, double bias, double speed, int x, double y, bool air) {
         collision_result = 1; aim800(low, high); counter(200, 45);
@@ -240,13 +240,13 @@ public:
     }
     __forceinline void air800(float low, float high, int x, double y) {
         if (sequence_index == 2) landing();
-        if (!input_b) byte_750 = 0;
+        if (!input_b) work_flag_0 = 0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(crossed()) && sequence_index < 2) { select_sequence(2); byte_47f = 0; position_y = remilia_surface(this); zero_motion(); return; }
         if (advance()) set_action_and_finalize(0);
         if (entry(1) || entry(2)) { set_action_and_finalize(9); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750 == 1) { charge(-22, 96.0); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) { charge(-22, 96.0); return; }
             if (!frame_timer && frame_index == 4) shot800(low, high, 6, 20, 10.0, 15.0, x, y, true);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) shot800(low, high, 10, 30, 15.0, 10.0, x, y, true);
@@ -266,21 +266,21 @@ public:
     }
     __forceinline void ring815(float speed, bool charged) {
         dispatch_character_wave_handle(11); collision_result = 1; counter(200, 120); charge_card_gauge(50);
-        switch (byte_605) { case 0: field_740 = charged ? 5.0f : 3.0f; break; case 1: case 2: case 3: field_740 = charged ? 6.0f : 4.0f; break; case 4: field_740 = charged ? 7.0f : 5.0f; break; }
-        float p[4]; for (float n = 0.0f; static_cast<double>(n) < field_740; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(360.0 * n / field_740); p[1] = speed; p[2] = 0.0f; p[3] = static_cast<float>(n * 5.0 + 60.0); spawn_offset(815, 40, 102.0, p, 4); }
+        switch (byte_605) { case 0: work_float_1 = charged ? 5.0f : 3.0f; break; case 1: case 2: case 3: work_float_1 = charged ? 6.0f : 4.0f; break; case 4: work_float_1 = charged ? 7.0f : 5.0f; break; }
+        float p[4]; for (float n = 0.0f; static_cast<double>(n) < work_float_1; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(360.0 * n / work_float_1); p[1] = speed; p[2] = 0.0f; p[3] = static_cast<float>(n * 5.0 + 60.0); spawn_offset(815, 40, 102.0, p, 4); }
         p[2] = 2.0f; spawn_offset(815, 40, 102.0, p, 3); p[2] = 3.0f; spawn_offset(815, 40, 102.0, p, 3);
     }
     __forceinline void ground815(int &control, float speed) {
-        landing(); skill_index = 1; if (!control) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(1)) { set_action_and_finalize(0); return; }
+        landing(); skill_index = 1; if (!control) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(1)) { set_action_and_finalize(0); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && byte_750) { charge(0, 107.0); return; }
+            if (!frame_timer && frame_index == 3 && work_flag_0) { charge(0, 107.0); return; }
             if (!frame_timer && frame_index == 5) ring815(speed, false);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) ring815(speed, true);
     }
     __forceinline void ground816(int &control) {
-        landing(); skill_index = 5; if (!control) byte_750 = 0;
-        if (sequence_index == 2 && (sequence_time >= 10 * (byte_609 + 1) || !byte_750)) { next_sequence_block(); return; }
+        landing(); skill_index = 5; if (!control) work_flag_0 = 0;
+        if (sequence_index == 2 && (sequence_time >= 10 * (byte_609 + 1) || !work_flag_0)) { next_sequence_block(); return; }
         if (advance()) set_action_and_finalize(0); if (entry(1)) { float p[4] = {0.0f, 0.0f, 0.0f, 0.0f}; spawn_offset(816, 20, 100.0, p, 4); p[2] = 1.0f; spawn_offset(816, 20, 100.0, p, 4); dispatch_character_wave_handle(16); counter(200, 120); charge_card_gauge(50); }
     }
     __forceinline void fan817(double offset, bool charged) {
@@ -288,7 +288,7 @@ public:
         float p[3];
         if (charged) {
             for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
-                p[0] = offset == 0.0 ? static_cast<float>(field_744 - n * 6.0) : static_cast<float>(field_744 - n * 6.0 - offset); p[1] = 35.0f; p[2] = 0.0f;
+                p[0] = offset == 0.0 ? static_cast<float>(work_float_2 - n * 6.0) : static_cast<float>(work_float_2 - n * 6.0 - offset); p[1] = 35.0f; p[2] = 0.0f;
                 spawn(817,
                     static_cast<float>((remilia_cosine(-p[0]) * 200.0 - 120.0) * facing + position_x),
                     static_cast<float>(remilia_sine(-p[0]) * 200.0 + position_y + 100.0),
@@ -296,7 +296,7 @@ public:
             }
         } else {
             for (float n = 0.0f; n < byte_60d + 1; n = static_cast<float>(n + 1.0)) {
-                p[0] = offset == 0.0 ? static_cast<float>(field_744 - n * 6.0) : static_cast<float>(field_744 - n * 6.0 - offset); p[1] = 35.0f; p[2] = 0.0f;
+                p[0] = offset == 0.0 ? static_cast<float>(work_float_2 - n * 6.0) : static_cast<float>(work_float_2 - n * 6.0 - offset); p[1] = 35.0f; p[2] = 0.0f;
                 spawn(817,
                     static_cast<float>((remilia_cosine(-p[0]) * 200.0 - 120.0) * facing + position_x),
                     static_cast<float>(remilia_sine(-p[0]) * 200.0 + position_y + 100.0),
@@ -305,9 +305,9 @@ public:
         }
     }
     __forceinline void ground817(int &control, double offset) {
-        landing(); skill_index = 9; if (!control) byte_750 = 0; if (advance()) set_action_and_finalize(0); if (entry(1)) { set_action_and_finalize(0); return; }
+        landing(); skill_index = 9; if (!control) work_flag_0 = 0; if (advance()) set_action_and_finalize(0); if (entry(1)) { set_action_and_finalize(0); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 10 && byte_750) { charge(-140, 160.0); return; }
+            if (!frame_timer && frame_index == 10 && work_flag_0) { charge(-140, 160.0); return; }
             if (!frame_timer && frame_index == 12) fan817(offset, false);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) fan817(offset, true);
@@ -357,15 +357,15 @@ public:
         sequence_window(0, outcome, 60); secondary_cycle();
     }
     __forceinline void hover(double height) {
-        position_y = static_cast<float>(remilia_surface(this) + height - field_73c);
-        if (field_73c != 0.0f) field_73c = static_cast<float>(field_73c * static_cast<double>(0.95f));
-        if (field_73c <= 1.0f) field_73c = 0.0f;
+        position_y = static_cast<float>(remilia_surface(this) + height - work_float_0);
+        if (work_float_0 != 0.0f) work_float_0 = static_cast<float>(work_float_0 * static_cast<double>(0.95f));
+        if (work_float_0 <= 1.0f) work_float_0 = 0.0f;
     }
     __forceinline void contact_interval() {
-        if (collision_result && remaining_hits > 0 && ++word_732 >= 3) { word_732 = 0; collision_result = 0; }
+        if (collision_result && remaining_hits > 0 && ++work_short_1 >= 3) { work_short_1 = 0; collision_result = 0; }
     }
     __forceinline void aim_unbounded() {
-        field_744 = -remilia_atan(opponent->position_y - position_y, static_cast<float>((opponent->position_x - position_x) * static_cast<double>(facing)));
+        work_float_2 = -remilia_atan(opponent->position_y - position_y, static_cast<float>((opponent->position_x - position_x) * static_cast<double>(facing)));
     }
     __forceinline void random902(int range) {
         dispatch_character_wave_handle(58);
@@ -468,14 +468,14 @@ TH105_REMILIA_CHECK(input_b, 0x6c0);
 TH105_REMILIA_CHECK(input_c, 0x6c4);
 TH105_REMILIA_CHECK(field_728, 0x728);
 TH105_REMILIA_CHECK(fighter_category, 0x72c);
-TH105_REMILIA_CHECK(word_730, 0x730);
-TH105_REMILIA_CHECK(word_732, 0x732);
-TH105_REMILIA_CHECK(word_734, 0x734);
-TH105_REMILIA_CHECK(field_73c, 0x73c);
-TH105_REMILIA_CHECK(field_740, 0x740);
-TH105_REMILIA_CHECK(field_744, 0x744);
-TH105_REMILIA_CHECK(byte_750, 0x750);
-TH105_REMILIA_CHECK(byte_751, 0x751);
+TH105_REMILIA_CHECK(work_short_0, 0x730);
+TH105_REMILIA_CHECK(work_short_1, 0x732);
+TH105_REMILIA_CHECK(work_short_2, 0x734);
+TH105_REMILIA_CHECK(work_float_0, 0x73c);
+TH105_REMILIA_CHECK(work_float_1, 0x740);
+TH105_REMILIA_CHECK(work_float_2, 0x744);
+TH105_REMILIA_CHECK(work_flag_0, 0x750);
+TH105_REMILIA_CHECK(work_flag_1, 0x751);
 TH105_REMILIA_CHECK(word_764, 0x764);
 TH105_REMILIA_CHECK(word_766, 0x766);
 TH105_REMILIA_CHECK(word_768, 0x768);

@@ -48,18 +48,18 @@ public:
     unsigned char unknown_185[0x2f9];
     unsigned char landing_slide;
     unsigned char unknown_47f[0x2b1];
-    short field_730;
-    short field_732;
-    short field_734;
-    short field_736;
-    short field_738;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_73a[0x2];
-    float field_73c;
-    float field_740;
+    float work_float_0;
+    float work_float_1;
     unsigned char unknown_744[0x4];
-    float field_748;
-    float field_74c;
-    unsigned char field_750;
+    float work_float_3;
+    float work_float_4;
+    unsigned char work_flag_0;
 };
 
 typedef char CheckSuika_x_ec[
@@ -89,25 +89,25 @@ typedef char CheckSuika_phase_index_184[
 typedef char CheckSuika_field_47e[
     offsetof(SuikaActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckSuika_field_730[
-    offsetof(SuikaActionEntryView, field_730) == 0x730 ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_short_0) == 0x730 ? 1 : -1];
 typedef char CheckSuika_field_732[
-    offsetof(SuikaActionEntryView, field_732) == 0x732 ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_short_1) == 0x732 ? 1 : -1];
 typedef char CheckSuika_field_734[
-    offsetof(SuikaActionEntryView, field_734) == 0x734 ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_short_2) == 0x734 ? 1 : -1];
 typedef char CheckSuika_field_736[
-    offsetof(SuikaActionEntryView, field_736) == 0x736 ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_short_3) == 0x736 ? 1 : -1];
 typedef char CheckSuika_field_738[
-    offsetof(SuikaActionEntryView, field_738) == 0x738 ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_short_4) == 0x738 ? 1 : -1];
 typedef char CheckSuika_field_73c[
-    offsetof(SuikaActionEntryView, field_73c) == 0x73c ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_float_0) == 0x73c ? 1 : -1];
 typedef char CheckSuika_field_740[
-    offsetof(SuikaActionEntryView, field_740) == 0x740 ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_float_1) == 0x740 ? 1 : -1];
 typedef char CheckSuika_field_748[
-    offsetof(SuikaActionEntryView, field_748) == 0x748 ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_float_3) == 0x748 ? 1 : -1];
 typedef char CheckSuika_field_74c[
-    offsetof(SuikaActionEntryView, field_74c) == 0x74c ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_float_4) == 0x74c ? 1 : -1];
 typedef char CheckSuika_field_750[
-    offsetof(SuikaActionEntryView, field_750) == 0x750 ? 1 : -1];
+    offsetof(SuikaActionEntryView, work_flag_0) == 0x750 ? 1 : -1];
 
 int __cdecl selector_random_roll(int);
 }

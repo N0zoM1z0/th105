@@ -69,8 +69,8 @@ void CommonActionEntryView::initialize_common_action_entry()
         return;
 
     case 53:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         // The raw case53 prefix falls into the separate case52 literal load.
 
     case 52:
@@ -114,8 +114,8 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 59:
     case 65:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         velocity_x = -25.0f;
         velocity_y = 0;
         hit_velocity_x = 0;
@@ -124,14 +124,14 @@ void CommonActionEntryView::initialize_common_action_entry()
         return;
 
     case 70:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
         if (velocity_x>0)
-            field_730 = 1;
+            work_short_0 = 1;
         if (velocity_x < 0)
-            field_730 = -1;
+            work_short_0 = -1;
         field_12c = 0;
         return;
 
@@ -139,7 +139,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.5f;
-        field_730 = 7;
+        work_short_0 = 7;
         field_12c = 0;
         return;
 
@@ -155,7 +155,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
-        field_730 = 7;
+        work_short_0 = 7;
         field_12c = 0;
         return;
 
@@ -171,7 +171,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        ++field_730;
+        ++work_short_0;
         center_x = field_7a0;
         center_y = field_7a2;
         hit_stop = 5;
@@ -198,7 +198,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
             emit_effect(201, position_x, position_y, DIR, 1);
-        ++field_730;
+        ++work_short_0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
@@ -228,27 +228,27 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 98:
         zero_motion();
         field_47f = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 99:
         zero_motion();
-        field_73c = 0;
-        field_740 = 0;
-        field_744 = 0;
+        work_float_0 = 0;
+        work_float_1 = 0;
+        work_float_2 = 0;
         field_47f = 0;
-        field_748 = 0;
-        field_730 = 0;
-        field_74c = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_float_3 = 0;
+        work_short_0 = 0;
+        work_float_4 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         return;
 
     case 140:
         velocity_x = -11.0f;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         field_12c = 0;
         return;
@@ -256,7 +256,7 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 143:
     case 144:
         velocity_x = -12.0f;
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_y = 0;
         field_12c = 0;
         return;
@@ -276,7 +276,7 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 150:
     case 154:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -6.0f;
         velocity_y = 0;
         collision_result = 0;
@@ -284,7 +284,7 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 151:
     case 155:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -10.0f;
         velocity_y = 0;
         collision_result = 0;
@@ -292,7 +292,7 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 152:
     case 156:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -13.0f;
         velocity_y = 0;
         collision_result = 0;
@@ -300,7 +300,7 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 153:
     case 157:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -14.5f;
         velocity_y = 0;
         collision_result = 0;
@@ -308,15 +308,15 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 158:
         velocity_x = -6.0f;
-        field_730 = 7;
+        work_short_0 = 7;
         velocity_y = 14.0f;
-        field_732 = 0;
+        work_short_1 = 0;
         acceleration_y = 0.75f;
         return;
 
     case 159:
     case 163:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -12.0f;
         velocity_y = 0;
         collision_result = 0;
@@ -324,7 +324,7 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 160:
     case 164:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -20.0f;
         velocity_y = 0;
         collision_result = 0;
@@ -332,7 +332,7 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 161:
     case 165:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -26.0f;
         velocity_y = 0;
         collision_result = 0;
@@ -340,7 +340,7 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 162:
     case 166:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -29.0f;
         velocity_y = 0;
         collision_result = 0;
@@ -348,7 +348,7 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 167:
         velocity_x = -6.0f;
-        field_730 = 7;
+        work_short_0 = 7;
         velocity_y = 8.0f;
         acceleration_y = 0.75f;
         return;
@@ -385,9 +385,9 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 202:
     case 203:
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         return;
 
     case 208:
@@ -411,37 +411,37 @@ void CommonActionEntryView::initialize_common_action_entry()
         landing_slide = 1;
         zero_motion();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         return;
 
     case 224:
         zero_motion();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         return;
 
     case 225:
     case 226:
         zero_motion();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         return;
 
     case 690: {
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         if (hand_count>0) {
-            field_738 = (*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55c))[0].record_id_00;
+            work_short_4 = (*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55c))[0].record_id_00;
             collision_result = 1;
             zero_motion();
-            switch (field_738) {
+            switch (work_short_4) {
             case 100:
                 if (++skill_levels_624[0][0] == 0)
                     skill_levels_624[0][0] = 1;
@@ -603,22 +603,22 @@ void CommonActionEntryView::initialize_common_action_entry()
                 break;
             }
         }
-        emit_effect(static_cast<short>(reinterpret_cast<signed char *>(this)[0x5c0 + field_738] + 130), position_x, position_y, 1, 1);
+        emit_effect(static_cast<short>(reinterpret_cast<signed char *>(this)[0x5c0 + work_short_4] + 130), position_x, position_y, 1, 1);
         dispatch_sequence_window(0, 1, 60);
         return;
     }
 
     case 691:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         return;
 
     case 692:
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         dispatch_sequence_window(0, 1, 60);
@@ -626,8 +626,8 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 693:
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         dispatch_sequence_window(0, 1, 60);
@@ -635,8 +635,8 @@ void CommonActionEntryView::initialize_common_action_entry()
 
     case 694:
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         dispatch_sequence_window(0, 1, 60);
@@ -693,22 +693,22 @@ void CommonActionEntryView::initialize_common_action_entry()
         return;
 
     case 789:
-        field_738 = 0;
+        work_short_4 = 0;
         zero_motion();
         return;
 
     case 790:
-        field_730 = 0;
+        work_short_0 = 0;
         zero_motion();
         return;
 
     case 795:
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 796:
     case 799:
-        field_73c = 0;
+        work_float_0 = 0;
         zero_motion();
         return;
 

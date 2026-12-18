@@ -15,15 +15,15 @@ void YukariActionEntryView::initialize_action_entry()
         return;
 
     case 70:
-        field_730 = 0;
+        work_short_0 = 0;
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
         if (velocity_x>0.0f) {
-            field_730 = 1;
+            work_short_0 = 1;
         }
         if (velocity_x < 0.0f) {
-            field_730 = -1;
+            work_short_0 = -1;
         }
         field_12c = 0;
         return;
@@ -32,7 +32,7 @@ void YukariActionEntryView::initialize_action_entry()
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.5f;
-        field_730 = 7;
+        work_short_0 = 7;
         field_12c = 0;
         return;
 
@@ -48,7 +48,7 @@ void YukariActionEntryView::initialize_action_entry()
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
-        field_730 = 7;
+        work_short_0 = 7;
         field_12c = 0;
         return;
 
@@ -65,7 +65,7 @@ void YukariActionEntryView::initialize_action_entry()
         for (int i = 0; i < 5; ++i) {
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
-        ++field_730;
+        ++work_short_0;
         hit_stop = 5;
         field_7a0 = 0;
         field_7a2 = 85;
@@ -97,7 +97,7 @@ void YukariActionEntryView::initialize_action_entry()
         for (int i = 0; i < 5; ++i) {
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
-        ++field_730;
+        ++work_short_0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
@@ -125,7 +125,7 @@ void YukariActionEntryView::initialize_action_entry()
         velocity_x = -10.0f;
         velocity_y = 14.0f;
         acceleration_y = 0.5f;
-        field_730 = 7;
+        work_short_0 = 7;
         field_12c = 0;
         return;
 
@@ -133,12 +133,12 @@ void YukariActionEntryView::initialize_action_entry()
         reinterpret_cast<YukariEntryScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
         velocity_x = 0;
         velocity_y = 0;
-        field_736 = 0;
+        work_short_3 = 0;
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 115.0f;
-        field_73c = 10.0f;
-        field_74c = 0;
+        work_float_0 = 10.0f;
+        work_float_4 = 0;
         return;
 
     case 300:
@@ -181,7 +181,7 @@ void YukariActionEntryView::initialize_action_entry()
         }
         collision_result = 0;
         remaining_hits = 1;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 304:
@@ -191,21 +191,21 @@ void YukariActionEntryView::initialize_action_entry()
         collision_result = 0;
         zero_motion();
         landing_slide = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 305:
         velocity_x = 10.0f;
         collision_result = 0;
         landing_slide = 0;
-        field_738 = 0;
+        work_short_4 = 0;
         remaining_hits = 1;
         return;
 
     case 306:
     case 307:
     case 309:
-        field_730 = 0;
+        work_short_0 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -218,7 +218,7 @@ void YukariActionEntryView::initialize_action_entry()
 
     case 310:
         velocity_x = 15.0f;
-        field_730 = 0;
+        work_short_0 = 0;
         acceleration_y = 0.5f;
         collision_result = 0;
         center_x = 0;
@@ -241,10 +241,10 @@ void YukariActionEntryView::initialize_action_entry()
     case 400:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_flag_0 = 1;
         return;
 
     case 401:
@@ -253,48 +253,48 @@ void YukariActionEntryView::initialize_action_entry()
     case 412:
         collision_result = 0;
         zero_motion();
-        field_738 = 0;
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 402:
         collision_result = 0;
         zero_motion();
-        field_740 = 0;
-        field_730 = 0;
-        field_732 = 0;
-        field_736 = 0;
-        field_738 = 0;
+        work_float_1 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
         return;
 
     case 404:
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
-        field_738 = 0;
-        field_736 = 0;
-        field_734 = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_2 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 406:
-        field_740 = 0;
+        work_float_1 = 0;
         acceleration_y = 0;
         velocity_x *= 0.1f;
         velocity_y *= 0.1f;
-        field_738 = 0;
-        field_736 = 0;
-        field_734 = 0;
-        field_732 = 0;
-        field_730 = 0;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_2 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
         collision_result = 0;
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 408:
@@ -313,11 +313,11 @@ void YukariActionEntryView::initialize_action_entry()
         collision_result = 0;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
-        field_738 = 0;
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_4 = 0;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 500:
@@ -327,7 +327,7 @@ void YukariActionEntryView::initialize_action_entry()
         skill_index = 0;
         collision_result = 1;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 505:
@@ -335,10 +335,10 @@ void YukariActionEntryView::initialize_action_entry()
         skill_index = 4;
         collision_result = 1;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 510:
@@ -346,16 +346,16 @@ void YukariActionEntryView::initialize_action_entry()
         skill_index = 8;
         collision_result = 1;
         zero_motion();
-        field_736 = 0;
-        field_732 = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_3 = 0;
+        work_short_1 = 0;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 520:
     case 521:
         skill_index = 1;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 4;
         collision_result = 0;
         zero_motion();
@@ -375,11 +375,11 @@ void YukariActionEntryView::initialize_action_entry()
     case 525:
     case 526:
         skill_index = 5;
-        field_730 = 0;
+        work_short_0 = 0;
         remaining_hits = 0;
         collision_result = 1;
         zero_motion();
-        field_750 = 1;
+        work_flag_0 = 1;
         return;
 
     case 540:
@@ -413,20 +413,20 @@ void YukariActionEntryView::initialize_action_entry()
     case 561:
         skill_index = 3;
         zero_motion();
-        field_740 = 0;
+        work_float_1 = 0;
         remaining_hits = 0;
         collision_result = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 562:
     case 563:
         skill_index = 3;
         zero_motion();
-        field_740 = 0;
+        work_float_1 = 0;
         remaining_hits = 0;
         collision_result = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         return;
 
     case 565:
@@ -435,8 +435,8 @@ void YukariActionEntryView::initialize_action_entry()
         landing_slide = 0;
         remaining_hits = 1;
         collision_result = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 566:
@@ -445,8 +445,8 @@ void YukariActionEntryView::initialize_action_entry()
         landing_slide = 0;
         remaining_hits = 10;
         collision_result = 0;
-        field_730 = 0;
-        field_750 = 1;
+        work_short_0 = 0;
+        work_flag_0 = 1;
         return;
 
     case 600:
@@ -459,17 +459,17 @@ void YukariActionEntryView::initialize_action_entry()
 
     case 604:
     case 605:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         return;
 
     case 606:
     case 656:
-        field_73c = 0;
-        field_730 = 0;
-        field_738 = 0;
+        work_float_0 = 0;
+        work_short_0 = 0;
+        work_short_4 = 0;
         collision_result = 0;
         zero_motion();
         return;
@@ -480,10 +480,10 @@ void YukariActionEntryView::initialize_action_entry()
     case 750:
         collision_result = 0;
         zero_motion();
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
-        field_736 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        work_short_3 = 0;
         return;
 
     case 615:
@@ -493,47 +493,47 @@ void YukariActionEntryView::initialize_action_entry()
 
     case 700:
     case 701:
-        field_730 = 0;
-        field_732 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
         collision_result = 1;
         zero_motion();
         acceleration_y = 0.25f;
         return;
 
     case 708:
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         collision_result = 1;
         zero_motion();
         return;
 
     case 710:
-        field_730 = 0;
-        field_732 = 0;
-        field_734 = 0;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
         zero_motion();
         return;
 
     case 720:
         zero_motion();
-        field_730 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_4 = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
 
     case 721:
         zero_motion();
-        field_730 = 0;
+        work_short_0 = 0;
         landing_slide = 0;
         collision_result = 0;
         remaining_hits = 10;
         return;
 
     case 730:
-        field_730 = 0;
-        field_738 = 0;
+        work_short_0 = 0;
+        work_short_4 = 0;
         collision_result = 0;
         return;
 
@@ -543,7 +543,7 @@ void YukariActionEntryView::initialize_action_entry()
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         spawn_owned_object(899, 360.0f, 100.0f, static_cast<unsigned char>(facing), -1, payload, 3);
         dispatch_character_wave_handle(1);
         return;
@@ -555,7 +555,7 @@ void YukariActionEntryView::initialize_action_entry()
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 0;
-        field_730 = 0;
+        work_short_0 = 0;
         spawn_owned_object(899, 920.0f, 100.0f, static_cast<unsigned char>(facing), -1, payload, 3);
         dispatch_character_wave_handle(1);
         return;
