@@ -84,7 +84,7 @@ int AnimationSequenceObjectView::select_sequence(int sequence)
 {
     sequence_time = 0;
     int const key = current_action;
-    sequence_block = sequence_tree_160->find(key)->second;
+    sequence_block = action_tree->find(key)->second;
     sequence_index = static_cast<short>(sequence);
     sequence_time = 0;
     while (static_cast<short>(sequence) != 0) {
@@ -101,7 +101,7 @@ int AnimationSequenceObjectView::reset_sequence()
     sequence_time = 0;
     sequence_index = 0;
     int const key = current_action;
-    sequence_block = sequence_tree_160->find(key)->second;
+    sequence_block = action_tree->find(key)->second;
     AnimationSequenceBlock *const block = sequence_block;
     sequence_frame_count = static_cast<short>(block->records_00.size());
     return set_sequence_frame(0);

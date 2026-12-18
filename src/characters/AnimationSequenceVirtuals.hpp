@@ -62,7 +62,7 @@ public:
     void *unknown_154;
     AnimationSequenceFrame *frame_158;
     AnimationSequenceBlock *sequence_block;
-    AnimationSequenceMap *sequence_tree_160;
+    AnimationSequenceMap *action_tree;
     unsigned *wave_handles;
     void *owner_fighter;
     void *related_object;
@@ -79,7 +79,7 @@ typedef char AnimationSequenceObject_action_offset_must_be_0x13c[
 typedef char AnimationSequenceObject_frame_offset_must_be_0x150[
     offsetof(AnimationSequenceObjectView, frame_150) == 0x150 ? 1 : -1];
 typedef char AnimationSequenceObject_tree_offset_must_be_0x160[
-    offsetof(AnimationSequenceObjectView, sequence_tree_160) == 0x160 ? 1 : -1];
+    offsetof(AnimationSequenceObjectView, action_tree) == 0x160 ? 1 : -1];
 typedef char AnimationSequenceObject_related_offset_must_be_0x170[
     offsetof(AnimationSequenceObjectView, opponent) == 0x170 ? 1 : -1];
 

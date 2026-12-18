@@ -79,7 +79,7 @@ public:
     virtual void previous_sequence_frame();
     virtual void initialize_action_entry() = 0;
     virtual void object_idle();
-    ::AttackObjectState state_158;
+    ::AttackObjectState attack_state;
 };
 
 class CharacterObjectView : public ::CObjectBase, public AttackObjectView {

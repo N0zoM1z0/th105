@@ -32,7 +32,7 @@ struct AnimationAuxiliarySpriteOwnerView {
     unsigned char unknown_134[0x20];
     AuxiliarySpriteRuntimeView *aux_renderer_154;
     unsigned char unknown_158[8];
-    AnimationSequenceMap *sequence_tree_160;
+    AnimationSequenceMap *action_tree;
 
     void replace_auxiliary_sprite(short resource_id);
 };
@@ -50,6 +50,6 @@ typedef char AnimationAuxiliarySpriteOwnerView_textures_offset[
 typedef char AnimationAuxiliarySpriteOwnerView_aux_offset[
     offsetof(AnimationAuxiliarySpriteOwnerView, aux_renderer_154) == 0x154 ? 1 : -1];
 typedef char AnimationAuxiliarySpriteOwnerView_sequences_offset[
-    offsetof(AnimationAuxiliarySpriteOwnerView, sequence_tree_160) == 0x160 ? 1 : -1];
+    offsetof(AnimationAuxiliarySpriteOwnerView, action_tree) == 0x160 ? 1 : -1];
 
 } // namespace th105

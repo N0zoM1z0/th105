@@ -33,64 +33,64 @@ void WeatherEffectUpdateView::update_663b70()
     }
     switch (current_action) {
     case 1: {
-        if (g_event_runtime_state != 0 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 0 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_x = static_cast<float>(position_x - 1.0);
-        if (sequence_time >= 180) --state_158;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 2: {
-        if (g_event_runtime_state != 0 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 0 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_x = static_cast<float>(position_x + 1.0);
-        if (sequence_time >= 180) --state_158;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 3: {
-        if (g_event_runtime_state != 0 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 0 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_x = static_cast<float>(position_x - 1.0);
-        if (sequence_time >= 180) --state_158;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 4: {
-        if (g_event_runtime_state != 0 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha >= 20) color_alpha -= 20; else { --state_158; return; }
+        if (g_event_runtime_state != 0 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha >= 20) color_alpha -= 20; else { --active; return; }
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
         position_x = static_cast<float>(position_x + 1.0);
-        if (advance_frame_and_dispatch()) --state_158;
-        if (sequence_time >= 180) --state_158;
+        if (advance_frame_and_dispatch()) --active;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 5: {
-        if (g_event_runtime_state != 0 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 0 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else if (color_alpha <= 235) color_alpha += 20;
         else color_alpha = 255;
         return;
     }
     case 11: {
-        if (g_event_runtime_state != 1 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 1 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         }
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_y = static_cast<float>(lookup_orientation_sine(-100) * 6.0 + position_y);
         const double cos_dir = lookup_orientation_cosine(-100);
         const double drift_x = cos_dir * 6.0;
@@ -101,15 +101,15 @@ void WeatherEffectUpdateView::update_663b70()
             else color_alpha = 255;
         }
         if (sequence_time >= 180 || position_y < 480.0) {
-            if (color_alpha <= 10) --state_158;
+            if (color_alpha <= 10) --active;
             else color_alpha -= 10;
         }
         return;
     }
     case 41: {
-        if (g_event_runtime_state != 4 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 4 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         }
         if (frame_index == 0) {
@@ -128,18 +128,18 @@ void WeatherEffectUpdateView::update_663b70()
         }
         if (frame_index == 1) {
         velocity_y = static_cast<float>(velocity_y - 0.75);
-        if (color_alpha < 10) { --state_158; return; }
+        if (color_alpha < 10) { --active; return; }
         color_alpha -= 10;
         }
         position_y = velocity_y + position_y;
         position_x = velocity_x + position_x;
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     case 42: {
-        if (g_event_runtime_state != 4 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 4 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         }
         if (frame_index == 0) {
@@ -158,132 +158,132 @@ void WeatherEffectUpdateView::update_663b70()
         }
         if (frame_index == 1) {
         velocity_y = static_cast<float>(velocity_y - 0.5);
-        if (color_alpha < 10) { --state_158; return; }
+        if (color_alpha < 10) { --active; return; }
         color_alpha -= 10;
         }
         position_y = velocity_y + position_y;
         position_x = velocity_x + position_x;
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     case 61: {
-        if (g_event_runtime_state != 6 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 10) { --state_158; return; }
+        if (g_event_runtime_state != 6 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 10) { --active; return; }
         color_alpha -= 10;
         } else if (color_alpha <= 125) color_alpha += 3;
         else color_alpha = 128;
-        drift_178 = static_cast<float>(drift_178 + 0.25);
-        set_sprite_uv_size(drift_178, 0.0f);
-        if (advance_frame_and_dispatch()) --state_158;
+        drift = static_cast<float>(drift + 0.25);
+        set_sprite_uv_size(drift, 0.0f);
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     case 62: case 63: {
-        if (g_event_runtime_state != 6 || category) retiring_170 = 1;
-        if (retiring_170 == 1 || sequence_time > 180) {
-        if (color_alpha >= 3) color_alpha -= 3; else { --state_158; return; }
+        if (g_event_runtime_state != 6 || category) retiring = 1;
+        if (retiring == 1 || sequence_time > 180) {
+        if (color_alpha >= 3) color_alpha -= 3; else { --active; return; }
         } else if (color_alpha <= 125) color_alpha += 3;
         else color_alpha = 128;
         position_x = static_cast<float>(position_x - 0.6f);
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     case 71: {
-        if (g_event_runtime_state != 7 || category) retiring_170 = 1;
-        if (retiring_170 == 1 || sequence_time > 240) {
-        if (color_alpha >= 3) color_alpha -= 3; else { --state_158; return; }
+        if (g_event_runtime_state != 7 || category) retiring = 1;
+        if (retiring == 1 || sequence_time > 240) {
+        if (color_alpha >= 3) color_alpha -= 3; else { --active; return; }
         } else if (color_alpha <= 252) color_alpha += 3;
         else color_alpha = 255;
-        if (position_y < -200.0) { --state_158; return; }
+        if (position_y < -200.0) { --active; return; }
         velocity_x = static_cast<float>(lookup_orientation_sine(4 * sequence_time) * 0.02f + velocity_x);
         position_x = velocity_x * facing + position_x;
         position_y = velocity_y + position_y;
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     case 72: {
         rotation_z = static_cast<float>(rotation_z + 1.0);
-        if (g_event_runtime_state != 7 || category) retiring_170 = 1;
-        if (retiring_170 == 1 || sequence_time > 240) {
-        if (color_alpha >= 3) color_alpha -= 3; else { --state_158; return; }
+        if (g_event_runtime_state != 7 || category) retiring = 1;
+        if (retiring == 1 || sequence_time > 240) {
+        if (color_alpha >= 3) color_alpha -= 3; else { --active; return; }
         } else if (color_alpha <= 252) color_alpha += 3;
         else color_alpha = 255;
-        if (position_y < -200.0) { --state_158; return; }
+        if (position_y < -200.0) { --active; return; }
         velocity_x = static_cast<float>(lookup_orientation_sine(4 * sequence_time) * 0.05f + velocity_x);
         position_x = velocity_x * facing + position_x;
         position_y = velocity_y + position_y;
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     case 81: {
-        if (g_event_runtime_state != 8 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 8 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else if (color_alpha <= 252) color_alpha += 3;
         else color_alpha = 255;
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     case 82: {
-        if (g_event_runtime_state != 8 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 8 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_x = static_cast<float>(position_x - 1.0);
-        if (sequence_time >= 180) --state_158;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 83: {
-        if (g_event_runtime_state != 8 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 8 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_x = static_cast<float>(position_x + 1.0);
-        if (sequence_time >= 180) --state_158;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 84: {
-        if (g_event_runtime_state != 8 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 8 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_x = static_cast<float>(position_x - 1.0);
-        if (sequence_time >= 180) --state_158;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 85: {
-        if (g_event_runtime_state != 8 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha >= 20) color_alpha -= 20; else { --state_158; return; }
+        if (g_event_runtime_state != 8 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha >= 20) color_alpha -= 20; else { --active; return; }
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
         position_x = static_cast<float>(position_x + 1.0);
-        if (advance_frame_and_dispatch()) --state_158;
-        if (sequence_time >= 180) --state_158;
+        if (advance_frame_and_dispatch()) --active;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 86: {
-        if (g_event_runtime_state != 8 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 8 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else if (color_alpha <= 235) color_alpha += 20;
         else color_alpha = 255;
         return;
     }
     case 91: {
-        if (g_event_runtime_state != 9 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 9 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         }
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-rotation_z) * 60.0 + position_y);
         position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-rotation_z) * 60.0 * facing + position_x);
         if (sequence_time <= 20) {
@@ -291,29 +291,29 @@ void WeatherEffectUpdateView::update_663b70()
             else color_alpha = 255;
         }
         if (sequence_time >= 180 || position_y < 480.0) {
-            if (color_alpha <= 25) --state_158;
+            if (color_alpha <= 25) --active;
             else color_alpha -= 25;
         }
         return;
     }
     case 101: {
-        if (g_event_runtime_state != 17 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 17 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else if (color_alpha <= 125) color_alpha += 3;
         else color_alpha = 128;
-        drift_178 = static_cast<float>(drift_178 + 0.25);
-        set_sprite_uv_size(drift_178, 0.0f);
+        drift = static_cast<float>(drift + 0.25);
+        set_sprite_uv_size(drift, 0.0f);
         return;
     }
     case 111: {
-        if (g_event_runtime_state != 10 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 10 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         }
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 40.0 + position_y);
         position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 40.0 + position_x);
         if (sequence_time <= 20) {
@@ -321,46 +321,46 @@ void WeatherEffectUpdateView::update_663b70()
             else color_alpha = 255;
         }
         if (sequence_time >= 180 || position_y < 480.0) {
-            if (color_alpha <= 25) --state_158;
+            if (color_alpha <= 25) --active;
             else color_alpha -= 25;
         }
         return;
     }
     case 121: {
         reinterpret_cast<WeatherMotionView *>(reinterpret_cast<unsigned char *>(this)+4)->set_components(-10.0f,100.0f);
-        if (position_x > 1880.0) { --state_158; return; }
+        if (position_x > 1880.0) { --active; return; }
         position_x = velocity_x + position_x;
         position_y = velocity_y + position_y;
         return;
     }
     case 131: {
-        if (g_event_runtime_state != 12 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 12 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else if (color_alpha <= 125) color_alpha += 3;
         else color_alpha = 128;
-        drift_178 = static_cast<float>(drift_178 - 0.5);
-        set_sprite_uv_size(drift_178, 0.0f);
+        drift = static_cast<float>(drift - 0.5);
+        set_sprite_uv_size(drift, 0.0f);
         return;
     }
     case 132: {
-        if (g_event_runtime_state != 12 || category) retiring_170 = 1;
-        if (retiring_170 == 1 || sequence_time > 180) {
-        if (color_alpha >= 3) color_alpha -= 3; else { --state_158; return; }
+        if (g_event_runtime_state != 12 || category) retiring = 1;
+        if (retiring == 1 || sequence_time > 180) {
+        if (color_alpha >= 3) color_alpha -= 3; else { --active; return; }
         } else if (color_alpha <= 252) color_alpha += 3;
         else color_alpha = 255;
         position_x = static_cast<float>(position_x - 0.8f);
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     case 141: {
-        if (g_event_runtime_state != 13 || category) retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+        if (g_event_runtime_state != 13 || category) retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         }
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 60.0 + position_y);
         position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 60.0 + position_x);
         if (sequence_time <= 20) {
@@ -368,7 +368,7 @@ void WeatherEffectUpdateView::update_663b70()
             else color_alpha = 255;
         }
         if (sequence_time >= 180 || position_y < 480.0) {
-            if (color_alpha <= 25) --state_158;
+            if (color_alpha <= 25) --active;
             else color_alpha -= 25;
         }
         return;
@@ -378,77 +378,77 @@ void WeatherEffectUpdateView::update_663b70()
             (g_event_runtime_state != 14 && g_battle_stage != 5) ||
             (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
-            retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+            retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else if (color_alpha <= 252) color_alpha += 3;
         else color_alpha = 255;
-        if (advance_frame_and_dispatch()) --state_158;
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     case 152: {
         if ((g_event_runtime_state != 14 && g_battle_stage != 5) ||
             (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
-            retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+            retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        if (advance_frame_and_dispatch()) --state_158;
-        rotation_z = drift_178 + rotation_z;
+        if (advance_frame_and_dispatch()) --active;
+        rotation_z = drift + rotation_z;
         scale_y = static_cast<float>(scale_y + 0.01f);
-        if (sequence_time >= 180) --state_158;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 153: {
         if ((g_event_runtime_state != 14 && g_battle_stage != 5) ||
             (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
-            retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+            retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        if (advance_frame_and_dispatch()) --state_158;
-        rotation_z = drift_178 + rotation_z;
+        if (advance_frame_and_dispatch()) --active;
+        rotation_z = drift + rotation_z;
         scale_y = static_cast<float>(scale_y + 0.01f);
-        if (sequence_time >= 180) --state_158;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 154: {
         if ((g_event_runtime_state != 14 && g_battle_stage != 5) ||
             (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
-            retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha < 20) { --state_158; return; }
+            retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        if (advance_frame_and_dispatch()) --state_158;
-        rotation_z = drift_178 + rotation_z;
+        if (advance_frame_and_dispatch()) --active;
+        rotation_z = drift + rotation_z;
         scale_y = static_cast<float>(scale_y + 0.01f);
-        if (sequence_time >= 180) --state_158;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 155: {
         if ((g_event_runtime_state != 14 && g_battle_stage != 5) ||
             (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
-            retiring_170 = 1;
-        if (retiring_170 == 1) {
-        if (color_alpha >= 20) color_alpha -= 20; else { --state_158; return; }
+            retiring = 1;
+        if (retiring == 1) {
+        if (color_alpha >= 20) color_alpha -= 20; else { --active; return; }
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
-        rotation_z = drift_178 + rotation_z;
+        rotation_z = drift + rotation_z;
         scale_y = static_cast<float>(scale_y + 0.01f);
-        if (advance_frame_and_dispatch()) --state_158;
-        if (sequence_time >= 180) --state_158;
+        if (advance_frame_and_dispatch()) --active;
+        if (sequence_time >= 180) --active;
         return;
     }
     case 170: {
-        if (color_alpha >= 3) color_alpha -= 3; else { --state_158; return; }
-        if (advance_frame_and_dispatch()) --state_158;
+        if (color_alpha >= 3) color_alpha -= 3; else { --active; return; }
+        if (advance_frame_and_dispatch()) --active;
         return;
     }
     }

@@ -27,10 +27,10 @@ public:
 
     void apply_sequence_frame();
 
-    std::map<int, th105::EffectResourceGroup *> *sequence_tree_160;
-    int context_164;
-    th105::EffectResourceGroup *sequence_168;
-    signed char render_layer_16c;
+    std::map<int, th105::EffectResourceGroup *> *action_tree;
+    int spawn_context;
+    th105::EffectResourceGroup *sequence_block;
+    signed char render_layer;
     unsigned char unknown_16d[3];
 
     void render_if_layer(signed char layer);
@@ -75,12 +75,12 @@ typedef char EffectObjectBase_state_offset_must_be_0x158[
     offsetof(EffectObjectBase, active) == 0x158 ? 1 : -1];
 typedef char EffectObjectBase_handle_offset_must_be_0x15c[
     offsetof(EffectObjectBase, pool_handle) == 0x15c ? 1 : -1];
-typedef char EffectObjectBase_tree_offset[offsetof(EffectObjectBase, sequence_tree_160) == 0x160 ? 1 : -1];
-typedef char EffectObjectBase_block_offset[offsetof(EffectObjectBase, sequence_168) == 0x168 ? 1 : -1];
+typedef char EffectObjectBase_tree_offset[offsetof(EffectObjectBase, action_tree) == 0x160 ? 1 : -1];
+typedef char EffectObjectBase_block_offset[offsetof(EffectObjectBase, sequence_block) == 0x168 ? 1 : -1];
 typedef char EffectObjectBase_context_offset_must_be_0x164[
-    offsetof(EffectObjectBase, context_164) == 0x164 ? 1 : -1];
+    offsetof(EffectObjectBase, spawn_context) == 0x164 ? 1 : -1];
 typedef char EffectObjectBase_layer_offset_must_be_0x16c[
-    offsetof(EffectObjectBase, render_layer_16c) == 0x16c ? 1 : -1];
+    offsetof(EffectObjectBase, render_layer) == 0x16c ? 1 : -1];
 typedef char CSelectObject_size_must_be_0x170[
     sizeof(CSelectObject) == 0x170 ? 1 : -1];
 typedef char InfoEffectObject_size_must_be_0x178[

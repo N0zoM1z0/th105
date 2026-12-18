@@ -20,8 +20,8 @@ struct EffectObjectMotionView { void set_components(float angle, float magnitude
 #define EMIT(id,layer) emit_fighter_effect_433cc0(id,position_x,position_y,static_cast<unsigned char>(facing),layer)
 #define BURST(count,id) { for (int repeat=count; repeat!=0; --repeat) { EMIT(id,1); } }
 #define PAIRS(count) { for (int repeat=count; repeat!=0; --repeat) { EMIT(102,1); EMIT(103,1); } }
-#define FINISH { if (advance_frame_and_dispatch()) --state_158; return; }
-#define KILL { --state_158; return; }
+#define FINISH { if (advance_frame_and_dispatch()) --active; return; }
+#define KILL { --active; return; }
 void EffectObjectUpdateView::update_659aa0()
 {
     short action = current_action;
@@ -146,7 +146,7 @@ void EffectObjectUpdateView::update_659aa0()
     case 58: case 59: {
         unsigned char alpha=color_alpha;
         scale_x+=0.4f; scale_y=scale_x;
-        if (alpha>20) color_alpha=alpha-20; else --state_158;
+        if (alpha>20) color_alpha=alpha-20; else --active;
         FINISH;
     }
     case 61:
@@ -231,7 +231,7 @@ void EffectObjectUpdateView::update_659aa0()
     case 100:
         scale_x+=0.5; scale_y=scale_x;
         if (color_alpha>20) { color_alpha-=20; color_red-=20; color_green-=20; }
-        else --state_158;
+        else --active;
         FINISH;
     case 101:
         velocity_y-=1.0;
@@ -248,29 +248,29 @@ void EffectObjectUpdateView::update_659aa0()
         unsigned char alpha=color_alpha;
         position_x=static_cast<float>(facing*velocity_x+position_x);
         position_y=velocity_y+position_y;
-        if (alpha>10) color_alpha=alpha-10; else --state_158;
+        if (alpha>10) color_alpha=alpha-10; else --active;
         scale_y*=0.98f; scale_x+=0.05f;
         FINISH;
     }
     case 104:
         scale_x+=1.25; scale_y=scale_x;
         if (color_alpha>20) { color_alpha-=20; color_red-=20; color_green-=20; }
-        else --state_158;
+        else --active;
         FINISH;
     case 105: {
         unsigned char alpha=color_alpha;
         scale_x+=0.15f; scale_y=scale_x;
         if (alpha>15) { color_alpha=alpha-15; color_red-=15; color_green-=15; }
-        else --state_158;
+        else --active;
         FINISH;
     }
     case 60: case 106:
         scale_x+=0.4f; scale_y=scale_x;
         if (color_alpha>20) { color_alpha-=20; color_red-=20; color_green-=20; }
-        else --state_158;
+        else --active;
         FINISH;
     case 112: case 137: {
-        EffectObjectContextState *context=context_164;
+        EffectObjectContextState *context=spawn_context;
         if (!context) KILL;
         position_x=context->position_x;
         position_y=static_cast<float>(context->position_y+100.0);
@@ -545,7 +545,7 @@ void EffectObjectUpdateView::update_659aa0()
     case 300: advance_frame_and_dispatch(); return;
     default: return;
     }
-    if (advance_frame_and_dispatch()) --state_158;
+    if (advance_frame_and_dispatch()) --active;
 }
 #undef MOTION
 #undef KILL

@@ -30,7 +30,7 @@ struct CharacterObjectEffectEmitter {
     unsigned char unknown_140[0x04];
     int sequence_time;
     unsigned char unknown_148[0x18];
-    AnimationSequenceMap *sequence_tree_160;
+    AnimationSequenceMap *action_tree;
     unsigned char unknown_164[0x08];
     void *related_object;
     CharacterObjectEffectEmitter *opponent;
@@ -89,7 +89,7 @@ struct CharacterObjectEffectEmitter {
 };
 
 typedef char CheckCharacterObjectEffectSequenceTreeOffset[
-    offsetof(CharacterObjectEffectEmitter, sequence_tree_160) == 0x160 ? 1 : -1];
+    offsetof(CharacterObjectEffectEmitter, action_tree) == 0x160 ? 1 : -1];
 typedef char CheckCharacterObjectEffectSecondaryRendererOffset[
     offsetof(CharacterObjectEffectEmitter, secondary_renderer_338) == 0x338 ? 1 : -1];
 typedef char CheckCharacterObjectEffectOwnerOffset[

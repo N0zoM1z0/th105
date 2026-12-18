@@ -47,12 +47,12 @@ void EffectObjectEntryView::initialize_action_65bf90()
         scale_x = 3.0f; scale_y = 3.0f;
         rotation_z = static_cast<float>(R(360)); break;
     case 125:
-        if (context_164->current_action == 214) {
-            if (context_164->sequence_index == 1 || context_164->sequence_index == 2)
-                rotation_z = context_164->rotation_z;
-            if (context_164->current_action == 214) {
-                if (context_164->sequence_index == 3 || context_164->sequence_index == 4)
-                    rotation_z = static_cast<float>(context_164->rotation_z + 180.0);
+        if (spawn_context->current_action == 214) {
+            if (spawn_context->sequence_index == 1 || spawn_context->sequence_index == 2)
+                rotation_z = spawn_context->rotation_z;
+            if (spawn_context->current_action == 214) {
+                if (spawn_context->sequence_index == 3 || spawn_context->sequence_index == 4)
+                    rotation_z = static_cast<float>(spawn_context->rotation_z + 180.0);
             }
         }
         break;

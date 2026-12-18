@@ -73,7 +73,7 @@ public:
     void *aux_renderer_154;
     AnimationSequenceFrame *frame_158;
     AnimationSequenceBlock *sequence_block;
-    AnimationSequenceMap *sequence_tree_160;
+    AnimationSequenceMap *action_tree;
     unsigned int *wave_handles;
     void *owner_fighter;
     CharacterObjectEffectEmitter *related_object;

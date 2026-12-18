@@ -20,10 +20,10 @@ struct WeatherEffectState {
     short frame_index, frame_timer;
     int sequence_time;
     unsigned char unknown_148[0x10];
-    unsigned state_158;
+    unsigned active;
     unsigned char unknown_15c[0x14];
-    int retiring_170, event_174;
-    float drift_178, state_17c;
+    int retiring, event_174;
+    float drift, state_17c;
 };
 typedef char WeatherState_x_0ec[offsetof(WeatherEffectState,position_x)==0xec?1:-1];
 typedef char WeatherState_y_0f0[offsetof(WeatherEffectState,position_y)==0xf0?1:-1];
@@ -38,10 +38,10 @@ typedef char WeatherState_action_13c[offsetof(WeatherEffectState,current_action)
 typedef char WeatherState_frame_140[offsetof(WeatherEffectState,frame_index)==0x140?1:-1];
 typedef char WeatherState_frame_142[offsetof(WeatherEffectState,frame_timer)==0x142?1:-1];
 typedef char WeatherState_time_144[offsetof(WeatherEffectState,sequence_time)==0x144?1:-1];
-typedef char WeatherState_state_158[offsetof(WeatherEffectState,state_158)==0x158?1:-1];
-typedef char WeatherState_retiring_170[offsetof(WeatherEffectState,retiring_170)==0x170?1:-1];
+typedef char WeatherState_state_158[offsetof(WeatherEffectState,active)==0x158?1:-1];
+typedef char WeatherState_retiring_170[offsetof(WeatherEffectState,retiring)==0x170?1:-1];
 typedef char WeatherState_event_174[offsetof(WeatherEffectState,event_174)==0x174?1:-1];
-typedef char WeatherState_drift_178[offsetof(WeatherEffectState,drift_178)==0x178?1:-1];
+typedef char WeatherState_drift_178[offsetof(WeatherEffectState,drift)==0x178?1:-1];
 typedef char WeatherState_state_17c[offsetof(WeatherEffectState,state_17c)==0x17c?1:-1];
 typedef char WeatherState_size[sizeof(WeatherEffectState)==0x180?1:-1];
 } // namespace th105

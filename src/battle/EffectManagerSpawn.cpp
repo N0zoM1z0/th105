@@ -11,16 +11,16 @@ ObjectType *CEffectManager<ObjectType>::spawn_effect(
         TObjectManagerBase<ObjectType, EffectObjectBase>::acquire_and_link_object();
     th105::EffectSpawnObjectView *view = reinterpret_cast<th105::EffectSpawnObjectView *>(object);
 
-    view->spawn_context_164 = spawn_context;
+    view->spawn_context = spawn_context;
     view->manager_anchor_130 =
         reinterpret_cast<unsigned char *>(this) + 0x64;
-    view->manager_anchor_160 =
+    view->action_tree =
         reinterpret_cast<unsigned char *>(this) + 0x88;
     view->set_effect_id_08(effect_id);
     view->position_x = x;
     view->position_y = y;
     view->facing = facing;
-    view->spawn_flag_16c = spawn_flag;
+    view->render_layer = spawn_flag;
     view->finalize_3c();
     return object;
 }

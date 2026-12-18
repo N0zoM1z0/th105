@@ -26,9 +26,9 @@ struct EffectObjectState {
     short current_action, sequence_index, frame_index, frame_timer;
     int sequence_time;
     unsigned char unknown_148[0x10];
-    unsigned state_158;
+    unsigned active;
     unsigned char unknown_15c[8];
-    EffectObjectContextState *context_164;
+    EffectObjectContextState *spawn_context;
     unsigned char unknown_168[8];
     float state_170, state_174;
 };
@@ -39,8 +39,8 @@ typedef char EffectState_alpha[offsetof(EffectObjectState,color_alpha)==0x113?1:
 typedef char EffectState_scale[offsetof(EffectObjectState,scale_x)==0x11c?1:-1];
 typedef char EffectState_action[offsetof(EffectObjectState,current_action)==0x13c?1:-1];
 typedef char EffectState_time[offsetof(EffectObjectState,sequence_time)==0x144?1:-1];
-typedef char EffectState_lifecycle[offsetof(EffectObjectState,state_158)==0x158?1:-1];
-typedef char EffectState_context[offsetof(EffectObjectState,context_164)==0x164?1:-1];
+typedef char EffectState_lifecycle[offsetof(EffectObjectState,active)==0x158?1:-1];
+typedef char EffectState_context[offsetof(EffectObjectState,spawn_context)==0x164?1:-1];
 typedef char EffectState_tail[offsetof(EffectObjectState,state_174)==0x174?1:-1];
 typedef char EffectContext_action[offsetof(EffectObjectContextState,current_action)==0x13c?1:-1];
 typedef char EffectContext_value[offsetof(EffectObjectContextState,limit)==0x4a2?1:-1];

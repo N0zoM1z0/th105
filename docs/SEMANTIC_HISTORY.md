@@ -312,3 +312,22 @@ not named here).
 
 Oracles: every game function body is unchanged; the affected units outside
 the game link replay exact.
+
+### Effect object state — 2026-12-18
+
+Observed: effect objects (`EffectObjectBase` and its four RTTI classes) put
+`CObjectBase` at +0x158, so +0x158 is the same active flag the managers test
+and +0x15C the pool handle. Spawn (`EffectManagerSpawn.cpp`,
+`InfoEffectManager.cpp`) stores the caller's context object at +0x164 and the
+layer byte at +0x16C; `apply_sequence_frame` keys the map at +0x160 by the
+action id and keeps the current group at +0x168. Weather effects retire once
++0x170 is set and turn and scroll by the accumulated +0x178; info effects run
+a fade timer at +0x174 (set to 1, counted to 90) and slide by +0x170.
+
+Names: `active`, `pool_handle`, `action_tree` (as for character objects),
+`spawn_context`, `sequence_block`, `render_layer`, `retiring`, `drift`,
+`fade_timer`, `slide_factor`. Reimu's mirror `AttackObjectView` now calls its
+attack subobject `attack_state` like `AttackObject`.
+
+Oracles: every game function body is unchanged; the affected units outside
+the game link replay exact.

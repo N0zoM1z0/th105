@@ -22,9 +22,9 @@ struct InfoEffectState {
     short frame_timer;
     int sequence_time;
     unsigned char unknown_148[0x10];
-    unsigned state_158;
+    unsigned active;
     unsigned char unknown_15c[0x18];
-    float fade_latch_174;
+    float fade_timer;
 };
 
 typedef char InfoEffectState_size[sizeof(InfoEffectState) == 0x178 ? 1 : -1];
@@ -34,7 +34,7 @@ typedef char InfoEffectState_scale[offsetof(InfoEffectState, scale_x) == 0x11c ?
 typedef char InfoEffectState_action[offsetof(InfoEffectState, current_action) == 0x13c ? 1 : -1];
 typedef char InfoEffectState_frame[offsetof(InfoEffectState, frame_timer) == 0x142 ? 1 : -1];
 typedef char InfoEffectState_time[offsetof(InfoEffectState, sequence_time) == 0x144 ? 1 : -1];
-typedef char InfoEffectState_live[offsetof(InfoEffectState, state_158) == 0x158 ? 1 : -1];
-typedef char InfoEffectState_latch[offsetof(InfoEffectState, fade_latch_174) == 0x174 ? 1 : -1];
+typedef char InfoEffectState_live[offsetof(InfoEffectState, active) == 0x158 ? 1 : -1];
+typedef char InfoEffectState_latch[offsetof(InfoEffectState, fade_timer) == 0x174 ? 1 : -1];
 
 } // namespace th105

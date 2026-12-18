@@ -27,16 +27,16 @@ struct EffectSpawnObjectView {
     unsigned char unknown_105[0x2b];
     void *manager_anchor_130;
     unsigned char unknown_134[0x2c];
-    void *manager_anchor_160;
-    int spawn_context_164;
+    void *action_tree;
+    int spawn_context;
     unsigned char unknown_168[4];
-    unsigned char spawn_flag_16c;
+    unsigned char render_layer;
 };
 typedef char EffectSpawn_x_0ec[offsetof(EffectSpawnObjectView,position_x)==0xec?1:-1];
 typedef char EffectSpawn_y_0f0[offsetof(EffectSpawnObjectView,position_y)==0xf0?1:-1];
 typedef char EffectSpawn_facing_104[offsetof(EffectSpawnObjectView,facing)==0x104?1:-1];
 typedef char EffectSpawn_manager_anchor_130[offsetof(EffectSpawnObjectView,manager_anchor_130)==0x130?1:-1];
-typedef char EffectSpawn_manager_anchor_160[offsetof(EffectSpawnObjectView,manager_anchor_160)==0x160?1:-1];
-typedef char EffectSpawn_spawn_context_164[offsetof(EffectSpawnObjectView,spawn_context_164)==0x164?1:-1];
-typedef char EffectSpawn_spawn_flag_16c[offsetof(EffectSpawnObjectView,spawn_flag_16c)==0x16c?1:-1];
+typedef char EffectSpawn_manager_anchor_160[offsetof(EffectSpawnObjectView,action_tree)==0x160?1:-1];
+typedef char EffectSpawn_spawn_context_164[offsetof(EffectSpawnObjectView,spawn_context)==0x164?1:-1];
+typedef char EffectSpawn_spawn_flag_16c[offsetof(EffectSpawnObjectView,render_layer)==0x16c?1:-1];
 } // namespace th105

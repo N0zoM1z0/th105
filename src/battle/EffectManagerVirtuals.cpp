@@ -20,15 +20,15 @@ EffectResourceVectorEraseView::erase_range(iterator first, iterator last)
 
 void EffectObjectBase::render_if_layer(signed char layer)
 {
-    if (layer == render_layer_16c)
+    if (layer == render_layer)
         AnimationObject::render_main();
 }
 
 
 void EffectObjectBase::clear_context_if(int context)
 {
-    if (context_164 == context)
-        context_164 = 0;
+    if (spawn_context == context)
+        spawn_context = 0;
 }
 
 
