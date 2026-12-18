@@ -1524,3 +1524,11 @@ sits right before Komachi's own object helper at 0x005F9350, so
 `KomachiObject` declares a byte-returning version bound to the same
 address, as identical-code folding in the original allows; the body stays
 `AnimationObject`'s. Affected units replay exact.
+
+### Tenshi object entry — 2026-12-18
+
+`TenshiObject::finalize_action` replaces its view. The view had typed
+`owner_character` as itself, so Tenshi's +0x828 looked like an object
+field; `fold_view.py` now maps such self-typed pointers onto the class the
+owner member really points to and ignores view members read only through
+them. Affected units replay exact.

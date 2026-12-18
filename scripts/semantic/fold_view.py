@@ -398,6 +398,9 @@ def main() -> int:
             if element:
                 renames[n] = element
                 continue
+            if not re.search(r'(?<!->)(?<!->\s)\b%s\b' % re.escape(n),
+                             re.sub(r'->\s*%s\b' % re.escape(n), '', used_text)):
+                continue    # only read through a pointer to another class
             problems.append(f'member {n} at {o:#x} ({t}) has no owner member')
             continue
         # prefer the most nested name of matching type (a field inside attack_state over the subobject)
@@ -497,10 +500,16 @@ def main() -> int:
     peer_types = {ptype for ptype, _ in peer_decls}
     for ptype, pname in peer_decls:
         if ptype == view:
-            # A pointer to another object of the same layout: its members
-            # take the same names as this one's.
-            self_renames[renames.get(pname, pname)] = pname
-            continue
+            target = declared_pointee(renames.get(pname, pname), header_text)
+            if target == 'FighterType' and owner.endswith('Object'):
+                target = owner[:-len('Object')]
+            if target == 'ObjectType':
+                target = owner
+            if not target or target == owner or target in ('CharacterObject',) or target.endswith('Object'):
+                # A pointer to another object of the same layout: its members
+                # take the same names as this one's.
+                self_renames[renames.get(pname, pname)] = pname
+                continue
         if pname not in renames and not re.search(r'\b%s\s*->' % pname, used_text):
             continue
         pmembers, _ = parse_class(report(source, ptype), ptype)
@@ -510,6 +519,8 @@ def main() -> int:
         pointee = declared_pointee(renames.get(pname, pname), header_text)
         if pointee == 'FighterType' and owner.endswith('Object'):
             pointee = owner[:-len('Object')]
+        if pointee == 'ObjectType':
+            pointee = owner
         if pointee and pointee != owner:
             p_by_offset, p_element = class_layout(pointee)
         else:

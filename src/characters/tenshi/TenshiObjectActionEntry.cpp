@@ -1,19 +1,25 @@
 #include "characters/tenshi/TenshiObjectActionEntry.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 // JP1.06a 0x00657150: TenshiObject primary slot +0x3C action entry initializer.
 // Evidence and finite trials: docs/TENSHI_OBJECT_ENTRY_2026_10_24.md.
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
-#define SPAWN(a, x, y, l) spawn_parented(a, x, y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), 3)
-#define UNSPAWN(a, l) spawn_unparented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), 3)
+#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
+#define SPAWN(a, x, y, l) spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), 3)
+#define UNSPAWN(a, l) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), 3)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
 }
 
-void TenshiObjectEntryView::initialize_action_entry() {
+} // namespace th105
+
+void TenshiObject::finalize_action() {
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -23,7 +29,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
     work_float_3 = 0;
     work_short_5 = 0;
     work_float_4 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -38,7 +44,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             UNSPAWN(800, 1);
             payload[2] = 3;
             UNSPAWN(800, 1);
@@ -49,7 +55,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
-            remaining_hits = 6;
+            attack_state.remaining_hits = 6;
             UNSPAWN(800, 1);
             payload[2] = 3;
             UNSPAWN(800, 1);
@@ -61,7 +67,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             MOVE();
             double const heading = spawn_params[0];
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = heading;
             scale_y = 0.1f;
         }
@@ -76,17 +82,17 @@ void TenshiObjectEntryView::initialize_action_entry() {
         }
         return;
     case 810:
-        skill_index = 0;
+        attack_state.skill_index = 0;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1) {
             float scale = random_float(50) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.5);
-            replace_auxiliary(990);
+            replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 10;
             aux_sprite->scale_y = 10;
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = stage_height();
+            aux_sprite->position_y = stage_surface_height_at_x(this);
             aux_sprite->facing = static_cast<unsigned char>(facing);
             MOVE();
         }
@@ -103,10 +109,10 @@ void TenshiObjectEntryView::initialize_action_entry() {
                 work_float_1 = -1;
         }
         if (sequence_index == 6)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     case 811:
-        skill_index = 4;
+        attack_state.skill_index = 4;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 4) {
@@ -122,19 +128,19 @@ void TenshiObjectEntryView::initialize_action_entry() {
                 work_float_1 = -1;
         }
         if (sequence_index == 6)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     case 815:
-        skill_index = 1;
+        attack_state.skill_index = 1;
         SELECT();
         if (sequence_index == 0) {
             MOVE();
-            remaining_hits = 1;
-            replace_auxiliary(990);
+            attack_state.remaining_hits = 1;
+            replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 10;
             aux_sprite->scale_y = 10;
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = stage_height();
+            aux_sprite->position_y = stage_surface_height_at_x(this);
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 1) {
@@ -152,12 +158,12 @@ void TenshiObjectEntryView::initialize_action_entry() {
         }
         return;
     case 816:
-        skill_index = 5;
+        attack_state.skill_index = 5;
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
             work_float_0 = 0.25f;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_1 = 100;
         }
         if (sequence_index == 3 || sequence_index == 4) {
@@ -169,7 +175,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
         return;
     case 820: {
         float payload[3];
-        skill_index = 2;
+        attack_state.skill_index = 2;
         SELECT();
         if (sequence_index == 1) {
             work_float_3 = 1;
@@ -181,7 +187,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
             scale_y = 0;
             if (parent_object) {
-                remaining_hits = 1;
+                attack_state.remaining_hits = 1;
                 work_float_0 = position_x - parent_object->position_x;
                 work_float_1 = position_y - parent_object->position_y;
             }
@@ -190,7 +196,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = 0;
             rotation_z = spawn_params[0];
             if (parent_object) {
-                remaining_hits = 1;
+                attack_state.remaining_hits = 1;
                 work_float_0 = position_x - parent_object->position_x;
                 work_float_1 = position_y - parent_object->position_y;
             }
@@ -210,7 +216,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
             scale_y = 0;
             if (parent_object) {
-                remaining_hits = 1;
+                attack_state.remaining_hits = 1;
                 work_float_0 = position_x - parent_object->position_x;
                 work_float_1 = position_y - parent_object->position_y;
             }
@@ -218,10 +224,10 @@ void TenshiObjectEntryView::initialize_action_entry() {
         return;
     }
     case 821:
-        skill_index = 6;
+        attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 1) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_1 = 15;
             color_alpha = 0;
         }
@@ -232,12 +238,12 @@ void TenshiObjectEntryView::initialize_action_entry() {
             work_float_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 7)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 8)
             rotation_z = spawn_params[0];
         return;
     case 825:
-        skill_index = 3;
+        attack_state.skill_index = 3;
         SELECT();
         if (sequence_index == 0) {
             scale_y = scale_x = static_cast<float>(random_float(50) * static_cast<double>(0.01f) + 0.5);
@@ -272,11 +278,11 @@ void TenshiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             float scale = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            replace_auxiliary(990);
+            replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 10;
             aux_sprite->scale_y = 10;
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = stage_height();
+            aux_sprite->position_y = stage_surface_height_at_x(this);
             aux_sprite->facing = static_cast<unsigned char>(facing);
             MOVE();
         }
@@ -293,7 +299,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
                 work_float_1 = -1;
         }
         if (sequence_index == 6)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     case 851:
         SELECT();
@@ -333,12 +339,12 @@ void TenshiObjectEntryView::initialize_action_entry() {
                 work_float_1 = -1;
         }
         if (sequence_index == 6 || sequence_index == 7)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     case 854:
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 5;
+            attack_state.remaining_hits = 5;
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 1)
@@ -348,7 +354,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             work_float_0 = scale + static_cast<double>(0.2f);
         }
         if (sequence_index == 3) {
-            word_344 = 1;
+            field_344 = 1;
             color_alpha = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 work_float_1 = 1;
@@ -366,7 +372,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
                 work_float_1 = -1;
         }
         if (sequence_index == 6) {
-            remaining_hits = 10;
+            attack_state.remaining_hits = 10;
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 7) {
@@ -383,7 +389,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
     case 855:
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 4) {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
@@ -415,7 +421,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 3) {
             rotation_z = spawn_params[0];
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_y = 2;
             payload[0] = spawn_params[0];
             payload[1] = 0;
@@ -427,7 +433,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
         return;
     }
     case 899:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 1)
             rotation_z = random_float(360);
@@ -440,7 +446,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = 3;
         }
         if (sequence_index == 1) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         if (sequence_index == 3) {
@@ -455,29 +461,29 @@ void TenshiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             work_short_0 = static_cast<short>(static_cast<int>(spawn_params[0]));
             work_float_0 = 200;
-            remaining_hits = 1;
-            replace_auxiliary(990);
+            attack_state.remaining_hits = 1;
+            replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 4;
             aux_sprite->scale_y = 4;
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = stage_height();
+            aux_sprite->position_y = stage_surface_height_at_x(this);
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 1) {
             scale_x = 1.5f;
             scale_y = 1.5f;
             work_short_0 = static_cast<short>(static_cast<int>(spawn_params[0]));
-            remaining_hits = 1;
-            sprite_state.set_components(-90, spawn_params[1]);
-            replace_auxiliary(990);
+            attack_state.remaining_hits = 1;
+            set_velocity_polar(-90, spawn_params[1]);
+            replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = stage_height();
+            aux_sprite->position_y = stage_surface_height_at_x(this);
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 4) {
             MOVE();
             double const heading = spawn_params[0];
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = heading;
             scale_y = 0.1f;
         }
@@ -495,12 +501,12 @@ void TenshiObjectEntryView::initialize_action_entry() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN(920, position_x, stage_height(), -1);
-            replace_auxiliary(990);
+            SPAWN(920, position_x, stage_surface_height_at_x(this), -1);
+            replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 4;
             aux_sprite->scale_y = 4;
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = stage_height();
+            aux_sprite->position_y = stage_surface_height_at_x(this);
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 10)
@@ -511,7 +517,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             MOVE();
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         if (sequence_index == 2) {
             float scale = random_float(10) * static_cast<double>(0.1f);
@@ -523,7 +529,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 1) {
             rotation_z = random_float(360);
-            word_344 = 1;
+            field_344 = 1;
             color_alpha = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 work_float_1 = 1;
@@ -541,7 +547,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             UNSPAWN(940, 1);
         }
         if (sequence_index == 4)
@@ -567,7 +573,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 9) {
             rotation_z = spawn_params[0];
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 11;
@@ -577,7 +583,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
         if (sequence_index == 13) {
             owner_character->dispatch_character_wave_handle(56);
-            int_144 = 0;
+            sequence_time = 0;
             payload[0] = spawn_params[0];
             payload[1] = 180;
             payload[2] = 9;
@@ -593,7 +599,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
                 color_green = 128;
                 color_red = 128;
             }
-            replace_auxiliary(989);
+            replace_auxiliary_sprite(989);
             aux_sprite->scale_x = 1.05f;
             aux_sprite->scale_y = 1;
             aux_sprite->position_x = position_x;
@@ -609,7 +615,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
                 color_green = 128;
                 color_red = 128;
             }
-            replace_auxiliary(989);
+            replace_auxiliary_sprite(989);
             aux_sprite->scale_x = 1.05f;
             aux_sprite->scale_y = 1;
             aux_sprite->position_x = position_x;
@@ -620,9 +626,9 @@ void TenshiObjectEntryView::initialize_action_entry() {
             for (float n = 0; n < 8; n += 1.0) {
                 payload[0] = random_float(30) + n * 45.0;
                 if (payload[0] >= 0 && payload[0] <= 180)
-                    spawn_unparented(815, position_x, stage_height(), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                    spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
                 else
-                    spawn_unparented(815, position_x, stage_height(), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+                    spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         return;
@@ -648,6 +654,8 @@ void TenshiObjectEntryView::initialize_action_entry() {
         return;
     }
 }
+
+namespace th105 {
 
 #undef UNSPAWN
 #undef SPAWN
