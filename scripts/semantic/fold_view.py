@@ -359,12 +359,14 @@ def main() -> int:
     # Free functions declared on a view pointer and bound to the same function
     # on Character: call the target by its own name.
     free_renames = {}
+    free_symbols = {}
     for v, o in aliases():
         vm = re.match(r'\?(\w+)@th105@@(Y\w+?)PA[UV]%s@1@@Z$' % re.escape(view), v)
         om = re.match(r'\?(\w+)@th105@@(Y\w+?)PAVCharacter@1@@Z$', o)
-        if vm and om and vm.group(1) != om.group(1):
+        if vm and om:
             free_renames[vm.group(1)] = om.group(1)
-    renames.update(free_renames)
+            free_symbols[v] = o
+    renames.update({k: v for k, v in free_renames.items() if k != v})
 
     for name in renames:
         for fn, s, e in bodies:
@@ -426,6 +428,8 @@ def main() -> int:
         text = re.sub(pattern, '', text, flags=re.M)
         if htext is not None:
             htext = re.sub(pattern, '', htext, flags=re.M)
+    if htext is not None:
+        htext = re.sub(r'^(?:class|struct) %s;\n' % re.escape(view), '', htext, flags=re.M)
     text = drop_check_macros(text)
     if htext is not None:
         htext = drop_check_macros(htext)
@@ -527,6 +531,8 @@ def main() -> int:
                            f'"{owner}_{final}', block)
             block = block.replace(f'"{view}_{name}"', f'"{owner}_{final}"')
             block = block.replace(f'symbol_base = "{name}"', f'symbol_base = "{owner}_{final}"')
+        for v_sym, o_sym in free_symbols.items():
+            block = block.replace(f'"{v_sym}=', f'"{o_sym}=')
         block = re.sub(r'PA[UV]%s@' % re.escape(view), 'PAVCharacter@', block)
         for old_name, new_name in free_renames.items():
             block = block.replace(f'"?{old_name}@th105@@', f'"?{new_name}@th105@@')

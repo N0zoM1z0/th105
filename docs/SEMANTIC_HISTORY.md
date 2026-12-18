@@ -1124,3 +1124,20 @@ setup differently from the target, and none of the single-property trials
 union) reproduced the target order.
 
 Oracles: 290 affected units replay exact.
+
+### Remilia's action state; the surface test returns int — 2026-12-18
+
+`Remilia::update_slot_28` is defined on Remilia. Its view had declared the
+surface test as returning `unsigned char` and the input-history reset as
+returning `int`; both bind to the shared functions, whose callers decide
+the types. Some exact callers test the whole of EAX after
+`is_y_at_or_below_stage_surface`, which a `bool` result would not allow, so
+it stays `int` and the callers that test AL keep a `static_cast<unsigned
+char>` (62 of them already did; Remilia's eleven join them). The reset is
+`void`. Remilia's helpers took the button counters as `int &` and only test
+them for zero; they take `unsigned &`, the counters' type. `fold_view.py`
+now drops local declarations of every view free function bound to a
+`Character` one and rewrites unit keys to the bound function's own
+decoration.
+
+Oracles: 74 affected units replay exact.
