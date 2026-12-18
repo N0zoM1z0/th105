@@ -257,4 +257,3 @@ void Komachi::update_control_mode()
         }
     }
 }
-

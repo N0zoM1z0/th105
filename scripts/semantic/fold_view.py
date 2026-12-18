@@ -232,7 +232,7 @@ def main() -> int:
     elif 'characters/Character' not in text and 'RosterFighters' not in text:
         include = list(re.finditer(r'^#include [^\n]+\n', text, re.M))[-1]
         text = text[:include.end()] + '#include "characters/CharacterEx.hpp"\n' + text[include.end():]
-    text = re.sub(r'\n{3,}', '\n\n', text)
+    text = re.sub(r'\n{3,}', '\n\n', text).rstrip('\n') + '\n'
     source.write_text(text)
 
     # Exact-unit keys and link bindings.
