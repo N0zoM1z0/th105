@@ -1141,3 +1141,19 @@ now drops local declarations of every view free function bound to a
 decoration.
 
 Oracles: 74 affected units replay exact.
+
+### Yukari's and Komachi's action states; landing slide is signed — 2026-12-18
+
+`Yukari::update_slot_28` and `Komachi::update_slot_28` are fighter members.
+`Character::landing_slide` (+0x47E) is `signed char`: Komachi, Suika and
+Udonge test `landing_slide > 0` with signed branches, and none of the views
+that declared it unsigned compares it relationally. Both fighters' helpers
+take the button counters as `unsigned &`, as Remilia's do; Komachi's
+already cast one of them to unsigned before comparing.
+
+`fold_view.py` also renames through view-typed locals (`View *other = ...`)
+and accessors (`peer()`, `owner()`), and wraps calls in
+`static_cast<unsigned char>` where a view declared a byte result for a
+function that returns `int`.
+
+Oracles: 293 affected units replay exact.

@@ -96,6 +96,24 @@ def owner_members(owner: str):
     return expanded, slots
 
 
+def wrap_byte_calls(text: str, name: str) -> str:
+    """Wrap each call `name(...)` not already cast in static_cast<unsigned char>."""
+    out, pos = [], 0
+    for m in re.finditer(r'(?<![\w.>])%s\s*\(' % re.escape(name), text):
+        if m.start() < pos:
+            continue
+        if re.search(r'static_cast<unsigned char>\(\s*$|\(unsigned char\)\s*$', text[max(0, m.start() - 40):m.start()]):
+            continue
+        depth, i = 1, m.end()
+        while depth:
+            depth += {'(': 1, ')': -1}.get(text[i], 0)
+            i += 1
+        out.append(text[pos:m.start()] + f'static_cast<unsigned char>({text[m.start():i]})')
+        pos = i
+    out.append(text[pos:])
+    return ''.join(out)
+
+
 def owner_header(owner: str) -> Path:
     if owner in ROSTER:
         return ROOT / 'src/characters' / owner.lower() / f'{owner}.hpp'
@@ -353,6 +371,12 @@ def main() -> int:
         elif re.search(r'\b%s\s*\(' % name, used_text):
             problems.append(f'helper {name} is bound to {target}')
 
+    # Locals that point at another object of the view's layout.
+    for local in re.findall(r'\b%s\s*\*\s*(?:const\s+)?(\w+)\s*=' % re.escape(view), used_text):
+        self_renames[local] = local
+    # Accessors that return another object of the view's layout (`peer()`).
+    for accessor in re.findall(r'\b%s\s*\*\s*(\w+)\s*\(\s*\)' % re.escape(view), decl):
+        self_renames[accessor + '()'] = accessor
     for pointer in self_renames:
         peer_renames[pointer] = dict(renames)
 
@@ -360,12 +384,16 @@ def main() -> int:
     # on Character: call the target by its own name.
     free_renames = {}
     free_symbols = {}
+    narrow_calls = set()
     for v, o in aliases():
         vm = re.match(r'\?(\w+)@th105@@(Y\w+?)PA[UV]%s@1@@Z$' % re.escape(view), v)
         om = re.match(r'\?(\w+)@th105@@(Y\w+?)PAVCharacter@1@@Z$', o)
         if vm and om:
             free_renames[vm.group(1)] = om.group(1)
             free_symbols[v] = o
+            # The view read a byte result where the function returns int.
+            if vm.group(2)[2:3] == 'E' and om.group(2)[2:3] == 'H':
+                narrow_calls.add(om.group(1))
     renames.update({k: v for k, v in free_renames.items() if k != v})
 
     for name in renames:
@@ -392,6 +420,8 @@ def main() -> int:
         for old in qualifier_drops:
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\.\s*' % re.escape(old), '', body)
         body = fix_spawn_args(body)
+        for fn_name in narrow_calls:
+            body = wrap_byte_calls(body, fn_name)
         for old, fn in free_calls.items():
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', body)
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(' % re.escape(old), f'{fn}(this, ', body)

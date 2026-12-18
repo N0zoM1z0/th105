@@ -50,7 +50,7 @@ public:
     CharacterSpriteResource98 resource_3d0;
     unsigned char unknown_468[0x14];
     short health_bar_target;
-    unsigned char landing_slide;
+    signed char landing_slide;
     unsigned char byte_47f;
     unsigned char byte_480;
     unsigned char unknown_481;
