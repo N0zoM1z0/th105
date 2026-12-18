@@ -48,11 +48,11 @@ source = "src/battle/fighter/FighterInitialization.cpp"
 object = "build/match-units/FighterInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "TH105 1.06a exact packed-input history initialization; source symbol keeps a historical suffix while the durable semantic name is address-independent."
+notes = "TH105 1.06a exact reset of the fighter's 90-entry packed input history to the current input."
 
 [[units.fighter-input-phase.functions]]
 address = "0x00464200"
-symbol_base = "initialize_fighter_phase_631e0"
+symbol_base = "reset_input_history"
 rel32_targets = ["_Assign_n=0x00464140"]
 
 [units.fighter-owned-object-spawn]
@@ -2025,13 +2025,13 @@ notes = "Nine exact command-gate roots. The 950-byte front-card gate at 0x004944
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00493AC0"
 symbol_base = "try_dispatch_signed_gate_actions_208_210"
-rel32_targets = ["?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200"]
+rel32_targets = ["?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200"]
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00493B40"
 symbol_base = "try_dispatch_flagged_gate_actions_220_224"
 rel32_targets = [
-  "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200",
+  "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
   "?crush_spirit_orbs@Character@th105@@QAEXD@Z=0x0045B260",
 ]
 
@@ -2039,21 +2039,21 @@ rel32_targets = [
 address = "0x00493C50"
 symbol_base = "try_dispatch_flagged_gate_actions_225_226"
 rel32_targets = [
-  "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200",
+  "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
   "?crush_spirit_orbs@Character@th105@@QAEXD@Z=0x0045B260",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00493D00"
 symbol_base = "set_action_and_finalize_command"
-rel32_targets = ["?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200"]
+rel32_targets = ["?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200"]
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00493D90"
 symbol_base = "try_dispatch_threshold_gated_actions_208_210"
 rel32_targets = [
   "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200",
+  "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
@@ -2061,7 +2061,7 @@ address = "0x00493F90"
 symbol_base = "try_dispatch_mirrored_gate_actions_200_201"
 rel32_targets = [
   "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200",
+  "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
@@ -2069,7 +2069,7 @@ address = "0x004940E0"
 symbol_base = "try_dispatch_action_202"
 rel32_targets = [
   "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200",
+  "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
@@ -2077,7 +2077,7 @@ address = "0x004941D0"
 symbol_base = "try_dispatch_action_203"
 rel32_targets = [
   "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200",
+  "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
 ]
 
 [units.cross-v106a-terminal-outcome]
@@ -2368,7 +2368,7 @@ address = "0x004942C0"
 symbol_base = "try_dispatch_action_214_with_direction_angle"
 rel32_targets = [
   "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200",
+  "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
 ]
 dir32_targets = [
   "__real@4059000000000000=__real@4059000000000000",
@@ -2852,7 +2852,7 @@ address = "0x0058C170"
 symbol_base = "Yukari_try_dispatch_mirrored_gate_actions_200_201"
 rel32_targets = [
   "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200",
+  "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
   "?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910",
 ]
 
@@ -20920,25 +20920,25 @@ notes = "Complete JP1.06a Remilia primary slot50 input policy556070;5415 callabl
 
 [[units.exact-first-remilia-input-policy.functions]]
 address = "0x00556070"
-symbol_base = "?dispatch_input@RemiliaInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Remilia_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "RemiliaInputPolicyView_pop_sequence=0x0045DDA0",
-    "RemiliaInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "RemiliaInputPolicyView_front_ready=0x0045D1B0",
-    "RemiliaInputPolicyView_finalize_command=0x00493D00",
-    "RemiliaInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "RemiliaInputPolicyView_gate493ac0=0x00493AC0",
-    "RemiliaInputPolicyView_gate493b40=0x00493B40",
-    "RemiliaInputPolicyView_gate493c50=0x00493C50",
-    "RemiliaInputPolicyView_gate493d90=0x00493D90",
-    "RemiliaInputPolicyView_gate493f90=0x00493F90",
-    "RemiliaInputPolicyView_gate4940e0=0x004940E0",
-    "RemiliaInputPolicyView_gate4941d0=0x004941D0",
-    "RemiliaInputPolicyView_gate4942c0=0x004942C0",
-    "RemiliaInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-tenshi-input-policy]
@@ -20951,25 +20951,25 @@ notes = "Complete JP1.06a Tenshi primary slot50 input policy64B7A0;5352 callable
 
 [[units.exact-first-tenshi-input-policy.functions]]
 address = "0x0064B7A0"
-symbol_base = "?dispatch_input@TenshiInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Tenshi_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "TenshiInputPolicyView_pop_sequence=0x0045DDA0",
-    "TenshiInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "TenshiInputPolicyView_front_ready=0x0045D1B0",
-    "TenshiInputPolicyView_finalize_command=0x00493D00",
-    "TenshiInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "TenshiInputPolicyView_gate493ac0=0x00493AC0",
-    "TenshiInputPolicyView_gate493b40=0x00493B40",
-    "TenshiInputPolicyView_gate493c50=0x00493C50",
-    "TenshiInputPolicyView_gate493d90=0x00493D90",
-    "TenshiInputPolicyView_gate493f90=0x00493F90",
-    "TenshiInputPolicyView_gate4940e0=0x004940E0",
-    "TenshiInputPolicyView_gate4941d0=0x004941D0",
-    "TenshiInputPolicyView_gate4942c0=0x004942C0",
-    "TenshiInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-sakuya-input-policy]
@@ -20982,25 +20982,25 @@ notes = "Complete JP1.06a Sakuya primary slot50 input policy4DF4B0;5897 callable
 
 [[units.exact-first-sakuya-input-policy.functions]]
 address = "0x004DF4B0"
-symbol_base = "?dispatch_input@SakuyaInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Sakuya_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "SakuyaInputPolicyView_pop_sequence=0x0045DDA0",
-    "SakuyaInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "SakuyaInputPolicyView_front_ready=0x0045D1B0",
-    "SakuyaInputPolicyView_finalize_command=0x00493D00",
-    "SakuyaInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "SakuyaInputPolicyView_gate493ac0=0x00493AC0",
-    "SakuyaInputPolicyView_gate493b40=0x00493B40",
-    "SakuyaInputPolicyView_gate493c50=0x00493C50",
-    "SakuyaInputPolicyView_gate493d90=0x00493D90",
-    "SakuyaInputPolicyView_gate493f90=0x00493F90",
-    "SakuyaInputPolicyView_gate4940e0=0x004940E0",
-    "SakuyaInputPolicyView_gate4941d0=0x004941D0",
-    "SakuyaInputPolicyView_gate4942c0=0x004942C0",
-    "SakuyaInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-suika-input-policy]
@@ -21013,25 +21013,25 @@ notes = "Complete JP1.06a Suika primary slot50 input policy5AED00;5849 callable 
 
 [[units.exact-first-suika-input-policy.functions]]
 address = "0x005AED00"
-symbol_base = "?dispatch_input@SuikaInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Suika_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "SuikaInputPolicyView_pop_sequence=0x0045DDA0",
-    "SuikaInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "SuikaInputPolicyView_front_ready=0x0045D1B0",
-    "SuikaInputPolicyView_finalize_command=0x00493D00",
-    "SuikaInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "SuikaInputPolicyView_gate493ac0=0x00493AC0",
-    "SuikaInputPolicyView_gate493b40=0x00493B40",
-    "SuikaInputPolicyView_gate493c50=0x00493C50",
-    "SuikaInputPolicyView_gate493d90=0x00493D90",
-    "SuikaInputPolicyView_gate493f90=0x00493F90",
-    "SuikaInputPolicyView_gate4940e0=0x004940E0",
-    "SuikaInputPolicyView_gate4941d0=0x004941D0",
-    "SuikaInputPolicyView_gate4942c0=0x004942C0",
-    "SuikaInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-youmu-input-policy]
@@ -21044,25 +21044,25 @@ notes = "Complete JP1.06a Youmu primary slot50 input policy53B410;6017 callable 
 
 [[units.exact-first-youmu-input-policy.functions]]
 address = "0x0053B410"
-symbol_base = "?dispatch_input@YoumuInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Youmu_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "YoumuInputPolicyView_pop_sequence=0x0045DDA0",
-    "YoumuInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "YoumuInputPolicyView_front_ready=0x0045D1B0",
-    "YoumuInputPolicyView_finalize_command=0x00493D00",
-    "YoumuInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "YoumuInputPolicyView_gate493ac0=0x00493AC0",
-    "YoumuInputPolicyView_gate493b40=0x00493B40",
-    "YoumuInputPolicyView_gate493c50=0x00493C50",
-    "YoumuInputPolicyView_gate493d90=0x00493D90",
-    "YoumuInputPolicyView_gate493f90=0x00493F90",
-    "YoumuInputPolicyView_gate4940e0=0x004940E0",
-    "YoumuInputPolicyView_gate4941d0=0x004941D0",
-    "YoumuInputPolicyView_gate4942c0=0x004942C0",
-    "YoumuInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-marisa-input-policy]
@@ -21075,25 +21075,25 @@ notes = "Exact 7664-byte Marisa primary slot 50 input policy at 0x004B9FA0. The 
 
 [[units.exact-first-marisa-input-policy.functions]]
 address = "0x004B9FA0"
-symbol_base = "?dispatch_input@MarisaInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Marisa_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "MarisaInputPolicyView_pop_sequence=0x0045DDA0",
-    "MarisaInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "MarisaInputPolicyView_front_ready=0x0045D1B0",
-    "MarisaInputPolicyView_finalize_command=0x00493D00",
-    "MarisaInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "MarisaInputPolicyView_gate493ac0=0x00493AC0",
-    "MarisaInputPolicyView_gate493b40=0x00493B40",
-    "MarisaInputPolicyView_gate493c50=0x00493C50",
-    "MarisaInputPolicyView_gate493d90=0x00493D90",
-    "MarisaInputPolicyView_gate493f90=0x00493F90",
-    "MarisaInputPolicyView_gate4940e0=0x004940E0",
-    "MarisaInputPolicyView_gate4941d0=0x004941D0",
-    "MarisaInputPolicyView_gate4942c0=0x004942C0",
-    "MarisaInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-yuyuko-input-policy]
@@ -21106,25 +21106,25 @@ notes = "Complete JP1.06a Yuyuko primary slot50 input policy56DEB0;6180 callable
 
 [[units.exact-first-yuyuko-input-policy.functions]]
 address = "0x0056DEB0"
-symbol_base = "?dispatch_input@YuyukoInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Yuyuko_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "YuyukoInputPolicyView_pop_sequence=0x0045DDA0",
-    "YuyukoInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "YuyukoInputPolicyView_front_ready=0x0045D1B0",
-    "YuyukoInputPolicyView_finalize_command=0x00493D00",
-    "YuyukoInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "YuyukoInputPolicyView_gate493ac0=0x00493AC0",
-    "YuyukoInputPolicyView_gate493b40=0x00493B40",
-    "YuyukoInputPolicyView_gate493c50=0x00493C50",
-    "YuyukoInputPolicyView_gate493d90=0x00493D90",
-    "YuyukoInputPolicyView_gate493f90=0x00493F90",
-    "YuyukoInputPolicyView_gate4940e0=0x004940E0",
-    "YuyukoInputPolicyView_gate4941d0=0x004941D0",
-    "YuyukoInputPolicyView_gate4942c0=0x004942C0",
-    "YuyukoInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-yukari-input-policy]
@@ -21137,25 +21137,25 @@ notes = "Complete JP1.06a Yukari primary slot50 input policy58C2E0;6233 callable
 
 [[units.exact-first-yukari-input-policy.functions]]
 address = "0x0058C2E0"
-symbol_base = "?dispatch_input@YukariInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Yukari_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "YukariInputPolicyView_pop_sequence=0x0045DDA0",
-    "YukariInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "YukariInputPolicyView_front_ready=0x0045D1B0",
-    "YukariInputPolicyView_finalize_command=0x00493D00",
-    "YukariInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "YukariInputPolicyView_gate493ac0=0x00493AC0",
-    "YukariInputPolicyView_gate493b40=0x00493B40",
-    "YukariInputPolicyView_gate493c50=0x00493C50",
-    "YukariInputPolicyView_gate493d90=0x00493D90",
-    "YukariInputPolicyView_gate58c170=0x0058C170",
-    "YukariInputPolicyView_gate4940e0=0x004940E0",
-    "YukariInputPolicyView_gate4941d0=0x004941D0",
-    "YukariInputPolicyView_gate4942c0=0x004942C0",
-    "YukariInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Yukari@@QAEEHH@Z=0x0058C170",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-iku-input-policy]
@@ -21168,25 +21168,25 @@ notes = "Complete JP1.06a Iku primary slot50 input policy631340;6302 callable by
 
 [[units.exact-first-iku-input-policy.functions]]
 address = "0x00631340"
-symbol_base = "?dispatch_input@IkuInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Iku_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "IkuInputPolicyView_pop_sequence=0x0045DDA0",
-    "IkuInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "IkuInputPolicyView_front_ready=0x0045D1B0",
-    "IkuInputPolicyView_finalize_command=0x00493D00",
-    "IkuInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "IkuInputPolicyView_gate493ac0=0x00493AC0",
-    "IkuInputPolicyView_gate493b40=0x00493B40",
-    "IkuInputPolicyView_gate493c50=0x00493C50",
-    "IkuInputPolicyView_gate493d90=0x00493D90",
-    "IkuInputPolicyView_gate493f90=0x00493F90",
-    "IkuInputPolicyView_gate4940e0=0x004940E0",
-    "IkuInputPolicyView_gate4941d0=0x004941D0",
-    "IkuInputPolicyView_gate4942c0=0x004942C0",
-    "IkuInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-komachi-input-policy]
@@ -21199,25 +21199,25 @@ notes = "Complete JP1.06a Komachi primary slot50 input policy5F7AB0;6181 callabl
 
 [[units.exact-first-komachi-input-policy.functions]]
 address = "0x005F7AB0"
-symbol_base = "?dispatch_input@KomachiInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Komachi_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "KomachiInputPolicyView_pop_sequence=0x0045DDA0",
-    "KomachiInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "KomachiInputPolicyView_front_ready=0x0045D1B0",
-    "KomachiInputPolicyView_finalize_command=0x00493D00",
-    "KomachiInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "KomachiInputPolicyView_gate493ac0=0x00493AC0",
-    "KomachiInputPolicyView_gate493b40=0x00493B40",
-    "KomachiInputPolicyView_gate493c50=0x00493C50",
-    "KomachiInputPolicyView_gate493d90=0x00493D90",
-    "KomachiInputPolicyView_gate493f90=0x00493F90",
-    "KomachiInputPolicyView_gate4940e0=0x004940E0",
-    "KomachiInputPolicyView_gate4941d0=0x004941D0",
-    "KomachiInputPolicyView_gate4942c0=0x004942C0",
-    "KomachiInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-aya-input-policy]
@@ -21230,25 +21230,25 @@ notes = "Complete JP1.06a Aya primary slot50 input policy618660;7161 callable by
 
 [[units.exact-first-aya-input-policy.functions]]
 address = "0x00618660"
-symbol_base = "?dispatch_input@AyaInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Aya_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "AyaInputPolicyView_pop_sequence=0x0045DDA0",
-    "AyaInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "AyaInputPolicyView_front_ready=0x0045D1B0",
-    "AyaInputPolicyView_finalize_command=0x00493D00",
-    "AyaInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "AyaInputPolicyView_gate493ac0=0x00493AC0",
-    "AyaInputPolicyView_gate493b40=0x00493B40",
-    "AyaInputPolicyView_gate493c50=0x00493C50",
-    "AyaInputPolicyView_gate493d90=0x00493D90",
-    "AyaInputPolicyView_gate493f90=0x00493F90",
-    "AyaInputPolicyView_gate4940e0=0x004940E0",
-    "AyaInputPolicyView_gate4941d0=0x004941D0",
-    "AyaInputPolicyView_gate4942c0=0x004942C0",
-    "AyaInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-alice-input-policy]
@@ -21261,25 +21261,25 @@ notes = "Complete JP1.06a Alice primary slot50 input policy4FACD0;6677 callable 
 
 [[units.exact-first-alice-input-policy.functions]]
 address = "0x004FACD0"
-symbol_base = "?dispatch_input@AliceInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Alice_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "AliceInputPolicyView_pop_sequence=0x0045DDA0",
-    "AliceInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "AliceInputPolicyView_front_ready=0x0045D1B0",
-    "AliceInputPolicyView_finalize_command=0x00493D00",
-    "AliceInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "AliceInputPolicyView_gate493ac0=0x00493AC0",
-    "AliceInputPolicyView_gate493b40=0x00493B40",
-    "AliceInputPolicyView_gate493c50=0x00493C50",
-    "AliceInputPolicyView_gate493d90=0x00493D90",
-    "AliceInputPolicyView_gate493f90=0x00493F90",
-    "AliceInputPolicyView_gate4940e0=0x004940E0",
-    "AliceInputPolicyView_gate4941d0=0x004941D0",
-    "AliceInputPolicyView_gate4942c0=0x004942C0",
-    "AliceInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-reimu-input-policy]
@@ -21292,25 +21292,25 @@ notes = "Complete JP1.06a Reimu primary slot50 input policy494810;6952 callable 
 
 [[units.exact-first-reimu-input-policy.functions]]
 address = "0x00494810"
-symbol_base = "?dispatch_input@ReimuInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Reimu_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "ReimuInputPolicyView_pop_sequence=0x0045DDA0",
-    "ReimuInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "ReimuInputPolicyView_front_ready=0x0045D1B0",
-    "ReimuInputPolicyView_finalize_command=0x00493D00",
-    "ReimuInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "ReimuInputPolicyView_gate493ac0=0x00493AC0",
-    "ReimuInputPolicyView_gate493b40=0x00493B40",
-    "ReimuInputPolicyView_gate493c50=0x00493C50",
-    "ReimuInputPolicyView_gate493d90=0x00493D90",
-    "ReimuInputPolicyView_gate493f90=0x00493F90",
-    "ReimuInputPolicyView_gate4940e0=0x004940E0",
-    "ReimuInputPolicyView_gate4941d0=0x004941D0",
-    "ReimuInputPolicyView_gate4942c0=0x004942C0",
-    "ReimuInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-udonge-input-policy]
@@ -21323,26 +21323,26 @@ notes = "Complete JP1.06a Udonge primary slot50 input policy5D2C70;6684 callable
 
 [[units.exact-first-udonge-input-policy.functions]]
 address = "0x005D2C70"
-symbol_base = "?dispatch_input@UdongeInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Udonge_dispatch_input"
 rel32_targets = [
-    "UdongeInputPolicyView_spawn_owned_object_via_manager=0x00465190",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "UdongeInputPolicyView_pop_sequence=0x0045DDA0",
-    "UdongeInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "UdongeInputPolicyView_front_ready=0x0045D1B0",
-    "UdongeInputPolicyView_finalize_command=0x00493D00",
-    "UdongeInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "UdongeInputPolicyView_gate493ac0=0x00493AC0",
-    "UdongeInputPolicyView_gate493b40=0x00493B40",
-    "UdongeInputPolicyView_gate493c50=0x00493C50",
-    "UdongeInputPolicyView_gate493d90=0x00493D90",
-    "UdongeInputPolicyView_gate493f90=0x00493F90",
-    "UdongeInputPolicyView_gate4940e0=0x004940E0",
-    "UdongeInputPolicyView_gate4941d0=0x004941D0",
-    "UdongeInputPolicyView_gate4942c0=0x004942C0",
-    "UdongeInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-patchouli-input-policy]
@@ -21355,25 +21355,25 @@ notes = "Complete JP1.06a Patchouli primary slot50 input policy51EF60;6351 calla
 
 [[units.exact-first-patchouli-input-policy.functions]]
 address = "0x0051EF60"
-symbol_base = "?dispatch_input@PatchouliInputPolicyView@th105@@UAEXXZ"
+symbol_base = "Patchouli_dispatch_input"
 rel32_targets = [
     "is_y_at_or_below_stage_surface=0x00435DC0",
-    "PatchouliInputPolicyView_pop_sequence=0x0045DDA0",
-    "PatchouliInputPolicyView_pack_input=0x00464200",
+    "?rotate_front_spell_sequence_entry_to_back@Character@th105@@QAEEXZ=0x0045DDA0",
+    "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
     "Character_reset_input_snapshot=0x004633A0",
-    "PatchouliInputPolicyView_front_ready=0x0045D1B0",
-    "PatchouliInputPolicyView_finalize_command=0x00493D00",
-    "PatchouliInputPolicyView_command_window=0x00493D40",
+    "?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z=0x0045D1B0",
+    "?set_action_and_finalize_command@Character@th105@@QAEXHH@Z=0x00493D00",
+    "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "PatchouliInputPolicyView_gate493ac0=0x00493AC0",
-    "PatchouliInputPolicyView_gate493b40=0x00493B40",
-    "PatchouliInputPolicyView_gate493c50=0x00493C50",
-    "PatchouliInputPolicyView_gate493d90=0x00493D90",
-    "PatchouliInputPolicyView_gate493f90=0x00493F90",
-    "PatchouliInputPolicyView_gate4940e0=0x004940E0",
-    "PatchouliInputPolicyView_gate4941d0=0x004941D0",
-    "PatchouliInputPolicyView_gate4942c0=0x004942C0",
-    "PatchouliInputPolicyView_gate494450=0x00494450",
+    "?try_dispatch_signed_gate_actions_208_210@Character@th105@@QAEEXZ=0x00493AC0",
+    "?try_dispatch_flagged_gate_actions_220_224@Character@th105@@QAEEXZ=0x00493B40",
+    "?try_dispatch_flagged_gate_actions_225_226@Character@th105@@QAEEXZ=0x00493C50",
+    "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
+    "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
+    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_dispatch_action_214_with_direction_angle@Character@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-marisa-cpu-policy]
@@ -25380,7 +25380,7 @@ rel32_targets = [
     "?charge_card_gauge@RemiliaActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?dispatch_character_wave_handle@RemiliaActionStateView@th105@@QAEXI@Z=0x0045C030",
     "?remilia_random@th105@@YAIH@Z=0x004067D0",
-    "?initialize_fighter_phase_631e0@th105@@YIHPAVRemiliaActionStateView@1@@Z=0x00464200",
+    "?reset_input_history@th105@@YIHPAVRemiliaActionStateView@1@@Z=0x00464200",
     "?oriented_components@RemiliaActionScratch@th105@@QAEXMM@Z=0x00435160",
     "?classify_fighter_x_boundary@RemiliaActionStateView@th105@@QAECXZ=0x00435910",
     "?layout@RemiliaActionStateView@th105@@QAEXM@Z=0x004359D0",
@@ -31005,7 +31005,7 @@ rel32_targets = [
  "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
  "__invalid_parameter_noinfo=0x0068A143",
  "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
- "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200",
+ "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
  "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
 ]
 
@@ -33008,7 +33008,7 @@ notes = "Complete Fighter base reset; canonical exact 1247/1247 with 18 REL32 an
 [[units.exact-first-fighter-battle-reset.functions]]
 address = "0x00460200"
 symbol_base = "?initialize_fighter_battle_state@Character@th105@@QAEXXZ"
-rel32_targets = ["?reset_counters@CInputManager@@QAEXXZ=0x00409F40", "?reset_input_snapshot@Character@th105@@QAEHXZ=0x004633A0", "?initialize_fighter_phase_631e0@th105@@YIXPAVCharacter@1@@Z=0x00464200", "?reset_fighter_action_scratch@FighterActionScratch@th105@@QAEXXZ=0x00435110", "?set_sequence_mode@SpellDeck@th105@@QAEXE@Z=0x00432520", "?_Tidy@?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@IAEXXZ=0x0045FC80", "?prepare_next_spell_sequence_entry@Character@th105@@QAEXXZ=0x0045DC90", "__invalid_parameter_noinfo=0x0068A143", "?find_local_then_common_spell_record@ProfileDeckResourceGroupNative20@th105@@QAEPAUSpellRecordView@2@H@Z=0x00432D20", "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0"]
+rel32_targets = ["?reset_counters@CInputManager@@QAEXXZ=0x00409F40", "?reset_input_snapshot@Character@th105@@QAEHXZ=0x004633A0", "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200", "?reset_fighter_action_scratch@FighterActionScratch@th105@@QAEXXZ=0x00435110", "?set_sequence_mode@SpellDeck@th105@@QAEXE@Z=0x00432520", "?_Tidy@?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@IAEXXZ=0x0045FC80", "?prepare_next_spell_sequence_entry@Character@th105@@QAEXXZ=0x0045DC90", "__invalid_parameter_noinfo=0x0068A143", "?find_local_then_common_spell_record@ProfileDeckResourceGroupNative20@th105@@QAEPAUSpellRecordView@2@H@Z=0x00432D20", "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0"]
 
 [units.exact-first-profile-key-capture]
 kind = "probe"

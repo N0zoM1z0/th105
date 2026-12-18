@@ -33,6 +33,8 @@ TH105_DECLARE_ROSTER_FIGHTER(Youmu,    0x800,
 TH105_DECLARE_ROSTER_FIGHTER(Remilia,  0x7a4, );
 TH105_DECLARE_ROSTER_FIGHTER(Yuyuko,   0x7b4, unsigned char unknown_7a4[0x10];);
 TH105_DECLARE_ROSTER_FIGHTER(Yukari,   0x7cc,
+    unsigned char try_dispatch_mirrored_gate_actions_200_201(
+        int window_value, int action_201_override);
     short word_7a4;
     short word_7a6;
     unsigned char byte_7a8;

@@ -857,3 +857,28 @@ or binding remains. Three facts came out on the way:
 In the LTCG link the six bodies change register use; Yuyuko's also inlines
 the sound helper, which is now a direct call. 298 affected units replay
 exact.
+
+### Input policies on the fighters — 2026-12-18
+
+All fifteen `dispatch_input` overrides (+0x50) are roster methods now. The
+views' helper names map to the shared command gates on `Character`
+(`gate493ac0` is `try_dispatch_signed_gate_actions_208_210`, and so on).
+Their `pack_input` was the free `__fastcall` function at 0x00464200, which
+fills the 90-entry input history at +0x710 with the current packed buttons;
+it is `reset_input_history(Character *)`, declared in `Character.hpp`, and
+reads `history_710` directly.
+
+Yukari has her own dash gate (0x0058C170). It was a method of a second
+`th105::Yukari : Character` type; it is now declared on `::Yukari`, where
+it hides the shared gate, so her `dispatch_input` reaches it by name.
+`fold_view.py` initially mapped her helper to the shared gate, since the
+class names matched without the namespace; the unit replay caught it, and
+the tool now requires the owner's exact qualification. It also renames
+inside the files' `#define` bodies, where these policies keep their calls.
+
+The units replay exact. In the LTCG link the shared gates lose their
+standard convention (for example `lookup_command_gate_value` takes `this`
+in EDX and returns without popping): every caller now calls them directly,
+which lets LTCG customize them. The target keeps the standard `ret 4`, and
+the exact units reproduce that; the difference is the link's, not the
+source's.

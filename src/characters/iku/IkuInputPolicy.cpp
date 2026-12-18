@@ -1,6 +1,9 @@
 #include "characters/iku/IkuInputPolicy.hpp"
 #include "battle/collision/Collision.hpp"
 #include <cmath>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 namespace th105 {
 #define FIELD(type, offset) (*reinterpret_cast<type *>(reinterpret_cast<unsigned char *>(this) + offset))
 #define I(offset) FIELD(int, offset)
@@ -13,13 +16,15 @@ namespace th105 {
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
 #define PERMITTED ((S(0x13C) > 299 && I(0x180) != 0 && I(0x180) != 3) || S(0x13C) < 300)
 #define OVERRIDE(flag) (S(0x13C) >= 500 && S(0x13C) <= 599 && B(flag) == 0)
-#define COMMAND_OK(key, flag) (window <= command_window(key) || OVERRIDE(flag))
+#define COMMAND_OK(key, flag) (window <= lookup_command_gate_value(key) || OVERRIDE(flag))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (I(0x6B8) > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (I(0x6B4) * C(0x104) > 0 || INPUT_SNAPSHOT.horizontal * C(0x104) > 0)
-#define DISPATCH(key, flag) { B(flag) = 1; pack_input(); if (window >= 10) B(0x491) |= 8; set_action(key); return; }
+#define DISPATCH(key, flag) { B(flag) = 1; reset_input_history(this); if (window >= 10) B(0x491) |= 8; set_action(key); return; }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
-void IkuInputPolicyView::dispatch_input()
+} // namespace th105
+
+void Iku::dispatch_input()
 {
     short const window = *reinterpret_cast<short *>(FIELD(unsigned char *, 0x15C) + 0x12);
     unsigned const flags = *reinterpret_cast<unsigned *>(FIELD(unsigned char *, 0x158) + 0x4C);
@@ -27,47 +32,47 @@ void IkuInputPolicyView::dispatch_input()
     unsigned const secondary = flags & 0x200000;
     if (I(0x6CC) == 1 && S(0x13C) <= 599) {
         I(0x6CC) = 4;
-        pop_sequence();
+        rotate_front_spell_sequence_entry_to_back();
         return;
     }
     if (primary || secondary) {
         if (U(0x728) >= 700 && U(0x728) < 800) {
             set_action(static_cast<unsigned short>(U(0x728)));
-            pack_input();
+            reset_input_history(this);
             return;
         }
     }
     if (primary || secondary) {
         if (SURFACE) {
-            if (secondary && window >= 10 && gate493ac0()) return;
-            if (gate493b40()) return;
-            if (gate493d90(window, secondary)) return;
-            if (gate493f90(window, secondary)) return;
+            if (secondary && window >= 10 && try_dispatch_signed_gate_actions_208_210()) return;
+            if (try_dispatch_flagged_gate_actions_220_224()) return;
+            if (try_dispatch_threshold_gated_actions_208_210(window, secondary)) return;
+            if (try_dispatch_mirrored_gate_actions_200_201(window, secondary)) return;
         } else {
-            if (gate493c50()) return;
+            if (try_dispatch_flagged_gate_actions_225_226()) return;
             int const count = (I(0x4B8) == 10) + 2;
-            if (gate4940e0(window, secondary, count, 2)) return;
-            if (gate4941d0(window, secondary, count, 2)) return;
-            if (gate4942c0(window, secondary, count)) return;
+            if (try_dispatch_action_202(window, secondary, count, 2)) return;
+            if (try_dispatch_action_203(window, secondary, count, 2)) return;
+            if (try_dispatch_action_214_with_direction_angle(window, secondary, count)) return;
         }
     }
     if (!primary) return;
     if (S(0x4B0) == 0) {
         if (SURFACE) {
-            if (((U(0x6D0) > 0 && U(0x6D0) < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && front_ready(0)) {
-                if (gate494450(window)) return;
+            if (((U(0x6D0) > 0 && U(0x6D0) < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)) {
+                if (try_dispatch_front_word_actions_690_696(window)) return;
                 if (window <= 100 && FRONT >= 200 && FRONT <= 299 && PERMITTED) {
                     switch (FRONT) {
-                    case 200: finalize_command(600, window); return;
-                    case 201: finalize_command(601, window); return;
-                    case 202: finalize_command(602, window); return;
-                    case 203: finalize_command(603, window); return;
-                    case 205: finalize_command(605, window); return;
-                    case 206: finalize_command(606, window); return;
-                    case 207: finalize_command(607, window); return;
-                    case 208: finalize_command(608, window); return;
-                    case 209: finalize_command(609, window); return;
-                    case 210: finalize_command(610, window); return;
+                    case 200: set_action_and_finalize_command(600, window); return;
+                    case 201: set_action_and_finalize_command(601, window); return;
+                    case 202: set_action_and_finalize_command(602, window); return;
+                    case 203: set_action_and_finalize_command(603, window); return;
+                    case 205: set_action_and_finalize_command(605, window); return;
+                    case 206: set_action_and_finalize_command(606, window); return;
+                    case 207: set_action_and_finalize_command(607, window); return;
+                    case 208: set_action_and_finalize_command(608, window); return;
+                    case 209: set_action_and_finalize_command(609, window); return;
+                    case 210: set_action_and_finalize_command(610, window); return;
                     }
                 }
             }
@@ -110,11 +115,11 @@ void IkuInputPolicyView::dispatch_input()
                 }
             }
         } else {
-            if (((U(0x6D0) > 0 && U(0x6D0) < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && front_ready(0)
+            if (((U(0x6D0) > 0 && U(0x6D0) < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)
                 && window <= 100 && FRONT >= 200 && FRONT <= 299 && PERMITTED) {
                 switch (FRONT) {
-                case 200: finalize_command(650, window); return;
-                case 210: finalize_command(660, window); return;
+                case 200: set_action_and_finalize_command(650, window); return;
+                case 210: set_action_and_finalize_command(660, window); return;
                 default: return;
                 }
             }
@@ -135,11 +140,11 @@ void IkuInputPolicyView::dispatch_input()
 
     if (I(0x4B8) != 5 && ((U(0x6F4) > 0 && U(0x6F4) < 3) || I(0x6BC) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
-            if (S(0x13C) == 200 && I(0x6B8) == 0 && FORWARD && window <= command_window(305)) ACTION(305);
+            if (S(0x13C) == 200 && I(0x6B8) == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION(305);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= command_window(304)) ACTION(304);
-                if (UP && window <= command_window(303)) ACTION(303);
-                if (I(0x6B8) == 0 && FORWARD && window <= command_window(302)) ACTION(302);
+                if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
+                if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
+                if (I(0x6B8) == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
             }
             if (I(0x180) != 0 && I(0x180) != 3) {
                 if (S(0x13C) == 321) ACTION(322);
@@ -148,16 +153,16 @@ void IkuInputPolicyView::dispatch_input()
             }
             float const delta = F(0xEC) - *reinterpret_cast<float *>(FIELD(unsigned char *, 0x170) + 0xEC);
             float const distance = static_cast<float>(std::fabs(delta));
-            if (distance > 120.0 && window <= command_window(301) && PERMITTED) ACTION(301);
-            if (window <= command_window(300) && PERMITTED) ACTION(300);
+            if (distance > 120.0 && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
+            if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
         } else {
             if (PERMITTED) {
                 if ((I(0x6B8) < 0 || INPUT_SNAPSHOT.vertical < 0) && I(0x6B4) == 0
-                    && window <= command_window(309)) ACTION(309);
-                if (UP && FORWARD && window <= command_window(308)) ACTION(308);
-                if (UP && window <= command_window(308)) ACTION(308);
-                if (I(0x6B8) == 0 && FORWARD && window <= command_window(307)) ACTION(307);
-                if (window <= command_window(306) && PERMITTED) ACTION(306);
+                    && window <= lookup_command_gate_value(309)) ACTION(309);
+                if (UP && FORWARD && window <= lookup_command_gate_value(308)) ACTION(308);
+                if (UP && window <= lookup_command_gate_value(308)) ACTION(308);
+                if (I(0x6B8) == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
+                if (window <= lookup_command_gate_value(306) && PERMITTED) ACTION(306);
             }
         }
     }
@@ -165,21 +170,21 @@ void IkuInputPolicyView::dispatch_input()
         if (SURFACE) {
             if (S(0x13C) == 200 && I(0x4B8) != 5 && I(0x6B8) == 0 && FORWARD) ACTION(408);
             if (PERMITTED) {
-                if (UP && FORWARD && S(0x482) >= 200 && window <= command_window(402)) ACTION(402);
-                if (UP && S(0x482) >= 200 && window <= command_window(402)) ACTION(402);
+                if (UP && FORWARD && S(0x482) >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
+                if (UP && S(0x482) >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
                 if (I(0x6B8) == 0 && FORWARD) {
                     if (S(0x482) < 200) goto group6fc;
-                    if (window <= command_window(401)) ACTION(401);
+                    if (window <= lookup_command_gate_value(401)) ACTION(401);
                 }
-                if (S(0x482) >= 200 && window <= command_window(400) && PERMITTED) ACTION(400);
+                if (S(0x482) >= 200 && window <= lookup_command_gate_value(400) && PERMITTED) ACTION(400);
             }
         } else {
             if (PERMITTED) {
                 if (UP) {
                     if (S(0x482) < 200) goto group6fc;
-                    if (window <= command_window(406)) ACTION(406);
+                    if (window <= lookup_command_gate_value(406)) ACTION(406);
                 }
-                if (S(0x482) >= 200 && window <= command_window(404) && PERMITTED) ACTION(404);
+                if (S(0x482) >= 200 && window <= lookup_command_gate_value(404) && PERMITTED) ACTION(404);
             }
         }
     }
@@ -188,32 +193,34 @@ void IkuInputPolicyView::dispatch_input()
         if (SURFACE) {
             if (S(0x13C) == 200 && I(0x4B8) != 5 && I(0x6B8) == 0 && FORWARD) ACTION(418);
             if (!PERMITTED) return;
-            if (UP && FORWARD && S(0x482) >= 200 && window <= command_window(412)) ACTION(412);
-            if (UP && S(0x482) >= 200 && window <= command_window(412)) ACTION(412);
+            if (UP && FORWARD && S(0x482) >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
+            if (UP && S(0x482) >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
             if (I(0x6B8) == 0 && FORWARD) {
                 if (S(0x482) < 200) return;
-                if (window <= command_window(411)) ACTION(411);
+                if (window <= lookup_command_gate_value(411)) ACTION(411);
             }
-            if (S(0x482) >= 200 && window <= command_window(410) && PERMITTED) ACTION(410);
+            if (S(0x482) >= 200 && window <= lookup_command_gate_value(410) && PERMITTED) ACTION(410);
         } else {
             if (PERMITTED) {
                 if (I(0x6B8) <= 0) {
-                    if (FORWARD && S(0x482) >= 200 && window <= command_window(415)) ACTION(415);
+                    if (FORWARD && S(0x482) >= 200 && window <= lookup_command_gate_value(415)) ACTION(415);
                     if (I(0x6B8) <= 0) goto fallback414;
                 }
                 if (C(0x104) * I(0x6B4) < 0) {
                     if (S(0x482) < 200) return;
-                    if (window <= command_window(417)) ACTION(417);
+                    if (window <= lookup_command_gate_value(417)) ACTION(417);
                 } else {
                     if (S(0x482) < 200) return;
-                    if (window <= command_window(416)) ACTION(416);
+                    if (window <= lookup_command_gate_value(416)) ACTION(416);
                 }
             }
             fallback414:
-            if (S(0x482) >= 200 && window <= command_window(414) && PERMITTED) ACTION(414);
+            if (S(0x482) >= 200 && window <= lookup_command_gate_value(414) && PERMITTED) ACTION(414);
         }
     }
 }
+
+namespace th105 {
 #undef ACTION
 #undef DISPATCH
 #undef FORWARD

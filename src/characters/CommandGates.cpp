@@ -5,8 +5,6 @@
 
 namespace th105 {
 
-void __fastcall initialize_fighter_phase_631e0(Character *fighter);
-
 namespace {
 
 typedef void (__thiscall *SetFighterAction)(Character *, int);
@@ -50,17 +48,17 @@ unsigned char Character::try_dispatch_signed_gate_actions_208_210()
         int const product =
             input_horizontal * facing;
         if (product > 0) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 209);
             return 1;
         }
         if (product < 0) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 210);
             return 1;
         }
         if (input_horizontal == 0) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 208);
             return 1;
         }
@@ -83,7 +81,7 @@ unsigned char Character::try_dispatch_flagged_gate_actions_220_224()
             facing * command_value;
         if (product <= 0) {
             if (product < 0) {
-                initialize_fighter_phase_631e0(this);
+                reset_input_history(this);
                 set_fighter_action(this, 222);
                 if (weather != 0) {
                     crush_spirit_orbs(1);
@@ -95,7 +93,7 @@ unsigned char Character::try_dispatch_flagged_gate_actions_220_224()
                 return 0;
             }
         }
-        initialize_fighter_phase_631e0(this);
+        reset_input_history(this);
         set_fighter_action(this, 220);
         if (weather != 0) {
             crush_spirit_orbs(1);
@@ -105,10 +103,10 @@ positive_success:
     }
 
     if (facing * input_horizontal > 0) {
-        initialize_fighter_phase_631e0(this);
+        reset_input_history(this);
         set_fighter_action(this, 223);
     } else {
-        initialize_fighter_phase_631e0(this);
+        reset_input_history(this);
         set_fighter_action(this, 224);
     }
 
@@ -127,7 +125,7 @@ unsigned char Character::try_dispatch_flagged_gate_actions_225_226()
         int const product =
             facing * input_horizontal;
         if (product > 0) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 226);
             if (weather != 0) {
                 crush_spirit_orbs(1);
@@ -135,7 +133,7 @@ unsigned char Character::try_dispatch_flagged_gate_actions_225_226()
             return 1;
         }
 
-        initialize_fighter_phase_631e0(this);
+        reset_input_history(this);
         set_fighter_action(this, 225);
         if (weather != 0) {
             crush_spirit_orbs(1);
@@ -153,7 +151,7 @@ void Character::set_action_and_finalize_command(
         combo_modifiers |= 0x10;
     }
     set_fighter_action(this, action_id);
-    initialize_fighter_phase_631e0(this);
+    reset_input_history(this);
     *reinterpret_cast<float *>(
         reinterpret_cast<unsigned char *>(this) + 0x12c) = 0.0f;
 }
@@ -179,7 +177,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 208);
             return 1;
         }
@@ -196,7 +194,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 209);
             return 1;
         }
@@ -213,7 +211,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 210);
             return 1;
         }
@@ -235,7 +233,7 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 200);
             return 1;
         }
@@ -251,7 +249,7 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 201);
             return 1;
         }
@@ -288,7 +286,7 @@ unsigned char Character::try_dispatch_action_202(
         return 0;
     }
 
-    initialize_fighter_phase_631e0(this);
+    reset_input_history(this);
     FighterActionRepeatView *const action_view =
         reinterpret_cast<FighterActionRepeatView *>(this);
     ++action_view->repeat_count;
@@ -325,7 +323,7 @@ unsigned char Character::try_dispatch_action_203(
         return 0;
     }
 
-    initialize_fighter_phase_631e0(this);
+    reset_input_history(this);
     FighterActionRepeatView *const action_view =
         reinterpret_cast<FighterActionRepeatView *>(this);
     ++action_view->repeat_count;
@@ -390,7 +388,7 @@ unsigned char Character::try_dispatch_action_214_with_direction_angle(
         }
     }
 
-    initialize_fighter_phase_631e0(this);
+    reset_input_history(this);
     SetFighterAction const action =
         reinterpret_cast<SetFighterAction>(
             (*reinterpret_cast<void ***>(this))[2]);
@@ -412,7 +410,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 690);
             return 1;
         }
@@ -426,7 +424,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 691);
             return 1;
         }
@@ -440,7 +438,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 695);
             return 1;
         }
@@ -451,7 +449,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         if (current_action >= 150 && current_action <= 157 &&
             ((current_action > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
                 current_action < 300)) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 696);
             return 1;
         }
@@ -462,7 +460,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 692);
             return 1;
         }
@@ -473,7 +471,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 693);
             return 1;
         }
@@ -484,7 +482,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
-            initialize_fighter_phase_631e0(this);
+            reset_input_history(this);
             set_fighter_action(this, 694);
             return 1;
         }

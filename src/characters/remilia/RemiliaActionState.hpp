@@ -3,7 +3,7 @@
 
 namespace th105 {
 class RemiliaActionStateView;
-int __fastcall initialize_fighter_phase_631e0(RemiliaActionStateView *);
+int __fastcall reset_input_history(RemiliaActionStateView *);
 extern int g_battle_difficulty;
 unsigned __cdecl remilia_random(int);
 unsigned __cdecl remilia_random_u32();

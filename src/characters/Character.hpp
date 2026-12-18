@@ -230,6 +230,9 @@ public:
     int test_proposed_x_against_stage_height(float delta_x);
 };
 
+// 0x00464200: fill the 90-entry input history with the current packed input.
+void __fastcall reset_input_history(Character *fighter);
+
 typedef char CharacterSpriteResourceSize[sizeof(CharacterSpriteResource98) == 0x98 &&
     offsetof(CharacterSpriteResource98, sprite) == 4 ? 1 : -1];
 typedef char CharacterPhaseSize[sizeof(FighterPhaseRenderState) == 0x14 ? 1 : -1];

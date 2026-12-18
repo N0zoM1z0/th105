@@ -210,13 +210,20 @@ def main() -> int:
         if m:
             bound[m.group(1)] = o
     helper_keys = {}
+    free_calls: dict[str, str] = {}
     for name, target in bound.items():
         if name in defined:
             continue
-        om = re.match(r'\?(\w+)@(\w+)@(?:th105@)?@', target)
-        if om and om.group(2) in ('Character', 'CharacterEx', owner, 'AttackObject', 'AnimationObject'):
+        om = re.match(r'\?(\w+)@(\w+)@(th105@)?@', target)
+        owned = om and ((om.group(2) in ('Character', 'CharacterEx') and om.group(3))
+                        or (om.group(2) in ('AttackObject', 'AnimationObject') and not om.group(3))
+                        or (om.group(2) == owner and (owner in ROSTER) != bool(om.group(3))))
+        if owned:
             if om.group(1) != name:
                 renames[name] = om.group(1)
+            helper_keys[name] = target
+        elif re.match(r'\?(\w+)@th105@@YI\w*PAVCharacter@1@', target):
+            free_calls[name] = re.match(r'\?(\w+)@', target).group(1)
             helper_keys[name] = target
         elif re.search(r'\b%s\s*\(' % name, used_text):
             problems.append(f'helper {name} is bound to {target}')
@@ -229,7 +236,7 @@ def main() -> int:
     hard = [p for p in problems if not p.startswith('note:')]
     for p in problems:
         print(p)
-    print('renames:', renames, peer_renames)
+    print('renames:', renames, peer_renames, free_calls)
     if hard:
         print('stopped: unresolved names')
         return 1
@@ -242,6 +249,9 @@ def main() -> int:
         head, brace, body = chunk.partition('{')
         for old, new in renames.items():
             body = re.sub(r'(?<![\w.>:])(?:this->)?%s\b' % re.escape(old), new, body)
+        for old, fn in free_calls.items():
+            body = re.sub(r'(?<![\w.>:])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', body)
+            body = re.sub(r'(?<![\w.>:])%s\s*\(' % re.escape(old), f'{fn}(this, ', body)
         for pointer, pmap in peer_renames.items():
             for old, new in pmap.items():
                 body = re.sub(r'(%s\s*->\s*)%s\b' % (re.escape(pointer), re.escape(old)), r'\g<1>' + new, body)
@@ -250,6 +260,16 @@ def main() -> int:
         if owner in ROSTER:
             chunk = '} // namespace th105\n\n' + chunk + '\n\nnamespace th105 {'
         text = text[:s] + chunk + text[e:]
+    # Macros written for the view's bodies get the same renames.
+    def rename_macro(m):
+        line = m.group(0)
+        for old, new in renames.items():
+            line = re.sub(r'(?<![\w.>:])%s\b' % re.escape(old), new, line)
+        for old, fn in free_calls.items():
+            line = re.sub(r'(?<![\w.>:])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', line)
+            line = re.sub(r'(?<![\w.>:])%s\s*\(' % re.escape(old), f'{fn}(this, ', line)
+        return line
+    text = re.sub(r'^#define [^\n]*(?:\\\n[^\n]*)*', rename_macro, text, flags=re.M)
     # Delete the class and the offset checks that name it.
     if htext is None:
         span = class_span(text, view)

@@ -16,8 +16,6 @@ extern template void std::deque<th105::FighterSequenceSlot>::_Tidy();
 namespace th105 {
 extern int g_weather;
 
-void __fastcall initialize_fighter_phase_631e0(Character *fighter);
-
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
 namespace {
@@ -33,10 +31,6 @@ struct OwnedManagerInitializationView {
     virtual void slot_00();
     virtual void slot_04();
     virtual void reset_08();
-};
-
-struct FighterPhaseSubobject710 {
-    std::deque<short> history;
 };
 
 typedef char FighterAnimation_action_offset[
@@ -73,7 +67,7 @@ __forceinline void store_int(Character *fighter, unsigned offset, int value)
 // The native deque assign is semantically void.  Linked callers in the target
 // may observe its incidental EAX, so the ledger retains that ABI uncertainty;
 // return types do not participate in the x86 decorated symbol.
-void __fastcall initialize_fighter_phase_631e0(Character *fighter)
+void __fastcall reset_input_history(Character *fighter)
 {
     unsigned char packed =
         static_cast<unsigned>(fighter->input_d) > 0;
@@ -93,11 +87,8 @@ void __fastcall initialize_fighter_phase_631e0(Character *fighter)
     packed |= fighter->input_horizontal < 0;
 
     unsigned short packed_input = packed;
-    reinterpret_cast<FighterPhaseSubobject710 *>(
-        reinterpret_cast<unsigned char *>(fighter) + 0x710)
-        ->history.assign(
-            0x5a,
-            reinterpret_cast<short const &>(packed_input));
+    fighter->history_710.assign(
+        0x5a, reinterpret_cast<short const &>(packed_input));
 }
 
 void Character::initialize_fighter_battle_state()
@@ -124,7 +115,7 @@ void Character::initialize_fighter_battle_state()
     released_ab = 0;
     released_bc = 0;
     reset_input_snapshot();
-    initialize_fighter_phase_631e0(this);
+    reset_input_history(this);
 
     position_x = static_cast<float>(
         (player_index == 1) * 320.0 + 480.0);
