@@ -957,3 +957,22 @@ The vtable audit had passed the first version because it skipped every
 native `_purecall`, and reports the CharacterEx variant when it is put back.
 
 Oracles: game bodies unchanged; 58 affected units replay exact.
+
+### The shared action entry; button counters are unsigned — 2026-12-18
+
+`CommonActionEntryView::initialize_common_action_entry` (0x00477830), the
+default branch of every fighter's +0x3C action entry, is a non-virtual
+`CharacterEx` method. `CharacterEx`'s own +0x3C slot is pure in the target,
+so it is not an inherited override. Its six helpers map to `Character`
+methods; the bindings that named the view method as their target name
+`CharacterEx` now, and `fold_view.py` rewrites such targets itself.
+
+It tests `input_d > 0` with an unsigned branch (`jbe`). The command gates
+cast the same counters to `unsigned`, and the input policies read them as
+`U(...)`: the six button counters (`input_a`..`input_bc`) are held-frame
+counts, `unsigned` in `Character`, while the two direction values stay
+`int`. The gates' casts are gone. Two views that declare the counters `int`
+keep their casts.
+
+Oracles: 272 affected units replay exact; the LTCG link lays out the entry's
+blocks differently.

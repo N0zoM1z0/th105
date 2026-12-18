@@ -70,13 +70,13 @@ __forceinline void store_int(Character *fighter, unsigned offset, int value)
 void __fastcall reset_input_history(Character *fighter)
 {
     unsigned char packed =
-        static_cast<unsigned>(fighter->input_d) > 0;
+        fighter->input_d > 0;
     packed += packed;
-    packed |= static_cast<unsigned>(fighter->input_c) > 0;
+    packed |= fighter->input_c > 0;
     packed += packed;
-    packed |= static_cast<unsigned>(fighter->input_b) > 0;
+    packed |= fighter->input_b > 0;
     packed += packed;
-    packed |= static_cast<unsigned>(fighter->input_a) > 0;
+    packed |= fighter->input_a > 0;
     packed += packed;
     packed |= fighter->input_vertical > 0;
     packed += packed;

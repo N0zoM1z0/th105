@@ -169,7 +169,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
     int bypass_window_gate)
 {
     if (((field_byte(this, 0x724) & 0x04) != 0 ||
-         (static_cast<unsigned>(input_d) > 0 &&
+         (input_d > 0 &&
           input_vertical < 0 && input_horizontal == 0) ||
          (input_vertical < 0 && input_horizontal == 0 && window_value >= 40)) &&
         (window_value <= lookup_command_gate_value(208) ||
@@ -184,7 +184,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
     }
 
     if (((field_byte(this, 0x724) & 0x10) != 0 ||
-         (static_cast<unsigned>(input_d) > 0 && input_vertical < 0 &&
+         (input_d > 0 && input_vertical < 0 &&
           input_horizontal * facing > 0) ||
          (input_vertical < 0 &&
           input_horizontal * facing > 0 &&
@@ -201,7 +201,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
     }
 
     if (((field_byte(this, 0x724) & 0x08) != 0 ||
-         (static_cast<unsigned>(input_d) > 0 && input_vertical < 0 &&
+         (input_d > 0 && input_vertical < 0 &&
           input_horizontal * facing < 0) ||
          (input_vertical < 0 &&
           input_horizontal * facing < 0 &&
@@ -226,7 +226,7 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
     int const first_flags = field_int(this, 0x724);
     if ((((first_flags & 1) != 0 && facing == 1) ||
          ((first_flags & 2) != 0 && facing == -1) ||
-         (static_cast<unsigned>(input_d) > 0 && input_vertical == 0 &&
+         (input_d > 0 && input_vertical == 0 &&
           input_horizontal * facing > 0)) &&
         current_action != 204 &&
         window_value <= lookup_command_gate_value(200)) {
@@ -242,7 +242,7 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
     int const second_flags = field_int(this, 0x724);
     if ((((second_flags & 2) != 0 && facing == 1) ||
          ((second_flags & 1) != 0 && facing == -1) ||
-         (static_cast<unsigned>(input_d) > 0 && input_vertical == 0 &&
+         (input_d > 0 && input_vertical == 0 &&
           input_horizontal * facing < 0)) &&
         (window_value <= lookup_command_gate_value(201) ||
          action_201_override != 0)) {
@@ -337,7 +337,7 @@ unsigned char Character::try_dispatch_action_214_with_direction_angle(
     int maximum_count)
 {
     if (static_cast<signed char>(field_byte(this, 0x47f)) >= maximum_count ||
-        static_cast<unsigned>(input_d) < 1 ||
+        input_d < 1 ||
         (input_horizontal == 0 && input_vertical == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0)) ||
         (window_value > lookup_command_gate_value(214) &&

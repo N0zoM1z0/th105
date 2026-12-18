@@ -1785,7 +1785,7 @@ LINK_ALIASES = (
         '?replace_secondary@YuyukoObjectUpdateView@th105@@QAEXHMHHH@Z',
         '?replace_secondary_animation@ReimuObjectActionStateStagingView@th105@@QAEXFMHHH@Z',
     )),
-    *((view, '?initialize_common_action_entry@CommonActionEntryView@th105@@QAEXXZ') for view in (  # 0x00477830
+    *((view, '?initialize_common_action_entry@CharacterEx@th105@@QAEXXZ') for view in (  # 0x00477830
         '?initialize_common_action_entry@AyaActionEntryView@th105@@QAEXXZ',
         '?initialize_common_action_entry@IkuActionEntryView@th105@@QAEXXZ',
         '?initialize_common_action_entry@KomachiActionEntryView@th105@@QAEXXZ',
@@ -2212,18 +2212,6 @@ LINK_ALIASES = (
      '?render_secondary@SecondaryAnimationRenderRuntimeView@th105@@QAEXXZ'),  # 0x004302A0
     ('?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ',
      '?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ'),  # 0x00434F30
-    ('?dispatch_sequence_window@CommonActionEntryView@th105@@QAEXCHH@Z',
-     '?dispatch_indexed_sequence_window@Character@th105@@QAEXCHH@Z'),  # 0x0045DEB0
-    ('?advance_secondary_event_effect_cycle@CommonActionEntryView@th105@@QAEXXZ',
-     '?advance_secondary_event_effect_cycle@Character@th105@@QAEXXZ'),  # 0x00473F90
-    ('?dispatch_event@CommonActionEntryView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
-    ('?publish_layout_scalar@CommonActionEntryView@th105@@QAEXM@Z',
-     '?publish_battle_layout_scalar@Character@th105@@QAEXM@Z'),  # 0x004359D0
-    ('?emit_effect@CommonActionEntryView@th105@@QAEXFMMEH@Z',
-     '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z'),  # 0x00435240
-    ('?zero_motion@CommonActionEntryView@th105@@QAEXXZ',
-     '?zero_velocity_acceleration@Character@th105@@QAEXXZ'),  # 0x0045AF40
     ('?copy_action_word_176_to_174@CharacterExActionStateView@th105@@QAEXXZ',
      '?copy_action_word_176_to_174@Character@th105@@QAEXXZ'),  # 0x0045B250
     ('?has_crossed_stage_surface_while_descending@CharacterExActionStateView@th105@@QAEHXZ',

@@ -16,6 +16,9 @@ public:
     virtual unsigned char build_command_flags();
     virtual unsigned char handle_character_event(int event_code) = 0; // +0x60
 
+    // 0x00477830: the shared action entry every fighter's +0x3C falls back to.
+    void initialize_common_action_entry();
+
     // Work slots: every action and event handler gives them its own meaning
     // and clears them on entry. They are separate members in the target; an
     // array changes how VC8 orders x87 operands in the action roots.

@@ -354,6 +354,19 @@ def main() -> int:
             or (re.match(r'\?(\w+)@%s@(?:th105@)?@' % owner, v)
                 and re.match(r'\?\w+@%s@th105@@' % re.escape(view), o))]
     subprocess.run([sys.executable, str(ROOT / 'scripts/semantic/drop_aliases.py'), *drop], check=True)
+    # Bindings whose owner was a method of the view now name the owner class.
+    link = ROOT / 'scripts/probe-game-link.py'
+    ltext = link.read_text()
+    qualified = f'@{owner}@th105@@' if owner not in ROSTER else f'@{owner}@@'
+    for name in defined:
+        final = owner_names.get(name, name)
+        pattern = r"(\?)%s@%s@th105@@(\w*)" % (re.escape(name), re.escape(view))
+        if owner in ROSTER:
+            ltext = re.sub(pattern + r"(?=')", lambda m: m.group(1) + final + qualified + m.group(2)
+                           if not re.search(r'@\d', m.group(2)) else m.group(0), ltext)
+        else:
+            ltext = re.sub(pattern, lambda m: m.group(1) + final + qualified + m.group(2), ltext)
+    link.write_text(ltext)
     for name in sorted(defined):
         print(f'defined {owner}::{owner_names.get(name, name)}')
     return 0

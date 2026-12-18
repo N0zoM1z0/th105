@@ -136,12 +136,12 @@ public:
     void *input_binding;
     int input_horizontal;
     int input_vertical;
-    int input_a;
-    int input_b;
-    int input_c;
-    int input_d;
-    int input_ab;
-    int input_bc;
+    unsigned input_a;
+    unsigned input_b;
+    unsigned input_c;
+    unsigned input_d;
+    unsigned input_ab;
+    unsigned input_bc;
     FighterInputSnapshotValues previous_input;
     int released_a;
     int released_b;
