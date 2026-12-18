@@ -1735,7 +1735,7 @@ LINK_ALIASES = (
         '?release_secondary@PatchouliObjectUpdateView@th105@@QAEXXZ',
         '?release_secondary@SakuyaObjectUpdateView@th105@@QAEXXZ',
     )),
-    *((view, '?selector_random_range@th105@@YGHHH@Z') for view in (  # 0x004351A0
+    *((view, '?selector_random_range@AnimationObjectBase@@QAEHHH@Z') for view in (  # 0x004351A0
         '?random_range@YukariEntryMotionView@th105@@QAEHHH@Z',
         '?selector_random_range@PatchouliUpdateMotionView@th105@@QAEHHH@Z',
         '?selector_random_range@ReimuRandomReceiverView@th105@@QAEHHH@Z',

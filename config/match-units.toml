@@ -11006,7 +11006,7 @@ notes = "Current gameplay callers use a shared stdcall half-open integer-range w
 
 [[units.cross-v106a-outcome-random-range.functions]]
 address = "0x004351A0"
-symbol_base = "selector_random_range"
+symbol_base = "?selector_random_range@AnimationObjectBase@@QAEHHH@Z"
 rel32_targets = ["?selector_random_roll@th105@@YAHH@Z=0x004067D0"]
 
 [units.cross-v106a-animation-sprite-uv]

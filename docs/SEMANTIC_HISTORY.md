@@ -1532,3 +1532,12 @@ address, as identical-code folding in the original allows; the body stays
 field; `fold_view.py` now maps such self-typed pointers onto the class the
 owner member really points to and ignores view members read only through
 them. Affected units replay exact.
+
+### Random range on AnimationObjectBase — 2026-12-18
+
+`selector_random_range` (0x004351A0) is `AnimationObjectBase::selector_random_range`:
+every caller loads `ecx` with the object's +4 before the call, and the
+body ignores it. Its address sits with the other `AnimationObjectBase`
+methods (0x00435110–0x00435160). It was a free `__stdcall` function, which
+gave the same callee but would drop that `lea ecx` from folded callers.
+368 affected units replay exact.

@@ -37,6 +37,8 @@ public:
     void reset_transform();
     // 0x00435160: velocity from an angle in degrees and a speed.
     void set_velocity_polar(float angle, float magnitude);
+    // A battle random number in [lower, upper) (0x004351A0); ignores this.
+    int selector_random_range(int lower, int upper);
 
     CEffectSprite sprite;
     float position_x;
