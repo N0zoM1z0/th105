@@ -7,8 +7,7 @@
 
 void EffectObjectBase::update_slot_28()
 {
-    reinterpret_cast<th105::CharacterObjectRuntime *>(this)
-        ->advance_frame_and_dispatch();
+    reinterpret_cast<AnimationObject *>(this)->advance_frame_and_dispatch();
 }
 
 

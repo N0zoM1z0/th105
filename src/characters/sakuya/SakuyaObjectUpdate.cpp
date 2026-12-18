@@ -7,11 +7,12 @@ namespace th105 {
 #define AT(p,t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(p)+(o)))
 #define D(x) static_cast<double>(x)
 #define CORE reinterpret_cast<CharacterObjectRuntime *>(this)
-#define MOTION reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this)+4)
+#define ANIMATION reinterpret_cast<AnimationObject *>(this)
+#define MOTION reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)
 #define MOVE() MOTION->set_velocity_polar(spawn_params[0],spawn_params[1])
 #define STEP() { position_x+=facing*velocity_x;position_y+=velocity_y; }
 #define RETIRE() {--active;return;}
-#define FRAME_EXIT() {if(CORE->advance_frame_and_dispatch())--active;return;}
+#define FRAME_EXIT() {if(ANIMATION->advance_frame_and_dispatch())--active;return;}
 #define OUTSIDE(xh,xl,yh,yl) (position_x>xh || position_x<xl || position_y>yh || position_y<yl)
 #define CONTACT2468 (collision_result==2 || collision_result==4 || collision_result==6 || collision_result==8)
 #define CONTACT24768 (collision_result==2 || collision_result==4 || collision_result==7 || collision_result==6 || collision_result==8)
@@ -116,7 +117,7 @@ void SakuyaObjectUpdateView::update_action_state()
    }
   }
   STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-  if(CORE->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
+  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
  case 801:
   if(collision_result==5)RETIRE();
   switch(sequence_index){case 0:case 1:case 2: {
@@ -137,7 +138,7 @@ void SakuyaObjectUpdateView::update_action_state()
   }
   break;}
   STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-  if(CORE->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
+  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
  case 802:
   if(collision_result==5)RETIRE();
   switch(sequence_index){case 0:case 1:case 2: {
@@ -155,7 +156,7 @@ void SakuyaObjectUpdateView::update_action_state()
   }
   break;}
   STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-  if(CORE->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;
+  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;
   if(sequence_index<=2 && frame_timer==0 && frame_index==2) {replace_secondary(994,4.0f,10,2,2);float payload[3]={spawn_params[0],0,3};PARENTED(802,-1,3);}return;
  case 803:
   if(collision_result==5)RETIRE();
@@ -223,7 +224,7 @@ void SakuyaObjectUpdateView::update_action_state()
   }
  step803:
   STEP();
-  if (CORE->advance_frame_and_dispatch()) {
+  if (ANIMATION->advance_frame_and_dispatch()) {
   retire_803:
    --active;
    return;
@@ -291,7 +292,7 @@ void SakuyaObjectUpdateView::update_action_state()
    --active;
    return;
   }
-  if (CORE->advance_frame_and_dispatch()) --active;
+  if (ANIMATION->advance_frame_and_dispatch()) --active;
   if (sequence_time == 0 && frame_timer == 0 &&
       frame_index == 0 && sequence_index == 1) {
    --active;
@@ -370,7 +371,7 @@ void SakuyaObjectUpdateView::update_action_state()
    --active;
    return;
   }
-  if (CORE->advance_frame_and_dispatch()) --active;
+  if (ANIMATION->advance_frame_and_dispatch()) --active;
   if (sequence_time == 0 && frame_timer == 0 &&
       frame_index == 0 && sequence_index == 3) {
    --active;
@@ -389,7 +390,7 @@ void SakuyaObjectUpdateView::update_action_state()
   if(sequence_index==3){rotation_z-=20.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
    if(owner_character->current_action<500 || owner_character->current_action>503 || owner_character->sequence_index>2){advance_orbit();if(color_alpha<=20)RETIRE();color_alpha-=20;}else {advance_orbit();}
   }
-  if(CORE->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
+  if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 811:
   if(collision_result==5 || reinterpret_cast<const SakuyaMotionView *>(reinterpret_cast<const unsigned char *>(this)+4)->is_outside_wide())RETIRE();
   if(sequence_index<=2 && frame_index<2 && emit_repeated(0,0,3))RETIRE();
@@ -414,7 +415,7 @@ void SakuyaObjectUpdateView::update_action_state()
    else{velocity_y-=D(0.35f);rotation_z-=30.0;if (color_alpha <= 10) RETIRE();color_alpha-=10;}}
   if(sequence_index==1){if(!parent_object)RETIRE();facing=parent_object->facing;position_x=parent_object->position_x;position_y=parent_object->position_y;rotation_z=parent_object->rotation_z;if(parent_object->frame_index>0)RETIRE();}
   STEP();if(OUTSIDE(1680.0,-400.0,1000.0,-160.0f))RETIRE();
-  if(CORE->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
+  if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 813:
   if (sequence_index <= 5) {
    velocity_y -= D(0.1f);
@@ -482,7 +483,7 @@ void SakuyaObjectUpdateView::update_action_state()
    }
    break;
   }
-  if(CORE->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
+  if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 816:
   if (collision_result == 5 ||
       (sequence_index <= 2 && frame_index < 2 && emit_repeated(1, 3, 5))) RETIRE();
@@ -586,7 +587,7 @@ void SakuyaObjectUpdateView::update_action_state()
    if(frame_index==4){rotation_z-=30.0;velocity_y-=0.5;if (color_alpha <= 10) RETIRE();color_alpha-=10;}
   }break; case 3:{if(!parent_object)RETIRE();facing=parent_object->facing;if(parent_object->frame_index!=2)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;facing=parent_object->facing;}
   break;}
-  STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();if(CORE->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
+  STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
  case 818:
   if(collision_result==5)RETIRE();
   switch(sequence_index){case 0:{
@@ -614,14 +615,14 @@ void SakuyaObjectUpdateView::update_action_state()
   }break; case 1:{if(!parent_object)RETIRE();facing=parent_object->facing;if(parent_object->frame_index!=2)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;facing=parent_object->facing;}
   break; case 2:{scale_x-=D(0.15f);if(scale_x<1)scale_x=1;scale_y=scale_x;if(sequence_time>=20)RETIRE();}
   break;}
-  STEP();if(OUTSIDE(1580.0f,-300.0f,1200.0f,-300.0f))RETIRE();if(CORE->advance_frame_and_dispatch())RETIRE();
+  STEP();if(OUTSIDE(1580.0f,-300.0f,1200.0f,-300.0f))RETIRE();if(ANIMATION->advance_frame_and_dispatch())RETIRE();
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)RETIRE();if(frame_timer==0 && frame_index==3)RETIRE();return;
  case 849:
   switch(sequence_index){case 0:{position_x=owner_character->position_x;position_y=owner_character->position_y;if(owner_character->current_action!=308)RETIRE();}
   break; case 1:{position_x=owner_character->position_x;position_y=owner_character->position_y;if(owner_character->current_action!=304 && owner_character->current_action!=309)RETIRE();}
   break; case 2:{MOVE();params=spawn_params;params[1]-=0.5;if(params[1]<0.5f)params[1]=0.5f;position_x+=facing*velocity_x;position_y+=velocity_y*0.25;rotation_z+=work_float_1;scale_y=scale_x=static_cast<float>(scale_x+D(0.02f));if(sequence_time>=0){if(color_alpha<=5)RETIRE();color_alpha-=5;}position_x+=facing*velocity_x;position_y+=velocity_y*0.25;}
   break;}
-  if(owner_character->update_delay_186!=0)return;if(CORE->advance_frame_and_dispatch())--active;
+  if(owner_character->update_delay_186!=0)return;if(ANIMATION->advance_frame_and_dispatch())--active;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2)--active;return;
  case 850:
@@ -739,7 +740,7 @@ void SakuyaObjectUpdateView::update_action_state()
    color_green -= 30;
   }
   STEP();
-  if (CORE->advance_frame_and_dispatch()) {
+  if (ANIMATION->advance_frame_and_dispatch()) {
    --active;
    return;
   }
@@ -761,7 +762,7 @@ void SakuyaObjectUpdateView::update_action_state()
   if(sequence_index==0){scale_x+=0.5;scale_y+=D(0.02f);}
   if(sequence_index==1){scale_x+=0.5;scale_y*=D(0.98f);spawn_params[1]+=1.0;MOVE();if(sequence_time>=120 || scale_y<=D(0.1f))RETIRE();}
   if(sequence_index==2 && ((owner_character->current_action>49 && owner_character->current_action<150) || owner_character->current_action!=605 || sequence_time>=40))RETIRE();
-  STEP();if(CORE->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
+  STEP();if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 856:
   if(collision_result==5 || reinterpret_cast<const SakuyaMotionView *>(reinterpret_cast<const unsigned char *>(this)+4)->is_outside_wide())RETIRE();
   if(sequence_index<=2){
@@ -1031,7 +1032,7 @@ void SakuyaObjectUpdateView::update_action_state()
   }break; case 3:{if(!parent_object)RETIRE();facing=parent_object->facing;rotation_z=parent_object->rotation_z;if(parent_object->frame_index>1)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;facing=parent_object->facing;}
   break;}
   STEP();if(position_x>1780.0 || position_x<-500.0 || position_y>1400.0f || position_y<-560.0f)RETIRE();
-  if(CORE->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
+  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
  case 930:
   if(collision_result==5)RETIRE();
   switch(sequence_index){case 0:case 1:case 2:{
@@ -1069,7 +1070,7 @@ void SakuyaObjectUpdateView::update_action_state()
   break;}
   if(AT(owner_character,short,0x7a4)==0)STEP();
   if((position_x>1780.0 || position_x<-500.0 || position_y>1400.0f || position_y<-560.0f))RETIRE();
-  if(CORE->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
+  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
  case 980:update_ping_pong_motion();FRAME_EXIT();
  case 998:
   if(sequence_index==0){if(owner_character->current_action>153 && owner_character->current_action<158){position_x=facing*57+owner_character->position_x;position_y=owner_character->position_y+60.0;}if(owner_character->current_action>149 && owner_character->current_action<154){position_x=facing*57+owner_character->position_x;position_y=owner_character->position_y+94.0;}if(owner_character->current_action==158){position_x=facing*57+owner_character->position_x;position_y=owner_character->position_y+100.0;}if(owner_character->current_action<150 || owner_character->current_action>158){next_sequence_block();AT(owner_character,unsigned char,0x751)=0;}}
@@ -1118,7 +1119,7 @@ void SakuyaObjectUpdateView::update_action_state()
   }
   position_x += facing * velocity_x;
   position_y += velocity_y;
-  if (CORE->advance_frame_and_dispatch()) --active;
+  if (ANIMATION->advance_frame_and_dispatch()) --active;
   if (sequence_time == 0 && frame_timer == 0 &&
       frame_index == 0 && sequence_index == 1) {
    velocity_x = 15.0f;
@@ -1132,7 +1133,7 @@ void SakuyaObjectUpdateView::update_action_state()
    acceleration_y = 0.2f;
   }
   return;
- default:CORE->advance_frame_and_dispatch();return;
+ default:ANIMATION->advance_frame_and_dispatch();return;
  }
  FRAME_EXIT();
 }

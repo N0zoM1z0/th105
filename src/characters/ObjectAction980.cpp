@@ -1,6 +1,7 @@
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 #include "characters/CharacterObjectRuntime.hpp"
+#include "battle/animation/AttackObject.hpp"
 
 #include <stddef.h>
 
@@ -52,9 +53,9 @@ public:
     float work_float_0;
     float work_float_1;
 
-    CharacterObjectRuntime *motion_core()
+    AnimationObjectBase *motion_core()
     {
-        return reinterpret_cast<CharacterObjectRuntime *>(
+        return reinterpret_cast<AnimationObjectBase *>(
             reinterpret_cast<unsigned char *>(this) + 4);
     }
 

@@ -5,7 +5,7 @@
 // Evidence and finite trials: docs/SAKUYA_OBJECT_ENTRY_2026_10_24.md.
 namespace th105 {
 // The motion method receives the animation subobject at +0x4.
-#define MOTION reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)
+#define MOTION reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)
 
 __forceinline static void select_requested_sequence(SakuyaObjectEntryView *entry)
 {

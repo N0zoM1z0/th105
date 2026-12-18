@@ -997,3 +997,23 @@ sibling view or on element names inside the skill arrays.
 
 Oracles: 330 affected units replay exact; the LTCG link changes register use
 in the ten bodies.
+
+### Frame advance and polar velocity on the animation bases — 2026-12-18
+
+Two helpers on `CharacterObjectRuntime` belong to the animation bases that
+fighters and objects share:
+
+- `set_velocity_polar` (0x00435160) is called with `this + 4` and writes
+  +0xF0/+0xF4 of that pointer, which are the object's `velocity_x` and
+  `velocity_y`: it is `AnimationObjectBase::set_velocity_polar`.
+- `advance_frame_and_dispatch` (0x004351C0) is called with the object itself
+  and calls virtual slots 8 and 5; it is `AnimationObject`'s, written with
+  `next_sequence_frame()` and `next_sequence_block()` instead of raw vtable
+  indices, and still compiles exact.
+
+The object views' `motion_core()` accessors and `+4` casts now yield an
+`AnimationObjectBase *`, so their `component_f0`/`component_f4` read as
+`velocity_x`/`velocity_y`. The two counters past +0x384 stay on
+`CharacterObjectRuntime`, an object-side view.
+
+Oracles: game bodies unchanged; 332 affected units replay exact.

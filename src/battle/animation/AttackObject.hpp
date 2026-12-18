@@ -22,6 +22,8 @@ public:
 
     // 0x00435110: default centre, colour, scale and rotation.
     void reset_transform();
+    // 0x00435160: velocity from an angle in degrees and a speed.
+    void set_velocity_polar(float angle, float magnitude);
 
     CEffectSprite sprite;
     float position_x;
@@ -95,6 +97,9 @@ public:
     virtual void prepare_render_transform();
     virtual void render_color_mode();
     void apply_current_frame();
+    // 0x004351C0: count a frame; at the frame's end step to the next frame
+    // and, when the block ends, to the next block.
+    unsigned char advance_frame_and_dispatch();
 
     unsigned owner_field;
     unsigned char flag_004;

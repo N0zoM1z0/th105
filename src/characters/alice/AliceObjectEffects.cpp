@@ -31,7 +31,7 @@ unsigned char AliceObjectOwnerTrackingView::update_owner_tracking_and_proximity(
     if (speed > 20.0f)
         object_000.work_float_0 = 20.0f;
 
-    reinterpret_cast<CharacterObjectRuntime *>(
+    reinterpret_cast<AnimationObjectBase *>(
         reinterpret_cast<unsigned char *>(this) + 4)
         ->set_velocity_polar(heading, object_000.work_float_0);
 

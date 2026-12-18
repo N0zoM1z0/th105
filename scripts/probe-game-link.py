@@ -1152,7 +1152,7 @@ LINK_ALIASES = (
         '?flip@YukariActionStateView@th105@@QAEXXZ',
         '?flip@YuyukoActionStateView@th105@@QAEXXZ',
     )),
-    *((view, '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ') for view in (  # 0x004351C0
+    *((view, '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ') for view in (  # 0x004351C0
         '?advance@AyaActionStateView@th105@@QAEEXZ',
         '?advance@KomachiActionStateView@th105@@QAEEXZ',
         '?advance@MarisaActionStateView@th105@@QAEEXZ',
@@ -1189,7 +1189,7 @@ LINK_ALIASES = (
         '?emit_fighter_effect_433cc0@IkuObjectUpdateView@th105@@QAEXHMMHH@Z',
         '?emit_fighter_effect_433cc0@YuyukoObjectUpdateView@th105@@QAEXHMMHH@Z',
     )),
-    *((view, '?set_velocity_polar@CharacterObjectRuntime@th105@@QAEXMM@Z') for view in (  # 0x00435160
+    *((view, '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z') for view in (  # 0x00435160
         '?oriented_components@RemiliaActionScratch@th105@@QAEXMM@Z',
         '?oriented_components@SuikaActionScratch@th105@@QAEXMM@Z',
         '?set_components@AliceEntryMotionView@th105@@QAEXMM@Z',
@@ -2191,7 +2191,7 @@ LINK_ALIASES = (
     ('?classify_fighter_x_boundary@CharacterExActionStateView@th105@@QAECXZ',
      '?classify_fighter_x_boundary@Character@th105@@QAECXZ'),  # 0x00435910
     ('?advance_frame_and_dispatch@CharacterExActionStateView@th105@@QAEEXZ',
-     '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
+     '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
     ('?resolve_stage_surface_landing_transition@CharacterExActionStateView@th105@@QAEEXZ',
      '?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ'),  # 0x00473DD0
     ('?stage_surface_height_at_x@th105@@YIMPAVCharacterExActionStateView@1@@Z',
@@ -2390,15 +2390,15 @@ LINK_ALIASES = (
     ('?prepare_render_transform@InfoEffectVisualView@th105@@QAEXXZ',
      '?prepare_render_transform@AnimationObject@@UAEXXZ'),  # 0x00435360
     ('?advance_frame_and_dispatch@WeatherEffectUpdateView@th105@@QAEEXZ',
-     '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
+     '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
     ('?advance_frame_and_dispatch@EffectObjectUpdateView@th105@@QAEEXZ',
-     '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
+     '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
     ('?advance_frame_and_dispatch@InfoEffectUpdateView@th105@@QAEEXZ',
-     '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
+     '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
     ('?set_components@WeatherMotionView@th105@@QAEXMM@Z',
-     '?set_velocity_polar@CharacterObjectRuntime@th105@@QAEXMM@Z'),  # 0x00435160
+     '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z'),  # 0x00435160
     ('?set_components@EffectObjectMotionView@th105@@QAEXMM@Z',
-     '?set_velocity_polar@CharacterObjectRuntime@th105@@QAEXMM@Z'),  # 0x00435160
+     '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z'),  # 0x00435160
     ('?set_sprite_uv_size@WeatherEffectUpdateView@th105@@QAEXMM@Z',
      '?set_sprite_uv_size@AnimationRenderObjectView@th105@@QAEXMM@Z'),  # 0x00435520
     ('?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z',

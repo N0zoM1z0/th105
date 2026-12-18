@@ -120,9 +120,9 @@ public:
         return *reinterpret_cast<float *>(
             reinterpret_cast<unsigned char *>(this) + 0xf8);
     }
-    CharacterObjectRuntime *motion_core()
+    AnimationObjectBase *motion_core()
     {
-        return reinterpret_cast<CharacterObjectRuntime *>(
+        return reinterpret_cast<AnimationObjectBase *>(
             reinterpret_cast<unsigned char *>(this) + 4);
     }
 

@@ -1,41 +1,10 @@
 #include "CharacterObjectRuntime.hpp"
+#include "battle/animation/AttackObject.hpp"
 
 namespace th105 {
 
 float __cdecl lookup_orientation_sine_quantized_abs(float angle);
 float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
-
-namespace {
-
-typedef unsigned char (__thiscall *ObjectPhase)(CharacterObjectRuntime *);
-
-__forceinline unsigned char call_object_phase(
-    CharacterObjectRuntime *object,
-    int slot)
-{
-    return reinterpret_cast<ObjectPhase>(object->vtable_000[slot])(object);
-}
-
-} // namespace
-
-void CharacterObjectRuntime::set_velocity_polar(
-    float angle,
-    float magnitude)
-{
-    component_f0 = lookup_orientation_cosine_quantized_abs(angle) * magnitude;
-    component_f4 = -lookup_orientation_sine_quantized_abs(angle) * magnitude;
-}
-
-unsigned char CharacterObjectRuntime::advance_frame_and_dispatch()
-{
-    ++sequence_time;
-    ++frame_timer;
-    if (frame_timer >= frame_duration &&
-        call_object_phase(this, 8)) {
-        return call_object_phase(this, 5);
-    }
-    return 0;
-}
 
 unsigned char CharacterObjectRuntime::advance_state_six_counter_conditional(
     int limit)
@@ -69,3 +38,18 @@ unsigned char CharacterObjectRuntime::advance_phase_counter_conditional(int limi
 }
 
 } // namespace th105
+
+void AnimationObjectBase::set_velocity_polar(float angle, float magnitude)
+{
+    velocity_x = th105::lookup_orientation_cosine_quantized_abs(angle) * magnitude;
+    velocity_y = -th105::lookup_orientation_sine_quantized_abs(angle) * magnitude;
+}
+
+unsigned char AnimationObject::advance_frame_and_dispatch()
+{
+    ++sequence_time;
+    ++frame_timer;
+    if (frame_timer >= frame_duration && next_sequence_frame())
+        return next_sequence_block();
+    return 0;
+}
