@@ -44,17 +44,17 @@ void PracticeBattlePolicyView::update_428260()
             break;
         }
         if(is_state_13c_below_32(fighters[0])) {
-            fighters[0]->health_174=fighters[0]->max_health_176;
+            fighters[0]->health=fighters[0]->max_health;
             fighters[0]->unknown_484=1000;
-            fighters[0]->counter_482=1000;
-            fighters[0]->floor_486=0;
+            fighters[0]->spirit=1000;
+            fighters[0]->spirit_regen_delay=0;
             fighters[0]->accumulated_counter_488=0;
         }
         if(is_state_13c_below_32(fighters[1])) {
-            fighters[1]->health_174=fighters[1]->max_health_176;
+            fighters[1]->health=fighters[1]->max_health;
             int spirit=g_battle_input_gate->spirit_14*1000/5;
-            if(fighters[1]->counter_482<spirit)spirit=fighters[1]->counter_482;
-            fighters[1]->counter_482=static_cast<short>(spirit);
+            if(fighters[1]->spirit<spirit)spirit=fighters[1]->spirit;
+            fighters[1]->spirit=static_cast<short>(spirit);
             fighters[1]->unknown_484=1000;
             fighters[1]->accumulated_counter_488=0;
         }
@@ -85,11 +85,11 @@ void PracticeBattlePolicyView::update_428260()
         for(int i=0;i<2;++i) {
             Fighter *fighter=fighters[i];
             if(!is_state_13c_in_32_95(fighter))
-                fighter->health_174=fighter->max_health_176;
+                fighter->health=fighter->max_health;
             if(is_state_13c_below_32(fighter)) {
                 fighter->unknown_484=1000;
-                fighter->counter_482=1000;
-                fighter->floor_486=0;
+                fighter->spirit=1000;
+                fighter->spirit_regen_delay=0;
                 fighter->accumulated_counter_488=0;
             }
         }

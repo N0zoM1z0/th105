@@ -22,15 +22,15 @@ void CollisionContext::reset_hit_exchange_scratch(
     Fighter *owner,
     Fighter *target)
 {
-    target->value_47c = target->health_174;
-    target->value_4a2 = 0;
-    owner->value_498 = 0;
-    owner->scalar_494 = 1.0f;
-    owner->value_49a = 0;
-    owner->value_49c = 0;
-    owner->flag_491 = 0;
+    target->value_47c = target->health;
+    target->limit = 0;
+    owner->combo_hits = 0;
+    owner->combo_rate = 1.0f;
+    owner->combo_damage = 0;
+    owner->combo_limit = 0;
+    owner->combo_modifiers = 0;
     g_info_manager->indexed_entries_16c[
-        owner->player_index_334
+        owner->player_index
     ].reset_info_manager_indexed_entry();
 }
 
@@ -50,15 +50,15 @@ void Fighter::consume_counter_484_steps(char count)
                 unknown_484 = 0;
             }
 
-            counter_482 = unknown_484;
-            floor_486 = 0;
+            spirit = unknown_484;
+            spirit_regen_delay = 0;
 
             InfoManagerCounterView *manager =
                 reinterpret_cast<InfoManagerCounterView *>(g_info_manager);
             manager->vtable_00[6](
                 manager,
                 1,
-                player_index_334,
+                player_index,
                 unknown_484 / 200);
 
             ++completed_steps;

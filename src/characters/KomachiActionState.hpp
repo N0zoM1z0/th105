@@ -341,7 +341,7 @@ public:
     }
 
     __forceinline void spell_flash(int xoff,double height,int outcome) {
-        word_48a=40;event(23);int direction=ufacing();float y=static_cast<float>(position_y+height);
+        pending_time_stop=40;event(23);int direction=ufacing();float y=static_cast<float>(position_y+height);
         float x=xoff==0?position_x:(xoff<0?static_cast<float>(position_x-(-xoff)*static_cast<signed char>(direction)):static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x)));
         effect(115,x,y,static_cast<unsigned char>(direction),1);sequence_window(0,outcome,60);secondary_cycle();
     }
@@ -401,17 +401,17 @@ public:
     signed char byte_47e;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
-    short word_482;
+    short spirit;
     unsigned char unknown_484[0x6];
-    short word_48a;
-    short word_48c;
+    short pending_time_stop;
+    short time_stop;
     unsigned char unknown_48e[0x1a];
     short word_4a8;
     unsigned char unknown_4aa[0x2];
     short word_4ac;
     short word_4ae;
     unsigned char unknown_4b0[0x8];
-    int field_4b8;
+    int weather;
     unsigned char unknown_4bc[0x9e];
     signed char byte_55a;
     unsigned char unknown_55b;
@@ -496,13 +496,13 @@ typedef char check_komachi_field_18c[offsetof(KomachiActionStateView,hit_velocit
 typedef char check_komachi_field_190[offsetof(KomachiActionStateView,hit_velocity_y)==0x190?1:-1];
 typedef char check_komachi_byte_47e[offsetof(KomachiActionStateView,byte_47e)==0x47e?1:-1];
 typedef char check_komachi_byte_47f[offsetof(KomachiActionStateView,byte_47f)==0x47f?1:-1];
-typedef char check_komachi_word_482[offsetof(KomachiActionStateView,word_482)==0x482?1:-1];
-typedef char check_komachi_word_48a[offsetof(KomachiActionStateView,word_48a)==0x48a?1:-1];
-typedef char check_komachi_word_48c[offsetof(KomachiActionStateView,word_48c)==0x48c?1:-1];
+typedef char check_komachi_word_482[offsetof(KomachiActionStateView,spirit)==0x482?1:-1];
+typedef char check_komachi_word_48a[offsetof(KomachiActionStateView,pending_time_stop)==0x48a?1:-1];
+typedef char check_komachi_word_48c[offsetof(KomachiActionStateView,time_stop)==0x48c?1:-1];
 typedef char check_komachi_word_4a8[offsetof(KomachiActionStateView,word_4a8)==0x4a8?1:-1];
 typedef char check_komachi_word_4ac[offsetof(KomachiActionStateView,word_4ac)==0x4ac?1:-1];
 typedef char check_komachi_word_4ae[offsetof(KomachiActionStateView,word_4ae)==0x4ae?1:-1];
-typedef char check_komachi_field_4b8[offsetof(KomachiActionStateView,field_4b8)==0x4b8?1:-1];
+typedef char check_komachi_field_4b8[offsetof(KomachiActionStateView,weather)==0x4b8?1:-1];
 typedef char check_komachi_byte_55a[offsetof(KomachiActionStateView,byte_55a)==0x55a?1:-1];
 typedef char check_komachi_cards_55c[offsetof(KomachiActionStateView,cards_55c)==0x55c?1:-1];
 typedef char check_komachi_byte_605[offsetof(KomachiActionStateView,byte_605)==0x605?1:-1];

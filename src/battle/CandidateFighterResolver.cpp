@@ -16,7 +16,7 @@ void CollisionContext::resolve_attack_candidate_against_fighter(
             is_positive_y_and_state_window(fighter)) != 0) {
         return;
     }
-    if (fighter->value_4a2 >= 100) {
+    if (fighter->limit >= 100) {
         return;
     }
 

@@ -33,7 +33,7 @@ struct SuikaUpdateOwnerView {
     unsigned char pad_4ae[0x4];
     short word_4b2;
     unsigned char pad_4b4[0x4];
-    int field_4b8;
+    int weather;
     unsigned char pad_4bc[0x149];
     signed char byte_605;
     unsigned char pad_606[0x1];
@@ -179,7 +179,7 @@ SUIKA_UPD_CHECK(SuikaUpdateOwnerView, health, 0x174);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, word_4a8, 0x4a8);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, word_4ac, 0x4ac);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, word_4b2, 0x4b2);
-SUIKA_UPD_CHECK(SuikaUpdateOwnerView, field_4b8, 0x4b8);
+SUIKA_UPD_CHECK(SuikaUpdateOwnerView, weather, 0x4b8);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, byte_605, 0x605);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, byte_607, 0x607);
 SUIKA_UPD_CHECK(SuikaUpdateOwnerView, byte_608, 0x608);

@@ -37,13 +37,13 @@ void __fastcall run_common_character_update(void *raw_fighter)
 {
     Fighter *fighter = static_cast<Fighter *>(raw_fighter);
     if (fighter->hit_stop == 0 &&
-        fighter->other_fighter_170->gate_48c == 0) {
+        fighter->opponent->time_stop == 0) {
         FighterCommonVirtualView *callbacks =
             reinterpret_cast<FighterCommonVirtualView *>(fighter);
         if (is_state_13c_below_32(fighter)) {
             callbacks->slot_48();
             if (fighter->field_4a4 == 0) {
-                fighter->value_4a2 = 0;
+                fighter->limit = 0;
             }
         }
 

@@ -16,7 +16,7 @@ struct ReimuPreludePeerView {
     unsigned char reserved_0f4[0x80];
     short health;
     unsigned char reserved_176[0x316];
-    short word_48c;
+    short time_stop;
 };
 
 // The range wrapper ignores ECX, but Reimu callers supply the subobject at +4.
@@ -113,7 +113,7 @@ public:
     short frame_timer;
     int sequence_time;
     unsigned char reserved_148[0x28];
-    ReimuPreludePeerView *peer_170;
+    ReimuPreludePeerView *opponent;
     short health;
     unsigned char reserved_176[6];
     unsigned char skill_index;
@@ -126,7 +126,7 @@ public:
     unsigned char byte_47e;
     unsigned char byte_47f;
     unsigned char reserved_480[2];
-    short word_482;
+    short spirit;
     unsigned char reserved_484[0xc];
     unsigned char byte_490;
     unsigned char reserved_491[0x17];
@@ -135,7 +135,7 @@ public:
     short word_4ac;
     short word_4ae;
     unsigned char reserved_4b0[8];
-    int field_4b8;
+    int weather;
     unsigned char reserved_4bc[0x14];
     float scale_4d0;
     unsigned char reserved_4d4[0x84];
@@ -195,7 +195,7 @@ typedef char ReimuPrelude_x_offset[(offsetof(ReimuActionStatePreludeView, positi
 typedef char ReimuPrelude_y_offset[(offsetof(ReimuActionStatePreludeView, position_y) == 0xf0) ? 1 : -1];
 typedef char ReimuPrelude_facing_offset[(offsetof(ReimuActionStatePreludeView, facing) == 0x104) ? 1 : -1];
 typedef char ReimuPrelude_action_offset[(offsetof(ReimuActionStatePreludeView, current_action) == 0x13c) ? 1 : -1];
-typedef char ReimuPrelude_peer_offset[(offsetof(ReimuActionStatePreludeView, peer_170) == 0x170) ? 1 : -1];
+typedef char ReimuPrelude_peer_offset[(offsetof(ReimuActionStatePreludeView, opponent) == 0x170) ? 1 : -1];
 typedef char ReimuPrelude_word174_offset[(offsetof(ReimuActionStatePreludeView, health) == 0x174) ? 1 : -1];
 typedef char ReimuPrelude_state_offset[(offsetof(ReimuActionStatePreludeView, collision_result) == 0x180) ? 1 : -1];
 typedef char ReimuPrelude_gate_offset[(offsetof(ReimuActionStatePreludeView, hit_stop) == 0x186) ? 1 : -1];
@@ -211,7 +211,7 @@ typedef char ReimuMid_input_offsets[(offsetof(ReimuActionStatePreludeView, field
 typedef char ReimuPrelude_effect_offset[(offsetof(ReimuActionStatePreludeView, byte_751) == 0x751) ? 1 : -1];
 typedef char ReimuPrelude_initial_words_offset[(offsetof(ReimuActionStatePreludeView, word_7a0) == 0x7a0 && offsetof(ReimuActionStatePreludeView, word_7a2) == 0x7a2) ? 1 : -1];
 typedef char ReimuPrelude_counter_offsets[(offsetof(ReimuActionStatePreludeView, timer_7c8) == 0x7c8 && offsetof(ReimuActionStatePreludeView, count_7ca) == 0x7ca && offsetof(ReimuActionStatePreludeView, latch_7cc) == 0x7cc) ? 1 : -1];
-typedef char ReimuPrelude_peer_offsets[(offsetof(ReimuPreludePeerView, health) == 0x174 && offsetof(ReimuPreludePeerView, word_48c) == 0x48c) ? 1 : -1];
+typedef char ReimuPrelude_peer_offsets[(offsetof(ReimuPreludePeerView, health) == 0x174 && offsetof(ReimuPreludePeerView, time_stop) == 0x48c) ? 1 : -1];
 
 typedef char ReimuStage_velocity_offsets[(offsetof(ReimuActionStatePreludeView, velocity_x) == 0xf4 && offsetof(ReimuActionStatePreludeView, velocity_y) == 0xf8) ? 1 : -1];
 typedef char ReimuStage_acceleration_offsets[(offsetof(ReimuActionStatePreludeView, acceleration_x) == 0xfc && offsetof(ReimuActionStatePreludeView, acceleration_y) == 0x100) ? 1 : -1];
@@ -222,7 +222,7 @@ typedef char ReimuStage_recovery_offsets[(offsetof(ReimuActionStatePreludeView, 
 
 typedef char ReimuStage_movement_attack_offsets[(offsetof(ReimuPreludePeerView, position_x) == 0xec && offsetof(ReimuActionStatePreludeView, center_x) == 0x108 && offsetof(ReimuActionStatePreludeView, center_y) == 0x10c && offsetof(ReimuActionStatePreludeView, word_4a8) == 0x4a8 && offsetof(ReimuActionStatePreludeView, word_4ac) == 0x4ac && offsetof(ReimuActionStatePreludeView, field_6b4) == 0x6b4 && offsetof(ReimuActionStatePreludeView, byte_72c) == 0x72c) ? 1 : -1];
 
-typedef char ReimuStage_late_low_offsets[(offsetof(ReimuActionStatePreludeView, word_482) == 0x482 && offsetof(ReimuActionStatePreludeView, word_4ae) == 0x4ae && offsetof(ReimuActionStatePreludeView, field_4b8) == 0x4b8 && offsetof(ReimuActionStatePreludeView, field_6c8) == 0x6c8 && offsetof(ReimuActionStatePreludeView, word_734) == 0x734 && offsetof(ReimuActionStatePreludeView, word_736) == 0x736 && offsetof(ReimuActionStatePreludeView, field_73c) == 0x73c && offsetof(ReimuActionStatePreludeView, field_740) == 0x740) ? 1 : -1];
+typedef char ReimuStage_late_low_offsets[(offsetof(ReimuActionStatePreludeView, spirit) == 0x482 && offsetof(ReimuActionStatePreludeView, word_4ae) == 0x4ae && offsetof(ReimuActionStatePreludeView, weather) == 0x4b8 && offsetof(ReimuActionStatePreludeView, field_6c8) == 0x6c8 && offsetof(ReimuActionStatePreludeView, word_734) == 0x734 && offsetof(ReimuActionStatePreludeView, word_736) == 0x736 && offsetof(ReimuActionStatePreludeView, field_73c) == 0x73c && offsetof(ReimuActionStatePreludeView, field_740) == 0x740) ? 1 : -1];
 
 // The complete VC8 object comparisons establish the float-return ABI for
 // both quantized orientation table lookups.

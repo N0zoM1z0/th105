@@ -4,7 +4,9 @@
 A unit is affected when its source closure (#include, following .cpp files)
 contains a changed source, when its manifest block changed, or when it
 references a symbol whose reccmp-relocations.csv row changed. The list goes
-to verify-exact-units.py --units with parallel jobs. Use this after each
+to verify-exact-units.py --units with parallel jobs. After a rename batch has
+passed compare_game_code.py, --outside-game leaves out the units whose sources
+the game link compiles. Use this after each
 semantic batch; run `verify-exact-units.py --all --jobs 12`, the game link
 and its audits at checkpoints.
 
@@ -13,6 +15,7 @@ usage: scripts/repo-python scripts/semantic/replay_changed.py [--base REV] [--jo
 from __future__ import annotations
 
 import argparse
+import importlib.util
 from pathlib import Path
 import re
 import subprocess
@@ -90,6 +93,9 @@ def main() -> int:
     parser.add_argument('--base', default='HEAD', help='revision to diff against (default HEAD)')
     parser.add_argument('--jobs', type=int, default=12)
     parser.add_argument('--list', action='store_true', help='print the affected units and stop')
+    parser.add_argument('--outside-game', action='store_true',
+                        help='after compare_game_code.py passed: keep only units with a changed manifest block '
+                             'or a source the game link does not compile')
     args = parser.parse_args()
     units = tomllib.loads((ROOT / 'config/match-units.toml').read_text())['units']
     files = changed_files(args.base)
@@ -97,9 +103,18 @@ def main() -> int:
     symbols = changed_relocation_symbols(args.base) if 'config/reccmp-relocations.csv' in files else set()
     plain = {re.sub(r'^[?_@]|@.*$', '', s) for s in symbols if s}
     affected = changed_manifest_units(args.base, units) if 'config/match-units.toml' in files else set()
+    game = set()
+    if args.outside_game:
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        spec = importlib.util.spec_from_file_location('probe_game_link', ROOT / 'scripts/probe-game-link.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        game = {(ROOT / 'src' / source).resolve() for source in module.SOURCES}
     cache: dict = {}
     for name, unit in units.items():
         if unit.get('kind') not in ('probe', 'linked_candidate') or name in affected:
+            continue
+        if game and all((ROOT / source).resolve() in game for source in unit_sources(unit)):
             continue
         paths = closure(unit_sources(unit), cache)
         if paths & sources:

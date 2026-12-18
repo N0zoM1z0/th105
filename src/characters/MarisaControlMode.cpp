@@ -8,7 +8,7 @@ int __cdecl selector_random_roll(int limit);
 
 struct MarisaControlPeerView {
     unsigned char unknown_000[0x174];
-    short value_174;
+    short health;
 };
 
 // Partial runtime view only: never instantiate or embed as a complete owner.
@@ -49,7 +49,7 @@ public:
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];
-    MarisaControlPeerView *other_fighter_170;
+    MarisaControlPeerView *opponent;
     unsigned char unknown_174[0x3e6];
     signed char sequence_state_55a;
     signed char sequence_state_55b;
@@ -127,7 +127,7 @@ void MarisaControlModeView::update_control_mode()
                 return;
             }
         }
-        if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0 &&
+        if (policy_counter_76a == 1 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x_780 = -static_cast<float>(
@@ -139,7 +139,7 @@ void MarisaControlModeView::update_control_mode()
             return;
         }
         if (policy_counter_76a == 2) {
-            if (other_fighter_170->value_174 > 0) {
+            if (opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(710);
                     policy_counter_76a = 3;
@@ -151,7 +151,7 @@ void MarisaControlModeView::update_control_mode()
                 policy_counter_76a = 1;
             }
         }
-        if (policy_counter_76a == 3 && other_fighter_170->value_174 > 0 &&
+        if (policy_counter_76a == 3 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             if (position_x > 640.0f) facing = -1;
             else facing = 1;
@@ -163,7 +163,7 @@ void MarisaControlModeView::update_control_mode()
             policy_counter_76a = 2;
             return;
         }
-        if (policy_counter_76a == 4 && other_fighter_170->value_174 > 0 &&
+        if (policy_counter_76a == 4 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             set_action(711);
             policy_counter_76a = 3;
@@ -243,7 +243,7 @@ void MarisaControlModeView::update_control_mode()
                 return;
             }
         }
-        if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0 &&
+        if (policy_counter_76a == 1 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x_780 = -static_cast<float>(
@@ -255,7 +255,7 @@ void MarisaControlModeView::update_control_mode()
             return;
         }
         if (policy_counter_76a == 2) {
-            if (other_fighter_170->value_174 > 0) {
+            if (opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     if (static_cast<unsigned int>(selector_random_roll(100)) < 50)
@@ -269,7 +269,7 @@ void MarisaControlModeView::update_control_mode()
                 policy_counter_76a = 1;
             }
         }
-        if (policy_counter_76a == 3 && other_fighter_170->value_174 > 0 &&
+        if (policy_counter_76a == 3 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             if (position_x > 640.0f) facing = -1;
             else facing = 1;
@@ -281,7 +281,7 @@ void MarisaControlModeView::update_control_mode()
             policy_counter_76a = 2;
             return;
         }
-        if (policy_counter_76a == 4 && other_fighter_170->value_174 > 0 &&
+        if (policy_counter_76a == 4 && opponent->health > 0 &&
             (current_action == 700 || current_action == 0)) {
             face_opponent_and_flip_horizontal_velocity();
             if (static_cast<unsigned int>(selector_random_roll(100)) < 50)

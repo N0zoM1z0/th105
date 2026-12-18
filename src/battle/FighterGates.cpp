@@ -14,7 +14,7 @@ int __fastcall is_state_13c_in_96_c7(Fighter *fighter)
 
 int __fastcall is_positive_y_and_state_window(Fighter *fighter)
 {
-    return fighter->position_y > 0.0f && fighter->field_49e == 0 &&
+    return fighter->position_y > 0.0f && fighter->untech_time == 0 &&
         fighter->current_action >= 0x32 && fighter->current_action < 0x96;
 }
 

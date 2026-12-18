@@ -212,7 +212,7 @@ public:
     }
 
     __forceinline void spell_flash(int xoff,double height,int outcome) {
-        word_48a=40;event(23);
+        pending_time_stop=40;event(23);
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+height);
         float x=xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction))):
             static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x));
@@ -266,17 +266,17 @@ public:
     unsigned char byte_47e;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
-    short word_482;
+    short spirit;
     unsigned char unknown_484[0x6];
-    short word_48a;
-    short word_48c;
+    short pending_time_stop;
+    short time_stop;
     unsigned char unknown_48e[0x1a];
     short word_4a8;
     unsigned char unknown_4aa[0x2];
     short word_4ac;
     short word_4ae;
     unsigned char unknown_4b0[0x8];
-    int field_4b8;
+    int weather;
     unsigned char unknown_4bc[0x148];
     signed char byte_604;
     signed char byte_605;
@@ -349,13 +349,13 @@ typedef char check_byte_184[offsetof(PatchouliActionStateView,remaining_hits)==0
 typedef char check_word_186[offsetof(PatchouliActionStateView,hit_stop)==0x186?1:-1];
 typedef char check_byte_47e[offsetof(PatchouliActionStateView,byte_47e)==0x47e?1:-1];
 typedef char check_byte_47f[offsetof(PatchouliActionStateView,byte_47f)==0x47f?1:-1];
-typedef char check_word_482[offsetof(PatchouliActionStateView,word_482)==0x482?1:-1];
-typedef char check_word_48a[offsetof(PatchouliActionStateView,word_48a)==0x48a?1:-1];
-typedef char check_word_48c[offsetof(PatchouliActionStateView,word_48c)==0x48c?1:-1];
+typedef char check_word_482[offsetof(PatchouliActionStateView,spirit)==0x482?1:-1];
+typedef char check_word_48a[offsetof(PatchouliActionStateView,pending_time_stop)==0x48a?1:-1];
+typedef char check_word_48c[offsetof(PatchouliActionStateView,time_stop)==0x48c?1:-1];
 typedef char check_word_4a8[offsetof(PatchouliActionStateView,word_4a8)==0x4a8?1:-1];
 typedef char check_word_4ac[offsetof(PatchouliActionStateView,word_4ac)==0x4ac?1:-1];
 typedef char check_word_4ae[offsetof(PatchouliActionStateView,word_4ae)==0x4ae?1:-1];
-typedef char check_field_4b8[offsetof(PatchouliActionStateView,field_4b8)==0x4b8?1:-1];
+typedef char check_field_4b8[offsetof(PatchouliActionStateView,weather)==0x4b8?1:-1];
 typedef char check_byte_604[offsetof(PatchouliActionStateView,byte_604)==0x604?1:-1];
 typedef char check_byte_605[offsetof(PatchouliActionStateView,byte_605)==0x605?1:-1];
 typedef char check_byte_606[offsetof(PatchouliActionStateView,byte_606)==0x606?1:-1];

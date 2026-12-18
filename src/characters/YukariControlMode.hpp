@@ -16,7 +16,7 @@ struct YukariControlPeerView {
     float position_x;
     float position_y;
     unsigned char pad_0f4[0x80];
-    short health_174;
+    short health;
 };
 
 class YukariControlModeView {
@@ -63,8 +63,8 @@ public:
     YukariControlPeerView *owner_fighter;
     unsigned char pad_16c[0x4];
     YukariControlPeerView *opponent;
-    short health_174;
-    short max_health_176;
+    short health;
+    short max_health;
     unsigned char pad_178[0x3e2];
     signed char sequence_state_55a;
     unsigned char pad_55b[0x1];
@@ -108,7 +108,7 @@ public:
 
 YUKARI_CTRL_CHECK(YukariControlPeerView, position_x, 0x0ec);
 YUKARI_CTRL_CHECK(YukariControlPeerView, position_y, 0x0f0);
-YUKARI_CTRL_CHECK(YukariControlPeerView, health_174, 0x174);
+YUKARI_CTRL_CHECK(YukariControlPeerView, health, 0x174);
 
 YUKARI_CTRL_CHECK(YukariControlModeView, position_x, 0x0ec);
 YUKARI_CTRL_CHECK(YukariControlModeView, position_y, 0x0f0);
@@ -117,8 +117,8 @@ YUKARI_CTRL_CHECK(YukariControlModeView, current_action, 0x13c);
 YUKARI_CTRL_CHECK(YukariControlModeView, sequence_index, 0x13e);
 YUKARI_CTRL_CHECK(YukariControlModeView, owner_fighter, 0x168);
 YUKARI_CTRL_CHECK(YukariControlModeView, opponent, 0x170);
-YUKARI_CTRL_CHECK(YukariControlModeView, health_174, 0x174);
-YUKARI_CTRL_CHECK(YukariControlModeView, max_health_176, 0x176);
+YUKARI_CTRL_CHECK(YukariControlModeView, health, 0x174);
+YUKARI_CTRL_CHECK(YukariControlModeView, max_health, 0x176);
 YUKARI_CTRL_CHECK(YukariControlModeView, sequence_state_55a, 0x55a);
 YUKARI_CTRL_CHECK(YukariControlModeView, sequence_55c, 0x55c);
 YUKARI_CTRL_CHECK(YukariControlModeView, control_6b4, 0x6b4);

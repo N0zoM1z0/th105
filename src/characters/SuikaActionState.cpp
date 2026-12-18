@@ -6,8 +6,8 @@ namespace th105 {
 void SuikaActionStateView::dispatch_action_state_vslot28() {
     word_7a0=0;word_7a2=80;
     if(word_7a4>0){--word_7a4;if(opponent->health<=0 || health<=0)word_7a4=0;opponent->counter(2,30);}
-    if(word_7a6>0){--word_7a6;if(opponent->health<=0 || health<=0)word_7a6=0;field_4c0=static_cast<float>(field_4c0*0.5);}
-    if(hit_stop || opponent->word_48c)return;
+    if(word_7a6>0){--word_7a6;if(opponent->health<=0 || health<=0)word_7a6=0;damage_taken_multiplier=static_cast<float>(damage_taken_multiplier*0.5);}
+    if(hit_stop || opponent->time_stop)return;
     switch(current_action){
 case 0:
     landing();if(velocity_x==0.0f)byte_47e=0;idle_motion();break;
@@ -138,18 +138,18 @@ case 214: {
         if(word_734<-180)word_734=static_cast<short>(word_734+360);
         // Native flight rates are 1.5 / 0.5, with distinct arithmetic branches.
         if(word_734>0){
-            if(!field_4b8)field_740=static_cast<float>(field_740+1.5);
+            if(!weather)field_740=static_cast<float>(field_740+1.5);
             else field_740=static_cast<float>(field_740+0.5);
         }
         if(word_734<0){
-            if(!field_4b8)field_740=static_cast<float>(field_740-1.5);
+            if(!weather)field_740=static_cast<float>(field_740-1.5);
             else field_740=static_cast<float>(field_740-0.5);
         }
         velocity_x=static_cast<float>(suika_cosine(field_740)*field_73c);
         velocity_y=static_cast<float>(suika_sine(field_740)*field_73c);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         field_73c=static_cast<float>(field_73c+static_cast<double>(0.3f));if(field_73c>12.0f)field_73c=12.0f;
-        if(!field_4b8)counter(5,1);else counter(10,1);
+        if(!weather)counter(5,1);else counter(10,1);
         field_12c=-field_740;if(velocity_x<0.0f)field_12c=static_cast<float>(180.0-field_740);
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
         if(velocity_x>=0.0f && sequence_index==3)select_sequence(1);
@@ -162,8 +162,8 @@ case 214: {
                 facing,1);
         }
         // Native duplicates this gate without an intervening write/call.
-        if((!field_6c8 && word_736>10) || word_482<=0){
-            if((!field_6c8 && word_736>10) || word_482<=0){
+        if((!field_6c8 && word_736>10) || spirit<=0){
+            if((!field_6c8 && word_736>10) || spirit<=0){
                 reset_action_scratch();
                 if(sequence_index==1 || sequence_index==2){
                     if(facing==1){
@@ -1009,7 +1009,7 @@ case 608:
         case 1:moving_grab_pose(-45.0f,55.0,117.0);opponent->set_action_and_finalize(109);break;
         case 2:
             moving_grab_pose(0.0f,83.0,0.0);opponent->hit_stop=20;opponent->set_action_and_finalize(97);opponent->select_sequence(3);opponent->zero_motion();
-            if(!frame_timer){if(!word_4b2&&field_4b8==1)forward_hit_quantity(625,980,1,1);else forward_hit_quantity(500,980,1,1);grab_impact_effect(3,95);dispatch_character_wave_handle(5);}break;
+            if(!frame_timer){if(!word_4b2&&weather==1)forward_hit_quantity(625,980,1,1);else forward_hit_quantity(500,980,1,1);grab_impact_effect(3,95);dispatch_character_wave_handle(5);}break;
         case 4:moving_grab_pose(0.0f,60.0,55.0);opponent->set_action_and_finalize(103);break;
         case 5:moving_grab_pose(0.0f,48.0,120.0);opponent->set_action_and_finalize(103);break;
         }
@@ -1028,7 +1028,7 @@ case 608:
         case 2:
             moving_grab_pose(0.0f,83.0,0.0);opponent->hit_stop=20;opponent->set_action_and_finalize(97);opponent->select_sequence(3);opponent->zero_motion();
             if(!frame_timer){
-                if(!word_4b2&&field_4b8==1)forward_hit_quantity(1250,980,1,1);else forward_hit_quantity(1000,980,1,1);grab_impact_effect(3,95);dispatch_character_wave_handle(5);
+                if(!word_4b2&&weather==1)forward_hit_quantity(1250,980,1,1);else forward_hit_quantity(1000,980,1,1);grab_impact_effect(3,95);dispatch_character_wave_handle(5);
                 float p[3];p[2]=1.0f;float n=0.0f;
                 do{p[0]=static_cast<float>(n*36.0+static_cast<float>(suika_random(20)));p[1]=static_cast<float>(static_cast<float>(suika_random(8))+30.0);if(p[0]<0.0f || p[0]>180.0f)word_730=-1;else word_730=1;spawn_offset(811,95,0.0,p,3,static_cast<unsigned char>(word_730));n=static_cast<float>(n+1.0);}while(n<10.0f);
             }break;
@@ -1055,7 +1055,7 @@ case 608:
         if(!frame_timer && frame_index==2){
             opponent->facing=-facing;opponent->velocity_x=0.0f;opponent->velocity_y=0.0f;opponent->set_action_and_finalize(89);
             dispatch_character_wave_handle(51);layout(20.0f);dispatch_character_wave_handle(12);opponent->position_x=static_cast<float>(60*facing+position_x);opponent->position_y=suika_surface(opponent);
-            if(!word_4b2&&field_4b8==1)forward_hit_quantity(6875,980,1,1);else forward_hit_quantity(5500,980,1,1);grab_impact_effect(4,37);opponent->field_12c=0.0f;opponent->hit_stop=44;
+            if(!word_4b2&&weather==1)forward_hit_quantity(6875,980,1,1);else forward_hit_quantity(5500,980,1,1);grab_impact_effect(4,37);opponent->field_12c=0.0f;opponent->hit_stop=44;
             float p[3];p[2]=0.0f;float n=0.0f;
             do{p[0]=static_cast<float>(n*36.0+static_cast<float>(suika_random(20)));p[1]=static_cast<float>(static_cast<float>(suika_random(8))+45.0);if(p[0]<0.0f || p[0]>180.0f)word_730=-1;else word_730=1;spawn_offset(858,37,0.0,p,3,static_cast<unsigned char>(word_730));n=static_cast<float>(n+1.0);}while(n<10.0f);
             p[2]=3.0f;n=0.0f;
@@ -1229,7 +1229,7 @@ case 730:
 case 740:
     if(sequence_index>=2 && sequence_index<=4){velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){select_sequence(5);zero_motion();position_y=suika_surface(this);return;}}
     if(sequence_index==1){
-        field_4c0=0.2f;if(sequence_time%6==0)orbit_particle930();
+        damage_taken_multiplier=0.2f;if(sequence_time%6==0)orbit_particle930();
         if(field_73c>0.0f){velocity_y=field_73c;field_73c=static_cast<float>(field_73c*static_cast<double>(0.95f));if(field_73c<=static_cast<double>(0.1f)){field_73c=0.0f;velocity_y=0.0f;}}
         if(field_73c==0.0f){++word_730;if(word_730>=10){field_73c=-1.0f;remaining_hits=1;float dx=static_cast<float>((opponent->position_x-position_x)*facing);field_744=-suika_atan(opponent->position_y-position_y,dx);word_730=0;}}
         if(field_73c==-1.0f){

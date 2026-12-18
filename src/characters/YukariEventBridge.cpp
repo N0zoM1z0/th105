@@ -31,7 +31,7 @@ public:
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];
-    YukariEventView *other_fighter_170;
+    YukariEventView *opponent;
     unsigned char unknown_174[0x5bc];
     short event_counter_730;
     short event_timer_732;
@@ -47,7 +47,7 @@ typedef char YukariEventView_state_offset[
 typedef char YukariEventView_sequence_offset[
     offsetof(YukariEventView, sequence_index) == 0x13e ? 1 : -1];
 typedef char YukariEventView_other_offset[
-    offsetof(YukariEventView, other_fighter_170) == 0x170 ? 1 : -1];
+    offsetof(YukariEventView, opponent) == 0x170 ? 1 : -1];
 typedef char YukariEventView_event_counter_offset[
     offsetof(YukariEventView, event_counter_730) == 0x730 ? 1 : -1];
 
@@ -153,7 +153,7 @@ unsigned char YukariEventView::handle_event_bridge(int event_code)
         event_subobject_130.announce_weather(0);
         return false;
     case 105: {
-        YukariEventView *const other = other_fighter_170;
+        YukariEventView *const other = opponent;
         position_y = 960.0f;
         position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);

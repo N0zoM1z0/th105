@@ -9,10 +9,10 @@ void InfoComboResourceRuntimeView::render_combo_46a660(
     Fighter *fighter,
     std::deque<InfoComboEntry> *entries)
 {
-    value_60 = fighter->value_49a;
-    value_5c = fighter->value_498 > 99 ? 99 : fighter->value_498;
-    value_64 = static_cast<float>(fighter->scalar_494 * 100.0);
-    value_68 = fighter->value_49c;
+    value_60 = fighter->combo_damage;
+    value_5c = fighter->combo_hits > 99 ? 99 : fighter->combo_hits;
+    value_64 = static_cast<float>(fighter->combo_rate * 100.0);
+    value_68 = fighter->combo_limit;
 
     float item_y = 0.0f;
     for (int i = 0; i < 6; ++i)

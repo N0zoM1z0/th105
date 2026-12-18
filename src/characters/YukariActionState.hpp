@@ -90,10 +90,10 @@ public:
     unsigned char byte_47e;
     unsigned char byte_47f;
     unsigned char pad_480[0x2];
-    short word_482;
+    short spirit;
     unsigned char pad_484[0x6];
-    short word_48a;
-    short word_48c;
+    short pending_time_stop;
+    short time_stop;
     unsigned char pad_48e[0x2];
     unsigned char byte_490;
     unsigned char pad_491[0x17];
@@ -102,7 +102,7 @@ public:
     short word_4ac;
     short word_4ae;
     unsigned char pad_4b0[0x8];
-    int field_4b8;
+    int weather;
     unsigned char pad_4bc[0x9e];
     signed char byte_55a;
     unsigned char pad_55b[0x1];
@@ -430,7 +430,7 @@ public:
         if (static_cast<unsigned char>(crossed())) { reset_action_scratch(); position_y = yukari_surface(this); zero_motion(); next_sequence_block(); }
     }
     __forceinline void spell_flash(int xoff, double height, int outcome) {
-        word_48a = 40; event(23);
+        pending_time_stop = 40; event(23);
         effect(115,
             xoff == 0 ? position_x : xoff < 0 ? static_cast<float>(position_x - (-xoff * facing)) : static_cast<float>(xoff * facing + static_cast<double>(position_x)),
             static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
@@ -516,14 +516,14 @@ TH105_YUKARI_CHECK(remaining_hits, 0x184);
 TH105_YUKARI_CHECK(hit_stop, 0x186);
 TH105_YUKARI_CHECK(byte_47e, 0x47e);
 TH105_YUKARI_CHECK(byte_47f, 0x47f);
-TH105_YUKARI_CHECK(word_482, 0x482);
-TH105_YUKARI_CHECK(word_48a, 0x48a);
-TH105_YUKARI_CHECK(word_48c, 0x48c);
+TH105_YUKARI_CHECK(spirit, 0x482);
+TH105_YUKARI_CHECK(pending_time_stop, 0x48a);
+TH105_YUKARI_CHECK(time_stop, 0x48c);
 TH105_YUKARI_CHECK(byte_490, 0x490);
 TH105_YUKARI_CHECK(word_4a8, 0x4a8);
 TH105_YUKARI_CHECK(word_4ac, 0x4ac);
 TH105_YUKARI_CHECK(word_4ae, 0x4ae);
-TH105_YUKARI_CHECK(field_4b8, 0x4b8);
+TH105_YUKARI_CHECK(weather, 0x4b8);
 TH105_YUKARI_CHECK(byte_55a, 0x55a);
 TH105_YUKARI_CHECK(cards_55c, 0x55c);
 TH105_YUKARI_CHECK(byte_605, 0x605);

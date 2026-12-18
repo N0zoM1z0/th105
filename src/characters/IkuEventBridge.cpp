@@ -38,7 +38,7 @@ public:
     EventSubobject130 event_subobject_130;
     short current_action;
     unsigned char unknown_13e[0x32];
-    IkuEventView *other_fighter_170;
+    IkuEventView *opponent;
     unsigned char unknown_174[0x5bc];
     short event_counter_730;
     short event_timer_732;
@@ -166,7 +166,7 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
         event_value_760 = 180;
         return false;
     case 105: {
-        IkuEventView *const other = other_fighter_170;
+        IkuEventView *const other = opponent;
         position_y = 960.0f;
         position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);

@@ -655,7 +655,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         field_47e = 0;
         zero_motion();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_48a = 15;
+        pending_time_stop = 15;
         dispatch_sequence_window(0, 1, 60);
         return;
 

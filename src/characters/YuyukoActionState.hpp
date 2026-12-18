@@ -187,7 +187,7 @@ public:
     }
 
     __forceinline void spell_flash(int xoff,double height,int outcome) {
-        word_48a=40;event(23);
+        pending_time_stop=40;event(23);
         effect(115,xoff==0?position_x:xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*facing)):
                static_cast<float>(xoff*facing+static_cast<double>(position_x)),
                static_cast<float>(position_y+height),static_cast<unsigned char>(facing),1);
@@ -281,17 +281,17 @@ public:
     signed char byte_47e;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
-    short word_482;
+    short spirit;
     unsigned char unknown_484[0x6];
-    short word_48a;
-    short word_48c;
+    short pending_time_stop;
+    short time_stop;
     unsigned char unknown_48e[0x1a];
     short word_4a8;
     unsigned char unknown_4aa[0x2];
     short word_4ac;
     short word_4ae;
     unsigned char unknown_4b0[0x8];
-    int field_4b8;
+    int weather;
     unsigned char unknown_4bc[0x148];
     signed char byte_604;
     unsigned char unknown_605[0x5];
@@ -350,13 +350,13 @@ typedef char check_yuyuko_field_180[offsetof(YuyukoActionStateView,collision_res
 typedef char check_yuyuko_word_186[offsetof(YuyukoActionStateView,hit_stop)==0x186?1:-1];
 typedef char check_yuyuko_byte_47e[offsetof(YuyukoActionStateView,byte_47e)==0x47e?1:-1];
 typedef char check_yuyuko_byte_47f[offsetof(YuyukoActionStateView,byte_47f)==0x47f?1:-1];
-typedef char check_yuyuko_word_482[offsetof(YuyukoActionStateView,word_482)==0x482?1:-1];
-typedef char check_yuyuko_word_48a[offsetof(YuyukoActionStateView,word_48a)==0x48a?1:-1];
-typedef char check_yuyuko_word_48c[offsetof(YuyukoActionStateView,word_48c)==0x48c?1:-1];
+typedef char check_yuyuko_word_482[offsetof(YuyukoActionStateView,spirit)==0x482?1:-1];
+typedef char check_yuyuko_word_48a[offsetof(YuyukoActionStateView,pending_time_stop)==0x48a?1:-1];
+typedef char check_yuyuko_word_48c[offsetof(YuyukoActionStateView,time_stop)==0x48c?1:-1];
 typedef char check_yuyuko_word_4a8[offsetof(YuyukoActionStateView,word_4a8)==0x4a8?1:-1];
 typedef char check_yuyuko_word_4ac[offsetof(YuyukoActionStateView,word_4ac)==0x4ac?1:-1];
 typedef char check_yuyuko_word_4ae[offsetof(YuyukoActionStateView,word_4ae)==0x4ae?1:-1];
-typedef char check_yuyuko_field_4b8[offsetof(YuyukoActionStateView,field_4b8)==0x4b8?1:-1];
+typedef char check_yuyuko_field_4b8[offsetof(YuyukoActionStateView,weather)==0x4b8?1:-1];
 typedef char check_yuyuko_byte_604[offsetof(YuyukoActionStateView,byte_604)==0x604?1:-1];
 typedef char check_yuyuko_byte_60a[offsetof(YuyukoActionStateView,byte_60a)==0x60a?1:-1];
 typedef char check_yuyuko_byte_655[offsetof(YuyukoActionStateView,byte_655)==0x655?1:-1];

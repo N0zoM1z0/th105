@@ -64,7 +64,7 @@ void PatchouliActionStateView::dispatch_action_state_vslot28()
             }
         }
     }
-    if(hit_stop || opponent->word_48c)return;
+    if(hit_stop || opponent->time_stop)return;
     switch(current_action) {
 case 0:
     landing();if(velocity_x==0.0f)byte_47e=0;idle_motion();break;
@@ -322,25 +322,25 @@ case 214: {
         if(field_740>180.0f)field_740=static_cast<float>(field_740-360.0);
         if(field_740<-180.0f)field_740=static_cast<float>(field_740+360.0);
         if(word_734>0) {
-            if(!field_4b8)field_740=static_cast<float>(field_740+5.0);
+            if(!weather)field_740=static_cast<float>(field_740+5.0);
             else field_740=static_cast<float>(field_740+4.0);
         }
         if(word_734<0) {
-            if(!field_4b8)field_740=static_cast<float>(field_740-5.0);
+            if(!weather)field_740=static_cast<float>(field_740-5.0);
             else field_740=static_cast<float>(field_740-4.0);
         }
         velocity_x=static_cast<float>(patchouli_cosine(field_740)*field_73c);
         velocity_y=static_cast<float>(patchouli_sine(field_740)*field_73c);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
-        if(!field_4b8)counter(4,1);else counter(8,1);
+        if(!weather)counter(4,1);else counter(8,1);
         if((sequence_index==1 || sequence_index==2) && (field_740>60.0f || field_740<-60.0f)){select_sequence(3);return;}
         if(sequence_index==4 || sequence_index==5) {
             if(field_740<=45.0f && field_740>=-45.0f){select_sequence(1);return;}
             if(field_740>=135.0f || field_740<=-135.0f){select_sequence(6);return;}
         }
         if((sequence_index==6 || sequence_index==7) && field_740<120.0f && field_740>-120.0f){select_sequence(8);return;}
-        if((field_6c8==0 && word_736>10) || word_482<=0) {
-            if((field_6c8==0 && word_736>10) || word_482<=0) {
+        if((field_6c8==0 && word_736>10) || spirit<=0) {
+            if((field_6c8==0 && word_736>10) || spirit<=0) {
                 if(sequence_index==1 || sequence_index==2)release_flight(9);
                 if(sequence_index==3) {
                     word_730=frame_index;
@@ -1445,7 +1445,7 @@ case 603:
     if(advance())set_action_and_finalize(0);
     if(entry(1))sequence_time=0;
     if(!sequence_index && frame_index==6 && !frame_timer) {
-        word_48a=40;event(23);
+        pending_time_stop=40;event(23);
         int direction=static_cast<unsigned char>(facing);
         effect(115,static_cast<float>(20*static_cast<signed char>(direction)+static_cast<double>(position_x)),
                static_cast<float>(position_y+240.0),direction,1);

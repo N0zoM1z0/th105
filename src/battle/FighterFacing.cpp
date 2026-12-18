@@ -12,7 +12,7 @@ struct FighterFacingView {
     unsigned char unknown_f0[0x14];
     signed char facing;
     unsigned char unknown_105[0x6b];
-    FighterFacingView *other_fighter_170;
+    FighterFacingView *opponent;
 };
 
 } // namespace
@@ -21,11 +21,11 @@ bool __fastcall update_fighter_facing_from_other_x(Fighter *fighter)
 {
     FighterFacingView *view = reinterpret_cast<FighterFacingView *>(fighter);
     const signed char previous_facing = view->facing;
-    if (view->position_x < view->other_fighter_170->position_x) {
+    if (view->position_x < view->opponent->position_x) {
         view->facing = 1;
         return previous_facing != 1;
     }
-    if (view->position_x > view->other_fighter_170->position_x) {
+    if (view->position_x > view->opponent->position_x) {
         view->facing = -1;
         return previous_facing != -1;
     }

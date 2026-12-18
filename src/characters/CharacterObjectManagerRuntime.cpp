@@ -4,7 +4,7 @@ namespace th105 {
 
 void CharacterManagerObjectRuntimeView::update_for_manager()
 {
-    if (related_fighter_16c->action_state_48c == 0 ||
+    if (related_fighter_16c->time_stop == 0 ||
         active_during_hitstop_344 != 0) {
         if (update_delay_186 != 0) {
             --update_delay_186;
@@ -91,7 +91,7 @@ void CharacterObjectManagerRuntime::invoke_slot_40_each()
 
 void CharacterObjectManagerRuntime::update_objects()
 {
-    if (owner_64->related_fighter_170->action_state_48c == 0) {
+    if (owner_64->related_fighter_170->time_stop == 0) {
         CharacterObjectManagerBaseRuntime::update_and_prune(
             &CharacterManagerObjectRuntimeView::update_for_manager);
     }

@@ -13,7 +13,7 @@ struct UdongeControlPeerView {
     float position_x;
     float position_y;
     unsigned char unknown_f4[0x80];
-    short value_174;
+    short health;
 };
 
 class UdongeControlModeView {
@@ -61,7 +61,7 @@ public:
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];
-    UdongeControlPeerView *other_fighter_170;
+    UdongeControlPeerView *opponent;
     unsigned char unknown_174[0x3e6];
     signed char sequence_state_55a;
     signed char sequence_state_55b;
@@ -143,7 +143,7 @@ void UdongeControlModeView::update_control_mode()
                         return;
                     }
                     if (policy_counter_76a == 1) {
-                        if (other_fighter_170->value_174 > 0) {
+                        if (opponent->health > 0) {
                             if (current_action == 700 || current_action == 0) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 set_action(710);
@@ -154,7 +154,7 @@ void UdongeControlModeView::update_control_mode()
                             policy_counter_76a = 1;
                         }
                     }
-                    if (policy_counter_76a == 2 && other_fighter_170->value_174 > 0 &&
+                    if (policy_counter_76a == 2 && opponent->health > 0 &&
                         (current_action == 700 || current_action == 0)) {
                         face_opponent_and_flip_horizontal_velocity();
                         policy_x_780 = static_cast<float>(
@@ -197,10 +197,10 @@ void UdongeControlModeView::update_control_mode()
                                 910,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(phase) * radius +
-                                    other_fighter_170->position_x),
+                                    opponent->position_x),
                                 static_cast<float>(
                                     lookup_orientation_sine_quantized_abs(phase) * radius +
-                                    other_fighter_170->position_y + 100.0f),
+                                    opponent->position_y + 100.0f),
                                 static_cast<unsigned char>(facing), 1,
                                 reinterpret_cast<int>(params), 3);
                             dispatch_character_wave_handle(2);
@@ -263,7 +263,7 @@ void UdongeControlModeView::update_control_mode()
                     }
 
                     if (policy_counter_76a == 3) {
-                        if (other_fighter_170->value_174 <= 0) {
+                        if (opponent->health <= 0) {
                             policy_counter_76a = 1;
                             return;
                         }
@@ -290,7 +290,7 @@ void UdongeControlModeView::update_control_mode()
                         return;
                     }
                     if (policy_counter_76a == 1) {
-                        if (other_fighter_170->value_174 > 0) {
+                        if (opponent->health > 0) {
                             if (current_action == 700 || current_action == 0) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 set_action(730);
@@ -301,7 +301,7 @@ void UdongeControlModeView::update_control_mode()
                             policy_counter_76a = 1;
                         }
                     }
-                    if (policy_counter_76a == 2 && other_fighter_170->value_174 > 0 &&
+                    if (policy_counter_76a == 2 && opponent->health > 0 &&
                         policy_counter_768 <= 0 &&
                         (current_action == 700 || current_action == 0)) {
                         face_opponent_and_flip_horizontal_velocity();

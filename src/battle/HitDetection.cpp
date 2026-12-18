@@ -27,8 +27,8 @@ bool CollisionContext::try_frame_flag_pair_outcome(
     return false;
 
 matched:
-    candidate->result_180 = 3;
-    fighter->result_180 = 3;
+    candidate->collision_result = 3;
+    fighter->collision_result = 3;
     reset_collision_extents();
     return true;
 }

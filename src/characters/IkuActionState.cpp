@@ -22,7 +22,7 @@ struct IkuPeerView {
     unsigned char reserved_0f4[0x80];
     short health;
     unsigned char reserved_176[0x316];
-    short word_48c;
+    short time_stop;
 };
 
 class IkuActionStateView {
@@ -98,16 +98,16 @@ public:
     unsigned char reserved_188[0x2f6];
     unsigned char byte_47e;
     unsigned char reserved_47f[3];
-    short word_482;
+    short spirit;
     unsigned char reserved_484[6];
-    short word_48a;
+    short pending_time_stop;
     unsigned char reserved_48c[0x1c];
     short word_4a8;
     unsigned char reserved_4aa[2];
     short word_4ac;
     short word_4ae;
     unsigned char reserved_4b0[8];
-    int field_4b8;
+    int weather;
     unsigned char reserved_4bc[0x14a];
     signed char byte_606;
     unsigned char reserved_607[0x4e];
@@ -163,7 +163,7 @@ private:
             set_action_and_finalize(action);
     }
     __forceinline void begin_effect() {
-        word_48a = 40;
+        pending_time_stop = 40;
         dispatch_indexed_event_member(23);
     }
     __forceinline void finish_effect(int outcome) {
@@ -327,7 +327,7 @@ private:
             set_action_and_finalize(0);
     }
     __forceinline void begin_spell_effect() {
-        word_48a = 40;
+        pending_time_stop = 40;
         dispatch_indexed_event_member(23);
     }
     __forceinline void finish_spell_effect(int outcome) {
@@ -551,7 +551,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 static_cast<float>(position_y + 136.0), facing, 1, 0, 0);
         }
     }
-    if (hit_stop != 0 || opponent->word_48c != 0) return;
+    if (hit_stop != 0 || opponent->time_stop != 0) return;
     switch (current_action) {
     case 0: {
         resolve_stage_surface_landing_transition();
@@ -980,17 +980,17 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             if (field_740 > 180.0f) field_740 = static_cast<float>(field_740 - 360.0);
             if (field_740 < -180.0f) field_740 = static_cast<float>(field_740 + 360.0);
             if (word_734 > 0) {
-                if (field_4b8 == 0) field_740 = static_cast<float>(field_740 + 3.0);
+                if (weather == 0) field_740 = static_cast<float>(field_740 + 3.0);
                 else field_740 = static_cast<float>(field_740 + 2.5);
             }
             if (word_734 < 0) {
-                if (field_4b8 == 0) field_740 = static_cast<float>(field_740 - 3.0);
+                if (weather == 0) field_740 = static_cast<float>(field_740 - 3.0);
                 else field_740 = static_cast<float>(field_740 - 2.5);
             }
             velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(field_740) * field_73c);
             velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(field_740) * field_73c);
             if (position_y > 680.0f && velocity_y > 0.0f) velocity_y = 0.0f;
-            if (field_4b8 == 0) adjust_counter_482(4, 1);
+            if (weather == 0) adjust_counter_482(4, 1);
             else adjust_counter_482(8, 1);
             if ((sequence_index == 1 || sequence_index == 2) && (field_740 > 60.0 || field_740 < -60.0)) { select_sequence(3); return; }
             if (sequence_index == 4 || sequence_index == 5) {
@@ -998,8 +998,8 @@ void IkuActionStateView::dispatch_action_state_vslot28()
                 if (field_740 >= 135.0f || field_740 <= -135.0f) { select_sequence(6); return; }
             }
             if ((sequence_index == 6 || sequence_index == 7) && field_740 < 120.0 && field_740 > -120.0) { select_sequence(8); return; }
-            if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
-                if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
+            if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
+                if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
                     if (sequence_index == 1 || sequence_index == 2) { opening_face_and_select_exit(9); }
                     if (sequence_index == 3) {
                         word_730 = frame_index;
@@ -3416,10 +3416,10 @@ typedef char Iku_off_13c[(offsetof(IkuActionStateView, current_action) == 0x13c)
 typedef char Iku_off_170[(offsetof(IkuActionStateView, opponent) == 0x170) ? 1 : -1];
 typedef char Iku_off_186[(offsetof(IkuActionStateView, hit_stop) == 0x186) ? 1 : -1];
 typedef char Iku_off_47e[(offsetof(IkuActionStateView, byte_47e) == 0x47e) ? 1 : -1];
-typedef char Iku_off_482[(offsetof(IkuActionStateView, word_482) == 0x482) ? 1 : -1];
-typedef char Iku_off_48a[(offsetof(IkuActionStateView, word_48a) == 0x48a) ? 1 : -1];
+typedef char Iku_off_482[(offsetof(IkuActionStateView, spirit) == 0x482) ? 1 : -1];
+typedef char Iku_off_48a[(offsetof(IkuActionStateView, pending_time_stop) == 0x48a) ? 1 : -1];
 typedef char Iku_off_4a8[(offsetof(IkuActionStateView, word_4a8) == 0x4a8) ? 1 : -1];
-typedef char Iku_off_4b8[(offsetof(IkuActionStateView, field_4b8) == 0x4b8) ? 1 : -1];
+typedef char Iku_off_4b8[(offsetof(IkuActionStateView, weather) == 0x4b8) ? 1 : -1];
 typedef char Iku_off_606[(offsetof(IkuActionStateView, byte_606) == 0x606) ? 1 : -1];
 typedef char Iku_off_655[(offsetof(IkuActionStateView, byte_655) == 0x655) ? 1 : -1];
 typedef char Iku_off_6b4[(offsetof(IkuActionStateView, field_6b4) == 0x6b4) ? 1 : -1];
@@ -3432,6 +3432,6 @@ typedef char Iku_off_78c[(offsetof(IkuActionStateView, word_78c) == 0x78c) ? 1 :
 typedef char Iku_off_7a0[(offsetof(IkuActionStateView, word_7a0) == 0x7a0) ? 1 : -1];
 typedef char Iku_off_7b0[(offsetof(IkuActionStateView, word_7b0) == 0x7b0) ? 1 : -1];
 typedef char Iku_off_7b4[(offsetof(IkuActionStateView, field_7b4) == 0x7b4) ? 1 : -1];
-typedef char IkuPeer_off[(offsetof(IkuPeerView, health) == 0x174 && offsetof(IkuPeerView, word_48c) == 0x48c) ? 1 : -1];
+typedef char IkuPeer_off[(offsetof(IkuPeerView, health) == 0x174 && offsetof(IkuPeerView, time_stop) == 0x48c) ? 1 : -1];
 
 } // namespace th105

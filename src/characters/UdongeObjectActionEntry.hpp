@@ -50,7 +50,7 @@ public:
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];
-    UdongeObjectEntryView *peer_170;
+    UdongeObjectEntryView *opponent;
     unsigned char unknown_174[0x8];
     unsigned char skill_index;
     unsigned char unknown_17d[0x7];
@@ -108,7 +108,7 @@ typedef char CheckUdongeObjectEntryView_action_id_13c[
 typedef char CheckUdongeObjectEntryView_sequence_id_13e[
     offsetof(UdongeObjectEntryView, sequence_index) == 0x13e ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_peer_170[
-    offsetof(UdongeObjectEntryView, peer_170) == 0x170 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, opponent) == 0x170 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_17c[
     offsetof(UdongeObjectEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_phase_index_184[

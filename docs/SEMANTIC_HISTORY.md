@@ -151,3 +151,42 @@ Oracles: 389 affected units replay exact. Four non-exact game functions
 compile with a different instruction order once the aliases are one symbol
 (the compiler can now see that two names were one object); every other
 function body is unchanged.
+
+### Fighter gauges, combo and weather copy — 2026-12-18
+
+Question: which fighter fields hold the spirit gauge, the time stop, the
+combo counters, the damage multipliers and the weather copy?
+
+Observed:
+- Initialization sets +0x482 and +0x484 to 1000; `adjust_counter_482(200,
+  120)` spends 200 of +0x482 and sets the regeneration delay +0x486, which the
+  shared update counts down; guard crush lowers +0x484 by 200
+  (`consume_counter_484_steps(1)`); practice mode writes +0x482 as the
+  configured number of orbs times 200. +0x482 is the spirit gauge, +0x484
+  its maximum.
+- Moves set +0x48A to 40 or 60 on their activation frame; continuity copies
+  it to +0x48C, and every fighter and object update returns early while the
+  opponent's +0x48C is nonzero.
+- The combo HUD shows +0x498 (capped at 99), +0x49A and +0x49C; hits add the
+  forwarded hit count and damage to the attacker's +0x498/+0x49A and copy the
+  target's +0x4A2 into +0x49C; +0x4A2 accumulates each frame's limit
+  increment. The damage formula multiplies by the attacker's +0x494 and
+  lowers it per flag in +0x491.
+- +0x49E is set to 0x4000 on guard crush, counts down, and must be zero for
+  an airborne fighter in a hit state to recover.
+- The shared update resets +0x4BC and +0x4C0 to 1.0 every frame, character
+  buffs multiply them (Udonge raises +0x4BC and lowers +0x4C0, Tenshi and
+  Suika lower +0x4C0), and the damage formula multiplies the attacker's
+  +0x4BC by the target's +0x4C0.
+- Initialization copies `g_weather` into +0x4B8.
+
+Names: `spirit`, `max_spirit`, `spirit_regen_delay`, `pending_time_stop`,
+`time_stop`, `combo_hits`, `combo_damage`, `combo_limit`, `limit`,
+`combo_rate`, `combo_modifiers`, `untech_time`, `attack_multiplier`,
+`damage_taken_multiplier`, `weather`, `player_index`; the attack-object
+names of the previous batch now also cover the collision and render views
+that the first pass had to skip.
+
+Oracles: the game builds and every function body is identical to the
+previous relink; the 11 affected units whose sources the game link does
+not compile replay exact.

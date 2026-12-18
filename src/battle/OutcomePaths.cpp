@@ -40,12 +40,12 @@ bool CollisionContext::try_outcome_path_a(
     if (fighter->state_4ea == 0) {
         const unsigned short quantity = static_cast<unsigned short>(
             candidate->calculate_descriptor_scaled_quantity_20());
-        fighter->health_174 -= quantity;
-        if (fighter->health_174 < 1) {
-            fighter->health_174 = 1;
+        fighter->health -= quantity;
+        if (fighter->health < 1) {
+            fighter->health = 1;
         }
         if (candidate->owner_16c->factor_4d4 > 0.0f) {
-            deferred_74[candidate->owner_16c->player_index_334] +=
+            deferred_74[candidate->owner_16c->player_index] +=
                 static_cast<short>(
                     static_cast<short>(quantity) *
                     candidate->owner_16c->factor_4d4);
@@ -53,23 +53,23 @@ bool CollisionContext::try_outcome_path_a(
     }
 
     if (frame->amount_22 != 0) {
-        const short before = fighter->counter_482;
+        const short before = fighter->spirit;
         if ((candidate->prepared_frame_1a4->flags_50 & 0x00400000) != 0) {
-            fighter->counter_482 -= frame->amount_22;
-            fighter->floor_486 = 0x3c;
+            fighter->spirit -= frame->amount_22;
+            fighter->spirit_regen_delay = 0x3c;
         } else if (fighter->select_outcome_path_from_frame_flags(
                        candidate->prepared_frame_1a4->flags_50) == 5) {
-            fighter->counter_482 -=
+            fighter->spirit -=
                 static_cast<short>(candidate->prepared_frame_1a4->amount_22) / 2;
-            fighter->floor_486 = 0x3c;
+            fighter->spirit_regen_delay = 0x3c;
         }
-        if (fighter->counter_482 <= 0 && fighter->counter_482 < before) {
+        if (fighter->spirit <= 0 && fighter->spirit < before) {
             apply_terminal_outcome(candidate, fighter);
             return true;
         }
     }
 
-    candidate->result_180 = 2;
+    candidate->collision_result = 2;
     candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
     candidate->hit_stop = frame->result_2e;
     fighter->hit_stop = frame->result_30;
@@ -80,7 +80,7 @@ bool CollisionContext::try_outcome_path_a(
         candidate->owner_16c->factor_4d0);
     candidate->owner_16c->adjust_capped_counter_558(adjusted_amount);
     if (candidate->owner_16c->scale_4d8 > 0.0f) {
-        deferred_7c[fighter->player_index_334] += static_cast<short>(
+        deferred_7c[fighter->player_index] += static_cast<short>(
             (adjusted_amount / 2) * candidate->owner_16c->scale_4d8);
     }
     update_fighter_facing_from_other_x(fighter);
@@ -102,12 +102,12 @@ bool CollisionContext::try_outcome_path_b(
     if (fighter->state_4ea == 0) {
         const unsigned short quantity = static_cast<unsigned short>(
             candidate->calculate_descriptor_scaled_quantity_20());
-        fighter->health_174 -= quantity;
-        if (fighter->health_174 < 1) {
-            fighter->health_174 = 1;
+        fighter->health -= quantity;
+        if (fighter->health < 1) {
+            fighter->health = 1;
         }
         if (candidate->owner_16c->factor_4d4 > 0.0f) {
-            deferred_74[candidate->owner_16c->player_index_334] +=
+            deferred_74[candidate->owner_16c->player_index] +=
                 static_cast<short>(
                     static_cast<short>(quantity) *
                     candidate->owner_16c->factor_4d4);
@@ -120,20 +120,20 @@ bool CollisionContext::try_outcome_path_b(
         return true;
     }
     if (frame->amount_22 != 0) {
-        const short before = fighter->counter_482;
+        const short before = fighter->spirit;
         if ((candidate->prepared_frame_1a4->flags_50 & 0x00400000) != 0) {
-            fighter->counter_482 -= static_cast<short>(frame->amount_22) * 2;
+            fighter->spirit -= static_cast<short>(frame->amount_22) * 2;
         } else {
-            fighter->counter_482 -= frame->amount_22;
+            fighter->spirit -= frame->amount_22;
         }
-        fighter->floor_486 = 0x3c;
-        if (fighter->counter_482 <= 0 && fighter->counter_482 < before) {
+        fighter->spirit_regen_delay = 0x3c;
+        if (fighter->spirit <= 0 && fighter->spirit < before) {
             apply_terminal_outcome(candidate, fighter);
             return true;
         }
     }
 
-    candidate->result_180 = 2;
+    candidate->collision_result = 2;
     candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
     candidate->hit_stop = frame->result_2e;
     fighter->hit_stop = frame->result_30;
@@ -143,7 +143,7 @@ bool CollisionContext::try_outcome_path_b(
         static_cast<short>(frame->amount_34) *
         candidate->owner_16c->factor_4d0));
     if (candidate->owner_16c->scale_4d8 > 0.0f) {
-        deferred_7c[fighter->player_index_334] += static_cast<short>(
+        deferred_7c[fighter->player_index] += static_cast<short>(
             (static_cast<short>(frame->amount_34) / 2) *
             candidate->owner_16c->scale_4d8);
     }

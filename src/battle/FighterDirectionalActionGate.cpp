@@ -14,7 +14,7 @@ struct FighterDirectionalActionGateView {
     unsigned char unknown_184[0x32e];
     unsigned short gate_4b2;
     unsigned char unknown_4b4[0x04];
-    int state_4b8;
+    int weather;
     unsigned char unknown_4bc[0x1f8];
     int horizontal_input_6b4;
     int vertical_input_6b8;
@@ -29,7 +29,7 @@ typedef char FighterDirectionalActionGate_mode_offset[
 typedef char FighterDirectionalActionGate_gate_offset[
     offsetof(FighterDirectionalActionGateView, gate_4b2) == 0x4b2 ? 1 : -1];
 typedef char FighterDirectionalActionGate_state_offset[
-    offsetof(FighterDirectionalActionGateView, state_4b8) == 0x4b8 ? 1 : -1];
+    offsetof(FighterDirectionalActionGateView, weather) == 0x4b8 ? 1 : -1];
 typedef char FighterDirectionalActionGate_horizontal_offset[
     offsetof(FighterDirectionalActionGateView, horizontal_input_6b4) == 0x6b4 ? 1 : -1];
 typedef char FighterDirectionalActionGate_vertical_offset[
@@ -38,7 +38,7 @@ typedef char FighterDirectionalActionGate_vertical_offset[
 unsigned char FighterDirectionalActionGateView::try_dispatch_directional_action_208_210(
     int option)
 {
-    if (state_4b8 != 10 || gate_4b2 != 0)
+    if (weather != 10 || gate_4b2 != 0)
         return 0;
 
     const int action_mode = collision_result;

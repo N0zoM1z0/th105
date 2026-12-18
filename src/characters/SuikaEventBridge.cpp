@@ -44,7 +44,7 @@ public:
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];
-    SuikaEventView *other_fighter_170;
+    SuikaEventView *opponent;
     unsigned char unknown_174[0x5bc];
     short event_counter_730;
     short event_timer_732;
@@ -61,7 +61,7 @@ public:
 typedef char SuikaEventView_state_13c_offset[
     offsetof(SuikaEventView, current_action) == 0x13c ? 1 : -1];
 typedef char SuikaEventView_other_offset[
-    offsetof(SuikaEventView, other_fighter_170) == 0x170 ? 1 : -1];
+    offsetof(SuikaEventView, opponent) == 0x170 ? 1 : -1];
 typedef char SuikaEventView_event_counter_offset[
     offsetof(SuikaEventView, event_counter_730) == 0x730 ? 1 : -1];
 typedef char SuikaEventView_event_flag_offset[
@@ -178,7 +178,7 @@ unsigned char SuikaEventView::handle_event_bridge(int event_code)
         return false;
 
     case 105: {
-        SuikaEventView *const other = other_fighter_170;
+        SuikaEventView *const other = opponent;
         position_y = 960.0f;
         special_x_740 = other->position_x +
             250 * static_cast<signed char>(other->facing);

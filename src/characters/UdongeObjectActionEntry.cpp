@@ -647,7 +647,7 @@ void UdongeObjectEntryView::initialize_action_entry()
     case 911:
         SELECT();
         if (sequence_index == 0) {
-            field_374 = -atan2_degrees(static_cast<float>(peer_170->position_y + 100.0-position_y), static_cast<float>((peer_170->position_x-position_x)*static_cast<signed char>(facing)));
+            field_374 = -atan2_degrees(static_cast<float>(opponent->position_y + 100.0-position_y), static_cast<float>((opponent->position_x-position_x)*static_cast<signed char>(facing)));
         }
         if (sequence_index == 3) {
             field_12c = random_float(360);

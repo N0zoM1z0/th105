@@ -172,7 +172,7 @@ public:
         spawn(825,x,y,direction,-1,p,3);
     }
     __forceinline void spell_flash(int xoff,double yoff,int outcome) {
-        word_48a=40;event(23);
+        pending_time_stop=40;event(23);
         effect(115,xoff==0?position_x:(xoff<0?position_x-static_cast<float>(-xoff*facing):
                     xoff*facing+position_x),
                position_y+yoff,static_cast<unsigned char>(facing),1);
@@ -242,10 +242,10 @@ public:
     unsigned char byte_47e;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
-    short word_482;
+    short spirit;
     unsigned char unknown_484[0x6];
-    short word_48a;
-    short word_48c;
+    short pending_time_stop;
+    short time_stop;
     short word_48e;
     unsigned char unknown_490[0x18];
     short word_4a8;
@@ -255,9 +255,9 @@ public:
     unsigned char unknown_4b0[0x2];
     short word_4b2;
     unsigned char unknown_4b4[0x4];
-    int field_4b8;
+    int weather;
     unsigned char unknown_4bc[0x4];
-    float field_4c0;
+    float damage_taken_multiplier;
     float field_4c4;
     unsigned char unknown_4c8[0x21];
     unsigned char byte_4e9;
@@ -351,16 +351,16 @@ typedef char check_field_18c[offsetof(TenshiActionStateView,hit_velocity_x)==0x1
 typedef char check_field_190[offsetof(TenshiActionStateView,hit_velocity_y)==0x190?1:-1];
 typedef char check_byte_47e[offsetof(TenshiActionStateView,byte_47e)==0x47e?1:-1];
 typedef char check_byte_47f[offsetof(TenshiActionStateView,byte_47f)==0x47f?1:-1];
-typedef char check_word_482[offsetof(TenshiActionStateView,word_482)==0x482?1:-1];
-typedef char check_word_48a[offsetof(TenshiActionStateView,word_48a)==0x48a?1:-1];
-typedef char check_word_48c[offsetof(TenshiActionStateView,word_48c)==0x48c?1:-1];
+typedef char check_word_482[offsetof(TenshiActionStateView,spirit)==0x482?1:-1];
+typedef char check_word_48a[offsetof(TenshiActionStateView,pending_time_stop)==0x48a?1:-1];
+typedef char check_word_48c[offsetof(TenshiActionStateView,time_stop)==0x48c?1:-1];
 typedef char check_word_48e[offsetof(TenshiActionStateView,word_48e)==0x48e?1:-1];
 typedef char check_word_4a8[offsetof(TenshiActionStateView,word_4a8)==0x4a8?1:-1];
 typedef char check_word_4ac[offsetof(TenshiActionStateView,word_4ac)==0x4ac?1:-1];
 typedef char check_word_4ae[offsetof(TenshiActionStateView,word_4ae)==0x4ae?1:-1];
 typedef char check_word_4b2[offsetof(TenshiActionStateView,word_4b2)==0x4b2?1:-1];
-typedef char check_field_4b8[offsetof(TenshiActionStateView,field_4b8)==0x4b8?1:-1];
-typedef char check_field_4c0[offsetof(TenshiActionStateView,field_4c0)==0x4c0?1:-1];
+typedef char check_field_4b8[offsetof(TenshiActionStateView,weather)==0x4b8?1:-1];
+typedef char check_field_4c0[offsetof(TenshiActionStateView,damage_taken_multiplier)==0x4c0?1:-1];
 typedef char check_field_4c4[offsetof(TenshiActionStateView,field_4c4)==0x4c4?1:-1];
 typedef char check_byte_4e9[offsetof(TenshiActionStateView,byte_4e9)==0x4e9?1:-1];
 typedef char check_byte_4eb[offsetof(TenshiActionStateView,byte_4eb)==0x4eb?1:-1];

@@ -57,7 +57,7 @@ public:
     short frame_duration;
     unsigned char unknown_14e[0x22];
     unsigned char *opponent;
-    short value_174;
+    short health;
     unsigned char unknown_176[0x0a];
     int collision_result;
     unsigned char remaining_hits;
@@ -98,7 +98,7 @@ typedef char ReimuObjectUpdate_followed170_offset[
     offsetof(ReimuObjectActionStateStagingView, opponent) == 0x170 ? 1 : -1];
 
 typedef char ReimuObjectUpdate_value174_offset[
-    offsetof(ReimuObjectActionStateStagingView, value_174) == 0x174 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, health) == 0x174 ? 1 : -1];
 
 typedef char ReimuObjectUpdate_channel111_offset[
     offsetof(ReimuObjectActionStateStagingView, channel_111) == 0x111 ? 1 : -1];

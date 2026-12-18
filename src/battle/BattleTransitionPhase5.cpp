@@ -21,7 +21,7 @@ void CBattleManager::run_transition_phase_5_4724e0()
     Fighter **cursor = reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c;
     for (; i < 2; ++i, ++cursor) {
         if ((*cursor)->terminal_finalize_4eb != 0) {
-            int winner_key = reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->other_fighter_170->record_key_330;
+            int winner_key = reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->opponent->record_key_330;
             loser_key = reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->record_key_330;
             wsprintfA(path, "data/scenario/%s/win.txt", character_key_to_name(winner_key));
             CScenarioData *scenario = reinterpret_cast<CScenarioData *>(
@@ -29,9 +29,9 @@ void CBattleManager::run_transition_phase_5_4724e0()
             scenario->configure(static_cast<CInputManager *>(get_combined_menu_input()));
             scenario->load_story_page_4583e0(path);
             scenario->install_character("win", character_key_to_name(winner_key),
-                reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->other_fighter_170->player_index_334,160,0,160,160,255);
+                reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->opponent->player_index,160,0,160,160,255);
             scenario->install_character("lose", character_key_to_name(loser_key),
-                reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->player_index_334,160,0,160,160,255);
+                reinterpret_cast<PhaseFiveOwnerView *>(this)->fighters_0c[i]->player_index,160,0,160,160,255);
             break;
         }
     }

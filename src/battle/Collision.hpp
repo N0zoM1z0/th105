@@ -74,7 +74,7 @@ struct AttackCandidate {
     unsigned char unknown_174[0x08];
     signed char skill_index;
     unsigned char unknown_17d[0x03];
-    unsigned result_180;
+    unsigned collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185;
     unsigned short hit_stop;
@@ -106,13 +106,13 @@ struct CollisionObject {
     unsigned char unknown_15c[0x10];
     void *owner_16c;
     void *opponent;
-    short value_174;
+    short health;
     unsigned char unknown_176[0x0a];
-    unsigned result_180;
+    unsigned collision_result;
     // Remaining hit budget in the collision pass.
     unsigned char remaining_hits;
     unsigned char unknown_185;
-    unsigned short hitstop_186;
+    unsigned short hit_stop;
     signed char counter_188;
     signed char gate_189;
     unsigned char unknown_18a[0x16];
@@ -128,7 +128,7 @@ typedef char CollisionObject_hit_budget_offsets[
     offsetof(CollisionObject, remaining_hits) == 0x184 &&
     offsetof(CollisionObject, prepared_remaining_hits) == 0x1a0 ? 1 : -1];
 typedef char CollisionObject_hitstop_offset[
-    offsetof(CollisionObject, hitstop_186) == 0x186 ? 1 : -1];
+    offsetof(CollisionObject, hit_stop) == 0x186 ? 1 : -1];
 typedef char CollisionObject_prepared_frame_offset[
     offsetof(CollisionObject, prepared_frame_1a4) == 0x1a4 ? 1 : -1];
 
@@ -169,12 +169,12 @@ struct Fighter {
     unsigned char unknown_13e[0x1a];
     FighterFrame *frame_158;
     unsigned char unknown_15c[0x14];
-    Fighter *other_fighter_170;
-    short health_174;
-    short max_health_176;
+    Fighter *opponent;
+    short health;
+    short max_health;
     int round_damage;
     unsigned char unknown_17c[0x04];
-    unsigned result_180;
+    unsigned collision_result;
     unsigned char unknown_184[0x02];
     unsigned short hit_stop;
     unsigned char unknown_188[0x04];
@@ -184,27 +184,27 @@ struct Fighter {
     short prepared_health;
     unsigned char unknown_19a[0x196];
     int record_key_330;
-    signed char player_index_334;
+    signed char player_index;
     unsigned char unknown_335[0x147];
     short value_47c;
     unsigned char unknown_47e[0x04];
-    short counter_482;
+    short spirit;
     short unknown_484;
-    short floor_486;
+    short spirit_regen_delay;
     short accumulated_counter_488;
-    unsigned short pending_gate_48a;
-    short gate_48c;
+    unsigned short pending_time_stop;
+    short time_stop;
     short blocker_48e;
     unsigned char unknown_490;
-    unsigned char flag_491;
+    unsigned char combo_modifiers;
     unsigned char unknown_492[0x02];
-    float scalar_494;
-    short value_498;
-    short value_49a;
-    short value_49c;
-    short field_49e;
+    float combo_rate;
+    short combo_hits;
+    short combo_damage;
+    short combo_limit;
+    short untech_time;
     short value_4a0;
-    short value_4a2;
+    short limit;
     short field_4a4;
     short field_4a6;
     short gate_4a8;
@@ -212,9 +212,9 @@ struct Fighter {
     short gate_4ac;
     short field_4ae;
     unsigned char unknown_4b0[0x08];
-    int state_4b8;
-    float source_factor_4bc;
-    float target_factor_4c0;
+    int weather;
+    float attack_multiplier;
+    float damage_taken_multiplier;
     float threshold_scale_4c4;
     float source_modifier_4c8;
     float source_modifier_4cc;

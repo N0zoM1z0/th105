@@ -40,7 +40,7 @@ public:
     unsigned char unknown_110[0x2c];
     short current_action;
     unsigned char unknown_13e[0x32];
-    TenshiActionEntryView *other_fighter_170;
+    TenshiActionEntryView *opponent;
     unsigned char unknown_174[0x8];
     unsigned char skill_index;
     unsigned char unknown_17d[0x3];
@@ -86,7 +86,7 @@ typedef char CheckTenshi_field_10c[
 typedef char CheckTenshi_action_id_13c[
     offsetof(TenshiActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckTenshi_other_fighter_170[
-    offsetof(TenshiActionEntryView, other_fighter_170) == 0x170 ? 1 : -1];
+    offsetof(TenshiActionEntryView, opponent) == 0x170 ? 1 : -1];
 typedef char CheckTenshi_field_17c[
     offsetof(TenshiActionEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckTenshi_phase_state_180[

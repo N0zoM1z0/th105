@@ -7,10 +7,10 @@ namespace th105 {
 void UdongeActionStateView::dispatch_action_state_vslot28() {
     word_7a0 = 0;
     word_7a2 = 95;
-    if (word_7ae > 0 && !word_48c) --word_7ae;
+    if (word_7ae > 0 && !time_stop) --word_7ae;
     if (word_7ac > 0) {
         ++word_4ac;
-        if (!word_48c) --word_7ac;
+        if (!time_stop) --word_7ac;
         if (field_7a8 >= 0.5f) {
             field_7a8 = static_cast<float>(field_7a8 - static_cast<double>(0.05f));
             if (field_7a8 <= 0.5f) field_7a8 = 0.5f;
@@ -41,8 +41,8 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
     }
     if (field_7b4 != 0.0f) {
         if (field_7b4 > 4.0f) field_7b4 = 4.0f;
-        field_4bc = static_cast<float>((field_7b4 * static_cast<double>(0.05f) + static_cast<double>(1.05f)) * field_4bc);
-        field_4c0 = static_cast<float>((static_cast<double>(0.975f) - field_7b4 * static_cast<double>(0.025f)) * field_4c0);
+        attack_multiplier = static_cast<float>((field_7b4 * static_cast<double>(0.05f) + static_cast<double>(1.05f)) * attack_multiplier);
+        damage_taken_multiplier = static_cast<float>((static_cast<double>(0.975f) - field_7b4 * static_cast<double>(0.025f)) * damage_taken_multiplier);
         if (field_7b8 % 30 == 0) {
             float p[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(859, 0, 100.0, p, 3);
@@ -72,7 +72,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (word_7a6 <= 235) word_7a6 = static_cast<short>(word_7a6 + 20);
         else word_7a6 = 255;
     }
-    if (hit_stop || opponent->word_48c) return;
+    if (hit_stop || opponent->time_stop) return;
 
     switch (current_action) {
     case 0:
@@ -311,11 +311,11 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
             if (word_734 > 180) word_734 = static_cast<short>(word_734 - 360);
             if (word_734 < -180) word_734 = static_cast<short>(word_734 + 360);
             if (word_734 > 0) {
-                if (!field_4b8) field_740 = static_cast<float>(field_740 + 1.5);
+                if (!weather) field_740 = static_cast<float>(field_740 + 1.5);
                 else field_740 = static_cast<float>(field_740 + 0.5);
             }
             if (word_734 < 0) {
-                if (!field_4b8) field_740 = static_cast<float>(field_740 - 1.5);
+                if (!weather) field_740 = static_cast<float>(field_740 - 1.5);
                 else field_740 = static_cast<float>(field_740 - 0.5);
             }
             velocity_x = static_cast<float>(udonge_cosine(field_740) * field_73c);
@@ -323,7 +323,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
             if (position_y > 680.0f && velocity_y > 0.0f) velocity_y = 0.0f;
             field_73c = static_cast<float>(field_73c + static_cast<double>(0.3f));
             if (field_73c > 12.0f) field_73c = 12.0f;
-            if (!field_4b8) counter(5, 1);
+            if (!weather) counter(5, 1);
             else counter(10, 1);
             field_12c = -field_740;
             if (velocity_x < 0.0f) field_12c = static_cast<float>(180.0 - field_740);
@@ -339,7 +339,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
                     facing,
                     1);
             }
-            if ((!field_6c8 && word_736 > 10) || word_482 <= 0) {
+            if ((!field_6c8 && word_736 > 10) || spirit <= 0) {
                 reset_action_scratch();
                 if (sequence_index == 1 || sequence_index == 2) {
                     if (facing == 1) {

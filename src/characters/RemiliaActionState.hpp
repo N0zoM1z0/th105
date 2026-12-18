@@ -84,15 +84,15 @@ public:
     unsigned char byte_47e;
     unsigned char byte_47f;
     unsigned char pad_480[0xa];
-    short word_48a;
-    short word_48c;
+    short pending_time_stop;
+    short time_stop;
     unsigned char pad_48e[0x1a];
     short word_4a8;
     unsigned char pad_4aa[0x2];
     short word_4ac;
     short word_4ae;
     unsigned char pad_4b0[0x8];
-    int field_4b8;
+    int weather;
     unsigned char pad_4bc[0x149];
     signed char byte_605;
     unsigned char pad_606[0x3];
@@ -349,7 +349,7 @@ public:
         if (entry(3)) { float p[3] = {0.0f, 0.0f, 2.0f}; spawn(826, position_x, position_y, facing, 1, p, 3); velocity_y = -50.0f; phase_counter(50); }
     }
     __forceinline void spell_flash(int xoff, double height, int outcome) {
-        word_48a = 40; event(23);
+        pending_time_stop = 40; event(23);
         effect(115,
             xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
                 : xoff ? static_cast<float>(xoff * facing + static_cast<double>(position_x)) : position_x,
@@ -449,12 +449,12 @@ TH105_REMILIA_CHECK(remaining_hits, 0x184);
 TH105_REMILIA_CHECK(hit_stop, 0x186);
 TH105_REMILIA_CHECK(byte_47e, 0x47e);
 TH105_REMILIA_CHECK(byte_47f, 0x47f);
-TH105_REMILIA_CHECK(word_48a, 0x48a);
-TH105_REMILIA_CHECK(word_48c, 0x48c);
+TH105_REMILIA_CHECK(pending_time_stop, 0x48a);
+TH105_REMILIA_CHECK(time_stop, 0x48c);
 TH105_REMILIA_CHECK(word_4a8, 0x4a8);
 TH105_REMILIA_CHECK(word_4ac, 0x4ac);
 TH105_REMILIA_CHECK(word_4ae, 0x4ae);
-TH105_REMILIA_CHECK(field_4b8, 0x4b8);
+TH105_REMILIA_CHECK(weather, 0x4b8);
 TH105_REMILIA_CHECK(byte_605, 0x605);
 TH105_REMILIA_CHECK(byte_609, 0x609);
 TH105_REMILIA_CHECK(byte_60a, 0x60a);

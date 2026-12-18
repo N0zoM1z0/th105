@@ -114,7 +114,7 @@ void Fighter::initialize_fighter_spell_resources()
         second_loader_extent);
 
     CSprite *const sprite = &face->sprite_04;
-    if (player_index_334 == 1) {
+    if (player_index == 1) {
         sprite->scale_x_88 = -1.0f;
         sprite->scale_y_8c = 1.0f;
     }
@@ -142,7 +142,7 @@ void Fighter::initialize_fighter_spell_resources()
     reinterpret_cast<FighterCutinResource *>(
         reinterpret_cast<unsigned char *>(this) + 0x3d0)->load_for_character(
             record_key_330,
-            static_cast<signed char>(player_index_334));
+            static_cast<signed char>(player_index));
 }
 
 } // namespace th105

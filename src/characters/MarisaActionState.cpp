@@ -91,7 +91,7 @@ namespace th105 {
             dispatch_character_wave_handle(0);
         }
         __forceinline void spell_flash(int xoff,double height,int window) {
-            word_48a=40;
+            pending_time_stop=40;
             event(23);
             effect(115,static_cast<float>(xoff<0?position_x-static_cast<float>(-xoff*signed_facing()):xoff*signed_facing()+static_cast<double>(position_x)),static_cast<float>(position_y+height),static_cast<unsigned char>(facing),1);
             sequence_window(0,window,60);
@@ -226,17 +226,17 @@ namespace th105 {
         unsigned char byte_47e;
         unsigned char byte_47f;
         unsigned char pad_480[0x2];
-        short word_482;
+        short spirit;
         unsigned char pad_484[0x6];
-        short word_48a;
-        short word_48c;
+        short pending_time_stop;
+        short time_stop;
         unsigned char pad_48e[0x1a];
         short word_4a8;
         unsigned char pad_4aa[0x2];
         short word_4ac;
         short word_4ae;
         unsigned char pad_4b0[0x8];
-        int field_4b8;
+        int weather;
         unsigned char pad_4bc[0x14d];
         signed char byte_609;
         unsigned char pad_60a[0x1];
@@ -309,13 +309,13 @@ namespace th105 {
     typedef char check_word_186[offsetof(MarisaActionStateView,hit_stop)==0x186?1:-1];
     typedef char check_byte_47e[offsetof(MarisaActionStateView,byte_47e)==0x47e?1:-1];
     typedef char check_byte_47f[offsetof(MarisaActionStateView,byte_47f)==0x47f?1:-1];
-    typedef char check_word_482[offsetof(MarisaActionStateView,word_482)==0x482?1:-1];
-    typedef char check_word_48a[offsetof(MarisaActionStateView,word_48a)==0x48a?1:-1];
-    typedef char check_word_48c[offsetof(MarisaActionStateView,word_48c)==0x48c?1:-1];
+    typedef char check_word_482[offsetof(MarisaActionStateView,spirit)==0x482?1:-1];
+    typedef char check_word_48a[offsetof(MarisaActionStateView,pending_time_stop)==0x48a?1:-1];
+    typedef char check_word_48c[offsetof(MarisaActionStateView,time_stop)==0x48c?1:-1];
     typedef char check_word_4a8[offsetof(MarisaActionStateView,word_4a8)==0x4a8?1:-1];
     typedef char check_word_4ac[offsetof(MarisaActionStateView,word_4ac)==0x4ac?1:-1];
     typedef char check_word_4ae[offsetof(MarisaActionStateView,word_4ae)==0x4ae?1:-1];
-    typedef char check_field_4b8[offsetof(MarisaActionStateView,field_4b8)==0x4b8?1:-1];
+    typedef char check_field_4b8[offsetof(MarisaActionStateView,weather)==0x4b8?1:-1];
     typedef char check_byte_609[offsetof(MarisaActionStateView,byte_609)==0x609?1:-1];
     typedef char check_byte_60b[offsetof(MarisaActionStateView,byte_60b)==0x60b?1:-1];
     typedef char check_byte_60f[offsetof(MarisaActionStateView,byte_60f)==0x60f?1:-1];
@@ -478,7 +478,7 @@ namespace th105 {
             if(current_action>153 && current_action<158)spawn_offset(998,57,60.0,0,0);
             if(current_action==158)spawn_offset(998,57,100.0,0,0);
         }
-        if(hit_stop || peer()->word_48c)return;
+        if(hit_stop || peer()->time_stop)return;
         switch(current_action){
         case 0:
             landing();
@@ -878,11 +878,11 @@ namespace th105 {
                     if (word_734 > 180) word_734 -= 360;
                     if (word_734 < -180) word_734 += 360;
                     if (word_734 > 0) {
-                        if (field_4b8 == 0) field_740 = static_cast<float>(field_740 + 1.5);
+                        if (weather == 0) field_740 = static_cast<float>(field_740 + 1.5);
                         else field_740 = static_cast<float>(field_740 + 0.5);
                     }
                     if (word_734 < 0) {
-                        if (field_4b8 == 0) field_740 = static_cast<float>(field_740 - 1.5);
+                        if (weather == 0) field_740 = static_cast<float>(field_740 - 1.5);
                         else field_740 = static_cast<float>(field_740 - 0.5);
                     }
                     velocity_x = marisa_cosine(field_740) * field_73c;
@@ -890,7 +890,7 @@ namespace th105 {
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                     field_73c = static_cast<float>(field_73c + static_cast<double>(0.3f));
                     if (field_73c > 12.0f) field_73c = 12.0f;
-                    if (field_4b8 == 0) counter(5, 1);
+                    if (weather == 0) counter(5, 1);
                     else counter(10, 1);
                     field_12c = -field_740;
                     if (velocity_x < 0.0) field_12c = 180.0 - field_740;
@@ -901,8 +901,8 @@ namespace th105 {
                     if (sequence_time % 5 == 1) {
                         effect(125,                         marisa_cosine(field_740) * 100.0 * facing + position_x,                         marisa_sine(field_740) * 100.0 + position_y + 100.0,                         facing, 1);
                     }
-                    if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
-                        if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
+                    if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
+                        if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
                             reset_action_scratch();
                             if (sequence_index == 1 || sequence_index == 2) {
                                 if (facing == 1) {
@@ -3261,7 +3261,7 @@ namespace th105 {
             }
             if(advance())set_action_and_finalize(0);
             if(!sequence_index && !frame_timer && frame_index==2){
-                word_48a=40;
+                pending_time_stop=40;
                 event(23);
                 sequence_window(0,2,60);
                 secondary_cycle();
@@ -3319,7 +3319,7 @@ namespace th105 {
             }
             if(advance())set_action_and_finalize(0);
             if(!sequence_index && !frame_timer && frame_index==3){
-                word_48a=40;
+                pending_time_stop=40;
                 event(23);
                 sequence_window(0,3,60);
                 secondary_cycle();
@@ -3370,7 +3370,7 @@ namespace th105 {
                     0.0f,0.0f,1.0f
                 };
                 spawn_offset(858,0,0.0,p,3);
-                word_48a=40;
+                pending_time_stop=40;
                 event(23);
                 sequence_window(0,5,60);
                 secondary_cycle();
@@ -3500,7 +3500,7 @@ namespace th105 {
                 return;
             }
             if(!sequence_index && frame_index==2 && !frame_timer){
-                word_48a=40;
+                pending_time_stop=40;
                 event(23);
                 effect(115,static_cast<float>(position_x-20*signed_facing()),static_cast<float>(position_y+80.0),static_cast<unsigned char>(facing),1);
                 sequence_window(0,1,60);
@@ -3530,7 +3530,7 @@ namespace th105 {
                     dispatch_character_wave_handle(7);
                 }
                 if(!sequence_index && frame_index==3 && !frame_timer){
-                    word_48a=40;
+                    pending_time_stop=40;
                     event(23);
                     effect(115,static_cast<float>(position_x-22*signed_facing()),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1);
                     sequence_window(0,1,60);

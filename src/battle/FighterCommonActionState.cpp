@@ -75,8 +75,8 @@ public:
     unsigned char reserved_14e[0x330];
     unsigned char byte_47e;
     unsigned char reserved_47f[3];
-    short counter_482;
-    short word_484;
+    short spirit;
+    short max_spirit;
     unsigned char reserved_486[2];
     short word_488;
     unsigned char reserved_48a[6];
@@ -1177,7 +1177,7 @@ LABEL_357:
         resolve_stage_surface_landing_transition();
         if ( sequence_index != 1 )
           goto LABEL_522;
-        if ( word_484 < 1000 )
+        if ( max_spirit < 1000 )
         {
           v46 = word_488;
           if (v46 < 4800) {
@@ -1202,10 +1202,10 @@ LABEL_522:
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
           {
             dispatch_indexed_event_member(0x38u);
-            counter_482 += 1000;
-            v48 = word_484;
-            if ( counter_482 >= v48 )
-              counter_482 = v48;
+            spirit += 1000;
+            v48 = max_spirit;
+            if ( spirit >= v48 )
+              spirit = v48;
           }
         }
         break;

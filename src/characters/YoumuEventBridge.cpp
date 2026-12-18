@@ -42,7 +42,7 @@ public:
     EventSubobject130 event_subobject_130;
     short current_action;
     unsigned char unknown_13e[0x32];
-    YoumuEventView *other_fighter_170;
+    YoumuEventView *opponent;
     unsigned char unknown_174[0x5bc];
     short event_counter_730;
     short event_timer_732;
@@ -56,7 +56,7 @@ public:
 typedef char YoumuEventView_state_13c_offset[
     offsetof(YoumuEventView, current_action) == 0x13c ? 1 : -1];
 typedef char YoumuEventView_other_offset[
-    offsetof(YoumuEventView, other_fighter_170) == 0x170 ? 1 : -1];
+    offsetof(YoumuEventView, opponent) == 0x170 ? 1 : -1];
 typedef char YoumuEventView_event_counter_offset[
     offsetof(YoumuEventView, event_counter_730) == 0x730 ? 1 : -1];
 typedef char YoumuEventView_event_flag_offset[
@@ -165,7 +165,7 @@ unsigned char YoumuEventView::handle_event_bridge(int event_code)
         return false;
 
     case 105: {
-        YoumuEventView *const other = other_fighter_170;
+        YoumuEventView *const other = opponent;
         position_y = 960.0f;
         position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);

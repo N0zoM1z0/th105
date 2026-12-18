@@ -127,9 +127,9 @@ void Fighter::initialize_fighter_battle_state()
     initialize_fighter_phase_631e0(this);
 
     position_x = static_cast<float>(
-        (player_index_334 == 1) * 320.0 + 480.0);
+        (player_index == 1) * 320.0 + 480.0);
     facing = static_cast<unsigned char>(
-        1 - (player_index_334 == 1) * 2);
+        1 - (player_index == 1) * 2);
     position_y = 0.0f;
     velocity_x = 0.0f;
     velocity_y = 0.0f;
@@ -146,21 +146,21 @@ void Fighter::initialize_fighter_battle_state()
 
     hit_stop = 0;
     store_word(this, 0x48a, 0);
-    gate_48c = 0;
+    time_stop = 0;
     gate_4a8 = 0;
     gate_4aa = 0;
     gate_4ac = 0;
     field_4ae = 0;
     store_word(this, 0x4b0, 0);
     store_word(this, 0x4b2, 0);
-    state_4b8 = g_weather;
-    max_health_176 = 10000;
-    health_174 = 10000;
+    weather = g_weather;
+    max_health = 10000;
+    health = 10000;
     value_47c = 10000;
     blocker_48e = 0;
-    field_49e = 0;
+    untech_time = 0;
     value_4a0 = 0;
-    value_4a2 = 0;
+    limit = 0;
     field_4a6 = 0;
     field_4a4 = 0;
     unknown_490 = 0;
@@ -170,17 +170,17 @@ void Fighter::initialize_fighter_battle_state()
     store_word(this, 0x4b4, 0);
     counter_558 = 0;
     unknown_484 = 1000;
-    counter_482 = 1000;
-    floor_486 = 0;
-    scalar_494 = 1.0f;
+    spirit = 1000;
+    spirit_regen_delay = 0;
+    combo_rate = 1.0f;
     store_word(this, 0x488, 0);
     store_word(this, 0x6a0, 0);
-    source_factor_4bc = 1.0f;
-    value_498 = 0;
-    target_factor_4c0 = 1.0f;
-    value_49a = 0;
+    attack_multiplier = 1.0f;
+    combo_hits = 0;
+    damage_taken_multiplier = 1.0f;
+    combo_damage = 0;
     threshold_scale_4c4 = 1.0f;
-    flag_491 = 0;
+    combo_modifiers = 0;
     source_modifier_4c8 = 1.0f;
     gate_4e4 = 0;
     source_modifier_4cc = 1.0f;
@@ -189,7 +189,7 @@ void Fighter::initialize_fighter_battle_state()
     gate_4e6 = 0;
     unknown_4e7 = 0;
     factor_4d4 = 0.0f;
-    value_49c = 0;
+    combo_limit = 0;
     scale_4d8 = 0.0f;
     x_scale_4dc = 1.0f;
     y_scale_4e0 = 1.0f;
@@ -198,7 +198,7 @@ void Fighter::initialize_fighter_battle_state()
     std::memset(scalar_modifier_table_604, 0, sizeof(scalar_modifier_table_604));
 
     unknown_184[0] = 0;
-    result_180 = 0;
+    collision_result = 0;
     reinterpret_cast<AnimationSequenceObjectView *>(this)
         ->set_action_and_finalize(0);
     state_4ea = 0;
@@ -234,7 +234,7 @@ void Fighter::initialize_fighter_battle_state()
         const int first_id = front->record_id_00;
         SpellRecordView *record =
             lookup->find_local_then_common_spell_record(first_id);
-        health_174 = max_health_176 = record->value_1e;
+        health = max_health = record->value_1e;
         store_byte(this, 0x6a2, 0);
 
         front = checked_front_sequence_slot(&sequence_controller_55c);

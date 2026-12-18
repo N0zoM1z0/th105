@@ -35,14 +35,14 @@ void Fighter::dispatch_indexed_sequence_window_45c8b0(
         sequence.begin() + relative_index;
 
     int category = static_cast<unsigned short>((*iterator).field_02);
-    category -= state_4b8 == 2 ? 1 : 0;
+    category -= weather == 2 ? 1 : 0;
 
     signed char erase_count;
     if (category < 1) {
         erase_count = 1;
     } else {
         erase_count = static_cast<signed char>(
-            (*iterator).field_02 - (state_4b8 == 2 ? 1 : 0));
+            (*iterator).field_02 - (weather == 2 ? 1 : 0));
     }
 
     if ((*iterator).record_id_00 >= 200) {
@@ -51,7 +51,7 @@ void Fighter::dispatch_indexed_sequence_window_45c8b0(
             ->reset_and_set_color();
     }
 
-    player_indexed_callback_at(player_index_334)
+    player_indexed_callback_at(player_index)
         ->invoke_indexed_record((*iterator).record_id_00, source_token);
 
     for (signed char erased = 0;

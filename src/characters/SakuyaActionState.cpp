@@ -100,17 +100,17 @@ namespace th105 {
         unsigned char byte_47e;
         unsigned char byte_47f;
         unsigned char pad_480[0x2];
-        short word_482;
+        short spirit;
         unsigned char pad_484[0x6];
-        short word_48a;
-        short word_48c;
+        short pending_time_stop;
+        short time_stop;
         unsigned char pad_48e[0x1a];
         short word_4a8;
         unsigned char pad_4aa[0x2];
         short word_4ac;
         short word_4ae;
         unsigned char pad_4b0[0x8];
-        int field_4b8;
+        int weather;
         unsigned char pad_4bc[0x149];
         signed char byte_605;
         signed char byte_606;
@@ -179,13 +179,13 @@ namespace th105 {
     typedef char check_word_186[offsetof(SakuyaActionStateView,hit_stop)==0x186?1:-1];
     typedef char check_byte_47e[offsetof(SakuyaActionStateView,byte_47e)==0x47e?1:-1];
     typedef char check_byte_47f[offsetof(SakuyaActionStateView,byte_47f)==0x47f?1:-1];
-    typedef char check_word_482[offsetof(SakuyaActionStateView,word_482)==0x482?1:-1];
-    typedef char check_word_48a[offsetof(SakuyaActionStateView,word_48a)==0x48a?1:-1];
-    typedef char check_word_48c[offsetof(SakuyaActionStateView,word_48c)==0x48c?1:-1];
+    typedef char check_word_482[offsetof(SakuyaActionStateView,spirit)==0x482?1:-1];
+    typedef char check_word_48a[offsetof(SakuyaActionStateView,pending_time_stop)==0x48a?1:-1];
+    typedef char check_word_48c[offsetof(SakuyaActionStateView,time_stop)==0x48c?1:-1];
     typedef char check_word_4a8[offsetof(SakuyaActionStateView,word_4a8)==0x4a8?1:-1];
     typedef char check_word_4ac[offsetof(SakuyaActionStateView,word_4ac)==0x4ac?1:-1];
     typedef char check_word_4ae[offsetof(SakuyaActionStateView,word_4ae)==0x4ae?1:-1];
-    typedef char check_field_4b8[offsetof(SakuyaActionStateView,field_4b8)==0x4b8?1:-1];
+    typedef char check_field_4b8[offsetof(SakuyaActionStateView,weather)==0x4b8?1:-1];
     typedef char check_byte_605[offsetof(SakuyaActionStateView,byte_605)==0x605?1:-1];
     typedef char check_byte_606[offsetof(SakuyaActionStateView,byte_606)==0x606?1:-1];
     typedef char check_byte_607[offsetof(SakuyaActionStateView,byte_607)==0x607?1:-1];
@@ -228,7 +228,7 @@ namespace th105 {
 #define AIM_KNIVES_TAIL() do {float dx=(opponent->position_x-position_x)*facing;field_744=-sakuya_atan(opponent->position_y-position_y,dx);if(field_744<-10.0)field_744=-10.0;if(field_744>10.0)field_744=10.0;{word_730=1;counter(200,45);return;}}while(0)
 #define AIM_KNIVES_HIGH() do {float dx=(opponent->position_x-position_x)*facing;field_744=-sakuya_atan(opponent->position_y-position_y,dx);if(field_744<40.0)field_744=40.0;if(field_744>60.0)field_744=60.0;word_730=1;counter(200,45);}while(0)
 #define AIM_KNIVES_HIGH_TAIL() do {float dx=(opponent->position_x-position_x)*facing;field_744=-sakuya_atan(opponent->position_y-position_y,dx);if(field_744<40.0)field_744=40.0;if(field_744>60.0)field_744=60.0;{word_730=1;counter(200,45);return;}}while(0)
-#define SPELL_FLASH(x,y,cost) do {word_48a=40;word_7a4=0;word_7a6=0;event(23);effect(115,x,y,static_cast<unsigned char>(facing),1);sequence_window(0,cost,60);secondary_cycle();}while(0)
+#define SPELL_FLASH(x,y,cost) do {pending_time_stop=40;word_7a4=0;word_7a6=0;event(23);effect(115,x,y,static_cast<unsigned char>(facing),1);sequence_window(0,cost,60);secondary_cycle();}while(0)
 #define MOTION reinterpret_cast<SakuyaActionScratch *>(reinterpret_cast<unsigned char *>(this)+4)
 #define ENTRY(n) (sequence_time==0&&frame_timer==0&&frame_index==0&&sequence_index==(n))
 #define FRAME(n,f) (sequence_index==(n)&&frame_timer==0&&frame_index==(f))
@@ -249,7 +249,7 @@ namespace th105 {
         if(word_7a6>0) {
             if(opponent->health<=0||health<=0||sakuya_state_13c_in_32_95(this))word_7a6=0;
             if(current_action>=600&&current_action<=689&&(current_action!=601||sequence_index<4))word_7a6=0;
-            if(!(word_7a6%2))word_48a=1;
+            if(!(word_7a6%2))pending_time_stop=1;
             --word_7a6;
         }
         if(word_7a4>0) {
@@ -263,12 +263,12 @@ namespace th105 {
             }
             word_4a8=2;
             word_4ac=2;
-            word_48a=2;
+            pending_time_stop=2;
             opponent->color_mode=1;
             --word_7a4;
             if(word_7a4<=0)opponent->color_mode=0;
         }
-        if(hit_stop||opponent->word_48c)return;
+        if(hit_stop||opponent->time_stop)return;
         switch(current_action) {
             case 0:
             {
@@ -727,11 +727,11 @@ namespace th105 {
                     if (word_734 > 180) word_734 -= 360;
                     if (word_734 < -180) word_734 += 360;
                     if (word_734 > 0) {
-                        if (field_4b8 == 0) field_740 = static_cast<float>(field_740 + 1.0);
+                        if (weather == 0) field_740 = static_cast<float>(field_740 + 1.0);
                         else field_740 = static_cast<float>(field_740 + 0.5);
                     }
                     if (word_734 < 0) {
-                        if (field_4b8 == 0) field_740 = static_cast<float>(field_740 - 1.0);
+                        if (weather == 0) field_740 = static_cast<float>(field_740 - 1.0);
                         else field_740 = static_cast<float>(field_740 - 0.5);
                     }
                     velocity_x = sakuya_cosine(field_740) * field_73c;
@@ -739,7 +739,7 @@ namespace th105 {
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                     field_73c = static_cast<float>(field_73c + static_cast<double>(0.3f));
                     if (field_73c > 12.0f) field_73c = 12.0f;
-                    if (field_4b8 == 0) counter(5, 1);
+                    if (weather == 0) counter(5, 1);
                     else counter(10, 1);
                     field_12c = -field_740;
                     if (velocity_x < 0.0) field_12c = 180.0 - field_740;
@@ -750,8 +750,8 @@ namespace th105 {
                     if (sequence_time % 5 == 1) {
                         effect(125,                         sakuya_cosine(field_740) * 100.0 * facing + position_x,                         sakuya_sine(field_740) * 100.0 + position_y + 100.0,                         facing, 1);
                     }
-                    if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
-                        if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
+                    if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
+                        if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
                             MOTION->reset();
                             if (sequence_index == 1 || sequence_index == 2) {
                                 if (facing == 1) {
@@ -3208,7 +3208,7 @@ namespace th105 {
                         0.0f,20.0f,2.0f
                     };
                     spawn(818,position_x,position_y+200.0,1,1,request,3);
-                    word_48a=60;
+                    pending_time_stop=60;
                     next_sequence_block();
                     dispatch_character_wave_handle(16);
                 }
@@ -3250,7 +3250,7 @@ namespace th105 {
                         0.0f,20.0f,2.0f
                     };
                     spawn(818,position_x,position_y+200.0,1,1,request,3);
-                    word_48a=60;
+                    pending_time_stop=60;
                     next_sequence_block();
                     dispatch_character_wave_handle(16);
                 }
@@ -3483,7 +3483,7 @@ namespace th105 {
                     };
                     spawn(854,640.0f,480.0f,1,-2,request,3);
                     dispatch_character_wave_handle(53);
-                    word_48a=40;
+                    pending_time_stop=40;
                     word_7a4=300;
                 }
                 return;
@@ -3627,7 +3627,7 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(sequence_time)return;
                 if(!frame_timer&&!frame_index&&sequence_index==2) {
-                    word_48a=40;
+                    pending_time_stop=40;
                     event(23);
                     effect(115,26*facing+position_x,position_y+88.0,static_cast<unsigned char>(facing),1);
                     sequence_window(0,4,60);

@@ -17,7 +17,7 @@ struct CpuActionPolicyView {
     unsigned char unknown_105[0x37];
     short current_action;
     unsigned char unknown_13e[0x32];
-    CpuActionPolicyView *other_fighter_170;
+    CpuActionPolicyView *opponent;
     unsigned char unknown_174[0x0c];
     unsigned collision_result;
     unsigned char unknown_184[0x3d6];

@@ -73,7 +73,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
     if ((field_int(this, 0x724) & 0x20) == 0 ||
         field_byte(this, 0x75a) != 0 ||
         current_action < 150 || current_action > 157 ||
-        (unknown_484 < 200 && state_4b8 != 0)) {
+        (unknown_484 < 200 && weather != 0)) {
         return 0;
     }
 
@@ -85,7 +85,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
             if (product < 0) {
                 initialize_fighter_phase_631e0(this);
                 set_fighter_action(this, 222);
-                if (state_4b8 != 0) {
+                if (weather != 0) {
                     consume_counter_484_steps(1);
                     return 1;
                 }
@@ -97,7 +97,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
         }
         initialize_fighter_phase_631e0(this);
         set_fighter_action(this, 220);
-        if (state_4b8 != 0) {
+        if (weather != 0) {
             consume_counter_484_steps(1);
         }
 positive_success:
@@ -112,7 +112,7 @@ positive_success:
         set_fighter_action(this, 224);
     }
 
-    if (state_4b8 != 0) {
+    if (weather != 0) {
         consume_counter_484_steps(1);
     }
     return 1;
@@ -123,13 +123,13 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_225_226()
     if ((field_int(this, 0x724) & 0x20) != 0 &&
         field_byte(this, 0x75a) == 0 &&
         current_action == 158 &&
-        (unknown_484 >= 200 || state_4b8 == 0)) {
+        (unknown_484 >= 200 || weather == 0)) {
         int const product =
             static_cast<signed char>(facing) * field_6b4;
         if (product > 0) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 226);
-            if (state_4b8 != 0) {
+            if (weather != 0) {
                 consume_counter_484_steps(1);
             }
             return 1;
@@ -137,7 +137,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_225_226()
 
         initialize_fighter_phase_631e0(this);
         set_fighter_action(this, 225);
-        if (state_4b8 != 0) {
+        if (weather != 0) {
             consume_counter_484_steps(1);
         }
         return 1;
@@ -150,7 +150,7 @@ void Fighter::set_action_and_finalize_command(
     int window_value)
 {
     if (window_value >= 10) {
-        flag_491 |= 0x10;
+        combo_modifiers |= 0x10;
     }
     set_fighter_action(this, action_id);
     initialize_fighter_phase_631e0(this);
@@ -177,7 +177,7 @@ unsigned char Fighter::try_dispatch_threshold_gated_actions_208_210(
         (window_value <= lookup_command_gate_value(208) ||
          bypass_window_gate != 0)) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 208);
@@ -194,7 +194,7 @@ unsigned char Fighter::try_dispatch_threshold_gated_actions_208_210(
         (window_value <= lookup_command_gate_value(209) ||
          bypass_window_gate != 0)) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 209);
@@ -211,7 +211,7 @@ unsigned char Fighter::try_dispatch_threshold_gated_actions_208_210(
         (window_value <= lookup_command_gate_value(210) ||
          bypass_window_gate != 0)) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 210);
@@ -233,7 +233,7 @@ unsigned char Fighter::try_dispatch_mirrored_gate_actions_200_201(
         current_action != 204 &&
         window_value <= lookup_command_gate_value(200)) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 200);
@@ -249,7 +249,7 @@ unsigned char Fighter::try_dispatch_mirrored_gate_actions_200_201(
         (window_value <= lookup_command_gate_value(201) ||
          action_201_override != 0)) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 201);
@@ -283,7 +283,7 @@ unsigned char Fighter::try_dispatch_action_202(
     }
 
     short const state = current_action;
-    if ((state <= 299 || result_180 == 0 || result_180 == 3) &&
+    if ((state <= 299 || collision_result == 0 || collision_result == 3) &&
         state >= 300) {
         return 0;
     }
@@ -320,7 +320,7 @@ unsigned char Fighter::try_dispatch_action_203(
     }
 
     short const state = current_action;
-    if ((state <= 299 || result_180 == 0 || result_180 == 3) &&
+    if ((state <= 299 || collision_result == 0 || collision_result == 3) &&
         state >= 300) {
         return 0;
     }
@@ -344,7 +344,7 @@ unsigned char Fighter::try_dispatch_action_214_with_direction_angle(
         (!(velocity_y <= 0.0f) && !(position_y > 100.0)) ||
         (window_value > lookup_command_gate_value(214) &&
          bypass_window_gate == 0) ||
-        ((current_action <= 299 || result_180 == 0 || result_180 == 3) &&
+        ((current_action <= 299 || collision_result == 0 || collision_result == 3) &&
          current_action >= 300)) {
         return 0;
     }
@@ -410,7 +410,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
         sequence_controller_55c.entry_at_checked(0)->record_id_00 >= 100 &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 <= 199) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 690);
@@ -424,7 +424,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     if (window_value <= found->field_10 &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 0) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 691);
@@ -438,7 +438,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     if (window_value <= found->field_10 &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 1) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 695);
@@ -449,7 +449,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     if (window_value <= lookup_command_gate_value(696) &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 2) {
         if (current_action >= 150 && current_action <= 157 &&
-            ((current_action > 299 && result_180 != 0 && result_180 != 3) ||
+            ((current_action > 299 && collision_result != 0 && collision_result != 3) ||
                 current_action < 300)) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 696);
@@ -460,7 +460,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     if (window_value <= lookup_command_gate_value(692) &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 3) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 692);
@@ -471,7 +471,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     if (window_value <= lookup_command_gate_value(693) &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 4) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 693);
@@ -482,7 +482,7 @@ unsigned char Fighter::try_dispatch_front_word_actions_690_696(
     if (window_value <= lookup_command_gate_value(694) &&
         sequence_controller_55c.entry_at_checked(0)->record_id_00 == 5) {
         short const state = current_action;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
+        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 694);

@@ -43,7 +43,7 @@ public:
     EventSubobject130 event_subobject_130;
     short current_action;
     unsigned char unknown_13e[0x32];
-    RemiliaEventView *other_fighter_170;
+    RemiliaEventView *opponent;
     unsigned char unknown_174[0x5bc];
     short event_counter_730;
     short event_timer_732;
@@ -57,7 +57,7 @@ public:
 typedef char RemiliaEventView_state_13c_offset[
     offsetof(RemiliaEventView, current_action) == 0x13c ? 1 : -1];
 typedef char RemiliaEventView_other_offset[
-    offsetof(RemiliaEventView, other_fighter_170) == 0x170 ? 1 : -1];
+    offsetof(RemiliaEventView, opponent) == 0x170 ? 1 : -1];
 typedef char RemiliaEventView_event_counter_offset[
     offsetof(RemiliaEventView, event_counter_730) == 0x730 ? 1 : -1];
 typedef char RemiliaEventView_event_flag_offset[
@@ -172,7 +172,7 @@ unsigned char RemiliaEventView::handle_event_bridge(int event_code)
         return false;
 
     case 105: {
-        RemiliaEventView *const other = other_fighter_170;
+        RemiliaEventView *const other = opponent;
         position_y = 960.0f;
         position_x = other->position_x +
             250 * static_cast<signed char>(other->facing);

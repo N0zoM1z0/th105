@@ -46,7 +46,7 @@ void YukariControlModeView::update_control_mode()
             return;
         }
         if (word_76a == 1) {
-            if (opponent->health_174 > 0) {
+            if (opponent->health > 0) {
                 if (READY) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(710);
@@ -98,7 +98,7 @@ void YukariControlModeView::update_control_mode()
             }
         }
         if (word_7be > 0) {
-            if (owner_fighter->health_174 <= 0)
+            if (owner_fighter->health <= 0)
                 word_7be = 0;
             int period;
             switch (g_battle_difficulty) {
@@ -128,7 +128,7 @@ void YukariControlModeView::update_control_mode()
             return;
         }
         if (word_76a == 1) {
-            if (opponent->health_174 > 0 && READY) {
+            if (opponent->health > 0 && READY) {
                 face_opponent_and_flip_horizontal_velocity();
                 if (facing == 1) {
                     if (position_x < 180.0f) {
@@ -231,7 +231,7 @@ void YukariControlModeView::update_control_mode()
     case 13:
     case 14:
     case 15:
-        if (health_174 <= max_health_176 * static_cast<double>(0.33f)) {
+        if (health <= max_health * static_cast<double>(0.33f)) {
             if (word_7c2 <= 0) {
                 switch (g_battle_difficulty) {
                 case 3: word_7c2 = 60; break;
@@ -299,7 +299,7 @@ void YukariControlModeView::update_control_mode()
         }
         if (word_76a == 1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            if (health_174 <= max_health_176 * static_cast<double>(0.33f)) {
+            if (health <= max_health * static_cast<double>(0.33f)) {
                 ++word_76e;
                 word_76a = 2;
                 set_action(741);

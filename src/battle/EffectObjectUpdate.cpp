@@ -277,7 +277,7 @@ void EffectObjectUpdateView::update_659aa0()
         if (action==112) rotation_z+=1.0; else rotation_z-=1.0;
         scale_x-=0.3f; scale_y-=0.3f;
         if (scale_x<1.0) { scale_x=1.0f; scale_y=1.0f; }
-        if (frame_index==0 && (context->value_4a2<100 || context->current_action==99)) {
+        if (frame_index==0 && (context->limit<100 || context->current_action==99)) {
             frame_index=1; frame_timer=0; return;
         }
         if (frame_index==1) {

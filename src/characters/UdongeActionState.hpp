@@ -190,7 +190,7 @@ public:
         p[2] = 5.0f; spawn_offset(826, 0, 100.0, p, 3);
     }
     __forceinline void spell_flash(int xoff, double height, int window) {
-        word_48a = 40; event(23);
+        pending_time_stop = 40; event(23);
         effect(
             115,
             xoff < 0 ? static_cast<float>(position_x - (-xoff * static_cast<signed char>(facing)))
@@ -251,19 +251,19 @@ public:
     signed char byte_47e;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
-    short word_482;
+    short spirit;
     unsigned char unknown_484[0x6];
-    short word_48a;
-    short word_48c;
+    short pending_time_stop;
+    short time_stop;
     unsigned char unknown_48e[0x1a];
     short word_4a8;
     unsigned char unknown_4aa[0x2];
     short word_4ac;
     short word_4ae;
     unsigned char unknown_4b0[0x8];
-    int field_4b8;
-    float field_4bc;
-    float field_4c0;
+    int weather;
+    float attack_multiplier;
+    float damage_taken_multiplier;
     unsigned char unknown_4c4[0x142];
     signed char byte_606;
     unsigned char unknown_607[0x3];
@@ -331,15 +331,15 @@ typedef char check_udonge_byte_184[offsetof(UdongeActionStateView, remaining_hit
 typedef char check_udonge_word_186[offsetof(UdongeActionStateView, hit_stop) == 0x186 ? 1 : -1];
 typedef char check_udonge_byte_47e[offsetof(UdongeActionStateView, byte_47e) == 0x47e ? 1 : -1];
 typedef char check_udonge_byte_47f[offsetof(UdongeActionStateView, byte_47f) == 0x47f ? 1 : -1];
-typedef char check_udonge_word_482[offsetof(UdongeActionStateView, word_482) == 0x482 ? 1 : -1];
-typedef char check_udonge_word_48a[offsetof(UdongeActionStateView, word_48a) == 0x48a ? 1 : -1];
-typedef char check_udonge_word_48c[offsetof(UdongeActionStateView, word_48c) == 0x48c ? 1 : -1];
+typedef char check_udonge_word_482[offsetof(UdongeActionStateView, spirit) == 0x482 ? 1 : -1];
+typedef char check_udonge_word_48a[offsetof(UdongeActionStateView, pending_time_stop) == 0x48a ? 1 : -1];
+typedef char check_udonge_word_48c[offsetof(UdongeActionStateView, time_stop) == 0x48c ? 1 : -1];
 typedef char check_udonge_word_4a8[offsetof(UdongeActionStateView, word_4a8) == 0x4a8 ? 1 : -1];
 typedef char check_udonge_word_4ac[offsetof(UdongeActionStateView, word_4ac) == 0x4ac ? 1 : -1];
 typedef char check_udonge_word_4ae[offsetof(UdongeActionStateView, word_4ae) == 0x4ae ? 1 : -1];
-typedef char check_udonge_field_4b8[offsetof(UdongeActionStateView, field_4b8) == 0x4b8 ? 1 : -1];
-typedef char check_udonge_field_4bc[offsetof(UdongeActionStateView, field_4bc) == 0x4bc ? 1 : -1];
-typedef char check_udonge_field_4c0[offsetof(UdongeActionStateView, field_4c0) == 0x4c0 ? 1 : -1];
+typedef char check_udonge_field_4b8[offsetof(UdongeActionStateView, weather) == 0x4b8 ? 1 : -1];
+typedef char check_udonge_field_4bc[offsetof(UdongeActionStateView, attack_multiplier) == 0x4bc ? 1 : -1];
+typedef char check_udonge_field_4c0[offsetof(UdongeActionStateView, damage_taken_multiplier) == 0x4c0 ? 1 : -1];
 typedef char check_udonge_byte_606[offsetof(UdongeActionStateView, byte_606) == 0x606 ? 1 : -1];
 typedef char check_udonge_byte_60a[offsetof(UdongeActionStateView, byte_60a) == 0x60a ? 1 : -1];
 typedef char check_udonge_byte_60b[offsetof(UdongeActionStateView, byte_60b) == 0x60b ? 1 : -1];

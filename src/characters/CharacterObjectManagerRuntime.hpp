@@ -14,7 +14,7 @@ namespace th105 {
 // physical region in the original hierarchy.
 struct CharacterManagerFighterRuntimeView {
     unsigned char unknown_000[0x48c];
-    short action_state_48c;
+    short time_stop;
 };
 
 struct CharacterManagerLinkedRuntimeView {

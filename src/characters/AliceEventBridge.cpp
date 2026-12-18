@@ -43,7 +43,7 @@ public:
     EventSubobject130 event_subobject_130;
     short current_action;
     unsigned char unknown_13e[0x32];
-    AliceEventView *other_fighter_170;
+    AliceEventView *opponent;
     unsigned char unknown_174[0x5bc];
     short event_counter_730;
     short event_timer_732;
@@ -57,7 +57,7 @@ public:
 typedef char AliceEventView_state_13c_offset[
     offsetof(AliceEventView, current_action) == 0x13c ? 1 : -1];
 typedef char AliceEventView_other_offset[
-    offsetof(AliceEventView, other_fighter_170) == 0x170 ? 1 : -1];
+    offsetof(AliceEventView, opponent) == 0x170 ? 1 : -1];
 typedef char AliceEventView_event_counter_offset[
     offsetof(AliceEventView, event_counter_730) == 0x730 ? 1 : -1];
 typedef char AliceEventView_event_flag_offset[
@@ -170,7 +170,7 @@ unsigned char AliceEventView::handle_event_bridge(int event_code)
         return false;
 
     case 105: {
-        AliceEventView *const other = other_fighter_170;
+        AliceEventView *const other = opponent;
         position_y = 960.0f;
         position_x = other->position_x +
             250 * static_cast<signed char>(other->facing);

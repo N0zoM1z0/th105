@@ -9,7 +9,7 @@ void TenshiActionStateView::dispatch_action_state_vslot28()
     if(word_82e>0) --word_82e;
     if(field_838>0) {
         --field_838; field_4c4=0.0f;
-        field_4c0=static_cast<float>(field_4c0*0.75);
+        damage_taken_multiplier=static_cast<float>(damage_taken_multiplier*0.75);
         word_48e=1;
     }
     if((current_action>=50 && current_action<=149) ||
@@ -41,7 +41,7 @@ void TenshiActionStateView::dispatch_action_state_vslot28()
             spawn(998,static_cast<float>(57*facing+static_cast<double>(position_x)),
                   static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,0,0);
     }
-    if(hit_stop || opponent->word_48c) return;
+    if(hit_stop || opponent->time_stop) return;
     switch(current_action) {
 // Character action dispatch; entry guards retain native callback rereads.
 case 0:
@@ -367,11 +367,11 @@ case 212: {
                     if (word_734 > 180) word_734 -= 360;
                     if (word_734 < -180) word_734 += 360;
                     if (word_734 > 0) {
-                        if (field_4b8 == 0) field_740 = static_cast<float>(field_740 + 1.5);
+                        if (weather == 0) field_740 = static_cast<float>(field_740 + 1.5);
                         else field_740 = static_cast<float>(field_740 + 0.5);
                     }
                     if (word_734 < 0) {
-                        if (field_4b8 == 0) field_740 = static_cast<float>(field_740 - 1.5);
+                        if (weather == 0) field_740 = static_cast<float>(field_740 - 1.5);
                         else field_740 = static_cast<float>(field_740 - 0.5);
                     }
                     velocity_x = tenshi_cosine(field_740) * field_73c;
@@ -379,7 +379,7 @@ case 212: {
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                     field_73c = static_cast<float>(field_73c + static_cast<double>(0.3f));
                     if (field_73c > 12.0f) field_73c = 12.0f;
-                    if (field_4b8 == 0) counter(5, 1);
+                    if (weather == 0) counter(5, 1);
                     else counter(10, 1);
                     rotation_z = -field_740;
                     if (velocity_x < 0.0) rotation_z = 180.0 - field_740;
@@ -390,8 +390,8 @@ case 212: {
                     if (sequence_time % 5 == 1) {
                         effect(125,                         tenshi_cosine(field_740) * 100.0 * facing + position_x,                         tenshi_sine(field_740) * 100.0 + position_y + 100.0,                         facing, 1);
                     }
-                    if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
-                        if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
+                    if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
+                        if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
                             reset_action_scratch();
                             if (sequence_index == 1 || sequence_index == 2) {
                                 if (facing == 1) {

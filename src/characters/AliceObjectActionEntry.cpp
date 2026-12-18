@@ -10,7 +10,7 @@ namespace th105 {
 #define SPAWN(a,l,c) spawn_parented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
 #define UNSPAWN(a,l,c) spawn_unparented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
 #define AIM() { \
- field_12c=-atan2_degrees(static_cast<float>(peer_170->position_y+100.0-position_y),static_cast<float>(peer_170->position_x-position_x)); \
+ field_12c=-atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y),static_cast<float>(opponent->position_x-position_x)); \
  field_370=(linked_object_34c->position_x-position_x)*(linked_object_34c->position_x-position_x); \
  field_374=(linked_object_34c->position_y-position_y)*(linked_object_34c->position_y-position_y); \
  float const distance=static_cast<float>(sqrt(field_374+field_370)); field_378=distance; scale_x=field_378*0.00390625; \
@@ -447,7 +447,7 @@ void AliceObjectEntryView::initialize_action_entry()
         remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            float const dx = peer_170->position_x-position_x;
+            float const dx = opponent->position_x-position_x;
             float const magnitude = static_cast<float>(fabs(static_cast<double>(dx)));
             velocity_x = magnitude / 42.0;
             if (velocity_x < 2)
@@ -522,7 +522,7 @@ void AliceObjectEntryView::initialize_action_entry()
         remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            float const dx = peer_170->position_x-position_x;
+            float const dx = opponent->position_x-position_x;
             float const magnitude = static_cast<float>(fabs(static_cast<double>(dx)));
             velocity_x = magnitude / 22.0;
             if (velocity_x < 2)

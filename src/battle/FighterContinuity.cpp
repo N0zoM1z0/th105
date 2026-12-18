@@ -40,29 +40,29 @@ short &fighter_short(Fighter *fighter, unsigned offset)
 void __fastcall process_fighter_transient_status(Fighter *fighter)
 {
     unsigned char *raw = reinterpret_cast<unsigned char *>(fighter);
-    if (fighter->gate_48c != 0) {
-        --fighter->gate_48c;
+    if (fighter->time_stop != 0) {
+        --fighter->time_stop;
     }
-    if (fighter->pending_gate_48a != 0) {
-        fighter->gate_48c = fighter->pending_gate_48a;
-        fighter->pending_gate_48a = 0;
+    if (fighter->pending_time_stop != 0) {
+        fighter->time_stop = fighter->pending_time_stop;
+        fighter->pending_time_stop = 0;
     }
 
     fighter->peer_component_6ac = 0.0f;
     fighter->x_scale_4dc = 1.0f;
     fighter->y_scale_4e0 = 1.0f;
 
-    if (fighter->health_174 < 0) {
-        fighter->health_174 = 0;
+    if (fighter->health < 0) {
+        fighter->health = 0;
     }
     if (fighter->value_47c < 0) {
         fighter->value_47c = 0;
     }
-    if (fighter->health_174 > fighter->max_health_176) {
-        fighter->health_174 = fighter->max_health_176;
+    if (fighter->health > fighter->max_health) {
+        fighter->health = fighter->max_health;
     }
     if (!is_state_13c_in_32_95(fighter)) {
-        fighter->value_47c = fighter->health_174;
+        fighter->value_47c = fighter->health;
     }
 
     reinterpret_cast<FighterEmbeddedState3d0 *>(raw + 0x3d0)->step();
@@ -75,9 +75,9 @@ void __fastcall process_fighter_transient_status(Fighter *fighter)
     unsigned short const gate_4b2 =
         *reinterpret_cast<unsigned short *>(raw + 0x4b2);
     if (gate_4b2 != 0) {
-        fighter->state_4b8 = 16;
+        fighter->weather = 16;
     } else {
-        fighter->state_4b8 = g_weather;
+        fighter->weather = g_weather;
     }
 
     signed char *entry = fighter->scalar_modifier_table_604;
@@ -104,7 +104,7 @@ void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
     if (counter < 1000) {
         short const accumulated = fighter->accumulated_counter_488;
         if (accumulated < 4800) {
-            if (fighter->state_4b8 == 8) {
+            if (fighter->weather == 8) {
                 fighter->accumulated_counter_488 = accumulated + 50;
             } else {
                 if (counter <= 800) {
@@ -130,7 +130,7 @@ void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
                 renderer->vtable_00->notify_counter_threshold(
                     renderer,
                     2,
-                    fighter->player_index_334,
+                    fighter->player_index,
                     counter / 200);
                 fighter->unknown_484 += 200;
                 fighter->accumulated_counter_488 = 0;
@@ -138,25 +138,25 @@ void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
         }
     }
 
-    if (fighter->floor_486 != 0) {
-        --fighter->floor_486;
+    if (fighter->spirit_regen_delay != 0) {
+        --fighter->spirit_regen_delay;
         return;
     }
 
-    if (fighter->state_4b8 == 4) {
-        fighter->counter_482 += 12;
+    if (fighter->weather == 4) {
+        fighter->spirit += 12;
     } else {
-        fighter->counter_482 += 6;
+        fighter->spirit += 6;
     }
-    if (fighter->unknown_484 < fighter->counter_482) {
-        fighter->counter_482 = fighter->unknown_484;
+    if (fighter->unknown_484 < fighter->spirit) {
+        fighter->spirit = fighter->unknown_484;
     }
 }
 
 void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
 {
     Fighter *fighter = static_cast<Fighter *>(raw_fighter);
-    if (fighter->other_fighter_170->gate_48c != 0) {
+    if (fighter->opponent->time_stop != 0) {
         return;
     }
     if (fighter->hit_stop != 0) {
@@ -172,7 +172,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
         --fighter->value_4a0;
     }
 
-    if (fighter->value_4a2 != 0) {
+    if (fighter->limit != 0) {
         if (fighter->current_action >= 197 && fighter->current_action <= 199) {
             short *raw = reinterpret_cast<short *>(fighter);
             raw[594] = 0;

@@ -38,7 +38,7 @@ struct PatchouliUpdateFighterView {
     unsigned char pad_184[0x2];
     short hit_stop;
     unsigned char pad_188[0x2fa];
-    short word_482;
+    short spirit;
     unsigned char pad_484[0x24];
     short word_4a8;
     unsigned char pad_4aa[0x2];
@@ -194,7 +194,7 @@ PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, frame_timer, 0x142);
 PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, health, 0x174);
 PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, collision_result, 0x180);
 PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, hit_stop, 0x186);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, word_482, 0x482);
+PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, spirit, 0x482);
 PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, word_4a8, 0x4a8);
 PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, word_4ac, 0x4ac);
 PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, byte_604, 0x604);

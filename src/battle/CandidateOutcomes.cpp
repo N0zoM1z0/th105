@@ -18,12 +18,12 @@ bool CollisionContext::try_candidate_flag_outcome(
         return false;
     }
     if ((flags & 0x01000000) != 0) {
-        if (fighter->counter_482 < 4) {
+        if (fighter->spirit < 4) {
             return false;
         }
         fighter->adjust_counter_482(4, 30);
     }
-    candidate->result_180 = 6;
+    candidate->collision_result = 6;
     candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
     ++fighter->field_4a6;
     emit_effect_at_collision_center(0x34, fighter->facing);

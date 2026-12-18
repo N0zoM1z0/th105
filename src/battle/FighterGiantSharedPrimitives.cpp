@@ -50,7 +50,7 @@ struct FighterFaceFlipView {
     unsigned char unknown_f8[0xc];
     signed char facing;
     unsigned char unknown_105[0x6b];
-    FighterFaceFlipView *peer_170;
+    FighterFaceFlipView *opponent;
 
     void face_opponent_and_flip_horizontal_velocity();
 };
@@ -62,17 +62,17 @@ typedef char CheckFaceFlipVelocity[
 typedef char CheckFaceFlipFacing[
     offsetof(FighterFaceFlipView, facing) == 0x104 ? 1 : -1];
 typedef char CheckFaceFlipPeer[
-    offsetof(FighterFaceFlipView, peer_170) == 0x170 ? 1 : -1];
+    offsetof(FighterFaceFlipView, opponent) == 0x170 ? 1 : -1];
 
 void FighterFaceFlipView::face_opponent_and_flip_horizontal_velocity()
 {
     signed char const negative = -1;
-    if (facing == 1 && position_x > peer_170->position_x) {
+    if (facing == 1 && position_x > opponent->position_x) {
         float const old_velocity = velocity_x;
         facing = negative;
         velocity_x = -old_velocity;
     }
-    if (facing == negative && position_x < peer_170->position_x) {
+    if (facing == negative && position_x < opponent->position_x) {
         float const old_velocity = velocity_x;
         facing = 1;
         velocity_x = -old_velocity;

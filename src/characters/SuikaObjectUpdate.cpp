@@ -9,7 +9,7 @@ namespace th105 {
 
 void SuikaObjectUpdateView::update_action_state()
 {
-    int &ownerMode = owner_348->field_4b8;
+    int &ownerMode = owner_348->weather;
     switch (current_action) {
     case 800:
         {

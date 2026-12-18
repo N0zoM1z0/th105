@@ -26,11 +26,11 @@ typedef char NativeSequence_size[sizeof(std::deque<FighterSequenceSlot>) == size
 void BattleInfoRecordF8::update_runtime_46ff30()
 {
     Fighter *fighter = fighter_18;
-    const signed char direction = fighter->player_index_334 == 0 ? 1 : -1;
+    const signed char direction = fighter->player_index == 0 ? 1 : -1;
 
-    const int upper_target = fighter->health_174;
+    const int upper_target = fighter->health;
     if (gauge_0c < upper_target) {
-        int value = gauge_0c + fighter->max_health_176 / 120;
+        int value = gauge_0c + fighter->max_health / 120;
         if (value >= upper_target)
             value = upper_target;
         gauge_0c = value;
@@ -40,8 +40,8 @@ void BattleInfoRecordF8::update_runtime_46ff30()
 
     const int lower_target = fighter->value_47c;
     if (gauge_10 > lower_target) {
-        gauge_10 = gauge_10 - fighter->max_health_176 / 120 > lower_target
-            ? gauge_10 - fighter->max_health_176 / 120 : lower_target;
+        gauge_10 = gauge_10 - fighter->max_health / 120 > lower_target
+            ? gauge_10 - fighter->max_health / 120 : lower_target;
     } else {
         gauge_10 = lower_target;
     }
@@ -62,7 +62,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
         tail_f4->enabled = false;
 
 #define UPDATE_GAUGE_ROW(I, UPPER, LOWER)                                    \
-    group_24[I]->enabled = fighter_18->counter_482 < (UPPER);                \
+    group_24[I]->enabled = fighter_18->spirit < (UPPER);                \
     group_4c[I]->enabled = !group_24[I]->enabled;                            \
     group_60[I]->enabled = fighter_18->unknown_484 > (LOWER);                \
     group_74[I]->enabled = !group_60[I]->enabled;                            \
@@ -112,7 +112,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
             &sequence_fighter->sequence_controller_55c);
         // Indexed iterator access retains the native offset-range validation.
         visible_count = (sequence->begin() + 0)->field_02;
-        if (fighter_18->state_4b8 == 2 && visible_count > 1)
+        if (fighter_18->weather == 2 && visible_count > 1)
             --visible_count;
     }
     if (visible_count > total)

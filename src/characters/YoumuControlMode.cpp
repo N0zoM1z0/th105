@@ -8,7 +8,7 @@ int __cdecl selector_random_roll(int limit);
 
 struct YoumuControlPeerView {
     unsigned char unknown_000[0x174];
-    short value_174;
+    short health;
 };
 
 class YoumuControlModeView {
@@ -44,7 +44,7 @@ public:
     unsigned char unknown_004[0x138];
     short current_action;
     unsigned char unknown_13e[0x32];
-    YoumuControlPeerView *other_fighter_170;
+    YoumuControlPeerView *opponent;
     unsigned char unknown_174[0x3e6];
     signed char sequence_state_55a;
     signed char sequence_state_55b;
@@ -125,7 +125,7 @@ void YoumuControlModeView::update_control_mode()
                 return;
             }
         }
-        if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0) {
+        if (policy_counter_76a == 1 && opponent->health > 0) {
             if (current_action == 700 || current_action == 0) {
                 face_opponent_and_flip_horizontal_velocity();
                 policy_x_780 = static_cast<float>(
@@ -139,7 +139,7 @@ void YoumuControlModeView::update_control_mode()
             }
         }
         if (policy_counter_76a == 2) {
-            if (other_fighter_170->value_174 <= 0) {
+            if (opponent->health <= 0) {
                 policy_counter_76a = 1;
                 return;
             }
@@ -179,7 +179,7 @@ void YoumuControlModeView::update_control_mode()
                 return;
             }
         }
-        if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0) {
+        if (policy_counter_76a == 1 && opponent->health > 0) {
             if (current_action == 700 || current_action == 0) {
                 face_opponent_and_flip_horizontal_velocity();
                 policy_x_780 = static_cast<float>(
@@ -193,7 +193,7 @@ void YoumuControlModeView::update_control_mode()
             }
         }
         if (policy_counter_76a == 2) {
-            if (other_fighter_170->value_174 <= 0) {
+            if (opponent->health <= 0) {
                 policy_counter_76a = 1;
                 return;
             }

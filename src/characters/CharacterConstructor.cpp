@@ -23,7 +23,7 @@ Character::Character(const MatchSetup::Side *setup)
 
     character_key_330 = setup->character_key_00;
     option_335 = setup->fighter_option_05;
-    option_334 = setup->fighter_option_04;
+    player_index = setup->fighter_option_04;
     spell_data_4f0.initialize_side_payload(
         reinterpret_cast<const ShortDeque8 *>(&setup->deck_08));
     transition_link_6b0 = setup->transition_link_1c;

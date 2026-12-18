@@ -36,7 +36,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         }
     }
     if (timer_7c8 > 0) {
-        if (health <= 0 || peer_170->health <= 0)
+        if (health <= 0 || opponent->health <= 0)
             timer_7c8 = 0;
         if (latch_7cc == 0 && (collision_result == 1 || collision_result == 7)) {
             count_7ca = static_cast<short>(count_7ca + 1);
@@ -50,7 +50,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         // action-669 test: the cleared timer can finish this phase at -1.
         timer_7c8 = static_cast<short>(timer_7c8 - 1);
     }
-    if (hit_stop != 0 || peer_170->word_48c != 0)
+    if (hit_stop != 0 || opponent->time_stop != 0)
         return;
 
     register int frame_threshold;
@@ -1337,9 +1337,9 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         }
         if (sequence_index == 2 && frame_index == (197 == 199 ? 2 : 4)
                 && frame_timer == 0) {
-            if (position_x > peer_170->position_x)
+            if (position_x > opponent->position_x)
                 facing = -1;
-            if (position_x < peer_170->position_x)
+            if (position_x < opponent->position_x)
                 facing = 1;
         }
         if (197 != 199 && sequence_index == 0
@@ -1377,9 +1377,9 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         }
         if (sequence_index == 2 && frame_index == (198 == 199 ? 2 : 4)
                 && frame_timer == 0) {
-            if (position_x > peer_170->position_x)
+            if (position_x > opponent->position_x)
                 facing = -1;
-            if (position_x < peer_170->position_x)
+            if (position_x < opponent->position_x)
                 facing = 1;
         }
         if (198 != 199 && sequence_index == 0
@@ -1406,9 +1406,9 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         }
         if (sequence_index == 2 && frame_index == (199 == 199 ? 2 : 4)
                 && frame_timer == 0) {
-            if (position_x > peer_170->position_x)
+            if (position_x > opponent->position_x)
                 facing = -1;
-            if (position_x < peer_170->position_x)
+            if (position_x < opponent->position_x)
                 facing = 1;
         }
         if (199 != 199 && sequence_index == 0
@@ -1837,13 +1837,13 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (word_734 < -180)
                 word_734 = static_cast<short>(word_734 + 360);
             if (word_734 > 0) {
-                if (field_4b8 == 0)
+                if (weather == 0)
                     field_740 = static_cast<float>(field_740 + 3.0);
                 else
                     field_740 = static_cast<float>(field_740 + 1.0);
             }
             if (word_734 < 0) {
-                if (field_4b8 == 0)
+                if (weather == 0)
                     field_740 = static_cast<float>(field_740 - 3.0);
                 else
                     field_740 = static_cast<float>(field_740 - 1.0);
@@ -1855,7 +1855,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             field_73c = static_cast<float>(field_73c + static_cast<double>(0.3f));
             if (field_73c > 10.0f)
                 field_73c = 10.0f;
-            if (field_4b8 == 0)
+            if (weather == 0)
                 adjust_counter_482(5, 1);
             else
                 adjust_counter_482(10, 1);
@@ -1876,13 +1876,13 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                     static_cast<float>((lookup_orientation_sine_quantized_abs(field_740) * 100.0 + position_y) + 100.0),
                     static_cast<unsigned char>(facing), 1);
             }
-            if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
-                if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
+            if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
+                if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
                 reinterpret_cast<ReimuRecoverySpriteView *>(
                     reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
                 if (sequence_index == 1 || sequence_index == 2) {
                     if (facing == 1) {
-                        if (position_x > peer_170->position_x) {
+                        if (position_x > opponent->position_x) {
                             facing = static_cast<signed char>(-facing);
                             velocity_x = -velocity_x;
                             set_sequence(6);
@@ -1890,7 +1890,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                             set_sequence(5);
                         }
                     } else {
-                        if (position_x < peer_170->position_x) {
+                        if (position_x < opponent->position_x) {
                             facing = static_cast<signed char>(-facing);
                             velocity_x = -velocity_x;
                             set_sequence(6);
@@ -1901,7 +1901,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 }
                 if (sequence_index == 3 || sequence_index == 4) {
                     if (facing == 1) {
-                        if (position_x > peer_170->position_x) {
+                        if (position_x > opponent->position_x) {
                             facing = static_cast<signed char>(-facing);
                             velocity_x = -velocity_x;
                             set_sequence(5);
@@ -1909,7 +1909,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                             set_sequence(6);
                         }
                     } else {
-                        if (position_x < peer_170->position_x) {
+                        if (position_x < opponent->position_x) {
                             facing = static_cast<signed char>(-facing);
                             velocity_x = -velocity_x;
                             set_sequence(5);
@@ -2804,9 +2804,9 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 2) {
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             const short lower = 400 == 401 ? -60 : 400 == 406 ? 40 : -30;
             const short upper = 400 == 401 ? -40 : 400 == 406 ? 60 : 30;
@@ -2829,9 +2829,9 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 6) {
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             const short lower = 400 == 401 ? -60 : 400 == 406 ? 40 : -30;
             const short upper = 400 == 401 ? -40 : 400 == 406 ? 60 : 30;
@@ -2945,9 +2945,9 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 2) {
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             const short lower = 401 == 401 ? -60 : 401 == 406 ? 40 : -30;
             const short upper = 401 == 401 ? -40 : 401 == 406 ? 60 : 30;
@@ -2970,9 +2970,9 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 6) {
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             const short lower = 401 == 401 ? -60 : 401 == 406 ? 40 : -30;
             const short upper = 401 == 401 ? -40 : 401 == 406 ? 60 : 30;
@@ -3118,9 +3118,9 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 2) {
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             const short lower = 404 == 401 ? -60 : 404 == 406 ? 40 : -30;
             const short upper = 404 == 401 ? -40 : 404 == 406 ? 60 : 30;
@@ -3143,9 +3143,9 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 6) {
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             const short lower = 404 == 401 ? -60 : 404 == 406 ? 40 : -30;
             const short upper = 404 == 401 ? -40 : 404 == 406 ? 60 : 30;
@@ -3259,9 +3259,9 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 2) {
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             const short lower = 406 == 401 ? -60 : 406 == 406 ? 40 : -30;
             const short upper = 406 == 401 ? -40 : 406 == 406 ? 60 : 30;
@@ -3284,9 +3284,9 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 6) {
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             const short lower = 406 == 401 ? -60 : 406 == 406 ? 40 : -30;
             const short upper = 406 == 401 ? -40 : 406 == 406 ? 60 : 30;
@@ -3397,9 +3397,9 @@ reimu_action410_frame3_done:
                 if (aerial)
                     add_scaled_counter(50);
                 const float delta_x = static_cast<float>(
-                    (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                    (static_cast<double>(opponent->position_x) - position_x) * facing);
                 const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
                 word_734 = static_cast<short>(-angle);
                 if (word_734 < -10)
                     word_734 = -10;
@@ -3426,9 +3426,9 @@ reimu_action410_after_frame_gates:
             if (aerial)
                 add_scaled_counter(50);
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             if (word_734 < -10)
                 word_734 = -10;
@@ -3518,9 +3518,9 @@ reimu_action414_set_action9_exit:
                 if (aerial)
                     add_scaled_counter(50);
                 const float delta_x = static_cast<float>(
-                    (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                    (static_cast<double>(opponent->position_x) - position_x) * facing);
                 const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
                 word_734 = static_cast<short>(-angle);
                 if (word_734 < -10)
                     word_734 = -10;
@@ -3547,9 +3547,9 @@ reimu_action414_set_action9_exit:
             if (aerial)
                 add_scaled_counter(50);
             const float delta_x = static_cast<float>(
-                (static_cast<double>(peer_170->position_x) - position_x) * facing);
+                (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
-                static_cast<float>(static_cast<double>(peer_170->position_y) - position_y), delta_x)));
+                static_cast<float>(static_cast<double>(opponent->position_y) - position_y), delta_x)));
             word_734 = static_cast<short>(-angle);
             if (word_734 < -10)
                 word_734 = -10;
@@ -7149,24 +7149,24 @@ reimu_action416_gravity:
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(816,
-                    static_cast<float>(peer_170->position_x - static_cast<float>(facing * 50)),
-                    static_cast<float>(peer_170->position_y + 125.0),
+                    static_cast<float>(opponent->position_x - static_cast<float>(facing * 50)),
+                    static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 spawn_owned_object_via_manager(816,
-                    static_cast<float>(static_cast<float>(facing * 50) + peer_170->position_x),
-                    static_cast<float>(peer_170->position_y + 125.0),
+                    static_cast<float>(static_cast<float>(facing * 50) + opponent->position_x),
+                    static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
             if (525 == 526 || byte_609 >= 4) {
                 parameters[0] = 90.0f;
                 parameters[1] = 30.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(816, peer_170->position_x,
-                    static_cast<float>(peer_170->position_y + 50.0),
+                spawn_owned_object_via_manager(816, opponent->position_x,
+                    static_cast<float>(opponent->position_y + 50.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = -90.0f;
-                spawn_owned_object_via_manager(816, peer_170->position_x,
-                    static_cast<float>(peer_170->position_y + 150.0),
+                spawn_owned_object_via_manager(816, opponent->position_x,
+                    static_cast<float>(opponent->position_y + 150.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             if (525 == 526 && byte_609 >= 4) {
@@ -7174,12 +7174,12 @@ reimu_action416_gravity:
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(816,
-                    static_cast<float>(peer_170->position_x - static_cast<float>(facing * 50)),
-                    static_cast<float>(peer_170->position_y + 125.0),
+                    static_cast<float>(opponent->position_x - static_cast<float>(facing * 50)),
+                    static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 spawn_owned_object_via_manager(816,
-                    static_cast<float>(static_cast<float>(facing * 50) + peer_170->position_x),
-                    static_cast<float>(peer_170->position_y + 125.0),
+                    static_cast<float>(static_cast<float>(facing * 50) + opponent->position_x),
+                    static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
             dispatch_character_wave_handle(5);
@@ -7205,24 +7205,24 @@ reimu_action416_gravity:
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(816,
-                    static_cast<float>(peer_170->position_x - static_cast<float>(facing * 50)),
-                    static_cast<float>(peer_170->position_y + 125.0),
+                    static_cast<float>(opponent->position_x - static_cast<float>(facing * 50)),
+                    static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 spawn_owned_object_via_manager(816,
-                    static_cast<float>(static_cast<float>(facing * 50) + peer_170->position_x),
-                    static_cast<float>(peer_170->position_y + 125.0),
+                    static_cast<float>(static_cast<float>(facing * 50) + opponent->position_x),
+                    static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
             if (526 == 526 || byte_609 >= 4) {
                 parameters[0] = 90.0f;
                 parameters[1] = 30.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(816, peer_170->position_x,
-                    static_cast<float>(peer_170->position_y + 50.0),
+                spawn_owned_object_via_manager(816, opponent->position_x,
+                    static_cast<float>(opponent->position_y + 50.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = -90.0f;
-                spawn_owned_object_via_manager(816, peer_170->position_x,
-                    static_cast<float>(peer_170->position_y + 150.0),
+                spawn_owned_object_via_manager(816, opponent->position_x,
+                    static_cast<float>(opponent->position_y + 150.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             if (526 == 526 && byte_609 >= 4) {
@@ -7230,12 +7230,12 @@ reimu_action416_gravity:
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(816,
-                    static_cast<float>(peer_170->position_x - static_cast<float>(facing * 50)),
-                    static_cast<float>(peer_170->position_y + 125.0),
+                    static_cast<float>(opponent->position_x - static_cast<float>(facing * 50)),
+                    static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 spawn_owned_object_via_manager(816,
-                    static_cast<float>(static_cast<float>(facing * 50) + peer_170->position_x),
-                    static_cast<float>(peer_170->position_y + 125.0),
+                    static_cast<float>(static_cast<float>(facing * 50) + opponent->position_x),
+                    static_cast<float>(opponent->position_y + 125.0),
                     static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
             dispatch_character_wave_handle(5);
@@ -7400,7 +7400,7 @@ reimu_action416_gravity:
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
                 adjust_counter_482(200, 120);
-                position_x = static_cast<float>(peer_170->position_x - facing * 180);
+                position_x = static_cast<float>(opponent->position_x - facing * 180);
                 position_y = 200.0f;
                 velocity_x = 6.0f;
                 velocity_y = 8.0f;
@@ -7595,7 +7595,7 @@ reimu_action416_gravity:
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
                 adjust_counter_482(200, 120);
-                position_x = static_cast<float>(peer_170->position_x - facing * 180);
+                position_x = static_cast<float>(opponent->position_x - facing * 180);
                 position_y = 200.0f;
                 velocity_x = 6.0f;
                 velocity_y = 8.0f;
@@ -7790,7 +7790,7 @@ reimu_action416_gravity:
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
                 adjust_counter_482(200, 120);
-                position_x = static_cast<float>(peer_170->position_x - facing * 180);
+                position_x = static_cast<float>(opponent->position_x - facing * 180);
                 position_y = 200.0f;
                 velocity_x = 6.0f;
                 velocity_y = 8.0f;
@@ -7985,7 +7985,7 @@ reimu_action416_gravity:
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
                 adjust_counter_482(200, 120);
-                position_x = static_cast<float>(peer_170->position_x - facing * 180);
+                position_x = static_cast<float>(opponent->position_x - facing * 180);
                 position_y = 200.0f;
                 velocity_x = 6.0f;
                 velocity_y = 8.0f;
@@ -8838,7 +8838,7 @@ reimu_action416_gravity:
             dispatch_indexed_event_member(23);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
-            position_x = static_cast<float>(peer_170->position_x - facing * 180);
+            position_x = static_cast<float>(opponent->position_x - facing * 180);
             position_y = 150.0f;
             velocity_x = 6.0f;
             velocity_y = 8.0f;
@@ -9402,8 +9402,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 8.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 45.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing)))));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9418,8 +9418,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing)))));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9434,8 +9434,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 90.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing)))));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9450,8 +9450,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 120.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing)))));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9471,8 +9471,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 36.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing))) - 90.0));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing))) - 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9487,8 +9487,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 5.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 45.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing))) - 90.0));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing))) - 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9503,8 +9503,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing))) - 90.0));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing))) - 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9519,8 +9519,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing))) - 60.0));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing))) - 60.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9580,8 +9580,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 8.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 45.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing)))));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9596,8 +9596,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing)))));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9612,8 +9612,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 90.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing)))));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9628,8 +9628,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 120.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing)))));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9649,8 +9649,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 36.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing))) - 90.0));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing))) - 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9665,8 +9665,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 5.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 45.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing))) - 90.0));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing))) - 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9681,8 +9681,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing))) - 90.0));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing))) - 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9697,8 +9697,8 @@ reimu_complete_action0_619:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(peer_170->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(peer_170->position_x) - position_x) * facing))) - 60.0));
+                                    static_cast<float>(static_cast<double>(opponent->position_y) - position_y),
+                                    static_cast<float>((static_cast<double>(opponent->position_x) - position_x) * facing))) - 60.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,

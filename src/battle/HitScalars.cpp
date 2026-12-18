@@ -4,16 +4,16 @@ namespace th105 {
 
 float AttackCandidate::calculate_forwarded_quantity()
 {
-    float result = owner_fighter->source_factor_4bc *
-        related_fighter_170->target_factor_4c0;
-    result = result * owner_16c->scalar_494;
+    float result = owner_fighter->attack_multiplier *
+        related_fighter_170->damage_taken_multiplier;
+    result = result * owner_16c->combo_rate;
 
-    if (related_fighter_170->health_174 < 0) {
+    if (related_fighter_170->health < 0) {
         result = result * 0.7f;
-    } else if (related_fighter_170->max_health_176 > related_fighter_170->health_174) {
+    } else if (related_fighter_170->max_health > related_fighter_170->health) {
         result =
-            ((static_cast<float>(related_fighter_170->health_174) /
-              static_cast<float>(related_fighter_170->max_health_176)) * 0.3f + 0.7f) *
+            ((static_cast<float>(related_fighter_170->health) /
+              static_cast<float>(related_fighter_170->max_health)) * 0.3f + 0.7f) *
             result;
     }
 
@@ -31,7 +31,7 @@ float AttackCandidate::calculate_forwarded_quantity()
         result = owner_fighter->source_modifier_4cc * result;
     }
 
-    const unsigned char modifiers = owner_16c->flag_491;
+    const unsigned char modifiers = owner_16c->combo_modifiers;
     if ((modifiers & 1) != 0) {
         result = result * 0.8f;
     }
@@ -52,16 +52,16 @@ float AttackCandidate::calculate_forwarded_quantity()
 
 float AttackCandidate::calculate_base_hit_quantity()
 {
-    float result = owner_fighter->source_factor_4bc *
-        related_fighter_170->target_factor_4c0;
-    result = result * owner_16c->scalar_494;
+    float result = owner_fighter->attack_multiplier *
+        related_fighter_170->damage_taken_multiplier;
+    result = result * owner_16c->combo_rate;
 
     if (related_fighter_170->prepared_health < 0) {
         result = result * 0.7f;
-    } else if (related_fighter_170->max_health_176 > related_fighter_170->prepared_health) {
+    } else if (related_fighter_170->max_health > related_fighter_170->prepared_health) {
         result =
             ((static_cast<float>(related_fighter_170->prepared_health) /
-              static_cast<float>(related_fighter_170->max_health_176)) * 0.3f + 0.7f) *
+              static_cast<float>(related_fighter_170->max_health)) * 0.3f + 0.7f) *
             result;
     }
 
@@ -79,7 +79,7 @@ float AttackCandidate::calculate_base_hit_quantity()
         result = owner_fighter->source_modifier_4cc * result;
     }
 
-    const unsigned char modifiers = owner_16c->flag_491;
+    const unsigned char modifiers = owner_16c->combo_modifiers;
     if ((modifiers & 1) != 0) {
         result = result * 0.8f;
     }

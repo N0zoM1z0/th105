@@ -29,7 +29,7 @@ void CollisionContext::dispatch_family2_against_family1()
 
     do {
         const int source_slot =
-            static_cast<int>((*fighter)->player_index_334);
+            static_cast<int>((*fighter)->player_index);
         CollisionList *source_begin_list = &family_2[source_slot];
         CollisionList *source_end_list = &family_2[source_slot];
         CollisionListNode *source_it = source_begin_list->sentinel->next;
@@ -48,15 +48,15 @@ void CollisionContext::dispatch_family2_against_family1()
             }
 
             if (static_cast<CollisionObject *>(
-                    source_it->payload)->result_180 == 0) {
+                    source_it->payload)->collision_result == 0) {
                 if (source_it == source_begin_list->sentinel) {
                     _invalid_parameter_noinfo();
                 }
                 if (static_cast<CollisionObject *>(
                         source_it->payload)->remaining_hits != 0) {
-                    Fighter *other_fighter = (*fighter)->other_fighter_170;
+                    Fighter *other_fighter = (*fighter)->opponent;
                     const int other_slot =
-                        static_cast<int>(other_fighter->player_index_334);
+                        static_cast<int>(other_fighter->player_index);
                     CollisionList *other_begin_list = &family_1[other_slot];
                     CollisionList *other_end_list = &family_1[other_slot];
                     CollisionListNode *other_it =

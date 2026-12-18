@@ -29,13 +29,13 @@ void __fastcall update_common_fighter_state_window(void *raw_fighter)
 {
     Fighter *fighter = static_cast<Fighter *>(raw_fighter);
     if ((fighter->frame_158->flags_4c & 0x100000) != 0 ||
-        fighter->value_4a2 >= 100 ||
-        fighter->health_174 <= 0 ||
+        fighter->limit >= 100 ||
+        fighter->health <= 0 ||
         static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
         return;
     }
-    if (fighter->field_49e != 0) {
-        --fighter->field_49e;
+    if (fighter->untech_time != 0) {
+        --fighter->untech_time;
         return;
     }
 
@@ -46,17 +46,17 @@ void __fastcall update_common_fighter_state_window(void *raw_fighter)
             reinterpret_cast<unsigned char *>(g_battle_input_gate) +
             0x28)) {
         case 0:
-            fighter->value_4a2 = 0;
+            fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
             action->set_action(0xb4);
             return;
         case 1:
-            fighter->value_4a2 = 0;
+            fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
             action->set_action(0xb5);
             return;
         case 2: {
-            fighter->value_4a2 = 0;
+            fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
             void **vtable = *reinterpret_cast<void ***>(fighter);
             const int next_action = selector_random_roll(2) + 0xb4;
@@ -72,7 +72,7 @@ void __fastcall update_common_fighter_state_window(void *raw_fighter)
     if (fighter->field_6b4 != 0 &&
         (fighter->field_6c8 | fighter->field_6c4 |
          fighter->field_6c0 | fighter->field_6bc) != 0) {
-        fighter->value_4a2 = 0;
+        fighter->limit = 0;
         update_fighter_facing_from_other_x(fighter);
         if (static_cast<signed char>(fighter->facing) *
                 fighter->field_6b4 > 0) {

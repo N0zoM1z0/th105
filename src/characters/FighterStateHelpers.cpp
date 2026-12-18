@@ -16,16 +16,16 @@ struct FighterRosterOwner {
 
 void Fighter::reset_for_roster_45e040(Fighter *other)
 {
-    if (other_fighter_170) {
+    if (opponent) {
         reinterpret_cast<FighterRosterOwner *>(owned_manager_658)
-            ->bind_fighters(other_fighter_170, other);
+            ->bind_fighters(opponent, other);
     }
-    other_fighter_170 = other;
+    opponent = other;
 }
 
 void Fighter::copy_action_word_176_to_174()
 {
-    health_174 = max_health_176;
+    health = max_health;
 }
 
 } // namespace th105

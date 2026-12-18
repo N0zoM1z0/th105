@@ -113,17 +113,17 @@ public:
     unsigned char byte_47e;
     unsigned char byte_47f;
     unsigned char pad_480[0x2];
-    short word_482;
+    short spirit;
     unsigned char pad_484[0x6];
-    short word_48a;
-    short word_48c;
+    short pending_time_stop;
+    short time_stop;
     unsigned char pad_48e[0x1a];
     short word_4a8;
     unsigned char pad_4aa[0x2];
     short word_4ac;
     short word_4ae;
     unsigned char pad_4b0[0x8];
-    int field_4b8;
+    int weather;
     unsigned char pad_4bc[0x14];
     float field_4d0;
     unsigned char pad_4d4[0x134];
@@ -193,15 +193,15 @@ YOUMU_OFFSET(YoumuActionStateView, remaining_hits, 0x184);
 YOUMU_OFFSET(YoumuActionStateView, hit_stop, 0x186);
 YOUMU_OFFSET(YoumuActionStateView, hit_velocity_x, 0x18c);
 YOUMU_OFFSET(YoumuActionStateView, hit_velocity_y, 0x190);
-YOUMU_OFFSET(YoumuActionStateView, word_48c, 0x48c);
+YOUMU_OFFSET(YoumuActionStateView, time_stop, 0x48c);
 YOUMU_OFFSET(YoumuActionStateView, byte_47e, 0x47e);
 YOUMU_OFFSET(YoumuActionStateView, byte_47f, 0x47f);
-YOUMU_OFFSET(YoumuActionStateView, word_482, 0x482);
-YOUMU_OFFSET(YoumuActionStateView, word_48a, 0x48a);
+YOUMU_OFFSET(YoumuActionStateView, spirit, 0x482);
+YOUMU_OFFSET(YoumuActionStateView, pending_time_stop, 0x48a);
 YOUMU_OFFSET(YoumuActionStateView, word_4a8, 0x4a8);
 YOUMU_OFFSET(YoumuActionStateView, word_4ac, 0x4ac);
 YOUMU_OFFSET(YoumuActionStateView, word_4ae, 0x4ae);
-YOUMU_OFFSET(YoumuActionStateView, field_4b8, 0x4b8);
+YOUMU_OFFSET(YoumuActionStateView, weather, 0x4b8);
 YOUMU_OFFSET(YoumuActionStateView, field_4d0, 0x4d0);
 YOUMU_OFFSET(YoumuActionStateView, byte_608, 0x608);
 YOUMU_OFFSET(YoumuActionStateView, byte_655, 0x655);
@@ -461,7 +461,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     {
         word_7ec = 0;
     }
-    if (hit_stop || opponent->word_48c) return;
+    if (hit_stop || opponent->time_stop) return;
     v5 = current_action;
     switch (v5)
     {
@@ -1083,17 +1083,17 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 if (word_734 > 180) word_734 -= 360;
                 if (word_734 < -180) word_734 += 360;
                 if (word_734 > 0) {
-                    if (field_4b8 == 0) field_740 = static_cast<float>(field_740 + 1.0);
+                    if (weather == 0) field_740 = static_cast<float>(field_740 + 1.0);
                     else field_740 = static_cast<float>(field_740 + 0.25);
                 }
                 if (word_734 < 0) {
-                    if (field_4b8 == 0) field_740 = static_cast<float>(field_740 - 1.0);
+                    if (weather == 0) field_740 = static_cast<float>(field_740 - 1.0);
                     else field_740 = static_cast<float>(field_740 - 0.25);
                 }
                 velocity_x = lookup_orientation_cosine_quantized_abs(field_740) * field_73c;
                 velocity_y = lookup_orientation_sine_quantized_abs(field_740) * field_73c;
                 if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
-                if (field_4b8 == 0) adjust_counter_482(6, 1);
+                if (weather == 0) adjust_counter_482(6, 1);
                 else adjust_counter_482(12, 1);
                 field_12c = -field_740;
                 if (velocity_x < 0.0) field_12c = 180.0 - field_740;
@@ -1107,8 +1107,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                         lookup_orientation_sine_quantized_abs(field_740) * 100.0 + position_y + 100.0,
                         facing, 1);
                 }
-                if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
-                    if ((field_6c8 == 0 && word_736 > 10) || word_482 <= 0) {
+                if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
+                    if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
                         reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
                         if (sequence_index == 1 || sequence_index == 2) {
                             if (facing == 1) {
@@ -3260,7 +3260,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             {
                 if ( !frame_timer && frame_index == 5 )
                 {
-                    word_48a = 40;
+                    pending_time_stop = 40;
                     dispatch_indexed_event_member(0x17u);
                     v104 = (unsigned char)facing;
                     v201 = position_y + 107.0;
@@ -3340,7 +3340,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             if ( frame_index == 2 )
             {
-                word_48a = 40;
+                pending_time_stop = 40;
                 dispatch_indexed_event_member(0x17u);
                 v110 = (unsigned char)facing;
                 v202 = position_y + 87.0;
@@ -3417,7 +3417,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             if ( !frame_timer && !frame_index && sequence_index == 1 )
             {
                 sequence_time = 0;
-                word_48a = 40;
+                pending_time_stop = 40;
                 dispatch_indexed_event_member(0x17u);
                 v380 = position_y + 100.0;
                 emit_fighter_effect_433cc0(115, position_x, v380, facing, 1);
@@ -3528,7 +3528,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 {
                     if ( frame_index == 5 )
                     {
-                        word_48a = 40;
+                        pending_time_stop = 40;
                         dispatch_indexed_event_member(0x17u);
                         v116 = (unsigned char)facing;
                         v204 = position_y + 107.0;
@@ -3702,7 +3702,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             if ( frame_index == 2 )
             {
-                word_48a = 40;
+                pending_time_stop = 40;
                 dispatch_indexed_event_member(0x17u);
                 v129 = (unsigned char)facing;
                 v205 = position_y + 87.0;
@@ -3785,7 +3785,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     if ( !frame_timer && !frame_index && sequence_index == 1 )
                     {
                         sequence_time = 0;
-                        word_48a = 40;
+                        pending_time_stop = 40;
                         dispatch_indexed_event_member(0x17u);
                         v402 = position_y + 100.0;
                         emit_fighter_effect_433cc0(115, position_x, v402, facing, 1);
@@ -3886,7 +3886,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             if ( !frame_timer && frame_index == 5 )
             {
-                word_48a = 40;
+                pending_time_stop = 40;
                 dispatch_indexed_event_member(0x17u);
                 v134 = (unsigned char)facing;
                 v208 = position_y + 107.0;
@@ -3954,7 +3954,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             if ( frame_index == 3 )
             {
-                word_48a = 40;
+                pending_time_stop = 40;
                 dispatch_indexed_event_member(0x17u);
                 v412 = position_y + 90.0;
                 emit_fighter_effect_433cc0(115, position_x, v412, facing, 1);

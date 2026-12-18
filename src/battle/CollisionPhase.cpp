@@ -13,8 +13,8 @@ struct PhaseObject {
     unsigned char unknown_15c[0x10];
     PhaseFighter *owner_16c;
     unsigned char unknown_170[0x10];
-    int result_180;
-    signed char result_184;
+    int collision_result;
+    signed char remaining_hits;
     unsigned char unknown_185[0x0f];
     void *extension_194;
     unsigned char unknown_198[0x0c];
@@ -30,15 +30,15 @@ struct PhaseManager {
 };
 struct PhaseFighter {
     unsigned char unknown_000[0x170];
-    PhaseFighter *other_170;
-    short health_174, max_health_176;
+    PhaseFighter *opponent;
+    short health, max_health;
     unsigned char unknown_178[8];
-    int result_180;
-    signed char result_184;
+    int collision_result;
+    signed char remaining_hits;
     unsigned char unknown_185[0x2a];
     unsigned char active_1af;
     unsigned char unknown_1b0[0x184];
-    signed char player_334;
+    signed char player_index;
     unsigned char unknown_335[0x1b4];
     unsigned char state_4e9, state_4ea;
     unsigned char unknown_4eb[0x16d];
@@ -63,7 +63,7 @@ typedef char CheckCollisionFamily1Offset[offsetof(CollisionPhase, family_1) == 0
 typedef char CheckCollisionFamily2Offset[offsetof(CollisionPhase, family_2) == 0x5c ? 1 : -1];
 typedef char CheckDeferredOffset[offsetof(CollisionPhase, deferred_74) == 0x74 ? 1 : -1];
 typedef char CheckManagerOffset[offsetof(PhaseFighter, manager_658) == 0x658 ? 1 : -1];
-typedef char CheckFighterPlayerOffset[offsetof(PhaseFighter, player_334) == 0x334 ? 1 : -1];
+typedef char CheckFighterPlayerOffset[offsetof(PhaseFighter, player_index) == 0x334 ? 1 : -1];
 typedef char CheckFighterStateOffset[offsetof(PhaseFighter, state_4e9) == 0x4e9 ? 1 : -1];
 typedef char CheckActorOwnerOffset[offsetof(PhaseObject, owner_16c) == 0x16c ? 1 : -1];
 typedef char CheckActorExtensionOffset[offsetof(PhaseObject, extension_194) == 0x194 ? 1 : -1];
@@ -85,7 +85,7 @@ void CollisionPhase::run_attack_projectile_collision_phase()
         std::list<PhaseObject *>::iterator it= fighters[slot]->manager_658->collision_objects_24()->begin();
         std::list<PhaseObject *>::iterator end=fighters[slot]->manager_658->collision_objects_24()->end();
         for (;it!=end;++it) {
-            int player=(*it)->owner_16c->player_334;
+            int player=(*it)->owner_16c->player_index;
             // Group A can produce fighter-hit candidates; Group B also
             // participates in the object collision passes.
             int group_a_count=(*it)->frame_158->group_a_collision_boxes_68.size();
@@ -95,7 +95,7 @@ void CollisionPhase::run_attack_projectile_collision_phase()
                 if (((*it)->frame_158->flags_4c & 0x1000000)!=0)
                     ++group_b_count;
             }
-            if (group_a_count!=0 && (*it)->result_180==0 && (*it)->result_184>0) {
+            if (group_a_count!=0 && (*it)->collision_result==0 && (*it)->remaining_hits>0) {
                 prepare_collision_geometry_from_frame(*it);
                 family_0[player].push_back(*it);
                 if (group_b_count!=0)family_1[player].push_back(*it);
@@ -108,7 +108,7 @@ void CollisionPhase::run_attack_projectile_collision_phase()
         }
     }
     for (slot=0;slot<2;++slot) {
-        if (fighters[slot]->active_1af!=0 && fighters[slot]->result_180==0 && fighters[slot]->result_184>0) {
+        if (fighters[slot]->active_1af!=0 && fighters[slot]->collision_result==0 && fighters[slot]->remaining_hits>0) {
             family_0[slot].push_back(fighters[slot]);
             family_2[slot].push_back(fighters[slot]);
         }
@@ -116,7 +116,7 @@ void CollisionPhase::run_attack_projectile_collision_phase()
     dispatch_family1_object_clashes();
     dispatch_family2_against_family1();
     for (slot=0;slot<2;++slot) {
-        PhaseFighter *other=fighters[slot]->other_170;
+        PhaseFighter *other=fighters[slot]->opponent;
         std::list<void *>::iterator it=family_0[slot].begin();
         std::list<void *>::iterator end=family_0[slot].end();
         for (;it!=end;++it) {
@@ -126,7 +126,7 @@ void CollisionPhase::run_attack_projectile_collision_phase()
         }
     }
     for (slot=0;slot<2;++slot) {
-        if (deferred_74[slot]!=0 && fighters[slot]->health_174>0)
+        if (deferred_74[slot]!=0 && fighters[slot]->health>0)
             fighters[slot]->add_health(static_cast<short>(deferred_74[slot]));
         if (deferred_7c[slot]!=0)
             fighters[slot]->apply_deferred_counter_558(static_cast<short>(deferred_7c[slot]));
@@ -136,7 +136,7 @@ void CollisionPhase::run_attack_projectile_collision_phase()
 
 void PhaseFighter::add_health(short amount)
 {
-    health_174 = static_cast<short>(
-        health_174 + amount >= max_health_176 ? max_health_176 : health_174 + amount);
+    health = static_cast<short>(
+        health + amount >= max_health ? max_health : health + amount);
 }
 } // namespace th105

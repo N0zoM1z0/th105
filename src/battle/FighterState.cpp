@@ -4,15 +4,15 @@ namespace th105 {
 
 void Fighter::adjust_counter_482(short amount, int floor_value)
 {
-    counter_482 -= amount;
-    if (counter_482 < 0) {
-        counter_482 = 0;
+    spirit -= amount;
+    if (spirit < 0) {
+        spirit = 0;
     }
-    if (state_4b8 == 5 && floor_value != 1) {
+    if (weather == 5 && floor_value != 1) {
         floor_value = 0;
     }
-    if (floor_486 < floor_value) {
-        floor_486 = static_cast<short>(floor_value);
+    if (spirit_regen_delay < floor_value) {
+        spirit_regen_delay = static_cast<short>(floor_value);
     }
 }
 

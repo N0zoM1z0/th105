@@ -2760,7 +2760,7 @@ advance_and_retire_on_completion:
                 _root_state.direction_33c = -1;
             else
                 _root_state.direction_33c = 1;
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.value_174 <= -1500) {
+            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.health <= -1500) {
                 float copied[3] = {0.0f, 0.0f, 4.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     901, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
@@ -2796,7 +2796,7 @@ advance_and_retire_on_completion:
                     901, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[0] = reinterpret_cast<float *>(copied_words_340)[0];
-                copied[1] = static_cast<float>(_root_state.value_174 * 0.25);
+                copied[1] = static_cast<float>(_root_state.health * 0.25);
                 copied[2] = 1.0f;
                 copied[3] = reinterpret_cast<float *>(copied_words_340)[3];
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
@@ -2811,17 +2811,17 @@ advance_and_retire_on_completion:
             if (_root_state.collision_result == 6) {
                 _root_state.remaining_hits = static_cast<unsigned char>(_root_state.remaining_hits + 1);
                 _root_state.collision_result = 0;
-                _root_state.value_174 = static_cast<short>(_root_state.value_174 - 20);
+                _root_state.health = static_cast<short>(_root_state.health - 20);
             }
-            const float intensity = static_cast<float>((_root_state.value_174 + 1000) / 1000.0);
+            const float intensity = static_cast<float>((_root_state.health + 1000) / 1000.0);
             const unsigned char color = static_cast<unsigned char>(static_cast<int>(intensity * 255.0));
             _root_state.channel_111 = color;
             _root_state.channel_110 = color;
             if (_root_state.collision_result != 0 && _root_state.state_366 == 0) {
                 _root_state.state_366 = 1;
-                _root_state.value_174 = static_cast<short>(_root_state.value_174 - 500);
+                _root_state.health = static_cast<short>(_root_state.health - 500);
             }
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.value_174 <= -1000) {
+            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.health <= -1000) {
                 float health_packet[3];
                 health_packet[0] = 0.0f;
                 health_packet[1] = 0.0f;
@@ -2855,7 +2855,7 @@ advance_and_retire_on_completion:
                 if (_root_state.state_364 < reinterpret_cast<float *>(copied_words_340)[3]) {
                     _root_state.state_364 = static_cast<short>(_root_state.state_364 + 1);
                     _root_state.state_366 = 0;
-                    _root_state.value_174 = static_cast<short>(_root_state.value_174 - 250);
+                    _root_state.health = static_cast<short>(_root_state.health - 250);
                     _root_state.remaining_hits = 1;
                     _root_state.collision_result = 0;
                     effect_000.motion_0f0.velocity_y = static_cast<float>(-effect_000.motion_0f0.velocity_y * static_cast<double>(0.95f));
@@ -4180,7 +4180,7 @@ advance_and_retire_on_completion:
                 }
             break;
         case 4:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.value_174 <= -800)
+            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.health <= -800)
                 _root_state.state_364 = 1;
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
@@ -4205,7 +4205,7 @@ advance_and_retire_on_completion:
             }
             break;
         case 5:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.value_174 <= -1200)
+            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.health <= -1200)
                 _root_state.state_364 = 1;
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);

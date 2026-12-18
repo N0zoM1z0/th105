@@ -27,11 +27,11 @@ bool Fighter::is_front_sequence_entry_ready_55a(signed char index)
 
     int required =
         sequence_queue(this)[index].field_02 -
-        (state_4b8 == 2);
+        (weather == 2);
     required = required < 1
         ? 1
         : sequence_queue(this)[index].field_02 -
-              (state_4b8 == 2);
+              (weather == 2);
     return state_55a >= required;
 }
 
@@ -52,7 +52,7 @@ void Fighter::advance_fighter_sequence_55c()
             lookup->find_local_then_common_spell_record(record_id);
         if (static_cast<unsigned char>(record->selector_1c) == 0xff) {
             record_id = controller[0].record_id_00;
-            max_health_176 = lookup->find_local_then_common_spell_record(record_id)
+            max_health = lookup->find_local_then_common_spell_record(record_id)
                 ->value_1e.value;
         }
     }
@@ -69,7 +69,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
 
     reinterpret_cast<PlayerIndexedCallbackView *>(
             reinterpret_cast<unsigned char *>(g_info_manager) +
-            static_cast<int>(player_index_334) * 0x154 + 0x1d4)
+            static_cast<int>(player_index) * 0x154 + 0x1d4)
         ->invoke_indexed_record(
             static_cast<short>(
                 sequence_queue(this)[0].record_id_00),
@@ -78,7 +78,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
     if (statistic_enable_655 != 0 &&
         sequence_queue(this)[0].record_id_00 < 200) {
         get_score_data()->update_observed_record_statistics(
-            other_fighter_170->record_key_330,
+            opponent->record_key_330,
             record_key_330,
             static_cast<short>(
                 sequence_queue(this)[0].record_id_00),
@@ -93,7 +93,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
         // A bound cost temporary delays the store past the next call's setup
         // and keeps the 16-bit load.
         const SpellRecordCopyShort &record_health = SpellRecordCopyShort(record->value_1e.value);
-        max_health_176 = record_health;
+        max_health = record_health;
         if (sequence_queue(this)[0].record_id_00 < 200) {
             const int id = sequence_queue(this)[0].record_id_00;
             post_advance_value_650 =

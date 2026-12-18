@@ -26,7 +26,7 @@ public:
     EventSubobject130 event_subobject_130;
     short current_action;
     unsigned char unknown_13e[0x32];
-    YuyukoEventView *other_fighter_170;
+    YuyukoEventView *opponent;
     unsigned char unknown_174[0x5bc];
     short event_counter_730;
     short event_timer_732;
@@ -37,7 +37,7 @@ public:
     int event_value_760;
 };
 typedef char Yuyuko_state_off[offsetof(YuyukoEventView,current_action)==0x13c?1:-1];
-typedef char Yuyuko_other_off[offsetof(YuyukoEventView,other_fighter_170)==0x170?1:-1];
+typedef char Yuyuko_other_off[offsetof(YuyukoEventView,opponent)==0x170?1:-1];
 typedef char Yuyuko_event_off[offsetof(YuyukoEventView,event_counter_730)==0x730?1:-1];
 
 unsigned char YuyukoEventView::handle_event_bridge(int event_code)
@@ -127,7 +127,7 @@ unsigned char YuyukoEventView::handle_event_bridge(int event_code)
         result = 0;
         break;
     case 105: {
-        YuyukoEventView *const other = other_fighter_170;
+        YuyukoEventView *const other = opponent;
         position_y = 960.0f;
         position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);

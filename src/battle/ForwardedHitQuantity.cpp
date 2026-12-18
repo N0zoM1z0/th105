@@ -27,11 +27,11 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
 
     fighter->adjust_capped_counter_558(
         static_cast<short>(applied_quantity / 20));
-    candidate->owner_16c->value_498 += forwarded_counter_delta;
-    candidate->owner_16c->scalar_494 =
+    candidate->owner_16c->combo_hits += forwarded_counter_delta;
+    candidate->owner_16c->combo_rate =
         (static_cast<float>(scalar_per_thousand) / 1000.0f) *
-        candidate->owner_16c->scalar_494;
-    candidate->owner_16c->value_49a +=
+        candidate->owner_16c->combo_rate;
+    candidate->owner_16c->combo_damage +=
         static_cast<short>(applied_quantity);
 
     if (candidate->owner_16c->factor_4d4 > 0.0f) {
@@ -41,9 +41,9 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
             static_cast<short>(owner->factor_4d4 * applied_quantity));
     }
 
-    fighter->health_174 -= static_cast<short>(applied_quantity);
-    if (fighter->health_174 <= 0) {
-        fighter->health_174 = 0;
+    fighter->health -= static_cast<short>(applied_quantity);
+    if (fighter->health <= 0) {
+        fighter->health = 0;
         reinterpret_cast<CBattleManager *>(this)
             ->mark_terminal_pending_if_state_not_3_472490(fighter);
     }
@@ -52,10 +52,10 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
 
 static void add_fighter_health(Fighter *owner, short amount)
 {
-    owner->health_174 = static_cast<short>(
-        owner->health_174 + amount >= owner->max_health_176
-            ? owner->max_health_176
-            : owner->health_174 + amount);
+    owner->health = static_cast<short>(
+        owner->health + amount >= owner->max_health
+            ? owner->max_health
+            : owner->health + amount);
 }
 
 } // namespace th105

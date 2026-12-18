@@ -8,7 +8,7 @@ int __cdecl selector_random_roll(int limit);
 
 struct KomachiControlPeerView {
     unsigned char unknown_000[0x174];
-    short value_174;
+    short health;
 };
 
 class KomachiControlModeView {
@@ -48,7 +48,7 @@ public:
     unsigned char unknown_105[0x37];
     short current_action;
     unsigned char unknown_13e[0x32];
-    KomachiControlPeerView *other_fighter_170;
+    KomachiControlPeerView *opponent;
     unsigned char unknown_174[0x3e6];
     signed char sequence_state_55a;
     signed char sequence_state_55b;
@@ -128,14 +128,14 @@ void KomachiControlModeView::update_control_mode()
                     return;
                 }
             }
-            if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0) {
+            if (policy_counter_76a == 1 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(710);
                     policy_counter_76a = 2;
                     return;
                 }
             }
-            if (policy_counter_76a == 2 && other_fighter_170->value_174 > 0) {
+            if (policy_counter_76a == 2 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(711);
                     policy_counter_76a = 3;
@@ -143,7 +143,7 @@ void KomachiControlModeView::update_control_mode()
                 }
             }
             if (policy_counter_76a == 3) {
-                if (other_fighter_170->value_174 > 0 &&
+                if (opponent->health > 0 &&
                     (current_action == 700 || current_action == 0)) {
                     face_opponent_and_flip_horizontal_velocity();
                 if (facing == 1) {
@@ -202,7 +202,7 @@ void KomachiControlModeView::update_control_mode()
                     return;
                 }
             }
-            if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0) {
+            if (policy_counter_76a == 1 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x_780 = static_cast<float>(
@@ -216,7 +216,7 @@ void KomachiControlModeView::update_control_mode()
                     return;
                 }
             }
-            if (policy_counter_76a == 2 && other_fighter_170->value_174 > 0) {
+            if (policy_counter_76a == 2 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(720);
@@ -236,7 +236,7 @@ void KomachiControlModeView::update_control_mode()
                     return;
                 }
             }
-            if (policy_counter_76a == 1 && other_fighter_170->value_174 > 0) {
+            if (policy_counter_76a == 1 && opponent->health > 0) {
                 if (current_action == 700 || current_action == 0) {
                     set_action(730);
                     policy_counter_76a = 2;
@@ -244,7 +244,7 @@ void KomachiControlModeView::update_control_mode()
                 }
             }
             if (policy_counter_76a == 2) {
-                if (other_fighter_170->value_174 > 0 &&
+                if (opponent->health > 0 &&
                     (current_action == 700 || current_action == 0)) {
                     face_opponent_and_flip_horizontal_velocity();
                 if (static_cast<unsigned int>(selector_random_roll(100)) < 50) {

@@ -12,7 +12,7 @@ void YuyukoActionStateView::dispatch_action_state_vslot28()
         if(current_action>153 && current_action<158)spawn(998,static_cast<float>(57*signed_facing()+static_cast<double>(position_x)),static_cast<float>(position_y+60.0),static_cast<unsigned char>(facing),1,0,0);
         if(current_action==158)spawn(998,static_cast<float>(57*signed_facing()+static_cast<double>(position_x)),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,0,0);
     }
-    if(hit_stop || peer()->word_48c)return;
+    if(hit_stop || peer()->time_stop)return;
     switch(current_action) {
 case 0:
     landing();if(velocity_x==0.0f)byte_47e=0;idle_motion();break;
@@ -268,25 +268,25 @@ case 214: {
         if(field_740>180.0f)field_740=static_cast<float>(field_740-360.0);
         if(field_740<-180.0f)field_740=static_cast<float>(field_740+360.0);
         if(word_734>0) {
-            if(!field_4b8)field_740=static_cast<float>(field_740+6.0);
+            if(!weather)field_740=static_cast<float>(field_740+6.0);
             else field_740=static_cast<float>(field_740+5.0);
         }
         if(word_734<0) {
-            if(!field_4b8)field_740=static_cast<float>(field_740-6.0);
+            if(!weather)field_740=static_cast<float>(field_740-6.0);
             else field_740=static_cast<float>(field_740-5.0);
         }
         velocity_x=static_cast<float>(yuyuko_cosine(field_740)*field_73c);
         velocity_y=static_cast<float>(yuyuko_sine(field_740)*field_73c);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
-        if(!field_4b8)counter(4,1);else counter(8,1);
+        if(!weather)counter(4,1);else counter(8,1);
         if((sequence_index==1 || sequence_index==2) && (field_740>60.0f || field_740<-60.0f)){select_sequence(3);return;}
         if(sequence_index==4 || sequence_index==5) {
             if(field_740<=45.0f && field_740>=-45.0f){select_sequence(1);return;}
             if(field_740>=135.0f || field_740<=-135.0f){select_sequence(6);return;}
         }
         if((sequence_index==6 || sequence_index==7) && field_740<120.0f && field_740>-120.0f){select_sequence(8);return;}
-        if((field_6c8==0 && word_736>10) || word_482<=0) {
-            if((field_6c8==0 && word_736>10) || word_482<=0) {
+        if((field_6c8==0 && word_736>10) || spirit<=0) {
+            if((field_6c8==0 && word_736>10) || spirit<=0) {
                 if(sequence_index==1 || sequence_index==2)release_flight(9);
                 if(sequence_index==3) {
                     word_730=frame_index;

@@ -387,7 +387,7 @@ void TenshiActionEntryView::initialize_action_entry()
         field_732 = 0;
         field_734 = 0;
         field_736 = 0;
-        TenshiActionEntryView *peer = other_fighter_170;
+        TenshiActionEntryView *peer = opponent;
         float distance = static_cast<float>((position_x-peer->position_x) / 45.0);
         distance = static_cast<float>(std::fabs(distance));
         field_780 = distance;

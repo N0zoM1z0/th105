@@ -3372,7 +3372,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         word_364 = 2;
                         return;
                     }
-                    if (absolute_scalar_float(owner->position_x-position_x) <= 100.0f) owner->word_482 += 10;
+                    if (absolute_scalar_float(owner->position_x-position_x) <= 100.0f) owner->spirit += 10;
                 }
                 if (word_364 == 2) {
                     scale_x *= static_cast<double>(0.97f);

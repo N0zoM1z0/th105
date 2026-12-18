@@ -13,8 +13,8 @@ short &fighter_short_at(Fighter *fighter, unsigned offset)
 void __fastcall reset_fighter_round_counters_45f610(Fighter *fighter)
 {
     fighter->unknown_484 = 1000;
-    fighter->counter_482 = 1000;
-    fighter->floor_486 = 0;
+    fighter->spirit = 1000;
+    fighter->spirit_regen_delay = 0;
     fighter_short_at(fighter, 0x488) = 0;
     fighter_short_at(fighter, 0x6a0) = 0;
 }

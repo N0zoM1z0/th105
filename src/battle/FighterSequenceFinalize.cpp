@@ -18,7 +18,7 @@ void Fighter::finalize_sequence_entry_45bb10(int outcome)
         }
 
         get_score_data()->record_sequence_result_42c060(
-            other_fighter_170->record_key_330,
+            opponent->record_key_330,
             record_key_330,
             sequence_controller_55c.entry_at_checked(0)->record_id_00);
         reinterpret_cast<FighterSequenceEffectView *>(
@@ -28,7 +28,7 @@ void Fighter::finalize_sequence_entry_45bb10(int outcome)
 
     reinterpret_cast<PlayerIndexedCallbackView *>(
             reinterpret_cast<unsigned char *>(g_info_manager) +
-            static_cast<int>(player_index_334) * 0x154 + 0x1d4)
+            static_cast<int>(player_index) * 0x154 + 0x1d4)
         ->invoke_indexed_record(
             sequence_controller_55c.entry_at_checked(0)->record_id_00,
             outcome);

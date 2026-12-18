@@ -19,7 +19,7 @@ if(current_action>149 && current_action<159 && !byte_751) {
         p[0]=-10.0f;spawn_offset(998,75,140.0,p,1);
     }
 }
-if(hit_stop || opponent->word_48c)return;
+if(hit_stop || opponent->time_stop)return;
 
 switch(current_action) {
 case 0:
@@ -202,13 +202,13 @@ case 214: {
     if(sequence_index>0 && sequence_index<5) {
         ++word_736;word_734=static_cast<short>(word_732-static_cast<int>(field_740));
         if(word_734>180)word_734-=360;if(word_734<-180)word_734+=360;
-        if(word_734>0){if(!field_4b8)field_740=static_cast<float>(field_740+3.0);else field_740=static_cast<float>(field_740+1.0);}
-        if(word_734<0){if(!field_4b8)field_740=static_cast<float>(field_740-3.0);else field_740=static_cast<float>(field_740-1.0);}
+        if(word_734>0){if(!weather)field_740=static_cast<float>(field_740+3.0);else field_740=static_cast<float>(field_740+1.0);}
+        if(word_734<0){if(!weather)field_740=static_cast<float>(field_740-3.0);else field_740=static_cast<float>(field_740-1.0);}
         velocity_x=static_cast<float>(yukari_cosine(field_740)*field_73c);
         velocity_y=static_cast<float>(yukari_sine(field_740)*field_73c);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         field_73c=static_cast<float>(field_73c+static_cast<double>(0.3f));if(field_73c>10.0f)field_73c=10.0f;
-        if(!field_4b8)counter(5,1);else counter(10,1);
+        if(!weather)counter(5,1);else counter(10,1);
         field_12c=-field_740;if(velocity_x<0.0f)field_12c=static_cast<float>(180.0-field_740);
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
         if(velocity_x>=0.0f && sequence_index==3)select_sequence(1);
@@ -221,8 +221,8 @@ case 214: {
                 static_cast<unsigned char>(facing),1);
         }
         // Native duplicates this gate without an intervening write/call.
-        if((!field_6c8 && word_736>10) || word_482<=0) {
-            if((!field_6c8 && word_736>10) || word_482<=0) {
+        if((!field_6c8 && word_736>10) || spirit<=0) {
+            if((!field_6c8 && word_736>10) || spirit<=0) {
                 reset_action_scratch();
                 if(sequence_index==1 || sequence_index==2) {
                     if(facing==1){

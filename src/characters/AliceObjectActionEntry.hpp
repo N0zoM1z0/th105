@@ -48,7 +48,7 @@ public:
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];
-    AliceObjectEntryView *peer_170;
+    AliceObjectEntryView *opponent;
     unsigned char unknown_174[0x8];
     unsigned char skill_index;
     unsigned char unknown_17d[0x3];
@@ -104,7 +104,7 @@ typedef char CheckAliceObjectEntryView_action_id_13c[
 typedef char CheckAliceObjectEntryView_sequence_id_13e[
     offsetof(AliceObjectEntryView, sequence_index) == 0x13e ? 1 : -1];
 typedef char CheckAliceObjectEntryView_peer_170[
-    offsetof(AliceObjectEntryView, peer_170) == 0x170 ? 1 : -1];
+    offsetof(AliceObjectEntryView, opponent) == 0x170 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_17c[
     offsetof(AliceObjectEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_phase_state_180[

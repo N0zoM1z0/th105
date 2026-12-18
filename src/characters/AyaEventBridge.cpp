@@ -44,7 +44,7 @@ public:
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];
-    AyaEventView *other_fighter_170;
+    AyaEventView *opponent;
     unsigned char unknown_174[0x5bc];
     short event_counter_730;
     short event_timer_732;
@@ -58,7 +58,7 @@ public:
 typedef char AyaEventView_state_13c_offset[
     offsetof(AyaEventView, current_action) == 0x13c ? 1 : -1];
 typedef char AyaEventView_other_offset[
-    offsetof(AyaEventView, other_fighter_170) == 0x170 ? 1 : -1];
+    offsetof(AyaEventView, opponent) == 0x170 ? 1 : -1];
 typedef char AyaEventView_event_counter_offset[
     offsetof(AyaEventView, event_counter_730) == 0x730 ? 1 : -1];
 typedef char AyaEventView_event_flag_offset[
@@ -182,7 +182,7 @@ unsigned char AyaEventView::handle_event_bridge(int event_code)
         return false;
 
     case 105: {
-        AyaEventView *const other = other_fighter_170;
+        AyaEventView *const other = opponent;
         position_y = 960.0f;
         position_x = other->position_x +
             250 * static_cast<signed char>(other->facing);

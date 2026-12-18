@@ -42,7 +42,7 @@ public:
     unsigned char field_47e;
     unsigned char field_47f;
     unsigned char unknown_480[0xa];
-    short field_48a;
+    short pending_time_stop;
     unsigned char unknown_48c[0xce];
     signed char field_55a;
     unsigned char unknown_55b[0xc9];
@@ -110,7 +110,7 @@ typedef char CheckCommonActionEntryView_field_47e[
 typedef char CheckCommonActionEntryView_field_47f[
     offsetof(CommonActionEntryView, field_47f) == 0x47f ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_48a[
-    offsetof(CommonActionEntryView, field_48a) == 0x48a ? 1 : -1];
+    offsetof(CommonActionEntryView, pending_time_stop) == 0x48a ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_55a[
     offsetof(CommonActionEntryView, field_55a) == 0x55a ? 1 : -1];
 typedef char CheckCommonActionEntryView_skill_levels_624[

@@ -10,7 +10,7 @@ struct EffectObjectContextState {
     unsigned char unknown_130[0xc];
     short current_action, sequence_index;
     unsigned char unknown_140[0x362];
-    short value_4a2;
+    short limit;
 };
 // Observed state shared by EffectObject entry and update. Never instantiated.
 struct EffectObjectState {
@@ -43,5 +43,5 @@ typedef char EffectState_lifecycle[offsetof(EffectObjectState,state_158)==0x158?
 typedef char EffectState_context[offsetof(EffectObjectState,context_164)==0x164?1:-1];
 typedef char EffectState_tail[offsetof(EffectObjectState,state_174)==0x174?1:-1];
 typedef char EffectContext_action[offsetof(EffectObjectContextState,current_action)==0x13c?1:-1];
-typedef char EffectContext_value[offsetof(EffectObjectContextState,value_4a2)==0x4a2?1:-1];
+typedef char EffectContext_value[offsetof(EffectObjectContextState,limit)==0x4a2?1:-1];
 } // namespace th105

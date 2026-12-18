@@ -40,7 +40,7 @@ public:
     virtual void update_control_mode() = 0;
 
     int character_key_330;
-    unsigned char option_334;
+    unsigned char player_index;
     unsigned char option_335;
     unsigned char reserved_336[2];
     unsigned texture_338;

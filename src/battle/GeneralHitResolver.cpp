@@ -48,11 +48,11 @@ threshold_done:
     int selected_action = -1;
     signed char action_bias = frame->action_offset_48;
     if (fighter->value_4a0 >= 100) {
-        candidate->result_180 = 1;
+        candidate->collision_result = 1;
         fighter->value_4a0 = 0;
-        fighter->value_4a2 += frame->result_accumulator_increment_28;
+        fighter->limit += frame->result_accumulator_increment_28;
         fighter->field_4a4 = 0;
-        candidate->owner_16c->value_49c = fighter->value_4a2;
+        candidate->owner_16c->combo_limit = fighter->limit;
         reinterpret_cast<FighterActionScratch *>(
             reinterpret_cast<unsigned char *>(fighter) + 4)
             ->reset_fighter_action_scratch();
@@ -60,10 +60,10 @@ threshold_done:
         bool boost_gate =
             (fighter->frame_158->flags_4c & 0x40) != 0 ||
             (fighter->gate_4e6 != 0 &&
-             candidate->owner_16c->value_498 == 0);
+             candidate->owner_16c->combo_hits == 0);
         if (get_game_mode() == GAME_MODE_PRACTICE &&
             *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_battle_input_gate) + 0x24) == 0 &&
-            candidate->owner_16c->value_498 == 0) {
+            candidate->owner_16c->combo_hits == 0) {
             boost_gate = true;
         }
         if ((candidate->prepared_frame_1a4->flags_50 & 0x400) != 0 && boost_gate) {
@@ -74,7 +74,7 @@ threshold_done:
             }
         }
 
-        if (fighter->health_174 <= 0 || fighter->value_4a2 >= 100) {
+        if (fighter->health <= 0 || fighter->limit >= 100) {
             unsigned short action = frame->action_code_36;
             selected_action = action == 0x46 ? 0x47 : action;
         } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
@@ -108,9 +108,9 @@ threshold_done:
             } else selected_action = 0x46;
         }
     } else {
-        candidate->result_180 = 7;
-        fighter->value_4a2 += frame->result_accumulator_increment_28;
-        candidate->owner_16c->value_49c = fighter->value_4a2;
+        candidate->collision_result = 7;
+        fighter->limit += frame->result_accumulator_increment_28;
+        candidate->owner_16c->combo_limit = fighter->limit;
         fighter->field_4a4 = 0x14;
     }
 
@@ -131,21 +131,21 @@ action_decided:
 
     short hit_quantity;
     if (boosted_path) {
-        candidate->owner_16c->flag_491 |= 0x20;
+        candidate->owner_16c->combo_modifiers |= 0x20;
         fighter->hit_velocity_x = frame->response_3c * 1.5;
         fighter->hit_velocity_y = frame->response_40 * 1.5;
-        fighter->field_49e = static_cast<short>(
+        fighter->untech_time = static_cast<short>(
             ((frame->boosted_response_quantity_24 * 3) / 2) *
-            candidate->owner_16c->scalar_494);
+            candidate->owner_16c->combo_rate);
         hit_quantity = static_cast<short>(
             (static_cast<short>(candidate->calculate_descriptor_scaled_quantity_1c()) * 4) / 3);
         emit_effect_at_collision_center(0x36, candidate->facing);
     } else {
         fighter->hit_velocity_x = frame->response_3c;
         fighter->hit_velocity_y = frame->response_40;
-        fighter->field_49e = static_cast<short>(
+        fighter->untech_time = static_cast<short>(
             frame->boosted_response_quantity_24 *
-            candidate->owner_16c->scalar_494);
+            candidate->owner_16c->combo_rate);
         hit_quantity = static_cast<short>(
             candidate->calculate_descriptor_scaled_quantity_1c());
     }
@@ -157,28 +157,28 @@ action_decided:
     candidate->owner_16c->adjust_capped_counter_558(static_cast<unsigned short>(resource_amount));
     if (candidate->owner_16c->scale_4d8 > 0.0f) {
         float resource_quantity = static_cast<float>(resource_amount);
-        deferred_7c[fighter->player_index_334] += static_cast<short>(
+        deferred_7c[fighter->player_index] += static_cast<short>(
             resource_quantity * candidate->owner_16c->scale_4d8);
     } else {
         fighter->adjust_capped_counter_558(hit_quantity / 20);
     }
 
-    ++candidate->owner_16c->value_498;
-    candidate->owner_16c->scalar_494 *=
+    ++candidate->owner_16c->combo_hits;
+    candidate->owner_16c->combo_rate *=
         static_cast<float>(frame->owner_multiplier_per_1000_1e) / 1000.0;
-    candidate->owner_16c->flag_491 |= frame->owner_flag_bits_49;
-    candidate->owner_16c->value_49a += hit_quantity;
+    candidate->owner_16c->combo_modifiers |= frame->owner_flag_bits_49;
+    candidate->owner_16c->combo_damage += hit_quantity;
     if (candidate->owner_16c->factor_4d4 > 0.0f) {
-        deferred_74[candidate->owner_16c->player_index_334] +=
+        deferred_74[candidate->owner_16c->player_index] +=
             static_cast<short>(
                 hit_quantity * candidate->owner_16c->factor_4d4);
     }
 
     fighter->round_damage += hit_quantity;
     if (fighter->state_4ea == 0) {
-        fighter->health_174 -= hit_quantity;
-        if (fighter->health_174 <= 0) {
-            fighter->health_174 = 0;
+        fighter->health -= hit_quantity;
+        if (fighter->health <= 0) {
+            fighter->health = 0;
             reinterpret_cast<CBattleManager *>(this)
                 ->mark_terminal_pending_if_state_not_3_472490(fighter);
             selected_action = frame->action_code_36 == 0x46 ? 0x47 :
@@ -186,7 +186,7 @@ action_decided:
         }
     }
 
-    if (candidate->result_180 != 7 || fighter->health_174 <= 0) {
+    if (candidate->collision_result != 7 || fighter->health <= 0) {
         update_fighter_facing_from_other_x(fighter);
     }
     if (static_cast<short>(selected_action) >= 0) {
