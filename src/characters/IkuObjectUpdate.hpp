@@ -127,10 +127,10 @@ public:
     void publish_bounds(int a, int b, int c, int d, short e, short f, short g);
 
     unsigned char pad_338[0x8];
-    float *params_340;
+    float *spawn_params;
     unsigned char pad_344[0x4];
-    IkuUpdateFighterView *owner_348;
-    IkuObjectUpdateView *related_34c;
+    IkuUpdateFighterView *owner_character;
+    IkuObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
     short word_364;
     short word_366;
@@ -184,9 +184,9 @@ IKU_UPD_CHECK(IkuObjectUpdateView, opponent, 0x170);
 IKU_UPD_CHECK(IkuObjectUpdateView, collision_result, 0x180);
 IKU_UPD_CHECK(IkuObjectUpdateView, remaining_hits, 0x184);
 IKU_UPD_CHECK(IkuObjectUpdateView, lifetime_330, 0x330);
-IKU_UPD_CHECK(IkuObjectUpdateView, params_340, 0x340);
-IKU_UPD_CHECK(IkuObjectUpdateView, owner_348, 0x348);
-IKU_UPD_CHECK(IkuObjectUpdateView, related_34c, 0x34c);
+IKU_UPD_CHECK(IkuObjectUpdateView, spawn_params, 0x340);
+IKU_UPD_CHECK(IkuObjectUpdateView, owner_character, 0x348);
+IKU_UPD_CHECK(IkuObjectUpdateView, parent_object, 0x34c);
 IKU_UPD_CHECK(IkuObjectUpdateView, word_364, 0x364);
 IKU_UPD_CHECK(IkuObjectUpdateView, word_36a, 0x36a);
 IKU_UPD_CHECK(IkuObjectUpdateView, field_370, 0x370);

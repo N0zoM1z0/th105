@@ -25,7 +25,7 @@ public:
     void publish_battle_layout_scalar(float value);
     int has_crossed_stage_surface_while_descending();
     void replace_secondary_animation(short key, float half_width, int subdivision_count, int band_count, int blend_mode);
-    void *spawn_unparented_related_object(int action_id, float x, float y, char facing, char field_33c, const void *copied_words, int copied_word_count);
+    void *spawn_unparented_related_object(int action_id, float x, float y, char facing, char draw_layer, const void *copied_words, int copied_word_count);
 
     unsigned char unknown_004[0xe8];
     float position_x;
@@ -62,15 +62,15 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1ab];
-    int state_330;
+    int active;
     unsigned char unknown_334[8];
-    signed char direction_33c;
+    signed char draw_layer;
     unsigned char unknown_33d[3];
-    float *parameters_340;
+    float *spawn_params;
     short state_344;
     unsigned char unknown_346[2];
-    unsigned char *fighter_owner_348;
-    ReimuObjectActionStateStagingView *parent_object_34c;
+    unsigned char *owner_character;
+    ReimuObjectActionStateStagingView *parent_object;
     unsigned char unknown_350[0x14];
     short state_364;
     short state_366;
@@ -109,17 +109,17 @@ typedef char ReimuObjectUpdate_sequence_offset[
 typedef char ReimuObjectUpdate_phase_offset[
     offsetof(ReimuObjectActionStateStagingView, collision_result) == 0x180 ? 1 : -1];
 typedef char ReimuObjectUpdate_state330_offset[
-    offsetof(ReimuObjectActionStateStagingView, state_330) == 0x330 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, active) == 0x330 ? 1 : -1];
 typedef char ReimuObjectUpdate_direction33c_offset[
-    offsetof(ReimuObjectActionStateStagingView, direction_33c) == 0x33c ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, draw_layer) == 0x33c ? 1 : -1];
 typedef char ReimuObjectUpdate_parameters_offset[
-    offsetof(ReimuObjectActionStateStagingView, parameters_340) == 0x340 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, spawn_params) == 0x340 ? 1 : -1];
 typedef char ReimuObjectUpdate_owner_offset[
-    offsetof(ReimuObjectActionStateStagingView, fighter_owner_348) == 0x348 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, owner_character) == 0x348 ? 1 : -1];
 typedef char ReimuObjectUpdate_state364_offset[
     offsetof(ReimuObjectActionStateStagingView, state_364) == 0x364 ? 1 : -1];
 typedef char ReimuObjectUpdate_parent_offset[
-    offsetof(ReimuObjectActionStateStagingView, parent_object_34c) == 0x34c ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, parent_object) == 0x34c ? 1 : -1];
 typedef char ReimuObjectUpdate_state36c_offset[
     offsetof(ReimuObjectActionStateStagingView, state_36c) == 0x36c ? 1 : -1];
 typedef char ReimuObjectUpdate_counter384_offset[

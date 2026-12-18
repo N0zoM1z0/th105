@@ -28,7 +28,7 @@ void ScenarioResultResource::hide_and_reset()
     phase_001 = 0;
     counter_004 = 0;
     alpha_124 = 0;
-    state_000 = 0;
+    active = 0;
 }
 
 void ScenarioResultResource::add_nonnegative(
@@ -41,7 +41,7 @@ void ScenarioResultResource::add_nonnegative(
 
 void ScenarioResultResource::enter_phase_three()
 {
-    if (state_000 != 0 && phase_001 == 2) {
+    if (active != 0 && phase_001 == 2) {
         phase_001 = 3;
         counter_004 = 0;
         int *value = &values_100[0];
@@ -78,7 +78,7 @@ void ScenarioResultResource::reset()
     phase_001 = 0;
     counter_004 = 0;
     alpha_124 = 0;
-    state_000 = 0;
+    active = 0;
 }
 
 void ScenarioResultResource::set_entry_level(int index, int value)
@@ -101,7 +101,7 @@ void ScenarioResultResource::set_entry_level(int index, int value)
 
 void ScenarioResultResource::render()
 {
-    if (state_000 == 0)
+    if (active == 0)
         return;
     if (alpha_124 != 0)
         draw_profile_overlay(alpha_124);

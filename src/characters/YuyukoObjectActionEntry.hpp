@@ -73,11 +73,11 @@ public:
     unsigned char unknown_17d[0x7];
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
-    float *params_340;
+    float *spawn_params;
     short word_344;
     unsigned char unknown_346[0x2];
-    YuyukoOwnerView *owner_348;
-    YuyukoObjectEntryView *target_34c;
+    YuyukoOwnerView *owner_character;
+    YuyukoObjectEntryView *parent_object;
     unsigned char unknown_350[0x14];
     short word_364;
     short word_366;
@@ -105,8 +105,8 @@ typedef char CheckYuyukoObj_scale_x_11c[offsetof(YuyukoObjectEntryView, scale_x)
 typedef char CheckYuyukoObj_action_id_13c[offsetof(YuyukoObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckYuyukoObj_int_144[offsetof(YuyukoObjectEntryView, int_144) == 0x144 ? 1 : -1];
 typedef char CheckYuyukoObj_byte_17c[offsetof(YuyukoObjectEntryView, skill_index) == 0x17c ? 1 : -1];
-typedef char CheckYuyukoObj_params_340[offsetof(YuyukoObjectEntryView, params_340) == 0x340 ? 1 : -1];
-typedef char CheckYuyukoObj_owner_348[offsetof(YuyukoObjectEntryView, owner_348) == 0x348 ? 1 : -1];
+typedef char CheckYuyukoObj_params_340[offsetof(YuyukoObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
+typedef char CheckYuyukoObj_owner_348[offsetof(YuyukoObjectEntryView, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckYuyukoObj_word_364[offsetof(YuyukoObjectEntryView, word_364) == 0x364 ? 1 : -1];
 typedef char CheckYuyukoObj_field_370[offsetof(YuyukoObjectEntryView, field_370) == 0x370 ? 1 : -1];
 typedef char CheckYuyukoObj_word_386[offsetof(YuyukoObjectEntryView, word_386) == 0x386 ? 1 : -1];

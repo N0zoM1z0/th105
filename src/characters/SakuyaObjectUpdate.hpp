@@ -70,13 +70,13 @@ public:
  unsigned char unknown_188[0x1a8];
  int lifetime_330;
  unsigned char unknown_334[0x8];
- signed char spawn_field_33c;
+ signed char draw_layer;
  unsigned char unknown_33d[0x3];
- float *parameters_340;
+ float *spawn_params;
  short field_344;
  unsigned char unknown_346[0x2];
- SakuyaObjectUpdateView *owner_348;
- SakuyaObjectUpdateView *parent_object_34c;
+ SakuyaObjectUpdateView *owner_character;
+ SakuyaObjectUpdateView *parent_object;
  unsigned char unknown_350[0x14];
  short field_364;
  short field_366;
@@ -91,7 +91,7 @@ public:
 typedef char CheckSakuyaUpdate_gravity_100[
     offsetof(SakuyaObjectUpdateView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char CheckSakuyaUpdate_spawn_field_33c[
-    offsetof(SakuyaObjectUpdateView, spawn_field_33c) == 0x33c ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, draw_layer) == 0x33c ? 1 : -1];
 typedef char CheckSakuyaUpdate_facing_104[
     offsetof(SakuyaObjectUpdateView, facing) == 0x104 ? 1 : -1];
 typedef char CheckSakuyaUpdate_target_170[
@@ -139,13 +139,13 @@ typedef char CheckSakuyaUpdate_phase_index_184[
 typedef char CheckSakuyaUpdate_lifetime_330[
     offsetof(SakuyaObjectUpdateView, lifetime_330) == 0x330 ? 1 : -1];
 typedef char CheckSakuyaUpdate_parameters_340[
-    offsetof(SakuyaObjectUpdateView, parameters_340) == 0x340 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_344[
     offsetof(SakuyaObjectUpdateView, field_344) == 0x344 ? 1 : -1];
 typedef char CheckSakuyaUpdate_owner_348[
-    offsetof(SakuyaObjectUpdateView, owner_348) == 0x348 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckSakuyaUpdate_parent_object_34c[
-    offsetof(SakuyaObjectUpdateView, parent_object_34c) == 0x34c ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, parent_object) == 0x34c ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_364[
     offsetof(SakuyaObjectUpdateView, field_364) == 0x364 ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_366[

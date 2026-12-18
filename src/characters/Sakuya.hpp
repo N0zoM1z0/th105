@@ -39,7 +39,7 @@ struct SakuyaObjectManager {
         float x,
         float y,
         signed char facing,
-        unsigned char field_33c,
+        unsigned char draw_layer,
         const unsigned *copied_words,
         int copied_word_count);
 };
@@ -80,11 +80,11 @@ typedef char CheckSakuyaObjectManagerOwnerOffset[
 typedef char CheckSakuyaObjectObservedSize[
     sizeof(SakuyaObject) == 0x388 ? 1 : -1];
 typedef char CheckSakuyaObjectHandleTokenOffset[
-    offsetof(SakuyaObject, handle_token_004) == 0x334 ? 1 : -1];
+    offsetof(SakuyaObject, pool_handle) == 0x334 ? 1 : -1];
 typedef char CheckSakuyaObjectCopiedWordsOffset[
-    offsetof(SakuyaObject, copied_words_340) == 0x340 ? 1 : -1];
+    offsetof(SakuyaObject, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckSakuyaObjectChildRefsOffset[
-    offsetof(SakuyaObject, child_refs_350) == 0x350 ? 1 : -1];
+    offsetof(SakuyaObject, child_objects) == 0x350 ? 1 : -1];
 typedef char CheckSakuyaObjectManagerBaseSize[
     sizeof(SakuyaObjectManagerBase) == 0x60 ? 1 : -1];
 typedef char CheckSakuyaObjectManagerBaseListOffset[

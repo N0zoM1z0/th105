@@ -55,10 +55,10 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
-    float *parameters_340;
+    float *spawn_params;
     unsigned char unknown_344[0x4];
-    AliceObjectEntryView *owner_348;
-    AliceObjectEntryView *linked_object_34c;
+    AliceObjectEntryView *owner_character;
+    AliceObjectEntryView *parent_object;
     unsigned char unknown_350[0x14];
     short field_364;
     short field_366;
@@ -112,11 +112,11 @@ typedef char CheckAliceObjectEntryView_phase_state_180[
 typedef char CheckAliceObjectEntryView_phase_index_184[
     offsetof(AliceObjectEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_parameters_340[
-    offsetof(AliceObjectEntryView, parameters_340) == 0x340 ? 1 : -1];
+    offsetof(AliceObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_owner_348[
-    offsetof(AliceObjectEntryView, owner_348) == 0x348 ? 1 : -1];
+    offsetof(AliceObjectEntryView, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_linked_object_34c[
-    offsetof(AliceObjectEntryView, linked_object_34c) == 0x34c ? 1 : -1];
+    offsetof(AliceObjectEntryView, parent_object) == 0x34c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_364[
     offsetof(AliceObjectEntryView, field_364) == 0x364 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_366[

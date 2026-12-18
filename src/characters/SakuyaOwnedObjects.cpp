@@ -7,7 +7,7 @@ static SakuyaObject *acquire_sakuya_for_tracked_object(SakuyaObjectPool *pool)
 {
     unsigned handle_token = 0;
     SakuyaObject *object = pool->acquire(&handle_token);
-    object->handle_token_004 = handle_token;
+    object->pool_handle = handle_token;
     return object;
 }
 

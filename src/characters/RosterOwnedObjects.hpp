@@ -32,11 +32,11 @@ namespace th105 {
 // 0x388), so this view deliberately stops after the observed handle token.
 struct RosterOwnedObjectPrefix338 {
     unsigned char unknown_000[0x334];
-    unsigned handle_token_334;
+    unsigned pool_handle;
 };
 
 typedef char CheckRosterOwnedObjectHandleTokenOffset[
-    offsetof(RosterOwnedObjectPrefix338, handle_token_334) == 0x334 ? 1 : -1];
+    offsetof(RosterOwnedObjectPrefix338, pool_handle) == 0x334 ? 1 : -1];
 typedef char CheckRosterOwnedObjectPrefixSize[
     sizeof(RosterOwnedObjectPrefix338) == 0x338 ? 1 : -1];
 
@@ -101,7 +101,7 @@ typedef char CheckRosterObjectManagerBaseSize[
             ::FighterName##Object *parent,                                    \
             ::FighterName##Object *related,                                   \
             int action_id, float x, float y, signed char facing,              \
-            unsigned char field_33c, const unsigned *copied_words,            \
+            unsigned char draw_layer, const unsigned *copied_words,            \
             int copied_word_count);                                           \
     };                                                                        \
     typedef char Check##FighterName##ObjectManagerBaseSize[                   \

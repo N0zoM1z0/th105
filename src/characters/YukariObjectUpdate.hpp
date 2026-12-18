@@ -165,11 +165,11 @@ public:
     void *spawn_parented(int action, float x, float y, unsigned char facing, int layer, const unsigned *words, int count);
 
     unsigned char pad_338[0x8];
-    float *params_340;
+    float *spawn_params;
     short word_344;
     unsigned char pad_346[0x2];
-    YukariUpdateOwnerView *owner_348;
-    YukariObjectUpdateView *related_34c;
+    YukariUpdateOwnerView *owner_character;
+    YukariObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
     short word_364;
     short word_366;
@@ -244,10 +244,10 @@ YUKARI_UPD_CHECK(YukariObjectUpdateView, opponent, 0x170);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, collision_result, 0x180);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, remaining_hits, 0x184);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, lifetime_330, 0x330);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, params_340, 0x340);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, spawn_params, 0x340);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, word_344, 0x344);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, owner_348, 0x348);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, related_34c, 0x34c);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, owner_character, 0x348);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, parent_object, 0x34c);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, word_364, 0x364);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, word_366, 0x366);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, word_36a, 0x36a);

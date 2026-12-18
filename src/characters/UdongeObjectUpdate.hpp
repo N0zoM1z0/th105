@@ -12,7 +12,7 @@ public:
     unsigned char opaque_000[0xe8];
 };
 
-// Pointer-only fighter view used for both owner_348 and opponent.
+// Pointer-only fighter view used for both owner_character and opponent.
 class UdongeUpdateOwnerView {
 public:
     virtual void slot00();
@@ -147,10 +147,10 @@ public:
     void update_ping_pong_motion();
 
     unsigned char pad_338[0x8];
-    float *params_340;
+    float *spawn_params;
     unsigned char pad_344[0x4];
-    UdongeUpdateOwnerView *owner_348;
-    UdongeObjectUpdateView *related_34c;
+    UdongeUpdateOwnerView *owner_character;
+    UdongeObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
     short word_364;
     short word_366;
@@ -204,9 +204,9 @@ UDONGE_UPD_CHECK(UdongeObjectUpdateView, health, 0x174);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, collision_result, 0x180);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, remaining_hits, 0x184);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, lifetime_330, 0x330);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, params_340, 0x340);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, owner_348, 0x348);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, related_34c, 0x34c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, spawn_params, 0x340);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, owner_character, 0x348);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, parent_object, 0x34c);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_364, 0x364);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_366, 0x366);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_36c, 0x36c);

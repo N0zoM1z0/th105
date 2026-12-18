@@ -56,9 +56,9 @@ public:
     unsigned char unknown_17d[0x7];
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
-    float *parameters_340;
+    float *spawn_params;
     unsigned char unknown_344[0x4];
-    UdongeObjectEntryView *owner_348;
+    UdongeObjectEntryView *owner_character;
     unsigned char unknown_34c[0x18];
     short field_364;
     short field_366;
@@ -114,9 +114,9 @@ typedef char CheckUdongeObjectEntryView_field_17c[
 typedef char CheckUdongeObjectEntryView_phase_index_184[
     offsetof(UdongeObjectEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_parameters_340[
-    offsetof(UdongeObjectEntryView, parameters_340) == 0x340 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_owner_348[
-    offsetof(UdongeObjectEntryView, owner_348) == 0x348 ? 1 : -1];
+    offsetof(UdongeObjectEntryView, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_364[
     offsetof(UdongeObjectEntryView, field_364) == 0x364 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_366[

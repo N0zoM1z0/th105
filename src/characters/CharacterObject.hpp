@@ -24,11 +24,11 @@ class CObjectBase {
 public:
     CObjectBase()
     {
-        state_000 = 1;
+        active = 1;
     }
 
-    unsigned state_000;
-    ObjectHandleValue handle_token_004;
+    unsigned active;
+    ObjectHandleValue pool_handle;
 };
 
 typedef char ObjectHandleValue_size_must_be_4[
@@ -42,9 +42,9 @@ public:
     virtual void on_manager_callback(); // +0x40
 
     unsigned field_338;
-    unsigned char field_33c;
+    unsigned char draw_layer;
     unsigned char unknown_33d[0x03];
-    unsigned *copied_words_340;
+    unsigned *spawn_params;
     short field_344;
     short field_346;
 };
@@ -53,8 +53,8 @@ public:
 typedef char CObjectBase_size_must_be_0x08[
     sizeof(CObjectBase) == 0x08 ? 1 : -1];
 typedef char CharacterObject_state_offset_must_be_0x330[
-    offsetof(CharacterObject, state_000) == 0x330 ? 1 : -1];
+    offsetof(CharacterObject, active) == 0x330 ? 1 : -1];
 typedef char CharacterObject_handle_offset_must_be_0x334[
-    offsetof(CharacterObject, handle_token_004) == 0x334 ? 1 : -1];
+    offsetof(CharacterObject, pool_handle) == 0x334 ? 1 : -1];
 typedef char CharacterObject_size_must_be_0x348[
     sizeof(CharacterObject) == 0x348 ? 1 : -1];

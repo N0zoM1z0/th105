@@ -101,7 +101,7 @@ struct ScenarioResultSecondaryObject {
 };
 
 struct ScenarioResultResource {
-    unsigned char state_000;
+    unsigned char active;
     signed char phase_001;
     unsigned char reserved_002[2];
     int counter_004;

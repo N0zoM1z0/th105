@@ -86,9 +86,9 @@ class CharacterObjectView : public ::CObjectBase, public AttackObjectView {
 public:
     virtual ~CharacterObjectView();
     unsigned field_338;
-    unsigned char field_33c;
+    unsigned char draw_layer;
     unsigned char unknown_33d[3];
-    unsigned *copied_words_340;
+    unsigned *spawn_params;
     short field_344, field_346;
 };
 
@@ -96,9 +96,9 @@ template <typename FighterType, typename ObjectType>
 class CharacterObjectExView : public CharacterObjectView {
 public:
     virtual ~CharacterObjectExView();
-    void *owner_348;
-    ObjectType *parent_34c;
-    std::deque<ObjectType *> child_refs_350;
+    void *owner_character;
+    ObjectType *parent_object;
+    std::deque<ObjectType *> child_objects;
     short state_364, state_366, state_368, state_36a, state_36c;
     float state_370, state_374, state_378, state_37c;
     unsigned char unknown_380[4];
@@ -121,9 +121,9 @@ typedef char SpriteOffset[offsetof(AnimationObjectView,effect_000)==4?1:-1];
 typedef char AttackSize[sizeof(AttackObjectView)==0x330?1:-1];
 typedef char CommonSize[sizeof(CharacterObjectView)==0x348?1:-1];
 typedef char OwnerSize[sizeof(ReimuObject)==0x388?1:-1];
-typedef char OwnerParameters[offsetof(ReimuObject,copied_words_340)==0x340?1:-1];
-typedef char OwnerParent[offsetof(ReimuObject,parent_34c)==0x34c?1:-1];
-typedef char OwnerChildren[offsetof(ReimuObject,child_refs_350)==0x350?1:-1];
+typedef char OwnerParameters[offsetof(ReimuObject,spawn_params)==0x340?1:-1];
+typedef char OwnerParent[offsetof(ReimuObject,parent_object)==0x34c?1:-1];
+typedef char OwnerChildren[offsetof(ReimuObject,child_objects)==0x350?1:-1];
 typedef char AbsoluteX[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,position_x)==0xec?1:-1];
 typedef char AbsoluteY[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,position_y)==0xf0?1:-1];
 typedef char AbsoluteVelocityX[offsetof(ReimuObject,effect_000)+offsetof(EffectSpriteView,motion_0f0)+offsetof(MotionFields,velocity_x)==0xf4?1:-1];

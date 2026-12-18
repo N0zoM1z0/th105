@@ -1,10 +1,10 @@
 #include "IkuObjectActionEntry.hpp"
 // JP1.06a 0x0063B310, exact.
 namespace th105 {
-#define SKILL (*reinterpret_cast<signed char *>(owner_348+0x60F))
+#define SKILL (*reinterpret_cast<signed char *>(owner_character+0x60F))
 #define MOTION reinterpret_cast<IkuEntryMotionView *>(reinterpret_cast<unsigned char *>(this)+4)
-#define SELECT() select_sequence(static_cast<int>(parameters_340[2]))
-#define MOVE() MOTION->set_components(parameters_340[0],parameters_340[1])
+#define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
+#define MOVE() MOTION->set_components(spawn_params[0],spawn_params[1])
 #define SPAWN(a,x,y,layer) spawn_parented(a,x,y,facing,layer,reinterpret_cast<const unsigned *>(payload),3)
 #define UNSPAWN(a) spawn_unparented(a,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(payload),3)
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
@@ -28,14 +28,14 @@ void IkuObjectEntryView::initialize_action_entry()
     switch (current_action) {
     case 800:
         remaining_hits = 1;
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         return;
 
     case 801: {
         float payload[3];
         remaining_hits = 1;
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
             remaining_hits = 3;
@@ -70,23 +70,23 @@ void IkuObjectEntryView::initialize_action_entry()
             SPAWN(802, position_x, position_y, 1);
         }
         if (sequence_index == 2) {
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 field_374 = 1;
             else
                 field_374 = -1;
         }
         if (sequence_index == 3) {
-            rotation_x = static_cast<signed char>(facing)*parameters_340[0];
+            rotation_x = static_cast<signed char>(facing)*spawn_params[0];
             rotation_y = 70;
         }
         if (sequence_index == 4) {
             rotation_y = 70;
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             rotation_x = static_cast<signed char>(facing)*-20.0;
         }
         if (sequence_index == 5) {
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 field_374 = 1;
             else
@@ -102,14 +102,14 @@ void IkuObjectEntryView::initialize_action_entry()
         return;
 
     case 811:
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
             field_344 = 1;
         return;
 
     case 812:
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         remaining_hits = 3;
         skill_index = 2;
         SELECT();
@@ -120,7 +120,7 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 813: {
         float payload[3];
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         remaining_hits = 1;
         skill_index = 3;
         SELECT();
@@ -141,7 +141,7 @@ void IkuObjectEntryView::initialize_action_entry()
         if (sequence_index == 1 || sequence_index == 4)
             remaining_hits = 5;
         if (sequence_index == 2) {
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 field_374 = 1;
             else
@@ -161,7 +161,7 @@ void IkuObjectEntryView::initialize_action_entry()
             SPAWN(816, position_x, position_y, 1);
         }
         if (sequence_index == 2) {
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 field_374 = 1;
             else
@@ -171,11 +171,11 @@ void IkuObjectEntryView::initialize_action_entry()
             rotation_y = 70;
         if (sequence_index == 4) {
             rotation_y = 70;
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             velocity_x = -4;
         }
         if (sequence_index == 5) {
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 field_374 = 1;
             else
@@ -211,11 +211,11 @@ void IkuObjectEntryView::initialize_action_entry()
     case 818: {
         float payload[3];
         skill_index = 7;
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
-            velocity_x = parameters_340[0];
-            velocity_y = parameters_340[1];
+            velocity_x = spawn_params[0];
+            velocity_y = spawn_params[1];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
@@ -250,7 +250,7 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 823: {
         float payload[3];
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         skill_index = 11;
         SELECT();
         if (sequence_index == 2) {
@@ -278,7 +278,7 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 850:
         remaining_hits = 1;
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
             remaining_hits = 3;
@@ -321,7 +321,7 @@ void IkuObjectEntryView::initialize_action_entry()
     }
 
     case 853:
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
@@ -337,7 +337,7 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 856: {
         float payload[3];
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
@@ -397,13 +397,13 @@ void IkuObjectEntryView::initialize_action_entry()
     }
 
     case 860:
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
             field_370 = position_x;
             field_374 = position_y;
             field_378 = 45;
-            field_37c = parameters_340[0];
+            field_37c = spawn_params[0];
             MOVE();
         }
         if (sequence_index == 2)
@@ -429,14 +429,14 @@ void IkuObjectEntryView::initialize_action_entry()
         return;
 
     case 899:
-        field_12c = parameters_340[0];
-        if (parameters_340[2]>0.0f)
+        field_12c = spawn_params[0];
+        if (spawn_params[2]>0.0f)
             SELECT();
         return;
 
     case 900: {
         float payload[3];
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         if (sequence_index == 2) {
             scale_x = 0;
@@ -533,7 +533,7 @@ void IkuObjectEntryView::initialize_action_entry()
     }
 
     case 930:
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
             remaining_hits = 1;
@@ -551,7 +551,7 @@ void IkuObjectEntryView::initialize_action_entry()
 
     case 995:
         screen_space = 1;
-        if (parameters_340[2]>0.0f)
+        if (spawn_params[2]>0.0f)
             SELECT();
         if (sequence_index == 1) {
             float scale = random_float(10)*static_cast<double>(0.1f);

@@ -190,3 +190,25 @@ that the first pass had to skip.
 Oracles: the game builds and every function body is identical to the
 previous relink; the 11 affected units whose sources the game link does
 not compile replay exact.
+
+### Character object links — 2026-12-18
+
+Question: what are the fields that every character object adds after the
+attack state (+0x330…+0x364)?
+
+Observed: `CObjectBase` sets +0x330 to 1 and the object managers erase
+objects whose +0x330 is zero; objects retire themselves by decrementing it.
+The pool stores the acquired handle at +0x334. Spawn (`RosterObjectSpawns.cpp`)
+stores the call's draw-layer byte at +0x33C, allocates and copies the call's
+parameter array to +0x340, the manager's fighter to +0x348, the parent object
+to +0x34C, and appends the new object to the parent's deque at +0x350. Object
+code reads +0x340 as float parameters (angles, radii), follows +0x34C to its
+parent and +0x348 to its character, and flips +0x33C between 1 and -1.
+
+Names: `active` (also the same flag of effect objects and the scenario
+result resource), `pool_handle`, `draw_layer`, `spawn_params`,
+`owner_character`, `parent_object`, `child_objects`. The per-action work
+fields from +0x364 stay to be named.
+
+Oracles: every game function body is unchanged; the four affected units
+outside the game link replay exact.

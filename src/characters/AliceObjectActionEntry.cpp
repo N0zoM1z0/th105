@@ -5,14 +5,14 @@
 #include <math.h>
 namespace th105 {
 #define MOTION reinterpret_cast<AliceEntryMotionView *>(reinterpret_cast<unsigned char *>(this)+4)
-#define SELECT() select_sequence(static_cast<int>(parameters_340[2]))
-#define MOVE() MOTION->set_components(parameters_340[0],parameters_340[1])
+#define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
+#define MOVE() MOTION->set_components(spawn_params[0],spawn_params[1])
 #define SPAWN(a,l,c) spawn_parented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
 #define UNSPAWN(a,l,c) spawn_unparented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
 #define AIM() { \
  field_12c=-atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y),static_cast<float>(opponent->position_x-position_x)); \
- field_370=(linked_object_34c->position_x-position_x)*(linked_object_34c->position_x-position_x); \
- field_374=(linked_object_34c->position_y-position_y)*(linked_object_34c->position_y-position_y); \
+ field_370=(parent_object->position_x-position_x)*(parent_object->position_x-position_x); \
+ field_374=(parent_object->position_y-position_y)*(parent_object->position_y-position_y); \
  float const distance=static_cast<float>(sqrt(field_374+field_370)); field_378=distance; scale_x=field_378*0.00390625; \
 }
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
@@ -36,13 +36,13 @@ void AliceObjectEntryView::initialize_action_entry()
     switch (current_action) {
     case 800:
         remaining_hits = 1;
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         return;
 
     case 801: {
         float payload[3];
-        if (parameters_340[2] >= 2)
+        if (spawn_params[2] >= 2)
             SELECT();
         if (sequence_index == 0) {
             velocity_x = 40;
@@ -68,7 +68,7 @@ void AliceObjectEntryView::initialize_action_entry()
             }
         }
         if (sequence_index == 11) {
-            field_12c = parameters_340[1];
+            field_12c = spawn_params[1];
             scale_x = 1;
             scale_y = 0;
         }
@@ -95,7 +95,7 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[2] = 6;
             SPAWN(803, 1, 3);
         }
-        if (sequence_index == 6 && linked_object_34c)
+        if (sequence_index == 6 && parent_object)
             AIM();
         return;
     }
@@ -112,7 +112,7 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 805: {
         float payload[3];
-        if (parameters_340[2] >= 2)
+        if (spawn_params[2] >= 2)
             SELECT();
         if (sequence_index == 0) {
             velocity_x = 40;
@@ -122,21 +122,21 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[2] = 7;
             SPAWN(805, 1, 3);
         }
-        if (sequence_index == 7 && linked_object_34c)
+        if (sequence_index == 7 && parent_object)
             AIM();
         return;
     }
 
     case 806:
         remaining_hits = 1;
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         return;
 
     case 807:
         scale_x = 4;
         scale_y = 0.1f;
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         field_364 = 0;
         return;
@@ -147,16 +147,16 @@ void AliceObjectEntryView::initialize_action_entry()
         SELECT();
         if (sequence_index == 0) {
             remaining_hits = 4;
-            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_348) + 0x604)) >= 2)
+            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x604)) >= 2)
                 remaining_hits = 5;
-            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_348) + 0x604)) >= 4)
+            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x604)) >= 4)
                 ++remaining_hits;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
             SPAWN(810, 1, 3);
         }
-        if (sequence_index == 4 && linked_object_34c)
+        if (sequence_index == 4 && parent_object)
             AIM();
         if (sequence_index == 5) {
             scale_y = scale_x = 2.5f;
@@ -178,7 +178,7 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[2] = 2;
             SPAWN(811, 1, 3);
         }
-        if (sequence_index == 2 && linked_object_34c)
+        if (sequence_index == 2 && parent_object)
             AIM();
         if (sequence_index == 3) {
             scale_y = scale_x = 2;
@@ -215,9 +215,9 @@ void AliceObjectEntryView::initialize_action_entry()
         remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            velocity_x = parameters_340[0];
-            velocity_y = parameters_340[1];
-            remaining_hits = (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_348) + 0x609)) >= 4;
+            velocity_x = spawn_params[0];
+            velocity_y = spawn_params[1];
+            remaining_hits = (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x609)) >= 4;
         }
         if (sequence_index == 2) {
             payload[0] = 0;
@@ -239,8 +239,8 @@ void AliceObjectEntryView::initialize_action_entry()
         SELECT();
         if (sequence_index == 0 || sequence_index == 9) {
             render_to_battle = 1;
-            velocity_x = parameters_340[0];
-            velocity_y = parameters_340[1];
+            velocity_x = spawn_params[0];
+            velocity_y = spawn_params[1];
         }
         if (sequence_index == 2) {
             payload[0] = 0;
@@ -261,15 +261,15 @@ void AliceObjectEntryView::initialize_action_entry()
         SELECT();
         if (sequence_index == 0) {
             remaining_hits = 1;
-            velocity_x = parameters_340[0];
-            velocity_y = parameters_340[1];
+            velocity_x = spawn_params[0];
+            velocity_y = spawn_params[1];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
             payload[3] = 0;
             SPAWN(820, 1, 4);
         }
-        if (sequence_index == 6 && linked_object_34c)
+        if (sequence_index == 6 && parent_object)
             AIM();
         return;
     }
@@ -298,16 +298,16 @@ void AliceObjectEntryView::initialize_action_entry()
         SELECT();
         if (sequence_index == 0) {
             remaining_hits = 4;
-            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_348) + 0x607)) >= 2)
+            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607)) >= 2)
                 remaining_hits = 5;
-            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_348) + 0x607)) >= 4)
+            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607)) >= 4)
                 ++remaining_hits;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
             SPAWN(810, 1, 3);
         }
-        if (sequence_index == 4 && linked_object_34c)
+        if (sequence_index == 4 && parent_object)
             AIM();
         if (sequence_index == 5) {
             scale_y = scale_x = 2.5f;
@@ -381,7 +381,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(849, 1, 3);
         }
         if (sequence_index == 5 || sequence_index == 13)
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
         if (sequence_index == 6) {
             payload[0] = 0;
             payload[1] = 0;
@@ -399,7 +399,7 @@ void AliceObjectEntryView::initialize_action_entry()
                     SPAWN(849, -1, 3);
             }
         }
-        if (sequence_index == 10 && linked_object_34c)
+        if (sequence_index == 10 && parent_object)
             AIM();
         if (sequence_index == 11) {
             payload[0] = 0;
@@ -408,7 +408,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(849, 1, 3);
             remaining_hits = 1;
             collision_result = 0;
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
         }
         if (sequence_index == 14) {
             payload[0] = 0;
@@ -487,7 +487,7 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[3] = 0;
             SPAWN(851, 1, 4);
         }
-        if (sequence_index == 4 && linked_object_34c)
+        if (sequence_index == 4 && parent_object)
             AIM();
         if (sequence_index == 5) {
             scale_y = scale_x = 2;
@@ -507,7 +507,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(852, 1, 3);
         }
         if (sequence_index == 6) {
-            owner_348->dispatch_character_wave_handle(23);
+            owner_character->dispatch_character_wave_handle(23);
             scale_x = 50;
             remaining_hits = 0;
             scale_y = 0.1f;
@@ -561,7 +561,7 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[3] = 0;
             SPAWN(851, 1, 4);
         }
-        if (sequence_index == 4 && linked_object_34c)
+        if (sequence_index == 4 && parent_object)
             AIM();
         if (sequence_index == 5) {
             scale_y = scale_x = 2;
@@ -587,7 +587,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(855, 1, 3);
         }
         if (sequence_index == 6) {
-            owner_348->dispatch_character_wave_handle(27);
+            owner_character->dispatch_character_wave_handle(27);
             scale_x = 50;
             scale_y = 0.1f;
         }
@@ -603,15 +603,15 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[2] = 7;
             SPAWN(856, 1, 3);
         }
-        if (sequence_index == 7 && linked_object_34c)
+        if (sequence_index == 7 && parent_object)
             AIM();
         if (sequence_index == 8) {
-            field_370 = (static_cast<int>(parameters_340[3])%2) * 4 - 2.0;
+            field_370 = (static_cast<int>(spawn_params[3])%2) * 4 - 2.0;
             collision_result = 0;
             remaining_hits = 0;
             scale_x = 4;
             scale_y = 0.1f;
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 9;
@@ -635,7 +635,7 @@ void AliceObjectEntryView::initialize_action_entry()
             scale_y = scale_x = 0.25f;
         }
         if (sequence_index == 2) {
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             scale_y = 0;
             scale_x = 1.5f;
         }
@@ -655,7 +655,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(858, -1, 3);
         }
         if (sequence_index == 21 || sequence_index == 22) {
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
             MOVE();
         }
         if (sequence_index == 23) {
@@ -666,7 +666,7 @@ void AliceObjectEntryView::initialize_action_entry()
         }
         if (sequence_index >= 26 && sequence_index <= 32) {
             remaining_hits = 1;
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
         }
         if (sequence_index == 33) {
             payload[0] = 0;
@@ -675,7 +675,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(858, 1, 3);
         }
         if (sequence_index == 34) {
-            owner_348->dispatch_character_wave_handle(23);
+            owner_character->dispatch_character_wave_handle(23);
             remaining_hits = 0;
             scale_x = 50;
             scale_y = 0.1f;
@@ -719,7 +719,7 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[2] = 2;
             SPAWN(901, 1, 3);
         }
-        if (sequence_index == 2 && linked_object_34c)
+        if (sequence_index == 2 && parent_object)
             AIM();
         if (sequence_index == 3 || sequence_index == 4) {
             scale_y = scale_x = 2;
@@ -734,19 +734,19 @@ void AliceObjectEntryView::initialize_action_entry()
         SELECT();
         if (sequence_index == 0) {
             remaining_hits = 1;
-            field_12c = parameters_340[0];
-            MOTION->set_components(parameters_340[0], 10);
+            field_12c = spawn_params[0];
+            MOTION->set_components(spawn_params[0], 10);
             field_370 = position_x;
             field_374 = position_y;
         }
         if (sequence_index == 5)
-            field_12c = parameters_340[0];
+            field_12c = spawn_params[0];
         return;
 
     case 903: {
         float payload[3];
         remaining_hits = 1;
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         SELECT();
         if (sequence_index <= 6) {
             payload[0] = 0;
@@ -770,8 +770,8 @@ void AliceObjectEntryView::initialize_action_entry()
     case 999:
         SELECT();
         if (sequence_index == 0) {
-            velocity_x = parameters_340[0];
-            velocity_y = parameters_340[1];
+            velocity_x = spawn_params[0];
+            velocity_y = spawn_params[1];
         }
         return;
     }

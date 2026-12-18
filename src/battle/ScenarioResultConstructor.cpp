@@ -26,7 +26,7 @@ ScenarioResultResource::ScenarioResultResource()
         design->find_object(reinterpret_cast<UiDesignObject **>(&secondary_04c[i]), (i + 1) * 10);
         values_100[i] = 3;
     }
-    state_000 = 0;
+    active = 0;
 }
 
 } // namespace th105

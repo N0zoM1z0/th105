@@ -72,7 +72,7 @@ static __forceinline void retire_sequence_effect(ReimuObjectActionStateStagingVi
 {
     // TRANSITIONAL: keep the 801/811 retire pair distinct from action 800's tail.
     _ReadWriteBarrier();
-    --object.state_330;
+    --object.active;
 }
 
 // Ordinary local exits preserve observed state330 write-before-x87-pop paths.
@@ -86,13 +86,13 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
     switch (_root_state.current_action) {
     case 800:
         if (_root_state.collision_result == 5) {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.sequence_index == 0 &&
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 3)) {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 0) {
@@ -106,10 +106,10 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
         }
         if (_root_state.sequence_index == 0) {
             ++_root_state.state_364;
-            effect_000.rotation_z = reinterpret_cast<float *>(copied_words_340)[0];
+            effect_000.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(
-                    reinterpret_cast<float *>(copied_words_340)[1] + _root_state.state_364 * static_cast<double>(0.1f)));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(
+                    reinterpret_cast<float *>(spawn_params)[1] + _root_state.state_364 * static_cast<double>(0.1f)));
         }
         if (_root_state.sequence_index < 2) {
             effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
@@ -122,7 +122,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 5);
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
@@ -133,7 +133,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 25);
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
@@ -141,20 +141,20 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
             next_sequence_block();
             float copied[3] = {-effect_000.rotation_z, 0.0f, 2.0f};
-            reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->
+            reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->
                 spawn_owned_object_via_manager(800, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<int>(copied), 3);
             return;
         }
         if (effect_000.position_x > 1380.0 || effect_000.position_x < -100.0 || effect_000.position_y > 1000.0 || effect_000.position_y < -120.0) {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
 
 
@@ -164,14 +164,14 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                         emit_repeated_effects_for_owner_state(0, 3, 8)))
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 18.0);
         switch (_root_state.sequence_index) {
         case 0:
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (effect_000.scale_x < 1.0) {
                 effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.1f));
                 effect_000.scale_y = static_cast<float>(effect_000.scale_y + static_cast<double>(0.1f));
@@ -182,8 +182,8 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             }
             break;
         case 1:
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + static_cast<double>(0.35f));
-            if (reinterpret_cast<float *>(copied_words_340)[3] == 0.0f)
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + static_cast<double>(0.35f));
+            if (reinterpret_cast<float *>(spawn_params)[3] == 0.0f)
                 _root_state.state_36c = 1;
             if (_root_state.state_36c == 0) {
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
@@ -200,9 +200,9 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                     turn_heading_toward_related(0.0f, 0.5f, 100.0f);
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (_root_state.collision_result != 0) {
-                reinterpret_cast<float *>(copied_words_340)[1] = 2.0f;
+                reinterpret_cast<float *>(spawn_params)[1] = 2.0f;
                 ++_root_state.state_368;
                 if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10)) {
                     select_sequence(2);
@@ -231,7 +231,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                 effect_000.scale_y = static_cast<float>(effect_000.scale_y + static_cast<double>(0.15f));
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
             }
             break;
         case 3:
@@ -243,14 +243,14 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                 effect_000.scale_y = static_cast<float>(effect_000.scale_y + static_cast<double>(0.1f));
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
             }
             break;
         }
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2) {
             retire_sequence_effect(_root_state);
             return;
@@ -263,7 +263,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 5)))
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.sequence_index == 0) {
@@ -271,13 +271,13 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                 _root_state.replace_secondary_animation(993, 4.0f, 30, 1, 2);
                 _root_state.state_364 = 0;
             }
-            effect_000.rotation_z = reinterpret_cast<float *>(copied_words_340)[0];
+            effect_000.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], 35.0f);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], 35.0f);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10);
             if (_root_state.collision_result == 1 || _root_state.collision_result == 9) {
                 reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                    set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], 2.0f);
+                    set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], 2.0f);
                 ++_root_state.state_364;
                 if (_root_state.state_364 > 3) {
                     _root_state.state_364 = 0;
@@ -299,13 +299,13 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                 _root_state.replace_secondary_animation(993, 4.0f, 30, 1, 2);
                 _root_state.state_364 = 0;
             }
-            effect_000.rotation_z = reinterpret_cast<float *>(copied_words_340)[0];
+            effect_000.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], 35.0f);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], 35.0f);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10);
             if (_root_state.collision_result == 2 || _root_state.collision_result == 1 || _root_state.collision_result == 9) {
                 reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                    set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], 2.0f);
+                    set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], 2.0f);
                 ++_root_state.state_364;
                 if (_root_state.state_364 > 3) {
                     _root_state.state_364 = 0;
@@ -332,7 +332,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 5);
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
@@ -342,13 +342,13 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
         }
         if (effect_000.position_x > 1380.0 || effect_000.position_x < -100.0 || effect_000.position_y > 1000.0 || effect_000.position_y < -120.0)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
 
     case 807:
@@ -357,7 +357,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                 (_root_state.sequence_index == 1 && reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 0)))
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.sequence_index == 0 || _root_state.sequence_index == 1) {
@@ -372,7 +372,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                     effect_000.motion_0f0.velocity_x = 1.5f;
                     if (_root_state.color_alpha <= 15)
                         {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 15);
@@ -386,7 +386,7 @@ advance_and_retire_on_completion:
         if (!reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             return;
         {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
 
@@ -395,7 +395,7 @@ advance_and_retire_on_completion:
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(1, 2, 5))
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             effect_000.motion_0f0.velocity_y = 5.0f;
@@ -418,7 +418,7 @@ advance_and_retire_on_completion:
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 15);
                     _root_state.remaining_hits = 0;
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
@@ -431,7 +431,7 @@ advance_and_retire_on_completion:
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 15);
                     _root_state.remaining_hits = 0;
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
@@ -439,7 +439,7 @@ advance_and_retire_on_completion:
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
@@ -449,13 +449,13 @@ advance_and_retire_on_completion:
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                         emit_repeated_effects_for_owner_state(0, 2, 8)))
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 18.0);
         if (_root_state.sequence_index == 0) {
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (effect_000.scale_x < 1.0) {
                 effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.1f));
                 effect_000.scale_y = static_cast<float>(effect_000.scale_y + static_cast<double>(0.1f));
@@ -466,9 +466,9 @@ advance_and_retire_on_completion:
             }
         }
         if (_root_state.sequence_index == 1) {
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] - 1.5);
-            if (reinterpret_cast<float *>(copied_words_340)[1] <= 0.0) {
-                reinterpret_cast<float *>(copied_words_340)[1] = 0.0f;
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] - 1.5);
+            if (reinterpret_cast<float *>(spawn_params)[1] <= 0.0) {
+                reinterpret_cast<float *>(spawn_params)[1] = 0.0f;
                 ++_root_state.state_364;
                 if (_root_state.state_364 > 15) {
                     next_sequence_block();
@@ -476,9 +476,9 @@ advance_and_retire_on_completion:
                 }
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (_root_state.collision_result != 0) {
-                reinterpret_cast<float *>(copied_words_340)[1] = 2.0f;
+                reinterpret_cast<float *>(spawn_params)[1] = 2.0f;
                 ++_root_state.state_368;
                 if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(20))
                     _root_state.remaining_hits = 0;
@@ -494,7 +494,7 @@ advance_and_retire_on_completion:
             }
         }
         if (_root_state.sequence_index == 2) {
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + 0.75);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + 0.75);
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                 turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             if (_root_state.sequence_time % 5 == 0) {
@@ -505,9 +505,9 @@ advance_and_retire_on_completion:
                         reinterpret_cast<const unsigned *>(copied), 3);
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (_root_state.collision_result != 0) {
-                reinterpret_cast<float *>(copied_words_340)[1] = 2.0f;
+                reinterpret_cast<float *>(spawn_params)[1] = 2.0f;
                 ++_root_state.state_368;
                 if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(20))
                     _root_state.remaining_hits = 0;
@@ -533,7 +533,7 @@ advance_and_retire_on_completion:
                 effect_000.scale_y = static_cast<float>(effect_000.scale_y + static_cast<double>(0.15f));
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
             }
         }
         if (_root_state.sequence_index == 4) {
@@ -545,28 +545,28 @@ advance_and_retire_on_completion:
                 effect_000.scale_y = static_cast<float>(effect_000.scale_y + static_cast<double>(0.1f));
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
             }
         }
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
 
     case 811:
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.sequence_index == 0) {
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(0, 1, 4))
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 0) {
@@ -574,9 +574,9 @@ advance_and_retire_on_completion:
                 _root_state.remaining_hits = 1;
                 _root_state.state_364 = 0;
             }
-            effect_000.rotation_z = reinterpret_cast<float *>(copied_words_340)[0];
+            effect_000.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(15))
                 _root_state.remaining_hits = 0;
             if (_root_state.sequence_time % 4 == 0) {
@@ -616,32 +616,32 @@ advance_and_retire_on_completion:
             effect_000.position_y += effect_000.motion_0f0.velocity_y;
         }
         if (_root_state.sequence_index == 1) {
-            if (!_root_state.parent_object_34c)
+            if (!_root_state.parent_object)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
-            effect_000.rotation_z = _root_state.parent_object_34c->parameters_340[0];
-            effect_000.position_x = _root_state.parent_object_34c->position_x;
-            effect_000.position_y = _root_state.parent_object_34c->position_y;
-            if (_root_state.parent_object_34c->sequence_index == 2) {
+            effect_000.rotation_z = _root_state.parent_object->spawn_params[0];
+            effect_000.position_x = _root_state.parent_object->position_x;
+            effect_000.position_y = _root_state.parent_object->position_y;
+            if (_root_state.parent_object->sequence_index == 2) {
                 retire_sequence_effect(_root_state);
                 return;
             }
         }
         if (_root_state.sequence_index == 2) {
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] - 1.5);
-            if (reinterpret_cast<float *>(copied_words_340)[1] < 2.0f)
-                reinterpret_cast<float *>(copied_words_340)[1] = 2.0f;
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] - 1.5);
+            if (reinterpret_cast<float *>(spawn_params)[1] < 2.0f)
+                reinterpret_cast<float *>(spawn_params)[1] = 2.0f;
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
             effect_000.position_y += effect_000.motion_0f0.velocity_y;
             effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.01f));
             effect_000.scale_y = static_cast<float>(effect_000.scale_y * static_cast<double>(0.85f));
             if (effect_000.scale_y < 0.02f)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         }
@@ -655,7 +655,7 @@ advance_and_retire_on_completion:
                 if (_root_state.color_alpha >= 40) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 40);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
@@ -668,14 +668,14 @@ advance_and_retire_on_completion:
                 if (_root_state.color_alpha >= 40) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 40);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
         }
         if (_root_state.sequence_index == 5) {
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
             effect_000.position_y += effect_000.motion_0f0.velocity_y;
             effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.02f));
@@ -683,19 +683,19 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha > 10) {
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
         if (effect_000.position_x > 1380.0 || effect_000.position_x < -100.0 || effect_000.position_y > 1000.0 || effect_000.position_y < -120.0)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
 
     case 812: {
@@ -706,14 +706,14 @@ advance_and_retire_on_completion:
                 (_root_state.sequence_index == 2 && reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 4)))
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 18.0);
         switch (_root_state.sequence_index) {
         case 0:
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (effect_000.scale_x < 1.0) {
                 effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.1f));
                 effect_000.scale_y = static_cast<float>(effect_000.scale_y + static_cast<double>(0.1f));
@@ -726,9 +726,9 @@ advance_and_retire_on_completion:
             effect_000.position_y += effect_000.motion_0f0.velocity_y;
             break;
         case 1:
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] - 1.5);
-            if (reinterpret_cast<float *>(copied_words_340)[1] <= 0.0) {
-                reinterpret_cast<float *>(copied_words_340)[1] = 0.0f;
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] - 1.5);
+            if (reinterpret_cast<float *>(spawn_params)[1] <= 0.0) {
+                reinterpret_cast<float *>(spawn_params)[1] = 0.0f;
                 _root_state.state_364 = static_cast<short>(_root_state.state_364 + 1);
                 if (_root_state.sequence_time % 3 == 0) {
                     float copied[3] = {effect_000.rotation_z, 0.0f, 3.0f};
@@ -739,7 +739,7 @@ advance_and_retire_on_completion:
                 }
                 if (_root_state.state_364 > 3) {
                     float copied[4];
-                    copied[0] = reinterpret_cast<float *>(copied_words_340)[0];
+                    copied[0] = reinterpret_cast<float *>(spawn_params)[0];
                     copied[1] = 0.0f;
                     copied[2] = 3.0f;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
@@ -747,7 +747,7 @@ advance_and_retire_on_completion:
                             static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                     for (float sector = 0.0f; sector < 8.0f; sector = static_cast<float>(sector + 1.0)) {
-                        copied[0] = reinterpret_cast<float *>(copied_words_340)[0];
+                        copied[0] = reinterpret_cast<float *>(spawn_params)[0];
                         copied[1] = 0.0f;
                         copied[2] = 2.0f;
                         copied[3] = static_cast<float>(sector * 45.0 + copied[0]);
@@ -756,12 +756,12 @@ advance_and_retire_on_completion:
                                 static_cast<unsigned char>(effect_000.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 4);
                     }
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(30);
             if (_root_state.collision_result != 0)
                 {
@@ -772,7 +772,7 @@ advance_and_retire_on_completion:
             effect_000.position_y += effect_000.motion_0f0.velocity_y;
             break;
         case 2:
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + 0.5);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + 0.5);
             if (_root_state.sequence_time % 5 == 0) {
                 float copied[3] = {effect_000.rotation_z, 0.0f, 4.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
@@ -781,10 +781,10 @@ advance_and_retire_on_completion:
                         reinterpret_cast<const unsigned *>(copied), 3);
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
-            effect_000.motion_0f0.velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(reinterpret_cast<float *>(copied_words_340)[3]) *
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
+            effect_000.motion_0f0.velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(reinterpret_cast<float *>(spawn_params)[3]) *
                 this->state_370 + effect_000.motion_0f0.velocity_x);
-            effect_000.motion_0f0.velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(reinterpret_cast<float *>(copied_words_340)[3]) *
+            effect_000.motion_0f0.velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(reinterpret_cast<float *>(spawn_params)[3]) *
                 this->state_370 + effect_000.motion_0f0.velocity_y);
             this->state_370 = static_cast<float>(this->state_370 - 0.25);
             if (this->state_370 < 0.0f)
@@ -804,31 +804,31 @@ advance_and_retire_on_completion:
                 effect_000.scale_y = static_cast<float>(effect_000.scale_y + static_cast<double>(0.1f));
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
             }
             break;
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
     }
 
     case 815:
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.sequence_index == 0 && _root_state.sequence_time == 15) {
             float copied[3] = {0.0f, 0.0f, 4.0f};
-            reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->
+            reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->
                 spawn_owned_object_via_manager(815, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1, reinterpret_cast<int>(copied), 3);
-            reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(5);
+            reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(5);
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         }
@@ -840,7 +840,7 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha < 15)
                 {
             _root_state.color_alpha = 0;
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 15);
@@ -851,7 +851,7 @@ advance_and_retire_on_completion:
         }
         if (_root_state.sequence_index == 0 || _root_state.sequence_index == 2) {
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
             effect_000.position_y -= effect_000.motion_0f0.velocity_y;
         }
@@ -861,7 +861,7 @@ advance_and_retire_on_completion:
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
@@ -870,7 +870,7 @@ advance_and_retire_on_completion:
         if (_root_state.sequence_index == 3) {
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(1, 5, 10))
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
@@ -888,32 +888,32 @@ advance_and_retire_on_completion:
         }
         if (_root_state.sequence_index == 4 && _root_state.sequence_time == 5) {
             float copied[3] = {0.0f, 0.0f, 3.0f};
-            reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->
+            reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->
                 spawn_owned_object_via_manager(815, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1, reinterpret_cast<int>(copied), 3);
         }
         if (effect_000.position_x > 1380.0 || effect_000.position_x < -100.0 || effect_000.position_y > 1000.0 || effect_000.position_y < -120.0)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
 
     case 816:
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         switch (_root_state.sequence_index) {
         case 0:
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(0, 1, 5))
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             if (_root_state.state_364 == 0) {
@@ -938,11 +938,11 @@ advance_and_retire_on_completion:
                     effect_000.motion_0f0.velocity_x = -0.5f;
                 reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
                 if (_root_state.collision_result == 1 ||
-                        (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 525 &&
-                         *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 526) ||
-                        ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 525 ||
-                          *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 526) &&
-                         *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) >= 3))
+                        (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 525 &&
+                         *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 526) ||
+                        ((*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 525 ||
+                          *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 526) &&
+                         *reinterpret_cast<short *>(_root_state.owner_character + 0x13e) >= 3))
                     _root_state.remaining_hits = 0;
                 reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
             }
@@ -957,7 +957,7 @@ advance_and_retire_on_completion:
                 }
                 if (_root_state.color_alpha < 40)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 40);
@@ -967,7 +967,7 @@ advance_and_retire_on_completion:
         case 4:
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(0, 1, 5))
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             if (_root_state.state_364 == 0) {
@@ -1006,11 +1006,11 @@ advance_and_retire_on_completion:
                 }
                 reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
                 if (_root_state.collision_result == 1 ||
-                        (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 525 &&
-                         *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 526) ||
-                        ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 525 ||
-                          *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 526) &&
-                         *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) >= 3))
+                        (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 525 &&
+                         *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 526) ||
+                        ((*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 525 ||
+                          *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 526) &&
+                         *reinterpret_cast<short *>(_root_state.owner_character + 0x13e) >= 3))
                     _root_state.remaining_hits = 0;
                 reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
             }
@@ -1025,7 +1025,7 @@ advance_and_retire_on_completion:
                 }
                 if (_root_state.color_alpha < 40)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 40);
@@ -1039,7 +1039,7 @@ advance_and_retire_on_completion:
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
@@ -1050,7 +1050,7 @@ advance_and_retire_on_completion:
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
@@ -1059,16 +1059,16 @@ advance_and_retire_on_completion:
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 4)
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 817: {
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         bool color_fade = false;
@@ -1102,7 +1102,7 @@ advance_and_retire_on_completion:
                     copied[2] = 3.0f;
                     const double origin_y = effect_000.position_y + 50.0;
                     const double origin_x = effect_000.position_x + 100.0;
-                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->spawn_owned_object_via_manager(
+                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->spawn_owned_object_via_manager(
                         817,
                         static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                         static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
@@ -1110,16 +1110,16 @@ advance_and_retire_on_completion:
                 }
             }
 
-            if (_root_state.sequence_time >= (static_cast<int>(*reinterpret_cast<signed char *>(_root_state.fighter_owner_348 + 0x60d)) + 3) * 60)
+            if (_root_state.sequence_time >= (static_cast<int>(*reinterpret_cast<signed char *>(_root_state.owner_character + 0x60d)) + 3) * 60)
                 goto reimu_817_case0_retire; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): shared retire block gives case 0 the target tail-merge host
             {
-            const short owner_action = *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c); // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
+            const short owner_action = *reinterpret_cast<short *>(_root_state.owner_character + 0x13c); // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
             if ((owner_action == 530 ||
                     owner_action == 531) &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 0)
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13e) == 0)
                 {
             reimu_817_case0_retire:
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             }
@@ -1130,7 +1130,7 @@ advance_and_retire_on_completion:
             effect_000.scale_y = static_cast<float>(effect_000.scale_y + 0.5);
             if (_root_state.channel_112 < 20) {
                 if (_root_state.color_alpha < 20) {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 20);
@@ -1145,16 +1145,16 @@ advance_and_retire_on_completion:
                 static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) * static_cast<double>(0.01f));
             effect_000.scale_x = static_cast<float>(jitter + 1.0);
             effect_000.scale_y = effect_000.scale_x;
-            if (!_root_state.parent_object_34c)
+            if (!_root_state.parent_object)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
-            effect_000.position_x = _root_state.parent_object_34c->position_x;
-            effect_000.position_y = _root_state.parent_object_34c->position_y;
-            if (_root_state.parent_object_34c->sequence_index != 0 && _root_state.parent_object_34c->sequence_index != 9)
+            effect_000.position_x = _root_state.parent_object->position_x;
+            effect_000.position_y = _root_state.parent_object->position_y;
+            if (_root_state.parent_object->sequence_index != 0 && _root_state.parent_object->sequence_index != 9)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             break;
@@ -1162,15 +1162,15 @@ advance_and_retire_on_completion:
         case 3: {
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 3)
                 _root_state.replace_secondary_animation(992, 4.0f, 60, 1, 2);
-            reinterpret_cast<float *>(copied_words_340)[0] += static_cast<float>(
+            reinterpret_cast<float *>(spawn_params)[0] += static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(360)) - 180u);
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60)) + 40u);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60)) + 40u);
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->set_secondary_animation_alpha(static_cast<unsigned char>(this->state_370));
             if (!(this->state_370 >= 5.0f))
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             this->state_370 = static_cast<float>(this->state_370 - 5.0);
@@ -1179,9 +1179,9 @@ advance_and_retire_on_completion:
             break;
         }
         case 4:
-            if (!_root_state.parent_object_34c)
+            if (!_root_state.parent_object)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
@@ -1192,7 +1192,7 @@ advance_and_retire_on_completion:
                     _root_state.collision_result = 0;
                 }
             }
-            if (static_cast<signed char>(_root_state.remaining_hits) > 0 && _root_state.parent_object_34c->state_364 != 1) {
+            if (static_cast<signed char>(_root_state.remaining_hits) > 0 && _root_state.parent_object->state_364 != 1) {
                 const float jitter = static_cast<float>(
                     static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.01f));
                 effect_000.scale_x = static_cast<float>(jitter + 1.0);
@@ -1216,7 +1216,7 @@ advance_and_retire_on_completion:
                 _root_state.state_364 = 1;
                 if (_root_state.sequence_time >= 55) {
                     if (_root_state.color_alpha < 20) {
-                        --_root_state.state_330;
+                        --_root_state.active;
                         return;
                     }
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 20);
@@ -1224,20 +1224,20 @@ advance_and_retire_on_completion:
                 }
             } else {
                 if (_root_state.sequence_time % 10 == 0) {
-                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(16);
+                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(16);
                     float copied[3] = {0.0f, 0.0f, 1.0f};
-                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->spawn_owned_object_via_manager(
+                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->spawn_owned_object_via_manager(
                         817, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), -1, reinterpret_cast<int>(copied), 3);
                 }
             }
             break;
         }
         case 8: {
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.9f));
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.9f));
             effect_000.rotation_z = this->state_374 + effect_000.rotation_z;
             this->state_374 = static_cast<float>(this->state_374 * static_cast<double>(0.98f));
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             const signed char decrement = static_cast<signed char>(this->state_370);
             if (_root_state.channel_112 >= decrement) {
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - decrement);
@@ -1245,7 +1245,7 @@ advance_and_retire_on_completion:
             } else {
                 if (_root_state.color_alpha < decrement)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - decrement);
@@ -1288,7 +1288,7 @@ advance_and_retire_on_completion:
                     copied[2] = 3.0f;
                     const double origin_y = effect_000.position_y + 50.0;
                     const double origin_x = effect_000.position_x + 100.0;
-                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->spawn_owned_object_via_manager(
+                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->spawn_owned_object_via_manager(
                         817,
                         static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                         static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
@@ -1296,16 +1296,16 @@ advance_and_retire_on_completion:
                 }
             }
 
-            if (_root_state.sequence_time >= (static_cast<int>(*reinterpret_cast<signed char *>(_root_state.fighter_owner_348 + 0x60d)) + 3) * 60)
+            if (_root_state.sequence_time >= (static_cast<int>(*reinterpret_cast<signed char *>(_root_state.owner_character + 0x60d)) + 3) * 60)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
-            if ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 530 ||
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 531) &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 0)
+            if ((*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 530 ||
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 531) &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13e) == 0)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
@@ -1320,11 +1320,11 @@ advance_and_retire_on_completion:
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 1)
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
 
     }
@@ -1333,7 +1333,7 @@ advance_and_retire_on_completion:
         if (_root_state.collision_result == 5 || (_root_state.sequence_index == 0 &&
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(0, 0, 3)))
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 0) {
@@ -1346,9 +1346,9 @@ advance_and_retire_on_completion:
             effect_000.scale_y = effect_000.scale_x;
         }
         if (_root_state.sequence_index == 0) {
-            effect_000.rotation_z = reinterpret_cast<float *>(copied_words_340)[0];
+            effect_000.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(3);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0 && _root_state.collision_result != 1) {
                 float copied[3] = {-effect_000.rotation_z, 0.0f, 2.0f};
@@ -1386,7 +1386,7 @@ advance_and_retire_on_completion:
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 5);
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
@@ -1397,45 +1397,45 @@ advance_and_retire_on_completion:
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             } else {
                 _root_state.color_alpha = 0;
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
         if (_root_state.sequence_index == 3) {
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z - 35.0);
-            effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec);
-            effect_000.position_y = static_cast<float>(*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0);
+            effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0xec);
+            effect_000.position_y = static_cast<float>(*reinterpret_cast<float *>(_root_state.owner_character + 0xf0) + 100.0);
             // Target821 keeps these owner exits separate. The first two
             // retire through the shared812/821/822 tail; the last is private.
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 530 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 531) {
-                --_root_state.state_330;
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 530 &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 531) {
+                --_root_state.active;
                 return;
             }
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 3 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) >= 4) {
-                --_root_state.state_330;
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13e) == 3 &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x140) >= 4) {
+                --_root_state.active;
                 return;
             }
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) >= 4) {
-                --_root_state.state_330;
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13e) >= 4) {
+                --_root_state.active;
                 return;
             }
         }
         if (_root_state.sequence_index == 4) {
-            effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec);
-            effect_000.position_y = static_cast<float>(*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0);
+            effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0xec);
+            effect_000.position_y = static_cast<float>(*reinterpret_cast<float *>(_root_state.owner_character + 0xf0) + 100.0);
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 10.0);
         }
         if (effect_000.position_x > 1380.0 || effect_000.position_x < -100.0 || effect_000.position_y > 1000.0 || effect_000.position_y < -120.0)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
 
     case 822: {
@@ -1443,12 +1443,12 @@ advance_and_retire_on_completion:
         float packet_822_phase[4];
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         switch (_root_state.sequence_index) {
         case 0:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0) {
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0) {
                 packet_822_health[0] = 0.0f;
                 packet_822_health[1] = 0.0f;
                 packet_822_health[2] = 2.0f;
@@ -1461,24 +1461,24 @@ advance_and_retire_on_completion:
                     822, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_822_health), 4);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             if (_root_state.frame_index == 0) {
-                reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.85f));
-                if (reinterpret_cast<float *>(copied_words_340)[1] < 0.5f)
-                    reinterpret_cast<float *>(copied_words_340)[1] = 0.5f;
+                reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.85f));
+                if (reinterpret_cast<float *>(spawn_params)[1] < 0.5f)
+                    reinterpret_cast<float *>(spawn_params)[1] = 0.5f;
                 if (_root_state.sequence_time >= 15)
                     _root_state.remaining_hits = 0;
-                if (_root_state.sequence_time >= reinterpret_cast<float *>(copied_words_340)[3]) {
-                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                if (_root_state.sequence_time >= reinterpret_cast<float *>(spawn_params)[3]) {
+                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     next_sequence_frame();
                     _root_state.remaining_hits = 1;
                     _root_state.collision_result = 0;
-                    reinterpret_cast<float *>(copied_words_340)[1] = 5.0f;
+                    reinterpret_cast<float *>(spawn_params)[1] = 5.0f;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 360.0f, 100.0f);
-                    const float heading = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) - 15.0 + reinterpret_cast<float *>(copied_words_340)[0]);
-                    reinterpret_cast<float *>(copied_words_340)[0] = heading;
+                    const float heading = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) - 15.0 + reinterpret_cast<float *>(spawn_params)[0]);
+                    reinterpret_cast<float *>(spawn_params)[0] = heading;
                     effect_000.rotation_z = heading;
                     float copied[4] = {heading, 0.0f, 1.0f, 0.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
@@ -1487,7 +1487,7 @@ advance_and_retire_on_completion:
                     return;
                 }
                 reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                    set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                    set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             }
             if (_root_state.frame_index == 1) {
                 if (_root_state.frame_timer == 0)
@@ -1505,30 +1505,30 @@ advance_and_retire_on_completion:
                         822, effect_000.position_x, effect_000.position_y,
                         static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(packet_822_phase), 4);
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 0.1f, 100.0f);
-                effect_000.rotation_z = reinterpret_cast<float *>(copied_words_340)[0];
-                reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + 1.5);
+                effect_000.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
+                reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + 1.5);
                 reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                    set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                    set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
                 if (effect_000.position_x > 1380.0 || effect_000.position_x < -100.0 || effect_000.position_y < -400.0 || effect_000.position_y > 1080.0)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             }
             break;
         case 1:
-            if (!_root_state.parent_object_34c)
+            if (!_root_state.parent_object)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
-            effect_000.position_x = _root_state.parent_object_34c->position_x;
-            effect_000.position_y = _root_state.parent_object_34c->position_y;
-            effect_000.rotation_z = _root_state.parent_object_34c->rotation_z;
+            effect_000.position_x = _root_state.parent_object->position_x;
+            effect_000.position_y = _root_state.parent_object->position_y;
+            effect_000.rotation_z = _root_state.parent_object->rotation_z;
             effect_000.scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(
                 static_cast<float>(_root_state.sequence_time * 10.0)) * static_cast<double>(0.1f) + 1.0);
             effect_000.scale_y = effect_000.scale_x;
@@ -1545,7 +1545,7 @@ advance_and_retire_on_completion:
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
@@ -1557,7 +1557,7 @@ advance_and_retire_on_completion:
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
@@ -1593,7 +1593,7 @@ advance_and_retire_on_completion:
                     this->state_370 = -0.1f;
             }
             if (_root_state.channel_112 < 15) {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 15);
@@ -1606,7 +1606,7 @@ advance_and_retire_on_completion:
             effect_000.scale_y = static_cast<float>(effect_000.scale_y + static_cast<double>(0.005f));
             if (_root_state.color_alpha < 4)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 4);
@@ -1620,52 +1620,52 @@ advance_and_retire_on_completion:
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
     }
 
     case 825: {
         if (_root_state.sequence_index == 0) {
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 560 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 561 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 565 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 566 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 614) {
-                --_root_state.state_330;
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 560 &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 561 &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 565 &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 566 &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 614) {
+                --_root_state.active;
                 return;
             }
-            effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec);
-            effect_000.position_y = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0);
+            effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0xec);
+            effect_000.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0xf0);
         }
         if (_root_state.sequence_index == 1 &&
-                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 614 &&
-                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 565 &&
-                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 566) {
-            --_root_state.state_330;
+                *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 614 &&
+                *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 565 &&
+                *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 566) {
+            --_root_state.active;
             return;
         }
-        if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 560 &&
-                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 561 &&
-                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 565 &&
-                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 566 &&
-                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 614)
+        if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 560 &&
+                *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 561 &&
+                *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 565 &&
+                *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 566 &&
+                *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 614)
             return;
-        if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x186) != 0)
+        if (*reinterpret_cast<short *>(_root_state.owner_character + 0x186) != 0)
             return;
         if (_root_state.sequence_index == 1) {
-            effect_000.rotation_z = reinterpret_cast<float *>(copied_words_340)[0];
+            effect_000.rotation_z = reinterpret_cast<float *>(spawn_params)[0];
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], 35.0f);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], 35.0f);
             effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.1f));
             effect_000.scale_y = static_cast<float>(effect_000.scale_y * static_cast<double>(0.85f));
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 1)
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
     }
@@ -1675,14 +1675,14 @@ advance_and_retire_on_completion:
         case 1:
             effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.025f));
             effect_000.scale_y = effect_000.scale_x;
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 302) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 302) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) == 0)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x140) == 0)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             break;
@@ -1696,16 +1696,16 @@ advance_and_retire_on_completion:
                         848, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
-                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 306) {
+                if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 306) {
                     _root_state.state_364 = 1;
                     return;
                 }
-                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 0 &&
-                        *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) == 0) {
+                if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13e) == 0 &&
+                        *reinterpret_cast<short *>(_root_state.owner_character + 0x140) == 0) {
                     _root_state.state_364 = 1;
                     return;
                 }
-                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 2) {
+                if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13e) == 2) {
                     _root_state.state_364 = 1;
                     return;
                 }
@@ -1713,7 +1713,7 @@ advance_and_retire_on_completion:
                 if (_root_state.color_alpha >= 20) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 20);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
@@ -1725,32 +1725,32 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha >= 20) {
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 20);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
         case 5:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 308)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 308)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->position_relative_to_owner_offsets(0, 0);
             break;
         }
-        if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x186) != 0)
+        if (*reinterpret_cast<short *>(_root_state.owner_character + 0x186) != 0)
             return;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2) {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 6) {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         return;
@@ -1758,7 +1758,7 @@ advance_and_retire_on_completion:
     case 850:
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.collision_result == 6) {
@@ -1802,13 +1802,13 @@ advance_and_retire_on_completion:
                     993 - _root_state.sequence_index, 40.0f, 15, 1, 2);
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
         }
         if (_root_state.frame_index == 1) {
             _root_state.state_366 = static_cast<short>(_root_state.state_366 + 75);
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
         }
         if (_root_state.frame_index == 2) {
             effect_000.motion_0f0.velocity_x = 0.0f;
@@ -1818,30 +1818,30 @@ advance_and_retire_on_completion:
             effect_000.scale_y = static_cast<float>(effect_000.scale_y - static_cast<double>(0.2f));
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             if (effect_000.scale_x < 0.0f) {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
         reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-            set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
+            set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 10.0);
         if (effect_000.position_x > 1480.0 || effect_000.position_x < -200.0 || effect_000.position_y > 1580.0 || effect_000.position_y < -640.0)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 851:
-        if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 604) {
-            effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec);
-            effect_000.position_y = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0);
+        if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 604) {
+            effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0xec);
+            effect_000.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0xf0);
         }
         if (_root_state.collision_result != 0) {
             _root_state.state_364 = static_cast<short>(_root_state.state_364 + 1);
@@ -1853,7 +1853,7 @@ advance_and_retire_on_completion:
         if (_root_state.sequence_index == 1) {
             if (_root_state.sequence_time == 60) {
                 float copied = 2.0f;
-                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->spawn_owned_object_via_manager(
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->spawn_owned_object_via_manager(
                     851, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<int>(&copied), 1);
             }
@@ -1862,7 +1862,7 @@ advance_and_retire_on_completion:
                 _root_state.state_368 = static_cast<short>(_root_state.state_368 + 4);
                 if (_root_state.state_368 > 90)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 effect_000.scale_x = static_cast<float>(effect_000.scale_x * 0.75);
@@ -1876,27 +1876,27 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha > 10) {
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 852:
-        if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 609) {
-            effect_000.position_x = static_cast<float>(effect_000.facing * 228 + *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec));
-            effect_000.position_y = static_cast<float>(*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 93.0);
+        if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 609) {
+            effect_000.position_x = static_cast<float>(effect_000.facing * 228 + *reinterpret_cast<float *>(_root_state.owner_character + 0xec));
+            effect_000.position_y = static_cast<float>(*reinterpret_cast<float *>(_root_state.owner_character + 0xf0) + 93.0);
         }
         if (_root_state.sequence_index < 2) {
-            if ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 609 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) > 1) ||
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 609 ||
+            if ((*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 609 &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13e) > 1) ||
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 609 ||
                     _root_state.remaining_hits == 0) {
-                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) = 1;
+                *reinterpret_cast<short *>(_root_state.owner_character + 0x738) = 1;
                 effect_000.scale_x = 3.0f;
                 effect_000.scale_y = 3.0f;
                 select_sequence(2);
@@ -1926,7 +1926,7 @@ advance_and_retire_on_completion:
             effect_000.scale_y = static_cast<float>(effect_000.scale_y * static_cast<double>(0.8f));
             if (_root_state.color_alpha < 15)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 15);
@@ -1937,15 +1937,15 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha >= 20) {
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 20);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 3)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         return;
@@ -1953,7 +1953,7 @@ advance_and_retire_on_completion:
     case 853:
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
@@ -2001,13 +2001,13 @@ advance_and_retire_on_completion:
                 effect_000.scale_y = 1.5f;
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
         }
         if (_root_state.frame_index == 1) {
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 4.5f, 100.0f);
             _root_state.state_366 = static_cast<short>(_root_state.state_366 + 75);
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
         }
         if (_root_state.frame_index == 2) {
             effect_000.motion_0f0.velocity_x = 0.0f;
@@ -2017,30 +2017,30 @@ advance_and_retire_on_completion:
             effect_000.scale_y = static_cast<float>(effect_000.scale_y - static_cast<double>(0.2f));
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             if (effect_000.scale_x < 0.0f) {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
         reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-            set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
+            set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 10.0);
         if (effect_000.position_x > 1680.0 || effect_000.position_x < -400.0 || effect_000.position_y > 1480.0 || effect_000.position_y < -520.0)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 854:
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.collision_result == 6) {
@@ -2074,7 +2074,7 @@ advance_and_retire_on_completion:
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->turn_heading_toward_related(0.0f, 0.25f, 50.0f);
             _root_state.state_366 = static_cast<short>(_root_state.state_366 + 50);
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f) + 10.0));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f) + 10.0));
         }
         if (_root_state.frame_index == 2) {
             effect_000.motion_0f0.velocity_x = 0.0f;
@@ -2084,30 +2084,30 @@ advance_and_retire_on_completion:
             effect_000.scale_y = static_cast<float>(effect_000.scale_y - static_cast<double>(0.2f));
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             if (effect_000.scale_x < 0.0f) {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
         reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-            set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
+            set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 10.0);
         if (effect_000.position_x > 1480.0 || effect_000.position_x < -200.0 || effect_000.position_y > 1280.0 || effect_000.position_y < -320.0)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 855:
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.collision_result == 6)
@@ -2147,7 +2147,7 @@ advance_and_retire_on_completion:
             _root_state.remaining_hits = 0;
             if (_root_state.color_alpha < 8)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 8);
@@ -2157,19 +2157,19 @@ advance_and_retire_on_completion:
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (effect_000.position_x > 1480.0 || effect_000.position_x < -200.0 || effect_000.position_y > 1280.0 || effect_000.position_y < -320.0) {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 856:
-        if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 606) {
-            effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec);
-            effect_000.position_y = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0);
+        if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 606) {
+            effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0xec);
+            effect_000.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0xf0);
         }
         if (_root_state.collision_result != 0) {
             _root_state.state_364 = static_cast<short>(_root_state.state_364 + 1);
@@ -2179,10 +2179,10 @@ advance_and_retire_on_completion:
             }
         }
         if (_root_state.sequence_index == 1) {
-            if (_root_state.sequence_time == 120 || (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 606 && _root_state.sequence_time <= 119)) {
+            if (_root_state.sequence_time == 120 || (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 606 && _root_state.sequence_time <= 119)) {
                 _root_state.sequence_time = 121;
                 float copied = 2.0f;
-                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->spawn_owned_object_via_manager(
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->spawn_owned_object_via_manager(
                     856, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<int>(&copied), 1);
             }
@@ -2191,7 +2191,7 @@ advance_and_retire_on_completion:
                 _root_state.state_368 = static_cast<short>(_root_state.state_368 + 4);
                 if (_root_state.state_368 > 90)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 effect_000.scale_x = static_cast<float>(effect_000.scale_x * 0.75);
@@ -2205,20 +2205,20 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha > 10) {
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 858:
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (_root_state.collision_result == 6) {
@@ -2230,7 +2230,7 @@ advance_and_retire_on_completion:
         if (_root_state.sequence_index == 0) {
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0)
                 reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                    set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], 15.0f);
+                    set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], 15.0f);
             effect_000.motion_0f0.velocity_y = static_cast<float>(effect_000.motion_0f0.velocity_y - 0.5);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 _root_state.state_364 = static_cast<short>(_root_state.state_364 + 1);
@@ -2262,7 +2262,7 @@ advance_and_retire_on_completion:
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 if (effect_000.scale_x < 0.0f)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             }
@@ -2273,7 +2273,7 @@ advance_and_retire_on_completion:
         if (_root_state.sequence_index == 1) {
             if (_root_state.color_alpha < 12)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 12);
@@ -2286,7 +2286,7 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha >= 20) {
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 20);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
@@ -2294,11 +2294,11 @@ advance_and_retire_on_completion:
         }
         if (effect_000.position_x > 1480.0 || effect_000.position_x < -200.0 || effect_000.position_y > 1280.0 || effect_000.position_y < -320.0)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_index == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 1)
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
         return;
@@ -2331,12 +2331,12 @@ advance_and_retire_on_completion:
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (effect_000.position_x > 1680.0 || effect_000.position_x < -400.0)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
@@ -2347,22 +2347,22 @@ advance_and_retire_on_completion:
         effect_000.scale_y = effect_000.scale_x;
         if (_root_state.color_alpha < 25)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 25);
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 1)
-                --_root_state.state_330;
+                --_root_state.active;
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
     }
     case 861: {
-        const float *const parameters = reinterpret_cast<float *>(copied_words_340);
+        const float *const parameters = reinterpret_cast<float *>(spawn_params);
         effect_000.rotation_z = parameters[0];
         reinterpret_cast<CharacterObjectRuntime *>(
             reinterpret_cast<unsigned char *>(this) + 4)->set_oriented_components_f0_f4(
@@ -2371,7 +2371,7 @@ advance_and_retire_on_completion:
         effect_000.scale_y = static_cast<float>(effect_000.scale_y * static_cast<double>(0.8f));
         if (_root_state.color_alpha < 10)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -2379,11 +2379,11 @@ advance_and_retire_on_completion:
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 1)
-                --_root_state.state_330;
+                --_root_state.active;
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 2)
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
     }
@@ -2398,7 +2398,7 @@ advance_and_retire_on_completion:
         if (_root_state.sequence_index <= 1) {
             switch (_root_state.state_364) {
             case 0: {
-                const unsigned char *const owner = _root_state.fighter_owner_348;
+                const unsigned char *const owner = _root_state.owner_character;
                 if (*reinterpret_cast<const short *>(owner + 0x13c) == 616) {
                     if (*reinterpret_cast<const short *>(owner + 0x13e) <= 2) {
                         effect_000.position_x = *reinterpret_cast<const float *>(owner + 0xec);
@@ -2428,8 +2428,8 @@ advance_and_retire_on_completion:
                             _root_state.remaining_hits = 99;
                             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 2.0);
                         }
-                        effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec);
-                        effect_000.position_y = static_cast<float>(*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) - 150.0);
+                        effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0xec);
+                        effect_000.position_y = static_cast<float>(*reinterpret_cast<float *>(_root_state.owner_character + 0xf0) - 150.0);
                         _root_state.state_368 = static_cast<short>(_root_state.state_368 + 1);
                     } else {
                         _root_state.state_364 = 1;
@@ -2444,7 +2444,7 @@ advance_and_retire_on_completion:
             case 1:
                 if (_root_state.color_alpha < 10)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -2457,22 +2457,22 @@ advance_and_retire_on_completion:
             effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.01f));
             effect_000.scale_y = effect_000.scale_x;
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] - 1.5);
-            if (reinterpret_cast<float *>(copied_words_340)[1] < 0.5f)
-                reinterpret_cast<float *>(copied_words_340)[1] = 0.5f;
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] - 1.5);
+            if (reinterpret_cast<float *>(spawn_params)[1] < 0.5f)
+                reinterpret_cast<float *>(spawn_params)[1] = 0.5f;
             effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
             effect_000.position_y = static_cast<float>(effect_000.motion_0f0.velocity_y * static_cast<double>(0.2f) + effect_000.position_y);
             if (_root_state.color_alpha < 5)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 5);
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
@@ -2481,27 +2481,27 @@ advance_and_retire_on_completion:
         float packet_869_owner[3];
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         switch (_root_state.sequence_index) {
         case 0:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 669) {
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 669) {
                 this->state_37c = static_cast<float>(this->state_37c - 0.5);
                 if (this->state_37c <= -15.0)
                     this->state_37c = -15.0f;
-                reinterpret_cast<float *>(copied_words_340)[0] =
-                    reinterpret_cast<float *>(copied_words_340)[0] + this->state_37c;
+                reinterpret_cast<float *>(spawn_params)[0] =
+                    reinterpret_cast<float *>(spawn_params)[0] + this->state_37c;
                 this->state_370 = static_cast<float>(this->state_370 + static_cast<double>(0.05f));
                 if (this->state_370 >= 1.0f)
                     this->state_370 = 1.0f;
                 effect_000.rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(_root_state.sequence_time * 4.0)) * this->state_374);
-                effect_000.position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) * reinterpret_cast<float *>(copied_words_340)[1] +
-                    *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec));
-                effect_000.position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) * reinterpret_cast<float *>(copied_words_340)[1] * this->state_370 +
-                    (*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0));
-                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) >= 2) {
+                effect_000.position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-reinterpret_cast<float *>(spawn_params)[0]) * reinterpret_cast<float *>(spawn_params)[1] +
+                    *reinterpret_cast<float *>(_root_state.owner_character + 0xec));
+                effect_000.position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(spawn_params)[0]) * reinterpret_cast<float *>(spawn_params)[1] * this->state_370 +
+                    (*reinterpret_cast<float *>(_root_state.owner_character + 0xf0) + 100.0));
+                if (*reinterpret_cast<short *>(_root_state.owner_character + 0x13e) >= 2) {
                     packet_869_sequence[0] = 0.0f;
                     packet_869_sequence[1] = 0.0f;
                     packet_869_sequence[2] = 2.0f;
@@ -2509,29 +2509,29 @@ advance_and_retire_on_completion:
                         869, effect_000.position_x, effect_000.position_y,
                         static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(packet_869_sequence), 3);
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             } else {
                 this->state_37c = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(_root_state.sequence_time)) * 10.0);
-                reinterpret_cast<float *>(copied_words_340)[0] =
-                    reinterpret_cast<float *>(copied_words_340)[0] + this->state_37c;
+                reinterpret_cast<float *>(spawn_params)[0] =
+                    reinterpret_cast<float *>(spawn_params)[0] + this->state_37c;
                 effect_000.rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(_root_state.sequence_time * 4.0)) * this->state_374);
-                effect_000.position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) * reinterpret_cast<float *>(copied_words_340)[1] +
-                    *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec));
-                effect_000.position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) * reinterpret_cast<float *>(copied_words_340)[1] * this->state_370 +
-                    (*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0));
-                if (lookup_orientation_sine_quantized_abs(reinterpret_cast<float *>(copied_words_340)[0]) < 0.0)
-                    _root_state.direction_33c = -1;
+                effect_000.position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-reinterpret_cast<float *>(spawn_params)[0]) * reinterpret_cast<float *>(spawn_params)[1] +
+                    *reinterpret_cast<float *>(_root_state.owner_character + 0xec));
+                effect_000.position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(spawn_params)[0]) * reinterpret_cast<float *>(spawn_params)[1] * this->state_370 +
+                    (*reinterpret_cast<float *>(_root_state.owner_character + 0xf0) + 100.0));
+                if (lookup_orientation_sine_quantized_abs(reinterpret_cast<float *>(spawn_params)[0]) < 0.0)
+                    _root_state.draw_layer = -1;
                 else
-                    _root_state.direction_33c = 1;
-                reinterpret_cast<float *>(copied_words_340)[1] += this->state_378;
+                    _root_state.draw_layer = 1;
+                reinterpret_cast<float *>(spawn_params)[1] += this->state_378;
                 this->state_378 = static_cast<float>(this->state_378 - static_cast<double>(0.4f));
                 if (this->state_378 < 0.0f)
                     this->state_378 = 0.0f;
             }
-            if (_root_state.state_364 == 0 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x7ca) > reinterpret_cast<float *>(copied_words_340)[3]) {
+            if (_root_state.state_364 == 0 && *reinterpret_cast<short *>(_root_state.owner_character + 0x7ca) > reinterpret_cast<float *>(spawn_params)[3]) {
                 _root_state.state_364 = 1;
                 float copied[3] = {0.0f, 0.0f, 1.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
@@ -2541,10 +2541,10 @@ advance_and_retire_on_completion:
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     869, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
-                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(23);
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(23);
             }
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x7c8) <= 0 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 669) {
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x7c8) <= 0 &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) != 669) {
                 packet_869_owner[0] = 0.0f;
                 packet_869_owner[1] = 0.0f;
                 packet_869_owner[2] = 2.0f;
@@ -2552,31 +2552,31 @@ advance_and_retire_on_completion:
                     869, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_869_owner), 3);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
         case 1:
-            if (!_root_state.parent_object_34c)
+            if (!_root_state.parent_object)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
-            effect_000.position_x = _root_state.parent_object_34c->position_x;
-            effect_000.position_y = _root_state.parent_object_34c->position_y;
+            effect_000.position_x = _root_state.parent_object->position_x;
+            effect_000.position_y = _root_state.parent_object->position_y;
             _root_state.color_alpha = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
-                static_cast<float>(_root_state.parent_object_34c->sequence_time * 3.0)) * 127.0 + 127.0);
+                static_cast<float>(_root_state.parent_object->sequence_time * 3.0)) * 127.0 + 127.0);
             _root_state.channel_112 = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
-                static_cast<float>(_root_state.parent_object_34c->sequence_time * 3.0)) * 127.0 + 127.0);
+                static_cast<float>(_root_state.parent_object->sequence_time * 3.0)) * 127.0 + 127.0);
             _root_state.channel_111 = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
-                static_cast<float>(_root_state.parent_object_34c->sequence_time * 3.0)) * 127.0 + 127.0);
+                static_cast<float>(_root_state.parent_object->sequence_time * 3.0)) * 127.0 + 127.0);
             break;
         case 2:
             effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.15f));
             effect_000.scale_y = effect_000.scale_x;
             if (_root_state.color_alpha < 15)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 15);
@@ -2588,7 +2588,7 @@ advance_and_retire_on_completion:
             effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
             effect_000.position_y += effect_000.motion_0f0.velocity_y;
             if (effect_000.position_x > 1380.0 || effect_000.position_x < -100.0 || effect_000.position_y > 1000.0 || effect_000.position_y < -200.0) {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
@@ -2598,7 +2598,7 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha >= 10) {
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
@@ -2609,7 +2609,7 @@ advance_and_retire_on_completion:
             effect_000.scale_y = static_cast<float>(effect_000.scale_y * static_cast<double>(0.97f));
             if (_root_state.sequence_time < 15 || _root_state.color_alpha < 15)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 15);
@@ -2617,7 +2617,7 @@ advance_and_retire_on_completion:
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
@@ -2629,7 +2629,7 @@ advance_and_retire_on_completion:
         float dead_sequence_one[3];
         switch (_root_state.sequence_index) {
         case 0:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0) {
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0) {
                 dead_sequence_zero[0] = 0.0f;
                 dead_sequence_zero[1] = 0.0f;
                 dead_sequence_zero[2] = 2.0f;
@@ -2637,15 +2637,15 @@ advance_and_retire_on_completion:
                     900, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(dead_sequence_zero), 3);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (_root_state.sequence_time >= 40) {
-                completed_sequence_zero[0] = reinterpret_cast<float *>(copied_words_340)[0];
+                completed_sequence_zero[0] = reinterpret_cast<float *>(spawn_params)[0];
                 completed_sequence_zero[1] = 0.0f;
                 completed_sequence_zero[2] = 3.0f;
                 const int match_identifier = g_battle_difficulty;
@@ -2661,12 +2661,12 @@ advance_and_retire_on_completion:
                     900, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(completed_sequence_zero), 4);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
         case 1:
-            if (_root_state.collision_result != 0 || *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0) {
+            if (_root_state.collision_result != 0 || *reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0) {
                 dead_sequence_one[0] = 0.0f;
                 dead_sequence_one[1] = 0.0f;
                 dead_sequence_one[2] = 2.0f;
@@ -2674,15 +2674,15 @@ advance_and_retire_on_completion:
                     900, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(dead_sequence_one), 3);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + static_cast<double>(0.4f));
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + static_cast<double>(0.4f));
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             if (effect_000.position_x > 1380.0 || effect_000.position_x < -100.0 || effect_000.position_y < -200.0 || effect_000.position_y > 900.0)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             break;
@@ -2692,7 +2692,7 @@ advance_and_retire_on_completion:
             if (_root_state.sequence_time >= 5) {
                 if (_root_state.color_alpha < 10)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -2701,13 +2701,13 @@ advance_and_retire_on_completion:
             }
             break;
         case 3:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             if (_root_state.sequence_time % 6 == 0) {
-                float copied[3] = {reinterpret_cast<float *>(copied_words_340)[0], 0.0f, 1.0f};
+                float copied[3] = {reinterpret_cast<float *>(spawn_params)[0], 0.0f, 1.0f};
                 const float radius = static_cast<float>(this->state_370 * 40.0);
                 if (this->state_370 == 0.0f) {
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
@@ -2730,11 +2730,11 @@ advance_and_retire_on_completion:
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
                 this->state_370 = static_cast<float>(this->state_370 + 1.0);
-                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(0);
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(0);
             }
-            if (this->state_370 >= reinterpret_cast<float *>(copied_words_340)[3])
+            if (this->state_370 >= reinterpret_cast<float *>(spawn_params)[3])
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             break;
@@ -2743,7 +2743,7 @@ advance_and_retire_on_completion:
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
@@ -2752,15 +2752,15 @@ advance_and_retire_on_completion:
     case 901: {
         switch (_root_state.sequence_index) {
         case 0: {
-            float *params = reinterpret_cast<float *>(copied_words_340);
+            float *params = reinterpret_cast<float *>(spawn_params);
             params[0] = static_cast<float>(params[0] + 3.0);
             params[1] += this->state_370;
             this->state_370 = static_cast<float>(this->state_370 * static_cast<double>(0.9f));
             if (lookup_orientation_sine_quantized_abs(-params[0]) > 0.0)
-                _root_state.direction_33c = -1;
+                _root_state.draw_layer = -1;
             else
-                _root_state.direction_33c = 1;
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.health <= -1500) {
+                _root_state.draw_layer = 1;
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0 || _root_state.health <= -1500) {
                 float copied[3] = {0.0f, 0.0f, 4.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     901, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
@@ -2778,15 +2778,15 @@ advance_and_retire_on_completion:
                         901, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 2.0);
-            effect_000.position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) *
-                reinterpret_cast<float *>(copied_words_340)[1] * static_cast<float>(effect_000.facing) + *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec));
-            effect_000.position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) *
-                reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.2f) + (*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0));
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x730) == 1) {
+            effect_000.position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-reinterpret_cast<float *>(spawn_params)[0]) *
+                reinterpret_cast<float *>(spawn_params)[1] * static_cast<float>(effect_000.facing) + *reinterpret_cast<float *>(_root_state.owner_character + 0xec));
+            effect_000.position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(spawn_params)[0]) *
+                reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.2f) + (*reinterpret_cast<float *>(_root_state.owner_character + 0xf0) + 100.0));
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x730) == 1) {
                 float copied[4];
                 copied[0] = 0.0f;
                 copied[1] = 0.75f;
@@ -2795,14 +2795,14 @@ advance_and_retire_on_completion:
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     901, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
-                copied[0] = reinterpret_cast<float *>(copied_words_340)[0];
+                copied[0] = reinterpret_cast<float *>(spawn_params)[0];
                 copied[1] = static_cast<float>(_root_state.health * 0.25);
                 copied[2] = 1.0f;
-                copied[3] = reinterpret_cast<float *>(copied_words_340)[3];
+                copied[3] = reinterpret_cast<float *>(spawn_params)[3];
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     901, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 4);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
@@ -2821,7 +2821,7 @@ advance_and_retire_on_completion:
                 _root_state.state_366 = 1;
                 _root_state.health = static_cast<short>(_root_state.health - 500);
             }
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.health <= -1000) {
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0 || _root_state.health <= -1000) {
                 float health_packet[3];
                 health_packet[0] = 0.0f;
                 health_packet[1] = 0.0f;
@@ -2843,7 +2843,7 @@ advance_and_retire_on_completion:
                     901, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(health_packet), 3);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             effect_000.rotation_z += this->state_370;
@@ -2852,7 +2852,7 @@ advance_and_retire_on_completion:
                 effect_000.facing = static_cast<signed char>(-effect_000.facing);
             effect_000.motion_0f0.velocity_y = static_cast<float>(effect_000.motion_0f0.velocity_y - 0.5);
             if (effect_000.position_y <= 80.0f && effect_000.motion_0f0.velocity_y < 0.0f) {
-                if (_root_state.state_364 < reinterpret_cast<float *>(copied_words_340)[3]) {
+                if (_root_state.state_364 < reinterpret_cast<float *>(spawn_params)[3]) {
                     _root_state.state_364 = static_cast<short>(_root_state.state_364 + 1);
                     _root_state.state_366 = 0;
                     _root_state.health = static_cast<short>(_root_state.health - 250);
@@ -2886,23 +2886,23 @@ advance_and_retire_on_completion:
                         901, effect_000.position_x, effect_000.position_y,
                         static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(exhausted_packet), 3);
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
             break;
         }
         case 3:
-            effect_000.scale_x += reinterpret_cast<float *>(copied_words_340)[1];
+            effect_000.scale_x += reinterpret_cast<float *>(spawn_params)[1];
             effect_000.scale_y = effect_000.scale_x;
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.95f));
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.95f));
             if (_root_state.sequence_time >= 5) {
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                     _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                     _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
@@ -2916,7 +2916,7 @@ advance_and_retire_on_completion:
                     _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                     _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
@@ -2925,15 +2925,15 @@ advance_and_retire_on_completion:
             effect_000.scale_x = static_cast<float>(effect_000.scale_x * static_cast<double>(0.99f));
             effect_000.scale_y = effect_000.scale_x;
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.95f));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.95f));
             if (_root_state.sequence_time >= 5) {
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                     _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                     _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
@@ -2941,14 +2941,14 @@ advance_and_retire_on_completion:
         case 6:
             effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.05f));
             effect_000.scale_y = effect_000.scale_x;
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.95f));
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.95f));
             if (_root_state.sequence_time >= 0) {
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                     _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                     _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
@@ -2957,7 +2957,7 @@ advance_and_retire_on_completion:
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         return;
     }
 
@@ -2965,7 +2965,7 @@ advance_and_retire_on_completion:
         float packet_902_retirement[3];
         switch (_root_state.sequence_index) {
         case 0:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0)
                 _root_state.state_364 = 2;
             if (_root_state.state_364 == 0) {
                 this->state_374 = static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -2973,10 +2973,10 @@ advance_and_retire_on_completion:
                 effect_000.scale_x = static_cast<float>((1.0 - this->state_370) * this->state_374);
                 effect_000.scale_y = effect_000.scale_x;
                 this->state_370 = static_cast<float>(this->state_370 * static_cast<double>(0.95f));
-                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->x_lower_0 = static_cast<float>(effect_000.position_x - effect_000.scale_x * 45.0);
-                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->x_upper_0 = static_cast<float>(effect_000.scale_x * 45.0 + effect_000.position_x);
-                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->y_upper_0 = static_cast<float>(effect_000.scale_x * 45.0 + effect_000.position_y);
-                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->y_lower_0 = static_cast<float>(effect_000.position_y - effect_000.scale_x * 45.0);
+                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.owner_character)->x_lower_0 = static_cast<float>(effect_000.position_x - effect_000.scale_x * 45.0);
+                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.owner_character)->x_upper_0 = static_cast<float>(effect_000.scale_x * 45.0 + effect_000.position_x);
+                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.owner_character)->y_upper_0 = static_cast<float>(effect_000.scale_x * 45.0 + effect_000.position_y);
+                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.owner_character)->y_lower_0 = static_cast<float>(effect_000.position_y - effect_000.scale_x * 45.0);
             }
             if (_root_state.state_364 == 2) {
                 effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.1f));
@@ -2986,13 +2986,13 @@ advance_and_retire_on_completion:
                     _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                     _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
             break;
         case 1:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0)
                 _root_state.state_364 = 2;
             if (_root_state.state_364 == 0) {
                 this->state_374 = static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -3000,10 +3000,10 @@ advance_and_retire_on_completion:
                 effect_000.scale_x = static_cast<float>((1.0 - this->state_370) * this->state_374);
                 effect_000.scale_y = effect_000.scale_x;
                 this->state_370 = static_cast<float>(this->state_370 * static_cast<double>(0.95f));
-                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->x_lower_1 = static_cast<float>(effect_000.position_x - effect_000.scale_x * 45.0);
-                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->x_upper_1 = static_cast<float>(effect_000.scale_x * 45.0 + effect_000.position_x);
-                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->y_upper_1 = static_cast<float>(effect_000.scale_x * 45.0 + effect_000.position_y);
-                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->y_lower_1 = static_cast<float>(effect_000.position_y - effect_000.scale_x * 45.0);
+                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.owner_character)->x_lower_1 = static_cast<float>(effect_000.position_x - effect_000.scale_x * 45.0);
+                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.owner_character)->x_upper_1 = static_cast<float>(effect_000.scale_x * 45.0 + effect_000.position_x);
+                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.owner_character)->y_upper_1 = static_cast<float>(effect_000.scale_x * 45.0 + effect_000.position_y);
+                reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.owner_character)->y_lower_1 = static_cast<float>(effect_000.position_y - effect_000.scale_x * 45.0);
             }
             if (_root_state.state_364 == 2) {
                 effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.1f));
@@ -3013,13 +3013,13 @@ advance_and_retire_on_completion:
                     _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                     _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
             break;
         case 2: {
-            if (_root_state.collision_result != 0 || *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0) {
+            if (_root_state.collision_result != 0 || *reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0) {
                 packet_902_retirement[0] = 0.0f;
                 packet_902_retirement[1] = 0.0f;
                 packet_902_retirement[2] = 3.0f;
@@ -3027,32 +3027,32 @@ advance_and_retire_on_completion:
                     902, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_902_retirement), 3);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             double directed_x_heading = effect_000.facing;
             directed_x_heading *= effect_000.motion_0f0.velocity_x;
             effect_000.rotation_z = atan2_degrees(effect_000.motion_0f0.velocity_y, static_cast<float>(directed_x_heading));
             if (_root_state.state_364 == 0) {
-                if (effect_000.motion_0f0.velocity_y > 0.0 && effect_000.position_y > *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7b8)) {
+                if (effect_000.motion_0f0.velocity_y > 0.0 && effect_000.position_y > *reinterpret_cast<float *>(_root_state.owner_character + 0x7b8)) {
                     effect_000.motion_0f0.velocity_y = -effect_000.motion_0f0.velocity_y;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
-                    effect_000.position_y = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7c0);
+                    effect_000.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0x7c0);
                     _root_state.state_364 = 1;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
-                if (effect_000.motion_0f0.velocity_y < 0.0 && effect_000.position_y < *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7c0)) {
+                if (effect_000.motion_0f0.velocity_y < 0.0 && effect_000.position_y < *reinterpret_cast<float *>(_root_state.owner_character + 0x7c0)) {
                     effect_000.motion_0f0.velocity_y = -effect_000.motion_0f0.velocity_y;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
-                    effect_000.position_y = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7b8);
+                    effect_000.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0x7b8);
                     _root_state.state_364 = 1;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
@@ -3060,13 +3060,13 @@ advance_and_retire_on_completion:
                 }
                 double directed_x_primary_right = effect_000.facing;
                 directed_x_primary_right *= effect_000.motion_0f0.velocity_x;
-                if (directed_x_primary_right > 0.0 && effect_000.position_x > *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7b0)) {
+                if (directed_x_primary_right > 0.0 && effect_000.position_x > *reinterpret_cast<float *>(_root_state.owner_character + 0x7b0)) {
                     effect_000.motion_0f0.velocity_x = -effect_000.motion_0f0.velocity_x;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
-                    effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7a8);
+                    effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0x7a8);
                     _root_state.state_364 = 1;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
@@ -3074,13 +3074,13 @@ advance_and_retire_on_completion:
                 }
                 double directed_x_primary_left = effect_000.facing;
                 directed_x_primary_left *= effect_000.motion_0f0.velocity_x;
-                if (directed_x_primary_left < 0.0 && effect_000.position_x < *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7a8)) {
+                if (directed_x_primary_left < 0.0 && effect_000.position_x < *reinterpret_cast<float *>(_root_state.owner_character + 0x7a8)) {
                     effect_000.motion_0f0.velocity_x = -effect_000.motion_0f0.velocity_x;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
-                    effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7b0);
+                    effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0x7b0);
                     _root_state.state_364 = 1;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
@@ -3088,25 +3088,25 @@ advance_and_retire_on_completion:
                 }
             }
             if ((g_battle_difficulty == 3 || g_battle_difficulty == 2) && _root_state.state_364 == 1) {
-                if (effect_000.motion_0f0.velocity_y > 0.0 && effect_000.position_y > *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7bc)) {
+                if (effect_000.motion_0f0.velocity_y > 0.0 && effect_000.position_y > *reinterpret_cast<float *>(_root_state.owner_character + 0x7bc)) {
                     effect_000.motion_0f0.velocity_y = -effect_000.motion_0f0.velocity_y;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
-                    effect_000.position_y = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7c4);
+                    effect_000.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0x7c4);
                     _root_state.state_364 = 2;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
-                if (effect_000.motion_0f0.velocity_y < 0.0 && effect_000.position_y < *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7c4)) {
+                if (effect_000.motion_0f0.velocity_y < 0.0 && effect_000.position_y < *reinterpret_cast<float *>(_root_state.owner_character + 0x7c4)) {
                     effect_000.motion_0f0.velocity_y = -effect_000.motion_0f0.velocity_y;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
-                    effect_000.position_y = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7bc);
+                    effect_000.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0x7bc);
                     _root_state.state_364 = 2;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
@@ -3114,13 +3114,13 @@ advance_and_retire_on_completion:
                 }
                 double directed_x_secondary_right = effect_000.facing;
                 directed_x_secondary_right *= effect_000.motion_0f0.velocity_x;
-                if (directed_x_secondary_right > 0.0 && effect_000.position_x > *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7b4)) {
+                if (directed_x_secondary_right > 0.0 && effect_000.position_x > *reinterpret_cast<float *>(_root_state.owner_character + 0x7b4)) {
                     effect_000.motion_0f0.velocity_x = -effect_000.motion_0f0.velocity_x;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
-                    effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7ac);
+                    effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0x7ac);
                     _root_state.state_364 = 2;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
@@ -3128,13 +3128,13 @@ advance_and_retire_on_completion:
                 }
                 double directed_x_secondary_left = effect_000.facing;
                 directed_x_secondary_left *= effect_000.motion_0f0.velocity_x;
-                if (directed_x_secondary_left < 0.0 && effect_000.position_x < *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7ac)) {
+                if (directed_x_secondary_left < 0.0 && effect_000.position_x < *reinterpret_cast<float *>(_root_state.owner_character + 0x7ac)) {
                     effect_000.motion_0f0.velocity_x = -effect_000.motion_0f0.velocity_x;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
-                    effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7b4);
+                    effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0x7b4);
                     _root_state.state_364 = 2;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         902, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
@@ -3143,7 +3143,7 @@ advance_and_retire_on_completion:
             }
             if (effect_000.position_x > 1380.0 || effect_000.position_x < -100.0 || effect_000.position_y < -200.0 || effect_000.position_y > 900.0)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             break;
@@ -3154,7 +3154,7 @@ advance_and_retire_on_completion:
             if (_root_state.sequence_time >= 5) {
                 if (_root_state.color_alpha < 10)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -3165,7 +3165,7 @@ advance_and_retire_on_completion:
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
     }
@@ -3175,14 +3175,14 @@ advance_and_retire_on_completion:
         float packet_903_burst[3];
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         switch (_root_state.sequence_index) {
         case 0: case 1: case 2:
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 10.0);
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0) {
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0) {
                 packet_903_health[0] = 0.0f;
                 packet_903_health[1] = 0.0f;
                 packet_903_health[2] = static_cast<float>(_root_state.sequence_index + 6.0);
@@ -3190,13 +3190,13 @@ advance_and_retire_on_completion:
                     903, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_903_health), 3);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             if (_root_state.state_364 == 0) {
-                reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.95f));
+                reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.95f));
                 reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                    set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                    set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
                 if (_root_state.sequence_time >= 40) {
                     _root_state.remaining_hits = 1;
                     _root_state.collision_result = 0;
@@ -3215,8 +3215,8 @@ advance_and_retire_on_completion:
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
             }
-            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 740 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 6) {
+            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.owner_character + 0x13c) == 740 &&
+                    *reinterpret_cast<short *>(_root_state.owner_character + 0x13e) == 6) {
                 const int axis = selector_random_roll(2);
                 const float width = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(120))) * static_cast<double>(0.1f));
                 switch (g_battle_difficulty) {
@@ -3261,30 +3261,30 @@ advance_and_retire_on_completion:
                     903, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_903_burst), 3);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
         case 3: case 4: case 5:
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.99f));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.99f));
             effect_000.scale_x = static_cast<float>(effect_000.scale_x * static_cast<double>(0.9f));
             effect_000.scale_y = effect_000.scale_x;
             if (_root_state.color_alpha < 10)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             break;
         case 6: case 7: case 8:
-            effect_000.scale_x += reinterpret_cast<float *>(copied_words_340)[1];
+            effect_000.scale_x += reinterpret_cast<float *>(spawn_params)[1];
             effect_000.scale_y = effect_000.scale_x;
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.92f));
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.92f));
             if (_root_state.color_alpha < 10)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -3293,12 +3293,12 @@ advance_and_retire_on_completion:
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (effect_000.position_x > 1680.0 || effect_000.position_x < -400.0 || effect_000.position_y > 1480.0 || effect_000.position_y < -520.0) {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
@@ -3307,14 +3307,14 @@ advance_and_retire_on_completion:
     case 904:
         if (_root_state.collision_result == 5)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         switch (_root_state.sequence_index) {
         case 0: case 1: case 2:
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 10.0);
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 ||
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0 ||
                     static_cast<signed char>(_root_state.remaining_hits) <= 0) {
                 float copied[3];
                 for (int particle = 0; particle < 4; ++particle) {
@@ -3326,13 +3326,13 @@ advance_and_retire_on_completion:
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + static_cast<double>(0.15f));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + static_cast<double>(0.15f));
             if (_root_state.sequence_time % 10 == 0) {
                 float copied[3];
                 copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
@@ -3345,13 +3345,13 @@ advance_and_retire_on_completion:
             break;
         case 3: case 4: case 5:
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.98f));
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.98f));
             effect_000.scale_x = static_cast<float>(effect_000.scale_x * static_cast<double>(0.9f));
             effect_000.scale_y = effect_000.scale_x;
             if (_root_state.color_alpha < 10)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -3360,20 +3360,20 @@ advance_and_retire_on_completion:
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (effect_000.position_x > 1680.0 || effect_000.position_x < -400.0 || effect_000.position_y > 1480.0 || effect_000.position_y < -520.0) {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 905:
         switch (_root_state.sequence_index) {
         case 0:
-            effect_000.rotation_z += reinterpret_cast<float *>(copied_words_340)[1];
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 7500 && _root_state.state_364 != 2) {
+            effect_000.rotation_z += reinterpret_cast<float *>(spawn_params)[1];
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 7500 && _root_state.state_364 != 2) {
                 _root_state.state_364 = 2;
                 float copied[3] = {effect_000.rotation_z, 0.0f, 2.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
@@ -3383,7 +3383,7 @@ advance_and_retire_on_completion:
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     905, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
-                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_indexed_event_member(38);
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_indexed_event_member(38);
             }
             if (_root_state.state_364 == 0) {
                 this->state_374 = static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -3391,12 +3391,12 @@ advance_and_retire_on_completion:
                 effect_000.scale_x = static_cast<float>((1.0 - this->state_370) * this->state_374);
                 effect_000.scale_y = effect_000.scale_x;
                 this->state_370 = static_cast<float>(this->state_370 * static_cast<double>(0.95f));
-                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x736) == 0) {
+                if (*reinterpret_cast<short *>(_root_state.owner_character + 0x736) == 0) {
                     _root_state.sequence_time = 0;
                     _root_state.state_364 = 1;
                 }
             }
-            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) == 0) {
+            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.owner_character + 0x738) == 0) {
                 // Four packets remain alive through the shared second spawn/wave.
                 float mode0_packet[3], mode1_packet[3];
                 float mode2_packet[3], mode3_packet[3];
@@ -3413,7 +3413,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             905, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(mode3_packet), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 2:
@@ -3428,7 +3428,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             905, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(mode2_packet), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 1:
@@ -3443,7 +3443,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             905, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(mode1_packet), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 0:
@@ -3458,7 +3458,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             905, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(mode0_packet), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 }
@@ -3468,7 +3468,7 @@ advance_and_retire_on_completion:
                 effect_000.scale_y = effect_000.scale_x;
                 if (_root_state.color_alpha < 10)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -3491,17 +3491,17 @@ advance_and_retire_on_completion:
             effect_000.scale_y = effect_000.scale_x;
             if (_root_state.color_alpha < 10)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             break;
         case 4:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 7500)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 7500)
                 _root_state.state_364 = 1;
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + static_cast<double>(0.1f));
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + static_cast<double>(0.1f));
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 2.0);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
@@ -3519,14 +3519,14 @@ advance_and_retire_on_completion:
                 effect_000.scale_y = effect_000.scale_x;
                 if (_root_state.color_alpha < 10)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             }
             if (effect_000.position_x >= 1800.0 || effect_000.position_x < -520.0f || effect_000.position_y > 1400.0f || effect_000.position_y < -800.0)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             break;
@@ -3535,7 +3535,7 @@ advance_and_retire_on_completion:
             effect_000.scale_y = effect_000.scale_x;
             if (_root_state.color_alpha < 10)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -3545,17 +3545,17 @@ advance_and_retire_on_completion:
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 3)
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 906:
         switch (_root_state.sequence_index) {
         case 0:
-            effect_000.rotation_z += reinterpret_cast<float *>(copied_words_340)[1];
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 5000 && _root_state.state_364 != 2) {
+            effect_000.rotation_z += reinterpret_cast<float *>(spawn_params)[1];
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 5000 && _root_state.state_364 != 2) {
                 _root_state.state_364 = 2;
                 float copied[3] = {effect_000.rotation_z, 0.0f, 2.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
@@ -3565,7 +3565,7 @@ advance_and_retire_on_completion:
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     906, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
-                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_indexed_event_member(38);
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_indexed_event_member(38);
             }
             if (_root_state.state_364 == 0) {
                 this->state_374 = static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -3573,12 +3573,12 @@ advance_and_retire_on_completion:
                 effect_000.scale_x = static_cast<float>((1.0 - this->state_370) * this->state_374);
                 effect_000.scale_y = effect_000.scale_x;
                 this->state_370 = static_cast<float>(this->state_370 * static_cast<double>(0.95f));
-                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x736) == 0) {
+                if (*reinterpret_cast<short *>(_root_state.owner_character + 0x736) == 0) {
                     _root_state.sequence_time = 0;
                     _root_state.state_364 = 1;
                 }
             }
-            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) == 1) {
+            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.owner_character + 0x738) == 1) {
                 switch (g_battle_difficulty) {
                 case 3:
                     if (_root_state.sequence_time % 135 == 0) {
@@ -3596,7 +3596,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             906, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 2:
@@ -3615,7 +3615,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             906, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 1:
@@ -3634,7 +3634,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             906, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 0:
@@ -3653,7 +3653,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             906, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 }
@@ -3663,7 +3663,7 @@ advance_and_retire_on_completion:
                 effect_000.scale_y = effect_000.scale_x;
                 if (_root_state.color_alpha < 10)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -3686,13 +3686,13 @@ advance_and_retire_on_completion:
             effect_000.scale_y = effect_000.scale_x;
             if (_root_state.color_alpha < 10)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             break;
         case 4:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 5000)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 5000)
                 _root_state.state_364 = 2;
             if (_root_state.state_364 == 0) {
                 if (_root_state.color_alpha < 250)
@@ -3706,11 +3706,11 @@ advance_and_retire_on_completion:
             effect_000.scale_x = static_cast<float>(effect_000.scale_x + static_cast<double>(0.05f));
             if (effect_000.scale_x > 1.0f)
                 effect_000.scale_x = 1.0f;
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.95f));
-            if (reinterpret_cast<float *>(copied_words_340)[1] <= 4.0f)
-                reinterpret_cast<float *>(copied_words_340)[1] = 4.0f;
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.95f));
+            if (reinterpret_cast<float *>(spawn_params)[1] <= 4.0f)
+                reinterpret_cast<float *>(spawn_params)[1] = 4.0f;
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
             if (_root_state.collision_result != 0) {
@@ -3725,7 +3725,7 @@ advance_and_retire_on_completion:
                 _root_state.remaining_hits = 0;
                 if (_root_state.color_alpha < 10)
                     {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -3740,7 +3740,7 @@ advance_and_retire_on_completion:
             effect_000.scale_y = effect_000.scale_x;
             if (_root_state.color_alpha < 10)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
@@ -3749,10 +3749,10 @@ advance_and_retire_on_completion:
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 3)
             {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
         return;
@@ -3760,8 +3760,8 @@ advance_and_retire_on_completion:
     case 907:
         switch (_root_state.sequence_index) {
         case 0:
-            effect_000.rotation_z += reinterpret_cast<float *>(copied_words_340)[1];
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 2500 && _root_state.state_364 != 2) {
+            effect_000.rotation_z += reinterpret_cast<float *>(spawn_params)[1];
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 2500 && _root_state.state_364 != 2) {
                 _root_state.state_364 = 2;
                 float copied[3] = {effect_000.rotation_z, 0.0f, 2.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
@@ -3771,7 +3771,7 @@ advance_and_retire_on_completion:
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     907, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
-                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_indexed_event_member(38);
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_indexed_event_member(38);
             }
             if (_root_state.state_364 == 0) {
                 this->state_374 = static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -3779,12 +3779,12 @@ advance_and_retire_on_completion:
                 effect_000.scale_x = static_cast<float>((1.0 - this->state_370) * this->state_374);
                 effect_000.scale_y = effect_000.scale_x;
                 this->state_370 = static_cast<float>(this->state_370 * static_cast<double>(0.95f));
-                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x736) == 0) {
+                if (*reinterpret_cast<short *>(_root_state.owner_character + 0x736) == 0) {
                     _root_state.sequence_time = 0;
                     _root_state.state_364 = 1;
                 }
             }
-            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) == 2) {
+            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.owner_character + 0x738) == 2) {
                 switch (g_battle_difficulty) {
                 case 3:
                     if (_root_state.sequence_time % 170 == 0) {
@@ -3801,7 +3801,7 @@ advance_and_retire_on_completion:
                                 907, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 2:
@@ -3819,7 +3819,7 @@ advance_and_retire_on_completion:
                                 907, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 1:
@@ -3837,7 +3837,7 @@ advance_and_retire_on_completion:
                                 907, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 0:
@@ -3855,7 +3855,7 @@ advance_and_retire_on_completion:
                                 907, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 }
@@ -3866,7 +3866,7 @@ advance_and_retire_on_completion:
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
@@ -3889,13 +3889,13 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             break;
         case 4:
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 8.0);
-            if (_root_state.state_364 <= 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 2500) {
+            if (_root_state.state_364 <= 1 && *reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 2500) {
                 _root_state.state_364 = 2;
                 _root_state.remaining_hits = 0;
             }
@@ -3943,14 +3943,14 @@ advance_and_retire_on_completion:
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
             break;
         case 5:
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z - 8.0);
-            if (_root_state.state_364 <= 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 2500) {
+            if (_root_state.state_364 <= 1 && *reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 2500) {
                 _root_state.state_364 = 2;
                 _root_state.remaining_hits = 0;
             }
@@ -3969,13 +3969,13 @@ advance_and_retire_on_completion:
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
             if (effect_000.position_x > 1680.0 || effect_000.position_x < -400.0 || effect_000.position_y > 1300.0f || effect_000.position_y < -300.0f)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             break;
@@ -3984,9 +3984,9 @@ advance_and_retire_on_completion:
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 3)
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
@@ -3995,8 +3995,8 @@ advance_and_retire_on_completion:
         float packet_908_sequence_7[3];
         switch (_root_state.sequence_index) {
         case 0:
-            effect_000.rotation_z += reinterpret_cast<float *>(copied_words_340)[1];
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 && _root_state.state_364 != 2) {
+            effect_000.rotation_z += reinterpret_cast<float *>(spawn_params)[1];
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0 && _root_state.state_364 != 2) {
                 _root_state.state_364 = 2;
                 float copied[3] = {effect_000.rotation_z, 0.0f, 2.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
@@ -4006,7 +4006,7 @@ advance_and_retire_on_completion:
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
-                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_indexed_event_member(38);
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_indexed_event_member(38);
             }
             if (_root_state.state_364 == 0) {
                 this->state_374 = static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -4014,19 +4014,19 @@ advance_and_retire_on_completion:
                 effect_000.scale_x = static_cast<float>((1.0 - this->state_370) * this->state_374);
                 effect_000.scale_y = effect_000.scale_x;
                 this->state_370 = static_cast<float>(this->state_370 * static_cast<double>(0.95f));
-                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x736) == 0) {
+                if (*reinterpret_cast<short *>(_root_state.owner_character + 0x736) == 0) {
                     _root_state.sequence_time = 0;
                     _root_state.state_364 = 1;
                 }
             }
-            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) == 3) {
+            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.owner_character + 0x738) == 3) {
                 if (_root_state.state_366 > 0) {
                     if (_root_state.state_366 % 2 == 0) {
                         float copied[3] = {this->state_374, 4.0f, 6.0f};
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(1);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(1);
                         this->state_374 += _root_state.state_366;
                     }
                     _root_state.state_366 = static_cast<short>(_root_state.state_366 - 1);
@@ -4051,7 +4051,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     if (_root_state.sequence_time % 240 == 70 || _root_state.sequence_time % 240 == 90 || _root_state.sequence_time % 240 == 110 || _root_state.sequence_time % 240 == 130) {
                         float copied[3];
@@ -4061,7 +4061,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     if (_root_state.sequence_time % 150 == 0) {
                         _root_state.state_366 = 60;
@@ -4079,7 +4079,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     if (_root_state.sequence_time % 240 == 70 || _root_state.sequence_time % 240 == 90 || _root_state.sequence_time % 240 == 110) {
                         float copied[3];
@@ -4089,7 +4089,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     if (_root_state.sequence_time % 150 == 0) {
                         _root_state.state_366 = 60;
@@ -4105,7 +4105,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     if (_root_state.sequence_time % 240 == 70 || _root_state.sequence_time % 240 == 90) {
                         float copied[3];
@@ -4115,7 +4115,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     if (_root_state.sequence_time % 240 == 0) {
                         _root_state.state_366 = 60;
@@ -4131,7 +4131,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     if (_root_state.sequence_time % 240 == 70 || _root_state.sequence_time % 240 == 90) {
                         float copied[3];
@@ -4141,7 +4141,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             908, effect_000.position_x, effect_000.position_y, static_cast<unsigned char>(effect_000.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
                     }
                     break;
                 }
@@ -4152,7 +4152,7 @@ advance_and_retire_on_completion:
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
@@ -4175,15 +4175,15 @@ advance_and_retire_on_completion:
             if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             break;
         case 4:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.health <= -800)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0 || _root_state.health <= -800)
                 _root_state.state_364 = 1;
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 2.0);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0)
@@ -4195,20 +4195,20 @@ advance_and_retire_on_completion:
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
             if (effect_000.position_x >= 1500.0f || effect_000.position_x < -220.0 || effect_000.position_y > 1100.0f || effect_000.position_y < -500.0) {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
         case 5:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.health <= -1200)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0 || _root_state.health <= -1200)
                 _root_state.state_364 = 1;
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z - 2.0);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(10);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0)
@@ -4220,21 +4220,21 @@ advance_and_retire_on_completion:
                 if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             }
             if (effect_000.position_x >= 1500.0f || effect_000.position_x < -220.0 || effect_000.position_y > 1100.0f || effect_000.position_y < -500.0) {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
         case 6:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0)
                 _root_state.state_364 = 1;
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + 0.25);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + 0.25);
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 2.0);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(3);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0)
@@ -4247,20 +4247,20 @@ advance_and_retire_on_completion:
                     908, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_908_sequence_6), 3);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             if (effect_000.position_x >= 1500.0f || effect_000.position_x < -220.0 || effect_000.position_y > 1100.0f || effect_000.position_y < -500.0) {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
         case 7:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0)
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0)
                 _root_state.state_364 = 1;
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + 0.25);
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + 0.25);
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
-                set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
+                set_oriented_components_f0_f4(reinterpret_cast<float *>(spawn_params)[0], reinterpret_cast<float *>(spawn_params)[1]);
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z - 2.0);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(3);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0)
@@ -4273,35 +4273,35 @@ advance_and_retire_on_completion:
                     908, effect_000.position_x, effect_000.position_y,
                     static_cast<unsigned char>(effect_000.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_908_sequence_7), 3);
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             if (effect_000.position_x >= 1500.0f || effect_000.position_x < -220.0 || effect_000.position_y > 1100.0f || effect_000.position_y < -500.0) {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
             break;
         case 8:
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 10.0);
-            effect_000.scale_x += reinterpret_cast<float *>(copied_words_340)[1];
+            effect_000.scale_x += reinterpret_cast<float *>(spawn_params)[1];
             effect_000.scale_y = effect_000.scale_x;
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.9f));
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.9f));
             if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             break;
         case 9:
             effect_000.rotation_z = static_cast<float>(effect_000.rotation_z - 10.0);
-            effect_000.scale_x += reinterpret_cast<float *>(copied_words_340)[1];
+            effect_000.scale_x += reinterpret_cast<float *>(spawn_params)[1];
             effect_000.scale_y = effect_000.scale_x;
-            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.9f));
+            reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] * static_cast<double>(0.9f));
             if (_root_state.color_alpha >= 10) {
                     _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
                 } else {
-                    --_root_state.state_330;
+                    --_root_state.active;
                     return;
                 }
             break;
@@ -4309,33 +4309,33 @@ advance_and_retire_on_completion:
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 && _root_state.sequence_index == 3)
-            --_root_state.state_330;
+            --_root_state.active;
         return;
     }
 
     case 951: {
-        _root_state.color_alpha = _root_state.fighter_owner_348[0x113];
+        _root_state.color_alpha = _root_state.owner_character[0x113];
         if (_root_state.sequence_index == 0 || _root_state.sequence_index == 3)
-            effect_000.position_y = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0);
+            effect_000.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0xf0);
         else
-            effect_000.position_y = stage_surface_height_at_x(reinterpret_cast<Fighter *>(_root_state.fighter_owner_348));
-        effect_000.position_x = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec);
-        *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x7a4) = 1;
-        const unsigned char *const owner = _root_state.fighter_owner_348;
+            effect_000.position_y = stage_surface_height_at_x(reinterpret_cast<Fighter *>(_root_state.owner_character));
+        effect_000.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0xec);
+        *reinterpret_cast<short *>(_root_state.owner_character + 0x7a4) = 1;
+        const unsigned char *const owner = _root_state.owner_character;
         if (*reinterpret_cast<const short *>(owner + 0x13e) == 0 && *reinterpret_cast<const short *>(owner + 0x140) == 0 &&
                 ((*reinterpret_cast<const short *>(owner + 0x13c) >= 70 && *reinterpret_cast<const short *>(owner + 0x13c) <= 88) ||
                 *reinterpret_cast<const short *>(owner + 0x13c) == 181 || *reinterpret_cast<const short *>(owner + 0x13c) == 180 ||
                 *reinterpret_cast<const short *>(owner + 0x13c) == 145)) {
-            --_root_state.state_330;
-            *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x7a4) = 0;
+            --_root_state.active;
+            *reinterpret_cast<short *>(_root_state.owner_character + 0x7a4) = 0;
             return;
         }
         if (*reinterpret_cast<const short *>(owner + 0x13e) == 0 && *reinterpret_cast<const short *>(owner + 0x140) == 0 &&
                 *reinterpret_cast<const short *>(owner + 0x13c) >= 100 && *reinterpret_cast<const short *>(owner + 0x13c) <= 111) {
-            --_root_state.state_330;
-            *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x7a4) = 0;
+            --_root_state.active;
+            *reinterpret_cast<short *>(_root_state.owner_character + 0x7a4) = 0;
             return;
         }
         if (_root_state.sequence_index == 0 && (*reinterpret_cast<const short *>(owner + 0x13c) == 96 || *reinterpret_cast<const short *>(owner + 0x13c) == 97) && *reinterpret_cast<const short *>(owner + 0x13e) == 3) {
@@ -4350,8 +4350,8 @@ advance_and_retire_on_completion:
         }
         if (_root_state.sequence_index == 3 && (*reinterpret_cast<const short *>(owner + 0x13c) == 199 || *reinterpret_cast<const short *>(owner + 0x13c) == 198 || *reinterpret_cast<const short *>(owner + 0x13c) == 197 ||
                 *reinterpret_cast<const short *>(owner + 0x13c) == 796) && *reinterpret_cast<const short *>(owner + 0x13e) == 2) {
-            --_root_state.state_330;
-            *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x7a4) = 0;
+            --_root_state.active;
+            *reinterpret_cast<short *>(_root_state.owner_character + 0x7a4) = 0;
             return;
         }
         if (_root_state.sequence_index == 0 || _root_state.sequence_index == 3)
@@ -4360,7 +4360,7 @@ advance_and_retire_on_completion:
             return;
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
     }
@@ -4369,7 +4369,7 @@ advance_and_retire_on_completion:
             update_ping_pong_motion_and_periodic_spawn();
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
@@ -4377,7 +4377,7 @@ advance_and_retire_on_completion:
         effect_000.rotation_z = static_cast<float>(effect_000.rotation_z + 5.0);
         if (_root_state.sequence_index == 0) {
             // The owner is reread after the virtual sequence operation below.
-            const unsigned char *const owner = _root_state.fighter_owner_348;
+            const unsigned char *const owner = _root_state.owner_character;
             if (*reinterpret_cast<const short *>(owner + 0x13c) > 153 &&
                     *reinterpret_cast<const short *>(owner + 0x13c) < 158) {
                 effect_000.position_x = static_cast<float>(effect_000.facing * 57 +
@@ -4398,30 +4398,30 @@ advance_and_retire_on_completion:
             if (*reinterpret_cast<const short *>(owner + 0x13c) < 150 ||
                     *reinterpret_cast<const short *>(owner + 0x13c) > 158) {
                 next_sequence_block();
-                _root_state.fighter_owner_348[0x751] = 0;
+                _root_state.owner_character[0x751] = 0;
             }
         }
         if (_root_state.sequence_index == 1) {
             if (_root_state.color_alpha >= 10) {
                 _root_state.color_alpha = static_cast<unsigned char>(_root_state.color_alpha - 10);
             } else {
-                --_root_state.state_330;
+                --_root_state.active;
                 return;
             }
         }
         {
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-                --_root_state.state_330;
+                --_root_state.active;
             return;
         }
 
     case 999:
         switch (_root_state.sequence_index) {
         case 0: case 1: case 2: case 3:
-            *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec) = effect_000.position_x;
+            *reinterpret_cast<float *>(_root_state.owner_character + 0xec) = effect_000.position_x;
             if (effect_000.position_x > 1480.0f || effect_000.position_x < -200.0)
                 {
-            --_root_state.state_330;
+            --_root_state.active;
             return;
         }
             if (_root_state.sequence_index >= 1)
@@ -4431,7 +4431,7 @@ advance_and_retire_on_completion:
             effect_000.motion_0f0.velocity_y = static_cast<float>(effect_000.motion_0f0.velocity_y - static_cast<double>(0.35f));
             const double projected_y = static_cast<double>(effect_000.motion_0f0.velocity_y) + effect_000.position_y;
             if (stage_surface_height_at_x(reinterpret_cast<Fighter *>(this)) >= projected_y) {
-                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x78c) = 1;
+                *reinterpret_cast<short *>(_root_state.owner_character + 0x78c) = 1;
                 effect_000.position_y = stage_surface_height_at_x(reinterpret_cast<Fighter *>(this));
                 effect_000.motion_0f0.velocity_x = 0.0f;
                 effect_000.motion_0f0.velocity_y = 0.0f;
@@ -4442,7 +4442,7 @@ advance_and_retire_on_completion:
             break;
         }
         case 6:
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x78e) == 1) {
+            if (*reinterpret_cast<short *>(_root_state.owner_character + 0x78e) == 1) {
                 next_sequence_block();
                 effect_000.facing = 1;
                 return;
@@ -4456,7 +4456,7 @@ advance_and_retire_on_completion:
         effect_000.position_x += static_cast<float>(effect_000.facing) * effect_000.motion_0f0.velocity_x;
         effect_000.position_y += effect_000.motion_0f0.velocity_y;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            --_root_state.state_330;
+            --_root_state.active;
         if (_root_state.sequence_time == 0 && _root_state.frame_timer == 0 && _root_state.frame_index == 0 &&
                 _root_state.sequence_index == 1) {
             effect_000.motion_0f0.velocity_x = 15.0f;

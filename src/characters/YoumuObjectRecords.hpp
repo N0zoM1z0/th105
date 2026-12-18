@@ -48,7 +48,7 @@ struct YoumuObjectRecordState {
     unsigned int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1c3];
-    YoumuRecordOwner *owner_348;
+    YoumuRecordOwner *owner_character;
 
     void reset_for_new_record();
     unsigned char apply_owner_record(unsigned int index);
@@ -61,7 +61,7 @@ typedef char CheckYoumuObjectRecordIdentifierOffset[
 typedef char CheckYoumuObjectRecordStateOffset[
     offsetof(YoumuObjectRecordState, collision_result) == 0x180 ? 1 : -1];
 typedef char CheckYoumuObjectRecordOwnerOffset[
-    offsetof(YoumuObjectRecordState, owner_348) == 0x348 ? 1 : -1];
+    offsetof(YoumuObjectRecordState, owner_character) == 0x348 ? 1 : -1];
 
 } // namespace th105
 

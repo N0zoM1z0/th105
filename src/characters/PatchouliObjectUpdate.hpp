@@ -19,7 +19,7 @@ struct PatchouliAuxView {
     float y_ec;
 };
 
-// Pointer-only fighter view used for both owner_348 and opponent.
+// Pointer-only fighter view used for both owner_character and opponent.
 struct PatchouliUpdateFighterView {
     unsigned char pad_000[0xec];
     float position_x;
@@ -160,12 +160,12 @@ public:
     void update_ping_pong_motion();
 
     unsigned char pad_338[0x4];
-    signed char byte_33c;
+    signed char draw_layer;
     unsigned char pad_33d[0x3];
-    float *params_340;
+    float *spawn_params;
     unsigned char pad_344[0x4];
-    PatchouliUpdateFighterView *owner_348;
-    PatchouliObjectUpdateView *related_34c;
+    PatchouliUpdateFighterView *owner_character;
+    PatchouliObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
     short word_364;
     short word_366;
@@ -228,10 +228,10 @@ PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, health, 0x174);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, collision_result, 0x180);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, remaining_hits, 0x184);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, lifetime_330, 0x330);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, byte_33c, 0x33c);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, params_340, 0x340);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, owner_348, 0x348);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, related_34c, 0x34c);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, draw_layer, 0x33c);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, spawn_params, 0x340);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, owner_character, 0x348);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, parent_object, 0x34c);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, word_364, 0x364);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, word_36c, 0x36c);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, field_370, 0x370);

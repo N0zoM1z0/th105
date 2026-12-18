@@ -8,7 +8,7 @@ static SystemEffectObject *acquire_system_effect(CHandleManagerEx<SystemEffectOb
 {
     unsigned handle=0;
     SystemEffectObject *object=pool->acquire(&handle);
-    object->handle_token_004=handle;
+    object->pool_handle=handle;
     return object;
 }
 }

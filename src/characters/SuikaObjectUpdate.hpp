@@ -13,7 +13,7 @@ public:
     unsigned char opaque_000[0xe8];
 };
 
-// Pointer-only fighter view used for both owner_348 and opponent.
+// Pointer-only fighter view used for both owner_character and opponent.
 struct SuikaUpdateOwnerView {
     unsigned char pad_000[0xec];
     float position_x;
@@ -153,11 +153,11 @@ public:
     void update_ping_pong_motion();
 
     unsigned char pad_338[0x8];
-    float *params_340;
+    float *spawn_params;
     short word_344;
     unsigned char pad_346[0x2];
-    SuikaUpdateOwnerView *owner_348;
-    SuikaObjectUpdateView *related_34c;
+    SuikaUpdateOwnerView *owner_character;
+    SuikaObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
     short word_364;
     short word_366;
@@ -210,10 +210,10 @@ SUIKA_UPD_CHECK(SuikaObjectUpdateView, health, 0x174);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, collision_result, 0x180);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, remaining_hits, 0x184);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, lifetime_330, 0x330);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, params_340, 0x340);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, spawn_params, 0x340);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, word_344, 0x344);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, owner_348, 0x348);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, related_34c, 0x34c);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, owner_character, 0x348);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, parent_object, 0x34c);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, word_364, 0x364);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, word_366, 0x366);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, field_370, 0x370);

@@ -64,7 +64,7 @@ public:
     unsigned char pad_17d[0x7];
     unsigned char remaining_hits;
     unsigned char pad_185[0x1bb];
-    float *params_340;
+    float *spawn_params;
     unsigned char pad_344[0x20];
     short word_364;
     short word_366;
@@ -88,7 +88,7 @@ typedef char CheckKomachiEntry_rotation_12c[offsetof(KomachiObjectEntryView, rot
 typedef char CheckKomachiEntry_action_id_13c[offsetof(KomachiObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckKomachiEntry_time_counter_144[offsetof(KomachiObjectEntryView, sequence_time) == 0x144 ? 1 : -1];
 typedef char CheckKomachiEntry_byte_184[offsetof(KomachiObjectEntryView, remaining_hits) == 0x184 ? 1 : -1];
-typedef char CheckKomachiEntry_params_340[offsetof(KomachiObjectEntryView, params_340) == 0x340 ? 1 : -1];
+typedef char CheckKomachiEntry_params_340[offsetof(KomachiObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckKomachiEntry_word_364[offsetof(KomachiObjectEntryView, word_364) == 0x364 ? 1 : -1];
 typedef char CheckKomachiEntry_field_370[offsetof(KomachiObjectEntryView, field_370) == 0x370 ? 1 : -1];
 typedef char CheckKomachiEntry_word_386[offsetof(KomachiObjectEntryView, word_386) == 0x386 ? 1 : -1];

@@ -63,10 +63,10 @@ public:
     unsigned char unknown_17d[0x7];
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
-    float *params_340;
+    float *spawn_params;
     short word_344;
     unsigned char unknown_346[0x6];
-    SuikaObjectEntryView *target_34c;
+    SuikaObjectEntryView *parent_object;
     unsigned char unknown_350[0x14];
     short word_364;
     short word_366;
@@ -90,8 +90,8 @@ typedef char CheckSuikaObj_color_111[offsetof(SuikaObjectEntryView, color_111) =
 typedef char CheckSuikaObj_scale_x_11c[offsetof(SuikaObjectEntryView, scale_x) == 0x11c ? 1 : -1];
 typedef char CheckSuikaObj_action_id_13c[offsetof(SuikaObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckSuikaObj_byte_17c[offsetof(SuikaObjectEntryView, skill_index) == 0x17c ? 1 : -1];
-typedef char CheckSuikaObj_params_340[offsetof(SuikaObjectEntryView, params_340) == 0x340 ? 1 : -1];
-typedef char CheckSuikaObj_target_34c[offsetof(SuikaObjectEntryView, target_34c) == 0x34c ? 1 : -1];
+typedef char CheckSuikaObj_params_340[offsetof(SuikaObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
+typedef char CheckSuikaObj_target_34c[offsetof(SuikaObjectEntryView, parent_object) == 0x34c ? 1 : -1];
 typedef char CheckSuikaObj_word_364[offsetof(SuikaObjectEntryView, word_364) == 0x364 ? 1 : -1];
 typedef char CheckSuikaObj_field_370[offsetof(SuikaObjectEntryView, field_370) == 0x370 ? 1 : -1];
 typedef char CheckSuikaObj_word_386[offsetof(SuikaObjectEntryView, word_386) == 0x386 ? 1 : -1];

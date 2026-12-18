@@ -23,7 +23,7 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::release_all_tracked_objects
     ManagerView *manager = reinterpret_cast<ManagerView *>(this);
     for (typename ObjectList::iterator current = manager->linked_objects_54.begin();
          current != manager->linked_objects_54.end(); ++current) {
-        const unsigned &handle_token = (*current)->handle_token_004;
+        const unsigned &handle_token = (*current)->pool_handle;
         handle_pool_04.release_handle(handle_token);
     }
     manager->linked_objects_54.clear();

@@ -10,7 +10,7 @@ namespace th105 {
 
 #define D(v) static_cast<double>(v)
 #define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-#define MOVE() motion_004.set_components(params_340[0], params_340[1])
+#define MOVE() motion_004.set_components(spawn_params[0], spawn_params[1])
 #define STEP() do { position_x += facing * velocity_x; position_y += velocity_y; } while (0)
 #define SCALE(v) scale_y = scale_x = static_cast<float>(v)
 #define FADE(t, d) do { if (color_alpha >= (t)) color_alpha -= (d); else { retire(); return; } } while (0)
@@ -37,7 +37,7 @@ void TenshiObjectUpdateView::update_action_state()
                 return;
             }
             MOVE();
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
             if (collision_result != 0) {
                 next_sequence_block();
                 float vx = RND(50)*D(0.1f);
@@ -76,13 +76,13 @@ void TenshiObjectUpdateView::update_action_state()
                 return;
             }
             MOVE();
-            params_340[1] += 2.0;
-            if (params_340[1] >= 17.5f) params_340[1] = 17.5f;
-            rotation_z = params_340[0];
+            spawn_params[1] += 2.0;
+            if (spawn_params[1] >= 17.5f) spawn_params[1] = 17.5f;
+            rotation_z = spawn_params[0];
             if (collision_result != 0) {
                 advance_six(15);
                 if (remaining_hits > 0) {
-                    params_340[1] = 3;
+                    spawn_params[1] = 3;
                     if (word_364 >= 5) {
                         word_364 = 0;
                         collision_result = 0;
@@ -96,7 +96,7 @@ void TenshiObjectUpdateView::update_action_state()
                     ++word_364;
                 } else {
                     if (color_alpha >= 10) {
-                        params_340[1] = 1;
+                        spawn_params[1] = 1;
                         color_alpha -= 10;
                     } else {
                         retire();
@@ -112,13 +112,13 @@ void TenshiObjectUpdateView::update_action_state()
                 return;
             }
             MOVE();
-            params_340[1] += 2.0;
-            if (params_340[1] >= 17.5f) params_340[1] = 17.5f;
-            rotation_z = params_340[0];
+            spawn_params[1] += 2.0;
+            if (spawn_params[1] >= 17.5f) spawn_params[1] = 17.5f;
+            rotation_z = spawn_params[0];
             if (collision_result != 0) {
                 advance_six(15);
                 if (remaining_hits > 0) {
-                    params_340[1] = 3;
+                    spawn_params[1] = 3;
                     if (word_364 >= 5) {
                         word_364 = 0;
                         collision_result = 0;
@@ -126,7 +126,7 @@ void TenshiObjectUpdateView::update_action_state()
                     ++word_364;
                 } else {
                     if (color_alpha >= 10) {
-                        params_340[1] = 1;
+                        spawn_params[1] = 1;
                         color_alpha -= 10;
                     } else {
                         retire();
@@ -185,7 +185,7 @@ void TenshiObjectUpdateView::update_action_state()
             color_blue -= 15;
             break;
         case 3:
-            params_340[1] *= D(0.95f);
+            spawn_params[1] *= D(0.95f);
             MOVE();
             if (sequence_time >= 20) {
                 FADE(10, 10);
@@ -195,15 +195,15 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 4:
             if (word_364 == 0) {
-                short owner_action = owner_348->current_action;
+                short owner_action = owner_character->current_action;
                 if (owner_action != 410 && owner_action != 411 && owner_action != 414 && owner_action != 415) {
                     word_364 = 2;
                     return;
                 }
                 MOVE();
-                params_340[1] -= 3.0;
-                if (params_340[1] < 0.0) {
-                    params_340[1] = 0;
+                spawn_params[1] -= 3.0;
+                if (spawn_params[1] < 0.0) {
+                    spawn_params[1] = 0;
                     word_364 = 1;
                     for (float n = 0; n < 10.0f; n += 1.0) {
                         p584[3] = n*36.0+18.0;
@@ -223,24 +223,24 @@ void TenshiObjectUpdateView::update_action_state()
                             spawn_unparented(801, (lookup_orientation_cosine_quantized_abs(-p584[3])*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(-p584[3])*45.0+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p584), 3);
                         }
                     }
-                    owner_348->dispatch_character_wave_handle(1);
+                    owner_character->dispatch_character_wave_handle(1);
                     return;
                 }
                 field_370 += facing*velocity_x;
                 field_374 += velocity_y;
-                position_x = owner_348->position_x+field_370;
-                position_y = owner_348->position_y+field_374;
+                position_x = owner_character->position_x+field_370;
+                position_y = owner_character->position_y+field_374;
             }
             if (word_364 == 1) {
-                short owner_action = owner_348->current_action;
+                short owner_action = owner_character->current_action;
                 if (owner_action != 410 && owner_action != 411 && owner_action != 414 && owner_action != 415) {
                     word_364 = 2;
                     return;
                 }
-                position_x = owner_348->position_x+field_370;
-                position_y = owner_348->position_y+field_374;
+                position_x = owner_character->position_x+field_370;
+                position_y = owner_character->position_y+field_374;
                 velocity_y = velocity_x = 0;
-                if ((owner_348->current_action == 410 || owner_348->current_action == 411 || owner_348->current_action == 414 || owner_348->current_action == 415) && owner_348->sequence_index == 3) word_364 = 2;
+                if ((owner_character->current_action == 410 || owner_character->current_action == 411 || owner_character->current_action == 414 || owner_character->current_action == 415) && owner_character->sequence_index == 3) word_364 = 2;
             }
             if (word_364 == 2) {
                 velocity_y = velocity_x = 0;
@@ -260,7 +260,7 @@ void TenshiObjectUpdateView::update_action_state()
         case 0:
             {
                 MOVE();
-                signed char level = owner_348->byte_604;
+                signed char level = owner_character->byte_604;
                 int limit = 20;
                 if (level >= 2) limit = 25;
                 if (level >= 4) limit = 35;
@@ -272,7 +272,7 @@ void TenshiObjectUpdateView::update_action_state()
                     PACKET(p644, RND(20)-75.0, 20, 1);
                     double surface = stage_surface_height();
                     spawn_unparented(810, RND(40)+position_x, (surface-RND(50))-25.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p644), 3);
-                    owner_348->dispatch_character_wave_handle(10);
+                    owner_character->dispatch_character_wave_handle(10);
                     p644[2] = 6;
                     spawn_unparented(810, position_x, stage_surface_height(), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p644), 3);
                     p644[1] = 20;
@@ -313,8 +313,8 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 5:
             MOVE();
-            params_340[1] -= 0.5;
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += field_374;
@@ -356,8 +356,8 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 5:
             MOVE();
-            params_340[1] -= 0.5;
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += field_374;
@@ -400,7 +400,7 @@ void TenshiObjectUpdateView::update_action_state()
                         else spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p316), 3);
                     }
                     publish_layout_scalar(10);
-                    owner_348->dispatch_character_wave_handle(12);
+                    owner_character->dispatch_character_wave_handle(12);
                     return;
                 }
                 STEP();
@@ -416,8 +416,8 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 4:
             MOVE();
-            params_340[1] -= 0.5;
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += field_374;
@@ -428,7 +428,7 @@ void TenshiObjectUpdateView::update_action_state()
         case 6:
             aux_sprite->field_e8 = position_x;
             aux_sprite->field_ec = stage_surface_height();
-            if (((owner_348->current_action == 520 || owner_348->current_action == 521) && owner_348->sequence_index == 0 && owner_348->frame_index == 0) || sequence_time >= owner_348->byte_605*20+90) {
+            if (((owner_character->current_action == 520 || owner_character->current_action == 521) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) || sequence_time >= owner_character->byte_605*20+90) {
                 select_sequence(7);
                 return;
             }
@@ -456,8 +456,8 @@ void TenshiObjectUpdateView::update_action_state()
         switch (sequence_index) {
         case 0:
             {
-                if (owner_348->word_82e <= 0 || opponent->health <= 0 || emit_repeated(0, 0, 0)) word_364 = 1;
-                params_340[0] -= 3.0;
+                if (owner_character->word_82e <= 0 || opponent->health <= 0 || emit_repeated(0, 0, 0)) word_364 = 1;
+                spawn_params[0] -= 3.0;
                 if (word_364 == 0) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else {
@@ -465,43 +465,43 @@ void TenshiObjectUpdateView::update_action_state()
                         color_alpha = 255;
                     }
                     if (collision_result != 0) collision_result = 0;
-                    position_x = (lookup_orientation_cosine_quantized_abs(-params_340[0])*params_340[1])*facing+owner_348->position_x;
-                    position_y = ((lookup_orientation_sine_quantized_abs(-params_340[0])*params_340[1]*field_370+100.0)-field_374)+owner_348->position_y;
-                    if (static_cast<int>(params_340[0])%360 >= -180) byte_33c = -1;
-                    else byte_33c = 1;
+                    position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1])*facing+owner_character->position_x;
+                    position_y = ((lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*field_370+100.0)-field_374)+owner_character->position_y;
+                    if (static_cast<int>(spawn_params[0])%360 >= -180) draw_layer = -1;
+                    else draw_layer = 1;
                     field_374 *= D(0.95f);
                     if (field_374 <= 0.01f) field_374 = 0;
-                    if (owner_348->word_830 == 1) {
-                        facing = static_cast<unsigned char>(owner_348->facing);
-                        owner_348->word_830 = 0;
+                    if (owner_character->word_830 == 1) {
+                        facing = static_cast<unsigned char>(owner_character->facing);
+                        owner_character->word_830 = 0;
                         remaining_hits = 1;
                         collision_result = 0;
                         select_sequence(1);
                         float direction = -atan2_degrees((opponent->position_y+100.0)-position_y, facing*(opponent->position_x-position_x));
-                        params_340[0] = direction;
-                        if (params_340[0] >= 45.0f) params_340[0] = 45;
-                        if (params_340[0] <= -45.0f) params_340[0] = -45;
-                        params_340[1] = 15;
+                        spawn_params[0] = direction;
+                        if (spawn_params[0] >= 45.0f) spawn_params[0] = 45;
+                        if (spawn_params[0] <= -45.0f) spawn_params[0] = -45;
+                        spawn_params[1] = 15;
                         color_alpha = 255;
-                        byte_33c = 1;
-                        --owner_348->field_834;
+                        draw_layer = 1;
+                        --owner_character->field_834;
                         return;
                     }
-                    if (owner_348->word_830 == 2) {
-                        facing = static_cast<unsigned char>(owner_348->facing);
+                    if (owner_character->word_830 == 2) {
+                        facing = static_cast<unsigned char>(owner_character->facing);
                         remaining_hits = 1;
                         collision_result = 0;
                         select_sequence(2);
                         field_374 = 1;
-                        field_378 = owner_348->position_x;
-                        field_37c = owner_348->position_y+100.0;
+                        field_378 = owner_character->position_x;
+                        field_37c = owner_character->position_y+100.0;
                         color_alpha = 255;
-                        byte_33c = 1;
-                        --owner_348->field_834;
+                        draw_layer = 1;
+                        --owner_character->field_834;
                         return;
                     }
                 } else {
-                    owner_348->field_834 = 0;
+                    owner_character->field_834 = 0;
                     for (int count = 0; count < 3; ++count) {
                         PACKET(p444, RND(360), RND(10)+4.0, 3);
                         SPAWN(816, 1, p444);
@@ -550,7 +550,7 @@ void TenshiObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                params_340[0] -= 10.0;
+                spawn_params[0] -= 10.0;
                 advance_six(0);
                 if (collision_result != 0) {
                     for (int count = 0; count < 3; ++count) {
@@ -571,8 +571,8 @@ void TenshiObjectUpdateView::update_action_state()
                 field_37c += velocity_y;
                 field_374 *= D(0.9f);
                 field_370 = (1.0-field_374)*0.75+0.25;
-                position_x = (lookup_orientation_cosine_quantized_abs(-params_340[0])*params_340[1])*facing+field_378;
-                position_y = lookup_orientation_sine_quantized_abs(-params_340[0])*params_340[1]*field_370+field_37c;
+                position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1])*facing+field_378;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*field_370+field_37c;
                 if (OUTSIDE(1580.0f, -300.0f, 1200.0f, -300.0f)) {
                     retire();
                     return;
@@ -603,10 +603,10 @@ void TenshiObjectUpdateView::update_action_state()
         switch (sequence_index) {
         case 0:
         case 4:
-            if (related_34c != 0) {
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
-                if (related_34c->frame_index >= 2) {
+            if (parent_object != 0) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                if (parent_object->frame_index >= 2) {
                     SCALE(scale_x*D(0.98f));
                     if (scale_x <= 0.5f) {
                         if (color_alpha < 15) {
@@ -620,7 +620,7 @@ void TenshiObjectUpdateView::update_action_state()
                 } else {
                     if (sequence_time%20 == 0) {
                         PACKET(p168, rotation_z, 0, 2);
-                        spawn_parented(820, position_x, position_y, static_cast<unsigned char>(facing), static_cast<unsigned char>(byte_33c), reinterpret_cast<const unsigned*>(p168), 3);
+                        spawn_parented(820, position_x, position_y, static_cast<unsigned char>(facing), static_cast<unsigned char>(draw_layer), reinterpret_cast<const unsigned*>(p168), 3);
                     }
                 }
             } else {
@@ -633,9 +633,9 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 1:
         case 5:
-            if (related_34c != 0) {
-                position_x = related_34c->position_x+field_370;
-                position_y = related_34c->position_y+field_374;
+            if (parent_object != 0) {
+                position_x = parent_object->position_x+field_370;
+                position_y = parent_object->position_y+field_374;
                 if (frame_index == 0) {
                     field_378 += D(0.1f);
                     scale_y = field_378*field_37c;
@@ -671,9 +671,9 @@ void TenshiObjectUpdateView::update_action_state()
             }
             break;
         case 2:
-            if (related_34c != 0) {
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
+            if (parent_object != 0) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
             }
             SCALE(scale_x+D(0.1f));
             if (color_green >= 15) {
@@ -687,48 +687,48 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 3:
             if (word_364 == 0) {
-                if (owner_348->current_action != 540 && owner_348->current_action != 541) {
+                if (owner_character->current_action != 540 && owner_character->current_action != 541) {
                     emit_repeated(0, 3, 5);
                     word_364 = 2;
                     return;
                 }
                 MOVE();
-                params_340[1] -= 3.0;
-                if (params_340[1] < 0.0) {
-                    params_340[1] = 0;
+                spawn_params[1] -= 3.0;
+                if (spawn_params[1] < 0.0) {
+                    spawn_params[1] = 0;
                     word_364 = 1;
                     return;
                 }
                 field_370 += facing*velocity_x;
                 field_374 += velocity_y;
-                position_x = owner_348->position_x+field_370;
-                position_y = owner_348->position_y+field_374;
+                position_x = owner_character->position_x+field_370;
+                position_y = owner_character->position_y+field_374;
             }
             if (word_364 == 1) {
-                if (owner_348->current_action != 540 && owner_348->current_action != 541) {
+                if (owner_character->current_action != 540 && owner_character->current_action != 541) {
                     emit_repeated(0, 3, 5);
                     word_364 = 2;
                     return;
                 }
-                position_x = owner_348->position_x+field_370;
-                position_y = owner_348->position_y+field_374;
+                position_x = owner_character->position_x+field_370;
+                position_y = owner_character->position_y+field_374;
                 if (sequence_time%2 == 0 && field_378 < 180.0f) {
                     PACKET(p544, lookup_orientation_sine_quantized_abs(field_378)*(-3.0), 0, 1);
-                    if (owner_348->byte_606 >= 4) p544[2] = 5;
+                    if (owner_character->byte_606 >= 4) p544[2] = 5;
                     if (field_378 <= 90.0f) {
                         spawn_parented(820, (lookup_orientation_cosine_quantized_abs(field_378)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(field_378)*60.0+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p544), 3);
                     } else {
                         spawn_parented(820, (lookup_orientation_cosine_quantized_abs(field_378)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(field_378)*60.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p544), 3);
                     }
                     PACKET(p544, lookup_orientation_sine_quantized_abs(field_378+180.0)*(-3.0), 0, 1);
-                    if (owner_348->byte_606 >= 4) p544[2] = 5;
+                    if (owner_character->byte_606 >= 4) p544[2] = 5;
                     if (field_378 <= -90.0f || field_378 >= 90.0f) {
                         spawn_parented(820, (lookup_orientation_cosine_quantized_abs(field_378+180.0)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(field_378+180.0)*60.0+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p544), 3);
                     } else {
                         spawn_parented(820, (lookup_orientation_cosine_quantized_abs(field_378+180.0)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(field_378+180.0)*60.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p544), 3);
                     }
                     field_378 += 12.0;
-                    owner_348->dispatch_character_wave_handle(13);
+                    owner_character->dispatch_character_wave_handle(13);
                 }
             }
             if (word_364 == 2) FADE(10, 10);
@@ -747,7 +747,7 @@ void TenshiObjectUpdateView::update_action_state()
         switch (sequence_index) {
         case 1:
             {
-                if (owner_348->current_action < 545 || owner_348->current_action > 549) {
+                if (owner_character->current_action < 545 || owner_character->current_action > 549) {
                     emit_repeated(0, 2, 5);
                     for (int count = 0; count < 4; ++count) {
                         PACKET(p556, RND(360), RND(10)+4.0, 4);
@@ -768,19 +768,19 @@ void TenshiObjectUpdateView::update_action_state()
                 }
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;
-                if (owner_348->sequence_index <= 1) {
-                    position_x = owner_348->position_x;
+                if (owner_character->sequence_index <= 1) {
+                    position_x = owner_character->position_x;
                     { double t = field_370; field_370 = static_cast<float>(t + field_374); }
                     field_374 *= D(0.85f);
                     if (field_374 < 2.0f) field_374 = 2;
-                    position_y = (field_370+100.0)*params_340[1]+(owner_348->position_y+100.0);
+                    position_y = (field_370+100.0)*spawn_params[1]+(owner_character->position_y+100.0);
                 }
-                if (owner_348->sequence_index == 2) {
-                    field_370 = owner_348->position_x;
-                    float delta = position_y-(owner_348->position_y+100.0);
+                if (owner_character->sequence_index == 2) {
+                    field_370 = owner_character->position_x;
+                    float delta = position_y-(owner_character->position_y+100.0);
                     field_374 = static_cast<float>(fabs(delta));
                     color_alpha = 255;
-                    if (params_340[1] == 1.0) {
+                    if (spawn_params[1] == 1.0) {
                         select_sequence(2);
                         field_378 = -90;
                     } else {
@@ -812,9 +812,9 @@ void TenshiObjectUpdateView::update_action_state()
                         return;
                     }
                 }
-                position_x = (lookup_orientation_cosine_quantized_abs(-field_378)*field_374)*facing+owner_348->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(-field_378)*field_374+(owner_348->position_y+100.0);
-                float delta = (owner_348->position_y+100.0)-position_y;
+                position_x = (lookup_orientation_cosine_quantized_abs(-field_378)*field_374)*facing+owner_character->position_x;
+                position_y = lookup_orientation_sine_quantized_abs(-field_378)*field_374+(owner_character->position_y+100.0);
+                float delta = (owner_character->position_y+100.0)-position_y;
                 if (fabs(delta) <= 50.0) {
                     for (int count = 0; count < 4; ++count) {
                         PACKET(p656, RND(360), RND(10)+4.0, 4);
@@ -828,15 +828,15 @@ void TenshiObjectUpdateView::update_action_state()
                         PACKET(p656, RND(360), RND(10)+4.0, 6);
                         SPAWN(821, 1, p656);
                     }
-                    if (params_340[1] == 1.0) {
-                        owner_348->publish_layout_scalar(10);
-                        owner_348->dispatch_character_wave_handle(15);
+                    if (spawn_params[1] == 1.0) {
+                        owner_character->publish_layout_scalar(10);
+                        owner_character->dispatch_character_wave_handle(15);
                         for (int count = 0; count < 8; ++count) {
                             PACKET(p656, RND(360), RND(10)+4.0, 8);
-                            spawn_unparented(821, position_x, owner_348->position_y+100.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p656), 3);
+                            spawn_unparented(821, position_x, owner_character->position_y+100.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p656), 3);
                         }
                         p656[2] = 7;
-                        spawn_unparented(821, position_x, owner_348->position_y+100.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p656), 3);
+                        spawn_unparented(821, position_x, owner_character->position_y+100.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p656), 3);
                     }
                     {
                         retire();
@@ -878,7 +878,7 @@ void TenshiObjectUpdateView::update_action_state()
             return;
         }
         if (sequence_index == 0) {
-            params_340[1] *= D(0.98f);
+            spawn_params[1] *= D(0.98f);
             MOVE();
             SCALE(scale_x+D(0.005f));
             FADE(8, 8);
@@ -890,17 +890,17 @@ void TenshiObjectUpdateView::update_action_state()
     case 848:
         switch (sequence_index) {
         case 0:
-            if (owner_348->current_action != 307) {
+            if (owner_character->current_action != 307) {
                 retire();
                 return;
             }
-            if (owner_348->hit_stop == 0) {
+            if (owner_character->hit_stop == 0) {
                 field_370 += 15.0;
                 if (field_370 >= 360.0f) field_370 = 0;
             }
-            if (!(field_370 >= 0.0) || !(field_370 <= 180.0f)) byte_33c = 1;
-            else byte_33c = -1;
-            if (owner_348->frame_index >= 7) {
+            if (!(field_370 >= 0.0) || !(field_370 <= 180.0f)) draw_layer = 1;
+            else draw_layer = -1;
+            if (owner_character->frame_index >= 7) {
                 scale_x *= D(0.85f);
                 scale_y += D(0.1f);
                 if (scale_x < D(0.05f)) {
@@ -908,16 +908,16 @@ void TenshiObjectUpdateView::update_action_state()
                     return;
                 }
             } else {
-                position_x = (lookup_orientation_cosine_quantized_abs(field_370)*params_340[1])*facing+owner_348->position_x;
-                double y = lookup_orientation_sine_quantized_abs(field_370)*(params_340[1]*0.5)+(owner_348->position_y+100.0);
-                position_y = lookup_orientation_cosine_quantized_abs(field_370)*params_340[1]*0.25+y;
+                position_x = (lookup_orientation_cosine_quantized_abs(field_370)*spawn_params[1])*facing+owner_character->position_x;
+                double y = lookup_orientation_sine_quantized_abs(field_370)*(spawn_params[1]*0.5)+(owner_character->position_y+100.0);
+                position_y = lookup_orientation_cosine_quantized_abs(field_370)*spawn_params[1]*0.25+y;
             }
             break;
         case 1:
         case 3:
             MOVE();
-            params_340[1] -= 0.5;
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*D(0.15f);
             rotation_z += field_374;
@@ -931,15 +931,15 @@ void TenshiObjectUpdateView::update_action_state()
                     if (field_370 <= 0.01f) field_370 = 0;
                 }
                 SCALE(1.0-field_370);
-                if (owner_348->current_action == 547 || owner_348->current_action == 548) {
+                if (owner_character->current_action == 547 || owner_character->current_action == 548) {
                     position_relative(0, 0);
-                    if (owner_348->sequence_index == 3 && owner_348->frame_index >= 2) word_364 = 1;
-                } else if (owner_348->current_action == 414 || owner_348->current_action == 415) {
+                    if (owner_character->sequence_index == 3 && owner_character->frame_index >= 2) word_364 = 1;
+                } else if (owner_character->current_action == 414 || owner_character->current_action == 415) {
                     position_relative(0, 0);
-                    if (owner_348->sequence_index == 3 && owner_348->frame_index >= 2) word_364 = 1;
-                } else if (owner_348->current_action == 404 || owner_348->current_action == 406) {
+                    if (owner_character->sequence_index == 3 && owner_character->frame_index >= 2) word_364 = 1;
+                } else if (owner_character->current_action == 404 || owner_character->current_action == 406) {
                     position_relative(0, 0);
-                    if (owner_348->sequence_index == 0 && owner_348->frame_index >= 15) word_364 = 1;
+                    if (owner_character->sequence_index == 0 && owner_character->frame_index >= 15) word_364 = 1;
                 } else word_364 = 1;
             } else {
                 scale_x += D(0.1f);
@@ -948,7 +948,7 @@ void TenshiObjectUpdateView::update_action_state()
             }
             break;
         }
-        if (owner_348->hit_stop != 0) return;
+        if (owner_character->hit_stop != 0) return;
         if (advance_frame()) retire();
         if (ENTRY(1)) retire();
         return;
@@ -969,7 +969,7 @@ void TenshiObjectUpdateView::update_action_state()
                     PACKET(p620, RND(20)-75.0, 20, 1);
                     double surface = stage_surface_height();
                     spawn_unparented(850, RND(10)+position_x, (surface-RND(50))-25.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p620), 3);
-                    owner_348->dispatch_character_wave_handle(10);
+                    owner_character->dispatch_character_wave_handle(10);
                     p620[2] = 6;
                     spawn_unparented(850, static_cast<float>(facing*100)+position_x, stage_surface_height(), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p620), 3);
                     p620[1] = 20;
@@ -1010,8 +1010,8 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 5:
             MOVE();
-            params_340[1] -= 0.5;
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += field_374;
@@ -1042,14 +1042,14 @@ void TenshiObjectUpdateView::update_action_state()
         switch (sequence_index) {
         case 0:
             SCALE(scale_x-D(0.005f));
-            params_340[1] *= D(0.85f);
+            spawn_params[1] *= D(0.85f);
             FADE(5, 5);
             color_green -= 5;
             color_blue -= 5;
-            if (params_340[1] <= D(0.1f)) params_340[1] = 0;
+            if (spawn_params[1] <= D(0.1f)) spawn_params[1] = 0;
             if (sequence_time == 5) {
-                if (params_340[1] != 0.0) {
-                    PACKET(p84, 0, params_340[1], 0);
+                if (spawn_params[1] != 0.0) {
+                    PACKET(p84, 0, spawn_params[1], 0);
                     spawn_unparented(851, position_x, position_y, 1, 1, reinterpret_cast<const unsigned*>(p84), 3);
                 } else {
                     PACKET(p596, 0, 0, 1);
@@ -1094,7 +1094,7 @@ void TenshiObjectUpdateView::update_action_state()
             color_blue -= 10;
             break;
         case 5:
-            params_340[1] *= D(0.95f);
+            spawn_params[1] *= D(0.95f);
             MOVE();
             if (sequence_time >= 20) {
                 FADE(10, 10);
@@ -1113,8 +1113,8 @@ void TenshiObjectUpdateView::update_action_state()
         switch (sequence_index) {
         case 1:
             MOVE();
-            params_340[1] -= 0.5;
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += field_374;
@@ -1123,7 +1123,7 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 2:
             MOVE();
-            params_340[1] *= D(0.98f);
+            spawn_params[1] *= D(0.98f);
             rotation_z += field_370;
             field_370 *= D(0.98f);
             SCALE(scale_x+D(0.02f));
@@ -1131,13 +1131,13 @@ void TenshiObjectUpdateView::update_action_state()
             STEP();
             break;
         case 3:
-            SCALE(params_340[1]+scale_x);
-            params_340[1] *= D(0.92f);
-            if (params_340[1] < D(0.05f)) params_340[1] = 0.05f;
+            SCALE(spawn_params[1]+scale_x);
+            spawn_params[1] *= D(0.92f);
+            if (spawn_params[1] < D(0.05f)) spawn_params[1] = 0.05f;
             FADEGT(6, 6);
             break;
         case 4:
-            if (owner_348->current_action != 602 || owner_348->sequence_index > 1) {
+            if (owner_character->current_action != 602 || owner_character->sequence_index > 1) {
                 retire();
                 return;
             }
@@ -1157,18 +1157,18 @@ void TenshiObjectUpdateView::update_action_state()
         }
         switch (sequence_index) {
         case 0:
-            if (owner_348->health <= 0 || opponent->health <= 0) {
+            if (owner_character->health <= 0 || opponent->health <= 0) {
                 retire();
                 return;
             }
-            if (sequence_time == 120) owner_348->publish_layout_scalar(3);
+            if (sequence_time == 120) owner_character->publish_layout_scalar(3);
             if (sequence_time == 240) {
-                owner_348->publish_layout_scalar(7);
-                owner_348->dispatch_character_wave_handle(18);
+                owner_character->publish_layout_scalar(7);
+                owner_character->dispatch_character_wave_handle(18);
             }
             if (sequence_time == 420) {
-                owner_348->publish_layout_scalar(10);
-                owner_348->dispatch_character_wave_handle(54);
+                owner_character->publish_layout_scalar(10);
+                owner_character->dispatch_character_wave_handle(54);
             }
             if (sequence_time == 420 || sequence_time == 430 || sequence_time == 440 || sequence_time == 450 || sequence_time == 460 || sequence_time == 470) {
                 double y = opponent->position_y;
@@ -1194,8 +1194,8 @@ void TenshiObjectUpdateView::update_action_state()
                     PACKET(p608, -RND(90)-45.0, RND(6)+3.0, 4);
                     spawn_unparented(853, n*160.0+RND(120), 20.0-RND(40), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p608), 3);
                 }
-                owner_348->dispatch_character_wave_handle(18);
-                owner_348->publish_layout_scalar(10);
+                owner_character->dispatch_character_wave_handle(18);
+                owner_character->publish_layout_scalar(10);
             }
             if (sequence_time == 480) {
                 double y = opponent->position_y;
@@ -1219,10 +1219,10 @@ void TenshiObjectUpdateView::update_action_state()
                     PACKET(p632, -RND(90)-45.0, RND(6)+3.0, 4);
                     float x = n*160.0+RND(120);
                     float y = 20.0-RND(40);
-                    owner_348->factory_658->spawn(0, related_object, 853, x, y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p632), 3);
+                    owner_character->factory_658->spawn(0, related_object, 853, x, y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p632), 3);
                 }
-                owner_348->dispatch_character_wave_handle(54);
-                owner_348->publish_layout_scalar(20);
+                owner_character->dispatch_character_wave_handle(54);
+                owner_character->publish_layout_scalar(20);
                 {
                     retire();
                     return;
@@ -1242,8 +1242,8 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 5:
             MOVE();
-            params_340[1] -= 0.5;
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += field_374;
@@ -1275,7 +1275,7 @@ void TenshiObjectUpdateView::update_action_state()
             advance_phase(10);
             MOVE();
             if (sequence_time%5 == 0) {
-                PACKET(p12, params_340[0], 0, 2);
+                PACKET(p12, spawn_params[0], 0, 2);
                 SPAWN(854, 1, p12);
             }
             if (collision_result != 0) {
@@ -1319,16 +1319,16 @@ void TenshiObjectUpdateView::update_action_state()
             {
                 rotation_z += field_374;
                 field_374 *= D(0.99f);
-                position_x = (lookup_orientation_cosine_quantized_abs(-params_340[0])*params_340[1])*facing+owner_348->position_x;
-                position_y = (owner_348->position_y+100.0)+lookup_orientation_sine_quantized_abs(-params_340[0])*params_340[1];
-                params_340[1] *= D(0.95f);
+                position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1])*facing+owner_character->position_x;
+                position_y = (owner_character->position_y+100.0)+lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1];
+                spawn_params[1] *= D(0.95f);
                 if (word_364 == 0) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else {
                         color_alpha = 255;
                         word_364 = 1;
                     }
-                } else if (params_340[1] <= 75.0f) {
+                } else if (spawn_params[1] <= 75.0f) {
                     FADE(15, 15);
                     color_blue -= 15;
                     color_green -= 15;
@@ -1337,15 +1337,15 @@ void TenshiObjectUpdateView::update_action_state()
             }
         case 4:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < D(0.1f)) params_340[1] = 0.1f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < D(0.1f)) spawn_params[1] = 0.1f;
             STEP();
             if (sequence_time >= 10) FADEGT(10, 10);
             break;
         case 5:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x*D(0.15f);
             position_y += velocity_y;
             rotation_z += field_374;
@@ -1358,7 +1358,7 @@ void TenshiObjectUpdateView::update_action_state()
             advance_phase(0);
             MOVE();
             if (sequence_time%2 == 0) {
-                PACKET(p192, params_340[0], 0, 2);
+                PACKET(p192, spawn_params[0], 0, 2);
                 SPAWN(854, 1, p192);
             }
             if (collision_result != 0) {
@@ -1386,16 +1386,16 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 7:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < D(0.1f)) params_340[1] = 0.1f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < D(0.1f)) spawn_params[1] = 0.1f;
             scale_x -= D(0.01f);
             STEP();
             if (sequence_time >= 2) FADEGT(10, 10);
             break;
         case 8:
             MOVE();
-            params_340[1] *= D(0.8f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.8f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             STEP();
             rotation_z += field_374;
             SCALE(scale_x+D(0.02f));
@@ -1415,24 +1415,24 @@ void TenshiObjectUpdateView::update_action_state()
         }
         switch (sequence_index) {
         case 0:
-            if (owner_348->current_action != 605) {
+            if (owner_character->current_action != 605) {
                 retire();
                 return;
             }
             position_relative(0, 0);
-            if (owner_348->sequence_index == 4) {
+            if (owner_character->sequence_index == 4) {
                 next_sequence_block();
                 return;
             }
             break;
         case 1:
-            if (owner_348->current_action != 605) {
+            if (owner_character->current_action != 605) {
                 retire();
                 return;
             }
             position_relative(0, 0);
-            if (owner_348->sequence_index == 4 && owner_348->frame_index >= 3) {
-                owner_348->publish_layout_scalar(10);
+            if (owner_character->sequence_index == 4 && owner_character->frame_index >= 3) {
+                owner_character->publish_layout_scalar(10);
                 for (int count = 0; count < 6; ++count) {
                     PACKET(p568, RND(360), RND(12)+4.0, 2);
                     SPAWN(855, 1, p568);
@@ -1469,17 +1469,17 @@ void TenshiObjectUpdateView::update_action_state()
         }
         switch (sequence_index) {
         case 0:
-            if (owner_348->field_838 <= 0) {
+            if (owner_character->field_838 <= 0) {
                 retire();
                 return;
             }
-            position_x = owner_348->position_x;
-            position_y = owner_348->position_y;
+            position_x = owner_character->position_x;
+            position_y = owner_character->position_y;
             break;
         case 1:
             MOVE();
-            params_340[1] -= 0.5;
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += field_374;
@@ -1507,7 +1507,7 @@ void TenshiObjectUpdateView::update_action_state()
             rotation_z += field_374;
             field_374 *= D(0.99f);
             MOVE();
-            params_340[1] *= D(0.98f);
+            spawn_params[1] *= D(0.98f);
             if (sequence_time >= 15) FADE(10, 10);
             if (OUTSIDE(1380.0f, -100.0, 1080.0f, -280.0f)) {
                 retire();
@@ -1517,15 +1517,15 @@ void TenshiObjectUpdateView::update_action_state()
         case 3:
         case 4:
             if (word_364 == 0) {
-                rotation_z = params_340[0];
-                position_x = static_cast<float>(facing*90)+owner_348->position_x;
-                position_y = owner_348->position_y+130.0;
-                if ((owner_348->current_action != 607 && owner_348->current_action != 657) || owner_348->sequence_index >= 2) {
+                rotation_z = spawn_params[0];
+                position_x = static_cast<float>(facing*90)+owner_character->position_x;
+                position_y = owner_character->position_y+130.0;
+                if ((owner_character->current_action != 607 && owner_character->current_action != 657) || owner_character->sequence_index >= 2) {
                     word_364 = 1;
                     return;
                 }
                 if (sequence_time%2 == 0) {
-                    double heading = params_340[0]+30.0;
+                    double heading = spawn_params[0]+30.0;
                     PACKET(p96, heading-RND(60), RND(40)+30.0, 1);
                     SPAWN(857, 1, p96);
                 }
@@ -1546,17 +1546,17 @@ void TenshiObjectUpdateView::update_action_state()
             }
             break;
         case 5:
-            if (related_34c != 0) {
-                params_340[0] = related_34c->params_340[0];
-                if (related_34c->word_364 == 0) {
+            if (parent_object != 0) {
+                spawn_params[0] = parent_object->spawn_params[0];
+                if (parent_object->word_364 == 0) {
                     if (sequence_time%10 == 0) {
-                        PACKET(p228, params_340[0], 0, 6);
+                        PACKET(p228, spawn_params[0], 0, 6);
                         SPAWN(857, 1, p228);
                     }
                 } else word_364 = 1;
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
-                if (word_364 == 0 && related_34c->word_364 == 1) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                if (word_364 == 0 && parent_object->word_364 == 1) {
                     word_364 = 1;
                     return;
                 }
@@ -1581,7 +1581,7 @@ void TenshiObjectUpdateView::update_action_state()
     case 900:
         switch (sequence_index) {
         case 0:
-            if (word_368 < 3 && owner_348->health <= 0) word_364 = 3;
+            if (word_368 < 3 && owner_character->health <= 0) word_364 = 3;
             if (word_364 == 0) {
                 if (color_alpha > 215) color_alpha = 255;
                 else color_alpha += 40;
@@ -1598,7 +1598,7 @@ void TenshiObjectUpdateView::update_action_state()
                     sequence_time = 0;
                     velocity_y = 0;
                     velocity_x = RND(25)+15.0;
-                    owner_348->dispatch_character_wave_handle(11);
+                    owner_character->dispatch_character_wave_handle(11);
                     remaining_hits = 1;
                     collision_result = 0;
                     word_364 = 1;
@@ -1668,7 +1668,7 @@ void TenshiObjectUpdateView::update_action_state()
                     }
                     PACKET(p432, 0, 0, 2);
                     SPAWN(900, 1, p432);
-                    owner_348->dispatch_character_wave_handle(1);
+                    owner_character->dispatch_character_wave_handle(1);
                     ++word_368;
                 }
                 if (sequence_time >= lifetime) word_364 = 3;
@@ -1685,7 +1685,7 @@ void TenshiObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (collision_result != 0 || owner_348->health <= 0) {
+                if (collision_result != 0 || owner_character->health <= 0) {
                     word_364 = 1;
                     SCALE(2);
                 }
@@ -1735,16 +1735,16 @@ void TenshiObjectUpdateView::update_action_state()
                 velocity_y = 0;
                 return;
             }
-            owner_348->pillar_x_7c4[word_364] = position_x;
-            owner_348->pillar_y_7f4[word_364] = position_y;
+            owner_character->pillar_x_7c4[word_364] = position_x;
+            owner_character->pillar_y_7f4[word_364] = position_y;
             break;
         case 2:
-            owner_348->pillar_x_7c4[word_364] = position_x;
-            owner_348->pillar_y_7f4[word_364] = position_y;
-            if ((owner_348->current_action == 730 && owner_348->sequence_index == 0) || owner_348->health <= 0 || sequence_time >= 150) {
+            owner_character->pillar_x_7c4[word_364] = position_x;
+            owner_character->pillar_y_7f4[word_364] = position_y;
+            if ((owner_character->current_action == 730 && owner_character->sequence_index == 0) || owner_character->health <= 0 || sequence_time >= 150) {
                 next_sequence_block();
-                owner_348->pillar_x_7c4[word_364] = -1;
-                owner_348->pillar_y_7f4[word_364] = -1;
+                owner_character->pillar_x_7c4[word_364] = -1;
+                owner_character->pillar_y_7f4[word_364] = -1;
                 return;
             }
             break;
@@ -1753,14 +1753,14 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 4:
             {
-                if (owner_348->health <= 0) {
+                if (owner_character->health <= 0) {
                     retire();
                     return;
                 }
                 advance_six(0);
                 for (int i = 0;i < 12;++i) {
-                    double dy = square_float_value(position_y-owner_348->pillar_y_7f4[i]);
-                    double dx = square_float_value(position_x-owner_348->pillar_x_7c4[i]);
+                    double dy = square_float_value(position_y-owner_character->pillar_y_7f4[i]);
+                    double dx = square_float_value(position_x-owner_character->pillar_x_7c4[i]);
                     if (dx+dy <= 10000.0) {
                         PACKET(p492, 0, 0, 5);
                         SPAWN(920, 1, p492);
@@ -1807,7 +1807,7 @@ void TenshiObjectUpdateView::update_action_state()
             color_blue -= 10;
             break;
         case 6:
-            params_340[1] *= D(0.95f);
+            spawn_params[1] *= D(0.95f);
             MOVE();
             if (sequence_time >= 5) {
                 FADE(10, 10);
@@ -1823,29 +1823,29 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 8:
             if (frame_index == 0) {
-                if (owner_348->health <= 0 || owner_348->current_action != 731 || owner_348->sequence_index >= 2) {
+                if (owner_character->health <= 0 || owner_character->current_action != 731 || owner_character->sequence_index >= 2) {
                     set_sequence_frame(2);
                     return;
                 }
                 MOVE();
-                params_340[1] -= 3.0;
-                if (params_340[1] < 0.0) {
-                    params_340[1] = 0;
+                spawn_params[1] -= 3.0;
+                if (spawn_params[1] < 0.0) {
+                    spawn_params[1] = 0;
                     next_sequence_frame();
                     return;
                 }
                 field_370 += facing*velocity_x;
                 field_374 += velocity_y;
-                position_x = owner_348->position_x+field_370;
-                position_y = owner_348->position_y+field_374;
+                position_x = owner_character->position_x+field_370;
+                position_y = owner_character->position_y+field_374;
             }
             if (frame_index == 1) {
-                if (owner_348->health <= 0 || owner_348->current_action != 731 || owner_348->sequence_index >= 2) {
+                if (owner_character->health <= 0 || owner_character->current_action != 731 || owner_character->sequence_index >= 2) {
                     set_sequence_frame(2);
                     return;
                 }
-                position_x = owner_348->position_x+field_370;
-                position_y = owner_348->position_y+field_374;
+                position_x = owner_character->position_x+field_370;
+                position_y = owner_character->position_y+field_374;
                 int interval;
                 switch (g_battle_difficulty) {
                 case 3:
@@ -1862,7 +1862,7 @@ void TenshiObjectUpdateView::update_action_state()
                     break;
                 }
                 if (sequence_time%interval == 0) {
-                    owner_348->dispatch_character_wave_handle(1);
+                    owner_character->dispatch_character_wave_handle(1);
                     PACKET(p292, RND(360), 5, 4);
                     spawn_unparented(920, (lookup_orientation_cosine_quantized_abs(-p292[0])*50.0)*facing+position_x, lookup_orientation_sine_quantized_abs(-p292[0])*50.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p292), 3);
                     field_378 += 4.0;
@@ -1874,19 +1874,19 @@ void TenshiObjectUpdateView::update_action_state()
             }
             break;
         case 9:
-            if (word_364 != 2 && owner_348->health <= 0) word_364 = 2;
+            if (word_364 != 2 && owner_character->health <= 0) word_364 = 2;
             if (word_364 == 0) {
                 velocity_x *= D(0.99f);
                 aux_sprite->field_e8 = position_x;
                 if (velocity_y+position_y <= stage_surface_height()) {
-                    owner_348->dispatch_character_wave_handle(2);
+                    owner_character->dispatch_character_wave_handle(2);
                     position_y = stage_surface_height();
                     word_364 = 2;
                     velocity_y = velocity_x = 0;
-                    PACKET(p144, owner_348->field_824, RND(70)+10.0, 1);
+                    PACKET(p144, owner_character->field_824, RND(70)+10.0, 1);
                     SPAWN(920, 1, p144);
-                    if (owner_348->field_824 <= 10.0f) owner_348->field_824 += 1.0;
-                    else owner_348->field_824 = 0;
+                    if (owner_character->field_824 <= 10.0f) owner_character->field_824 += 1.0;
+                    else owner_character->field_824 = 0;
                     return;
                 }
             }
@@ -1899,15 +1899,15 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 10:
             if (word_364 == 0) {
-                if (related_34c != 0) {
-                    position_x = related_34c->position_x;
+                if (parent_object != 0) {
+                    position_x = parent_object->position_x;
                     position_y = stage_surface_height();
-                    if (related_34c->position_y >= 255.0) {
+                    if (parent_object->position_y >= 255.0) {
                         color_alpha = 0;
                     } else {
-                        color_alpha = static_cast<unsigned char>(static_cast<int>(255.0-related_34c->position_y));
-                        SCALE(((255.0-related_34c->position_y)*0.5)/255.0+1.0);
-                        if (related_34c->word_364 == 2) {
+                        color_alpha = static_cast<unsigned char>(static_cast<int>(255.0-parent_object->position_y));
+                        SCALE(((255.0-parent_object->position_y)*0.5)/255.0+1.0);
+                        if (parent_object->word_364 == 2) {
                             word_364 = 1;
                             break;
                         }
@@ -1928,7 +1928,7 @@ void TenshiObjectUpdateView::update_action_state()
     case 930:
         switch (sequence_index) {
         case 0:
-            if (owner_348->health <= 0) {
+            if (owner_character->health <= 0) {
                 retire();
                 return;
             }
@@ -1958,7 +1958,7 @@ void TenshiObjectUpdateView::update_action_state()
             color_blue -= 5;
             break;
         case 2:
-            params_340[1] *= D(0.95f);
+            spawn_params[1] *= D(0.95f);
             MOVE();
             if (sequence_time >= 20) {
                 FADE(10, 10);
@@ -1979,17 +1979,17 @@ void TenshiObjectUpdateView::update_action_state()
     case 940:
         switch (sequence_index) {
         case 0:
-            if (owner_348->current_action != 750) {
+            if (owner_character->current_action != 750) {
                 retire();
                 return;
             }
             position_relative(58, 107);
-            if (owner_348->word_738 == 1 && sequence_time%2 == 0) {
+            if (owner_character->word_738 == 1 && sequence_time%2 == 0) {
                 PACKET(p72, RND(360), RND(600)+100.0, 1);
                 spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p72), 3);
             }
-            if (owner_348->word_738 == 2 && owner_348->word_732 == 0) {
-                owner_348->word_732 = 1;
+            if (owner_character->word_738 == 2 && owner_character->word_732 == 0) {
+                owner_character->word_732 = 1;
                 sequence_time = 0;
                 word_364 = 0;
                 field_370 = 0;
@@ -2010,8 +2010,8 @@ void TenshiObjectUpdateView::update_action_state()
                 }
                 spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p244), 4);
             }
-            if (owner_348->word_738 == 3 && owner_348->word_732 == 0) {
-                owner_348->word_732 = 1;
+            if (owner_character->word_738 == 3 && owner_character->word_732 == 0) {
+                owner_character->word_732 = 1;
                 sequence_time = 0;
                 word_364 = 0;
                 field_370 = 0;
@@ -2036,9 +2036,9 @@ void TenshiObjectUpdateView::update_action_state()
                     break;
                 }
                 spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p384), 5);
-                owner_348->dispatch_character_wave_handle(13);
+                owner_character->dispatch_character_wave_handle(13);
             }
-            if (owner_348->word_738 == 4) {
+            if (owner_character->word_738 == 4) {
                 switch (g_battle_difficulty) {
                 case 1:
                     turn_heading(0, 0.5f, 100);
@@ -2050,36 +2050,36 @@ void TenshiObjectUpdateView::update_action_state()
                     turn_heading(0, 1, 100);
                     break;
                 }
-                if (owner_348->word_732 == 0) {
-                    owner_348->word_732 = 1;
+                if (owner_character->word_732 == 0) {
+                    owner_character->word_732 = 1;
                     sequence_time = 0;
                     word_364 = 0;
                     field_374 = field_370 = 0;
                     word_368 = 360;
-                    params_340[0] = -atan2_degrees((opponent->position_y+100.0)-position_y, facing*(opponent->position_x-position_x));
+                    spawn_params[0] = -atan2_degrees((opponent->position_y+100.0)-position_y, facing*(opponent->position_x-position_x));
                 }
                 int spread = word_368;
                 float half_spread = spread*0.5;
-                double heading = half_spread+params_340[0];
+                double heading = half_spread+spawn_params[0];
                 PACKET(p120, heading-RND(spread), RND(30)+20.0, 8);
                 SPAWN(940, 1, p120);
                 word_368 = 10;
             }
-            if (owner_348->word_738 == 5) {
+            if (owner_character->word_738 == 5) {
                 turn_heading(0, 0.2f, 100);
-                if (owner_348->word_732 == 0) {
-                    owner_348->word_732 = 1;
+                if (owner_character->word_732 == 0) {
+                    owner_character->word_732 = 1;
                     sequence_time = 0;
-                    PACKET(p216, params_340[0], 0, 13);
+                    PACKET(p216, spawn_params[0], 0, 13);
                     spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p216), 3);
                 }
             }
-            if (owner_348->word_738 == 6) {
+            if (owner_character->word_738 == 6) {
                 turn_heading(0, 0.2f, 100);
-                if (owner_348->word_732 == 0) {
-                    owner_348->word_732 = 1;
+                if (owner_character->word_732 == 0) {
+                    owner_character->word_732 = 1;
                     sequence_time = 0;
-                    PACKET(p520, params_340[0], 0, 13);
+                    PACKET(p520, spawn_params[0], 0, 13);
                     spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p520), 3);
                     switch (g_battle_difficulty) {
                     case 2:
@@ -2101,17 +2101,17 @@ void TenshiObjectUpdateView::update_action_state()
             {
                 rotation_z += field_374;
                 field_374 *= D(0.99f);
-                if (related_34c != 0) {
-                    position_x = (lookup_orientation_cosine_quantized_abs(-params_340[0])*params_340[1])*facing+related_34c->position_x;
-                    position_y = lookup_orientation_sine_quantized_abs(-params_340[0])*params_340[1]+related_34c->position_y;
-                    params_340[1] *= D(0.95f);
+                if (parent_object != 0) {
+                    position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1])*facing+parent_object->position_x;
+                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+parent_object->position_y;
+                    spawn_params[1] *= D(0.95f);
                     if (word_364 == 0) {
                         if (color_alpha <= 245) color_alpha += 10;
                         else {
                             color_alpha = 255;
                             word_364 = 1;
                         }
-                    } else if (params_340[1] <= 75.0f) {
+                    } else if (spawn_params[1] <= 75.0f) {
                         FADE(15, 15);
                         color_blue -= 15;
                         color_green -= 15;
@@ -2126,7 +2126,7 @@ void TenshiObjectUpdateView::update_action_state()
             }
         case 2:
             advance_six(2);
-            if (collision_result != 0 || position_y <= stage_surface_height() || owner_348->health <= 0 || owner_348->field_74c > 0.0) {
+            if (collision_result != 0 || position_y <= stage_surface_height() || owner_character->health <= 0 || owner_character->field_74c > 0.0) {
                 PACKET(p468, 0, 0, 3);
                 SPAWN(940, 1, p468);
                 p468[2] = 5;
@@ -2154,7 +2154,7 @@ void TenshiObjectUpdateView::update_action_state()
             color_blue -= 5;
             break;
         case 4:
-            params_340[1] *= D(0.95f);
+            spawn_params[1] *= D(0.95f);
             MOVE();
             if (sequence_time >= 20) {
                 FADE(10, 10);
@@ -2169,21 +2169,21 @@ void TenshiObjectUpdateView::update_action_state()
             color_blue -= 15;
             break;
         case 6:
-            if (related_34c == 0) {
+            if (parent_object == 0) {
                 retire();
                 return;
             }
-            position_x = related_34c->position_x;
-            position_y = related_34c->position_y;
-            if (related_34c->frame_index >= 2) SCALE(scale_x*D(0.98f));
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            if (parent_object->frame_index >= 2) SCALE(scale_x*D(0.98f));
             break;
         case 7:
-            if (frame_index <= 1 && (owner_348->health <= 0 || owner_348->field_74c > 0.0)) {
+            if (frame_index <= 1 && (owner_character->health <= 0 || owner_character->field_74c > 0.0)) {
                 remaining_hits = 0;
                 set_sequence_frame(2);
                 return;
             }
-            if (related_34c != 0) {
+            if (parent_object != 0) {
                 if (frame_index == 0) {
                     scale_y += D(0.05f);
                     if (scale_y >= 1.5f) {
@@ -2210,7 +2210,7 @@ void TenshiObjectUpdateView::update_action_state()
             rotation_z += field_374;
             field_374 *= D(0.99f);
             MOVE();
-            params_340[1] *= D(0.98f);
+            spawn_params[1] *= D(0.98f);
             if (sequence_time >= 15) FADE(10, 10);
             if (OUTSIDE(1380.0f, -100.0, 1080.0f, -280.0f)) {
                 retire();
@@ -2219,18 +2219,18 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 9:
         case 10:
-            if (related_34c != 0) {
-                rotation_z = params_340[0];
-                position_x = (lookup_orientation_cosine_quantized_abs(-params_340[0])*100.0)*facing+related_34c->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(-params_340[0])*100.0+related_34c->position_y;
+            if (parent_object != 0) {
+                rotation_z = spawn_params[0];
+                position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*100.0)*facing+parent_object->position_x;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*100.0+parent_object->position_y;
             }
             if (word_364 == 0) {
-                if (owner_348->health <= 0 || owner_348->field_74c > 0.0 || static_cast<double>(sequence_time) > params_340[1]) {
+                if (owner_character->health <= 0 || owner_character->field_74c > 0.0 || static_cast<double>(sequence_time) > spawn_params[1]) {
                     word_364 = 1;
                     return;
                 }
                 if (sequence_time%2 == 0) {
-                    double heading = params_340[0]+20.0;
+                    double heading = spawn_params[0]+20.0;
                     PACKET(p204, heading-RND(40), RND(40)+30.0, 8);
                     SPAWN(940, 1, p204);
                 }
@@ -2251,15 +2251,15 @@ void TenshiObjectUpdateView::update_action_state()
             }
             break;
         case 11:
-            if (related_34c != 0) {
-                params_340[0] = related_34c->params_340[0];
-                if (related_34c->word_364 == 0 && sequence_time%10 == 0) {
-                    PACKET(p180, params_340[0], 0, 12);
+            if (parent_object != 0) {
+                spawn_params[0] = parent_object->spawn_params[0];
+                if (parent_object->word_364 == 0 && sequence_time%10 == 0) {
+                    PACKET(p180, spawn_params[0], 0, 12);
                     SPAWN(940, 1, p180);
                 }
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
-                if (word_364 == 0 && related_34c->word_364 == 1) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                if (word_364 == 0 && parent_object->word_364 == 1) {
                     word_364 = 1;
                     return;
                 }
@@ -2285,18 +2285,18 @@ void TenshiObjectUpdateView::update_action_state()
             }
             break;
         case 14:
-            if (related_34c == 0) {
+            if (parent_object == 0) {
                 retire();
                 return;
             }
-            position_x = related_34c->position_x;
-            position_y = related_34c->position_y;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
             if (sequence_time%10 == 0) {
-                if (!(field_370 <= params_340[3])) {
+                if (!(field_370 <= spawn_params[3])) {
                     retire();
                     return;
                 }
-                owner_348->dispatch_character_wave_handle(1);
+                owner_character->dispatch_character_wave_handle(1);
                 for (float n = 0; n < 16.0f; n += 1.0) {
                     field_374 = n*22.5-field_370*3.0;
                     p156[0] = field_374+45.0;
@@ -2309,12 +2309,12 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 15:
             {
-                if (owner_348->health <= 0 || static_cast<double>(sequence_time) >= params_340[4] || related_34c == 0) {
+                if (owner_character->health <= 0 || static_cast<double>(sequence_time) >= spawn_params[4] || parent_object == 0) {
                     retire();
                     return;
                 }
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
                 int interval;
                 switch (g_battle_difficulty) {
                 case 3:
@@ -2332,11 +2332,11 @@ void TenshiObjectUpdateView::update_action_state()
                 }
                 if (sequence_time%interval == 0) {
                     for (float n = 0; n < 4.0f; n += 1.0) {
-                        PACKET(p268, n*90.0-params_340[0], params_340[3], 7);
-                        spawn_parented(940, (lookup_orientation_cosine_quantized_abs(-p268[0])*params_340[3])*facing+position_x, lookup_orientation_sine_quantized_abs(-p268[0])*params_340[3]+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p268), 3);
+                        PACKET(p268, n*90.0-spawn_params[0], spawn_params[3], 7);
+                        spawn_parented(940, (lookup_orientation_cosine_quantized_abs(-p268[0])*spawn_params[3])*facing+position_x, lookup_orientation_sine_quantized_abs(-p268[0])*spawn_params[3]+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p268), 3);
                     }
-                    params_340[0] += params_340[1];
-                    params_340[3] += 6.0;
+                    spawn_params[0] += spawn_params[1];
+                    spawn_params[3] += 6.0;
                 }
                 break;
             }
@@ -2376,7 +2376,7 @@ void TenshiObjectUpdateView::update_action_state()
                 color_green = 128;
             }
             if (word_36c == 0) {
-                if (owner_348->byte_82c == 0) {
+                if (owner_character->byte_82c == 0) {
                     if (sequence_time%8 == 0) {
                         p256[1] = 20;
                         p256[2] = 4;
@@ -2390,8 +2390,8 @@ void TenshiObjectUpdateView::update_action_state()
                         fill_x = static_cast<float>(sequence_index*160);
                         surface_130.fill_stage_surface_range(fill_x, 159.0+fill_x, 0);
                         velocity_y = position_y = 0;
-                        if (owner_348->byte_55a == 1) {
-                            if (*owner_348->slots_55c.subscript(0) >= 16 && *owner_348->slots_55c.subscript(0) <= 19 && g_battle_stage == 5) {
+                        if (owner_character->byte_55a == 1) {
+                            if (*owner_character->slots_55c.subscript(0) >= 16 && *owner_character->slots_55c.subscript(0) <= 19 && g_battle_stage == 5) {
                                 word_36c = 1;
                                 return;
                             }
@@ -2405,10 +2405,10 @@ void TenshiObjectUpdateView::update_action_state()
                         fill_x = static_cast<float>(sequence_index*160);
                         surface_130.fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
                     }
-                    owner_348->terrain_y_7a4[sequence_index] = position_y;
+                    owner_character->terrain_y_7a4[sequence_index] = position_y;
                 } else {
-                    aux_sprite->field_ec = -owner_348->field_828;
-                    if (position_y < owner_348->terrain_y_7a4[sequence_index]) {
+                    aux_sprite->field_ec = -owner_character->field_828;
+                    if (position_y < owner_character->terrain_y_7a4[sequence_index]) {
                         if (word_364 == 0) {
                             collision_result = 0;
                             remaining_hits = 1;
@@ -2421,15 +2421,15 @@ void TenshiObjectUpdateView::update_action_state()
                                 else spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p364), 3);
                             }
                         }
-                        velocity_y = (owner_348->terrain_y_7a4[sequence_index]-position_y)*0.5;
+                        velocity_y = (owner_character->terrain_y_7a4[sequence_index]-position_y)*0.5;
                         if (velocity_y > 60.0) velocity_y = 60;
                         if (velocity_y < 1.0) {
                             remaining_hits = 0;
                             velocity_y = 0;
                             word_364 = 0;
-                            position_y = owner_348->terrain_y_7a4[sequence_index];
+                            position_y = owner_character->terrain_y_7a4[sequence_index];
                         }
-                    } else if (position_y > owner_348->terrain_y_7a4[sequence_index]) {
+                    } else if (position_y > owner_character->terrain_y_7a4[sequence_index]) {
                         if (word_364 == 0) {
                             remaining_hits = 0;
                             word_364 = 1;
@@ -2441,12 +2441,12 @@ void TenshiObjectUpdateView::update_action_state()
                                 else spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p328), 3);
                             }
                         }
-                        velocity_y = (owner_348->terrain_y_7a4[sequence_index]-position_y)*0.5;
+                        velocity_y = (owner_character->terrain_y_7a4[sequence_index]-position_y)*0.5;
                         if (velocity_y < -60.0) velocity_y = -60;
                         if (velocity_y > -1.0f) {
                             velocity_y = 0;
                             word_364 = 0;
-                            position_y = owner_348->terrain_y_7a4[sequence_index];
+                            position_y = owner_character->terrain_y_7a4[sequence_index];
                         }
                     }
                     position_x = static_cast<float>(sequence_index*160)+80.0;
@@ -2456,7 +2456,7 @@ void TenshiObjectUpdateView::update_action_state()
             }
             if (word_36c == 1) {
                 velocity_x = 0;
-                if (owner_348->current_action == 99 && owner_348->sequence_index >= 5) {
+                if (owner_character->current_action == 99 && owner_character->sequence_index >= 5) {
                     retire();
                     return;
                 }
@@ -2494,7 +2494,7 @@ void TenshiObjectUpdateView::update_action_state()
                 color_red = 128;
                 color_green = 128;
             }
-            if (owner_348->byte_82c == 0) {
+            if (owner_character->byte_82c == 0) {
                 if (sequence_time%8 == 0) {
                     p280[1] = 20;
                     p280[2] = 4;
@@ -2516,9 +2516,9 @@ void TenshiObjectUpdateView::update_action_state()
                     fill_x = static_cast<float>(sequence_index*160);
                     surface_130.fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
                 }
-                owner_348->terrain_y_7a4[sequence_index] = position_y;
+                owner_character->terrain_y_7a4[sequence_index] = position_y;
             } else {
-                if (position_y < owner_348->terrain_y_7a4[sequence_index]) {
+                if (position_y < owner_character->terrain_y_7a4[sequence_index]) {
                     if (word_364 == 0) {
                         collision_result = 0;
                         remaining_hits = 1;
@@ -2531,15 +2531,15 @@ void TenshiObjectUpdateView::update_action_state()
                             else spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p304), 3);
                         }
                     }
-                    velocity_y = (owner_348->terrain_y_7a4[sequence_index]-position_y)*0.5;
+                    velocity_y = (owner_character->terrain_y_7a4[sequence_index]-position_y)*0.5;
                     if (velocity_y > 60.0) velocity_y = 60;
                     if (velocity_y < 1.0) {
                         remaining_hits = 0;
                         velocity_y = 0;
                         word_364 = 0;
-                        position_y = owner_348->terrain_y_7a4[sequence_index];
+                        position_y = owner_character->terrain_y_7a4[sequence_index];
                     }
-                } else if (position_y > owner_348->terrain_y_7a4[sequence_index]) {
+                } else if (position_y > owner_character->terrain_y_7a4[sequence_index]) {
                     if (word_364 == 0) {
                         remaining_hits = 1;
                         word_364 = 1;
@@ -2551,13 +2551,13 @@ void TenshiObjectUpdateView::update_action_state()
                             else spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p352), 3);
                         }
                     }
-                    velocity_y = (owner_348->terrain_y_7a4[sequence_index]-position_y)*0.5;
+                    velocity_y = (owner_character->terrain_y_7a4[sequence_index]-position_y)*0.5;
                     if (velocity_y < -60.0) velocity_y = -60;
                     if (velocity_y > -1.0f) {
                         remaining_hits = 0;
                         velocity_y = 0;
                         word_364 = 0;
-                        position_y = owner_348->terrain_y_7a4[sequence_index];
+                        position_y = owner_character->terrain_y_7a4[sequence_index];
                     }
                 }
                 if (position_y == 0.0) color_alpha = 0;
@@ -2599,21 +2599,21 @@ void TenshiObjectUpdateView::update_action_state()
                 color_red = 255;
                 color_green = 255;
             }
-            position_y = owner_348->terrain_y_7a4[sequence_index];
+            position_y = owner_character->terrain_y_7a4[sequence_index];
             position_x = static_cast<float>(sequence_index*160)+80.0;
             {
                 fill_x = static_cast<float>(sequence_index*160);
                 surface_130.fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
             }
             if (word_366 == 0) {
-                if (owner_348->current_action == 99 && owner_348->word_730 == 0 && sequence_time%8 == 0) {
+                if (owner_character->current_action == 99 && owner_character->word_730 == 0 && sequence_time%8 == 0) {
                     p340[1] = 20;
                     p340[2] = 4;
                     p340[0] = RND(360);
                     if (p340[0] >= 0.0 && p340[0] <= 180.0f) spawn_unparented(815, position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p340), 3);
                     else spawn_unparented(815, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p340), 3);
                 }
-                if (owner_348->current_action != 99) {
+                if (owner_character->current_action != 99) {
                     word_366 = 1;
                     release_auxiliary();
                 }
@@ -2638,21 +2638,21 @@ void TenshiObjectUpdateView::update_action_state()
             if (position_y <= 0.0) {
                 rotation_z = position_y = velocity_y = velocity_x = 0;
                 next_sequence_block();
-                owner_348->word_840 = 2;
+                owner_character->word_840 = 2;
             }
             STEP();
             break;
         case 2:
             position_y = stage_surface_height();
-            if (owner_348->current_action == 750) {
+            if (owner_character->current_action == 750) {
                 retire();
                 return;
             }
-            if (owner_348->word_732 == 3 && word_364 == 0) {
+            if (owner_character->word_732 == 3 && word_364 == 0) {
                 PACKET(p132, -90, 0, 4);
                 spawn_parented(997, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p132), 3);
             }
-            if (owner_348->word_732 == 2 && sequence_time%2 == 0) {
+            if (owner_character->word_732 == 2 && sequence_time%2 == 0) {
                 PACKET(p108, -75.0-RND(30), RND(30)+20.0, 3);
                 SPAWN(997, 1, p108);
             }
@@ -2661,7 +2661,7 @@ void TenshiObjectUpdateView::update_action_state()
             rotation_z += field_374;
             field_374 *= D(0.99f);
             MOVE();
-            params_340[1] *= D(0.98f);
+            spawn_params[1] *= D(0.98f);
             if (sequence_time >= 15) FADE(10, 10);
             STEP();
             if (OUTSIDE(1380.0f, -100.0, 1080.0f, -280.0f)) {
@@ -2671,13 +2671,13 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 4:
         case 5:
-            if (related_34c == 0) {
+            if (parent_object == 0) {
                 retire();
                 return;
             }
-            position_x = related_34c->position_x;
-            position_y = related_34c->position_y;
-            if (owner_348->current_action == 750) {
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            if (owner_character->current_action == 750) {
                 retire();
                 return;
             }
@@ -2687,21 +2687,21 @@ void TenshiObjectUpdateView::update_action_state()
         return;
     case 998:
         if (sequence_index == 0) {
-            if (owner_348->current_action > 153 && owner_348->current_action < 158) {
-                position_x = static_cast<float>(facing*57)+owner_348->position_x;
-                position_y = owner_348->position_y+60.0;
+            if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+                position_x = static_cast<float>(facing*57)+owner_character->position_x;
+                position_y = owner_character->position_y+60.0;
             }
-            if (owner_348->current_action > 149 && owner_348->current_action < 154) {
-                position_x = static_cast<float>(facing*57)+owner_348->position_x;
-                position_y = owner_348->position_y+94.0;
+            if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+                position_x = static_cast<float>(facing*57)+owner_character->position_x;
+                position_y = owner_character->position_y+94.0;
             }
-            if (owner_348->current_action == 158) {
-                position_x = static_cast<float>(facing*57)+owner_348->position_x;
-                position_y = owner_348->position_y+100.0;
+            if (owner_character->current_action == 158) {
+                position_x = static_cast<float>(facing*57)+owner_character->position_x;
+                position_y = owner_character->position_y+100.0;
             }
-            if (owner_348->current_action < 150 || owner_348->current_action > 158) {
+            if (owner_character->current_action < 150 || owner_character->current_action > 158) {
                 next_sequence_block();
-                owner_348->byte_751 = 0;
+                owner_character->byte_751 = 0;
             }
         }
         if (sequence_index == 1) FADE(10, 10);

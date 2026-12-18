@@ -38,11 +38,11 @@ struct CharacterObjectEffectEmitter {
     int lifetime_330;
     unsigned char unknown_334[0x04];
     SecondaryAnimationRenderRuntimeView *secondary_renderer_338;
-    unsigned char spawn_field_33c;
+    unsigned char draw_layer;
     unsigned char unknown_33d[0x03];
-    float *heading_340;
+    float *spawn_params;
     unsigned char unknown_344[0x04];
-    Fighter *owner_348;
+    Fighter *owner_character;
     unsigned char unknown_34c[0x18];
     unsigned short ping_pong_direction_364;
     unsigned char unknown_366[0x0a];
@@ -54,7 +54,7 @@ struct CharacterObjectEffectEmitter {
         float x,
         float y,
         int facing,
-        int field_33c,
+        int draw_layer,
         const unsigned *copied_words,
         int copied_word_count);
     void *spawn_parented_related_object(
@@ -62,7 +62,7 @@ struct CharacterObjectEffectEmitter {
         float x,
         float y,
         int facing,
-        int field_33c,
+        int draw_layer,
         const unsigned *copied_words,
         int copied_word_count);
     Fighter *position_relative_to_owner_offsets(int x_offset, int y_offset);
@@ -93,13 +93,13 @@ typedef char CheckCharacterObjectEffectSequenceTreeOffset[
 typedef char CheckCharacterObjectEffectSecondaryRendererOffset[
     offsetof(CharacterObjectEffectEmitter, secondary_renderer_338) == 0x338 ? 1 : -1];
 typedef char CheckCharacterObjectEffectOwnerOffset[
-    offsetof(CharacterObjectEffectEmitter, owner_348) == 0x348 ? 1 : -1];
+    offsetof(CharacterObjectEffectEmitter, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckCharacterObjectEffectRelatedOffset[
     offsetof(CharacterObjectEffectEmitter, related_object) == 0x16c ? 1 : -1];
 typedef char CheckCharacterObjectEffectTargetOffset[
     offsetof(CharacterObjectEffectEmitter, opponent) == 0x170 ? 1 : -1];
 typedef char CheckCharacterObjectEffectHeadingOffset[
-    offsetof(CharacterObjectEffectEmitter, heading_340) == 0x340 ? 1 : -1];
+    offsetof(CharacterObjectEffectEmitter, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckCharacterObjectEffectModeOffset[
     offsetof(CharacterObjectEffectEmitter, update_mode_13e) == 0x13e ? 1 : -1];
 typedef char CheckCharacterObjectEffectLifetimeOffset[

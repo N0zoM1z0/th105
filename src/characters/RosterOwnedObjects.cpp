@@ -10,7 +10,7 @@ namespace th105 {
         unsigned handle_token = 0;                                            \
         ::FighterName##Object *object = pool->acquire(&handle_token);         \
         reinterpret_cast<RosterOwnedObjectPrefix338 *>(object)                \
-            ->handle_token_334 = handle_token;                                \
+            ->pool_handle = handle_token;                                \
         return object;                                                        \
     }                                                                         \
                                                                               \

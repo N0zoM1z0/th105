@@ -79,7 +79,7 @@ public:
     unsigned char unknown_17d[0x7];
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
-    float *params_340;
+    float *spawn_params;
     short word_344;
     unsigned char unknown_346[0x1e];
     short word_364;
@@ -109,7 +109,7 @@ typedef char CheckRemiliaObj_scale_x_11c[offsetof(RemiliaObjectEntryView, scale_
 typedef char CheckRemiliaObj_action_id_13c[offsetof(RemiliaObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckRemiliaObj_aux_154[offsetof(RemiliaObjectEntryView, aux_sprite) == 0x154 ? 1 : -1];
 typedef char CheckRemiliaObj_byte_17c[offsetof(RemiliaObjectEntryView, skill_index) == 0x17c ? 1 : -1];
-typedef char CheckRemiliaObj_params_340[offsetof(RemiliaObjectEntryView, params_340) == 0x340 ? 1 : -1];
+typedef char CheckRemiliaObj_params_340[offsetof(RemiliaObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckRemiliaObj_word_364[offsetof(RemiliaObjectEntryView, word_364) == 0x364 ? 1 : -1];
 typedef char CheckRemiliaObj_field_370[offsetof(RemiliaObjectEntryView, field_370) == 0x370 ? 1 : -1];
 typedef char CheckRemiliaObj_word_386[offsetof(RemiliaObjectEntryView, word_386) == 0x386 ? 1 : -1];

@@ -18,7 +18,7 @@ typedef void *(__thiscall *SpawnOwnedObject)(
     float x,
     float y,
     int facing_value,
-    int field_33c,
+    int draw_layer,
     const unsigned *copied_words,
     int copied_word_count);
 
@@ -59,20 +59,20 @@ struct KomachiObjectPairEmitterView {
 unsigned char KomachiObjectPairEmitterView::emit_owner_gated_object_826_pair()
 {
     if (reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_348)->object_826_spawn_gate_7a8) {
+            object_000.owner_character)->object_826_spawn_gate_7a8) {
         float payload[3];
         payload[0] = 0.0f;
         payload[1] = 1.0f;
         payload[2] = 1.0f;
         reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_348)->owned_manager_658->spawn(
+            object_000.owner_character)->owned_manager_658->spawn(
             0, object_000.related_object, 826,
             object_000.position_x, object_000.position_y,
             static_cast<unsigned char>(object_000.facing), 1,
             payload, 3);
         payload[2] = 2.0f;
         reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_348)->owned_manager_658->spawn(
+            object_000.owner_character)->owned_manager_658->spawn(
             0, object_000.related_object, 826,
             object_000.position_x, object_000.position_y,
             static_cast<unsigned char>(object_000.facing), 1,
@@ -91,7 +91,7 @@ void CharacterObjectEffectEmitter::turn_heading_toward_related(
         opponent->position_y + y_offset - position_y,
         (opponent->position_x - position_x) * static_cast<float>(facing))));
     double const desired_heading = y_offset + heading_bias;
-    float delta = static_cast<float>(desired_heading - *heading_340);
+    float delta = static_cast<float>(desired_heading - *spawn_params);
     delta = static_cast<float>(static_cast<int>(delta) % 360);
 
     if (delta > 180.0f) {
@@ -103,11 +103,11 @@ void CharacterObjectEffectEmitter::turn_heading_toward_related(
 
     float const absolute_delta = static_cast<float>(fabs(delta));
     if (absolute_delta <= max_step) {
-        *heading_340 = desired_heading;
+        *spawn_params = desired_heading;
     } else if (delta < 0.0f) {
-        *heading_340 -= max_step;
+        *spawn_params -= max_step;
     } else if (delta > 0.0f) {
-        *heading_340 += max_step;
+        *spawn_params += max_step;
     }
 }
 
@@ -116,11 +116,11 @@ void *CharacterObjectEffectEmitter::spawn_unparented_related_object(
     float x,
     float y,
     int facing_value,
-    int field_33c,
+    int draw_layer,
     const unsigned *copied_words,
     int copied_word_count)
 {
-    void *manager = owner_348->owned_manager_658;
+    void *manager = owner_character->owned_manager_658;
     SpawnOwnedObject const spawn =
         reinterpret_cast<SpawnOwnedObject>(
             (*reinterpret_cast<void ***>(manager))[1]);
@@ -132,7 +132,7 @@ void *CharacterObjectEffectEmitter::spawn_unparented_related_object(
         x,
         y,
         facing_value,
-        field_33c,
+        draw_layer,
         copied_words,
         copied_word_count);
 }
@@ -142,11 +142,11 @@ void *CharacterObjectEffectEmitter::spawn_parented_related_object(
     float x,
     float y,
     int facing_value,
-    int field_33c,
+    int draw_layer,
     const unsigned *copied_words,
     int copied_word_count)
 {
-    void *manager = owner_348->owned_manager_658;
+    void *manager = owner_character->owned_manager_658;
     return reinterpret_cast<SpawnOwnedObject>(
         (*reinterpret_cast<void ***>(manager))[1])(
             manager,
@@ -156,7 +156,7 @@ void *CharacterObjectEffectEmitter::spawn_parented_related_object(
             x,
             y,
             facing_value,
-            field_33c,
+            draw_layer,
             copied_words,
             copied_word_count);
 }
@@ -187,7 +187,7 @@ void CharacterObjectEffectEmitter::release_secondary_animation_renderer()
 Fighter *CharacterObjectEffectEmitter::position_relative_to_owner_offsets(
     int x_offset, int y_offset)
 {
-    Fighter *const owner = owner_348;
+    Fighter *const owner = owner_character;
     facing = owner->facing;
     position_x = (velocity_x + x_offset) *
         static_cast<signed char>(owner->facing) + owner->position_x;
@@ -226,7 +226,7 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
         if (velocity_y > 2.0f) {
             velocity_y = 2.0f;
         }
-        *heading_340 += 3.0f;
+        *spawn_params += 3.0f;
         spawn_phase_370 += 0.05f;
         position_x += static_cast<float>(facing) * velocity_x;
         position_y += velocity_y;
@@ -243,7 +243,7 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
     }
 
     float time = static_cast<float>(sequence_time);
-    if (time >= heading_340[1]) {
+    if (time >= spawn_params[1]) {
         --lifetime_330;
         return;
     }
@@ -256,7 +256,7 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
             position_x,
             position_y,
             static_cast<unsigned char>(facing),
-            spawn_field_33c,
+            draw_layer,
             reinterpret_cast<const unsigned *>(copied_words),
             3);
     }
@@ -268,7 +268,7 @@ unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_stat
     int effect_201_count)
 {
     if (mode == 0) {
-        short const owner_state = owner_348->current_action;
+        short const owner_state = owner_character->current_action;
         if (owner_state <= 49 || owner_state >= 150) {
             return 0;
         }
@@ -276,7 +276,7 @@ unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_stat
         if (mode != 1) {
             return 0;
         }
-        short const owner_state = owner_348->current_action;
+        short const owner_state = owner_character->current_action;
         if (owner_state > 70) {
             if (owner_state < 150) {
                 // Accepted mode-one owner action window.

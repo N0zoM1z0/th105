@@ -6,7 +6,7 @@
 
 CharacterObject::CharacterObject()
 {
-    copied_words_340 = 0;
+    spawn_params = 0;
     field_338 = 0;
     field_344 = 0;
     field_346 = 0;
@@ -16,9 +16,9 @@ CharacterObject::CharacterObject()
 
 CharacterObject::~CharacterObject()
 {
-    if (copied_words_340 != 0) {
-        delete[] copied_words_340;
-        copied_words_340 = 0;
+    if (spawn_params != 0) {
+        delete[] spawn_params;
+        spawn_params = 0;
     }
     if (field_338 != 0) {
         delete reinterpret_cast<th105::SecondaryAnimationRenderRuntimeView *>(field_338);

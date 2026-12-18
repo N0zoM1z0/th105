@@ -39,7 +39,7 @@ public:
     void dispatch_indexed_sequence_window_45c8b0(signed char relative_index, int outcome, int source_token);
     int configure_render_history(int countdown, signed char period, int color_mask);
     void publish_texture_state(signed char texture_index, short duration);
-    int spawn_owned_object_via_manager(int object_id, float x, float y, signed char direction, signed char field_33c, const void *payload, int payload_count);
+    int spawn_owned_object_via_manager(int object_id, float x, float y, signed char direction, signed char draw_layer, const void *payload, int payload_count);
     void adjust_counter_482(short amount, int floor_value);
     void advance_secondary_event_effect_cycle();
     int add_phase_scaled_counter_558(int value);

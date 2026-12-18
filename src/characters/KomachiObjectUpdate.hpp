@@ -114,11 +114,11 @@ public:
     void update_ping_pong_motion();
 
     unsigned char pad_338[0x4];
-    signed char byte_33c;
+    signed char draw_layer;
     unsigned char pad_33d[0x3];
-    float *params_340;
+    float *spawn_params;
     unsigned char pad_344[0x4];
-    KomachiUpdateOwnerView *owner_348;
+    KomachiUpdateOwnerView *owner_character;
     unsigned char pad_34c[0x18];
     short word_364;
     short word_366;
@@ -170,9 +170,9 @@ KOMACHI_UPD_CHECK(KomachiObjectUpdateView, opponent, 0x170);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, collision_result, 0x180);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, remaining_hits, 0x184);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, lifetime_330, 0x330);
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, byte_33c, 0x33c);
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, params_340, 0x340);
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, owner_348, 0x348);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, draw_layer, 0x33c);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, spawn_params, 0x340);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, owner_character, 0x348);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, word_364, 0x364);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, word_366, 0x366);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, field_370, 0x370);

@@ -143,10 +143,10 @@ public:
     Fighter *position_relative_to_owner(int, int);
 
     unsigned char pad_338[0x8];
-    float *params_340;
+    float *spawn_params;
     unsigned char pad_344[0x4];
-    MarisaSpawnOwnerView *owner_348;
-    MarisaObjectUpdateView *related_34c;
+    MarisaSpawnOwnerView *owner_character;
+    MarisaObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
     short word_364;
     short word_366;
@@ -217,9 +217,9 @@ MARISA_UPD_CHECK(MarisaObjectUpdateView, collision_result, 0x180);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, remaining_hits, 0x184);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, hit_stop, 0x186);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, lifetime_330, 0x330);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, params_340, 0x340);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, owner_348, 0x348);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, related_34c, 0x34c);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, spawn_params, 0x340);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, owner_character, 0x348);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, parent_object, 0x34c);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, word_364, 0x364);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, word_366, 0x366);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, word_368, 0x368);

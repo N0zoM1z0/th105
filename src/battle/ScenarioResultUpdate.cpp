@@ -6,7 +6,7 @@ float __cdecl lookup_orientation_sine(int value);
 
 bool ScenarioResultResource::update()
 {
-    if (state_000 == 0)
+    if (active == 0)
         return false;
 
     const signed char previous_phase = phase_001;

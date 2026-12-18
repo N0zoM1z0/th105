@@ -21,8 +21,8 @@ struct AliceObjectFlightState {
     unsigned char unknown_140[0x1f0];
     int lifetime_330;
     unsigned char unknown_334[0x14];
-    AliceObjectFlightState *owner_348;
-    AliceObjectFlightState *target_34c;
+    AliceObjectFlightState *owner_character;
+    AliceObjectFlightState *parent_object;
     unsigned char unknown_350[0x20];
     float x_delta_squared_370;
     float y_delta_squared_374;
@@ -32,9 +32,9 @@ struct AliceObjectFlightState {
 };
 
 typedef char CheckAliceObjectFlightOwnerOffset[
-    offsetof(AliceObjectFlightState, owner_348) == 0x348 ? 1 : -1];
+    offsetof(AliceObjectFlightState, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckAliceObjectFlightTargetOffset[
-    offsetof(AliceObjectFlightState, target_34c) == 0x34c ? 1 : -1];
+    offsetof(AliceObjectFlightState, parent_object) == 0x34c ? 1 : -1];
 typedef char CheckAliceObjectFlightDistanceOffset[
     offsetof(AliceObjectFlightState, target_distance_378) == 0x378 ? 1 : -1];
 

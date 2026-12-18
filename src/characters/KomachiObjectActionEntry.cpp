@@ -4,8 +4,8 @@
 // Evidence: docs/KOMACHI_OBJECT_ENTRY_2026_10_24.md.
 namespace th105 {
 
-#define SELECT() select_sequence(static_cast<int>(params_340[2]))
-#define MOVE() motion_004.set_components(params_340[0], params_340[1])
+#define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
+#define MOVE() motion_004.set_components(spawn_params[0], spawn_params[1])
 #define SPAWN(a) spawn_unparented(a, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3)
 
 __forceinline static float random_float(int n) {
@@ -49,10 +49,10 @@ void KomachiObjectEntryView::initialize_action_entry() {
             scale_y = 1.25f;
         }
         if (sequence_index == 3)
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         if (sequence_index == 4) {
-            rotation_y = params_340[0];
-            rotation_x = params_340[1];
+            rotation_y = spawn_params[0];
+            rotation_x = spawn_params[1];
         }
         return;
     case 810:
@@ -126,13 +126,13 @@ void KomachiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             double scale = static_cast<float>(random_float(50) * static_cast<double>(0.01f));
-            scale_y = scale_x = static_cast<float>(scale + params_340[0]);
+            scale_y = scale_x = static_cast<float>(scale + spawn_params[0]);
             rotation_z = random_float(360);
             rotation_x = static_cast<float>(random_float(30) - 15.0);
             rotation_y = static_cast<float>(random_float(20) + 50.0);
         }
         if (sequence_index == 2) {
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 field_374 = 1;
             else
@@ -171,7 +171,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 4)
             field_370 = 0.35f;
         if (sequence_index == 2 || sequence_index == 3)
-            scale_x = params_340[0];
+            scale_x = spawn_params[0];
         return;
     case 822:
         skill_index = 10;
@@ -201,7 +201,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
             scale_y = 1.25f;
         }
         if (sequence_index == 3)
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         return;
     case 826:
         remaining_hits = 1;
@@ -211,7 +211,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
         }
         if (sequence_index == 3)
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         return;
     case 827:
         SELECT();
@@ -255,7 +255,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
     case 853:
         SELECT();
         if (sequence_index == 0) {
-            velocity_x = params_340[0];
+            velocity_x = spawn_params[0];
             remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
             float scale = static_cast<float>(random_float(50) * static_cast<double>(0.01f));
@@ -304,7 +304,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             remaining_hits = 1;
-            velocity_y = params_340[1];
+            velocity_y = spawn_params[1];
         }
         if (sequence_index == 1) {
             float scale = static_cast<float>(random_float(25) * static_cast<double>(0.1f));
@@ -346,7 +346,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 2)
             remaining_hits = 1;
         if (sequence_index == 3)
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         if (sequence_index == 4) {
             remaining_hits = 1;
             field_370 = 1;
@@ -377,7 +377,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index >= 10 && sequence_index <= 13) {
             remaining_hits = 1;
-            velocity_y = params_340[1];
+            velocity_y = spawn_params[1];
         }
         return;
     case 902: {
@@ -385,7 +385,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             remaining_hits = 1;
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
@@ -430,8 +430,8 @@ void KomachiObjectEntryView::initialize_action_entry() {
     case 999:
         SELECT();
         if (sequence_index == 2) {
-            velocity_x = params_340[0];
-            velocity_y = params_340[1];
+            velocity_x = spawn_params[0];
+            velocity_y = spawn_params[1];
         }
         return;
     }

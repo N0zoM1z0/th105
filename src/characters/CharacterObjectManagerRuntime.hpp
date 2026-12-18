@@ -70,7 +70,7 @@ public:
     CharacterManagerLinkedRuntimeView *linked_runtime_338;
     unsigned char render_group_33c;
     unsigned char unknown_33d[3];
-    unsigned *copied_words_340;
+    unsigned *spawn_params;
     short active_during_hitstop_344;
     short unknown_346;
 };
@@ -88,9 +88,9 @@ typedef char CheckCharacterManagerDelayOffset[
     offsetof(CharacterManagerObjectRuntimeView, update_delay_186) == 0x186
         ? 1 : -1];
 typedef char CheckCharacterManagerStateOffset[
-    offsetof(CharacterManagerObjectRuntimeView, state_000) == 0x330 ? 1 : -1];
+    offsetof(CharacterManagerObjectRuntimeView, active) == 0x330 ? 1 : -1];
 typedef char CheckCharacterManagerHandleOffset[
-    offsetof(CharacterManagerObjectRuntimeView, handle_token_004) == 0x334 ? 1 : -1];
+    offsetof(CharacterManagerObjectRuntimeView, pool_handle) == 0x334 ? 1 : -1];
 typedef char CheckCharacterManagerLinkedRuntimeOffset[
     offsetof(CharacterManagerObjectRuntimeView, linked_runtime_338) == 0x338
         ? 1 : -1];
@@ -148,7 +148,7 @@ public:
         float x,
         float y,
         signed char facing,
-        unsigned char field_33c,
+        unsigned char draw_layer,
         const unsigned *copied_words,
         int copied_word_count);
     virtual void release_all();

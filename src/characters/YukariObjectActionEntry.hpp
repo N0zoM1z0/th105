@@ -87,10 +87,10 @@ public:
     int int_180;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
-    float *params_340;
+    float *spawn_params;
     short word_344;
     unsigned char unknown_346[0x2];
-    YukariObjectEntryView *owner_348;
+    YukariObjectEntryView *owner_character;
     unsigned char unknown_34c[0x18];
     short word_364;
     short word_366;
@@ -122,8 +122,8 @@ typedef char CheckYukariObj_byte_134[offsetof(YukariObjectEntryView, screen_spac
 typedef char CheckYukariObj_action_id_13c[offsetof(YukariObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckYukariObj_aux_154[offsetof(YukariObjectEntryView, aux_sprite) == 0x154 ? 1 : -1];
 typedef char CheckYukariObj_byte_17c[offsetof(YukariObjectEntryView, skill_index) == 0x17c ? 1 : -1];
-typedef char CheckYukariObj_params_340[offsetof(YukariObjectEntryView, params_340) == 0x340 ? 1 : -1];
-typedef char CheckYukariObj_owner_348[offsetof(YukariObjectEntryView, owner_348) == 0x348 ? 1 : -1];
+typedef char CheckYukariObj_params_340[offsetof(YukariObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
+typedef char CheckYukariObj_owner_348[offsetof(YukariObjectEntryView, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckYukariObj_word_364[offsetof(YukariObjectEntryView, word_364) == 0x364 ? 1 : -1];
 typedef char CheckYukariObj_field_370[offsetof(YukariObjectEntryView, field_370) == 0x370 ? 1 : -1];
 typedef char CheckYukariObj_word_386[offsetof(YukariObjectEntryView, word_386) == 0x386 ? 1 : -1];

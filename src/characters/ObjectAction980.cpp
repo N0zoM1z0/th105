@@ -42,9 +42,9 @@ public:
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x200];
-    float *heading_340;
+    float *spawn_params;
     unsigned char unknown_344[0x04];
-    ObjectAction980OwnerView *fighter_owner_348;
+    ObjectAction980OwnerView *owner_character;
     unsigned char unknown_34c[0x18];
     short state_364;
     short state_366;
@@ -68,9 +68,9 @@ public:
 typedef char ObjectAction980_sequence_offset[
     offsetof(ObjectAction980View, sequence_index) == 0x13e ? 1 : -1];
 typedef char ObjectAction980_heading_offset[
-    offsetof(ObjectAction980View, heading_340) == 0x340 ? 1 : -1];
+    offsetof(ObjectAction980View, spawn_params) == 0x340 ? 1 : -1];
 typedef char ObjectAction980_owner_offset[
-    offsetof(ObjectAction980View, fighter_owner_348) == 0x348 ? 1 : -1];
+    offsetof(ObjectAction980View, owner_character) == 0x348 ? 1 : -1];
 typedef char ObjectAction980_state_offset[
     offsetof(ObjectAction980View, state_370) == 0x370 ? 1 : -1];
 
@@ -82,15 +82,15 @@ __forceinline static float unsigned_random_as_float(int limit)
 
 void ObjectAction980View::continue_action_980()
 {
-    if (heading_340[2] > 0.0f)
-        select_sequence(static_cast<int>(heading_340[2]));
+    if (spawn_params[2] > 0.0f)
+        select_sequence(static_cast<int>(spawn_params[2]));
 
     if (sequence_index == 0) {
         state_370 = unsigned_random_as_float(360);
         float const scaled_random = unsigned_random_as_float(10) * 0.01f;
         state_374 = scaled_random + 2.0f;
 
-        ObjectAction980OwnerView *const owner = fighter_owner_348;
+        ObjectAction980OwnerView *const owner = owner_character;
         state_364 = static_cast<short>(
             static_cast<int>(sprite_004.position_x - owner->position_x));
         state_366 = static_cast<short>(
@@ -99,7 +99,7 @@ void ObjectAction980View::continue_action_980()
 
     if (sequence_index == 1) {
         motion_core()->set_oriented_components_f0_f4(
-            heading_340[0], heading_340[1]);
+            spawn_params[0], spawn_params[1]);
         velocity_y() = 1.0f;
         float const scale =
             unsigned_random_as_float(5) * 0.01f + 0.2f;

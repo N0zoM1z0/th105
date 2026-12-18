@@ -164,12 +164,12 @@ public:
     }
 
     unsigned char pad_338[0x4];
-    signed char layer_33c;
+    signed char draw_layer;
     unsigned char pad_33d[0x3];
-    float *params_340;
+    float *spawn_params;
     unsigned char pad_344[0x4];
-    AliceUpdateOwnerView *owner_348;
-    AliceObjectUpdateView *related_34c;
+    AliceUpdateOwnerView *owner_character;
+    AliceObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
     short word_364;
     short word_366;
@@ -249,10 +249,10 @@ ALICE_OBJ_CHECK(AliceObjectUpdateView, skill_index, 0x17c);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, collision_result, 0x180);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, remaining_hits, 0x184);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, lifetime_330, 0x330);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, layer_33c, 0x33c);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, params_340, 0x340);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, owner_348, 0x348);
-ALICE_OBJ_CHECK(AliceObjectUpdateView, related_34c, 0x34c);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, draw_layer, 0x33c);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, spawn_params, 0x340);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, owner_character, 0x348);
+ALICE_OBJ_CHECK(AliceObjectUpdateView, parent_object, 0x34c);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, word_364, 0x364);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, word_366, 0x366);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, word_368, 0x368);

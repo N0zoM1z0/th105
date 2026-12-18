@@ -49,7 +49,7 @@ void SystemEffectObject::update_state()
             alpha = static_cast<unsigned char>(alpha - 3);
             return;
         }
-        --state_000;
+        --active;
         return;
 
     case 1:
@@ -70,7 +70,7 @@ void SystemEffectObject::update_state()
             alpha = static_cast<unsigned char>(alpha - 5);
             return;
         }
-        --state_000;
+        --active;
         return;
 
     case 0:
@@ -90,7 +90,7 @@ void SystemEffectObject::update_state()
             alpha = static_cast<unsigned char>(alpha - 3);
             return;
         }
-        --state_000;
+        --active;
         return;
     }
 }

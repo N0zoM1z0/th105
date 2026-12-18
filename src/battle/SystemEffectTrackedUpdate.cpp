@@ -11,10 +11,10 @@ void TObjectManagerBase<SystemEffectObject,SystemEffectObjectBase>::update_and_p
     ObjectList::iterator it = objects.begin();
     while (it != objects.end()) {
         ((*it)->*method)();
-        if ((*it)->state_000 != 0) {
+        if ((*it)->active != 0) {
             ++it;
         } else {
-            const unsigned &token = (*it)->handle_token_004;
+            const unsigned &token = (*it)->pool_handle;
             handle_pool_04.release_handle(token);
             it = objects.erase(it);
         }

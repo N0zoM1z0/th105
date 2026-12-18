@@ -3,21 +3,21 @@
 template <typename FighterType, typename ObjectType>
 CharacterObjectEx<FighterType, ObjectType>::~CharacterObjectEx()
 {
-    if (parent_34c != 0) {
+    if (parent_object != 0) {
         typename std::deque<ObjectType *>::iterator it =
-            parent_34c->child_refs_350.begin();
-        for (; it != parent_34c->child_refs_350.end(); ++it) {
+            parent_object->child_objects.begin();
+        for (; it != parent_object->child_objects.end(); ++it) {
             if (*it == static_cast<ObjectType *>(this)) {
-                parent_34c->child_refs_350.erase(it);
+                parent_object->child_objects.erase(it);
                 break;
             }
         }
     }
 
-    if (!child_refs_350.empty()) {
-        for (typename std::deque<ObjectType *>::iterator it = child_refs_350.begin();
-             it != child_refs_350.end(); ++it) {
-            (*it)->parent_34c = 0;
+    if (!child_objects.empty()) {
+        for (typename std::deque<ObjectType *>::iterator it = child_objects.begin();
+             it != child_objects.end(); ++it) {
+            (*it)->parent_object = 0;
         }
     }
 }

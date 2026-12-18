@@ -90,11 +90,11 @@ public:
     unsigned char advance_phase_counter_conditional(int limit);
 
     unsigned char unknown_338[8];
-    float *heading_340;
+    float *spawn_params;
     short state_344;
     unsigned char unknown_346[2];
-    CharacterObjectEffectEmitter *fighter_owner_348;
-    CharacterObjectEffectEmitter *related_34c;
+    CharacterObjectEffectEmitter *owner_character;
+    CharacterObjectEffectEmitter *parent_object;
     unsigned char unknown_350[0x14];
     short state_364;
     short state_366;
@@ -147,13 +147,13 @@ typedef char AyaObjectAction_phase_index_184_offset[
 typedef char AyaObjectAction_lifetime_330_offset[
     offsetof(AyaObjectActionView, lifetime_330) == 0x330 ? 1 : -1];
 typedef char AyaObjectAction_heading_340_offset[
-    offsetof(AyaObjectActionView, heading_340) == 0x340 ? 1 : -1];
+    offsetof(AyaObjectActionView, spawn_params) == 0x340 ? 1 : -1];
 typedef char AyaObjectAction_state_344_offset[
     offsetof(AyaObjectActionView, state_344) == 0x344 ? 1 : -1];
 typedef char AyaObjectAction_fighter_owner_348_offset[
-    offsetof(AyaObjectActionView, fighter_owner_348) == 0x348 ? 1 : -1];
+    offsetof(AyaObjectActionView, owner_character) == 0x348 ? 1 : -1];
 typedef char AyaObjectAction_related_34c_offset[
-    offsetof(AyaObjectActionView, related_34c) == 0x34c ? 1 : -1];
+    offsetof(AyaObjectActionView, parent_object) == 0x34c ? 1 : -1];
 typedef char AyaObjectAction_state_364_offset[
     offsetof(AyaObjectActionView, state_364) == 0x364 ? 1 : -1];
 typedef char AyaObjectAction_state_370_offset[

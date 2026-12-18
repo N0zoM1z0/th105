@@ -5,7 +5,7 @@
 namespace th105 {
 #define D(x) static_cast<double>(x)
 #define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-#define MOVE() motion_004.set_components(params_340[0],params_340[1])
+#define MOVE() motion_004.set_components(spawn_params[0],spawn_params[1])
 #define STEP() do {position_x+=facing*velocity_x;position_y+=velocity_y;} while(0)
 #define SCALE(v) scale_y=scale_x=static_cast<float>(v)
 #define ENTRY(p) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==p)
@@ -63,8 +63,8 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            params_340[1] -= 0.5;
-            if (params_340[1] < 2.0f) params_340[1] = 2;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 2.0f) spawn_params[1] = 2;
             MOVE();
             if (advance_six(15)) {
                 rotation_z = RND(360);
@@ -81,7 +81,7 @@ void IkuObjectUpdateView::update_action_state()
                 return;
             }
             if (sequence_time >= 60) {
-                owner_348->dispatch_character_wave_handle(2);
+                owner_character->dispatch_character_wave_handle(2);
                 p312[1] = 15;
                 p312[2] = 1;
                 for (int angle = 0; angle < 360; angle += 90) {
@@ -99,8 +99,8 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            params_340[1] -= D(0.7f);
-            if (params_340[1] < 1.0f) params_340[1] = 1;
+            spawn_params[1] -= D(0.7f);
+            if (spawn_params[1] < 1.0f) spawn_params[1] = 1;
             MOVE();
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
                 retire();
@@ -117,7 +117,7 @@ void IkuObjectUpdateView::update_action_state()
             SCALE(scale_x+D(0.05f));
             break;
         case 3:
-            if (sequence_time%10 == 0) params_340[0] = -params_340[0];
+            if (sequence_time%10 == 0) spawn_params[0] = -spawn_params[0];
             advance_six(0);
             advance_phase(1);
             if (collision_result == 4 || collision_result == 8) {
@@ -146,9 +146,9 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 4:
-            if (related_34c != 0) {
-                position_x = RND(40)+related_34c->position_x-20.0;
-                position_y = RND(40)+related_34c->position_y-20.0;
+            if (parent_object != 0) {
+                position_x = RND(40)+parent_object->position_x-20.0;
+                position_y = RND(40)+parent_object->position_y-20.0;
             } else {
                 color_alpha = 0;
                 word_364 -= 5;
@@ -253,8 +253,8 @@ void IkuObjectUpdateView::update_action_state()
                         }
                     }
                 }
-                params_340[1] -= 0.5;
-                if (params_340[1] <= 3.0f) params_340[1] = 3;
+                spawn_params[1] -= 0.5;
+                if (spawn_params[1] <= 3.0f) spawn_params[1] = 3;
                 MOVE();
                 STEP();
                 break;
@@ -267,8 +267,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 2:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += field_374;
             SCALE(scale_x+D(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
@@ -277,10 +277,10 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 3:
             rotation_z -= 25.0;
-            if (related_34c) {
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
-                if (related_34c->sequence_index != 0) {
+            if (parent_object) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                if (parent_object->sequence_index != 0) {
                     SCALE(scale_x-D(0.02f));
                     FADEGT(10, 10);
                 } else if (sequence_time%10 == 0) {
@@ -300,8 +300,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 5:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += field_374;
             SCALE(scale_x+D(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
@@ -312,16 +312,16 @@ void IkuObjectUpdateView::update_action_state()
         if (advance_frame()) retire();
         return;
     case 810:
-        if (collision_result == 5 || (owner_348->current_action != 500 && owner_348->current_action != 501)) {
+        if (collision_result == 5 || (owner_character->current_action != 500 && owner_character->current_action != 501)) {
             retire();
             return;
         }
         position_relative(130, 125);
-        if (sequence_index == 1 && owner_348->frame_index >= 12) {
+        if (sequence_index == 1 && owner_character->frame_index >= 12) {
             select_sequence(2);
             return;
         }
-        if (owner_348->hit_stop > 0 && sequence_index <= 1) return;
+        if (owner_character->hit_stop > 0 && sequence_index <= 1) return;
         if (advance_frame()) retire();
         return;
     case 811:
@@ -341,7 +341,7 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 1:
             {
-                if (owner_348->current_action != 520 && owner_348->current_action != 521) {
+                if (owner_character->current_action != 520 && owner_character->current_action != 521) {
                     retire();
                     return;
                 }
@@ -349,7 +349,7 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         }
-        if (owner_348->hit_stop == 0 && advance_frame()) retire();
+        if (owner_character->hit_stop == 0 && advance_frame()) retire();
         if (ENTRY(2)) retire();
         return;
     case 812:
@@ -360,7 +360,7 @@ void IkuObjectUpdateView::update_action_state()
         switch (sequence_index) {
         case 0:
             {
-                if (owner_348->current_action > 49 && owner_348->current_action < 150) {
+                if (owner_character->current_action > 49 && owner_character->current_action < 150) {
                     for (int n = 0; n < 30; ++n) {
                         emit_fighter_effect_433cc0(201, static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)-15))+position_x), static_cast<float>(facing*n*30+position_y+RND(15)), static_cast<unsigned char>(facing), 1);
                     }
@@ -383,14 +383,14 @@ void IkuObjectUpdateView::update_action_state()
                 break;
             }
         case 1:
-            if (owner_348->current_action != 540) {
+            if (owner_character->current_action != 540) {
                 retire();
                 return;
             }
             field_370 -= 120.0;
             if (field_370 < 0.0) field_370 = 0;
-            position_y = owner_348->position_y+320.0+field_370;
-            position_x = owner_348->position_x;
+            position_y = owner_character->position_y+320.0+field_370;
+            position_x = owner_character->position_x;
             advance_six(0);
             if (collision_result != 0 && remaining_hits > 0 && ++word_364 >= 10) {
                 word_364 = 0;
@@ -402,29 +402,29 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 2:
-            if (owner_348->current_action != 540) {
+            if (owner_character->current_action != 540) {
                 retire();
                 return;
             }
-            position_y = owner_348->position_y;
-            position_x = owner_348->position_x;
+            position_y = owner_character->position_y;
+            position_x = owner_character->position_x;
             advance_six(0);
             advance_phase(5);
             if (sequence_time >= 20) COLORFADE(15);
             break;
         case 3:
-            if (owner_348->current_action != 540) {
+            if (owner_character->current_action != 540) {
                 retire();
                 return;
             }
-            position_y = owner_348->position_y;
-            position_x = owner_348->position_x;
+            position_y = owner_character->position_y;
+            position_x = owner_character->position_x;
             if (sequence_time >= 20) COLORFADE(15);
             break;
         case 4:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*D(0.2f);
             SCALE(scale_x*D(0.99f));
@@ -445,18 +445,18 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (owner_348->current_action != 560 && owner_348->current_action != 561 && owner_348->current_action != 562 && owner_348->current_action != 563) word_364 = 1;
+                if (owner_character->current_action != 560 && owner_character->current_action != 561 && owner_character->current_action != 562 && owner_character->current_action != 563) word_364 = 1;
                 advance_six(0);
                 advance_phase(3);
                 if (sequence_time%5 == 0) {
-                    PACKET(p96, params_340[0], 0, 2);
+                    PACKET(p96, spawn_params[0], 0, 2);
                     SPAWN(813, 1, p96);
                 }
                 if (sequence_time%2 == 0) {
                     PACKET(p336, RND(360), RND(10)+2.0, 4);
                     SPAWN(813, 1, p336);
                 }
-                if (sequence_time >= 25 && owner_348->byte_750 != 0 && word_364 == 0) {
+                if (sequence_time >= 25 && owner_character->byte_750 != 0 && word_364 == 0) {
                     remaining_hits = 0;
                     collision_result = 0;
                     select_sequence(3);
@@ -486,23 +486,23 @@ void IkuObjectUpdateView::update_action_state()
             advance_phase(3);
             if (sequence_time <= 10) {
                 remaining_hits = 0;
-                if (owner_348->byte_607 >= 4) sequence_time = 10;
+                if (owner_character->byte_607 >= 4) sequence_time = 10;
                 if (sequence_time == 10) {
-                    params_340[0] = -atan2_degrees(opponent->position_y+100.0-position_y, facing*(opponent->position_x-position_x));
+                    spawn_params[0] = -atan2_degrees(opponent->position_y+100.0-position_y, facing*(opponent->position_x-position_x));
                     remaining_hits = 1;
                     PACKET(p556, RND(360), 0, 1);
                     SPAWN(813, 1, p556);
-                    if (owner_348->byte_607 >= 4) {
-                        PACKET(p556, params_340[0]+20.0, params_340[1], 5);
+                    if (owner_character->byte_607 >= 4) {
+                        PACKET(p556, spawn_params[0]+20.0, spawn_params[1], 5);
                         SPAWN(813, 1, p556);
-                        PACKET(p556, params_340[0]-20.0, params_340[1], 5);
+                        PACKET(p556, spawn_params[0]-20.0, spawn_params[1], 5);
                         SPAWN(813, 1, p556);
                     }
                 }
             } else {
                 MOVE();
                 if (sequence_time%5 == 0) {
-                    PACKET(p168, params_340[0], 0, 2);
+                    PACKET(p168, spawn_params[0], 0, 2);
                     SPAWN(813, 1, p168);
                 }
                 if (sequence_time%2 == 0) {
@@ -513,7 +513,7 @@ void IkuObjectUpdateView::update_action_state()
             STEP();
             break;
         case 4:
-            params_340[1] *= D(0.9f);
+            spawn_params[1] *= D(0.9f);
             MOVE();
             scale_x += D(0.1f);
             scale_y *= D(0.9f);
@@ -542,7 +542,7 @@ void IkuObjectUpdateView::update_action_state()
             advance_phase(1);
             MOVE();
             if (sequence_time%5 == 0) {
-                PACKET(p48, params_340[0], 0, 2);
+                PACKET(p48, spawn_params[0], 0, 2);
                 SPAWN(813, 1, p48);
             }
             if (sequence_time%10 == 0) {
@@ -566,11 +566,11 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (owner_348->current_action != 505) {
+            if (owner_character->current_action != 505) {
                 retire();
                 return;
             }
-            if ((owner_348->sequence_index == 0 && owner_348->frame_index >= 13) || (owner_348->sequence_index == 1 && owner_348->frame_index >= 7)) {
+            if ((owner_character->sequence_index == 0 && owner_character->frame_index >= 13) || (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
                 word_366 = 1;
                 remaining_hits = 0;
             } else {
@@ -598,11 +598,11 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (owner_348->current_action != 505) {
+            if (owner_character->current_action != 505) {
                 retire();
                 return;
             }
-            if ((owner_348->sequence_index == 1 && owner_348->frame_index >= 13) || (owner_348->sequence_index == 1 && owner_348->frame_index >= 7)) {
+            if ((owner_character->sequence_index == 1 && owner_character->frame_index >= 13) || (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
                 word_366 = 1;
                 remaining_hits = 0;
             } else {
@@ -627,8 +627,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 2:
             MOVE();
-            params_340[1] -= 0.5;
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] -= 0.5;
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += field_374;
             SCALE(scale_x+D(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
@@ -640,11 +640,11 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (owner_348->current_action != 506) {
+            if (owner_character->current_action != 506) {
                 retire();
                 return;
             }
-            if ((owner_348->sequence_index == 0 && owner_348->frame_index >= 13) || (owner_348->sequence_index == 1 && owner_348->frame_index >= 7)) {
+            if ((owner_character->sequence_index == 0 && owner_character->frame_index >= 13) || (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
                 word_366 = 1;
                 remaining_hits = 0;
             } else {
@@ -672,11 +672,11 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (owner_348->current_action != 506) {
+            if (owner_character->current_action != 506) {
                 retire();
                 return;
             }
-            if ((owner_348->sequence_index == 1 && owner_348->frame_index >= 13) || (owner_348->sequence_index == 1 && owner_348->frame_index >= 7)) {
+            if ((owner_character->sequence_index == 1 && owner_character->frame_index >= 13) || (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
                 word_366 = 1;
                 remaining_hits = 0;
             } else {
@@ -726,7 +726,7 @@ void IkuObjectUpdateView::update_action_state()
                 }
                 rotation_z += 38.0;
                 advance_six(0);
-                if (collision_result != 0 || sequence_time >= (owner_348->byte_609+6)*10) {
+                if (collision_result != 0 || sequence_time >= (owner_character->byte_609+6)*10) {
                     for (int angle = 0; angle < 360; angle += 60) {
                         PACKET(p456, angle+30.0+RND(30), 20, 2);
                         if (p456[0] >= 0.0 && p456[0] <= 180.0f) {
@@ -750,8 +750,8 @@ void IkuObjectUpdateView::update_action_state()
                         }
                     }
                 }
-                params_340[1] -= 0.5;
-                if (params_340[1] <= 1.5f) params_340[1] = 1.5f;
+                spawn_params[1] -= 0.5;
+                if (spawn_params[1] <= 1.5f) spawn_params[1] = 1.5f;
                 MOVE();
                 STEP();
                 break;
@@ -764,8 +764,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 2:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += field_374;
             SCALE(scale_x+D(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
@@ -774,10 +774,10 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 3:
             rotation_z -= 25.0;
-            if (related_34c) {
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
-                if (related_34c->sequence_index == 0 || related_34c->sequence_index == 6) {
+            if (parent_object) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                if (parent_object->sequence_index == 0 || parent_object->sequence_index == 6) {
                     if (sequence_time%10 == 0) {
                         PACKET(p144, rotation_z, 0, 4);
                         SPAWN(816, 1, p144);
@@ -797,8 +797,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 5:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += field_374;
             SCALE(scale_x+D(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
@@ -865,8 +865,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 4:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*D(0.2f);
             SCALE(scale_x*D(0.99f));
@@ -879,7 +879,7 @@ void IkuObjectUpdateView::update_action_state()
             scale_x *= D(0.95f);
             scale_y += 0.5;
             if (scale_x <= 0.01f && word_364 == 0) {
-                PACKET(p264, 0, params_340[1], 8);
+                PACKET(p264, 0, spawn_params[1], 8);
                 SPAWN(817, 1, p264);
                 {
                     retire();
@@ -907,7 +907,7 @@ void IkuObjectUpdateView::update_action_state()
                         SPAWN(817, -1, p568);
                     }
                 }
-                owner_348->dispatch_character_wave_handle(13);
+                owner_character->dispatch_character_wave_handle(13);
                 return;
             }
             break;
@@ -932,12 +932,12 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (sequence_time >= owner_348->byte_60a*40+180 || (owner_348->field_6c0 == 0 && params_340[1] == 0.0) || (owner_348->field_6c4 == 0 && params_340[1] == 1.0)) {
+            if (sequence_time >= owner_character->byte_60a*40+180 || (owner_character->field_6c0 == 0 && spawn_params[1] == 0.0) || (owner_character->field_6c4 == 0 && spawn_params[1] == 1.0)) {
                 PACKET(p444, 0, 0, 6);
-                if (params_340[1] == 0.0) {
+                if (spawn_params[1] == 0.0) {
                     spawn_unparented(817, opponent->position_x, 640, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p444), 3);
                 } else {
-                    spawn_unparented(817, owner_348->position_x, 640, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p444), 3);
+                    spawn_unparented(817, owner_character->position_x, 640, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p444), 3);
                 }
                 {
                     retire();
@@ -948,7 +948,7 @@ void IkuObjectUpdateView::update_action_state()
         case 9:
             if (color_alpha <= 245) color_alpha += 10;
             else color_alpha = 255;
-            if (related_34c == 0) {
+            if (parent_object == 0) {
                 retire();
                 return;
             }
@@ -966,21 +966,21 @@ void IkuObjectUpdateView::update_action_state()
         case 0:
             if (sequence_time == 12) {
                 turn_heading(0, 360, 100);
-                if (owner_348->byte_60b <= 1) {
-                    if (params_340[0] > 30.0) params_340[0] = 30;
-                    if (params_340[0] < -30.0) params_340[0] = -30;
-                } else if (owner_348->byte_60b <= 3) {
-                    if (params_340[0] > 45.0f) params_340[0] = 45;
-                    if (params_340[0] < -45.0f) params_340[0] = -45;
+                if (owner_character->byte_60b <= 1) {
+                    if (spawn_params[0] > 30.0) spawn_params[0] = 30;
+                    if (spawn_params[0] < -30.0) spawn_params[0] = -30;
+                } else if (owner_character->byte_60b <= 3) {
+                    if (spawn_params[0] > 45.0f) spawn_params[0] = 45;
+                    if (spawn_params[0] < -45.0f) spawn_params[0] = -45;
                 } else {
-                    if (params_340[0] > 60.0) params_340[0] = 60;
-                    if (params_340[0] < -60.0) params_340[0] = -60;
+                    if (spawn_params[0] > 60.0) spawn_params[0] = 60;
+                    if (spawn_params[0] < -60.0) spawn_params[0] = -60;
                 }
-                params_340[1] = 25;
+                spawn_params[1] = 25;
                 MOVE();
                 remaining_hits = 1;
             }
-            if (sequence_time >= 12 && owner_348->byte_60b >= 4 && velocity_y < 0.0 && position_y <= 0.0) {
+            if (sequence_time >= 12 && owner_character->byte_60b >= 4 && velocity_y < 0.0 && position_y <= 0.0) {
                 velocity_y = -velocity_y;
                 velocity_x *= 0.5;
             }
@@ -1011,10 +1011,10 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 1:
-            if (related_34c != 0) {
-                position_x = RND(60)+related_34c->position_x-30.0;
-                position_y = RND(60)+related_34c->position_y-30.0;
-                if (sequence_time%3 == 0 && related_34c->sequence_time >= 12) {
+            if (parent_object != 0) {
+                position_x = RND(60)+parent_object->position_x-30.0;
+                position_y = RND(60)+parent_object->position_y-30.0;
+                if (sequence_time%3 == 0 && parent_object->sequence_time >= 12) {
                     PACKET(p120, RND(360), RND(7)+4.0, 2);
                     SPAWN(818, 1, p120);
                 }
@@ -1033,7 +1033,7 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 2:
-            params_340[1] *= D(0.9f);
+            spawn_params[1] *= D(0.9f);
             MOVE();
             if (sequence_time >= 25) {
                 if (color_alpha >= 5) {
@@ -1094,14 +1094,14 @@ void IkuObjectUpdateView::update_action_state()
                     return;
                 }
                 SCALE(scale_x+D(0.005f));
-                if (related_34c) {
+                if (parent_object) {
                     if (sequence_time%60 == 0) {
                         PACKET(p216, 0, 0, 1);
                         spawn_parented(823, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p216), 3);
                     }
-                    position_x = lookup_orientation_cosine_quantized_abs(-related_34c->rotation_z)*50.0*related_34c->scale_x*facing*params_340[1]+related_34c->position_x;
-                    position_y = lookup_orientation_sine_quantized_abs(-related_34c->rotation_z)*50.0*related_34c->scale_x*params_340[1]+related_34c->position_y;
-                    if (related_34c->remaining_hits > 0) {
+                    position_x = lookup_orientation_cosine_quantized_abs(-parent_object->rotation_z)*50.0*parent_object->scale_x*facing*spawn_params[1]+parent_object->position_x;
+                    position_y = lookup_orientation_sine_quantized_abs(-parent_object->rotation_z)*50.0*parent_object->scale_x*spawn_params[1]+parent_object->position_y;
+                    if (parent_object->remaining_hits > 0) {
                         if (sequence_time%5 == 0) {
                             PACKET(p408, RND(360), RND(7)+4.0, 3);
                             SPAWN(823, 1, p408);
@@ -1123,12 +1123,12 @@ void IkuObjectUpdateView::update_action_state()
                 break;
             }
         case 1:
-            if (related_34c == 0) {
+            if (parent_object == 0) {
                 retire();
                 return;
             }
-            position_x = related_34c->position_x;
-            position_y = related_34c->position_y;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
             SCALE(scale_x+D(0.02f));
             if (sequence_time >= 15) {
                 if (color_alpha >= 10) {
@@ -1144,7 +1144,7 @@ void IkuObjectUpdateView::update_action_state()
         case 2:
             {
                 if (emit_repeated(0, 0, 0)) remaining_hits = 0;
-                if (advance_six(10) || sequence_time >= 360 || ((owner_348->current_action == 570 || owner_348->current_action == 571 || owner_348->current_action == 572 || owner_348->current_action == 573) && owner_348->frame_index == 0 && owner_348->sequence_index == 0)) remaining_hits = 0;
+                if (advance_six(10) || sequence_time >= 360 || ((owner_character->current_action == 570 || owner_character->current_action == 571 || owner_character->current_action == 572 || owner_character->current_action == 573) && owner_character->frame_index == 0 && owner_character->sequence_index == 0)) remaining_hits = 0;
                 if (collision_result != 0) {
                     if (word_364 <= 10) {
                         ++word_364;
@@ -1170,7 +1170,7 @@ void IkuObjectUpdateView::update_action_state()
                         }
                     }
                 } else {
-                    rotation_z += params_340[0];
+                    rotation_z += spawn_params[0];
                     scale_x += D(0.05f);
                     if (scale_x >= 5.0f) scale_x = 5;
                     publish_bounds(static_cast<int>(scale_x*-50.0), 10, static_cast<int>(scale_x*50.0), -10, static_cast<short>(rotation_z), 0, 0);
@@ -1179,7 +1179,7 @@ void IkuObjectUpdateView::update_action_state()
                 break;
             }
         case 3:
-            params_340[1] *= D(0.9f);
+            spawn_params[1] *= D(0.9f);
             MOVE();
             SCALE(scale_x*D(0.9f));
             if (sequence_time >= 25) {
@@ -1204,10 +1204,10 @@ void IkuObjectUpdateView::update_action_state()
         }
         switch (sequence_index) {
         case 0:
-            params_340[1] -= 1.0;
-            if (params_340[1] < 1.0f) {
-                params_340[1] = 1;
-                owner_348->dispatch_character_wave_handle(2);
+            spawn_params[1] -= 1.0;
+            if (spawn_params[1] < 1.0f) {
+                spawn_params[1] = 1;
+                owner_character->dispatch_character_wave_handle(2);
                 p492[1] = 0;
                 p492[2] = 1;
                 for (int angle = 0; angle < 360; angle += 45) {
@@ -1216,7 +1216,7 @@ void IkuObjectUpdateView::update_action_state()
                 }
                 p492[2] = 4;
                 SPAWN(850, 1, p492);
-                owner_348->dispatch_character_wave_handle(51);
+                owner_character->dispatch_character_wave_handle(51);
                 {
                     retire();
                     return;
@@ -1244,14 +1244,14 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 1:
             {
-                if (params_340[1] < 1.0f) params_340[1] = 1;
-                params_340[1] = (1.0-field_378)*250.0;
+                if (spawn_params[1] < 1.0f) spawn_params[1] = 1;
+                spawn_params[1] = (1.0-field_378)*250.0;
                 field_378 *= D(0.96f);
-                params_340[0] += 4.0;
+                spawn_params[0] += 4.0;
                 advance_six(0);
                 advance_phase(2);
-                position_x = lookup_orientation_cosine_quantized_abs(-params_340[0])*params_340[1]*facing+field_370;
-                position_y = lookup_orientation_sine_quantized_abs(-params_340[0])*params_340[1]+field_374;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*facing+field_370;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+field_374;
                 if (sequence_time < 60 && remaining_hits > 0) break;
                 select_sequence(2);
                 for (int n = 0; n < 6; ++n) {
@@ -1266,7 +1266,7 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 3:
             MOVE();
-            params_340[1] *= D(0.95f);
+            spawn_params[1] *= D(0.95f);
             if (sequence_time >= 15) {
                 SCALE(scale_x*D(0.99f));
                 if (color_alpha >= 10) {
@@ -1314,16 +1314,16 @@ void IkuObjectUpdateView::update_action_state()
         if (ENTRY(3)) retire();
         return;
     case 851:
-        if (collision_result == 5 || owner_348->current_action != 601) {
+        if (collision_result == 5 || owner_character->current_action != 601) {
             retire();
             return;
         }
         position_relative(130, 125);
-        if (sequence_index == 1 && owner_348->frame_index >= 12) {
+        if (sequence_index == 1 && owner_character->frame_index >= 12) {
             select_sequence(2);
             return;
         }
-        if (owner_348->hit_stop > 0 && sequence_index <= 1) return;
+        if (owner_character->hit_stop > 0 && sequence_index <= 1) return;
         if (advance_frame()) retire();
         return;
     case 852:
@@ -1344,14 +1344,14 @@ void IkuObjectUpdateView::update_action_state()
                 break;
             }
         case 1:
-            if (owner_348->current_action != 602) {
+            if (owner_character->current_action != 602) {
                 retire();
                 return;
             }
             field_370 -= 120.0;
             if (field_370 < 0.0) field_370 = 0;
-            position_y = owner_348->position_y+320.0+field_370;
-            position_x = owner_348->position_x;
+            position_y = owner_character->position_y+320.0+field_370;
+            position_x = owner_character->position_x;
             advance_six(0);
             if (sequence_time >= 20) {
                 scale_x *= D(0.95f);
@@ -1359,15 +1359,15 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 2:
-            if (owner_348->current_action != 602) {
+            if (owner_character->current_action != 602) {
                 retire();
                 return;
             }
-            if (owner_348->sequence_index <= 1) {
+            if (owner_character->sequence_index <= 1) {
                 advance_six(0);
                 advance_phase(0);
-                position_y = owner_348->position_y;
-                position_x = owner_348->position_x;
+                position_y = owner_character->position_y;
+                position_x = owner_character->position_x;
                 if (collision_result != 0 && ++word_364 >= 5) {
                     word_364 = 0;
                     remaining_hits = 1;
@@ -1376,19 +1376,19 @@ void IkuObjectUpdateView::update_action_state()
             } else COLORFADE(15);
             break;
         case 3:
-            if (owner_348->current_action != 602) {
+            if (owner_character->current_action != 602) {
                 retire();
                 return;
             }
-            if (owner_348->sequence_index <= 1) {
-                position_y = owner_348->position_y;
-                position_x = owner_348->position_x;
+            if (owner_character->sequence_index <= 1) {
+                position_y = owner_character->position_y;
+                position_x = owner_character->position_x;
             } else COLORFADE(15);
             break;
         case 4:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*D(0.2f);
             SCALE(scale_x*D(0.99f));
@@ -1428,7 +1428,7 @@ void IkuObjectUpdateView::update_action_state()
         }
         switch (sequence_index) {
         case 0:
-            if (word_364 <= 1 && owner_348->health <= 0) word_364 = 2;
+            if (word_364 <= 1 && owner_character->health <= 0) word_364 = 2;
             if (word_364 == 0) {
                 SCALE(scale_x+D(0.1f));
                 if (scale_x >= 1.0) {
@@ -1464,13 +1464,13 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 1:
             scale_x *= D(0.99f);
-            if (owner_348->current_action != 603) {
+            if (owner_character->current_action != 603) {
                 retire();
                 return;
             }
-            if (owner_348->sequence_index <= 1) {
-                position_x = owner_348->position_x;
-                position_y = owner_348->position_y+360.0;
+            if (owner_character->sequence_index <= 1) {
+                position_x = owner_character->position_x;
+                position_y = owner_character->position_y+360.0;
             }
             if (frame_index == 4) {
                 if (color_alpha >= 15) {
@@ -1484,11 +1484,11 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 2:
-            if (related_34c == 0) word_364 = 1;
+            if (parent_object == 0) word_364 = 1;
             else {
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
-                if (related_34c->word_364 == 2) word_364 = 1;
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                if (parent_object->word_364 == 2) word_364 = 1;
             }
             if (word_364 == 0) {
                 if (sequence_time%7 == 0) {
@@ -1498,8 +1498,8 @@ void IkuObjectUpdateView::update_action_state()
                 SCALE((1.0-field_370)+1.0);
                 field_370 *= D(0.9f);
                 publish_bounds(static_cast<int>(scale_x*-80.0), static_cast<int>(scale_x*80.0), static_cast<int>(scale_x*80.0), static_cast<int>(scale_x*-80.0), 0, 0, 0);
-                if (related_34c) {
-                    if (related_34c->word_364 == 1) {
+                if (parent_object) {
+                    if (parent_object->word_364 == 1) {
                         advance_six(0);
                         if (collision_result != 0 && ++word_366 >= 5) {
                             word_366 = 0;
@@ -1521,8 +1521,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 4:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*D(0.2f);
             SCALE(scale_x*D(0.99f));
@@ -1541,7 +1541,7 @@ void IkuObjectUpdateView::update_action_state()
             advance_six(0);
             advance_phase(3);
             if (sequence_time%5 == 0) {
-                PACKET(p324, params_340[0], 0, 2);
+                PACKET(p324, spawn_params[0], 0, 2);
                 SPAWN(856, 1, p324);
             }
             if (sequence_time%2 == 0) {
@@ -1575,7 +1575,7 @@ void IkuObjectUpdateView::update_action_state()
             if (sequence_time <= 5) {
                 remaining_hits = 0;
                 if (sequence_time == 5) {
-                    params_340[0] = -atan2_degrees(opponent->position_y+100.0-position_y, facing*(opponent->position_x-position_x));
+                    spawn_params[0] = -atan2_degrees(opponent->position_y+100.0-position_y, facing*(opponent->position_x-position_x));
                     remaining_hits = 1;
                     PACKET(p276, RND(360), 0, 1);
                     SPAWN(856, 1, p276);
@@ -1583,7 +1583,7 @@ void IkuObjectUpdateView::update_action_state()
             } else {
                 MOVE();
                 if (sequence_time%5 == 0) {
-                    PACKET(p252, params_340[0], 0, 2);
+                    PACKET(p252, spawn_params[0], 0, 2);
                     SPAWN(856, 1, p252);
                 }
                 if (sequence_time%2 == 0) {
@@ -1603,7 +1603,7 @@ void IkuObjectUpdateView::update_action_state()
             STEP();
             break;
         case 4:
-            params_340[1] *= D(0.9f);
+            spawn_params[1] *= D(0.9f);
             MOVE();
             scale_x += D(0.1f);
             scale_y *= D(0.9f);
@@ -1647,9 +1647,9 @@ void IkuObjectUpdateView::update_action_state()
         switch (sequence_index) {
         case 0:
             {
-                position_y = owner_348->position_y;
-                position_x = owner_348->position_x;
-                if (owner_348->word_7b0 <= 0) word_364 = 1;
+                position_y = owner_character->position_y;
+                position_x = owner_character->position_x;
+                if (owner_character->word_7b0 <= 0) word_364 = 1;
                 if (word_364 == 1) FADEGT(10, 10);
                 else {
                     if (sequence_time%10 == 0) {
@@ -1660,7 +1660,7 @@ void IkuObjectUpdateView::update_action_state()
                             spawn_unparented(857, position_x, position_y+100.0, static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned*>(p432), 3);
                         }
                     }
-                    if (owner_348->position_y == owner_348->stage_surface_height()) {
+                    if (owner_character->position_y == owner_character->stage_surface_height()) {
                         if (color_alpha <= 245) color_alpha += 10;
                         else color_alpha = 255;
                         if (sequence_time%60 == 0) {
@@ -1680,8 +1680,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 1:
             {
-                position_x = owner_348->position_x;
-                position_y = owner_348->position_y+100.0;
+                position_x = owner_character->position_x;
+                position_y = owner_character->position_y+100.0;
                 rotation_z += 15.0;
                 SCALE(scale_x+D(0.05f));
                 FADEGT(15, 15);
@@ -1691,10 +1691,10 @@ void IkuObjectUpdateView::update_action_state()
         if (advance_frame()) retire();
         return;
     case 859:
-        if (owner_348->health <= 0 && word_364 == 0) word_364 = 1;
+        if (owner_character->health <= 0 && word_364 == 0) word_364 = 1;
         switch (sequence_index) {
         case 1:
-            if (owner_348->current_action != 609 && word_364 == 0) word_364 = 1;
+            if (owner_character->current_action != 609 && word_364 == 0) word_364 = 1;
             if (word_364 == 1) {
                 SCALE(scale_x*D(0.9f));
                 if (color_alpha >= 10) {
@@ -1713,7 +1713,7 @@ void IkuObjectUpdateView::update_action_state()
         case 2:
             position_relative(0, 100);
             ++word_368;
-            if (word_364 < 2 && (word_368 >= 300 || owner_348->health <= 0 || opponent->health <= 0 || (owner_348->current_action >= 600 && owner_348->current_action <= 689 && (owner_348->current_action != 609 || owner_348->sequence_index < 1)))) {
+            if (word_364 < 2 && (word_368 >= 300 || owner_character->health <= 0 || opponent->health <= 0 || (owner_character->current_action >= 600 && owner_character->current_action <= 689 && (owner_character->current_action != 609 || owner_character->sequence_index < 1)))) {
                 word_364 = 2;
                 remaining_hits = 0;
             }
@@ -1744,7 +1744,7 @@ void IkuObjectUpdateView::update_action_state()
                 scale_y = scale_x;
                 remaining_hits = 0;
                 if (++word_36a >= 40) {
-                    owner_348->dispatch_character_wave_handle(0);
+                    owner_character->dispatch_character_wave_handle(0);
                     word_36a = 0;
                     word_364 = 0;
                     word_366 = 0;
@@ -1773,19 +1773,19 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 3:
-            if (word_364 <= 1 && related_34c) {
-                if (related_34c->word_364 == 2) {
+            if (word_364 <= 1 && parent_object) {
+                if (parent_object->word_364 == 2) {
                     word_364 = 2;
                     return;
                 }
-                position_x = related_34c->position_x;
+                position_x = parent_object->position_x;
                 position_y = stage_surface_height();
-                if (related_34c->position_y >= 150.0f) {
+                if (parent_object->position_y >= 150.0f) {
                     SCALE(1.0);
-                    if (related_34c->position_y <= 405.0) color_alpha = static_cast<unsigned char>(405.0-related_34c->position_y);
+                    if (parent_object->position_y <= 405.0) color_alpha = static_cast<unsigned char>(405.0-parent_object->position_y);
                     else color_alpha = 0;
                 } else {
-                    SCALE((150.0-related_34c->position_y)/150.0+1.0);
+                    SCALE((150.0-parent_object->position_y)/150.0+1.0);
                     color_alpha = 255;
                 }
             }
@@ -1802,7 +1802,7 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 4:
             MOVE();
-            params_340[1] *= D(0.98f);
+            spawn_params[1] *= D(0.98f);
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
                 retire();
                 return;
@@ -1820,12 +1820,12 @@ void IkuObjectUpdateView::update_action_state()
             STEP();
             break;
         case 5:
-            if (related_34c == 0 || related_34c->word_364 != 0) {
+            if (parent_object == 0 || parent_object->word_364 != 0) {
                 retire();
                 return;
             }
-            position_x = related_34c->position_x;
-            position_y = related_34c->position_y;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
             if (frame_timer == 0 && frame_index == 4) rotation_z = RND(360);
             break;
         case 6:
@@ -1859,10 +1859,10 @@ void IkuObjectUpdateView::update_action_state()
             SCALE(scale_x+D(0.05f));
             break;
         case 9:
-            if (related_34c != 0) {
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
-                if (related_34c->word_364 != 0) word_364 = 1;
+            if (parent_object != 0) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                if (parent_object->word_364 != 0) word_364 = 1;
             } else word_364 = 1;
             if (word_364 == 0) {
                 if (color_alpha <= 250) color_alpha += 5;
@@ -1900,12 +1900,12 @@ void IkuObjectUpdateView::update_action_state()
                     float radius = sqrt_float_value(dx*dx+dy*dy);
                     velocity_x = (dx*2.0+facing*dy*7.0)/radius;
                     velocity_y = (dy*2.0-dx*facing*7.0)/radius;
-                    params_340[0] = -atan2_degrees(velocity_y, facing*velocity_x);
+                    spawn_params[0] = -atan2_degrees(velocity_y, facing*velocity_x);
                 }
                 advance_six(0);
                 advance_phase(3);
                 if (sequence_time >= 8 && sequence_time%8 == 0) {
-                    PACKET(p180, params_340[0], 0, 2);
+                    PACKET(p180, spawn_params[0], 0, 2);
                     SPAWN(860, 1, p180);
                 }
                 if (sequence_time >= 300) {
@@ -1936,7 +1936,7 @@ void IkuObjectUpdateView::update_action_state()
             if (sequence_time >= 0) WARMCOLOR(10);
             break;
         case 3:
-            params_340[1] *= D(0.9f);
+            spawn_params[1] *= D(0.9f);
             MOVE();
             if (sequence_time >= 10) {
                 SCALE(scale_x*D(0.98f));
@@ -1962,9 +1962,9 @@ void IkuObjectUpdateView::update_action_state()
                 SCALE(static_cast<float>(RND(10)*D(0.1f))+2.0);
             }
             if (word_364 <= 1) {
-                if ((owner_348->current_action == 610 || owner_348->current_action == 660) && owner_348->sequence_index <= 1) {
-                    position_x = owner_348->position_x;
-                    position_y = owner_348->position_y+275.0;
+                if ((owner_character->current_action == 610 || owner_character->current_action == 660) && owner_character->sequence_index <= 1) {
+                    position_x = owner_character->position_x;
+                    position_y = owner_character->position_y+275.0;
                 } else word_364 = 2;
             }
             if (word_364 == 2) {
@@ -2004,8 +2004,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 1:
             {
-                position_x = owner_348->position_x;
-                position_y = owner_348->position_y+100.0;
+                position_x = owner_character->position_x;
+                position_y = owner_character->position_y+100.0;
                 if (sequence_time == 2) SCALE(1.0);
                 if (sequence_time > 30) {
                     FADE(5, 5);
@@ -2019,8 +2019,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 2:
             {
-                position_x = owner_348->position_x;
-                position_y = owner_348->position_y+100.0;
+                position_x = owner_character->position_x;
+                position_y = owner_character->position_y+100.0;
                 if (sequence_time > 10) {
                     FADE(5, 5);
                     if (color_red >= 5) {
@@ -2039,13 +2039,13 @@ void IkuObjectUpdateView::update_action_state()
         case 4:
             {
                 if (word_364 == 0) {
-                    position_x = facing*166+owner_348->position_x;
-                    position_y = owner_348->position_y+137.0;
-                    if (owner_348->current_action != 408) {
+                    position_x = facing*166+owner_character->position_x;
+                    position_y = owner_character->position_y+137.0;
+                    if (owner_character->current_action != 408) {
                         retire();
                         return;
                     }
-                    if (owner_348->frame_index >= 8) {
+                    if (owner_character->frame_index >= 8) {
                         word_364 = 1;
                         SCALE(1.5);
                         return;
@@ -2062,8 +2062,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 5:
             {
-                position_x = facing*166+owner_348->position_x;
-                position_y = owner_348->position_y+137.0;
+                position_x = facing*166+owner_character->position_x;
+                position_y = owner_character->position_y+137.0;
                 if (sequence_time >= 6) {
                     SCALE(scale_x*D(0.85f));
                     if (scale_x <= 0.01) {
@@ -2071,7 +2071,7 @@ void IkuObjectUpdateView::update_action_state()
                         return;
                     }
                 }
-                if (owner_348->current_action != 408 && owner_348->current_action != 322) {
+                if (owner_character->current_action != 408 && owner_character->current_action != 322) {
                     retire();
                     return;
                 }
@@ -2080,9 +2080,9 @@ void IkuObjectUpdateView::update_action_state()
         case 6:
             {
                 if (word_364 == 1) {
-                    position_x = facing*96+owner_348->position_x;
-                    position_y = owner_348->position_y+129.0;
-                    if (owner_348->current_action != 300 || owner_348->frame_index >= 6) word_364 = 1;
+                    position_x = facing*96+owner_character->position_x;
+                    position_y = owner_character->position_y+129.0;
+                    if (owner_character->current_action != 300 || owner_character->frame_index >= 6) word_364 = 1;
                 } else {
                     SCALE(scale_x*D(0.95f));
                     if (color_alpha >= 15) {
@@ -2100,19 +2100,19 @@ void IkuObjectUpdateView::update_action_state()
         if (advance_frame()) retire();
         return;
     case 900:
-        if (owner_348->health <= 0 && word_364 == 0) word_364 = 1;
+        if (owner_character->health <= 0 && word_364 == 0) word_364 = 1;
         switch (sequence_index) {
         case 0:
             {
                 SCALE(scale_x+D(0.005f));
-                if (related_34c) {
+                if (parent_object) {
                     if (sequence_time%60 == 0) {
                         PACKET(p156, 0, 0, 1);
                         spawn_parented(900, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p156), 3);
                     }
-                    position_x = lookup_orientation_cosine_quantized_abs(-related_34c->rotation_z)*50.0*related_34c->scale_x*facing*params_340[1]+related_34c->position_x;
-                    position_y = lookup_orientation_sine_quantized_abs(-related_34c->rotation_z)*50.0*related_34c->scale_x*params_340[1]+related_34c->position_y;
-                    if (related_34c->remaining_hits == 0) {
+                    position_x = lookup_orientation_cosine_quantized_abs(-parent_object->rotation_z)*50.0*parent_object->scale_x*facing*spawn_params[1]+parent_object->position_x;
+                    position_y = lookup_orientation_sine_quantized_abs(-parent_object->rotation_z)*50.0*parent_object->scale_x*spawn_params[1]+parent_object->position_y;
+                    if (parent_object->remaining_hits == 0) {
                         SCALE(scale_x*D(0.9f));
                         if (scale_x <= 0.5f) {
                             if (color_alpha >= 10) {
@@ -2130,7 +2130,7 @@ void IkuObjectUpdateView::update_action_state()
                             SPAWN(900, 1, p132);
                         }
                         if (sequence_time%10 == 0 && g_battle_difficulty == 3) {
-                            PACKET(p108, related_34c->rotation_z+90.0, 0, 7);
+                            PACKET(p108, parent_object->rotation_z+90.0, 0, 7);
                             SPAWN(900, 1, p108);
                         }
                     }
@@ -2150,12 +2150,12 @@ void IkuObjectUpdateView::update_action_state()
                 break;
             }
         case 1:
-            if (related_34c == 0) {
+            if (parent_object == 0) {
                 retire();
                 return;
             }
-            position_x = related_34c->position_x;
-            position_y = related_34c->position_y;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
             SCALE(scale_x+D(0.02f));
             if (sequence_time >= 15) {
                 if (color_alpha >= 10) {
@@ -2169,7 +2169,7 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 2:
-            rotation_z += params_340[0];
+            rotation_z += spawn_params[0];
             switch (g_battle_difficulty) {
             case 3:
                 scale_x += D(0.05f);
@@ -2190,7 +2190,7 @@ void IkuObjectUpdateView::update_action_state()
             }
             advance_six(0);
             advance_phase(0);
-            if (word_364 == 1 || owner_348->health <= 0) remaining_hits = 0;
+            if (word_364 == 1 || owner_character->health <= 0) remaining_hits = 0;
             publish_bounds(static_cast<int>(scale_x*-50.0), 10, static_cast<int>(scale_x*50.0), -10, static_cast<short>(rotation_z), 0, 0);
             if (collision_result != 0 && remaining_hits > 0 && ++word_366 >= 10) {
                 word_366 = 0;
@@ -2210,11 +2210,11 @@ void IkuObjectUpdateView::update_action_state()
                     }
                 }
             }
-            position_x = lookup_orientation_cosine_quantized_abs(-params_340[1])*(facing*3)+position_x;
-            position_y = lookup_orientation_sine_quantized_abs(-params_340[1])*3.0+position_y;
+            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[1])*(facing*3)+position_x;
+            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[1])*3.0+position_y;
             break;
         case 3:
-            params_340[1] *= D(0.9f);
+            spawn_params[1] *= D(0.9f);
             MOVE();
             SCALE(scale_x*D(0.9f));
             if (sequence_time >= 25) {
@@ -2230,16 +2230,16 @@ void IkuObjectUpdateView::update_action_state()
             STEP();
             break;
         case 4:
-            if (related_34c == 0) {
+            if (parent_object == 0) {
                 retire();
                 return;
             }
-            position_x = related_34c->position_x;
-            position_y = related_34c->position_y;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
             scale_x *= D(0.95f);
             break;
         case 5:
-            if (owner_348->current_action != 710 && word_364 == 0) word_364 = 1;
+            if (owner_character->current_action != 710 && word_364 == 0) word_364 = 1;
             if (word_364 == 1) {
                 SCALE(scale_x*D(0.9f));
                 if (color_alpha >= 10) {
@@ -2299,11 +2299,11 @@ void IkuObjectUpdateView::update_action_state()
         }
         switch (sequence_index) {
         case 0:
-            if (owner_348->health <= 0) {
+            if (owner_character->health <= 0) {
                 retire();
                 return;
             }
-            if (params_340[1] == 0.0) {
+            if (spawn_params[1] == 0.0) {
                 int limit, period;
                 switch (g_battle_difficulty) {
                 case 3:
@@ -2333,7 +2333,7 @@ void IkuObjectUpdateView::update_action_state()
                     spawn_unparented(910, opponent->position_x, opponent->stage_surface_height(), static_cast<unsigned char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)), 1, reinterpret_cast<const unsigned*>(p84), 3);
                 }
             }
-            if (params_340[1] == 1.0) {
+            if (spawn_params[1] == 1.0) {
                 int limit, period;
                 switch (g_battle_difficulty) {
                 case 3:
@@ -2363,7 +2363,7 @@ void IkuObjectUpdateView::update_action_state()
                     spawn_unparented(910, RND(600)+position_x-300.0, stage_surface_height(), static_cast<unsigned char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)), 1, reinterpret_cast<const unsigned*>(p60), 3);
                 }
             }
-            if (params_340[1] == 2.0f) {
+            if (spawn_params[1] == 2.0f) {
                 int limit, period;
                 switch (g_battle_difficulty) {
                 case 3:
@@ -2432,8 +2432,8 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 3:
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*D(0.2f);
             SCALE(scale_x*D(0.99f));
@@ -2443,7 +2443,7 @@ void IkuObjectUpdateView::update_action_state()
             position_y *= D(0.85f);
             scale_x *= D(0.99f);
             scale_y *= D(0.95f);
-            if (static_cast<double>(sequence_time) >= params_340[1]) {
+            if (static_cast<double>(sequence_time) >= spawn_params[1]) {
                 retire();
                 PACKET(p580, 0, 0, 5);
                 spawn_unparented(910, position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p580), 3);
@@ -2465,7 +2465,7 @@ void IkuObjectUpdateView::update_action_state()
                         SPAWN(910, 1, p580);
                     }
                 }
-                owner_348->dispatch_character_wave_handle(13);
+                owner_character->dispatch_character_wave_handle(13);
                 return;
             }
             break;
@@ -2488,18 +2488,18 @@ void IkuObjectUpdateView::update_action_state()
         case 6:
             if (color_alpha <= 245) color_alpha += 10;
             else color_alpha = 255;
-            if (related_34c == 0) {
+            if (parent_object == 0) {
                 retire();
                 return;
             }
             SCALE(scale_x+D(0.02f));
             break;
         case 7:
-            if (owner_348->health <= 0 && word_364 == 0) word_364 = 1;
+            if (owner_character->health <= 0 && word_364 == 0) word_364 = 1;
             if (sequence_time >= 60) word_364 = 1;
             MOVE();
-            params_340[1] *= D(0.9f);
-            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            spawn_params[1] *= D(0.9f);
+            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
                 retire();
                 return;
@@ -2520,10 +2520,10 @@ void IkuObjectUpdateView::update_action_state()
         if (ENTRY(2)) retire();
         return;
     case 920:
-        if (owner_348->health <= 0 && word_364 == 0) word_364 = 1;
+        if (owner_character->health <= 0 && word_364 == 0) word_364 = 1;
         switch (sequence_index) {
         case 1:
-            if (owner_348->current_action != 730 && word_364 == 0) word_364 = 1;
+            if (owner_character->current_action != 730 && word_364 == 0) word_364 = 1;
             if (word_364 == 1) {
                 SCALE(scale_x*D(0.9f));
                 if (color_alpha >= 10) {
@@ -2540,7 +2540,7 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 2:
-            if (owner_348->current_action == 730) position_relative(0, 100);
+            if (owner_character->current_action == 730) position_relative(0, 100);
             else word_364 = 1;
             if (word_364 == 0) {
                 if (sequence_time%4 == 0) {
@@ -2584,7 +2584,7 @@ void IkuObjectUpdateView::update_action_state()
                     lifetime = 360;
                     break;
                 }
-                if (static_cast<float>(word_366+sequence_time) >= lifetime || owner_348->current_action != 730) word_364 = 1;
+                if (static_cast<float>(word_366+sequence_time) >= lifetime || owner_character->current_action != 730) word_364 = 1;
             } else {
                 remaining_hits = 0;
                 SCALE(scale_x*D(0.95f));
@@ -2608,26 +2608,26 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-            } else if (related_34c) {
-                if (related_34c->word_364 == 1) {
+            } else if (parent_object) {
+                if (parent_object->word_364 == 1) {
                     word_364 = 1;
                     return;
                 }
-                position_x = related_34c->position_x;
+                position_x = parent_object->position_x;
                 position_y = stage_surface_height();
-                if (related_34c->position_y >= 150.0f) {
+                if (parent_object->position_y >= 150.0f) {
                     SCALE(1.0);
-                    if (related_34c->position_y <= 405.0) color_alpha = static_cast<unsigned char>(405.0-related_34c->position_y);
+                    if (parent_object->position_y <= 405.0) color_alpha = static_cast<unsigned char>(405.0-parent_object->position_y);
                     else color_alpha = 0;
                 } else {
-                    SCALE((150.0-related_34c->position_y)/150.0+1.0);
+                    SCALE((150.0-parent_object->position_y)/150.0+1.0);
                     color_alpha = 255;
                 }
             }
             break;
         case 4:
             MOVE();
-            params_340[1] *= D(0.98f);
+            spawn_params[1] *= D(0.98f);
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
                 retire();
                 return;
@@ -2645,12 +2645,12 @@ void IkuObjectUpdateView::update_action_state()
             STEP();
             break;
         case 5:
-            if (related_34c == 0 || related_34c->word_364 != 0) {
+            if (parent_object == 0 || parent_object->word_364 != 0) {
                 retire();
                 return;
             }
-            position_x = related_34c->position_x;
-            position_y = related_34c->position_y;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
             if (frame_timer == 0 && frame_index == 4) rotation_z = RND(360);
             break;
         case 6:
@@ -2684,10 +2684,10 @@ void IkuObjectUpdateView::update_action_state()
             SCALE(scale_x+D(0.05f));
             break;
         case 9:
-            if (related_34c != 0) {
-                position_x = related_34c->position_x;
-                position_y = related_34c->position_y;
-                word_364 = related_34c->word_364;
+            if (parent_object != 0) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                word_364 = parent_object->word_364;
             } else word_364 = 1;
             if (word_364 == 0) {
                 if (color_alpha <= 250) color_alpha += 5;
@@ -2711,7 +2711,7 @@ void IkuObjectUpdateView::update_action_state()
         if (ENTRY(9)) retire();
         return;
     case 930:
-        if (owner_348->health <= 0 && word_364 == 0) word_364 = 1;
+        if (owner_character->health <= 0 && word_364 == 0) word_364 = 1;
         switch (sequence_index) {
         case 0:
             MOVE();
@@ -2735,7 +2735,7 @@ void IkuObjectUpdateView::update_action_state()
                 scale_y += D(0.01f);
                 if (scale_y > 0.25f) scale_y = 0.25f;
                 if (sequence_time >= 60) {
-                    owner_348->dispatch_character_wave_handle(1);
+                    owner_character->dispatch_character_wave_handle(1);
                     next_sequence_block();
                     remaining_hits = 1;
                     scale_y = 2;
@@ -2797,18 +2797,18 @@ void IkuObjectUpdateView::update_action_state()
         case 0:
             {
                 field_370 -= 15.0;
-                color_green = owner_348->byte_7b2;
-                color_blue = owner_348->byte_7b2;
+                color_green = owner_character->byte_7b2;
+                color_blue = owner_character->byte_7b2;
                 set_sprite_uv_size(0, field_370);
-                if (owner_348->word_78c > 0) FADE(5, 5);
+                if (owner_character->word_78c > 0) FADE(5, 5);
             }
             break;
         case 1:
         case 2:
             {
-                color_green = owner_348->byte_7b2;
-                color_blue = owner_348->byte_7b2;
-                if (owner_348->word_78c > 0) FADE(5, 5);
+                color_green = owner_character->byte_7b2;
+                color_blue = owner_character->byte_7b2;
+                if (owner_character->word_78c > 0) FADE(5, 5);
                 position_y += 30.0;
                 if (position_y > 800.0) {
                     retire();
@@ -2822,21 +2822,21 @@ void IkuObjectUpdateView::update_action_state()
     case 998:
         rotation_z += 20.0;
         SCALE(scale_x+D(0.05f));
-        if (owner_348->current_action > 153 && owner_348->current_action < 158) {
-            position_x = facing*58+owner_348->position_x;
-            position_y = owner_348->position_y+87.0;
+        if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+            position_x = facing*58+owner_character->position_x;
+            position_y = owner_character->position_y+87.0;
         }
-        if (owner_348->current_action > 149 && owner_348->current_action < 154) {
-            position_x = facing*71+owner_348->position_x;
-            position_y = owner_348->position_y+137.0;
+        if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+            position_x = facing*71+owner_character->position_x;
+            position_y = owner_character->position_y+137.0;
         }
-        if (owner_348->current_action == 158) {
-            position_x = facing*43+owner_348->position_x;
-            position_y = owner_348->position_y+136.0;
+        if (owner_character->current_action == 158) {
+            position_x = facing*43+owner_character->position_x;
+            position_y = owner_character->position_y+136.0;
         }
         if (sequence_index == 1) FADE(10, 10);
         if (advance_frame()) retire();
-        if (ENTRY(1)) owner_348->byte_751 = 0;
+        if (ENTRY(1)) owner_character->byte_751 = 0;
         return;
     }
     return;

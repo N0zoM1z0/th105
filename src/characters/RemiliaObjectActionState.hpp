@@ -105,10 +105,10 @@ public:
     void update_ping_pong_motion();
 
     unsigned char pad_338[0x8];
-    float *params_340;
+    float *spawn_params;
     unsigned char pad_344[0x4];
-    RemiliaUpdateOwnerView *owner_348;
-    RemiliaObjectUpdateView *related_34c;
+    RemiliaUpdateOwnerView *owner_character;
+    RemiliaObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
     short word_364;
     unsigned char pad_366[0xa];
@@ -160,9 +160,9 @@ REMILIA_UPD_CHECK(RemiliaObjectUpdateView, opponent, 0x170);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, collision_result, 0x180);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, remaining_hits, 0x184);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, lifetime_330, 0x330);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, params_340, 0x340);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, owner_348, 0x348);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, related_34c, 0x34c);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, spawn_params, 0x340);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, owner_character, 0x348);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, parent_object, 0x34c);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, word_364, 0x364);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, field_370, 0x370);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, field_374, 0x374);

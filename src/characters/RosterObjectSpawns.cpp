@@ -24,30 +24,30 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
     float x,                                                                  \
     float y,                                                                  \
     signed char facing,                                                       \
-    unsigned char field_33c,                                                  \
+    unsigned char draw_layer,                                                  \
     const unsigned *copied_words,                                             \
     int copied_word_count)                                                    \
 {                                                                             \
     FighterName##Object *object = base_04.acquire_and_link_object();          \
                                                                               \
     void *owner = owner_64;                                                   \
-    object->owner_348 = owner;                                                \
+    object->owner_character = owner;                                                \
     object->state_158.owner_fighter = owner;                                      \
     object->owner_field_000 = owner_field(owner, 0x130);                      \
     object->state_158.action_tree = owner_field(owner, 0x160);            \
                                                                               \
     if (parent != 0) {                                                        \
         FighterName##Object *original_parent = parent;                        \
-        object->parent_34c = original_parent;                                 \
+        object->parent_object = original_parent;                                 \
         parent = object;                                                      \
-        original_parent->child_refs_350.push_back(parent);                    \
+        original_parent->child_objects.push_back(parent);                    \
     }                                                                         \
                                                                               \
     if (copied_word_count > 0) {                                              \
-        object->copied_words_340 = new unsigned[copied_word_count];           \
+        object->spawn_params = new unsigned[copied_word_count];           \
         if (copied_words != 0) {                                              \
             memcpy(                                                           \
-                object->copied_words_340,                                     \
+                object->spawn_params,                                     \
                 copied_words,                                                 \
                 copied_word_count * sizeof(unsigned));                       \
         }                                                                     \
@@ -59,7 +59,7 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
     object->effect_000.facing = facing;                            \
     object->effect_000.position_y = y;                                      \
                                                                               \
-    object->field_33c = field_33c;                                            \
+    object->draw_layer = draw_layer;                                            \
     object->set_action(action_id);                                            \
     return object;                                                            \
 }

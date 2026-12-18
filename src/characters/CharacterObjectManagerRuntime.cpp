@@ -33,10 +33,10 @@ void CharacterObjectManagerBaseRuntime::update_and_prune(
     for (ObjectList::iterator it = linked_objects_54.begin();
          it != linked_objects_54.end();) {
         ((*it)->*method)();
-        if ((*it)->state_000 != 0) {
+        if ((*it)->active != 0) {
             ++it;
         } else {
-            const unsigned &token = (*it)->handle_token_004;
+            const unsigned &token = (*it)->pool_handle;
             pool_04.release_handle(token);
             it = linked_objects_54.erase(it);
         }

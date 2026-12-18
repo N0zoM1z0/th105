@@ -51,10 +51,10 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
-    float *parameters_340;
+    float *spawn_params;
     short field_344;
     unsigned char unknown_346[0x2];
-    unsigned char *owner_348;
+    unsigned char *owner_character;
     unsigned char unknown_34c[0x18];
     short field_364;
     short field_366;
@@ -104,11 +104,11 @@ typedef char CheckSakuyaObject_phase_state_180[
 typedef char CheckSakuyaObject_phase_index_184[
     offsetof(SakuyaObjectEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckSakuyaObject_parameters_340[
-    offsetof(SakuyaObjectEntryView, parameters_340) == 0x340 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckSakuyaObject_field_344[
     offsetof(SakuyaObjectEntryView, field_344) == 0x344 ? 1 : -1];
 typedef char CheckSakuyaObject_owner_348[
-    offsetof(SakuyaObjectEntryView, owner_348) == 0x348 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckSakuyaObject_field_364[
     offsetof(SakuyaObjectEntryView, field_364) == 0x364 ? 1 : -1];
 typedef char CheckSakuyaObject_field_366[

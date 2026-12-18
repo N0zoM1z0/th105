@@ -70,10 +70,10 @@ public:
     unsigned char unknown_185[4];
     unsigned char state_189;
     unsigned char unknown_18a[0x1b6];
-    float *heading_340;
+    float *spawn_params;
     short state_344;
     unsigned char unknown_346[2];
-    unsigned char *fighter_owner_348;
+    unsigned char *owner_character;
     unsigned char unknown_34c[0x18];
     short state_364;
     short state_366;
@@ -117,9 +117,9 @@ typedef char YoumuObjectActionEntry_frame_offset[
 typedef char YoumuObjectActionEntry_phase_offset[
     offsetof(YoumuObjectActionEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char YoumuObjectActionEntry_heading_offset[
-    offsetof(YoumuObjectActionEntryView, heading_340) == 0x340 ? 1 : -1];
+    offsetof(YoumuObjectActionEntryView, spawn_params) == 0x340 ? 1 : -1];
 typedef char YoumuObjectActionEntry_owner_offset[
-    offsetof(YoumuObjectActionEntryView, fighter_owner_348) == 0x348 ? 1 : -1];
+    offsetof(YoumuObjectActionEntryView, owner_character) == 0x348 ? 1 : -1];
 typedef char YoumuObjectActionEntry_state370_offset[
     offsetof(YoumuObjectActionEntryView, state_370) == 0x370 ? 1 : -1];
 typedef char YoumuObjectActionEntry_state384_offset[
@@ -155,28 +155,28 @@ void YoumuObjectActionEntryView::initialize_action_entry()
     switch (current_action) {
     case 800: {
         remaining_hits = 1;
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
             state_378 = static_cast<float>(-atan2_degrees(
                 static_cast<float>((opponent->position_y - sprite_004.position_y) + 100.0),
                 (opponent->position_x - sprite_004.position_x) *
                     static_cast<float>(sprite_004.facing)));
-            if (state_378 > heading_340[4] + 10.0f)
-                state_378 = heading_340[4] + 10.0f;
-            if (state_378 < heading_340[4] - 10.0f)
-                state_378 = heading_340[4] - 10.0f;
-            heading_340[0] = state_378;
+            if (state_378 > spawn_params[4] + 10.0f)
+                state_378 = spawn_params[4] + 10.0f;
+            if (state_378 < spawn_params[4] - 10.0f)
+                state_378 = spawn_params[4] - 10.0f;
+            spawn_params[0] = state_378;
             state_378 = 0.0f;
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
         }
         return;
     }
 
     case 801: {
         remaining_hits = 1;
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
             effect_emitter()->spawn_unparented_related_object(
@@ -193,7 +193,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             static_cast<float>(30 * static_cast<int>(sprite_004.facing));
         state_17c = 0;
         remaining_hits = 1;
-        unsigned char *const owner = fighter_owner_348;
+        unsigned char *const owner = owner_character;
         if (*reinterpret_cast<signed char *>(owner + 0x604) == 0) {
             state_364 = 30;
             velocity_x() = 2.0f;
@@ -213,16 +213,16 @@ void YoumuObjectActionEntryView::initialize_action_entry()
 
     case 811:
         state_17c = 1;
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 812:
         state_17c = 2;
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
     case 813:
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             float const scale = unsigned_random_as_float(50) * 0.01f + 0.5f;
             sprite_004.scale_x = scale;
@@ -231,7 +231,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         if (sequence_index == 1) {
             sprite_004.rotation_z = unsigned_random_as_float(360);
             sprite_004.rotation_x =
-                static_cast<float>(sprite_004.facing) * heading_340[0];
+                static_cast<float>(sprite_004.facing) * spawn_params[0];
             sprite_004.rotation_y = static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(30) + 50));
         }
@@ -239,17 +239,17 @@ void YoumuObjectActionEntryView::initialize_action_entry()
 
     case 815:
         state_17c = 4;
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
             remaining_hits = 1;
         if (sequence_index == 3)
             remaining_hits = 2;
-        velocity_x() = heading_340[0];
-        velocity_y() = heading_340[1];
+        velocity_x() = spawn_params[0];
+        velocity_y() = spawn_params[1];
         return;
 
     case 817: {
-        float const scale = heading_340[3];
+        float const scale = spawn_params[3];
         sprite_004.scale_x = scale;
         sprite_004.scale_y = scale;
         sprite_004.center_x = 220.0f;
@@ -257,9 +257,9 @@ void YoumuObjectActionEntryView::initialize_action_entry()
     }
 
     case 818:
-        sprite_004.rotation_z = heading_340[0];
+        sprite_004.rotation_z = spawn_params[0];
         state_17c = 7;
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             sprite_004.scale_x = 0.5f;
             sprite_004.scale_y = 0.5f;
@@ -281,21 +281,21 @@ void YoumuObjectActionEntryView::initialize_action_entry()
 
     case 820:
         remaining_hits = 1;
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 821:
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
     case 823: {
-        sprite_004.rotation_z = heading_340[0];
+        sprite_004.rotation_z = spawn_params[0];
         state_17c = 11;
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             motion_core()->set_oriented_components_f0_f4(
-                heading_340[0], heading_340[1]);
+                spawn_params[0], spawn_params[1]);
             float payload[3] = {0.0f, 0.0f, 1.0f};
             remaining_hits = 1;
             effect_emitter()->spawn_unparented_related_object(
@@ -320,24 +320,24 @@ void YoumuObjectActionEntryView::initialize_action_entry()
     }
 
     case 848:
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
     case 850:
         sprite_004.scale_x = 2.0f;
         sprite_004.scale_y = 2.0f;
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
     case 851:
         state_344 = 1;
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
     case 852:
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
             state_370 = unsigned_random_as_float(5) + 10.0f;
             float const scaled_random = unsigned_random_as_float(10) * 0.01f;
@@ -347,8 +347,8 @@ void YoumuObjectActionEntryView::initialize_action_entry()
 
     case 853:
         state_344 = 1;
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 2)
             remaining_hits = 1;
         if (sequence_index == 3)
@@ -357,14 +357,14 @@ void YoumuObjectActionEntryView::initialize_action_entry()
 
     case 854:
         state_344 = 1;
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
 
     case 855:
         state_344 = 1;
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
             state_370 = unsigned_random_as_float(5) + 10.0f;
             float const scaled_random = unsigned_random_as_float(10) * 0.01f;
@@ -379,7 +379,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         return;
 
     case 856:
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
             sprite_004.rotation_z = unsigned_random_as_float(360);
             float const scaled_random = unsigned_random_as_float(10) * 0.1f;
@@ -387,11 +387,11 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_004.scale_x = scale;
             sprite_004.scale_y = scale;
             motion_core()->set_oriented_components_f0_f4(
-                heading_340[0], heading_340[1]);
+                spawn_params[0], spawn_params[1]);
             state_370 = 3.0f - unsigned_random_as_float(6);
         }
         if (sequence_index == 2) {
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
             state_370 = 0.2f;
             float const scaled_x = unsigned_random_as_float(15) * 0.1f;
             sprite_004.scale_x = scaled_x + 0.5f;
@@ -410,7 +410,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         return;
 
     case 857:
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
             remaining_hits = 1;
         if (sequence_index == 4) {
@@ -420,36 +420,36 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_004.scale_x = scale;
             sprite_004.scale_y = scale;
             motion_core()->set_oriented_components_f0_f4(
-                heading_340[0], heading_340[1]);
+                spawn_params[0], spawn_params[1]);
             state_370 = static_cast<float>(
                 5.0 - unsigned_random_as_float(10));
         }
         return;
 
     case 899:
-        sprite_004.rotation_z = heading_340[0];
-        select_sequence(static_cast<int>(heading_340[2]));
+        sprite_004.rotation_z = spawn_params[0];
+        select_sequence(static_cast<int>(spawn_params[2]));
         state_189 = 1;
         if (sequence_index == 1)
             velocity_y() = 4.0f;
         if (sequence_index == 4) {
             sprite_004.rotation_z = unsigned_random_as_float(360);
             sprite_004.rotation_x =
-                static_cast<float>(sprite_004.facing) * heading_340[0];
+                static_cast<float>(sprite_004.facing) * spawn_params[0];
             sprite_004.rotation_y = static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(30) + 50));
         }
         return;
 
     case 900:
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0 || sequence_index == 1) {
             velocity_y() = 0.0f;
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
         }
         if (sequence_index == 2) {
             remaining_hits = 1;
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
         }
         if (sequence_index == 5) {
             sprite_004.rotation_z = unsigned_random_as_float(360);
@@ -461,7 +461,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         return;
 
     case 901:
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
             sprite_004.rotation_z = unsigned_random_as_float(360);
             float const scaled_random =
@@ -470,12 +470,12 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_004.scale_x = scale;
             sprite_004.scale_y = scale;
             motion_core()->set_oriented_components_f0_f4(
-                heading_340[0], heading_340[1]);
+                spawn_params[0], spawn_params[1]);
             state_370 =
                 static_cast<float>(3.0 - unsigned_random_as_float(6));
         }
         if (sequence_index == 2)
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
         if (sequence_index == 3) {
             double const horizontal_random =
                 unsigned_random_as_float(80) - 40.0;
@@ -520,12 +520,12 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         }
         if (sequence_index == 7) {
             remaining_hits = 1;
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
         }
         return;
 
     case 902:
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
             sprite_004.rotation_z = unsigned_random_as_float(360);
             float const scaled_random = unsigned_random_as_float(100) * 0.01f;
@@ -533,14 +533,14 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_004.scale_x = scale;
             sprite_004.scale_y = scale;
             motion_core()->set_oriented_components_f0_f4(
-                heading_340[0], heading_340[1]);
+                spawn_params[0], spawn_params[1]);
             unsigned int const decay_roll =
                 static_cast<unsigned int>(selector_random_roll(6));
             state_370 = 3.0f - static_cast<float>(decay_roll);
             remaining_hits = 1;
         }
         if (sequence_index == 2) {
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
             state_370 = 0.2f;
             float const scaled_x = unsigned_random_as_float(15) * 0.1f;
             sprite_004.scale_x = scaled_x + 0.5f;
@@ -565,7 +565,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_004.scale_x = scale;
             sprite_004.scale_y = scale;
             motion_core()->set_oriented_components_f0_f4(
-                heading_340[0], heading_340[1]);
+                spawn_params[0], spawn_params[1]);
             unsigned int const decay_roll =
                 static_cast<unsigned int>(selector_random_roll(10));
             state_370 = 5.0f - static_cast<float>(decay_roll);
@@ -574,22 +574,22 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         return;
 
     case 930:
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
             sprite_004.scale_x = 20.0f;
             sprite_004.scale_y = 0.1f;
         }
         if (sequence_index == 2) {
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
             motion_core()->set_oriented_components_f0_f4(
-                heading_340[0], heading_340[1]);
+                spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
         }
         if (sequence_index == 3) {
-            sprite_004.rotation_z = heading_340[0];
+            sprite_004.rotation_z = spawn_params[0];
             motion_core()->set_oriented_components_f0_f4(
-                heading_340[0], heading_340[1]);
+                spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
         }
         if (sequence_index == 6)
@@ -601,10 +601,10 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         return;
 
     case 999:
-        select_sequence(static_cast<int>(heading_340[2]));
+        select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
-            velocity_x() = heading_340[0];
-            velocity_y() = heading_340[1];
+            velocity_x() = spawn_params[0];
+            velocity_y() = spawn_params[1];
         }
         if (sequence_index == 3)
             velocity_y() = -3.0f;

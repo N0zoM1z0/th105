@@ -72,9 +72,9 @@ public:
 typedef char EffectObjectBase_size_must_be_0x170[
     sizeof(EffectObjectBase) == 0x170 ? 1 : -1];
 typedef char EffectObjectBase_state_offset_must_be_0x158[
-    offsetof(EffectObjectBase, state_000) == 0x158 ? 1 : -1];
+    offsetof(EffectObjectBase, active) == 0x158 ? 1 : -1];
 typedef char EffectObjectBase_handle_offset_must_be_0x15c[
-    offsetof(EffectObjectBase, handle_token_004) == 0x15c ? 1 : -1];
+    offsetof(EffectObjectBase, pool_handle) == 0x15c ? 1 : -1];
 typedef char EffectObjectBase_tree_offset[offsetof(EffectObjectBase, sequence_tree_160) == 0x160 ? 1 : -1];
 typedef char EffectObjectBase_block_offset[offsetof(EffectObjectBase, sequence_168) == 0x168 ? 1 : -1];
 typedef char EffectObjectBase_context_offset_must_be_0x164[

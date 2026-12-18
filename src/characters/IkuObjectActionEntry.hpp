@@ -59,10 +59,10 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1bb];
-    float *parameters_340;
+    float *spawn_params;
     short field_344;
     unsigned char unknown_346[0x2];
-    unsigned char *owner_348;
+    unsigned char *owner_character;
     unsigned char unknown_34c[0x18];
     short field_364;
     short field_366;
@@ -114,11 +114,11 @@ typedef char CheckIkuObjectEntryView_phase_state_180[
 typedef char CheckIkuObjectEntryView_phase_index_184[
     offsetof(IkuObjectEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckIkuObjectEntryView_parameters_340[
-    offsetof(IkuObjectEntryView, parameters_340) == 0x340 ? 1 : -1];
+    offsetof(IkuObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckIkuObjectEntryView_field_344[
     offsetof(IkuObjectEntryView, field_344) == 0x344 ? 1 : -1];
 typedef char CheckIkuObjectEntryView_owner_348[
-    offsetof(IkuObjectEntryView, owner_348) == 0x348 ? 1 : -1];
+    offsetof(IkuObjectEntryView, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckIkuObjectEntryView_field_364[
     offsetof(IkuObjectEntryView, field_364) == 0x364 ? 1 : -1];
 typedef char CheckIkuObjectEntryView_field_366[

@@ -4,8 +4,8 @@
 
 namespace th105 {
 
-#define SELECT() select_sequence(static_cast<int>(params_340[2]))
-#define MOVE() motion_004.set_components(params_340[0], params_340[1])
+#define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
+#define MOVE() motion_004.set_components(spawn_params[0], spawn_params[1])
 #define SPAWN(a, l, c) spawn_parented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
 #define UNSPAWN(a, l, c) spawn_unparented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
 #define SCALE(n, factor, base) scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + static_cast<double>(base))
@@ -33,7 +33,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     word_36c = 0;
     switch (current_action) {
     case 800:
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
             remaining_hits = 1;
@@ -44,7 +44,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     case 801:
         remaining_hits = 1;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 2)
             field_370 = 0.7f;
@@ -69,11 +69,11 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     case 810: {
         float payload[3];
         remaining_hits = 1;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         skill_index = 0;
         SELECT();
         if (sequence_index == 0 || sequence_index == 6) {
-            payload[0] = params_340[0];
+            payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 4;
             UNSPAWN(810, 1, 3);
@@ -88,7 +88,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     }
     case 811:
         remaining_hits = 1;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         skill_index = 5;
         SELECT();
         if (sequence_index == 0) {
@@ -99,7 +99,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     case 815:
         field_370 = 0.5f;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         skill_index = 1;
         SELECT();
         if (sequence_index == 0) {
@@ -164,7 +164,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = 3;
         }
         if (sequence_index == 2)
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         if (sequence_index == 3)
             remaining_hits = 1;
         if (sequence_index == 5) {
@@ -184,22 +184,22 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     case 825: {
         float payload[3];
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         skill_index = 3;
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            field_370 = position_x - owner_348->position_x;
-            field_374 = position_y - owner_348->position_y;
-            payload[0] = params_340[0];
+            field_370 = position_x - owner_character->position_x;
+            field_374 = position_y - owner_character->position_y;
+            payload[0] = spawn_params[0];
             payload[1] = 40;
             payload[2] = 2;
             UNSPAWN(825, 1, 3);
         }
         if (sequence_index == 2) {
             color_alpha = 0;
-            field_370 = position_x - owner_348->position_x;
-            field_374 = position_y - owner_348->position_y;
+            field_370 = position_x - owner_character->position_x;
+            field_374 = position_y - owner_character->position_y;
             remaining_hits = 1;
         }
         return;
@@ -211,9 +211,9 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             MOVE();
             remaining_hits = 3;
-            if (owner_348->byte_60c >= 2)
+            if (owner_character->byte_60c >= 2)
                 remaining_hits = 4;
-            if (owner_348->byte_60c >= 4)
+            if (owner_character->byte_60c >= 4)
                 remaining_hits = 5;
             payload[0] = rotation_z;
             payload[1] = 0;
@@ -221,12 +221,12 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             SPAWN(826, 1, 3);
         }
         if (sequence_index == 2)
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         return;
     }
     case 827: {
         float payload[3];
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         skill_index = 13;
         SELECT();
         if (sequence_index == 0) {
@@ -351,17 +351,17 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 5) {
             scale_y = scale_x = 0.2f;
-            field_370 = position_x - owner_348->position_x;
-            field_374 = position_y - owner_348->position_y;
+            field_370 = position_x - owner_character->position_x;
+            field_374 = position_y - owner_character->position_y;
             remaining_hits = 4;
         }
-        if (sequence_index == 7 && params_340[1] == 1)
+        if (sequence_index == 7 && spawn_params[1] == 1)
             scale_y = scale_x = 1.5f;
         if (sequence_index == 8) {
             scale_y = scale_x = 0.2f;
             word_366 = 0;
-            field_370 = position_x - owner_348->position_x;
-            field_374 = position_y - owner_348->position_y;
+            field_370 = position_x - owner_character->position_x;
+            field_374 = position_y - owner_character->position_y;
             remaining_hits = 0;
         }
         if (sequence_index == 9)
@@ -400,7 +400,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 2) {
             remaining_hits = 1;
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         }
         if (sequence_index == 3)
             field_370 = 0.5f;
@@ -419,7 +419,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     case 851:
         remaining_hits = 1;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1)
             MOVE();
@@ -439,20 +439,20 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         return;
     case 853:
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         word_344 = 1;
         SELECT();
         if (sequence_index == 0)
             field_370 = 1;
         if (sequence_index == 4) {
             scale_y = 0;
-            if (params_340[1] == 0) {
+            if (spawn_params[1] == 0) {
                 field_378 = 2;
                 float product = random_float(5) * static_cast<double>(0.1f);
                 field_370 = product + 0.5;
                 field_374 = 1;
             }
-            if (params_340[1] == 1) {
+            if (spawn_params[1] == 1) {
                 field_378 = -4;
                 float product = random_float(2) * static_cast<double>(0.1f);
                 field_370 = product + static_cast<double>(0.2f);
@@ -504,9 +504,9 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             rotation_x = 75;
         }
         if (sequence_index == 4) {
-            if (target_34c) {
-                position_x = lookup_orientation_cosine_quantized_abs(-params_340[0]) * params_340[1] * facing + target_34c->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(-params_340[0]) * params_340[1] * static_cast<double>(0.2f) + target_34c->position_y;
+            if (parent_object) {
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + parent_object->position_x;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] * static_cast<double>(0.2f) + parent_object->position_y;
             }
             scale_y = 0.01f;
             scale_x = 0.01f;
@@ -514,9 +514,9 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             payload[1] = 0;
             payload[2] = 5;
             remaining_hits = 99;
-            SPAWN(854, layer_33c, 3);
+            SPAWN(854, draw_layer, 3);
             payload[2] = 6;
-            SPAWN(854, layer_33c, 3);
+            SPAWN(854, draw_layer, 3);
         }
         if (sequence_index == 5 || sequence_index == 6)
             scale_y = scale_x = 0.1f;
@@ -527,11 +527,11 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             remaining_hits = 1;
         }
         if (sequence_index == 9) {
-            color_alpha = static_cast<unsigned char>(params_340[1]);
-            color_112 = static_cast<unsigned char>(params_340[1]);
-            color_111 = static_cast<unsigned char>(params_340[1]);
-            color_110 = static_cast<unsigned char>(params_340[1]);
-            scale_y = scale_x = params_340[3];
+            color_alpha = static_cast<unsigned char>(spawn_params[1]);
+            color_112 = static_cast<unsigned char>(spawn_params[1]);
+            color_111 = static_cast<unsigned char>(spawn_params[1]);
+            color_110 = static_cast<unsigned char>(spawn_params[1]);
+            scale_y = scale_x = spawn_params[3];
             rotation_x = 75;
         }
         return;
@@ -596,7 +596,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     case 861:
         word_344 = 1;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
             rotation_x = random_float(180) - 90.0;
@@ -608,7 +608,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         word_344 = 1;
         return;
     case 900:
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0 || sequence_index == 2) {
             remaining_hits = 1;

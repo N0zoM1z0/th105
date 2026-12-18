@@ -9,8 +9,8 @@ namespace th105 {
 
 __forceinline static void select_requested_sequence(SakuyaObjectEntryView *entry)
 {
-    if (entry->parameters_340[2] > 0.0f)
-        entry->select_sequence(static_cast<int>(entry->parameters_340[2]));
+    if (entry->spawn_params[2] > 0.0f)
+        entry->select_sequence(static_cast<int>(entry->spawn_params[2]));
 }
 
 __forceinline static CharacterObjectEffectEmitter *object_effects(SakuyaObjectEntryView *entry)
@@ -36,38 +36,38 @@ void SakuyaObjectEntryView::initialize_action_entry()
     switch (current_action) {
     case 800: {
         float payload[4];
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this);
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=2) {
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 800, payload, 3);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 800, payload, 3);
         }
         if (sequence_index>=4 && sequence_index<=6) {
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=7.0f; spawn_entry_child(this, 800, payload, 3);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=7.0f; spawn_entry_child(this, 800, payload, 3);
         }
         return;
     }
     case 801: {
         float payload[4];
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this);
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=2) {
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 801, payload, 3);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 801, payload, 3);
         }
         return;
     }
     case 802:
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this);
-        if (sequence_index<=2) MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this);
+        if (sequence_index<=2) MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
         return;
     case 803: {
         float payload[4];
         remaining_hits = 1;
-        field_12c = parameters_340[0];
+        field_12c = spawn_params[0];
         field_374 = 255.0f;
         select_requested_sequence(this);
         if (sequence_index == 0 || sequence_index == 3) {
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             payload[0] = field_12c;
             payload[1] = 0.0f;
             payload[2] = 2.0f;
@@ -76,16 +76,16 @@ void SakuyaObjectEntryView::initialize_action_entry()
         return;
     }
     case 804:
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this); return;
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this); return;
     case 805:
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this); return;
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this); return;
     case 810:
         rotation_x=0.0f; skill_index=0; rotation_y=0.0f; field_344=1; select_requested_sequence(this); return;
     case 811: {
         float payload[4];
         skill_index=1; remaining_hits=3; select_requested_sequence(this);
         if (sequence_index==0) {
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             field_12c = -atan2_degrees(velocity_y, velocity_x);
             payload[0]=field_12c; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 811, payload, 3);
         }
@@ -93,8 +93,8 @@ void SakuyaObjectEntryView::initialize_action_entry()
     }
     case 812: {
         float payload[4];
-        skill_index=2; remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this);
-        if (sequence_index==0) { payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=1.0f; spawn_entry_child(this, 812, payload, 3); }
+        skill_index=2; remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this);
+        if (sequence_index==0) { payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f; spawn_entry_child(this, 812, payload, 3); }
         return;
     }
     case 813:
@@ -110,14 +110,14 @@ void SakuyaObjectEntryView::initialize_action_entry()
             velocity_y=-random_float(10)*static_cast<double>(0.1f);
         }
         if (sequence_index==6 || sequence_index==7 || sequence_index==9 || sequence_index==10) {
-            velocity_y=parameters_340[1]; velocity_x=parameters_340[0];
+            velocity_y=spawn_params[1]; velocity_x=spawn_params[0];
         }
         return;
     case 815:
         rotation_x=0.0f; skill_index=4; rotation_y=0.0f;
         field_364=static_cast<short>(static_cast<int>(position_x));
         field_366=static_cast<short>(static_cast<int>(position_y));
-        remaining_hits=1; collision_result=0; field_12c=parameters_340[0]; select_requested_sequence(this);
+        remaining_hits=1; collision_result=0; field_12c=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==2) field_370=0.5f;
         if (sequence_index==3) field_370=0.5f;
         if (sequence_index==4) field_370=0.6f;
@@ -125,12 +125,12 @@ void SakuyaObjectEntryView::initialize_action_entry()
     case 816: {
         float payload[4];
         skill_index=5;
-        if (*reinterpret_cast<signed char *>(owner_348+0x609)==4) {
-            remaining_hits=6; if (parameters_340[3]==1.0f) remaining_hits=7;
-        } else { remaining_hits=5; if (parameters_340[3]==1.0f) remaining_hits=6; }
+        if (*reinterpret_cast<signed char *>(owner_character+0x609)==4) {
+            remaining_hits=6; if (spawn_params[3]==1.0f) remaining_hits=7;
+        } else { remaining_hits=5; if (spawn_params[3]==1.0f) remaining_hits=6; }
         field_374=255.0f; select_requested_sequence(this);
         if (sequence_index==0) {
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             field_12c = -atan2_degrees(velocity_y, velocity_x);
             payload[0]=field_12c; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 816, payload, 3);
         }
@@ -138,20 +138,20 @@ void SakuyaObjectEntryView::initialize_action_entry()
     }
     case 817:
         skill_index=6;
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this);
-        if (sequence_index<=2) MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this);
+        if (sequence_index<=2) MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
         return;
     case 818:
-        skill_index=7; remaining_hits=1; field_12c=parameters_340[0]; collision_result=0; select_requested_sequence(this);
+        skill_index=7; remaining_hits=1; field_12c=spawn_params[0]; collision_result=0; select_requested_sequence(this);
         if (sequence_index==0) {
             field_344=1;
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index==2) { field_344=1; scale_x=1.5f; scale_y=1.5f; }
         return;
     case 849: field_344=1; select_requested_sequence(this); return;
     case 850:
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this); return;
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this); return;
     case 851: field_344=1; color_alpha=0; select_requested_sequence(this); return;
     case 852: {
         scale_y=scale_x=static_cast<float>(random_float(7)*static_cast<double>(0.1f)+1.0);
@@ -167,9 +167,9 @@ void SakuyaObjectEntryView::initialize_action_entry()
     }
     case 853: {
         float payload[4];
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this);
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==1) {
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=4.0f; payload[3]=0.0f; spawn_entry_child(this, 853, payload, 4);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=4.0f; payload[3]=0.0f; spawn_entry_child(this, 853, payload, 4);
             payload[2]=5.0f; spawn_entry_child(this, 853, payload, 4);
         }
         return;
@@ -184,7 +184,7 @@ void SakuyaObjectEntryView::initialize_action_entry()
             field_12c=random_float(60); rotation_y=random_float(90)-25.0;
         }
         if (sequence_index==1) {
-            scale_y=2.0f; parameters_340[1]=60.0f; parameters_340[0]=static_cast<unsigned>(selector_random_roll(40))-20.0f; field_12c=parameters_340[0];
+            scale_y=2.0f; spawn_params[1]=60.0f; spawn_params[0]=static_cast<unsigned>(selector_random_roll(40))-20.0f; field_12c=spawn_params[0];
         }
         if (sequence_index==2) {
             remaining_hits=1;
@@ -195,7 +195,7 @@ void SakuyaObjectEntryView::initialize_action_entry()
         float payload[4];
         remaining_hits=1; select_requested_sequence(this);
         if (sequence_index==0) {
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             field_12c = -atan2_degrees(velocity_y, velocity_x);
             payload[0]=field_12c; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 856, payload, 3);
         }
@@ -203,20 +203,20 @@ void SakuyaObjectEntryView::initialize_action_entry()
     }
     case 857: {
         float payload[4];
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this);
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==0 || sequence_index==1) {
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
-            if (sequence_index==0) { payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=2.0f; spawn_entry_child(this, 857, payload, 3); }
-            if (sequence_index==1) { payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 857, payload, 3); }
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            if (sequence_index==0) { payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=2.0f; spawn_entry_child(this, 857, payload, 3); }
+            if (sequence_index==1) { payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 857, payload, 3); }
         }
         return;
     }
     case 858: {
         float payload[4];
-        remaining_hits=1; field_12c=parameters_340[0]; select_requested_sequence(this);
+        remaining_hits=1; field_12c=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==0) {
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=1.0f; payload[3]=0.0f; spawn_entry_child(this, 858, payload, 3);
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f; payload[3]=0.0f; spawn_entry_child(this, 858, payload, 3);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index==2) {
             payload[0]=0.0f; payload[1]=0.0f; payload[2]=3.0f; payload[3]=0.0f;
@@ -231,7 +231,7 @@ void SakuyaObjectEntryView::initialize_action_entry()
         select_requested_sequence(this);
         if (sequence_index==0) {
             scale_x=0.0f; scale_y=0.0f; color_alpha=128;
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=1.0f;
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f;
             object_effects(this)->spawn_parented_related_object(
                 859, position_x, position_y, 1, -1,
                 reinterpret_cast<const unsigned *>(payload), 3);
@@ -243,7 +243,7 @@ void SakuyaObjectEntryView::initialize_action_entry()
             object_effects(this)->spawn_parented_related_object(
                 859, position_x, position_y, 1, -1,
                 reinterpret_cast<const unsigned *>(payload), 3);
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index==1) { scale_x=0.0f; scale_y=0.0f; }
         if (sequence_index==2) { field_12c=random_float(360); scale_x=0.0f; scale_y=0.0f; }
@@ -257,7 +257,7 @@ void SakuyaObjectEntryView::initialize_action_entry()
         float payload[4];
         remaining_hits=1; select_requested_sequence(this);
         if (sequence_index==0) {
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             field_12c = -atan2_degrees(velocity_y, velocity_x);
             payload[0]=field_12c; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 856, payload, 3);
         }
@@ -268,7 +268,7 @@ void SakuyaObjectEntryView::initialize_action_entry()
         select_requested_sequence(this);
         if (sequence_index==0) {
             scale_x=0.0f; scale_y=0.0f; color_alpha=128;
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=1.0f;
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f;
             object_effects(this)->spawn_parented_related_object(
                 901, position_x, position_y, 1, -1,
                 reinterpret_cast<const unsigned *>(payload), 3);
@@ -280,7 +280,7 @@ void SakuyaObjectEntryView::initialize_action_entry()
             object_effects(this)->spawn_parented_related_object(
                 901, position_x, position_y, 1, -1,
                 reinterpret_cast<const unsigned *>(payload), 3);
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index==1) { scale_x=0.0f; scale_y=0.0f; }
         if (sequence_index==2) { field_12c=random_float(360); scale_x=0.0f; scale_y=0.0f; }
@@ -289,54 +289,54 @@ void SakuyaObjectEntryView::initialize_action_entry()
         if (sequence_index==5) field_370=0.75f;
         if (sequence_index==6) field_370=0.9f;
         if (sequence_index==7) {
-            double const heading=parameters_340[0]; remaining_hits=1; field_12c=heading;
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=8.0f; spawn_entry_child(this, 901, payload, 3);
+            double const heading=spawn_params[0]; remaining_hits=1; field_12c=heading;
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=8.0f; spawn_entry_child(this, 901, payload, 3);
         }
-        if (sequence_index==8) field_12c=parameters_340[0];
+        if (sequence_index==8) field_12c=spawn_params[0];
         return;
     }
     case 920: {
         float payload[4];
-        field_12c=parameters_340[0]; select_requested_sequence(this);
+        field_12c=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=1) {
             field_374=10.0f; field_370=random_float(10)+20.0;
             if (static_cast<unsigned>(selector_random_roll(100))<50) field_370*=-1.0;
             remaining_hits=1; field_344=1;
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 920, payload, 3);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 920, payload, 3);
         }
         if (sequence_index==2) {
             remaining_hits=1;
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 920, payload, 3);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 920, payload, 3);
         }
-        if (sequence_index==3) { field_344=1; field_12c=parameters_340[0]; }
+        if (sequence_index==3) { field_344=1; field_12c=spawn_params[0]; }
         return;
     }
     case 930: {
         float payload[4];
-        field_12c=parameters_340[0]; select_requested_sequence(this);
+        field_12c=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=1) {
             field_374=10.0f; field_370=random_float(10)+20.0;
             if (static_cast<unsigned>(selector_random_roll(100))<50) field_370*=-1.0;
             remaining_hits=1; field_344=1;
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 930, payload, 3);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 930, payload, 3);
         }
         if (sequence_index==2) {
             remaining_hits=1;
-            MOTION->set_oriented_components_f0_f4(parameters_340[0], parameters_340[1]);
-            payload[0]=parameters_340[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 930, payload, 3);
+            MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 930, payload, 3);
         }
-        if (sequence_index==3) { field_344=1; field_12c=parameters_340[0]; }
+        if (sequence_index==3) { field_344=1; field_12c=spawn_params[0]; }
         return;
     }
     case 980: continue_action_980(); return;
     case 998: return;
     case 999:
-        select_sequence(static_cast<int>(parameters_340[2]));
-        if (sequence_index==4) { velocity_x=parameters_340[0]; velocity_y=parameters_340[1]; }
+        select_sequence(static_cast<int>(spawn_params[2]));
+        if (sequence_index==4) { velocity_x=spawn_params[0]; velocity_y=spawn_params[1]; }
         return;
     }
 }

@@ -4,9 +4,9 @@
 // Evidence: docs/MARISA_OBJECT_ENTRY_2026_10_24.md.
 namespace th105 {
 
-#define SELECT() select_sequence(static_cast<int>(params_340[2]))
-#define FRAME() select_frame(static_cast<int>(params_340[3]))
-#define MOVE() motion_004.set_components(params_340[0], params_340[1])
+#define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
+#define FRAME() select_frame(static_cast<int>(spawn_params[3]))
+#define MOVE() motion_004.set_components(spawn_params[0], spawn_params[1])
 #define SPAWN(a, l, c) spawn_parented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
 #define UNSPAWN(a, l, c) spawn_unparented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
 
@@ -38,7 +38,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
     case 800:
         scale_y = scale_x = 2;
         remaining_hits = 1;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index > 1 && sequence_index < 6)
             scale_y = scale_x = 1;
@@ -46,7 +46,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 2.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 10.0);
-            params_340[1] = magnitude;
+            spawn_params[1] = magnitude;
         }
         return;
     case 801:
@@ -58,7 +58,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             replace_secondary(989, 20, 6, 2, 2);
         if (sequence_index == 2) {
             unsigned const roll = selector_random_roll(80);
-            rotation_z = static_cast<float>(static_cast<float>(roll) + params_340[0] - 40.0);
+            rotation_z = static_cast<float>(static_cast<float>(roll) + spawn_params[0] - 40.0);
         }
         if (sequence_index == 3)
             remaining_hits = 3;
@@ -68,9 +68,9 @@ void MarisaObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 2.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 10.0);
-            params_340[1] = magnitude;
+            spawn_params[1] = magnitude;
             unsigned const heading = selector_random_roll(360);
-            params_340[0] = static_cast<float>(heading);
+            spawn_params[0] = static_cast<float>(heading);
         }
         return;
     case 802:
@@ -85,18 +85,18 @@ void MarisaObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 1.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 15.0);
-            params_340[1] = magnitude;
+            spawn_params[1] = magnitude;
             unsigned const heading = selector_random_roll(360);
-            params_340[0] = static_cast<float>(heading);
+            spawn_params[0] = static_cast<float>(heading);
         }
         if (sequence_index == 3) {
             field_370 = static_cast<float>(random_float(10) - 5.0);
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 1.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 15.0);
-            params_340[1] = magnitude;
+            spawn_params[1] = magnitude;
             unsigned const heading = selector_random_roll(360);
-            params_340[0] = static_cast<float>(heading);
+            spawn_params[0] = static_cast<float>(heading);
         }
         return;
     case 803:
@@ -107,11 +107,11 @@ void MarisaObjectEntryView::initialize_action_entry() {
         remaining_hits = 1;
         return;
     case 809:
-        scale_x = params_340[1];
-        scale_y = params_340[1];
+        scale_x = spawn_params[1];
+        scale_y = spawn_params[1];
         color_alpha = 128;
         SELECT();
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         return;
     case 810:
         rotation_z = random_float(360);
@@ -138,7 +138,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             payload[3] = 0;
             UNSPAWN(811, 1, 4);
             MOVE();
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         }
         if (sequence_index == 2)
             field_370 = 1;
@@ -163,7 +163,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     case 817:
         skill_index = 9;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
             remaining_hits = 1;
@@ -183,7 +183,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             velocity_y = 10;
-            velocity_x = params_340[0];
+            velocity_x = spawn_params[0];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
@@ -207,13 +207,13 @@ void MarisaObjectEntryView::initialize_action_entry() {
         float payload[1];
         skill_index = 6;
         remaining_hits = 1;
-        select_sequence(static_cast<int>(params_340[0]));
+        select_sequence(static_cast<int>(spawn_params[0]));
         if (sequence_index <= 2) {
             velocity_x = 6;
             velocity_y = 4.5f;
         }
         if (sequence_index == 5) {
-            velocity_y = params_340[1];
+            velocity_y = spawn_params[1];
             payload[0] = 7;
             UNSPAWN(821, 1, 1);
             payload[0] = 8;
@@ -234,11 +234,11 @@ void MarisaObjectEntryView::initialize_action_entry() {
             payload[2] = 12;
             SPAWN(822, -1, 3);
         } else {
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         }
         if (sequence_index == 6) {
             remaining_hits = 1;
-            payload[0] = params_340[0];
+            payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 7;
             SPAWN(822, -1, 3);
@@ -287,10 +287,10 @@ void MarisaObjectEntryView::initialize_action_entry() {
         }
         return;
     case 848:
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 2) {
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 field_374 = 1;
             else
@@ -298,7 +298,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         }
         return;
     case 849:
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 2)
             scale_y = scale_x = 2;
@@ -340,7 +340,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
     case 853:
         scale_x = 4;
         scale_y = 0;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0 || sequence_index == 4) {
             replace_auxiliary(995);
@@ -355,7 +355,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 5) {
             scale_x = 1;
             scale_y = 1;
-            rotation_x = facing * params_340[0];
+            rotation_x = facing * spawn_params[0];
             rotation_y = static_cast<float>(modulo_float(20) + 50.0);
             rotation_z = modulo_float(360);
         }
@@ -368,7 +368,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 11) {
             word_344 = 1;
-            scale_y = scale_x = params_340[1];
+            scale_y = scale_x = spawn_params[1];
             rotation_x = 75;
         }
         return;
@@ -376,7 +376,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         scale_x = 10;
         remaining_hits = 1;
         scale_y = 1;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         return;
     case 855:
         scale_x = 2;
@@ -391,7 +391,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         }
         return;
     case 857:
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         return;
     case 858:
@@ -420,10 +420,10 @@ void MarisaObjectEntryView::initialize_action_entry() {
             payload[3] = sequence_index;
             remaining_hits = 1;
             collision_result = 0;
-            owner_348->spawn_owned(859, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 4);
+            owner_character->spawn_owned(859, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 4);
         }
         if (sequence_index < 4 && frame_index == 1)
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         return;
     }
     case 860: {
@@ -446,9 +446,9 @@ void MarisaObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(100) * static_cast<double>(0.01f) + 0.5);
             unsigned const heading = selector_random_roll(360);
-            params_340[0] = static_cast<float>(heading);
+            spawn_params[0] = static_cast<float>(heading);
             unsigned const magnitude = selector_random_roll(30) + 10;
-            params_340[1] = static_cast<float>(magnitude);
+            spawn_params[1] = static_cast<float>(magnitude);
             field_370 = static_cast<float>(random_float(20) - 10.0);
             field_374 = static_cast<float>(random_float(20) + 5.0);
         }
@@ -477,7 +477,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             velocity_y = 10;
-            velocity_x = static_cast<float>(((owner_348->opponent->position_x - position_x) / 50.0) * facing);
+            velocity_x = static_cast<float>(((owner_character->opponent->position_x - position_x) / 50.0) * facing);
         }
         if (sequence_index == 1) {
             velocity_y = -25;
@@ -510,21 +510,21 @@ void MarisaObjectEntryView::initialize_action_entry() {
     case 865:
         SELECT();
         if (sequence_index == 8) {
-            double const heading = params_340[0];
+            double const heading = spawn_params[0];
             remaining_hits = 1;
             rotation_z = static_cast<float>(heading);
         }
         if (sequence_index == 19) {
             scale_x = 2;
             remaining_hits = 1;
-            if (related_34c)
-                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-related_34c->params_340[0] - owner_348->field_7ac)) * -4.0);
+            if (parent_object)
+                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-parent_object->spawn_params[0] - owner_character->field_7ac)) * -4.0);
             scale_y = 0.1f;
         }
         return;
     case 869: {
         float payload[4];
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1 || sequence_index == 3 || sequence_index == 5)
             scale_x = 10;
@@ -539,7 +539,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             scale_y = 0;
         }
         if (sequence_index == 11) {
-            payload[0] = params_340[0];
+            payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 10;
             SPAWN(869, 1, 3);
@@ -593,7 +593,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
     case 901:
         SELECT();
         if (sequence_index == 8) {
-            double const heading = params_340[0];
+            double const heading = spawn_params[0];
             remaining_hits = 1;
             rotation_z = static_cast<float>(heading);
         }
@@ -602,11 +602,11 @@ void MarisaObjectEntryView::initialize_action_entry() {
             remaining_hits = 1;
         }
         if (sequence_index >= 15 && sequence_index <= 18)
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         if (sequence_index == 19) {
             scale_x = 2;
             remaining_hits = 0;
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
             scale_y = 0.1f;
         }
         return;
@@ -620,7 +620,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     case 910: {
         float payload[3];
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1) {
             velocity_x = 0;
@@ -641,7 +641,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 5) {
             center_x = 0;
             center_y = 95;
-            rotation_z = params_340[0];
+            rotation_z = spawn_params[0];
         }
         if (sequence_index == 6) {
             payload[0] = 0;
@@ -657,7 +657,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
     }
     case 912:
         remaining_hits = 1;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         FRAME();
         word_364 = 0;
@@ -671,7 +671,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         color_blue = 255;
         remaining_hits = 1;
         collision_result = 0;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         FRAME();
         if (sequence_index <= 3) {
@@ -683,7 +683,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     case 920: {
         float payload[4];
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1 || sequence_index == 3 || sequence_index == 5)
             scale_x = 10;
@@ -698,7 +698,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             scale_y = 0;
         }
         if (sequence_index == 11) {
-            payload[0] = params_340[0];
+            payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 10;
             SPAWN(920, 1, 3);
@@ -724,7 +724,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
     case 989: {
         float payload[3];
         remaining_hits = 1;
-        rotation_z = params_340[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
             payload[0] = 0;
@@ -752,8 +752,8 @@ void MarisaObjectEntryView::initialize_action_entry() {
     case 999:
         SELECT();
         if (sequence_index == 4) {
-            velocity_x = params_340[0];
-            velocity_y = params_340[1];
+            velocity_x = spawn_params[0];
+            velocity_y = spawn_params[1];
         }
         return;
     }

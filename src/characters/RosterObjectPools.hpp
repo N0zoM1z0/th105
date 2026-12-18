@@ -13,13 +13,13 @@ class CharacterObjectEx : public CharacterObject {
 public:
     __forceinline CharacterObjectEx()
     {
-        parent_34c = 0;
+        parent_object = 0;
     }
     virtual ~CharacterObjectEx();
 
-    void *owner_348;
-    ObjectType *parent_34c;
-    std::deque<ObjectType *> child_refs_350;
+    void *owner_character;
+    ObjectType *parent_object;
+    std::deque<ObjectType *> child_objects;
     unsigned char unknown_364[0x24];
 };
 
@@ -53,5 +53,5 @@ TH105_DEFINE_ROSTER_OBJECT(Tenshi, , 0x388);
 
 #undef TH105_DEFINE_ROSTER_OBJECT
 
-typedef char RosterObjectParentOffset[offsetof(ReimuObject, parent_34c) == 0x34c ? 1 : -1];
-typedef char RosterObjectChildrenOffset[offsetof(ReimuObject, child_refs_350) == 0x350 ? 1 : -1];
+typedef char RosterObjectParentOffset[offsetof(ReimuObject, parent_object) == 0x34c ? 1 : -1];
+typedef char RosterObjectChildrenOffset[offsetof(ReimuObject, child_objects) == 0x350 ? 1 : -1];
