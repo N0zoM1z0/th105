@@ -1435,3 +1435,19 @@ only once.
 
 Oracles: 359 affected units replay exact; the game link differs only in
 LTCG bodies of the newly folded roots.
+
+### Remilia object update — 2026-12-18
+
+`RemiliaObject::update_slot_28` replaces its view. `Character.hpp` now
+declares the battle random-number functions (`selector_random_roll`,
+`selector_random_range`) beside `stage_surface_height_at_x`. `fold_view.py`
+retypes locals of a peer view type to the class they point at, maps single
+view members onto owner array elements (`skill_levels[0]`), and turns +4
+helper calls bound to plain free functions into calls of those functions.
+
+Patchouli's object update folds and compiles but hoists the constant 1 into
+a register, which changes the tail merging of its `retire(); return;`
+paths. `signed char draw_layer` and `int collision_result` (the view types)
+did not restore it, so the view stays.
+
+Oracles: 312 affected units replay exact.

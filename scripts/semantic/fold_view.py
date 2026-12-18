@@ -419,7 +419,8 @@ def main() -> int:
     for acc, typ in base4.items():
         for v, o in aliases():
             vm = re.match(r'\?(\w+)@%s@(?:th105@)?@' % re.escape(typ), v)
-            om = re.match(r'\?(\w+)@AnimationObjectBase@@', o)
+            om = (re.match(r'\?(\w+)@AnimationObjectBase@@', o)
+                  or re.match(r'\?(\w+)@th105@@Y[AG](?!\w*PAV)', o))    # or a free function of plain values
             if vm and om:
                 base_calls.append((acc + re.escape(vm.group(1)) + r'\s*\(', om.group(1) + '('))
                 free_symbols_base[v] = o
@@ -434,6 +435,7 @@ def main() -> int:
     # view, say): map that view's fields onto the owner's names as well.
     peer_renames: dict[str, dict[str, str]] = {}
     peer_calls: list[tuple[str, str, str]] = []
+    peer_locals: list[tuple[str, str, str]] = []
     free_symbols = {}
     self_renames: dict[str, str] = {}
     vnames = {n for _, _, n in vmembers}
@@ -451,6 +453,9 @@ def main() -> int:
         if pname not in renames and not re.search(r'\b%s\s*->' % pname, used_text):
             continue
         pmembers, _ = parse_class(report(source, ptype), ptype)
+        # The pointer member and any local declared with the peer's type.
+        pnames = '|'.join([pname] + sorted(set(re.findall(
+            r'\b%s\s*\*\s*(?:const\s+)?(\w+)\s*[=;]' % re.escape(ptype), used_text))))
         pointee = declared_pointee(renames.get(pname, pname), header_text)
         if pointee == 'FighterType' and owner.endswith('Object'):
             pointee = owner[:-len('Object')]
@@ -460,7 +465,7 @@ def main() -> int:
             p_by_offset, p_element = by_offset, array_element
         pmap = {}
         for o, t, n in pmembers:
-            if FILLER.match(n) or not re.search(r'%s\s*->\s*%s\b' % (pname, n), used_text):
+            if FILLER.match(n) or not re.search(r'(?:%s)\s*->\s*%s\b' % (pnames, n), used_text):
                 continue
             cands = [c for c in p_by_offset.get(o, []) if not c[1].endswith(('attack_state', 'previous_input'))]
             if len(cands) > 1:
@@ -477,14 +482,23 @@ def main() -> int:
                     continue
                 problems.append(f'peer {ptype}.{n} at {o:#x} has no member in {pointee or owner}')
                 continue
+            element = p_element(o)
+            if element and element.split('[')[0] == cands[0][1].split('.')[-1]:
+                pmap[n] = element    # one element of an owner array
+                continue
             if cands[0][1] != n:
                 pmap[n] = cands[0][1]
         peer_renames[renames.get(pname, pname)] = pmap
+        if pointee:
+            qualified = (f'::{pointee}' if pointee in ROSTER else
+                         pointee if pointee in ('AttackObject', 'AnimationObject', 'AnimationObjectBase')
+                         else f'th105::{pointee}')
+            peer_locals.append((ptype, qualified, renames.get(pname, pname)))
         # Methods called through the peer: bound to a free function taking the
         # object (call it with the pointer) or to a method of another name.
         for v, o in aliases():
             vm = re.match(r'\?(\w+)@%s@th105@@' % re.escape(ptype), v)
-            if not vm or not re.search(r'%s\s*->\s*%s\s*\(' % (pname, vm.group(1)), used_text):
+            if not vm or not re.search(r'(?:%s)\s*->\s*%s\s*\(' % (pnames, vm.group(1)), used_text):
                 continue
             fm = re.match(r'\?(\w+)@th105@@YI\w*PAV(?:Character@1|AnimationObject@)@', o)
             mm = re.match(r'\?(\w+)@(\w+)@', o)
@@ -613,10 +627,16 @@ def main() -> int:
         for old, call in free_calls.items():
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\((\s*\))?' % re.escape(old),
                          lambda m, call=call: f'{call}(this)' if m.group(1) else f'{call}(this, ', body)
-        for pointer, method, call in peer_calls:
+        local_calls, local_renames = [], {}
+        for ptype, qualified, pointer in peer_locals:
+            for lm in re.finditer(r'\b%s(\s*\*\s*(?:const\s+)?)(\w+)(?=\s*[=;])' % re.escape(ptype), body):
+                local_renames[lm.group(2)] = peer_renames.get(pointer, {})
+                local_calls += [(lm.group(2), m, c) for p, m, c in peer_calls if p == pointer]
+            body = re.sub(r'\b%s(?=\s*\*\s*(?:const\s+)?\w+\s*[=;])' % re.escape(ptype), qualified, body)
+        for pointer, method, call in peer_calls + local_calls:
             body = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(\s*\)' % (re.escape(pointer), method), f'{call}({pointer})', body)
             body = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(' % (re.escape(pointer), method), f'{call}({pointer}, ', body)
-        for pointer, pmap in peer_renames.items():
+        for pointer, pmap in list(peer_renames.items()) + list(local_renames.items()):
             for old, new in pmap.items():
                 body = re.sub(r'(%s\s*->\s*)%s\b' % (re.escape(pointer), re.escape(old)), r'\g<1>' + new, body)
         head = head.replace(f'{view}::', f'{owner}::')
