@@ -55,8 +55,8 @@ void InfoLongRecord154Runtime::render_4325c0()
         (static_cast<unsigned>(alpha_secondary) << 24) | 0x00ffffff);
 
     float scale = scale_144;
-    secondary->scale_x_88 = scale;
-    secondary->scale_y_8c = scale;
+    secondary->scale_x = scale;
+    secondary->scale_y = scale;
 
     if (!mirrored) {
         primary->render(x_134, y_138);

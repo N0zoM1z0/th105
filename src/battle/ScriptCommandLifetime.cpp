@@ -44,10 +44,10 @@ void CComCharacter::parse(char *string)
     value_2c = static_cast<unsigned char>(atol(token));
     token = strtok_s(0, delimiter, &string);
 
-    color_2d[0] = static_cast<unsigned char>(
+    color[0] = static_cast<unsigned char>(
         (script_hex_nibble(token[0]) << 4) | script_hex_nibble(token[1]));
-    color_2d[1] = static_cast<unsigned char>(
+    color[1] = static_cast<unsigned char>(
         (script_hex_nibble(token[2]) << 4) | script_hex_nibble(token[3]));
-    color_2d[2] = static_cast<unsigned char>(
+    color[2] = static_cast<unsigned char>(
         (script_hex_nibble(token[4]) << 4) | script_hex_nibble(token[5]));
 }

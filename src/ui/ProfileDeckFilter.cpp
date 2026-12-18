@@ -16,13 +16,13 @@ typedef std::map<short, signed char> FilterCountMap;
 // Pointer-only view, never constructed. Unaccessed ranges retain native offsets.
 struct ProfileDeckFilterView {
  unsigned char prefix_00[0x44];
- UiDesignObject *objects_44[20];
+ UiDesignObject *objects[20];
  unsigned char gap_94[0x3b8-0x94];
  FilterSpellMap *local_tree;
  FilterSpellMap *common_tree;
  FilterCountMap counts;
  std::deque<FilterSpellMap::iterator> filtered;
- unsigned char color_3e0, total;
+ unsigned char color, total;
  MenuCursorState cursor_3e4, cursor_3f8;
  signed char category_40c;
  void select_filter(signed char category);
@@ -35,8 +35,8 @@ void ProfileDeckFilterView::select_filter(signed char category)
   if (it->second==0) it=counts.erase(it);
   else ++it;
  }
- if (objects_44[7+category_40c])
-  objects_44[7+category_40c]->enabled=false;
+ if (objects[7+category_40c])
+  objects[7+category_40c]->enabled=false;
  switch(category) {
  case 0:
   filtered.clear();
@@ -74,18 +74,18 @@ void ProfileDeckFilterView::select_filter(signed char category)
   break;
  }
  category_40c=category;
- if(objects_44[7+category_40c]) objects_44[7+category_40c]->enabled=true;
+ if(objects[7+category_40c]) objects[7+category_40c]->enabled=true;
  cursor_3e4.bind_vertical(g_active_menu_input, filtered.size(), 15);
  if(available_count(cursor_3e4.selection)) show_record(&filtered[cursor_3e4.selection]->second);
  else {
-  objects_44[17]->enabled=false;
-  objects_44[5]->enabled=false;
-  objects_44[6]->enabled=false;
-  objects_44[12]->enabled=false;
-  objects_44[13]->enabled=false;
-  objects_44[14]->enabled=false;
-  objects_44[15]->enabled=false;
-  objects_44[16]->enabled=false;
+  objects[17]->enabled=false;
+  objects[5]->enabled=false;
+  objects[6]->enabled=false;
+  objects[12]->enabled=false;
+  objects[13]->enabled=false;
+  objects[14]->enabled=false;
+  objects[15]->enabled=false;
+  objects[16]->enabled=false;
  }
 }
 }

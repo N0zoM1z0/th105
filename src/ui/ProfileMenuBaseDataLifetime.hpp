@@ -35,7 +35,7 @@ struct ProfileMenuBaseDataLifetime {
     CSprite sprite_004;
     std::string string_098;
     std::string string_0b4;
-    ProfileInputManagerExLifetime input_0d0;
+    ProfileInputManagerExLifetime input;
     ProfileInputManagerExLifetime *input_owner;
     unsigned char flag_13c;
     unsigned char reserved_13d[3];

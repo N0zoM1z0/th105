@@ -13,8 +13,8 @@ void CScenarioData::install_character(
     entry.text_098 = text;
     entry.flag_0d4 = side;
     if (side > 0) {
-        entry.sprite_004.scale_x_88 = -1.0f;
-        entry.sprite_004.scale_y_8c = 1.0f;
+        entry.sprite_004.scale_x = -1.0f;
+        entry.sprite_004.scale_y = 1.0f;
         entry.flag_0d5 = -1;
         entry.value_0b8 = 640 - x;
     } else {

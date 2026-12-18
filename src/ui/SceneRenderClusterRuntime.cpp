@@ -58,7 +58,7 @@ bool SceneRenderCluster::update_451400()
 
     for (SceneTimelineEntries::iterator it = values.begin();
          it != values.end();) {
-        if (elapsed_08 < it->start_04)
+        if (elapsed_08 < it->start)
             break;
 
         if (it->type_14 == 16) {

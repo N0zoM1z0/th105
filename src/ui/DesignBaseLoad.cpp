@@ -51,7 +51,7 @@ static void __stdcall initialize_design_gage(CGage *gage,
         gage->vertices[2].z = gage->vertices[3].z = 0.5f;
     gage->vertices[0].rhw = gage->vertices[1].rhw =
         gage->vertices[2].rhw = gage->vertices[3].rhw = 1;
-    gage->scale_x_88 = gage->scale_y_8c = 1;
+    gage->scale_x = gage->scale_y = 1;
     gage->angle = 0;
 }
 
@@ -87,8 +87,8 @@ static __forceinline void read_design_gage_flip(CFileReader &reader,
 {
     reader.read(&flags, 4);
     if (flags & 1) {
-        object.gage_18.scale_x_88 = -1;
-        object.gage_18.scale_y_8c = 1;
+        object.gage_18.scale_x = -1;
+        object.gage_18.scale_y = 1;
     }
 }
 
@@ -158,8 +158,8 @@ void CDesignBase::load(const char *path)
             read_design_position(*reader, *object, coordinate);
             reader->read(&input_sprite_flags, 4);
             if (input_sprite_flags & 1) {
-                object->sprite_18.scale_x_88 = -1;
-                object->sprite_18.scale_y_8c = 1;
+                object->sprite_18.scale_x = -1;
+                object->sprite_18.scale_y = 1;
             }
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {

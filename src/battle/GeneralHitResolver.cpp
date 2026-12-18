@@ -165,7 +165,7 @@ action_decided:
 
     ++candidate->owner_16c->combo_hits;
     candidate->owner_16c->combo_rate *=
-        static_cast<float>(frame->owner_multiplier_per_1000) / 1000.0;
+        static_cast<float>(frame->owner_multiplier_per) / 1000.0;
     candidate->owner_16c->combo_modifiers |= frame->owner_flag_bits;
     candidate->owner_16c->combo_damage += hit_quantity;
     if (candidate->owner_16c->factor_4d4 > 0.0f) {

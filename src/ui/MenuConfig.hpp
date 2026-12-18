@@ -18,7 +18,7 @@ public:
     virtual bool update();
     virtual void render();
 
-    GameConfig *config_004;
+    GameConfig *config;
     GuideOverlay guide;
     bool option;
     DesignTextureHandle texture;
@@ -39,7 +39,7 @@ private:
 };
 
 typedef char MenuConfigLayout[
-    offsetof(CMenuConfig, config_004) == 0x04 &&
+    offsetof(CMenuConfig, config) == 0x04 &&
     offsetof(CMenuConfig, texture) == 0xb4 &&
     offsetof(CMenuConfig, sprites) == 0xb8 &&
     offsetof(CMenuConfig, design) == 0x1e8 &&

@@ -32,8 +32,8 @@ void EventEffectStateData::publish_stage_state(signed char state)
 void EventEffectStateData::prepare_shutdown()
 {
     stage_rows.clear();
-    for (unsigned i = 0; i < resources_08.size(); ++i)
-        g_title_resource_manager.release_title_resource_handle(resources_08[i]);
+    for (unsigned i = 0; i < resources.size(); ++i)
+        g_title_resource_manager.release_title_resource_handle(resources[i]);
     emitter.clear_effects_and_resources();
 }
 

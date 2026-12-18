@@ -12,8 +12,8 @@ static __forceinline void set_sprite_scale(
     CSprite *sprite,
     float scale)
 {
-    sprite->scale_x_88 = scale;
-    sprite->scale_y_8c = scale;
+    sprite->scale_x = scale;
+    sprite->scale_y = scale;
 }
 
 void BattleInfoRecordF8::render_470710(float shift)

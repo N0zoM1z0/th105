@@ -25,7 +25,7 @@ struct NetworkClientSideState20 {
     unsigned char reserved_00[6];
     unsigned char byte_06;
     unsigned char reserved_07[0x15];
-    NetworkPeerByte5 *peer_1c;
+    NetworkPeerByte5 *peer;
 };
 
 
@@ -64,7 +64,7 @@ void CNetworkClientPacketContinuationView::import_ack_info_tail(
     const NetworkStateRecord4C *source)
 {
     critical_25c.enter();
-    sides[1].peer_1c->byte_004 = local_peer->byte_004;
+    sides[1].peer->byte_004 = local_peer->byte_004;
     for (int side = 0; side < 2; ++side)
         sides[side].byte_06 = source->sides[side].byte_06;
     ack_pending = 1;
@@ -111,7 +111,7 @@ public:
     unsigned char reserved_174[0x68];
     std::deque<short> output_b;
     unsigned char reserved_1f0[0x18];
-    CInputManagerEx *input_208;
+    CInputManagerEx *input;
     unsigned char reserved_20c[0x1a8];
     NetworkWinsockSendClientView sender;
     // Send buffer start and intervening storage up to the sampling fields.
@@ -169,7 +169,7 @@ void CNetworkServerInputPublishView::publish_input_frame()
             0x50,
             &packet->result_004.value);
     } else {
-        const short current = (current_07c = input_208->resolved_mask & 0x3ff);
+        const short current = (current_07c = input->resolved_mask & 0x3ff);
         input_packet.sequence_008 = window.sequence + 1u;
         const short previous_value = static_cast<short>(previous);
         input_packet.values_010.push_front(previous_value);
@@ -223,7 +223,7 @@ typedef char CNetworkServerInputPublishView_history_offset[
     offsetof(CNetworkServerInputPublishView, input_packet) + offsetof(InputPacket24, values_010) == 0x0a0
         ? 1 : -1];
 typedef char CNetworkServerInputPublishView_input_offset[
-    offsetof(CNetworkServerInputPublishView, input_208) == 0x208
+    offsetof(CNetworkServerInputPublishView, input) == 0x208
         ? 1 : -1];
 typedef char CNetworkServerInputPublishView_buffer_offset[
     offsetof(CNetworkServerInputPublishView, packet_buffer) == 0x5b4

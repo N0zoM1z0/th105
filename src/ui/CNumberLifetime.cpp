@@ -3,17 +3,17 @@
 
 void CNumber::set_color(unsigned int color)
 {
-    tile_28.set_color(color);
+    tile.set_color(color);
 }
 
 void CNumber::set_vertex_colors(const unsigned int *colors)
 {
-    tile_28.set_vertex_colors(colors);
+    tile.set_vertex_colors(colors);
 }
 
 void CNumber::multiply_color(unsigned int color)
 {
-    tile_28.multiply_color(color);
+    tile.multiply_color(color);
 }
 
 #include "DesignNumberConstructor.cpp"

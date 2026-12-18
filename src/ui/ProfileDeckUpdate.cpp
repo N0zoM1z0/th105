@@ -114,14 +114,14 @@ bool CProfileDeckEdit::update()
             if (available_count_for_index(cursor_3e4.selection))
                 MENU_VIEW->show_spell_record(&SPELL_INDEX(cursor_3e4.selection)->second);
             else {
-                objects_44[17]->enabled = false;
-                objects_44[5]->enabled = false;
-                objects_44[6]->enabled = false;
-                objects_44[12]->enabled = false;
-                objects_44[13]->enabled = false;
-                objects_44[14]->enabled = false;
-                objects_44[15]->enabled = false;
-                objects_44[16]->enabled = false;
+                objects[17]->enabled = false;
+                objects[5]->enabled = false;
+                objects[6]->enabled = false;
+                objects[12]->enabled = false;
+                objects[13]->enabled = false;
+                objects[14]->enabled = false;
+                objects[15]->enabled = false;
+                objects[16]->enabled = false;
             }
             dispatch_indexed_event(39);
         }

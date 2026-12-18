@@ -19,7 +19,7 @@ public:
     std::vector<unsigned> generations;
     std::list<unsigned> free_slots;
     unsigned generation_44;
-    th105::NetworkUdpPacketCriticalSectionView critical_48;
+    th105::NetworkUdpPacketCriticalSectionView critical;
 };
 template<class T>
 CHandleManager<T>::CHandleManager() { generation_44 = 0; }
@@ -31,6 +31,6 @@ typedef ::CHandleManager<IDirect3DTexture9 *> TextureManagerLayout;
 typedef char ManagerSlotsOffset[offsetof(TextureManagerLayout, slots)==0x18?1:-1];
 typedef char ManagerGenerationsOffset[offsetof(TextureManagerLayout, generations)==0x28?1:-1];
 typedef char ManagerFreeSlotsOffset[offsetof(TextureManagerLayout, free_slots)==0x38?1:-1];
-typedef char ManagerCriticalOffset[offsetof(TextureManagerLayout, critical_48)==0x48?1:-1];
+typedef char ManagerCriticalOffset[offsetof(TextureManagerLayout, critical)==0x48?1:-1];
 typedef char ManagerSize[sizeof(TextureManagerLayout)==0x64?1:-1];
 }

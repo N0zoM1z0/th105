@@ -38,12 +38,12 @@ struct NetworkUdpProbeWorkerView {
     unsigned char unreviewed_0d0[4];
     unsigned int probe_count;
     unsigned char unreviewed_0d8[8];
-    CriticalSectionWrapper endpoint_lock_0e0;
+    CriticalSectionWrapper endpoint_lock;
     unsigned char unreviewed_0fc[0x0c];
     std::vector<NetworkProbePeer20> peers;
     unsigned int active_count;
     unsigned int limit;
-    CriticalSectionWrapper peer_lock_120;
+    CriticalSectionWrapper peer_lock;
     unsigned char unreviewed_13c[8];
     unsigned int state_144;
 };
@@ -52,16 +52,16 @@ static __forceinline void probe_peer(NetworkUdpProbeWorkerView &state, unsigned 
     const NetworkProbeReport5 &report, void *timer_event, unsigned long wait_ms)
 {
     NetworkUdpProbeWorkerView *const owner = &state;
-    EnterCriticalSection(&owner->peer_lock_120.critical_section_04);
+    EnterCriticalSection(&owner->peer_lock.critical_section_04);
     if (owner->peers[slot].slot_10 != -1) {
         sendto(owner->socket_028, reinterpret_cast<const char *>(&report), 5, 0,
                owner->peers[slot].endpoint_00, 16);
         if (owner->peers[slot].probe_count++ >= 10)
             reinterpret_cast<NetworkWinsockPeerRemovalView *>(owner)->remove_peer(slot);
-        LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
+        LeaveCriticalSection(&owner->peer_lock.critical_section_04);
         WaitForSingleObject(timer_event, wait_ms);
     } else {
-        LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
+        LeaveCriticalSection(&owner->peer_lock.critical_section_04);
     }
 }
 
@@ -81,23 +81,23 @@ extern "C" unsigned long __stdcall network_udp_service_thread(void *parameter)
             report.capacity = 0;
         else
             report.capacity = owner->limit - active;
-        EnterCriticalSection(&owner->peer_lock_120.critical_section_04);
+        EnterCriticalSection(&owner->peer_lock.critical_section_04);
         for (slot = 0; slot < owner->peers.size(); ++slot) {
             if (owner->peers[slot].slot_10 != -1)
                 report.capacity += owner->peers[slot].reported_value;
         }
-        LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
+        LeaveCriticalSection(&owner->peer_lock.critical_section_04);
         for (slot = 0; slot < owner->peers.size(); ++slot) {
             probe_peer(*owner, slot, report, timer_event, wait_ms);
         }
-        EnterCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
+        EnterCriticalSection(&owner->endpoint_lock.critical_section_04);
         if (owner->state_144 == 0) {
             sendto(owner->socket_028, reinterpret_cast<const char *>(&report), 5, 0,
                    owner->endpoint_0c0, 16);
             if (owner->probe_count++ >= 10)
                 owner->state_144 = 6;
         }
-        LeaveCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
+        LeaveCriticalSection(&owner->endpoint_lock.critical_section_04);
         WaitForSingleObject(timer_event, wait_ms);
     }
     CloseHandle(timer_event);
@@ -109,10 +109,10 @@ typedef char ProbeSocketOffset[offsetof(NetworkUdpProbeWorkerView, socket_028) =
 typedef char ProbeRunningOffset[offsetof(NetworkUdpProbeWorkerView, running_074) == 0x74 ? 1 : -1];
 typedef char ProbeEndpointOffset[offsetof(NetworkUdpProbeWorkerView, endpoint_0c0) == 0xc0 ? 1 : -1];
 typedef char ProbeCounterOffset[offsetof(NetworkUdpProbeWorkerView, probe_count) == 0xd4 ? 1 : -1];
-typedef char ProbeEndpointLockOffset[offsetof(NetworkUdpProbeWorkerView, endpoint_lock_0e0) == 0xe0 ? 1 : -1];
+typedef char ProbeEndpointLockOffset[offsetof(NetworkUdpProbeWorkerView, endpoint_lock) == 0xe0 ? 1 : -1];
 typedef char ProbePeersOffset[offsetof(NetworkUdpProbeWorkerView, peers) == 0x108 ? 1 : -1];
 typedef char ProbeCountOffset[offsetof(NetworkUdpProbeWorkerView, active_count) == 0x118 ? 1 : -1];
 typedef char ProbeLimitOffset[offsetof(NetworkUdpProbeWorkerView, limit) == 0x11c ? 1 : -1];
-typedef char ProbePeerLockOffset[offsetof(NetworkUdpProbeWorkerView, peer_lock_120) == 0x120 ? 1 : -1];
+typedef char ProbePeerLockOffset[offsetof(NetworkUdpProbeWorkerView, peer_lock) == 0x120 ? 1 : -1];
 typedef char ProbeStateOffset[offsetof(NetworkUdpProbeWorkerView, state_144) == 0x144 ? 1 : -1];
 } // namespace th105

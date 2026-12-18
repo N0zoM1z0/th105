@@ -34,7 +34,7 @@ struct CNetworkBaseResetView {
     CriticalSectionWrapper critical_0dc;
     NetworkInputEndpoint7C inputs[2];
     unsigned char reserved_1f0[0x18];
-    CInputManager *input_208;
+    CInputManager *input;
     unsigned char reserved_20c[0x199];
     unsigned char export_pending;
     unsigned char ack_pending;
@@ -45,7 +45,7 @@ void CNetworkBaseResetView::reset_runtime()
 {
     critical_048.enter();
     critical_0dc.enter();
-    input_208->reset_counters();
+    input->reset_counters();
 
     NetworkInputEndpoint7C *endpoint = &inputs[0];
     endpoint->queue_068.clear();
@@ -77,7 +77,7 @@ typedef char NetworkQueueSlot20_size_must_be_0x20[
 typedef char CNetworkBaseResetView_input_offset_must_be_0xf8[
     offsetof(CNetworkBaseResetView, inputs) == 0xf8 ? 1 : -1];
 typedef char CNetworkBaseResetView_input_pointer_offset_must_be_0x208[
-    offsetof(CNetworkBaseResetView, input_208) == 0x208 ? 1 : -1];
+    offsetof(CNetworkBaseResetView, input) == 0x208 ? 1 : -1];
 typedef char CNetworkBaseResetView_flags_offset_must_be_0x3a5[
     offsetof(CNetworkBaseResetView, export_pending) == 0x3a5 ? 1 : -1];
 

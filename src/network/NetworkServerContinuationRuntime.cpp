@@ -167,13 +167,13 @@ bool CNetworkClientPublishView::publish_snapshot(
         destination->sides[0].byte_05 = byte_219;
         destination->sides[0].byte_06 = byte_21a;
         destination->sides[0].queue = queue_21c;
-        destination->sides[0].peer_1c = peer_230;
+        destination->sides[0].peer = peer_230;
         destination->sides[1].value_00 = value_234;
         destination->sides[1].byte_04 = byte_238;
         destination->sides[1].byte_05 = byte_239;
         destination->sides[1].byte_06 = byte_23a;
         destination->sides[1].queue = queue_23c;
-        destination->sides[1].peer_1c = value_250;
+        destination->sides[1].peer = value_250;
         destination->byte_005 = byte_211;
         destination->byte_004 = byte_210;
         destination->value_048 = value_254;

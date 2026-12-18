@@ -48,7 +48,7 @@ extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(void *, TextMetri
 static void __stdcall start_text_render(TextTextureFontView *font)
 {
     font->font_004 = CreateFontA(font->config_00c.height_108, 0, 0, 0,
-        font->config_00c.weight_10c, font->config_00c.italic_110, 0, 0, 0x80, 4, 0, 2, 0x31,
+        font->config_00c.weight, font->config_00c.italic_110, 0, 0, 0x80, 4, 0, 2, 0x31,
         font->config_00c.face_000);
     HWND__ *const &window = g_main_window;
     font->dc_000 = GetDC(window);
@@ -58,7 +58,7 @@ static void __stdcall start_text_render(TextTextureFontView *font)
     font->font_ascent = metrics.ascent;
     font->cursor_134.x = font->config_00c.origin_x + font->config_00c.outline;
     font->cursor_134.y = font->config_00c.origin_y + font->config_00c.outline;
-    font->accent_16c = 0;
+    font->accent = 0;
     font->unknown_flag = 0;
     font->active_color = font->base_color;
     while (!font->temporary_colors.empty()) {
@@ -207,7 +207,7 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
         }
         delete[] glyph;
     }
-    if (font->accent_16c)
+    if (font->accent)
         th105::draw_text_accent_dot(font, font->cursor_134.x + metrics.gmCellIncX / 2,
             font->cursor_134.y - font->config_00c.height_108);
     font->cursor_134.x += metrics.gmCellIncX + font->config_00c.spacing_x;
@@ -385,9 +385,9 @@ static int __stdcall parse_text_markup(
                 font->unknown_flag = 0;
             }
         } else if (words[0] == "accent") {
-            font->accent_16c = 1;
+            font->accent = 1;
         } else if (words[0] == "/accent") {
-            font->accent_16c = 0;
+            font->accent = 0;
         } else if (words[0] == "color") {
             if (words.size() > 1) {
 #if defined(TH105_TEXT_FONT_LINKED) && !defined(TH105_FONT_MARKUP_PROVIDER) && !defined(TH105_FONT_MARKUP_CIL)

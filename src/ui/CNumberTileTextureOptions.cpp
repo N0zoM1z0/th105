@@ -40,8 +40,8 @@ void CTile::set_texture_options(
     vertices[1].rhw = 1.0f;
     vertices[2].rhw = 1.0f;
     vertices[3].rhw = 1.0f;
-    scale_y_8c = 1.0f;
-    scale_x_88 = 1.0f;
+    scale_y = 1.0f;
+    scale_x = 1.0f;
     vertices[1].z = 0.5f;
     vertices[2].z = 0.5f;
     vertices[3].z = 0.5f;

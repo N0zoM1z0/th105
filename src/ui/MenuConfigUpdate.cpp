@@ -25,32 +25,32 @@ bool CMenuConfig::update()
         dispatch_indexed_event(0x27);
         switch (primary_264.selection) {
         case 0:
-            config_004->difficulty = secondary.selection;
+            config->difficulty = secondary.selection;
             break;
         case 1:
-            config_004->volume_bgm = 5 * secondary.selection;
-            apply_bgm_percent(config_004->volume_bgm);
+            config->volume_bgm = 5 * secondary.selection;
+            apply_bgm_percent(config->volume_bgm);
             sprites[0].set_texture(
                 texture, 0, 0,
                 static_cast<int>(
-                    grid_width * config_004->volume_bgm / 100),
+                    grid_width * config->volume_bgm / 100),
                 grid_height);
             break;
         case 2:
-            config_004->volume_se = 5 * secondary.selection;
-            apply_se_percent(config_004->volume_se);
+            config->volume_se = 5 * secondary.selection;
+            apply_se_percent(config->volume_se);
             sprites[1].set_texture(
                 texture, 0, 0,
                 static_cast<int>(
-                    grid_width * config_004->volume_se / 100),
+                    grid_width * config->volume_se / 100),
                 grid_height);
             break;
         case 3:
-            config_004->flag_70 = !config_004->flag_70;
+            config->flag_70 = !config->flag_70;
             SendMessageA(g_main_window, 0x104, 0x0d, 0);
             break;
         case 4:
-            config_004->continue_flag = !config_004->continue_flag;
+            config->continue_flag = !config->continue_flag;
             break;
         default:
             break;
@@ -70,21 +70,21 @@ bool CMenuConfig::update()
     }
 
     for (int i = 0; i < 4; ++i) {
-        if (config_004->difficulty == i)
+        if (config->difficulty == i)
             option_objects[i]->set_color(0xffffffffu);
         else
             option_objects[i]->set_color(0xff808080u);
     }
 
-    config_004->flag_70 = (g_d3d_backend.presentation.windowed == 0);
-    if (config_004->flag_70) {
+    config->flag_70 = (g_d3d_backend.presentation.windowed == 0);
+    if (config->flag_70) {
         window_objects[2]->set_color(0xffffffffu);
         window_objects[3]->set_color(0xff808080u);
     } else {
         window_objects[2]->set_color(0xff808080u);
         window_objects[3]->set_color(0xffffffffu);
     }
-    if (config_004->continue_flag) {
+    if (config->continue_flag) {
         option_toggle_objects[0]->set_color(0xffffffffu);
         option_toggle_objects[1]->set_color(0xff808080u);
     } else {

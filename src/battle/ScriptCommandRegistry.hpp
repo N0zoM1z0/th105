@@ -41,7 +41,7 @@ public:
     ~CScript();
     void clear_commands();
     CCommandBase *next_command();
-    void seek(int index) { current_28 = pending_14.begin() + index; }
+    void seek(int index) { current_28 = pending.begin() + index; }
     bool load(const char *path, int option);
     void clear_pending_commands();
 
@@ -52,7 +52,7 @@ public:
     CCommandFactoryBase *default_factory;
     void *runtime;
     typedef std::deque<CCommandBase *> PendingCommands;
-    PendingCommands pending_14;
+    PendingCommands pending;
     PendingCommands::iterator current_28;
 };
 

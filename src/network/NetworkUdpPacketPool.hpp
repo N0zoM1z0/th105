@@ -52,12 +52,12 @@ public:
     NetworkUdpPacketBuffer41C *lookup(unsigned int packed_token);
     void release(unsigned int packed_token);
 
-    std::deque<NetworkUdpPacketBuffer41C> packets_04;
+    std::deque<NetworkUdpPacketBuffer41C> packets;
     std::vector<NetworkUdpPacketBuffer41C *> slots;
     std::vector<unsigned int> generations;
     std::list<unsigned int> free_slots;
     unsigned int generation_44;
-    NetworkUdpPacketCriticalSectionView critical_48;
+    NetworkUdpPacketCriticalSectionView critical;
 };
 
 typedef char NetworkUdpPacketSize[
@@ -73,6 +73,6 @@ typedef char NetworkUdpPacketPoolGenerationOffset[
 typedef char NetworkUdpPacketPoolFreeSlotsOffset[
     offsetof(NetworkUdpPacketHandleManager64, free_slots) == 0x38 ? 1 : -1];
 typedef char NetworkUdpPacketPoolLockOffset[
-    offsetof(NetworkUdpPacketHandleManager64, critical_48) == 0x48 ? 1 : -1];
+    offsetof(NetworkUdpPacketHandleManager64, critical) == 0x48 ? 1 : -1];
 
 } // namespace th105

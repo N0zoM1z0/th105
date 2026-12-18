@@ -51,7 +51,7 @@ public:
     unsigned char reserved_174[0x8c];
     NetworkPeerByte5 *peer_200;
     unsigned char reserved_204[4];
-    CInputManagerEx *input_208;
+    CInputManagerEx *input;
     unsigned char reserved_20c[0x0e];
     unsigned char byte_21a;
     unsigned char reserved_21b[0x15];
@@ -109,10 +109,10 @@ void CNetworkClientPrimaryStateView::publish_input_value()
     CriticalSectionWrapper *lock = &critical_048;
     lock->enter();
     if (input_packet.values_010.size() != 0) {
-        unsigned short value = input_208->resolved_mask;
+        unsigned short value = input->resolved_mask;
         input_packet.values_010[0] = static_cast<short>(value & 0x3ff);
     } else {
-        unsigned short value = input_208->resolved_mask;
+        unsigned short value = input->resolved_mask;
         input_packet.values_010.push_back(static_cast<short>(value & 0x3ff));
     }
 

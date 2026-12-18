@@ -54,7 +54,7 @@ void EventEffectStateData::initialize_effect_runtime()
     emitter.load_effect_resource_and_preallocate(
         "data/weather/effect/effect.pat", 0);
 
-    resources_08.assign(17, 0);
+    resources.assign(17, 0);
     sprites.assign(17, CEffectSprite());
 
     for (int i = 0; i < 17; ++i) {
@@ -62,9 +62,9 @@ void EventEffectStateData::initialize_effect_runtime()
         wsprintfA(path, "data/weather/%02d.bmp", i);
         unsigned width;
         unsigned height;
-        resources_08[i] = reinterpret_cast<EventTextureLoadView *>(&g_title_resource_manager)->load_texture(path, &width, &height).value;
+        resources[i] = reinterpret_cast<EventTextureLoadView *>(&g_title_resource_manager)->load_texture(path, &width, &height).value;
         sprites[i].set_texture_options(
-                resources_08[i], 0, 0, width, height, width >> 1, height);
+                resources[i], 0, 0, width, height, width >> 1, height);
     }
 
     CsvReaderRuntimeInit reader;

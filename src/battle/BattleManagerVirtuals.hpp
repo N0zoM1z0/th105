@@ -30,7 +30,7 @@ struct CBattleManager : CBattleManagerBase {
     int state_84;
     int phase_88;
     CScenarioData phase_object;
-    unsigned char transition_5b0;
+    unsigned char transition;
 
     // Current call sites preserve ECX=this for these linked helpers even where
     // the helper body itself does not consume ECX. These are ABI views only;
@@ -42,12 +42,12 @@ struct CBattleManager : CBattleManagerBase {
 
     __forceinline unsigned char &transition_state_5b0()
     {
-        return transition_5b0;
+        return transition;
     }
 };
 
 typedef char BattleManagerSize[sizeof(CBattleManager) == 0x5b4 ? 1 : -1];
-typedef char BattleManagerTransition[offsetof(CBattleManager, transition_5b0) == 0x5b0 ? 1 : -1];
+typedef char BattleManagerTransition[offsetof(CBattleManager, transition) == 0x5b0 ? 1 : -1];
 typedef char CBattleManager_phase_offset_must_be_0x88[
     offsetof(CBattleManager, phase_88) == 0x88 ? 1 : -1];
 typedef char CBattleManager_phase_object_offset_must_be_0x8c[

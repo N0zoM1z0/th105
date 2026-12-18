@@ -46,18 +46,18 @@ bool SceneRenderCluster::load_script(const char *path)
             }
             unsigned width,height,handle;
             record->texture_handles.push_back(*g_title_resource_manager.load_texture(&handle,c->arg1.c_str(),&width,&height));
-            record->sprites_14.push_back(CSpriteEx());
+            record->sprites.push_back(CSpriteEx());
             switch(c->arg3) {
             case 0:
-                record->sprites_14.back().set_texture(record->texture_handles.back(),0,0,width,height);break;
+                record->sprites.back().set_texture(record->texture_handles.back(),0,0,width,height);break;
             case 1:
-                record->sprites_14.back().set_texture_options(record->texture_handles.back(),0,0,width,height,width/2,height/2);break;
+                record->sprites.back().set_texture_options(record->texture_handles.back(),0,0,width,height,width/2,height/2);break;
             case 2:
-                record->sprites_14.back().set_texture_options(record->texture_handles.back(),0,0,width,height,0,height);break;
+                record->sprites.back().set_texture_options(record->texture_handles.back(),0,0,width,height,0,height);break;
             case 3:
-                record->sprites_14.back().set_texture_options(record->texture_handles.back(),0,0,width,height,width,0);break;
+                record->sprites.back().set_texture_options(record->texture_handles.back(),0,0,width,height,width,0);break;
             case 4:
-                record->sprites_14.back().set_texture_options(record->texture_handles.back(),0,0,width,height,width,height);break;
+                record->sprites.back().set_texture_options(record->texture_handles.back(),0,0,width,height,width,height);break;
             }
             record->blend_mode=c->arg4;
             break;
@@ -68,7 +68,7 @@ bool SceneRenderCluster::load_script(const char *path)
             if(objects.find(c->arg0)==objects.end()) break;
             event.type_14=reinterpret_cast<TimelineCommandHeader *>(command)->id_04;
             event.object_id=c->arg0;
-            event.start_04=static_cast<unsigned>(
+            event.start=static_cast<unsigned>(
                 (c->arg1-static_cast<float>(previous_tick))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(accumulated_time));
             event.end=static_cast<unsigned>(
@@ -85,7 +85,7 @@ bool SceneRenderCluster::load_script(const char *path)
             if(objects.find(c->arg0)==objects.end()) break;
             event.type_14=reinterpret_cast<TimelineCommandHeader *>(command)->id_04;
             event.object_id=c->arg0;
-            event.start_04=static_cast<unsigned>(
+            event.start=static_cast<unsigned>(
                 (c->arg1-static_cast<float>(previous_tick))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(accumulated_time));
             event.end=static_cast<unsigned>(
@@ -105,7 +105,7 @@ bool SceneRenderCluster::load_script(const char *path)
         case 16: {
             unsigned time=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-previous_tick)*60000u/static_cast<unsigned>(bpm)+accumulated_time;
             event.type_14=16;
-            event.start_04=time;
+            event.start=time;
             event.end=time;
             values.insert(event);
             break;

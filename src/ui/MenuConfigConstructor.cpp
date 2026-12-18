@@ -17,7 +17,7 @@ namespace th105 {
 
 CMenuConfig::CMenuConfig() : texture(0)
 {
-    config_004 = get_game_config();
+    config = get_game_config();
     design.load("data/menu/config/config.dat");
     primary_264.bind_vertical(g_active_menu_input, 6, 0);
     for(int i=0;i<6;++i) {
@@ -43,13 +43,13 @@ CMenuConfig::CMenuConfig() : texture(0)
     texture=g_title_resource_manager.load_texture(
         "data/menu/config/mater.bmp",&grid_width,&grid_height).value;
     sprites[0].set_texture(texture,0,0,
-        grid_width*config_004->volume_bgm/100,grid_height);
+        grid_width*config->volume_bgm/100,grid_height);
     sprites[1].set_texture(texture,0,0,
-        grid_width*config_004->volume_se/100,grid_height);
+        grid_width*config->volume_se/100,grid_height);
     guide.load(20);
     guide.visible=true;
     option=false;
     secondary.bind_horizontal(g_active_menu_input,4,0);
-    secondary.selection=TH105_CLAMP(config_004->difficulty,0,3);
+    secondary.selection=TH105_CLAMP(config->difficulty,0,3);
 }
 }

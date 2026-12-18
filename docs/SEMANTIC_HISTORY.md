@@ -509,3 +509,9 @@ Oracles: every game function body is unchanged; the 163 units with changed
 sources or manifest blocks outside the game link replay exact; the vtable
 audit and the binding audit (1,588 bindings at their target addresses)
 pass.
+
+A second pass took 37 more names whose stem occurred in the file only as a
+qualified member or in another role; trying the remaining 192 broke the
+build where the stem was a method of the same class (`start`, `transition`)
+or a parameter (`path`), so they stay for review. The pass now also counts a
+class's methods when it checks for collisions.

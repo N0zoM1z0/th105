@@ -15,7 +15,7 @@ void PlayerSlotRecord::set_profile_color(
     TextFontConfig128 config;
     config.set_face(profile_ui_effect_label);
     config.height_108 = 14;
-    config.weight_10c = 300;
+    config.weight = 300;
     config.set_colors(255, 255, 255, red, green, blue);
     config.set_spacing(0, 2);
     config.outline = 1;

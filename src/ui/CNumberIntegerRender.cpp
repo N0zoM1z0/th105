@@ -23,7 +23,7 @@ void CNumber::render(
     if (digits > 0) {
         do {
             int glyph = value % 10;
-            tile_28.render(
+            tile.render(
                 current_x, y, glyph % columns_14, glyph / columns_14);
             --digits;
             value /= 10;
@@ -32,7 +32,7 @@ void CNumber::render(
     } else {
         while (value >= 0) {
             int glyph = value % 10;
-            tile_28.render(
+            tile.render(
                 current_x, y, glyph % columns_14, glyph / columns_14);
             if (value < 10)
                 value = -1;
@@ -44,7 +44,7 @@ void CNumber::render(
 
     if (suffix != 0) {
         int glyph = suffix + 9;
-        tile_28.render(
+        tile.render(
             current_x, y, glyph % columns_14, glyph / columns_14);
     }
 }

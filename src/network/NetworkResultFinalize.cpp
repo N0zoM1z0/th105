@@ -24,7 +24,7 @@ void NetworkSessionResultView::finalize_result_binding()
     TextFontConfig128 config;
     config.set_face(profile_ui_effect_label);
     config.height_108 = 14;
-    config.weight_10c = 300;
+    config.weight = 300;
     config.set_colors(0xff, 0xff, 0xff, 0xa0, 0xa0, 0xff);
     config.set_spacing(0, 2);
     config.outline = 1;

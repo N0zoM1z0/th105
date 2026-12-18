@@ -33,7 +33,7 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
     void *owner = owner_64;                                                   \
     object->owner_character = owner;                                                \
     object->attack_state.owner_fighter = owner;                                      \
-    object->owner_field_000 = owner_field(owner, 0x130);                      \
+    object->owner_field = owner_field(owner, 0x130);                      \
     object->attack_state.action_tree = owner_field(owner, 0x160);            \
                                                                               \
     if (parent != 0) {                                                        \

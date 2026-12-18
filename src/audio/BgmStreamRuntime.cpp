@@ -562,7 +562,7 @@ bool BgmStreamRuntime::update()
     if(now<=transition_1350) return false;
     float t=static_cast<float>(now-transition_1350)/duration_1354;
     if(t>=1.0f) {
-        float level=target_1360;
+        float level=target;
         gain_1358=level;
         float effective=level*master_1364;
         buffer_24.set_volume(effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective));
@@ -573,7 +573,7 @@ bool BgmStreamRuntime::update()
         }
         duration_1354=0;
     } else if(t>0.0f) {
-        float level=t*(target_1360-start_135c)+start_135c;
+        float level=t*(target-start_135c)+start_135c;
         gain_1358=level;
         float effective=level*master_1364;
         buffer_24.set_volume(effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective));

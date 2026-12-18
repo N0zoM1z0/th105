@@ -26,7 +26,7 @@ NetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer(
 
 void NetworkWinsockPeerRemovalView::remove_peer(unsigned int slot)
 {
-    NetworkReceiveLock peer_lock(&peer_lock_120);
+    NetworkReceiveLock peer_lock(&peer_lock);
     if (records[slot].slot_10 != -1) {
         NetworkUdpPacketStorage storage;
         storage.packet.payload_1c[0] = 11;
@@ -36,7 +36,7 @@ void NetworkWinsockPeerRemovalView::remove_peer(unsigned int slot)
         records[slot].counter_14 = 10;
         records[slot].slot_10 = -1;
 
-        NetworkReceiveLock callback_lock(&callback_lock_084);
+        NetworkReceiveLock callback_lock(&callback_lock);
         if (callback_080)
             callback_080->on_peer_removed(slot);
         --active_count;
@@ -55,6 +55,6 @@ typedef char NetworkPeerRecordsOffset[
 typedef char NetworkPeerCountOffset[
     offsetof(NetworkWinsockPeerRemovalView, active_count) == 0x118 ? 1 : -1];
 typedef char NetworkPeerLockOffset[
-    offsetof(NetworkWinsockPeerRemovalView, peer_lock_120) == 0x120 ? 1 : -1];
+    offsetof(NetworkWinsockPeerRemovalView, peer_lock) == 0x120 ? 1 : -1];
 
 } // namespace th105

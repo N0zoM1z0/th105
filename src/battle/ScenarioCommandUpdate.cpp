@@ -126,7 +126,7 @@ static __forceinline void scenario_install_character(CScenarioData &s, CComChara
 {
     s.install_character(c->name_08, c->name_08,
         static_cast<signed char>(c->value_2c), c->value_24, c->value_28,
-        c->color_2d[0], c->color_2d[1], c->color_2d[2]);
+        c->color[0], c->color[1], c->color[2]);
 }
 
 static __forceinline void scenario_append_render_entry(
@@ -384,7 +384,7 @@ signed char CScenarioData::update()
         s.state_50c = 0;
     }
     while (!s.state_50c) {
-        CCommandBase *command = s.script_35c.next_command();
+        CCommandBase *command = s.script.next_command();
         if (!command)
             return 0;
         int command_id = static_cast<CCommand0 *>(command)->command_id_04;

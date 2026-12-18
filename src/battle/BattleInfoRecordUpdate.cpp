@@ -29,13 +29,13 @@ void BattleInfoRecordF8::update_runtime()
     const signed char direction = fighter->player_index == 0 ? 1 : -1;
 
     const int upper_target = fighter->health;
-    if (gauge_0c < upper_target) {
-        int value = gauge_0c + fighter->max_health / 120;
+    if (gauge < upper_target) {
+        int value = gauge + fighter->max_health / 120;
         if (value >= upper_target)
             value = upper_target;
-        gauge_0c = value;
+        gauge = value;
     } else {
-        gauge_0c = upper_target;
+        gauge = upper_target;
     }
 
     const int lower_target = fighter->health_bar_target;

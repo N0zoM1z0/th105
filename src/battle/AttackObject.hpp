@@ -91,7 +91,7 @@ public:
     virtual void render_color_mode();
     void apply_current_frame();
 
-    unsigned owner_field_000;
+    unsigned owner_field;
     unsigned char flag_004;
     unsigned char flag_005;
     unsigned char unknown_006[2];
@@ -197,7 +197,7 @@ typedef char AnimationObjectBase_size_must_be_0x12c[
     sizeof(AnimationObjectBase) == 0x12c ? 1 : -1];
 typedef char Environment_empty_base_size[sizeof(Environment) == 1 ? 1 : -1];
 typedef char AnimationObject_owned_state_offset[
-    offsetof(AnimationObject, owner_field_000) == 0x130 ? 1 : -1];
+    offsetof(AnimationObject, owner_field) == 0x130 ? 1 : -1];
 typedef char AnimationObject_position_offset_must_be_0xec[
     offsetof(AnimationObject, position_x) == 0xec ? 1 : -1];
 typedef char AnimationObject_environment_flag_offset_must_be_0x134[

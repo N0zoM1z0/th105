@@ -11,7 +11,7 @@ unsigned int __cdecl current_info_effect_key();
 
 int PostSequenceTransitionView::publish_transition_effect(int effect_id)
 {
-    return emitter_04.emit(effect_id, 320.0f, 240.0f, 1, 0, 0);
+    return emitter.emit(effect_id, 320.0f, 240.0f, 1, 0, 0);
 }
 
 void PostSequenceTransitionView::publish_transition_effect_at(float position)
@@ -19,7 +19,7 @@ void PostSequenceTransitionView::publish_transition_effect_at(float position)
     unsigned int key = current_info_effect_key();
     InfoEffectLookupMap::iterator it = g_info_effect_lookup_map.find(key);
     if (it != g_info_effect_lookup_map.end()) {
-        emitter_04.emit(
+        emitter.emit(
             it->second,
             2000.0f, position, 1, 0, 0);
     }

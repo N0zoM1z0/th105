@@ -7,7 +7,7 @@ using th105::ScopedTextureManagerLock;
 template<>
 CDSBuffer **CHandleManager<CDSBuffer *>::acquire(ResourceHandleToken &token)
 {
-    ScopedTextureManagerLock scope(&critical_48);
+    ScopedTextureManagerLock scope(&critical);
     unsigned slot;
     if (free_slots.empty()) {
         slot = resources_04.size();
@@ -35,7 +35,7 @@ CDSBuffer **CHandleManager<CDSBuffer *>::acquire(ResourceHandleToken &token)
 template<>
 CDSBuffer **CHandleManager<CDSBuffer *>::lookup_token(unsigned packed_token)
 {
-    ScopedTextureManagerLock scope(&critical_48);
+    ScopedTextureManagerLock scope(&critical);
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);
     if (generations.size() <= token.slot_00 ||
@@ -49,10 +49,10 @@ void CHandleManager<CDSBuffer *>::release(unsigned packed_token)
 {
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);
-    EnterCriticalSection(&critical_48.critical_section_04);
+    EnterCriticalSection(&critical.critical_section_04);
     if (generations[token.slot_00] == token.generation_02) {
         generations[token.slot_00] = 0;
         free_slots.push_back(token.slot_00);
     }
-    LeaveCriticalSection(&critical_48.critical_section_04);
+    LeaveCriticalSection(&critical.critical_section_04);
 }

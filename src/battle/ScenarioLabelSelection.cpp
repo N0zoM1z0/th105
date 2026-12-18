@@ -4,9 +4,9 @@ namespace th105 {
 
 unsigned char CScenarioData::select_label(std::string label)
 {
-    script_35c.seek(0);
+    script.seek(0);
     for (;;) {
-        CCommandBase *command = script_35c.next_command();
+        CCommandBase *command = script.next_command();
         if (command == 0)
             return 0;
         if (static_cast<CCommand0 *>(command)->command_id_04 == 0 &&

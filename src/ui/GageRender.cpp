@@ -24,15 +24,15 @@ void CGage::render(float x, float y)
         fraction = 1.0f;
     switch (fill_mode) {
     case 0: {
-        float right = x - pivot_x_80 * scale_x_88 + texture_width_78 * scale_x_88 - 0.5f;
+        float right = x - pivot_x_80 * scale_x + texture_width_78 * scale_x - 0.5f;
         vertices[1].x = right;
-        float edge = y - pivot_y_84 * scale_y_8c - 0.5f;
+        float edge = y - pivot_y_84 * scale_y - 0.5f;
         vertices[1].y = edge;
-        float left = right - texture_width_78 * fraction * scale_x_88;
+        float left = right - texture_width_78 * fraction * scale_x;
         vertices[0].x = left;
         vertices[2].x = left;
         vertices[0].y = edge;
-        edge = texture_height_7c * scale_y_8c + edge;
+        edge = texture_height_7c * scale_y + edge;
         vertices[2].y = edge;
         vertices[3].y = edge;
         vertices[3].x = right;
@@ -44,15 +44,15 @@ void CGage::render(float x, float y)
     case 1: {
         // Live field binding; docs/GAGE_RENDER_CONTEXT_2026_10_21.md.
         const float &height = texture_height_7c;
-        float left = x - pivot_x_80 * scale_x_88 - 0.5f;
+        float left = x - pivot_x_80 * scale_x - 0.5f;
         vertices[2].x = left;
-        float bottom = y - pivot_y_84 * scale_y_8c - 0.5f + scale_y_8c * height;
+        float bottom = y - pivot_y_84 * scale_y - 0.5f + scale_y * height;
         vertices[2].y = bottom;
-        float right = texture_width_78 * scale_x_88 + left;
+        float right = texture_width_78 * scale_x + left;
         vertices[3].x = right;
         vertices[3].y = bottom;
         vertices[0].x = left;
-        float top = bottom - fraction * height * scale_y_8c;
+        float top = bottom - fraction * height * scale_y;
         vertices[0].y = top;
         vertices[1].y = top;
         vertices[1].x = right;
@@ -62,15 +62,15 @@ void CGage::render(float x, float y)
         break;
     }
     case 2: {
-        float left = x - pivot_x_80 * scale_x_88 - 0.5f;
+        float left = x - pivot_x_80 * scale_x - 0.5f;
         vertices[0].x = left;
-        float top = y - pivot_y_84 * scale_y_8c - 0.5f;
+        float top = y - pivot_y_84 * scale_y - 0.5f;
         vertices[0].y = top;
-        float right = texture_width_78 * fraction * scale_x_88 + left;
+        float right = texture_width_78 * fraction * scale_x + left;
         vertices[1].x = right;
         vertices[1].y = top;
         vertices[2].x = left;
-        float bottom = texture_height_7c * scale_y_8c + top;
+        float bottom = texture_height_7c * scale_y + top;
         vertices[2].y = bottom;
         vertices[3].y = bottom;
         vertices[3].x = right;

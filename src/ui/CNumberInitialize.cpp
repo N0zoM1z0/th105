@@ -22,7 +22,7 @@ void CNumber::initialize(
     mode_20 = static_cast<unsigned char>(mode);
     scale = secondary_scale = 1.0f;
 
-    tile_28.set_texture_options(
+    tile.set_texture_options(
         texture,
         left,
         top,

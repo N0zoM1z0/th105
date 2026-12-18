@@ -60,7 +60,7 @@ BgmStreamRuntime *BgmLoadManagerView::acquire(BgmHandleResult &result)
 BgmHandleResult BgmLoadServiceView::allocate_handle()
 {
     BgmHandleResult result;
-    manager_38.acquire(result);
+    manager.acquire(result);
     return result;
 }
 
@@ -85,11 +85,11 @@ void BgmLoadServiceView::shutdown()
         loading_event = 0;
     }
     for (std::list<BgmHandleResult>::iterator it = active_88.begin(); it != active_88.end(); ++it)
-        manager_38.release(it->value);
+        manager.release(it->value);
     for (std::list<BgmHandleResult>::iterator it = pending_94.begin(); it != pending_94.end(); ++it)
-        manager_38.release(it->value);
+        manager.release(it->value);
     for (std::list<BgmHandleResult>::iterator it = retired_a0.begin(); it != retired_a0.end(); ++it)
-        manager_38.release(it->value);
+        manager.release(it->value);
     active_88.clear();
     pending_94.clear();
     retired_a0.clear();

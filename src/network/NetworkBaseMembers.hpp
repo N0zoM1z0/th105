@@ -38,7 +38,7 @@ struct NetworkQueueSlot20 {
 // Keep this real nested lifetime; the following eight parent bytes remain opaque.
 struct NetworkQueuePair48 {
     unsigned char prefix_00[8];
-    NetworkQueueSlot20 slots_08[2];
+    NetworkQueueSlot20 slots[2];
 };
 
 typedef char NetworkMembersInputExtent[sizeof(NetworkInputEndpoint7C) == 0x7c ? 1 : -1];
@@ -46,6 +46,6 @@ typedef char NetworkMembersPacketExtent[sizeof(InputPacket24ConstructorView) == 
 typedef char NetworkMembersQueueExtent[sizeof(NetworkQueueSlot20) == 0x20 ? 1 : -1];
 typedef char NetworkMembersEndpointQueue[offsetof(NetworkInputEndpoint7C, queue_068) == 0x68 ? 1 : -1];
 typedef char NetworkMembersSlotQueue[offsetof(NetworkQueueSlot20, queue) == 8 ? 1 : -1];
-typedef char NetworkMembersPairSlots[offsetof(NetworkQueuePair48, slots_08) == 8 ? 1 : -1];
+typedef char NetworkMembersPairSlots[offsetof(NetworkQueuePair48, slots) == 8 ? 1 : -1];
 
 } // namespace th105

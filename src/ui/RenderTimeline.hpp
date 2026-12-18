@@ -11,7 +11,7 @@ namespace th105 {
 struct RenderTimelineEntry {
     // Native loader pushes four-byte texture tokens; these are not sprites.
     std::deque<unsigned> texture_handles;
-    std::deque<CSpriteEx> sprites_14;
+    std::deque<CSpriteEx> sprites;
     float translate_x;
     float translate_y;
     float uv_width;
@@ -50,7 +50,7 @@ struct RenderTimelineList {
 };
 
 typedef char RenderTimelineEntry_deque_offset[
-    offsetof(RenderTimelineEntry, sprites_14) == 0x14 ? 1 : -1];
+    offsetof(RenderTimelineEntry, sprites) == 0x14 ? 1 : -1];
 typedef char RenderTimelineEntry_size[
     sizeof(RenderTimelineEntry) == 0x7c ? 1 : -1];
 typedef char RenderTimelineEntry_translate_offset[

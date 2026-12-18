@@ -44,7 +44,7 @@ void __stdcall parse_script_line(CScript *script, char *line)
     command->parse(line);
 
 append:
-    script->pending_14.push_back(command);
+    script->pending.push_back(command);
 }
 }
 
@@ -60,7 +60,7 @@ bool CScript::load(const char *path, int option)
   if(*line!='#')th105::parse_script_line(this,line);
   line=strtok_s(0,delimiters,&context);
  }
- current_28=pending_14.begin();
+ current_28=pending.begin();
  return true;
 }
 

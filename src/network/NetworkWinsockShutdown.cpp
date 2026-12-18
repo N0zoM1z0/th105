@@ -10,10 +10,10 @@ void __stdcall prepare_udp_shutdown(NetworkWinsockPeerRemovalView *owner)
 {
     NetworkUdpPacketStorage storage;
     storage.packet.payload_1c[0] = 0x0b;
-    EnterCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
+    EnterCriticalSection(&owner->endpoint_lock.critical_section_04);
     sendto(owner->socket_028, reinterpret_cast<const char *>(storage.packet.payload_1c), 1, 0,
            reinterpret_cast<const sockaddr *>(&owner->endpoint_0c0), 16);
-    LeaveCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
+    LeaveCriticalSection(&owner->endpoint_lock.critical_section_04);
     for (unsigned int slot = 0; slot < owner->records.size(); ++slot)
         owner->remove_peer(slot);
     owner->state_144 = 1;

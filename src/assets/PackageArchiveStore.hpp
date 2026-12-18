@@ -18,7 +18,7 @@ struct PackageArchiveStore {
     PackageArchiveStore();
     ~PackageArchiveStore();
 
-    CriticalSectionWrapper critical_00;
+    CriticalSectionWrapper critical;
     PackageArchiveNames names_1c;
     PackageEntryMap entries;
     unsigned int count_38;

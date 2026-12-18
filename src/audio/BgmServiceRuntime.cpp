@@ -60,15 +60,15 @@ void BgmStreamRuntime::transition(int delay, float level, int retire, int durati
         transition_1350 = timeGetTime() + delay;
         start_135c = gain_1358;
         duration_1354 = duration;
-        target_1360 = level;
+        target = level;
         flag_1368 = static_cast<unsigned char>(retire);
     }
 }
 
 void BgmLoadServiceView::schedule_or_start(unsigned handle, int delay)
 {
-    EnterCriticalSection(&lock_1c.critical_section_04);
-    BgmStreamRuntime *stream = manager_38.lookup(handle);
+    EnterCriticalSection(&lock.critical_section_04);
+    BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0) {
         stream->state_1c = 0;
         if (delay != 0) {
@@ -80,38 +80,38 @@ void BgmLoadServiceView::schedule_or_start(unsigned handle, int delay)
             stream->scheduled = timeGetTime();
         }
     }
-    LeaveCriticalSection(&lock_1c.critical_section_04);
+    LeaveCriticalSection(&lock.critical_section_04);
 }
 
 void BgmLoadServiceView::stop(unsigned handle)
 {
-    EnterCriticalSection(&lock_1c.critical_section_04);
-    BgmStreamRuntime *stream = manager_38.lookup(handle);
+    EnterCriticalSection(&lock.critical_section_04);
+    BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0) {
         stream->state_1c = 3;
         if (stream->active != 0 && stream->buffer_24.resource_04 != 0 &&
             is_playing(stream->buffer_24))
             stop_buffer(stream->buffer_24);
     }
-    LeaveCriticalSection(&lock_1c.critical_section_04);
+    LeaveCriticalSection(&lock.critical_section_04);
 }
 
 void BgmLoadServiceView::fade(unsigned handle, int duration, int delay, int retire)
 {
-    EnterCriticalSection(&lock_1c.critical_section_04);
-    BgmStreamRuntime *stream = manager_38.lookup(handle);
+    EnterCriticalSection(&lock.critical_section_04);
+    BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0)
         stream->transition(delay, 0.0f, retire, duration);
-    LeaveCriticalSection(&lock_1c.critical_section_04);
+    LeaveCriticalSection(&lock.critical_section_04);
 }
 
 void BgmLoadServiceView::set_level(unsigned handle, int duration, int delay, float gain)
 {
-    EnterCriticalSection(&lock_1c.critical_section_04);
-    BgmStreamRuntime *stream = manager_38.lookup(handle);
+    EnterCriticalSection(&lock.critical_section_04);
+    BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0)
         stream->transition(delay, gain, 0, duration);
-    LeaveCriticalSection(&lock_1c.critical_section_04);
+    LeaveCriticalSection(&lock.critical_section_04);
 }
 
 } // namespace th105

@@ -12,8 +12,9 @@ when
 - in every file that uses it, the stem does not already occur unqualified
   (a local, parameter or global of that name could capture the member).
 With --path, only names declared under that source prefix are considered.
---no-capture-check skips the unqualified-stem test; use it only with a
-whole-game comparison, which shows a member captured by a local.
+--no-capture-check replaces the unqualified-stem test with a narrower one: the
+stem must not be declared (as a local, parameter or member) in a file that
+uses the name. Use it only with a whole-game comparison.
 --exclude names files of class names whose members get canonical per-offset
 names instead (rename_members.py); a name any of them declares is left.
 The renamed declarations keep their offset in the class layout; check the
@@ -64,6 +65,15 @@ def main() -> int:
                 members[cls].add(name)
                 declared[name].add(cls)
                 declared_paths[name].add(path)
+        stripped = rm.strip_comments(text)
+        for match in rm.CLASS.finditer(stripped):
+            depth, i = 1, match.end()
+            while depth and i < len(stripped):
+                depth += stripped[i] == '{'
+                depth -= stripped[i] == '}'
+                i += 1
+            for method in re.findall(r'\b(\w+)\s*\(', stripped[match.end():i - 1]):
+                members[match.group(1)].add(method)
     stems_of = collections.defaultdict(lambda: collections.Counter())
     for cls, names in members.items():
         for name in names:
@@ -99,7 +109,13 @@ def main() -> int:
     accepted = {}
     for name, stem in candidates.items():
         pattern = unqualified.setdefault(stem, re.compile(r'(?<![.>\w])%s\b' % re.escape(stem)))
-        if '--no-capture-check' not in sys.argv and any(pattern.search(texts[p]) for p in uses[name]):
+        declaration = re.compile(r'(?:\b(?:int|unsigned|signed|char|short|float|double|long|bool|void|const|auto|'
+                                 r'[A-Za-z_][\w:<>]*)\s*[*&]*\s*)(?<![.>])\b%s\s*(?:=|;|,|\)|\[)' % re.escape(stem))
+        if '--no-capture-check' in sys.argv:
+            if any(declaration.search(texts[p]) for p in uses[name]):
+                rejected['stem declared in a file that uses it'] += 1
+                continue
+        elif any(pattern.search(texts[p]) for p in uses[name]):
             rejected['stem already used unqualified'] += 1
             continue
         accepted[name] = stem

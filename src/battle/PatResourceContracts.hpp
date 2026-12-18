@@ -72,7 +72,7 @@ public:
     // Hit resolution reads these fields through the prepared frame snapshot.
     // The loader retains the observed raw 16-bit representation.
     short quantity_1c;
-    short owner_multiplier_per_1000;
+    short owner_multiplier_per;
     short quantity_20;
     short amount_22;
     short boosted_response_quantity;
@@ -104,7 +104,7 @@ public:
 };
 
 struct PatGroup {
-    std::vector<PatRecord88> records_00;
+    std::vector<PatRecord88> records;
     short field_10;
     short field_12;
     // Nonzero suppresses the frame-wrap signal used for automatic block advance.

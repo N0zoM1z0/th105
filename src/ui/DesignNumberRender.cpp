@@ -66,7 +66,7 @@ void __stdcall render_floating(CNumber *number, float value,
         int fraction = static_cast<int>(fmod(static_cast<double>(value), 1.0) * multiplier);
         do {
             int glyph = fraction % 10;
-            number->tile_28.render(current_x, y,
+            number->tile.render(current_x, y,
                 glyph % number->columns_14, glyph / number->columns_14);
             fraction /= 10;
             --fractional_digits;
@@ -74,14 +74,14 @@ void __stdcall render_floating(CNumber *number, float value,
         } while (fractional_digits > 0);
         current_x += (1.0f - 0.33f) *
             ((number->glyph_width + number->spacing_08) * number->scale);
-        number->tile_28.render(current_x, y,
+        number->tile.render(current_x, y,
             12 % number->columns_14, 12 / number->columns_14);
         current_x -= (number->glyph_width + number->spacing_08) * number->scale;
     }
     if (integer_digits > 0) {
         do {
             int glyph = integer_part % 10;
-            number->tile_28.render(current_x, y,
+            number->tile.render(current_x, y,
                 glyph % number->columns_14, glyph / number->columns_14);
             integer_part /= 10;
             --integer_digits;
@@ -90,7 +90,7 @@ void __stdcall render_floating(CNumber *number, float value,
     } else {
         while (integer_part >= 0) {
             int glyph = integer_part % 10;
-            number->tile_28.render(current_x, y,
+            number->tile.render(current_x, y,
                 glyph % number->columns_14, glyph / number->columns_14);
             if (integer_part < 10)
                 integer_part = -1;
@@ -101,7 +101,7 @@ void __stdcall render_floating(CNumber *number, float value,
     }
     if (suffix != 0) {
         int glyph = suffix + 9;
-        number->tile_28.render(current_x, y,
+        number->tile.render(current_x, y,
             glyph % number->columns_14, glyph / number->columns_14);
     }
 }

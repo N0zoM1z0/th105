@@ -85,7 +85,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
         NetworkReceiveAddress16 &published = owner->published_endpoint;
         published = first;
         do {
-            EnterCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
+            EnterCriticalSection(&owner->endpoint_lock.critical_section_04);
             if (owner->state_144 == 2) {
                 probe.second = published;
                 probe.first_01 = published;
@@ -129,7 +129,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
             }
             if (!owner->running_074)
                 owner->state_144 = 6;
-            LeaveCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
+            LeaveCriticalSection(&owner->endpoint_lock.critical_section_04);
             WaitForSingleObject(pacing_handle, 128);
         } while (running);
     }

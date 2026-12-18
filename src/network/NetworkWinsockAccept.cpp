@@ -16,13 +16,13 @@ struct NetworkAcceptPacketHeader0C {
 struct NetworkUdpAcceptView {
     unsigned char unreviewed_000[0x80];
     INetworkUDPEventProc *callback_080;
-    CriticalSectionWrapper callback_lock_084;
+    CriticalSectionWrapper callback_lock;
     unsigned char unreviewed_0a0[0x20];
     NetworkAcceptAddress16 endpoint_0c0;
     unsigned char unreviewed_0d0[4];
     unsigned int probe_count;
     unsigned char unreviewed_0d8[8];
-    CriticalSectionWrapper endpoint_lock_0e0;
+    CriticalSectionWrapper endpoint_lock;
     unsigned char unreviewed_0fc[0x48];
     unsigned int state_144;
 };
@@ -32,10 +32,10 @@ void __stdcall network_udp_accept(NetworkUdpAcceptView *owner,
     const NetworkAcceptAddress16 *sender, const NetworkAcceptPacketHeader0C *packet)
 {
     if (owner->state_144 == 3) {
-        NetworkReceiveLock endpoint_lock(&owner->endpoint_lock_0e0);
+        NetworkReceiveLock endpoint_lock(&owner->endpoint_lock);
         owner->endpoint_0c0 = *sender;
         owner->probe_count = 0;
-        NetworkReceiveLock callback_lock(&owner->callback_lock_084);
+        NetworkReceiveLock callback_lock(&owner->callback_lock);
         if (owner->callback_080)
             owner->callback_080->on_accepted(packet->code, packet + 1, packet->size_08);
         owner->state_144 = 0;
@@ -44,9 +44,9 @@ void __stdcall network_udp_accept(NetworkUdpAcceptView *owner,
 
 typedef char AcceptHeaderSize[sizeof(NetworkAcceptPacketHeader0C) == 12 ? 1 : -1];
 typedef char AcceptCallbackOffset[offsetof(NetworkUdpAcceptView, callback_080) == 0x80 ? 1 : -1];
-typedef char AcceptCallbackLockOffset[offsetof(NetworkUdpAcceptView, callback_lock_084) == 0x84 ? 1 : -1];
+typedef char AcceptCallbackLockOffset[offsetof(NetworkUdpAcceptView, callback_lock) == 0x84 ? 1 : -1];
 typedef char AcceptEndpointOffset[offsetof(NetworkUdpAcceptView, endpoint_0c0) == 0xc0 ? 1 : -1];
 typedef char AcceptProbeOffset[offsetof(NetworkUdpAcceptView, probe_count) == 0xd4 ? 1 : -1];
-typedef char AcceptEndpointLockOffset[offsetof(NetworkUdpAcceptView, endpoint_lock_0e0) == 0xe0 ? 1 : -1];
+typedef char AcceptEndpointLockOffset[offsetof(NetworkUdpAcceptView, endpoint_lock) == 0xe0 ? 1 : -1];
 typedef char AcceptStateOffset[offsetof(NetworkUdpAcceptView, state_144) == 0x144 ? 1 : -1];
 } // namespace th105

@@ -48,7 +48,7 @@ CMenuConnect::CMenuConnect()
     state_008 = 0;
     initialize_profile_menu();
 
-    config_c48 = get_game_config();
+    config = get_game_config();
     guides[0].load(8);
     guides[1].load(11);
     guides[2].load(0);

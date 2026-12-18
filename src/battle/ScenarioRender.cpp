@@ -60,8 +60,8 @@ void CScenarioData::render()
                     CSprite *sprite = &render_it->sprite_004;
                     float scale = static_cast<float>(
                         static_cast<double>(field_324) / 40.0);
-                    sprite->scale_x_88 = 1.0f;
-                    sprite->scale_y_8c = scale;
+                    sprite->scale_x = 1.0f;
+                    sprite->scale_y = scale;
                     render_it->sprite_004.render(0.0f, 394.0f);
                 }
             }
@@ -69,8 +69,8 @@ void CScenarioData::render()
             render_it = render_entries_350.begin();
             for (; render_it != render_entries_350.end(); ++render_it) {
                 CSprite *sprite = &render_it->sprite_004;
-                sprite->scale_x_88 = 1.0f;
-                sprite->scale_y_8c = 1.0f;
+                sprite->scale_x = 1.0f;
+                sprite->scale_y = 1.0f;
                 render_it->sprite_004.render(0.0f, 392.0f);
             }
         }

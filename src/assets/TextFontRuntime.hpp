@@ -10,7 +10,7 @@ typedef TextFontOwner194 TextTextureFontView;
 typedef char TextFontHeightOffset[
     offsetof(TextFontOwner194, config_00c) + offsetof(TextFontConfig128, height_108) == 0x114 ? 1 : -1];
 typedef char TextFontAccentOffset[
-    offsetof(TextFontOwner194, accent_16c) == 0x16c ? 1 : -1];
+    offsetof(TextFontOwner194, accent) == 0x16c ? 1 : -1];
 typedef char TextFontSurfaceOffset[
     offsetof(TextFontOwner194, surface_base) == 0x140 ? 1 : -1];
 typedef char TextFontPitchOffset[

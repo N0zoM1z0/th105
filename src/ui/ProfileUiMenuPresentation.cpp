@@ -46,8 +46,8 @@ extern "C" void __stdcall render_menu_list(bool alternate)
 {
     g_profile_character_background.render(352.0f, 88.0f);
     if (alternate) {
-        g_menu_cursor_sprite.scale_x_88 = 0.5f;
-        g_menu_cursor_sprite.scale_y_8c = 1.0f;
+        g_menu_cursor_sprite.scale_x = 0.5f;
+        g_menu_cursor_sprite.scale_y = 1.0f;
         float y = static_cast<float>(
             static_cast<double>(
                 g_profile_global_cursor.selection -

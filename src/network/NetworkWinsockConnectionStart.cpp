@@ -30,7 +30,7 @@ char NetworkWinsockReceiveView::start_connection(const char *endpoint,
 {
     if (connection_worker.is_running())
         return 0;
-    NetworkReceiveLock endpoint_lock(&endpoint_lock_0e0);
+    NetworkReceiveLock endpoint_lock(&endpoint_lock);
     if (state_144 == 2 || state_144 == 3)
         return 0;
     if (size < 0xffff) {

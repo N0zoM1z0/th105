@@ -11,7 +11,7 @@ struct PracticeSceneView {
 };
 struct PracticeBattlePolicyView {
     int unknown_00,restore,mode_lock,guard;
-    int mode_10,spirit_14,input_18,unknown_1c,guard_policy;
+    int mode_10,spirit_14,input,unknown_1c,guard_policy;
     void update_428260();
 };
 struct PracticePlayerSlotView {
@@ -68,7 +68,7 @@ void PracticeBattlePolicyView::update_428260()
         }
         if(mode!=g_weather)
             reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather(mode,1);
-        if(input_18==3) {
+        if(input==3) {
             if(fighters[1]->input_binding==0) {
                 rebind_selected_input(1,1);
                 if(get_selected_input(1)) {

@@ -27,7 +27,7 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
     TextFontConfig128 config;
     config.set_face(profile_ui_effect_label);
     config.height_108 = 14;
-    config.weight_10c = 300;
+    config.weight = 300;
     config.colors[0] = 0xff;
     config.colors[1] = 0xa0;
     config.colors[2] = 0xff;

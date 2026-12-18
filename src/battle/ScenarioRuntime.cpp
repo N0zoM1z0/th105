@@ -39,7 +39,7 @@ void CScenarioData::clear_runtime()
 {
     text_entries.clear();
     system_effects.release_all_tracked_objects();
-    script_35c.clear_commands();
+    script.clear_commands();
 }
 
 } // namespace th105

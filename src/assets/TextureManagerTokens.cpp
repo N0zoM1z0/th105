@@ -9,7 +9,7 @@ using th105::ScopedTextureManagerLock;
 template<>
 IDirect3DTexture9 **CHandleManager<IDirect3DTexture9 *>::acquire(ResourceHandleToken &token)
 {
-    ScopedTextureManagerLock scope(&critical_48);
+    ScopedTextureManagerLock scope(&critical);
     unsigned slot;
     if (free_slots.empty()) {
         slot = resources_04.size();
@@ -39,10 +39,10 @@ void CHandleManager<IDirect3DTexture9 *>::release(unsigned int packed_token)
 {
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);
-    EnterCriticalSection(&critical_48.critical_section_04);
+    EnterCriticalSection(&critical.critical_section_04);
     if (generations[token.slot_00] == token.generation_02) {
         generations[token.slot_00] = 0;
         free_slots.push_back(token.slot_00);
     }
-    LeaveCriticalSection(&critical_48.critical_section_04);
+    LeaveCriticalSection(&critical.critical_section_04);
 }

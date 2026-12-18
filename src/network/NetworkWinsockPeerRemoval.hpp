@@ -44,16 +44,16 @@ struct NetworkWinsockPeerRemovalView {
     unsigned char *heap_buffer;
     unsigned char reserved_07c[4];
     INetworkUDPEventProc *callback_080;
-    CriticalSectionWrapper callback_lock_084;
+    CriticalSectionWrapper callback_lock;
     unsigned char unreviewed_0a0[0x20];
     NetworkPeerAddress16 endpoint_0c0;
     unsigned char unreviewed_0d0[0x10];
-    CriticalSectionWrapper endpoint_lock_0e0;
+    CriticalSectionWrapper endpoint_lock;
     NetworkPeerMap peers_0fc;
     std::vector<NetworkPeerRecord20> records;
     unsigned int active_count;
     unsigned char unreviewed_11c[4];
-    CriticalSectionWrapper peer_lock_120;
+    CriticalSectionWrapper peer_lock;
     BattleThreadHandle worker_13c;
     unsigned int state_144;
     unsigned char reserved_148[0x98];
@@ -64,7 +64,7 @@ typedef char NetworkShutdownOffsets[
     offsetof(NetworkWinsockPeerRemovalView, socket_028) == 0x28 &&
     offsetof(NetworkWinsockPeerRemovalView, running_074) == 0x74 &&
     offsetof(NetworkWinsockPeerRemovalView, endpoint_0c0) == 0xc0 &&
-    offsetof(NetworkWinsockPeerRemovalView, endpoint_lock_0e0) == 0xe0 &&
+    offsetof(NetworkWinsockPeerRemovalView, endpoint_lock) == 0xe0 &&
     offsetof(NetworkWinsockPeerRemovalView, worker_13c) == 0x13c &&
     offsetof(NetworkWinsockPeerRemovalView, state_144) == 0x144 &&
     offsetof(NetworkWinsockPeerRemovalView, event_1e0) == 0x1e0 ? 1 : -1];

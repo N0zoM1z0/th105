@@ -10,7 +10,7 @@
 
 namespace th105 {
 
-typedef char EventEffect_resources_off[(offsetof(EventEffectStateData,resources_08)==0x08)?1:-1];
+typedef char EventEffect_resources_off[(offsetof(EventEffectStateData,resources)==0x08)?1:-1];
 typedef char EventEffect_sprites_off[(offsetof(EventEffectStateData,sprites)==0x18)?1:-1];
 typedef char EventEffect_background_off[(offsetof(EventEffectStateData,background_entries)==0x28)?1:-1];
 typedef char EventEffect_rows_off[(offsetof(EventEffectStateData,stage_rows)==0x3c)?1:-1];

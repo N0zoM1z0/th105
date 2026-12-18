@@ -33,7 +33,7 @@ void CSprite::set_texture_options(th105::DesignTextureHandle handle, int x, int 
     vertices[3].u = right;
     vertices[0].z = vertices[1].z =
         vertices[2].z = vertices[3].z = 0.5f;
-    scale_x_88 = scale_y_8c = vertices[0].rhw = vertices[1].rhw =
+    scale_x = scale_y = vertices[0].rhw = vertices[1].rhw =
         vertices[2].rhw = vertices[3].rhw = 1.0f;
     angle = 0.0f;
 }

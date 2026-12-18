@@ -44,8 +44,8 @@ struct BgmLoadServiceView {
     void *playback_event;
     void *loading_event;
     bool running;
-    CriticalSectionWrapper lock_1c;
-    BgmLoadManagerView manager_38;
+    CriticalSectionWrapper lock;
+    BgmLoadManagerView manager;
     std::list<BgmHandleResult> active_88, pending_94, retired_a0;
     float gain_ac, gain_b0;
 };
@@ -58,8 +58,8 @@ void run_bgm_loading_worker();
 
 typedef char BgmManagerExtent[sizeof(BgmLoadManagerView) == 0x50 ? 1 : -1];
 typedef char BgmServiceExtent[sizeof(BgmLoadServiceView) == 0xb4 ? 1 : -1];
-typedef char BgmLockOffset[offsetof(BgmLoadServiceView, lock_1c) == 0x1c ? 1 : -1];
-typedef char BgmManagerOffset[offsetof(BgmLoadServiceView, manager_38) == 0x38 ? 1 : -1];
+typedef char BgmLockOffset[offsetof(BgmLoadServiceView, lock) == 0x1c ? 1 : -1];
+typedef char BgmManagerOffset[offsetof(BgmLoadServiceView, manager) == 0x38 ? 1 : -1];
 typedef char BgmActiveOffset[offsetof(BgmLoadServiceView, active_88) == 0x88 ? 1 : -1];
 typedef char BgmGainOffset[offsetof(BgmLoadServiceView, gain_ac) == 0xac ? 1 : -1];
 

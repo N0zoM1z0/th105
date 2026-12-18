@@ -23,7 +23,7 @@ public:
     CNumber()
     {
         typedef char ValueOffset[offsetof(CNumber, number_value) == 0x24 ? 1 : -1];
-        typedef char TileOffset[offsetof(CNumber, tile_28) == 0x28 ? 1 : -1];
+        typedef char TileOffset[offsetof(CNumber, tile) == 0x28 ? 1 : -1];
         number_value = 0;
     }
     virtual ~CNumber()
@@ -59,7 +59,7 @@ private:
     unsigned char mode_20;
     unsigned char reserved_21[3];
     th105::INumberValue *number_value;
-    CTile tile_28;
+    CTile tile;
 };
 
 namespace th105 {

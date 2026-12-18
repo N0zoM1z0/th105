@@ -77,7 +77,7 @@ public:
     int value_24;
     int value_28;
     unsigned char value_2c;
-    unsigned char color_2d[3];
+    unsigned char color[3];
 };
 
 typedef char CCommandBase_size_must_be_0x04[

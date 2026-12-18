@@ -14,7 +14,7 @@ struct EventEffectStateData {
     int current_event_id;
     signed char current_stage;
     unsigned char reserved_05[3];
-    std::vector<unsigned> resources_08;
+    std::vector<unsigned> resources;
     std::vector<CEffectSprite> sprites;
     std::deque<BackgroundRenderEntry> background_entries;
     std::map<signed char, std::vector<unsigned char> > stage_rows;

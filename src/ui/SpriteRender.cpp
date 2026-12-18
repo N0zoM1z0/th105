@@ -22,15 +22,15 @@ using th105::lookup_orientation_sine_quantized_abs;
 #pragma float_control(except, off, push)
 static __forceinline void submit_sprite(CSprite &sprite, float x, float y, unsigned fvf)
 {
-    float left = x - sprite.pivot_x_80 * sprite.scale_x_88 - 0.5f;
+    float left = x - sprite.pivot_x_80 * sprite.scale_x - 0.5f;
     sprite.vertices[0].x = left;
-    float top = y - sprite.pivot_y_84 * sprite.scale_y_8c - 0.5f;
+    float top = y - sprite.pivot_y_84 * sprite.scale_y - 0.5f;
     sprite.vertices[0].y = top;
-    float right = sprite.texture_width_78 * sprite.scale_x_88 + left;
+    float right = sprite.texture_width_78 * sprite.scale_x + left;
     sprite.vertices[1].x = right;
     sprite.vertices[1].y = top;
     sprite.vertices[2].x = left;
-    float bottom = sprite.texture_height_7c * sprite.scale_y_8c + top;
+    float bottom = sprite.texture_height_7c * sprite.scale_y + top;
     sprite.vertices[2].y = bottom;
     sprite.vertices[3].y = bottom;
     sprite.vertices[3].x = right;

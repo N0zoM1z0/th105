@@ -16,7 +16,7 @@ void CFileList::finalize()
  TextFontConfig128 config;
  strcpy_s(config.face_000,256,profile_ui_effect_label);
  config.height_108=14;
- config.weight_10c=300;
+ config.weight=300;
  config.colors[0]=255;
  config.colors[1]=160;
  config.colors[2]=255;

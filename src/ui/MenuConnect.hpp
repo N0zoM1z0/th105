@@ -61,7 +61,7 @@ private:
     std::string endpoint;
     wchar_t endpoint_wide[260];
     unsigned char reserved_650[0x5F8];
-    GameConfig *config_c48;
+    GameConfig *config;
     GuideOverlay guides[8];
 };
 

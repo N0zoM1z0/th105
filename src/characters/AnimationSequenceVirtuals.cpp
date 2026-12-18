@@ -20,7 +20,7 @@ int AnimationSequenceObjectView::apply_sequence_frame()
 {
     AnimationSequenceBlock *const block = sequence_block;
     unsigned int const index = static_cast<unsigned int>(frame_index);
-    frame_150 = frame_158 = &block->records_00[index];
+    frame_150 = frame_158 = &block->records[index];
     frame_timer = 0;
     frame_duration = static_cast<short>(frame_150->duration_bits);
     return apply_current_frame();
@@ -57,7 +57,7 @@ unsigned char AnimationSequenceObjectView::next_sequence_block()
         sequence_block = block->next;
     }
     block = sequence_block;
-    sequence_frame_count = static_cast<short>(block->records_00.size());
+    sequence_frame_count = static_cast<short>(block->records.size());
     set_sequence_frame(0);
     if (sequence_block->previous_18 == 0) {
         sequence_index = 0;
@@ -76,7 +76,7 @@ int AnimationSequenceObjectView::previous_sequence_block()
         sequence_block = block->previous_18;
     }
     block = sequence_block;
-    sequence_frame_count = static_cast<short>(block->records_00.size());
+    sequence_frame_count = static_cast<short>(block->records.size());
     return set_sequence_frame(0);
 }
 
@@ -92,7 +92,7 @@ int AnimationSequenceObjectView::select_sequence(int sequence)
         sequence_block = sequence_block->next;
     }
     AnimationSequenceBlock *const block = sequence_block;
-    sequence_frame_count = static_cast<short>(block->records_00.size());
+    sequence_frame_count = static_cast<short>(block->records.size());
     return set_sequence_frame(0);
 }
 
@@ -103,7 +103,7 @@ int AnimationSequenceObjectView::reset_sequence()
     int const key = current_action;
     sequence_block = action_tree->find(key)->second;
     AnimationSequenceBlock *const block = sequence_block;
-    sequence_frame_count = static_cast<short>(block->records_00.size());
+    sequence_frame_count = static_cast<short>(block->records.size());
     return set_sequence_frame(0);
 }
 

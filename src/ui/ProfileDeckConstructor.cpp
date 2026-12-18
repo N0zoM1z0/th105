@@ -31,7 +31,7 @@ extern "C" const char deck_disabled_text[39] =
 namespace th105 {
 const char *__cdecl character_key_to_name(int);
 
-#define FIND_DECK_DESIGN(index,id) design.find_object(&objects_44[index],id)
+#define FIND_DECK_DESIGN(index,id) design.find_object(&objects[index],id)
 
 CProfileDeckEdit::CProfileDeckEdit(
     PlayerSlotRecord *player, int character, CSprite *stand)
@@ -50,7 +50,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     TextFontConfig128 config;
     strcpy_s(config.face_000, 256, profile_ui_effect_label);
     config.height_108 = 14;
-    config.weight_10c = 300;
+    config.weight = 300;
     config.colors[0] = 255;
     config.colors[2] = 255;
     config.colors[4] = 255;
@@ -75,26 +75,26 @@ CProfileDeckEdit::CProfileDeckEdit(
     tile.set_texture(texture_258, 0, 0, 21, 16);
 
     design.load(deck_design_path);
-    design.bind_object_alt(&objects_44[0], 100);
-    design.bind_object_alt(&objects_44[1], 106);
-    design.bind_object_alt(&objects_44[2], 121);
-    design.bind_object_alt(&objects_44[3], 141);
+    design.bind_object_alt(&objects[0], 100);
+    design.bind_object_alt(&objects[1], 106);
+    design.bind_object_alt(&objects[2], 121);
+    design.bind_object_alt(&objects[3], 141);
     for (int i = 1; i < 4; ++i)
-        objects_44[i]->enabled = true;
+        objects[i]->enabled = true;
     FIND_DECK_DESIGN(5, 124);
     FIND_DECK_DESIGN(6, 123);
     for (int i = 0; i < 5; ++i)
-        design.bind_object_alt(&objects_44[12+i], 200+i);
+        design.bind_object_alt(&objects[12+i], 200+i);
     for (int i = 0; i < 5; ++i)
-        design.bind_object_alt(&objects_44[7+i], 101+i);
+        design.bind_object_alt(&objects[7+i], 101+i);
     FIND_DECK_DESIGN(17, 130);
-    reinterpret_cast<CDesignNumber *>(objects_44[17])->number_18.bind_value(&color_3e0);
-    objects_44[17]->enabled = true;
+    reinterpret_cast<CDesignNumber *>(objects[17])->number_18.bind_value(&color);
+    objects[17]->enabled = true;
     FIND_DECK_DESIGN(18, 1002);
-    objects_44[18]->enabled = true;
-    reinterpret_cast<CDesignNumber *>(objects_44[18])->number_18.bind_value(&total);
+    objects[18]->enabled = true;
+    reinterpret_cast<CDesignNumber *>(objects[18])->number_18.bind_value(&total);
     FIND_DECK_DESIGN(19, 1001);
-    reinterpret_cast<CDesignNumber *>(objects_44[19])->number_18.bind_value(&total);
+    reinterpret_cast<CDesignNumber *>(objects[19])->number_18.bind_value(&total);
 
     ProfileDeckRefreshFacade refresh;
     refresh.clear_common_resources();

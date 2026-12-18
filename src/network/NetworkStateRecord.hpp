@@ -12,7 +12,7 @@ struct NetworkStateSide20 {
     unsigned char byte_06;
     unsigned char reserved_07;
     std::deque<short> queue;
-    unsigned int peer_1c;
+    unsigned int peer;
 };
 
 struct NetworkStateRecord4C {

@@ -17,8 +17,8 @@ void CSelect::bind_character(int side,int character)
         ::CSprite *sprite=&extra_images[side];
         sprite->set_texture(extra_textures[side],0,0,width,height);
         if(side!=0) {
-            sprite->scale_x_88=-1.0f;
-            sprite->scale_y_8c=1.0f;
+            sprite->scale_x=-1.0f;
+            sprite->scale_y=1.0f;
         }
         selected_effects[side]=&effects[character][0];
     }

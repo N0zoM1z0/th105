@@ -18,15 +18,15 @@ using namespace th105;
 void CTile::render(float x, float y, int column, int row)
 {
     struct TileSamples { float first, second; } samples;
-    const float left = x - pivot_x_80 * scale_x_88 - 0.5f;
+    const float left = x - pivot_x_80 * scale_x - 0.5f;
     vertices[0].x = left;
-    const float top = y - pivot_y_84 * scale_y_8c - 0.5f;
+    const float top = y - pivot_y_84 * scale_y - 0.5f;
     vertices[0].y = top;
-    float right = texture_width_78 * scale_x_88 + left;
+    float right = texture_width_78 * scale_x + left;
     vertices[1].x = right;
     vertices[1].y = top;
     vertices[2].x = left;
-    const float bottom = texture_height_7c * scale_y_8c + top;
+    const float bottom = texture_height_7c * scale_y + top;
     vertices[2].y = bottom;
     vertices[3].y = bottom;
     vertices[3].x = right;

@@ -26,9 +26,9 @@ int NetworkWinsockSendClientView::send_client(
     packet->payload_1c[0] = 0x0e;
     packet->timeout_ms_14 = timeout_ms;
     packet->timestamp = timeGetTime();
-    EnterCriticalSection(&endpoint_lock_0e0.critical_section_04);
+    EnterCriticalSection(&endpoint_lock.critical_section_04);
     memcpy(packet->endpoint_00, endpoint_0c0, sizeof(endpoint_0c0));
-    LeaveCriticalSection(&endpoint_lock_0e0.critical_section_04);
+    LeaveCriticalSection(&endpoint_lock.critical_section_04);
     memcpy(packet->payload_1c + 1, payload, size);
     packet->size_18 = size + 1;
     EnterCriticalSection(&queue_lock.critical_section_04);
@@ -62,9 +62,9 @@ void NetworkWinsockSendClientView::send_server(
     packet->payload_1c[0] = 0x0d;
     packet->timeout_ms_14 = timeout_ms;
     packet->timestamp = timeGetTime();
-    EnterCriticalSection(&peer_lock_120.critical_section_04);
+    EnterCriticalSection(&peer_lock.critical_section_04);
     memcpy(packet->endpoint_00, records[index].endpoint_00, sizeof(packet->endpoint_00));
-    LeaveCriticalSection(&peer_lock_120.critical_section_04);
+    LeaveCriticalSection(&peer_lock.critical_section_04);
     memcpy(packet->payload_1c + 1, payload, size);
     packet->size_18 = size + 1;
     EnterCriticalSection(&queue_lock.critical_section_04);
@@ -137,19 +137,19 @@ typedef char SendClientQueueLockOffset[offsetof(NetworkWinsockSendClientView, qu
 
 typedef char SendPeerRecordSize[sizeof(NetworkSendPeerRecord20)==0x20?1:-1];
 typedef char SendServerRecordsOffset[offsetof(NetworkWinsockSendClientView, records)==0x108?1:-1];
-typedef char SendServerPeerLockOffset[offsetof(NetworkWinsockSendClientView, peer_lock_120)==0x120?1:-1];
+typedef char SendServerPeerLockOffset[offsetof(NetworkWinsockSendClientView, peer_lock)==0x120?1:-1];
 
 // Token recycling is shared by the manager's payload specializations.
 void NetworkUdpPacketHandleManager64::release(unsigned int packed_token)
 {
     const ResourceHandleToken &token =
         *reinterpret_cast<const ResourceHandleToken *>(&packed_token);
-    EnterCriticalSection(&critical_48.critical_section_04);
+    EnterCriticalSection(&critical.critical_section_04);
     if (generations[token.slot_00] == token.generation_02) {
         generations[token.slot_00] = 0;
         free_slots.push_back(token.slot_00);
     }
-    LeaveCriticalSection(&critical_48.critical_section_04);
+    LeaveCriticalSection(&critical.critical_section_04);
 }
 } // namespace th105
 
@@ -165,16 +165,16 @@ private:
 
 NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::acquire(ResourceHandleToken &token)
 {
-    NetworkUdpPacketPoolLock scope(&critical_48);
+    NetworkUdpPacketPoolLock scope(&critical);
     unsigned int slot;
     if (free_slots.empty()) {
-        slot = packets_04.size();
+        slot = packets.size();
         if (++generation_44 > 0xffff)
             generation_44 = 1;
         token.slot_00 = static_cast<unsigned short>(slot);
         token.generation_02 = static_cast<unsigned short>(generation_44);
-        packets_04.push_back(NetworkUdpPacketBuffer41C());
-        slots.push_back(&packets_04.back());
+        packets.push_back(NetworkUdpPacketBuffer41C());
+        slots.push_back(&packets.back());
         generations.push_back(token.generation_02);
     } else {
         // Reuse preserves packet contents; only its token generation changes.
@@ -193,7 +193,7 @@ NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::acquire(ResourceHand
 // The generation-checked lookup body is shared across payload specializations.
 NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::lookup(unsigned int packed_token)
 {
-    NetworkUdpPacketPoolLock scope(&critical_48);
+    NetworkUdpPacketPoolLock scope(&critical);
     const ResourceHandleToken &token =
         *reinterpret_cast<const ResourceHandleToken *>(&packed_token);
     if (generations.size() <= token.slot_00

@@ -14,26 +14,26 @@ extern unsigned g_spell_texture_upload_state;
 // Only accessed member offsets are represented; no objects of this view are made.
 struct ProfileDeckDisplayView {
  unsigned char prefix_00[0x44];
- UiDesignObject *objects_44[20];
+ UiDesignObject *objects[20];
  DesignTextureHandle texture_94;
  CSprite sprite_98;
  unsigned field_12c;
  CSprite sprite_130, sprite_1c4;
  unsigned char gap_258[0x3e0-0x258];
- unsigned char color_3e0;
+ unsigned char color;
  void show_record(SpellRecordView *record);
 };
 void ProfileDeckDisplayView::show_record(SpellRecordView *record)
 {
     if (record == 0) {
-        objects_44[17]->enabled = false;
-        objects_44[5]->enabled = false;
-        objects_44[6]->enabled = false;
-        objects_44[12]->enabled = false;
-        objects_44[13]->enabled = false;
-        objects_44[14]->enabled = false;
-        objects_44[15]->enabled = false;
-        objects_44[16]->enabled = false;
+        objects[17]->enabled = false;
+        objects[5]->enabled = false;
+        objects[6]->enabled = false;
+        objects[12]->enabled = false;
+        objects[13]->enabled = false;
+        objects[14]->enabled = false;
+        objects[15]->enabled = false;
+        objects[16]->enabled = false;
         return;
     }
 
@@ -54,31 +54,31 @@ void ProfileDeckDisplayView::show_record(SpellRecordView *record)
     sprite_98.set_texture_options(
         texture_94, 0, 0, 220, 256, -70, -26);
 
-    color_3e0 = static_cast<unsigned char>(record->value_1e.value);
+    color = static_cast<unsigned char>(record->value_1e.value);
     if (record->selector == 1) {
-        objects_44[12]->enabled = color_3e0 == 0;
-        objects_44[13]->enabled = color_3e0 == 1;
-        objects_44[14]->enabled = color_3e0 == 2;
-        objects_44[15]->enabled = color_3e0 == 3;
-        objects_44[16]->enabled = color_3e0 == 4;
-        objects_44[5]->enabled = false;
-        objects_44[6]->enabled = false;
-        color_3e0 = 1;
-        objects_44[17]->enabled = false;
+        objects[12]->enabled = color == 0;
+        objects[13]->enabled = color == 1;
+        objects[14]->enabled = color == 2;
+        objects[15]->enabled = color == 3;
+        objects[16]->enabled = color == 4;
+        objects[5]->enabled = false;
+        objects[6]->enabled = false;
+        color = 1;
+        objects[17]->enabled = false;
     } else {
-        objects_44[17]->enabled = true;
+        objects[17]->enabled = true;
         if (record->selector == 2) {
-            objects_44[5]->enabled = false;
-            objects_44[6]->enabled = true;
+            objects[5]->enabled = false;
+            objects[6]->enabled = true;
         } else {
-            objects_44[5]->enabled = true;
-            objects_44[6]->enabled = false;
+            objects[5]->enabled = true;
+            objects[6]->enabled = false;
         }
-        objects_44[12]->enabled = false;
-        objects_44[13]->enabled = false;
-        objects_44[14]->enabled = false;
-        objects_44[15]->enabled = false;
-        objects_44[16]->enabled = false;
+        objects[12]->enabled = false;
+        objects[13]->enabled = false;
+        objects[14]->enabled = false;
+        objects[15]->enabled = false;
+        objects[16]->enabled = false;
     }
 }
 }

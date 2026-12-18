@@ -25,12 +25,12 @@ struct EffectEmitterSubobject {
 
 struct InfoEffectEmitterView {
     unsigned int reserved_00;
-    CEffectManager<InfoEffectObject> emitter_04;
+    CEffectManager<InfoEffectObject> emitter;
 
     InfoEffectObject *emit_effect(int effect_id, float x, float y, int flag_a, int flag_b);
 };
 
-typedef char InfoEffectEmitterManagerOffset[offsetof(InfoEffectEmitterView, emitter_04) == 4 ? 1 : -1];
+typedef char InfoEffectEmitterManagerOffset[offsetof(InfoEffectEmitterView, emitter) == 4 ? 1 : -1];
 typedef char InfoEffectEmitterViewSize[sizeof(InfoEffectEmitterView) == 0x98 ? 1 : -1];
 
 extern InfoEffectEmitterView *g_info_effect_emitter;

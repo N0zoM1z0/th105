@@ -60,7 +60,7 @@ struct BgmStreamAllocationView {
  unsigned char unknown_1340[0x0c];
  unsigned scheduled,transition_1350;
  int duration_1354;
- float gain_1358,start_135c,target_1360,master_1364;
+ float gain_1358,start_135c,target,master_1364;
  bool flag_1368;
  BgmStreamAllocationView *next,*previous;
  unsigned unknown_1374;
@@ -133,13 +133,13 @@ BgmStreamAllocationView *BgmAllocationManager50::acquire(BgmHandleResult &result
 namespace th105 {
 struct BgmAllocationServiceView {
  unsigned char prefix_00[0x38];
- BgmAllocationManager50 manager_38;
+ BgmAllocationManager50 manager;
  BgmHandleResult allocate_handle();
 };
 BgmHandleResult BgmAllocationServiceView::allocate_handle()
 {
  BgmHandleResult result;
- manager_38.acquire(result);
+ manager.acquire(result);
  return result;
 }
 }

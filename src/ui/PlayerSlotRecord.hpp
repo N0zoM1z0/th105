@@ -12,7 +12,7 @@ struct PlayerSlotRecord {
     CSprite sprite_004;
     std::string string_098;
     std::string string_0b4;
-    CInputManagerEx input_0d0;
+    CInputManagerEx input;
     CInputManagerEx *input_owner;
     unsigned char flag_13c;
     unsigned char reserved_13d[3];
@@ -41,7 +41,7 @@ typedef PlayerSlotRecord ProfileMenuBaseData;
 
 extern PlayerSlotRecord g_player_slot_records[2];
 
-typedef char ProfileInputOffset[offsetof(PlayerSlotRecord, input_0d0) == 0xd0 ? 1 : -1];
+typedef char ProfileInputOffset[offsetof(PlayerSlotRecord, input) == 0xd0 ? 1 : -1];
 typedef char ProfileInputOwnerOffset[offsetof(PlayerSlotRecord, input_owner) == 0x138 ? 1 : -1];
 typedef char ProfilePrimaryOffset[offsetof(PlayerSlotRecord, primary) == 0x140 ? 1 : -1];
 typedef char ProfileSecondaryOffset[offsetof(PlayerSlotRecord, secondary) == 0x174 ? 1 : -1];

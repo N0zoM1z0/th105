@@ -38,7 +38,7 @@ private:
     int character_08;
     CSprite *stand_0c;
     CDesignBase design;
-    UiDesignObject *objects_44[20];
+    UiDesignObject *objects[20];
     DesignTextureHandle texture_94;
     CSprite sprite_98;
     unsigned field_12c;
@@ -53,7 +53,7 @@ private:
     SpellRecordMap *common_tree;
     ProfileDeckCountMap counts;
     ProfileDeckIteratorDeque filtered;
-    char color_3e0;
+    char color;
     char total;
     MenuCursorState cursor_3e4;
     MenuCursorState cursor_3f8;

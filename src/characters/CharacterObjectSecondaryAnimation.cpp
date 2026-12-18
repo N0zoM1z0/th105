@@ -20,7 +20,7 @@ void CharacterObjectEffectEmitter::replace_secondary_animation(
     // expression's cleanup slot. An explicit out-parameter facade does not.
     AnimationSequenceBlock *const block =
         action_tree->find(key)->second;
-    AnimationSequenceFrame &frame = block->records_00[0];
+    AnimationSequenceFrame &frame = block->records[0];
     secondary_renderer_338->initialize(
         reinterpret_cast<SecondaryAnimationOwnerRuntimeView *>(this),
         reinterpret_cast<const SecondaryAnimationFrameRuntimeView *>(&frame),

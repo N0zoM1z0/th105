@@ -7,12 +7,12 @@ namespace th105 {
 
 void BgmLoadServiceView::link_handles(unsigned first, unsigned second)
 {
-    EnterCriticalSection(&lock_1c.critical_section_04);
-    BgmStreamRuntime *first_stream = manager_38.lookup(first);
-    BgmStreamRuntime *second_stream = manager_38.lookup(second);
+    EnterCriticalSection(&lock.critical_section_04);
+    BgmStreamRuntime *first_stream = manager.lookup(first);
+    BgmStreamRuntime *second_stream = manager.lookup(second);
     if (first_stream != 0 && second_stream != 0)
         first_stream->handoff(second_stream);
-    LeaveCriticalSection(&lock_1c.critical_section_04);
+    LeaveCriticalSection(&lock.critical_section_04);
 }
 
 extern "C" unsigned long __stdcall bgm_thread_one(void *)

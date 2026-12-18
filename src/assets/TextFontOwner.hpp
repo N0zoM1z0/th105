@@ -12,7 +12,7 @@ struct TextFontConfig128 {
     char face_000[256];
     unsigned char colors[6];
     int height_108;
-    int weight_10c;
+    int weight;
     unsigned char italic_110;
     unsigned char outline;
     unsigned char wrap;
@@ -24,7 +24,7 @@ struct TextFontConfig128 {
 
     TextFontConfig128()
     {
-        weight_10c = 400;
+        weight = 400;
         italic_110 = 0;
         outline = 0;
         wrap = 0;
@@ -77,7 +77,7 @@ struct TextFontOwner194 {
     unsigned *base_color;
     std::list<unsigned *> temporary_colors;
     unsigned fallback_color;
-    unsigned char accent_16c;
+    unsigned char accent;
     unsigned char unknown_flag;
     std::string text_170;
     TextFontPosition saved;

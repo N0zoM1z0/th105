@@ -18,9 +18,9 @@ void StoryInfoRecord80::update_story()
     if(story_health<fighter->health){
         story_health=(story_health+fighter->max_health/120<fighter->health)?(story_health+fighter->max_health/120):fighter->health;
     }else story_health=fighter->health;
-    if(gauge_0c>fighter->health_bar_target){
-        gauge_0c=(gauge_0c-fighter->max_health/120>fighter->health_bar_target)?(gauge_0c-fighter->max_health/120):fighter->health_bar_target;
-    }else gauge_0c=fighter->health_bar_target;
+    if(gauge>fighter->health_bar_target){
+        gauge=(gauge-fighter->max_health/120>fighter->health_bar_target)?(gauge-fighter->max_health/120):fighter->health_bar_target;
+    }else gauge=fighter->health_bar_target;
     if(fighter->statistic_candidate>=0){
         story_progress=static_cast<float>(fighter->statistic_candidate/60.0);
         if(fighter->post_advance_value-fighter->statistic_candidate>60 && fade_alpha<255)fade_alpha+=15;

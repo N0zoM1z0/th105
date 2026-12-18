@@ -131,9 +131,9 @@ void Fighter::load_pat_data_and_palette_resources()
         read_file_buffer(file.reader, &current->suppress_wrap_signal, 1);
         int frame_count;
         read_file_buffer(file.reader, &frame_count, 4);
-        current->records_00.assign(frame_count, PatRecord88());
+        current->records.assign(frame_count, PatRecord88());
         for (int frame_index = 0; frame_index < frame_count; ++frame_index) {
-            PatRecord88 &frame = current->records_00[frame_index];
+            PatRecord88 &frame = current->records[frame_index];
             int texture_index;
             read_file_buffer(file.reader, &texture_index, 4);
             frame.texture_index_bits = static_cast<short>(texture_index);
@@ -172,7 +172,7 @@ void Fighter::load_pat_data_and_palette_resources()
                 frame.optional_mode_payload->scale_1c = static_cast<float>(value);
             }
             read_file_buffer(file.reader, &frame.quantity_1c, 2);
-            read_file_buffer(file.reader, &frame.owner_multiplier_per_1000, 2);
+            read_file_buffer(file.reader, &frame.owner_multiplier_per, 2);
             read_file_buffer(file.reader, &frame.quantity_20, 2);
             read_file_buffer(file.reader, &frame.amount_22, 2);
             read_file_buffer(file.reader, &frame.boosted_response_quantity, 2);

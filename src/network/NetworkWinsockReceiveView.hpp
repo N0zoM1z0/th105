@@ -56,7 +56,7 @@ public:
     unsigned short request_size;
     unsigned char unreviewed_07e[2];
     INetworkUDPEventProc *callback_080;
-    CriticalSectionWrapper callback_lock_084;
+    CriticalSectionWrapper callback_lock;
     NetworkReceiveAddress16 connection_endpoint;
     unsigned char unreviewed_0b0[0x10];
     NetworkReceiveAddress16 primary_endpoint;
@@ -64,12 +64,12 @@ public:
     unsigned int probe_count;
     unsigned char unreviewed_0d8[4];
     unsigned int reported_value;
-    CriticalSectionWrapper endpoint_lock_0e0;
+    CriticalSectionWrapper endpoint_lock;
     NetworkReceivePeerMap peers_0fc;
     std::vector<NetworkReceivePeer20> peer_records;
     unsigned int active_count;
     unsigned int peer_limit;
-    CriticalSectionWrapper peer_lock_120;
+    CriticalSectionWrapper peer_lock;
     NetworkReceiveWorker8 connection_worker;
     unsigned int state_144;
     unsigned int marker;

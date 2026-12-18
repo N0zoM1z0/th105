@@ -37,7 +37,7 @@ unsigned char ProfileDeckRefreshFacade::reload_common_resources(
     config.colors[1] = red;
     config.colors[3] = green;
     config.height_108 = 14;
-    config.weight_10c = 300;
+    config.weight = 300;
     config.colors[5] = blue;
     config.set_spacing(0, 2);
     config.outline = 1;

@@ -4,8 +4,8 @@
 #include "DesignObjects.hpp"
 void CDesignSprite::set_render_parameters(unsigned, unsigned, float scale)
 {
-    sprite_18.scale_x_88 = scale;
-    sprite_18.scale_y_8c = scale;
+    sprite_18.scale_x = scale;
+    sprite_18.scale_y = scale;
 }
 
 void CDesignGage::render()
@@ -40,5 +40,5 @@ typedef char YOffset[offsetof(CDesignObjectBase, y_10) == 0x10 ? 1 : -1];
 typedef char EnabledOffset[offsetof(CDesignObjectBase, enabled_14) == 0x14 ? 1 : -1];
 typedef char DesignSpriteSize[sizeof(CDesignSprite) == 0xac ? 1 : -1];
 typedef char DesignSpriteMemberOffset[offsetof(CDesignSprite, sprite_18) == 0x18 ? 1 : -1];
-typedef char SpriteScaleXOffset[offsetof(CSprite, scale_x_88) == 0x88 ? 1 : -1];
-typedef char SpriteScaleYOffset[offsetof(CSprite, scale_y_8c) == 0x8c ? 1 : -1];
+typedef char SpriteScaleXOffset[offsetof(CSprite, scale_x) == 0x88 ? 1 : -1];
+typedef char SpriteScaleYOffset[offsetof(CSprite, scale_y) == 0x8c ? 1 : -1];

@@ -33,7 +33,7 @@ struct BgmStreamRuntime {
     unsigned cursor, previous_cursor, eof_cursor;
     unsigned scheduled, transition_1350;
     int duration_1354;
-    float gain_1358,start_135c,target_1360,master_1364;
+    float gain_1358,start_135c,target,master_1364;
     unsigned char flag_1368;
     BgmStreamRuntime *next,*previous;
     unsigned unknown_1374;

@@ -34,7 +34,7 @@ unsigned char TitleResourceManager::release_title_resource_handle(unsigned int h
 
 void **CHandleManager4::lookup_token(unsigned int packed_token)
 {
-    ScopedTextureManagerLock scope(&tokens.critical_48);
+    ScopedTextureManagerLock scope(&tokens.critical);
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);
     if (tokens.generations.size() <= token.slot_00

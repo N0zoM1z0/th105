@@ -17,7 +17,7 @@ void BgmStreamRuntime::prepare(std::string path, float master, float gain)
     master_1364 = master;
     flag_1368 = false;
     transition_1350 = 0;
-    target_1360 = gain;
+    target = gain;
     duration_1354 = 0;
     start_135c = gain;
     next = 0;
@@ -28,7 +28,7 @@ void BgmStreamRuntime::prepare(std::string path, float master, float gain)
 #endif
 bool BgmLoadServiceView::play(BgmHandleResult handle, const char *path, bool queued, float gain)
 {
-    BgmStreamRuntime *stream = manager_38.lookup(handle.value);
+    BgmStreamRuntime *stream = manager.lookup(handle.value);
     if (stream) {
         stream->prepare(path, gain_ac * gain_b0, gain);
         if (queued) {
@@ -37,9 +37,9 @@ bool BgmLoadServiceView::play(BgmHandleResult handle, const char *path, bool que
             return true;
         }
         if (stream->start()) {
-            EnterCriticalSection(&lock_1c.critical_section_04);
+            EnterCriticalSection(&lock.critical_section_04);
             active_88.push_back(handle);
-            LeaveCriticalSection(&lock_1c.critical_section_04);
+            LeaveCriticalSection(&lock.critical_section_04);
             return true;
         }
         retired_a0.push_back(handle);
@@ -62,9 +62,9 @@ void BgmLoadServiceView::set_master_gain(float requested_gain)
     if (gain < 0.0f) gain_ac = 0.0f;
     else if (gain > 1.0f) gain_ac = 1.0f;
     else gain_ac = gain;
-    EnterCriticalSection(&lock_1c.critical_section_04);
+    EnterCriticalSection(&lock.critical_section_04);
     for (std::list<BgmHandleResult>::iterator it = active_88.begin(); it != active_88.end(); ++it) {
-        BgmStreamRuntime *stream = manager_38.lookup(it->value);
+        BgmStreamRuntime *stream = manager.lookup(it->value);
         if (stream) {
             float master = gain_ac * gain_b0;
             stream->master_1364 = master;
@@ -75,7 +75,7 @@ void BgmLoadServiceView::set_master_gain(float requested_gain)
             }
         }
     }
-    LeaveCriticalSection(&lock_1c.critical_section_04);
+    LeaveCriticalSection(&lock.critical_section_04);
 }
 #pragma fenv_access(off)
 #pragma float_control(pop)

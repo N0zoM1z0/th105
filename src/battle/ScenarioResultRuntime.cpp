@@ -113,8 +113,8 @@ void ScenarioResultResource::render()
     for (unsigned int index = 0; index < 3; ++index) {
         tile->set_color(colors[index]);
         const float current_scale = scales[index];
-        tile->scale_x_88 = current_scale;
-        tile->scale_y_8c = current_scale;
+        tile->scale_x = current_scale;
+        tile->scale_y = current_scale;
 
         ScenarioResultSecondaryObject *secondary =
             secondary_04c[index];

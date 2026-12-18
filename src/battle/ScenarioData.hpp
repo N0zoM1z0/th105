@@ -195,7 +195,7 @@ public:
     std::list<ScenarioRenderEntry9C> render_entries_338;
     std::list<ScenarioRenderEntry9C> render_entries_344;
     std::list<ScenarioRenderEntry9C> render_entries_350;
-    CScript script_35c;
+    CScript script;
     ScenarioResultResource result_resources;
     std::string string_4b8;
     std::string string_4d4;
@@ -229,7 +229,7 @@ typedef char CScenarioData_size_must_be_0x524[
 typedef char CScenarioData_map_offset_must_be_0x32c[
     offsetof(CScenarioData, text_entries) == 0x32c ? 1 : -1];
 typedef char CScenarioData_script_offset_must_be_0x35c[
-    offsetof(CScenarioData, script_35c) == 0x35c ? 1 : -1];
+    offsetof(CScenarioData, script) == 0x35c ? 1 : -1];
 typedef char CScenarioData_result_offset_must_be_0x390[
     offsetof(CScenarioData, result_resources) == 0x390 ? 1 : -1];
 

@@ -38,14 +38,14 @@ void run_bgm_loading_worker()
         WaitForSingleObject(g_bgm_service.loading_event, 0xffffffffUL);
         while (!pending.empty()) {
             WaitForSingleObject(g_bgm_service.loading_event, 1);
-            BgmStreamRuntime *stream = g_bgm_service.manager_38.lookup(
+            BgmStreamRuntime *stream = g_bgm_service.manager.lookup(
                 pending.front().value);
             if (stream) {
                 if (stream->start()) {
-                    EnterCriticalSection(&g_bgm_service.lock_1c.critical_section_04);
+                    EnterCriticalSection(&g_bgm_service.lock.critical_section_04);
                     const BgmHandleResult &token = pending.front();
                     active.push_back(token);
-                    LeaveCriticalSection(&g_bgm_service.lock_1c.critical_section_04);
+                    LeaveCriticalSection(&g_bgm_service.lock.critical_section_04);
                 } else {
                     const BgmHandleResult &token = pending.front();
                     retired.push_back(token);
@@ -55,7 +55,7 @@ void run_bgm_loading_worker()
         }
         while (!retired.empty()) {
             WaitForSingleObject(g_bgm_service.loading_event, 1);
-            g_bgm_service.manager_38.release(retired.front().value);
+            g_bgm_service.manager.release(retired.front().value);
             retired.pop_front();
         }
     }
@@ -63,9 +63,9 @@ void run_bgm_loading_worker()
 
 typedef char LoadingWorkerEvent[offsetof(BgmLoadServiceView, loading_event)==0x14?1:-1];
 typedef char LoadingWorkerRunning[offsetof(BgmLoadServiceView, running)==0x18?1:-1];
-typedef char LoadingWorkerLock[offsetof(BgmLoadServiceView, lock_1c) +
+typedef char LoadingWorkerLock[offsetof(BgmLoadServiceView, lock) +
     offsetof(CriticalSectionWrapper, critical_section_04)==0x20?1:-1];
-typedef char LoadingWorkerManager[offsetof(BgmLoadServiceView, manager_38)==0x38?1:-1];
+typedef char LoadingWorkerManager[offsetof(BgmLoadServiceView, manager)==0x38?1:-1];
 typedef char LoadingWorkerPending[offsetof(BgmLoadServiceView, pending_94)==0x94?1:-1];
 typedef char LoadingWorkerRetired[offsetof(BgmLoadServiceView, retired_a0)==0xa0?1:-1];
 

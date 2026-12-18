@@ -30,7 +30,7 @@ struct BattleInfoRecordF8 {
         float height_ratio_08;
         int story_health;
     };
-    int gauge_0c;
+    int gauge;
     union {
         int gauge_10;
         float story_progress;
@@ -86,7 +86,7 @@ typedef char BattleInfoRecordF8_owned_effect_offset_must_be_0xd8[
 struct StoryInfoRecord80 {
     unsigned char reserved_00[8];
     int story_health;
-    int gauge_0c;
+    int gauge;
     float story_progress;
     unsigned char fade_alpha;
     unsigned char reserved_15[3];

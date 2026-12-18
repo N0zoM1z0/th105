@@ -8,7 +8,7 @@ void RenderTimelineEntry::render()
     if (alpha == 0)
         return;
 
-    CSpriteEx &sprite = sprites_14[frame % sprites_14.size()];
+    CSpriteEx &sprite = sprites[frame % sprites.size()];
     sprite.reset_transform();
     unsigned color = static_cast<unsigned>(blue)
         | (static_cast<unsigned>(green) << 8)
