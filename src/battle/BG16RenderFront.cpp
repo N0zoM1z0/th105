@@ -5,7 +5,7 @@
 namespace th105 {
 extern float __cdecl lookup_orientation_sine(int angle);
 
-void BG16::slot_08()
+void BG16::render_front()
 {
     g_render_mode_manager.set_gate_states(1, 0);
     g_render_mode_manager.set_state_23(5);

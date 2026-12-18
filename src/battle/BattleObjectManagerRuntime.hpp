@@ -66,9 +66,9 @@ struct BattleObjectManager {
     BattleObjectManager();
     ~BattleObjectManager();
 
-    void phase_466980();
-    void phase_4669f0();
-    void phase_466a50();
+    void render_back_layer();
+    void render_middle_layer();
+    void render_front_layer();
     void update_background_runtime();
     void reset_render_state();
     void manager_worker_loop();

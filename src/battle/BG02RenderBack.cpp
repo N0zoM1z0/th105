@@ -5,7 +5,7 @@
 
 namespace th105 {
 
-void BG02::slot_10()
+void BG02::render_back()
 {
     render_base_sprites();
 

@@ -13,20 +13,20 @@ BG04::~BG04() {}
 BG16::~BG16() {}
 BGCommon::~BGCommon() {}
 
-void BG02::slot_04() { ++state_64; }
-void BG04::slot_04() { ++state_64; }
-void BG16::slot_04() { ++state_64; }
+void BG02::update() { ++state_64; }
+void BG04::update() { ++state_64; }
+void BG16::update() { ++state_64; }
 
-void BG02::slot_08() {}
-void BG02::slot_0c() {}
-void BG04::slot_0c() {}
-void BGCommon::slot_04() {}
-void BGCommon::slot_08() {}
-void BGCommon::slot_0c() {}
+void BG02::render_front() {}
+void BG02::render_middle() {}
+void BG04::render_middle() {}
+void BGCommon::update() {}
+void BGCommon::render_front() {}
+void BGCommon::render_middle() {}
 
-void BG04::slot_10() { render_base_sprites(); }
-void BG16::slot_10() { render_base_sprites(); }
-void BGCommon::slot_10() { render_base_sprites(); }
+void BG04::render_back() { render_base_sprites(); }
+void BG16::render_back() { render_base_sprites(); }
+void BGCommon::render_back() { render_base_sprites(); }
 
 void BG02::render_sprite(CSpriteEx *sprite)
 {

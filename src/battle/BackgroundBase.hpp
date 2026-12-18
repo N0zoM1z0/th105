@@ -13,10 +13,10 @@ namespace th105 {
 // deleting destructor followed by five pure-virtual phase/render slots.
 struct BackgroundBase {
     virtual ~BackgroundBase();
-    virtual void slot_04() = 0;
-    virtual void slot_08() = 0;
-    virtual void slot_0c() = 0;
-    virtual void slot_10() = 0;
+    virtual void update() = 0;
+    virtual void render_front() = 0;
+    virtual void render_middle() = 0;
+    virtual void render_back() = 0;
     virtual void render_sprite(CSpriteEx *sprite) = 0;
 
     std::vector<DesignTextureHandle> handles_a;

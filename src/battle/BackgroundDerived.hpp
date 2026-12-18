@@ -5,10 +5,10 @@
 namespace th105 {
 
 #define TH105_BG_OVERRIDES() \
-    virtual void slot_04(); \
-    virtual void slot_08(); \
-    virtual void slot_0c(); \
-    virtual void slot_10(); \
+    virtual void update(); \
+    virtual void render_front(); \
+    virtual void render_middle(); \
+    virtual void render_back(); \
     virtual void render_sprite(CSpriteEx *sprite)
 
 struct BGCommon : BackgroundBase {

@@ -2809,16 +2809,16 @@ dir32_targets = ["?g_effect_sink@th105@@3PAUEffectSink@1@A=?g_effect_sink@th105@
 address = "0x0046BE30"
 symbol_base = "run_shared_battle_phase_sequence"
 rel32_targets = [
-  "?phase_466980@BattleObjectManager@th105@@QAEXXZ=0x00466980",
+  "?render_back_layer@BattleObjectManager@th105@@QAEXXZ=0x00466980",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?set_mode@RenderModeManager@th105@@QAEXH@Z=0x00404750",
   "?phase_463970@FighterPhaseContext@th105@@QAEXXZ=0x00464990",
-  "?phase_4669f0@BattleObjectManager@th105@@QAEXXZ=0x004669F0",
+  "?render_middle_layer@BattleObjectManager@th105@@QAEXXZ=0x004669F0",
   "?phase_463a00@FighterPhaseContext@th105@@QAEXH@Z=0x00464A20",
   "?phase_463ab0@FighterPhaseContext@th105@@QAEXXZ=0x00464AD0",
   "?phase_463a60@FighterPhaseContext@th105@@QAEXXZ=0x00464A80",
   "?phase_463820@FighterPhaseContext@th105@@QAEXXZ=0x00464840",
-  "?phase_466a50@BattleObjectManager@th105@@QAEXXZ=0x00466A50",
+  "?render_front_layer@BattleObjectManager@th105@@QAEXXZ=0x00466A50",
 ]
 dir32_targets = [
   "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
@@ -12404,7 +12404,7 @@ notes = "Current BattleObjectManager 0x118 typed runtime/lifetime. Three native 
 
 [[units.cross-v106a-battle-object-manager-runtime.functions]]
 address = "0x00466980"
-symbol_base = "?phase_466980@BattleObjectManager@th105@@QAEXXZ"
+symbol_base = "?render_back_layer@BattleObjectManager@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "EventEffectStateData_render_background_effects=0x004696E0",
@@ -12415,7 +12415,7 @@ dir32_targets = ["?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_e
 
 [[units.cross-v106a-battle-object-manager-runtime.functions]]
 address = "0x004669F0"
-symbol_base = "?phase_4669f0@BattleObjectManager@th105@@QAEXXZ"
+symbol_base = "?render_middle_layer@BattleObjectManager@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "EventEffectStateData_dispatch_emitter_state=0x004695F0",
@@ -12424,7 +12424,7 @@ dir32_targets = ["?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_e
 
 [[units.cross-v106a-battle-object-manager-runtime.functions]]
 address = "0x00466A50"
-symbol_base = "?phase_466a50@BattleObjectManager@th105@@QAEXXZ"
+symbol_base = "?render_front_layer@BattleObjectManager@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "EventEffectStateData_dispatch_emitter_state=0x004695F0",
@@ -12650,11 +12650,11 @@ dir32_targets = ["??_7BGCommon@th105@@6B@=??_7BGCommon@th105@@6B@"]
 
 [[units.cross-v106a-background-derived-runtime.functions]]
 address = "0x004686F0"
-symbol_base = "?slot_04@BG04@th105@@UAEXXZ"
+symbol_base = "?update@BG04@th105@@UAEXXZ"
 
 [[units.cross-v106a-background-derived-runtime.functions]]
 address = "0x00468700"
-symbol_base = "?slot_10@BGCommon@th105@@UAEXXZ"
+symbol_base = "?render_back@BGCommon@th105@@UAEXXZ"
 rel32_targets = ["?render_base_sprites@BackgroundBase@th105@@QAEXXZ=0x004659E0"]
 
 [[units.cross-v106a-background-derived-runtime.functions]]
@@ -12736,7 +12736,7 @@ dir32_targets = [
 
 [units.gpt-web-bg02-phase-10]
 kind = "probe"
-source = "src/battle/BG02Phase10.cpp"
+source = "src/battle/BG02RenderBack.cpp"
 object = "build/match-units/GptWeb_BG02Phase10.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12744,7 +12744,7 @@ notes = "Current BG02 vslot +0x10 three-frame render phase. Signed state-derived
 
 [[units.gpt-web-bg02-phase-10.functions]]
 address = "0x00467A10"
-symbol_base = "?slot_10@BG02@th105@@UAEXXZ"
+symbol_base = "?render_back@BG02@th105@@UAEXXZ"
 rel32_targets = [
   "?render_base_sprites@BackgroundBase@th105@@QAEXXZ=0x004659E0",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
@@ -12770,7 +12770,7 @@ dir32_targets = [
 
 [units.gpt-web-bg04-phase]
 kind = "probe"
-source = "src/battle/BG04Phase.cpp"
+source = "src/battle/BG04RenderFront.cpp"
 object = "build/match-units/GptWeb_BG04Phase.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12778,7 +12778,7 @@ notes = "Current BG04 vslot +0x08 phase. One-use x87 values stay as direct call 
 
 [[units.gpt-web-bg04-phase.functions]]
 address = "0x00468360"
-symbol_base = "?slot_08@BG04@th105@@UAEXXZ"
+symbol_base = "?render_front@BG04@th105@@UAEXXZ"
 rel32_targets = [
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?set_mode@RenderModeManager@th105@@QAEXH@Z=0x00404750",
@@ -12803,7 +12803,7 @@ dir32_targets = [
 
 [units.gpt-web-bg16-phase-08]
 kind = "probe"
-source = "src/battle/BG16Phase08.cpp"
+source = "src/battle/BG16RenderFront.cpp"
 object = "build/match-units/GptWeb_BG16Phase08.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12811,7 +12811,7 @@ notes = "Current BG16 vslot +0x08 mirrored render phase. Natural checked vector 
 
 [[units.gpt-web-bg16-phase-08.functions]]
 address = "0x00468D80"
-symbol_base = "?slot_08@BG16@th105@@UAEXXZ"
+symbol_base = "?render_front@BG16@th105@@UAEXXZ"
 rel32_targets = [
   "?set_gate_states@RenderModeManager@th105@@QAEHEE@Z=0x004049C0",
   "?set_state_23@RenderModeManager@th105@@QAEHH@Z=0x00404A10",
@@ -12840,7 +12840,7 @@ dir32_targets = [
 
 [units.gpt-web-bg16-phase-0c]
 kind = "probe"
-source = "src/battle/BG16Phase0C.cpp"
+source = "src/battle/BG16RenderMiddle.cpp"
 object = "build/match-units/GptWeb_BG16Phase0C.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12848,7 +12848,7 @@ notes = "Current BG16 vslot +0x0C 1,536-byte render phase. Direct one-use angle/
 
 [[units.gpt-web-bg16-phase-0c.functions]]
 address = "0x00468780"
-symbol_base = "?slot_0c@BG16@th105@@UAEXXZ"
+symbol_base = "?render_middle@BG16@th105@@UAEXXZ"
 rel32_targets = [
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "__invalid_parameter_noinfo=0x0068A143",

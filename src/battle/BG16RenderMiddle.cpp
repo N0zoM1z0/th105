@@ -4,7 +4,7 @@
 namespace th105 {
 extern float __cdecl lookup_orientation_sine(int angle);
 
-void BG16::slot_0c()
+void BG16::render_middle()
 {
     g_render_mode_manager.set_blend_mode(2);
 

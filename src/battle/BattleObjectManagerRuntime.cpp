@@ -45,29 +45,29 @@ BattleObjectManager::~BattleObjectManager()
     effect.shutdown();
 }
 
-void BattleObjectManager::phase_466980()
+void BattleObjectManager::render_back_layer()
 {
     g_event_effect_state->render_background_effects();
     g_event_effect_state->dispatch_emitter_state(-2);
     for (std::list<BackgroundBase *>::iterator it = renderers.begin();
          it != renderers.end(); ++it)
-        (*it)->slot_10();
+        (*it)->render_back();
     render_tail();
 }
 
-void BattleObjectManager::phase_4669f0()
+void BattleObjectManager::render_middle_layer()
 {
     for (std::list<BackgroundBase *>::iterator it = renderers.begin();
          it != renderers.end(); ++it)
-        (*it)->slot_0c();
+        (*it)->render_middle();
     g_event_effect_state->dispatch_emitter_state(-1);
 }
 
-void BattleObjectManager::phase_466a50()
+void BattleObjectManager::render_front_layer()
 {
     for (std::list<BackgroundBase *>::iterator it = renderers.begin();
          it != renderers.end(); ++it)
-        (*it)->slot_08();
+        (*it)->render_front();
     g_event_effect_state->dispatch_emitter_state(1);
 }
 
@@ -210,7 +210,7 @@ void BattleObjectManager::update_background_runtime()
                     SetEvent(event_b);
                     it = renderers.erase(it);
                 } else {
-                    (*it)->slot_04();
+                    (*it)->update();
                     ++it;
                 }
             }
@@ -220,7 +220,7 @@ void BattleObjectManager::update_background_runtime()
             renderers.front()->set_runtime_offset(
                 background_offset_x, background_offset_y);
             renderers.front()->step_transition();
-            renderers.front()->slot_04();
+            renderers.front()->update();
         }
     }
 

@@ -270,12 +270,12 @@ battle/BackgroundInitializeCommon.cpp
 battle/BackgroundTransitionRuntime.cpp
 battle/BackgroundRuntime.cpp
 battle/BG02Constructor.cpp
-battle/BG02Phase10.cpp
+battle/BG02RenderBack.cpp
 battle/BG04Constructor.cpp
-battle/BG04Phase.cpp
+battle/BG04RenderFront.cpp
 battle/BG16Constructor.cpp
-battle/BG16Phase08.cpp
-battle/BG16Phase0C.cpp
+battle/BG16RenderFront.cpp
+battle/BG16RenderMiddle.cpp
 battle/EventEffectState.cpp
 battle/EventEffectStateLifetime.cpp
 battle/EventEffectStateRuntime.cpp

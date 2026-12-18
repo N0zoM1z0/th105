@@ -10,7 +10,7 @@ struct BackgroundCameraView {
     float camera_x;
 };
 
-void BG04::slot_08()
+void BG04::render_front()
 {
     g_render_mode_manager.set_blend_mode(1);
     g_render_mode_manager.set_mode(2);
