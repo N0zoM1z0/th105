@@ -3,20 +3,27 @@
 #include "AliceObjectActionEntry.hpp"
 #include "engine/AngleAtan2.hpp"
 #include <math.h>
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
+
 namespace th105 {
 #define MOTION reinterpret_cast<AliceEntryMotionView *>(reinterpret_cast<unsigned char *>(this)+4)
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() MOTION->set_components(spawn_params[0],spawn_params[1])
-#define SPAWN(a,l,c) spawn_parented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
-#define UNSPAWN(a,l,c) spawn_unparented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
+#define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
+#define SPAWN(a,l,c) spawn_parented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(payload),c)
+#define UNSPAWN(a,l,c) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(payload),c)
 #define AIM() { \
- rotation_z=-atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y),static_cast<float>(opponent->position_x-position_x)); \
+ rotation_z=-atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y),static_cast<float>(attack_state.opponent->position_x-position_x)); \
  work_float_0=(parent_object->position_x-position_x)*(parent_object->position_x-position_x); \
  work_float_1=(parent_object->position_y-position_y)*(parent_object->position_y-position_y); \
  float const distance=static_cast<float>(sqrt(work_float_1+work_float_0)); work_float_2=distance; scale_x=work_float_2*0.00390625; \
 }
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
-void AliceObjectEntryView::initialize_action_entry()
+} // namespace th105
+
+void AliceObject::finalize_action()
 {
     velocity_x = 0;
     velocity_y = 0;
@@ -27,7 +34,7 @@ void AliceObjectEntryView::initialize_action_entry()
     work_float_3 = 0;
     work_short_5 = 0;
     work_float_4 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -35,7 +42,7 @@ void AliceObjectEntryView::initialize_action_entry()
     work_short_4 = 0;
     switch (current_action) {
     case 800:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         return;
@@ -58,7 +65,7 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 12;
-            remaining_hits = 8;
+            attack_state.remaining_hits = 8;
             SPAWN(801, 1, 3);
             for (float n = 0; n <= 3; n += 1.0) {
                 payload[0] = 0;
@@ -101,7 +108,7 @@ void AliceObjectEntryView::initialize_action_entry()
     }
 
     case 804:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index >= 7) {
             work_short_0 = selector_random_roll(15) + 5;
@@ -128,7 +135,7 @@ void AliceObjectEntryView::initialize_action_entry()
     }
 
     case 806:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         return;
@@ -143,14 +150,14 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 810: {
         float payload[3];
-        skill_index = 0;
+        attack_state.skill_index = 0;
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 4;
+            attack_state.remaining_hits = 4;
             if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x604)) >= 2)
-                remaining_hits = 5;
+                attack_state.remaining_hits = 5;
             if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x604)) >= 4)
-                ++remaining_hits;
+                ++attack_state.remaining_hits;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
@@ -169,8 +176,8 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 811: {
         float payload[3];
-        remaining_hits = 1;
-        skill_index = 4;
+        attack_state.remaining_hits = 1;
+        attack_state.skill_index = 4;
         SELECT();
         if (sequence_index == 0) {
             payload[0] = 0;
@@ -191,8 +198,8 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 815: {
         float payload[3];
-        skill_index = 1;
-        remaining_hits = 1;
+        attack_state.skill_index = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0)
             MOVE();
@@ -211,13 +218,13 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 816: {
         float payload[3];
-        skill_index = 5;
-        remaining_hits = 1;
+        attack_state.skill_index = 5;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             velocity_x = spawn_params[0];
             velocity_y = spawn_params[1];
-            remaining_hits = (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x609)) >= 4;
+            attack_state.remaining_hits = (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x609)) >= 4;
         }
         if (sequence_index == 2) {
             payload[0] = 0;
@@ -234,11 +241,11 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 817: {
         float payload[3];
-        skill_index = 9;
-        remaining_hits = 1;
+        attack_state.skill_index = 9;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0 || sequence_index == 9) {
-            render_to_battle = 1;
+            flag_005 = 1;
             velocity_x = spawn_params[0];
             velocity_y = spawn_params[1];
         }
@@ -257,10 +264,10 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 820: {
         float payload[4];
-        skill_index = 2;
+        attack_state.skill_index = 2;
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             velocity_x = spawn_params[0];
             velocity_y = spawn_params[1];
             payload[0] = 0;
@@ -276,8 +283,8 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 821: {
         float payload[3];
-        skill_index = 6;
-        remaining_hits = 1;
+        attack_state.skill_index = 6;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             velocity_x = -2;
@@ -287,21 +294,21 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            spawn_unparented(821, static_cast<float>(position_x-static_cast<signed char>(facing) * 140), position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
+            spawn_unparented_related_object(821, static_cast<float>(position_x-static_cast<signed char>(facing) * 140), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
         return;
     }
 
     case 825: {
         float payload[3];
-        skill_index = 3;
+        attack_state.skill_index = 3;
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 4;
+            attack_state.remaining_hits = 4;
             if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607)) >= 2)
-                remaining_hits = 5;
+                attack_state.remaining_hits = 5;
             if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607)) >= 4)
-                ++remaining_hits;
+                ++attack_state.remaining_hits;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
@@ -319,24 +326,24 @@ void AliceObjectEntryView::initialize_action_entry()
     }
 
     case 827:
-        skill_index = 11;
+        attack_state.skill_index = 11;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3 || sequence_index == 5 || sequence_index == 6)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 2 || sequence_index == 4)
             work_float_0 = 0.4f;
         return;
 
     case 830:
         work_float_1 = 20;
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         return;
 
     case 831: {
         float payload[3];
-        skill_index = 7;
-        remaining_hits = 1;
-        collision_result = 0;
+        attack_state.skill_index = 7;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
         SELECT();
         if (sequence_index == 5) {
             payload[0] = 0;
@@ -345,7 +352,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(831, 1, 3);
         }
         if (sequence_index == 6) {
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             scale_x = 50;
             scale_y = 0.1f;
         }
@@ -354,8 +361,8 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 834: {
         float payload[3];
-        remaining_hits = 1;
-        skill_index = 7;
+        attack_state.remaining_hits = 1;
+        attack_state.skill_index = 7;
         SELECT();
         if (sequence_index == 5) {
             payload[0] = 0;
@@ -364,7 +371,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(834, 1, 3);
         }
         if (sequence_index == 6) {
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             scale_x = 50;
             scale_y = 0.1f;
         }
@@ -406,8 +413,8 @@ void AliceObjectEntryView::initialize_action_entry()
             payload[1] = 0;
             payload[2] = 10;
             SPAWN(849, 1, 3);
-            remaining_hits = 1;
-            collision_result = 0;
+            attack_state.remaining_hits = 1;
+            attack_state.collision_result = 0;
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 14) {
@@ -444,10 +451,10 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 850: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            float const dx = opponent->position_x-position_x;
+            float const dx = attack_state.opponent->position_x-position_x;
             float const magnitude = static_cast<float>(fabs(static_cast<double>(dx)));
             velocity_x = magnitude / 42.0;
             if (velocity_x < 2)
@@ -498,7 +505,7 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 852: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 5) {
             payload[0] = 0;
@@ -509,7 +516,7 @@ void AliceObjectEntryView::initialize_action_entry()
         if (sequence_index == 6) {
             owner_character->dispatch_character_wave_handle(23);
             scale_x = 50;
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             scale_y = 0.1f;
         }
         if (sequence_index == 7)
@@ -519,10 +526,10 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 853: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            float const dx = opponent->position_x-position_x;
+            float const dx = attack_state.opponent->position_x-position_x;
             float const magnitude = static_cast<float>(fabs(static_cast<double>(dx)));
             velocity_x = magnitude / 22.0;
             if (velocity_x < 2)
@@ -578,7 +585,7 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 855: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 5) {
             payload[0] = 0;
@@ -607,8 +614,8 @@ void AliceObjectEntryView::initialize_action_entry()
             AIM();
         if (sequence_index == 8) {
             work_float_0 = (static_cast<int>(spawn_params[3])%2) * 4 - 2.0;
-            collision_result = 0;
-            remaining_hits = 0;
+            attack_state.collision_result = 0;
+            attack_state.remaining_hits = 0;
             scale_x = 4;
             scale_y = 0.1f;
             rotation_z = spawn_params[0];
@@ -665,7 +672,7 @@ void AliceObjectEntryView::initialize_action_entry()
             color_alpha = 0;
         }
         if (sequence_index >= 26 && sequence_index <= 32) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 33) {
@@ -676,7 +683,7 @@ void AliceObjectEntryView::initialize_action_entry()
         }
         if (sequence_index == 34) {
             owner_character->dispatch_character_wave_handle(23);
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             scale_x = 50;
             scale_y = 0.1f;
         }
@@ -691,8 +698,8 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 900: {
         float payload[3];
-        skill_index = 1;
-        remaining_hits = 1;
+        attack_state.skill_index = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0)
             MOVE();
@@ -711,7 +718,7 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 901: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             payload[0] = 0;
@@ -733,9 +740,9 @@ void AliceObjectEntryView::initialize_action_entry()
     case 902:
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = spawn_params[0];
-            MOTION->set_components(spawn_params[0], 10);
+            set_velocity_polar(spawn_params[0], 10);
             work_float_0 = position_x;
             work_float_1 = position_y;
         }
@@ -745,7 +752,7 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 903: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index <= 6) {
@@ -776,6 +783,8 @@ void AliceObjectEntryView::initialize_action_entry()
         return;
     }
 }
+
+namespace th105 {
 #undef AIM
 #undef UNSPAWN
 #undef SPAWN

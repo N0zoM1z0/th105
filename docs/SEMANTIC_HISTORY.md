@@ -1409,3 +1409,14 @@ Aya's source really used is open.
 
 Oracles: game bodies unchanged except one LTCG difference; 24 affected
 units replay exact.
+
+### Iku, Udonge and Yukari object updates; Alice object entry — 2026-12-18
+
+`IkuObject::update_slot_28`, `UdongeObject::update_slot_28`,
+`YukariObject::update_slot_28` and `AliceObject::finalize_action` replace
+their views; with the byte spawn facing, `int active` and `short hit_stop`
+in place, each folds without hand edits.
+
+Oracles: 4 affected units replay exact. In the game link LTCG now
+specializes the object helpers these roots call directly (custom
+conventions, 16 bodies); the units are unchanged.
