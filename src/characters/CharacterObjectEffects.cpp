@@ -2,6 +2,7 @@
 #include "characters/CharacterObject.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/RosterObjectPools.hpp"
+#include "characters/CharacterObjectManager.hpp"
 #include "battle/animation/SecondaryAnimationRender.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "AnimationSequenceVirtuals.hpp"
@@ -26,65 +27,33 @@ typedef void *(__thiscall *SpawnOwnedObject)(
     const unsigned *copied_words,
     int copied_word_count);
 
-struct CharacterObjectPairOwnedManagerView {
-    virtual void slot00();
-    virtual void *spawn(
-        void *parent,
-        void *related,
-        int action_id,
-        float x,
-        float y,
-        unsigned char facing_value,
-        signed char layer,
-        const float *params,
-        int count);
-};
-
-struct CharacterObjectPairSpawnOwnerView {
-    unsigned char reserved_000[0x658];
-    CharacterObjectPairOwnedManagerView *object_manager;
-    unsigned char reserved_65c[0x7a8 - 0x65c];
-    int object_826_spawn_gate_7a8;
-};
-
-typedef char CheckCharacterObjectPairSpawnManagerOffset[
-    offsetof(CharacterObjectPairSpawnOwnerView, object_manager) == 0x658 ? 1 : -1];
-typedef char CheckCharacterObjectPairSpawnGateOffset[
-    offsetof(CharacterObjectPairSpawnOwnerView, object_826_spawn_gate_7a8) == 0x7a8 ? 1 : -1];
-
 } // namespace
 
-struct KomachiObjectPairEmitterView {
-    CharacterObjectEffectEmitter object_000;
+} // namespace th105
 
-    unsigned char emit_owner_gated_object_826_pair();
-};
-
-unsigned char KomachiObjectPairEmitterView::emit_owner_gated_object_826_pair()
+// While Komachi's 0x7A8 gate is set, spawn the two halves of object 826.
+unsigned char KomachiObject::emit_owner_gated_object_826_pair()
 {
-    if (reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_character)->object_826_spawn_gate_7a8) {
+    if (owner_character->field_7a8) {
         float payload[3];
         payload[0] = 0.0f;
         payload[1] = 1.0f;
         payload[2] = 1.0f;
-        reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_character)->object_manager->spawn(
-            0, object_000.related_object, 826,
-            object_000.position_x, object_000.position_y,
-            static_cast<unsigned char>(object_000.facing), 1,
-            payload, 3);
+        owner_character->object_manager->spawn_object(
+            0, static_cast<AttackObject *>(attack_state.related_object), 826,
+            position_x, position_y, facing, 1,
+            reinterpret_cast<const unsigned *>(payload), 3);
         payload[2] = 2.0f;
-        reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_character)->object_manager->spawn(
-            0, object_000.related_object, 826,
-            object_000.position_x, object_000.position_y,
-            static_cast<unsigned char>(object_000.facing), 1,
-            payload, 3);
+        owner_character->object_manager->spawn_object(
+            0, static_cast<AttackObject *>(attack_state.related_object), 826,
+            position_x, position_y, facing, 1,
+            reinterpret_cast<const unsigned *>(payload), 3);
         return 1;
     }
     return 0;
 }
+
+namespace th105 {
 
 } // namespace th105
 

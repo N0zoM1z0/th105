@@ -1768,11 +1768,11 @@ LINK_ALIASES = (
     ('?draw_line@CollisionDebugLineView@th105@@QAEHMMMMI@Z',
      '?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z'),  # 0x00401180
     ('?update_flight_state@AliceObjectUpdateView@th105@@QAEEF@Z',
-     '?update_from_owner_and_target@AliceObjectFlightState@th105@@QAEEF@Z'),  # 0x004FC7C0
+     '?update_from_owner_and_target@AliceObject@@QAEEF@Z'),  # 0x004FC7C0
     ('?update_owner_tracking_and_proximity@AliceObjectUpdateView@th105@@QAEEXZ',
-     '?update_owner_tracking_and_proximity@AliceObjectOwnerTrackingView@th105@@QAEEXZ'),  # 0x004FC900
+     '?update_owner_tracking_and_proximity@AliceObject@@QAEEXZ'),  # 0x004FC900
     ('?emit_owner_gated_pair@KomachiObjectUpdateView@th105@@QAEEXZ',
-     '?emit_owner_gated_object_826_pair@KomachiObjectPairEmitterView@th105@@QAEEXZ'),  # 0x005F9350
+     '?emit_owner_gated_object_826_pair@KomachiObject@@QAEEXZ'),  # 0x005F9350
     ('?sakuya_state_13c_in_32_95@th105@@YI_NPAVSakuyaActionStateView@1@@Z',
      '?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z'),  # 0x0045E0E0
     ('?consume_steps@SuikaActionStateView@th105@@QAEXC@Z',

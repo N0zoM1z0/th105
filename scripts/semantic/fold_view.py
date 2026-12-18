@@ -313,6 +313,19 @@ def main() -> int:
             insert = body_at.start() if body_at else len(text)
             text = text[:insert] + '\n'.join(defs) + '\n' + text[insert:]
     vmembers, vslots = parse_class(report(source, view), view)
+    # A view embedded at offset 0 is the object itself: use its fields directly.
+    self_embedded = []
+    embedded_types = {name: typ for typ, name in re.findall(r'^\s*(\w+)\s+(\w+)\s*;', text + (pending_header or ''), re.M)}
+    if source.with_suffix('.hpp').exists():
+        embedded_types.update({name: typ for typ, name in re.findall(
+            r'^\s*(\w+)\s+(\w+)\s*;', source.with_suffix('.hpp').read_text(), re.M)})
+    for o, t, n in list(vmembers):
+        etype = embedded_types.get(n)
+        if o == 0 and etype and etype[0].isupper() and etype != view:
+            inner, _ = parse_class(report(source, etype), etype)
+            if inner:
+                self_embedded.append(n)
+                vmembers += [(o2, t2, n2) for o2, t2, n2 in inner]
     omembers, oslots = owner_members(owner)
     by_offset: dict[int, list[tuple[str, str]]] = {}
     for o, t, n in omembers:
@@ -361,10 +374,10 @@ def main() -> int:
         return None
 
     renames: dict[str, str] = {}
-    qualifier_drops: set[str] = set()
+    qualifier_drops: set[str] = set(self_embedded)
     problems = []
     for o, t, n in vmembers:
-        if FILLER.match(n) or not re.search(r'\b%s\b' % n, used_text):
+        if n in self_embedded or FILLER.match(n) or not re.search(r'\b%s\b' % n, used_text):
             continue
         cands = by_offset.get(o, [])
         named = [c for c in cands if c[1] == n or c[1].endswith('.' + n)]
@@ -478,7 +491,7 @@ def main() -> int:
     self_renames: dict[str, str] = {}
     vnames = {n for _, _, n in vmembers}
     peer_decls = []
-    for ptype, pname in re.findall(r'^\s*(\w+View)\s*\*\s*(\w+);', decl + text + (htext or ''), re.M):
+    for ptype, pname in re.findall(r'^\s*(\w+View|%s)\s*\*\s*(\w+);' % re.escape(view), decl + text + (htext or ''), re.M):
         if pname in vnames and (ptype, pname) not in peer_decls:
             peer_decls.append((ptype, pname))
     peer_types = {ptype for ptype, _ in peer_decls}
@@ -863,7 +876,7 @@ def main() -> int:
     qualified = f'@{owner}@th105@@' if owner not in ROSTER else f'@{owner}@@'
     for name in defined:
         final = owner_names.get(name, name)
-        pattern = r"(\?)%s@%s@th105@@(\w*)" % (re.escape(name), re.escape(view))
+        pattern = r"(\?)%s@%s@th105@@([\w@$]*)" % (re.escape(name), re.escape(view))
         if owner in ROSTER:
             ltext = re.sub(pattern + r"(?=')", lambda m: m.group(1) + final + qualified + m.group(2)
                            if not re.search(r'@\d', m.group(2)) else m.group(0), ltext)

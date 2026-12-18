@@ -309,7 +309,7 @@ symbol_base = "?set_secondary_animation_runtime_flags@CharacterObject@@QAEXEE@Z"
 
 [[units.cross-v106a-character-object-effects.functions]]
 address = "0x005F9350"
-symbol_base = "?emit_owner_gated_object_826_pair@KomachiObjectPairEmitterView@th105@@QAEEXZ"
+symbol_base = "?emit_owner_gated_object_826_pair@KomachiObject@@QAEEXZ"
 dir32_targets = ["__real@40000000=__real@40000000"]
 
 [[units.cross-v106a-character-object-effects.functions]]
@@ -2248,7 +2248,7 @@ notes = "Alice Object shared/action leaf recovery. The original flight-state upd
 
 [[units.cross-v106a-alice-flight-state.functions]]
 address = "0x004FC7C0"
-symbol_base = "AliceObjectFlightState_update_from_owner_and_target"
+symbol_base = "AliceObject_update_from_owner_and_target"
 rel32_targets = [
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
   "__CIsqrt=0x0068A380",
@@ -2261,7 +2261,7 @@ dir32_targets = [
 
 [[units.cross-v106a-alice-flight-state.functions]]
 address = "0x004FC900"
-symbol_base = "?update_owner_tracking_and_proximity@AliceObjectOwnerTrackingView@th105@@QAEEXZ"
+symbol_base = "AliceObject_update_owner_tracking_and_proximity"
 rel32_targets = [
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",

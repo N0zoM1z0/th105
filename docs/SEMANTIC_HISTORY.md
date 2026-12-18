@@ -1501,3 +1501,16 @@ units replay exact.
 `fold_view.py` now rewrites `*reinterpret_cast<T *>(pointer + 0xNNN)` on
 an owner pointer member into the named field or array element of the class
 it points at. Affected units replay exact.
+
+### Alice and Komachi object helpers — 2026-12-18
+
+Three object helpers are members of their object classes:
+`AliceObject::update_from_owner_and_target`,
+`AliceObject::update_owner_tracking_and_proximity` and
+`KomachiObject::emit_owner_gated_object_826_pair` (0x005F9350). The last
+reads Komachi's `field_7a8` and calls `object_manager->spawn_object`
+directly; the two partial owner and manager views it used are gone.
+`fold_view.py` now recognises self-typed pointers on views whose names do
+not end in View, treats a view embedded at offset 0 as the object itself,
+and retargets bindings to a folded helper's new symbol (its symbol suffix
+match stopped at the first `@`). Affected units replay exact.

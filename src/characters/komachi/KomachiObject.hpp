@@ -10,6 +10,7 @@ public:
     __forceinline KomachiObject() {}
     virtual void update_slot_28();
     virtual void finalize_action();
+    unsigned char emit_owner_gated_object_826_pair();
 };
 
 typedef char KomachiObject_size_must_match[sizeof(KomachiObject) == 0x388 ? 1 : -1];
