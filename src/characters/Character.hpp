@@ -126,8 +126,8 @@ public:
     unsigned char field_688;
     unsigned char unknown_689[3];
     std::deque<unsigned> textures_68c;
-    short word_6a0;
-    unsigned char byte_6a2;
+    short texture_state_duration;
+    signed char texture_index;
     unsigned char byte_6a3;
     float body_overlap_x;
     float body_overlap_y;
@@ -161,6 +161,12 @@ public:
         int source_token);
     unsigned char rotate_front_spell_sequence_entry_to_back();
     void zero_velocity_acceleration();
+    void face_opponent_and_flip_horizontal_velocity();
+    unsigned char resolve_stage_surface_landing_transition();
+    int has_crossed_stage_surface_while_descending();
+    void publish_battle_layout_scalar(float value);
+    void dispatch_indexed_event_member(unsigned index);
+    void publish_texture_state(signed char texture_index, short duration);
     void consume_spirit(short amount, int floor_value);
     void add_card_gauge(short amount);
     void reduce_card_gauge(short amount);

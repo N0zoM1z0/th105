@@ -854,7 +854,7 @@ LINK_ALIASES = (
     ('?step@FighterEmbeddedState3d0@th105@@QAEXXZ',
      '?step_4652f0@FighterEmbeddedState3d0Runtime@th105@@QAEXXZ'),  # 0x004652F0
     ('?dispatch_action_indexed_event@FighterIndexedEventDispatchView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
     ('?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A',
@@ -1004,7 +1004,7 @@ LINK_ALIASES = (
     ('?finalize_sequence_entry_45bb10@FighterSharedUpdateView@th105@@QAEXH@Z',
      '?finalize_sequence_entry_45bb10@Character@th105@@QAEXH@Z'),  # 0x0045D110
     ('?publish_texture_state@FighterSharedUpdateView@th105@@QAEXCF@Z',
-     '?publish_texture_state@FighterTextureStateView@th105@@QAEXCF@Z'),  # 0x0045F560
+     '?publish_texture_state@Character@th105@@QAEXCF@Z'),  # 0x0045F560
     ('?is_state_13c_in_32_95@th105@@YI_NPAUFighterSharedUpdateView@1@@Z',
      '?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z'),  # 0x0045E0E0
     ('?emit_fighter_effect_433cc0@FighterSharedUpdateView@th105@@QAEXHMMHH@Z',
@@ -1173,7 +1173,7 @@ LINK_ALIASES = (
         '?yukari_surface@th105@@YIMPAVYukariActionStateView@1@@Z',
         '?yuyuko_surface@th105@@YIMPAVYuyukoActionStateView@1@@Z',
     )),
-    *((view, '?face_opponent_and_flip_horizontal_velocity@FighterFaceFlipView@th105@@QAEXXZ') for view in (  # 0x00478E60
+    *((view, '?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ') for view in (  # 0x00478E60
         '?face_opponent_and_flip_horizontal_velocity@AliceControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@AliceFighterActionStateView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@AyaControlModeView@th105@@QAEXXZ',
@@ -1274,7 +1274,7 @@ LINK_ALIASES = (
         '?set_oriented_components@SakuyaActionScratch@th105@@QAEXMM@Z',
         '?set_velocity_polar@FighterActionScratchView@th105@@QAEXMM@Z',
     )),
-    *((view, '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z') for view in (  # 0x004359F0
+    *((view, '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z') for view in (  # 0x004359F0
         '?dispatch_event@PatchouliActionEntryView@th105@@QAEXI@Z',
         '?dispatch_event@ReimuFinalizationView@th105@@QAEXI@Z',
         '?dispatch_event@YoumuFighterActionEntryView@th105@@QAEXI@Z',
@@ -1300,7 +1300,7 @@ LINK_ALIASES = (
         '?event@YukariActionStateView@th105@@QAEXI@Z',
         '?event@YuyukoActionStateView@th105@@QAEXI@Z',
     )),
-    *((view, '?publish_battle_layout_scalar@FighterLandingTransitionView@th105@@QAEXM@Z') for view in (  # 0x004359D0
+    *((view, '?publish_battle_layout_scalar@Character@th105@@QAEXM@Z') for view in (  # 0x004359D0
         '?layout@AyaActionStateView@th105@@QAEXM@Z',
         '?layout@KomachiActionStateView@th105@@QAEXM@Z',
         '?layout@PatchouliActionStateView@th105@@QAEXM@Z',
@@ -1349,7 +1349,7 @@ LINK_ALIASES = (
         '?reset_fighter_action_scratch@IkuActionScratchView@th105@@QAEXXZ',
         '?reset_fighter_action_scratch@ReimuRecoverySpriteView@th105@@QAEXXZ',
     )),
-    *((view, '?has_crossed_stage_surface_while_descending@FighterLandingTransitionView@th105@@QAEHXZ') for view in (  # 0x005F9310
+    *((view, '?has_crossed_stage_surface_while_descending@Character@th105@@QAEHXZ') for view in (  # 0x005F9310
         '?crossed@AyaActionStateView@th105@@QAEHXZ',
         '?crossed@KomachiActionStateView@th105@@QAEHXZ',
         '?crossed@MarisaActionStateView@th105@@QAEHXZ',
@@ -1408,7 +1408,7 @@ LINK_ALIASES = (
         '?finalize_sequence_entry@ReimuFinalizationView@th105@@QAEXH@Z',
         '?finalize_sequence_entry@YoumuActionStateView@th105@@QAEXH@Z',
     )),
-    *((view, '?publish_texture_state@FighterTextureStateView@th105@@QAEXCF@Z') for view in (  # 0x0045F560
+    *((view, '?publish_texture_state@Character@th105@@QAEXCF@Z') for view in (  # 0x0045F560
         '?publish_texture_state@AliceFighterActionStateView@th105@@QAEXCF@Z',
         '?publish_texture_state@IkuActionStateView@th105@@QAEXCF@Z',
         '?publish_texture_state@PatchouliActionEntryView@th105@@QAEXCF@Z',
@@ -1982,7 +1982,7 @@ LINK_ALIASES = (
         '?try_dispatch_directional_action_208_210@ReimuActionStatePreludeView@th105@@QAEEH@Z',
         '?try_dispatch_directional_action_208_210@YoumuActionStateView@th105@@QAEEH@Z',
     )),
-    *((view, '?resolve_stage_surface_landing_transition@FighterLandingTransitionView@th105@@QAEEXZ') for view in (  # 0x00473DD0
+    *((view, '?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ') for view in (  # 0x00473DD0
         '?landing@AyaActionStateView@th105@@QAEEXZ',
         '?landing@KomachiActionStateView@th105@@QAEEXZ',
         '?landing@MarisaActionStateView@th105@@QAEEXZ',
@@ -2295,7 +2295,7 @@ LINK_ALIASES = (
     ('?tenshi_fade_out@th105@@YAXIH@Z',
      '?start_scene_fade_out@th105@@YAXIH@Z'),  # 0x0043B240
     ('?set_shared_scalar@TenshiEventView@th105@@QAEHM@Z',
-     '?publish_battle_layout_scalar@FighterLandingTransitionView@th105@@QAEXM@Z'),  # 0x004359D0
+     '?publish_battle_layout_scalar@Character@th105@@QAEXM@Z'),  # 0x004359D0
     ('?fill_stage_surface_range@TenshiSurfaceView@th105@@QAEXMMM@Z',
      '?fill_stage_surface_range@th105@@YGXMMM@Z'),  # 0x00434EE0
     ('?reset_action_visual_state@UdongeActionEntryView@th105@@QAEHXZ',
@@ -2328,9 +2328,9 @@ LINK_ALIASES = (
     ('?advance_secondary_event_effect_cycle@CommonActionEntryView@th105@@QAEXXZ',
      '?advance_secondary_event_effect_cycle@Character@th105@@QAEXXZ'),  # 0x00473F90
     ('?dispatch_event@CommonActionEntryView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
     ('?publish_layout_scalar@CommonActionEntryView@th105@@QAEXM@Z',
-     '?publish_battle_layout_scalar@FighterLandingTransitionView@th105@@QAEXM@Z'),  # 0x004359D0
+     '?publish_battle_layout_scalar@Character@th105@@QAEXM@Z'),  # 0x004359D0
     ('?emit_effect@CommonActionEntryView@th105@@QAEXFMMEH@Z',
      '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z'),  # 0x00435240
     ('?zero_motion@CommonActionEntryView@th105@@QAEXXZ',
@@ -2338,9 +2338,9 @@ LINK_ALIASES = (
     ('?copy_action_word_176_to_174@CharacterExActionStateView@th105@@QAEXXZ',
      '?copy_action_word_176_to_174@Character@th105@@QAEXXZ'),  # 0x0045B250
     ('?has_crossed_stage_surface_while_descending@CharacterExActionStateView@th105@@QAEHXZ',
-     '?has_crossed_stage_surface_while_descending@FighterLandingTransitionView@th105@@QAEHXZ'),  # 0x005F9310
+     '?has_crossed_stage_surface_while_descending@Character@th105@@QAEHXZ'),  # 0x005F9310
     ('?has_crossed_stage_surface_while_descending@KomachiObjectUpdateView@th105@@QAEEXZ',
-     '?has_crossed_stage_surface_while_descending@FighterLandingTransitionView@th105@@QAEHXZ'),  # 0x005F9310; AL is 0 or 1
+     '?has_crossed_stage_surface_while_descending@Character@th105@@QAEHXZ'),  # 0x005F9310; AL is 0 or 1
     ('?zero_velocity_acceleration@CharacterExActionStateView@th105@@QAEXXZ',
      '?zero_velocity_acceleration@Character@th105@@QAEXXZ'),  # 0x0045AF40
     ('?dispatch_indexed_sequence_window@CharacterExActionStateView@th105@@QAEXCHH@Z',
@@ -2348,15 +2348,15 @@ LINK_ALIASES = (
     ('?emit_fighter_effect_433cc0@CharacterExActionStateView@th105@@QAEXHMMHH@Z',
      '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z'),  # 0x00435240
     ('?dispatch_indexed_event_member@CharacterExActionStateView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
     ('?publish_battle_layout_scalar@CharacterExActionStateView@th105@@QAEXM@Z',
-     '?publish_battle_layout_scalar@FighterLandingTransitionView@th105@@QAEXM@Z'),  # 0x004359D0
+     '?publish_battle_layout_scalar@Character@th105@@QAEXM@Z'),  # 0x004359D0
     ('?classify_fighter_x_boundary@CharacterExActionStateView@th105@@QAECXZ',
      '?classify_fighter_x_boundary@Character@th105@@QAECXZ'),  # 0x00435910
     ('?advance_frame_and_dispatch@CharacterExActionStateView@th105@@QAEEXZ',
      '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
     ('?resolve_stage_surface_landing_transition@CharacterExActionStateView@th105@@QAEEXZ',
-     '?resolve_stage_surface_landing_transition@FighterLandingTransitionView@th105@@QAEEXZ'),  # 0x00473DD0
+     '?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ'),  # 0x00473DD0
     ('?stage_surface_height_at_x@th105@@YIMPAVCharacterExActionStateView@1@@Z',
      '?stage_surface_height_at_x@th105@@YIMPAVCharacter@1@@Z'),  # 0x00435D60
     ('?reset_for_new_record@YoumuObjectRecordState@th105@@QAEXXZ',
@@ -2729,13 +2729,13 @@ LINK_ALIASES = (
     ('?set_sprite_uv_size@WeatherEffectUpdateView@th105@@QAEXMM@Z',
      '?set_sprite_uv_size@AnimationRenderObjectView@th105@@QAEXMM@Z'),  # 0x00435520
     ('?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@InfoEffectUpdateView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@EffectObjectEntryView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@EffectObjectUpdateView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
     # VC8 returns the texture handle via the same hidden output pointer.
     ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90

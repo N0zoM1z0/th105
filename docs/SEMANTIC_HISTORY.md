@@ -732,3 +732,22 @@ Two smaller owners closed on the way:
 
 Oracles: game bodies unchanged; all 810 exact units replay exact; the
 binding and vtable audits pass.
+
+### Shared fighter helpers on Character — 2026-12-18
+
+Three prefix views existed only to give a fighter helper a receiver:
+`FighterFaceFlipView` (turn to face the opponent and flip horizontal
+velocity), `FighterLandingTransitionView` (stage-surface landing, the
+layout scalar and the indexed event forwarder) and
+`FighterTextureStateView` (publish a texture index for a duration). Their
+six methods are `Character` methods now, and the 140 view bindings that
+reach them name `Character`. The texture helper names the fields at +0x6A0
+and +0x6A2: `texture_state_duration` and a signed `texture_index`, which it
+uses to index `textures_68c`.
+
+`FighterOwnedObjectSpawnView` stays: it passes the fighter as the
+manager's `related` argument, which `ICharacterObjectManager::spawn_object`
+types as `CharacterObject *`.
+
+Oracles: game bodies unchanged; 240 affected units replay exact; the audits
+pass.

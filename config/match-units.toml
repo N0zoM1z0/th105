@@ -17367,7 +17367,7 @@ notes = "Current TH105 1.06a Fighter texture-state publisher. Fighter +0x68C is 
 
 [[units.gpt-web-fighter-texture-state.functions]]
 address = "0x0045F560"
-symbol_base = "?publish_texture_state@FighterTextureStateView@th105@@QAEXCF@Z"
+symbol_base = "?publish_texture_state@Character@th105@@QAEXCF@Z"
 rel32_targets = [
   "??A?$deque@IV?$allocator@I@std@@@std@@QAEAAII@Z=0x0042D1B0",
 ]
@@ -17633,7 +17633,7 @@ dir32_targets = [
 
 [[units.gpt-web-fighter-giant-shared-primitives.functions]]
 address = "0x00478E60"
-symbol_base = "?face_opponent_and_flip_horizontal_velocity@FighterFaceFlipView@th105@@QAEXXZ"
+symbol_base = "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ"
 
 [units.gpt-web-youmu-vslot28-full-root]
 kind = "probe"

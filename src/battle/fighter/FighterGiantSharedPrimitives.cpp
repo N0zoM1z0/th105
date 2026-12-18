@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "characters/Character.hpp"
 
 namespace th105 {
 
@@ -42,37 +43,15 @@ int FighterScaledCounterView::charge_card_gauge(int value)
     return result;
 }
 
-struct FighterFaceFlipView {
-    unsigned char unknown_000[0xec];
-    float position_x;
-    unsigned char unknown_f0[4];
-    float velocity_x;
-    unsigned char unknown_f8[0xc];
-    signed char facing;
-    unsigned char unknown_105[0x6b];
-    FighterFaceFlipView *opponent;
-
-    void face_opponent_and_flip_horizontal_velocity();
-};
-
-typedef char CheckFaceFlipX[
-    offsetof(FighterFaceFlipView, position_x) == 0xec ? 1 : -1];
-typedef char CheckFaceFlipVelocity[
-    offsetof(FighterFaceFlipView, velocity_x) == 0xf4 ? 1 : -1];
-typedef char CheckFaceFlipFacing[
-    offsetof(FighterFaceFlipView, facing) == 0x104 ? 1 : -1];
-typedef char CheckFaceFlipPeer[
-    offsetof(FighterFaceFlipView, opponent) == 0x170 ? 1 : -1];
-
-void FighterFaceFlipView::face_opponent_and_flip_horizontal_velocity()
+void Character::face_opponent_and_flip_horizontal_velocity()
 {
     signed char const negative = -1;
-    if (facing == 1 && position_x > opponent->position_x) {
+    if (facing == 1 && position_x > attack_state.opponent->position_x) {
         float const old_velocity = velocity_x;
         facing = negative;
         velocity_x = -old_velocity;
     }
-    if (facing == negative && position_x < opponent->position_x) {
+    if (facing == negative && position_x < attack_state.opponent->position_x) {
         float const old_velocity = velocity_x;
         facing = 1;
         velocity_x = -old_velocity;
