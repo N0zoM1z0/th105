@@ -94,7 +94,7 @@ int CBattleManagerStory::run_120_frame_pipeline()
         unsigned char was_pending = fighter_0c->terminal_pending;
         run_global_action_owned_phase_view();
         if (was_pending != 0 && fighter_0c->terminal_pending == 0)
-            fighter_0c->health = fighter_0c->max_health;
+            fighter_0c->attack_state.health = fighter_0c->attack_state.max_health;
 
         reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();

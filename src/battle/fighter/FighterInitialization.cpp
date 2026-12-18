@@ -136,15 +136,15 @@ void Fighter::initialize_fighter_battle_state()
     body_overlap_x = 0.0f;
     body_overlap_y = 0.0f;
     corner_pushback = 0.0f;
-    hit_velocity_x = 0.0f;
-    hit_velocity_y = 0.0f;
+    attack_state.hit_velocity_x = 0.0f;
+    attack_state.hit_velocity_y = 0.0f;
     acceleration_x = 0.0f;
     acceleration_y = 0.0f;
     reinterpret_cast<FighterActionScratch *>(
         reinterpret_cast<unsigned char *>(this) + 4)
         ->reset_fighter_action_scratch();
 
-    hit_stop = 0;
+    attack_state.hit_stop = 0;
     pending_time_stop = 0;
     time_stop = 0;
     melee_invulnerable_time = 0;
@@ -154,8 +154,8 @@ void Fighter::initialize_fighter_battle_state()
     gate_4b0 = 0;
     weather_seal_time = 0;
     weather = g_weather;
-    max_health = 10000;
-    health = 10000;
+    attack_state.max_health = 10000;
+    attack_state.health = 10000;
     health_bar_target = 10000;
     guard_disabled_time = 0;
     untech_time = 0;
@@ -198,8 +198,8 @@ void Fighter::initialize_fighter_battle_state()
     std::memset(skill_card_levels, -1, 0x20);
     std::memset(skill_levels, 0, sizeof(skill_levels));
 
-    unknown_184[0] = 0;
-    collision_result = 0;
+    attack_state.remaining_hits = 0;
+    attack_state.collision_result = 0;
     reinterpret_cast<AnimationSequenceObjectView *>(this)
         ->set_action_and_finalize(0);
     state_4ea = 0;
@@ -235,7 +235,7 @@ void Fighter::initialize_fighter_battle_state()
         const int first_id = front->record_id_00;
         SpellRecordView *record =
             lookup->find_local_then_common_spell_record(first_id);
-        health = max_health = record->value_1e;
+        attack_state.health = attack_state.max_health = record->value_1e;
         byte_6a2 = 0;
 
         front = checked_front_sequence_slot(&hand);

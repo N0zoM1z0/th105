@@ -52,17 +52,17 @@ void __fastcall process_fighter_transient_status(Fighter *fighter)
     fighter->x_scale_4dc = 1.0f;
     fighter->y_scale_4e0 = 1.0f;
 
-    if (fighter->health < 0) {
-        fighter->health = 0;
+    if (fighter->attack_state.health < 0) {
+        fighter->attack_state.health = 0;
     }
     if (fighter->health_bar_target < 0) {
         fighter->health_bar_target = 0;
     }
-    if (fighter->health > fighter->max_health) {
-        fighter->health = fighter->max_health;
+    if (fighter->attack_state.health > fighter->attack_state.max_health) {
+        fighter->attack_state.health = fighter->attack_state.max_health;
     }
     if (!is_state_13c_in_32_95(fighter)) {
-        fighter->health_bar_target = fighter->health;
+        fighter->health_bar_target = fighter->attack_state.health;
     }
 
     reinterpret_cast<FighterEmbeddedState3d0 *>(raw + 0x3d0)->step();
@@ -156,11 +156,11 @@ void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
 void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
 {
     Fighter *fighter = static_cast<Fighter *>(raw_fighter);
-    if (fighter->opponent->time_stop != 0) {
+    if (fighter->attack_state.opponent->time_stop != 0) {
         return;
     }
-    if (fighter->hit_stop != 0) {
-        --fighter->hit_stop;
+    if (fighter->attack_state.hit_stop != 0) {
+        --fighter->attack_state.hit_stop;
         return;
     }
 
@@ -198,7 +198,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
     if (fighter->grab_invulnerable_time != 0) {
         --fighter->grab_invulnerable_time;
     }
-    if ((fighter->collision_frame->flags_4c & 0x1000) != 0) {
+    if ((fighter->attack_state.collision_frame->flags_4c & 0x1000) != 0) {
         fighter->grab_invulnerable_time = 10;
     }
     if (fighter->bullet_invulnerable_time != 0) {

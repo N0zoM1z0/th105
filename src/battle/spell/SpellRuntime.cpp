@@ -52,7 +52,7 @@ void Fighter::advance_fighter_sequence_55c()
             lookup->find_local_then_common_spell_record(record_id);
         if (static_cast<unsigned char>(record->selector) == 0xff) {
             record_id = controller[0].record_id_00;
-            max_health = lookup->find_local_then_common_spell_record(record_id)
+            attack_state.max_health = lookup->find_local_then_common_spell_record(record_id)
                 ->value_1e.value;
         }
     }
@@ -78,7 +78,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
     if (statistic_enable_655 != 0 &&
         sequence_queue(this)[0].record_id_00 < 200) {
         get_score_data()->update_observed_record_statistics(
-            opponent->record_key_330,
+            attack_state.opponent->record_key_330,
             record_key_330,
             static_cast<short>(
                 sequence_queue(this)[0].record_id_00),
@@ -93,7 +93,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
         // A bound cost temporary delays the store past the next call's setup
         // and keeps the 16-bit load.
         const SpellRecordCopyShort &record_health = SpellRecordCopyShort(record->value_1e.value);
-        max_health = record_health;
+        attack_state.max_health = record_health;
         if (sequence_queue(this)[0].record_id_00 < 200) {
             const int id = sequence_queue(this)[0].record_id_00;
             post_advance_value =

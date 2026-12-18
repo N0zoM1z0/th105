@@ -9,26 +9,26 @@ bool CollisionContext::try_frame_flag_pair_outcome(
     const unsigned candidate_flags = candidate->prepared_frame->flags_50;
 
     if ((candidate_flags & 0x2000) &&
-        (fighter->collision_frame->flags_4c & 0x8000)) {
+        (fighter->attack_state.collision_frame->flags_4c & 0x8000)) {
         goto matched;
     }
     if ((candidate_flags & 0x4000) &&
-        (fighter->collision_frame->flags_4c & 0x10000)) {
+        (fighter->attack_state.collision_frame->flags_4c & 0x10000)) {
         goto matched;
     }
     if ((candidate_flags & 0x8000) &&
-        (fighter->collision_frame->flags_4c & 0x20000)) {
+        (fighter->attack_state.collision_frame->flags_4c & 0x20000)) {
         goto matched;
     }
     if ((candidate_flags & 0x10000) &&
-        (fighter->collision_frame->flags_4c & 0x40000)) {
+        (fighter->attack_state.collision_frame->flags_4c & 0x40000)) {
         goto matched;
     }
     return false;
 
 matched:
     candidate->collision_result = 3;
-    fighter->collision_result = 3;
+    fighter->attack_state.collision_result = 3;
     reset_collision_extents();
     return true;
 }

@@ -21,7 +21,7 @@ void CBattleManager::begin_win_quote()
     Fighter **cursor = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c;
     for (; i < 2; ++i, ++cursor) {
         if ((*cursor)->terminal_finalize != 0) {
-            int winner_key = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->opponent->record_key_330;
+            int winner_key = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->attack_state.opponent->record_key_330;
             loser_key = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->record_key_330;
             wsprintfA(path, "data/scenario/%s/win.txt", character_key_to_name(winner_key));
             CScenarioData *scenario = reinterpret_cast<CScenarioData *>(
@@ -29,7 +29,7 @@ void CBattleManager::begin_win_quote()
             scenario->configure(static_cast<CInputManager *>(get_combined_menu_input()));
             scenario->load_story_page(path);
             scenario->install_character("win", character_key_to_name(winner_key),
-                reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->opponent->player_index,160,0,160,160,255);
+                reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->attack_state.opponent->player_index,160,0,160,160,255);
             scenario->install_character("lose", character_key_to_name(loser_key),
                 reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->player_index,160,0,160,160,255);
             break;

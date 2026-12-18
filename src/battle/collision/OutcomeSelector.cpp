@@ -17,7 +17,7 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
         return 0;
     }
 
-    const unsigned current_flags = collision_frame->flags_4c;
+    const unsigned current_flags = attack_state.collision_frame->flags_4c;
     if ((current_flags & 0x200) != 0) {
         return 6;
     }
@@ -69,7 +69,7 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
             }
 
             if (ready) {
-                if (opponent->position_x - position_x > 0.0f) {
+                if (attack_state.opponent->position_x - position_x > 0.0f) {
                     input_horizontal = -1;
                 } else {
                     input_horizontal = 1;
@@ -93,14 +93,14 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
         }
 
         if (gate_4ed == 0 &&
-            ((opponent->position_x - position_x) * input_horizontal > 0.0f ||
+            ((attack_state.opponent->position_x - position_x) * input_horizontal > 0.0f ||
              input_horizontal == 0)) {
             return 0;
         }
     }
 
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) == 0 ||
-        (collision_frame->flags_4c & 4) != 0) {
+        (attack_state.collision_frame->flags_4c & 4) != 0) {
         return (frame_flags & 8) != 0 ? 5 : 0;
     }
     if (input_vertical > 0) {

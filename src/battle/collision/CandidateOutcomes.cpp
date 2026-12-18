@@ -13,7 +13,7 @@ bool CollisionContext::try_candidate_flag_outcome(
     if ((flags & 0x00800000) != 0) {
         return false;
     }
-    if ((fighter->collision_frame->flags_4c & 0x400) == 0 &&
+    if ((fighter->attack_state.collision_frame->flags_4c & 0x400) == 0 &&
         fighter->graze_time == 0) {
         return false;
     }

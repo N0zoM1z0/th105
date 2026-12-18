@@ -73,11 +73,11 @@ void BattleController::advance_round_resolution()
             return;
         }
 
-        if (fighter_0c->round_damage > 5000) {
+        if (fighter_0c->attack_state.round_damage > 5000) {
             outcome_band = -3;
-        } else if (fighter_0c->round_damage > 2500) {
+        } else if (fighter_0c->attack_state.round_damage > 2500) {
             outcome_band = -2;
-        } else if (fighter_0c->round_damage > 0) {
+        } else if (fighter_0c->attack_state.round_damage > 0) {
             outcome_band = -1;
         }
 

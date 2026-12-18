@@ -681,3 +681,24 @@ The full replay caught the `reduce_card_gauge` sign extension that the
 game-wide comparison did not (the LTCG link folded it either way).
 
 Oracles: game bodies unchanged; 293 affected units replay exact.
+
+### Fighter holds the attack state — 2026-12-18
+
+Fighter's +0x158..+0x330 block (collision frame, opponent, health, round
+damage, collision result, hit stop, hit velocity, prepared health) is the
+`AttackObjectState` that every `AttackObject`, Character included, owns at
+that offset. `AttackObjectState` now names those fields (`collision_frame`,
+`opponent` as `Fighter *`, `round_damage` as `int`, `hit_velocity_x/y`,
+`prepared_health`), and Fighter declares `::AttackObjectState attack_state`
+in their place. The compiler listed each access that had to change; 120
+lines now read `fighter->attack_state.health` and so on, and the
+initializer's `unknown_184[0]` store is `attack_state.remaining_hits`.
+
+`AnimationSpriteState.hpp` and `AnimationAuxiliarySprite.hpp` include
+`engine/Sprite.hpp` for the sprite classes instead of `EffectSprite.hpp`,
+which pulled `Collision.hpp` back into `AttackObject.hpp`. Dropping the
+`Collision.hpp` include from `EffectSprite.hpp` instead broke the cycle too,
+but changed LTCG register allocation in `CProfileDeckEdit::update`.
+
+Oracles: game bodies unchanged; 293 affected units replay exact; the audits
+pass. Fighter and Character now share the layout from +0x158 on.

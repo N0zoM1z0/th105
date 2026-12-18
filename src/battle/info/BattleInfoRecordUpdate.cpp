@@ -28,9 +28,9 @@ void PlayerInfoPanel::update_runtime()
     Fighter *fighter = fighter_18;
     const signed char direction = fighter->player_index == 0 ? 1 : -1;
 
-    const int upper_target = fighter->health;
+    const int upper_target = fighter->attack_state.health;
     if (gauge < upper_target) {
-        int value = gauge + fighter->max_health / 120;
+        int value = gauge + fighter->attack_state.max_health / 120;
         if (value >= upper_target)
             value = upper_target;
         gauge = value;
@@ -40,8 +40,8 @@ void PlayerInfoPanel::update_runtime()
 
     const int lower_target = fighter->health_bar_target;
     if (gauge_10 > lower_target) {
-        gauge_10 = gauge_10 - fighter->max_health / 120 > lower_target
-            ? gauge_10 - fighter->max_health / 120 : lower_target;
+        gauge_10 = gauge_10 - fighter->attack_state.max_health / 120 > lower_target
+            ? gauge_10 - fighter->attack_state.max_health / 120 : lower_target;
     } else {
         gauge_10 = lower_target;
     }

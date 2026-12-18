@@ -72,7 +72,7 @@ void BattleController::prepare_match_roster()
         &fighter_10->position_y);
     frame_counter = 0;
     *reinterpret_cast<int *>(unknown_08) = 0;
-    fighter_0c->health = fighter_0c->max_health;
+    fighter_0c->attack_state.health = fighter_0c->attack_state.max_health;
     reinterpret_cast<BattleRendererSetupView *>(post_sequence_context)
         ->refresh_roster_state_471470();
     g_battle_phase_block->advance_scenario_script_page_458d10();

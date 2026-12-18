@@ -1,5 +1,5 @@
 #pragma once
-#include "EffectSprite.hpp"
+#include "engine/Sprite.hpp"
 
 // Nonpolymorphic0x12C animation state owner. Its0xE8 sprite member has its own
 // CEffectSprite vptr; the following state is not part of that RTTI class.

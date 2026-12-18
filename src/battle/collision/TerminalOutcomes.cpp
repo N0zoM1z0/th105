@@ -15,9 +15,9 @@ void CollisionContext::apply_terminal_outcome(
     candidate->hit_stop = frame->result_2e;
     candidate->related_object->combo_modifiers |= 4;
 
-    fighter->hit_stop = frame->result_30;
-    fighter->hit_velocity_x = frame->response_3c;
-    fighter->hit_velocity_y = frame->response_40;
+    fighter->attack_state.hit_stop = frame->result_30;
+    fighter->attack_state.hit_velocity_x = frame->response_3c;
+    fighter->attack_state.hit_velocity_y = frame->response_40;
     fighter->untech_time = 0x4000;
 
     candidate->related_object->add_card_gauge(frame->amount_34);

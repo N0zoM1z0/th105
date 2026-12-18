@@ -1,4 +1,5 @@
 #include "battle/animation/AnimationSpriteState.hpp"
+#include "battle/collision/Collision.hpp"
 #include "battle/BattleRenderHelpers.hpp"
 #include "FighterPhaseRenderState.hpp"
 #include "battle/animation/PatResourceContracts.hpp"

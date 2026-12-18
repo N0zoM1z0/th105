@@ -54,7 +54,7 @@ void CollisionContext::resolve_attacks_on_objects()
                 }
                 if (static_cast<CollisionObject *>(
                         source_it->payload)->remaining_hits != 0) {
-                    Fighter *other_fighter = (*fighter)->opponent;
+                    Fighter *other_fighter = (*fighter)->attack_state.opponent;
                     const int other_slot =
                         static_cast<int>(other_fighter->player_index);
                     CollisionList *other_begin_list = &hittable_objects[other_slot];

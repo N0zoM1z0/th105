@@ -28,9 +28,9 @@ bool __fastcall is_state_13c_below_32(void *raw_fighter)
 void __fastcall update_common_fighter_state_window(void *raw_fighter)
 {
     Fighter *fighter = static_cast<Fighter *>(raw_fighter);
-    if ((fighter->collision_frame->flags_4c & 0x100000) != 0 ||
+    if ((fighter->attack_state.collision_frame->flags_4c & 0x100000) != 0 ||
         fighter->limit >= 100 ||
-        fighter->health <= 0 ||
+        fighter->attack_state.health <= 0 ||
         static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
         return;
     }

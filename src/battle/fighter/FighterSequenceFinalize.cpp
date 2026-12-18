@@ -18,7 +18,7 @@ void Fighter::finalize_sequence_entry_45bb10(int outcome)
         }
 
         get_score_data()->record_sequence_result(
-            opponent->record_key_330,
+            attack_state.opponent->record_key_330,
             record_key_330,
             (&hand[0])->record_id_00);
         reinterpret_cast<FighterSequenceEffectView *>(

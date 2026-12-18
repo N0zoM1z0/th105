@@ -8,6 +8,7 @@
 #include "battle/fighter/FighterInputSnapshot.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "battle/spell/SpellRuntime.hpp"
+#include "battle/animation/AttackObject.hpp"
 
 namespace th105 {
 
@@ -167,22 +168,7 @@ struct Fighter {
     BattleEnvironment environment;
     short current_action;
     unsigned char unknown_13e[0x1a];
-    FighterFrame *collision_frame;
-    unsigned char unknown_15c[0x14];
-    Fighter *opponent;
-    short health;
-    short max_health;
-    int round_damage;
-    unsigned char unknown_17c[0x04];
-    unsigned collision_result;
-    unsigned char unknown_184[0x02];
-    unsigned short hit_stop;
-    unsigned char unknown_188[0x04];
-    float hit_velocity_x;
-    float hit_velocity_y;
-    unsigned char unknown_194[0x04];
-    short prepared_health;
-    unsigned char unknown_19a[0x196];
+    ::AttackObjectState attack_state;
     int record_key_330;
     signed char player_index;
     unsigned char unknown_335[0x147];

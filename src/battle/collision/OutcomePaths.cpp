@@ -40,9 +40,9 @@ bool CollisionContext::try_outcome_path_a(
     if (fighter->state_4ea == 0) {
         const unsigned short quantity = static_cast<unsigned short>(
             candidate->calculate_descriptor_scaled_quantity_20());
-        fighter->health -= quantity;
-        if (fighter->health < 1) {
-            fighter->health = 1;
+        fighter->attack_state.health -= quantity;
+        if (fighter->attack_state.health < 1) {
+            fighter->attack_state.health = 1;
         }
         if (candidate->related_object->factor_4d4 > 0.0f) {
             deferred_74[candidate->related_object->player_index] +=
@@ -72,9 +72,9 @@ bool CollisionContext::try_outcome_path_a(
     candidate->collision_result = 2;
     candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
     candidate->hit_stop = frame->result_2e;
-    fighter->hit_stop = frame->result_30;
-    fighter->hit_velocity_x = frame->response_3c;
-    fighter->hit_velocity_y = frame->response_40;
+    fighter->attack_state.hit_stop = frame->result_30;
+    fighter->attack_state.hit_velocity_x = frame->response_3c;
+    fighter->attack_state.hit_velocity_y = frame->response_40;
     const short adjusted_amount = static_cast<short>(
         static_cast<short>(frame->amount_34) *
         candidate->related_object->card_gain_multiplier);
@@ -102,9 +102,9 @@ bool CollisionContext::try_outcome_path_b(
     if (fighter->state_4ea == 0) {
         const unsigned short quantity = static_cast<unsigned short>(
             candidate->calculate_descriptor_scaled_quantity_20());
-        fighter->health -= quantity;
-        if (fighter->health < 1) {
-            fighter->health = 1;
+        fighter->attack_state.health -= quantity;
+        if (fighter->attack_state.health < 1) {
+            fighter->attack_state.health = 1;
         }
         if (candidate->related_object->factor_4d4 > 0.0f) {
             deferred_74[candidate->related_object->player_index] +=
@@ -136,9 +136,9 @@ bool CollisionContext::try_outcome_path_b(
     candidate->collision_result = 2;
     candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
     candidate->hit_stop = frame->result_2e;
-    fighter->hit_stop = frame->result_30;
-    fighter->hit_velocity_x = frame->response_3c;
-    fighter->hit_velocity_y = frame->response_40;
+    fighter->attack_state.hit_stop = frame->result_30;
+    fighter->attack_state.hit_velocity_x = frame->response_3c;
+    fighter->attack_state.hit_velocity_y = frame->response_40;
     candidate->related_object->add_card_gauge(static_cast<short>(
         static_cast<short>(frame->amount_34) *
         candidate->related_object->card_gain_multiplier));

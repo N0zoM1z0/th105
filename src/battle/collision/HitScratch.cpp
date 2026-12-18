@@ -22,7 +22,7 @@ void CollisionContext::reset_hit_exchange_scratch(
     Fighter *owner,
     Fighter *target)
 {
-    target->health_bar_target = target->health;
+    target->health_bar_target = target->attack_state.health;
     target->limit = 0;
     owner->combo_hits = 0;
     owner->combo_rate = 1.0f;

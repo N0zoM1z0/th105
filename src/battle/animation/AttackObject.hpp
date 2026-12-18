@@ -5,6 +5,11 @@
 
 #include <stddef.h>
 
+namespace th105 {
+struct Fighter;
+struct FighterFrame;
+}
+
 
 // Every target construction of the base calls its out-of-line constructor at
 // 0x00421FF0, which constructs the inline animation state.
@@ -145,15 +150,16 @@ public:
         skill_index = -1;
     }
 
-    unsigned char unknown_000[0x08];
+    th105::FighterFrame *collision_frame;
+    unsigned char unknown_004[0x04];
     unsigned action_tree;
     unsigned char unknown_00c[0x04];
     void *owner_fighter;
     void *related_object;
-    void *opponent;
+    th105::Fighter *opponent;
     short health;
     short max_health;
-    unsigned round_damage;
+    int round_damage;
     signed char skill_index;
     unsigned char unknown_025[0x03];
     unsigned collision_result;
@@ -162,9 +168,12 @@ public:
     unsigned short hit_stop;
     unsigned char flag_030;
     unsigned char flag_031;
-    unsigned char unknown_032[0x0a];
+    unsigned char unknown_032[0x02];
+    float hit_velocity_x;
+    float hit_velocity_y;
     void *frame_03c;
-    unsigned char unknown_040[0x0c];
+    short prepared_health;
+    unsigned char unknown_042[0x0a];
     void *prepared_frame;
     unsigned char unknown_050[0x07];
     unsigned char attack_box_count;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "EffectSprite.hpp"
+#include "engine/Sprite.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 
 #include <stddef.h>

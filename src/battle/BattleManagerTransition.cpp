@@ -26,8 +26,8 @@ void CBattleManager::transition_slot_34(int phase)
         if (transition_state_5b0() == 0)
             reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
                 ->publish_transition_effect_at(400.0f);
-        fighter_0c->health = fighter_0c->max_health;
-        fighter_10->health = fighter_10->max_health;
+        fighter_0c->attack_state.health = fighter_0c->attack_state.max_health;
+        fighter_10->attack_state.health = fighter_10->attack_state.max_health;
         break;
     case 2:
         fighter_0c->unknown_4ec = 0;

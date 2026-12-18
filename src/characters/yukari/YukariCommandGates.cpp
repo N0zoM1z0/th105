@@ -28,7 +28,7 @@ unsigned char Yukari::try_dispatch_mirrored_gate_actions_200_201(
         current_action != 204 &&
         window_value <= lookup_command_gate_value(200)) {
         short const state = current_action;
-        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             call_fighter_vslot(this, 2, 200);
@@ -44,7 +44,7 @@ unsigned char Yukari::try_dispatch_mirrored_gate_actions_200_201(
         (window_value <= lookup_command_gate_value(201) ||
          action_201_override != 0)) {
         short const state = current_action;
-        if ((state > 299 && collision_result != 0 && collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
             call_fighter_vslot(this, 2, 201);

@@ -27,7 +27,7 @@ void CollisionContext::resolve_general_attack_hit(
         if ((candidate->prepared_frame->flags_50 & 0x20) != 0) {
             increment = static_cast<float>(frame->threshold_increment);
         } else {
-            current_flags = fighter->collision_frame->flags_4c;
+            current_flags = fighter->attack_state.collision_frame->flags_4c;
             if ((current_flags & 0x80) != 0) {
                 goto threshold_done;
             }
@@ -58,7 +58,7 @@ threshold_done:
             ->reset_fighter_action_scratch();
 
         bool boost_gate =
-            (fighter->collision_frame->flags_4c & 0x40) != 0 ||
+            (fighter->attack_state.collision_frame->flags_4c & 0x40) != 0 ||
             (fighter->gate_4e6 != 0 &&
              candidate->related_object->combo_hits == 0);
         if (get_game_mode() == GAME_MODE_PRACTICE &&
@@ -74,11 +74,11 @@ threshold_done:
             }
         }
 
-        if (fighter->health <= 0 || fighter->limit >= 100) {
+        if (fighter->attack_state.health <= 0 || fighter->limit >= 100) {
             unsigned short action = frame->action_code;
             selected_action = action == 0x46 ? 0x47 : action;
         } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
-                   (fighter->collision_frame->flags_4c & 4) == 0) {
+                   (fighter->attack_state.collision_frame->flags_4c & 4) == 0) {
             unsigned short action = frame->alternate_action_code;
             if (action != 0) {
                 if (boosted_path) {
@@ -89,12 +89,12 @@ threshold_done:
                     selected_action = action;
                     goto action_decided;
                 }
-            } else if ((fighter->collision_frame->flags_4c & 1) != 0) {
+            } else if ((fighter->attack_state.collision_frame->flags_4c & 1) != 0) {
                 if ((candidate->prepared_frame->flags_50 & 1) != 0)
                     selected_action = static_cast<unsigned short>(action_bias + 0x38);
                 else
                     selected_action = static_cast<unsigned short>(action_bias + 0x32);
-            } else if ((fighter->collision_frame->flags_4c & 2) != 0) {
+            } else if ((fighter->attack_state.collision_frame->flags_4c & 2) != 0) {
                 selected_action = static_cast<unsigned short>(action_bias + 0x3e);
             }
         } else {
@@ -127,13 +127,13 @@ action_decided:
 
     candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
     candidate->hit_stop = frame->source_hitstop;
-    fighter->hit_stop = frame->target_hitstop;
+    fighter->attack_state.hit_stop = frame->target_hitstop;
 
     short hit_quantity;
     if (boosted_path) {
         candidate->related_object->combo_modifiers |= 0x20;
-        fighter->hit_velocity_x = frame->response_3c * 1.5;
-        fighter->hit_velocity_y = frame->response_40 * 1.5;
+        fighter->attack_state.hit_velocity_x = frame->response_3c * 1.5;
+        fighter->attack_state.hit_velocity_y = frame->response_40 * 1.5;
         fighter->untech_time = static_cast<short>(
             ((frame->boosted_response_quantity * 3) / 2) *
             candidate->related_object->combo_rate);
@@ -141,8 +141,8 @@ action_decided:
             (static_cast<short>(candidate->calculate_descriptor_scaled_quantity_1c()) * 4) / 3);
         emit_effect_at_collision_center(0x36, candidate->facing);
     } else {
-        fighter->hit_velocity_x = frame->response_3c;
-        fighter->hit_velocity_y = frame->response_40;
+        fighter->attack_state.hit_velocity_x = frame->response_3c;
+        fighter->attack_state.hit_velocity_y = frame->response_40;
         fighter->untech_time = static_cast<short>(
             frame->boosted_response_quantity *
             candidate->related_object->combo_rate);
@@ -174,11 +174,11 @@ action_decided:
                 hit_quantity * candidate->related_object->factor_4d4);
     }
 
-    fighter->round_damage += hit_quantity;
+    fighter->attack_state.round_damage += hit_quantity;
     if (fighter->state_4ea == 0) {
-        fighter->health -= hit_quantity;
-        if (fighter->health <= 0) {
-            fighter->health = 0;
+        fighter->attack_state.health -= hit_quantity;
+        if (fighter->attack_state.health <= 0) {
+            fighter->attack_state.health = 0;
             reinterpret_cast<CBattleManager *>(this)
                 ->mark_terminal_pending_if_state_not_3_472490(fighter);
             selected_action = frame->action_code == 0x46 ? 0x47 :
@@ -186,7 +186,7 @@ action_decided:
         }
     }
 
-    if (candidate->collision_result != 7 || fighter->health <= 0) {
+    if (candidate->collision_result != 7 || fighter->attack_state.health <= 0) {
         update_fighter_facing_from_other_x(fighter);
     }
     if (static_cast<short>(selected_action) >= 0) {

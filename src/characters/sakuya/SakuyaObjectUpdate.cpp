@@ -20,7 +20,7 @@ namespace th105 {
 #define PARENTED(a,l,c) spawn_parented(a,position_x,position_y,static_cast<unsigned char>(facing),l,WORDS(payload),c)
 #define random_float(limit) static_cast<float>(static_cast<unsigned>(selector_random_roll(limit)))
 
-typedef char CheckSakuyaOwnerHealth[offsetof(Fighter, health) == 0x174 ? 1 : -1];
+typedef char CheckSakuyaOwnerHealth[offsetof(Fighter, attack_state.health) == 0x174 ? 1 : -1];
 typedef char CheckSakuyaOwnerGate[offsetof(Fighter, time_stop) == 0x48c ? 1 : -1];
 typedef char CheckSakuyaOwnerScalarModifiers[
     offsetof(Fighter, skill_levels) == 0x604 ? 1 : -1];
@@ -867,7 +867,7 @@ void SakuyaObjectUpdateView::update_action_state()
   if(collision_result==5 || reinterpret_cast<const SakuyaMotionView *>(reinterpret_cast<const unsigned char *>(this)+4)->is_outside_wide())RETIRE();
   if(sequence_index<=2){
    if(frame_index==0){CORE->advance_state_six_counter_conditional(3);
-    if (fighter_of(owner_character).health <= 0 || CONTACT24768) {
+    if (fighter_of(owner_character).attack_state.health <= 0 || CONTACT24768) {
      next_sequence_frame();
      owner_character->dispatch_character_wave_handle(3);
      sequence_time = 0;
@@ -983,7 +983,7 @@ void SakuyaObjectUpdateView::update_action_state()
      CORE->advance_state_six_counter_conditional(1);
      break;
     }
-    if (fighter_of(owner_character).health <= 0 || CONTACT2468) {
+    if (fighter_of(owner_character).attack_state.health <= 0 || CONTACT2468) {
      remaining_hits = 0;
      owner_character->dispatch_character_wave_handle(3);
      set_sequence_frame(2);
@@ -1047,7 +1047,7 @@ void SakuyaObjectUpdateView::update_action_state()
      CORE->advance_state_six_counter_conditional(1);
      break;
     }
-    if (fighter_of(owner_character).health <= 0 || CONTACT2468) {
+    if (fighter_of(owner_character).attack_state.health <= 0 || CONTACT2468) {
      remaining_hits = 0;
      owner_character->dispatch_character_wave_handle(3);
      set_sequence_frame(2);

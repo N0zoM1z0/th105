@@ -1,5 +1,6 @@
 #include <deque>
 #include "battle/animation/EffectSprite.hpp"
+#include "battle/collision/Collision.hpp"
 
 namespace th105 {
 

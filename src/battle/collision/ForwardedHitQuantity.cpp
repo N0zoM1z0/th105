@@ -41,21 +41,21 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
             static_cast<short>(owner->factor_4d4 * applied_quantity));
     }
 
-    fighter->health -= static_cast<short>(applied_quantity);
-    if (fighter->health <= 0) {
-        fighter->health = 0;
+    fighter->attack_state.health -= static_cast<short>(applied_quantity);
+    if (fighter->attack_state.health <= 0) {
+        fighter->attack_state.health = 0;
         reinterpret_cast<CBattleManager *>(this)
             ->mark_terminal_pending_if_state_not_3_472490(fighter);
     }
-    fighter->round_damage += applied_quantity;
+    fighter->attack_state.round_damage += applied_quantity;
 }
 
 static void add_fighter_health(Fighter *owner, short amount)
 {
-    owner->health = static_cast<short>(
-        owner->health + amount >= owner->max_health
-            ? owner->max_health
-            : owner->health + amount);
+    owner->attack_state.health = static_cast<short>(
+        owner->attack_state.health + amount >= owner->attack_state.max_health
+            ? owner->attack_state.max_health
+            : owner->attack_state.health + amount);
 }
 
 } // namespace th105

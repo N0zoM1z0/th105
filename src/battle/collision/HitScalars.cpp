@@ -8,12 +8,12 @@ float AttackCandidate::calculate_forwarded_quantity()
         related_fighter_170->damage_taken_multiplier;
     result = result * related_object->combo_rate;
 
-    if (related_fighter_170->health < 0) {
+    if (related_fighter_170->attack_state.health < 0) {
         result = result * 0.7f;
-    } else if (related_fighter_170->max_health > related_fighter_170->health) {
+    } else if (related_fighter_170->attack_state.max_health > related_fighter_170->attack_state.health) {
         result =
-            ((static_cast<float>(related_fighter_170->health) /
-              static_cast<float>(related_fighter_170->max_health)) * 0.3f + 0.7f) *
+            ((static_cast<float>(related_fighter_170->attack_state.health) /
+              static_cast<float>(related_fighter_170->attack_state.max_health)) * 0.3f + 0.7f) *
             result;
     }
 
@@ -56,12 +56,12 @@ float AttackCandidate::calculate_base_hit_quantity()
         related_fighter_170->damage_taken_multiplier;
     result = result * related_object->combo_rate;
 
-    if (related_fighter_170->prepared_health < 0) {
+    if (related_fighter_170->attack_state.prepared_health < 0) {
         result = result * 0.7f;
-    } else if (related_fighter_170->max_health > related_fighter_170->prepared_health) {
+    } else if (related_fighter_170->attack_state.max_health > related_fighter_170->attack_state.prepared_health) {
         result =
-            ((static_cast<float>(related_fighter_170->prepared_health) /
-              static_cast<float>(related_fighter_170->max_health)) * 0.3f + 0.7f) *
+            ((static_cast<float>(related_fighter_170->attack_state.prepared_health) /
+              static_cast<float>(related_fighter_170->attack_state.max_health)) * 0.3f + 0.7f) *
             result;
     }
 

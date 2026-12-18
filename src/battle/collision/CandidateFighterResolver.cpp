@@ -24,19 +24,19 @@ void CollisionContext::resolve_attack_candidate_against_fighter(
     if ((flags & 0x00400000) != 0) {
         if ((flags & 0x00040000) == 0) {
             if (fighter->bullet_invulnerable_time != 0 ||
-                (fighter->collision_frame->flags_4c & 0x4000) != 0) {
+                (fighter->attack_state.collision_frame->flags_4c & 0x4000) != 0) {
                 return;
             }
         }
     } else if (fighter->melee_invulnerable_time != 0 ||
-               (fighter->collision_frame->flags_4c & 0x2000) != 0) {
+               (fighter->attack_state.collision_frame->flags_4c & 0x2000) != 0) {
         return;
     }
 
     int overlap;
     if ((flags & 0x80) != 0) {
         if (fighter->grab_invulnerable_time != 0 ||
-            (fighter->collision_frame->flags_4c & 0x1800) != 0) {
+            (fighter->attack_state.collision_frame->flags_4c & 0x1800) != 0) {
             return;
         }
         overlap = test_group_a_against_primary_box(
