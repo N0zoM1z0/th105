@@ -1,14 +1,18 @@
 #include "characters/marisa/MarisaObjectActionEntry.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 // JP1.06a 0x004C8050: MarisaObject primary slot +0x3C action entry initializer.
 // Evidence: docs/MARISA_OBJECT_ENTRY_2026_10_24.md.
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define FRAME() select_frame(static_cast<int>(spawn_params[3]))
-#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
-#define SPAWN(a, l, c) spawn_parented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
-#define UNSPAWN(a, l, c) spawn_unparented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
+#define FRAME() set_sequence_frame(static_cast<int>(spawn_params[3]))
+#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
+#define SPAWN(a, l, c) spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
+#define UNSPAWN(a, l, c) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
@@ -18,7 +22,9 @@ __forceinline static float modulo_float(unsigned n) {
     return static_cast<float>(mt19937_next_u32() % n);
 }
 
-void MarisaObjectEntryView::initialize_action_entry() {
+} // namespace th105
+
+void MarisaObject::finalize_action() {
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -28,7 +34,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
     graze_count = 0;
     work_float_4 = 0;
     work_short_5 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -37,7 +43,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
     switch (current_action) {
     case 800:
         scale_y = scale_x = 2;
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index > 1 && sequence_index < 6)
@@ -50,20 +56,20 @@ void MarisaObjectEntryView::initialize_action_entry() {
         }
         return;
     case 801:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0)
-            replace_secondary(989, 20, 6, 2, 2);
+            replace_secondary_animation(989, 20, 6, 2, 2);
         if (sequence_index == 1)
-            replace_secondary(989, 20, 6, 2, 2);
+            replace_secondary_animation(989, 20, 6, 2, 2);
         if (sequence_index == 2) {
             unsigned const roll = selector_random_roll(80);
             rotation_z = static_cast<float>(static_cast<float>(roll) + spawn_params[0] - 40.0);
         }
         if (sequence_index == 3)
-            remaining_hits = 3;
+            attack_state.remaining_hits = 3;
         if (sequence_index == 4)
-            remaining_hits = 5;
+            attack_state.remaining_hits = 5;
         if (sequence_index == 5) {
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 2.0);
             rotation_z = random_float(360);
@@ -74,7 +80,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         }
         return;
     case 802:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             velocity_x = 6;
@@ -101,10 +107,10 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     case 803:
         center_x = -40;
-        remaining_hits = 10;
+        attack_state.remaining_hits = 10;
         return;
     case 804:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         return;
     case 809:
         scale_x = spawn_params[1];
@@ -120,11 +126,11 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     case 811: {
         float payload[4];
-        skill_index = 4;
+        attack_state.skill_index = 4;
         SELECT();
         if (sequence_index == 0) {
             work_float_0 = 5;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             for (int n = 0; n < 16; ++n) {
                 payload[0] = static_cast<float>(80.0 - random_float(160));
                 payload[1] = static_cast<float>(random_float(250) * static_cast<double>(0.1f) + 10.0);
@@ -157,20 +163,20 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     }
     case 812:
-        skill_index = 8;
-        remaining_hits = 4;
+        attack_state.skill_index = 8;
+        attack_state.remaining_hits = 4;
         SELECT();
         return;
     case 817:
-        skill_index = 9;
+        attack_state.skill_index = 9;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         if (sequence_index == 1 || sequence_index == 6)
-            remaining_hits = 6;
+            attack_state.remaining_hits = 6;
         if (sequence_index == 5) {
             scale_y = scale_x = static_cast<float>(modulo_float(100) * static_cast<double>(0.01f) + 1.0);
             rotation_z = modulo_float(360);
@@ -178,8 +184,8 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     case 820: {
         float payload[3];
-        skill_index = 2;
-        remaining_hits = 1;
+        attack_state.skill_index = 2;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             velocity_y = 10;
@@ -205,8 +211,8 @@ void MarisaObjectEntryView::initialize_action_entry() {
     }
     case 821: {
         float payload[1];
-        skill_index = 6;
-        remaining_hits = 1;
+        attack_state.skill_index = 6;
+        attack_state.remaining_hits = 1;
         select_sequence(static_cast<int>(spawn_params[0]));
         if (sequence_index <= 2) {
             velocity_x = 6;
@@ -225,7 +231,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
     }
     case 822: {
         float payload[3];
-        skill_index = 10;
+        attack_state.skill_index = 10;
         SELECT();
         graze_count = 0;
         if (sequence_index <= 5) {
@@ -237,7 +243,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 6) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 7;
@@ -248,16 +254,16 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     }
     case 825:
-        skill_index = 3;
-        remaining_hits = 1;
+        attack_state.skill_index = 3;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index <= 3)
-            replace_secondary(sequence_index + 991, 20, 6, 2, 2);
+            replace_secondary_animation(sequence_index + 991, 20, 6, 2, 2);
         work_short_0 = 0;
         return;
     case 826:
-        skill_index = 7;
-        remaining_hits = 15;
+        attack_state.skill_index = 7;
+        attack_state.remaining_hits = 15;
         SELECT();
         if (sequence_index == 0) {
             center_x = -60;
@@ -272,11 +278,11 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     case 827:
         work_float_1 = 255;
-        skill_index = 11;
+        attack_state.skill_index = 11;
         SELECT();
-        collision_result = 0;
+        attack_state.collision_result = 0;
         if (sequence_index == 6)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 1) {
             scale_x = 0;
             scale_y = 0;
@@ -303,12 +309,12 @@ void MarisaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 2)
             scale_y = scale_x = 2;
         if (sequence_index == 3 || sequence_index == 4 || sequence_index == 5) {
-            skill_index = 5;
-            remaining_hits = 5;
+            attack_state.skill_index = 5;
+            attack_state.remaining_hits = 5;
         }
         return;
     case 850:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         scale_x = 3;
         scale_y = 1.5f;
         SELECT();
@@ -343,7 +349,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0 || sequence_index == 4) {
-            replace_auxiliary(995);
+            replace_auxiliary_sprite(995);
             aux_sprite->scale_x = 22;
             aux_sprite->scale_y = 22;
             aux_sprite->position_x = 640;
@@ -360,34 +366,34 @@ void MarisaObjectEntryView::initialize_action_entry() {
             rotation_z = modulo_float(360);
         }
         if (sequence_index == 10) {
-            word_344 = 1;
+            field_344 = 1;
             work_float_0 = 1;
             scale_x = 0;
             scale_y = 0;
             rotation_x = 75;
         }
         if (sequence_index == 11) {
-            word_344 = 1;
+            field_344 = 1;
             scale_y = scale_x = spawn_params[1];
             rotation_x = 75;
         }
         return;
     case 854:
         scale_x = 10;
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         scale_y = 1;
         rotation_z = spawn_params[0];
         return;
     case 855:
         scale_x = 2;
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         scale_y = 1;
         return;
     case 856:
         SELECT();
         if (sequence_index == 6) {
-            collision_result = 0;
-            remaining_hits = 1;
+            attack_state.collision_result = 0;
+            attack_state.remaining_hits = 1;
         }
         return;
     case 857:
@@ -395,11 +401,11 @@ void MarisaObjectEntryView::initialize_action_entry() {
         SELECT();
         return;
     case 858:
-        word_344 = 1;
+        field_344 = 1;
         SELECT();
         if (sequence_index == 4) {
-            remaining_hits = 1;
-            collision_result = 0;
+            attack_state.remaining_hits = 1;
+            attack_state.collision_result = 0;
         }
         if (sequence_index == 5)
             rotation_z = modulo_float(360);
@@ -418,9 +424,9 @@ void MarisaObjectEntryView::initialize_action_entry() {
             payload[1] = 0;
             payload[2] = 4;
             payload[3] = sequence_index;
-            remaining_hits = 1;
-            collision_result = 0;
-            owner_character->spawn_owned(859, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 4);
+            attack_state.remaining_hits = 1;
+            attack_state.collision_result = 0;
+            owner_character->spawn_owned_object_via_manager(859, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 4);
         }
         if (sequence_index < 4 && frame_index == 1)
             rotation_z = spawn_params[0];
@@ -436,7 +442,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             payload[1] = 0;
             payload[2] = 3;
             payload[3] = 0;
-            remaining_hits = 6;
+            attack_state.remaining_hits = 6;
             UNSPAWN(860, 1, 4);
             payload[2] = 4;
             payload[3] = 0;
@@ -461,8 +467,8 @@ void MarisaObjectEntryView::initialize_action_entry() {
         FRAME();
         if (sequence_index < 4 && frame_index == 0) {
             rotation_z = random_float(360);
-            remaining_hits = 1;
-            collision_result = 0;
+            attack_state.remaining_hits = 1;
+            attack_state.collision_result = 0;
             work_short_0 = 0;
         }
         if (sequence_index < 4 && frame_index == 1) {
@@ -477,16 +483,16 @@ void MarisaObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             velocity_y = 10;
-            velocity_x = static_cast<float>(((owner_character->opponent->position_x - position_x) / 50.0) * facing);
+            velocity_x = static_cast<float>(((owner_character->attack_state.opponent->position_x - position_x) / 50.0) * facing);
         }
         if (sequence_index == 1) {
             velocity_y = -25;
             velocity_x = 5;
         }
         if (sequence_index == 3) {
-            collision_result = 0;
+            attack_state.collision_result = 0;
             work_float_0 = 1;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             for (int n = 0; n < 3; ++n) {
                 payload[0] = -modulo_float(180);
                 payload[1] = static_cast<float>(modulo_float(50) * static_cast<double>(0.1f) + 15.0);
@@ -496,7 +502,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
                     work_short_0 = 1;
                 else
                     work_short_0 = -1;
-                spawn_unparented(863, static_cast<float>(static_cast<int>(facing * sequence_time * 20) + position_x), position_y, static_cast<unsigned char>(facing), static_cast<unsigned char>(work_short_0), reinterpret_cast<const unsigned *>(payload), 4);
+                spawn_unparented_related_object(863, static_cast<float>(static_cast<int>(facing * sequence_time * 20) + position_x), position_y, static_cast<unsigned char>(facing), static_cast<unsigned char>(work_short_0), reinterpret_cast<const unsigned *>(payload), 4);
             }
         }
         if (sequence_index == 4)
@@ -511,14 +517,14 @@ void MarisaObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 8) {
             double const heading = spawn_params[0];
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = static_cast<float>(heading);
         }
         if (sequence_index == 19) {
             scale_x = 2;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             if (parent_object)
-                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-parent_object->spawn_params[0] - owner_character->field_7ac)) * -4.0);
+                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-parent_object->spawn_params[0] - owner_character->value_7ac)) * -4.0);
             scale_y = 0.1f;
         }
         return;
@@ -560,10 +566,10 @@ void MarisaObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index <= 3) {
             rotation_z = random_float(360);
-            remaining_hits = 1;
-            work_float_0 = opponent->position_x;
-            work_float_1 = static_cast<float>(opponent->position_y + 100.0);
-            replace_secondary(sequence_index + 991, 30, 10, 1, 2);
+            attack_state.remaining_hits = 1;
+            work_float_0 = attack_state.opponent->position_x;
+            work_float_1 = static_cast<float>(attack_state.opponent->position_y + 100.0);
+            replace_secondary_animation(sequence_index + 991, 30, 10, 1, 2);
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = static_cast<float>(sequence_index + 4);
@@ -579,7 +585,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             }
         }
         if (sequence_index == 13) {
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             scale_y = scale_x = 0.1f;
         }
         if (sequence_index >= 14 && sequence_index <= 17) {
@@ -587,31 +593,31 @@ void MarisaObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(random_float(50) * static_cast<double>(0.01f) + 0.75);
         }
         if (sequence_index == 18)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     }
     case 901:
         SELECT();
         if (sequence_index == 8) {
             double const heading = spawn_params[0];
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = static_cast<float>(heading);
         }
         if (sequence_index >= 11 && sequence_index <= 14) {
             rotation_z = random_float(360);
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         if (sequence_index >= 15 && sequence_index <= 18)
             rotation_z = spawn_params[0];
         if (sequence_index == 19) {
             scale_x = 2;
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             rotation_z = spawn_params[0];
             scale_y = 0.1f;
         }
         return;
     case 902:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 1) {
             scale_y = scale_x = static_cast<float>(modulo_float(100) * static_cast<double>(0.01f) + 1.0);
@@ -637,7 +643,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             SPAWN(910, 1, 3);
         }
         if (sequence_index == 4)
-            remaining_hits = 15;
+            attack_state.remaining_hits = 15;
         if (sequence_index == 5) {
             center_x = 0;
             center_y = 95;
@@ -656,7 +662,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     }
     case 912:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         FRAME();
@@ -669,8 +675,8 @@ void MarisaObjectEntryView::initialize_action_entry() {
         color_green = 255;
         scale_y = 1;
         color_blue = 255;
-        remaining_hits = 1;
-        collision_result = 0;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
         rotation_z = spawn_params[0];
         SELECT();
         FRAME();
@@ -717,13 +723,13 @@ void MarisaObjectEntryView::initialize_action_entry() {
     case 921:
         rotation_z = random_float(360);
         SELECT();
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         MOVE();
         scale_y = scale_x = static_cast<float>(random_float(50) * static_cast<double>(0.01f) + 0.75);
         return;
     case 989: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
@@ -743,7 +749,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
         continue_action_980();
         return;
     case 990:
-        screen_space = 0;
+        flag_004 = 0;
         return;
     case 998:
         rotation_z = 0;
@@ -758,6 +764,8 @@ void MarisaObjectEntryView::initialize_action_entry() {
         return;
     }
 }
+
+namespace th105 {
 
 #undef UNSPAWN
 #undef SPAWN

@@ -1487,3 +1487,9 @@ Oracles: affected units replay exact; only LTCG bodies differ in the link.
 object entry passes `sequence_index + 991` with a plain `add` and no
 sign extension, which only a 16-bit parameter allows. The callee unit and
 104 affected units replay exact.
+
+### Marisa and Patchouli object entries — 2026-12-18
+
+With the short secondary-animation key, `MarisaObject::finalize_action`
+and `PatchouliObject::finalize_action` fold without hand edits. Affected
+units replay exact.

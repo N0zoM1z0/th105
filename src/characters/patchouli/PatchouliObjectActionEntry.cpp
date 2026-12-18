@@ -1,13 +1,17 @@
 // JP1.06a 0x0052D200: PatchouliObject primary slot +0x3C action entry initializer.
 // See docs/PATCHOULI_OBJECT_ENTRY_2026_10_24.md.
 #include "characters/patchouli/PatchouliObjectActionEntry.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
-#define SPAWN(a, l, c) spawn_parented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
-#define UNSPAWN(a, l, c) spawn_unparented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
+#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
+#define SPAWN(a, l, c) spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
+#define UNSPAWN(a, l, c) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
 #define SCALE(n, factor, base) scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + static_cast<double>(base))
 #define ROUND_SCALE(n, factor, base) { float const product = random_float(n) * static_cast<double>(factor); scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); }
 
@@ -15,7 +19,9 @@ __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
 }
 
-void PatchouliObjectEntryView::initialize_action_entry() {
+} // namespace th105
+
+void PatchouliObject::finalize_action() {
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -25,7 +31,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     work_float_3 = 0;
     work_short_5 = 0;
     work_float_4 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -36,14 +42,14 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 1)
             ROUND_SCALE(50, 0.01f, 1.0);
         if (sequence_index == 2)
-            remaining_hits = 3;
+            attack_state.remaining_hits = 3;
         return;
     case 801:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 2)
@@ -56,7 +62,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             ROUND_SCALE(50, 0.01f, 1.0);
         }
         if (sequence_index == 9) {
-            remaining_hits = 6;
+            attack_state.remaining_hits = 6;
             MOVE();
         }
         if (sequence_index == 10) {
@@ -68,9 +74,9 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     case 810: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
-        skill_index = 0;
+        attack_state.skill_index = 0;
         SELECT();
         if (sequence_index == 0 || sequence_index == 6) {
             payload[0] = spawn_params[0];
@@ -87,9 +93,9 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     }
     case 811:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
-        skill_index = 5;
+        attack_state.skill_index = 5;
         SELECT();
         if (sequence_index == 0) {
             rotation_z = random_float(360);
@@ -100,18 +106,18 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     case 815:
         work_float_0 = 0.5f;
         rotation_z = spawn_params[0];
-        skill_index = 1;
+        attack_state.skill_index = 1;
         SELECT();
         if (sequence_index == 0) {
             scale_y = 1.75f;
-            remaining_hits = 3;
-            replace_auxiliary(990);
+            attack_state.remaining_hits = 3;
+            replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = stage_height();
+            aux_sprite->position_y = stage_surface_height_at_x(this);
             aux_sprite->facing = static_cast<unsigned char>(facing);
             velocity_y = 60;
-            remaining_hits = 3;
-            int_180 = 0;
+            attack_state.remaining_hits = 3;
+            attack_state.collision_result = 0;
         }
         if (sequence_index == 3)
             rotation_x = 85;
@@ -122,11 +128,11 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         return;
     case 816:
-        skill_index = 6;
+        attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3) {
             scale_y = scale_x = 0.1f;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
             work_float_0 = velocity_x;
             work_float_1 = velocity_y;
@@ -141,12 +147,12 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 5 || sequence_index == 6) {
             SCALE(30, 0.01f, 0.9f);
             MOVE();
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         return;
     case 820:
         work_float_0 = random_float(10) + 5.0;
-        skill_index = 2;
+        attack_state.skill_index = 2;
         SELECT();
         if (sequence_index == 1) {
             rotation_x = random_float(80) + 50.0;
@@ -154,10 +160,10 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
         }
         if (sequence_index == 2)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     case 821:
-        skill_index = 7;
+        attack_state.skill_index = 7;
         SELECT();
         if (sequence_index == 1) {
             color_alpha = 0;
@@ -166,7 +172,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 2)
             rotation_z = spawn_params[0];
         if (sequence_index == 3)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 5) {
             SCALE(100, 0.01f, 0.5);
         }
@@ -175,7 +181,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             SCALE(50, 0.01f, 1.0);
         }
         if (sequence_index == 8)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 9) {
             rotation_z = random_float(360);
             rotation_y = random_float(150) - 75.0;
@@ -185,7 +191,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     case 825: {
         float payload[3];
         rotation_z = spawn_params[0];
-        skill_index = 3;
+        attack_state.skill_index = 3;
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
@@ -200,21 +206,21 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             color_alpha = 0;
             work_float_0 = position_x - owner_character->position_x;
             work_float_1 = position_y - owner_character->position_y;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         return;
     }
     case 826: {
         float payload[3];
-        skill_index = 8;
+        attack_state.skill_index = 8;
         SELECT();
         if (sequence_index == 0) {
             MOVE();
-            remaining_hits = 3;
-            if (owner_character->skill_level_8 >= 2)
-                remaining_hits = 4;
-            if (owner_character->skill_level_8 >= 4)
-                remaining_hits = 5;
+            attack_state.remaining_hits = 3;
+            if (owner_character->skill_levels[8] >= 2)
+                attack_state.remaining_hits = 4;
+            if (owner_character->skill_levels[8] >= 4)
+                attack_state.remaining_hits = 5;
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 1;
@@ -227,35 +233,35 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     case 827: {
         float payload[3];
         rotation_z = spawn_params[0];
-        skill_index = 13;
+        attack_state.skill_index = 13;
         SELECT();
         if (sequence_index == 0) {
             velocity_y = 5;
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 3;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             SPAWN(827, 1, 3);
-            replace_auxiliary(990);
+            replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 3;
             aux_sprite->scale_y = 2;
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = stage_height();
+            aux_sprite->position_y = stage_surface_height_at_x(this);
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
     }
     case 830: {
         float payload[4];
-        skill_index = 4;
+        attack_state.skill_index = 4;
         SELECT();
         if (sequence_index == 0) {
-            replace_auxiliary(990);
+            replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = stage_height();
+            aux_sprite->position_y = stage_surface_height_at_x(this);
             aux_sprite->facing = static_cast<unsigned char>(facing);
             velocity_y = 60;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             payload[1] = 15;
             payload[2] = 3;
             payload[3] = 0;
@@ -266,7 +272,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 2) {
             work_float_0 = random_float(10) - 5.0;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = random_float(360);
             MOVE();
             SCALE(25, 0.01f, 1.0);
@@ -289,11 +295,11 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     }
     case 831: {
         float payload[3];
-        skill_index = 9;
+        attack_state.skill_index = 9;
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
-            replace_auxiliary(990);
+            attack_state.remaining_hits = 1;
+            replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = static_cast<float>(position_y + 320.0);
             aux_sprite->scale_x = 2;
@@ -304,7 +310,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
-                spawn_unparented(831, position_x, static_cast<float>(position_y + 320.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented_related_object(831, position_x, static_cast<float>(position_y + 320.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         if (sequence_index == 1) {
@@ -318,8 +324,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3) {
-            remaining_hits = 1;
-            replace_auxiliary(990);
+            attack_state.remaining_hits = 1;
+            replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = static_cast<float>(position_y + 480.0);
             aux_sprite->scale_x = 3;
@@ -330,20 +336,20 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
-                spawn_unparented(831, position_x, static_cast<float>(position_y + 480.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented_related_object(831, position_x, static_cast<float>(position_y + 480.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         return;
     }
     case 822:
-        remaining_hits = 3;
-        replace_auxiliary(990);
+        attack_state.remaining_hits = 3;
+        replace_auxiliary_sprite(990);
         aux_sprite->position_x = position_x;
         aux_sprite->position_y = 0;
         aux_sprite->facing = static_cast<unsigned char>(facing);
         return;
     case 823:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         scale_y = scale_x = 2;
         return;
     case 848: {
@@ -353,7 +359,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = 0.2f;
             work_float_0 = position_x - owner_character->position_x;
             work_float_1 = position_y - owner_character->position_y;
-            remaining_hits = 4;
+            attack_state.remaining_hits = 4;
         }
         if (sequence_index == 7 && spawn_params[1] == 1)
             scale_y = scale_x = 1.5f;
@@ -362,7 +368,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             work_short_1 = 0;
             work_float_0 = position_x - owner_character->position_x;
             work_float_1 = position_y - owner_character->position_y;
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
         }
         if (sequence_index == 9)
             work_short_0 = 1;
@@ -378,7 +384,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             rotation_y = 70;
         }
         if (sequence_index == 12) {
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             work_short_0 = 1;
         }
         if (sequence_index == 13) {
@@ -391,15 +397,15 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     }
     case 850:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            word_344 = 1;
+            field_344 = 1;
             scale_y = scale_x = 0;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         if (sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 3)
@@ -418,7 +424,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         return;
     case 851:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1)
@@ -440,7 +446,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     case 853:
         rotation_z = spawn_params[0];
-        word_344 = 1;
+        field_344 = 1;
         SELECT();
         if (sequence_index == 0)
             work_float_0 = 1;
@@ -470,7 +476,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             work_float_0 = 1;
             scale_y = scale_x = 0;
-            word_344 = 1;
+            field_344 = 1;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
@@ -482,12 +488,12 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             color_alpha = 0;
             work_float_0 = 1;
-            word_344 = 1;
+            field_344 = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
         }
         if (sequence_index == 2) {
-            word_344 = 1;
+            field_344 = 1;
             work_float_0 = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
@@ -513,7 +519,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            remaining_hits = 99;
+            attack_state.remaining_hits = 99;
             SPAWN(854, draw_layer, 3);
             payload[2] = 6;
             SPAWN(854, draw_layer, 3);
@@ -524,7 +530,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             ROUND_SCALE(125, 0.01f, 0.75);
         if (sequence_index == 8) {
             rotation_x = 75;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         if (sequence_index == 9) {
             color_alpha = static_cast<unsigned char>(spawn_params[1]);
@@ -547,7 +553,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             SCALE(10, 0.1f, 0.5);
         }
         if (sequence_index >= 15 && sequence_index <= 19)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     case 856:
         SELECT();
@@ -564,7 +570,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 5) {
             MOVE();
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             SCALE(20, 0.01f, 0.9f);
         }
         return;
@@ -574,12 +580,12 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             work_float_0 = position_x;
             work_float_1 = position_y;
             work_float_2 = 8;
-            replace_secondary(static_cast<unsigned short>(992 + (sequence_index == 1)), 20, 20, 1, 2);
+            replace_secondary_animation(static_cast<unsigned short>(992 + (sequence_index == 1)), 20, 20, 1, 2);
         }
         if (sequence_index == 2 || sequence_index == 3)
             work_float_0 = 1;
         if (sequence_index == 4 || sequence_index == 5)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 6 || sequence_index == 7)
             ROUND_SCALE(5, 0.1f, 1.0);
         if (sequence_index == 8 || sequence_index == 9)
@@ -595,7 +601,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         return;
     case 861:
-        word_344 = 1;
+        field_344 = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
@@ -605,13 +611,13 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         return;
     case 890:
-        word_344 = 1;
+        field_344 = 1;
         return;
     case 900:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0 || sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = random_float(360);
             MOVE();
             work_float_0 = random_float(10) - 5.0;
@@ -650,7 +656,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 5) {
             MOVE();
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             SCALE(20, 0.01f, 0.9f);
         }
         return;
@@ -677,6 +683,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         return;
     }
 }
+
+namespace th105 {
 
 #undef ROUND_SCALE
 #undef SCALE

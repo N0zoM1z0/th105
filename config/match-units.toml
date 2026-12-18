@@ -21904,18 +21904,18 @@ notes = "Complete JP1.06a MarisaObject slot3C 0x004C8050; 10126 callable / full 
 
 [[units.exact-first-marisa-object-entry.functions]]
 address = "0x004C8050"
-symbol_base = "?initialize_action_entry@MarisaObjectEntryView@th105@@UAEXXZ"
+symbol_base = "MarisaObject_finalize_action"
 rel32_targets = [
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
-    "?set_components@MarisaEntryMotionView@th105@@QAEXMM@Z=0x00435160",
-    "?replace_auxiliary@MarisaObjectEntryView@th105@@QAEXF@Z=0x0045CD70",
-    "?replace_secondary@MarisaObjectEntryView@th105@@QAEXFMHHH@Z=0x00496420",
-    "MarisaObjectEntryView_spawn_parented=0x004FCA60",
-    "MarisaObjectEntryView_spawn_unparented=0x0064CCB0",
-    "MarisaOwnerView_spawn_owned=0x00465190",
-    "?continue_action_980@MarisaObjectEntryView@th105@@QAEXXZ=0x00596370",
+    "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
+    "?replace_auxiliary_sprite@AttackObject@@QAEXF@Z=0x0045CD70",
+    "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=0x00496420",
+    "?spawn_parented_related_object@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEPAXHMMECPBIH@Z=0x004FCA60",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEPAXHMMECPBIH@Z=0x0064CCB0",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
+    "?continue_action_980@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
 
@@ -21980,18 +21980,18 @@ notes = "Complete JP1.06a PatchouliObject slot3C 0x0052D200; 10831 callable / fu
 
 [[units.exact-first-patchouli-object-entry.functions]]
 address = "0x0052D200"
-symbol_base = "?initialize_action_entry@PatchouliObjectEntryView@th105@@UAEXXZ"
+symbol_base = "PatchouliObject_finalize_action"
 rel32_targets = [
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
-    "?set_components@PatchouliEntryMotionView@th105@@QAEXMM@Z=0x00435160",
-    "?stage_height@PatchouliObjectEntryView@th105@@QAEMXZ=0x00435D60",
-    "?replace_auxiliary@PatchouliObjectEntryView@th105@@QAEXF@Z=0x0045CD70",
-    "?replace_secondary@PatchouliObjectEntryView@th105@@QAEXFMHHH@Z=0x00496420",
-    "PatchouliObjectEntryView_spawn_parented=0x004FCA60",
-    "PatchouliObjectEntryView_spawn_unparented=0x0064CCB0",
-    "?continue_action_980@PatchouliObjectEntryView@th105@@QAEXXZ=0x00596370",
+    "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
+    "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
+    "?replace_auxiliary_sprite@AttackObject@@QAEXF@Z=0x0045CD70",
+    "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=0x00496420",
+    "?spawn_parented_related_object@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAEPAXHMMECPBIH@Z=0x004FCA60",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAEPAXHMMECPBIH@Z=0x0064CCB0",
+    "?continue_action_980@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
 
