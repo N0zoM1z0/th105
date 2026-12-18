@@ -79,7 +79,7 @@ public:
     }
     virtual void set_action_sequence(short action, int sequence);
     virtual void set_action(short action);
-    virtual void select_sequence(int sequence) = 0;
+    virtual void select_sequence(short sequence) = 0;
     virtual void reset_sequence() = 0;
     virtual unsigned char next_sequence_block() = 0;
     virtual void previous_sequence_block() = 0;
@@ -186,7 +186,7 @@ public:
     virtual ~AttackObject() throw();
     virtual void set_action_sequence(short action, int sequence);
     virtual void set_action(short action);
-    virtual void select_sequence(int sequence);
+    virtual void select_sequence(short sequence);
     virtual void reset_sequence();
     virtual unsigned char next_sequence_block();
     virtual void previous_sequence_block();

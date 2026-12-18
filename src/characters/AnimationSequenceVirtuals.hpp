@@ -16,7 +16,7 @@ public:
     virtual void scalar_delete_slot_00();
     virtual void set_action_sequence_and_finalize(short action, int sequence);
     virtual void set_action_and_finalize(short action);
-    virtual int select_sequence(int sequence);
+    virtual int select_sequence(short sequence);
     virtual int reset_sequence();
     virtual unsigned char next_sequence_block();
     virtual int previous_sequence_block();

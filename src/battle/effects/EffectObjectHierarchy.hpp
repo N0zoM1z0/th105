@@ -15,7 +15,7 @@
 class EffectObjectBase : public CObjectBase, public AnimationObject {
 public:
     EffectObjectBase() {}
-    virtual void select_sequence(int sequence);
+    virtual void select_sequence(short sequence);
     virtual void reset_sequence();
     virtual unsigned char next_sequence_block();
     virtual void previous_sequence_block();

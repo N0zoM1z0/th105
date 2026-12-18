@@ -961,8 +961,8 @@ LINK_ALIASES = (
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
-    ('?select_sequence@AttackObject@@UAEXH@Z',
-     '?select_sequence@AnimationSequenceObjectView@th105@@UAEHH@Z'),  # 0x0045C390
+    ('?select_sequence@AttackObject@@UAEXF@Z',
+     '?select_sequence@AnimationSequenceObjectView@th105@@UAEHF@Z'),  # 0x0045C390
     ('?reset_sequence@AttackObject@@UAEXXZ',
      '?reset_sequence@AnimationSequenceObjectView@th105@@UAEHXZ'),  # 0x0045C460
     ('?next_sequence_block@AttackObject@@UAEEXZ',
@@ -1078,7 +1078,6 @@ LINK_ALIASES = (
         '?zero_velocity_acceleration@ReimuEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@RemiliaEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@SakuyaEventView@th105@@QAEXXZ',
-        '?zero_velocity_acceleration@SuikaControlModeView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@SuikaEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@TenshiEventView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@UdongeActionEntryView@th105@@QAEXXZ',
@@ -1174,19 +1173,12 @@ LINK_ALIASES = (
         '?yuyuko_surface@th105@@YIMPAVYuyukoActionStateView@1@@Z',
     )),
     *((view, '?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ') for view in (  # 0x00478E60
-        '?face_opponent_and_flip_horizontal_velocity@AliceControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@AliceFighterActionStateView@th105@@QAEXXZ',
-        '?face_opponent_and_flip_horizontal_velocity@AyaControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@IkuActionStateView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@IkuControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@MarisaActionEntryView@th105@@QAEXXZ',
-        '?face_opponent_and_flip_horizontal_velocity@MarisaControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@PatchouliControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@ReimuActionStatePreludeView@th105@@QAEXXZ',
-        '?face_opponent_and_flip_horizontal_velocity@ReimuControlModeView@th105@@QAEXXZ',
-        '?face_opponent_and_flip_horizontal_velocity@RemiliaControlModeView@th105@@QAEXXZ',
-        '?face_opponent_and_flip_horizontal_velocity@SakuyaControlModeView@th105@@QAEXXZ',
-        '?face_opponent_and_flip_horizontal_velocity@SuikaControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@TenshiActionEntryView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@TenshiControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@UdongeControlModeView@th105@@QAEXXZ',
@@ -2374,8 +2366,6 @@ LINK_ALIASES = (
      '?dispatch_input@AliceInputPolicyView@th105@@UAEXXZ'),  # 0x004FACD0
     ('?update_cpu_action_policy@Alice@@UAEXXZ',
      '?update_cpu_action_policy@AliceCpuPolicyView@th105@@QAEXXZ'),  # 0x004F4B80
-    ('?update_control_mode@Alice@@UAEXXZ',
-     '?update_control_mode@AliceControlModeView@th105@@QAEXXZ'),  # 0x004F8E00
     ('?handle_character_event@Alice@@UAEEH@Z',
      '?handle_event_bridge@AliceEventView@th105@@QAEEH@Z'),  # 0x0050ED00
     ('?update_slot_28@Aya@@UAEXXZ',
@@ -2388,8 +2378,6 @@ LINK_ALIASES = (
      '?dispatch_input@AyaInputPolicyView@th105@@UAEXXZ'),  # 0x00618660
     ('?update_cpu_action_policy@Aya@@UAEXXZ',
      '?update_cpu_action_policy@AyaCpuActionPolicyView@th105@@QAEXXZ'),  # 0x006126E0
-    ('?update_control_mode@Aya@@UAEXXZ',
-     '?update_control_mode@AyaControlModeView@th105@@QAEXXZ'),  # 0x00616800
     ('?handle_character_event@Aya@@UAEEH@Z',
      '?handle_event_bridge@AyaEventView@th105@@QAEEH@Z'),  # 0x006203B0
     ('?update_slot_28@Iku@@UAEXXZ',
@@ -2428,8 +2416,6 @@ LINK_ALIASES = (
      '?dispatch_input@MarisaInputPolicyView@th105@@UAEXXZ'),  # 0x004B9FA0
     ('?update_cpu_action_policy@Marisa@@UAEXXZ',
      '?update_cpu_action_policy@MarisaCpuPolicyView@th105@@QAEXXZ'),  # 0x004B4070
-    ('?update_control_mode@Marisa@@UAEXXZ',
-     '?update_control_mode@MarisaControlModeView@th105@@QAEXXZ'),  # 0x004B8280
     ('?handle_character_event@Marisa@@UAEEH@Z',
      '?handle_event_bridge@MarisaEventView@th105@@QAEEH@Z'),  # 0x004CA980
     ('?update_slot_28@Patchouli@@UAEXXZ',
@@ -2456,8 +2442,6 @@ LINK_ALIASES = (
      '?dispatch_input@ReimuInputPolicyView@th105@@UAEXXZ'),  # 0x00494810
     ('?update_cpu_action_policy@Reimu@@UAEXXZ',
      '?update_cpu_action_policy@ReimuCpuActionPolicyView@th105@@QAEXXZ'),  # 0x0048D390
-    ('?update_control_mode@Reimu@@UAEXXZ',
-     '?update_control_mode@ReimuControlModeView@th105@@QAEXXZ'),  # 0x00491450
     ('?handle_character_event@Reimu@@UAEEH@Z',
      '?handle_event_bridge@ReimuEventView@th105@@QAEEH@Z'),  # 0x004A3220
     ('?update_slot_28@Remilia@@UAEXXZ',
@@ -2470,8 +2454,6 @@ LINK_ALIASES = (
      '?dispatch_input@RemiliaInputPolicyView@th105@@UAEXXZ'),  # 0x00556070
     ('?update_cpu_action_policy@Remilia@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?update_control_mode@Remilia@@UAEXXZ',
-     '?update_control_mode@RemiliaControlModeView@th105@@QAEXXZ'),  # 0x005547F0
     ('?handle_character_event@Remilia@@UAEEH@Z',
      '?handle_event_bridge@RemiliaEventView@th105@@QAEEH@Z'),  # 0x0055D380
     ('?update_slot_28@Sakuya@@UAEXXZ',
@@ -2484,8 +2466,6 @@ LINK_ALIASES = (
      '?dispatch_input@SakuyaInputPolicyView@th105@@UAEXXZ'),  # 0x004DF4B0
     ('?update_cpu_action_policy@Sakuya@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?update_control_mode@Sakuya@@UAEXXZ',
-     '?update_control_mode@SakuyaControlModeView@th105@@QAEXXZ'),  # 0x004DD7E0
     ('?handle_character_event@Sakuya@@UAEEH@Z',
      '?handle_event_bridge@SakuyaEventView@th105@@QAEEH@Z'),  # 0x004E9B40
     ('?update_slot_28@Suika@@UAEXXZ',
@@ -2498,8 +2478,6 @@ LINK_ALIASES = (
      '?dispatch_input@SuikaInputPolicyView@th105@@UAEXXZ'),  # 0x005AED00
     ('?update_cpu_action_policy@Suika@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?update_control_mode@Suika@@UAEXXZ',
-     '?update_control_mode@SuikaControlModeView@th105@@QAEXXZ'),  # 0x005AC680
     ('?handle_character_event@Suika@@UAEEH@Z',
      '?handle_event_bridge@SuikaEventView@th105@@QAEEH@Z'),  # 0x005BF7D0
     ('?update_slot_28@Tenshi@@UAEXXZ',

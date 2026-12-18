@@ -2,19 +2,24 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 #include <stdlib.h>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==700 || current_action==0)
 #define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
 
-static __forceinline void publish_launch_motion(SuikaControlModeView &fighter, short phase)
+static __forceinline void publish_launch_motion(Suika &fighter, short phase)
 {
     fighter.policy_scale = 0.5f;
     fighter.set_action(701);
     fighter.control_phase = phase;
 }
 
-void SuikaControlModeView::update_control_mode()
+} // namespace th105
+
+void Suika::update_control_mode()
 {
     --control_delay;
     primary_command_flags=0; secondary_command_flags=0;
@@ -29,10 +34,10 @@ void SuikaControlModeView::update_control_mode()
     switch (FRONT) {
     case 0: case 1: case 2: case 3:
         if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
-        if (control_phase==1 && opponent->health>0 && READY) {
+        if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity(); set_action(710); control_phase=2; return;
         }
-        if (control_phase==2 && opponent->health>0 && READY) {
+        if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {
                 if (facing==1) {
@@ -61,10 +66,10 @@ void SuikaControlModeView::update_control_mode()
                 return;
             }
         }
-        if (control_phase==3 && opponent->health>0 && READY) {
+        if (control_phase==3 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity(); set_action(711); control_phase=4; return;
         }
-        if (control_phase==4 && opponent->health>0 && READY) {
+        if (control_phase==4 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {
                 if (facing==1) {
@@ -100,10 +105,10 @@ void SuikaControlModeView::update_control_mode()
         return;
     case 4: case 5: case 6: case 7:
         if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
-        if (control_phase==1 && opponent->health>0 && READY) {
+        if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity(); set_action(720); control_phase=2; return;
         }
-        if (control_phase==2 && opponent->health>0 && READY) {
+        if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {
                 if (facing==1) {
@@ -142,37 +147,37 @@ void SuikaControlModeView::update_control_mode()
         if (control_phase==1 && READY) {
             face_opponent_and_flip_horizontal_velocity(); set_action(730); control_phase=2; return;
         }
-        if (control_phase==2 && opponent->health>0 && current_action==730 && sequence_index==1 && control_delay<=0) {
+        if (control_phase==2 && attack_state.opponent->attack_state.health>0 && current_action==730 && sequence_index==1 && control_delay<=0) {
             face_opponent_and_flip_horizontal_velocity();
             if (R(100)<50) {
-                set_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
+                select_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
             } else {
-                set_sequence(3); collision_result=0; remaining_hits=1; control_phase=4; return;
+                select_sequence(3); attack_state.collision_result=0; attack_state.remaining_hits=1; control_phase=4; return;
             }
         }
         if (control_phase==3 && control_delay<=0 && sequence_index==2) {
-            face_opponent_and_flip_horizontal_velocity(); set_sequence(1); velocity_x=0.0f; control_phase=5;
+            face_opponent_and_flip_horizontal_velocity(); select_sequence(1); velocity_x=0.0f; control_phase=5;
             if (R(100)<=20) {
-                set_sequence(3); collision_result=0; remaining_hits=1; control_phase=4;
+                select_sequence(3); attack_state.collision_result=0; attack_state.remaining_hits=1; control_phase=4;
             }
             return;
         }
         if (control_phase==4 && current_action==730 && sequence_index==1) {
             control_phase=5;
             if (R(100)<20) {
-                set_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
+                select_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
             }
         }
         if (control_phase==5) {
             face_opponent_and_flip_horizontal_velocity();
-            if (opponent->position_y>=200.0 && abs(static_cast<int>(position_x-opponent->position_x<=350.0)) && R(100)<=80) {
+            if (attack_state.opponent->position_y>=200.0 && abs(static_cast<int>(position_x-attack_state.opponent->position_x<=350.0)) && R(100)<=80) {
                 control_phase=2;
-                set_sequence(9);
+                select_sequence(9);
                 zero_velocity_acceleration();
                 return;
             }
             control_phase=2;
-            set_sequence(7);
+            select_sequence(7);
             zero_velocity_acceleration();
             return;
         }
@@ -188,7 +193,7 @@ void SuikaControlModeView::update_control_mode()
     case 16: case 17: case 18: case 19:
         if (control_phase==0 && READY) { set_action(770); break; }
         if (control_phase==1 && READY) { control_phase=2; set_action(750); return; }
-        if (control_phase==2 && opponent->health>0 && READY) {
+        if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {
                 if (facing==1) {
@@ -226,6 +231,8 @@ void SuikaControlModeView::update_control_mode()
     }
     control_phase = 1;
 }
+
+namespace th105 {
 #undef FRONT
 #undef READY
 #undef R

@@ -788,3 +788,22 @@ While checking it, a broken source was reported exact: cl prints errors on
 stdout, and an empty failure message counted as success in
 `verify-exact-units.py`. Fixed in the previous commit; a full replay with
 the fix passes all 810 units, so no earlier batch hid a compile failure.
+
+### Seven more control modes; select_sequence takes a short — 2026-12-18
+
+`fold_view.py` moved the +0x5C control modes of Alice, Aya, Marisa, Reimu,
+Remilia, Sakuya and Suika onto their roster classes. Each unit replays
+exact; the LTCG link drops the redundant `mov ecx, esi` before calls on
+`this`, as for Youmu and Komachi. The tool now also finds a view declared
+in the sibling header, removes its offset checks there, deletes opponent
+views the bodies no longer name, maps members read through such a pointer,
+and keys bound helpers by their full decorated name (a compact switch tail
+jump is matched only that way).
+
+Marisa's control mode calls slot +0x0C with `control_phase + 1` and passes
+the sum without sign extension, so the parameter is `short`, as her view
+declared. The implementations agree: with a natural `short sequence` and
+no casts, `AnimationSequenceObjectView::select_sequence` and
+`EffectObjectBase::select_sequence` still compile exact. `AnimationObject`,
+`AttackObject` and the effect hierarchy now declare
+`select_sequence(short)`.

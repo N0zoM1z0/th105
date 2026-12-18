@@ -142,8 +142,17 @@ def main() -> int:
     for o, t, n in omembers:
         by_offset.setdefault(o, []).append((t, n))
 
+    header = source.with_suffix('.hpp')
     span = class_span(text, view)
-    decl = text[span[0]:span[1]]
+    htext = None
+    if span is None and header.exists():
+        htext = header.read_text()
+        hspan = class_span(htext, view)
+        if hspan is None:
+            raise SystemExit(f'{view} is defined in neither {source.name} nor {header.name}')
+        decl = htext[hspan[0]:hspan[1]]
+    else:
+        decl = text[span[0]:span[1]]
     bodies = body_spans(text, view)
     used_text = ''.join(text[s:e] for _, s, e in bodies)
 
@@ -169,6 +178,25 @@ def main() -> int:
         if pick[0] != t:
             problems.append(f'note: {n} at {o:#x}: view {t}, owner {pick[0]}')
 
+    # Members that point at another view of the same object (an opponent
+    # view, say): map that view's fields onto the owner's names as well.
+    peer_renames: dict[str, dict[str, str]] = {}
+    for ptype, pname in re.findall(r'^\s*(\w+View)\s*\*\s*(\w+);', decl, re.M):
+        if ptype == view or pname not in renames and not re.search(r'\b%s\s*->' % pname, used_text):
+            continue
+        pmembers, _ = parse_class(report(source, ptype), ptype)
+        pmap = {}
+        for o, t, n in pmembers:
+            if FILLER.match(n) or not re.search(r'%s\s*->\s*%s\b' % (pname, n), used_text):
+                continue
+            cands = [c for c in by_offset.get(o, []) if not c[1].endswith(('attack_state', 'previous_input'))]
+            if not cands:
+                problems.append(f'peer {ptype}.{n} at {o:#x} has no owner member')
+                continue
+            if cands[0][1] != n:
+                pmap[n] = cands[0][1]
+        peer_renames[renames.get(pname, pname)] = pmap
+
     for slot, name in vslots.items():
         if slot in oslots and oslots[slot] != name and re.search(r'\b%s\s*\(' % name, used_text):
             if name in renames:
@@ -189,7 +217,7 @@ def main() -> int:
         if om and om.group(2) in ('Character', 'CharacterEx', owner, 'AttackObject', 'AnimationObject'):
             if om.group(1) != name:
                 renames[name] = om.group(1)
-            helper_keys[name] = f'{om.group(2)}_{om.group(1)}'
+            helper_keys[name] = target
         elif re.search(r'\b%s\s*\(' % name, used_text):
             problems.append(f'helper {name} is bound to {target}')
 
@@ -201,7 +229,7 @@ def main() -> int:
     hard = [p for p in problems if not p.startswith('note:')]
     for p in problems:
         print(p)
-    print('renames:', renames)
+    print('renames:', renames, peer_renames)
     if hard:
         print('stopped: unresolved names')
         return 1
@@ -214,18 +242,41 @@ def main() -> int:
         head, brace, body = chunk.partition('{')
         for old, new in renames.items():
             body = re.sub(r'(?<![\w.>:])(?:this->)?%s\b' % re.escape(old), new, body)
+        for pointer, pmap in peer_renames.items():
+            for old, new in pmap.items():
+                body = re.sub(r'(%s\s*->\s*)%s\b' % (re.escape(pointer), re.escape(old)), r'\g<1>' + new, body)
         head = head.replace(f'{view}::', f'{owner}::')
         chunk = head + brace + body
         if owner in ROSTER:
             chunk = '} // namespace th105\n\n' + chunk + '\n\nnamespace th105 {'
         text = text[:s] + chunk + text[e:]
     # Delete the class and the offset checks that name it.
-    span = class_span(text, view)
-    text = text[:span[0]] + text[span[1]:]
+    if htext is None:
+        span = class_span(text, view)
+        text = text[:span[0]] + text[span[1]:]
+    else:
+        hspan = class_span(htext, view)
+        htext = htext[:hspan[0]] + htext[hspan[1]:]
+        htext = re.sub(r'^\s*//[^\n]*\n(?=\s*(?:int|void|float|unsigned|\}|class|struct))', '', htext, count=1, flags=re.M)
+        htext = re.sub(r'typedef char \w+\s*\[[^;]*?\b%s\b[^;]*?\];\n?' % re.escape(view), '', htext, flags=re.S)
+        header.write_text(htext)
     text = re.sub(r'typedef char \w+\s*\[[^;]*?\b%s\b[^;]*?\];\n?' % re.escape(view), '', text, flags=re.S)
     text = re.sub(r'^(?:class|struct) %s;\n' % re.escape(view), '', text, flags=re.M)
     text = re.sub(r'\b%s\b' % re.escape(view), owner, text)
     text = re.sub(r'namespace th105 \{\s*\} // namespace th105\n*', '', text)
+    # Peer views the folded bodies no longer name.
+    for ptype in {p for p, _ in re.findall(r'^\s*(\w+View)\s*\*\s*(\w+);', decl, re.M)} - {view}:
+        files = [(source, text)] + ([(header, header.read_text())] if header.exists() else [])
+        uses = sum(len(re.findall(r'\b%s\b' % ptype, t)) for _, t in files)
+        own = sum(len(re.findall(r'(?:struct|class) %s\b|\[[^;]*\b%s\b[^;]*\];' % (ptype, ptype), t, re.S)) for _, t in files)
+        if uses == own:
+            for path, t in files:
+                t = re.sub(r'(?:struct|class) %s \{[^}]*\};\n*' % ptype, '', t)
+                t = re.sub(r'typedef char \w+\s*\[[^;]*?\b%s\b[^;]*?\];\n?' % ptype, '', t, flags=re.S)
+                if path == source:
+                    text = t
+                else:
+                    path.write_text(t)
     if owner in ROSTER and 'using namespace th105;' not in text:
         include = list(re.finditer(r'^#include [^\n]+\n', text, re.M))[-1]
         text = text[:include.end()] + '#include "characters/RosterFighters.hpp"\n\nusing namespace th105;\n' + text[include.end():]
@@ -249,6 +300,7 @@ def main() -> int:
             block = block.replace(f'"{view}_{name}"', f'"{owner}_{name}"')
         for name, key in helper_keys.items():
             block = re.sub(r'"\?%s@%s@th105@@[^"=]*=' % (re.escape(name), re.escape(view)), f'"{key}=', block)
+            block = block.replace(f'"{view}_{name}=', f'"{key}=')
         blocks[i] = block
     manifest.write_text(''.join(blocks))
     drop = [v for v, o in aliases() if re.match(r'\?\w+@%s@th105@@' % re.escape(view), v)

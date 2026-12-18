@@ -66,13 +66,13 @@ void EffectObjectBase::previous_sequence_block()
     set_sequence_frame(0);
 }
 
-void EffectObjectBase::select_sequence(int sequence)
+void EffectObjectBase::select_sequence(short sequence)
 {
     int const key = current_action;
     sequence_block = action_tree->find(key)->second;
-    sequence_index = static_cast<short>(sequence);
+    sequence_index = sequence;
     sequence_time = 0;
-    while (static_cast<short>(sequence) != 0) {
+    while (sequence != 0) {
         --sequence;
         sequence_block = sequence_block->next;
     }

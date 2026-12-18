@@ -17229,10 +17229,10 @@ notes = "Canonical-exact current Remilia Fighter primary-vtable +0x5C control-mo
 
 [[units.gpt-web-remilia-control-mode.functions]]
 address = "0x005547F0"
-symbol_base = "?update_control_mode@RemiliaControlModeView@th105@@QAEXXZ"
+symbol_base = "Remilia_update_control_mode"
 rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?face_opponent_and_flip_horizontal_velocity@RemiliaControlModeView@th105@@QAEXXZ=0x00478E60",
+  "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 
@@ -17454,10 +17454,10 @@ enable_gs = false
 notes = "Complete JP1.06a Reimu slot5C target491450;1566 callable/full1844 payload bytes. Pointer-only source independently corrects facingFF, state4 continuation and double literal widths. Native final-case early return recovers the shared callback placement."
 [[units.gpt-web-reimu-control-mode.functions]]
 address = "0x00491450"
-symbol_base = "?update_control_mode@ReimuControlModeView@th105@@QAEXXZ"
+symbol_base = "Reimu_update_control_mode"
 rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?face_opponent_and_flip_horizontal_velocity@ReimuControlModeView@th105@@QAEXXZ=0x00478E60",
+  "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 
@@ -17470,10 +17470,10 @@ enable_gs = false
 notes = "Complete JP1.06a Marisa slot5C target 0x004B8280: exact 1771/1771 callable bytes (full 1788/1788 payload with 17-byte switch table) using set_sequence(short) and direct policy_counter_76a + 1."
 [[units.gpt-web-marisa-control-mode.functions]]
 address = "0x004B8280"
-symbol_base = "?update_control_mode@MarisaControlModeView@th105@@QAEXXZ"
+symbol_base = "Marisa_update_control_mode"
 rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?face_opponent_and_flip_horizontal_velocity@MarisaControlModeView@th105@@QAEXXZ=0x00478E60",
+  "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "__ftol2_sse=0x0068A1A0",
 ]
@@ -17487,10 +17487,10 @@ enable_gs = false
 notes = "Complete JP1.06a Sakuya slot5C target4DD7E0;1796 callable/full2116 payload bytes. Pointer-only calls; complete target state/peer/width/tail review. Descending timer case order and independent facing arms recover the full body."
 [[units.gpt-web-sakuya-control-mode.functions]]
 address = "0x004DD7E0"
-symbol_base = "?update_control_mode@SakuyaControlModeView@th105@@QAEXXZ"
+symbol_base = "Sakuya_update_control_mode"
 rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?face_opponent_and_flip_horizontal_velocity@SakuyaControlModeView@th105@@QAEXXZ=0x00478E60",
+  "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 dir32_targets = ["?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA"]
@@ -17504,10 +17504,10 @@ enable_gs = false
 notes = "Complete JP1.06a Aya slot5C root 0x00616800; 1726 callable / 2004 payload canonical exact (2 tables; 6 words; 252 index bytes)."
 [[units.gpt-web-aya-control-mode.functions]]
 address = "0x00616800"
-symbol_base = "?update_control_mode@AyaControlModeView@th105@@QAEXXZ"
+symbol_base = "Aya_update_control_mode"
 rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?face_opponent_and_flip_horizontal_velocity@AyaControlModeView@th105@@QAEXXZ=0x00478E60",
+  "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 
@@ -21480,11 +21480,11 @@ notes = "Complete JP1.06a Alice slot5C root4F8E00;2284 callable/full2560 payload
 
 [[units.exact-first-alice-control-mode.functions]]
 address = "0x004F8E00"
-symbol_base = "?update_control_mode@AliceControlModeView@th105@@QAEXXZ"
+symbol_base = "Alice_update_control_mode"
 rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "AliceControlModeView_face_opponent_and_flip_horizontal_velocity=0x00478E60",
+    "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
 ]
 
 [units.exact-first-patchouli-control-mode]
@@ -21570,12 +21570,12 @@ notes = "Exact Suika slot 5C at 0x005AC680: 3292 callable and 3568 total bytes. 
 
 [[units.exact-first-suika-control-mode.functions]]
 address = "0x005AC680"
-symbol_base = "?update_control_mode@SuikaControlModeView@th105@@QAEXXZ"
+symbol_base = "Suika_update_control_mode"
 rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-    "SuikaControlModeView_face_opponent_and_flip_horizontal_velocity=0x00478E60",
-    "?zero_velocity_acceleration@SuikaControlModeView@th105@@QAEXXZ=0x0045AF40",
+    "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
+    "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
 ]
 dir32_targets = [
     "__real@c024000000000000=suika_control_mode_double_minus10",
