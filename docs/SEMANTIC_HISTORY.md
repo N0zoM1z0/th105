@@ -1420,3 +1420,18 @@ in place, each folds without hand edits.
 Oracles: 4 affected units replay exact. In the game link LTCG now
 specializes the object helpers these roots call directly (custom
 conventions, 16 bodies); the units are unchanged.
+
+### Marisa object update, Remilia object entry, landing test on AnimationObject — 2026-12-18
+
+`MarisaObject::update_slot_28` and `RemiliaObject::finalize_action` replace
+their views. `has_crossed_stage_surface_while_descending` (0x005F9310)
+reads only `position_y`, `velocity_y` and the stage height, and objects call
+it as well as fighters, so it is an `AnimationObject` method; its unit stays
+exact without the old `Character *const fighter = this` local.
+
+`fold_view.py` maps a unit's `Type_method` rel32 names for helpers at +4
+and peers, and rewrites a call to a helper named like its free function
+only once.
+
+Oracles: 359 affected units replay exact; the game link differs only in
+LTCG bodies of the newly folded roots.

@@ -110,6 +110,8 @@ public:
     virtual void prepare_render_transform();
     virtual void render_color_mode();
     void apply_current_frame();
+    // True once the object is at or below the stage surface and falling.
+    int has_crossed_stage_surface_while_descending();
     void set_sprite_uv_size(float width, float height);
     void release_auxiliary_renderer();
     // 0x004351C0: count a frame; at the frame's end step to the next frame

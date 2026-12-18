@@ -62,8 +62,6 @@ public:
     unsigned char pad_7aa[0x2];
     float field_7ac;
 };
-
-// Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class MarisaLifetimeBase {
 public:
     __forceinline void retire() { --active; }
@@ -124,111 +122,14 @@ public:
 };
 
 // Primary pointer-only receiver. No allocation or complete class-size claim.
-class MarisaObjectUpdateView : public MarisaLifetimeBase, public MarisaAttackBase {
-public:
-    virtual void update_action_state();
 
-    unsigned char advance_frame();
-    unsigned char advance_six(int);
-    unsigned char advance_phase(int);
-    unsigned char emit_repeated(int, int, int);
-    void emit_effect(int, float, float, unsigned char, int);
-    void *spawn_parented(int, float, float, unsigned char, int, const void *, int);
-    void *spawn_unparented(int, float, float, unsigned char, int, const void *, int);
-    float stage_surface_height();
-    void set_secondary_alpha(unsigned char);
-    void replace_secondary(int, float, int, int, int);
-    void turn_heading(float, float, float);
-    void update_ping_pong_motion();
-    Character *position_relative_to_owner(int, int);
 
-    unsigned char pad_338[0x8];
-    float *spawn_params;
-    unsigned char pad_344[0x4];
-    MarisaSpawnOwnerView *owner_character;
-    MarisaObjectUpdateView *parent_object;
-    unsigned char pad_350[0x14];
-    short work_short_0;
-    short work_short_1;
-    short work_short_2;
-    unsigned char pad_36a[0x6];
-    float work_float_0;
-    float work_float_1;
-    float work_float_2;
-    unsigned char pad_37c[0x8];
-    short graze_count;
-};
-
-#define MARISA_UPD_CHECK(T, M, OFF) \
-    typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
 typedef char Check_MarisaLifetimeBase_size[sizeof(MarisaLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_MarisaAttackBase_size[sizeof(MarisaAttackBase) == 0x330 ? 1 : -1];
 
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, position_x, 0x0ec);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, position_y, 0x0f0);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, velocity_x, 0x0f4);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, velocity_y, 0x0f8);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, facing, 0x104);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, rotation_z, 0x12c);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, current_action, 0x13c);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, sequence_index, 0x13e);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, frame_index, 0x140);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, health, 0x174);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, collision_result, 0x180);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, hit_stop, 0x186);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, skill_level_2, 0x606);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, skill_level_6, 0x60a);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, skill_level_9, 0x60d);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, skill_level_10, 0x60e);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, work_short_0, 0x730);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, work_short_3, 0x736);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, work_short_4, 0x738);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, work_float_0, 0x73c);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, work_float_1, 0x740);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, work_flag_1, 0x751);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, word_7a4, 0x7a4);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, word_7a6, 0x7a6);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, word_7a8, 0x7a8);
-MARISA_UPD_CHECK(MarisaSpawnOwnerView, field_7ac, 0x7ac);
 
-MARISA_UPD_CHECK(MarisaObjectUpdateView, sprite_state, 0x004);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, position_x, 0x0ec);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, position_y, 0x0f0);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, velocity_x, 0x0f4);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, velocity_y, 0x0f8);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, acceleration_y, 0x100);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, facing, 0x104);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, color_blue, 0x110);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, color_green, 0x111);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, color_red, 0x112);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, color_alpha, 0x113);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, scale_x, 0x11c);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, scale_y, 0x120);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, rotation_z, 0x12c);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, current_action, 0x13c);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, sequence_index, 0x13e);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, frame_index, 0x140);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, frame_timer, 0x142);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, sequence_time, 0x144);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, opponent, 0x170);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, skill_index, 0x17c);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, collision_result, 0x180);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, remaining_hits, 0x184);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, hit_stop, 0x186);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, active, 0x330);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, spawn_params, 0x340);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, owner_character, 0x348);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, parent_object, 0x34c);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, work_short_0, 0x364);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, work_short_1, 0x366);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, work_short_2, 0x368);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, work_float_0, 0x370);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, work_float_1, 0x374);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, work_float_2, 0x378);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, graze_count, 0x384);
 
-#undef MARISA_UPD_CHECK
 
 unsigned __cdecl mt19937_next_u32();
 int __cdecl selector_random_roll(int);

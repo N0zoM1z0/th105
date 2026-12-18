@@ -423,6 +423,7 @@ def main() -> int:
             if vm and om:
                 base_calls.append((acc + re.escape(vm.group(1)) + r'\s*\(', om.group(1) + '('))
                 free_symbols_base[v] = o
+                free_symbols_base[f'{typ}_{vm.group(1)}'] = o
 
     def apply_base_calls(chunk):
         for pattern, replacement in base_calls:
@@ -610,8 +611,8 @@ def main() -> int:
         for fn_name in narrow_calls:
             body = wrap_byte_calls(body, fn_name)
         for old, call in free_calls.items():
-            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(\s*\)' % re.escape(old), f'{call}(this)', body)
-            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(' % re.escape(old), f'{call}(this, ', body)
+            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\((\s*\))?' % re.escape(old),
+                         lambda m, call=call: f'{call}(this)' if m.group(1) else f'{call}(this, ', body)
         for pointer, method, call in peer_calls:
             body = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(\s*\)' % (re.escape(pointer), method), f'{call}({pointer})', body)
             body = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(' % (re.escape(pointer), method), f'{call}({pointer}, ', body)
@@ -634,9 +635,9 @@ def main() -> int:
             line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\.\s*' % re.escape(old), '', line)
         for old, new in renames.items():
             line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\b' % re.escape(old), new, line)
-        for old, fn in free_calls.items():
-            line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', line)
-            line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(' % re.escape(old), f'{fn}(this, ', line)
+        for old, call in free_calls.items():
+            line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\((\s*\))?' % re.escape(old),
+                          lambda m, call=call: f'{call}(this)' if m.group(1) else f'{call}(this, ', line)
         for name in byte_args:
             line = re.sub(r'((?:(?<!>)\(|,)\s*)(%s)(\s*[,)])' % re.escape(name),
                           r'\1static_cast<unsigned char>(\2)\3', line)
@@ -781,8 +782,10 @@ def main() -> int:
             block = block.replace(f'"{v_sym}=', f'"{o_sym}=')
         # Calls through peer views now name the methods those views bind to.
         for v_sym, o_sym in aliases():
-            if re.match(r'\?\w+@(?:%s)@th105@@' % '|'.join(map(re.escape, peer_types or {'-'})), v_sym):
+            pm = re.match(r'\?(\w+)@(%s)@th105@@' % '|'.join(map(re.escape, peer_types or {'-'})), v_sym)
+            if pm:
                 block = block.replace(f'"{v_sym}=', f'"{o_sym}=')
+                block = block.replace(f'"{pm.group(2)}_{pm.group(1)}=', f'"{o_sym}=')
         block = re.sub(r'PA[UV]%s@' % re.escape(view), 'PAVCharacter@', block)
         for old_name, new_name in free_renames.items():
             block = block.replace(f'"?{old_name}@th105@@', f'"?{new_name}@th105@@')

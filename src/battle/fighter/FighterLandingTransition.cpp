@@ -58,12 +58,6 @@ unsigned char Character::resolve_stage_surface_landing_transition()
     return 1;
 }
 
-int Character::has_crossed_stage_surface_while_descending()
-{
-    Character *const fighter = this;
-    return static_cast<double>(position_y) <= stage_surface_height_at_x(fighter)
-        && velocity_y < 0.0f;
-}
 
 
 
@@ -77,4 +71,10 @@ void Character::dispatch_indexed_event_member(unsigned index)
 void AttackObject::publish_battle_layout_scalar(float value)
 {
     th105::g_battle_background_layout.set_runtime_scalar(value);
+}
+
+int AnimationObject::has_crossed_stage_surface_while_descending()
+{
+    return static_cast<double>(position_y) <= th105::stage_surface_height_at_x(this)
+        && velocity_y < 0.0f;
 }
