@@ -1,3 +1,4 @@
+#include "characters/RosterObjectPools.hpp"
 #include "characters/CharacterObject.hpp"
 // Original Japanese 1.06a ReimuObject vslot+3C, 0x004A1CE0 (canonical exact).
 #include "battle/animation/AnimationSpriteState.hpp"
@@ -206,7 +207,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             float payload[3] = {sprite_state.rotation_z, 0.0f, 1.0f};
-            effect_emitter()->spawn_parented_related_object(
+            reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                 811, sprite_state.position_x, sprite_state.position_y,
                 static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
@@ -263,7 +264,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
-            effect_emitter()->spawn_parented_related_object(
+            reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                 817, sprite_state.position_x, sprite_state.position_y,
                 static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
@@ -288,7 +289,7 @@ zero_scales_angle_and_positive_sequence:
         if (sequence_index == 9) {
             velocity_x() = spawn_params[1];
             float payload[3] = {0.0f, 0.0f, 2.0f};
-            effect_emitter()->spawn_parented_related_object(
+            reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                 817, sprite_state.position_x, sprite_state.position_y,
                 static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
@@ -457,7 +458,7 @@ zero_scales_angle_and_positive_sequence:
             sprite_state.rotation_z = spawn_params[0];
             float payload[3] = {0.0f, 0.0f, 2.0f};
             remaining_hits = 1;
-            effect_emitter()->spawn_unparented_related_object(
+            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                 900, sprite_state.position_x, sprite_state.position_y,
                 static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
@@ -503,7 +504,7 @@ zero_scales_angle_and_positive_sequence:
             motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             float payload[3] = {0.0f, 0.0f, 3.0f};
             remaining_hits = 1;
-            effect_emitter()->spawn_unparented_related_object(
+            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                 902, sprite_state.position_x, sprite_state.position_y,
                 static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);

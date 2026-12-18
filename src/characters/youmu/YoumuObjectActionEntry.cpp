@@ -1,3 +1,4 @@
+#include "characters/RosterObjectPools.hpp"
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "battle/animation/AnimationAuxiliarySprite.hpp"
 #include "engine/AngleAtan2.hpp"
@@ -179,7 +180,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
-            effect_emitter()->spawn_unparented_related_object(
+            reinterpret_cast< ::YoumuObject *>(this)->spawn_unparented_related_object(
                 801, sprite_state.position_x, sprite_state.position_y,
                 static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned int *>(payload), 3);
@@ -298,7 +299,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
                 spawn_params[0], spawn_params[1]);
             float payload[3] = {0.0f, 0.0f, 1.0f};
             remaining_hits = 1;
-            effect_emitter()->spawn_unparented_related_object(
+            reinterpret_cast< ::YoumuObject *>(this)->spawn_unparented_related_object(
                 823, sprite_state.position_x, sprite_state.position_y,
                 static_cast<unsigned char>(sprite_state.facing),
                 1, reinterpret_cast<const unsigned int *>(payload), 3);

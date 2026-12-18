@@ -1221,3 +1221,26 @@ spelling of it became `emit_effect`, and its unit key is
 `AttackObject_emit_effect`.
 
 Oracles: game bodies unchanged; 352 affected units replay exact.
+
+### Object helpers on the CharacterObjectEx template — 2026-12-18
+
+The other five `CharacterObjectEffectEmitter` methods (the two related-object
+spawns, the owner-relative placement, the ping-pong motion and the repeated
+effects gated on the owner's action) use `owner_character` and the work
+slots, which live in `CharacterObjectEx<Fighter, Object>`. The RTTI lists
+that template with fifteen instantiations, so these are its member
+functions: declared in `RosterObjectBase.hpp`, defined in
+`CharacterObjectEffects.cpp` and explicitly instantiated there for each
+fighter. Every instantiation compiles to the same code; the target keeps
+one body per helper (the linker folded them), and each fighter's object
+views bind to their own instantiation. `owner_character` is a
+`Character *`, and the view names `update_mode_13e` and
+`ping_pong_phase_113` are `sequence_index` and `color_alpha`.
+
+The spawns still call the manager's slot through a function-pointer type
+with dword facing and layer arguments, as the exact unit requires; the
+binding audit's review of those two arguments now covers the thirty
+instantiation symbols.
+
+Oracles: 17 affected units replay exact; the LTCG link keeps fifteen copies
+of each helper.

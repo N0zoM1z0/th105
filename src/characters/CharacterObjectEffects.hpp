@@ -49,34 +49,12 @@ struct CharacterObjectEffectEmitter {
     float work_float_0;
     float work_float_1;
 
-    void *spawn_unparented_related_object(
-        int action_id,
-        float x,
-        float y,
-        int facing,
-        int draw_layer,
-        const unsigned *copied_words,
-        int copied_word_count);
-    void *spawn_parented_related_object(
-        int action_id,
-        float x,
-        float y,
-        int facing,
-        int draw_layer,
-        const unsigned *copied_words,
-        int copied_word_count);
-    Character *position_relative_to_owner_offsets(int x_offset, int y_offset);
-    void update_ping_pong_motion_and_periodic_spawn();
     void emit_effect(
         int effect_code,
         float x,
         float y,
         int direction,
         int trailing_value);
-    unsigned char emit_repeated_effects_for_owner_state(
-        int mode,
-        int effect_200_count,
-        int effect_201_count);
 };
 
 typedef char CheckCharacterObjectEffectSequenceTreeOffset[

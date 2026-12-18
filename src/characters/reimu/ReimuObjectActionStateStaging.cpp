@@ -1,3 +1,4 @@
+#include "characters/RosterObjectPools.hpp"
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 #include "characters/CharacterObject.hpp"
@@ -91,7 +92,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             return;
         }
         if (_root_state.sequence_index == 0 &&
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 3)) {
             --_root_state.active;
             return;
@@ -162,7 +163,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
     case 801:
         if (sprite_state.position_x > 1380.0 || sprite_state.position_x < -100.0 || sprite_state.position_y > 1000.0 || sprite_state.position_y < -240.0 ||
                 _root_state.collision_result == 5 || (_root_state.sequence_index < 2 &&
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                    reinterpret_cast< ::ReimuObject *>(this)->
                         emit_repeated_effects_for_owner_state(0, 3, 8)))
             {
             --_root_state.active;
@@ -191,7 +192,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
                     turn_heading_toward_related(0.0f, 2.5f, 100.0f);
                 if (_root_state.sequence_time % 5 == 0) {
                     float copied[3] = {sprite_state.rotation_z, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                    reinterpret_cast< ::ReimuObject *>(this)->
                         spawn_unparented_related_object(801, sprite_state.position_x, sprite_state.position_y,
                             static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
@@ -261,7 +262,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
 
     case 804:
         if (_root_state.collision_result == 5 || (_root_state.sequence_index < 2 &&
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 5)))
             {
             --_root_state.active;
@@ -353,9 +354,9 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
         return;
 
     case 807:
-        if ((_root_state.sequence_index == 0 && reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+        if ((_root_state.sequence_index == 0 && reinterpret_cast< ::ReimuObject *>(this)->
                     emit_repeated_effects_for_owner_state(0, 3, 10)) ||
-                (_root_state.sequence_index == 1 && reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                (_root_state.sequence_index == 1 && reinterpret_cast< ::ReimuObject *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 0)))
             {
             --_root_state.active;
@@ -393,7 +394,7 @@ advance_and_retire_on_completion:
 
     case 808:
         if (_root_state.sequence_index == 0) {
-            if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+            if (reinterpret_cast< ::ReimuObject *>(this)->
                     emit_repeated_effects_for_owner_state(1, 2, 5))
                 {
             --_root_state.active;
@@ -404,12 +405,12 @@ advance_and_retire_on_completion:
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
             if (_root_state.sequence_time == 5 && sprite_state.position_y < 960.0) {
                 float copied[3] = {0.0f, 0.0f, 0.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     spawn_unparented_related_object(808, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 80.0),
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 copied[2] = 1.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     spawn_unparented_related_object(808, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 80.0),
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
@@ -447,7 +448,7 @@ advance_and_retire_on_completion:
     case 810:
         if (sprite_state.position_x > 1380.0 || sprite_state.position_x < -100.0 || sprite_state.position_y > 1000.0 || sprite_state.position_y < -240.0 ||
                 _root_state.collision_result == 5 || (_root_state.sequence_index < 3 &&
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                    reinterpret_cast< ::ReimuObject *>(this)->
                         emit_repeated_effects_for_owner_state(0, 2, 8)))
             {
             --_root_state.active;
@@ -500,7 +501,7 @@ advance_and_retire_on_completion:
                 turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             if (_root_state.sequence_time % 5 == 0) {
                 float copied[3] = {sprite_state.rotation_z, 0.0f, 4.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     spawn_unparented_related_object(810, sprite_state.position_x, sprite_state.position_y,
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
@@ -564,7 +565,7 @@ advance_and_retire_on_completion:
             return;
         }
         if (_root_state.sequence_index == 0) {
-            if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+            if (reinterpret_cast< ::ReimuObject *>(this)->
                     emit_repeated_effects_for_owner_state(0, 1, 4))
                 {
             --_root_state.active;
@@ -583,7 +584,7 @@ advance_and_retire_on_completion:
             if (_root_state.sequence_time % 4 == 0) {
                 float copied[3] = {sprite_state.rotation_z, 5.0f, 5.0f};
                 // Prepare facing and outgoing fields before the coordinate RNG calls.
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     spawn_unparented_related_object(811,
                         static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + sprite_state.position_x - 16.0),
                         static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + sprite_state.position_y - 16.0),
@@ -595,19 +596,19 @@ advance_and_retire_on_completion:
                 select_sequence(2);
                 sprite_state.scale_y = 2.0f;
                 float copied[3] = {0.0f, 0.0f, 3.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     spawn_unparented_related_object(811, sprite_state.position_x, sprite_state.position_y,
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                 copied[2] = 4.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     spawn_unparented_related_object(811, sprite_state.position_x, sprite_state.position_y,
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                 copied[2] = 4.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     spawn_unparented_related_object(811, sprite_state.position_x, sprite_state.position_y,
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
@@ -702,9 +703,9 @@ advance_and_retire_on_completion:
     case 812: {
         if (sprite_state.position_x > 1380.0 || sprite_state.position_x < -100.0 || sprite_state.position_y > 1000.0 || sprite_state.position_y < -240.0 ||
                 _root_state.collision_result == 5 || (_root_state.sequence_index <= 1 &&
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                    reinterpret_cast< ::ReimuObject *>(this)->
                         emit_repeated_effects_for_owner_state(0, 2, 8)) ||
-                (_root_state.sequence_index == 2 && reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                (_root_state.sequence_index == 2 && reinterpret_cast< ::ReimuObject *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 4)))
             {
             --_root_state.active;
@@ -733,7 +734,7 @@ advance_and_retire_on_completion:
                 _root_state.work_short_0 = static_cast<short>(_root_state.work_short_0 + 1);
                 if (_root_state.sequence_time % 3 == 0) {
                     float copied[3] = {sprite_state.rotation_z, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                    reinterpret_cast< ::ReimuObject *>(this)->
                         spawn_unparented_related_object(812, sprite_state.position_x, sprite_state.position_y,
                             static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
@@ -743,7 +744,7 @@ advance_and_retire_on_completion:
                     copied[0] = reinterpret_cast<float *>(spawn_params)[0];
                     copied[1] = 0.0f;
                     copied[2] = 3.0f;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                    reinterpret_cast< ::ReimuObject *>(this)->
                         spawn_unparented_related_object(812, sprite_state.position_x, sprite_state.position_y,
                             static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
@@ -752,7 +753,7 @@ advance_and_retire_on_completion:
                         copied[1] = 0.0f;
                         copied[2] = 2.0f;
                         copied[3] = static_cast<float>(sector * 45.0 + copied[0]);
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                        reinterpret_cast< ::ReimuObject *>(this)->
                             spawn_unparented_related_object(812, sprite_state.position_x, sprite_state.position_y,
                                 static_cast<unsigned char>(sprite_state.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 4);
@@ -776,7 +777,7 @@ advance_and_retire_on_completion:
             reinterpret_cast<float *>(spawn_params)[1] = static_cast<float>(reinterpret_cast<float *>(spawn_params)[1] + 0.5);
             if (_root_state.sequence_time % 5 == 0) {
                 float copied[3] = {sprite_state.rotation_z, 0.0f, 4.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+                reinterpret_cast< ::ReimuObject *>(this)->
                     spawn_unparented_related_object(812, sprite_state.position_x, sprite_state.position_y,
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
@@ -869,7 +870,7 @@ advance_and_retire_on_completion:
             _root_state.color_red = static_cast<unsigned char>(_root_state.color_red - 10);
         }
         if (_root_state.sequence_index == 3) {
-            if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(1, 5, 10))
+            if (reinterpret_cast< ::ReimuObject *>(this)->emit_repeated_effects_for_owner_state(1, 5, 10))
                 {
             --_root_state.active;
             return;
@@ -912,7 +913,7 @@ advance_and_retire_on_completion:
         }
         switch (_root_state.sequence_index) {
         case 0:
-            if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(0, 1, 5))
+            if (reinterpret_cast< ::ReimuObject *>(this)->emit_repeated_effects_for_owner_state(0, 1, 5))
                 {
             --_root_state.active;
             return;
@@ -921,7 +922,7 @@ advance_and_retire_on_completion:
                 sprite_state.motion.velocity_x = static_cast<float>(sprite_state.motion.velocity_x + 2.5);
                 if (_root_state.sequence_time % 3 == 0) {
                     float copied[3] = {0.0f, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         816, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -952,7 +953,7 @@ advance_and_retire_on_completion:
                     sprite_state.motion.velocity_x = 0.0f;
                     ++_root_state.work_short_0;
                     float copied[3] = {0.0f, 0.0f, 2.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         816, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -966,7 +967,7 @@ advance_and_retire_on_completion:
             sprite_state.position_x += static_cast<float>(sprite_state.facing) * sprite_state.motion.velocity_x;
             break;
         case 4:
-            if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(0, 1, 5))
+            if (reinterpret_cast< ::ReimuObject *>(this)->emit_repeated_effects_for_owner_state(0, 1, 5))
                 {
             --_root_state.active;
             return;
@@ -984,7 +985,7 @@ advance_and_retire_on_completion:
                 }
                 if (_root_state.sequence_time % 3 == 0) {
                     float copied[3] = {-sprite_state.rotation_z, 0.0f, 7.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         816, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -1020,7 +1021,7 @@ advance_and_retire_on_completion:
                     sprite_state.motion.velocity_x = 0.0f;
                     ++_root_state.work_short_0;
                     float copied[3] = {-sprite_state.rotation_z, 0.0f, 6.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         816, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -1081,7 +1082,7 @@ advance_and_retire_on_completion:
                 if (fabs(dx) <= 120.0 && fabs(static_cast<float>(target->position_y - sprite_state.position_y)) <= 10.0) {
                     select_sequence(6);
                     float copied[3] = {0.0f, 0.0f, 4.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                         817, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     int remaining = 14;
@@ -1089,7 +1090,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0);
                         copied[2] = 8.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                             817, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                     } while (--remaining != 0);
@@ -1267,7 +1268,7 @@ advance_and_retire_on_completion:
                 if (fabs(dx) <= 120.0 && fabs(static_cast<float>(target->position_y - sprite_state.position_y)) <= 10.0) {
                     select_sequence(6);
                     float copied[3] = {0.0f, 0.0f, 4.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                         817, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     int remaining = 14;
@@ -1275,7 +1276,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0);
                         copied[2] = 8.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                             817, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                     } while (--remaining != 0);
@@ -1332,7 +1333,7 @@ advance_and_retire_on_completion:
 
     case 821:
         if (_root_state.collision_result == 5 || (_root_state.sequence_index == 0 &&
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(0, 0, 3)))
+                reinterpret_cast< ::ReimuObject *>(this)->emit_repeated_effects_for_owner_state(0, 0, 3)))
             {
             --_root_state.active;
             return;
@@ -1353,7 +1354,7 @@ advance_and_retire_on_completion:
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(3);
             if (static_cast<signed char>(_root_state.remaining_hits) <= 0 && _root_state.collision_result != 1) {
                 float copied[3] = {-sprite_state.rotation_z, 0.0f, 2.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     821, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
@@ -1365,7 +1366,7 @@ advance_and_retire_on_completion:
             }
             if (sprite_state.position_y <= 0.0f) {
                 float copied[3] = {-sprite_state.rotation_z, 0.0f, 2.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     821, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 reinterpret_cast<CharacterObject *>(this)->release_secondary_animation_renderer();
@@ -1454,11 +1455,11 @@ advance_and_retire_on_completion:
                 packet_822_health[1] = 0.0f;
                 packet_822_health[2] = 2.0f;
                 packet_822_health[3] = 0.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     822, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_822_health), 4);
                 packet_822_health[2] = 3.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     822, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_822_health), 4);
@@ -1482,7 +1483,7 @@ advance_and_retire_on_completion:
                     reinterpret_cast<float *>(spawn_params)[0] = heading;
                     sprite_state.rotation_z = heading;
                     float copied[4] = {heading, 0.0f, 1.0f, 0.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                         822, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), -1,
                         reinterpret_cast<const unsigned *>(copied), 4);
                     return;
@@ -1498,11 +1499,11 @@ advance_and_retire_on_completion:
                     packet_822_phase[1] = 0.0f;
                     packet_822_phase[2] = 2.0f;
                     packet_822_phase[3] = 0.0f;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         822, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(packet_822_phase), 4);
                     packet_822_phase[2] = 3.0f;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         822, sprite_state.position_x, sprite_state.position_y,
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(packet_822_phase), 4);
@@ -1690,10 +1691,10 @@ advance_and_retire_on_completion:
         case 3:
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 6.0);
             if (_root_state.work_short_0 == 0) {
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->position_relative_to_owner_offsets(150, 65);
+                reinterpret_cast< ::ReimuObject *>(this)->position_relative_to_owner_offsets(150, 65);
                 if (_root_state.sequence_time % 3 == 0) {
                     float copied[3] = {sprite_state.rotation_z, 0.0f, 4.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         848, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -1736,7 +1737,7 @@ advance_and_retire_on_completion:
             --_root_state.active;
             return;
         }
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->position_relative_to_owner_offsets(0, 0);
+            reinterpret_cast< ::ReimuObject *>(this)->position_relative_to_owner_offsets(0, 0);
             break;
         }
         if (*reinterpret_cast<short *>(_root_state.owner_character + 0x186) != 0)
@@ -1776,12 +1777,12 @@ advance_and_retire_on_completion:
             sprite_state.scale_x = 4.0f;
             sprite_state.scale_y = 4.0f;
             float copied[3] = {0.0f, 0.0f, static_cast<float>(_root_state.sequence_index)};
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                 860, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                 reinterpret_cast<const unsigned *>(copied), 3);
             for (int remaining = 4; remaining != 0; --remaining) {
                 copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     861, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
             }
@@ -1905,7 +1906,7 @@ advance_and_retire_on_completion:
             }
             if (_root_state.sequence_time % 10 == 0) {
                 float copied[3] = {0.0f, 0.0f, 3.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     852, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
             }
@@ -1973,12 +1974,12 @@ advance_and_retire_on_completion:
             sprite_state.scale_x = 4.0f;
             sprite_state.scale_y = 4.0f;
             float copied[3] = {0.0f, 0.0f, static_cast<float>(_root_state.sequence_index)};
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                 860, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                 reinterpret_cast<const unsigned *>(copied), 3);
             for (int remaining = 4; remaining != 0; --remaining) {
                 copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     861, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
             }
@@ -2420,7 +2421,7 @@ advance_and_retire_on_completion:
                                 for (float beam = 0.0f; beam < 8.0f; beam += 1.0f) {
                                     copied[0] = static_cast<float>(beam * 45.0);
                                     copied[1] = 30.0f;
-                                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                                         866, sprite_state.position_x, stage_surface_height_at_x(reinterpret_cast<Character *>(this)),
                                         static_cast<unsigned char>(sprite_state.facing), 1,
                                         reinterpret_cast<const unsigned *>(copied), 3);
@@ -2506,7 +2507,7 @@ advance_and_retire_on_completion:
                     packet_869_sequence[0] = 0.0f;
                     packet_869_sequence[1] = 0.0f;
                     packet_869_sequence[2] = 2.0f;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         869, sprite_state.position_x, sprite_state.position_y,
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(packet_869_sequence), 3);
@@ -2535,11 +2536,11 @@ advance_and_retire_on_completion:
             if (_root_state.work_short_0 == 0 && *reinterpret_cast<short *>(_root_state.owner_character + 0x7ca) > reinterpret_cast<float *>(spawn_params)[3]) {
                 _root_state.work_short_0 = 1;
                 float copied[3] = {0.0f, 0.0f, 1.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                     869, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[2] = 2.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     869, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(23);
@@ -2549,7 +2550,7 @@ advance_and_retire_on_completion:
                 packet_869_owner[0] = 0.0f;
                 packet_869_owner[1] = 0.0f;
                 packet_869_owner[2] = 2.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     869, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_869_owner), 3);
@@ -2634,7 +2635,7 @@ advance_and_retire_on_completion:
                 dead_sequence_zero[0] = 0.0f;
                 dead_sequence_zero[1] = 0.0f;
                 dead_sequence_zero[2] = 2.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     900, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(dead_sequence_zero), 3);
@@ -2658,7 +2659,7 @@ advance_and_retire_on_completion:
                     completed_sequence_zero[3] = 15.0f;
                 else if (match_identifier == 0)
                     completed_sequence_zero[3] = 8.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     900, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(completed_sequence_zero), 4);
@@ -2671,7 +2672,7 @@ advance_and_retire_on_completion:
                 dead_sequence_one[0] = 0.0f;
                 dead_sequence_one[1] = 0.0f;
                 dead_sequence_one[2] = 2.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     900, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(dead_sequence_one), 3);
@@ -2711,18 +2712,18 @@ advance_and_retire_on_completion:
                 float copied[3] = {reinterpret_cast<float *>(spawn_params)[0], 0.0f, 1.0f};
                 const float radius = static_cast<float>(this->work_float_0 * 40.0);
                 if (this->work_float_0 == 0.0f) {
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         900, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 } else {
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         900, static_cast<float>(lookup_orientation_cosine_quantized_abs(
                             static_cast<float>(90.0 - copied[0])) * radius * static_cast<float>(sprite_state.facing) + sprite_state.position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(
                             static_cast<float>(90.0 - copied[0])) * radius + sprite_state.position_y),
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         900, static_cast<float>(lookup_orientation_cosine_quantized_abs(
                             static_cast<float>(-copied[0] - 90.0)) * radius * static_cast<float>(sprite_state.facing) + sprite_state.position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -2763,19 +2764,19 @@ advance_and_retire_on_completion:
                 _root_state.draw_layer = 1;
             if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0 || _root_state.health <= -1500) {
                 float copied[3] = {0.0f, 0.0f, 4.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[1] = 0.75f;
                 copied[2] = 3.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 for (int particle = 0; particle < 8; ++particle) {
                     copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
                     copied[2] = 5.0f;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -2793,14 +2794,14 @@ advance_and_retire_on_completion:
                 copied[1] = 0.75f;
                 copied[2] = 3.0f;
                 copied[3] = 0.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[0] = reinterpret_cast<float *>(spawn_params)[0];
                 copied[1] = static_cast<float>(_root_state.health * 0.25);
                 copied[2] = 1.0f;
                 copied[3] = reinterpret_cast<float *>(spawn_params)[3];
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 4);
                 --_root_state.active;
@@ -2827,20 +2828,20 @@ advance_and_retire_on_completion:
                 health_packet[0] = 0.0f;
                 health_packet[1] = 0.0f;
                 health_packet[2] = 4.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(health_packet), 3);
                 for (int particle = 0; particle < 8; ++particle) {
                     health_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     health_packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
                     health_packet[2] = 5.0f;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(health_packet), 3);
                 }
                 health_packet[1] = 0.75f;
                 health_packet[2] = 3.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     901, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(health_packet), 3);
@@ -2861,7 +2862,7 @@ advance_and_retire_on_completion:
                     _root_state.collision_result = 0;
                     sprite_state.motion.velocity_y = static_cast<float>(-sprite_state.motion.velocity_y * static_cast<double>(0.95f));
                     float copied[3] = {0.0f, 0.0f, 6.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         901, sprite_state.position_x, stage_surface_height_at_x(reinterpret_cast<Character *>(this)),
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
@@ -2870,20 +2871,20 @@ advance_and_retire_on_completion:
                     exhausted_packet[0] = 0.0f;
                     exhausted_packet[1] = 0.0f;
                     exhausted_packet[2] = 4.0f;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(exhausted_packet), 3);
                     for (int particle = 0; particle < 8; ++particle) {
                         exhausted_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         exhausted_packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
                         exhausted_packet[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(exhausted_packet), 3);
                     }
                     exhausted_packet[2] = 3.0f;
                     exhausted_packet[1] = 0.75f;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         901, sprite_state.position_x, sprite_state.position_y,
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(exhausted_packet), 3);
@@ -3024,7 +3025,7 @@ advance_and_retire_on_completion:
                 packet_902_retirement[0] = 0.0f;
                 packet_902_retirement[1] = 0.0f;
                 packet_902_retirement[2] = 3.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     902, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_902_retirement), 3);
@@ -3038,24 +3039,24 @@ advance_and_retire_on_completion:
                 if (sprite_state.motion.velocity_y > 0.0 && sprite_state.position_y > *reinterpret_cast<float *>(_root_state.owner_character + 0x7b8)) {
                     sprite_state.motion.velocity_y = -sprite_state.motion.velocity_y;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     sprite_state.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0x7c0);
                     _root_state.work_short_0 = 1;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
                 if (sprite_state.motion.velocity_y < 0.0 && sprite_state.position_y < *reinterpret_cast<float *>(_root_state.owner_character + 0x7c0)) {
                     sprite_state.motion.velocity_y = -sprite_state.motion.velocity_y;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     sprite_state.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0x7b8);
                     _root_state.work_short_0 = 1;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -3064,12 +3065,12 @@ advance_and_retire_on_completion:
                 if (directed_x_primary_right > 0.0 && sprite_state.position_x > *reinterpret_cast<float *>(_root_state.owner_character + 0x7b0)) {
                     sprite_state.motion.velocity_x = -sprite_state.motion.velocity_x;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     sprite_state.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0x7a8);
                     _root_state.work_short_0 = 1;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -3078,12 +3079,12 @@ advance_and_retire_on_completion:
                 if (directed_x_primary_left < 0.0 && sprite_state.position_x < *reinterpret_cast<float *>(_root_state.owner_character + 0x7a8)) {
                     sprite_state.motion.velocity_x = -sprite_state.motion.velocity_x;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     sprite_state.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0x7b0);
                     _root_state.work_short_0 = 1;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -3092,24 +3093,24 @@ advance_and_retire_on_completion:
                 if (sprite_state.motion.velocity_y > 0.0 && sprite_state.position_y > *reinterpret_cast<float *>(_root_state.owner_character + 0x7bc)) {
                     sprite_state.motion.velocity_y = -sprite_state.motion.velocity_y;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     sprite_state.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0x7c4);
                     _root_state.work_short_0 = 2;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
                 if (sprite_state.motion.velocity_y < 0.0 && sprite_state.position_y < *reinterpret_cast<float *>(_root_state.owner_character + 0x7c4)) {
                     sprite_state.motion.velocity_y = -sprite_state.motion.velocity_y;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     sprite_state.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0x7bc);
                     _root_state.work_short_0 = 2;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -3118,12 +3119,12 @@ advance_and_retire_on_completion:
                 if (directed_x_secondary_right > 0.0 && sprite_state.position_x > *reinterpret_cast<float *>(_root_state.owner_character + 0x7b4)) {
                     sprite_state.motion.velocity_x = -sprite_state.motion.velocity_x;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     sprite_state.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0x7ac);
                     _root_state.work_short_0 = 2;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -3132,12 +3133,12 @@ advance_and_retire_on_completion:
                 if (directed_x_secondary_left < 0.0 && sprite_state.position_x < *reinterpret_cast<float *>(_root_state.owner_character + 0x7ac)) {
                     sprite_state.motion.velocity_x = -sprite_state.motion.velocity_x;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                     sprite_state.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0x7b4);
                     _root_state.work_short_0 = 2;
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         902, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -3187,7 +3188,7 @@ advance_and_retire_on_completion:
                 packet_903_health[0] = 0.0f;
                 packet_903_health[1] = 0.0f;
                 packet_903_health[2] = static_cast<float>(_root_state.sequence_index + 6.0);
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     903, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_903_health), 3);
@@ -3211,7 +3212,7 @@ advance_and_retire_on_completion:
                     copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) * static_cast<double>(0.1f) + 2.0);
                     copied[2] = static_cast<float>(_root_state.sequence_index + 3.0);
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         903, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -3229,7 +3230,7 @@ advance_and_retire_on_completion:
                             packet_903_burst[0] = static_cast<float>(sector * 180.0);
                         packet_903_burst[1] = width;
                         packet_903_burst[2] = static_cast<float>(_root_state.sequence_index);
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             904, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(packet_903_burst), 3);
                     }
@@ -3239,7 +3240,7 @@ advance_and_retire_on_completion:
                         packet_903_burst[0] = static_cast<float>(sector * 90.0);
                         packet_903_burst[1] = width;
                         packet_903_burst[2] = static_cast<float>(_root_state.sequence_index);
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             904, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(packet_903_burst), 3);
                     }
@@ -3249,7 +3250,7 @@ advance_and_retire_on_completion:
                         packet_903_burst[0] = static_cast<float>(sector * 90.0);
                         packet_903_burst[1] = width;
                         packet_903_burst[2] = static_cast<float>(_root_state.sequence_index);
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             904, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(packet_903_burst), 3);
                     }
@@ -3258,7 +3259,7 @@ advance_and_retire_on_completion:
                 packet_903_burst[0] = 0.0f;
                 packet_903_burst[1] = 0.5f;
                 packet_903_burst[2] = static_cast<float>(_root_state.sequence_index + 6.0);
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     903, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_903_burst), 3);
@@ -3322,7 +3323,7 @@ advance_and_retire_on_completion:
                     copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) * static_cast<double>(0.1f) + 5.0);
                     copied[2] = static_cast<float>(_root_state.sequence_index + 3.0);
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                    reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                         904, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
@@ -3339,7 +3340,7 @@ advance_and_retire_on_completion:
                 copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                 copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) * static_cast<double>(0.1f) + 2.0);
                 copied[2] = static_cast<float>(_root_state.sequence_index + 3.0);
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     903, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
             }
@@ -3377,11 +3378,11 @@ advance_and_retire_on_completion:
             if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 7500 && _root_state.work_short_0 != 2) {
                 _root_state.work_short_0 = 2;
                 float copied[3] = {sprite_state.rotation_z, 0.0f, 2.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[2] = 3.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_indexed_event_member(38);
@@ -3407,11 +3408,11 @@ advance_and_retire_on_completion:
                         mode3_packet[0] = sprite_state.rotation_z;
                         mode3_packet[1] = 2.0f;
                         mode3_packet[2] = 4.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(mode3_packet), 3);
                         mode3_packet[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(mode3_packet), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -3422,11 +3423,11 @@ advance_and_retire_on_completion:
                         mode2_packet[0] = sprite_state.rotation_z;
                         mode2_packet[1] = 2.0f;
                         mode2_packet[2] = 4.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(mode2_packet), 3);
                         mode2_packet[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(mode2_packet), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -3437,11 +3438,11 @@ advance_and_retire_on_completion:
                         mode1_packet[0] = sprite_state.rotation_z;
                         mode1_packet[1] = 2.0f;
                         mode1_packet[2] = 4.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(mode1_packet), 3);
                         mode1_packet[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(mode1_packet), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -3452,11 +3453,11 @@ advance_and_retire_on_completion:
                         mode0_packet[0] = sprite_state.rotation_z;
                         mode0_packet[1] = 2.0f;
                         mode0_packet[2] = 4.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(mode0_packet), 3);
                         mode0_packet[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             905, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(mode0_packet), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -3559,11 +3560,11 @@ advance_and_retire_on_completion:
             if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 5000 && _root_state.work_short_0 != 2) {
                 _root_state.work_short_0 = 2;
                 float copied[3] = {sprite_state.rotation_z, 0.0f, 2.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[2] = 3.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_indexed_event_member(38);
@@ -3588,13 +3589,13 @@ advance_and_retire_on_completion:
                             copied[0] = static_cast<float>(sector * 45.0 + sprite_state.rotation_z);
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
-                            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                                 906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
                         copied[0] = sprite_state.rotation_z;
                         copied[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -3607,13 +3608,13 @@ advance_and_retire_on_completion:
                             copied[0] = static_cast<float>(sector * 90.0 + sprite_state.rotation_z);
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
-                            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                                 906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
                         copied[0] = sprite_state.rotation_z;
                         copied[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -3626,13 +3627,13 @@ advance_and_retire_on_completion:
                             copied[0] = static_cast<float>(sector * 90.0 + sprite_state.rotation_z);
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
-                            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                                 906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
                         copied[0] = sprite_state.rotation_z;
                         copied[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -3645,13 +3646,13 @@ advance_and_retire_on_completion:
                             copied[0] = static_cast<float>(sector * 180.0 + sprite_state.rotation_z);
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
-                            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                                 906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
                         copied[0] = sprite_state.rotation_z;
                         copied[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             906, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -3765,11 +3766,11 @@ advance_and_retire_on_completion:
             if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 2500 && _root_state.work_short_0 != 2) {
                 _root_state.work_short_0 = 2;
                 float copied[3] = {sprite_state.rotation_z, 0.0f, 2.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     907, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[2] = 3.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     907, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_indexed_event_member(38);
@@ -3798,7 +3799,7 @@ advance_and_retire_on_completion:
                             copied[0] = static_cast<float>(sector * 90.0 + base_angle);
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
-                            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                                 907, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
@@ -3816,7 +3817,7 @@ advance_and_retire_on_completion:
                             copied[0] = static_cast<float>(sector * 90.0 + base_angle - 90.0);
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
-                            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                                 907, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
@@ -3834,7 +3835,7 @@ advance_and_retire_on_completion:
                             copied[0] = static_cast<float>(sector * 180.0 + sprite_state.rotation_z);
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
-                            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                                 907, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
@@ -3852,7 +3853,7 @@ advance_and_retire_on_completion:
                             copied[0] = base_angle;
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
-                            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                                 907, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                                 reinterpret_cast<const unsigned *>(copied), 3);
                         }
@@ -4000,11 +4001,11 @@ advance_and_retire_on_completion:
             if (*reinterpret_cast<short *>(_root_state.owner_character + 0x174) <= 0 && _root_state.work_short_0 != 2) {
                 _root_state.work_short_0 = 2;
                 float copied[3] = {sprite_state.rotation_z, 0.0f, 2.0f};
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[2] = 3.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_indexed_event_member(38);
@@ -4024,7 +4025,7 @@ advance_and_retire_on_completion:
                 if (_root_state.work_short_1 > 0) {
                     if (_root_state.work_short_1 % 2 == 0) {
                         float copied[3] = {this->work_float_1, 4.0f, 6.0f};
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(1);
@@ -4035,7 +4036,7 @@ advance_and_retire_on_completion:
                 if (_root_state.work_short_2 > 0) {
                     if (_root_state.work_short_2 % 2 == 1) {
                         float copied[3] = {this->work_float_2, 4.0f, 7.0f};
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         this->work_float_2 -= _root_state.work_short_2;
@@ -4049,7 +4050,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -4059,7 +4060,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -4077,7 +4078,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -4087,7 +4088,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -4103,7 +4104,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -4113,7 +4114,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -4129,7 +4130,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -4139,7 +4140,7 @@ advance_and_retire_on_completion:
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
-                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                        reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                             908, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.owner_character)->dispatch_character_wave_handle(19);
@@ -4244,7 +4245,7 @@ advance_and_retire_on_completion:
                 packet_908_sequence_6[0] = sprite_state.rotation_z;
                 packet_908_sequence_6[1] = 0.5f;
                 packet_908_sequence_6[2] = 8.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     908, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_908_sequence_6), 3);
@@ -4270,7 +4271,7 @@ advance_and_retire_on_completion:
                 packet_908_sequence_7[0] = sprite_state.rotation_z;
                 packet_908_sequence_7[1] = 0.5f;
                 packet_908_sequence_7[2] = 9.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                     908, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(packet_908_sequence_7), 3);
@@ -4366,7 +4367,7 @@ advance_and_retire_on_completion:
         }
     }
     case 980:
-        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
+        reinterpret_cast< ::ReimuObject *>(this)->
             update_ping_pong_motion_and_periodic_spawn();
         {
             if (reinterpret_cast<AnimationObject *>(this)->advance_frame_and_dispatch())

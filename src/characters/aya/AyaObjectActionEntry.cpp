@@ -1,3 +1,4 @@
+#include "characters/RosterObjectPools.hpp"
 #include "characters/aya/AyaObjectActionView.hpp"
 #include "engine/AngleAtan2.hpp"
 
@@ -148,7 +149,7 @@ void AyaObjectActionView::initialize_action_entry()
             remaining_hits = 1;
             sprite_state.rotation_z = heading[0];
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            effect_emitter()->spawn_unparented_related_object(
+            reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
                 817,
                 sprite_state.position_x,
                 sprite_state.position_y,
@@ -236,7 +237,7 @@ void AyaObjectActionView::initialize_action_entry()
             remaining_hits = 1;
             sprite_state.rotation_z = heading[0];
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            effect_emitter()->spawn_unparented_related_object(
+            reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
                 822,
                 sprite_state.position_x,
                 sprite_state.position_y,
@@ -396,7 +397,7 @@ void AyaObjectActionView::initialize_action_entry()
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            effect_emitter()->spawn_parented_related_object(
+            reinterpret_cast< ::AyaObject *>(this)->spawn_parented_related_object(
                 900,
                 sprite_state.position_x,
                 sprite_state.position_y + 100.0f,

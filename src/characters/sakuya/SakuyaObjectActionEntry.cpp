@@ -1,3 +1,4 @@
+#include "characters/RosterObjectPools.hpp"
 #include "SakuyaObjectActionEntry.hpp"
 #include "characters/CharacterObjectEffects.hpp"
 #include "characters/CharacterObjectRuntime.hpp"
@@ -13,9 +14,9 @@ __forceinline static void select_requested_sequence(SakuyaObjectEntryView *entry
         entry->select_sequence(static_cast<int>(entry->spawn_params[2]));
 }
 
-__forceinline static CharacterObjectEffectEmitter *object_effects(SakuyaObjectEntryView *entry)
+__forceinline static ::SakuyaObject *object_effects(SakuyaObjectEntryView *entry)
 {
-    return reinterpret_cast<CharacterObjectEffectEmitter *>(entry);
+    return reinterpret_cast< ::SakuyaObject *>(entry);
 }
 
 __forceinline static void spawn_entry_child(SakuyaObjectEntryView *entry, int action,

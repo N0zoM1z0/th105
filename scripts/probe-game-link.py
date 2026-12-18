@@ -789,6 +789,18 @@ assets/PackageArchiveStore.cpp
 # Each pair is the same target entry point with two comparison source names.
 # Match-unit evidence: scene constructor/lifetime waves, render consumers,
 # Watch update and battle scene/network units.
+OBJECT_FIGHTERS = ('Reimu', 'Marisa', 'Sakuya', 'Alice', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko',
+                   'Yukari', 'Suika', 'Udonge', 'Komachi', 'Aya', 'Iku', 'Tenshi')
+
+
+def object_helper(name, signature, view):
+    """The CharacterObjectEx<Fighter, FighterObject> instance of a shared
+    object helper, for a view of that fighter's objects."""
+    cls = view.split('@')[1]
+    fighter = next(f for f in OBJECT_FIGHTERS if cls.startswith(f))
+    return f'?{name}@?$CharacterObjectEx@V{fighter}@@V{fighter}Object@@@@{signature}'
+
+
 LINK_ALIASES = (
     ('?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ',
      '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
@@ -1516,7 +1528,7 @@ LINK_ALIASES = (
         '?emit_effect@AliceFighterActionStateView@th105@@QAEXHMMEH@Z',
         '?emit_effect@AyaFighterEffectCallView@th105@@QAEXHMMEH@Z',
     )),
-    *((view, '?spawn_unparented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z') for view in (  # 0x0064CCB0
+    *((view, object_helper('spawn_unparented_related_object', 'QAEPAXHMMHHPBIH@Z', view)) for view in (  # 0x0064CCB0
         '?spawn_unparented@AliceObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_unparented@AliceObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z',
         '?spawn_unparented@IkuObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
@@ -1543,7 +1555,7 @@ LINK_ALIASES = (
         '?spawn_unparented_related_object@AyaObjectSpawnCallView@th105@@QAEPAXHMMCEPBIH@Z',
         '?spawn_unparented_related_object@ReimuObjectActionStateStagingView@th105@@QAEPAXHMMDDPBXH@Z',
     )),
-    *((view, '?spawn_parented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z') for view in (  # 0x004FCA60
+    *((view, object_helper('spawn_parented_related_object', 'QAEPAXHMMHHPBIH@Z', view)) for view in (  # 0x004FCA60
         '?spawn_parented@AliceObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_parented@AliceObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z',
         '?spawn_parented@IkuObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
@@ -1666,7 +1678,7 @@ LINK_ALIASES = (
         '?continue_action_980_596370@ReimuObjectActionEntryView@th105@@QAEXXZ',
         '?continue_action_980_596370@YoumuObjectActionEntryView@th105@@QAEXXZ',
     )),
-    *((view, '?update_ping_pong_motion_and_periodic_spawn@CharacterObjectEffectEmitter@th105@@QAEXXZ') for view in (  # 0x0053CBC0
+    *((view, object_helper('update_ping_pong_motion_and_periodic_spawn', 'QAEXXZ', view)) for view in (  # 0x0053CBC0
         '?update_ping_pong_motion@AliceObjectUpdateView@th105@@QAEXXZ',
         '?update_ping_pong_motion@IkuObjectUpdateView@th105@@QAEXXZ',
         '?update_ping_pong_motion@KomachiObjectUpdateView@th105@@QAEXXZ',
@@ -1696,7 +1708,7 @@ LINK_ALIASES = (
         '?turn_heading@YukariObjectUpdateView@th105@@QAEXMMM@Z',
         '?turn_heading@YuyukoObjectUpdateView@th105@@QAEXMMM@Z',
     )),
-    *((view, '?emit_repeated_effects_for_owner_state@CharacterObjectEffectEmitter@th105@@QAEEHHH@Z') for view in (  # 0x005575C0
+    *((view, object_helper('emit_repeated_effects_for_owner_state', 'QAEEHHH@Z', view)) for view in (  # 0x005575C0
         '?emit_repeated@AliceObjectUpdateView@th105@@QAEEHHH@Z',
         '?emit_repeated@IkuObjectUpdateView@th105@@QAEEHHH@Z',
         '?emit_repeated@KomachiObjectUpdateView@th105@@QAEEHHH@Z',
@@ -1808,7 +1820,7 @@ LINK_ALIASES = (
         '?yukari_random@th105@@YAIH@Z',
         '?yuyuko_random@th105@@YAIH@Z',
     )),
-    *((view, '?position_relative_to_owner_offsets@CharacterObjectEffectEmitter@th105@@QAEPAVCharacter@2@HH@Z') for view in (  # 0x005B0400
+    *((view, object_helper('position_relative_to_owner_offsets', 'QAEPAVCharacter@th105@@HH@Z', view)) for view in (  # 0x005B0400
         '?position_relative@IkuObjectUpdateView@th105@@QAEPAXHH@Z',
         '?position_relative@RemiliaObjectUpdateView@th105@@QAEPAXHH@Z',
         '?position_relative@TenshiObjectUpdateView@th105@@QAEPAXHH@Z',

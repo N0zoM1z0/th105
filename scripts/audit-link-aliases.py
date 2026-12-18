@@ -44,15 +44,15 @@ def load_link_inputs():
 # Bindings whose ABI or layout difference was traced to the final consumer.
 # Each reason states why the native link still behaves like the target.
 REVIEWED = {
-    '?emit_effect@Character@th105@@QAEXHMMHH@Z':
+    '?emit_effect@AttackObject@@QAEXFMMEH@Z':
         'direction is forwarded to EffectSink::emit_effect as unsigned char; '
         'CEffectManager::spawn_effect reads one byte',
-    '?spawn_unparented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z':
-        'facing/group dwords are forwarded unchanged to ICharacterObjectManager::spawn_object '
-        '(signed char facing, unsigned char group)',
-    '?spawn_parented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z':
-        'facing/group dwords are forwarded unchanged to ICharacterObjectManager::spawn_object '
-        '(signed char facing, unsigned char group)',
+    **{f'?{helper}@?$CharacterObjectEx@V{fighter}@@V{fighter}Object@@@@QAEPAXHMMHHPBIH@Z':
+       'facing/group dwords are forwarded unchanged to ICharacterObjectManager::spawn_object '
+       '(signed char facing, unsigned char group)'
+       for helper in ('spawn_unparented_related_object', 'spawn_parented_related_object')
+       for fighter in ('Reimu', 'Marisa', 'Sakuya', 'Alice', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko',
+                       'Yukari', 'Suika', 'Udonge', 'Komachi', 'Aya', 'Iku', 'Tenshi')},
     '?replace_secondary_animation@CharacterObject@@QAEXHMHHH@Z':
         'the callee truncates key to short before use',
     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z':
