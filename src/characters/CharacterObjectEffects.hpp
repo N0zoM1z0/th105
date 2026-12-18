@@ -67,7 +67,7 @@ struct CharacterObjectEffectEmitter {
         int copied_word_count);
     Character *position_relative_to_owner_offsets(int x_offset, int y_offset);
     void update_ping_pong_motion_and_periodic_spawn();
-    void emit_fighter_effect_433cc0(
+    void emit_effect(
         int effect_code,
         float x,
         float y,

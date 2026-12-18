@@ -7,7 +7,7 @@ float __cdecl lookup_orientation_sine_quantized_abs(float angle);
 // Pointer-only receiver, never instantiated or embedded as a complete owner.
 struct EffectObjectEntryView : EffectObjectState {
     void initialize_action_65bf90();
-    void emit_fighter_effect_433cc0(int id, float x, float y, int facing, int layer);
+    void emit_effect(int id, float x, float y, int facing, int layer);
     void dispatch_indexed_event_member(unsigned id);
 };
 #define R(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
@@ -75,13 +75,13 @@ void EffectObjectEntryView::initialize_action_65bf90()
         rotation_z = static_cast<float>(R(360));
         velocity_y = static_cast<float>(R(30) * 0.1f + 6.0);
         velocity_x = static_cast<float>(R(50) * 0.1f + 10.0);
-        emit_fighter_effect_433cc0(162,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(162,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(163,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(163,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(164,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(164,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(165,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(162,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(162,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(163,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(163,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(164,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(164,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(165,position_x,position_y,static_cast<unsigned char>(facing),1);
         dispatch_indexed_event_member(58);
         break;
     case 161: rotation_z = static_cast<float>(R(360)); velocity_y = 0.0f; break;

@@ -35,10 +35,10 @@ void Reimu::finalize_action()
   velocity_x=-F(0x18c);velocity_y=F(0x190);acceleration_y=0.8f;F(0x12c)=0;return;
  case 76:
   advance_secondary_event_effect_cycle();
-  for(int i=0;i<5;++i)emit_fighter_effect_433cc0(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   ++S(0x730);S(0x186)=5;S(0x7a0)=0;S(0x7a2)=85;
-  emit_fighter_effect_433cc0(38,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-  emit_fighter_effect_433cc0(59,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  emit_effect(38,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  emit_effect(59,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   F(0x108)=S(0x7a0);F(0x10c)=S(0x7a2);
   acceleration_y=velocity_y=velocity_x=0;
   publish_battle_layout_scalar(6.0f);dispatch_indexed_event_member(22);F(0x12c)=0;return;
@@ -47,17 +47,17 @@ void Reimu::finalize_action()
   velocity_y=F(0x190);acceleration_y=0.8f;F(0x108)=0;F(0x10c)=85.0f;F(0x12c)=0;return;
  case 78:
   advance_secondary_event_effect_cycle();
-  for(int i=0;i<5;++i)emit_fighter_effect_433cc0(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   ++S(0x730);acceleration_y=velocity_y=velocity_x=0;
   publish_battle_layout_scalar(4.0f);dispatch_indexed_event_member(22);
-  emit_fighter_effect_433cc0(38,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-  emit_fighter_effect_433cc0(59,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  emit_effect(38,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  emit_effect(59,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   F(0x12c)=0;return;
  case 89:
   advance_secondary_event_effect_cycle();
-  for(int i=0;i<5;++i)emit_fighter_effect_433cc0(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   if(S(0x7a4)==0) {S(0x7a4)=1;spawn_owned_object_via_manager(951,position_x,position_y,static_cast<unsigned char>(facing),1,0,0);}
-  emit_fighter_effect_433cc0(58,position_x,0,static_cast<unsigned char>(facing),-1);F(0x12c)=0;return;
+  emit_effect(58,position_x,0,static_cast<unsigned char>(facing),-1);F(0x12c)=0;return;
  case 145:
   velocity_x=-10.0f;velocity_y=14.0f;acceleration_y=0.5f;S(0x730)=7;F(0x12c)=0;return;
  case 214:
@@ -177,12 +177,12 @@ void Reimu::finalize_action()
  case 609:
   S(0x738)=S(0x732)=S(0x730)=0;I(0x180)=1;zero_velocity_acceleration();
   dispatch_indexed_sequence_window(0,2,60);advance_secondary_event_effect_cycle();S(0x48a)=40;dispatch_indexed_event_member(23);
-  emit_fighter_effect_433cc0(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
+  emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
   S(0x7cc)=1;return;
  case 610:
   S(0x732)=S(0x730)=0;I(0x180)=1;zero_velocity_acceleration();
   dispatch_indexed_sequence_window(0,4,60);advance_secondary_event_effect_cycle();S(0x48a)=40;dispatch_indexed_event_member(23);
-  emit_fighter_effect_433cc0(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
+  emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
   S(0x7cc)=1;return;
  case 612:
   zero_velocity_acceleration();I(0x180)=0;B(0x47e)=0;B(0x184)=5;S(0x7cc)=1;return;
@@ -200,7 +200,7 @@ void Reimu::finalize_action()
   B(0x184)=1;I(0x180)=0;zero_velocity_acceleration();dispatch_indexed_sequence_window(0,1,60);S(0x7cc)=0;return;
  case 696:
   B(0x184)=1;I(0x180)=0;B(0x47e)=0;zero_velocity_acceleration();
-  emit_fighter_effect_433cc0(69,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  emit_effect(69,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   S(0x48a)=15;dispatch_indexed_sequence_window(0,1,60);S(0x7cc)=0;return;
  case 710:case 711:case 720:case 721:case 730:case 731:case 740:
   zero_velocity_acceleration();

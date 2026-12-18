@@ -538,7 +538,7 @@ void Youmu::update_slot_28()
             goto LABEL_174;
         if ( !(sequence_time % 5) )
         {
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 124,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                 (float)(mt19937_next_u32() % 0xC8) + position_y,
@@ -566,9 +566,9 @@ void Youmu::update_slot_28()
             v211 = (unsigned char)facing;
             v187 = position_y + 80.0;
             v237 = (double)(30 * (char)v211) + position_x;
-            emit_fighter_effect_433cc0(125, v237, v187, v211, 1);
+            emit_effect(125, v237, v187, v211, 1);
             v238 = position_y + 80.0;
-            emit_fighter_effect_433cc0(126, position_x, v238, facing, 1);
+            emit_effect(126, position_x, v238, facing, 1);
             dispatch_indexed_event_member(0x1Fu);
         }
         return;
@@ -579,7 +579,7 @@ void Youmu::update_slot_28()
             velocity_x = 0.0;
         if ( !(sequence_time % 5) )
         {
-            emit_fighter_effect_433cc0(124,
+            emit_effect(124,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 100U),
                 (float)(mt19937_next_u32() % 200U) + position_y,
                 (unsigned char)-facing, 1);
@@ -594,9 +594,9 @@ void Youmu::update_slot_28()
         {
             velocity_x = -25.0;
             v242 = position_y + 80.0;
-            emit_fighter_effect_433cc0(125, position_x, v242, (unsigned char)-(unsigned char)facing, 1);
+            emit_effect(125, position_x, v242, (unsigned char)-(unsigned char)facing, 1);
             v243 = position_y + 80.0;
-            emit_fighter_effect_433cc0(126, position_x, v243, (unsigned char)-(unsigned char)facing, 1);
+            emit_effect(126, position_x, v243, (unsigned char)-(unsigned char)facing, 1);
             dispatch_indexed_event_member(0x1Fu);
         }
         return;
@@ -611,7 +611,7 @@ void Youmu::update_slot_28()
         }
         if ( (sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5) )
         {
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 124,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                 (float)(mt19937_next_u32() % 0xC8) + position_y,
@@ -627,9 +627,9 @@ void Youmu::update_slot_28()
             v214 = (unsigned char)facing;
             v190 = position_y + 110.0;
             v247 = (double)(80 * (char)v214) + position_x;
-            emit_fighter_effect_433cc0(125, v247, v190, v214, 1);
+            emit_effect(125, v247, v190, v214, 1);
             v248 = position_y + 110.0;
-            emit_fighter_effect_433cc0(126, position_x, v248, facing, 1);
+            emit_effect(126, position_x, v248, facing, 1);
             dispatch_indexed_event_member(0x1Fu);
         }
         if ( sequence_entry(2) )
@@ -648,7 +648,7 @@ void Youmu::update_slot_28()
         }
         if ( sequence_index < 3 && !(sequence_time % 5) )
         {
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 124,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                 (float)(mt19937_next_u32() % 0xC8) + position_y,
@@ -664,9 +664,9 @@ void Youmu::update_slot_28()
                 velocity_y = 5.0;
                 acceleration_y = 0.5;
                 v251 = position_y + 120.0;
-                emit_fighter_effect_433cc0(125, position_x, v251, (unsigned char)-(unsigned char)facing, 1);
+                emit_effect(125, position_x, v251, (unsigned char)-(unsigned char)facing, 1);
                 v252 = position_y + 120.0;
-                emit_fighter_effect_433cc0(126, position_x, v252, (unsigned char)-(unsigned char)facing, 1);
+                emit_effect(126, position_x, v252, (unsigned char)-(unsigned char)facing, 1);
                 dispatch_indexed_event_member(0x1Fu);
             }
             if ( sequence_entry(2) )
@@ -721,7 +721,7 @@ void Youmu::update_slot_28()
         velocity_y = 23.0f;
         acceleration_y = 0.75f;
         landing_slide = 0;
-        emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+        emit_effect(63, position_x, position_y, facing, 1);
         return;
     case 209:
         if ( !sequence_index )
@@ -755,7 +755,7 @@ void Youmu::update_slot_28()
         velocity_y = 17.5f;
         acceleration_y = 0.8f;
         landing_slide = 0;
-        emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+        emit_effect(63, position_x, position_y, facing, 1);
         return;
     case 210:
         if ( !sequence_index )
@@ -791,7 +791,7 @@ void Youmu::update_slot_28()
             acceleration_y = 0.8f;
             {
                 landing_slide = 0;
-                emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+                emit_effect(63, position_x, position_y, facing, 1);
                 return;
             }
         }
@@ -829,7 +829,7 @@ void Youmu::update_slot_28()
             acceleration_y = 0.75f;
             {
                 landing_slide = 0;
-                emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+                emit_effect(63, position_x, position_y, facing, 1);
                 return;
             }
         }
@@ -867,7 +867,7 @@ void Youmu::update_slot_28()
         acceleration_y = 0.8f;
         {
             landing_slide = 0;
-            emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+            emit_effect(63, position_x, position_y, facing, 1);
             return;
         }
     case 214: {
@@ -918,7 +918,7 @@ void Youmu::update_slot_28()
                 if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                 if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                 if (sequence_time % 5 == 1) {
-                    emit_fighter_effect_433cc0(125,
+                    emit_effect(125,
                         lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x,
                         lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y + 100.0,
                         facing, 1);
@@ -1022,7 +1022,7 @@ void Youmu::update_slot_28()
             acceleration_y = 0.75;
             landing_slide = 0;
             v216 = (unsigned char)facing;
-            emit_fighter_effect_433cc0(63, position_x, position_y, v216, 1);
+            emit_effect(63, position_x, position_y, v216, 1);
         }
         return;
     case 222:
@@ -1059,7 +1059,7 @@ void Youmu::update_slot_28()
             acceleration_y = 0.8f;
             {
                 landing_slide = 0;
-                emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+                emit_effect(63, position_x, position_y, facing, 1);
                 return;
             }
         }
@@ -1071,7 +1071,7 @@ void Youmu::update_slot_28()
         {
             if ( !(sequence_time % 5) )
             {
-                emit_fighter_effect_433cc0(
+                emit_effect(
                     124,
                     (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                     (float)(mt19937_next_u32() % 0xC8) + position_y,
@@ -1093,9 +1093,9 @@ void Youmu::update_slot_28()
             v219 = (unsigned char)facing;
             v194 = position_y + 80.0;
             v269 = (double)(30 * (char)v219) + position_x;
-            emit_fighter_effect_433cc0(125, v269, v194, v219, 1);
+            emit_effect(125, v269, v194, v219, 1);
             v270 = position_y + 80.0;
-            emit_fighter_effect_433cc0(126, position_x, v270, facing, 1);
+            emit_effect(126, position_x, v270, facing, 1);
             dispatch_indexed_event_member(0x1Fu);
         }
         return;
@@ -1112,7 +1112,7 @@ void Youmu::update_slot_28()
         }
         if ( !(unsigned char)is_y_at_or_below_stage_surface(this) && !(sequence_time % 5) )
         {
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 124,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                 (float)(mt19937_next_u32() % 0xC8) + position_y,
@@ -1138,9 +1138,9 @@ void Youmu::update_slot_28()
             velocity_y = 5.0;
             acceleration_y = 0.75;
             v274 = position_y + 80.0;
-            emit_fighter_effect_433cc0(125, position_x, v274, (unsigned char)-(unsigned char)facing, 1);
+            emit_effect(125, position_x, v274, (unsigned char)-(unsigned char)facing, 1);
             v275 = position_y + 80.0;
-            emit_fighter_effect_433cc0(126, position_x, v275, (unsigned char)-(unsigned char)facing, 1);
+            emit_effect(126, position_x, v275, (unsigned char)-(unsigned char)facing, 1);
             dispatch_indexed_event_member(0x1Fu);
         }
         return;
@@ -1157,7 +1157,7 @@ void Youmu::update_slot_28()
         {
             if ( (sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5) )
             {
-                emit_fighter_effect_433cc0(
+                emit_effect(
                     124,
                     (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                     (float)(mt19937_next_u32() % 0xC8) + position_y,
@@ -1175,9 +1175,9 @@ void Youmu::update_slot_28()
                 v222 = (unsigned char)facing;
                 v197 = position_y + 110.0;
                 v279 = (double)(80 * (char)v222) + position_x;
-                emit_fighter_effect_433cc0(125, v279, v197, v222, 1);
+                emit_effect(125, v279, v197, v222, 1);
                 v280 = position_y + 110.0;
-                emit_fighter_effect_433cc0(126, position_x, v280, facing, 1);
+                emit_effect(126, position_x, v280, facing, 1);
                 dispatch_indexed_event_member(0x1Fu);
             }
             if ( sequence_entry(2) )
@@ -1192,7 +1192,7 @@ void Youmu::update_slot_28()
         {
             if ( sequence_index < 3 && !(sequence_time % 5) )
             {
-                emit_fighter_effect_433cc0(
+                emit_effect(
                     124,
                     (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                     (float)(mt19937_next_u32() % 0xC8) + position_y,
@@ -1209,9 +1209,9 @@ void Youmu::update_slot_28()
                     velocity_y = 5.0;
                     acceleration_y = 0.5;
                     v283 = position_y + 120.0;
-                    emit_fighter_effect_433cc0(125, position_x, v283, (unsigned char)-(unsigned char)facing, 1);
+                    emit_effect(125, position_x, v283, (unsigned char)-(unsigned char)facing, 1);
                     v284 = position_y + 120.0;
-                    emit_fighter_effect_433cc0(126, position_x, v284, (unsigned char)-(unsigned char)facing, 1);
+                    emit_effect(126, position_x, v284, (unsigned char)-(unsigned char)facing, 1);
                     dispatch_indexed_event_member(0x1Fu);
                 }
                 if ( sequence_entry(2) )
@@ -1316,7 +1316,7 @@ void Youmu::update_slot_28()
                     v59 = (unsigned char)facing;
                     v199 = position_y + 106.0;
                     v291 = (double)(70 * (char)v59) + position_x;
-                    emit_fighter_effect_433cc0(62, v291, v199, v59, 1);
+                    emit_effect(62, v291, v199, v59, 1);
                 }
                 else
                 {
@@ -1424,7 +1424,7 @@ void Youmu::update_slot_28()
                     v63 = (unsigned char)facing;
                     v200 = position_y + 118.0;
                     v297 = position_x - 95 * (char)v63;
-                    emit_fighter_effect_433cc0(62, v297, v200, v63, 1);
+                    emit_effect(62, v297, v200, v63, 1);
                 }
                 else
                 {
@@ -2215,7 +2215,7 @@ void Youmu::update_slot_28()
         spawn_owned_object_via_manager(810, v147, v158, v175, 1, reinterpret_cast<const unsigned *>(v224), 1);
         attack_state.collision_result = 1;
         dispatch_character_wave_handle(3);
-        emit_fighter_effect_433cc0(127,
+        emit_effect(127,
             position_x,
             position_y,
             (unsigned char)facing,
@@ -2240,7 +2240,7 @@ void Youmu::update_slot_28()
         spawn_owned_object_via_manager(810, v147, v158, v175, 1, reinterpret_cast<const unsigned *>(v224), 1);
         attack_state.collision_result = 1;
         dispatch_character_wave_handle(3);
-        emit_fighter_effect_433cc0(127,
+        emit_effect(127,
             position_x,
             position_y,
             (unsigned char)facing,
@@ -2269,7 +2269,7 @@ void Youmu::update_slot_28()
         spawn_owned_object_via_manager(815, v148, v159, v176, 1, reinterpret_cast<const unsigned *>(v225), 3);
         attack_state.collision_result = 1;
         dispatch_character_wave_handle(7);
-        emit_fighter_effect_433cc0(127,
+        emit_effect(127,
             position_x,
             position_y,
             (unsigned char)facing,
@@ -2298,7 +2298,7 @@ void Youmu::update_slot_28()
         spawn_owned_object_via_manager(815, v148, v159, v176, 1, reinterpret_cast<const unsigned *>(v225), 3);
         attack_state.collision_result = 1;
         dispatch_character_wave_handle(7);
-        emit_fighter_effect_433cc0(127,
+        emit_effect(127,
             position_x,
             position_y,
             (unsigned char)facing,
@@ -2382,7 +2382,7 @@ void Youmu::update_slot_28()
             velocity_x = 15.0;
             velocity_y = 15.0;
             acceleration_y = 0.75;
-            emit_fighter_effect_433cc0(127,
+            emit_effect(127,
                 position_x,
                 position_y,
                 (unsigned char)facing,
@@ -2406,7 +2406,7 @@ void Youmu::update_slot_28()
             velocity_x = 15.0;
             v85 = (unsigned char)facing;
             v331 = (double)(200 * (char)v85) + position_x;
-            emit_fighter_effect_433cc0(128, v331, position_y, v85, -1);
+            emit_effect(128, v331, position_y, v85, -1);
         LABEL_1020:
             if ( !sequence_index )
             {
@@ -2471,7 +2471,7 @@ void Youmu::update_slot_28()
                 velocity_x = 15.0;
                 velocity_y = 17.5;
                 acceleration_y = 0.75;
-                emit_fighter_effect_433cc0(127,
+                emit_effect(127,
                     position_x,
                     position_y,
                     (unsigned char)facing,
@@ -2820,7 +2820,7 @@ void Youmu::update_slot_28()
                     v477[0] = 0.0f; v477[1] = 0.0f; v477[2] = 0.0f;
                     spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(v477), 3);
                     velocity_x = 12.5f;
-                    emit_fighter_effect_433cc0(128,
+                    emit_effect(128,
                         static_cast<float>(100 * facing) + position_x, position_y, facing, -1);
                     dispatch_character_wave_handle(5);
                 }
@@ -2832,7 +2832,7 @@ void Youmu::update_slot_28()
                     v484[0] = 0.0f; v484[1] = 0.0f; v484[2] = 1.0f;
                     spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(v484), 3);
                     velocity_x = 12.5f;
-                    emit_fighter_effect_433cc0(127, position_x, position_y, facing, -1);
+                    emit_effect(127, position_x, position_y, facing, -1);
                     charge_card_gauge(25);
                     dispatch_character_wave_handle(5);
                 }
@@ -2848,7 +2848,7 @@ void Youmu::update_slot_28()
                 if (sequence_index == 2 && !frame_timer) {
                     if (frame_index == 3) {
                         velocity_x = 12.5f; velocity_y = 10.0f; acceleration_y = 0.75f;
-                        emit_fighter_effect_433cc0(127, position_x, position_y, facing, -1);
+                        emit_effect(127, position_x, position_y, facing, -1);
                     }
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
@@ -2870,7 +2870,7 @@ void Youmu::update_slot_28()
                 if (sequence_index == 6 && !frame_timer) {
                     if (frame_index == 3) {
                         velocity_x = 5.0f; velocity_y = 21.0f; acceleration_y = 1.5f;
-                        emit_fighter_effect_433cc0(127, position_x, position_y, facing, -1);
+                        emit_effect(127, position_x, position_y, facing, -1);
                     }
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
@@ -2898,7 +2898,7 @@ void Youmu::update_slot_28()
         if ( !sequence_index )
         {
             if ( frame_index <= 7 && !(sequence_time % 5) && velocity_x > 0.0 )
-                emit_fighter_effect_433cc0(127,
+                emit_effect(127,
                 position_x,
                 position_y,
                 (unsigned char)facing,
@@ -2957,7 +2957,7 @@ void Youmu::update_slot_28()
         if ( !sequence_index )
         {
             if ( frame_index <= 7 && !(sequence_time % 5) && velocity_x > 0.0 )
-                emit_fighter_effect_433cc0(127,
+                emit_effect(127,
                 position_x,
                 position_y,
                 (unsigned char)facing,
@@ -3081,7 +3081,7 @@ void Youmu::update_slot_28()
                     v104 = (unsigned char)facing;
                     v201 = position_y + 107.0;
                     v352 = (double)(20 * (char)v104) + position_x;
-                    emit_fighter_effect_433cc0(115, v352, v201, v104, 1);
+                    emit_effect(115, v352, v201, v104, 1);
                     dispatch_indexed_sequence_window(0, 2, 0x3C);
                     advance_secondary_event_effect_cycle();
                 }
@@ -3090,7 +3090,7 @@ void Youmu::update_slot_28()
                     velocity_x = 30.0;
                     int facing_600 = (unsigned char)facing;
                     v353 = (double)(200 * (char)facing_600) + position_x;
-                    emit_fighter_effect_433cc0(128, v353, position_y, facing_600, -1);
+                    emit_effect(128, v353, position_y, facing_600, -1);
                     center_x = 35.0;
                     center_y = 70.0;
                     dispatch_character_wave_handle(0x32u);
@@ -3161,7 +3161,7 @@ void Youmu::update_slot_28()
                 v110 = (unsigned char)facing;
                 v202 = position_y + 87.0;
                 v358 = (double)(63 * (char)v110) + position_x;
-                emit_fighter_effect_433cc0(115, v358, v202, v110, 1);
+                emit_effect(115, v358, v202, v110, 1);
                 dispatch_indexed_sequence_window(0, 3, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
@@ -3236,7 +3236,7 @@ void Youmu::update_slot_28()
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(0x17u);
                 v380 = position_y + 100.0;
-                emit_fighter_effect_433cc0(115, position_x, v380, facing, 1);
+                emit_effect(115, position_x, v380, facing, 1);
                 dispatch_indexed_sequence_window(0, 2, 0x3C);
                 advance_secondary_event_effect_cycle();
                 dispatch_character_wave_handle(0x36u);
@@ -3349,7 +3349,7 @@ void Youmu::update_slot_28()
                         v116 = (unsigned char)facing;
                         v204 = position_y + 107.0;
                         v386 = (double)(20 * (char)v116) + position_x;
-                        emit_fighter_effect_433cc0(115, v386, v204, v116, 1);
+                        emit_effect(115, v386, v204, v116, 1);
                         dispatch_indexed_sequence_window(0, 5, 0x3C);
                         advance_secondary_event_effect_cycle();
                     }
@@ -3359,7 +3359,7 @@ void Youmu::update_slot_28()
                         {
                             velocity_x = 40.0;
                             v387 = (double)(200 * facing) + position_x;
-                            emit_fighter_effect_433cc0(128, v387, position_y, facing, -1);
+                            emit_effect(128, v387, position_y, facing, -1);
                             center_x = 35.0;
                             center_y = 70.0;
                         }
@@ -3523,7 +3523,7 @@ void Youmu::update_slot_28()
                 v129 = (unsigned char)facing;
                 v205 = position_y + 87.0;
                 v399 = (double)(63 * (char)v129) + position_x;
-                emit_fighter_effect_433cc0(115, v399, v205, v129, 1);
+                emit_effect(115, v399, v205, v129, 1);
                 dispatch_indexed_sequence_window(0, 4, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
@@ -3604,7 +3604,7 @@ void Youmu::update_slot_28()
                         pending_time_stop = 40;
                         dispatch_indexed_event_member(0x17u);
                         v402 = position_y + 100.0;
-                        emit_fighter_effect_433cc0(115, position_x, v402, facing, 1);
+                        emit_effect(115, position_x, v402, facing, 1);
                         dispatch_indexed_sequence_window(0, 2, 0x3C);
                         advance_secondary_event_effect_cycle();
                         dispatch_character_wave_handle(0x36u);
@@ -3707,7 +3707,7 @@ void Youmu::update_slot_28()
                 v134 = (unsigned char)facing;
                 v208 = position_y + 107.0;
                 v410 = (double)(20 * (char)v134) + position_x;
-                emit_fighter_effect_433cc0(115, v410, v208, v134, 1);
+                emit_effect(115, v410, v208, v134, 1);
                 dispatch_indexed_sequence_window(0, 3, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
@@ -3719,7 +3719,7 @@ void Youmu::update_slot_28()
                     velocity_x = 30.0;
                     v135 = (unsigned char)facing;
                     v411 = (double)(200 * (char)v135) + position_x;
-                    emit_fighter_effect_433cc0(128, v411, position_y, v135, -1);
+                    emit_effect(128, v411, position_y, v135, -1);
                     center_x = 35.0;
                     center_y = 70.0;
                 }
@@ -3773,7 +3773,7 @@ void Youmu::update_slot_28()
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(0x17u);
                 v412 = position_y + 90.0;
-                emit_fighter_effect_433cc0(115, position_x, v412, facing, 1);
+                emit_effect(115, position_x, v412, facing, 1);
                 dispatch_indexed_sequence_window(0, 4, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
@@ -3799,14 +3799,14 @@ void Youmu::update_slot_28()
         {
             dispatch_indexed_event_member(0x37u);
             v415 = position_y + 100.0;
-            emit_fighter_effect_433cc0(140, position_x, v415, facing, 1);
+            emit_effect(140, position_x, v415, facing, 1);
             v416 = position_y + 100.0;
-            emit_fighter_effect_433cc0(140, position_x, v416, facing, 1);
+            emit_effect(140, position_x, v416, facing, 1);
             v417 = position_y + 100.0;
-            emit_fighter_effect_433cc0(140, position_x, v417, facing, 1);
+            emit_effect(140, position_x, v417, facing, 1);
             v418 = position_y + 100.0;
-            emit_fighter_effect_433cc0(141, position_x, v418, facing, -1);
-            emit_fighter_effect_433cc0(142,
+            emit_effect(141, position_x, v418, facing, -1);
+            emit_effect(142,
                 position_x,
                 position_y,
                 (unsigned char)facing,
@@ -4002,7 +4002,7 @@ void Youmu::update_slot_28()
             goto LABEL_1683;
         velocity_x = 30.0;
         v428 = (double)(200 * facing) + position_x;
-        emit_fighter_effect_433cc0(128, v428, position_y, facing, -1);
+        emit_effect(128, v428, position_y, facing, -1);
         center_x = 35.0;
         center_y = 70.0;
         dispatch_character_wave_handle(0x32u);
@@ -4098,7 +4098,7 @@ void Youmu::update_slot_28()
             velocity_x = 30.0;
             v226 = (unsigned char)facing;
             v432 = (double)(200 * (char)v226) + position_x;
-            emit_fighter_effect_433cc0(128, v432, position_y, v226, -1);
+            emit_effect(128, v432, position_y, v226, -1);
             center_x = 35.0;
             center_y = 70.0;
             dispatch_character_wave_handle(0x32u);

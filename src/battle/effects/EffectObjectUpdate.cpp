@@ -8,7 +8,7 @@ extern short g_weather_timer;
 // Pointer-only EffectObject runtime view; never instantiated or allocated.
 struct EffectObjectUpdateView : EffectObjectState {
     void update_659aa0();
-    void emit_fighter_effect_433cc0(int id, float x, float y, int facing, int layer);
+    void emit_effect(int id, float x, float y, int facing, int layer);
     void dispatch_indexed_event_member(unsigned id);
     unsigned char advance_frame_and_dispatch();
 };
@@ -17,7 +17,7 @@ struct EffectObjectMotionView { void set_components(float angle, float magnitude
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define RF(n) static_cast<float>(R(n))
 #define MT(n) (mt19937_next_u32() % (n##u))
-#define EMIT(id,layer) emit_fighter_effect_433cc0(id,position_x,position_y,static_cast<unsigned char>(facing),layer)
+#define EMIT(id,layer) emit_effect(id,position_x,position_y,static_cast<unsigned char>(facing),layer)
 #define BURST(count,id) { for (int repeat=count; repeat!=0; --repeat) { EMIT(id,1); } }
 #define PAIRS(count) { for (int repeat=count; repeat!=0; --repeat) { EMIT(102,1); EMIT(103,1); } }
 #define FINISH { if (advance_frame_and_dispatch()) --active; return; }

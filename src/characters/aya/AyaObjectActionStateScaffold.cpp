@@ -1063,12 +1063,12 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             if (velocity_x < 1.0f)
                 motion_core()->component_f0 = 1.0f;
             if (!(sequence_time % 10)) {
-                effect_emitter()->emit_fighter_effect_433cc0(
+                effect_emitter()->emit_effect(
                     129, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1);
             }
             if (sequence_time % 10 == 5) {
-                effect_emitter()->emit_fighter_effect_433cc0(
+                effect_emitter()->emit_effect(
                     129, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(-sprite_state.facing), 1);
             }
@@ -1108,7 +1108,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             int const facing_offset =
                 100 * static_cast<signed char>(sprite_state.facing);
             if (!(sequence_time % 10)) {
-                effect_emitter()->emit_fighter_effect_433cc0(
+                effect_emitter()->emit_effect(
                     129,
                     static_cast<float>(
                         static_cast<double>(sprite_state.position_x) - facing_offset),
@@ -1116,7 +1116,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                     static_cast<unsigned char>(sprite_state.facing), 1);
             }
             if (sequence_time % 10 == 5) {
-                effect_emitter()->emit_fighter_effect_433cc0(
+                effect_emitter()->emit_effect(
                     129,
                     static_cast<float>(
                         static_cast<double>(sprite_state.position_x) + facing_offset),
@@ -1319,7 +1319,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
     case 855:
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
-                effect_emitter()->emit_fighter_effect_433cc0(
+                effect_emitter()->emit_effect(
                     127, sprite_state.position_x, 0.0f,
                     static_cast<unsigned char>(sprite_state.facing), -1);
             }

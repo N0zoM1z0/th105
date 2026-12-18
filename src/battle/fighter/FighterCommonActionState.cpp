@@ -1000,7 +1000,7 @@ LABEL_357:
           set_action(0);
         if ( sequence_time == 20 )
         {
-          emit_fighter_effect_433cc0(70, position_x, position_y, static_cast<unsigned char>(facing), 1);
+          emit_effect(70, position_x, position_y, static_cast<unsigned char>(facing), 1);
           if ( g_weather == 16 )
           {
             g_weather_timer = 999;
@@ -1014,9 +1014,9 @@ LABEL_357:
           dispatch_indexed_sequence_window(0, 1, 60);
         }
         if ( sequence_time >= 20 && !(sequence_time % 7) )
-          emit_fighter_effect_433cc0(135, position_x, position_y, static_cast<unsigned char>(facing), -1);
+          emit_effect(135, position_x, position_y, static_cast<unsigned char>(facing), -1);
         if ( sequence_time >= 20 && !(sequence_time % 5) )
-          emit_fighter_effect_433cc0(
+          emit_effect(
               136,
               static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))
                   + position_x - 100.0,
@@ -1031,9 +1031,9 @@ LABEL_357:
           v45 = sequence_time % 15;
           card_gauge += 15;
           if ( !v45 )
-            emit_fighter_effect_433cc0(153, position_x, position_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(153, position_x, position_y, static_cast<unsigned char>(facing), 1);
           if ( !(sequence_time % 10) )
-            emit_fighter_effect_433cc0(152, position_x, position_y, static_cast<unsigned char>(facing), -1);
+            emit_effect(152, position_x, position_y, static_cast<unsigned char>(facing), -1);
           if (sequence_time >= 67) {
             next_sequence_block();
             return;
@@ -1071,9 +1071,9 @@ LABEL_357:
           }
         }
         if ( !(sequence_time % 15) )
-          emit_fighter_effect_433cc0(155, position_x, position_y, static_cast<unsigned char>(facing), 1);
+          emit_effect(155, position_x, position_y, static_cast<unsigned char>(facing), 1);
         if ( !(sequence_time % 10) )
-          emit_fighter_effect_433cc0(154, position_x, position_y, static_cast<unsigned char>(facing), -1);
+          emit_effect(154, position_x, position_y, static_cast<unsigned char>(facing), -1);
         if ( sequence_time >= 20 )
         {
 LABEL_444:
@@ -1225,7 +1225,7 @@ LABEL_522:
             v53 = position_y;
             work_short_4 = 0;
             v65 = v53;
-            emit_fighter_effect_433cc0(63, position_x, v65, v52, 1);
+            emit_effect(63, position_x, v65, v52, 1);
           }
         }
         break;

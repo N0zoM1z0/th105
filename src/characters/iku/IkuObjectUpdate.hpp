@@ -123,7 +123,7 @@ public:
     void set_secondary_flags(unsigned char a, unsigned char b);
     void set_secondary_alpha(unsigned char alpha);
     void *position_relative(int x, int y);
-    void emit_fighter_effect_433cc0(int action, float x, float y, int facing, int layer);
+    void emit_effect(int action, float x, float y, int facing, int layer);
     void publish_bounds(int a, int b, int c, int d, short e, short f, short g);
 
     unsigned char pad_338[0x8];

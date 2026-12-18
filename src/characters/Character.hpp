@@ -181,12 +181,6 @@ public:
     void consume_spirit(short amount, int floor_value);
     void add_card_gauge(short amount);
     void reduce_card_gauge(short amount);
-    void emit_fighter_effect_433cc0(
-        short effect_code,
-        float x,
-        float y,
-        unsigned char direction,
-        int trailing_value);
     void advance_fighter_sequence_55c();
     void finalize_sequence_entry_45bb10(int index);
     void reset_for_roster(Character *other);

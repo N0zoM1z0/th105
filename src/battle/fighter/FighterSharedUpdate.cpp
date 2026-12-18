@@ -14,7 +14,7 @@ float __fastcall stage_surface_height_at_x(FighterSharedUpdateView *fighter);
 struct FighterSharedUpdateView {
     void finalize_sequence_entry_45bb10(int sequence);
     void publish_texture_state(signed char texture_index, short duration);
-    void emit_fighter_effect_433cc0(
+    void emit_effect(
         int effect_id, float x, float y, int direction, int arg5);
     int spawn_owned_object_via_manager(
         int object_id, float x, float y, int direction,
@@ -132,13 +132,13 @@ void FighterSharedUpdateView::update_shared_state_slot()
             health = max_health;
 
         if (gate_4b4 % 15 == 0) {
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 151, position_x, position_y, facing, 1);
         }
         if (gate_4b4 % 10 == 0) {
             const double y = position_y;
             if (stage_surface_height_at_x(this) >= y) {
-                emit_fighter_effect_433cc0(
+                emit_effect(
                     150, position_x, position_y, facing, -1);
             }
         }
@@ -160,10 +160,10 @@ void FighterSharedUpdateView::update_shared_state_slot()
 
     if (limit >= 100 && limit_effect_shown == 0) {
         const float effect_y_112 = static_cast<float>(position_y + 100.0);
-        emit_fighter_effect_433cc0(
+        emit_effect(
             112, position_x, effect_y_112, facing, -1);
         const float effect_y_137 = static_cast<float>(position_y + 100.0);
-        emit_fighter_effect_433cc0(
+        emit_effect(
             137, position_x, effect_y_137, facing, -1);
         limit_effect_shown = 1;
     }

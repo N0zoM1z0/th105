@@ -64,14 +64,14 @@ void Yukari::finalize_action()
     case 76:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
-            emit_fighter_effect_433cc0(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+            emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
         ++work_short_0;
         attack_state.hit_stop = 5;
         default_center_x = 0;
         default_center_y = 85;
-        emit_fighter_effect_433cc0(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        emit_fighter_effect_433cc0(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         center_x = default_center_x;
         center_y = default_center_y;
         velocity_x = 0;
@@ -96,7 +96,7 @@ void Yukari::finalize_action()
     case 78:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
-            emit_fighter_effect_433cc0(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+            emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
         ++work_short_0;
         velocity_x = 0;
@@ -104,21 +104,21 @@ void Yukari::finalize_action()
         acceleration_y = 0;
         publish_battle_layout_scalar(4.0f);
         dispatch_indexed_event_member(22);
-        emit_fighter_effect_433cc0(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        emit_fighter_effect_433cc0(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         rotation_z = 0;
         return;
 
     case 89:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
-            emit_fighter_effect_433cc0(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+            emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
         if (word_7a4 == 0) {
             word_7a4 = 1;
             spawn_owned_object_via_manager(999, position_x, position_y, static_cast<unsigned char>(facing), 1, 0, 0);
         }
-        emit_fighter_effect_433cc0(58, position_x, 0, static_cast<unsigned char>(facing), -1);
+        emit_effect(58, position_x, 0, static_cast<unsigned char>(facing), -1);
         rotation_z = 0;
         return;
 

@@ -415,7 +415,7 @@ __forceinline void Iku::opening_brake(double amount, bool clear_motion)
 
 __forceinline void Iku::opening_periodic_effect(bool reverse)
 {
-        emit_fighter_effect_433cc0(124,
+        emit_effect(124,
             static_cast<float>((static_cast<double>(position_x) + 50.0) - static_cast<float>(mt19937_next_u32() % 100U)),
             static_cast<float>(mt19937_next_u32() % 200U) + position_y,
             reverse ? static_cast<unsigned char>(reverse_facing()) : static_cast<unsigned char>(facing),
@@ -424,11 +424,11 @@ __forceinline void Iku::opening_periodic_effect(bool reverse)
 
 __forceinline void Iku::opening_effect_pair(bool reverse, bool ahead, double height)
 {
-        emit_fighter_effect_433cc0(125,
+        emit_effect(125,
             ahead ? static_cast<float>(signed_facing() * 80) + position_x : position_x,
             static_cast<float>(position_y + height),
             reverse ? static_cast<unsigned char>(reverse_facing()) : static_cast<unsigned char>(facing), 1);
-        emit_fighter_effect_433cc0(126, position_x, static_cast<float>(position_y + height),
+        emit_effect(126, position_x, static_cast<float>(position_y + height),
             reverse ? static_cast<unsigned char>(reverse_facing()) : static_cast<unsigned char>(facing), 1);
         dispatch_indexed_event_member(31);
     }
@@ -803,7 +803,7 @@ void Iku::update_slot_28()
             velocity_x = 0.0f;
             velocity_y = 18.5f;
             acceleration_y = 0.5f; landing_slide = 0;
-            emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+            emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
     }
@@ -825,7 +825,7 @@ void Iku::update_slot_28()
             velocity_x = 7.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f; landing_slide = 0;
-            emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+            emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
     }
@@ -847,7 +847,7 @@ void Iku::update_slot_28()
             velocity_x = ((-7.0f));
             velocity_y = 15.0f;
             acceleration_y = 0.5f; landing_slide = 0;
-            emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+            emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
     }
@@ -869,7 +869,7 @@ void Iku::update_slot_28()
             velocity_x = (((2.0f)));
             velocity_y = 17.5f;
             acceleration_y = 0.5f; landing_slide = 0;
-            emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+            emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
     }
@@ -891,7 +891,7 @@ void Iku::update_slot_28()
             velocity_x = (((8.0f)));
             velocity_y = 15.0f;
             acceleration_y = 0.5f; landing_slide = 0;
-            emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+            emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
     }
@@ -1013,7 +1013,7 @@ void Iku::update_slot_28()
             velocity_x = 0.0f;
             velocity_y = 18.5f;
             acceleration_y = 0.5f; landing_slide = 0;
-            emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+            emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
     }
@@ -1035,7 +1035,7 @@ void Iku::update_slot_28()
             velocity_x = 7.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f; landing_slide = 0;
-            emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+            emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
     }
@@ -1057,7 +1057,7 @@ void Iku::update_slot_28()
             velocity_x = ((-7.0f));
             velocity_y = 15.0f;
             acceleration_y = 0.5f; landing_slide = 0;
-            emit_fighter_effect_433cc0(63, position_x, position_y, facing, 1);
+            emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
     }
@@ -1229,7 +1229,7 @@ void Iku::update_slot_28()
                     if (middle_frame(5)) {
                         if (work_flag_0) {
                             next_sequence_block();
-                            emit_fighter_effect_433cc0(62, position_x, static_cast<float>(position_y + 150.0), facing, 1);
+                            emit_effect(62, position_x, static_cast<float>(position_y + 150.0), facing, 1);
                             return;
                         }
                         velocity_x = 11.0f;
@@ -1286,7 +1286,7 @@ void Iku::update_slot_28()
                 if (sequence_index == 0) {
                     if (middle_frame(3) && work_flag_0 == 1) {
                         next_sequence_block();
-                        emit_fighter_effect_433cc0(62, static_cast<float>(signed_facing() * 11) + position_x,
+                        emit_effect(62, static_cast<float>(signed_facing() * 11) + position_x,
                             static_cast<float>(position_y + 88.0), facing, 1);
                         return;
                     }
@@ -1491,7 +1491,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
-                emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 112.0), facing, 1);
+                emit_effect(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 112.0), facing, 1);
                 next_sequence_block();
             }
             if (middle_frame(7)) {
@@ -1519,7 +1519,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
-                emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 112.0), facing, 1);
+                emit_effect(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 112.0), facing, 1);
                 next_sequence_block();
             }
             if (middle_frame(7)) {
@@ -1547,7 +1547,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) { set_action(2); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
-                emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 70.0), facing, 1);
+                emit_effect(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 70.0), facing, 1);
                 next_sequence_block();
             }
             if (middle_frame(7)) {
@@ -1582,7 +1582,7 @@ void Iku::update_slot_28()
         if (sequence_entry(2)) { set_action(9); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
-                emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 135.0), facing, 1);
+                emit_effect(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 135.0), facing, 1);
                 next_sequence_block();
             }
             if (middle_frame(7)) {
@@ -1619,7 +1619,7 @@ void Iku::update_slot_28()
         if (sequence_entry(2)) { set_action(9); return; }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
-                emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 135.0), facing, 1);
+                emit_effect(62, position_x - static_cast<float>(signed_facing() * 30), static_cast<float>(position_y + 135.0), facing, 1);
                 next_sequence_block();
             }
             if (middle_frame(7)) {
@@ -1685,7 +1685,7 @@ void Iku::update_slot_28()
                 if (frame_timer == 0) {
                     if (frame_index == (5) && work_flag_0) {
                         float x = (position_x);
-                        emit_fighter_effect_433cc0(62, x,
+                        emit_effect(62, x,
                             static_cast<float>(position_y + ((160.0))), facing, 1);
                         next_sequence_block();
                     }
@@ -1729,7 +1729,7 @@ void Iku::update_slot_28()
                 if (frame_timer == 0) {
                     if (frame_index == (5) && work_flag_0) {
                         float x = (position_x);
-                        emit_fighter_effect_433cc0(62, x,
+                        emit_effect(62, x,
                             static_cast<float>(position_y + ((160.0))), facing, 1);
                         next_sequence_block();
                     }
@@ -1792,7 +1792,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
-                    emit_fighter_effect_433cc0(62, position_x,
+                    emit_effect(62, position_x,
                         static_cast<float>(position_y + 155.0), facing, 1);
                     next_sequence_block();
                 }
@@ -1841,7 +1841,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
-                    emit_fighter_effect_433cc0(62, position_x,
+                    emit_effect(62, position_x,
                         static_cast<float>(position_y + 155.0), facing, 1);
                     next_sequence_block();
                 }
@@ -1884,7 +1884,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 3 && work_flag_0) {
-                    emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 47), static_cast<float>(position_y + 132.0), facing, 1); next_sequence_block(); return;
+                    emit_effect(62, position_x - static_cast<float>(signed_facing() * 47), static_cast<float>(position_y + 132.0), facing, 1); next_sequence_block(); return;
                 }
                 if (middle_frame(4)) {
                         middle_cost(60, 50);
@@ -1932,7 +1932,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 3 && work_flag_0) {
-                    emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 47), static_cast<float>(position_y + 132.0), facing, 1); next_sequence_block(); return;
+                    emit_effect(62, position_x - static_cast<float>(signed_facing() * 47), static_cast<float>(position_y + 132.0), facing, 1); next_sequence_block(); return;
                 }
                 if (middle_frame(4)) {
                         middle_cost(60, 50);
@@ -2032,7 +2032,7 @@ void Iku::update_slot_28()
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 7 && work_flag_0 == 1) {
                     next_sequence_block();
-                    emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 41),
+                    emit_effect(62, position_x - static_cast<float>(signed_facing() * 41),
                         static_cast<float>(position_y + 192.0), facing, 1); return;
                 }
                 if (frame_timer == 0 && frame_index == 10) {
@@ -2061,7 +2061,7 @@ void Iku::update_slot_28()
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 7 && work_flag_0 == 1) {
                     next_sequence_block();
-                    emit_fighter_effect_433cc0(62, position_x - static_cast<float>(signed_facing() * 41),
+                    emit_effect(62, position_x - static_cast<float>(signed_facing() * 41),
                         static_cast<float>(position_y + 192.0), facing, 1); return;
                 }
                 if (frame_timer == 0 && frame_index == 10) {
@@ -2396,7 +2396,7 @@ void Iku::update_slot_28()
 
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
-                emit_fighter_effect_433cc0(62, position_x, static_cast<float>(position_y + 150.0), facing, 1); next_sequence_block(); return;
+                emit_effect(62, position_x, static_cast<float>(position_y + 150.0), facing, 1); next_sequence_block(); return;
             }
             if (frame_timer == 0 && frame_index == 6)
                 start_object818_emission(false);
@@ -2438,7 +2438,7 @@ void Iku::update_slot_28()
 
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
-                emit_fighter_effect_433cc0(62, position_x, static_cast<float>(position_y + 150.0), facing, 1); next_sequence_block(); return;
+                emit_effect(62, position_x, static_cast<float>(position_y + 150.0), facing, 1); next_sequence_block(); return;
             }
             if (frame_timer == 0 && frame_index == 6)
                 start_object818_emission(true);
@@ -2490,7 +2490,7 @@ void Iku::update_slot_28()
 
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
-                emit_fighter_effect_433cc0(62, position_x, static_cast<float>(position_y + 150.0), facing, 1); next_sequence_block(); return;
+                emit_effect(62, position_x, static_cast<float>(position_y + 150.0), facing, 1); next_sequence_block(); return;
             }
             if (frame_timer == 0 && frame_index == 6)
                 start_object818_emission(false);
@@ -2546,7 +2546,7 @@ void Iku::update_slot_28()
 
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
-                emit_fighter_effect_433cc0(62, position_x, static_cast<float>(position_y + 150.0), facing, 1); next_sequence_block(); return;
+                emit_effect(62, position_x, static_cast<float>(position_y + 150.0), facing, 1); next_sequence_block(); return;
             }
             if (frame_timer == 0 && frame_index == 6)
                 start_object818_emission(true);
@@ -2681,7 +2681,7 @@ void Iku::update_slot_28()
             return;
         if (frame_index == 4) {
             begin_spell_effect();
-            emit_fighter_effect_433cc0(115, position_x,
+            emit_effect(115, position_x,
                 static_cast<float>(position_y + 155.0), facing, 1);
             finish_spell_effect(1);
         }
@@ -2720,7 +2720,7 @@ void Iku::update_slot_28()
             return;
         if (frame_index == 4) {
             begin_spell_effect();
-            emit_fighter_effect_433cc0(115, position_x - static_cast<float>(signed_facing() * 40),
+            emit_effect(115, position_x - static_cast<float>(signed_facing() * 40),
                 static_cast<float>(position_y + 190.0), facing, 1);
             finish_spell_effect(3);
         }
@@ -2756,7 +2756,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 4) {
                 begin_spell_effect();
-                emit_fighter_effect_433cc0(115, static_cast<float>(signed_facing() * 58) + position_x,
+                emit_effect(115, static_cast<float>(signed_facing() * 58) + position_x,
                     static_cast<float>(position_y + 85.0), facing, 1);
                 finish_spell_effect(3);
             }
@@ -2819,7 +2819,7 @@ void Iku::update_slot_28()
             return;
         if (frame_index == 4) {
             begin_spell_effect();
-            emit_fighter_effect_433cc0(115, static_cast<float>(signed_facing() * 60) + position_x,
+            emit_effect(115, static_cast<float>(signed_facing() * 60) + position_x,
                 static_cast<float>(position_y + 85.0), facing, 1);
             finish_spell_effect(3);
         }
@@ -2844,7 +2844,7 @@ void Iku::update_slot_28()
             return;
         if (frame_index == 4) {
             begin_spell_effect();
-            emit_fighter_effect_433cc0(115, position_x,
+            emit_effect(115, position_x,
                 static_cast<float>(position_y + 155.0), facing, 1);
             finish_spell_effect(2);
         }
@@ -2865,7 +2865,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 5) {
                 begin_spell_effect();
-                emit_fighter_effect_433cc0(115, static_cast<float>(signed_facing() * 12) + position_x,
+                emit_effect(115, static_cast<float>(signed_facing() * 12) + position_x,
                     static_cast<float>(position_y + 138.0), facing, 1);
                 finish_spell_effect(4);
             }
@@ -2900,7 +2900,7 @@ void Iku::update_slot_28()
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
             begin_spell_effect();
-            emit_fighter_effect_433cc0(115, position_x - static_cast<float>(signed_facing() * 20),
+            emit_effect(115, position_x - static_cast<float>(signed_facing() * 20),
                 static_cast<float>(position_y + 180.0), facing, 1);
             finish_spell_effect(3);
         }
@@ -2924,7 +2924,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 3) {
                 begin_spell_effect();
-                emit_fighter_effect_433cc0(115, position_x - static_cast<float>(signed_facing() * 20),
+                emit_effect(115, position_x - static_cast<float>(signed_facing() * 20),
                     static_cast<float>(position_y + 180.0), facing, 1);
                 finish_spell_effect(5);
             }
@@ -2958,7 +2958,7 @@ void Iku::update_slot_28()
         if (sequence_index != 0 || frame_timer != 0) return;
         if (frame_index == 4) {
             begin_effect();
-            emit_fighter_effect_433cc0(115, position_x,
+            emit_effect(115, position_x,
                 static_cast<float>(position_y + 160.0), facing, 1);
             finish_effect(1);
         }
@@ -2988,7 +2988,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 3) {
                 begin_effect();
-                emit_fighter_effect_433cc0(115, position_x - static_cast<float>(signed_facing() * 20),
+                emit_effect(115, position_x - static_cast<float>(signed_facing() * 20),
                     static_cast<float>(position_y + 180.0), facing, 1);
                 finish_effect(5);
             }
@@ -3006,11 +3006,11 @@ void Iku::update_slot_28()
         advance_or_action(0);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 9) {
             dispatch_indexed_event_member(55);
-            emit_fighter_effect_433cc0(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
-            emit_fighter_effect_433cc0(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
-            emit_fighter_effect_433cc0(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
-            emit_fighter_effect_433cc0(141, position_x, static_cast<float>(position_y + 100.0), facing, -1);
-            emit_fighter_effect_433cc0(142, position_x, position_y, facing, -1);
+            emit_effect(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
+            emit_effect(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
+            emit_effect(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
+            emit_effect(141, position_x, static_cast<float>(position_y + 100.0), facing, -1);
+            emit_effect(142, position_x, position_y, facing, -1);
         }
         return;
     }

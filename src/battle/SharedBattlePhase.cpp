@@ -15,16 +15,6 @@ struct InfoManagerPhaseView {
     InfoManagerPhaseCallback *vtable;
 };
 
-void Character::emit_fighter_effect_433cc0(
-    short effect_code,
-    float x,
-    float y,
-    unsigned char direction,
-    int trailing_value)
-{
-    g_effect_sink->emit_effect(
-        effect_code, x, y, direction, trailing_value, this);
-}
 
 void SharedBattlePhaseController::run_shared_battle_phase_sequence()
 {
@@ -57,3 +47,14 @@ void CBattleManagerBase::render_battle()
 }
 
 } // namespace th105
+
+void AttackObject::emit_effect(
+    short effect_code,
+    float x,
+    float y,
+    unsigned char direction,
+    int trailing_value)
+{
+    th105::g_effect_sink->emit_effect(
+        effect_code, x, y, direction, trailing_value, this);
+}

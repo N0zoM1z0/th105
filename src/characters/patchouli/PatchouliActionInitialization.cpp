@@ -392,7 +392,7 @@ void Patchouli::finalize_action()
         return;
 
     case 690: {
-        emit_fighter_effect_433cc0(71, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(71, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_4 = (*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55c))[0].record_id_00;
@@ -565,7 +565,7 @@ void Patchouli::finalize_action()
             skill_card_levels[2][1] = -1;
             break;
         }
-        emit_fighter_effect_433cc0(static_cast<short>(reinterpret_cast<signed char *>(this)[0x5c0 + card] + 130), position_x, position_y, 1, 1);
+        emit_effect(static_cast<short>(reinterpret_cast<signed char *>(this)[0x5c0 + card] + 130), position_x, position_y, 1, 1);
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
     }

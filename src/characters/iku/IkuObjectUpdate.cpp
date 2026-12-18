@@ -362,7 +362,7 @@ void IkuObjectUpdateView::update_action_state()
             {
                 if (owner_character->current_action > 49 && owner_character->current_action < 150) {
                     for (int n = 0; n < 30; ++n) {
-                        emit_fighter_effect_433cc0(201, static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)-15))+position_x), static_cast<float>(facing*n*30+position_y+RND(15)), static_cast<unsigned char>(facing), 1);
+                        emit_effect(201, static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)-15))+position_x), static_cast<float>(facing*n*30+position_y+RND(15)), static_cast<unsigned char>(facing), 1);
                     }
                     {
                         retire();

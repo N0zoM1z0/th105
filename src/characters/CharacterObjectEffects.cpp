@@ -241,7 +241,7 @@ unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_stat
     if (effect_200_count > 0) {
         int count = effect_200_count;
         do {
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 200,
                 position_x,
                 position_y,
@@ -252,7 +252,7 @@ unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_stat
     if (effect_201_count > 0) {
         int count = effect_201_count;
         do {
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 201,
                 position_x,
                 position_y,

@@ -24,7 +24,7 @@ __forceinline void Tenshi::idle_motion()
 __forceinline void Tenshi::dash_dust(bool reverse)
 {
         double base=position_x+50.0;
-        emit_fighter_effect_433cc0(124,
+        emit_effect(124,
             static_cast<float>(base-static_cast<float>(tenshi_random_u32()%100u)),
             static_cast<float>(static_cast<float>(tenshi_random_u32()%200u)+position_y),
             reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
@@ -32,9 +32,9 @@ __forceinline void Tenshi::dash_dust(bool reverse)
 
 __forceinline void Tenshi::dash_effects(bool reverse,double height,bool ahead)
 {
-        emit_fighter_effect_433cc0(125,ahead?80*static_cast<signed char>(reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing))+position_x:position_x,
+        emit_effect(125,ahead?80*static_cast<signed char>(reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing))+position_x:position_x,
                position_y+height,reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(126,position_x,position_y+height,
+        emit_effect(126,position_x,position_y+height,
                reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
         dispatch_indexed_event_member(31);
     }
@@ -123,7 +123,7 @@ __forceinline void Tenshi::dash825()
 __forceinline void Tenshi::spell_flash(int xoff,double yoff,int outcome)
 {
         pending_time_stop=40;dispatch_indexed_event_member(23);
-        emit_fighter_effect_433cc0(115,xoff==0?position_x:(xoff<0?position_x-static_cast<float>(-xoff*facing):
+        emit_effect(115,xoff==0?position_x:(xoff<0?position_x-static_cast<float>(-xoff*facing):
                     xoff*facing+position_x),
                position_y+yoff,static_cast<unsigned char>(facing),1);
         dispatch_indexed_sequence_window(0,outcome,60);advance_secondary_event_effect_cycle();
@@ -147,8 +147,8 @@ __forceinline void Tenshi::burst_payload(float *p,float count,double step,int xo
 
 __forceinline void Tenshi::effect127_pair()
 {
-        emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
-        emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
+        emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+        emit_effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
     }
 
 __forceinline short Tenshi::card()
@@ -417,7 +417,7 @@ case 208: {
         {
             velocity_x=0.0f;velocity_y=22.5f;acceleration_y=0.85f;
             landing_slide=0;
-            emit_fighter_effect_433cc0(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
         }
 
         return;
@@ -436,7 +436,7 @@ case 209: {
         {
             velocity_x=10.0f;velocity_y=18.0f;acceleration_y=0.85f;
             landing_slide=0;
-            emit_fighter_effect_433cc0(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
         }
 
         return;
@@ -455,7 +455,7 @@ case 210: {
         {
             velocity_x=-10.0f;velocity_y=18.0f;acceleration_y=0.85f;
             landing_slide=0;
-            emit_fighter_effect_433cc0(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
         }
 
         return;
@@ -474,7 +474,7 @@ case 211: {
         {
             velocity_x=3.0f;velocity_y=22.5f;acceleration_y=0.85f;
             landing_slide=0;
-            emit_fighter_effect_433cc0(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
         }
 
         return;
@@ -493,7 +493,7 @@ case 212: {
         {
             velocity_x=10.0f;velocity_y=16.0f;acceleration_y=0.7f;
             landing_slide=0;
-            emit_fighter_effect_433cc0(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
         }
 
         return;
@@ -546,7 +546,7 @@ case 212: {
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                     if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                     if (sequence_time % 5 == 1) {
-                        emit_fighter_effect_433cc0(125,                         tenshi_cosine(work_float_1) * 100.0 * facing + position_x,                         tenshi_sine(work_float_1) * 100.0 + position_y + 100.0,                         facing, 1);
+                        emit_effect(125,                         tenshi_cosine(work_float_1) * 100.0 * facing + position_x,                         tenshi_sine(work_float_1) * 100.0 + position_y + 100.0,                         facing, 1);
                     }
                     if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                         if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
@@ -622,7 +622,7 @@ case 220: {
         if(ENTRY(1)) {
             velocity_x=0.0f;velocity_y=22.5f;acceleration_y=0.85f;
             landing_slide=0;
-            emit_fighter_effect_433cc0(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
         }
 
         return;
@@ -640,7 +640,7 @@ case 221: {
         if(ENTRY(1)) {
             velocity_x=10.0f;velocity_y=18.0f;acceleration_y=0.85f;
             landing_slide=0;
-            emit_fighter_effect_433cc0(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
         }
 
         return;
@@ -658,7 +658,7 @@ case 222: {
         if(ENTRY(1)) {
             velocity_x=-10.0f;velocity_y=18.0f;acceleration_y=0.85f;
             landing_slide=0;
-            emit_fighter_effect_433cc0(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
         }
 
         return;
@@ -741,7 +741,7 @@ case 302:
             int direction=static_cast<unsigned char>(facing);
             float y=static_cast<float>(position_y+140.0);
             float x=static_cast<float>(position_x-static_cast<float>(65*static_cast<signed char>(direction)));
-            emit_fighter_effect_433cc0(62,x,y,direction,1);
+            emit_effect(62,x,y,direction,1);
             return;
         }
         if(frame_index>=7){velocity_x=static_cast<float>(velocity_x-1.0);if(velocity_x<0.0f)velocity_x=0.0f;}
@@ -1085,8 +1085,8 @@ case 500: {
     float p[3]={0.0f,15.0f,0.0f};
     spawn_owned_object_via_manager(810,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
     spawn_owned_object_via_manager(810,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1,reinterpret_cast<const unsigned *>(p),3);
-    emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
-    emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
+    emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+    emit_effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
     consume_spirit(200,120);charge_card_gauge(50);publish_battle_layout_scalar(10.0f);return;
 }
 case 501: {
@@ -1096,8 +1096,8 @@ case 501: {
     float p[3]={0.0f,30.0f,0.0f};
     spawn_owned_object_via_manager(810,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
     spawn_owned_object_via_manager(810,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1,reinterpret_cast<const unsigned *>(p),3);
-    emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
-    emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
+    emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+    emit_effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
     consume_spirit(200,120);charge_card_gauge(50);publish_battle_layout_scalar(10.0f);return;
 }
 
@@ -1135,8 +1135,8 @@ case 505:
             spawn_owned_object_via_manager(811,static_cast<float>(tenshi_random(120))+n*160.0,
                   20.0-static_cast<float>(tenshi_random(40)),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
-        emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
-        emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
+        emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+        emit_effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
         consume_spirit(200,120);dispatch_character_wave_handle(18);charge_card_gauge(50);publish_battle_layout_scalar(10.0f);
     }return;
 case 520:
@@ -1295,14 +1295,14 @@ case 560:
     if(!sequence_index && !frame_timer && frame_index==1) {
         consume_spirit(200,120);charge_card_gauge(50);velocity_x=10.0f;
         if(skill_levels[3]>=2)velocity_x=11.5f;if(skill_levels[3]>=4)velocity_x=13.0f;
-        dispatch_character_wave_handle(19);emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+        dispatch_character_wave_handle(19);emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     if(sequence_index==1) {
         if(skill_levels[3]>=4)dash825();
         float delta=position_x-attack_state.opponent->position_x;
         float distance=static_cast<float>(fabs(static_cast<double>(delta)));
         if(distance<=200.0f) {
-            next_sequence_block();velocity_x=25.0f;emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(facing),-1);return;
+            next_sequence_block();velocity_x=25.0f;emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);return;
         }
         if(sequence_time>=20){select_sequence(3);return;}
     }
@@ -1336,14 +1336,14 @@ case 561:
     if(!sequence_index && !frame_timer && frame_index==1) {
         consume_spirit(200,120);charge_card_gauge(50);velocity_x=15.0f;
         if(skill_levels[3]>=2)velocity_x=17.0f;if(skill_levels[3]>=4)velocity_x=19.0f;
-        dispatch_character_wave_handle(19);emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+        dispatch_character_wave_handle(19);emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     if(sequence_index==1) {
         if(skill_levels[3]>=4)dash825();
         float delta=position_x-attack_state.opponent->position_x;
         float distance=static_cast<float>(fabs(static_cast<double>(delta)));
         if(distance<=200.0f) {
-            next_sequence_block();velocity_x=25.0f;emit_fighter_effect_433cc0(127,position_x,position_y,static_cast<unsigned char>(facing),-1);return;
+            next_sequence_block();velocity_x=25.0f;emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);return;
         }
         if(sequence_time>=40){select_sequence(3);return;}
     }
@@ -1655,11 +1655,11 @@ case 695:
     if(advance_frame_and_dispatch())set_action(0);
     if(!sequence_index && !frame_timer && frame_index==6) {
         dispatch_indexed_event_member(55);
-        emit_fighter_effect_433cc0(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_fighter_effect_433cc0(141,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1);
-        emit_fighter_effect_433cc0(142,position_x,position_y,static_cast<unsigned char>(facing),-1);
+        emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+        emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+        emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+        emit_effect(141,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1);
+        emit_effect(142,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     return;
 case 696:

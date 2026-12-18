@@ -359,7 +359,7 @@ void YuyukoObjectUpdateView::update_action_state()
         case 12:
             if (owner_character->current_action > 49 && owner_character->current_action < 150) {
                 for (int count = 0; count < 4; ++count) {
-                    emit_fighter_effect_433cc0(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
+                    emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
                 {
                     retire();
@@ -523,7 +523,7 @@ void YuyukoObjectUpdateView::update_action_state()
                     if (owner_character->current_action > 49 && owner_character->current_action < 150) {
                     float n = 0;
                     do {
-                        emit_fighter_effect_433cc0(201, facing*(n*130.0*lookup_orientation_cosine_quantized_abs(rotation_z))+position_x, lookup_orientation_sine_quantized_abs(rotation_z)*130.0+position_y, static_cast<unsigned char>(facing), 1);
+                        emit_effect(201, facing*(n*130.0*lookup_orientation_cosine_quantized_abs(rotation_z))+position_x, lookup_orientation_sine_quantized_abs(rotation_z)*130.0+position_y, static_cast<unsigned char>(facing), 1);
                         n += 1.0;
                     } while (n < 12.0f);
                     {
@@ -735,7 +735,7 @@ void YuyukoObjectUpdateView::update_action_state()
         if (sequence_index == 1) {
             if (owner_character->current_action > 49 && owner_character->current_action < 150) {
                 for (int count = 0; count < 4; ++count) {
-                    emit_fighter_effect_433cc0(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
+                    emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
                 {
                     retire();
@@ -793,7 +793,7 @@ void YuyukoObjectUpdateView::update_action_state()
         if (sequence_index == 5) {
             if (owner_character->current_action > 49 && owner_character->current_action < 150) {
                 for (int count = 0; count < 4; ++count) {
-                    emit_fighter_effect_433cc0(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
+                    emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
                 {
                     retire();

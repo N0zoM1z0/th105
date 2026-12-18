@@ -205,6 +205,10 @@ public:
 
     // Plays the object's sound effect `index` (at most 0x3F).
     void dispatch_character_wave_handle(unsigned index);
+    // 0x00435240: emit effect `effect_code` at (x, y) with this object as
+    // its context.
+    void emit_effect(short effect_code, float x, float y, unsigned char direction,
+                     int trailing_value);
     // 0x0045C060: pass a hit quantity on to the opponent pair.
     void forward_hit_quantity(int quantity, int scalar_per_thousand,
                               short forwarded_counter_delta, signed char use_dynamic_scalar);

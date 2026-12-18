@@ -23,7 +23,7 @@ void Character::reduce_card_gauge(short amount)
         if (before < amount) {
             if (hand_count > 0) {
                 card_gauge = static_cast<short>(before - amount + 500);
-                emit_fighter_effect_433cc0(
+                emit_effect(
                     0xa0, position_x, position_y + 100.0, facing, 1);
                 advance_fighter_sequence_55c();
                 return;

@@ -1210,3 +1210,14 @@ use `owner_character` and the work slots of `CharacterObjectEx`, which the
 RTTI shows is a class template with fifteen instantiations; they come next.
 
 Oracles: game bodies unchanged; 86 affected units replay exact.
+
+### The effect emitter belongs to AttackObject — 2026-12-18
+
+The wrapper at 0x00435240 passes its receiver to `EffectSink::emit_effect`
+only as the effect's context, and objects call it as often as fighters
+(26 fighter views, 8 object views). It is `AttackObject::emit_effect`
+now, no longer `Character::emit_fighter_effect_433cc0`; every view
+spelling of it became `emit_effect`, and its unit key is
+`AttackObject_emit_effect`.
+
+Oracles: game bodies unchanged; 352 affected units replay exact.

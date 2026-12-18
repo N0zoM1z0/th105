@@ -127,7 +127,7 @@ public:
     void turn_heading(float bias, float max_step, float y_offset);
     void publish_bounds(int a, int b, int c, int d, short e, short f, short g);
     void update_ping_pong_motion();
-    void emit_fighter_effect_433cc0(int action, float x, float y, int facing, int layer);
+    void emit_effect(int action, float x, float y, int facing, int layer);
     void *spawn_unparented(int action, float x, float y, unsigned char facing, int layer, const unsigned *words, int count);
     void *spawn_parented(int action, float x, float y, unsigned char facing, int layer, const unsigned *words, int count);
 

@@ -26,7 +26,7 @@ public:
 
 class AyaFighterEffectCallView {
 public:
-    void emit_fighter_effect_433cc0(
+    void emit_effect(
         int effect_code, float x, float y,
         unsigned char direction, int trailing_value);
 };
@@ -1021,12 +1021,12 @@ void AyaObjectActionView::update_action_state()
             if (motion_core()->velocity_x < 1.0f)
                 motion_core()->velocity_x = 1.0f;
             if (!(sequence_time % 10)) {
-                reinterpret_cast<AyaFighterEffectCallView *>(this)->emit_fighter_effect_433cc0(
+                reinterpret_cast<AyaFighterEffectCallView *>(this)->emit_effect(
                     129, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1);
             }
             if (sequence_time % 10 == 5) {
-                reinterpret_cast<AyaFighterEffectCallView *>(this)->emit_fighter_effect_433cc0(
+                reinterpret_cast<AyaFighterEffectCallView *>(this)->emit_effect(
                     129, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(-sprite_state.facing), 1);
             }
@@ -1064,7 +1064,7 @@ void AyaObjectActionView::update_action_state()
             sprite_state.position_x = owner->position_x;
             sprite_state.position_y = owner->position_y;
             if (!(sequence_time % 10)) {
-                reinterpret_cast<AyaFighterEffectCallView *>(this)->emit_fighter_effect_433cc0(
+                reinterpret_cast<AyaFighterEffectCallView *>(this)->emit_effect(
                     129,
                     sprite_state.position_x
                         - 100 * static_cast<signed char>(sprite_state.facing),
@@ -1072,7 +1072,7 @@ void AyaObjectActionView::update_action_state()
                     static_cast<unsigned char>(sprite_state.facing), 1);
             }
             if (sequence_time % 10 == 5) {
-                reinterpret_cast<AyaFighterEffectCallView *>(this)->emit_fighter_effect_433cc0(
+                reinterpret_cast<AyaFighterEffectCallView *>(this)->emit_effect(
                     129,
                     sprite_state.position_x
                         + 100 * static_cast<signed char>(sprite_state.facing),
@@ -1350,7 +1350,7 @@ void AyaObjectActionView::update_action_state()
     case 855:
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
-                effect_emitter()->emit_fighter_effect_433cc0(
+                effect_emitter()->emit_effect(
                     127, sprite_state.position_x, 0.0f,
                     static_cast<unsigned char>(sprite_state.facing), -1);
             }

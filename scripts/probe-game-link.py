@@ -1003,8 +1003,8 @@ LINK_ALIASES = (
      '?publish_texture_state@Character@th105@@QAEXCF@Z'),  # 0x0045F560
     ('?is_state_13c_in_32_95@th105@@YI_NPAUFighterSharedUpdateView@1@@Z',
      '?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z'),  # 0x0045E0E0
-    ('?emit_fighter_effect_433cc0@FighterSharedUpdateView@th105@@QAEXHMMHH@Z',
-     '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z'),  # 0x00435240
+    ('?emit_effect@FighterSharedUpdateView@th105@@QAEXHMMHH@Z',
+     '?emit_effect@AttackObject@@QAEXFMMEH@Z'),  # 0x00435240
     ('?stage_surface_height_at_x@th105@@YIMPAUFighterSharedUpdateView@1@@Z',
      '?stage_surface_height_at_x@th105@@YIMPAVCharacter@1@@Z'),  # 0x00435D60
     ('?spawn_owned_object_via_manager@FighterSharedUpdateView@th105@@QAEHHMMHEHH@Z',
@@ -1130,10 +1130,10 @@ LINK_ALIASES = (
         '?advance_frame_and_dispatch@AyaObjectActionView@th105@@QAEEXZ',
         '?advance_frame_and_dispatch@ReimuActionStatePreludeView@th105@@QAEEXZ',
     )),
-    *((view, '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z') for view in (  # 0x00435240
-        '?emit_fighter_effect_433cc0@CharacterObjectEffectEmitter@th105@@QAEXHMMHH@Z',
-        '?emit_fighter_effect_433cc0@IkuObjectUpdateView@th105@@QAEXHMMHH@Z',
-        '?emit_fighter_effect_433cc0@YuyukoObjectUpdateView@th105@@QAEXHMMHH@Z',
+    *((view, '?emit_effect@AttackObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
+        '?emit_effect@CharacterObjectEffectEmitter@th105@@QAEXHMMHH@Z',
+        '?emit_effect@IkuObjectUpdateView@th105@@QAEXHMMHH@Z',
+        '?emit_effect@YuyukoObjectUpdateView@th105@@QAEXHMMHH@Z',
     )),
     *((view, '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z') for view in (  # 0x00435160
         '?oriented_components@RemiliaActionScratch@th105@@QAEXMM@Z',
@@ -1500,7 +1500,7 @@ LINK_ALIASES = (
         '?spawn_owned_object_via_manager@ReimuObjectOwnerSpawnView@th105@@QAEHHMMHHHH@Z',
         '?spawn_owned_object_via_manager@UdongeActionEntryView@th105@@QAEHHMMHHPBIH@Z',
     )),
-    *((view, '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z') for view in (  # 0x00435240
+    *((view, '?emit_effect@AttackObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
         '?effect@AyaActionStateView@th105@@QAEXHMMEH@Z',
         '?effect@MarisaActionStateView@th105@@QAEXHMMEH@Z',
         '?effect@SakuyaActionStateView@th105@@QAEXHMMEH@Z',
@@ -1513,8 +1513,8 @@ LINK_ALIASES = (
         '?emit_effect@UdongeObjectUpdateView@th105@@QAEXHMMEH@Z',
         '?emit_fighter_effect@ReimuActionStatePreludeView@th105@@QAEXHMMEH@Z',
         '?emit_fighter_effect@YoumuObjectUpdateView@th105@@QAEXHMMEH@Z',
-        '?emit_fighter_effect_433cc0@AliceFighterActionStateView@th105@@QAEXHMMEH@Z',
-        '?emit_fighter_effect_433cc0@AyaFighterEffectCallView@th105@@QAEXHMMEH@Z',
+        '?emit_effect@AliceFighterActionStateView@th105@@QAEXHMMEH@Z',
+        '?emit_effect@AyaFighterEffectCallView@th105@@QAEXHMMEH@Z',
     )),
     *((view, '?spawn_unparented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z') for view in (  # 0x0064CCB0
         '?spawn_unparented@AliceObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
@@ -2166,10 +2166,10 @@ LINK_ALIASES = (
      '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
     ('?g_effect_sink@th105@@3PAUEffectSink@1@A',
      '?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A'),  # 0x006FBCB0
-    ('?emit_fighter_effect_433cc0@EffectObjectEntryView@th105@@QAEXHMMHH@Z',
-     '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z'),  # 0x00435240
-    ('?emit_fighter_effect_433cc0@EffectObjectUpdateView@th105@@QAEXHMMHH@Z',
-     '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z'),  # 0x00435240
+    ('?emit_effect@EffectObjectEntryView@th105@@QAEXHMMHH@Z',
+     '?emit_effect@AttackObject@@QAEXFMMEH@Z'),  # 0x00435240
+    ('?emit_effect@EffectObjectUpdateView@th105@@QAEXHMMHH@Z',
+     '?emit_effect@AttackObject@@QAEXFMMEH@Z'),  # 0x00435240
     ('?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',

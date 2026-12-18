@@ -19,7 +19,7 @@ public:
  unsigned char try_dispatch_directional_action_208_210(int);
  void dispatch_indexed_event_member(unsigned);
  void dispatch_character_wave_handle(unsigned);
- void emit_fighter_effect_433cc0(int,float,float,unsigned char,int);
+ void emit_effect(int,float,float,unsigned char,int);
  void consume_spirit(short,int);
  int charge_card_gauge(int);
  void face_opponent_and_flip_horizontal_velocity();
@@ -38,7 +38,7 @@ public:
  }
  __forceinline void dash_dust(bool reverse) {
   double base=position_x+50.0;
-  emit_fighter_effect_433cc0(124,
+  emit_effect(124,
    static_cast<float>(base-static_cast<float>(mt19937_next_u32()%100u)),
    static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),
    reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
@@ -212,7 +212,7 @@ namespace th105 {
 #define WAVE(x) dispatch_character_wave_handle(x)
 #define ADJUST(x,y) consume_spirit(x,y)
 #define SCALE(x) charge_card_gauge(x)
-#define EFFECT(n,x,y,d,z) emit_fighter_effect_433cc0(n,x,y,d,z)
+#define EFFECT(n,x,y,d,z) emit_effect(n,x,y,d,z)
 #define SPAWN(n,x,y,d,z,p,c) spawn_owned_object_via_manager(n,x,y,d,z,p,c)
 void AliceFighterActionStateView::dispatch_action_state()
 {
@@ -460,13 +460,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             && static_cast<unsigned short>(frame_index) == 2
             && !static_cast<unsigned short>(frame_timer)) {
             velocity_x = 10.0f;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 125,
                 position_x + static_cast<float>(80 * facing),
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing),
                 1);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 126,
                 position_x,
                 static_cast<float>(position_y + 80.0),
@@ -513,13 +513,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = -10.0f;
             velocity_y = 4.5f;
             acceleration_y = 0.6000000238418579f;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 125,
                 position_x,
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing),
                 1);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 126,
                 position_x,
                 static_cast<float>(position_y + 80.0),
@@ -553,13 +553,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = 8.5f;
             velocity_y = 5.0f;
             acceleration_y = 0.6000000238418579f;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 125,
                 position_x + static_cast<float>(80 * facing),
                 static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing),
                 1);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 126,
                 position_x,
                 static_cast<float>(position_y + 110.0),
@@ -598,13 +598,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = -8.5f;
             velocity_y = 5.0f;
             acceleration_y = 0.6000000238418579f;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 125,
                 position_x,
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing),
                 1);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 126,
                 position_x,
                 static_cast<float>(position_y + 120.0),
@@ -659,7 +659,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 19.0f;
             acceleration_y = 0.65f;
             landing_slide = 0;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 63,
                 position_x,
                 position_y,
@@ -693,7 +693,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 19.0f;
             acceleration_y = 0.65f;
             landing_slide = 0;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 63,
                 position_x,
                 position_y,
@@ -751,7 +751,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                     if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                     if (sequence_time % 5 == 1) {
-                        emit_fighter_effect_433cc0(125,                         lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x,                         lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y + 100.0,                         facing, 1);
+                        emit_effect(125,                         lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x,                         lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y + 100.0,                         facing, 1);
                     }
                     if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                         if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
@@ -852,7 +852,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 19.0f;
             acceleration_y = 0.65f;
             landing_slide = 0;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 63,
                 position_x,
                 position_y,
@@ -888,7 +888,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
             landing_slide = 0;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 63,
                 position_x,
                 position_y,
@@ -923,7 +923,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
             landing_slide = 0;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 63,
                 position_x,
                 position_y,
@@ -952,13 +952,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             && static_cast<unsigned short>(frame_index) == 4
             && !static_cast<unsigned short>(frame_timer)) {
             velocity_x = 5.0f;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 125,
                 position_x + static_cast<float>(80 * facing),
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing),
                 1);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 126,
                 position_x,
                 static_cast<float>(position_y + 80.0),
@@ -1005,13 +1005,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = -10.0f;
             velocity_y = 4.5f;
             acceleration_y = 0.6000000238418579f;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 125,
                 position_x,
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing),
                 1);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 126,
                 position_x,
                 static_cast<float>(position_y + 80.0),
@@ -1046,13 +1046,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = -8.5f;
             velocity_y = 5.0f;
             acceleration_y = 0.6000000238418579f;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 125,
                 position_x,
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing),
                 1);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 126,
                 position_x,
                 static_cast<float>(position_y + 120.0),
@@ -1088,13 +1088,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = 8.5f;
             velocity_y = 5.0f;
             acceleration_y = 0.6000000238418579f;
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 125,
                 position_x + static_cast<float>(80 * facing),
                 static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing),
                 1);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 126,
                 position_x,
                 static_cast<float>(position_y + 110.0),
@@ -1523,7 +1523,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 if (work_flag_0 == 1) {
                     next_sequence_block();
                     facing_value = static_cast<unsigned char>(facing);
-                    emit_fighter_effect_433cc0(
+                    emit_effect(
                         62,
                         position_x - static_cast<float>(33 * static_cast<signed char>(facing_value)),
                         static_cast<float>(position_y + 112.0),
@@ -1766,7 +1766,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 return;
             }
             facing_value = static_cast<unsigned char>(facing);
-            emit_fighter_effect_433cc0(62,
+            emit_effect(62,
                 position_x - static_cast<float>(66 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 148.0), facing_value, 1);
             return;
@@ -1813,7 +1813,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 return;
             }
             facing_value = static_cast<unsigned char>(facing);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 62,
                 position_x - static_cast<float>(66 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 148.0),
@@ -1869,7 +1869,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 return;
             }
             facing_value = static_cast<unsigned char>(facing);
-            emit_fighter_effect_433cc0(
+            emit_effect(
                 62,
                 position_x - static_cast<float>(66 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 148.0),

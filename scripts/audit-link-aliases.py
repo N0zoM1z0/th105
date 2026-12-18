@@ -44,7 +44,7 @@ def load_link_inputs():
 # Bindings whose ABI or layout difference was traced to the final consumer.
 # Each reason states why the native link still behaves like the target.
 REVIEWED = {
-    '?emit_fighter_effect_433cc0@Character@th105@@QAEXHMMHH@Z':
+    '?emit_effect@Character@th105@@QAEXHMMHH@Z':
         'direction is forwarded to EffectSink::emit_effect as unsigned char; '
         'CEffectManager::spawn_effect reads one byte',
     '?spawn_unparented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z':
