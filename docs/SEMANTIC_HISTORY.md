@@ -909,3 +909,31 @@ offset, drops the `environment.` qualifier, turns view pointers into
 
 Oracles: 267 affected units replay exact; the LTCG link changes register
 use in the fifteen bodies; the audits pass with 1,238 bindings.
+
+### Fighter tails and the slot-17 resets — 2026-12-18
+
+`RosterFighters.hpp` now declares every fighter's own state past +0x7A4
+instead of an unknown block, gathered from the layout reports of all 147
+character views and checked against the code that reads it. Names that
+views already gave are kept (Reimu's `x_lower_0`..`y_lower_1`, Alice's
+`doll_x`/`doll_y`/`doll_flags`, Udonge's `opacity`/`scale`, Tenshi's
+`terrain_y`/`pillar_x`/`pillar_y`, Yukari's `portal_x`/`portal_y`); the rest
+keep offset names. Counters are `short`, as their readers use them. Iku's and
+Yuyuko's first three words are `int` (their control modes count and take
+remainders of them), and so is Udonge's `field_7b8`: their resets store them
+through a zeroed register, which floats would not.
+
+With the tails in place:
+
+- `FighterSparseResetView::reset_sparse` (0x004776D0) is
+  `CharacterEx::initialize_battle_state`. It was written `int ... return 0`,
+  but a `void` body compiles to the same bytes (EAX is zero from the last
+  stores), and the override's base is `void`.
+- The fourteen roster resets in `CharacterRoundResetRuntime.cpp` are the
+  fighters' `initialize_battle_state` overrides; each clears its tail and
+  calls `CharacterEx::initialize_battle_state()` explicitly. Remilia's body
+  also serves Aya, as in the target, where the linker folded the two
+  identical overrides; Aya's slot is bound to Remilia's.
+- Patchouli's reset also clears `skill_card_levels[1][0]`.
+
+Oracles: game bodies unchanged; 52 affected units replay exact.

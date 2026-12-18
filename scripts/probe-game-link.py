@@ -993,10 +993,6 @@ LINK_ALIASES = (
      '?update_history@YoumuHistoryView@th105@@QAEXXZ'),  # 0x00539B70
     ('?update_common_history@YoumuHistoryBaseView@th105@@QAEXXZ',
      '?update_shared_state_slot@FighterSharedUpdateView@th105@@QAEXXZ'),  # 0x00476D10
-    ('?initialize_battle_state@CharacterEx@th105@@UAEXXZ',
-     '?reset_sparse@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0
-    ('?reset_base_460200@FighterSparseResetView@th105@@QAEXXZ',
-     '?initialize_fighter_battle_state@Character@th105@@QAEXXZ'),  # 0x00460200
     ('?handle_system_command@CharacterEx@th105@@UAEEH@Z',
      '?handle_system_command_4773a0@FighterSystemCommandView@th105@@QAEEH@Z'),  # 0x004773A0
     ('?build_command_flags@CharacterEx@th105@@UAEEXZ',
@@ -2167,8 +2163,6 @@ LINK_ALIASES = (
      '?update_from_owner_and_target@AliceObjectFlightState@th105@@QAEEF@Z'),  # 0x004FC7C0
     ('?update_owner_tracking_and_proximity@AliceObjectUpdateView@th105@@QAEEXZ',
      '?update_owner_tracking_and_proximity@AliceObjectOwnerTrackingView@th105@@QAEEXZ'),  # 0x004FC900
-    ('?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ',
-     '?reset_sparse@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0
     ('?set_shared_third_target@IkuActionStateView@th105@@QAECCM@Z',
      '?set_shared_third_target@Character@th105@@QAEDDM@Z'),  # 0x00476AF0
     ('?set_secondary_flags@IkuObjectUpdateView@th105@@QAEXEE@Z',
@@ -2265,8 +2259,6 @@ LINK_ALIASES = (
      '?dispatch_action_state@AliceFighterActionStateView@th105@@QAEXXZ'),  # 0x004E9F50
     ('?finalize_action@Alice@@UAEXXZ',
      '?initialize_action_entry@AliceActionEntryView@th105@@QAEXXZ'),  # 0x004F9850
-    ('?initialize_battle_state@Alice@@UAEXXZ',
-     '?reset_character_state@AliceRoundResetView@th105@@QAEHXZ'),  # 0x004F9800
     ('?update_cpu_action_policy@Alice@@UAEXXZ',
      '?update_cpu_action_policy@AliceCpuPolicyView@th105@@QAEXXZ'),  # 0x004F4B80
     ('?update_slot_28@Aya@@UAEXXZ',
@@ -2274,111 +2266,85 @@ LINK_ALIASES = (
     ('?finalize_action@Aya@@UAEXXZ',
      '?initialize_action_entry@AyaActionEntryView@th105@@UAEXXZ'),  # 0x00617000
     ('?initialize_battle_state@Aya@@UAEXXZ',
-     '?reset_character_state@RemiliaAyaRoundResetView@th105@@QAEHXZ'),  # 0x00616FE0
+     '?initialize_battle_state@Remilia@@UAEXXZ'),  # 0x00616FE0, linker-folded with Remilia's
     ('?update_cpu_action_policy@Aya@@UAEXXZ',
      '?update_cpu_action_policy@AyaCpuActionPolicyView@th105@@QAEXXZ'),  # 0x006126E0
     ('?update_slot_28@Iku@@UAEXXZ',
      '?dispatch_action_state_vslot28@IkuActionStateView@th105@@QAEXXZ'),  # 0x00620920
     ('?finalize_action@Iku@@UAEXXZ',
      '?initialize_action_entry@IkuActionEntryView@th105@@UAEXXZ'),  # 0x0062FFF0
-    ('?initialize_battle_state@Iku@@UAEXXZ',
-     '?reset_character_state@IkuRoundResetView@th105@@QAEHXZ'),  # 0x0062FFC0
     ('?update_cpu_action_policy@Iku@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Komachi@@UAEXXZ',
      '?dispatch_action_state_vslot28@KomachiActionStateView@th105@@QAEXXZ'),  # 0x005E20E0
     ('?finalize_action@Komachi@@UAEXXZ',
      '?initialize_action_entry@KomachiActionEntryView@th105@@UAEXXZ'),  # 0x005F6700
-    ('?initialize_battle_state@Komachi@@UAEXXZ',
-     '?reset_character_state@KomachiRoundResetView@th105@@QAEHXZ'),  # 0x005F66D0
     ('?update_cpu_action_policy@Komachi@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Marisa@@UAEXXZ',
      '?dispatch_action_state_vslot28@MarisaActionStateView@th105@@QAEXXZ'),  # 0x004A3710
     ('?finalize_action@Marisa@@UAEXXZ',
      '?initialize_action_entry@MarisaActionEntryView@th105@@UAEXXZ'),  # 0x004B89C0
-    ('?initialize_battle_state@Marisa@@UAEXXZ',
-     '?reset_character_state@MarisaRoundResetView@th105@@QAEHXZ'),  # 0x004B8980
     ('?update_cpu_action_policy@Marisa@@UAEXXZ',
      '?update_cpu_action_policy@MarisaCpuPolicyView@th105@@QAEXXZ'),  # 0x004B4070
     ('?update_slot_28@Patchouli@@UAEXXZ',
      '?dispatch_action_state_vslot28@PatchouliActionStateView@th105@@QAEXXZ'),  # 0x0050F200
     ('?finalize_action@Patchouli@@UAEXXZ',
      '?initialize_action_entry@PatchouliActionEntryView@th105@@UAEXXZ'),  # 0x0051D650
-    ('?initialize_battle_state@Patchouli@@UAEXXZ',
-     '?reset_character_state@PatchouliRoundResetView@th105@@QAEHXZ'),  # 0x0051D5F0
     ('?update_cpu_action_policy@Patchouli@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Reimu@@UAEXXZ',
      '?run_action_dispatch_root@ReimuActionStatePreludeView@th105@@QAEXXZ'),  # 0x00478FA0
     ('?finalize_action@Reimu@@UAEXXZ',
      '?initialize_action_entry@ReimuFinalizationView@th105@@UAEXXZ'),  # 0x00491C40
-    ('?initialize_battle_state@Reimu@@UAEXXZ',
-     '?reset_character_state@ReimuRoundResetView@th105@@QAEHXZ'),  # 0x00491BD0
     ('?update_cpu_action_policy@Reimu@@UAEXXZ',
      '?update_cpu_action_policy@ReimuCpuActionPolicyView@th105@@QAEXXZ'),  # 0x0048D390
     ('?update_slot_28@Remilia@@UAEXXZ',
      '?dispatch_action_state_vslot28@RemiliaActionStateView@th105@@QAEXXZ'),  # 0x00545090
     ('?finalize_action@Remilia@@UAEXXZ',
      '?initialize_action_entry@RemiliaActionEntryView@th105@@UAEXXZ'),  # 0x00554D50
-    ('?initialize_battle_state@Remilia@@UAEXXZ',
-     '?reset_character_state@RemiliaAyaRoundResetView@th105@@QAEHXZ'),  # 0x00616FE0
     ('?update_cpu_action_policy@Remilia@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Sakuya@@UAEXXZ',
      '?dispatch_action_state_vslot28@SakuyaActionStateView@th105@@QAEXXZ'),  # 0x004CADB0
     ('?finalize_action@Sakuya@@UAEXXZ',
      '?initialize_action_entry@SakuyaActionEntryView@th105@@UAEXXZ'),  # 0x004DE060
-    ('?initialize_battle_state@Sakuya@@UAEXXZ',
-     '?reset_character_state@SakuyaRoundResetView@th105@@QAEHXZ'),  # 0x004DE030
     ('?update_cpu_action_policy@Sakuya@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Suika@@UAEXXZ',
      '?dispatch_action_state_vslot28@SuikaActionStateView@th105@@QAEXXZ'),  # 0x00598990
     ('?finalize_action@Suika@@UAEXXZ',
      '?initialize_action_entry@SuikaActionEntryView@th105@@UAEXXZ'),  # 0x005AD4A0
-    ('?initialize_battle_state@Suika@@UAEXXZ',
-     '?reset_character_state@SuikaRoundResetView@th105@@QAEHXZ'),  # 0x005AD470
     ('?update_cpu_action_policy@Suika@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Tenshi@@UAEXXZ',
      '?dispatch_action_state_vslot28@TenshiActionStateView@th105@@QAEXXZ'),  # 0x0063D3E0
     ('?finalize_action@Tenshi@@UAEXXZ',
      '?initialize_action_entry@TenshiActionEntryView@th105@@UAEXXZ'),  # 0x0064A0A0
-    ('?initialize_battle_state@Tenshi@@UAEXXZ',
-     '?reset_character_state@TenshiRoundResetView@th105@@QAEHXZ'),  # 0x0064A000
     ('?update_cpu_action_policy@Tenshi@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Udonge@@UAEXXZ',
      '?dispatch_action_state_vslot28@UdongeActionStateView@th105@@QAEXXZ'),  # 0x005BFD50
     ('?finalize_action@Udonge@@UAEXXZ',
      '?initialize_action_entry@UdongeActionEntryView@th105@@QAEXXZ'),  # 0x005D0E60
-    ('?initialize_battle_state@Udonge@@UAEXXZ',
-     '?reset_character_state@UdongeRoundResetView@th105@@QAEHXZ'),  # 0x005D0E10
     ('?update_cpu_action_policy@Udonge@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Youmu@@UAEXXZ',
      '?dispatch_action_state_vslot28@YoumuActionStateView@th105@@QAEXXZ'),  # 0x00530200
     ('?finalize_action@Youmu@@UAEXXZ',
      '?initialize_action_entry@YoumuFighterActionEntryView@th105@@UAEXXZ'),  # 0x0053A1D0
-    ('?initialize_battle_state@Youmu@@UAEXXZ',
-     '?reset_character_state@YoumuRoundResetView@th105@@QAEHXZ'),  # 0x0053A160
     ('?update_cpu_action_policy@Youmu@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Yukari@@UAEXXZ',
      '?dispatch_action_state_vslot28@YukariActionStateView@th105@@QAEXXZ'),  # 0x0057B030
     ('?finalize_action@Yukari@@UAEXXZ',
      '?initialize_action_entry@YukariActionEntryView@th105@@UAEXXZ'),  # 0x0058A4F0
-    ('?initialize_battle_state@Yukari@@UAEXXZ',
-     '?reset_character_state@YukariRoundResetView@th105@@QAEHXZ'),  # 0x0058A470
     ('?update_cpu_action_policy@Yukari@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Yuyuko@@UAEXXZ',
      '?dispatch_action_state_vslot28@YuyukoActionStateView@th105@@QAEXXZ'),  # 0x0055D850
     ('?finalize_action@Yuyuko@@UAEXXZ',
      '?initialize_action_entry@YuyukoActionEntryView@th105@@UAEXXZ'),  # 0x0056C840
-    ('?initialize_battle_state@Yuyuko@@UAEXXZ',
-     '?reset_character_state@YuyukoRoundResetView@th105@@QAEHXZ'),  # 0x0056C810
     ('?update_cpu_action_policy@Yuyuko@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@AliceObject@@UAEXXZ',

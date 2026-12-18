@@ -1,361 +1,206 @@
-namespace th105 {
+#include "characters/RosterFighters.hpp"
 
-// The common Character prefix ends at +0x7A4.  Character vtable slot 17 resets
-// the derived tail around the already-exact shared reset at 0x004776D0.
-struct FighterResetBaseView {
-    unsigned char unknown_000[0x138];
-    float gravity;
-    unsigned char unknown_13c[0x4ec];
-    unsigned char flag_628;
-    unsigned char unknown_629[0x17b];
+using namespace th105;
 
-    int reset_extended_state();
-};
-
-typedef char FighterResetBaseView_size[
-    sizeof(FighterResetBaseView) == 0x7a4 ? 1 : -1];
-
-struct ReimuRoundResetView : FighterResetBaseView {
-    unsigned short counter_7a4;
-    unsigned char unknown_7a6[2];
-    float value_7a8;
-    float value_7ac;
-    float value_7b0;
-    float value_7b4;
-    float value_7b8;
-    float value_7bc;
-    float value_7c0;
-    float value_7c4;
-    unsigned short counter_7c8;
-    unsigned short counter_7ca;
-    unsigned short counter_7cc;
-
-    int reset_character_state();
-};
-
-int ReimuRoundResetView::reset_character_state()
+void Reimu::initialize_battle_state()
 {
-    gravity = -6.0f;
-    counter_7a4 = 0;
-    counter_7c8 = 0;
-    value_7a8 = 0.0f;
-    counter_7ca = 0;
-    value_7ac = 0.0f;
-    counter_7cc = 0;
-    value_7b0 = 0.0f;
-    value_7b4 = 0.0f;
-    value_7b8 = 0.0f;
-    value_7bc = 0.0f;
-    value_7c0 = 0.0f;
-    value_7c4 = 0.0f;
-    return reset_extended_state();
+    battle_y_offset = -6.0f;
+    word_7a4 = 0;
+    word_7c8 = 0;
+    x_lower_0 = 0.0f;
+    word_7ca = 0;
+    x_lower_1 = 0.0f;
+    word_7cc = 0;
+    x_upper_0 = 0.0f;
+    x_upper_1 = 0.0f;
+    y_upper_0 = 0.0f;
+    y_upper_1 = 0.0f;
+    y_lower_0 = 0.0f;
+    y_lower_1 = 0.0f;
+    CharacterEx::initialize_battle_state();
 }
 
-struct MarisaRoundResetView : FighterResetBaseView {
-    unsigned short counter_7a4;
-    unsigned short counter_7a6;
-    unsigned short counter_7a8;
-    unsigned char unknown_7aa[2];
-    float value_7ac;
-    float value_7b0;
-
-    int reset_character_state();
-};
-
-int MarisaRoundResetView::reset_character_state()
+void Marisa::initialize_battle_state()
 {
     value_7ac = 0.0f;
-    counter_7a4 = 0;
+    word_7a4 = 0;
     value_7b0 = 0.0f;
-    counter_7a6 = 0;
-    counter_7a8 = 0;
-    gravity = -6.0f;
-    return reset_extended_state();
+    word_7a6 = 0;
+    word_7a8 = 0;
+    battle_y_offset = -6.0f;
+    CharacterEx::initialize_battle_state();
 }
 
-struct SakuyaRoundResetView : FighterResetBaseView {
-    unsigned short counter_7a4;
-    unsigned short counter_7a6;
-
-    int reset_character_state();
-};
-
-int SakuyaRoundResetView::reset_character_state()
+void Sakuya::initialize_battle_state()
 {
-    reset_extended_state();
-    gravity = -6.0f;
-    counter_7a6 = 0;
-    counter_7a4 = 0;
-    return 0;
+    CharacterEx::initialize_battle_state();
+    battle_y_offset = -6.0f;
+    word_7a6 = 0;
+    word_7a4 = 0;
 }
 
-struct AliceRoundResetView : FighterResetBaseView {
-    unsigned short counters[4];
-    unsigned short counter_7ac;
-    unsigned char unknown_7ae[2];
-    float first_values[4];
-    float second_values[4];
-    unsigned char flag_7d0;
-    unsigned char flags_7d1[4];
-
-    int reset_character_state();
-};
-
-int AliceRoundResetView::reset_character_state()
+void Alice::initialize_battle_state()
 {
     for (int index = 0; index < 4; ++index) {
-        counters[index] = 0;
-        first_values[index] = 0.0f;
-        second_values[index] = 0.0f;
-        flags_7d1[index] = 0;
+        doll_counters[index] = 0;
+        doll_x[index] = 0.0f;
+        doll_y[index] = 0.0f;
+        doll_flags[index] = 0;
     }
-    counter_7ac = 0;
-    flag_7d0 = 0;
-    return reset_extended_state();
+    word_7ac = 0;
+    byte_7d0 = 0;
+    CharacterEx::initialize_battle_state();
 }
 
-struct PatchouliRoundResetView : FighterResetBaseView {
-    unsigned short counters[7];
-    unsigned char unknown_7b2[2];
-    float value_7b4;
-
-    int reset_character_state();
-};
-
-int PatchouliRoundResetView::reset_character_state()
+void Patchouli::initialize_battle_state()
 {
-    gravity = -6.0f;
-    counters[0] = 0;
+    battle_y_offset = -6.0f;
+    word_7a4 = 0;
     value_7b4 = 0.0f;
-    counters[1] = 0;
-    counters[2] = 0;
-    counters[3] = 0;
-    counters[4] = 0;
-    counters[5] = 0;
-    counters[6] = 0;
-    int result = reset_extended_state();
-    flag_628 = 0;
-    return result;
+    word_7a6 = 0;
+    word_7a8 = 0;
+    word_7aa = 0;
+    word_7ac = 0;
+    word_7ae = 0;
+    word_7b0 = 0;
+    CharacterEx::initialize_battle_state();
+    skill_card_levels[1][0] = 0;
 }
 
-struct YoumuRoundResetView : FighterResetBaseView {
-    unsigned value_7a4;
-    unsigned char unknown_7a8[0x25];
-    unsigned char flag_7cd;
-    unsigned char unknown_7ce[0x16];
-    unsigned char flag_7e4;
-    unsigned char flag_7e5;
-    unsigned short counters[4];
-    unsigned char unknown_7ee[2];
-    float values[3];
-    unsigned char flag_7fc;
-
-    int reset_character_state();
-};
-
-int YoumuRoundResetView::reset_character_state()
+void Youmu::initialize_battle_state()
 {
-    gravity = -6.0f;
-    value_7a4 = 0;
-    flag_7cd = 0;
-    values[0] = 0.0f;
+    battle_y_offset = -6.0f;
+    record.identifier_00 = 0;
+    record.phase_29 = 0;
+    field_7f0 = 0.0f;
     flag_7e4 = 0;
-    values[1] = 0.0f;
-    flag_7e5 = 0;
-    values[2] = 0.0f;
-    counters[0] = 0;
-    counters[1] = 0;
-    counters[2] = 0;
-    counters[3] = 0;
-    flag_7fc = 0;
-    return reset_extended_state();
+    field_7f4 = 0.0f;
+    byte_7e5 = 0;
+    field_7f8 = 0.0f;
+    word_7e6 = 0;
+    word_7e8 = 0;
+    word_7ea = 0;
+    word_7ec = 0;
+    byte_7fc = 0;
+    CharacterEx::initialize_battle_state();
 }
 
-struct YuyukoRoundResetView : FighterResetBaseView {
-    unsigned values[4];
-
-    int reset_character_state();
-};
-
-int YuyukoRoundResetView::reset_character_state()
+void Yuyuko::initialize_battle_state()
 {
-    gravity = -6.0f;
-    values[0] = 0;
-    values[1] = 0;
-    values[2] = 0;
-    values[3] = 0;
-    return reset_extended_state();
+    battle_y_offset = -6.0f;
+    field_7a4 = 0;
+    field_7a8 = 0;
+    field_7ac = 0;
+    field_7b0 = 0;
+    CharacterEx::initialize_battle_state();
 }
 
-struct SuikaRoundResetView : FighterResetBaseView {
-    unsigned short counter_7a4;
-    unsigned short counter_7a6;
-
-    int reset_character_state();
-};
-
-int SuikaRoundResetView::reset_character_state()
+void Suika::initialize_battle_state()
 {
-    gravity = -6.0f;
-    reset_extended_state();
-    counter_7a4 = 0;
-    counter_7a6 = 0;
-    return 0;
+    battle_y_offset = -6.0f;
+    CharacterEx::initialize_battle_state();
+    word_7a4 = 0;
+    word_7a6 = 0;
 }
 
-struct UdongeRoundResetView : FighterResetBaseView {
-    unsigned short counter_7a4;
-    unsigned short opacity;
-    float scale;
-    unsigned short counter_7ac;
-    unsigned short counter_7ae;
-    float value_7b0;
-    float value_7b4;
-    unsigned value_7b8;
-
-    int reset_character_state();
-};
-
-int UdongeRoundResetView::reset_character_state()
+void Udonge::initialize_battle_state()
 {
-    gravity = -6.0f;
-    counter_7a4 = 0;
+    battle_y_offset = -6.0f;
+    word_7a4 = 0;
     opacity = 255;
     scale = 1.0f;
-    value_7b8 = 0;
-    counter_7ac = 0;
+    field_7b8 = 0;
+    word_7ac = 0;
     value_7b0 = 0.0f;
-    counter_7ae = 0;
+    word_7ae = 0;
     value_7b4 = 0.0f;
-    return reset_extended_state();
+    CharacterEx::initialize_battle_state();
 }
 
-struct KomachiRoundResetView : FighterResetBaseView {
-    unsigned short counter_7a4;
-    unsigned char unknown_7a6[2];
-    unsigned value_7a8;
-
-    int reset_character_state();
-};
-
-int KomachiRoundResetView::reset_character_state()
+void Komachi::initialize_battle_state()
 {
-    reset_extended_state();
-    gravity = -6.0f;
-    counter_7a4 = 0;
-    value_7a8 = 0;
-    return 0;
+    CharacterEx::initialize_battle_state();
+    battle_y_offset = -6.0f;
+    word_7a4 = 0;
+    field_7a8 = 0;
 }
 
-// Remilia and Aya both point slot 17 at the same linker-folded body.
-struct RemiliaAyaRoundResetView : FighterResetBaseView {
-    int reset_character_state();
-};
+namespace th105 {
 
-int RemiliaAyaRoundResetView::reset_character_state()
+// Remilia and Aya share this body in the target: the linker folded two
+// identical overrides, and Aya's slot 17 is bound to this one.
+
+} // namespace th105
+
+void Remilia::initialize_battle_state()
 {
-    gravity = -6.0f;
-    return reset_extended_state();
+    battle_y_offset = -6.0f;
+    CharacterEx::initialize_battle_state();
 }
 
-struct IkuRoundResetView : FighterResetBaseView {
-    unsigned values[3];
-    unsigned short counter_7b0;
-    unsigned short counter_7b2;
-    float value_7b4;
-
-    int reset_character_state();
-};
-
-int IkuRoundResetView::reset_character_state()
+void Iku::initialize_battle_state()
 {
-    value_7b4 = 0.0f;
-    counter_7b0 = 0;
-    counter_7b2 = 0;
-    values[0] = 0;
-    values[1] = 0;
-    values[2] = 0;
-    return reset_extended_state();
+    float_7b4 = 0.0f;
+    word_7b0 = 0;
+    word_7b2 = 0;
+    field_7a4 = 0;
+    field_7a8 = 0;
+    field_7ac = 0;
+    CharacterEx::initialize_battle_state();
 }
 
-struct TenshiRoundResetView : FighterResetBaseView {
-    float prefix_values[8];
-    float first_values[12];
-    float second_values[12];
-    float value_824;
-    float value_828;
-    unsigned char flag_82c;
-    unsigned char unknown_82d;
-    unsigned short counter_82e;
-    unsigned short counter_830;
-    unsigned char unknown_832[2];
-    unsigned values[3];
-    unsigned short counter_840;
-
-    int reset_character_state();
-};
-
-int TenshiRoundResetView::reset_character_state()
+void Tenshi::initialize_battle_state()
 {
-    reset_extended_state();
-    gravity = -6.0f;
-    prefix_values[0] = 0.0f;
-    prefix_values[1] = 0.0f;
-    prefix_values[2] = 0.0f;
-    prefix_values[3] = 0.0f;
-    prefix_values[4] = 0.0f;
-    prefix_values[5] = 0.0f;
-    prefix_values[6] = 0.0f;
-    prefix_values[7] = 0.0f;
+    CharacterEx::initialize_battle_state();
+    battle_y_offset = -6.0f;
+    terrain_y[0] = 0.0f;
+    terrain_y[1] = 0.0f;
+    terrain_y[2] = 0.0f;
+    terrain_y[3] = 0.0f;
+    terrain_y[4] = 0.0f;
+    terrain_y[5] = 0.0f;
+    terrain_y[6] = 0.0f;
+    terrain_y[7] = 0.0f;
     for (int index = 0; index < 12; ++index) {
-        first_values[index] = 0.0f;
-        second_values[index] = 0.0f;
+        pillar_x[index] = 0.0f;
+        pillar_y[index] = 0.0f;
     }
     value_824 = 0.0f;
-    value_828 = 0.0f;
-    flag_82c = 0;
-    counter_840 = 0;
-    counter_82e = 0;
-    counter_830 = 0;
-    values[0] = 0;
-    values[1] = 0;
-    values[2] = 0;
-    return 0;
+    field_828 = 0.0f;
+    byte_82c = 0;
+    word_840 = 0;
+    word_82e = 0;
+    word_830 = 0;
+    field_834 = 0;
+    field_838 = 0;
+    field_83c = 0;
 }
 
+namespace th105 {
 
 // Pointer-only Yukari slot44 view. The paired portal coordinates are two
 // x/y arrays cleared in one loop; its unrolled x87 stores stay grouped ahead
 // of the counter stores. No full allocation-size claim.
-struct YukariRoundResetView : FighterResetBaseView {
-    unsigned short counter_7a4, counter_7a6;
-    unsigned char flag_7a8, flag_7a9;
-    unsigned char unknown_7aa[2];
-    float portal_x[2];
-    float portal_y[2];
-    unsigned short counters[7];
-    int reset_character_state();
-};
-int YukariRoundResetView::reset_character_state()
+
+} // namespace th105
+
+void Yukari::initialize_battle_state()
 {
-    reset_extended_state();
-    gravity = -6.0f;
+    CharacterEx::initialize_battle_state();
+    battle_y_offset = -6.0f;
     for (int portal = 0; portal < 2; ++portal) {
         portal_x[portal] = 0.0f;
         portal_y[portal] = 0.0f;
     }
-    counters[0] = 0;
-    counters[1] = 0;
-    counters[2] = 0;
-    counters[5] = 0;
-    counters[3] = 0;
-    counters[4] = 0;
-    counters[6] = 0;
-    counter_7a4 = 0;
-    counter_7a6 = 0;
-    flag_7a8 = 0;
-    flag_7a9 = 0;
-    return 0;
+    word_7bc = 0;
+    word_7be = 0;
+    word_7c0 = 0;
+    word_7c6 = 0;
+    word_7c2 = 0;
+    word_7c4 = 0;
+    word_7c8 = 0;
+    word_7a4 = 0;
+    word_7a6 = 0;
+    byte_7a8 = 0;
+    byte_7a9 = 0;
 }
-
-} // namespace th105

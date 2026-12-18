@@ -34,7 +34,7 @@ LAYOUT = ROOT / 'build/semantic/layout'
 EXPAND = {'attack_state': 'AttackObjectState', 'previous_input': 'FighterInputSnapshotValues'}
 ROSTER = set('Reimu Marisa Sakuya Alice Patchouli Youmu Remilia Yuyuko Yukari Suika Udonge '
              'Komachi Aya Iku Tenshi'.split())
-FILLER = re.compile(r'^(unknown|pad|reserved|opaque|gap|storage|raw|bytes)_?')
+FILLER = re.compile(r'^(unknown|pad|reserved|opaque|gap|storage|raw)_?')
 
 
 def report(source: Path, cls: str) -> str:
@@ -213,6 +213,14 @@ def main() -> int:
             renames[name] = oslots[slot]
 
     defined = {name for name, _, _ in bodies}
+    # A view method bound to an owner method of another name (a virtual
+    # override, typically) takes the owner's name.
+    owner_names = {}
+    for v, o in aliases():
+        vm = re.match(r'\?(\w+)@%s@(?:th105@)?@' % re.escape(owner), v)
+        om = re.match(r'\?(\w+)@%s@th105@@' % re.escape(view), o)
+        if vm and om and om.group(1) in defined and vm.group(1) != om.group(1):
+            owner_names[om.group(1)] = vm.group(1)
     bound = {}
     for v, o in aliases():
         m = re.match(r'\?(\w+)@%s@th105@@' % re.escape(view), v)
@@ -270,6 +278,8 @@ def main() -> int:
             for old, new in pmap.items():
                 body = re.sub(r'(%s\s*->\s*)%s\b' % (re.escape(pointer), re.escape(old)), r'\g<1>' + new, body)
         head = head.replace(f'{view}::', f'{owner}::')
+        if fn in owner_names:
+            head = re.sub(r'%s::%s\b' % (owner, fn), f'{owner}::{owner_names[fn]}', head)
         chunk = head + brace + body
         if owner in ROSTER:
             chunk = '} // namespace th105\n\n' + chunk + '\n\nnamespace th105 {'
@@ -312,12 +322,12 @@ def main() -> int:
                     text = t
                 else:
                     path.write_text(t)
+    includes = list(re.finditer(r'^#include [^\n]+\n', text, re.M))
+    at = includes[-1].end() if includes else 0
     if owner in ROSTER and 'using namespace th105;' not in text:
-        include = list(re.finditer(r'^#include [^\n]+\n', text, re.M))[-1]
-        text = text[:include.end()] + '#include "characters/RosterFighters.hpp"\n\nusing namespace th105;\n' + text[include.end():]
+        text = text[:at] + '#include "characters/RosterFighters.hpp"\n\nusing namespace th105;\n\n' + text[at:]
     elif 'characters/Character' not in text and 'RosterFighters' not in text:
-        include = list(re.finditer(r'^#include [^\n]+\n', text, re.M))[-1]
-        text = text[:include.end()] + '#include "characters/CharacterEx.hpp"\n' + text[include.end():]
+        text = text[:at] + '#include "characters/CharacterEx.hpp"\n\n' + text[at:]
     text = re.sub(r'\n{3,}', '\n\n', text).rstrip('\n') + '\n'
     source.write_text(text)
 
@@ -330,20 +340,22 @@ def main() -> int:
         if f'source = "{rel}"' not in block:
             continue
         for name in defined:
+            final = owner_names.get(name, name)
             block = re.sub(r'"\?%s@%s@th105@@\w+(?:@\w*)*Z' % (re.escape(name), re.escape(view)),
-                           f'"{owner}_{name}', block)
-            block = block.replace(f'"{view}_{name}"', f'"{owner}_{name}"')
+                           f'"{owner}_{final}', block)
+            block = block.replace(f'"{view}_{name}"', f'"{owner}_{final}"')
+            block = block.replace(f'symbol_base = "{name}"', f'symbol_base = "{owner}_{final}"')
         for name, key in helper_keys.items():
             block = re.sub(r'"\?%s@%s@th105@@[^"=]*=' % (re.escape(name), re.escape(view)), f'"{key}=', block)
             block = block.replace(f'"{view}_{name}=', f'"{key}=')
         blocks[i] = block
     manifest.write_text(''.join(blocks))
     drop = [v for v, o in aliases() if re.match(r'\?\w+@%s@th105@@' % re.escape(view), v)
-            or (owner in ROSTER and re.match(r'\?(\w+)@%s@@' % owner, v)
+            or (re.match(r'\?(\w+)@%s@(?:th105@)?@' % owner, v)
                 and re.match(r'\?\w+@%s@th105@@' % re.escape(view), o))]
     subprocess.run([sys.executable, str(ROOT / 'scripts/semantic/drop_aliases.py'), *drop], check=True)
     for name in sorted(defined):
-        print(f'defined {owner}::{name}')
+        print(f'defined {owner}::{owner_names.get(name, name)}')
     return 0
 
 

@@ -15493,8 +15493,8 @@ notes = "Shared Fighter extended-state reset after base reset 0x00460200. Target
 
 [[units.gpt-web-fighter-sparse-reset-runtime.functions]]
 address = "0x004776D0"
-symbol_base = "?reset_sparse@FighterSparseResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_base_460200@FighterSparseResetView@th105@@QAEXXZ=0x00460200"]
+symbol_base = "CharacterEx_initialize_battle_state"
+rel32_targets = ["?initialize_fighter_battle_state@Character@th105@@QAEXXZ=0x00460200"]
 
 [units.gpt-web-fighter-input-runtime]
 kind = "probe"
@@ -16813,77 +16813,77 @@ source = "src/characters/CharacterRoundResetRuntime.cpp"
 object = "build/match-units/GptWeb_CharacterRoundResetRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current RTTI-owned roster Fighter vtables place these character-tail reset overrides in slot 17. Every body uses the typed derived tail at +0x7A4 around canonical-exact Character::reset_extended_state 0x004776D0. Remilia and Aya legitimately share one linker-folded body."
+notes = "The roster fighters' slot 17 overrides: each clears its own tail past +0x7A4 around CharacterEx::initialize_battle_state 0x004776D0. Remilia and Aya share one linker-folded body."
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x00491BD0"
-symbol_base = "?reset_character_state@ReimuRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Reimu_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x004B8980"
-symbol_base = "?reset_character_state@MarisaRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Marisa_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x004DE030"
-symbol_base = "?reset_character_state@SakuyaRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Sakuya_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x004F9800"
-symbol_base = "?reset_character_state@AliceRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Alice_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x0051D5F0"
-symbol_base = "?reset_character_state@PatchouliRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Patchouli_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x0053A160"
-symbol_base = "?reset_character_state@YoumuRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Youmu_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x0056C810"
-symbol_base = "?reset_character_state@YuyukoRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Yuyuko_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x005AD470"
-symbol_base = "?reset_character_state@SuikaRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Suika_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x005D0E10"
-symbol_base = "?reset_character_state@UdongeRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Udonge_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x005F66D0"
-symbol_base = "?reset_character_state@KomachiRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Komachi_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x00616FE0"
-symbol_base = "?reset_character_state@RemiliaAyaRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Remilia_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x0062FFC0"
-symbol_base = "?reset_character_state@IkuRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Iku_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x0064A000"
-symbol_base = "?reset_character_state@TenshiRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Tenshi_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [[units.gpt-web-character-round-reset-runtime.functions]]
 address = "0x0058A470"
-symbol_base = "?reset_character_state@YukariRoundResetView@th105@@QAEHXZ"
-rel32_targets = ["?reset_extended_state@FighterResetBaseView@th105@@QAEHXZ=0x004776D0"]
+symbol_base = "Yukari_initialize_battle_state"
+rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"]
 
 [units.gpt-web-character-object-manager-runtime]
 kind = "probe"
