@@ -1183,3 +1183,15 @@ scheduling difference noted above, Aya's declares a local named like a
 member, and Suika's reads two input words the owner does not declare.
 
 Oracles: 79 affected units replay exact.
+
+### One header per fighter object class — 2026-12-18
+
+The fifteen `XObject` classes (each fighter's projectiles and effects, RTTI
+`.?AVReimuObject@@` and so on) were macro expansions in
+`RosterObjectPools.hpp`. Each has its own header beside its fighter
+(`characters/reimu/ReimuObject.hpp`); their common base
+`CharacterObjectEx<Fighter, Object>` moved to `RosterObjectBase.hpp`, and
+`RosterObjectPools.hpp` includes the fifteen. The object views can now fold
+into classes that can take their helpers.
+
+Oracles: game bodies unchanged; the affected units replay exact.
