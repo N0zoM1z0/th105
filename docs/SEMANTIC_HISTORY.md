@@ -1378,3 +1378,14 @@ stays on its view.
 
 Oracles: 353 affected units replay exact; one LTCG body differs in the
 game link (the new Yuyuko entry).
+
+### Battle layout scalar on AttackObject — 2026-12-18
+
+`publish_battle_layout_scalar` (0x004359D0) ignores `this` and is called by
+fighters and objects alike; it sits among the `AttackObject` helpers at
+0x00435xxx, so it is `AttackObject::publish_battle_layout_scalar`. Its
+definition stays in the fighter landing-transition unit. Object spawn calls
+in folded code now pass their word arrays as `const unsigned *`, and
+macros get the same peer rewrites as method bodies.
+
+Oracles: game bodies unchanged; 353 affected units replay exact.

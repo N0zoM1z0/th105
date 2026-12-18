@@ -1185,7 +1185,7 @@ LINK_ALIASES = (
         '?event@SakuyaActionStateView@th105@@QAEXI@Z',
         '?event@SuikaActionStateView@th105@@QAEXI@Z',
     )),
-    *((view, '?publish_battle_layout_scalar@Character@th105@@QAEXM@Z') for view in (  # 0x004359D0
+    *((view, '?publish_battle_layout_scalar@AttackObject@@QAEXM@Z') for view in (  # 0x004359D0
         '?layout@AyaActionStateView@th105@@QAEXM@Z',
         '?layout@SakuyaActionStateView@th105@@QAEXM@Z',
         '?layout@SuikaActionStateView@th105@@QAEXM@Z',

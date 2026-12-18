@@ -66,10 +66,6 @@ int Character::has_crossed_stage_surface_while_descending()
 }
 
 
-void Character::publish_battle_layout_scalar(float value)
-{
-    g_battle_background_layout.set_runtime_scalar(value);
-}
 
 void Character::dispatch_indexed_event_member(unsigned index)
 {
@@ -77,3 +73,8 @@ void Character::dispatch_indexed_event_member(unsigned index)
 }
 
 } // namespace th105
+
+void AttackObject::publish_battle_layout_scalar(float value)
+{
+    th105::g_battle_background_layout.set_runtime_scalar(value);
+}

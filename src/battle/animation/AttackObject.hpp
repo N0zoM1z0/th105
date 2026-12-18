@@ -221,6 +221,8 @@ public:
 
     // Plays the object's sound effect `index` (at most 0x3F).
     void dispatch_character_wave_handle(unsigned index);
+    // Set the battle background layout's runtime scalar (0x004359D0).
+    void publish_battle_layout_scalar(float value);
     void publish_bounds_descriptor(int x1, int y1, int x2, int y2,
                                    short metadata_10, short metadata_12, short metadata_14);
     void replace_auxiliary_sprite(short resource_id);

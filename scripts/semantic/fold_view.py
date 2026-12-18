@@ -640,6 +640,12 @@ def main() -> int:
         for name in byte_args:
             line = re.sub(r'((?:(?<!>)\(|,)\s*)(%s)(\s*[,)])' % re.escape(name),
                           r'\1static_cast<unsigned char>(\2)\3', line)
+        for pointer, method, call in peer_calls:
+            line = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(\s*\)' % (re.escape(pointer), method), f'{call}({pointer})', line)
+            line = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(' % (re.escape(pointer), method), f'{call}({pointer}, ', line)
+        for pointer, pmap in peer_renames.items():
+            for old, new in pmap.items():
+                line = re.sub(r'(%s\s*->\s*)%s\b' % (re.escape(pointer), re.escape(old)), r'\g<1>' + new, line)
         return fix_spawn_args(line)
     text = re.sub(r'^#define (?:[^\n]*\\\n)*[^\n]*', rename_macro, text, flags=re.M)
     for name in base4_macros:
