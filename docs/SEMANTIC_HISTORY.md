@@ -768,3 +768,23 @@ In the LTCG game link the body loses one `mov ecx, esi` before the call to
 `Character::face_opponent_and_flip_horizontal_velocity` (the register
 already holds `this`); the exact unit is unchanged.
 `scripts/semantic/drop_aliases.py` removes bindings by view symbol.
+
+### Folding tool and Komachi's control mode — 2026-12-18
+
+`scripts/semantic/fold_view.py FILE VIEW OWNER` folds a view into the
+class it overlays. It reads VC8 layout reports (`/d1reportSingleClassLayout`)
+for the view and the owner (with `attack_state` and `previous_input`
+expanded), renames each used view member to the owner's member at the same
+offset, maps virtual slots by index and bound helpers to their owner
+methods, defines the methods on the owner, deletes the view and rewrites
+the unit keys and bindings. Members reached through another view pointer
+(here the opponent's health) still need a hand edit.
+
+Its first run moved `Komachi::update_control_mode` (0x005F6020) off
+`KomachiControlModeView`; the unit replays exact, and the LTCG link drops
+the same redundant `mov ecx, esi` as Youmu's.
+
+While checking it, a broken source was reported exact: cl prints errors on
+stdout, and an empty failure message counted as success in
+`verify-exact-units.py`. Fixed in the previous commit; a full replay with
+the fix passes all 810 units, so no earlier batch hid a compile failure.

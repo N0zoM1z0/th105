@@ -17263,10 +17263,10 @@ notes = "Canonical-exact current Komachi Fighter primary-vtable +0x5C control-mo
 
 [[units.gpt-web-komachi-control-mode.functions]]
 address = "0x005F6020"
-symbol_base = "?update_control_mode@KomachiControlModeView@th105@@QAEXXZ"
+symbol_base = "Komachi_update_control_mode"
 rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?face_opponent_and_flip_horizontal_velocity@KomachiControlModeView@th105@@QAEXXZ=0x00478E60",
+  "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 

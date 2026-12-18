@@ -1179,7 +1179,6 @@ LINK_ALIASES = (
         '?face_opponent_and_flip_horizontal_velocity@AyaControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@IkuActionStateView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@IkuControlModeView@th105@@QAEXXZ',
-        '?face_opponent_and_flip_horizontal_velocity@KomachiControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@MarisaActionEntryView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@MarisaControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@PatchouliControlModeView@th105@@QAEXXZ',
@@ -2417,8 +2416,6 @@ LINK_ALIASES = (
      '?dispatch_input@KomachiInputPolicyView@th105@@UAEXXZ'),  # 0x005F7AB0
     ('?update_cpu_action_policy@Komachi@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?update_control_mode@Komachi@@UAEXXZ',
-     '?update_control_mode@KomachiControlModeView@th105@@QAEXXZ'),  # 0x005F6020
     ('?handle_character_event@Komachi@@UAEEH@Z',
      '?handle_event_bridge@KomachiEventView@th105@@QAEEH@Z'),  # 0x00601D20
     ('?update_slot_28@Marisa@@UAEXXZ',

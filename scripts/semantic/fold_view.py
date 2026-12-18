@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Fold a per-file `*View` class into the real class it overlays.
+
+usage: scripts/repo-python scripts/semantic/fold_view.py FILE VIEW OWNER [--dry-run]
+
+OWNER is `Character` or a roster class (`Komachi`, ...). The compiler's
+layout reports (/d1reportSingleClassLayout) give every view member's offset
+and the owner's member at that offset, with `attack_state` and
+`previous_input` expanded; the vftables give the owner's name for each view
+slot. The script then
+
+- renames the view's members, virtual slots and bound helpers inside the
+  view's method bodies to the owner's names,
+- defines the view's methods on OWNER and deletes the view class and its
+  offset checks,
+- rewrites the file's exact-unit keys to `OWNER_method` and drops the view's
+  link bindings.
+
+It stops before writing when a used member has no owner member at its
+offset, when a helper is bound to something other than an owner method, or
+when a method body declares a local with a member's name. Compile and
+replay afterwards: the layout match does not check member types.
+"""
+from __future__ import annotations
+
+import importlib.util
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+LAYOUT = ROOT / 'build/semantic/layout'
+EXPAND = {'attack_state': 'AttackObjectState', 'previous_input': 'FighterInputSnapshotValues'}
+ROSTER = set('Reimu Marisa Sakuya Alice Patchouli Youmu Remilia Yuyuko Yukari Suika Udonge '
+             'Komachi Aya Iku Tenshi'.split())
+FILLER = re.compile(r'^(unknown|pad|reserved|opaque|gap|storage|raw|bytes)_?')
+
+
+def report(source: Path, cls: str) -> str:
+    LAYOUT.mkdir(parents=True, exist_ok=True)
+    out = subprocess.run([str(LAYOUT / 'run.sh'), str(source), cls], capture_output=True, text=True)
+    return out.stdout
+
+
+def parse_class(text: str, cls: str):
+    """Return ([(offset, depth, type, name)], {slot: name}) for one class block."""
+    lines = text.split('\n')
+    start = next((i for i, l in enumerate(lines) if re.match(r'class %s\tsize\(' % re.escape(cls), l)), None)
+    if start is None:
+        raise SystemExit(f'no layout for {cls}')
+    members = []
+    for line in lines[start + 1:]:
+        if line.startswith('class ') or line.startswith(f'{cls}::$vftable'):
+            break
+        m = re.match(r'\s*(\d+)\s*((?:\|\s*)+)(.+)$', line)
+        if not m:
+            continue
+        body = m.group(3).strip()
+        if body.startswith(('+---', '<alignment', '{vfptr}')):
+            continue
+        tm = re.match(r'(?:(.+?)\s+)?(\w+)$', body)
+        if tm:
+            members.append((int(m.group(1)), (tm.group(1) or '').strip(), tm.group(2)))
+    slots = {}
+    vt = next((i for i, l in enumerate(lines) if l.startswith(f'{cls}::$vftable@')), None)
+    if vt is not None:
+        for line in lines[vt + 1:]:
+            m = re.match(r'\s*(\d+)\s*\|\s*&(\w+)::(\S+)', line)
+            if m:
+                slots[int(m.group(1))] = m.group(3)
+            elif line.strip() == '':
+                break
+    return members, slots
+
+
+def owner_members(owner: str):
+    probe = LAYOUT / f'owner_{owner}.cpp'
+    header = 'characters/RosterFighters.hpp' if owner in ROSTER else 'characters/CharacterEx.hpp'
+    probe.write_text(f'#include "{header}"\nint probe_size = sizeof(th105::{owner}) ;\n'
+                     if owner not in ROSTER else f'#include "{header}"\nint probe_size = sizeof({owner});\n')
+    members, slots = parse_class(report(probe, owner), owner)
+    expanded = []
+    for offset, typ, name in members:
+        expanded.append((offset, typ, name))
+        if name in EXPAND:
+            sub = LAYOUT / f'sub_{EXPAND[name]}.cpp'
+            sub.write_text(f'#include "{header}"\nint probe_size = sizeof({EXPAND[name]});\n'
+                           if EXPAND[name] == 'AttackObjectState' else
+                           f'#include "{header}"\nint probe_size = sizeof(th105::{EXPAND[name]});\n')
+            inner, _ = parse_class(report(sub, EXPAND[name]), EXPAND[name])
+            expanded += [(offset + o, t, f'{name}.{n}') for o, t, n in inner]
+    return expanded, slots
+
+
+def class_span(text: str, view: str):
+    m = re.search(r'^(?:class|struct)\s+%s\b[^;{]*\{' % re.escape(view), text, re.M)
+    if not m:
+        return None
+    depth, i = 1, m.end()
+    while depth:
+        depth += {'{': 1, '}': -1}.get(text[i], 0)
+        i += 1
+    end = text.index(';', i) + 1
+    return m.start(), end
+
+
+def body_spans(text: str, view: str):
+    """Spans of `RET VIEW::name(...) { ... }` definitions, from signature to closing brace."""
+    spans = []
+    for m in re.finditer(r'\b%s::(~?\w+)\s*\(' % re.escape(view), text):
+        brace = text.find('{', m.end())
+        semi = text.find(';', m.end())
+        if brace < 0 or (0 <= semi < brace and text[m.end():semi].count(')') >= 1 and '{' not in text[m.end():semi]):
+            if semi < brace:
+                continue
+        depth, i = 1, brace + 1
+        while depth:
+            depth += {'{': 1, '}': -1}.get(text[i], 0)
+            i += 1
+        line_start = text.rfind('\n', 0, m.start()) + 1
+        spans.append((m.group(1), line_start, i))
+    return spans
+
+
+def aliases():
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    spec = importlib.util.spec_from_file_location('pgl', ROOT / 'scripts/probe-game-link.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.LINK_ALIASES
+
+
+def main() -> int:
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    dry = '--dry-run' in sys.argv
+    source, view, owner = ROOT / args[0], args[1], args[2]
+    text = source.read_text()
+    vmembers, vslots = parse_class(report(source, view), view)
+    omembers, oslots = owner_members(owner)
+    by_offset: dict[int, list[tuple[str, str]]] = {}
+    for o, t, n in omembers:
+        by_offset.setdefault(o, []).append((t, n))
+
+    span = class_span(text, view)
+    decl = text[span[0]:span[1]]
+    bodies = body_spans(text, view)
+    used_text = ''.join(text[s:e] for _, s, e in bodies)
+
+    renames: dict[str, str] = {}
+    problems = []
+    for o, t, n in vmembers:
+        if FILLER.match(n) or not re.search(r'\b%s\b' % n, used_text):
+            continue
+        cands = by_offset.get(o, [])
+        same = [c for c in cands if c[0] == t]
+        pick = (same or cands or [None])[0]
+        if pick is None:
+            problems.append(f'member {n} at {o:#x} ({t}) has no owner member')
+            continue
+        # prefer the most nested name of matching type (a field inside attack_state over the subobject)
+        nested = [c for c in (same or cands) if '.' in c[1]]
+        pick = nested[0] if nested and not same else pick
+        if same:
+            nested_same = [c for c in same if '.' in c[1]]
+            pick = nested_same[0] if nested_same else same[0]
+        if pick[1] != n:
+            renames[n] = pick[1]
+        if pick[0] != t:
+            problems.append(f'note: {n} at {o:#x}: view {t}, owner {pick[0]}')
+
+    for slot, name in vslots.items():
+        if slot in oslots and oslots[slot] != name and re.search(r'\b%s\s*\(' % name, used_text):
+            if name in renames:
+                problems.append(f'slot name {name} collides with a member')
+            renames[name] = oslots[slot]
+
+    defined = {name for name, _, _ in bodies}
+    bound = {}
+    for v, o in aliases():
+        m = re.match(r'\?(\w+)@%s@th105@@' % re.escape(view), v)
+        if m:
+            bound[m.group(1)] = o
+    helper_keys = {}
+    for name, target in bound.items():
+        if name in defined:
+            continue
+        om = re.match(r'\?(\w+)@(\w+)@(?:th105@)?@', target)
+        if om and om.group(2) in ('Character', 'CharacterEx', owner, 'AttackObject', 'AnimationObject'):
+            if om.group(1) != name:
+                renames[name] = om.group(1)
+            helper_keys[name] = f'{om.group(2)}_{om.group(1)}'
+        elif re.search(r'\b%s\s*\(' % name, used_text):
+            problems.append(f'helper {name} is bound to {target}')
+
+    for name in renames:
+        for fn, s, e in bodies:
+            if re.search(r'\b(?:int|unsigned|short|float|double|char|bool|auto)\s+(?:const\s+)?%s\b' % name, text[s:e]):
+                problems.append(f'{fn} declares a local {name}')
+
+    hard = [p for p in problems if not p.startswith('note:')]
+    for p in problems:
+        print(p)
+    print('renames:', renames)
+    if hard:
+        print('stopped: unresolved names')
+        return 1
+    if dry:
+        return 0
+
+    # Rewrite bodies from last to first.
+    for fn, s, e in sorted(bodies, key=lambda b: -b[1]):
+        chunk = text[s:e]
+        head, brace, body = chunk.partition('{')
+        for old, new in renames.items():
+            body = re.sub(r'(?<![\w.>:])(?:this->)?%s\b' % re.escape(old), new, body)
+        head = head.replace(f'{view}::', f'{owner}::')
+        chunk = head + brace + body
+        if owner in ROSTER:
+            chunk = '} // namespace th105\n\n' + chunk + '\n\nnamespace th105 {'
+        text = text[:s] + chunk + text[e:]
+    # Delete the class and the offset checks that name it.
+    span = class_span(text, view)
+    text = text[:span[0]] + text[span[1]:]
+    text = re.sub(r'typedef char \w+\s*\[[^;]*?\b%s\b[^;]*?\];\n?' % re.escape(view), '', text, flags=re.S)
+    text = re.sub(r'^(?:class|struct) %s;\n' % re.escape(view), '', text, flags=re.M)
+    text = re.sub(r'\b%s\b' % re.escape(view), owner, text)
+    text = re.sub(r'namespace th105 \{\s*\} // namespace th105\n*', '', text)
+    if owner in ROSTER and 'using namespace th105;' not in text:
+        include = list(re.finditer(r'^#include [^\n]+\n', text, re.M))[-1]
+        text = text[:include.end()] + '#include "characters/RosterFighters.hpp"\n\nusing namespace th105;\n' + text[include.end():]
+    elif 'characters/Character' not in text and 'RosterFighters' not in text:
+        include = list(re.finditer(r'^#include [^\n]+\n', text, re.M))[-1]
+        text = text[:include.end()] + '#include "characters/CharacterEx.hpp"\n' + text[include.end():]
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    source.write_text(text)
+
+    # Exact-unit keys and link bindings.
+    manifest = ROOT / 'config/match-units.toml'
+    mtext = manifest.read_text()
+    rel = source.relative_to(ROOT).as_posix()
+    blocks = re.split(r'(?=^\[units\.)', mtext, flags=re.M)
+    for i, block in enumerate(blocks):
+        if f'source = "{rel}"' not in block:
+            continue
+        for name in defined:
+            block = re.sub(r'"\?%s@%s@th105@@\w+(?:@\w*)*Z' % (re.escape(name), re.escape(view)),
+                           f'"{owner}_{name}', block)
+            block = block.replace(f'"{view}_{name}"', f'"{owner}_{name}"')
+        for name, key in helper_keys.items():
+            block = re.sub(r'"\?%s@%s@th105@@[^"=]*=' % (re.escape(name), re.escape(view)), f'"{key}=', block)
+        blocks[i] = block
+    manifest.write_text(''.join(blocks))
+    drop = [v for v, o in aliases() if re.match(r'\?\w+@%s@th105@@' % re.escape(view), v)
+            or (owner in ROSTER and re.match(r'\?(\w+)@%s@@' % owner, v)
+                and re.match(r'\?\w+@%s@th105@@' % re.escape(view), o))]
+    subprocess.run([sys.executable, str(ROOT / 'scripts/semantic/drop_aliases.py'), *drop], check=True)
+    for name in sorted(defined):
+        print(f'defined {owner}::{name}')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
