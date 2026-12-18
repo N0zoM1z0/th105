@@ -97,7 +97,7 @@ def verify_unit(name: str, unit: dict[str, Any], addresses: set[str], target_sha
         build_unit(name, unit, True, target_sha256)
         compare_code, reports = compare_unit(comparison_view(unit, addresses), True)
     except (KeyError, OSError, RuntimeError, TypeError, ValueError) as exc:
-        return str(exc)
+        return str(exc) or type(exc).__name__
     failures = [report for report in reports
                 if not isinstance(report, dict) or report.get("result") != "exact"]
     if compare_code or failures or len(reports) != len(addresses):
