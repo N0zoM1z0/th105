@@ -102,7 +102,7 @@ int CBattleManagerStory::run_120_frame_pipeline()
     }
 
     run_post_update_callbacks_view();
-    if ((fighter_10->unknown_4ec & fighter_0c->unknown_4ec) != 0)
+    if ((fighter_10->byte_4ec & fighter_0c->byte_4ec) != 0)
         transition_slot_34(2);
     return 0;
 }

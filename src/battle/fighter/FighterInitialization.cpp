@@ -194,14 +194,14 @@ void Character::initialize_fighter_battle_state()
     state_4ea = 0;
     terminal_pending = 0;
     terminal_finalize = 0;
-    unknown_4ec = 0;
+    byte_4ec = 0;
     terminal_delay = 0;
     gate_4ed = 0;
     primary_command_flags = 0;
     secondary_command_flags = 0;
     store_byte(this, 0x135, 1);
     field_688 = 0;
-    field_670 = 0;
+    render_countdown = 0;
     field_648 = 0;
     field_644 = 0;
     byte_654 = 0;

@@ -9,6 +9,9 @@ public:
     void announce_weather(int value);
     void announce_weather_forecast(int event_id);
     void *set_global_pair(float first, float second);
+    // 0x00435CE0: set the weather (14 picks one at random), announcing it
+    // when publish is set.
+    void set_weather(int mode, unsigned char publish);
 };
 
 namespace th105 {

@@ -67,7 +67,7 @@ void BattleController::initialize_battle_fighter_pair_46a490()
     g_event_effect_state->reset_runtime_state_469f40();
 
     g_weather_timer = static_cast<short>(zero);
-    reinterpret_cast<PairEmbeddedModeView *>(&frame_counter)
+    reinterpret_cast<Environment *>(&frame_counter)
         ->set_weather(16, 1);
 
     g_pair_input_state->reset();

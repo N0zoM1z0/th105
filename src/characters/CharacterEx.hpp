@@ -18,6 +18,8 @@ public:
 
     // 0x00477830: the shared action entry every fighter's +0x3C falls back to.
     void initialize_common_action_entry();
+    // 0x004740C0: the shared per-frame update the fighters' +0x28 calls first.
+    void update_common_action_state();
 
     // Work slots: every action and event handler gives them its own meaning
     // and clears them on entry. They are separate members in the target; an

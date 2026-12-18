@@ -1035,3 +1035,28 @@ views' bindings went. Udonge's entry still calls a sibling view.
 
 Oracles: the affected units replay exact; the audits pass with 1,130
 bindings.
+
+### Shared helpers of the fighters' +0x28 update — 2026-12-18
+
+Every fighter's +0x28 action-state root calls the same shared helpers,
+which were still defined on their own views:
+
+- `CharacterExActionStateView::update_common_action_state` (0x004740C0) is
+  a `CharacterEx` method. Inside it, the view's `action_scratch()->reset()`
+  is `reset_transform()`, its `storage_00[5]` is `flag_005` (+0x135) and its
+  pair-mode call on `event_130` is `set_weather`, inherited from
+  `Environment`.
+- `PairEmbeddedModeView::set_weather` (0x00435CE0) announces weather through
+  its own receiver, which every caller sets to an `Environment` subobject;
+  it is `Environment::set_weather`.
+- `charge_card_gauge`, `try_dispatch_directional_action_208_210` and
+  `configure_render_history` are `Character` methods; the last one writes
+  the countdown at +0x670, now `render_countdown`, and calls the real
+  `FighterPhaseRenderState` setters.
+- `forward_hit_quantity` (0x0045C060) is an `AttackObject` method that
+  passes its `attack_state.opponent`.
+- `Character::byte_4ec` replaces `unknown_4ec`; the round transition and
+  the battle manager read it.
+
+Oracles: 341 affected units replay exact; the LTCG link inlines and
+reallocates inside the shared update.

@@ -35,9 +35,6 @@ public:
     int apply_sequence_frame();
     int apply_current_frame();
 
-    void forward_hit_quantity(
-        int quantity, int scalar_per_thousand,
-        short forwarded_counter_delta, signed char use_dynamic_scalar);
 
     unsigned char unknown_004[0xe8];
     float position_x;

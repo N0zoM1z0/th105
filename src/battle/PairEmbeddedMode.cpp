@@ -10,11 +10,14 @@ void __cdecl dispatch_indexed_event(unsigned index);
 int __cdecl lookup_event_effect_record(int event_id);
 int __cdecl selector_random_roll(int limit);
 
-void PairEmbeddedModeView::set_weather(
-    int mode, unsigned char publish)
+} // namespace th105
+
+using namespace th105;
+
+void Environment::set_weather(int mode, unsigned char publish)
 {
     if (publish)
-        reinterpret_cast<BattleEnvironment *>(this)->announce_weather(mode);
+        announce_weather(mode);
 
     if (mode != 16) {
         dispatch_indexed_event(0x35);
@@ -31,5 +34,3 @@ void PairEmbeddedModeView::set_weather(
     if (mode == 14)
         g_weather = selector_random_roll(14);
 }
-
-} // namespace th105

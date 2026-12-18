@@ -30,20 +30,20 @@ void CBattleManager::transition_slot_34(int phase)
         fighter_10->attack_state.health = fighter_10->attack_state.max_health;
         break;
     case 2:
-        fighter_0c->unknown_4ec = 0;
-        fighter_10->unknown_4ec = 0;
+        fighter_0c->byte_4ec = 0;
+        fighter_10->byte_4ec = 0;
         break;
     case 3:
-        fighter_0c->unknown_4ec = fighter_0c->terminal_pending == 0;
-        fighter_10->unknown_4ec = fighter_10->terminal_pending == 0;
+        fighter_0c->byte_4ec = fighter_0c->terminal_pending == 0;
+        fighter_10->byte_4ec = fighter_10->terminal_pending == 0;
         reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
             ->publish_transition_effect(16);
         break;
     case 4:
         if (fighter_0c->terminal_delay >= 2)
-            fighter_0c->unknown_4ec = fighter_0c->terminal_pending == 0;
+            fighter_0c->byte_4ec = fighter_0c->terminal_pending == 0;
         if (fighter_10->terminal_delay >= 2)
-            fighter_10->unknown_4ec = fighter_10->terminal_pending == 0;
+            fighter_10->byte_4ec = fighter_10->terminal_pending == 0;
         reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
             ->publish_transition_effect(17);
         break;

@@ -205,6 +205,9 @@ public:
 
     // Plays the object's sound effect `index` (at most 0x3F).
     void dispatch_character_wave_handle(unsigned index);
+    // 0x0045C060: pass a hit quantity on to the opponent pair.
+    void forward_hit_quantity(int quantity, int scalar_per_thousand,
+                              short forwarded_counter_delta, signed char use_dynamic_scalar);
 
     AttackObjectState attack_state;
 };

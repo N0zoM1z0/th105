@@ -67,7 +67,7 @@ void PracticeBattlePolicyView::update_428260()
             g_weather_timer=0;
         }
         if(mode!=g_weather)
-            reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather(mode,1);
+            reinterpret_cast<Environment *>(this)->set_weather(mode,1);
         if(input==3) {
             if(fighters[1]->input_binding==0) {
                 rebind_selected_input(1,1);

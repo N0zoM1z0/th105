@@ -101,7 +101,7 @@ public:
     unsigned char terminal_pending;
     unsigned char state_4ea;
     unsigned char terminal_finalize;
-    unsigned char unknown_4ec;
+    unsigned char byte_4ec;
     unsigned char gate_4ed;
     unsigned char unknown_4ee[2];
     SpellDeck spell_deck;
@@ -122,7 +122,7 @@ public:
     unsigned char reserved_656[2];
     ICharacterObjectManager *object_manager;
     std::deque<PatGroup> groups_65c;
-    unsigned field_670;
+    unsigned render_countdown;
     FighterPhaseRenderState phase_674;
     unsigned char field_688;
     unsigned char unknown_689[3];
@@ -162,6 +162,9 @@ public:
         int source_token);
     unsigned char rotate_front_spell_sequence_entry_to_back();
     void zero_velocity_acceleration();
+    int configure_render_history(int countdown, signed char period, int color_mask);
+    int charge_card_gauge(int value);
+    unsigned char try_dispatch_directional_action_208_210(int option);
     // These forward to g_shared_event_state and do not read the fighter.
     char set_shared_first_target(char enabled, float target);
     char set_shared_second_target(char enabled, float target);

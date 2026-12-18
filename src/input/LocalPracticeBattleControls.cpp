@@ -25,15 +25,15 @@ void BattleInputGate::update_local_practice_battle_controls_427190()
         if(is_menu_initial_press(65,0,0,0)) {
             settings->mode_lock=0;
             g_weather_timer=0;
-            reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather(16,1);
+            reinterpret_cast<Environment *>(this)->set_weather(16,1);
         }
         if(is_menu_initial_press(64,0,0,0)) {
             settings->mode_lock=1;
-            reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather((g_weather+13)%14,1);
+            reinterpret_cast<Environment *>(this)->set_weather((g_weather+13)%14,1);
         }
         if(is_menu_initial_press(63,0,0,0)) {
             settings->mode_lock=1;
-            reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather((g_weather+1)%14,1);
+            reinterpret_cast<Environment *>(this)->set_weather((g_weather+1)%14,1);
         }
         if(is_menu_initial_press(59,0,0,0))
             settings->restore=(settings->restore+1)%2;

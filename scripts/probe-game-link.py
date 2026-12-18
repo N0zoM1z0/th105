@@ -1752,7 +1752,7 @@ LINK_ALIASES = (
         '?yukari_on_surface@th105@@YIEPAVYukariActionStateView@1@@Z',
         '?yuyuko_on_surface@th105@@YIHPAVYuyukoActionStateView@1@@Z',
     )),
-    *((view, '?update_common_action_state@CharacterExActionStateView@th105@@QAEXXZ') for view in (  # 0x004740C0
+    *((view, '?update_common_action_state@CharacterEx@th105@@QAEXXZ') for view in (  # 0x004740C0
         '?common_update@AyaActionStateView@th105@@QAEXXZ',
         '?common_update@KomachiActionStateView@th105@@QAEXXZ',
         '?common_update@MarisaActionStateView@th105@@QAEXXZ',
@@ -1769,7 +1769,7 @@ LINK_ALIASES = (
         '?update_common_action_state@ReimuActionStatePreludeView@th105@@QAEXXZ',
         '?update_common_action_state@YoumuActionStateView@th105@@QAEXXZ',
     )),
-    *((view, '?charge_card_gauge@FighterScaledCounterView@th105@@QAEHH@Z') for view in (  # 0x00478DF0
+    *((view, '?charge_card_gauge@Character@th105@@QAEHH@Z') for view in (  # 0x00478DF0
         '?charge_card_gauge@AliceFighterActionStateView@th105@@QAEHH@Z',
         '?charge_card_gauge@IkuActionStateView@th105@@QAEHH@Z',
         '?charge_card_gauge@YoumuActionStateView@th105@@QAEHH@Z',
@@ -1803,7 +1803,7 @@ LINK_ALIASES = (
         '?counter@YukariActionStateView@th105@@QAEXFH@Z',
         '?counter@YuyukoActionStateView@th105@@QAEXFH@Z',
     )),
-    *((view, '?try_dispatch_directional_action_208_210@FighterDirectionalActionGateView@th105@@QAEEH@Z') for view in (  # 0x00478EE0
+    *((view, '?try_dispatch_directional_action_208_210@Character@th105@@QAEEH@Z') for view in (  # 0x00478EE0
         '?directional@AyaActionStateView@th105@@QAEEH@Z',
         '?directional@KomachiActionStateView@th105@@QAEEH@Z',
         '?directional@MarisaActionStateView@th105@@QAEEH@Z',
@@ -2057,7 +2057,7 @@ LINK_ALIASES = (
         '?shared_first@SuikaActionStateView@th105@@QAECCM@Z',
         '?shared_first@TenshiActionStateView@th105@@QAECCM@Z',
     )),
-    *((view, '?forward_hit_quantity@AnimationSequenceObjectView@th105@@QAEXHHFC@Z') for view in (  # 0x0045C060
+    *((view, '?forward_hit_quantity@AttackObject@@QAEXHHFC@Z') for view in (  # 0x0045C060
         '?forward_hit_quantity@KomachiActionStateView@th105@@QAEXHHFC@Z',
         '?forward_hit_quantity@SuikaActionStateView@th105@@QAEXHHFC@Z',
         '?forward_hit_quantity@SuikaObjectUpdateView@th105@@QAEXHHFC@Z',
@@ -2112,7 +2112,7 @@ LINK_ALIASES = (
     ('?tenshi_bgm_volume@th105@@YAXHH@Z',
      '?set_bgm_volume@th105@@YAXHH@Z'),  # 0x0043B170
     ('?pair_mode@TenshiEvent130@th105@@QAEXHE@Z',
-     '?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z'),  # 0x00435CE0
+     '?set_weather@Environment@@QAEXHE@Z'),  # 0x00435CE0
     ('?music@TenshiEvent130@th105@@QAEXHH@Z',
      '?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z'),  # 0x00434DE0
     ('?trigger@TenshiEvent130@th105@@QAEXH@Z',
@@ -2130,46 +2130,20 @@ LINK_ALIASES = (
     ('?reduce_card_gauge@UdongeUpdateOwnerView@th105@@QAEXF@Z',
      '?reduce_card_gauge@Character@th105@@QAEXF@Z'),  # 0x0045D510
     ('?configure_render_history@YoumuActionStateView@th105@@QAEHHCH@Z',
-     '?configure_render_history@FighterRenderHistoryConfigView@th105@@QAEHHCH@Z'),  # 0x0045E920
+     '?configure_render_history@Character@th105@@QAEHHCH@Z'),  # 0x0045E920
     ('?apply_owner_record@YoumuObjectUpdateView@th105@@QAEEI@Z',
      '?apply_owner_record@YoumuObjectRecordState@th105@@QAEEI@Z'),  # 0x0053CDF0
     ('?is_at_stage_surface@ReimuActionStatePreludeView@th105@@QAEEXZ',
      '?is_y_at_or_below_stage_surface@th105@@YIHPAVCharacter@1@@Z'),  # 0x00435DC0; AL is 0 or 1
     ('?tenshi_play_bgm@th105@@YAXPBD@Z', '_play_bgm'),  # 0x0043CF80
-    ('?set_period@FighterPhaseRenderStateConfigView@th105@@QAECC@Z',
-     '?set_period@FighterPhaseRenderState@th105@@QAECC@Z'),  # 0x0045A9C0
-    ('?set_color_mask@FighterPhaseRenderStateConfigView@th105@@QAEHH@Z',
-     '?set_color_mask@FighterPhaseRenderState@th105@@QAEHH@Z'),  # 0x0045A9D0
     ('?render_main@AnimationRenderObjectView@th105@@UAEXXZ',
      '?render_main@AnimationObject@@UAEXXZ'),  # 0x00435280
     ('?render_secondary@SecondaryAnimationRenderView@th105@@QAEXXZ',
      '?render_secondary@SecondaryAnimationRenderRuntimeView@th105@@QAEXXZ'),  # 0x004302A0
     ('?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ',
      '?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ'),  # 0x00434F30
-    ('?copy_action_word_176_to_174@CharacterExActionStateView@th105@@QAEXXZ',
-     '?copy_action_word_176_to_174@Character@th105@@QAEXXZ'),  # 0x0045B250
-    ('?has_crossed_stage_surface_while_descending@CharacterExActionStateView@th105@@QAEHXZ',
-     '?has_crossed_stage_surface_while_descending@Character@th105@@QAEHXZ'),  # 0x005F9310
     ('?has_crossed_stage_surface_while_descending@KomachiObjectUpdateView@th105@@QAEEXZ',
      '?has_crossed_stage_surface_while_descending@Character@th105@@QAEHXZ'),  # 0x005F9310; AL is 0 or 1
-    ('?zero_velocity_acceleration@CharacterExActionStateView@th105@@QAEXXZ',
-     '?zero_velocity_acceleration@Character@th105@@QAEXXZ'),  # 0x0045AF40
-    ('?dispatch_indexed_sequence_window@CharacterExActionStateView@th105@@QAEXCHH@Z',
-     '?dispatch_indexed_sequence_window@Character@th105@@QAEXCHH@Z'),  # 0x0045DEB0
-    ('?emit_fighter_effect_433cc0@CharacterExActionStateView@th105@@QAEXHMMHH@Z',
-     '?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z'),  # 0x00435240
-    ('?dispatch_indexed_event_member@CharacterExActionStateView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
-    ('?publish_battle_layout_scalar@CharacterExActionStateView@th105@@QAEXM@Z',
-     '?publish_battle_layout_scalar@Character@th105@@QAEXM@Z'),  # 0x004359D0
-    ('?classify_fighter_x_boundary@CharacterExActionStateView@th105@@QAECXZ',
-     '?classify_fighter_x_boundary@Character@th105@@QAECXZ'),  # 0x00435910
-    ('?advance_frame_and_dispatch@CharacterExActionStateView@th105@@QAEEXZ',
-     '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
-    ('?resolve_stage_surface_landing_transition@CharacterExActionStateView@th105@@QAEEXZ',
-     '?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ'),  # 0x00473DD0
-    ('?stage_surface_height_at_x@th105@@YIMPAVCharacterExActionStateView@1@@Z',
-     '?stage_surface_height_at_x@th105@@YIMPAVCharacter@1@@Z'),  # 0x00435D60
     ('?reset_for_new_record@YoumuObjectRecordState@th105@@QAEXXZ',
      '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x00436760
     ('?g_battle_scene_renderer@th105@@3PAEA',

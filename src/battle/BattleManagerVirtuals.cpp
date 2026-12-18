@@ -133,13 +133,13 @@ int CBattleManager::run_120_frame_pipeline()
         if (frame_counter > 120)
             reset_fighter_fields_6bc_728(this);
         run_global_action_owned_phase_view();
-        if (fighter_0c->unknown_4ec == 0 || fighter_10->unknown_4ec == 0)
+        if (fighter_0c->byte_4ec == 0 || fighter_10->byte_4ec == 0)
             reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
     run_post_update_callbacks_and_global_state(this);
-    if (fighter_0c->unknown_4ec != 0 && fighter_10->unknown_4ec != 0)
+    if (fighter_0c->byte_4ec != 0 && fighter_10->byte_4ec != 0)
         transition_slot_34(1);
     return 0;
 }

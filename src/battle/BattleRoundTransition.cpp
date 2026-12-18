@@ -49,12 +49,12 @@ void BattleController::dispatch_round_phase_34(int phase)
             ->publish_transition_effect_at(480.0f);
         break;
     case 2:
-        fighter_0c->unknown_4ec = 0;
-        fighter_10->unknown_4ec = 0;
+        fighter_0c->byte_4ec = 0;
+        fighter_10->byte_4ec = 0;
         break;
     case 3:
-        fighter_0c->unknown_4ec = fighter_0c->terminal_pending == 0;
-        fighter_10->unknown_4ec = fighter_10->terminal_pending == 0;
+        fighter_0c->byte_4ec = fighter_0c->terminal_pending == 0;
+        fighter_10->byte_4ec = fighter_10->terminal_pending == 0;
         field_90 = 0;
         if (fighter_10->terminal_pending != 0) {
             field_90 = reinterpret_cast<ScenarioTransitionView *>(

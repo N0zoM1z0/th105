@@ -927,7 +927,7 @@ rel32_targets = [
   "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
   "_memset=0x0068A440",
   "?reset_runtime_state_469f40@EventEffectStateData@th105@@QAEXXZ=0x00469F40",
-  "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+  "?set_weather@Environment@@QAEXHE@Z=0x00435CE0",
   "?reset@PairInputState@th105@@QAEXXZ=0x00428030",
 ]
 dir32_targets = [
@@ -12348,10 +12348,10 @@ notes = "Current Fighter +0x670/+0x674 render-history configuration wrapper. Rea
 
 [[units.gpt-web-fighter-render-history-config.functions]]
 address = "0x0045E920"
-symbol_base = "?configure_render_history@FighterRenderHistoryConfigView@th105@@QAEHHCH@Z"
+symbol_base = "Character_configure_render_history"
 rel32_targets = [
-  "?set_period@FighterPhaseRenderStateConfigView@th105@@QAECC@Z=0x0045A9C0",
-  "?set_color_mask@FighterPhaseRenderStateConfigView@th105@@QAEHH@Z=0x0045A9D0",
+  "?set_period@FighterPhaseRenderState@th105@@QAECC@Z=0x0045A9C0",
+  "?set_color_mask@FighterPhaseRenderState@th105@@QAEHH@Z=0x0045A9D0",
 ]
 
 [units.cross-v106a-background-base-lifetime]
@@ -17443,7 +17443,7 @@ notes = "Current cross-roster Fighter directional gate used throughout multiple 
 
 [[units.gpt-web-fighter-directional-action-gate.functions]]
 address = "0x00478EE0"
-symbol_base = "?try_dispatch_directional_action_208_210@FighterDirectionalActionGateView@th105@@QAEEH@Z"
+symbol_base = "Character_try_dispatch_directional_action_208_210"
 
 [units.gpt-web-reimu-control-mode]
 kind = "probe"
@@ -17536,23 +17536,23 @@ notes = "Exact VC8 SP1 comparison covers the 10219-byte callable and full 10725-
 
 [[units.gpt-web-fighter-common-action-state.functions]]
 address = "0x004740C0"
-symbol_base = "?update_common_action_state@CharacterExActionStateView@th105@@QAEXXZ"
+symbol_base = "CharacterEx_update_common_action_state"
 rel32_targets = [
-  "?resolve_stage_surface_landing_transition@CharacterExActionStateView@th105@@QAEEXZ=0x00473DD0",
-  "?advance_frame_and_dispatch@CharacterExActionStateView@th105@@QAEEXZ=0x004351C0",
-  "?classify_fighter_x_boundary@CharacterExActionStateView@th105@@QAECXZ=0x00435910",
-  "?publish_battle_layout_scalar@CharacterExActionStateView@th105@@QAEXM@Z=0x004359D0",
-  "?dispatch_indexed_event_member@CharacterExActionStateView@th105@@QAEXI@Z=0x004359F0",
-  "?emit_fighter_effect_433cc0@CharacterExActionStateView@th105@@QAEXHMMHH@Z=0x00435240",
-  "?dispatch_indexed_sequence_window@CharacterExActionStateView@th105@@QAEXCHH@Z=0x0045DEB0",
-  "?zero_velocity_acceleration@CharacterExActionStateView@th105@@QAEXXZ=0x0045AF40",
-  "?has_crossed_stage_surface_while_descending@CharacterExActionStateView@th105@@QAEHXZ=0x005F9310",
-  "?stage_surface_height_at_x@th105@@YIMPAVCharacterExActionStateView@1@@Z=0x00435D60",
-  "?copy_action_word_176_to_174@CharacterExActionStateView@th105@@QAEXXZ=0x0045B250",
+  "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+  "?advance_frame_and_dispatch@AnimationObject@@QAEEXZ=0x004351C0",
+  "?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910",
+  "?publish_battle_layout_scalar@Character@th105@@QAEXM@Z=0x004359D0",
+  "?dispatch_indexed_event_member@Character@th105@@QAEXI@Z=0x004359F0",
+  "?emit_fighter_effect_433cc0@Character@th105@@QAEXFMMEH@Z=0x00435240",
+  "?dispatch_indexed_sequence_window@Character@th105@@QAEXCHH@Z=0x0045DEB0",
+  "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+  "?has_crossed_stage_surface_while_descending@Character@th105@@QAEHXZ=0x005F9310",
+  "?stage_surface_height_at_x@th105@@YIMPAVCharacter@1@@Z=0x00435D60",
+  "?copy_action_word_176_to_174@Character@th105@@QAEXXZ=0x0045B250",
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+  "?set_weather@Environment@@QAEXHE@Z=0x00435CE0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-  "?reset@FighterActionScratchView@th105@@QAEXXZ=0x00435110",
+  "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
   "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = [
@@ -17624,7 +17624,7 @@ notes = "Two current shared Fighter primitives on the bounded giant-root call gr
 
 [[units.gpt-web-fighter-giant-shared-primitives.functions]]
 address = "0x00478DF0"
-symbol_base = "?charge_card_gauge@FighterScaledCounterView@th105@@QAEHH@Z"
+symbol_base = "Character_charge_card_gauge"
 rel32_targets = ["__ftol2_sse=0x0068A1A0"]
 dir32_targets = [
   "__real@3fe0000000000000=__real@3fe0000000000000",
@@ -25789,7 +25789,7 @@ rel32_targets = [
  "?is_state_13c_below_32@th105@@YI_NPAX@Z=0x0045E0D0",
  "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
  "?is_state_13c_in_96_c7@th105@@YIHPAVCharacter@1@@Z=0x0045E100",
- "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+ "?set_weather@Environment@@QAEXHE@Z=0x00435CE0",
  "?rebind_selected_input@th105@@YAXHC@Z=0x0043B640",
  "?get_selected_input@th105@@YAPAVCInputManager@@I@Z=0x0043B010",
  "?get_selected_input_source@th105@@YACI@Z=0x0043B040",
@@ -25883,7 +25883,7 @@ rel32_targets = [
  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
  "?is_menu_initial_press@th105@@YA_NHHHH@Z=0x0043ABD0",
- "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+ "?set_weather@Environment@@QAEXHE@Z=0x00435CE0",
  "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
  "?advance_fighter_sequence_55c@Character@th105@@QAEXXZ=0x0045D040",
  "?set_sequence_mode@SpellDeck@th105@@QAEXE@Z=0x00432520",
@@ -33446,7 +33446,7 @@ notes = "Complete 472A70 battle event timer policy using current base layout and
 address = "0x00472A70"
 symbol_base = "?update_presentation@CBattleManager@th105@@UAEXXZ"
 rel32_targets = [
- "?set_weather@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
+ "?set_weather@Environment@@QAEXHE@Z=0x00435CE0",
  "?announce_weather_forecast@Environment@@QAEXH@Z=0x00434E40",
  "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
  "?update_presentation@CBattleManagerBase@th105@@UAEXXZ=0x0046B160",

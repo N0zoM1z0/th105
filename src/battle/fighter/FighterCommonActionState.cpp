@@ -3,6 +3,7 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/PairEmbeddedMode.hpp"
+#include "characters/CharacterEx.hpp"
 
 namespace th105 {
 
@@ -11,130 +12,14 @@ extern int g_weather;
 extern int g_weather_forecast;
 extern short g_weather_timer;
 
-struct FighterActionScratchView { void reset(); };
-
 // Target4399C0 is the checked VC8 deque member (94 canonical bytes).
 typedef std::deque<FighterSequenceSlot> CommonNativeSequenceDeque;
 typedef char CommonNativeSequenceDeque_size[(sizeof(CommonNativeSequenceDeque)==0x14)?1:-1];
 
-// Layout view for the shared CharacterEx action root, not an owning class.
-class CharacterExActionStateView {
-public:
-    virtual void slot_00();
-    virtual void slot_04();
-    // All 15 roster vtables use the accepted animation interface: +8 at
-    // 45BFE0, +C at45C390 and +14 at45C220. The action occupies the low
-    // word of a DWORD slot; sequence is a DWORD. This root discards results.
-    virtual int set_action(short action);
-    virtual int set_sequence(int sequence);
-    virtual void slot_10();
-    virtual unsigned char next_sequence_block();
 
-    unsigned char resolve_stage_surface_landing_transition();
-    unsigned char advance_frame_and_dispatch();
-    signed char classify_fighter_x_boundary();
-    void publish_battle_layout_scalar(float value);
-    void dispatch_indexed_event_member(unsigned index);
-    // Callers pass the stored direction byte without sign extension in the
-    // int stack slot; signed facing arithmetic is a separate consumer.
-    void emit_fighter_effect_433cc0(int effect_code, float x, float y, int direction, int trailing_value);
-    void dispatch_indexed_sequence_window(signed char relative_index, int outcome, int source_token);
-    void zero_velocity_acceleration();
-    int has_crossed_stage_surface_while_descending();
-    void copy_action_word_176_to_174();
-    void update_common_action_state();
+float __fastcall stage_surface_height_at_x(Character *fighter);
 
-    FighterActionScratchView *action_scratch()
-    {
-        return reinterpret_cast<FighterActionScratchView *>(reserved_004);
-    }
-
-    unsigned char reserved_004[0xe8];
-    float position_x;
-    float position_y;
-    float velocity_x;
-    float velocity_y;
-    float acceleration_x;
-    float acceleration_y;
-    signed char facing;
-    unsigned char reserved_105[3];
-    float center_x;
-    float center_y;
-    unsigned char reserved_110[3];
-    unsigned char color_alpha;
-    unsigned char reserved_114[0x18];
-    float rotation_z;
-    BattleEnvironment event_130;
-    short current_action;
-    short sequence_index;
-    short frame_index;
-    short frame_timer;
-    int sequence_time;
-    unsigned char reserved_148[4];
-    short frame_duration;
-    unsigned char reserved_14e[0x330];
-    unsigned char landing_slide;
-    unsigned char reserved_47f[3];
-    short spirit;
-    short max_spirit;
-    unsigned char reserved_486[2];
-    short word_488;
-    unsigned char reserved_48a[6];
-    unsigned char hit_by_melee;
-    unsigned char reserved_491[0x23];
-    short word_4b4;
-    unsigned char byte_4b6;
-    unsigned char reserved_4b7[0x32];
-    unsigned char terminal_pending;
-    unsigned char reserved_4ea;
-    unsigned char terminal_finalize;
-    unsigned char byte_4ec;
-    unsigned char reserved_4ed[0x6b];
-    short card_gauge;
-    signed char hand_count;
-    signed char hand_size;
-    CommonNativeSequenceDeque hand;
-    unsigned char reserved_570[0x13c];
-    float corner_pushback;
-    unsigned char reserved_6b0[4];
-    int input_horizontal;
-    int input_vertical;
-    int input_a;
-    int input_b;
-    int input_c;
-    int input_d;
-    unsigned char reserved_6cc[0x60];
-    unsigned char fighter_category;
-    unsigned char reserved_72d[3];
-    short work_short_0;
-    short work_short_1;
-    unsigned char reserved_734[4];
-    short work_short_4;
-    unsigned char reserved_73a[2];
-    float work_float_0;
-    unsigned char reserved_740[0x36];
-    short flag_776;
-    float motion_x;
-    float motion_y;
-    float policy_x;
-    float policy_y;
-    float policy_scale;
-    unsigned char reserved_78c[0x14];
-    short default_center_x;
-    short default_center_y;
-};
-
-#define OFFCHECK(field, off) typedef char FighterCommonActionState_##field[(offsetof(CharacterExActionStateView, field)==off)?1:-1]
-OFFCHECK(reserved_004,0x004); OFFCHECK(current_action,0x13c); OFFCHECK(sequence_time,0x144); OFFCHECK(frame_duration,0x14c);
-OFFCHECK(landing_slide,0x47e);
-OFFCHECK(hand,0x55c); OFFCHECK(corner_pushback,0x6ac); OFFCHECK(fighter_category,0x72c);
-OFFCHECK(work_short_0,0x730); OFFCHECK(flag_776,0x776); OFFCHECK(default_center_y,0x7a2);
-typedef char FighterCommonActionState_size[(sizeof(CharacterExActionStateView)==0x7a4)?1:-1];
-#undef OFFCHECK
-
-float __fastcall stage_surface_height_at_x(CharacterExActionStateView *fighter);
-
-void CharacterExActionStateView::update_common_action_state()
+void CharacterEx::update_common_action_state()
 {
   double v30; // st7
   int v32; // eax
@@ -441,9 +326,9 @@ void CharacterExActionStateView::update_common_action_state()
         advance_frame_and_dispatch();
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1 && velocity_y != 0.0f) {
           if (velocity_x == 0.0f)
-            set_sequence(3);
+            select_sequence(3);
           else
-            set_sequence(2);
+            select_sequence(2);
           break;
         }
         if (--work_short_0 < 0)
@@ -516,9 +401,9 @@ finish_common_action:
         if (velocity_y == 0.0f)
           return;
         if (velocity_x == 0.0f)
-          set_sequence(3);
+          select_sequence(3);
         else
-          set_sequence(2);
+          select_sequence(2);
         break;
 
       case 76:
@@ -534,7 +419,7 @@ finish_common_action:
           set_action(97);
           rotation_z = 0.0f;
           publish_battle_layout_scalar(2.0f);
-          action_scratch()->reset();
+          reset_transform();
           return;
         }
         advance_frame_and_dispatch();
@@ -558,7 +443,7 @@ finish_common_action:
           set_action(97);
           rotation_z = 0.0f;
           publish_battle_layout_scalar(2.0f);
-          action_scratch()->reset();
+          reset_transform();
           return;
         }
         advance_frame_and_dispatch();
@@ -599,9 +484,9 @@ finish_common_action:
         advance_frame_and_dispatch();
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1 && velocity_y != 0.0f) {
           if (velocity_x == 0.0f)
-            set_sequence(3);
+            select_sequence(3);
           else
-            set_sequence(2);
+            select_sequence(2);
           break;
         }
         if (--work_short_0 < 0)
@@ -626,7 +511,7 @@ finish_common_action:
           set_action(97);
           rotation_z = 0.0;
           publish_battle_layout_scalar(2.0);
-          action_scratch()->reset();
+          reset_transform();
           dispatch_indexed_event_member(0x16u);
         }
         else
@@ -673,7 +558,7 @@ finish_common_action:
         {
           position_y = 0.0;
           zero_velocity_acceleration();
-          set_sequence(3);
+          select_sequence(3);
         }
         else
         {
@@ -725,7 +610,7 @@ finish_common_action:
         if ( sequence_index == 3 )
         {
           v37 = color_alpha;
-          event_130.storage_00[5] = 0;
+          flag_005 = 0;
           if ( v37 > 3u )
             color_alpha = v37 - 3;
           else
@@ -805,7 +690,7 @@ finish_common_action:
           set_action(97);
           publish_battle_layout_scalar(2.0f);
         } else if (advance_frame_and_dispatch()) {
-          set_sequence(5);
+          select_sequence(5);
         }
         break;
       case 149:
@@ -822,7 +707,7 @@ finish_common_action:
           set_action(97);
           publish_battle_layout_scalar(2.0f);
         } else if (advance_frame_and_dispatch()) {
-          set_sequence(5);
+          select_sequence(5);
         }
         break;
       case 150:
@@ -1120,11 +1005,11 @@ LABEL_357:
           {
             g_weather_timer = 999;
             if ( g_weather_forecast != 16 )
-              reinterpret_cast<PairEmbeddedModeView *>(&event_130)->set_weather(g_weather_forecast, 1);
+              set_weather(g_weather_forecast, 1);
           }
           else
           {
-            byte_4b6 = 1;
+            trigger_4b6 = 1;
           }
           dispatch_indexed_sequence_window(0, 1, 60);
         }
@@ -1169,7 +1054,7 @@ LABEL_357:
           set_action(0);
         if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
         {
-          word_4b4 = 250;
+          gate_4b4 = 250;
           dispatch_indexed_event_member(0x38u);
         }
         break;
@@ -1179,10 +1064,10 @@ LABEL_357:
           goto LABEL_522;
         if ( max_spirit < 1000 )
         {
-          v46 = word_488;
+          v46 = accumulated_counter_488;
           if (v46 < 4800) {
-            if ((word_488 += 240) >= 4800)
-              word_488 = 4799;
+            if ((accumulated_counter_488 += 240) >= 4800)
+              accumulated_counter_488 = 4799;
           }
         }
         if ( !(sequence_time % 15) )
@@ -1323,7 +1208,7 @@ LABEL_522:
           && (velocity_y = velocity_y - acceleration_y, (unsigned __int8)has_crossed_stage_surface_while_descending()) )
         {
           dispatch_indexed_event_member(0x1Eu);
-          set_sequence(3);
+          select_sequence(3);
           position_y = stage_surface_height_at_x(this);
           zero_velocity_acceleration();
         }
@@ -1351,7 +1236,7 @@ LABEL_522:
         {
           dispatch_indexed_event_member(0x1Eu);
           position_x = 800.0;facing = -1;
-          set_sequence(4);
+          select_sequence(4);
           position_y = stage_surface_height_at_x(this);
           zero_velocity_acceleration();
         }
@@ -1378,7 +1263,7 @@ LABEL_522:
         {
           dispatch_indexed_event_member(0x1Eu);
           position_x = 480.0;facing = 1;
-          set_sequence(4);
+          select_sequence(4);
           position_y = stage_surface_height_at_x(this);
           zero_velocity_acceleration();
         }
