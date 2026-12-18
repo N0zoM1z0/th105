@@ -2259,94 +2259,64 @@ LINK_ALIASES = (
      '?dispatch_action_state@AliceFighterActionStateView@th105@@QAEXXZ'),  # 0x004E9F50
     ('?finalize_action@Alice@@UAEXXZ',
      '?initialize_action_entry@AliceActionEntryView@th105@@QAEXXZ'),  # 0x004F9850
-    ('?update_cpu_action_policy@Alice@@UAEXXZ',
-     '?update_cpu_action_policy@AliceCpuPolicyView@th105@@QAEXXZ'),  # 0x004F4B80
     ('?update_slot_28@Aya@@UAEXXZ',
      '?dispatch_action_state_vslot28@AyaActionStateView@th105@@QAEXXZ'),  # 0x00602250
     ('?finalize_action@Aya@@UAEXXZ',
      '?initialize_action_entry@AyaActionEntryView@th105@@UAEXXZ'),  # 0x00617000
     ('?initialize_battle_state@Aya@@UAEXXZ',
      '?initialize_battle_state@Remilia@@UAEXXZ'),  # 0x00616FE0, linker-folded with Remilia's
-    ('?update_cpu_action_policy@Aya@@UAEXXZ',
-     '?update_cpu_action_policy@AyaCpuActionPolicyView@th105@@QAEXXZ'),  # 0x006126E0
     ('?update_slot_28@Iku@@UAEXXZ',
      '?dispatch_action_state_vslot28@IkuActionStateView@th105@@QAEXXZ'),  # 0x00620920
     ('?finalize_action@Iku@@UAEXXZ',
      '?initialize_action_entry@IkuActionEntryView@th105@@UAEXXZ'),  # 0x0062FFF0
-    ('?update_cpu_action_policy@Iku@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Komachi@@UAEXXZ',
      '?dispatch_action_state_vslot28@KomachiActionStateView@th105@@QAEXXZ'),  # 0x005E20E0
     ('?finalize_action@Komachi@@UAEXXZ',
      '?initialize_action_entry@KomachiActionEntryView@th105@@UAEXXZ'),  # 0x005F6700
-    ('?update_cpu_action_policy@Komachi@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Marisa@@UAEXXZ',
      '?dispatch_action_state_vslot28@MarisaActionStateView@th105@@QAEXXZ'),  # 0x004A3710
     ('?finalize_action@Marisa@@UAEXXZ',
      '?initialize_action_entry@MarisaActionEntryView@th105@@UAEXXZ'),  # 0x004B89C0
-    ('?update_cpu_action_policy@Marisa@@UAEXXZ',
-     '?update_cpu_action_policy@MarisaCpuPolicyView@th105@@QAEXXZ'),  # 0x004B4070
     ('?update_slot_28@Patchouli@@UAEXXZ',
      '?dispatch_action_state_vslot28@PatchouliActionStateView@th105@@QAEXXZ'),  # 0x0050F200
     ('?finalize_action@Patchouli@@UAEXXZ',
      '?initialize_action_entry@PatchouliActionEntryView@th105@@UAEXXZ'),  # 0x0051D650
-    ('?update_cpu_action_policy@Patchouli@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Reimu@@UAEXXZ',
      '?run_action_dispatch_root@ReimuActionStatePreludeView@th105@@QAEXXZ'),  # 0x00478FA0
     ('?finalize_action@Reimu@@UAEXXZ',
      '?initialize_action_entry@ReimuFinalizationView@th105@@UAEXXZ'),  # 0x00491C40
-    ('?update_cpu_action_policy@Reimu@@UAEXXZ',
-     '?update_cpu_action_policy@ReimuCpuActionPolicyView@th105@@QAEXXZ'),  # 0x0048D390
     ('?update_slot_28@Remilia@@UAEXXZ',
      '?dispatch_action_state_vslot28@RemiliaActionStateView@th105@@QAEXXZ'),  # 0x00545090
     ('?finalize_action@Remilia@@UAEXXZ',
      '?initialize_action_entry@RemiliaActionEntryView@th105@@UAEXXZ'),  # 0x00554D50
-    ('?update_cpu_action_policy@Remilia@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Sakuya@@UAEXXZ',
      '?dispatch_action_state_vslot28@SakuyaActionStateView@th105@@QAEXXZ'),  # 0x004CADB0
     ('?finalize_action@Sakuya@@UAEXXZ',
      '?initialize_action_entry@SakuyaActionEntryView@th105@@UAEXXZ'),  # 0x004DE060
-    ('?update_cpu_action_policy@Sakuya@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Suika@@UAEXXZ',
      '?dispatch_action_state_vslot28@SuikaActionStateView@th105@@QAEXXZ'),  # 0x00598990
     ('?finalize_action@Suika@@UAEXXZ',
      '?initialize_action_entry@SuikaActionEntryView@th105@@UAEXXZ'),  # 0x005AD4A0
-    ('?update_cpu_action_policy@Suika@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Tenshi@@UAEXXZ',
      '?dispatch_action_state_vslot28@TenshiActionStateView@th105@@QAEXXZ'),  # 0x0063D3E0
     ('?finalize_action@Tenshi@@UAEXXZ',
      '?initialize_action_entry@TenshiActionEntryView@th105@@UAEXXZ'),  # 0x0064A0A0
-    ('?update_cpu_action_policy@Tenshi@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Udonge@@UAEXXZ',
      '?dispatch_action_state_vslot28@UdongeActionStateView@th105@@QAEXXZ'),  # 0x005BFD50
     ('?finalize_action@Udonge@@UAEXXZ',
      '?initialize_action_entry@UdongeActionEntryView@th105@@QAEXXZ'),  # 0x005D0E60
-    ('?update_cpu_action_policy@Udonge@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Youmu@@UAEXXZ',
      '?dispatch_action_state_vslot28@YoumuActionStateView@th105@@QAEXXZ'),  # 0x00530200
     ('?finalize_action@Youmu@@UAEXXZ',
      '?initialize_action_entry@YoumuFighterActionEntryView@th105@@UAEXXZ'),  # 0x0053A1D0
-    ('?update_cpu_action_policy@Youmu@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Yukari@@UAEXXZ',
      '?dispatch_action_state_vslot28@YukariActionStateView@th105@@QAEXXZ'),  # 0x0057B030
     ('?finalize_action@Yukari@@UAEXXZ',
      '?initialize_action_entry@YukariActionEntryView@th105@@UAEXXZ'),  # 0x0058A4F0
-    ('?update_cpu_action_policy@Yukari@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@Yuyuko@@UAEXXZ',
      '?dispatch_action_state_vslot28@YuyukoActionStateView@th105@@QAEXXZ'),  # 0x0055D850
     ('?finalize_action@Yuyuko@@UAEXXZ',
      '?initialize_action_entry@YuyukoActionEntryView@th105@@UAEXXZ'),  # 0x0056C840
-    ('?update_cpu_action_policy@Yuyuko@@UAEXXZ',
-     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
     ('?update_slot_28@AliceObject@@UAEXXZ',
      '?update_action_state@AliceObjectUpdateView@th105@@UAEXXZ'),  # 0x004FCAB0
     ('?finalize_action@AliceObject@@UAEXXZ',

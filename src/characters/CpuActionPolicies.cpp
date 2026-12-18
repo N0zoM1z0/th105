@@ -1,7 +1,7 @@
-#include "CpuActionPolicies.hpp"
 #include "engine/AngleAtan2.hpp"
 
-#include "../battle/collision/Collision.hpp"
+#include "battle/collision/Collision.hpp"
+#include "characters/CharacterEx.hpp"
 
 #include <stdlib.h>
 
@@ -26,7 +26,7 @@ int __cdecl selector_random_roll(int limit);
 #define OUTPUT(button,x,y) { I(button)=2; I(0x6B4)=(x); I(0x6B8)=(y); break; }
 #define AIM(limit) (-(int)(short)(int)atan2_degrees(PEER(0xF0)-F(0xF0), (float)C(0x104)*(PEER(0xEC)-F(0xEC))) >= (limit))
 
-void CpuActionPolicyView::update_default_cpu_action_policy()
+void CharacterEx::update_cpu_action_policy()
 {
     U(0x724)=0; U(0x728)=0;
     float const h=static_cast<float>(abs(static_cast<int>(PEER(0xEC)-F(0xEC))));

@@ -937,3 +937,16 @@ With the tails in place:
 - Patchouli's reset also clears `skill_card_levels[1][0]`.
 
 Oracles: game bodies unchanged; 52 affected units replay exact.
+
+### The default CPU policy belongs to CharacterEx — 2026-12-18
+
+Eleven fighters' +0x58 slot points at one function, 0x005F1F80, bound from
+each roster class to `CpuActionPolicyView::update_default_cpu_action_policy`.
+In C++ terms that is an inherited default: it is
+`CharacterEx::update_cpu_action_policy`, the roster macro no longer
+declares the slot, and only Reimu, Marisa, Alice and Aya override it. Their
+four policies moved off their views as well, so `CpuActionPolicies.hpp` and
+its views are gone. The vtable audit still pairs all 316 tables; the eleven
+bindings are no longer needed.
+
+Oracles: game bodies unchanged; 58 affected units replay exact.

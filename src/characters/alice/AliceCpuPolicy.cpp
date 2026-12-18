@@ -4,6 +4,10 @@
 // JP1.06a 0x004F4B80: canonical exact match (16,354 callable / 17,009 full switch payload).
 // See docs/ALICE_CPU_TARGET_2026_10_24.md for boundary and compiler-shape evidence.
 #include <stdlib.h>
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
+
 namespace th105 {
 #define FIELD(type, offset) (*reinterpret_cast<type *>(reinterpret_cast<unsigned char *>(this) + (offset)))
 #define I(o) FIELD(int,o)
@@ -20,7 +24,9 @@ namespace th105 {
 #define RANGE(a,b) (S(0x764)>=(a) && S(0x764)<=(b))
 #define OUTPUT(button,x,y) { I(button)=2; I(0x6B4)=(x); I(0x6B8)=(y); break; }
 #define AIM(limit) (-(int)(short)(int)atan2_degrees(PEER(0xF0)-F(0xF0), (float)C(0x104)*(PEER(0xEC)-F(0xEC))) >= (limit))
-void AliceCpuPolicyView::update_cpu_action_policy()
+} // namespace th105
+
+void Alice::update_cpu_action_policy()
 {
     U(0x724)=0; U(0x728)=0;
     float const h=static_cast<float>(abs(static_cast<int>(PEER(0xEC)-F(0xEC))));
@@ -595,6 +601,7 @@ policy_dispatch:
     }
 }
 
+namespace th105 {
 
 #undef INTERIOR
 #undef WALL
