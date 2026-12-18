@@ -21871,14 +21871,14 @@ notes = "Complete JP1.06a SuikaObject slot3C 0x005BD380; 8956 callable / full 92
 
 [[units.exact-first-suika-object-entry.functions]]
 address = "0x005BD380"
-symbol_base = "?initialize_action_entry@SuikaObjectEntryView@th105@@UAEXXZ"
+symbol_base = "SuikaObject_finalize_action"
 rel32_targets = [
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
-    "?set_components@SuikaEntryMotionView@th105@@QAEXMM@Z=0x00435160",
-    "SuikaObjectEntryView_spawn_unparented=0x0064CCB0",
-    "?continue_action_980@SuikaObjectEntryView@th105@@QAEXXZ=0x00596370",
+    "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?continue_action_980@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
 
@@ -22057,15 +22057,15 @@ notes = "Complete JP1.06a UdongeObject slot3C5DF0E0;10723 callable/full11112 tar
 
 [[units.exact-first-udonge-object-entry.functions]]
 address = "0x005DF0E0"
-symbol_base = "?initialize_action_entry@UdongeObjectEntryView@th105@@UAEXXZ"
+symbol_base = "UdongeObject_finalize_action"
 rel32_targets = [
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
-    "?set_components@UdongeEntryMotionView@th105@@QAEXMM@Z=0x00435160",
-    "?dispatch_character_wave_handle@UdongeObjectEntryView@th105@@QAEXI@Z=0x0045C030",
-    "UdongeObjectEntryView_spawn_parented=0x004FCA60",
-    "UdongeObjectEntryView_spawn_unparented=0x0064CCB0",
-    "?continue_action_980@UdongeObjectEntryView@th105@@QAEXXZ=0x00596370",
+    "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
+    "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
+    "?spawn_parented_related_object@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?continue_action_980@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
 

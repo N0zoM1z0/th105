@@ -1,18 +1,24 @@
 #include "characters/suika/SuikaObjectActionEntry.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 // JP1.06a 0x005BD380: SuikaObject primary slot +0x3C action entry initializer.
 // See docs/SUIKA_OBJECT_ENTRY_2026_10_24.md.
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
-#define SPAWN(a, l) spawn_unparented(a, position_x, position_y, facing, l, reinterpret_cast<const unsigned *>(payload), 3)
+#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
+#define SPAWN(a, l) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), 3)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
 }
 
-void SuikaObjectEntryView::initialize_action_entry() {
+} // namespace th105
+
+void SuikaObject::finalize_action() {
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -22,7 +28,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
     graze_count = 0;
     work_float_4 = 0;
     work_short_5 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -30,7 +36,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
     work_short_4 = 0;
     switch (current_action) {
     case 800:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             velocity_x = spawn_params[0];
@@ -45,7 +51,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         }
         return;
     case 801:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             velocity_x = spawn_params[0];
@@ -58,8 +64,8 @@ void SuikaObjectEntryView::initialize_action_entry() {
         return;
     case 810: {
         float payload[3];
-        skill_index = 0;
-        remaining_hits = 1;
+        attack_state.skill_index = 0;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         MOVE();
         SELECT();
@@ -84,8 +90,8 @@ void SuikaObjectEntryView::initialize_action_entry() {
         return;
     }
     case 811:
-        skill_index = 1;
-        remaining_hits = 1;
+        attack_state.skill_index = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             MOVE();
@@ -116,8 +122,8 @@ void SuikaObjectEntryView::initialize_action_entry() {
         }
         return;
     case 812:
-        skill_index = 2;
-        remaining_hits = 1;
+        attack_state.skill_index = 2;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
             velocity_x = spawn_params[0];
@@ -131,8 +137,8 @@ void SuikaObjectEntryView::initialize_action_entry() {
             MOVE();
         return;
     case 813:
-        skill_index = 3;
-        remaining_hits = 5;
+        attack_state.skill_index = 3;
+        attack_state.remaining_hits = 5;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3) {
             velocity_x = spawn_params[0];
@@ -142,8 +148,8 @@ void SuikaObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
         return;
     case 815:
-        skill_index = 4;
-        remaining_hits = 1;
+        attack_state.skill_index = 4;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         MOVE();
         SELECT();
@@ -173,11 +179,11 @@ void SuikaObjectEntryView::initialize_action_entry() {
         }
         return;
     case 816:
-        skill_index = 5;
+        attack_state.skill_index = 5;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
             if (velocity_x > 0)
                 work_float_0 = -0.15f;
@@ -194,7 +200,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
             rotation_x = 80;
         return;
     case 817:
-        skill_index = 6;
+        attack_state.skill_index = 6;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 4 || sequence_index == 5) {
@@ -205,10 +211,10 @@ void SuikaObjectEntryView::initialize_action_entry() {
             work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         return;
     case 818:
-        skill_index = 7;
+        attack_state.skill_index = 7;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3) {
             velocity_x = spawn_params[0];
@@ -217,17 +223,17 @@ void SuikaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 2 || sequence_index == 5)
             rotation_z = random_float(360);
         if (sequence_index == 7) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
             scale_y = scale_x = static_cast<float>(random_float(40) * static_cast<double>(0.01f) + static_cast<double>(0.9f));
         }
         return;
     case 821: {
         float payload[3];
-        skill_index = 9;
+        attack_state.skill_index = 9;
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
             payload[0] = 0;
             payload[1] = 0;
@@ -251,7 +257,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
             work_float_1 = 0.4f;
         }
         if (sequence_index == 6) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         return;
@@ -262,10 +268,10 @@ void SuikaObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
         return;
     case 850:
-        word_344 = 1;
+        field_344 = 1;
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 1) {
             MOVE();
             float product = random_float(10) * static_cast<double>(0.1f);
@@ -319,13 +325,13 @@ void SuikaObjectEntryView::initialize_action_entry() {
             work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         if (sequence_index == 5)
             MOVE();
         if (sequence_index == 6) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             payload[2] = 8;
             for (float n = 0; n < 4; n += 1.0) {
                 payload[0] = random_float(360);
@@ -348,9 +354,9 @@ void SuikaObjectEntryView::initialize_action_entry() {
     case 856:
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 1)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 2) {
             float product = random_float(15) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(product + 0.5);
@@ -368,7 +374,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         float payload[3];
         SELECT();
         if (sequence_index == 0 || sequence_index == 9) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
             payload[0] = 0;
             payload[1] = 0;
@@ -392,7 +398,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
             work_float_1 = 0.4f;
         }
         if (sequence_index == 6) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         return;
@@ -417,7 +423,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1)
             rotation_z = random_float(360);
         if (sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         return;
@@ -431,7 +437,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1)
             rotation_z = random_float(360);
         if (sequence_index == 2) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         return;
@@ -439,7 +445,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
             payload[0] = 0;
             payload[1] = 0;
@@ -463,7 +469,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
             work_float_1 = 0.4f;
         }
         if (sequence_index == 6) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         return;
@@ -477,7 +483,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         return;
     case 921: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         MOVE();
         SELECT();
@@ -501,7 +507,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 4) {
             scale_y = scale_x = static_cast<float>(random_float(30) * static_cast<double>(0.01f) + static_cast<double>(0.85f));
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         return;
     }
@@ -528,7 +534,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         MOVE();
         SELECT();
         if (sequence_index <= 2)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 4) {
             float product = random_float(100) * static_cast<double>(0.1f);
             work_float_0 = product - 5.0;
@@ -553,7 +559,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
             }
         }
         if (sequence_index == 14) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_0 = 0.55f;
             scale_x = 0.1f;
             scale_y = 0.1f;
@@ -565,7 +571,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
             scale_y = 0.1f;
         }
         if (sequence_index == 17) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_x = 2;
         }
         if (sequence_index == 18) {
@@ -597,6 +603,8 @@ void SuikaObjectEntryView::initialize_action_entry() {
         return;
     }
 }
+
+namespace th105 {
 
 #undef SPAWN
 #undef MOVE

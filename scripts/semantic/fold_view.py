@@ -329,12 +329,14 @@ def main() -> int:
         base4[r'(?<![\w.>])%s\s*->\s*' % m.group(1)] = m.group(2)
         base4_macros.append(m.group(1))
     base_calls = []
+    free_symbols_base = {}
     for acc, typ in base4.items():
         for v, o in aliases():
             vm = re.match(r'\?(\w+)@%s@(?:th105@)?@' % re.escape(typ), v)
             om = re.match(r'\?(\w+)@AnimationObjectBase@@', o)
             if vm and om:
                 base_calls.append((acc + re.escape(vm.group(1)) + r'\s*\(', om.group(1) + '('))
+                free_symbols_base[v] = o
 
     def apply_base_calls(chunk):
         for pattern, replacement in base_calls:
@@ -638,7 +640,7 @@ def main() -> int:
                            f'"{owner}_{final}', block)
             block = block.replace(f'"{view}_{name}"', f'"{owner}_{final}"')
             block = block.replace(f'symbol_base = "{name}"', f'symbol_base = "{owner}_{final}"')
-        for v_sym, o_sym in free_symbols.items():
+        for v_sym, o_sym in list(free_symbols.items()) + list(free_symbols_base.items()):
             block = block.replace(f'"{v_sym}=', f'"{o_sym}=')
         block = re.sub(r'PA[UV]%s@' % re.escape(view), 'PAVCharacter@', block)
         for old_name, new_name in free_renames.items():

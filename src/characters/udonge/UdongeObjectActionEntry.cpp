@@ -1,15 +1,21 @@
 // JP1.06a 0x005DF0E0: complete source.
 #include "UdongeObjectActionEntry.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
+
 namespace th105 {
-#define MOTION reinterpret_cast<UdongeEntryMotionView *>(reinterpret_cast<unsigned char *>(this)+4)
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() MOTION->set_components(spawn_params[0],spawn_params[1])
-#define SPAWN(a,l,c) spawn_parented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
-#define UNSPAWN(a,l,c) spawn_unparented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
+#define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
+#define SPAWN(a,l,c) spawn_parented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(payload),c)
+#define UNSPAWN(a,l,c) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(payload),c)
 #define SCALE(n,factor,base) scale_y=scale_x=static_cast<float>(random_float(n)*static_cast<double>(factor)+static_cast<double>(base))
 #define ROUND_SCALE(n,factor,base) { float const product=random_float(n)*static_cast<double>(factor); scale_y=scale_x=static_cast<float>(product+static_cast<double>(base)); }
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
-void UdongeObjectEntryView::initialize_action_entry()
+} // namespace th105
+
+void UdongeObject::finalize_action()
 {
     // This live float shares the observed inner-index/result storage lifetime.
     float input_scale;
@@ -22,7 +28,7 @@ void UdongeObjectEntryView::initialize_action_entry()
     graze_count = 0;
     work_float_4 = 0;
     work_short_5 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -37,7 +43,7 @@ void UdongeObjectEntryView::initialize_action_entry()
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 3;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             SPAWN(800, -1, 3);
         }
         if (sequence_index == 1) {
@@ -60,7 +66,7 @@ void UdongeObjectEntryView::initialize_action_entry()
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 3;
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             SPAWN(800, -1, 3);
             color_alpha = 128;
         }
@@ -71,7 +77,7 @@ void UdongeObjectEntryView::initialize_action_entry()
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0 || sequence_index == 7)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 1 || sequence_index == 10 || sequence_index == 12)
             scale_y = scale_x = 0.2f;
         if (sequence_index == 2)
@@ -91,14 +97,14 @@ void UdongeObjectEntryView::initialize_action_entry()
         return;
 
     case 802:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         return;
 
     case 810:
-        skill_index = 0;
+        attack_state.skill_index = 0;
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 1)
@@ -130,14 +136,14 @@ void UdongeObjectEntryView::initialize_action_entry()
         return;
 
     case 811:
-        skill_index = 4;
+        attack_state.skill_index = 4;
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 1 || sequence_index == 6)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 3) {
             SCALE(40, 0.01f, 0.8f);
             rotation_x = spawn_params[0];
@@ -147,7 +153,7 @@ void UdongeObjectEntryView::initialize_action_entry()
         if (sequence_index == 4)
             rotation_z = random_float(360);
         if (sequence_index == 8 || sequence_index == 10 || sequence_index == 11) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             scale_y = scale_x = 0.2f;
         }
         if (sequence_index == 9) {
@@ -156,20 +162,20 @@ void UdongeObjectEntryView::initialize_action_entry()
         return;
 
     case 812:
-        skill_index = 8;
+        attack_state.skill_index = 8;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         if (sequence_index == 1) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
             velocity_y = velocity_y * 0.25;
         }
         if (sequence_index == 3)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 4) {
             SCALE(40, 0.01f, 0.8f);
             rotation_x = spawn_params[0];
@@ -186,8 +192,8 @@ void UdongeObjectEntryView::initialize_action_entry()
 
     case 815: {
         float payload[3];
-        skill_index = 1;
-        remaining_hits = 10;
+        attack_state.skill_index = 1;
+        attack_state.remaining_hits = 10;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
@@ -202,41 +208,41 @@ void UdongeObjectEntryView::initialize_action_entry()
     }
 
     case 816:
-        skill_index = 5;
+        attack_state.skill_index = 5;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0 || sequence_index == 4)
             scale_x = 35;
         if (sequence_index == 1)
-            remaining_hits = 7;
+            attack_state.remaining_hits = 7;
         return;
 
     case 817:
         rotation_y = 60;
-        skill_index = 9;
+        attack_state.skill_index = 9;
         rotation_x = static_cast<signed char>(facing)*spawn_params[0];
-        skill_index = 9;
+        attack_state.skill_index = 9;
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 1)
-            remaining_hits = 3;
+            attack_state.remaining_hits = 3;
         if (sequence_index == 2) {
             scale_x = spawn_params[3];
             scale_y = spawn_params[3];
         }
         if (sequence_index == 3) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             goto input3_scales;
         }
         return;
 
     case 820:
-        skill_index = 2;
+        attack_state.skill_index = 2;
         goto entry_820_821;
 
     case 821:
-        skill_index = 6;
+        attack_state.skill_index = 6;
     entry_820_821:
         SELECT();
         if (sequence_index == 3) {
@@ -246,11 +252,11 @@ void UdongeObjectEntryView::initialize_action_entry()
         return;
 
     case 822:
-        skill_index = 10;
+        attack_state.skill_index = 10;
         rotation_z = random_float(360);
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 10;
+            attack_state.remaining_hits = 10;
         if (sequence_index == 1) {
             if (static_cast<unsigned>(selector_random_roll(100)) >= 50)
                 rotation_y = 180;
@@ -266,7 +272,7 @@ void UdongeObjectEntryView::initialize_action_entry()
 
     case 825: {
         float payload[3];
-        skill_index = 3;
+        attack_state.skill_index = 3;
         rotation_z = spawn_params[0];
         acceleration_y = 0;
         work_short_4 = (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607));
@@ -280,11 +286,11 @@ void UdongeObjectEntryView::initialize_action_entry()
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 3;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             SPAWN(800, -1, 3);
         }
         if (sequence_index == 9)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 10)
             scale_y = scale_x = 0.2f;
         return;
@@ -292,10 +298,10 @@ void UdongeObjectEntryView::initialize_action_entry()
 
     case 826:
         acceleration_y = 0;
-        skill_index = 7;
+        attack_state.skill_index = 7;
         SELECT();
         if (sequence_index == 1)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index <= 4) {
             center_x = 0;
             center_y = 80;
@@ -328,7 +334,7 @@ void UdongeObjectEntryView::initialize_action_entry()
         rotation_y = 60;
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 5;
+            attack_state.remaining_hits = 5;
             payload[1] = 0;
             payload[2] = 1;
             for (float n = 0; n < 4; n += 1.0) {
@@ -346,7 +352,7 @@ void UdongeObjectEntryView::initialize_action_entry()
     case 852:
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 1)
@@ -376,7 +382,7 @@ void UdongeObjectEntryView::initialize_action_entry()
             payload[1] = 0;
             payload[2] = 1;
             payload[0] = 0;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             SPAWN(853, 1, 3);
         }
         if (sequence_index == 2) {
@@ -388,7 +394,7 @@ void UdongeObjectEntryView::initialize_action_entry()
     }
 
     case 855:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         return;
 
@@ -399,7 +405,7 @@ void UdongeObjectEntryView::initialize_action_entry()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             UNSPAWN(856, 1, 3);
         }
         if (sequence_index == 2)
@@ -431,7 +437,7 @@ void UdongeObjectEntryView::initialize_action_entry()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             UNSPAWN(857, 1, 3);
             for (int n = 0; n < 6; ++n) {
                 payload[0] = random_float(360);
@@ -460,7 +466,7 @@ void UdongeObjectEntryView::initialize_action_entry()
                 work_float_1 = -1;
         }
         if (sequence_index == 9)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 10) {
             rotation_z = spawn_params[0];
             rotation_y = 75;
@@ -534,7 +540,7 @@ void UdongeObjectEntryView::initialize_action_entry()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             UNSPAWN(859, 1, 3);
             UNSPAWN(859, 1, 3);
             UNSPAWN(859, 1, 3);
@@ -571,7 +577,7 @@ void UdongeObjectEntryView::initialize_action_entry()
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             rotation_z = spawn_params[0];
             payload[0] = 0;
             payload[1] = 0;
@@ -635,7 +641,7 @@ void UdongeObjectEntryView::initialize_action_entry()
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 3;
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             SPAWN(910, -1, 3);
             payload[2] = 1;
             UNSPAWN(910, -1, 3);
@@ -647,7 +653,7 @@ void UdongeObjectEntryView::initialize_action_entry()
     case 911:
         SELECT();
         if (sequence_index == 0) {
-            work_float_1 = -atan2_degrees(static_cast<float>(opponent->position_y + 100.0-position_y), static_cast<float>((opponent->position_x-position_x)*static_cast<signed char>(facing)));
+            work_float_1 = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y + 100.0-position_y), static_cast<float>((attack_state.opponent->position_x-position_x)*static_cast<signed char>(facing)));
         }
         if (sequence_index == 3) {
             rotation_z = random_float(360);
@@ -679,7 +685,7 @@ void UdongeObjectEntryView::initialize_action_entry()
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 15;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             UNSPAWN(920, 1, 3);
             payload[0] = rotation_z;
             payload[1] = 0;
@@ -712,4 +718,6 @@ void UdongeObjectEntryView::initialize_action_entry()
         return;
     }
 }
+
+namespace th105 {
 }

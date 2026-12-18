@@ -1301,3 +1301,20 @@ to, renames virtual-slot definitions, and no longer treats a qualified call
 in a macro as a definition.
 
 Oracles: game bodies unchanged; 300 affected units replay exact.
+
+### Udonge and Suika object entries — 2026-12-18
+
+The object action entries of Udonge (0x005C6E40 family) and Suika are now
+`UdongeObject::finalize_action` and `SuikaObject::finalize_action`, written
+against the object's own fields. Their `MOTION->set_components` calls are
+`set_velocity_polar` on `AnimationObjectBase`, and the units' rel32 targets
+now name that method.
+
+Alice's and Sakuya's object entries stay on their views: each reads `facing`
+as an unsigned byte and then sign-extends it from the loaded register, which
+`AnimationObjectBase::facing` (signed everywhere else; making it unsigned
+breaks 24 units) does not reproduce, even with explicit casts at the use.
+
+Oracles: 2 affected units replay exact. In the game link the folded entries
+now call `continue_action_980` through LTCG's custom convention, so those
+two instantiations no longer fold with the others; the units are unchanged.
