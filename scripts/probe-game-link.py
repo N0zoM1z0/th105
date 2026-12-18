@@ -209,7 +209,7 @@ battle/FighterScriptedInputRuntime.cpp
 battle/CharacterStageBgmLookup.cpp
 battle/PairEmbeddedMode.cpp
 battle/EventEffectRecordLookup.cpp
-battle/EventSubobject130.cpp
+battle/BattleEnvironment.cpp
 battle/PostSequenceTransition.cpp
 battle/SpellRuntime.cpp
 battle/SpellDataRuntime.cpp
@@ -328,7 +328,7 @@ battle/FighterCutinLifetime.cpp
 battle/FighterInitialization.cpp
 battle/FighterInputSnapshotResetRuntime.cpp
 battle/FighterRender.cpp
-battle/FighterSharedUpdate40.cpp
+battle/FighterSharedUpdate.cpp
 battle/FighterTextureState.cpp
 battle/SharedEventStateForwarder.cpp
 characters/CharacterObjectRuntime.cpp
@@ -984,7 +984,7 @@ LINK_ALIASES = (
     ('?update_movement_action_state@Character@th105@@UAEXXZ',
      '?update_movement_action_state@FighterMovementActionStateView@th105@@QAEXXZ'),  # 0x0045AF60
     ('?update_shared_state@CharacterEx@th105@@UAEXXZ',
-     '?update_shared_state_40@FighterSharedUpdate40View@th105@@QAEXXZ'),  # 0x00476D10
+     '?update_shared_state_slot@FighterSharedUpdateView@th105@@QAEXXZ'),  # 0x00476D10
     ('?unknown_menu_method@CMenuResult@th105@@UAEXXZ',
      '?unknown_menu_method@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60
     ('?on_scene_exit@Ending@th105@@UAEXH@Z',
@@ -992,7 +992,7 @@ LINK_ALIASES = (
     ('?update_shared_state@Youmu@@UAEXXZ',
      '?update_history@YoumuHistoryView@th105@@QAEXXZ'),  # 0x00539B70
     ('?update_common_history@YoumuHistoryBaseView@th105@@QAEXXZ',
-     '?update_shared_state_40@FighterSharedUpdate40View@th105@@QAEXXZ'),  # 0x00476D10
+     '?update_shared_state_slot@FighterSharedUpdateView@th105@@QAEXXZ'),  # 0x00476D10
     ('?initialize_battle_state@CharacterEx@th105@@UAEXXZ',
      '?reset_sparse@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0
     ('?reset_base_460200@FighterSparseResetView@th105@@QAEXXZ',
@@ -1001,17 +1001,17 @@ LINK_ALIASES = (
      '?handle_system_command_4773a0@FighterSystemCommandView@th105@@QAEEH@Z'),  # 0x004773A0
     ('?build_command_flags@CharacterEx@th105@@UAEEXZ',
      '?build_command_flags_476b10@FighterCommandFlagsView@th105@@QAEEXZ'),  # 0x00476B10
-    ('?finalize_sequence_entry_45bb10@FighterSharedUpdate40View@th105@@QAEXH@Z',
+    ('?finalize_sequence_entry_45bb10@FighterSharedUpdateView@th105@@QAEXH@Z',
      '?finalize_sequence_entry_45bb10@Fighter@th105@@QAEXH@Z'),  # 0x0045D110
-    ('?publish_texture_state@FighterSharedUpdate40View@th105@@QAEXCF@Z',
+    ('?publish_texture_state@FighterSharedUpdateView@th105@@QAEXCF@Z',
      '?publish_texture_state@FighterTextureStateView@th105@@QAEXCF@Z'),  # 0x0045F560
-    ('?is_state_13c_in_32_95@th105@@YI_NPAUFighterSharedUpdate40View@1@@Z',
+    ('?is_state_13c_in_32_95@th105@@YI_NPAUFighterSharedUpdateView@1@@Z',
      '?is_state_13c_in_32_95@th105@@YI_NPAUFighter@1@@Z'),  # 0x0045E0E0
-    ('?emit_fighter_effect_433cc0@FighterSharedUpdate40View@th105@@QAEXHMMHH@Z',
+    ('?emit_fighter_effect_433cc0@FighterSharedUpdateView@th105@@QAEXHMMHH@Z',
      '?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z'),  # 0x00435240
-    ('?stage_surface_height_at_x@th105@@YIMPAUFighterSharedUpdate40View@1@@Z',
+    ('?stage_surface_height_at_x@th105@@YIMPAUFighterSharedUpdateView@1@@Z',
      '?stage_surface_height_at_x@th105@@YIMPAUFighter@1@@Z'),  # 0x00435D60
-    ('?spawn_owned_object_via_manager@FighterSharedUpdate40View@th105@@QAEHHMMHEHH@Z',
+    ('?spawn_owned_object_via_manager@FighterSharedUpdateView@th105@@QAEHHMMHEHH@Z',
      '?spawn_owned_object_via_manager@FighterOwnedObjectSpawnView@th105@@QAEHHMMHHHH@Z'),  # 0x00465190
     ('?set_target_20_enabled_2c@SharedEventStateSystemView@th105@@QAEEEM@Z',
      '?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z'),  # 0x00427290
@@ -1020,9 +1020,9 @@ LINK_ALIASES = (
     ('?set_shared_second_target_476ad0@FighterSystemCommandView@th105@@QAEEEM@Z',
      '?set_shared_second_target@SharedEventStateForwarder@th105@@QAEDDM@Z'),  # 0x00476AD0
     ('?announce_weather@FighterEvent130SystemView@th105@@QAEXH@Z',
-     '?announce_weather@EventSubobject130@th105@@QAEXH@Z'),  # 0x00434E90
+     '?announce_weather@BattleEnvironment@th105@@QAEXH@Z'),  # 0x00434E90
     ('?set_global_pair@FighterEvent130SystemView@th105@@QAEXMM@Z',
-     '?set_global_pair@EventSubobject130@th105@@QAEPAXMM@Z'),  # 0x00434E10
+     '?set_global_pair@BattleEnvironment@th105@@QAEPAXMM@Z'),  # 0x00434E10
     ('?set_stage_music@FighterEvent130SystemView@th105@@QAEXHH@Z',
      '?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z'),  # 0x00434DE0
     ('?g_shared_event_state_system@th105@@3USharedEventStateSystemView@1@A',
@@ -2265,7 +2265,7 @@ LINK_ALIASES = (
         '?selector_random_range@PatchouliUpdateMotionView@th105@@QAEHHH@Z',
         '?selector_random_range@ReimuRandomReceiverView@th105@@QAEHHH@Z',
     )),
-    *((view, '?set_global_pair@EventSubobject130@th105@@QAEPAXMM@Z') for view in (  # 0x00434E10
+    *((view, '?set_global_pair@BattleEnvironment@th105@@QAEPAXMM@Z') for view in (  # 0x00434E10
         '?pair@TenshiEvent130@th105@@QAEPAXMM@Z',
         '?set_global_pair@IkuEventPairView@th105@@QAEPAXMM@Z',
     )),
@@ -2304,7 +2304,7 @@ LINK_ALIASES = (
     ('?music@TenshiEvent130@th105@@QAEXHH@Z',
      '?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z'),  # 0x00434DE0
     ('?trigger@TenshiEvent130@th105@@QAEXH@Z',
-     '?announce_weather@EventSubobject130@th105@@QAEXH@Z'),  # 0x00434E90
+     '?announce_weather@BattleEnvironment@th105@@QAEXH@Z'),  # 0x00434E90
     ('?tenshi_fade_in@th105@@YAXIH@Z',
      '?start_scene_fade_in@th105@@YAXIH@Z'),  # 0x0043B280
     ('?tenshi_fade_out@th105@@YAXIH@Z',

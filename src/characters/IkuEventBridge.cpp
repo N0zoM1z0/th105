@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/EventSubobject130.hpp"
+#include "battle/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Iku's event bridge. Current target access widths,
 // two independent spawn temporaries, and unused-this helper ABIs define this view.
@@ -35,7 +35,7 @@ public:
     unsigned char color_green;
     unsigned char color_red;
     unsigned char unknown_113[0x1d];
-    EventSubobject130 environment;
+    BattleEnvironment environment;
     short current_action;
     unsigned char unknown_13e[0x32];
     IkuEventView *opponent;

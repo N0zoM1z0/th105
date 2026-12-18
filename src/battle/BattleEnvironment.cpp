@@ -1,4 +1,4 @@
-#include "EventSubobject130.hpp"
+#include "BattleEnvironment.hpp"
 #include "EventEffectState.hpp"
 #include "EventEffectStateData.hpp"
 #include "InfoEffectEmitter.hpp"
@@ -17,7 +17,7 @@ struct BattleObjectManagerPairView {
 
 extern BattleObjectManagerPairView *g_battle_object_manager;
 
-void EventSubobject130::announce_weather(int value)
+void BattleEnvironment::announce_weather(int value)
 {
     g_announced_weather = value;
     g_info_effect_emitter->emit_effect(
@@ -25,7 +25,7 @@ void EventSubobject130::announce_weather(int value)
     g_event_effect_state->set_event_id(value);
 }
 
-void EventSubobject130::announce_weather_forecast(int event_id)
+void BattleEnvironment::announce_weather_forecast(int event_id)
 {
     if (event_id == 16)
         return;
@@ -39,7 +39,7 @@ void EventSubobject130::announce_weather_forecast(int event_id)
         1);
 }
 
-void *EventSubobject130::set_global_pair(float first, float second)
+void *BattleEnvironment::set_global_pair(float first, float second)
 {
     BattleObjectManagerPairView *const result = g_battle_object_manager;
     result->shared_first = first;

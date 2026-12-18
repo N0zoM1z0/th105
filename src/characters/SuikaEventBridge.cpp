@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/EventSubobject130.hpp"
+#include "battle/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Suika's event bridge. Only fields, access widths,
 // virtual slots, and event payloads directly established by current target
@@ -40,7 +40,7 @@ public:
     float acceleration_y;
     signed char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 environment;
+    BattleEnvironment environment;
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];

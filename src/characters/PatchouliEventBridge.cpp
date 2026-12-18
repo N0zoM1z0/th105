@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/EventSubobject130.hpp"
+#include "battle/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Patchouli's event bridge. Only current-target
 // proven Fighter fields and virtual slots are modeled here.
@@ -37,7 +37,7 @@ public:
     float acceleration_y;
     unsigned char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 environment;
+    BattleEnvironment environment;
     short current_action;
     unsigned char unknown_13e[0x32];
     PatchouliEventView *opponent;

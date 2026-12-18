@@ -1,5 +1,5 @@
 #include "battle/BattleManagerVirtuals.hpp"
-#include "battle/EventSubobject130.hpp"
+#include "battle/BattleEnvironment.hpp"
 #include "battle/PairEmbeddedMode.hpp"
 
 namespace th105 {
@@ -22,7 +22,7 @@ void CBattleManager::update_presentation()
         } else {
             ++g_weather_timer;
             if (g_weather_forecast == 16 && g_weather_timer >= 499) {
-                reinterpret_cast<EventSubobject130 *>(&frame_counter)
+                reinterpret_cast<BattleEnvironment *>(&frame_counter)
                     ->announce_weather_forecast(selector_random_roll(15));
             } else if (g_weather_timer >= 999) {
                 g_weather_timer = 999;

@@ -5,7 +5,7 @@ namespace th105 {
 // Narrow event-helper subobject contract.  Current roster callers establish
 // this subobject at Fighter +0x130; the helper bodies may legitimately leave
 // the receiver unused while preserving the member-function ABI.
-struct EventSubobject130 {
+struct BattleEnvironment {
     unsigned char storage_00[0x0c];
 
     void announce_weather(int value);

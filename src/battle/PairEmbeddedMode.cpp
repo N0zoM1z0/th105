@@ -1,5 +1,5 @@
 #include "PairEmbeddedMode.hpp"
-#include "EventSubobject130.hpp"
+#include "BattleEnvironment.hpp"
 #include "InfoEffectEmitter.hpp"
 
 namespace th105 {
@@ -14,7 +14,7 @@ void PairEmbeddedModeView::set_weather(
     int mode, unsigned char publish)
 {
     if (publish)
-        reinterpret_cast<EventSubobject130 *>(this)->announce_weather(mode);
+        reinterpret_cast<BattleEnvironment *>(this)->announce_weather(mode);
 
     if (mode != 16) {
         dispatch_indexed_event(0x35);

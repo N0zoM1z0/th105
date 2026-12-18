@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/EventSubobject130.hpp"
+#include "battle/BattleEnvironment.hpp"
 
 // Narrow current-target view for the Alice event bridge. Only fields and virtual
 // slots proven by 1.06a IDA control flow are represented here; the complete
@@ -40,7 +40,7 @@ public:
     float acceleration_y;
     signed char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 environment;
+    BattleEnvironment environment;
     short current_action;
     unsigned char unknown_13e[0x32];
     AliceEventView *opponent;

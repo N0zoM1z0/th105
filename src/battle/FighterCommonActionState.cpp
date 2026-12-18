@@ -64,7 +64,7 @@ public:
     unsigned char color_alpha;
     unsigned char reserved_114[0x18];
     float rotation_z;
-    EventSubobject130 event_130;
+    BattleEnvironment event_130;
     short current_action;
     short sequence_index;
     short frame_index;

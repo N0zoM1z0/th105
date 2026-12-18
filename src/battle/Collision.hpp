@@ -1,6 +1,6 @@
 #pragma once
 
-#include "EventSubobject130.hpp"
+#include "BattleEnvironment.hpp"
 
 #include "CollisionList.hpp"
 #include "GameMode.hpp"
@@ -164,7 +164,7 @@ struct Fighter {
     float acceleration_y;
     unsigned char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 environment;
+    BattleEnvironment environment;
     short current_action;
     unsigned char unknown_13e[0x1a];
     FighterFrame *collision_frame;

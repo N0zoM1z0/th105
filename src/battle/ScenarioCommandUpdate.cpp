@@ -44,7 +44,7 @@ extern int g_pair_state;
 // The roster's primary animation slots precede these shared Fighter slots.
 class ScenarioCharacterView : public AnimationSequenceObjectView {
 public:
-    virtual void update_shared_state_40();
+    virtual void update_shared_state_slot();
     virtual int reset_character_state();
     virtual void update_movement_action_state();
     virtual unsigned char handle_system_command(int command);

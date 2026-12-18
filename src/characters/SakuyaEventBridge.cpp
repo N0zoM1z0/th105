@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "battle/SharedEventState.hpp"
-#include "battle/EventSubobject130.hpp"
+#include "battle/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Sakuya's event bridge. The layout contains only
 // fields and virtual slots directly established by current target control flow.
@@ -36,7 +36,7 @@ public:
     float acceleration_y;
     unsigned char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 environment;
+    BattleEnvironment environment;
     short current_action;
     unsigned char unknown_13e[0x32];
     SakuyaEventView *opponent;

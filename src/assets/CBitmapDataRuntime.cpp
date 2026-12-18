@@ -1,6 +1,6 @@
 #include "FileReader.hpp"
 #include "CBitmapData.hpp"
-#include "Png125Runtime.hpp"
+#include "PngRuntime.hpp"
 
 #include <new>
 #include <stddef.h>
@@ -309,7 +309,7 @@ bool CBitmapData::load_png(const char *path)
     if (png == 0)
         return false;
 
-    PngInfo125 *info = png_create_info_struct(png);
+    PngInfo *info = png_create_info_struct(png);
     if (info == 0) {
         png_destroy_read_struct(&png, 0, 0);
         return false;

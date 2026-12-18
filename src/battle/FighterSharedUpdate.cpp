@@ -7,11 +7,11 @@ int __cdecl selector_random_roll(int limit);
 extern int g_weather;
 extern short g_weather_timer;
 
-struct FighterSharedUpdate40View;
-bool __fastcall is_state_13c_in_32_95(FighterSharedUpdate40View *fighter);
-float __fastcall stage_surface_height_at_x(FighterSharedUpdate40View *fighter);
+struct FighterSharedUpdateView;
+bool __fastcall is_state_13c_in_32_95(FighterSharedUpdateView *fighter);
+float __fastcall stage_surface_height_at_x(FighterSharedUpdateView *fighter);
 
-struct FighterSharedUpdate40View {
+struct FighterSharedUpdateView {
     void finalize_sequence_entry_45bb10(int sequence);
     void publish_texture_state(signed char texture_index, short duration);
     void emit_fighter_effect_433cc0(
@@ -19,7 +19,7 @@ struct FighterSharedUpdate40View {
     int spawn_owned_object_via_manager(
         int object_id, float x, float y, int direction,
         unsigned char arg5, int arg6, int arg7);
-    void update_shared_state_40();
+    void update_shared_state_slot();
 
     unsigned char unknown_000[0xec];
     float position_x;
@@ -29,7 +29,7 @@ struct FighterSharedUpdate40View {
     unsigned char unknown_105[0x37];
     short current_action;
     unsigned char unknown_13e[0x32];
-    FighterSharedUpdate40View *opponent;
+    FighterSharedUpdateView *opponent;
     short health;
     short max_health;
     unsigned char unknown_178[4];
@@ -80,7 +80,7 @@ struct FighterSharedUpdate40View {
     int seal_aura_duration;
 };
 
-#define OFFCHECK(name, off) typedef char offcheck_##name[offsetof(FighterSharedUpdate40View, name)==off?1:-1]
+#define OFFCHECK(name, off) typedef char offcheck_##name[offsetof(FighterSharedUpdateView, name)==off?1:-1]
 OFFCHECK(position_x,0xec); OFFCHECK(position_y,0xf0); OFFCHECK(facing,0x104);
 OFFCHECK(current_action,0x13c); OFFCHECK(opponent,0x170);
 OFFCHECK(health,0x174); OFFCHECK(state_17c,0x17c); OFFCHECK(player_index,0x334);
@@ -92,7 +92,7 @@ OFFCHECK(limit_effect_shown,0x753); OFFCHECK(seal_aura_active,0x759); OFFCHECK(s
 OFFCHECK(seal_aura_duration,0x760);
 #undef OFFCHECK
 
-void FighterSharedUpdate40View::update_shared_state_40()
+void FighterSharedUpdateView::update_shared_state_slot()
 {
     if (weather_seal_time > 0 && time_stop == 0) {
         seal_aura_active = 1;
@@ -100,7 +100,7 @@ void FighterSharedUpdate40View::update_shared_state_40()
         seal_aura_active = 0;
     }
 
-    FighterSharedUpdate40View *const peer = opponent;
+    FighterSharedUpdateView *const peer = opponent;
     if (peer->current_action >= 600 && peer->current_action <= 689)
         opponent_in_spell = 1;
     else
@@ -289,7 +289,7 @@ void FighterSharedUpdate40View::update_shared_state_40()
     case 12:
         if (current_action <= 599 &&
             (current_action <= 99 || current_action >= 112)) {
-            FighterSharedUpdate40View *const peer = opponent;
+            FighterSharedUpdateView *const peer = opponent;
             const float delta_x = peer->position_x - position_x;
             const float absolute_delta_x = static_cast<float>(fabs(delta_x));
             float adjustment = static_cast<float>(
