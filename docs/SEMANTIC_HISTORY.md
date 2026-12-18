@@ -1514,3 +1514,13 @@ directly; the two partial owner and manager views it used are gone.
 not end in View, treats a view embedded at offset 0 as the object itself,
 and retargets bindings to a folded helper's new symbol (its symbol suffix
 match stopped at the first `@`). Affected units replay exact.
+
+### Komachi object update — 2026-12-18
+
+`KomachiObject::update_slot_28` replaces its view. Komachi's objects test
+`has_crossed_stage_surface_while_descending` as a byte (`test al, al`)
+where every other caller tests the full `int`. The function (0x005F9310)
+sits right before Komachi's own object helper at 0x005F9350, so
+`KomachiObject` declares a byte-returning version bound to the same
+address, as identical-code folding in the original allows; the body stays
+`AnimationObject`'s. Affected units replay exact.

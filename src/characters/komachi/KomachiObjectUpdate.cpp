@@ -1,19 +1,23 @@
 #include "characters/komachi/KomachiObjectUpdate.hpp"
 #include <math.h>
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 namespace th105 {
 
 #define D(x) static_cast<double>(x)
 #define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define RND_OFFSET(n, k) static_cast<float>(static_cast<unsigned>(selector_random_roll(n) - (k)))
-#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
+#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
 #define STEP() { position_x += facing * velocity_x; position_y = velocity_y + position_y; }
 #define RETIRE() { --active; return; }
-#define FRAME_EXIT() { if (advance_frame()) --active; return; }
+#define FRAME_EXIT() { if (advance_frame_and_dispatch()) --active; return; }
 #define FADE_GE(step) { if (color_alpha >= (step)) color_alpha -= (step); else RETIRE(); }
 #define FADE_GT(step) { if (color_alpha > (step)) color_alpha -= (step); else RETIRE(); }
 #define SCALE(expr) { scale_y = scale_x = static_cast<float>(expr); }
-#define SPAWN(a, l, p) spawn_unparented((a), position_x, position_y, facing, (l), reinterpret_cast<const unsigned *>(p), 3)
+#define SPAWN(a, l, p) spawn_unparented_related_object((a), position_x, position_y, facing, (l), reinterpret_cast<const unsigned *>(p), 3)
 #define BURST(a, r, base, kind) \
     { \
         for (float n = 0; n < 8.0f; n += 1.0) { \
@@ -41,7 +45,7 @@ namespace th105 {
         pkt[0] = RND(360); \
         pkt[1] = RND(20) * D(0.1f); \
         pkt[2] = (kind); \
-        spawn_unparented((a), RND_OFFSET(100, 50) + position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(pkt), 3); \
+        spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(pkt), 3); \
     }
 #define TRAIL_Y(a, kind) \
     { \
@@ -49,7 +53,7 @@ namespace th105 {
         pkt[0] = RND(360); \
         pkt[1] = RND(20) * D(0.1f); \
         pkt[2] = (kind); \
-        spawn_unparented((a), RND_OFFSET(100, 50) + position_x, static_cast<float>(position_y + 25.0 - RND(50)), facing, 1, reinterpret_cast<const unsigned *>(pkt), 3); \
+        spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x, static_cast<float>(position_y + 25.0 - RND(50)), facing, 1, reinterpret_cast<const unsigned *>(pkt), 3); \
     }
 #define OUTSIDE(xh, xl, yh, yl) (position_x > (xh) || position_x < (xl) || position_y > (yh) || position_y < (yl))
 #define RETURN_ON_ENTRY_PHASE(p) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (p))
@@ -118,12 +122,14 @@ namespace th105 {
         return; \
     }
 
-void KomachiObjectUpdateView::update_action_state() {
+} // namespace th105
+
+void KomachiObject::update_slot_28() {
 
     switch (current_action) {
     case 800:
-        if (collision_result == 5) RETIRE();
-        if (sequence_index <= 2 && emit_repeated(0, 0, 4)) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
+        if (sequence_index <= 2 && emit_repeated_effects_for_owner_state(0, 0, 4)) RETIRE();
         switch (sequence_index) {
         case 0:
         case 1:
@@ -134,7 +140,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 const double next_speed = spawn_params[1] + D(0.05f);
                 spawn_params[1] = static_cast<float>(next_speed);
                 MOVE();
-                if (collision_result != 0) {
+                if (attack_state.collision_result != 0) {
                     owner_character->dispatch_character_wave_handle(3);
                     velocity_x *= -0.5;
                     float speed = RND(25) * D(0.1f);
@@ -152,20 +158,20 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) RETIRE();
-        if (advance_frame()) RETIRE();
+        if (advance_frame_and_dispatch()) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(1)) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
 
     case 801:
     {
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated(0, 3, 5) || emit_owner_gated_pair()) RETIRE();
+            if (emit_repeated_effects_for_owner_state(0, 3, 5) || emit_owner_gated_object_826_pair()) RETIRE();
             ORBIT_WAVE_UNCAPTURED();
-            advance_six(0);
-            if (collision_result != 0) {
+            advance_state_six_counter_conditional(0);
+            if (attack_state.collision_result != 0) {
                 BURST_AND_VEL(801, 50, 5.0, 1);
                 RETIRE();
             }
@@ -175,14 +181,14 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         case 2: {
             float pkt[3];
-            if (emit_repeated(0, 2, 5)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             rotation_z -= 40.0;
-            advance_six(0);
-            advance_phase(3);
+            advance_state_six_counter_conditional(0);
+            advance_phase_counter_conditional(3);
             if (frame_index == 0) {
                 spawn_params[1] -= D(0.1f);
                 if (spawn_params[1] < 10.0f) spawn_params[1] = 10.0f;
-                if (collision_result != 0) {
+                if (attack_state.collision_result != 0) {
                     next_sequence_frame();
                     return;
                 }
@@ -213,7 +219,7 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         if (OUTSIDE(1680.0, -400.0, 1360.0f, -400.0)) RETIRE();
-        if (advance_frame()) RETIRE();
+        if (advance_frame_and_dispatch()) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(1)) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
@@ -221,25 +227,25 @@ void KomachiObjectUpdateView::update_action_state() {
     }
     case 810:
     {
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated(0, 2, 5)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             if (sequence_time % 3 == 0) TRAIL(810, 2);
-            advance_six(0);
-            if (collision_result != 0) {
+            advance_state_six_counter_conditional(0);
+            if (attack_state.collision_result != 0) {
                 BURST(810, 150, 15.0, 3);
                 RETIRE();
             }
-            if ((fabsf(position_x - opponent->position_x) < 60.0 && opponent->position_y > position_y) || position_y != stage_surface_height()) {
+            if ((fabsf(position_x - attack_state.opponent->position_x) < 60.0 && attack_state.opponent->position_y > position_y) || position_y != stage_surface_height_at_x(this)) {
                 float pkt[3];
-                if (owner_character->skill_level_0 <= 2) {
+                if (owner_character->skill_levels[0] <= 2) {
                     pkt[0] = -90;
                     pkt[1] = 0;
                     pkt[2] = 1;
                     SPAWN(810, 1, pkt);
                 }
-                if (owner_character->skill_level_0 == 3) {
+                if (owner_character->skill_levels[0] == 3) {
                     pkt[0] = -70;
                     pkt[1] = 0;
                     pkt[2] = 4;
@@ -248,7 +254,7 @@ void KomachiObjectUpdateView::update_action_state() {
                     pkt[2] = 4;
                     SPAWN(810, 1, pkt);
                 }
-                if (owner_character->skill_level_0 == 4) {
+                if (owner_character->skill_levels[0] == 4) {
                     pkt[0] = -70;
                     pkt[1] = 0;
                     pkt[2] = 4;
@@ -269,10 +275,10 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         case 1:
-            if (emit_repeated(0, 2, 5) || emit_owner_gated_pair()) RETIRE();
-            advance_six(0);
+            if (emit_repeated_effects_for_owner_state(0, 2, 5) || emit_owner_gated_object_826_pair()) RETIRE();
+            advance_state_six_counter_conditional(0);
             if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
-            if (collision_result != 0) {
+            if (attack_state.collision_result != 0) {
                 BURST(810, 150, 15.0, 3);
                 RETIRE();
             }
@@ -293,11 +299,11 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             break;
         case 4:
-            if (emit_repeated(0, 1, 5)) RETIRE();
-            if (emit_owner_gated_pair()) RETIRE();
-            advance_six(0);
+            if (emit_repeated_effects_for_owner_state(0, 1, 5)) RETIRE();
+            if (emit_owner_gated_object_826_pair()) RETIRE();
+            advance_state_six_counter_conditional(0);
             if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
-            if (collision_result != 0) {
+            if (attack_state.collision_result != 0) {
                 BURST(810, 150, 15.0, 3);
                 RETIRE();
             }
@@ -307,11 +313,11 @@ void KomachiObjectUpdateView::update_action_state() {
             velocity_x *= work_float_0;
             break;
         case 5:
-            if (emit_repeated(0, 1, 2)) RETIRE();
-            if (emit_owner_gated_pair()) RETIRE();
-            advance_six(0);
+            if (emit_repeated_effects_for_owner_state(0, 1, 2)) RETIRE();
+            if (emit_owner_gated_object_826_pair()) RETIRE();
+            advance_state_six_counter_conditional(0);
             if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
-            if (collision_result != 0) {
+            if (attack_state.collision_result != 0) {
                 BURST(810, 150, 15.0, 3);
                 RETIRE();
             }
@@ -327,15 +333,15 @@ void KomachiObjectUpdateView::update_action_state() {
 
     }
     case 811:
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
-        case 0: advance_six(0); break;
-        case 1: advance_six(0); break;
-        case 2: advance_six(0); break;
-        case 3: advance_six(0); break;
-        case 4: advance_six(0); break;
+        case 0: advance_state_six_counter_conditional(0); break;
+        case 1: advance_state_six_counter_conditional(0); break;
+        case 2: advance_state_six_counter_conditional(0); break;
+        case 3: advance_state_six_counter_conditional(0); break;
+        case 4: advance_state_six_counter_conditional(0); break;
         }
-        if (advance_frame()) RETIRE();
+        if (advance_frame_and_dispatch()) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(1)) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(3)) RETIRE();
@@ -344,13 +350,13 @@ void KomachiObjectUpdateView::update_action_state() {
         return;
 
     case 812:
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated(0, 2, 5)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             if (sequence_time % 3 == 0) TRAIL(810, 2);
-            advance_six(0);
-            if (collision_result != 0 || position_y != stage_surface_height()) {
+            advance_state_six_counter_conditional(0);
+            if (attack_state.collision_result != 0 || position_y != stage_surface_height_at_x(this)) {
                 BURST(812, 150, 15.0, 1);
                 RETIRE();
             }
@@ -365,11 +371,11 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             break;
         case 2:
-            if (emit_repeated(0, 2, 5)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             if (sequence_time % 2 == 0) TRAIL(812, 3);
-            advance_six(0);
-            advance_phase(3);
-            if (collision_result != 0 || position_y != stage_surface_height()) {
+            advance_state_six_counter_conditional(0);
+            advance_phase_counter_conditional(3);
+            if (attack_state.collision_result != 0 || position_y != stage_surface_height_at_x(this)) {
                 BURST(812, 150, 15.0, 1);
                 RETIRE();
             }
@@ -389,19 +395,19 @@ void KomachiObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 815:
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated(0, 2, 5)) {
+            if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
                 BURST(815, 50, 5.0, 2);
                 RETIRE();
             }
-            if (emit_owner_gated_pair()) RETIRE();
+            if (emit_owner_gated_object_826_pair()) RETIRE();
             velocity_y -= 0.5;
             if (velocity_y < -6.0f) velocity_y = -6.0f;
-            advance_six(10);
-            advance_phase(4);
-            if (collision_result != 0 || sequence_time >= 120) {
+            advance_state_six_counter_conditional(10);
+            advance_phase_counter_conditional(4);
+            if (attack_state.collision_result != 0 || sequence_time >= 120) {
                 BURST_AND_VEL(815, 50, 5.0, 2);
                 RETIRE();
             }
@@ -418,7 +424,7 @@ void KomachiObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 817:
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
             SCALE(scale_x + D(0.015f));
@@ -467,8 +473,8 @@ void KomachiObjectUpdateView::update_action_state() {
                     position_y = owner_character->position_y + 100.0;
                 }
                 if (spawn_params[1] == 1.0) {
-                    position_x = opponent->position_x;
-                    position_y = opponent->position_y + 100.0;
+                    position_x = attack_state.opponent->position_x;
+                    position_y = attack_state.opponent->position_y + 100.0;
                 }
             }
             if (work_short_0 == 2) {
@@ -502,15 +508,15 @@ void KomachiObjectUpdateView::update_action_state() {
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 5;
-                spawn_unparented(820, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y, facing, -1, reinterpret_cast<const unsigned *>(pkt), 3);
+                spawn_unparented_related_object(820, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y, facing, -1, reinterpret_cast<const unsigned *>(pkt), 3);
             }
-            if (emit_repeated(0, 1, 1)) {
+            if (emit_repeated_effects_for_owner_state(0, 1, 1)) {
                 BURST(815, 50, 5.0, 2);
                 RETIRE();
             }
-            if (emit_owner_gated_pair()) RETIRE();
+            if (emit_owner_gated_object_826_pair()) RETIRE();
             velocity_y += D(0.05f);
-            if (collision_result != 0 || sequence_time >= 30) {
+            if (attack_state.collision_result != 0 || sequence_time >= 30) {
                 BURST(815, 50, 5.0, 2);
                 RETIRE();
             }
@@ -529,7 +535,7 @@ void KomachiObjectUpdateView::update_action_state() {
     }
     case 821:
     {
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
@@ -547,8 +553,8 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         case 1: {
             float pkt[3];
-            advance_six(0);
-            if (sequence_time >= 4) remaining_hits = 0;
+            advance_state_six_counter_conditional(0);
+            if (sequence_time >= 4) attack_state.remaining_hits = 0;
             if (work_float_0 != 0.0) {
                 scale_x = (1.0 - work_float_0) * spawn_params[0];
                 work_float_0 *= 0.75;
@@ -570,20 +576,20 @@ void KomachiObjectUpdateView::update_action_state() {
             work_float_0 += 2.0;
             work_float_0 += (spawn_params[0] - scale_x) * 10.0;
             set_sprite_uv_size(0, work_float_0);
-            if (work_short_0 == 0 && (sequence_time >= (owner_character->skill_level_6 + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
+            if (work_short_0 == 0 && (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
                 work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
-            } else if (fabsf(position_x - opponent->position_x) <= scale_x * 50.0) {
-                opponent->field_4dc = 0.2f;
+            } else if (fabsf(position_x - attack_state.opponent->position_x) <= scale_x * 50.0) {
+                attack_state.opponent->x_scale_4dc = 0.2f;
             }
             break;
         case 3:
             work_float_0 += 8.0;
             work_float_0 += (spawn_params[0] - scale_x) * 30.0;
             set_sprite_uv_size(0, work_float_0);
-            if (work_short_0 == 0 && (sequence_time >= (owner_character->skill_level_6 + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
+            if (work_short_0 == 0 && (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
                 work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
@@ -621,20 +627,20 @@ void KomachiObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 825:
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
                 BURST(825, 50, 5.0, 1);
                 RETIRE();
             }
-            if (emit_owner_gated_pair()) RETIRE();
+            if (emit_owner_gated_object_826_pair()) RETIRE();
             ORBIT_WAVE_FACING();
-            if (collision_result == 6) {
-                ++remaining_hits;
-                collision_result = 0;
+            if (attack_state.collision_result == 6) {
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
             }
-            if (collision_result != 0) {
+            if (attack_state.collision_result != 0) {
                 BURST_AND_VEL(825, 50, 5.0, 1);
                 RETIRE();
             }
@@ -649,11 +655,11 @@ void KomachiObjectUpdateView::update_action_state() {
 
     case 826:
     {
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
-            if (emit_repeated(0, 0, 0)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(0, 0, 0)) RETIRE();
             if (sequence_time >= 90) {
                 FADE_GE(10);
             } else {
@@ -676,9 +682,9 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         case 1:
             if (sequence_time < 15) {
-                advance_six(0);
+                advance_state_six_counter_conditional(0);
             } else {
-                remaining_hits = 0;
+                attack_state.remaining_hits = 0;
                 SCALE(scale_x * D(0.95f));
                 FADE_GE(10);
             }
@@ -692,32 +698,32 @@ void KomachiObjectUpdateView::update_action_state() {
 
     }
     case 827:
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_owner_gated_pair()) RETIRE();
+            if (emit_owner_gated_object_826_pair()) RETIRE();
             SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0);
-            if ((position_x - opponent->position_x) * facing < 0.0) {
+            if ((position_x - attack_state.opponent->position_x) * facing < 0.0) {
                 velocity_x += D(0.2f);
                 if (velocity_x > 6.0f) velocity_x = 6.0f;
             }
-            if ((position_x - opponent->position_x) * facing > 0.0) {
+            if ((position_x - attack_state.opponent->position_x) * facing > 0.0) {
                 velocity_x -= D(0.2f);
                 if (velocity_x < -6.0f) velocity_x = -6.0f;
             }
-            if (position_y - opponent->position_y - 100.0 > 0.0) {
+            if (position_y - attack_state.opponent->position_y - 100.0 > 0.0) {
                 velocity_y -= D(0.2f);
                 if (velocity_y < -6.0f) velocity_y = -6.0f;
             }
-            if (position_y - opponent->position_y - 100.0 < 0.0) {
+            if (position_y - attack_state.opponent->position_y - 100.0 < 0.0) {
                 velocity_y += D(0.2f);
                 if (velocity_y > 6.0f) velocity_y = 6.0f;
             }
-            if (sequence_time >= (owner_character->skill_level_7 + 3) * 60 || ((owner_character->current_action == 565 || owner_character->current_action == 566) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
+            if (sequence_time >= (owner_character->skill_levels[7] + 3) * 60 || ((owner_character->current_action == 565 || owner_character->current_action == 566) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
                 BURST_AND_VEL(827, 50, 5.0, 1);
                 RETIRE();
             }
-            if (opponent->health <= 0 || owner_character->health <= 0) {
+            if (attack_state.opponent->attack_state.health <= 0 || owner_character->attack_state.health <= 0) {
                 BURST(827, 50, 5.0, 1);
                 RETIRE();
             }
@@ -728,13 +734,13 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         if (OUTSIDE(1680.0, -400.0, 1360.0f, -400.0)) RETIRE();
-        if (advance_frame()) RETIRE();
+        if (advance_frame_and_dispatch()) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(1)) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
 
     case 850:
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 1:
             SCALE(scale_x + work_float_0);
@@ -748,14 +754,14 @@ void KomachiObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 852:
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_owner_gated_pair()) RETIRE();
+            if (emit_owner_gated_object_826_pair()) RETIRE();
             ORBIT_WAVE_UNCAPTURED();
-            advance_six(0);
-            advance_phase(2);
-            if (collision_result != 0) {
+            advance_state_six_counter_conditional(0);
+            advance_phase_counter_conditional(2);
+            if (attack_state.collision_result != 0) {
                 BURST_AND_VEL(852, 50, 5.0, 1);
                 RETIRE();
             }
@@ -765,7 +771,7 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         if (OUTSIDE(1680.0, -400.0, 1360.0f, -400.0)) RETIRE();
-        if (advance_frame()) RETIRE();
+        if (advance_frame_and_dispatch()) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(1)) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
@@ -777,12 +783,12 @@ void KomachiObjectUpdateView::update_action_state() {
             float pkt[3];
             velocity_x += D(0.1f);
             velocity_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * spawn_params[1];
-            advance_six(0);
+            advance_state_six_counter_conditional(0);
             if (sequence_time % 3 == 0) {
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 1;
-                spawn_unparented(853, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y, facing, -1, reinterpret_cast<const unsigned *>(pkt), 3);
+                spawn_unparented_related_object(853, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y, facing, -1, reinterpret_cast<const unsigned *>(pkt), 3);
             }
             break;
         }
@@ -849,13 +855,13 @@ void KomachiObjectUpdateView::update_action_state() {
                 if (spawn_params[1] == 0.0) work_short_0 = 3;
             }
             if (work_short_0 == 3) {
-                float dy = opponent->position_y + 100.0 - position_y;
-                float dx = opponent->position_x - position_x;
+                float dy = attack_state.opponent->position_y + 100.0 - position_y;
+                float dx = attack_state.opponent->position_x - position_x;
                 spawn_params[0] = -atan2_degrees(dy, dx * D(facing));
-                sprite_state.set_components(spawn_params[0], 20);
+                set_velocity_polar(spawn_params[0], 20);
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
-                    position_x = opponent->position_x;
-                    position_y = opponent->position_y + 100.0;
+                    position_x = attack_state.opponent->position_x;
+                    position_y = attack_state.opponent->position_y + 100.0;
                     if (owner_character->work_short_0 == 0) owner_character->work_short_0 = 1;
                     RETIRE();
                 }
@@ -866,7 +872,7 @@ void KomachiObjectUpdateView::update_action_state() {
             if (owner_character->current_action != 604) RETIRE();
             if (work_short_0 == 0) {
                 spawn_params[0] -= 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + opponent->position_x;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + attack_state.opponent->position_x;
                 position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
@@ -886,7 +892,7 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             if (work_short_0 == 1) {
                 spawn_params[0] -= 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + opponent->position_x;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + attack_state.opponent->position_x;
                 position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
@@ -899,7 +905,7 @@ void KomachiObjectUpdateView::update_action_state() {
             if (work_short_0 == 2) {
                 spawn_params[1] -= 10.0;
                 if (spawn_params[1] < 0.0) spawn_params[1] = 0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + opponent->position_x;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + attack_state.opponent->position_x;
                 position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
@@ -909,7 +915,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 float dy = owner_character->position_y + 100.0 - position_y;
                 float dx = owner_character->position_x - position_x;
                 spawn_params[0] = -atan2_degrees(dy, dx * D(facing));
-                sprite_state.set_components(spawn_params[0], 20);
+                set_velocity_polar(spawn_params[0], 20);
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     position_x = owner_character->position_x;
                     position_y = owner_character->position_y + 100.0;
@@ -941,24 +947,24 @@ void KomachiObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 855:
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_owner_gated_pair()) RETIRE();
+            if (emit_owner_gated_object_826_pair()) RETIRE();
             SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0);
-            if ((position_x - opponent->position_x) * facing < 0.0) {
+            if ((position_x - attack_state.opponent->position_x) * facing < 0.0) {
                 velocity_x += D(0.2f);
                 if (velocity_x > 6.0f) velocity_x = 6.0f;
             }
-            if ((position_x - opponent->position_x) * facing > 0.0) {
+            if ((position_x - attack_state.opponent->position_x) * facing > 0.0) {
                 velocity_x -= D(0.2f);
                 if (velocity_x < -6.0f) velocity_x = -6.0f;
             }
-            if (position_y - opponent->position_y - 100.0 > 0.0) {
+            if (position_y - attack_state.opponent->position_y - 100.0 > 0.0) {
                 velocity_y -= D(0.2f);
                 if (velocity_y < -6.0f) velocity_y = -6.0f;
             }
-            if (position_y - opponent->position_y - 100.0 < 0.0) {
+            if (position_y - attack_state.opponent->position_y - 100.0 < 0.0) {
                 velocity_y += D(0.2f);
                 if (velocity_y > 6.0f) velocity_y = 6.0f;
             }
@@ -966,7 +972,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 BURST_AND_VEL(855, 50, 5.0, 1);
                 RETIRE();
             }
-            if (opponent->health <= 0 || owner_character->health <= 0) {
+            if (attack_state.opponent->attack_state.health <= 0 || owner_character->attack_state.health <= 0) {
                 BURST(855, 50, 5.0, 1);
                 RETIRE();
             }
@@ -977,14 +983,14 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         if (OUTSIDE(1680.0, -400.0, 1360.0f, -400.0)) RETIRE();
-        if (advance_frame()) RETIRE();
+        if (advance_frame_and_dispatch()) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(1)) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
 
     case 856:
     {
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0: {
             {
@@ -992,7 +998,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 pkt[0] = RND(360);
                 pkt[1] = RND(50) * D(0.01f) + 5.0;
                 pkt[2] = 1;
-                spawn_unparented(856, (30.0 + position_x) - RND(60), (position_y + 30.0) - RND(60), facing, 1, reinterpret_cast<const unsigned *>(pkt), 3);
+                spawn_unparented_related_object(856, (30.0 + position_x) - RND(60), (position_y + 30.0) - RND(60), facing, 1, reinterpret_cast<const unsigned *>(pkt), 3);
             }
             if (sequence_time % 2 == 0) {
                 float pkt[3];
@@ -1050,7 +1056,7 @@ void KomachiObjectUpdateView::update_action_state() {
     }
     case 861:
     {
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
@@ -1068,8 +1074,8 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         case 1: {
             float pkt[3];
-            advance_six(0);
-            if (sequence_time >= 4) remaining_hits = 0;
+            advance_state_six_counter_conditional(0);
+            if (sequence_time >= 4) attack_state.remaining_hits = 0;
             if (work_float_0 != 0.0) {
                 scale_x = 1.0 - work_float_0;
                 work_float_0 *= 0.75;
@@ -1091,9 +1097,9 @@ void KomachiObjectUpdateView::update_action_state() {
             work_float_0 += 2.0;
             work_float_0 += (1.0 - scale_x) * 10.0;
             set_sprite_uv_size(0, work_float_0);
-            if (sequence_time >= 480 || opponent->health <= 0) work_short_0 = 1;
+            if (sequence_time >= 480 || attack_state.opponent->attack_state.health <= 0) work_short_0 = 1;
             if (work_short_0 == 0) {
-                if (fabsf(position_x - opponent->position_x) <= 100.0) opponent->field_4dc = 0.1f;
+                if (fabsf(position_x - attack_state.opponent->position_x) <= 100.0) attack_state.opponent->x_scale_4dc = 0.1f;
             } else {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
@@ -1119,10 +1125,10 @@ void KomachiObjectUpdateView::update_action_state() {
     }
     case 900:
     {
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0: {
-            if (owner_character->health <= 0) {
+            if (owner_character->attack_state.health <= 0) {
                 float pkt[3];
                 for (float n = 0; n < 4.0f; n += 1.0) {
                     pkt[0] = RND(360);
@@ -1145,7 +1151,7 @@ void KomachiObjectUpdateView::update_action_state() {
             if (work_short_0 == 1) {
                 ++work_short_1;
                 if (work_short_1 >= spawn_params[1] * 2.0f) {
-                    remaining_hits = 1;
+                    attack_state.remaining_hits = 1;
                     select_sequence(2);
                     float pkt[3];
                     pkt[0] = 0;
@@ -1175,9 +1181,9 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         case 2:
             if (sequence_time < 60) {
-                advance_six(0);
+                advance_state_six_counter_conditional(0);
             } else {
-                remaining_hits = 0;
+                attack_state.remaining_hits = 0;
                 SCALE(scale_x * D(0.95f));
                 FADE_GE(10);
             }
@@ -1189,12 +1195,12 @@ void KomachiObjectUpdateView::update_action_state() {
         case 4:
             work_float_0 *= D(0.7f);
             if (work_float_0 <= 0.25f) work_float_0 = 0.25f;
-            turn_heading(0, 0.5f, 100);
-            sprite_state.set_components(spawn_params[0], spawn_params[1] * work_float_0);
-            advance_six(2);
-            if (remaining_hits <= 0 || owner_character->health <= 0 || sequence_time >= 180) work_short_0 = 1;
+            turn_heading_toward_related(0, 0.5f, 100);
+            set_velocity_polar(spawn_params[0], spawn_params[1] * work_float_0);
+            advance_state_six_counter_conditional(2);
+            if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= 180) work_short_0 = 1;
             if (work_short_0 == 1) {
-                remaining_hits = 0;
+                attack_state.remaining_hits = 0;
                 FADE_GE(10);
             }
             STEP();
@@ -1217,7 +1223,7 @@ void KomachiObjectUpdateView::update_action_state() {
     }
     case 901:
     {
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
@@ -1235,8 +1241,8 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         case 1: {
             float pkt[3];
-            advance_six(0);
-            if (sequence_time >= 4) remaining_hits = 0;
+            advance_state_six_counter_conditional(0);
+            if (sequence_time >= 4) attack_state.remaining_hits = 0;
             if (work_float_0 != 0.0) {
                 scale_x = (1.0 - work_float_0) * 2.0;
                 work_float_0 *= 0.75;
@@ -1262,8 +1268,8 @@ void KomachiObjectUpdateView::update_action_state() {
             if (work_short_0 == 1) {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
-            } else if (fabsf(position_x - opponent->position_x) <= scale_x * 100.0) {
-                opponent->field_4dc = 0.1f;
+            } else if (fabsf(position_x - attack_state.opponent->position_x) <= scale_x * 100.0) {
+                attack_state.opponent->x_scale_4dc = 0.1f;
             }
             break;
         }
@@ -1420,12 +1426,12 @@ void KomachiObjectUpdateView::update_action_state() {
     }
     case 902:
     {
-        if (collision_result == 5) RETIRE();
+        if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0: {
-            advance_six(0);
-            advance_phase(1);
-            if (remaining_hits <= 0 || owner_character->health <= 0 || sequence_time >= work_short_0) {
+            advance_state_six_counter_conditional(0);
+            advance_phase_counter_conditional(1);
+            if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= work_short_0) {
                 float pkt[3];
                 for (float n = 0; n < 4.0f; n += 1.0) {
                     pkt[0] = n * 90.0 + RND(40);
@@ -1483,8 +1489,8 @@ void KomachiObjectUpdateView::update_action_state() {
                     position_y = owner_character->position_y + 100.0;
                 }
                 if (spawn_params[1] == 1.0) {
-                    position_x = opponent->position_x;
-                    position_y = opponent->position_y + 100.0;
+                    position_x = attack_state.opponent->position_x;
+                    position_y = attack_state.opponent->position_y + 100.0;
                 }
             }
             if (work_short_0 == 2) {
@@ -1516,7 +1522,7 @@ void KomachiObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 980:
-        update_ping_pong_motion();
+        update_ping_pong_motion_and_periodic_spawn();
         FRAME_EXIT();
 
     case 990:
@@ -1535,9 +1541,9 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         case 2:
             velocity_y -= D(0.35f);
-            if (D(velocity_y) + position_y <= stage_surface_height()) {
-                owner_character->expiry_flag = 1;
-                position_y = stage_surface_height();
+            if (D(velocity_y) + position_y <= stage_surface_height_at_x(this)) {
+                owner_character->word_78c = 1;
+                position_y = stage_surface_height_at_x(this);
                 velocity_x = 0;
                 velocity_y = 0;
                 acceleration_y = 0;
@@ -1559,7 +1565,7 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         position_x += facing * velocity_x;
         position_y = velocity_y + position_y;
-        if (advance_frame()) retire();
+        if (advance_frame_and_dispatch()) retire();
         if (RETURN_ON_ENTRY_PHASE(1)) {
             velocity_x = 15.0f;
             velocity_y = 15.0f;
@@ -1573,9 +1579,7 @@ void KomachiObjectUpdateView::update_action_state() {
         return;
 
     default:
-        advance_frame();
+        advance_frame_and_dispatch();
         return;
     }
 }
-
-} // namespace th105
