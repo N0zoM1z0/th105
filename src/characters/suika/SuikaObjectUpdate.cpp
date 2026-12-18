@@ -1,5 +1,9 @@
 // Complete JP1.06a SuikaObject update candidate, 005b0460.
 #include "characters/suika/SuikaObjectUpdate.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 namespace th105 {
 
@@ -7,38 +11,40 @@ namespace th105 {
 #define RF(n) static_cast<float>(R(n))
 #define MOVE() do { position_x = facing * velocity_x + position_x; position_y = velocity_y + position_y; } while (0)
 
-void SuikaObjectUpdateView::update_action_state()
+} // namespace th105
+
+void SuikaObject::update_slot_28()
 {
     int &ownerMode = owner_character->weather;
     switch (current_action) {
     case 800:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
             if (sequence_index == 0) {
-                if (emit_repeated(0, 0, 5)) {
+                if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
                     retire();
                     return;
                 }
                 rotation_z += 5.0;
                 velocity_y -= 1.5;
                 double nextY = static_cast<double>(velocity_y)+position_y;
-                if (stage_surface_height() >= nextY && velocity_y < 0.0f) {
+                if (stage_surface_height_at_x(this) >= nextY && velocity_y < 0.0f) {
                     velocity_y = -velocity_y;
                     if (velocity_y > 30.0f) velocity_y = 30.0f;
                 }
-                advance_phase(3);
-                advance_six(0);
-                if (collision_result != 0) {
+                advance_phase_counter_conditional(3);
+                advance_state_six_counter_conditional(0);
+                if (attack_state.collision_result != 0) {
                     float packet[3] = {
                         0.0f, 0.0f, 1.0f
                     }
                     ;
-                    spawn_unparented(800, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(800, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[2] = 2.0f;
-                    spawn_unparented(800, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(800, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     {
                         retire();
                         return;
@@ -68,25 +74,25 @@ void SuikaObjectUpdateView::update_action_state()
                 color_green -= 12;
             }
             if (sequence_index == 3) {
-                if (emit_repeated(0, 2, 3)) {
+                if (emit_repeated_effects_for_owner_state(0, 2, 3)) {
                     retire();
                     return;
                 }
-                if (collision_result != 0) {
+                if (attack_state.collision_result != 0) {
                     owner_character->dispatch_character_wave_handle(4);
                     float packet[3] = {
                         0.0f, 0.0f, 4.0f
                     }
                     ;
-                    spawn_unparented(800, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(800, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[2] = 5.0f;
                     for (int count = 6;count != 0;--count) {
                         packet[0] = RF(360);
                         packet[1] = static_cast<float>(static_cast<double>(RF(10))+5.0);
-                        spawn_unparented(800, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(800, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     packet[2] = 6.0f;
-                    spawn_unparented(800, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(800, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     {
                         retire();
                         return;
@@ -110,7 +116,7 @@ void SuikaObjectUpdateView::update_action_state()
                 rotation_z = work_float_0+rotation_z;
                 spawn_params[1] -= 0.5;
                 if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 if (color_alpha <= 8) {
                     retire();
                     return;
@@ -146,7 +152,7 @@ void SuikaObjectUpdateView::update_action_state()
                 return;
             }
             MOVE();
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -154,12 +160,12 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 801:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
             if (sequence_index == 0) {
-                if (emit_repeated(1, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(1, 3, 5)) {
                     retire();
                     return;
                 }
@@ -170,7 +176,7 @@ void SuikaObjectUpdateView::update_action_state()
                     RF(360), 10.0f, 4.0f
                 }
                 ;
-                spawn_unparented(801, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                spawn_unparented_related_object(801, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 if (sequence_time >= 30) {
                     owner_character->dispatch_character_wave_handle(5);
                     float burst[3];
@@ -179,11 +185,11 @@ void SuikaObjectUpdateView::update_action_state()
                         burst[0] = static_cast<float>(angle);
                         burst[1] = 17.0f;
                         burst[2] = 1.0f;
-                        spawn_unparented(801, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                        spawn_unparented_related_object(801, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(burst), 3);
                         angle += 20;
                     } while (angle < 360);
                     burst[2] = 3.0f;
-                    spawn_unparented(801, position_x, position_y, static_cast<unsigned char>(facing), 1, burst, 3);
+                    spawn_unparented_related_object(801, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(burst), 3);
                     {
                         retire();
                         return;
@@ -191,14 +197,14 @@ void SuikaObjectUpdateView::update_action_state()
                 }
             }
             if (sequence_index == 1) {
-                if (emit_repeated(0, 1, 0)) {
+                if (emit_repeated_effects_for_owner_state(0, 1, 0)) {
                     retire();
                     return;
                 }
                 if (spawn_params[1] > 2.0f) spawn_params[1] -= 1.0;
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                if (remaining_hits <= 0 || sequence_time >= 60) {
-                    remaining_hits = 0;
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                if (attack_state.remaining_hits <= 0 || sequence_time >= 60) {
+                    attack_state.remaining_hits = 0;
                     scale_x *= static_cast<double>(0.85f);
                     scale_y = scale_x;
                     if (scale_x <= 0.01f) {
@@ -220,7 +226,7 @@ void SuikaObjectUpdateView::update_action_state()
             }
             if (sequence_index == 4) {
                 spawn_params[1] *= static_cast<double>(0.95f);
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 if (color_alpha <= 20) {
                     retire();
                     return;
@@ -230,7 +236,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_green -= 20;
             }
             MOVE();
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -239,12 +245,12 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 810:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
             if (sequence_index == 0) {
-                if (emit_repeated(1, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(1, 3, 5)) {
                     retire();
                     return;
                 }
@@ -253,9 +259,9 @@ void SuikaObjectUpdateView::update_action_state()
                         0.0f, 0.0f, 1.0f, 0.0f
                     }
                     ;
-                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(810, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     packet[2] = 2.0f;
-                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(810, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                 }
                 if (sequence_time >= spawn_params[3]) {
                     retire();
@@ -297,10 +303,10 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
             }
             if (sequence_index == 4) {
-                if (emit_repeated(1, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(1, 3, 5)) {
                     retire();
                     return;
                 }
@@ -309,9 +315,9 @@ void SuikaObjectUpdateView::update_action_state()
                         0.0f, 0.0f, 5.0f, 0.0f
                     }
                     ;
-                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(810, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     packet[2] = 2.0f;
-                    spawn_unparented(810, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(810, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                 }
                 if (sequence_time >= spawn_params[3]) {
                     retire();
@@ -334,7 +340,7 @@ void SuikaObjectUpdateView::update_action_state()
                 return;
             }
             MOVE();
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -343,32 +349,32 @@ void SuikaObjectUpdateView::update_action_state()
     case 811:
         {
             {
-                int collision = collision_result;
+                int collision = attack_state.collision_result;
                 if (collision == 5) {
                     retire();
                     return;
                 }
                 if (sequence_index == 0) {
                     if (collision == 6) {
-                        collision_result = 0;
-                        ++remaining_hits;
+                        attack_state.collision_result = 0;
+                        ++attack_state.remaining_hits;
                     }
-                    if (collision_result == 4 && work_short_0 < 5) {
+                    if (attack_state.collision_result == 4 && work_short_0 < 5) {
                         ++work_short_0;
-                        collision_result = 0;
-                        ++remaining_hits;
+                        attack_state.collision_result = 0;
+                        ++attack_state.remaining_hits;
                     }
-                    if (sequence_time == 6 && owner_character->skill_level_1 >= 4) {
+                    if (sequence_time == 6 && owner_character->skill_levels[1] >= 4) {
                         float packet[3] = {
                             0.0f, 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented(811, static_cast<float>(static_cast<double>(100*facing)+position_x), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(811, static_cast<float>(static_cast<double>(100*facing)+position_x), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                 }
                 if (sequence_index == 1) {
                     spawn_params[1] *= static_cast<double>(0.9f);
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 10) {
                         retire();
                         return;
@@ -389,35 +395,35 @@ void SuikaObjectUpdateView::update_action_state()
                     color_green -= 30;
                 }
                 if (sequence_index == 3) {
-                    if (collision_result == 6) {
-                        collision_result = 0;
-                        ++remaining_hits;
+                    if (attack_state.collision_result == 6) {
+                        attack_state.collision_result = 0;
+                        ++attack_state.remaining_hits;
                     }
-                    if (collision_result == 4 && work_short_0 < 5) {
+                    if (attack_state.collision_result == 4 && work_short_0 < 5) {
                         ++work_short_0;
-                        collision_result = 0;
-                        ++remaining_hits;
+                        attack_state.collision_result = 0;
+                        ++attack_state.remaining_hits;
                     }
-                    if (sequence_time == 6 && owner_character->skill_level_1 >= 4) {
+                    if (sequence_time == 6 && owner_character->skill_levels[1] >= 4) {
                         float packet[3] = {
                             0.0f, 0.0f, 4.0f
                         }
                         ;
-                        spawn_unparented(811, static_cast<float>(static_cast<double>(100*facing)+position_x), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(811, static_cast<float>(static_cast<double>(100*facing)+position_x), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                 }
                 if (sequence_index == 4) {
-                    if (collision_result == 6) {
-                        collision_result = 0;
-                        ++remaining_hits;
+                    if (attack_state.collision_result == 6) {
+                        attack_state.collision_result = 0;
+                        ++attack_state.remaining_hits;
                     }
-                    if (collision_result == 4 && work_short_0 < 5) {
+                    if (attack_state.collision_result == 4 && work_short_0 < 5) {
                         ++work_short_0;
-                        collision_result = 0;
-                        ++remaining_hits;
+                        attack_state.collision_result = 0;
+                        ++attack_state.remaining_hits;
                     }
                 }
-                if (advance_frame()) retire();
+                if (advance_frame_and_dispatch()) retire();
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
                     retire();
                     return;
@@ -436,25 +442,25 @@ void SuikaObjectUpdateView::update_action_state()
     case 812:
         {
             {
-                int collision = collision_result;
+                int collision = attack_state.collision_result;
                 if (collision == 5) {
                     retire();
                     return;
                 }
                 if (sequence_index == 0 || sequence_index == 1) {
-                    if (emit_repeated(0, 2, 0)) {
+                    if (emit_repeated_effects_for_owner_state(0, 2, 0)) {
                         retire();
                         return;
                     }
                     if (velocity_y > 3.0f) work_float_0 = -0.1f;
                     if (velocity_y < -3.0f) work_float_0 = 0.1f;
                     velocity_y = work_float_0+velocity_y;
-                    if (health < 0 || (collision = collision_result) != 0) {
+                    if (attack_state.health < 0 || (collision = attack_state.collision_result) != 0) {
                         select_sequence(4);
                         velocity_x = -4.0f;
                         velocity_y = 10.0f;
                         acceleration_y = 0.3f;
-                        remaining_hits = 0;
+                        attack_state.remaining_hits = 0;
                         return;
                     }
                 }
@@ -465,19 +471,19 @@ void SuikaObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    if (health < 0 || collision != 0) {
+                    if (attack_state.health < 0 || collision != 0) {
                         select_sequence(4);
                         velocity_x = -4.0f;
                         velocity_y = 10.0f;
                         acceleration_y = 0.3f;
-                        remaining_hits = 0;
+                        attack_state.remaining_hits = 0;
                         return;
                     }
                     if (phase == 2) {
                         velocity_y -= static_cast<double>(0.3f);
                         double nextY = static_cast<double>(velocity_y)+position_y;
-                        if (stage_surface_height() >= nextY) {
-                            position_y = stage_surface_height();
+                        if (stage_surface_height_at_x(this) >= nextY) {
+                            position_y = stage_surface_height_at_x(this);
                             next_sequence_block();
                             velocity_y = 0.0f;
                             velocity_x = static_cast<float>(static_cast<double>(RF(4))+6.0);
@@ -486,16 +492,16 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     if (sequence_index == 3) {
                         double currentY = position_y;
-                        if (stage_surface_height() > currentY || health < 0 || collision_result != 0) {
+                        if (stage_surface_height_at_x(this) > currentY || attack_state.health < 0 || attack_state.collision_result != 0) {
                             select_sequence(4);
                             velocity_x = -4.0f;
                             velocity_y = 10.0f;
                             acceleration_y = 0.3f;
-                            remaining_hits = 0;
+                            attack_state.remaining_hits = 0;
                             return;
                         }
                         currentY = position_y;
-                        if (stage_surface_height() < currentY) {
+                        if (stage_surface_height_at_x(this) < currentY) {
                             select_sequence(2);
                             return;
                         }
@@ -506,8 +512,8 @@ void SuikaObjectUpdateView::update_action_state()
                     velocity_y -= 0.5;
                     if (velocity_y < 0.0f) {
                         double nextY = static_cast<double>(velocity_y)+position_y;
-                        if (stage_surface_height() >= nextY) {
-                            position_y = stage_surface_height();
+                        if (stage_surface_height_at_x(this) >= nextY) {
+                            position_y = stage_surface_height_at_x(this);
                             velocity_x = 0.0f;
                             velocity_y = 0.0f;
                             select_sequence(6);
@@ -529,7 +535,7 @@ void SuikaObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (advance_frame()) {
+                if (advance_frame_and_dispatch()) {
                     retire();
                     return;
                 }
@@ -539,7 +545,7 @@ void SuikaObjectUpdateView::update_action_state()
     case 813:
         {
             if (sequence_index == 0) {
-                if (emit_repeated(0, 2, 3)) {
+                if (emit_repeated_effects_for_owner_state(0, 2, 3)) {
                     retire();
                     return;
                 }
@@ -555,7 +561,7 @@ void SuikaObjectUpdateView::update_action_state()
                 if (sequence_time >= 40) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
-                    work_short_1 = static_cast<short>(20*(owner_character->skill_level_3+3));
+                    work_short_1 = static_cast<short>(20*(owner_character->skill_levels[3]+3));
                     next_sequence_block();
                     owner_character->dispatch_character_wave_handle(15);
                     scale_x = 0.0f;
@@ -579,12 +585,12 @@ void SuikaObjectUpdateView::update_action_state()
                             0.0f, 0.0f, 2.0f
                         }
                         ;
-                        spawn_unparented(813, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(813, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     work_float_0 += 0.25;
                     if (work_float_0 > 7.0f) work_float_0 = 7.0f;
-                    if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
-                    else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
+                    if (position_x > attack_state.opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(attack_state.opponent->facing)*work_float_0+owner_character->corner_pushback);
+                    else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(attack_state.opponent->facing)*work_float_0);
                 } else {
                     scale_x -= static_cast<double>(0.1f);
                     scale_y = scale_x;
@@ -620,7 +626,7 @@ void SuikaObjectUpdateView::update_action_state()
             }
             if (sequence_index == 4) {
                 rotation_z += 40.0;
-                if (sequence_time > 120 || remaining_hits <= 0) {
+                if (sequence_time > 120 || attack_state.remaining_hits <= 0) {
                     scale_x -= static_cast<double>(0.1f);
                     scale_y = scale_x;
                     if (scale_x <= 0.0f) {
@@ -632,18 +638,18 @@ void SuikaObjectUpdateView::update_action_state()
                         scale_x += static_cast<double>(0.1f);
                         scale_y = scale_x;
                     }
-                    if (collision_result == 6) {
+                    if (attack_state.collision_result == 6) {
                         if (++work_short_0 > 4) {
-                            collision_result = 0;
-                            ++remaining_hits;
+                            attack_state.collision_result = 0;
+                            ++attack_state.remaining_hits;
                             work_short_0 = 0;
-                        } else if (remaining_hits > 0) {
-                            collision_result = 0;
+                        } else if (attack_state.remaining_hits > 0) {
+                            attack_state.collision_result = 0;
                         }
                     }
-                    if (collision_result == 4) collision_result = 0;
-                    if (collision_result != 0 && remaining_hits > 0 && ++work_short_0 >= 10) {
-                        collision_result = 0;
+                    if (attack_state.collision_result == 4) attack_state.collision_result = 0;
+                    if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 10) {
+                        attack_state.collision_result = 0;
                         work_short_0 = 0;
                     }
                     if (sequence_time%10 == 0) {
@@ -651,12 +657,12 @@ void SuikaObjectUpdateView::update_action_state()
                             0.0f, 0.0f, 2.0f
                         }
                         ;
-                        spawn_unparented(813, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(813, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     work_float_0 += 0.25;
                     if (work_float_0 > 7.0f) work_float_0 = 7.0f;
-                    if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
-                    else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
+                    if (position_x > attack_state.opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(attack_state.opponent->facing)*work_float_0+owner_character->corner_pushback);
+                    else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(attack_state.opponent->facing)*work_float_0);
                 }
             }
             if (sequence_index == 5) {
@@ -670,7 +676,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 20;
             }
             MOVE();
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -678,7 +684,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 815:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -686,7 +692,7 @@ void SuikaObjectUpdateView::update_action_state()
             case 0:
                 {
                     rotation_z += 40.0;
-                    if (emit_repeated(1, 2, 2)) {
+                    if (emit_repeated_effects_for_owner_state(1, 2, 2)) {
                         retire();
                         return;
                     }
@@ -695,12 +701,12 @@ void SuikaObjectUpdateView::update_action_state()
                             0.0f, 0.0f, 5.0f, 1.0f
                         }
                         ;
-                        spawn_unparented(815, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, packet, 4);
+                        spawn_unparented_related_object(815, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
-                    advance_six(5);
-                    if (collision_result == 0) {
+                    advance_state_six_counter_conditional(5);
+                    if (attack_state.collision_result == 0) {
                         double currentY = position_y;
-                        if (!(stage_surface_height() >= currentY)) break;
+                        if (!(stage_surface_height_at_x(this) >= currentY)) break;
                     }
                     owner_character->publish_battle_layout_scalar(4.0f);
                     owner_character->dispatch_character_wave_handle(12);
@@ -708,12 +714,12 @@ void SuikaObjectUpdateView::update_action_state()
                         0.0f, 0.0f, 3.0f, 1.0f
                     }
                     ;
-                    spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     packet[2] = 4.0f;
                     for (float index = 0.0f;index < 6.0f;index += 1.0) {
                         packet[0] = static_cast<float>(static_cast<double>(RF(40))+(index*60.0-20.0));
                         packet[1] = static_cast<float>(static_cast<double>(RF(20))+10.0);
-                        spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                        spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
                     {
                         retire();
@@ -723,22 +729,22 @@ void SuikaObjectUpdateView::update_action_state()
             case 1:
                 {
                     rotation_z += 40.0;
-                    if (emit_repeated(1, 2, 5)) {
+                    if (emit_repeated_effects_for_owner_state(1, 2, 5)) {
                         retire();
                         return;
                     }
-                    advance_six(10);
-                    advance_phase(3);
+                    advance_state_six_counter_conditional(10);
+                    advance_phase_counter_conditional(3);
                     if (sequence_time%3 == 0) {
                         float packet[4] = {
                             0.0f, 0.0f, 5.0f, 1.5f
                         }
                         ;
-                        spawn_unparented(815, static_cast<float>(static_cast<double>(RF(150))+position_x-75.0), static_cast<float>(static_cast<double>(RF(150))+position_y-75.0), static_cast<unsigned char>(facing), 1, packet, 4);
+                        spawn_unparented_related_object(815, static_cast<float>(static_cast<double>(RF(150))+position_x-75.0), static_cast<float>(static_cast<double>(RF(150))+position_y-75.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
-                    if (collision_result == 0) {
+                    if (attack_state.collision_result == 0) {
                         double currentY = position_y;
-                        if (!(stage_surface_height() >= currentY)) break;
+                        if (!(stage_surface_height_at_x(this) >= currentY)) break;
                     }
                     owner_character->publish_battle_layout_scalar(4.0f);
                     owner_character->dispatch_character_wave_handle(12);
@@ -746,12 +752,12 @@ void SuikaObjectUpdateView::update_action_state()
                         0.0f, 0.0f, 3.0f, 1.5f
                     }
                     ;
-                    spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     packet[2] = 4.0f;
                     for (float index = 0.0f;index < 8.0f;index += 1.0) {
                         packet[0] = static_cast<float>(static_cast<double>(RF(40))+(index*45.0-20.0));
                         packet[1] = static_cast<float>(static_cast<double>(RF(25))+10.0);
-                        spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                        spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
                     {
                         retire();
@@ -761,22 +767,22 @@ void SuikaObjectUpdateView::update_action_state()
             case 2:
                 {
                     rotation_z += 40.0;
-                    if (emit_repeated(1, 3, 5)) {
+                    if (emit_repeated_effects_for_owner_state(1, 3, 5)) {
                         retire();
                         return;
                     }
-                    advance_six(0);
-                    advance_phase(10);
+                    advance_state_six_counter_conditional(0);
+                    advance_phase_counter_conditional(10);
                     if (sequence_time%3 == 0) {
                         float packet[4] = {
                             0.0f, 0.0f, 5.0f, 2.0f
                         }
                         ;
-                        spawn_unparented(815, static_cast<float>(static_cast<double>(RF(200))+position_x-100.0), static_cast<float>(static_cast<double>(RF(200))+position_y-100.0), static_cast<unsigned char>(facing), 1, packet, 4);
+                        spawn_unparented_related_object(815, static_cast<float>(static_cast<double>(RF(200))+position_x-100.0), static_cast<float>(static_cast<double>(RF(200))+position_y-100.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
-                    if (collision_result == 0) {
+                    if (attack_state.collision_result == 0) {
                         double currentY = position_y;
-                        if (!(stage_surface_height() >= currentY)) break;
+                        if (!(stage_surface_height_at_x(this) >= currentY)) break;
                     }
                     owner_character->publish_battle_layout_scalar(4.0f);
                     owner_character->dispatch_character_wave_handle(12);
@@ -784,12 +790,12 @@ void SuikaObjectUpdateView::update_action_state()
                         0.0f, 0.0f, 3.0f, 2.0f
                     }
                     ;
-                    spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     packet[2] = 4.0f;
                     for (float index = 0.0f;index < 10.0f;index += 1.0) {
                         packet[0] = static_cast<float>(static_cast<double>(RF(40))+(index*36.0-20.0));
                         packet[1] = static_cast<float>(static_cast<double>(RF(30))+10.0);
-                        spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                        spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
                     {
                         retire();
@@ -820,7 +826,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 break;
             case 5:
                 spawn_params[1] *= static_cast<double>(0.85f);
@@ -841,7 +847,7 @@ void SuikaObjectUpdateView::update_action_state()
                 {
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] <= 1.0f) spawn_params[1] = 1.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     if (spawn_params[1] <= 6.0f) {
                         if (color_green >= 15) {
                             color_green -= 15;
@@ -861,7 +867,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
             case 7:
                 {
-                    if (emit_repeated(0, 2, 5)) {
+                    if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
                         retire();
                         return;
                     }
@@ -877,23 +883,23 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[0] = RF(360);
                         packet[1] = static_cast<float>(static_cast<double>(RF(200))+50.0);
                         packet[2] = 10.0f;
-                        spawn_parented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_parented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     if (sequence_time%8 == 0) {
                         float packet[3] = {
                             RF(360), 15.0f, 11.0f
                         }
                         ;
-                        spawn_parented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_parented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
-                    if (sequence_time >= 15*(3-(owner_character->skill_level_4 >= 4))) {
+                    if (sequence_time >= 15*(3-(owner_character->skill_levels[4] >= 4))) {
                         float packet[3] = {
                             0.0f, 0.0f, 12.0f
                         }
                         ;
-                        spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         packet[2] = 13.0f;
-                        spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         next_sequence_block();
                         return;
                     }
@@ -901,11 +907,11 @@ void SuikaObjectUpdateView::update_action_state()
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 0.0f;
-                    float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
-                    packet[0] = -atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y), dx);
+                    float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
+                    packet[0] = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y), dx);
                     if (packet[0] < 0.0f) packet[0] = 0.0f;
                     if (packet[0] > 60.0f) packet[0] = 60.0f;
-                    spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     owner_character->dispatch_character_wave_handle(17);
                     {
                         retire();
@@ -914,7 +920,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
             case 8:
                 {
-                    if (emit_repeated(0, 2, 5)) {
+                    if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
                         retire();
                         return;
                     }
@@ -930,23 +936,23 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[0] = RF(360);
                         packet[1] = static_cast<float>(static_cast<double>(RF(200))+75.0);
                         packet[2] = 10.0f;
-                        spawn_parented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_parented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     if (sequence_time%4 == 0) {
                         float packet[3] = {
                             RF(360), 17.0f, 11.0f
                         }
                         ;
-                        spawn_parented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_parented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
-                    if (sequence_time >= 20*(3-(owner_character->skill_level_4 >= 4))) {
+                    if (sequence_time >= 20*(3-(owner_character->skill_levels[4] >= 4))) {
                         float packet[3] = {
                             0.0f, 0.0f, 12.0f
                         }
                         ;
-                        spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         packet[2] = 13.0f;
-                        spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         next_sequence_block();
                         return;
                     }
@@ -954,11 +960,11 @@ void SuikaObjectUpdateView::update_action_state()
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 1.0f;
-                    float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
-                    packet[0] = -atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y), dx);
+                    float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
+                    packet[0] = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y), dx);
                     if (packet[0] < 0.0f) packet[0] = 0.0f;
                     if (packet[0] > 60.0f) packet[0] = 60.0f;
-                    spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     owner_character->dispatch_character_wave_handle(17);
                     {
                         retire();
@@ -967,7 +973,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
             case 9:
                 {
-                    if (emit_repeated(0, 2, 5)) {
+                    if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
                         retire();
                         return;
                     }
@@ -985,24 +991,24 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[2] = 10.0f;
                         double centerY = position_y+200.0;
                         double centerX = position_x+200.0;
-                        spawn_parented(815, static_cast<float>(centerX-static_cast<double>(RF(400))), static_cast<float>(centerY-static_cast<double>(RF(400))), static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_parented_related_object(815, static_cast<float>(centerX-static_cast<double>(RF(400))), static_cast<float>(centerY-static_cast<double>(RF(400))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     if (sequence_time%2 == 0) {
                         float packet[3] = {
                             RF(360), 19.0f, 11.0f
                         }
                         ;
-                        spawn_parented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_parented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     if (owner_character->work_short_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 2.0f;
-                    float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
-                    packet[0] = -atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y), dx);
+                    float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
+                    packet[0] = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y), dx);
                     if (packet[0] < 0.0f) packet[0] = 0.0f;
                     if (packet[0] > 60.0f) packet[0] = 60.0f;
-                    spawn_unparented(815, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(815, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     owner_character->dispatch_character_wave_handle(17);
                     {
                         retire();
@@ -1039,7 +1045,7 @@ void SuikaObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
                     work_float_1 += velocity_y;
                     position_x = parent_object->position_x+work_float_0;
@@ -1100,7 +1106,7 @@ void SuikaObjectUpdateView::update_action_state()
                 return;
             }
             MOVE();
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -1108,19 +1114,19 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 816:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
             if (sequence_index == 0) {
-                if (emit_repeated(0, 0, 3)) {
+                if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
                     retire();
                     return;
                 }
-                advance_six(5);
-                advance_phase(3);
+                advance_state_six_counter_conditional(5);
+                advance_phase_counter_conditional(3);
                 if (work_short_0 == 0) {
-                    if (collision_result != 0) {
+                    if (attack_state.collision_result != 0) {
                         work_short_0 = 1;
                         scale_x = 3.0f;
                         scale_y = 3.0f;
@@ -1131,7 +1137,7 @@ void SuikaObjectUpdateView::update_action_state()
                             0.0f, 0.0f, 1.0f
                         }
                         ;
-                        spawn_unparented(816, static_cast<float>(static_cast<double>(RF(50))-25.0+position_x), static_cast<float>(static_cast<double>(RF(50))-25.0+position_y), static_cast<unsigned char>(facing), -1, packet, 3);
+                        spawn_unparented_related_object(816, static_cast<float>(static_cast<double>(RF(50))-25.0+position_x), static_cast<float>(static_cast<double>(RF(50))-25.0+position_y), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     if (sequence_time >= 90) {
                         work_short_0 = 1;
@@ -1149,7 +1155,7 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     color_alpha -= 15;
                 }
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.96f);
                 if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                 MOVE();
@@ -1168,7 +1174,7 @@ void SuikaObjectUpdateView::update_action_state()
             }
             if (sequence_index == 2) {
                 spawn_params[1] *= static_cast<double>(0.9f);
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 if (color_alpha < 10) {
                     retire();
                     return;
@@ -1192,7 +1198,7 @@ void SuikaObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -1200,7 +1206,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 817:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -1214,7 +1220,7 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[0] = RF(360);
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+5.0);
                         packet[2] = 1.0f;
-                        spawn_unparented(817, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(817, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     if (owner_character->work_float_0 <= 0.0f) {
                         retire();
@@ -1232,7 +1238,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 2) {
                         if (color_alpha < 10) {
@@ -1246,16 +1252,16 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 }
             case 3:
-                if (emit_repeated(0, 0, 4)) {
+                if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
                     retire();
                     return;
                 }
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 {
                     spawn_params[1] -= 0.5;
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
                 }
-                if (sequence_time >= 60 || remaining_hits <= 0) {
+                if (sequence_time >= 60 || attack_state.remaining_hits <= 0) {
                     retire();
                     return;
                 }
@@ -1264,7 +1270,7 @@ void SuikaObjectUpdateView::update_action_state()
                     packet[0] = RF(360);
                     packet[1] = static_cast<float>(static_cast<double>(RF(5))+2.0);
                     packet[2] = 4.0f;
-                    spawn_unparented(817, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(817, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 MOVE();
                 break;
@@ -1276,7 +1282,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
                             retire();
@@ -1295,7 +1301,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     if (sequence_time <= 10) {
                         if (color_alpha <= 220) color_alpha += 30;
                         else color_alpha = 255;
@@ -1310,7 +1316,7 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 }
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -1319,7 +1325,7 @@ void SuikaObjectUpdateView::update_action_state()
     case 818:
         {
             if (sequence_index == 0) {
-                if (emit_repeated(0, 2, 3)) {
+                if (emit_repeated_effects_for_owner_state(0, 2, 3)) {
                     retire();
                     return;
                 }
@@ -1351,7 +1357,7 @@ void SuikaObjectUpdateView::update_action_state()
                         sequence_time = duration+1;
                         return;
                     }
-                    if (emit_repeated(0, 2, 3)) {
+                    if (emit_repeated_effects_for_owner_state(0, 2, 3)) {
                         retire();
                         return;
                     }
@@ -1364,31 +1370,31 @@ void SuikaObjectUpdateView::update_action_state()
                             0.0f, 0.0f, 2.0f
                         }
                         ;
-                        spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(818, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
-                    signed char level = owner_character->skill_level_7;
+                    signed char level = owner_character->skill_levels[7];
                     if (level <= 2) {
                         if (sequence_time%5 == 0) {
                             float packet[3];
                             packet[0] = RF(360);
-                            packet[1] = static_cast<float>(owner_character->skill_level_7*1.5+13.0);
+                            packet[1] = static_cast<float>(owner_character->skill_levels[7]*1.5+13.0);
                             packet[2] = 7.0f;
-                            spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_unparented_related_object(818, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                     } else if (level <= 3) {
                         if (sequence_time%4 == 0) {
                             float packet[3];
                             packet[0] = RF(360);
-                            packet[1] = static_cast<float>(owner_character->skill_level_7*1.5+13.0);
+                            packet[1] = static_cast<float>(owner_character->skill_levels[7]*1.5+13.0);
                             packet[2] = 7.0f;
-                            spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_unparented_related_object(818, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                     } else if (sequence_time%3 == 0) {
                         float packet[3];
                         packet[0] = RF(360);
-                        packet[1] = static_cast<float>(owner_character->skill_level_7*1.5+13.0);
+                        packet[1] = static_cast<float>(owner_character->skill_levels[7]*1.5+13.0);
                         packet[2] = 7.0f;
-                        spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(818, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                 } else {
                     scale_x -= static_cast<double>(0.1f);
@@ -1425,7 +1431,7 @@ void SuikaObjectUpdateView::update_action_state()
             }
             if (sequence_index == 4) {
                 rotation_z += 40.0;
-                if (sequence_time > 120 || remaining_hits <= 0) {
+                if (sequence_time > 120 || attack_state.remaining_hits <= 0) {
                     scale_x -= static_cast<double>(0.1f);
                     scale_y = scale_x;
                     if (scale_x <= 0.0f) {
@@ -1437,18 +1443,18 @@ void SuikaObjectUpdateView::update_action_state()
                         scale_x += static_cast<double>(0.1f);
                         scale_y = scale_x;
                     }
-                    if (collision_result == 6) {
+                    if (attack_state.collision_result == 6) {
                         if (++work_short_0 > 4) {
-                            collision_result = 0;
-                            ++remaining_hits;
+                            attack_state.collision_result = 0;
+                            ++attack_state.remaining_hits;
                             work_short_0 = 0;
-                        } else if (remaining_hits > 0) {
-                            collision_result = 0;
+                        } else if (attack_state.remaining_hits > 0) {
+                            attack_state.collision_result = 0;
                         }
                     }
-                    if (collision_result == 4) collision_result = 0;
-                    if (collision_result != 0 && remaining_hits > 0 && ++work_short_0 >= 10) {
-                        collision_result = 0;
+                    if (attack_state.collision_result == 4) attack_state.collision_result = 0;
+                    if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 10) {
+                        attack_state.collision_result = 0;
                         work_short_0 = 0;
                     }
                     if (sequence_time%10 == 0) {
@@ -1456,12 +1462,12 @@ void SuikaObjectUpdateView::update_action_state()
                             0.0f, 0.0f, 2.0f
                         }
                         ;
-                        spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(818, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     work_float_0 += 0.25;
                     if (work_float_0 > 7.0f) work_float_0 = 7.0f;
-                    if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
-                    else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
+                    if (position_x > attack_state.opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(attack_state.opponent->facing)*work_float_0+owner_character->corner_pushback);
+                    else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(attack_state.opponent->facing)*work_float_0);
                 }
             }
             if (sequence_index == 5) {
@@ -1475,11 +1481,11 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 20;
             }
             if (sequence_index == 7) {
-                if (remaining_hits <= 0 || sequence_time >= 15) {
+                if (attack_state.remaining_hits <= 0 || sequence_time >= 15) {
                     next_sequence_block();
                     return;
                 }
-                if (emit_repeated(0, 0, 3)) {
+                if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
                     retire();
                     return;
                 }
@@ -1489,7 +1495,7 @@ void SuikaObjectUpdateView::update_action_state()
                 scale_y = scale_x;
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
-                remaining_hits = 0;
+                attack_state.remaining_hits = 0;
                 if (color_alpha <= 20) {
                     retire();
                     return;
@@ -1499,7 +1505,7 @@ void SuikaObjectUpdateView::update_action_state()
                 color_green -= 20;
             }
             MOVE();
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -1507,7 +1513,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 821:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -1515,12 +1521,12 @@ void SuikaObjectUpdateView::update_action_state()
             case 0:
                 {
                     rotation_z -= 2.0;
-                    if (emit_repeated(1, 4, 4)) {
+                    if (emit_repeated_effects_for_owner_state(1, 4, 4)) {
                         retire();
                         return;
                     }
-                    advance_six(0);
-                    advance_phase(1);
+                    advance_state_six_counter_conditional(0);
+                    advance_phase_counter_conditional(1);
                     if (sequence_time%5 == 0) {
                         float packet[3] = {
                             RF(360), 0.0f, 2.0f
@@ -1528,11 +1534,11 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         double centerY = position_y+100.0;
                         double centerX = position_x+100.0;
-                        spawn_unparented(821, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(centerY-static_cast<double>(RF(200))), static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(821, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(centerY-static_cast<double>(RF(200))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     velocity_y -= static_cast<double>(0.8f);
                     double nextY = static_cast<double>(velocity_y)+position_y;
-                    if (!(stage_surface_height() >= nextY) || sequence_time < 2) {
+                    if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
                         position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                         position_y += velocity_y;
                         break;
@@ -1545,45 +1551,45 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[1] = static_cast<float>(static_cast<double>(RF(3))+10.0);
                         packet[2] = 3.0f;
                         double centerX = position_x+100.0;
-                        spawn_unparented(821, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(821, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     } while (--count);
                     do {
                         packet[0] = static_cast<float>(static_cast<double>(count)+30.0);
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                         packet[2] = 4.0f;
-                        if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
-                        else spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
+                        if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        else spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(packet), 3);
                         count += 60;
                     } while (count < 360);
                     packet[0] = -RF(180);
                     packet[1] = static_cast<float>(static_cast<double>(RF(3))+10.0);
                     packet[2] = 3.0f;
                     double centerX = position_x+100.0;
-                    spawn_unparented(821, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(821, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = 0.0f;
                     packet[1] = 0.0f;
                     packet[2] = 5.0f;
-                    spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -50.0f;
                     packet[1] = 12.0f;
                     packet[2] = 6.0f;
-                    spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -70.0f;
                     packet[1] = 13.0f;
-                    spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -110.0f;
                     packet[1] = 13.0f;
-                    spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -130.0f;
                     packet[1] = 12.0f;
-                    spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
-                    if (owner_character->skill_level_9 >= 4) {
+                    spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    if (owner_character->skill_levels[9] >= 4) {
                         packet[0] = -150.0f;
                         packet[1] = 11.0f;
-                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         packet[0] = -30.0f;
                         packet[1] = 11.0f;
-                        spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     {
                         retire();
@@ -1644,7 +1650,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
@@ -1675,13 +1681,13 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             case 6:
-                if (emit_repeated(0, 0, 4)) {
+                if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
                     retire();
                     return;
                 }
-                advance_six(3);
-                advance_phase(1);
-                if (remaining_hits <= 0) {
+                advance_state_six_counter_conditional(3);
+                advance_phase_counter_conditional(1);
+                if (attack_state.remaining_hits <= 0) {
                     float packet[3];
                     for (int count = 4;count != 0;--count) {
                         packet[0] = -RF(180);
@@ -1689,7 +1695,7 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[2] = 3.0f;
                         double centerY = position_y+10.0;
                         double centerX = position_x+10.0;
-                        spawn_unparented(821, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(821, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     retire();
                     return;
@@ -1701,11 +1707,11 @@ void SuikaObjectUpdateView::update_action_state()
                     ;
                     double centerY = position_y+20.0;
                     double centerX = position_x+20.0;
-                    spawn_unparented(821, static_cast<float>(centerX-static_cast<double>(RF(40))), static_cast<float>(centerY-static_cast<double>(RF(40))), static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(821, static_cast<float>(centerX-static_cast<double>(RF(40))), static_cast<float>(centerY-static_cast<double>(RF(40))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 velocity_y -= 0.5;
                 double nextY = static_cast<double>(velocity_y)+position_y;
-                if (!(stage_surface_height() >= nextY) || sequence_time < 2) {
+                if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                     position_y += velocity_y;
                     break;
@@ -1715,19 +1721,19 @@ void SuikaObjectUpdateView::update_action_state()
                     0.0f, 0.0f, 8.0f
                 }
                 ;
-                spawn_unparented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 for (int count = 4;count != 0;--count) {
                     packet[0] = -RF(180);
                     packet[1] = static_cast<float>(static_cast<double>(RF(3))+5.0);
                     packet[2] = 3.0f;
                     double centerY = position_y+10.0;
                     double centerX = position_x+10.0;
-                    spawn_unparented(821, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(821, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 retire();
                 return;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -1738,9 +1744,9 @@ void SuikaObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    if (frame_index <= 15) position_relative_to_owner(0, 0);
+                    if (frame_index <= 15) position_relative_to_owner_offsets(0, 0);
                     if ((owner_character->current_action == 302 && owner_character->sequence_index == 0 && owner_character->frame_index < 8) || frame_index >= 16) break;
-                    select_frame(16);
+                    set_sequence_frame(16);
                     return;
                 }
             case 1:
@@ -1773,9 +1779,9 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 3:
                 {
-                    if (frame_index <= 15) position_relative_to_owner(0, 0);
+                    if (frame_index <= 15) position_relative_to_owner_offsets(0, 0);
                     if ((owner_character->current_action == 302 && owner_character->sequence_index == 1) || frame_index >= 16) break;
-                    select_frame(16);
+                    set_sequence_frame(16);
                     return;
                 }
             case 4:
@@ -1793,7 +1799,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             case 5:
-                position_relative_to_owner(0, 0);
+                position_relative_to_owner_offsets(0, 0);
                 {
                     short action = owner_character->current_action;
                     if (action != 321 && action != 322) {
@@ -1803,7 +1809,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             case 6:
-                position_relative_to_owner(0, 0);
+                position_relative_to_owner_offsets(0, 0);
                 {
                     short action = owner_character->current_action;
                     if (action != 304 && action != 418) {
@@ -1813,7 +1819,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -1822,7 +1828,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 850:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -1865,7 +1871,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(20))+80.0);
                                     packet[2] = 1.0f;
-                                    spawn_parented(850, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*960.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*960.0+position_y), static_cast<unsigned char>(facing), -1, packet, 3);
+                                    spawn_parented_related_object(850, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*960.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*960.0+position_y), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                             }
                             if (owner_character->sequence_index == 3) {
@@ -1878,25 +1884,25 @@ void SuikaObjectUpdateView::update_action_state()
                                     position_y = static_cast<float>(owner_character->position_y+89.0);
                                 }
                                 if (owner_character->frame_index == 2) {
-                                    word_344 = 0;
+                                    field_344 = 0;
                                     work_short_0 = 1;
                                     owner_character->dispatch_character_wave_handle(51);
-                                    float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
-                                    float angle = -atan2_degrees(static_cast<float>(opponent->position_y-static_cast<double>(position_y)+100.0), dx);
+                                    float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
+                                    float angle = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y-static_cast<double>(position_y)+100.0), dx);
                                     spawn_params[0] = angle;
                                     if (angle >= 85.0f) spawn_params[0] = 85.0f;
                                     if (spawn_params[0] <= -35.0f) spawn_params[0] = -35.0f;
                                     spawn_params[1] = 50.0f;
-                                    select_frame(1);
+                                    set_sequence_frame(1);
                                 }
                             }
                         } else work_short_0 = 2;
                     }
                     if (work_short_0 == 1) {
-                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                        set_velocity_polar(spawn_params[0], spawn_params[1]);
                         MOVE();
                         double currentY = position_y;
-                        if (stage_surface_height() >= currentY || remaining_hits <= 0) {
+                        if (stage_surface_height_at_x(this) >= currentY || attack_state.remaining_hits <= 0) {
                             owner_character->publish_battle_layout_scalar(10.0f);
                             owner_character->dispatch_character_wave_handle(52);
                             {
@@ -1909,7 +1915,7 @@ void SuikaObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    if (advance_frame()) {
+                    if (advance_frame_and_dispatch()) {
                         retire();
                         return;
                     }
@@ -1940,7 +1946,7 @@ void SuikaObjectUpdateView::update_action_state()
                             position_y = parent_object->position_y+work_float_1;
                         }
                     } else {
-                        word_344 = 0;
+                        field_344 = 0;
                         if (work_short_1 == 0) {
                             work_short_1 = 1;
                             float speed = static_cast<float>(RF(200)*static_cast<double>(0.1f));
@@ -1959,7 +1965,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -1967,7 +1973,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 851:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -1985,9 +1991,9 @@ void SuikaObjectUpdateView::update_action_state()
                     color_green = 255;
                     color_red = 255;
                 }
-                position_relative_to_owner(0, 0);
+                position_relative_to_owner_offsets(0, 0);
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -1995,7 +2001,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 852:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -2009,7 +2015,7 @@ void SuikaObjectUpdateView::update_action_state()
                     return;
                 }
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -2017,7 +2023,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 853:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -2025,8 +2031,8 @@ void SuikaObjectUpdateView::update_action_state()
             case 0:
                 {
                     if (work_short_0 == 0) {
-                        opponent->melee_invulnerable_time = 2;
-                        opponent->bullet_invulnerable_time = 2;
+                        attack_state.opponent->melee_invulnerable_time = 2;
+                        attack_state.opponent->bullet_invulnerable_time = 2;
                         if (owner_character->current_action == 603) {
                             if (owner_character->sequence_index == 4) {
                                 if (owner_character->frame_index == 0) {
@@ -2062,7 +2068,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(20))+80.0);
                                     packet[2] = 1.0f;
-                                    spawn_parented(853, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*960.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*960.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_parented_related_object(853, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*960.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*960.0+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                             }
                             if (owner_character->sequence_index == 5) {
@@ -2082,11 +2088,11 @@ void SuikaObjectUpdateView::update_action_state()
                         } else work_short_0 = 2;
                     }
                     if (work_short_0 == 1) {
-                        opponent->melee_invulnerable_time = 2;
-                        opponent->bullet_invulnerable_time = 2;
-                        position_x = opponent->position_x;
-                        position_y = static_cast<float>(opponent->position_y+100.0);
-                        if (opponent->current_action != 88) {
+                        attack_state.opponent->melee_invulnerable_time = 2;
+                        attack_state.opponent->bullet_invulnerable_time = 2;
+                        position_x = attack_state.opponent->position_x;
+                        position_y = static_cast<float>(attack_state.opponent->position_y+100.0);
+                        if (attack_state.opponent->current_action != 88) {
                             if (ownerMode == 1 && owner_character->weather_seal_time == 0)
                                 forward_hit_quantity(6250, 700, 1, 1);
                             else
@@ -2103,7 +2109,7 @@ void SuikaObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    if (advance_frame()) {
+                    if (advance_frame_and_dispatch()) {
                         retire();
                         return;
                     }
@@ -2134,7 +2140,7 @@ void SuikaObjectUpdateView::update_action_state()
                             position_y = parent_object->position_y+work_float_1;
                         }
                     } else {
-                        word_344 = 0;
+                        field_344 = 0;
                         if (work_short_1 == 0) {
                             work_short_1 = 1;
                             float speed = static_cast<float>(RF(200)*static_cast<double>(0.1f));
@@ -2153,7 +2159,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -2161,7 +2167,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 854:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -2174,7 +2180,7 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     if (color_alpha <= 245) color_alpha += 10;
                     else color_alpha = 255;
-                    position_relative_to_owner(0, 0);
+                    position_relative_to_owner_offsets(0, 0);
                 }
                 break;
             case 1:
@@ -2188,7 +2194,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -2196,7 +2202,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 855:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -2216,7 +2222,7 @@ void SuikaObjectUpdateView::update_action_state()
                 rotation_z = work_float_0+rotation_z;
                 if (velocity_y < 0.0f) {
                     double nextY = static_cast<double>(position_y)+velocity_y;
-                    if (stage_surface_height() >= nextY) velocity_y *= -0.75;
+                    if (stage_surface_height_at_x(this) >= nextY) velocity_y *= -0.75;
                 }
                 if (sequence_time >= work_short_0) {
                     if (color_alpha < 10) {
@@ -2231,7 +2237,7 @@ void SuikaObjectUpdateView::update_action_state()
             case 2:
                 {
                     spawn_params[1] *= static_cast<double>(0.95f);
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 4) {
                         retire();
                         return;
@@ -2247,27 +2253,27 @@ void SuikaObjectUpdateView::update_action_state()
                 }
             case 3:
                 if (frame_timer == 0) {
-                    if (remaining_hits <= 0) {
-                        collision_result = 0;
-                        remaining_hits = 1;
+                    if (attack_state.remaining_hits <= 0) {
+                        attack_state.collision_result = 0;
+                        attack_state.remaining_hits = 1;
                     }
                     float packet[3] = {
                         0.0f, 0.0f, 4.0f
                     }
                     ;
-                    spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     for (float index = 0.0f;index < 6.0f;index += 1.0) {
                         packet[0] = static_cast<float>(static_cast<double>(RF(60))+(index*60.0-30.0));
                         packet[1] = 30.0f;
                         packet[2] = 2.0f;
                         if (packet[0] < 0.0f || packet[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
-                        spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), static_cast<signed char>(work_short_0), packet, 3);
+                        spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), static_cast<signed char>(work_short_0), reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     for (float index = 0.0f;index < 6.0f;index += 1.0) {
                         packet[0] = static_cast<float>(static_cast<double>(RF(60))-120.0);
                         packet[1] = static_cast<float>(static_cast<double>(RF(10))+10.0);
                         packet[2] = 1.0f;
-                        spawn_unparented(855, static_cast<float>(static_cast<double>(RF(300))+(static_cast<double>(position_x)-150.0)), position_y, static_cast<unsigned char>(facing), static_cast<signed char>(work_short_0), packet, 3);
+                        spawn_unparented_related_object(855, static_cast<float>(static_cast<double>(RF(300))+(static_cast<double>(position_x)-150.0)), position_y, static_cast<unsigned char>(facing), static_cast<signed char>(work_short_0), reinterpret_cast<const unsigned *>(packet), 3);
                     }
                 }
                 if (position_x > 1480.0f || position_x < -200.0) {
@@ -2276,7 +2282,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 {
                     double currentY = position_y;
-                    if (stage_surface_height() != currentY) {
+                    if (stage_surface_height_at_x(this) != currentY) {
                         retire();
                         return;
                     }
@@ -2293,8 +2299,8 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 6;
                 break;
             case 5:
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                if (owner_character->health <= 0) {
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                if (owner_character->attack_state.health <= 0) {
                     retire();
                     return;
                 }
@@ -2303,9 +2309,9 @@ void SuikaObjectUpdateView::update_action_state()
                         0.0f, 0.0f, 6.0f, 0.0f
                     }
                     ;
-                    spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     packet[2] = 7.0f;
-                    spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                 }
                 if (sequence_time >= spawn_params[3]) {
                     retire();
@@ -2348,10 +2354,10 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -2359,13 +2365,13 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 856:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
             switch (sequence_index) {
             case 0:
-                advance_six(0);
+                advance_state_six_counter_conditional(0);
                 scale_x += static_cast<double>(0.3f);
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
@@ -2376,9 +2382,9 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             case 1:
-                advance_phase(0);
-                turn_heading(0.0f, 360.0f, 100.0f);
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                advance_phase_counter_conditional(0);
+                turn_heading_toward_related(0.0f, 360.0f, 100.0f);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 if (sequence_time >= 300) {
                     retire();
                     return;
@@ -2390,12 +2396,12 @@ void SuikaObjectUpdateView::update_action_state()
                     packet[1] = static_cast<float>(speed+0.5);
                     packet[2] = 2.0f;
                     work_float_0 = static_cast<float>(static_cast<double>(RF(50))+25.0);
-                    spawn_unparented(856, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*work_float_0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*work_float_0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(856, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*work_float_0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*work_float_0+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 MOVE();
                 break;
             case 2:
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 {
                     spawn_params[1] -= static_cast<double>(0.1f);
                     if (spawn_params[1] <= 0.0f) spawn_params[1] = 0.0f;
@@ -2419,7 +2425,7 @@ void SuikaObjectUpdateView::update_action_state()
             case 3:
                 {
                     spawn_params[1] *= static_cast<double>(0.9f);
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 10) {
                         retire();
                         return;
@@ -2430,7 +2436,7 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 }
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -2438,7 +2444,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 857:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -2446,8 +2452,8 @@ void SuikaObjectUpdateView::update_action_state()
             case 0:
                 {
                     rotation_z -= 2.0;
-                    advance_six(0);
-                    advance_phase(5);
+                    advance_state_six_counter_conditional(0);
+                    advance_phase_counter_conditional(5);
                     if (sequence_time%5 == 0) {
                         float packet[3] = {
                             RF(360), 0.0f, 2.0f
@@ -2455,11 +2461,11 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         double centerY = position_y+100.0;
                         double centerX = position_x+100.0;
-                        spawn_unparented(857, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(centerY-static_cast<double>(RF(200))), static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(857, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(centerY-static_cast<double>(RF(200))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     velocity_y -= static_cast<double>(0.8f);
                     double nextY = static_cast<double>(velocity_y)+position_y;
-                    if (!(stage_surface_height() >= nextY) || sequence_time < 2) {
+                    if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
                         position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                         position_y += velocity_y;
                         break;
@@ -2472,38 +2478,38 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[1] = static_cast<float>(static_cast<double>(RF(3))+10.0);
                         packet[2] = 3.0f;
                         double centerX = position_x+100.0;
-                        spawn_unparented(857, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(857, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     } while (--count);
                     do {
                         packet[0] = static_cast<float>(static_cast<double>(count)+30.0);
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                         packet[2] = 4.0f;
-                        if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
-                        else spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
+                        if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        else spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(packet), 3);
                         count += 60;
                     } while (count < 360);
                     packet[0] = -RF(180);
                     packet[1] = static_cast<float>(static_cast<double>(RF(3))+10.0);
                     packet[2] = 3.0f;
                     double centerX = position_x+100.0;
-                    spawn_unparented(857, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = 0.0f;
                     packet[1] = 0.0f;
                     packet[2] = 5.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[2] = 9.0f;
                     packet[0] = -80.0f;
                     packet[1] = 22.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -100.0f;
                     packet[1] = 22.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -60.0f;
                     packet[1] = 22.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -120.0f;
                     packet[1] = 22.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     {
                         retire();
                         return;
@@ -2563,7 +2569,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
@@ -2596,9 +2602,9 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 6:
                 {
-                advance_six(3);
-                advance_phase(1);
-                if (remaining_hits <= 0) {
+                advance_state_six_counter_conditional(3);
+                advance_phase_counter_conditional(1);
+                if (attack_state.remaining_hits <= 0) {
                     float packet[3];
                     for (int count = 4;count != 0;--count) {
                         packet[0] = -RF(180);
@@ -2606,7 +2612,7 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[2] = 3.0f;
                         double centerY = position_y+10.0;
                         double centerX = position_x+10.0;
-                        spawn_unparented(857, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(857, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     retire();
                     return;
@@ -2618,11 +2624,11 @@ void SuikaObjectUpdateView::update_action_state()
                     ;
                     double centerY = position_y+20.0;
                     double centerX = position_x+20.0;
-                    spawn_unparented(857, static_cast<float>(centerX-static_cast<double>(RF(40))), static_cast<float>(centerY-static_cast<double>(RF(40))), static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, static_cast<float>(centerX-static_cast<double>(RF(40))), static_cast<float>(centerY-static_cast<double>(RF(40))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 velocity_y -= 0.25;
                 double nextY = static_cast<double>(velocity_y)+position_y;
-                if (!(stage_surface_height() >= nextY) || sequence_time < 2) {
+                if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                     position_y += velocity_y;
                     break;
@@ -2632,14 +2638,14 @@ void SuikaObjectUpdateView::update_action_state()
                     0.0f, 0.0f, 8.0f
                 }
                 ;
-                spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 for (int count = 4;count != 0;--count) {
                     packet[0] = -RF(180);
                     packet[1] = static_cast<float>(static_cast<double>(RF(3))+5.0);
                     packet[2] = 3.0f;
                     double centerY = position_y+10.0;
                     double centerX = position_x+10.0;
-                    spawn_unparented(857, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 retire();
                 return;
@@ -2647,8 +2653,8 @@ void SuikaObjectUpdateView::update_action_state()
             case 9:
                 {
                     rotation_z -= 2.0;
-                    advance_six(0);
-                    advance_phase(5);
+                    advance_state_six_counter_conditional(0);
+                    advance_phase_counter_conditional(5);
                     if (sequence_time%5 == 0) {
                         float packet[3] = {
                             RF(360), 0.0f, 2.0f
@@ -2656,11 +2662,11 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         double centerY = position_y+100.0;
                         double centerX = position_x+100.0;
-                        spawn_unparented(857, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(centerY-static_cast<double>(RF(200))), static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(857, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(centerY-static_cast<double>(RF(200))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     velocity_y -= 0.5;
                     double nextY = static_cast<double>(velocity_y)+position_y;
-                    if (!(stage_surface_height() >= nextY) || sequence_time < 2) {
+                    if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
                         position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                         position_y += velocity_y;
                         break;
@@ -2673,45 +2679,45 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[1] = static_cast<float>(static_cast<double>(RF(3))+10.0);
                         packet[2] = 3.0f;
                         double centerX = position_x+100.0;
-                        spawn_unparented(857, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(857, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     } while (--count);
                     do {
                         packet[0] = static_cast<float>(static_cast<double>(count)+30.0);
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                         packet[2] = 4.0f;
-                        if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
-                        else spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
+                        if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        else spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(packet), 3);
                         count += 60;
                     } while (count < 360);
                     packet[0] = -RF(180);
                     packet[1] = static_cast<float>(static_cast<double>(RF(3))+10.0);
                     packet[2] = 3.0f;
                     double centerX = position_x+100.0;
-                    spawn_unparented(857, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = 0.0f;
                     packet[1] = 0.0f;
                     packet[2] = 10.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -70.0f;
                     packet[1] = 10.0f;
                     packet[2] = 6.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -80.0f;
                     packet[1] = 11.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -100.0f;
                     packet[1] = 11.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = -110.0f;
                     packet[1] = 10.0f;
-                    spawn_unparented(857, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(857, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     {
                         retire();
                         return;
                     }
                 }
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -2719,7 +2725,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 858:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -2729,7 +2735,7 @@ void SuikaObjectUpdateView::update_action_state()
                     spawn_params[1] *= static_cast<double>(0.9f);
                     rotation_z += work_float_0;
                     work_float_0 *= static_cast<double>(0.98f);
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 5) {
                         retire();
                         return;
@@ -2773,7 +2779,7 @@ void SuikaObjectUpdateView::update_action_state()
                         RF(360), RF(5), 0.0f
                     }
                     ;
-                    spawn_unparented(858, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(858, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 if (sequence_time >= 36) {
                     retire();
@@ -2781,7 +2787,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 {
                     spawn_params[1] *= static_cast<double>(0.9f);
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                 }
                 MOVE();
                 break;
@@ -2793,11 +2799,11 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 20;
                 color_green -= 20;
                 color_blue -= 20;
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 MOVE();
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -2810,7 +2816,7 @@ void SuikaObjectUpdateView::update_action_state()
                 switch (static_cast<short>(entryPhase)) {
                 case 0:
                     rotation_z += 40.0;
-                    if (owner_character->health <= 0 || owner_character->current_action != 710 || owner_character->sequence_index >= 2) work_short_0 = 1;
+                    if (owner_character->attack_state.health <= 0 || owner_character->current_action != 710 || owner_character->sequence_index >= 2) work_short_0 = 1;
                     if (work_short_0 == 0) {
                         position_x = owner_character->position_x;
                         position_y = static_cast<float>(owner_character->position_y+100.0);
@@ -2820,7 +2826,7 @@ void SuikaObjectUpdateView::update_action_state()
                             if (scale_x >= 1.0f) {
                                 scale_x = 1.0f;
                                 scale_y = 1.0f;
-                                remaining_hits = 1;
+                                attack_state.remaining_hits = 1;
                             }
                         } else {
                             switch (g_battle_difficulty) {
@@ -2830,7 +2836,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(15))+20.0);
                                     packet[2] = 2.0f;
-                                    spawn_unparented(900, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_unparented_related_object(900, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 break;
                             case 2:
@@ -2839,7 +2845,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(15))+20.0);
                                     packet[2] = 2.0f;
-                                    spawn_unparented(900, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_unparented_related_object(900, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 break;
                             case 1:
@@ -2848,7 +2854,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(15))+20.0);
                                     packet[2] = 2.0f;
-                                    spawn_unparented(900, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_unparented_related_object(900, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 break;
                             case 0:
@@ -2857,28 +2863,28 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(15))+20.0);
                                     packet[2] = 2.0f;
-                                    spawn_unparented(900, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_unparented_related_object(900, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 break;
                             }
                         }
-                        advance_six(0);
-                        if (collision_result != 0 && ++work_short_1 >= 15) {
+                        advance_state_six_counter_conditional(0);
+                        if (attack_state.collision_result != 0 && ++work_short_1 >= 15) {
                             work_short_1 = 0;
-                            remaining_hits = 1;
-                            collision_result = 0;
+                            attack_state.remaining_hits = 1;
+                            attack_state.collision_result = 0;
                         }
                         if (sequence_time%10 == 0) {
                             float packet[3] = {
                                 0.0f, 0.0f, 1.0f
                             }
                             ;
-                            spawn_unparented(900, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_unparented_related_object(900, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         work_float_0 += static_cast<double>(0.05f);
                         if (work_float_0 > 8.0f) work_float_0 = 8.0f;
-                        if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
-                        else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
+                        if (position_x > attack_state.opponent->position_x) owner_character->corner_pushback = static_cast<float>(static_cast<double>(attack_state.opponent->facing)*work_float_0+owner_character->corner_pushback);
+                        else owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(attack_state.opponent->facing)*work_float_0);
                     } else {
                         scale_x -= static_cast<double>(0.1f);
                         scale_y = scale_x;
@@ -2901,8 +2907,8 @@ void SuikaObjectUpdateView::update_action_state()
                     color_alpha -= 20;
                     break;
                 case 2:
-                    if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entryPhase == 0) replace_secondary(990, 15.0f, 5, 1, 2);
-                    if (sequence_time >= 60 || collision_result != 0 || owner_character->health <= 0) {
+                    if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entryPhase == 0) replace_secondary_animation(990, 15.0f, 5, 1, 2);
+                    if (sequence_time >= 60 || attack_state.collision_result != 0 || owner_character->attack_state.health <= 0) {
                         next_sequence_block();
                         velocity_x = 0.0f;
                         velocity_y = 0.0f;
@@ -2913,7 +2919,7 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     if (work_short_0 == 1) {
                         spawn_params[1] *= static_cast<double>(0.98f);
-                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                        set_velocity_polar(spawn_params[0], spawn_params[1]);
                         if (spawn_params[1] <= 0.1f) {
                             next_sequence_block();
                             velocity_x = 0.0f;
@@ -2933,7 +2939,7 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 }
                 MOVE();
-                if (advance_frame()) {
+                if (advance_frame_and_dispatch()) {
                     retire();
                     return;
                 }
@@ -2947,7 +2953,7 @@ void SuikaObjectUpdateView::update_action_state()
                 switch (static_cast<short>(entryPhase)) {
                 case 0:
                     rotation_z -= 40.0;
-                    if (owner_character->health <= 0 || owner_character->current_action != 711 || owner_character->sequence_index >= 2) work_short_0 = 1;
+                    if (owner_character->attack_state.health <= 0 || owner_character->current_action != 711 || owner_character->sequence_index >= 2) work_short_0 = 1;
                     if (work_short_0 == 0) {
                         position_x = owner_character->position_x;
                         position_y = static_cast<float>(owner_character->position_y+100.0);
@@ -2957,7 +2963,7 @@ void SuikaObjectUpdateView::update_action_state()
                             if (scale_x >= 1.0f) {
                                 scale_x = 1.0f;
                                 scale_y = 1.0f;
-                                remaining_hits = 1;
+                                attack_state.remaining_hits = 1;
                             }
                         } else {
                             switch (g_battle_difficulty) {
@@ -2967,7 +2973,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(25))+15.0);
                                     packet[2] = 2.0f;
-                                    spawn_unparented(901, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_unparented_related_object(901, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 break;
                             case 2:
@@ -2976,7 +2982,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(25))+15.0);
                                     packet[2] = 2.0f;
-                                    spawn_unparented(901, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_unparented_related_object(901, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 break;
                             case 1:
@@ -2985,7 +2991,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(25))+15.0);
                                     packet[2] = 2.0f;
-                                    spawn_unparented(901, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_unparented_related_object(901, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 break;
                             case 0:
@@ -2994,28 +3000,28 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = RF(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RF(25))+15.0);
                                     packet[2] = 2.0f;
-                                    spawn_unparented(901, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_unparented_related_object(901, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 break;
                             }
                         }
-                        advance_six(0);
-                        if (collision_result != 0 && ++work_short_1 >= 15) {
+                        advance_state_six_counter_conditional(0);
+                        if (attack_state.collision_result != 0 && ++work_short_1 >= 15) {
                             work_short_1 = 0;
-                            remaining_hits = 1;
-                            collision_result = 0;
+                            attack_state.remaining_hits = 1;
+                            attack_state.collision_result = 0;
                         }
                         if (sequence_time%10 == 0) {
                             float packet[3] = {
                                 0.0f, 0.0f, 1.0f
                             }
                             ;
-                            spawn_unparented(901, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_unparented_related_object(901, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         work_float_0 += 0.25;
                         if (work_float_0 > 5.0f) work_float_0 = 5.0f;
-                        if (position_x > opponent->position_x) owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(opponent->facing)*work_float_0);
-                        else owner_character->corner_pushback = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->corner_pushback);
+                        if (position_x > attack_state.opponent->position_x) owner_character->corner_pushback = static_cast<float>(owner_character->corner_pushback-static_cast<double>(attack_state.opponent->facing)*work_float_0);
+                        else owner_character->corner_pushback = static_cast<float>(static_cast<double>(attack_state.opponent->facing)*work_float_0+owner_character->corner_pushback);
                     } else {
                         scale_x -= static_cast<double>(0.1f);
                         scale_y = scale_x;
@@ -3038,8 +3044,8 @@ void SuikaObjectUpdateView::update_action_state()
                     color_alpha -= 20;
                     break;
                 case 2:
-                    if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entryPhase == 0) replace_secondary(990, 15.0f, 5, 1, 2);
-                    if (collision_result != 0 || owner_character->health <= 0) {
+                    if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entryPhase == 0) replace_secondary_animation(990, 15.0f, 5, 1, 2);
+                    if (attack_state.collision_result != 0 || owner_character->attack_state.health <= 0) {
                         next_sequence_block();
                         velocity_x = 0.0f;
                         velocity_y = 0.0f;
@@ -3061,7 +3067,7 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 }
                 MOVE();
-                if (advance_frame()) {
+                if (advance_frame_and_dispatch()) {
                     retire();
                     return;
                 }
@@ -3070,7 +3076,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 910:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -3078,22 +3084,22 @@ void SuikaObjectUpdateView::update_action_state()
             case 0:
                 {
                     rotation_z -= 2.0;
-                    if (owner_character->health <= 0) {
+                    if (owner_character->attack_state.health <= 0) {
                         float packet[3];
                         for (int count = 5;count != 0;--count) {
                             packet[0] = -RF(180);
                             packet[1] = static_cast<float>(static_cast<double>(RF(3))+10.0);
                             packet[2] = 3.0f;
                             double centerX = position_x+100.0;
-                            spawn_unparented(910, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_unparented_related_object(910, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         {
                             retire();
                             return;
                         }
                     }
-                    advance_six(0);
-                    advance_phase(0);
+                    advance_state_six_counter_conditional(0);
+                    advance_phase_counter_conditional(0);
                     if (sequence_time%10 == 0) {
                         float packet[3] = {
                             RF(360), 0.0f, 2.0f
@@ -3101,11 +3107,11 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         double centerY = position_y+100.0;
                         double centerX = position_x+100.0;
-                        spawn_unparented(910, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(centerY-static_cast<double>(RF(200))), static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(centerY-static_cast<double>(RF(200))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     velocity_y -= static_cast<double>(0.8f);
                     double nextY = static_cast<double>(velocity_y)+position_y;
-                    if (!(stage_surface_height() >= nextY) || sequence_time < 2) {
+                    if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
                         position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                         position_y += velocity_y;
                         break;
@@ -3118,39 +3124,39 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[1] = static_cast<float>(static_cast<double>(RF(3))+10.0);
                         packet[2] = 3.0f;
                         double centerX = position_x+100.0;
-                        spawn_unparented(910, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     } while (--count);
                     do {
                         packet[0] = static_cast<float>(static_cast<double>(count)+30.0);
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                         packet[2] = 4.0f;
-                        if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
-                        else spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
+                        if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        else spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(packet), 3);
                         count += 60;
                     } while (count < 180);
                     packet[0] = -RF(180);
                     packet[1] = static_cast<float>(static_cast<double>(RF(3))+10.0);
                     packet[2] = 3.0f;
                     double centerX = position_x+100.0;
-                    spawn_unparented(910, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(910, static_cast<float>(centerX-static_cast<double>(RF(200))), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     packet[0] = 0.0f;
                     packet[1] = 0.0f;
                     packet[2] = 5.0f;
-                    spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     if (g_battle_difficulty == 1 || g_battle_difficulty == 2 || g_battle_difficulty == 3) {
                         packet[0] = -50.0f;
                         packet[1] = 12.0f;
                         packet[2] = 6.0f;
-                        spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         packet[0] = -70.0f;
                         packet[1] = 13.0f;
-                        spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         packet[0] = -110.0f;
                         packet[1] = 13.0f;
-                        spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         packet[0] = -130.0f;
                         packet[1] = 12.0f;
-                        spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     {
                         retire();
@@ -3213,7 +3219,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
@@ -3245,7 +3251,7 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 6:
                 {
-                if (owner_character->health <= 0) {
+                if (owner_character->attack_state.health <= 0) {
                     float packet[3];
                     for (int count = 3;count != 0;--count) {
                         packet[0] = -RF(180);
@@ -3253,14 +3259,14 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[2] = 3.0f;
                         double centerY = position_y+10.0;
                         double centerX = position_x+10.0;
-                        spawn_unparented(910, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     retire();
                     return;
                 }
-                advance_six(5);
-                advance_phase(1);
-                if (remaining_hits <= 0) {
+                advance_state_six_counter_conditional(5);
+                advance_phase_counter_conditional(1);
+                if (attack_state.remaining_hits <= 0) {
                     float packet[3];
                     for (int count = 3;count != 0;--count) {
                         packet[0] = -RF(180);
@@ -3268,7 +3274,7 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[2] = 3.0f;
                         double centerY = position_y+10.0;
                         double centerX = position_x+10.0;
-                        spawn_unparented(910, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     retire();
                     return;
@@ -3280,11 +3286,11 @@ void SuikaObjectUpdateView::update_action_state()
                     ;
                     double centerY = position_y+20.0;
                     double centerX = position_x+20.0;
-                    spawn_unparented(910, static_cast<float>(centerX-static_cast<double>(RF(40))), static_cast<float>(centerY-static_cast<double>(RF(40))), static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(910, static_cast<float>(centerX-static_cast<double>(RF(40))), static_cast<float>(centerY-static_cast<double>(RF(40))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 velocity_y -= 0.5;
                 double nextY = static_cast<double>(velocity_y)+position_y;
-                if (!(stage_surface_height() >= nextY) || sequence_time < 2) {
+                if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                     position_y += velocity_y;
                     break;
@@ -3294,24 +3300,24 @@ void SuikaObjectUpdateView::update_action_state()
                     0.0f, 0.0f, 8.0f
                 }
                 ;
-                spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 for (int count = 3;count != 0;--count) {
                     packet[0] = -RF(180);
                     packet[1] = static_cast<float>(static_cast<double>(RF(3))+5.0);
                     packet[2] = 3.0f;
                     double centerY = position_y+10.0;
                     double centerX = position_x+10.0;
-                    spawn_unparented(910, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(910, static_cast<float>(centerX-static_cast<double>(RF(20))), static_cast<float>(centerY-static_cast<double>(RF(20))), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 retire();
                 return;
                 }
             case 9:
-                if (owner_character->health <= 0 || position_x < -100.0 || position_x > 1380.0f) {
+                if (owner_character->attack_state.health <= 0 || position_x < -100.0 || position_x > 1380.0f) {
                     retire();
                     return;
                 }
-                sprite_state . set_components(0.0f, spawn_params[1]);
+                set_velocity_polar(0.0f, spawn_params[1]);
                 if (sequence_time%20 == 0) {
                     float packet[3];
                     switch (g_battle_difficulty) {
@@ -3319,25 +3325,25 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[0] = static_cast<float>(static_cast<double>(RF(10))-95.0);
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+25.0);
                         packet[2] = 0.0f;
-                        spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         break;
                     case 2:
                         packet[0] = static_cast<float>(static_cast<double>(RF(10))-95.0);
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+20.0);
                         packet[2] = 0.0f;
-                        spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         break;
                     case 1:
                         packet[0] = static_cast<float>(static_cast<double>(RF(6))-93.0);
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+15.0);
                         packet[2] = 0.0f;
-                        spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         break;
                     case 0:
                         packet[0] = -90.0f;
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+10.0);
                         packet[2] = 0.0f;
-                        spawn_unparented(910, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        spawn_unparented_related_object(910, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         break;
                     }
                     owner_character->dispatch_character_wave_handle(23);
@@ -3346,7 +3352,7 @@ void SuikaObjectUpdateView::update_action_state()
                 position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -3354,7 +3360,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 920:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -3374,7 +3380,7 @@ void SuikaObjectUpdateView::update_action_state()
             case 2:
                 {
                     spawn_params[1] *= static_cast<double>(0.95f);
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 4) {
                         retire();
                         return;
@@ -3389,7 +3395,7 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -3397,23 +3403,23 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 921:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
             if (sequence_index == 0) {
                 switch (g_battle_difficulty) {
                 case 1:
-                    turn_heading(0.0f, 0.3f, 100.0f);
+                    turn_heading_toward_related(0.0f, 0.3f, 100.0f);
                     break;
                 case 2:
-                    turn_heading(0.0f, 0.6f, 100.0f);
+                    turn_heading_toward_related(0.0f, 0.6f, 100.0f);
                     break;
                 case 3:
-                    turn_heading(0.0f, 1.0f, 100.0f);
+                    turn_heading_toward_related(0.0f, 1.0f, 100.0f);
                     break;
                 }
-                if (owner_character->health <= 0) {
+                if (owner_character->attack_state.health <= 0) {
                     retire();
                     return;
                 }
@@ -3422,9 +3428,9 @@ void SuikaObjectUpdateView::update_action_state()
                         0.0f, 0.0f, 1.0f, 0.0f
                     }
                     ;
-                    spawn_unparented(921, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(921, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     packet[2] = 2.0f;
-                    spawn_unparented(921, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                    spawn_unparented_related_object(921, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                 }
                 if (sequence_time >= spawn_params[3]) {
                     retire();
@@ -3466,11 +3472,11 @@ void SuikaObjectUpdateView::update_action_state()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
             }
             if (sequence_index == 4) {
-                advance_six(5);
-                if (collision_result != 0) {
+                advance_state_six_counter_conditional(5);
+                if (attack_state.collision_result != 0) {
                     next_sequence_block();
                     velocity_x = 0.0f;
                     velocity_y = 1.0f;
@@ -3492,7 +3498,7 @@ void SuikaObjectUpdateView::update_action_state()
                 return;
             }
             MOVE();
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -3500,7 +3506,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 930:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -3514,7 +3520,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
@@ -3558,7 +3564,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
@@ -3577,9 +3583,9 @@ void SuikaObjectUpdateView::update_action_state()
                     packet[0] = RF(360);
                     packet[1] = static_cast<float>(static_cast<double>(RF(7))+3.0);
                     packet[2] = 2.0f;
-                    spawn_unparented(930, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*(packet[1]*5.0)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*(packet[1]*5.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                    spawn_unparented_related_object(930, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*(packet[1]*5.0)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*(packet[1]*5.0)+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
-                sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.96f);
                 if (sequence_time >= 45) {
                     retire();
@@ -3588,12 +3594,12 @@ void SuikaObjectUpdateView::update_action_state()
                 MOVE();
                 break;
             case 4:
-                if (work_short_0 <= 1 && owner_character->health <= 0) {
+                if (work_short_0 <= 1 && owner_character->attack_state.health <= 0) {
                     scale_x *= 2.0;
                     scale_y = static_cast<float>(2.0*scale_y);
                     work_short_0 = 2;
                     color_alpha = 255;
-                    remaining_hits = 0;
+                    attack_state.remaining_hits = 0;
                 }
                 if (work_short_0 == 0) {
                     scale_x -= static_cast<double>(0.02f);
@@ -3601,18 +3607,18 @@ void SuikaObjectUpdateView::update_action_state()
                     if (color_alpha >= 252) {
                         color_alpha = 255;
                         work_short_0 = 1;
-                        remaining_hits = 1;
+                        attack_state.remaining_hits = 1;
                     } else color_alpha += 3;
                 }
                 if (work_short_0 == 1) {
                     spawn_params[1] = 0.1f;
-                    turn_heading(0.0f, 360.0f, 100.0f);
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    if (collision_result != 0) {
+                    turn_heading_toward_related(0.0f, 360.0f, 100.0f);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    if (attack_state.collision_result != 0) {
                         scale_x *= 2.0;
                         scale_y *= 2.0;
                         work_short_0 = 2;
-                        remaining_hits = 0;
+                        attack_state.remaining_hits = 0;
                     }
                     ++work_short_1;
                     switch (g_battle_difficulty) {
@@ -3621,7 +3627,7 @@ void SuikaObjectUpdateView::update_action_state()
                             work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
-                            remaining_hits = 0;
+                            attack_state.remaining_hits = 0;
                         }
                         break;
                     case 2:
@@ -3629,7 +3635,7 @@ void SuikaObjectUpdateView::update_action_state()
                             work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
-                            remaining_hits = 0;
+                            attack_state.remaining_hits = 0;
                         }
                         break;
                     case 1:
@@ -3637,7 +3643,7 @@ void SuikaObjectUpdateView::update_action_state()
                             work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
-                            remaining_hits = 0;
+                            attack_state.remaining_hits = 0;
                         }
                         break;
                     case 0:
@@ -3645,7 +3651,7 @@ void SuikaObjectUpdateView::update_action_state()
                             work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
-                            remaining_hits = 0;
+                            attack_state.remaining_hits = 0;
                         }
                         break;
                     }
@@ -3662,7 +3668,7 @@ void SuikaObjectUpdateView::update_action_state()
                 MOVE();
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -3671,7 +3677,7 @@ void SuikaObjectUpdateView::update_action_state()
     case 940:
         {
             {
-                int collision = collision_result;
+                int collision = attack_state.collision_result;
                 if (collision == 5) {
                     retire();
                     return;
@@ -3685,7 +3691,7 @@ void SuikaObjectUpdateView::update_action_state()
                         }
                         rotation_z += 40.0;
                         if (work_short_0 == 0) {
-                            if (owner_character->health <= 0) {
+                            if (owner_character->attack_state.health <= 0) {
                                 work_short_0 = 1;
                                 return;
                             }
@@ -3694,17 +3700,17 @@ void SuikaObjectUpdateView::update_action_state()
                                     0.0f, 0.0f, 5.0f, 1.0f
                                 }
                                 ;
-                                spawn_unparented(940, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, packet, 4);
+                                spawn_unparented_related_object(940, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
-                            advance_six(0);
-                            advance_phase(0);
-                            if (collision_result != 0 && ++work_short_1 >= 10) {
+                            advance_state_six_counter_conditional(0);
+                            advance_phase_counter_conditional(0);
+                            if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                                 work_short_1 = 0;
-                                remaining_hits = 1;
-                                collision_result = 0;
+                                attack_state.remaining_hits = 1;
+                                attack_state.collision_result = 0;
                             }
                             double currentY = position_y;
-                            if (!(stage_surface_height() >= currentY || position_x < 0.0f || position_x > 1280.0f)) break;
+                            if (!(stage_surface_height_at_x(this) >= currentY || position_x < 0.0f || position_x > 1280.0f)) break;
                             owner_character->publish_battle_layout_scalar(4.0f);
                             owner_character->dispatch_character_wave_handle(12);
                             float packet[4] = {
@@ -3712,25 +3718,25 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                             ;
                             if (g_battle_difficulty == 1) packet[3] = 150.0f;
-                            spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                            spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             packet[2] = 15.0f;
                             packet[3] = 1.0f;
-                            spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                            spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             packet[2] = 16.0f;
                             packet[3] = 1.0f;
-                            spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                            spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             packet[2] = 4.0f;
                             for (float index = 0.0f;index < 6.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(static_cast<double>(RF(40))+(index*60.0-20.0));
                                 packet[1] = static_cast<float>(static_cast<double>(RF(20))+10.0);
-                                spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                                spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
                             {
                                 retire();
                                 return;
                             }
                         } else {
-                            remaining_hits = 0;
+                            attack_state.remaining_hits = 0;
                             if (color_alpha >= 6) {
                                 scale_x *= static_cast<double>(0.99f);
                                 scale_y = scale_x;
@@ -3752,7 +3758,7 @@ void SuikaObjectUpdateView::update_action_state()
                         }
                         rotation_z += 40.0;
                         if (work_short_0 == 0) {
-                            if (owner_character->health <= 0) {
+                            if (owner_character->attack_state.health <= 0) {
                                 work_short_0 = 1;
                                 return;
                             }
@@ -3761,42 +3767,42 @@ void SuikaObjectUpdateView::update_action_state()
                                     0.0f, 0.0f, 5.0f, 1.0f
                                 }
                                 ;
-                                spawn_unparented(940, static_cast<float>(static_cast<double>(RF(200))+position_x-100.0), static_cast<float>(static_cast<double>(RF(200))+position_y-100.0), static_cast<unsigned char>(facing), 1, packet, 4);
+                                spawn_unparented_related_object(940, static_cast<float>(static_cast<double>(RF(200))+position_x-100.0), static_cast<float>(static_cast<double>(RF(200))+position_y-100.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
-                            advance_six(0);
-                            advance_phase(0);
-                            if (collision_result != 0 && ++work_short_1 >= 10) {
+                            advance_state_six_counter_conditional(0);
+                            advance_phase_counter_conditional(0);
+                            if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                                 work_short_1 = 0;
-                                remaining_hits = 1;
-                                collision_result = 0;
+                                attack_state.remaining_hits = 1;
+                                attack_state.collision_result = 0;
                             }
                             double currentY = position_y;
-                            if (!(stage_surface_height() >= currentY || position_x < 0.0f || position_x > 1280.0f)) break;
+                            if (!(stage_surface_height_at_x(this) >= currentY || position_x < 0.0f || position_x > 1280.0f)) break;
                             owner_character->publish_battle_layout_scalar(4.0f);
                             owner_character->dispatch_character_wave_handle(12);
                             float packet[4] = {
                                 0.0f, 0.0f, 14.0f, 180.0f
                             }
                             ;
-                            spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                            spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             packet[2] = 15.0f;
                             packet[3] = 1.0f;
-                            spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                            spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             packet[2] = 16.0f;
                             packet[3] = 1.0f;
-                            spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                            spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             packet[2] = 4.0f;
                             for (float index = 0.0f;index < 6.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(static_cast<double>(RF(40))+(index*60.0-20.0));
                                 packet[1] = static_cast<float>(static_cast<double>(RF(20))+10.0);
-                                spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                                spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
                             {
                                 retire();
                                 return;
                             }
                         } else {
-                            remaining_hits = 0;
+                            attack_state.remaining_hits = 0;
                             if (color_alpha >= 6) {
                                 scale_x *= static_cast<double>(0.99f);
                                 scale_y = scale_x;
@@ -3818,7 +3824,7 @@ void SuikaObjectUpdateView::update_action_state()
                         }
                         rotation_z += 40.0;
                         if (work_short_0 == 0) {
-                            if (owner_character->health <= 0) {
+                            if (owner_character->attack_state.health <= 0) {
                                 work_short_0 = 1;
                                 return;
                             }
@@ -3827,42 +3833,42 @@ void SuikaObjectUpdateView::update_action_state()
                                     0.0f, 0.0f, 5.0f, 1.0f
                                 }
                                 ;
-                                spawn_unparented(940, static_cast<float>(static_cast<double>(RF(300))+position_x-150.0), static_cast<float>(static_cast<double>(RF(300))+position_y-150.0), static_cast<unsigned char>(facing), 1, packet, 4);
+                                spawn_unparented_related_object(940, static_cast<float>(static_cast<double>(RF(300))+position_x-150.0), static_cast<float>(static_cast<double>(RF(300))+position_y-150.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
-                            advance_six(0);
-                            advance_phase(0);
-                            if (collision_result != 0 && ++work_short_1 >= 10) {
+                            advance_state_six_counter_conditional(0);
+                            advance_phase_counter_conditional(0);
+                            if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                                 work_short_1 = 0;
-                                remaining_hits = 1;
-                                collision_result = 0;
+                                attack_state.remaining_hits = 1;
+                                attack_state.collision_result = 0;
                             }
                             double currentY = position_y;
-                            if (!(stage_surface_height() >= currentY || position_x < 0.0f || position_x > 1280.0f)) break;
+                            if (!(stage_surface_height_at_x(this) >= currentY || position_x < 0.0f || position_x > 1280.0f)) break;
                             owner_character->publish_battle_layout_scalar(4.0f);
                             owner_character->dispatch_character_wave_handle(12);
                             float packet[4] = {
                                 0.0f, 0.0f, 14.0f, 210.0f
                             }
                             ;
-                            spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                            spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             packet[2] = 15.0f;
                             packet[3] = 1.0f;
-                            spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                            spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             packet[2] = 16.0f;
                             packet[3] = 1.0f;
-                            spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                            spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             packet[2] = 4.0f;
                             for (float index = 0.0f;index < 6.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(static_cast<double>(RF(40))+(index*60.0-20.0));
                                 packet[1] = static_cast<float>(static_cast<double>(RF(20))+10.0);
-                                spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 4);
+                                spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
                             {
                                 retire();
                                 return;
                             }
                         } else {
-                            remaining_hits = 0;
+                            attack_state.remaining_hits = 0;
                             if (color_alpha >= 6) {
                                 scale_x *= static_cast<double>(0.99f);
                                 scale_y = scale_x;
@@ -3900,7 +3906,7 @@ void SuikaObjectUpdateView::update_action_state()
                     color_alpha -= 10;
                     color_blue -= 10;
                     color_green -= 10;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     break;
                 case 5:
                     spawn_params[1] *= static_cast<double>(0.85f);
@@ -3921,7 +3927,7 @@ void SuikaObjectUpdateView::update_action_state()
                     {
                         spawn_params[1] -= 0.25;
                         if (spawn_params[1] <= 1.0f) spawn_params[1] = 1.0f;
-                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                        set_velocity_polar(spawn_params[0], spawn_params[1]);
                         if (spawn_params[1] <= 6.0f) {
                             if (color_green >= 15) {
                                 color_green -= 15;
@@ -3940,7 +3946,7 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                 case 7:
                     {
-                        if (owner_character->health <= 0 || owner_character->current_action != 751) {
+                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != 751) {
                             retire();
                             return;
                         }
@@ -3953,7 +3959,7 @@ void SuikaObjectUpdateView::update_action_state()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<double>(RF(200))+50.0);
                             packet[2] = 10.0f;
-                            spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         switch (g_battle_difficulty) {
                         case 0:
@@ -3963,7 +3969,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = static_cast<float>(index*120.0+work_float_0);
                                     packet[1] = 30.0f;
                                     packet[2] = 17.0f;
-                                    spawn_parented(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_parented_related_object(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 work_float_0 += 3.0;
                             }
@@ -3975,7 +3981,7 @@ void SuikaObjectUpdateView::update_action_state()
                                     packet[0] = static_cast<float>(index*90.0+work_float_0);
                                     packet[1] = 30.0f;
                                     packet[2] = 17.0f;
-                                    spawn_parented(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                    spawn_parented_related_object(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                                 }
                                 work_float_0 += 3.0;
                             }
@@ -3986,15 +3992,15 @@ void SuikaObjectUpdateView::update_action_state()
                                 RF(360), 15.0f, 11.0f
                             }
                             ;
-                            spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         if (owner_character->sequence_index != 2 || owner_character->frame_index < 1) break;
                         float packet[3];
                         packet[1] = 7.0f;
                         packet[2] = 0.0f;
-                        float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
-                        packet[0] = -atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y), dx);
-                        spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
+                        packet[0] = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y), dx);
+                        spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         owner_character->dispatch_character_wave_handle(17);
                         {
                             retire();
@@ -4003,7 +4009,7 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                 case 8:
                     {
-                        if (owner_character->health <= 0 || owner_character->current_action != 751) {
+                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != 751) {
                             retire();
                             return;
                         }
@@ -4016,7 +4022,7 @@ void SuikaObjectUpdateView::update_action_state()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<double>(RF(300))+200.0);
                             packet[2] = 10.0f;
-                            spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         if (sequence_time%4 == 0) {
                             float packet[3];
@@ -4024,7 +4030,7 @@ void SuikaObjectUpdateView::update_action_state()
                                 packet[0] = static_cast<float>(index*72.0+work_float_0);
                                 packet[1] = 30.0f;
                                 packet[2] = 17.0f;
-                                spawn_parented(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                spawn_parented_related_object(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                             }
                             work_float_0 += 3.0;
                         }
@@ -4033,15 +4039,15 @@ void SuikaObjectUpdateView::update_action_state()
                                 RF(360), 15.0f, 11.0f
                             }
                             ;
-                            spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         if (owner_character->sequence_index != 2 || owner_character->frame_index < 1) break;
                         float packet[3];
                         packet[1] = 8.5f;
                         packet[2] = 1.0f;
-                        float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
-                        packet[0] = -atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y), dx);
-                        spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
+                        packet[0] = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y), dx);
+                        spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         owner_character->dispatch_character_wave_handle(17);
                         {
                             retire();
@@ -4050,7 +4056,7 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                 case 9:
                     {
-                        if (owner_character->health <= 0 || owner_character->current_action != 751) {
+                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != 751) {
                             retire();
                             return;
                         }
@@ -4063,7 +4069,7 @@ void SuikaObjectUpdateView::update_action_state()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<double>(RF(200))+50.0);
                             packet[2] = 10.0f;
-                            spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         if (sequence_time%4 == 0) {
                             float packet[3];
@@ -4071,7 +4077,7 @@ void SuikaObjectUpdateView::update_action_state()
                                 packet[0] = static_cast<float>(index*60.0+work_float_0);
                                 packet[1] = 30.0f;
                                 packet[2] = 17.0f;
-                                spawn_parented(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                                spawn_parented_related_object(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                             }
                             work_float_0 += 3.0;
                         }
@@ -4080,15 +4086,15 @@ void SuikaObjectUpdateView::update_action_state()
                                 RF(360), 15.0f, 11.0f
                             }
                             ;
-                            spawn_parented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         if (owner_character->sequence_index != 2 || owner_character->frame_index < 1) break;
                         float packet[3];
                         packet[1] = 10.0f;
                         packet[2] = 2.0f;
-                        float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
-                        packet[0] = -atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y), dx);
-                        spawn_unparented(940, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                        float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
+                        packet[0] = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y), dx);
+                        spawn_unparented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         owner_character->dispatch_character_wave_handle(17);
                         {
                             retire();
@@ -4125,7 +4131,7 @@ void SuikaObjectUpdateView::update_action_state()
                             retire();
                             return;
                         }
-                        sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                        set_velocity_polar(spawn_params[0], spawn_params[1]);
                         work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
                         work_float_1 += velocity_y;
                         position_x = parent_object->position_x+work_float_0;
@@ -4179,23 +4185,23 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     break;
                 case 14:
-                    if (owner_character->health <= 0) work_short_0 = 1;
+                    if (owner_character->attack_state.health <= 0) work_short_0 = 1;
                     if (work_short_0 == 0) {
                         if (velocity_y > 0.0f) velocity_y = 0.0f;
                         scale_x = static_cast<float>(work_float_0+static_cast<double>(0.005f)+scale_x);
                         scale_y = scale_x;
                         work_float_0 *= static_cast<double>(0.85f);
                         publish_bounds_descriptor(static_cast<int>(-130.0*scale_x), static_cast<int>(130.0*scale_y), static_cast<int>(scale_x*130.0), static_cast<int>(scale_y*-130.0), 0, 0, 0);
-                        advance_six(0);
-                        advance_phase(0);
-                        if (collision_result != 0 && ++work_short_1 >= 5) {
+                        advance_state_six_counter_conditional(0);
+                        advance_phase_counter_conditional(0);
+                        if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
                             work_short_1 = 0;
-                            collision_result = 0;
-                            remaining_hits = 1;
+                            attack_state.collision_result = 0;
+                            attack_state.remaining_hits = 1;
                         }
                         if (sequence_time >= spawn_params[3]) work_short_0 = 1;
                     } else {
-                        remaining_hits = 0;
+                        attack_state.remaining_hits = 0;
                         if (color_alpha >= 5) {
                             color_alpha -= 5;
                             color_green -= 5;
@@ -4241,13 +4247,13 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 case 17:
                     if (work_short_0 == 0) {
-                        if (collision != 0 || owner_character->health <= 0 || !parent_object || sequence_time >= 55) {
+                        if (collision != 0 || owner_character->attack_state.health <= 0 || !parent_object || sequence_time >= 55) {
                             work_short_0 = 1;
                             scale_x += scale_x;
                             scale_y = scale_x;
                             velocity_x = 0.0f;
                             velocity_y = 0.0f;
-                            remaining_hits = 0;
+                            attack_state.remaining_hits = 0;
                         }
                     } else {
                         scale_x *= static_cast<double>(0.9f);
@@ -4265,7 +4271,7 @@ void SuikaObjectUpdateView::update_action_state()
                 case 18:
                     rotation_z -= 20.0;
                     if (work_short_0 == 0) {
-                        if (owner_character->health <= 0 || owner_character->current_action != 751) work_short_0 = 2;
+                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != 751) work_short_0 = 2;
                         scale_x += static_cast<double>(0.1f);
                         if (scale_x >= 1.0f) scale_x = 1.0f;
                         scale_y = scale_x;
@@ -4294,7 +4300,7 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 }
                 MOVE();
-                if (advance_frame()) {
+                if (advance_frame_and_dispatch()) {
                     retire();
                     return;
                 }
@@ -4303,8 +4309,8 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 980:
         {
-            update_ping_pong_motion();
-            if (advance_frame()) {
+            update_ping_pong_motion_and_periodic_spawn();
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -4339,7 +4345,7 @@ void SuikaObjectUpdateView::update_action_state()
                     return;
                 }
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
@@ -4347,7 +4353,7 @@ void SuikaObjectUpdateView::update_action_state()
         }
     case 999:
         {
-            if (collision_result == 5) {
+            if (attack_state.collision_result == 5) {
                 retire();
                 return;
             }
@@ -4361,7 +4367,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
@@ -4383,7 +4389,7 @@ void SuikaObjectUpdateView::update_action_state()
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[0], spawn_params[1]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 2) {
                         if (color_alpha < 12) {
@@ -4397,15 +4403,17 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 break;
             }
-            if (advance_frame()) {
+            if (advance_frame_and_dispatch()) {
                 retire();
                 return;
             }
             return;
         }
     default:
-        advance_frame();
+        advance_frame_and_dispatch();
         return;
     }
 }
+
+namespace th105 {
 }

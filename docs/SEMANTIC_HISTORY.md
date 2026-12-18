@@ -1472,3 +1472,10 @@ Tenshi's call into its owner's object manager now reads
 `owner_character->object_manager->spawn_object(...)`.
 
 Oracles: 362 affected units replay exact.
+
+### Yuyuko and Suika object updates — 2026-12-18
+
+With `draw_layer` a `signed char`, `YuyukoObject::update_slot_28` and
+`SuikaObject::update_slot_28` fold without hand edits.
+
+Oracles: affected units replay exact; only LTCG bodies differ in the link.
