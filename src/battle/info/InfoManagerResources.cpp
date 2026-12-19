@@ -4,18 +4,16 @@ namespace th105 {
 
 void CInfoManagerBase::load_resources()
 {
-    reinterpret_cast<InfoManagerResourceView *>(this)->effect_manager_04()
-        .load_effect_resource_and_preallocate("data/infoEffect/effect.pat", 0);
+    effect_004.load_effect_resource_and_preallocate("data/infoEffect/effect.pat", 0);
     combo.load_combo();
 }
 
 void CInfoManagerBase::release_resources()
 {
-    InfoManagerResourceView *view = reinterpret_cast<InfoManagerResourceView *>(this);
-    view->upper_design_98().release_design();
-    view->lower_design_cc().release_design();
+    upper.virtual_cleanup();
+    lower.virtual_cleanup();
     combo.release_combo();
-    view->effect_manager_04().clear_effects_and_resources();
+    effect_004.clear_effects_and_resources();
 }
 
 } // namespace th105

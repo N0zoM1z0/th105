@@ -2378,3 +2378,26 @@ next phase).
 
 Oracles: 439 affected units replay exact and the game's code is identical
 to the previous build.
+
+### The player HUD panel — 2026-12-19
+
+`PlayerInfoPanel` (0xF8 bytes, one per side in the normal HUD) had
+offset names and a union with the story panel's fields that nothing read.
+The unions are gone and the members are named from what the panel does
+with them: `side`, `shown_health` and `shown_trail` (the bar values that
+chase `health` and `health_bar_target` by max/120 a frame), `health_bar`
+and `trail_bar`, the five spirit orbs as `spirit_fill`, `spirit_full`,
+`spirit_slot`, `spirit_broken` and `spirit_repair` (shown when the orb is
+the one `orb_repair` is restoring), the card row as `card_fill` (the
+`card_gauge` fill), `card_cost` (the slots the first card in hand
+covers), `card_held` and `ready_glow` (the effects over a castable card),
+`round_mark_1..3`, and `first_card_width`/`card_scale`, the width of the
+first card slot's texture and the ratio of the second slot to it, which
+`render_hand` uses to place and scale the hand. `initialize` (0x0046FD20)
+takes the HUD's two `CDesignBase` layouts; `InfoDesignResourceSubobject`
+and `InfoManagerResourceView` were views of `CInfoManagerBase::upper`,
+`lower` and `effect_004`. `group_9c` stays unnamed: it is shown only while
+the fighter's `unknown_4e7` is set.
+
+Oracles: 44 affected units replay exact and the game's code is identical
+to the previous build.

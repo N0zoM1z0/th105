@@ -112,7 +112,7 @@ void CInfoManagerStory::render_info()
     effect->set_phase(2);
     short_records[0].render_46a800();
     short_records[1].render_46a800();
-    record_498.render_470710(shift);
+    record_498.render_hand(shift);
     record_590.render(shift);
     long_records[0].render();
     long_records[1].render();

@@ -116,8 +116,8 @@ void CInfoManagerNormal::render_info()
     g_render_mode_manager.set_blend_mode(1);
     short_records[0].render_46a800();
     short_records[1].render_46a800();
-    records[0].render_470710(shift);
-    records[1].render_470710(shift);
+    records[0].render_hand(shift);
+    records[1].render_hand(shift);
     long_records[0].render();
     long_records[1].render();
     effect->set_phase(1);

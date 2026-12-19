@@ -5,11 +5,11 @@ namespace th105 {
 
 PlayerInfoPanel::PlayerInfoPanel()
 {
-    owned_effect[0] = 0;
-    owned_effect[1] = 0;
-    owned_effect[2] = 0;
-    owned_effect[3] = 0;
-    owned_effect[4] = 0;
+    ready_glow[0] = 0;
+    ready_glow[1] = 0;
+    ready_glow[2] = 0;
+    ready_glow[3] = 0;
+    ready_glow[4] = 0;
 }
 
 static __forceinline void release_effect(InfoEffectObject *&effect)
@@ -22,11 +22,11 @@ static __forceinline void release_effect(InfoEffectObject *&effect)
 
 PlayerInfoPanel::~PlayerInfoPanel()
 {
-    release_effect(owned_effect[0]);
-    release_effect(owned_effect[1]);
-    release_effect(owned_effect[2]);
-    release_effect(owned_effect[3]);
-    release_effect(owned_effect[4]);
+    release_effect(ready_glow[0]);
+    release_effect(ready_glow[1]);
+    release_effect(ready_glow[2]);
+    release_effect(ready_glow[3]);
+    release_effect(ready_glow[4]);
 }
 
 } // namespace th105

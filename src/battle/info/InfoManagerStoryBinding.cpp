@@ -33,6 +33,6 @@ void CInfoManagerStory::bind_fighters()
 void CInfoManagerStory::emit_record_effect(int effect_id, int side, int index)
 {
     if (side == 0)
-        record_498.emit_group_effect(effect_id, index);
+        record_498.emit_spirit_effect(effect_id, index);
 }
 }

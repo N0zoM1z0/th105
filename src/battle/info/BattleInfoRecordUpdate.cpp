@@ -19,48 +19,48 @@ static inline void release_effect(InfoEffectObject *&effect)
 typedef char NativeSequence_size[sizeof(std::deque<FighterSequenceSlot>) == sizeof(FighterSequenceController) ? 1 : -1];
 void PlayerInfoPanel::update_runtime()
 {
-    Character *fighter = fighter_18;
-    const signed char direction = fighter->player_index == 0 ? 1 : -1;
+    Character *player = fighter;
+    const signed char direction = player->player_index == 0 ? 1 : -1;
 
-    const int upper_target = fighter->attack_state.health;
-    if (gauge < upper_target) {
-        int value = gauge + fighter->attack_state.max_health / 120;
+    const int upper_target = player->attack_state.health;
+    if (shown_health < upper_target) {
+        int value = shown_health + player->attack_state.max_health / 120;
         if (value >= upper_target)
             value = upper_target;
-        gauge = value;
+        shown_health = value;
     } else {
-        gauge = upper_target;
+        shown_health = upper_target;
     }
 
-    const int lower_target = fighter->health_bar_target;
-    if (gauge_10 > lower_target) {
-        gauge_10 = gauge_10 - fighter->attack_state.max_health / 120 > lower_target
-            ? gauge_10 - fighter->attack_state.max_health / 120 : lower_target;
+    const int lower_target = player->health_bar_target;
+    if (shown_trail > lower_target) {
+        shown_trail = shown_trail - player->attack_state.max_health / 120 > lower_target
+            ? shown_trail - player->attack_state.max_health / 120 : lower_target;
     } else {
-        gauge_10 = lower_target;
+        shown_trail = lower_target;
     }
 
-    if (fighter->round_marks > 0)
-        tail_ec->enabled = true;
-    else if (tail_ec != 0)
-        tail_ec->enabled = false;
+    if (player->round_marks > 0)
+        round_mark_1->enabled = true;
+    else if (round_mark_1 != 0)
+        round_mark_1->enabled = false;
 
-    if (fighter_18->round_marks > 1)
-        tail_f0->enabled = true;
-    else if (tail_f0 != 0)
-        tail_f0->enabled = false;
+    if (fighter->round_marks > 1)
+        round_mark_2->enabled = true;
+    else if (round_mark_2 != 0)
+        round_mark_2->enabled = false;
 
-    if (fighter_18->round_marks > 2)
-        tail_f4->enabled = true;
-    else if (tail_f4 != 0)
-        tail_f4->enabled = false;
+    if (fighter->round_marks > 2)
+        round_mark_3->enabled = true;
+    else if (round_mark_3 != 0)
+        round_mark_3->enabled = false;
 
 #define UPDATE_GAUGE_ROW(I, UPPER, LOWER)                                    \
-    group_24[I]->enabled = fighter_18->spirit < (UPPER);                \
-    group_4c[I]->enabled = !group_24[I]->enabled;                            \
-    group_60[I]->enabled = fighter_18->max_spirit > (LOWER);                \
-    group_74[I]->enabled = !group_60[I]->enabled;                            \
-    group_38[I]->enabled = fighter_18->max_spirit == (LOWER)
+    spirit_fill[I]->enabled = fighter->spirit < (UPPER);                \
+    spirit_full[I]->enabled = !spirit_fill[I]->enabled;                            \
+    spirit_slot[I]->enabled = fighter->max_spirit > (LOWER);                \
+    spirit_broken[I]->enabled = !spirit_slot[I]->enabled;                            \
+    spirit_repair[I]->enabled = fighter->max_spirit == (LOWER)
 
     UPDATE_GAUGE_ROW(0, 200, 0);
     UPDATE_GAUGE_ROW(1, 400, 200);
@@ -69,7 +69,7 @@ void PlayerInfoPanel::update_runtime()
     UPDATE_GAUGE_ROW(4, 1000, 800);
 #undef UPDATE_GAUGE_ROW
 
-    Character *status_fighter = fighter_18;
+    Character *status_fighter = fighter;
     const int state_index = status_fighter->hand_count;
     const int total = state_index +
         static_cast<int>(status_fighter->spell_deck.selection_ids.size());
@@ -77,9 +77,9 @@ void PlayerInfoPanel::update_runtime()
     if (status_fighter->unknown_4e7 != 0) {
 #define RESET_ACTIVE_ROW(I)                                                  \
         group_9c[I]->enabled = true;                                         \
-        group_b0[I]->enabled = true;                                         \
-        group_c4[I]->enabled = false;                                        \
-        release_effect(owned_effect[I])
+        card_cost[I]->enabled = true;                                         \
+        card_held[I]->enabled = false;                                        \
+        release_effect(ready_glow[I])
         RESET_ACTIVE_ROW(0);
         RESET_ACTIVE_ROW(1);
         RESET_ACTIVE_ROW(2);
@@ -90,8 +90,8 @@ void PlayerInfoPanel::update_runtime()
     }
 
 #define UPDATE_CURRENT_ROW(I)                                                \
-    group_88[I]->enabled = fighter_18->hand_count == (I) && total > (I)
-    group_88[0]->enabled = state_index == 0 && total > 0;
+    card_fill[I]->enabled = fighter->hand_count == (I) && total > (I)
+    card_fill[0]->enabled = state_index == 0 && total > 0;
     UPDATE_CURRENT_ROW(1);
     UPDATE_CURRENT_ROW(2);
     UPDATE_CURRENT_ROW(3);
@@ -99,14 +99,14 @@ void PlayerInfoPanel::update_runtime()
 #undef UPDATE_CURRENT_ROW
 
     int visible_count = 0;
-    Character *const sequence_fighter = fighter_18;
+    Character *const sequence_fighter = fighter;
     if (sequence_fighter->hand_count != 0) {
         typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
         const NativeSequenceDeque *sequence = reinterpret_cast<const NativeSequenceDeque *>(
             &sequence_fighter->hand);
         // Indexed iterator access retains the native offset-range validation.
         visible_count = (sequence->begin() + 0)->field_02;
-        if (fighter_18->weather == 2 && visible_count > 1)
+        if (fighter->weather == 2 && visible_count > 1)
             --visible_count;
     }
     if (visible_count > total)
@@ -114,10 +114,10 @@ void PlayerInfoPanel::update_runtime()
 
 #define UPDATE_EFFECT_ROW(I)                                                 \
     group_9c[I]->enabled = false;                                            \
-    group_b0[I]->enabled = visible_count > (I) && total > (I);               \
-    group_c4[I]->enabled = visible_count <= (I) && total > (I);              \
+    card_cost[I]->enabled = visible_count > (I) && total > (I);               \
+    card_held[I]->enabled = visible_count <= (I) && total > (I);              \
     if (visible_count <= (I))                                                \
-        release_effect(owned_effect[I])
+        release_effect(ready_glow[I])
     UPDATE_EFFECT_ROW(0);
     UPDATE_EFFECT_ROW(1);
     UPDATE_EFFECT_ROW(2);
@@ -125,23 +125,23 @@ void PlayerInfoPanel::update_runtime()
     UPDATE_EFFECT_ROW(4);
 #undef UPDATE_EFFECT_ROW
 
-    if (visible_count > fighter_18->hand_count || visible_count <= 0) {
-        release_effect(owned_effect[0]);
-        release_effect(owned_effect[1]);
-        release_effect(owned_effect[2]);
-        release_effect(owned_effect[3]);
-        release_effect(owned_effect[4]);
+    if (visible_count > fighter->hand_count || visible_count <= 0) {
+        release_effect(ready_glow[0]);
+        release_effect(ready_glow[1]);
+        release_effect(ready_glow[2]);
+        release_effect(ready_glow[3]);
+        release_effect(ready_glow[4]);
         return;
     }
 
     for (int i = 0; i < visible_count; ++i) {
-        if (owned_effect[i] == 0) {
+        if (ready_glow[i] == 0) {
             const unsigned short effect_id = static_cast<unsigned short>(
                 (i > 0) + 32);
-            owned_effect[i] = effect_manager_14->spawn_effect(
+            ready_glow[i] = effects->spawn_effect(
                     effect_id,
-                    group_88[i]->position_x,
-                    group_88[i]->position_y,
+                    card_fill[i]->position_x,
+                    card_fill[i]->position_y,
                     direction,
                     1,
                     0);

@@ -17,43 +17,43 @@ static __forceinline void set_sprite_scale(
     sprite->scale_y = scale;
 }
 
-void PlayerInfoPanel::render_470710(float shift)
+void PlayerInfoPanel::render_hand(float shift)
 {
-    if (fighter_18->unknown_4e7 != 0)
+    if (fighter->unknown_4e7 != 0)
         return;
 
     g_render_mode_manager.set_blend_mode(1);
-    int index = fighter_18->hand_count - 1;
+    int index = fighter->hand_count - 1;
     if (index < 0)
         return;
 
     do {
         float x;
         if (index > 0) {
-            if (mode_00 == 0)
-                x = group_88[index]->position_x;
+            if (side == 0)
+                x = card_fill[index]->position_x;
             else
-                x = group_88[index]->position_x - height_ratio_08 * primary_height;
+                x = card_fill[index]->position_x - card_scale * first_card_width;
 
             set_sprite_scale(
-                &fighter_18->hand[index].sprite_04,
-                height_ratio_08);
+                &fighter->hand[index].sprite_04,
+                card_scale);
         } else {
-            if (mode_00 == 0)
-                x = group_88[index]->position_x;
+            if (side == 0)
+                x = card_fill[index]->position_x;
             else
-                x = group_88[index]->position_x - primary_height;
+                x = card_fill[index]->position_x - first_card_width;
 
             set_sprite_scale(
-                &fighter_18->hand[index].sprite_04,
+                &fighter->hand[index].sprite_04,
                 1.0f);
         }
 
         typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
         NativeSequenceDeque *sequence = reinterpret_cast<NativeSequenceDeque *>(
-            &fighter_18->hand);
+            &fighter->hand);
         (*sequence)[static_cast<unsigned>(index)].sprite_04.render(
-            x, group_88[index]->position_y + shift);
+            x, card_fill[index]->position_y + shift);
 
         --index;
     } while (index >= 0);

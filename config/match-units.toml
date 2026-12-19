@@ -5572,8 +5572,8 @@ address = "0x00471E50"
 symbol_base = "?load_resources@CInfoManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?load_resources@CInfoManagerBase@th105@@UAEXXZ=0x0046E960",
-  "?initialize_46fd20@PlayerInfoPanel@th105@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
-  "?initialize_story@StoryInfoRecord80@th105@@QAEXPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x00471C10",
+  "?initialize@PlayerInfoPanel@th105@@QAEXHPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
+  "?initialize_story@StoryInfoRecord80@th105@@QAEXPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x00471C10",
 ]
 dir32_targets = [
   "??_C@_0CB@ICILFCFK@data?1battle?1battleUpperStory?4dat@=??_C@_0CB@ICILFCFK@data?1battle?1battleUpperStory?4dat@",
@@ -9703,7 +9703,7 @@ notes = "TH105 1.06a battle-info record core. Current callers and runtime access
 
 [[units.cross-v106a-battle-info-record-core.functions]]
 address = "0x0046FD20"
-symbol_base = "?initialize_46fd20@PlayerInfoPanel@th105@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z"
+symbol_base = "?initialize@PlayerInfoPanel@th105@@QAEXHPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z"
 rel32_targets = [
   "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
   "__ftol2_sse=0x0068A1A0",
@@ -9711,7 +9711,7 @@ rel32_targets = [
 
 [[units.cross-v106a-battle-info-record-core.functions]]
 address = "0x00471C10"
-symbol_base = "?initialize_story@StoryInfoRecord80@th105@@QAEXPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z"
+symbol_base = "?initialize_story@StoryInfoRecord80@th105@@QAEXPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z"
 rel32_targets = [
   "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
 ]
@@ -9765,7 +9765,7 @@ rel32_targets = [
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
   "?render_46a800@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046A800",
-  "?render_470710@PlayerInfoPanel@th105@@QAEXM@Z=0x00470710",
+  "?render_hand@PlayerInfoPanel@th105@@QAEXM@Z=0x00470710",
   "?render@StoryInfoRecord80@th105@@QAEXM@Z=0x0044E8E0",
   "?render@SpellCardBanner@th105@@QAEXXZ=0x004325C0",
 ]
@@ -9786,7 +9786,7 @@ notes = "Current PlayerInfoPanel render consumer. Target-backed Fighter sequence
 
 [[units.cross-v106a-battle-info-record-render.functions]]
 address = "0x00470710"
-symbol_base = "?render_470710@PlayerInfoPanel@th105@@QAEXM@Z"
+symbol_base = "?render_hand@PlayerInfoPanel@th105@@QAEXM@Z"
 rel32_targets = [
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
@@ -11548,7 +11548,7 @@ dir32_targets = [
 address = "0x0046F820"
 symbol_base = "?emit_record_effect@CInfoManagerNormal@th105@@UAEXHHH@Z"
 rel32_targets = [
-  "?emit_group_effect@PlayerInfoPanel@th105@@QAEXHH@Z=0x0046F9F0",
+  "?emit_spirit_effect@PlayerInfoPanel@th105@@QAEXHH@Z=0x0046F9F0",
 ]
 
 [units.cross-v106a-info-manager-story-binding]
@@ -11589,7 +11589,7 @@ dir32_targets = [
 address = "0x00472060"
 symbol_base = "?emit_record_effect@CInfoManagerStory@th105@@UAEXHHH@Z"
 rel32_targets = [
-  "?emit_group_effect@PlayerInfoPanel@th105@@QAEXHH@Z=0x0046F9F0",
+  "?emit_spirit_effect@PlayerInfoPanel@th105@@QAEXHH@Z=0x0046F9F0",
 ]
 
 [units.cross-v106a-info-manager-normal-lifetime]
@@ -11646,7 +11646,7 @@ address = "0x0046EB90"
 symbol_base = "?load_resources@CInfoManagerNormal@th105@@UAEXXZ"
 rel32_targets = [
   "?load_combo@InfoComboResourceRuntimeView@th105@@QAEXXZ=0x0046A8C0",
-  "?initialize_46fd20@PlayerInfoPanel@th105@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
+  "?initialize@PlayerInfoPanel@th105@@QAEXHPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
   "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
   "??2@YAPAXI@Z=0x00689DCB",
   "??3@YAXPAX@Z=0x006898EA",
@@ -11709,7 +11709,7 @@ rel32_targets = [
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "?render_46a800@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046A800",
-  "?render_470710@PlayerInfoPanel@th105@@QAEXM@Z=0x00470710",
+  "?render_hand@PlayerInfoPanel@th105@@QAEXM@Z=0x00470710",
   "?render@SpellCardBanner@th105@@QAEXXZ=0x004325C0",
 ]
 dir32_targets = [
@@ -18632,7 +18632,7 @@ notes = "Two canonical-exact CInfoManager/CInfoManagerStory wrappers own PlayerI
 
 [[units.gpt-web-battle-info-record-effect-runtime.functions]]
 address = "0x0046F9F0"
-symbol_base = "?emit_group_effect@PlayerInfoPanel@th105@@QAEXHH@Z"
+symbol_base = "?emit_spirit_effect@PlayerInfoPanel@th105@@QAEXHH@Z"
 
 
 [units.gpt-web-profile-render-list-color-runtime]

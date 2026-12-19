@@ -20,62 +20,57 @@ static __forceinline float object_metric_90(::CDesignObjectBase *object)
         reinterpret_cast<unsigned char *>(object) + 0x90);
 }
 
-void PlayerInfoPanel::initialize_46fd20(
+void PlayerInfoPanel::initialize(
     int index,
-    InfoDesignResourceSubobject *upper,
-    InfoDesignResourceSubobject *lower,
+    CDesignBase *upper_design,
+    CDesignBase *lower_design,
     InfoEffectManager *effect_manager)
 {
-    CDesignBase *upper_design = reinterpret_cast<CDesignBase *>(upper);
-    CDesignBase *lower_design = reinterpret_cast<CDesignBase *>(lower);
+    side = static_cast<signed char>(index);
+    effects = effect_manager;
 
-    mode_00 = static_cast<signed char>(index);
-    effect_manager_14 = effect_manager;
+    upper_design->bind_object_alt(&health_bar, side + 10);
+    upper_design->bind_object_alt(&trail_bar, side + 15);
+    set_enabled(health_bar);
+    set_enabled(trail_bar);
 
-    upper_design->bind_object_alt(&primary_1c, mode_00 + 10);
-    upper_design->bind_object_alt(&secondary_20, mode_00 + 15);
-    set_enabled(primary_1c);
-    set_enabled(secondary_20);
-
-    upper_design->bind_object_alt(&tail_ec, 5 * (mode_00 + 4));
-    upper_design->bind_object_alt(&tail_f0, 5 * mode_00 + 21);
-    upper_design->bind_object_alt(&tail_f4, 5 * mode_00 + 22);
+    upper_design->bind_object_alt(&round_mark_1, 5 * (side + 4));
+    upper_design->bind_object_alt(&round_mark_2, 5 * side + 21);
+    upper_design->bind_object_alt(&round_mark_3, 5 * side + 22);
 
     for (int i = 0; i < 5; ++i) {
-        lower_design->bind_object_alt(&group_24[i], i + 10 * (mode_00 + 2));
-        set_enabled(group_24[i]);
-        lower_design->bind_object_alt(&group_4c[i], i + 10 * (mode_00 + 4));
-        lower_design->bind_object_alt(&group_60[i], i + 10 * (mode_00 + 6));
-        set_enabled(group_60[i]);
-        lower_design->bind_object_alt(&group_74[i], i + 10 * (mode_00 + 8));
-        lower_design->bind_object_alt(&group_38[i], i + 10 * (mode_00 + 10));
+        lower_design->bind_object_alt(&spirit_fill[i], i + 10 * (side + 2));
+        set_enabled(spirit_fill[i]);
+        lower_design->bind_object_alt(&spirit_full[i], i + 10 * (side + 4));
+        lower_design->bind_object_alt(&spirit_slot[i], i + 10 * (side + 6));
+        set_enabled(spirit_slot[i]);
+        lower_design->bind_object_alt(&spirit_broken[i], i + 10 * (side + 8));
+        lower_design->bind_object_alt(&spirit_repair[i], i + 10 * (side + 10));
     }
 
     for (int i = 0; i < 5; ++i) {
-        lower_design->bind_object_alt(&group_88[i], i + 10 * (mode_00 + 12));
-        lower_design->bind_object_alt(&group_9c[i], i + 10 * (mode_00 + 14));
-        lower_design->bind_object_alt(&group_b0[i], i + 10 * (mode_00 + 20));
-        lower_design->bind_object_alt(&group_c4[i], i + 10 * mode_00 + 205);
-        set_enabled(group_b0[i]);
-        if (owned_effect[i] != 0) {
-            owned_effect[i]->retire();
-            owned_effect[i] = 0;
+        lower_design->bind_object_alt(&card_fill[i], i + 10 * (side + 12));
+        lower_design->bind_object_alt(&group_9c[i], i + 10 * (side + 14));
+        lower_design->bind_object_alt(&card_cost[i], i + 10 * (side + 20));
+        lower_design->bind_object_alt(&card_held[i], i + 10 * side + 205);
+        set_enabled(card_cost[i]);
+        if (ready_glow[i] != 0) {
+            ready_glow[i]->retire();
+            ready_glow[i] = 0;
         }
     }
 
-    primary_height = static_cast<float>(
-        static_cast<int>(object_metric_90(group_88[0])));
-    height_ratio_08 = static_cast<float>(
-        static_cast<int>(object_metric_90(group_88[1]))) / primary_height;
+    first_card_width = static_cast<float>(
+        static_cast<int>(object_metric_90(card_fill[0])));
+    card_scale = static_cast<float>(
+        static_cast<int>(object_metric_90(card_fill[1]))) / first_card_width;
 }
 
 void StoryInfoRecord80::initialize_story(
-    InfoDesignResourceSubobject *upper,
-    InfoDesignResourceSubobject *,
+    CDesignBase *upper_design,
+    CDesignBase *,
     InfoEffectManager *context)
 {
-    CDesignBase *upper_design = reinterpret_cast<CDesignBase *>(upper);
-
     story_context = context;
     upper_design->bind_object_alt(&secondary_20, 11);
     upper_design->bind_object_alt(&group_24[0], 16);

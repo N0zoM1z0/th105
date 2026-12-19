@@ -15,24 +15,24 @@ static void read_design_object_position(
     *out_y = object->position_y;
 }
 
-void PlayerInfoPanel::emit_group_effect(
+void PlayerInfoPanel::emit_spirit_effect(
     int effect_id,
-    int group_index)
+    int orb)
 {
     float x;
     float y;
-    read_design_object_position(group_60[group_index], &x, &y);
+    read_design_object_position(spirit_slot[orb], &x, &y);
     signed char direction;
-    if (mode_00 == 0)
+    if (side == 0)
         direction = 1;
     else
         direction = -1;
-    effect_manager_14->spawn_effect(effect_id, x, y, direction, 1, 0);
+    effects->spawn_effect(effect_id, x, y, direction, 1, 0);
 }
 
 typedef char BattleInfoRecordEmitterOffset[
-    offsetof(PlayerInfoPanel, effect_manager_14) == 0x14 ? 1 : -1];
+    offsetof(PlayerInfoPanel, effects) == 0x14 ? 1 : -1];
 typedef char BattleInfoRecordGroupsOffset[
-    offsetof(PlayerInfoPanel, group_60) == 0x60 ? 1 : -1];
+    offsetof(PlayerInfoPanel, spirit_slot) == 0x60 ? 1 : -1];
 
 } // namespace th105

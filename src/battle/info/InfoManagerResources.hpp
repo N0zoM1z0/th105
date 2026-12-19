@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "battle/effects/EffectManager.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
 
 class CDesignObjectBase;
 
@@ -11,78 +12,51 @@ class Character;
 
 typedef CEffectManager<InfoEffectObject> InfoEffectManager;
 
-struct InfoDesignResourceSubobject {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void slot_08();
-    virtual void slot_0c();
-    virtual void load_design(const char *path);
-    virtual int release_design();
-};
-
 struct PlayerInfoPanel {
     PlayerInfoPanel();
     ~PlayerInfoPanel();
 
-    signed char mode_00;
+    signed char side;
     unsigned char align[3];
-    float primary_height;
-    union {
-        float height_ratio_08;
-        int story_health;
-    };
-    int gauge;
-    union {
-        int gauge_10;
-        float story_progress;
-    };
-    union {
-        InfoEffectManager *effect_manager_14;
-        struct {
-            unsigned char fade_alpha;
-            unsigned char story_state_15[3];
-        };
-    };
-    union {
-        InfoEffectManager *story_context;
-        Character *fighter_18;
-    };
-    union {
-        ::CDesignObjectBase *primary_1c;
-        Character *story_fighter;
-    };
-    ::CDesignObjectBase *secondary_20;
-    ::CDesignObjectBase *group_24[5];
-    ::CDesignObjectBase *group_38[5];
-    ::CDesignObjectBase *group_4c[5];
-    ::CDesignObjectBase *group_60[5];
-    ::CDesignObjectBase *group_74[5];
-    ::CDesignObjectBase *group_88[5];
+    float first_card_width;
+    float card_scale;
+    int shown_health;
+    int shown_trail;
+    InfoEffectManager *effects;
+    Character *fighter;
+    ::CDesignObjectBase *health_bar;
+    ::CDesignObjectBase *trail_bar;
+    ::CDesignObjectBase *spirit_fill[5];
+    ::CDesignObjectBase *spirit_repair[5];
+    ::CDesignObjectBase *spirit_full[5];
+    ::CDesignObjectBase *spirit_slot[5];
+    ::CDesignObjectBase *spirit_broken[5];
+    ::CDesignObjectBase *card_fill[5];
     ::CDesignObjectBase *group_9c[5];
-    ::CDesignObjectBase *group_b0[5];
-    ::CDesignObjectBase *group_c4[5];
-    InfoEffectObject *owned_effect[5];
-    ::CDesignObjectBase *tail_ec;
-    ::CDesignObjectBase *tail_f0;
-    ::CDesignObjectBase *tail_f4;
+    ::CDesignObjectBase *card_cost[5];
+    ::CDesignObjectBase *card_held[5];
+    InfoEffectObject *ready_glow[5];
+    ::CDesignObjectBase *round_mark_1;
+    ::CDesignObjectBase *round_mark_2;
+    ::CDesignObjectBase *round_mark_3;
 
-    void initialize_46fd20(
+    void initialize(
         int index,
-        InfoDesignResourceSubobject *upper,
-        InfoDesignResourceSubobject *lower,
+        CDesignBase *upper,
+        CDesignBase *lower,
         InfoEffectManager *effect_manager);
     void bind_fighter(Character *fighter);
     void update_runtime();
-    void render_470710(float shift);
-    void emit_group_effect(int effect_id, int group_index);
+    void render_hand(float shift);
+    void emit_spirit_effect(int effect_id, int orb);
 };
 
 typedef char PlayerInfoPanel_size_must_be_0xf8[
     sizeof(PlayerInfoPanel) == 0xf8 ? 1 : -1];
 typedef char PlayerInfoPanel_group_24_offset_must_be_0x24[
-    offsetof(PlayerInfoPanel, group_24) == 0x24 ? 1 : -1];
+    offsetof(PlayerInfoPanel, spirit_fill) == 0x24 ? 1 : -1];
 typedef char PlayerInfoPanel_owned_effect_offset_must_be_0xd8[
-    offsetof(PlayerInfoPanel, owned_effect) == 0xd8 ? 1 : -1];
+    offsetof(PlayerInfoPanel, ready_glow) == 0xd8 ? 1 : -1];
 
 struct StoryInfoRecord80 {
     unsigned char reserved_00[8];
@@ -99,8 +73,8 @@ struct StoryInfoRecord80 {
     ::CDesignObjectBase *group_60[5];
     ::CDesignObjectBase *group_74[3];
 
-    void initialize_story(InfoDesignResourceSubobject *upper,
-                                InfoDesignResourceSubobject *lower,
+    void initialize_story(CDesignBase *upper,
+                                CDesignBase *lower,
                                 InfoEffectManager *context);
     void attach_story_fighter(Character *fighter);
     void bind_story_values_471a80();
@@ -113,26 +87,5 @@ typedef char StoryInfoRecordOffsets[
     offsetof(StoryInfoRecord80, story_fighter) == 0x1c &&
     offsetof(StoryInfoRecord80, group_60) == 0x60 &&
     offsetof(StoryInfoRecord80, group_74) == 0x74 ? 1 : -1];
-
-struct InfoManagerResourceView {
-    __forceinline InfoEffectManager &effect_manager_04()
-    {
-        return *reinterpret_cast<InfoEffectManager *>(
-            reinterpret_cast<unsigned char *>(this) + 0x04);
-    }
-
-    __forceinline InfoDesignResourceSubobject &upper_design_98()
-    {
-        return *reinterpret_cast<InfoDesignResourceSubobject *>(
-            reinterpret_cast<unsigned char *>(this) + 0x98);
-    }
-
-    __forceinline InfoDesignResourceSubobject &lower_design_cc()
-    {
-        return *reinterpret_cast<InfoDesignResourceSubobject *>(
-            reinterpret_cast<unsigned char *>(this) + 0xcc);
-    }
-
-};
 
 } // namespace th105

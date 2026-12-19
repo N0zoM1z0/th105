@@ -21,6 +21,6 @@ void CInfoManagerNormal::bind_fighters()
 }
 void CInfoManagerNormal::emit_record_effect(int effect_id, int record_index, int group_index)
 {
-    records[record_index].emit_group_effect(effect_id, group_index);
+    records[record_index].emit_spirit_effect(effect_id, group_index);
 }
 }

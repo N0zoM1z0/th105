@@ -50,52 +50,52 @@ static void release_value(CGage *gauge)
 void PlayerInfoPanel::bind_fighter(Character *fighter)
 {
     PlayerInfoPanel *record = this;
-    record->fighter_18 = fighter;
-    record->gauge = fighter->attack_state.health;
-    record->gauge_10 = fighter->health_bar_target;
+    record->fighter = fighter;
+    record->shown_health = fighter->attack_state.health;
+    record->shown_trail = fighter->health_bar_target;
 
-    CGage *primary = gauge_of(record->primary_1c);
+    CGage *primary = gauge_of(record->health_bar);
     float primary_span = static_cast<float>(fighter->attack_state.max_health);
     release_value(primary);
-    primary->value_a0 = new TGageValue<int *>(&record->gauge, 0.0f, primary_span);
+    primary->value_a0 = new TGageValue<int *>(&record->shown_health, 0.0f, primary_span);
 
-    CGage *secondary = gauge_of(record->secondary_20);
-    float secondary_span = static_cast<float>(record->fighter_18->attack_state.max_health);
+    CGage *secondary = gauge_of(record->trail_bar);
+    float secondary_span = static_cast<float>(record->fighter->attack_state.max_health);
     release_value(secondary);
-    secondary->value_a0 = new TGageValue<int *>(&record->gauge_10, 0.0f, secondary_span);
+    secondary->value_a0 = new TGageValue<int *>(&record->shown_trail, 0.0f, secondary_span);
 
     for (int i = 0; i < 5; ++i) {
         double start = static_cast<double>(i) * 200.0;
         float start_value = static_cast<float>(start);
-        CGage *group24 = gauge_of(record->group_24[i]);
-        short *value24 = &record->fighter_18->spirit;
+        CGage *group24 = gauge_of(record->spirit_fill[i]);
+        short *value24 = &record->fighter->spirit;
         release_value(group24);
         group24->value_a0 = new TGageValue<short *>(
             value24, start_value, static_cast<float>(start + 200.0));
 
-        CGage *group38 = gauge_of(record->group_38[i]);
-        short *value38 = &record->fighter_18->orb_repair;
+        CGage *group38 = gauge_of(record->spirit_repair[i]);
+        short *value38 = &record->fighter->orb_repair;
         release_value(group38);
         group38->value_a0 = new TGageValue<short *>(value38, 0.0f, 4800.0f);
     }
 
     for (int i = 0; i < 5; ++i) {
-        CGage *group88 = gauge_of(record->group_88[i]);
-        short *value88 = &record->fighter_18->card_gauge;
+        CGage *group88 = gauge_of(record->card_fill[i]);
+        short *value88 = &record->fighter->card_gauge;
         release_value(group88);
         group88->value_a0 = new TGageValue<short *>(value88, 0.0f, 500.0f);
-        if (record->owned_effect[i] != 0) {
-            record->owned_effect[i]->retire();
-            record->owned_effect[i] = 0;
+        if (record->ready_glow[i] != 0) {
+            record->ready_glow[i]->retire();
+            record->ready_glow[i] = 0;
         }
     }
 
-    if (record->tail_ec != 0)
-        record->tail_ec->enabled = false;
-    if (record->tail_f0 != 0)
-        record->tail_f0->enabled = false;
-    if (record->tail_f4 != 0)
-        record->tail_f4->enabled = false;
+    if (record->round_mark_1 != 0)
+        record->round_mark_1->enabled = false;
+    if (record->round_mark_2 != 0)
+        record->round_mark_2->enabled = false;
+    if (record->round_mark_3 != 0)
+        record->round_mark_3->enabled = false;
 }
 
 void StoryInfoRecord80::bind_story_values_471a80()
