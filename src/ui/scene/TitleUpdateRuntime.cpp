@@ -38,7 +38,7 @@ int CTitle::update()
     case 12: prepare_title_match_mode(6, 2); return 12;
     case 6:
         if (g_next_scene_mode != 7) {
-            if (reinterpret_cast<ReplayStorageLifetime *>(get_player2_input())->title_flag == 0)
+            if (get_player2_input()->header.game_mode == 0)
                 prepare_title_match_mode(0, 2);
             else
                 prepare_title_match_mode(3, 2);

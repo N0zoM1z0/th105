@@ -3,6 +3,7 @@
 #include "BattleManagerStory.hpp"
 
 #include <new>
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
 
@@ -23,8 +24,8 @@ int CBattleManagerStory::update_frame()
     }
 
     if (get_session_setup_option() == 2) {
-        BattleInputGate *input = get_player2_input();
-        if (!input->poll_synchronized_input()) {
+        ReplayStorage *input = get_player2_input();
+        if (!input->playback_finished()) {
             do {
                 if (battle_phase == 0) {
                     ++frame_counter;
@@ -36,7 +37,7 @@ int CBattleManagerStory::update_frame()
                     goto dispatch_once;
                 }
                 input = get_player2_input();
-            } while (!input->poll_synchronized_input());
+            } while (!input->playback_finished());
         }
         return 2;
     }

@@ -1,7 +1,4 @@
-#include "battle/BattleController.hpp"
-
-#include <deque>
-#include <stddef.h>
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
 
@@ -15,32 +12,16 @@ private:
 };
 }
 
-struct NetworkInputSinkView {
-    unsigned char reserved_000[0x104];
-    SynchronizedInputState *input_104;
-    unsigned char reserved_108[0x1c];
-    CriticalSectionWrapper lock_124;
-
-    void flush_to(std::deque<unsigned short> *destination);
-};
-
-void NetworkInputSinkView::flush_to(std::deque<unsigned short> *destination)
+// Appends the control words recorded since the destination's last copy.
+void ReplayStorage::copy_controls_to(std::deque<unsigned short> *destination)
 {
     CriticalSectionScopeFlush scope(&lock_124);
 
     unsigned int index = destination->size();
-    while (index < reinterpret_cast<std::deque<unsigned short> *>(
-                       &input_104->controls)->size()) {
-        destination->push_back(
-            (*reinterpret_cast<std::deque<unsigned short> *>(
-                &input_104->controls))[index]);
+    while (index < selected_slot->controls.size()) {
+        destination->push_back(selected_slot->controls[index]);
         ++index;
     }
 }
-
-typedef char NetworkInputSinkView_input_offset[
-    offsetof(NetworkInputSinkView, input_104) == 0x104 ? 1 : -1];
-typedef char NetworkInputSinkView_lock_offset[
-    offsetof(NetworkInputSinkView, lock_124) == 0x124 ? 1 : -1];
 
 } // namespace th105

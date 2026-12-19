@@ -11,6 +11,7 @@
 #include "battle/collision/Collision.hpp"
 #include "BattleCamera.hpp"
 #include "GameMode.hpp"
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
 
@@ -39,10 +40,10 @@ inline signed char current_phase_setup_slot()
 void CBattleManagerStory::prepare_match_roster()
 {
     if (get_session_setup_option() == 2) {
-        get_player2_input()->load_battle_setup_slot(
+        get_player2_input()->load_setup_slot(
             current_phase_setup_slot(), get_match_setup());
     } else if (get_session_setup_option() == 1) {
-        get_player2_input()->save_battle_setup_slot(
+        get_player2_input()->save_setup_slot(
             current_phase_setup_slot(), get_match_setup());
     }
 
@@ -84,7 +85,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     }
 
     if (get_session_setup_option() == 2) {
-        get_player2_input()->load_battle_setup_slot(0, setup);
+        get_player2_input()->load_setup_slot(0, setup);
     }
 
     info_manager = static_cast<CInfoManagerStory *>(g_info_manager);
@@ -100,9 +101,9 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     if (get_session_setup_option() == 1) {
         signed char character_key = *(
             reinterpret_cast<signed char *>(g_battle_phase_block) + 0x595);
-        get_player2_input()->configure_session_input(
+        get_player2_input()->reset_slots(
             character_key, static_cast<int>(get_game_mode()));
-        get_player2_input()->save_battle_setup_slot(0, setup);
+        get_player2_input()->save_setup_slot(0, setup);
     }
 
     mt19937_seed_u32(setup->seed_48);

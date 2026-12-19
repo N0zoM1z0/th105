@@ -1,4 +1,5 @@
 #include "network/NetworkOwners.hpp"
+#include "input/ReplayStorage.hpp"
 #include "network/transport/NetworkWinsockSendClient.hpp"
 #include "ui/connect/ConnectConfigFile.hpp"
 #include "NetworkInputPacket.hpp"
@@ -19,27 +20,10 @@ struct ReplayPacketDequeOwner28 {
 };
 
 
-class NetworkInputSinkView {
-public:
-    void flush_to(std::deque<unsigned short> *destination);
-    void reset_locked();
-    void append_replay_value(unsigned short value);
-    void build_replay_filename(
-        char *output,
-        const char *player0_name,
-        const char *player1_name);
-    void save_replay(const char *path);
-};
-
 
 extern "C" const char connect_config_file[];
 extern "C" const char connect_config_section[];
 extern "C" const char network_save_replay_key[] = "savereplay";
-
-class NetworkReplayBufferView {
-public:
-    void reset_428b70();
-};
 
 class ScopedNetworkCriticalSection {
 public:
@@ -56,16 +40,6 @@ public:
 
 private:
     CriticalSectionWrapper *lock_;
-};
-
-class NetworkReplayStateView {
-public:
-    void reset_locked();
-
-    unsigned char reserved_000[0x104];
-    NetworkReplayBufferView *buffer_104;
-    unsigned char reserved_108[0x1c];
-    CriticalSectionWrapper critical_124;
 };
 
 struct ReplayDecoded256 {
@@ -218,7 +192,7 @@ void CNetworkBase::flush_replay_values()
     if (replay_storage != 0) {
         CriticalSectionWrapper *lock = &input_lock;
         lock->enter();
-        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->flush_to(&replay_values);
+        replay_storage->copy_controls_to(&replay_values);
         lock->leave();
     }
 }
@@ -246,17 +220,17 @@ void CNetworkBase::save_replay_if_enabled()
         g_connect_config_ini.read_uint(
             connect_config_section, network_save_replay_key)) {
         ScopedNetworkCriticalSection scope(&input_lock);
-        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->reset_locked();
+        replay_storage->reset_locked();
         for (std::deque<unsigned short>::iterator it = replay_values.begin();
              it != replay_values.end();
              ++it) {
-            reinterpret_cast<NetworkInputSinkView *>(replay_storage)->append_replay_value(
+            replay_storage->queue_control_word(
                 static_cast<unsigned short>(*it));
         }
-        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->build_replay_filename(
+        replay_storage->build_filename(
             path, profile.names[0], profile.names[1]);
-        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->save_replay(path);
-        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->reset_locked();
+        replay_storage->save(path);
+        replay_storage->reset_locked();
     }
 }
 
@@ -266,10 +240,11 @@ void CNetworkBase::apply_profile(const char *name, unsigned char option)
     option_flag = option;
 }
 
-void NetworkReplayStateView::reset_locked()
+// Drops the selected match's control words.
+void ReplayStorage::reset_locked()
 {
-    ScopedNetworkCriticalSection scope(&critical_124);
-    buffer_104->reset_428b70();
+    ScopedNetworkCriticalSection scope(&lock_124);
+    selected_slot->clear_controls();
 }
 
 typedef char InputPacket24_size[
@@ -280,7 +255,5 @@ typedef char ReplayPacketDequeOwner28_size[
     sizeof(ReplayPacketDequeOwner28) == 0x28 ? 1 : -1];
 typedef char ReplayDecoded256_size[
     sizeof(ReplayDecoded256) == 0x100 ? 1 : -1];
-typedef char NetworkReplayStateView_critical_offset[
-    offsetof(NetworkReplayStateView, critical_124) == 0x124 ? 1 : -1];
 
 } // namespace th105

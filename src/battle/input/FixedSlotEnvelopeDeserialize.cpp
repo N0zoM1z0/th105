@@ -1,74 +1,39 @@
-#include <deque>
+#include "input/ReplayStorage.hpp"
+#include "assets/FileReader.hpp"
 
 namespace th105 {
 
-typedef std::deque<short> SidePayload;
-
-struct FixedBattleSetupSlot {
-    unsigned char side_value_lo[2];
-    unsigned char side_byte_05[2];
-    unsigned char side_byte_06[2];
-    unsigned char side_byte_04[2];
-    SidePayload payload[2];
-    unsigned char token_tag[2];
-    unsigned char tail_32;
-    unsigned char tail_33;
-    unsigned char tail_34;
-    unsigned char padding_35[3];
-    unsigned tail_dword;
-};
-
-// The binary reader is consumed only through vtable slot +0x04 here.  Its
-// concrete CFileReader/CPackageFileReader ownership stays in assets.
-struct FileReader {
-    virtual ~FileReader();
-    virtual bool read(void *destination, unsigned long size) = 0;
-};
-
-struct FixedSlotEnvelope {
-    FixedBattleSetupSlot setup_00;
-    SidePayload private_payload;
-
-    bool deserialize_fixed_slot_envelope(FileReader *reader);
-};
-
-bool FixedSlotEnvelope::deserialize_fixed_slot_envelope(FileReader *reader)
+// At most 20 cards per deck and 2^30 control words.
+bool ReplayStorageSlot::read(CFileReader *reader)
 {
     unsigned payload_count;
-    unsigned short serialized_value;
-
     for (int side = 0; side < 2; ++side) {
-        reader->read(&setup_00.side_value_lo[side], 1);
-        reader->read(&setup_00.side_byte_05[side], 1);
+        reader->read(&character_keys[side], 1);
+        reader->read(&palettes[side], 1);
         reader->read(&payload_count, 4);
         if (payload_count > 0x14)
             return false;
-
         for (unsigned index = 0; index < payload_count; ++index) {
-            reader->read(&serialized_value, 2);
-            setup_00.payload[side].push_back(
-                static_cast<short>(serialized_value));
+            short card;
+            reader->read(&card, 2);
+            decks[side].push_back(card);
         }
-
-        reader->read(&setup_00.side_byte_04[side], 1);
-        reader->read(&setup_00.side_byte_06[side], 1);
-        reader->read(&setup_00.token_tag[side], 1);
+        reader->read(&player_indices[side], 1);
+        reader->read(&categories[side], 1);
+        reader->read(&combo_buttons[side], 1);
     }
-
-    reader->read(&setup_00.tail_32, 1);
-    reader->read(&setup_00.tail_33, 1);
-    reader->read(&setup_00.tail_34, 1);
-    reader->read(&setup_00.tail_dword, 4);
+    reader->read(&difficulty, 1);
+    reader->read(&stage, 1);
+    reader->read(&bgm_id, 1);
+    reader->read(&seed, 4);
     reader->read(&payload_count, 4);
-
-    private_payload.clear();
+    controls.clear();
     if (payload_count > 0x40000000)
         return false;
-
     for (unsigned index = 0; index < payload_count; ++index) {
-        reader->read(&serialized_value, 2);
-        private_payload.push_back(
-            reinterpret_cast<short const &>(serialized_value));
+        unsigned short word;
+        reader->read(&word, 2);
+        controls.push_back(word);
     }
     return true;
 }

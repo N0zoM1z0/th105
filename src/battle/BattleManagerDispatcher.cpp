@@ -7,6 +7,7 @@
 #include "ui/menu/MenuPractice.hpp"
 
 #include <new>
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
 
@@ -39,8 +40,8 @@ int CBattleManager::update_frame()
     }
 
     if (get_session_setup_option() == 2) {
-        BattleInputGate *input = get_player2_input();
-        if (input->poll_synchronized_input())
+        ReplayStorage *input = get_player2_input();
+        if (input->playback_finished())
             return 2;
         if (is_menu_initial_press(1, false, false, false))
             return 2;

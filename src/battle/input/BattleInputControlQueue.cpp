@@ -1,6 +1,6 @@
-#include "battle/BattleController.hpp"
+#include "input/ReplayStorage.hpp"
 
-template __declspec(noinline) void std::deque<short>::push_back(const short &);
+template __declspec(noinline) void std::deque<unsigned short>::push_back(const unsigned short &);
 
 namespace th105 {
 
@@ -14,32 +14,12 @@ private:
 };
 }
 
-struct BattleInputGateQueueView {
-    FighterControlInput *first_control_input;
-    FighterControlInput *second_control_input;
-    unsigned char unknown_008[0x60];
-    unsigned short first_control_low_bits;
-    unsigned char unknown_06a[0x66];
-    unsigned short second_control_low_bits;
-    unsigned char unknown_0d2[0x1e];
-    unsigned char publish_flags;
-    unsigned char unknown_0f1[0x13];
-    SynchronizedInputState *input_104;
-    unsigned char unknown_108[0x1c];
-    CriticalSectionWrapper lock_124;
-    unsigned char published;
-    unsigned char consumed;
-
-    void queue_control_word(unsigned int packed_control_bits);
-};
-
-void BattleInputGateQueueView::queue_control_word(unsigned int packed_control_bits)
+void ReplayStorage::queue_control_word(unsigned short word)
 {
     CriticalSectionScopeProbe scope(&lock_124);
-    packed_control_bits = static_cast<unsigned short>(packed_control_bits);
-    SynchronizedInputState *input = input_104;
-    input->controls.push_back(
-        reinterpret_cast<const short *>(&packed_control_bits));
+    ReplayStorageSlot *slot = selected_slot;
+    unsigned short value = word;
+    slot->controls.push_back(value);
 }
 
-}
+} // namespace th105

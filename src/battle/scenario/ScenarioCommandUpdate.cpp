@@ -12,10 +12,11 @@
 
 #include <string.h>
 #include <mbstring.h>
+#include "input/ReplayStorage.hpp"
 
 // The inlined peeks and pops use the SDK's checked iterator dereference.
-template __forceinline const short &
-    std::deque<short>::const_iterator::operator*() const;
+template __forceinline const unsigned short &
+    std::deque<unsigned short>::const_iterator::operator*() const;
 
 // Keep the unchanged bound and the iterator copy inline in each erase caller.
 template __forceinline std::string::iterator std::string::end();
@@ -62,28 +63,23 @@ static __forceinline void scenario_prepare_fighter(Character *fighter)
     fighter->reset_for_roster(scenario_character(0));
 }
 
-// The synchronization state still exposes a layout view of the native deque.
-typedef std::deque<short> ScenarioControlDeque;
-typedef char ScenarioInputDeque_layout[
-    offsetof(SynchronizedInputState, controls) == 0x3c &&
-    sizeof(ShortDeque8) == 0x14 &&
-    sizeof(ScenarioControlDeque) == sizeof(ShortDeque8) &&
-    offsetof(ShortDeque8, blocks) == 4 &&
-    offsetof(ShortDeque8, block_capacity) == 8 &&
-    offsetof(ShortDeque8, head_0c) == 0x0c &&
-    offsetof(ShortDeque8, live_count) == 0x10 ? 1 : -1];
+typedef std::deque<unsigned short> ScenarioControlDeque;
+
+// LTCG inlined the storage's peek and pop into this function. Reading the
+// deque's length field reproduces that inlined code; size() does not.
+#define SCENARIO_CONTROL_COUNT(slot) \
+    (reinterpret_cast<const ShortDeque8 &>((slot).controls).live_count)
 
 static __forceinline unsigned short scenario_peek_inline()
 {
-    BattleInputGate *input = get_player2_input();
+    ReplayStorage *input = get_player2_input();
     input->lock_124.enter();
-    const SynchronizedInputState &state = *input->input_104;
-    const ScenarioControlDeque &queue =
-        reinterpret_cast<const ScenarioControlDeque &>(state.controls);
+    const ReplayStorageSlot &state = *input->selected_slot;
+    const ScenarioControlDeque &queue = state.controls;
     unsigned short word;
-    if (state.controls.live_count != 0) {
+    if (SCENARIO_CONTROL_COUNT(state) != 0) {
         const ScenarioControlDeque::const_iterator first = queue.begin();
-        word = static_cast<unsigned short>(*first);
+        word = *first;
     } else {
         word = 0;
     }
@@ -93,12 +89,11 @@ static __forceinline unsigned short scenario_peek_inline()
 
 static __forceinline void scenario_pop_inline()
 {
-    BattleInputGate *input = get_player2_input();
+    ReplayStorage *input = get_player2_input();
     input->lock_124.enter();
-    SynchronizedInputState &state = *input->input_104;
-    ScenarioControlDeque &queue =
-        reinterpret_cast<ScenarioControlDeque &>(state.controls);
-    if (state.controls.live_count != 0) {
+    ReplayStorageSlot &state = *input->selected_slot;
+    ScenarioControlDeque &queue = state.controls;
+    if (SCENARIO_CONTROL_COUNT(state) != 0) {
         const ScenarioControlDeque &read_queue = queue;
         const ScenarioControlDeque::const_iterator first = read_queue.begin();
         // Keep the checked read before mutation; this caller discards the word.
@@ -355,11 +350,11 @@ signed char CScenarioData::update()
         if (get_session_setup_option() == 2) {
             unsigned short word;
             if (static_cast<unsigned short>(g_pair_state) !=
-                get_player2_input()->peek_front_control_word(&word))
+                get_player2_input()->peek_control_word(&word))
                 goto keep_running;
-            BattleInputGate *input = get_player2_input();
+            ReplayStorage *input = get_player2_input();
             input->lock_124.enter();
-            input->input_104->pop_control_word(&word);
+            input->selected_slot->pop_control_word(&word);
             input->lock_124.leave();
         } else {
             CInputManager *input = s.input_064;

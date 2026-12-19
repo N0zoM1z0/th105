@@ -1,5 +1,6 @@
 #include "FileList.hpp"
-#include "ReplayHeaderService.hpp"
+#include "input/ReplayStorage.hpp"
+#include "input/Input.hpp"
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 extern template __declspec(noinline) std::string &std::string::assign(const std::string &, std::size_t, std::size_t);
@@ -37,7 +38,7 @@ unsigned int CReplayList::format_item(
     } else {
         char path[260];
         wsprintfA(path, "%s/%s", directory_08c.c_str(), value.c_str());
-        if (get_replay_header_service()->read_header_code(path) !=
+        if (get_player2_input()->read_header_code(path) !=
             get_current_replay_header_code()) {
             output->append("<color 404040>", 14);
             trim_item_text(&value);

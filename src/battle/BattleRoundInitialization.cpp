@@ -7,6 +7,7 @@
 
 #include "input/InputManager.hpp"
 #include <new>
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
 
@@ -16,7 +17,7 @@ CNetworkBase *__cdecl get_network_session();
 void CBattleManagerStory::update_battle_input()
 {
     if (get_session_setup_option() == 2) {
-        get_player2_input()->publish_synchronized_control_bits_427ac0();
+        get_player2_input()->publish_control_words();
     }
 
     fighters[0]->update_scripted_input_state();
@@ -39,7 +40,7 @@ void CBattleManagerStory::update_battle_input()
     g_practice_settings->handle_function_keys();
 
     if (get_session_setup_option() == 1) {
-        get_player2_input()->collect_battle_control_bits_42a560();
+        get_player2_input()->collect_control_words();
     }
 
     if (battle_phase == 2 || battle_phase == 3) {

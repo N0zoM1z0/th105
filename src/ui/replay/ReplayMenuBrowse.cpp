@@ -2,7 +2,8 @@
 #include "ui/replay/ReplayMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "ui/replay/ReplayHeaderService.hpp"
+#include "input/ReplayStorage.hpp"
+#include "input/Input.hpp"
 #include "input/InputManager.hpp"
 extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
@@ -28,7 +29,7 @@ bool CMenuReplay::update_browse_state()
             const char *directory=replay_list.current_directory()->c_str();
             char path[260];
             wsprintfA(path,"%s/%s",directory,name);
-            if(get_replay_header_service()->load_recording(path)) g_scene_mode=6;
+            if(get_player2_input()->load(path)) g_scene_mode=6;
         }
         return 1;
     } else if(input->buttons[1]==1) {

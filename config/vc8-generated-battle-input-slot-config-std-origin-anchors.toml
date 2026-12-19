@@ -32,85 +32,85 @@ equivalence_group = "battle-input-slot-config-std-01-clones"
 [[anchors]]
 address = "0x0040CCD0"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x004222B0"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x00424E90"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x0042C0A0"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x0042D8F0"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x0043C920"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x0045FBA0"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x00461610"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x00465FF0"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x006A4C70"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x006A57B0"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x006A5880"
 size = 41
-symbol = "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z"
+symbol = "??$_Umove@PAUReplayStorageSlot@th105@@@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU23@00@Z"
 equivalence_group = "battle-input-slot-config-std-02-clones"
 
 [[anchors]]
 address = "0x004298F0"
 size = 117
-symbol = "?_Xlen@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@KAXXZ"
+symbol = "?_Xlen@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@KAXXZ"
 equivalence_group = "battle-input-slot-config-std-03-clones"
 
 [[anchors]]
 address = "0x006A5AA0"
 size = 117
-symbol = "?_Xlen@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@KAXXZ"
+symbol = "?_Xlen@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@KAXXZ"
 equivalence_group = "battle-input-slot-config-std-03-clones"
 
 [[anchors]]
@@ -133,7 +133,7 @@ symbol = "??0logic_error@std@@QAE@ABV01@@Z"
 [[anchors]]
 address = "0x0042BED0"
 size = 108
-symbol = "?erase@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@2@V32@0@Z"
+symbol = "?erase@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@2@V32@0@Z"
 
 [[anchors]]
 address = "0x006A5930"
@@ -143,32 +143,32 @@ symbol = "??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$al
 [[anchors]]
 address = "0x00428500"
 size = 89
-symbol = "??$_Allocate@UFixedSlotEnvelope@th105@@@std@@YAPAUFixedSlotEnvelope@th105@@IPAU12@@Z"
+symbol = "??$_Allocate@UReplayStorageSlot@th105@@@std@@YAPAUReplayStorageSlot@th105@@IPAU12@@Z"
 
 [[anchors]]
 address = "0x00453FB0"
 size = 83
-symbol = "??$_Construct@UFixedSlotEnvelope@th105@@U12@@std@@YAXPAUFixedSlotEnvelope@th105@@ABU12@@Z"
+symbol = "??$_Construct@UReplayStorageSlot@th105@@U12@@std@@YAXPAUReplayStorageSlot@th105@@ABU12@@Z"
 
 [[anchors]]
 address = "0x0042C060"
 size = 56
-symbol = "?_Ufill@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU34@IABU34@@Z"
+symbol = "?_Ufill@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEPAUReplayStorageSlot@th105@@PAU34@IABU34@@Z"
 
 [[anchors]]
 address = "0x0042B230"
 size = 52
-symbol = "??$_Destroy_range@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@YAXPAUFixedSlotEnvelope@th105@@0AAV?$allocator@UFixedSlotEnvelope@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z"
+symbol = "??$_Destroy_range@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@YAXPAUReplayStorageSlot@th105@@0AAV?$allocator@UReplayStorageSlot@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z"
 
 [[anchors]]
 address = "0x0045A2B0"
 size = 41
-symbol = "??9?$_Vector_const_iterator@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@QBE_NABV01@@Z"
+symbol = "??9?$_Vector_const_iterator@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@QBE_NABV01@@Z"
 
 [[anchors]]
 address = "0x006A0CE0"
 size = 41
-symbol = "??8?$_Vector_const_iterator@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@QBE_NABV01@@Z"
+symbol = "??8?$_Vector_const_iterator@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@QBE_NABV01@@Z"
 
 # A review-only orphan scan surfaced three additional generated shapes; the
 # promotion evidence below comes from replaying each fingerprint against the
@@ -183,52 +183,52 @@ symbol = "??$_Insert@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@std@@@?$d
 [[anchors]]
 address = "0x00422070"
 size = 43
-symbol = "??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z"
+symbol = "??$_Unchecked_move_backward@PAUReplayStorageSlot@th105@@PAU12@@stdext@@YAPAUReplayStorageSlot@th105@@PAU12@00@Z"
 equivalence_group = "battle-input-slot-config-unchecked-move-backward-8-clones"
 
 [[anchors]]
 address = "0x0042BF40"
 size = 43
-symbol = "??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z"
+symbol = "??$_Unchecked_move_backward@PAUReplayStorageSlot@th105@@PAU12@@stdext@@YAPAUReplayStorageSlot@th105@@PAU12@00@Z"
 equivalence_group = "battle-input-slot-config-unchecked-move-backward-8-clones"
 
 [[anchors]]
 address = "0x0042CEF0"
 size = 43
-symbol = "??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z"
+symbol = "??$_Unchecked_move_backward@PAUReplayStorageSlot@th105@@PAU12@@stdext@@YAPAUReplayStorageSlot@th105@@PAU12@00@Z"
 equivalence_group = "battle-input-slot-config-unchecked-move-backward-8-clones"
 
 [[anchors]]
 address = "0x0043BF20"
 size = 43
-symbol = "??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z"
+symbol = "??$_Unchecked_move_backward@PAUReplayStorageSlot@th105@@PAU12@@stdext@@YAPAUReplayStorageSlot@th105@@PAU12@00@Z"
 equivalence_group = "battle-input-slot-config-unchecked-move-backward-8-clones"
 
 [[anchors]]
 address = "0x0045FB00"
 size = 43
-symbol = "??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z"
+symbol = "??$_Unchecked_move_backward@PAUReplayStorageSlot@th105@@PAU12@@stdext@@YAPAUReplayStorageSlot@th105@@PAU12@00@Z"
 equivalence_group = "battle-input-slot-config-unchecked-move-backward-8-clones"
 
 [[anchors]]
 address = "0x004613B0"
 size = 43
-symbol = "??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z"
+symbol = "??$_Unchecked_move_backward@PAUReplayStorageSlot@th105@@PAU12@@stdext@@YAPAUReplayStorageSlot@th105@@PAU12@00@Z"
 equivalence_group = "battle-input-slot-config-unchecked-move-backward-8-clones"
 
 [[anchors]]
 address = "0x00465DE0"
 size = 43
-symbol = "??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z"
+symbol = "??$_Unchecked_move_backward@PAUReplayStorageSlot@th105@@PAU12@@stdext@@YAPAUReplayStorageSlot@th105@@PAU12@00@Z"
 equivalence_group = "battle-input-slot-config-unchecked-move-backward-8-clones"
 
 [[anchors]]
 address = "0x006A4190"
 size = 43
-symbol = "??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z"
+symbol = "??$_Unchecked_move_backward@PAUReplayStorageSlot@th105@@PAU12@@stdext@@YAPAUReplayStorageSlot@th105@@PAU12@00@Z"
 equivalence_group = "battle-input-slot-config-unchecked-move-backward-8-clones"
 
 [[anchors]]
 address = "0x0045F990"
 size = 43
-symbol = "??$unchecked_copy@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z"
+symbol = "??$unchecked_copy@PAUReplayStorageSlot@th105@@PAU12@@stdext@@YAPAUReplayStorageSlot@th105@@PAU12@00@Z"

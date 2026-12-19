@@ -6,7 +6,6 @@
 
 namespace th105 {
 // JP1.06a general hit resolver; see docs/GENERAL_HIT_RESOLVER_2026_10_27.md.
-struct BattleInputGate;
 
 void CBattleManagerBase::resolve_general_attack_hit(
     ::AttackObject *candidate,

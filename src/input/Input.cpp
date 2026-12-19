@@ -11,9 +11,9 @@ CInputManagerCluster *get_combined_menu_input()
     return &g_combined_menu_input;
 }
 
-BattleInputGate *get_player2_input()
+ReplayStorage *get_player2_input()
 {
-    return reinterpret_cast<BattleInputGate *>(&g_replay_storage_lifetime);
+    return &g_replay_storage;
 }
 
 } // namespace th105

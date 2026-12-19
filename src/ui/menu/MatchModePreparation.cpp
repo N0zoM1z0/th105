@@ -33,13 +33,13 @@ void __cdecl prepare_title_match_mode(int mode, int option)
     switch (g_game_mode) {
     case 4: case 5:
         g_network_session->bind_result_input(g_selected_inputs[0], g_player_slot_records);
-        g_network_session->replay_storage = &g_replay_storage_lifetime;
+        g_network_session->replay_storage = &g_replay_storage;
         g_selected_inputs[0] = g_network_session->links[0].manager;
         g_selected_inputs[1] = g_network_session->links[1].manager;
         break;
     case 6:
         g_network_session->bind_result_input(g_selected_inputs[0], g_player_slot_records);
-        g_network_session->replay_storage = &g_replay_storage_lifetime;
+        g_network_session->replay_storage = &g_replay_storage;
         break;
     }
     start_async_engine_scene_load(2);

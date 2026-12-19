@@ -2983,3 +2983,48 @@ match ends; two other exits spell the same test inline.
 
 Oracles: 45 affected units replay exact; 12 network-scene functions
 differ in the game under LTCG. 169 link bindings remain.
+
+### The replay storage — 2026-12-19
+
+`BattleInputGate`, `SynchronizedInputState`, the fixed-slot envelopes and
+eleven more views were one object: `ReplayStorage` (the old
+`ReplayStorageLifetime`, `g_replay_storage`), which records both sides'
+control words and plays replays back. Its members: the two linked input
+managers (0x00), two injected `CInputManagerEx` for playback (0x08), the
+two `PlayerInputLink`s a played-back match setup points at (0xd8), the
+file's `ReplayHeader` (0xe8: month, day, game mode, match count, linked
+side mask), the `ReplayStorageSlot`s (0xf4), the selected slot (0x104),
+the file name (0x108), the lock and the last saved and loaded slot
+(0x140/0x141). A slot is one match: per side the character, palette,
+category and player index bytes, the deck, the combo buttons; the
+difficulty, stage, music, seed; and the control words. Every former view
+method is a member: recording (`collect_control_words`,
+`queue_control_word`, `save_setup_slot`, `save`, `build_filename`),
+playback (`load`, `load_setup_slot`, `publish_control_words`,
+`peek_control_word`, `playback_finished`), the network watcher's
+`configure_watch_player`/`copy_controls_to`/`reset_locked`, and the
+replay menu's `read_header_code`. `get_player2_input` returns it.
+
+Findings the exact units fixed:
+
+- `load` and `reset_slots` fill the vector from a temporary
+  `ReplayStorageSlot()`. A named local slot is a /GS buffer (it holds
+  byte arrays) and moves to the cookie, which the target's frame does not
+  show; VC8 does not classify temporaries.
+- `ReplayStorageSlot::read` reads a deck card into a `short` (converted on
+  the push into the unsigned deck) and a control word into an
+  `unsigned short`; that is the target's 0xc frame.
+- `queue_control_word(unsigned short)` copies its word to a local before
+  the push, which gives the target's in-place zero extension of the
+  argument slot.
+- `load_setup_slot` reads the storage through one alias of `this` taken
+  before the bounds check; without it VC8 swaps the base and index of the
+  deck address.
+- The scenario update's inlined peek and pop are LTCG inlining of the
+  storage's methods; reading the deque's length field (through
+  `ShortDeque8`) reproduces it, `size()` does not.
+- The vector's checked `operator[]` (0x004284C0) is out of line in the
+  slot functions' TU (`template __declspec(noinline)`).
+
+Oracles: 140 affected units replay exact; 56 functions differ in the
+game under LTCG. 151 link bindings remain.

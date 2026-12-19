@@ -1,9 +1,8 @@
 #include "NetworkOwners.hpp"
 #include "network/packets/NetworkReplayPacket.hpp"
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
-
-struct ReplayInputSinkView { void append(unsigned short); };
 
 // A watcher's replay frames, newest first, enter both the session's replay
 // and the replay storage that drives the match.
@@ -23,7 +22,7 @@ void CNetworkClient::consume_replay(ReplayPacket28 *packet)
    unsigned short value=packet->values_014[count];
    replay_values.push_back(value);
    input_lock.leave();
-   reinterpret_cast<ReplayInputSinkView *>(replay_storage)->append(value);
+   replay_storage->queue_control_word(value);
   }
  }
 }

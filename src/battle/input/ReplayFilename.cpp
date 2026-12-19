@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "input/ReplayStorage.hpp"
 #include "ui/connect/ConnectConfigFile.hpp"
 #include "assets/PlainFileReader.hpp"
 #include <string>
@@ -7,17 +8,10 @@
 namespace th105 {
 
 const char *__cdecl character_key_to_name(int);
-struct ReplayFilenameSlot { signed char character[2]; };
-struct ReplayFilenameSlots { ReplayFilenameSlot *select_slot_4284c0(int index); };
-// Only the flag and slot-store receiver are accessed; never instantiate this view.
-struct ReplayFilenameView {
-    unsigned char unknown_000[0xec];
-    unsigned char versus;
-    void expand_pattern(std::string *out, const char *key, const char *first, const char *second);
-    int build_filename(char *out, const char *first, const char *second);
-};
 
-int ReplayFilenameView::build_filename(char *out, const char *first, const char *second)
+// The replay's path: configex.ini's [replay] patterns, or the date, time
+// and characters; a number is appended until the name is unused.
+int ReplayStorage::build_filename(char *out, const char *first, const char *second)
 {
     std::string directory("Replay");
     std::string name("");
@@ -25,7 +19,7 @@ int ReplayFilenameView::build_filename(char *out, const char *first, const char 
     bool use_default = true;
     char buffer[260];
     if (g_connect_config_ini.has_file("configex.ini")) {
-        if (!versus)
+        if (!header.game_mode)
             expand_pattern(&name, "file_story", first, second);
         else
             expand_pattern(&name, "file_vs", first, second);
@@ -43,16 +37,16 @@ int ReplayFilenameView::build_filename(char *out, const char *first, const char 
         struct tm local;
         _time64(&now);
         _localtime64_s(&local, &now);
-        if (!versus) {
+        if (!header.game_mode) {
             wsprintfA(buffer, "replay/%02d%02d%02d_%02d%02d_%s_story", local.tm_year % 100,
                 local.tm_mon + 1, local.tm_mday, local.tm_hour, local.tm_min,
-                character_key_to_name(reinterpret_cast<ReplayFilenameSlots *>(reinterpret_cast<unsigned char *>(this) + 0xf4)->select_slot_4284c0(0)->character[0]));
+                character_key_to_name(slots[0].character_keys[0]));
         } else {
-            ReplayFilenameSlot *slot = reinterpret_cast<ReplayFilenameSlots *>(reinterpret_cast<unsigned char *>(this) + 0xf4)->select_slot_4284c0(0);
-            const char *other = character_key_to_name(reinterpret_cast<ReplayFilenameSlots *>(reinterpret_cast<unsigned char *>(this) + 0xf4)->select_slot_4284c0(0)->character[1]);
+            ReplayStorageSlot *slot = &slots[0];
+            const char *other = character_key_to_name(slots[0].character_keys[1]);
             wsprintfA(buffer, "replay/%02d%02d%02d_%02d%02d_%s_%s", local.tm_year % 100,
                 local.tm_mon + 1, local.tm_mday, local.tm_hour, local.tm_min,
-                character_key_to_name(slot->character[0]), other);
+                character_key_to_name(slot->character_keys[0]), other);
         }
         name = buffer;
     }
@@ -73,14 +67,7 @@ int ReplayFilenameView::build_filename(char *out, const char *first, const char 
 #include <mbstring.h>
 #include <vector>
 namespace th105 {
-// Read-only slot envelope view: 0x50 stride is independently established by
-// the current fixed-slot selector. No object of this partial record is created.
-struct ReplayPatternRecord80 {
-    signed char character[2];
-    unsigned char unknown_02[0x4e];
-};
-#define REPLAY_PATTERN_SLOT0 (*reinterpret_cast<std::vector<ReplayPatternRecord80> *>(reinterpret_cast<unsigned char *>(this) + 0xf4))[0]
-void ReplayFilenameView::expand_pattern(
+void ReplayStorage::expand_pattern(
     std::string *out, const char *key, const char *first, const char *second)
 {
     if (_mbschr(reinterpret_cast<const unsigned char *>(out->c_str()), '/') ||
@@ -116,22 +103,21 @@ void ReplayFilenameView::expand_pattern(
         while ((pos = out->find("%p1", 0, 3)) != std::string::npos)
             out->replace(pos, 3, first);
     }
-    if (second && versus) {
+    if (second && header.game_mode) {
         while ((pos = out->find("%p2", 0, 3)) != std::string::npos)
             out->replace(pos, 3, second);
     }
     while ((pos = out->find("%c1", 0, 3)) != std::string::npos) {
-        if (!versus) {
-            wsprintfA(buffer, "%s_story", character_key_to_name(REPLAY_PATTERN_SLOT0.character[0]));
+        if (!header.game_mode) {
+            wsprintfA(buffer, "%s_story", character_key_to_name(slots[0].character_keys[0]));
             out->replace(pos, 3, buffer);
         } else {
-            out->replace(pos, 3, character_key_to_name(REPLAY_PATTERN_SLOT0.character[0]));
+            out->replace(pos, 3, character_key_to_name(slots[0].character_keys[0]));
         }
     }
-    if (versus) {
+    if (header.game_mode) {
         while ((pos = out->find("%c2", 0, 3)) != std::string::npos)
-            out->replace(pos, 3, character_key_to_name(REPLAY_PATTERN_SLOT0.character[1]));
+            out->replace(pos, 3, character_key_to_name(slots[0].character_keys[1]));
     }
 }
-#undef REPLAY_PATTERN_SLOT0
 } // namespace th105

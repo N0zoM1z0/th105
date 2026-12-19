@@ -1,7 +1,7 @@
 #include "network/transport/NetworkSendState.hpp"
-#include <deque>
+#include "input/ReplayStorage.hpp"
 
-template __declspec(noinline) void std::deque<short>::_Tidy();
+template __declspec(noinline) void std::deque<unsigned short>::_Tidy();
 
 namespace th105 {
 
@@ -10,16 +10,7 @@ int NetworkSendStateView::status()
     return status_144;
 }
 
-class NetworkReplayBufferView {
-public:
-    void reset_428b70();
-
-private:
-    unsigned char reserved_000[0x3c];
-    std::deque<short> controls;
-};
-
-void NetworkReplayBufferView::reset_428b70()
+void ReplayStorageSlot::clear_controls()
 {
     controls.clear();
 }

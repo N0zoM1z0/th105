@@ -4,6 +4,7 @@
 #include "battle/effects/BattleEnvironment.hpp"
 #include "GameMode.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
 
@@ -21,11 +22,11 @@ void CBattleManager::prepare_battle_setup(MatchSetup *setup)
     char path[260];
 
     if (get_session_setup_option() == 2) {
-        get_player2_input()->load_battle_setup_slot(0, setup);
+        get_player2_input()->load_setup_slot(0, setup);
     } else if (get_session_setup_option() == 1) {
-        get_player2_input()->configure_session_input(
+        get_player2_input()->reset_slots(
             1, static_cast<int>(get_game_mode()));
-        get_player2_input()->save_battle_setup_slot(0, setup);
+        get_player2_input()->save_setup_slot(0, setup);
     }
 
     g_battle_difficulty = setup->difficulty;

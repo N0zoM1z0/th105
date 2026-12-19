@@ -811,26 +811,8 @@ LINK_ALIASES = (
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?get_network_session_for_control_collect@th105@@YAPAUCNetworkBase@1@XZ',
      '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
-    ('?configure_session_input@BattleInputGate@th105@@QAEXCH@Z',
-     '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0; low byte
-    ('?poll_synchronized_input@BattleInputGate@th105@@QAEEXZ',
-     '?is_ready@BattleInputReadyView@th105@@QAEEXZ'),  # 0x004712B0
-    ('?queue_control_word@BattleInputGate@th105@@QAEXG@Z',
-     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
-    ('?push_back@ShortDeque8@th105@@QAEPAFPBF@Z',
-     '?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z'),  # 0x0042AA90; return unused
-    ('?g_player2_input_storage@th105@@3PAEA',
-     '?g_replay_storage_lifetime@th105@@3UReplayStorageLifetime@1@A'),  # 0x006FBDD0
     ('?g_network_session@th105@@3PAUNetworkReplayNamesView@1@A',
      '?g_network_session@th105@@3PAUCNetworkBase@1@A'),  # 0x006FBD5C
-    ('?build_replay_filename@ReplayInputStorageView@th105@@QAEXPADPBD1@Z',
-     '?build_filename@ReplayFilenameView@th105@@QAEHPADPBD1@Z'),  # 0x0042A560; return unused
-    ('?save_replay@ReplayInputStorageView@th105@@QAEXPBD@Z',
-     '?save_replay@ReplayInputStorageSaveView@th105@@QAEXPBD@Z'),  # 0x00428D90
-    ('?serialize_fixed_slot_envelope@ReplayFixedSlotEnvelope@th105@@QAEXPAUReplayFileWriterView@2@@Z',
-     '?serialize_fixed_slot_envelope@FixedSlotEnvelope@th105@@QAEXPAUFileWriter@2@@Z'),  # 0x00428B80
-    ('?select_slot_4284c0@ReplayFilenameSlots@th105@@QAEPAUReplayFilenameSlot@2@H@Z',
-     '?select_slot_4275e0@FixedSlotStoreView@th105@@QAEPAUFixedBattleSetupSlotView@2@H@Z'),  # 0x004284C0
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
     ('?initialize_battle_state@Character@th105@@UAEXXZ',
@@ -987,10 +969,6 @@ LINK_ALIASES = (
     ('?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z',
      '??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z'),  # 0x00429970
     # Replay and result menus use the existing title options and replay input owners.
-    ('?get_replay_header_service@th105@@YAPAUReplayHeaderServiceView@1@XZ',
-     '?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ'),  # 0x0043B060
-    ('?load_recording@ReplayHeaderServiceView@th105@@QAE_NPBD@Z',
-     '?load_battle_input_recording@BattleInputRecordingView@th105@@QAE_NPBD@Z'),  # 0x0042C5C0
     ('?load_texture@ResultTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
     ('?assign@StringAssignCallGate@th105@@QAEXPBDI@Z',
@@ -1003,16 +981,6 @@ LINK_ALIASES = (
      '?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ'),  # 0x00414640
     ('?front_checked@ShortDeque8@th105@@QAEPAFXZ',
      '?front@?$deque@FV?$allocator@F@std@@@std@@QAEAAFXZ'),  # 0x004321B0
-    ('?append@ReplayInputSinkView@th105@@QAEXG@Z',
-     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
-    ('?reset_locked@NetworkInputSinkView@th105@@QAEXXZ',
-     '?reset_locked@NetworkReplayStateView@th105@@QAEXXZ'),  # 0x0044D700
-    ('?append_replay_value@NetworkInputSinkView@th105@@QAEXG@Z',
-     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
-    ('?build_replay_filename@NetworkInputSinkView@th105@@QAEXPADPBD1@Z',
-     '?build_filename@ReplayFilenameView@th105@@QAEHPADPBD1@Z'),  # 0x0042A560; return unused
-    ('?save_replay@NetworkInputSinkView@th105@@QAEXPBD@Z',
-     '?save_replay@ReplayInputStorageSaveView@th105@@QAEXPBD@Z'),  # 0x00428D90
     ('_compress_network_replay', '?encode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x004067F0; AL
     ('_decompress_network_replay', '?decode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x00406890; ignored result
     # Spawn forwarding preserves all seven dword argument slots; the manager
@@ -1156,10 +1124,6 @@ LINK_ALIASES = (
     # VC8 returns the texture handle via the same hidden output pointer.
     ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
-    ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',
-     '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0
-    ('?configure_watch_player@LoadingPlayer2InputView@th105@@QAEXCPAUMatchSetup@2@@Z',
-     '?configure_watch_player@BattleInputGate@th105@@QAEXCPAUMatchSetup@2@@Z'),  # 0x0042BC40
 )
 
 

@@ -15,7 +15,7 @@ REGIONS = {
     '0x0042C0D0': (0x6B7D60, 45, 0x6DDF34, 148, '__unwindfunclet', 4, '__catchsym', 8),
     '0x0042C3F0': (0x6B7D90, 48, 0x6DDFC8, 44, '__unwindfunclet', 0, '__unwindtable', None),
 }
-CALLEES = {'??1FixedSlotEnvelope@th105@@QAE@XZ': 0x429480,
+CALLEES = {'??1ReplayStorageSlot@th105@@QAE@XZ': 0x429480,
            '@__security_check_cookie@4': 0x689D25, '___CxxFrameHandler3': 0x6899E7}
 
 

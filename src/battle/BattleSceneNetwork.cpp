@@ -1,5 +1,6 @@
 #include "BattleScenes.hpp"
 #include "network/NetworkOwners.hpp"
+#include "input/ReplayStorage.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "battle/BattleManagerBase.hpp"
@@ -25,12 +26,12 @@ struct SceneEventWait {
     void wait() { WaitForSingleObject(handle, wait_ms); }
 };
 
+// The control words a watcher has buffered.
 static unsigned read_watch_ready_state() {
-    unsigned char *input = reinterpret_cast<unsigned char *>(get_player2_input());
-    CriticalSectionWrapper *lock = reinterpret_cast<CriticalSectionWrapper *>(input + 0x124);
+    ReplayStorage *input = get_player2_input();
+    CriticalSectionWrapper *lock = &input->lock_124;
     lock->enter();
-    unsigned char *state = *reinterpret_cast<unsigned char **>(input + 0x104);
-    unsigned value = *reinterpret_cast<unsigned *>(state + 0x4c);
+    unsigned value = input->selected_slot->controls.size();
     lock->leave();
     return value;
 }

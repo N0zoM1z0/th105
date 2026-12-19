@@ -1,5 +1,5 @@
 #include "NetworkOwners.hpp"
-#include "battle/BattleController.hpp"
+#include "input/ReplayStorage.hpp"
 #include "network/NetworkInputDelayQueue.hpp"
 
 namespace th105 {
@@ -16,16 +16,16 @@ bool CNetworkClient::advance_frame()
         unsigned int local_frame = replay_values.size();
         input_lock.leave();
         if (replay_end > 0) {
-            BattleInputGate *peer = reinterpret_cast<BattleInputGate *>(replay_storage);
+            ReplayStorage *peer = replay_storage;
             peer->lock_124.enter();
-            unsigned int remote_count = peer->input_104->controls.live_count;
+            unsigned int remote_count = peer->selected_slot->controls.size();
             peer->lock_124.leave();
             if (local_frame - remote_count + 30 >= replay_end)
                 set_peer_scene(3);
         }
-        BattleInputGate *peer = reinterpret_cast<BattleInputGate *>(replay_storage);
+        ReplayStorage *peer = replay_storage;
         peer->lock_124.enter();
-        unsigned int remote_count = peer->input_104->controls.live_count;
+        unsigned int remote_count = peer->selected_slot->controls.size();
         peer->lock_124.leave();
         if (remote_count > 2) {
             if (pacing) {

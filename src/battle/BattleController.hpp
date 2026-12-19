@@ -13,61 +13,14 @@ namespace th105 {
 class Character;
 struct CInfoManagerStory;
 struct MatchSetup;
-struct BattleInputGate;
 struct CBattleManagerBase;
+struct ReplayStorage;
 
 unsigned __cdecl get_session_setup_option();
-BattleInputGate *__cdecl get_player2_input();
+ReplayStorage *__cdecl get_player2_input();
 void __cdecl install_menu_object(void *object);
 
-struct SynchronizedInputState {
-    unsigned char unknown_00[0x3c];
-    ShortDeque8 controls;
 
-    unsigned char is_input_available();
-    unsigned short pop_control_word(unsigned short *output);
-};
-
-struct FighterControlInput {
-    unsigned char unknown_00[0x62];
-    unsigned short control_low_bits;
-};
-
-struct BattleInputGate {
-    FighterControlInput *first_control_input;
-    FighterControlInput *second_control_input;
-    unsigned char unknown_008[0x60];
-    unsigned short first_control_low_bits;
-    unsigned char unknown_06a[0x66];
-    unsigned short second_control_low_bits;
-    unsigned char unknown_0d2[0x1e];
-    unsigned char publish_flags;
-    unsigned char unknown_0f1[0x13];
-    SynchronizedInputState *input_104;
-    unsigned char unknown_108[0x1c];
-    CriticalSectionWrapper lock_124;
-    unsigned char published;
-    unsigned char consumed;
-
-    unsigned char poll_synchronized_input();
-    void publish_synchronized_control_bits_427ac0();
-    void save_battle_setup_slot(signed char slot, MatchSetup *setup);
-    void configure_watch_player(signed char slot, MatchSetup *setup);
-    void load_battle_setup_slot(signed char slot, MatchSetup *setup);
-    void configure_session_input(signed char character_key, int game_mode);
-    void queue_control_word(unsigned short packed_control_bits);
-    unsigned short peek_front_control_word(unsigned short *output);
-    void collect_battle_control_bits_42a560();
-};
-
-typedef char BattleInputGate_input_offset_must_be_0x104[
-    offsetof(BattleInputGate, input_104) == 0x104 ? 1 : -1];
-typedef char BattleInputGate_lock_offset_must_be_0x124[
-    offsetof(BattleInputGate, lock_124) == 0x124 ? 1 : -1];
-typedef char BattleInputGate_consumed_offset_must_be_0x141[
-    offsetof(BattleInputGate, consumed) == 0x141 ? 1 : -1];
-typedef char FighterControlInput_size_must_be_0x64[
-    sizeof(FighterControlInput) == 0x64 ? 1 : -1];
 
 
 } // namespace th105

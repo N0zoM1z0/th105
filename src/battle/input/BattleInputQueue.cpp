@@ -1,34 +1,32 @@
-#include "battle/BattleController.hpp"
+#include "input/ReplayStorage.hpp"
 
-template __declspec(noinline) short &std::deque<short>::front();
+template __declspec(noinline) unsigned short &std::deque<unsigned short>::front();
 
 namespace th105 {
 
 void __cdecl set_menu_input_state(unsigned char index, bool state);
 
-unsigned short SynchronizedInputState::pop_control_word(
-    unsigned short *output)
+unsigned short ReplayStorageSlot::pop_control_word(unsigned short *output)
 {
-    if (controls.live_count != 0) {
-        std::deque<short> &queue =
-            reinterpret_cast<std::deque<short> &>(controls);
-        *output = static_cast<unsigned short>(queue.front());
-        queue.pop_front();
+    if (controls.size() != 0) {
+        *output = controls.front();
+        controls.pop_front();
     } else {
         *output = 0;
     }
     return *output;
 }
 
-void BattleInputGate::publish_synchronized_control_bits_427ac0()
+// Each played side's next control word: the low ten bits drive its injected
+// input, the high bits of the first side's word the menu keys.
+void ReplayStorage::publish_control_words()
 {
     unsigned short control_word;
-    if ((publish_flags & 1) != 0) {
+    if ((header.link_mask & 1) != 0) {
         lock_124.enter();
-        input_104->pop_control_word(&control_word);
+        selected_slot->pop_control_word(&control_word);
         lock_124.leave();
-
-        first_control_low_bits =
+        injected[0].injected_mask =
             static_cast<unsigned short>(control_word & 0x3ff);
         set_menu_input_state(59, (control_word & 0x8000) > 0);
         set_menu_input_state(60, (control_word & 0x4000) > 0);
@@ -37,12 +35,11 @@ void BattleInputGate::publish_synchronized_control_bits_427ac0()
         set_menu_input_state(64, (control_word & 0x0800) > 0);
         set_menu_input_state(65, (control_word & 0x0400) > 0);
     }
-
-    if ((publish_flags & 2) != 0) {
+    if ((header.link_mask & 2) != 0) {
         lock_124.enter();
-        input_104->pop_control_word(&control_word);
+        selected_slot->pop_control_word(&control_word);
         lock_124.leave();
-        second_control_low_bits =
+        injected[1].injected_mask =
             static_cast<unsigned short>(control_word & 0x3ff);
     }
 }

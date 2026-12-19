@@ -3,7 +3,6 @@
 
 namespace th105 {
 
-struct BattleInputGate;
 
 int __cdecl selector_random_roll(int limit);
 

@@ -1,10 +1,10 @@
-#include "battle/BattleController.hpp"
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
 
-unsigned char SynchronizedInputState::is_input_available()
+unsigned char ReplayStorageSlot::is_drained()
 {
-    return controls.live_count == 0;
+    return controls.size() == 0;
 }
 
 } // namespace th105

@@ -1,10 +1,10 @@
 #include "assets/PlainFileReader.hpp"
-#include "ReplayHeaderService.hpp"
+#include "input/ReplayStorage.hpp"
 #include <string>
 
 namespace th105 {
 
-int ReplayHeaderServiceView::read_header_code(const char *path)
+int ReplayStorage::read_header_code(const char *path)
 {
     std::string filename("");
     filename.append(path);

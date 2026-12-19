@@ -16,8 +16,7 @@ class NetworkRequestReplay10;
 class ReplayPacket28;
 class NetworkWinsockSendClientView;
 struct PlayerSlotRecord;
-struct BattleInputGate;
-struct ReplayStorageLifetime;
+struct ReplayStorage;
 
 // The profile record the server sends when it accepts a peer: both players'
 // names and the server's score flags.
@@ -93,7 +92,7 @@ public:
     int score_flags;
     NetworkWinsockState314CtorView socket_3b4;
     unsigned char packet_buffer[0x100];
-    ReplayStorageLifetime *replay_storage;
+    ReplayStorage *replay_storage;
     unsigned char ack_sequence;
     unsigned char reserved_6b9[3];
     unsigned int replay_sequence;

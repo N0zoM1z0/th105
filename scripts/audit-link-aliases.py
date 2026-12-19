@@ -55,7 +55,7 @@ REVIEWED = {
                        'Yukari', 'Suika', 'Udonge', 'Komachi', 'Aya', 'Iku', 'Tenshi')},
     '?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z':
         'the callee truncates key to short before use',
-    '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z':
+    '?queue_control_word@ReplayStorage@th105@@QAEXG@Z':
         'the callee truncates the control word to unsigned short before use',
     '?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A':
         'opaque views span at most 0x68 bytes of the 0x458-byte service',

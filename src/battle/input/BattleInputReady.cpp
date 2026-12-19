@@ -1,4 +1,4 @@
-#include "battle/BattleController.hpp"
+#include "input/ReplayStorage.hpp"
 
 #include <stddef.h>
 
@@ -20,30 +20,16 @@ private:
 };
 }
 
-struct BattleInputReadyView {
-    unsigned char reserved_000[0x104];
-    SynchronizedInputState *input_104;
-    unsigned char reserved_108[0x1c];
-    CriticalSectionWrapper lock_124;
-    unsigned char published;
-    unsigned char consumed;
 
-    unsigned char is_ready();
-};
-
-unsigned char BattleInputReadyView::is_ready()
+// Replay playback is over once the last saved match is loaded and its
+// control words are used up.
+unsigned char ReplayStorage::playback_finished()
 {
     BattleInputReadyLock guard(&lock_124);
     return static_cast<unsigned char>(
-        static_cast<unsigned char>(published == consumed) &
-        input_104->is_input_available());
+        static_cast<unsigned char>(last_saved_slot == loaded_slot) &
+        selected_slot->is_drained());
 }
 
-typedef char BattleInputReadyInputOffset[
-    offsetof(BattleInputReadyView, input_104) == 0x104 ? 1 : -1];
-typedef char BattleInputReadyLockOffset[
-    offsetof(BattleInputReadyView, lock_124) == 0x124 ? 1 : -1];
-typedef char BattleInputReadyPublishedOffset[
-    offsetof(BattleInputReadyView, published) == 0x140 ? 1 : -1];
 
 } // namespace th105
