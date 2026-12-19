@@ -800,8 +800,6 @@ def object_helper(name, signature, view):
 
 
 LINK_ALIASES = (
-    ('?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ',
-     '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
 
     # The Story vtable shares two Normal slots. The other entries below use
     # the established Story receiver layout in BattleController.hpp.
@@ -1007,15 +1005,6 @@ LINK_ALIASES = (
      '?front@?$deque@FV?$allocator@F@std@@@std@@QAEAAFXZ'),  # 0x004321B0
     ('?append@ReplayInputSinkView@th105@@QAEXG@Z',
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
-    # Client watch and replay use the same packet owner and synchronized input.
-    ('?pump_watch@LoadingNetworkSessionView@th105@@QAEXXZ',
-     '?pump_replay_request@CNetworkClient@th105@@QAEXXZ'),  # 0x0044D880
-    ('?pump_watch@BattleNetworkSessionView@th105@@QAEXXZ',
-     '?pump_replay_request@CNetworkClient@th105@@QAEXXZ'),  # 0x0044D880
-    ('?prepare_watch_transition@BattleNetworkSessionView@th105@@QAEXXZ',
-     '?save_replay_if_enabled@CNetworkBase@th105@@QAEXXZ'),  # 0x0044E2C0
-    ('?flush_replay_values@BattleNetworkUpdateSessionView@th105@@QAEXXZ',
-     '?flush_replay_values@CNetworkBase@th105@@QAEXXZ'),  # 0x0044D800
     ('?reset_locked@NetworkInputSinkView@th105@@QAEXXZ',
      '?reset_locked@NetworkReplayStateView@th105@@QAEXXZ'),  # 0x0044D700
     ('?append_replay_value@NetworkInputSinkView@th105@@QAEXG@Z',

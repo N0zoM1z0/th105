@@ -4,48 +4,32 @@
 #include "input/InputCluster.hpp"
 #include "input/InputManager.hpp"
 #include "ui/select/UiSelectionState.hpp"
-#include "network/NetworkSession.hpp"
+#include "network/NetworkOwners.hpp"
 
 namespace th105 {
-struct BattleNetworkUpdateSessionView {
-    virtual void slot00();virtual void slot04();virtual void slot08();virtual void slot0c();
-    virtual void slot10();virtual void slot14();virtual void slot18();
-    virtual void advance();
-    virtual void slot20();virtual bool continue_transition();
-    virtual void slot28();virtual void slot2c();virtual int transition_mode();
-    virtual void slot34();virtual void slot38();virtual bool disconnected();
-    unsigned char unknown_004[0x6bc];
-    void *sink;
-    unsigned char unknown_6c4[0x14];
-    void *pending_sink;
-    void flush_replay_values();
-};
-struct BattleNetworkUpdatePeer {
-    virtual void slot00();virtual void update();
-};
 
 int CBattleSV::update()
 {
-    BattleNetworkUpdateSessionView *session=reinterpret_cast<BattleNetworkUpdateSessionView *>(get_network_session());
+    CNetworkBase *session=get_network_session();
     if(session->disconnected())return 2;
     if(!has_ui_selection_state_changed() && g_scene_renderer->battle_phase!=5) {
-        reinterpret_cast<BattleNetworkUpdatePeer *>(battle_peer)->update();
-        session->advance();
-        if(session->transition_mode()!=3) {
-            while(session->continue_transition()) {
+        local_input->update_player_input_counters_from_raw();
+        session->publish_input();
+        if(session->peer_scene()!=3) {
+            while(session->advance_frame()) {
                 switch(g_scene_renderer->update_frame()) {
                 case 1:
-                    reinterpret_cast<NetworkSessionState *>(session)->copy_session_field_6c8_if_unset();
+                    session->mark_replay_end();
                     return 8;
                 }
             }
             session->flush_replay_values();
         } else {
-            if(!session->sink)session->sink=session->pending_sink;
+            if(!session->replay_end)session->replay_end=session->replay_values.size();
             return 8;
         }
     } else {
-        if(!session->sink)session->sink=session->pending_sink;
+        if(!session->replay_end)session->replay_end=session->replay_values.size();
         switch(g_scene_renderer->update_frame()) {
         case 1:return 8;
         }
@@ -55,26 +39,26 @@ int CBattleSV::update()
 
 int CBattleCL::update()
 {
-    BattleNetworkUpdateSessionView *session=reinterpret_cast<BattleNetworkUpdateSessionView *>(get_network_session());
+    CNetworkBase *session=get_network_session();
     if(session->disconnected())return 2;
     if(!has_ui_selection_state_changed() && g_scene_renderer->battle_phase!=5) {
-        reinterpret_cast<BattleNetworkUpdatePeer *>(battle_peer)->update();
-        session->advance();
-        if(session->transition_mode()!=3) {
-            while(session->continue_transition()) {
+        local_input->update_player_input_counters_from_raw();
+        session->publish_input();
+        if(session->peer_scene()!=3) {
+            while(session->advance_frame()) {
                 switch(g_scene_renderer->update_frame()) {
                 case 1:
-                    reinterpret_cast<NetworkSessionState *>(session)->copy_session_field_6c8_if_unset();
+                    session->mark_replay_end();
                     return 9;
                 }
             }
             session->flush_replay_values();
         } else {
-            if(!session->sink)session->sink=session->pending_sink;
+            if(!session->replay_end)session->replay_end=session->replay_values.size();
             return 9;
         }
     } else {
-        if(!session->sink)session->sink=session->pending_sink;
+        if(!session->replay_end)session->replay_end=session->replay_values.size();
         switch(g_scene_renderer->update_frame()) {
         case 1:
             get_combined_menu_input()->reset_counters();

@@ -1,4 +1,6 @@
 #include "BattleScenes.hpp"
+#include "network/NetworkOwners.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "battle/BattleManagerBase.hpp"
 
@@ -21,28 +23,6 @@ struct SceneEventWait {
     SceneEventWait() : handle(CreateEventA(0, 0, 0, 0)), wait_ms(0x10) {}
     ~SceneEventWait() { CloseHandle(handle); }
     void wait() { WaitForSingleObject(handle, wait_ms); }
-};
-
-struct BattleNetworkSessionView {
-    virtual void slot0(); virtual void slot1(); virtual void slot2();
-    virtual bool accept_match_setup(MatchSetup *setup);
-    virtual void slot4(); virtual void slot5(); virtual void slot6();
-    virtual void advance_session();
-    virtual void slot8();
-    virtual bool continue_transition();
-    virtual bool reached_state(int state);
-    virtual void slot11();
-    virtual int transition_mode();
-    virtual void slot13(); virtual void slot14();
-    virtual bool disconnected();
-    void pump_watch();
-    void prepare_watch_transition();
-};
-
-struct PlayerSlotRecordView {
-    void *battle_peer_138() const {
-        return *reinterpret_cast<void * const *>(reinterpret_cast<const unsigned char *>(this) + 0x138);
-    }
 };
 
 static unsigned read_watch_ready_state() {
@@ -79,43 +59,36 @@ void CBattle::on_scene_exit(int)
 
 void CBattleSV::on_scene_enter(int)
 {
-    BattleNetworkSessionView *session =
-        reinterpret_cast<BattleNetworkSessionView *>(get_network_session());
+    CNetworkBase *session = get_network_session();
     SceneEventWait event;
-    while (!session->reached_state(5)) {
+    while (!session->enter_scene(5)) {
         if (session->disconnected())
             break;
         event.wait();
     }
-    battle_peer =
-        reinterpret_cast<PlayerSlotRecordView *>(get_player_slot_record(0))
-            ->battle_peer_138();
+    local_input = get_player_slot_record(0)->input_link.manager;
 }
 
 void CBattleCL::on_scene_enter(int)
 {
-    BattleNetworkSessionView *session =
-        reinterpret_cast<BattleNetworkSessionView *>(get_network_session());
+    CNetworkBase *session = get_network_session();
     SceneEventWait event;
-    while (!session->reached_state(5)) {
+    while (!session->enter_scene(5)) {
         if (session->disconnected())
             break;
         event.wait();
     }
-    battle_peer =
-        reinterpret_cast<PlayerSlotRecordView *>(get_player_slot_record(0))
-            ->battle_peer_138();
+    local_input = get_player_slot_record(0)->input_link.manager;
 }
 
 void CBattleWatch::on_scene_enter(int)
 {
-    BattleNetworkSessionView *session =
-        reinterpret_cast<BattleNetworkSessionView *>(get_network_session());
+    CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
     SceneEventWait event;
     unsigned state = read_watch_ready_state();
     if (state < 5) {
         do {
-            session->pump_watch();
+            session->pump_replay_request();
             if (session->disconnected())
                 break;
             event.wait();
@@ -126,27 +99,26 @@ void CBattleWatch::on_scene_enter(int)
 
 int CBattleWatch::update()
 {
-    BattleNetworkSessionView *session =
-        reinterpret_cast<BattleNetworkSessionView *>(get_network_session());
+    CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
     if (session->disconnected() ||
         is_menu_initial_press(1, false, false, false) ||
         get_combined_menu_input_counters()[3] == 1)
         return 2;
 
-    session->pump_watch();
-    if (session->transition_mode() != 3) {
-        while (session->continue_transition()) {
+    session->pump_replay_request();
+    if (session->peer_scene() != 3) {
+        while (session->advance_frame()) {
             int phase = g_scene_renderer->update_frame();
             if (phase > 0 && phase <= 2)
                 return 12;
             if (g_scene_renderer->battle_phase == 5) {
-                session->prepare_watch_transition();
+                session->save_replay_if_enabled();
                 return 12;
             }
         }
         return 15;
     }
-    session->prepare_watch_transition();
+    session->save_replay_if_enabled();
     return 12;
 }
 

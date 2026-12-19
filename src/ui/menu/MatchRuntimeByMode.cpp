@@ -1,4 +1,5 @@
 #include "ui/profile/PlayerSlotRecord.hpp"
+#include "network/NetworkOwners.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "battle/GameMode.hpp"
 #include "config/GameConfig.hpp"
@@ -6,24 +7,6 @@
 #include <deque>
 
 namespace th105 {
-
-// The network session's input links (+0x1F0): one per side, then the
-// local player's link and the managers copied from it.
-struct MatchNetworkDeckView {
-    unsigned char reserved_000[0x1f0];
-    PlayerInputLink side_links[2];
-    PlayerInputLink *local_link;
-    CInputManager *input_204;
-    CInputManager *local_input;
-};
-
-struct CNetworkBase;
-extern CNetworkBase *g_network_session;
-
-static __forceinline MatchNetworkDeckView *match_network_decks()
-{
-    return reinterpret_cast<MatchNetworkDeckView *>(g_network_session);
-}
 
 unsigned __cdecl mt19937_next_u32();
 
@@ -76,23 +59,21 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
             &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        match_network_decks()->local_input =
-            match_network_decks()->local_link->manager;
+        g_network_session->input = g_network_session->local_link->manager;
         g_match_setup.sides[0].transition_link =
-            &match_network_decks()->side_links[0];
+            &g_network_session->links[0];
         g_match_setup.sides[1].transition_link =
-            &match_network_decks()->side_links[1];
+            &g_network_session->links[1];
         break;
 
     case GAME_MODE_NETWORK_WATCH:
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        match_network_decks()->local_input =
-            match_network_decks()->local_link->manager;
+        g_network_session->input = g_network_session->local_link->manager;
         g_match_setup.sides[0].transition_link =
-            &match_network_decks()->side_links[0];
+            &g_network_session->links[0];
         g_match_setup.sides[1].transition_link =
-            &match_network_decks()->side_links[1];
+            &g_network_session->links[1];
         break;
 
     case GAME_MODE_NETWORK_SERVER:

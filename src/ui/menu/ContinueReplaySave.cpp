@@ -1,12 +1,7 @@
 #include "ui/profile/PlayerSlotRecord.hpp"
+#include "network/NetworkOwners.hpp"
 
 namespace th105 {
-
-struct NetworkReplayNamesView {
-    void *vtable;
-    char player0_name_04[0x20];
-    char player1_name_24[0x20];
-};
 
 struct ReplayInputStorageView {
     void build_replay_filename(
@@ -19,7 +14,6 @@ struct ReplayInputStorageView {
 // This caller uses the storage directly; unlike the accessor TU, the target
 // emits a memory CMP and therefore does not see this object through volatile.
 extern unsigned g_session_setup_option;
-extern NetworkReplayNamesView *g_network_session;
 extern unsigned char g_player2_input_storage[];
 
 void refresh_continue_network_state()
@@ -33,8 +27,8 @@ void refresh_continue_network_state()
     if (g_network_session != 0) {
         replay->build_replay_filename(
             path,
-            g_network_session->player0_name_04,
-            g_network_session->player1_name_24);
+            g_network_session->profile.names[0],
+            g_network_session->profile.names[1]);
     } else {
         replay->build_replay_filename(
             path,

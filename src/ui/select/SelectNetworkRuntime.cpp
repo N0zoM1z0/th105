@@ -2,6 +2,7 @@
 #include "input/InputSelection.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "ui/select/SelectNetworkScenes.hpp"
+#include "network/NetworkOwners.hpp"
 
 namespace th105 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *,int,int,const char *);
@@ -14,31 +15,16 @@ struct SelectEventWait {
     ~SelectEventWait(){CloseHandle(handle);}
     void wait(){WaitForSingleObject(handle,wait_ms);}
 };
-struct SelectNetworkSessionView {
-    virtual void slot00(); virtual void slot04();
-    virtual void publish_setup(MatchSetup *);
-    virtual bool accept_setup(MatchSetup *);
-    virtual void slot10(); virtual void process_ready(); virtual void slot18();
-    virtual void advance(); virtual void slot20();
-    virtual bool continue_transition();
-    virtual bool reached_state(int);
-    virtual void slot2c(); virtual void slot30();
-    virtual void select_index(int);
-    virtual void slot38(); virtual bool disconnected();
-    virtual bool ready();
-    unsigned char unknown_004[0x200];
-    unsigned state_204,state_208;
-};
 template<class Scene>
 static __forceinline void enter_network_select(Scene &scene, int previous_scene)
 {
-    SelectNetworkSessionView *session=reinterpret_cast<SelectNetworkSessionView *>(get_network_session());
+    CNetworkBase *session=get_network_session();
     SelectEventWait event;
-    while(!session->reached_state(3)) {
+    while(!session->enter_scene(3)) {
         if(session->disconnected())break;
         event.wait();
     }
-    session->state_208=session->state_204;
+    session->input=session->local_input;
     scene.CSelect::on_scene_enter(previous_scene);
     scene.pending=0;
 }
@@ -55,21 +41,21 @@ void CSelectCL::on_scene_enter(int previous_scene)
 
 int CSelectSV::update()
 {
-    SelectNetworkSessionView *session=reinterpret_cast<SelectNetworkSessionView *>(get_network_session());
+    CNetworkBase *session=get_network_session();
     if(session->disconnected() || is_menu_initial_press(1,false,false,false))
         return 2;
     if(pending) {
-        if(session->ready()) {
-            session->process_ready();
-            if(session->accept_setup(reinterpret_cast<MatchSetup *>(setup)))return 10;
+        if(session->finish_session()) {
+            session->send_request_info();
+            if(session->export_setup(setup))return 10;
         }
     } else {
-        session->advance();
-        while(session->continue_transition()) {
+        session->publish_input();
+        while(session->advance_frame()) {
             inputs[0]->update_player_input_counters_from_raw();
             inputs[1]->update_player_input_counters_from_raw();
             if(update_selection()==6) {
-                session->publish_setup(reinterpret_cast<MatchSetup *>(setup));
+                session->import_setup(setup);
                 pending=1;
                 break;
             }
@@ -80,7 +66,7 @@ int CSelectSV::update()
 
 int CSelectCL::update()
 {
-    SelectNetworkSessionView *session=reinterpret_cast<SelectNetworkSessionView *>(get_network_session());
+    CNetworkBase *session=get_network_session();
     if(get_game_mode()!=GAME_MODE_NETWORK_WATCH ||
        is_menu_initial_press(1,false,false,false) || session->disconnected())
         return 2;
@@ -88,21 +74,21 @@ int CSelectCL::update()
        g_direct_input_backend.is_raw_key_down(0x36)) {
         for(int i=0;i<9;++i) {
             if(g_direct_input_backend.is_raw_key_down(static_cast<unsigned char>(i)+2))
-                session->select_index(i);
+                session->update_delay(i);
         }
     }
     if(pending) {
-        if(session->ready()) {
-            session->process_ready();
-            if(session->accept_setup(reinterpret_cast<MatchSetup *>(setup)))return 11;
+        if(session->finish_session()) {
+            session->send_request_info();
+            if(session->export_setup(setup))return 11;
         }
     } else {
-        session->advance();
-        while(session->continue_transition()) {
+        session->publish_input();
+        while(session->advance_frame()) {
             inputs[0]->update_player_input_counters_from_raw();
             inputs[1]->update_player_input_counters_from_raw();
             if(update_selection()==6) {
-                session->publish_setup(reinterpret_cast<MatchSetup *>(setup));
+                session->import_setup(setup);
                 pending=1;
                 break;
             }

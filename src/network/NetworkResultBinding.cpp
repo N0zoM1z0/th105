@@ -7,7 +7,7 @@ namespace th105 {
 // become the match's input links, both scenes start unknown (-1).
 void CNetworkBase::bind_result_input(CInputManager *input_manager, PlayerSlotRecord *player)
 {
-    local_input = input_manager;
+    local_input = static_cast<CInputManagerEx *>(input_manager);
     input = static_cast<CInputManagerEx *>(input_manager);
     local_link = &player->input_link;
 

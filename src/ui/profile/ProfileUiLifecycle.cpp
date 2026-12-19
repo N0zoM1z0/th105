@@ -7,6 +7,7 @@
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "ui/replay/FileList.hpp"
 #include "ui/scene/Title.hpp"
+#include "network/NetworkOwners.hpp"
 #include "ui/design/UiPrimitives.hpp"
 
 #include "engine/RenderModeManager.hpp"
@@ -25,12 +26,6 @@ void draw_profile_overlay(unsigned char alpha)
     g_profile_overlay_list.CDesignBase::set_color(
         (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
     g_profile_overlay_list.CDesignBase::render();
-}
-
-static CSprite *network_profile_sprite(CNetworkBase *session, unsigned offset)
-{
-    return reinterpret_cast<CSprite *>(
-        reinterpret_cast<unsigned char *>(session) + offset);
 }
 
 static CSprite *player_profile_sprite(PlayerSlotRecord *player)
@@ -57,8 +52,8 @@ bool __cdecl render_profile_ui_frame()
 
         CSprite *players[2];
         if (get_network_session() && g_profile_network_pair) {
-            players[0] = network_profile_sprite(get_network_session(), 636);
-            players[1] = network_profile_sprite(get_network_session(), 784);
+            players[0] = &get_network_session()->sprites[0];
+            players[1] = &get_network_session()->sprites[1];
         } else {
             players[0] = player_profile_sprite(get_player_slot_record(0));
             players[1] = player_profile_sprite(get_player_slot_record(1));

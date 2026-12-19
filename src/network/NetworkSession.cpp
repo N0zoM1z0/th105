@@ -1,11 +1,12 @@
-#include "NetworkSession.hpp"
+#include "NetworkOwners.hpp"
 
 namespace th105 {
 
-void NetworkSessionState::copy_session_field_6c8_if_unset()
+// The match has ended: the replay ends at the frames recorded so far.
+void CNetworkBase::mark_replay_end()
 {
-    if (unknown_06c0 == 0)
-        unknown_06c0 = unknown_06d8;
+    if (replay_end == 0)
+        replay_end = replay_values.size();
 }
 
 } // namespace th105

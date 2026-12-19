@@ -2966,3 +2966,20 @@ Oracles: 438 affected units replay exact; the network constructor EH
 audit is exact; the game builds with 6795 functions (forwarders and a
 duplicate gone) and 29 network functions differ under LTCG. 174 link
 bindings remain.
+
+### The session's users call its members — 2026-12-19
+
+Nine more views of the session are gone: the battle scenes, the watch
+loading screen, the network Select scenes, the match preparation, the
+continue menu's replay save, the profile panel and Select's constructor
+call `CNetworkBase`/`CNetworkClient` members and read `profile`,
+`sprites`, `links`, `input` and `score_flags` directly. The renamed slots
+read naturally there: Select loops on `enter_scene(3)`, publishes its
+setup with `import_setup` and waits on `finish_session`; a watcher's
+shift+digit keys call `update_delay`. `CBattleSV`/`CBattleCL::local_input`
+(0x08) is the local profile's `CInputManagerEx`, read raw each frame.
+`CNetworkBase::mark_replay_end` (0x00426160) closes the replay when the
+match ends; two other exits spell the same test inline.
+
+Oracles: 45 affected units replay exact; 12 network-scene functions
+differ in the game under LTCG. 169 link bindings remain.

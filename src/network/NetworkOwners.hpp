@@ -77,7 +77,7 @@ public:
     NetworkInputEndpoint7C endpoints[2];
     PlayerInputLink links[2];
     PlayerInputLink *local_link;
-    CInputManager *local_input;
+    CInputManagerEx *local_input;
     CInputManagerEx *input;
     MatchSetup setup;
     CriticalSectionWrapper setup_lock;
@@ -107,6 +107,7 @@ public:
     void create_name_texture();
     void dispatch_replay_request(unsigned channel, const NetworkRequestReplay10 *request);
     void flush_replay_values();
+    void mark_replay_end();
     void save_replay_if_enabled();
     NetworkWinsockSendClientView &sender()
     {

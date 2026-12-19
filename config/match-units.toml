@@ -3202,7 +3202,7 @@ notes = "TH105 1.06a guarded NetworkSessionState field copy. Current callers obt
 
 [[units.cross-v106a-network-session-field-copy.functions]]
 address = "0x00426160"
-symbol_base = "copy_session_field_6c8_if_unset"
+symbol_base = "?mark_replay_end@CNetworkBase@th105@@QAEXXZ"
 
 [units.cross-v106a-menu-result-render-dtor]
 kind = "probe"
@@ -7185,7 +7185,7 @@ rel32_targets = [
   "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
-  "?pump_watch@BattleNetworkSessionView@th105@@QAEXXZ=0x0044D880",
+  "?pump_replay_request@CNetworkClient@th105@@QAEXXZ=0x0044D880",
 ]
 dir32_targets = [
   "__ehhandler$?on_scene_enter@CBattleWatch@th105@@UAEXH@Z=__ehhandler$?on_scene_enter@CBattleWatch@th105@@UAEXH@Z",
@@ -7202,8 +7202,8 @@ rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
-  "?pump_watch@BattleNetworkSessionView@th105@@QAEXXZ=0x0044D880",
-  "?prepare_watch_transition@BattleNetworkSessionView@th105@@QAEXXZ=0x0044E2C0",
+  "?pump_replay_request@CNetworkClient@th105@@QAEXXZ=0x0044D880",
+  "?save_replay_if_enabled@CNetworkBase@th105@@QAEXXZ=0x0044E2C0",
 ]
 dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 
@@ -7220,7 +7220,7 @@ address = "0x004268F0"
 symbol_base = "?update@CLoadingWatch@th105@@UAEHXZ"
 rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
-  "?pump_watch@LoadingNetworkSessionView@th105@@QAEXXZ=0x0044D880",
+  "?pump_replay_request@CNetworkClient@th105@@QAEXXZ=0x0044D880",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
@@ -14273,7 +14273,7 @@ address = "0x00426AB0"
 symbol_base = "??0CLoadingWatch@th105@@QAE@XZ"
 rel32_targets = [
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
-  "?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ=0x0043B090",
+  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
 ]
 dir32_targets = [
   "__ehhandler$??0CLoadingWatch@th105@@QAE@XZ=__ehhandler$??0CLoadingWatch@th105@@QAE@XZ",
@@ -25993,8 +25993,8 @@ symbol_base = "?update@CBattleSV@th105@@UAEHXZ"
 rel32_targets = [
  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
  "_has_ui_selection_state_changed=0x0043B6E0",
- "?copy_session_field_6c8_if_unset@NetworkSessionState@th105@@QAEXXZ=0x00426160",
- "?flush_replay_values@BattleNetworkUpdateSessionView@th105@@QAEXXZ=0x0044D800",
+ "?mark_replay_end@CNetworkBase@th105@@QAEXXZ=0x00426160",
+ "?flush_replay_values@CNetworkBase@th105@@QAEXXZ=0x0044D800",
 
 ]
 dir32_targets = [
@@ -26007,8 +26007,8 @@ symbol_base = "?update@CBattleCL@th105@@UAEHXZ"
 rel32_targets = [
  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
  "_has_ui_selection_state_changed=0x0043B6E0",
- "?copy_session_field_6c8_if_unset@NetworkSessionState@th105@@QAEXXZ=0x00426160",
- "?flush_replay_values@BattleNetworkUpdateSessionView@th105@@QAEXXZ=0x0044D800",
+ "?mark_replay_end@CNetworkBase@th105@@QAEXXZ=0x00426160",
+ "?flush_replay_values@CNetworkBase@th105@@QAEXXZ=0x0044D800",
  "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
  "?reset_counters@CInputManager@@QAEXXZ=0x00409F40",
 

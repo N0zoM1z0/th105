@@ -1,5 +1,6 @@
 // Complete JP1.06a4231A0 hypothesis, including natural member unwinding.
 #include "SelectConstructor.hpp"
+#include "network/NetworkOwners.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "assets/PaletteData.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
@@ -31,10 +32,10 @@ CSelect::CSelect()
  random_names_3f8.set_texture(random_names_3f4,0,0,256,64);
  character_design.load(select_ctor_character_design);
  int flags;
- unsigned char *network=reinterpret_cast<unsigned char *>(get_network_session());
+ CNetworkBase *network=get_network_session();
  if(network) {
-  player_names[0]=reinterpret_cast<CSprite *>(network+0x27c);player_names[1]=reinterpret_cast<CSprite *>(network+0x310);
-  flags=AT(network,int,0x3b0);locked=false;
+  player_names[0]=&network->sprites[0];player_names[1]=&network->sprites[1];
+  flags=network->score_flags;locked=false;
  } else {
   player_names[0]=&get_player_slot_record(0)->sprite_004;
   player_names[1]=&get_player_slot_record(1)->sprite_004;
