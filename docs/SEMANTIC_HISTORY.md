@@ -2174,3 +2174,15 @@ Oracles: 390 affected units replay exact; vtable audit 0 wrong. In the game
 `apply_current_frame`, both `apply_sequence_frame`s, AttackObject's
 `set_action`/`set_action_sequence` and Youmu's `apply_owner_record` changed
 under LTCG now that they call each other directly.
+
+### Effect emission and system sounds belong to AnimationObject — 2026-12-19
+
+Effect objects derive from `AnimationObject` only, yet their entry and
+update views were bound to `AttackObject::emit_effect` (0x00435240) and
+`Character::dispatch_indexed_event_member` (0x004359F0). The first passes
+`this` to the effect sink as the effect's context, the second only plays
+system sound `index`; neither touches an attack or fighter field. Both are
+now `AnimationObject` methods, which fighters, objects and effects
+inherit.
+
+Oracles: 390 affected units replay exact; the game's code is unchanged.

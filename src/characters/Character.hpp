@@ -179,7 +179,6 @@ public:
         const unsigned *words, int word_count);
     void face_opponent_and_flip_horizontal_velocity();
     unsigned char resolve_stage_surface_landing_transition();
-    void dispatch_indexed_event_member(unsigned index);
     void publish_texture_state(signed char texture_index, short duration);
     void consume_spirit(short amount, int floor_value);
     void add_card_gauge(short amount);

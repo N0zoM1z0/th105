@@ -61,16 +61,16 @@ unsigned char Character::resolve_stage_surface_landing_transition()
 
 
 
-void Character::dispatch_indexed_event_member(unsigned index)
-{
-    dispatch_indexed_event(index);
-}
-
 } // namespace th105
 
 void AttackObject::publish_battle_layout_scalar(float value)
 {
     th105::g_battle_camera.start_shake(value);
+}
+
+void AnimationObject::dispatch_indexed_event_member(unsigned index)
+{
+    th105::dispatch_indexed_event(index);
 }
 
 int AnimationObject::has_crossed_stage_surface_while_descending()

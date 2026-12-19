@@ -958,7 +958,7 @@ LINK_ALIASES = (
         '?advance@AyaActionStateView@th105@@QAEEXZ',
         '?advance_frame_and_dispatch@AliceFighterActionStateView@th105@@QAEEXZ',
     )),
-    *((view, '?emit_effect@AttackObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
+    *((view, '?emit_effect@AnimationObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
         '?emit_effect@CharacterObjectEffectEmitter@th105@@QAEXHMMHH@Z',
     )),
     *((view, '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z') for view in (  # 0x00435160
@@ -966,7 +966,7 @@ LINK_ALIASES = (
         '?oriented_components@SuikaActionScratch@th105@@QAEXMM@Z',
         '?set_oriented_components@AyaActionScratch@th105@@QAEXMM@Z',
     )),
-    *((view, '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z') for view in (  # 0x004359F0
+    *((view, '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z') for view in (  # 0x004359F0
         '?dispatch_indexed_event_member@AliceFighterActionStateView@th105@@QAEXI@Z',
         '?dispatch_indexed_event_member@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z',
         '?event@AyaActionStateView@th105@@QAEXI@Z',
@@ -1247,7 +1247,7 @@ LINK_ALIASES = (
         '?spawn_owned_object_via_manager@AliceFighterActionStateView@th105@@QAEHHMMCHPBXH@Z',
         '?spawn_owned_object_via_manager@ReimuObjectOwnerSpawnView@th105@@QAEHHMMHHHH@Z',
     )),
-    *((view, '?emit_effect@AttackObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
+    *((view, '?emit_effect@AnimationObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
         '?effect@AyaActionStateView@th105@@QAEXHMMEH@Z',
         '?emit_effect@AliceFighterActionStateView@th105@@QAEXHMMEH@Z',
         '?emit_effect@AyaFighterEffectCallView@th105@@QAEXHMMEH@Z',
@@ -1466,13 +1466,13 @@ LINK_ALIASES = (
     ('?set_sprite_uv_size@WeatherEffectUpdateView@th105@@QAEXMM@Z',
      '?set_sprite_uv_size@AnimationObject@@QAEXMM@Z'),  # 0x00435520
     ('?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@InfoEffectUpdateView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@EffectObjectEntryView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@EffectObjectUpdateView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
+     '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
     # VC8 returns the texture handle via the same hidden output pointer.
     ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
@@ -1501,9 +1501,9 @@ LINK_ALIASES = (
     ('?g_effect_sink@th105@@3PAUEffectSink@1@A',
      '?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A'),  # 0x006FBCB0
     ('?emit_effect@EffectObjectEntryView@th105@@QAEXHMMHH@Z',
-     '?emit_effect@AttackObject@@QAEXFMMEH@Z'),  # 0x00435240
+     '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240
     ('?emit_effect@EffectObjectUpdateView@th105@@QAEXHMMHH@Z',
-     '?emit_effect@AttackObject@@QAEXFMMEH@Z'),  # 0x00435240
+     '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240
     ('?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',

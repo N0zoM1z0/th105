@@ -113,6 +113,12 @@ public:
     virtual void prepare_render_transform();
     virtual void render_color_mode();
     void apply_current_frame();
+    // 0x00435240: emit effect `effect_code` at (x, y) with this object as
+    // its context. Fighters, their objects and effects all call it.
+    void emit_effect(short effect_code, float x, float y, unsigned char direction,
+                     int trailing_value);
+    // 0x004359F0: play system sound `index`; the object is not used.
+    void dispatch_indexed_event_member(unsigned index);
     // True once the object is at or below the stage surface and falling.
     int has_crossed_stage_surface_while_descending();
     void set_sprite_uv_size(float width, float height);
@@ -235,10 +241,6 @@ public:
     void publish_bounds_descriptor(int x1, int y1, int x2, int y2,
                                    short metadata_10, short metadata_12, short metadata_14);
     void replace_auxiliary_sprite(short resource_id);
-    // 0x00435240: emit effect `effect_code` at (x, y) with this object as
-    // its context.
-    void emit_effect(short effect_code, float x, float y, unsigned char direction,
-                     int trailing_value);
     // 0x0045C060: pass a hit quantity on to the opponent pair.
     void forward_hit_quantity(int quantity, int scalar_per_thousand,
                               short forwarded_counter_delta, signed char use_dynamic_scalar);

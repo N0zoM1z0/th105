@@ -40,7 +40,7 @@ void CBattleManagerBase::render_battle()
 
 } // namespace th105
 
-void AttackObject::emit_effect(
+void AnimationObject::emit_effect(
     short effect_code,
     float x,
     float y,
