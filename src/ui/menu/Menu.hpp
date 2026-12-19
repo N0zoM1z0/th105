@@ -25,6 +25,10 @@ protected:
     void render_profile_tiles();
     void render_profile_menu_footer();
     void show_profile_message(const char *message, bool alternate);
+    // The shared message box's choice (0 none yet, 1 or 2) and confirmation
+    // (0x0043F6E0, 0x0043F870); neither reads the menu.
+    int update_profile_message();
+    int update_profile_confirmation();
     void show_profile_result(const char *message);
     int select_profile(std::string *selected, std::string *alternate);
 };

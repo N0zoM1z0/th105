@@ -821,8 +821,6 @@ LINK_ALIASES = (
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
     ('?push_back@ShortDeque8@th105@@QAEPAFPBF@Z',
      '?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z'),  # 0x0042AA90; return unused
-    ('?message_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_message'),  # 0x0043F6E0
-    ('?confirmation_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_confirmation'),  # 0x0043F870
     ('?hide_profile_message_43f8d0@CMenuEnd@th105@@AAEXXZ',
      '?hide_profile_message@th105@@YAXXZ'),  # 0x0043F8D0; receiver unused
     ('?g_player2_input_storage@th105@@3PAEA',
@@ -983,20 +981,16 @@ LINK_ALIASES = (
      '?select_filter@ProfileDeckFilterView@th105@@QAEXC@Z'),  # 0x00449E90
     ('?select_filter_449e90@DeckUpdateMenuView@th105@@QAEXE@Z',
      '?select_filter@ProfileDeckFilterView@th105@@QAEXC@Z'),  # 0x00449E90; category is a byte
-    *((view, '?show_record@ProfileDeckDisplayView@th105@@QAEXPAUSpellRecordView@2@@Z') for view in (
-        '?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellRecordView@2@@Z',
-        '?show_record@ProfileDeckFilterView@th105@@QAEXPAUSpellRecordView@2@@Z',
-        '?show_spell_record@DeckUpdateMenuView@th105@@QAEXPAUSpellRecordView@2@@Z',
+    *((view, '?show_record@ProfileDeckDisplayView@th105@@QAEXPAUSpellCardRecord@2@@Z') for view in (
+        '?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellCardRecord@2@@Z',
+        '?show_record@ProfileDeckFilterView@th105@@QAEXPAUSpellCardRecord@2@@Z',
+        '?show_spell_record@DeckUpdateMenuView@th105@@QAEXPAUSpellCardRecord@2@@Z',
     )),  # 0x00448B40
     ('?available_count@ProfileDeckFilterView@th105@@QAEHH@Z',
      '?available_count_for_index@CProfileDeckEdit@th105@@QAEHH@Z'),  # 0x00448DF0
     ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
-    ('?update_confirmation@DeckUpdateMenuView@th105@@QAEHXZ', '_update_profile_confirmation'),  # 0x0043F870
-    ('?update_message@DeckUpdateMenuView@th105@@QAEHXZ', '_update_profile_message'),  # 0x0043F6E0
     ('?save_to_profile@DeckUpdatePlayerView@th105@@QAEXPBD@Z',
      '?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z'),  # 0x004317A0; AL ignored
-    ('?render_profile_menu_footer@DeckFooterView@th105@@QAEXXZ',
-     '?render_profile_menu_footer@Menu@th105@@IAEXXZ'),  # 0x0043F970
     ('?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0
     *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z') for view in (

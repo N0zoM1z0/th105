@@ -13,8 +13,6 @@
 namespace th105 {
 
 extern "C" CInputManager *g_active_menu_input;
-extern "C" int __cdecl update_profile_message();
-extern "C" int __cdecl update_profile_confirmation();
 extern "C" void __cdecl clear_network_session();
 void close_config_menu();
 extern "C" int g_next_scene_mode;

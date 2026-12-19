@@ -26,7 +26,7 @@ void SpellDeck::parse_spell_csv_via_325b0(
     SpellTree *destination,
     std::deque<short> *selected_spell_ids)
 {
-    typedef std::map<int, SpellRecordView> RecordMap;
+    typedef std::map<int, SpellCardRecord> RecordMap;
     RecordMap *const records = reinterpret_cast<RecordMap *>(destination);
     typedef char map_layout[sizeof(RecordMap) == sizeof(SpellTree) ? 1 : -1];
     typedef char deque_layout[
@@ -44,7 +44,7 @@ void SpellDeck::parse_spell_csv_via_325b0(
     int batch_count = 0;
     bool has_next_row;
     do {
-        SpellRecordView parsed;
+        SpellCardRecord parsed;
         const int key = reader.next_int();
         reader.next_string(parsed.name_00);
         parsed.selector = static_cast<signed char>(reader.next_int());
@@ -75,7 +75,7 @@ void SpellDeck::parse_spell_csv_via_325b0(
                 composite_paths.append(parsed.name_00 + "<br>");
                 parsed.value_48 = 16 * batch_count++;
 
-                records->insert(std::pair<int, SpellRecordView>(key, parsed));
+                records->insert(std::pair<int, SpellCardRecord>(key, parsed));
             }
             has_next_row = reader.advance_row();
             if (batch_count == 16 || !has_next_row) {
@@ -97,7 +97,7 @@ void SpellDeck::parse_spell_csv_via_325b0(
                 batch_count = 0;
             }
         } else {
-            records->insert(std::pair<int, SpellRecordView>(key, parsed));
+            records->insert(std::pair<int, SpellCardRecord>(key, parsed));
             has_next_row = reader.advance_row();
         }
     } while (has_next_row);

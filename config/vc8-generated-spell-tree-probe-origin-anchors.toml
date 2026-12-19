@@ -9,36 +9,36 @@ max_alignment_tail = 1
 alignment_tail_hex = "cc"
 
 # This probe forces the checked VC8 std::_Tree/map specialization used by
-# SpellRecordView.  The implicit SpellRecordView copy constructor is included:
+# SpellCardRecord.  The implicit SpellCardRecord copy constructor is included:
 # it has no authored out-of-line source definition and is generated only
 # because the std::pair/tree machinery requires value copying.
 
 [[anchors]]
 address = "0x00433690"
 size = 509
-symbol = "?_Insert@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@2@ABU?$pair@$$CBHUSpellRecordView@th105@@@2@@Z"
+symbol = "?_Insert@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@2@ABU?$pair@$$CBHUSpellCardRecord@th105@@@2@@Z"
 
 [[anchors]]
 address = "0x00433510"
 size = 166
-symbol = "?_Buynode@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBHUSpellRecordView@th105@@@2@D@Z"
+symbol = "?_Buynode@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBHUSpellCardRecord@th105@@@2@D@Z"
 
 [[anchors]]
 address = "0x00432B90"
 size = 71
-symbol = "??1?$pair@$$CBHUSpellRecordView@th105@@@std@@QAE@XZ"
+symbol = "??1?$pair@$$CBHUSpellCardRecord@th105@@@std@@QAE@XZ"
 
 [[anchors]]
 address = "0x00432ED0"
 size = 189
-symbol = "??0SpellRecordView@th105@@QAE@ABU01@@Z"
+symbol = "??0SpellCardRecord@th105@@QAE@ABU01@@Z"
 
 [[anchors]]
 address = "0x0042CF20"
 size = 71
-symbol = "??1SpellRecordView@th105@@QAE@XZ"
+symbol = "??1SpellCardRecord@th105@@QAE@XZ"
 
 [[anchors]]
 address = "0x0042E370"
 size = 125
-symbol = "?_Erase@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@2@@Z"
+symbol = "?_Erase@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@2@@Z"

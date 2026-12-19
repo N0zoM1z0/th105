@@ -4,6 +4,7 @@
 #include "ui/select/UiSelectionState.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
+#include "ui/menu/Menu.hpp"
 
 namespace th105 {
 
@@ -15,7 +16,7 @@ static void hide_message()
     g_profile_message_choice_a->enabled = false;
     g_profile_message_choice_d->enabled = false;
 }
-extern "C" int __cdecl update_profile_message()
+int Menu::update_profile_message()
 {
     if (g_profile_message_cursor.update()) {
         dispatch_indexed_event(0x27);

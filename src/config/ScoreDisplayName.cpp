@@ -24,7 +24,7 @@ bool ScoreData::select_story_display_name(int character_key, std::string *output
         category = roll < 4;
     std::deque<int> choices;
     ProfileDeckResourceGroupNative20 resources;
-    typedef std::map<int, SpellRecordView> SpellMap;
+    typedef std::map<int, SpellCardRecord> SpellMap;
     SpellMap::iterator it;
     std::map<int, int>::iterator count;
     if (selected == 15) {

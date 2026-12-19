@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-SpellRecordView *ProfileDeckResourceGroupNative20::find_local_then_common_spell_record(int key)
+SpellCardRecord *ProfileDeckResourceGroupNative20::find_local_then_common_spell_record(int key)
 {
     SpellRecordMap::iterator it = tree.find(key);
     if (it != tree.end())

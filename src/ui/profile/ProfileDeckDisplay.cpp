@@ -22,9 +22,9 @@ struct ProfileDeckDisplayView {
  CSprite sprite_130, sprite_1c4;
  unsigned char gap_258[0x3e0-0x258];
  unsigned char color;
- void show_record(SpellRecordView *record);
+ void show_record(SpellCardRecord *record);
 };
-void ProfileDeckDisplayView::show_record(SpellRecordView *record)
+void ProfileDeckDisplayView::show_record(SpellCardRecord *record)
 {
     if (record == 0) {
         objects[17]->enabled = false;

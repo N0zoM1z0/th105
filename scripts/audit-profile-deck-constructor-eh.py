@@ -25,7 +25,7 @@ COOKIE, FRAME = "@__security_check_cookie@4", "___CxxFrameHandler3"
 MAP = "??1?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@std@@QAE@XZ"
 STRING = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
 TREE = "?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@"
-DEQUE_TYPE = "?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@"
+DEQUE_TYPE = "?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@"
 
 
 def audit(path, function):

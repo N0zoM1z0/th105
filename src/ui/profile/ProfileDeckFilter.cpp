@@ -12,7 +12,7 @@
 #endif
 extern "C" th105::CInputManager *g_active_menu_input;
 namespace th105 {
-typedef std::map<int, SpellRecordView> FilterSpellMap;
+typedef std::map<int, SpellCardRecord> FilterSpellMap;
 typedef std::map<short, signed char> FilterCountMap;
 // Pointer-only view, never constructed. Unaccessed ranges retain native offsets.
 struct ProfileDeckFilterView {
@@ -28,7 +28,7 @@ struct ProfileDeckFilterView {
  signed char category_40c;
  void select_filter(signed char category);
  int available_count(int index);
- void show_record(SpellRecordView *record);
+ void show_record(SpellCardRecord *record);
 };
 void ProfileDeckFilterView::select_filter(signed char category)
 {

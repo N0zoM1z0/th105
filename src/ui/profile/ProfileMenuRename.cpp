@@ -11,8 +11,6 @@ extern "C" const char profile_name_empty[];
 extern "C" const char profile_file_extension[];
 extern "C" const char profile_copy_suffix[];
 
-extern "C" int __cdecl update_profile_confirmation();
-extern "C" int __cdecl update_profile_message();
 extern template bool std::operator==(const std::string &, const char *);
 th105::ProfileStringTemporary __cdecl concatenate_profile_string(
     const th105::MenuString &value,

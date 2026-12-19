@@ -2,8 +2,6 @@
 
 extern "C" const char profile_copy_prompt_suffix[] = " \x82\xf0\x83\x52\x83\x73\x81\x5b\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
 extern "C" const char profile_delete_prompt_suffix[] = " \x82\xf0\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
-extern "C" int __cdecl update_profile_confirmation();
-extern "C" int __cdecl update_profile_message();
 th105::ProfileStringTemporary __cdecl concatenate_profile_string(
     const th105::MenuString &value,
     const char *suffix);

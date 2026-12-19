@@ -23,7 +23,7 @@ void ScoreData::initialize_defaults_42ed70()
     auxiliary_indices_7c.erase(auxiliary_indices_7c.begin(), auxiliary_indices_7c.end());
     auxiliary_indices_8c.erase(auxiliary_indices_8c.begin(), auxiliary_indices_8c.end());
     ProfileDeckResourceGroupNative20 resources;
-    typedef std::map<int, SpellRecordView> SpellMap;
+    typedef std::map<int, SpellCardRecord> SpellMap;
     SpellMap &common = g_common_spell_tree;
     for (SpellMap::iterator it = common.begin(); it != common.end(); ++it)
         common_counts.insert(std::pair<int, int>(it->first, 0));

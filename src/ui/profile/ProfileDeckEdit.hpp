@@ -32,7 +32,7 @@ public:
 
 private:
     void select_filter(signed char category);
-    void show_record(SpellRecordView *record);
+    void show_record(SpellCardRecord *record);
 
     PlayerSlotRecord *player_04;
     int character_08;

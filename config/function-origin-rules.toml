@@ -715,7 +715,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "six current SpellRecordView std::_Tree COMDATs are inventory-unique relocation-masked matches of actual symbols freshly emitted from tracked scripts/probes/spell_tree.cpp by the SHA-pinned VC8 SP1 compiler; current find/insert callers stay inside the SpellDataOwner parser/lookup cluster"
+evidence = "six current SpellCardRecord std::_Tree COMDATs are inventory-unique relocation-masked matches of actual symbols freshly emitted from tracked scripts/probes/spell_tree.cpp by the SHA-pinned VC8 SP1 compiler; current find/insert callers stay inside the SpellDataOwner parser/lookup cluster"
 
 [[rules]]
 id = "vc8-generated-list-voidptr-tidy-106a"
@@ -1021,7 +1021,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 /GS rebuild of the tracked SpellRecordView std::map probe regenerates checked std::_Tree insertion/allocation/erase COMDATs, the std::pair destructor, and implicit SpellRecordView copy/destructor special members; all six relocation-masked fingerprints are inventory-unique across the complete current candidate inventory and replay fail-closed"
+evidence = "SHA-pinned VC8 SP1 /GS rebuild of the tracked SpellCardRecord std::map probe regenerates checked std::_Tree insertion/allocation/erase COMDATs, the std::pair destructor, and implicit SpellCardRecord copy/destructor special members; all six relocation-masked fingerprints are inventory-unique across the complete current candidate inventory and replay fail-closed"
 
 [[rules]]
 id = "vc8-generated-youmu-record-deque-comdats-106a"
@@ -1321,7 +1321,7 @@ origin = "compiler_generated"
 subsystem = "ui"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 /GS rebuild of canonical-exact ProfileDeckResourceLifetime.cpp regenerates four checked map<int,SpellRecordView> COMDATs (erase, iterator increment, node allocation and Min); every relocation-masked fingerprint must remain inventory-unique across the complete current candidate inventory."
+evidence = "SHA-pinned VC8 SP1 /GS rebuild of canonical-exact ProfileDeckResourceLifetime.cpp regenerates four checked map<int,SpellCardRecord> COMDATs (erase, iterator increment, node allocation and Min); every relocation-masked fingerprint must remain inventory-unique across the complete current candidate inventory."
 
 [[rules]]
 id = "vc8-generated-event-effect-state-lifetime-std-comdat-106a"

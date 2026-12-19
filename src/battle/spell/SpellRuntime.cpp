@@ -49,7 +49,7 @@ void Character::advance_fighter_sequence_55c()
 
         int record_id = controller[0].record_id_00;
         SpellDeck *lookup = &spell_deck;
-        const SpellRecordView *record =
+        const SpellCardRecord *record =
             lookup->find_local_then_common_spell_record(record_id);
         if (static_cast<unsigned char>(record->selector) == 0xff) {
             record_id = controller[0].record_id_00;
@@ -85,7 +85,7 @@ unsigned char Character::consume_spell_sequence_entry()
 
     advance_fighter_sequence_55c();
     if (hand_count > 0) {
-        SpellRecordView *record =
+        SpellCardRecord *record =
             spell_deck.find_local_then_common_spell_record(
                 static_cast<short>(sequence_queue(this)[0].record_id_00));
         // A bound cost temporary delays the store past the next call's setup
@@ -122,7 +122,7 @@ void Character::prepare_next_spell_sequence_entry()
     FighterSequenceSlot sequence_record;
     SpellDeck *lookup = &spell_deck;
     sequence_record.record_id_00=lookup->select_spell_record_id();
-    SpellRecordView *record=lookup->find_local_then_common_spell_record(sequence_record.record_id_00);
+    SpellCardRecord *record=lookup->find_local_then_common_spell_record(sequence_record.record_id_00);
     if (!record)return;
     sequence_record.field_02=record->value_1e.value;
     if(record->selector==1)sequence_record.field_02=1;

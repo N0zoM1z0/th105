@@ -9,9 +9,8 @@
 namespace th105 {
 extern unsigned g_spell_texture_upload_state;
 extern unsigned g_spell_texture_load_state;
-typedef std::map<int, SpellRecordView> DeckRenderSpellMap;
+typedef std::map<int, SpellCardRecord> DeckRenderSpellMap;
 typedef std::deque<DeckRenderSpellMap::iterator> DeckRenderIteratorDeque;
-struct DeckFooterView { void render_profile_menu_footer(); };
 template<class T> static T &deck_render_field(void *object, unsigned offset)
 {
     return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset);
@@ -113,7 +112,7 @@ void CProfileDeckEdit::render()
     }
     sprite_304.render(0.0f, 0.0f);
     render_profile_player_slot(player_04, 0.0f, 0.0f);
-    reinterpret_cast<DeckFooterView *>(this)->render_profile_menu_footer();
+    render_profile_menu_footer();
     for (int index = 0; index < 4; ++index)
         guides[index].render();
 }

@@ -4,8 +4,6 @@
 #include "input/InputManager.hpp"
 
 extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" int __cdecl update_profile_message();
-extern "C" int __cdecl update_profile_confirmation();
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);

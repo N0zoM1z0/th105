@@ -9,7 +9,7 @@
 extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
-typedef std::map<int, SpellRecordView> DeckUpdateSpellMap;
+typedef std::map<int, SpellCardRecord> DeckUpdateSpellMap;
 typedef std::deque<DeckUpdateSpellMap::iterator> DeckUpdateIteratorDeque;
 // The target explicitly supplies ECX for both no-stack-argument menu calls.
 // Their bodies do not read it; original source-level static/member identity
@@ -17,10 +17,8 @@ typedef std::deque<DeckUpdateSpellMap::iterator> DeckUpdateIteratorDeque;
 // implementation or ownership claim for those helpers.
 // Declaration-only call receivers; no objects of these partial views are made.
 struct DeckUpdateMenuView {
-    int update_confirmation();
-    int update_message();
     void select_filter_449e90(unsigned char category);
-    void show_spell_record(SpellRecordView *record);
+    void show_spell_record(SpellCardRecord *record);
 };
 struct DeckUpdatePlayerView {
     void save_to_profile(const char *path);
@@ -37,13 +35,13 @@ bool CProfileDeckEdit::update()
     }
     if (flags_40c[1]) {
         guides[3].visible = true;
-        if (MENU_VIEW->update_confirmation())
+        if (update_profile_confirmation())
             flags_40c[1] = 0;
         return true;
     }
     if (flags_40c[2]) {
         guides[2].visible = true;
-        switch (MENU_VIEW->update_message()) {
+        switch (update_profile_message()) {
         case 2:
             flags_40c[2] = 0;
             return true;

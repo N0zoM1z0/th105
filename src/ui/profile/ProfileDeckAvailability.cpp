@@ -3,7 +3,7 @@
 #include <map>
 #include <algorithm>
 namespace th105 {
-typedef std::map<int, SpellRecordView> SpellMap;
+typedef std::map<int, SpellCardRecord> SpellMap;
 typedef std::deque<SpellMap::iterator> SpellIteratorDeque;
 typedef std::map<int, int> ScoreCountMap;
 int CProfileDeckEdit::available_count_for_index(int index)

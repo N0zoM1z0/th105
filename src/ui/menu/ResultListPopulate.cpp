@@ -27,7 +27,7 @@ void ResultList::populate()
    loaded_character=record.key_00;
    names.load_spell_csv_via_32e20(loaded_character,1,0);
   }
-  SpellRecordView *spell=names.find_local_then_common_spell_record(record.key_08);
+  SpellCardRecord *spell=names.find_local_then_common_spell_record(record.key_08);
   if(spell) {
    char row[1024];
    if(record.sequence_result_count!=0) {

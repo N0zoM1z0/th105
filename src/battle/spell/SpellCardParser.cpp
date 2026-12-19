@@ -26,7 +26,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
     bool has_next_row;
 
     do {
-        SpellRecordView parsed;
+        SpellCardRecord parsed;
         const int key = reader.next_int();
         reader.next_string(parsed.name_00);
         parsed.selector = static_cast<signed char>(reader.next_int());
@@ -48,7 +48,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
             composite_paths.append(parsed.name_00 + "<br>");
             parsed.value_48 = 16 * batch_count++;
 
-            records->insert(std::pair<int, SpellRecordView>(key, parsed));
+            records->insert(std::pair<int, SpellCardRecord>(key, parsed));
             has_next_row = reader.advance_row();
             if (batch_count == 16 || !has_next_row) {
                 TextureHandleResult composite_handle =
@@ -65,7 +65,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
                 batch_count = 0;
             }
         } else {
-            records->insert(std::pair<int, SpellRecordView>(key, parsed));
+            records->insert(std::pair<int, SpellCardRecord>(key, parsed));
             has_next_row = reader.advance_row();
         }
     } while (has_next_row);

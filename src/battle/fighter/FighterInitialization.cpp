@@ -211,7 +211,7 @@ void Character::initialize_fighter_battle_state()
         FighterSequenceSlot *front =
             checked_front_sequence_slot(&hand);
         const int first_id = front->record_id_00;
-        SpellRecordView *record =
+        SpellCardRecord *record =
             lookup->find_local_then_common_spell_record(first_id);
         attack_state.health = attack_state.max_health = record->value_1e;
         texture_index = 0;

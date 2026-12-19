@@ -29,7 +29,7 @@ struct SpellRecordCopyShort {
     operator short() const { return value; }
 };
 
-struct SpellRecordView {
+struct SpellCardRecord {
     std::string name_00;
     signed char selector;
     SpellRecordCopyShort value_1e;
@@ -40,18 +40,18 @@ struct SpellRecordView {
     th105::DesignTextureHandle card_texture_handle;
     int value_48;
 
-    SpellRecordView() {}
+    SpellCardRecord() {}
 };
 
-typedef char SpellRecordView_size_must_be_0x4c[
-    sizeof(SpellRecordView) == 0x4c ? 1 : -1];
+typedef char SpellCardRecord_size_must_be_0x4c[
+    sizeof(SpellCardRecord) == 0x4c ? 1 : -1];
 
 struct SpellTreeNode {
     SpellTreeNode *left;
     SpellTreeNode *parent;
     SpellTreeNode *right;
     int key_0c;
-    SpellRecordView value_10;
+    SpellCardRecord value_10;
     unsigned char color;
     unsigned char is_nil;
     unsigned char padding_5e[2];
@@ -66,9 +66,9 @@ struct SpellTreeIterator {
 
 struct SpellTreeValue {
     int key;
-    SpellRecordView record;
+    SpellCardRecord record;
 
-    SpellTreeValue(int key_value, const SpellRecordView &record_value)
+    SpellTreeValue(int key_value, const SpellCardRecord &record_value)
         : key(key_value), record(record_value) {}
 };
 
@@ -178,7 +178,7 @@ struct ShortDeque8 {
 typedef char NativeSpellIdDequeSize[sizeof(std::deque<short>) == 0x14 ? 1 : -1];
 
 typedef std::deque<unsigned> SpellTextureHandles;
-typedef std::map<int, SpellRecordView> SpellRecordMap;
+typedef std::map<int, SpellCardRecord> SpellRecordMap;
 
 // The parser never reads the receiver. The checked deque/map are passed
 // explicitly so the same parser can build per-character and common cards.
@@ -197,7 +197,7 @@ struct ProfileDeckResourceGroupNative20 : SpellCardCsvLoader {
     ProfileDeckResourceGroupNative20();
     ~ProfileDeckResourceGroupNative20();
     void clear_spell_entries();
-    SpellRecordView *find_local_then_common_spell_record(int key);
+    SpellCardRecord *find_local_then_common_spell_record(int key);
     unsigned char load_spell_csv_via_32e20(
         int character_key,
         signed char story_mode,

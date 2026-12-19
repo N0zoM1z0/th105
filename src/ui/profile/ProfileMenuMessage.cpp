@@ -4,10 +4,11 @@
 #include "ui/select/UiSelectionState.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
+#include "ui/menu/Menu.hpp"
 
 namespace th105 {
 
-extern "C" int __cdecl update_profile_confirmation()
+int Menu::update_profile_confirmation()
 {
     CInputManager *input = g_active_menu_input;
     if (input->hold.buttons[0] == 1) {

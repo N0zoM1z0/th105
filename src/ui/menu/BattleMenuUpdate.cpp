@@ -65,7 +65,7 @@ bool CMenuBattle::update()
   break;
  case 30:
  case 40:
-  switch(message_result()) {
+  switch(update_profile_message()) {
   case 3:
    ++state_04;
    refresh_continue_network_state();
@@ -82,7 +82,7 @@ bool CMenuBattle::update()
   break;
  case 31:
  case 41:
-  if(confirmation_result()) {
+  if(update_profile_confirmation()) {
    if(state_04==31) reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending=1;
    else reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending=2;
   }

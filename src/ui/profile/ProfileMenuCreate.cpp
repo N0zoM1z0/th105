@@ -6,8 +6,6 @@
 extern "C" const char profile_name_empty[];
 extern "C" const char profile_file_extension[];
 extern "C" const char profile_copy_suffix[] = " \x82\xc9\x8f\xe3\x8f\x91\x82\xab\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
-extern "C" int __cdecl update_profile_confirmation();
-extern "C" int __cdecl update_profile_message();
 extern template bool std::operator==(const std::string &, const char *);
 th105::ProfileStringTemporary __cdecl concatenate_profile_string(
     const th105::MenuString &, const char *);

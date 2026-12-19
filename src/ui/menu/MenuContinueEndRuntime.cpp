@@ -8,8 +8,6 @@
 
 #include <new>
 
-extern "C" int __cdecl update_profile_message();
-extern "C" int __cdecl update_profile_confirmation();
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
 extern "C" const char continue_save_prompt[];

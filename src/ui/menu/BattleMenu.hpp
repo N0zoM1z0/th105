@@ -16,8 +16,6 @@ public:
     virtual void render();
 
 private:
-    int message_result();
-    int confirmation_result();
 
     signed char state_04;
     CDesignBase design;

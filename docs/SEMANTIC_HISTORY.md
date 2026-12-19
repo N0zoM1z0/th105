@@ -2852,3 +2852,21 @@ character's story.csv; the story manager ends when `page_index` reaches
 it. `select_script_label` (0x0045A450) jumps the script to "Win", "Lose"
 or "Continue". 18 affected units replay exact and the game's code is
 identical.
+
+### Spell card records; the message box helpers are Menu members — 2026-12-19
+
+`SpellRecordView` was the value type the spell map stores, not a view;
+it is `SpellCardRecord`.
+
+The shared message box's two helpers, `update_profile_message`
+(0x0043F6E0) and `update_profile_confirmation` (0x0043F870), were
+`extern "C"` functions that some menus called through member stand-ins
+(`CMenuBattle::message_result`, `DeckUpdateMenuView`), because those call
+sites load `ECX`. They are non-static `Menu` members whose bodies ignore
+`this`: every caller is a menu method, and the call sites that skip the
+`ECX` load are the ones where it already holds the menu. All 465
+affected units replay exact with that one spelling. `render_profile_menu_footer`
+loses its deck-edit stand-in the same way; five alias rows are gone.
+
+Oracles: 465 affected units replay exact. In the game nine menu functions
+change under LTCG.

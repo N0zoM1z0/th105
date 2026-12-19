@@ -21,7 +21,7 @@ void SpellCardBanner::show_spell_card(
     name_scale = 7.0f;
     velocity_y = 21.0f;
 
-    SpellRecordView *record =
+    SpellCardRecord *record =
         spell_deck->find_local_then_common_spell_record(record_id);
     int name_length = record->name_00.size();
     int unclamped_width = name_length * 8;
