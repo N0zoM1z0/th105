@@ -2225,3 +2225,21 @@ calls it too.
 
 Oracles: 10 affected units replay exact. In the game only the folded update
 changed.
+
+### Alice's action state: what the fold still needs — 2026-12-19
+
+Retried with the effect lesson. Alice's view declared the spawn helper as
+`int spawn_owned_object_via_manager(int, float, float, signed char, int,
+const void *, int)`; declared that way on `Alice` (an ICF twin bound to
+0x00465190), with the doll counters at +0x7A4 given an `int` view (the
+defeat path clears two of them with one dword store) and the group
+argument of the four object-821 spawns read as the low byte of
+`work_short_1`, the folded root differs from the view build only in those
+four spawns: the view schedules `movsx edx, al` (the facing for
+`facing * packet[0]`) before `sub esp, 8` and multiplies by the packet
+word in memory, the fold after it, loading the packet first. Ruled out:
+the view's virtual signatures (`select_sequence(int)`, `int`-returning
+slots), `emit_effect`'s id width, a `signed char` group, a byte member at
++0x732 instead of the cast, the operand spelling, and the owner field
+types that differ from the view (`landing_slide`, `pending_time_stop`,
+`graze_time`, `weather`, `fighter_category`). The fold is not committed.
