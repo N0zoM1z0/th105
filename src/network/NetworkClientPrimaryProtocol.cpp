@@ -1,7 +1,6 @@
 #include "network/packets/NetworkSimplePackets.hpp"
 #include "network/transport/NetworkSendState.hpp"
 #include "network/transport/NetworkWinsockSendClient.hpp"
-#include "NetworkInputDelayQueue.hpp"
 #include "../engine/CriticalSectionWrapper.hpp"
 #include "network/packets/NetworkInputPacket.hpp"
 #include "NetworkOwners.hpp"
@@ -51,19 +50,11 @@ int CNetworkClient::send_delay(unsigned char value)
         packet_buffer, request->serialize(packet_buffer), 0, 0);
 }
 
-void NetworkInputDelayQueueView::advance_delay_queue()
+void NetworkInputEndpoint7C::advance_delay_queue()
 {
-    if (queue_068.live_count != 0) {
-        ShortDeque8 *queue = &queue_068;
-        injected_mask = *queue->front_checked();
-        if (queue->live_count != 0) {
-            ++queue->head_0c;
-            if (queue->block_capacity * 8 <= queue->head_0c)
-                queue->head_0c = 0;
-            --queue->live_count;
-            if (queue->live_count == 0)
-                queue->head_0c = 0;
-        }
+    if (queue_068.size() != 0) {
+        input_000.injected_mask = queue_068.front();
+        queue_068.pop_front();
     }
 }
 

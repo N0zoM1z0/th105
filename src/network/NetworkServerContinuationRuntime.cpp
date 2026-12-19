@@ -1,5 +1,4 @@
 #include "NetworkOwners.hpp"
-#include "NetworkInputDelayQueue.hpp"
 #include "network/packets/NetworkAckInfoPacket.hpp"
 
 namespace th105 {
@@ -19,8 +18,8 @@ bool CNetworkServer::advance_frame()
 {
     input_lock.enter();
     if (endpoints[0].queue_068.size() > static_cast<unsigned int>(adaptive_delay)) {
-        reinterpret_cast<NetworkInputDelayQueueView *>(&endpoints[0])->advance_delay_queue();
-        reinterpret_cast<NetworkInputDelayQueueView *>(&endpoints[1])->advance_delay_queue();
+        endpoints[0].advance_delay_queue();
+        endpoints[1].advance_delay_queue();
         input_lock.leave();
         return true;
     }

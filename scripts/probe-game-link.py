@@ -979,8 +979,6 @@ LINK_ALIASES = (
      '?shutdown_412fd0@NetworkWinsockPeerRemovalView@th105@@QAEXXZ'),  # 0x00412FD0
     ('?wait_for_exit@NetworkInitializeThread8@th105@@QAEXXZ',
      '?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ'),  # 0x00414640
-    ('?front_checked@ShortDeque8@th105@@QAEPAFXZ',
-     '?front@?$deque@FV?$allocator@F@std@@@std@@QAEAAFXZ'),  # 0x004321B0
     ('_compress_network_replay', '?encode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x004067F0; AL
     ('_decompress_network_replay', '?decode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x00406890; ignored result
     # Spawn forwarding preserves all seven dword argument slots; the manager

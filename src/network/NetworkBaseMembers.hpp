@@ -20,6 +20,8 @@ public:
 struct NetworkInputEndpoint7C {
     NetworkInputEndpoint7C();
     ~NetworkInputEndpoint7C();
+    // Feeds the next delayed input word to the injected input.
+    void advance_delay_queue();
 
     CInputManagerEx input_000;
     std::deque<short> queue_068;

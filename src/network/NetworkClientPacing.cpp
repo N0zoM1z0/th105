@@ -1,6 +1,5 @@
 #include "NetworkOwners.hpp"
 #include "input/ReplayStorage.hpp"
-#include "network/NetworkInputDelayQueue.hpp"
 
 namespace th105 {
 
@@ -54,8 +53,8 @@ bool CNetworkClient::advance_frame()
             }
         }
         input_lock.enter();
-        reinterpret_cast<NetworkInputDelayQueueView *>(&endpoints[0])->advance_delay_queue();
-        reinterpret_cast<NetworkInputDelayQueueView *>(&endpoints[1])->advance_delay_queue();
+        endpoints[0].advance_delay_queue();
+        endpoints[1].advance_delay_queue();
         input_lock.leave();
         unsigned int tick = g_network_frame_tick;
         ++pacing;

@@ -3028,3 +3028,9 @@ Findings the exact units fixed:
 
 Oracles: 140 affected units replay exact; 56 functions differ in the
 game under LTCG. 151 link bindings remain.
+
+`NetworkInputEndpoint7C::advance_delay_queue` (0x0044EA80) feeds the
+endpoint's next delayed word to its injected input with the deque's own
+`front` (out of line, 0x004321B0) and `pop_front`; the
+`NetworkInputDelayQueueView` and its `front_checked` binding are gone.
+43 affected units replay exact.
