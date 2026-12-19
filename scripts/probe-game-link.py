@@ -139,7 +139,6 @@ battle/effects/WeatherEffectActionEntry.cpp
 battle/effects/WeatherEffectUpdate.cpp
 battle/effects/EffectObjectActionEntry.cpp
 battle/effects/EffectObjectUpdate.cpp
-battle/collision/CollisionList.cpp
 battle/effects/SystemEffectTrackedRelease.cpp
 battle/BattleSetupStateStorage.cpp
 battle/BattleSetupStateHelpers.cpp

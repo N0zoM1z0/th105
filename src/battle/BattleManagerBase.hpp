@@ -1,6 +1,6 @@
 #pragma once
 
-#include "battle/collision/CollisionList.hpp"
+#include <list>
 #include "battle/effects/BattleEnvironment.hpp"
 #include <stddef.h>
 
@@ -143,9 +143,12 @@ struct CBattleManagerBase : ::Environment {
     int overlap_top;
     int overlap_right;
     int overlap_bottom;
-    CollisionList fighter_attackers[2];
-    CollisionList hittable_objects[2];
-    CollisionList object_attackers[2];
+    // Each side's collision candidates, rebuilt every frame: everything
+    // that can attack a fighter, everything that can be hit, and the
+    // objects that attack other objects.
+    std::list<void *> fighter_attackers[2];
+    std::list<void *> hittable_objects[2];
+    std::list<void *> object_attackers[2];
     int deferred_74[2];
     int deferred_7c[2];
     // What update_frame returns while a menu is up: 0 keep playing, else

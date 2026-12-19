@@ -53,9 +53,8 @@ compile log, and link log in `build/game-link/application/`. See
   Open structural items, roughly in order of reach: folding
   `AttackCandidate`, `CollisionObject` and the
   `CharacterObjectManagerRuntime` lane into `AttackObject` (their fighter
-  links are now typed); the battle manager's six
-  `CollisionList`s, which should be `std::list`s like the object managers'
-  (`ObjectAttacks.cpp` walks their nodes); `TitleResourceManager::load_texture`,
+  links are now typed; this also types the battle manager's
+  `std::list<void *>` collision lists); `TitleResourceManager::load_texture`,
   whose call sites spell the hidden result pointer while two views show the
   by-value form; the per-mode battle input objects behind `BattleInputGate`;
   and the network and connect-menu views.

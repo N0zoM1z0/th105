@@ -2764,3 +2764,20 @@ checks Reimu's, and the vtable audit needs no forwarder rule any more.
 Oracles: 430 affected units replay exact; the vtable audit reports 0
 wrong. In the game the 15 copies now each exist (the link keeps them
 apart) where the forwarders inlined one body.
+
+### No more CollisionList — 2026-12-19
+
+The battle manager's six collision lists (`fighter_attackers`,
+`hittable_objects`, `object_attackers`, one per side) were the last
+`CollisionList`s. They are `std::list<void *>` — the payload type the
+collision code already casts from; typing the elements comes with the
+`CollisionObject` fold. The array element constructor and destructor the
+manager passes to the vector iterators (0x0046B1D0, 0x0046B1F0) are the
+list's own out-of-line `list()` and `~list()`, and
+`resolve_attacks_on_objects` (0x0046DB30) walks the lists with ordinary
+checked iterators; the target keeps each loop's `end()` in a local, which
+is how the source now spells it. `CollisionList.hpp`, `CollisionList.cpp`
+and the hand-written node walk are gone.
+
+Oracles: 316 affected units replay exact. In the game ten functions
+change under LTCG.

@@ -3,7 +3,6 @@
 
 #include "battle/effects/BattleEnvironment.hpp"
 
-#include "CollisionList.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/animation/PatResourceContracts.hpp"
