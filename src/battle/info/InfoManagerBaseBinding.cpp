@@ -1,9 +1,8 @@
 #include "characters/Character.hpp"
+#include "battle/BattleManagerBase.hpp"
 #include "battle/info/InfoManager.hpp"
 namespace th105 {
 class Character;
-struct SceneRendererFighterPairView { unsigned char reserved_000[0x0c]; Character *fighters_0c[2]; };
-extern SceneRendererFighterPairView *g_scene_renderer;
 void CInfoManagerNormal::bind_fighters()
 {
     unsigned char *self = reinterpret_cast<unsigned char *>(this);
@@ -13,7 +12,7 @@ void CInfoManagerNormal::bind_fighters()
         self + 0x08)->release_all_tracked_objects();
     Character *fighters[2];
     for (int i = 0; i < 2; ++i) {
-        fighters[i] = g_scene_renderer->fighters_0c[i];
+        fighters[i] = g_scene_renderer->fighters[i];
         short_records[i].bind_46a620(&combo, fighters[i]);
         records[i].bind_fighter(fighters[i]);
         long_records[i].bind(&fighters[i]->spell_deck, i);

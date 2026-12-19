@@ -1,14 +1,12 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/BattleManagerBase.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/PairEmbeddedMode.hpp"
 #include "input/InputSelection.hpp"
 
 namespace th105 {
 bool __fastcall is_state_13c_below_32(void *);
-struct PracticeSceneView {
-    unsigned char unknown_00[0x0c];
-    Character *fighters_0c[2];
-};
+
 struct PracticeBattlePolicyView {
     int unknown_00,restore,mode_lock,guard;
     int mode_10,spirit_14,input,unknown_1c,guard_policy;
@@ -17,7 +15,6 @@ struct PracticeBattlePolicyView {
 struct PracticePlayerSlotView {
     void select_deck(unsigned char source);
 };
-extern PracticeSceneView *g_scene_renderer;
 extern PracticeBattlePolicyView *g_battle_input_gate;
 extern short g_weather_timer;
 extern int g_weather;
@@ -25,8 +22,8 @@ extern int g_weather;
 void PracticeBattlePolicyView::update_428260()
 {
     Character *fighters[2] = {
-        g_scene_renderer->fighters_0c[0],
-        g_scene_renderer->fighters_0c[1]
+        g_scene_renderer->fighters[0],
+        g_scene_renderer->fighters[1]
     };
     if (get_game_mode()==GAME_MODE_PRACTICE) {
         switch(guard_policy) {

@@ -805,21 +805,11 @@ LINK_ALIASES = (
     ('?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ',
      '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
 
-    ('?g_scene_renderer@th105@@3PAUSceneRendererView@1@A',
-     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
-    ('?g_scene_renderer@th105@@3PAUBattleSceneRendererView@1@A',
-     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
-    ('?g_scene_renderer@th105@@3PAUBattleNetworkUpdateRenderer@1@A',
-     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
-    ('?g_scene_renderer@th105@@3PAUSceneRendererFighterPairView@1@A',
-     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
-    ('?g_scene_renderer@th105@@3PAUNormalSceneRendererProfileView@1@A',
-     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     # The Story vtable shares two Normal slots. The other entries below use
     # the established Story receiver layout in BattleController.hpp.
     ('?prepare_battle_setup@CBattleManagerStory@th105@@UAEXPAUMatchSetup@2@@Z',
      '?initialize_or_transition@BattleController@th105@@QAEXPAUMatchSetup@2@@Z'),  # 0x00470880
-    ('?dispatch_battle_state_frame_472b20@CBattleManagerStory@th105@@UAEHXZ',
+    ('?update_frame@CBattleManagerStory@th105@@UAEHXZ',
      '?dispatch_battle_state_frame_470940@BattleController@th105@@QAEHXZ'),  # 0x00471340
     ('?run_full_pipeline@CBattleManagerStory@th105@@UAEHXZ',
      '?run_full_pipeline@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
@@ -893,10 +883,6 @@ LINK_ALIASES = (
      '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
     ('?g_battle_input_gate@th105@@3PAUPracticeBattlePolicyView@1@A',
      '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
-    ('?g_scene_renderer@th105@@3PAULocalPracticeSceneView@1@A',
-     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
-    ('?g_scene_renderer@th105@@3PAUPracticeSceneView@1@A',
-     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?update_428260@PresentationInputView@th105@@QAEXXZ',
      '?update_428260@PracticeBattlePolicyView@th105@@QAEXXZ'),  # 0x00428260
     ('?configure_session_input@BattleInputGate@th105@@QAEXCH@Z',

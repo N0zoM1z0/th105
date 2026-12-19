@@ -13,11 +13,10 @@ struct ContinueOwnerRuntimeView {
     virtual void slot30(); virtual void dispatch34(int);
     unsigned frame;
     int field_08;
-    Character *fighter_0c;
-    Character *fighter_10;
+    Character *fighters[2];
     unsigned char reserved_14[0x70];
     int end_pending;
-    int phase_88;
+    int battle_phase;
     RoundPostVirtual *post;
     unsigned char reserved_90[0x10];
     int remaining_continues;

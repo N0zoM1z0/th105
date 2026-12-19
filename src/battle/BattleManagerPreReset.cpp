@@ -20,10 +20,10 @@ void CBattleManager::pre_reset_slot_40()
 {
     if(get_session_setup_option()==2)
         get_player2_input()->publish_synchronized_control_bits_427ac0();
-    fighter_0c->update_scripted_input_state();
-    fighter_10->update_scripted_input_state();
+    fighters[0]->update_scripted_input_state();
+    fighters[1]->update_scripted_input_state();
     if(!get_network_session() && get_session_setup_option()!=2) {
-        Character **fighter=&fighter_0c;
+        Character **fighter=&fighters[0];
         int count=2;
         do {
             PreResetInputLink *link=reinterpret_cast<PreResetInputLink *>((*fighter)->input_binding);

@@ -7065,7 +7065,7 @@ rel32_targets = [
 ]
 dir32_targets = [
   "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
-  "?g_scene_renderer@th105@@3PAUSceneRendererView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
 ]
 
 [[units.cross-v106a-render-scene-consumers.functions]]
@@ -7178,7 +7178,7 @@ notes = "CBattle scene virtual island. SV/CL share one linker-foldable 193-byte 
 address = "0x0041DFF0"
 symbol_base = "?update@CBattle@th105@@UAEHXZ"
 rel32_targets = ["?get_session_setup_option@th105@@YAIXZ=0x0043B070", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40"]
-dir32_targets = ["?g_scene_renderer@th105@@3PAUBattleSceneRendererView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A"]
+dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 
 [[units.cross-v106a-battle-scene-network.functions]]
 address = "0x0041DFD0"
@@ -7225,7 +7225,7 @@ rel32_targets = [
   "?pump_watch@BattleNetworkSessionView@th105@@QAEXXZ=0x0044D880",
   "?prepare_watch_transition@BattleNetworkSessionView@th105@@QAEXXZ=0x0044E2C0",
 ]
-dir32_targets = ["?g_scene_renderer@th105@@3PAUBattleSceneRendererView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A"]
+dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 
 [units.cross-v106a-loading-watch-update]
 kind = "probe"
@@ -8962,7 +8962,7 @@ notes = "Current CBattleManager vtable slot +0x0C polymorphic frame dispatcher. 
 
 [[units.cross-v106a-battle-manager-dispatcher.functions]]
 address = "0x00472B20"
-symbol_base = "?dispatch_battle_state_frame_472b20@CBattleManager@th105@@UAEHXZ"
+symbol_base = "?update_frame@CBattleManager@th105@@UAEHXZ"
 rel32_targets = [
   "_has_ui_selection_state_changed=0x0043B6E0",
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
@@ -8978,7 +8978,7 @@ rel32_targets = [
   "?poll_synchronized_input@BattleInputGate@th105@@QAEEXZ=0x004712B0",
 ]
 dir32_targets = [
-  "__ehhandler$?dispatch_battle_state_frame_472b20@CBattleManager@th105@@UAEHXZ=_cbattle_manager_dispatch_eh",
+  "__ehhandler$?update_frame@CBattleManager@th105@@UAEHXZ=_cbattle_manager_dispatch_eh",
   "___security_cookie=___security_cookie",
 ]
 
@@ -9404,7 +9404,7 @@ dir32_targets = ["?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A=?g
 address = "0x0045C060"
 symbol_base = "forward_hit_quantity"
 rel32_targets = ["?apply_forwarded_quantity_to_pair@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@HHFC@Z=0x0046C5B0"]
-dir32_targets = ["?g_scene_renderer@th105@@3PAUSceneRendererView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A"]
+dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 
 [units.cross-v106a-battle-render-helpers]
 kind = "probe"
@@ -11317,7 +11317,7 @@ notes = "Current Story loading helper island. Three small current-global/virtual
 [[units.cross-v106a-story-load-runtime.functions]]
 address = "0x00434CC0"
 symbol_base = "?apply_story_match_setup@th105@@YAXPAUMatchSetup@1@@Z"
-dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A"]
+dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 
 [[units.cross-v106a-story-load-runtime.functions]]
 address = "0x00434CE0"
@@ -11342,7 +11342,7 @@ rel32_targets = [
 dir32_targets = [
   "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
-  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
 ]
 
 [[units.cross-v106a-story-load-runtime.functions]]
@@ -11357,7 +11357,7 @@ dir32_targets = [
   "__ehhandler$?initialize_story_managers@th105@@YAXXZ=_cbattle_manager_dispatch_eh",
   "___security_cookie=___security_cookie",
   "??_7CBattleManagerStory@th105@@6B@=??_7CBattleManagerStory@@6B@",
-  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
 ]
 
@@ -11541,7 +11541,7 @@ rel32_targets = [
   "?bind@SpellCardBanner@th105@@QAEXPAUSpellDeck@2@E@Z=0x00432550",
 ]
 dir32_targets = [
-  "?g_scene_renderer@th105@@3PAUSceneRendererFighterPairView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
 ]
 
 [[units.cross-v106a-info-manager-base-binding.functions]]
@@ -11568,7 +11568,7 @@ rel32_targets = [
   "?bind@SpellCardBanner@th105@@QAEXPAUSpellDeck@2@E@Z=0x00432550",
 ]
 dir32_targets = [
-  "?g_scene_renderer@th105@@3PAUSceneRendererFighterPairView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
 ]
 
 [[units.cross-v106a-info-manager-story-binding.functions]]
@@ -11582,7 +11582,7 @@ rel32_targets = [
   "?attach_story_fighter@StoryInfoRecord80@th105@@QAEXPAVCharacter@2@@Z=0x00471BE0",
 ]
 dir32_targets = [
-  "?g_scene_renderer@th105@@3PAUSceneRendererFighterPairView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
 ]
 
 [[units.cross-v106a-info-manager-story-binding.functions]]
@@ -11713,7 +11713,7 @@ rel32_targets = [
   "?render@SpellCardBanner@th105@@QAEXXZ=0x004325C0",
 ]
 dir32_targets = [
-  "?g_scene_renderer@th105@@3PAUNormalSceneRendererProfileView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
 ]
 
 [units.cross-v106a-info-long-record-runtime]
@@ -13355,7 +13355,7 @@ rel32_targets = [
 dir32_targets = [
   "__ehhandler$?initialize_normal_scene_managers@th105@@YAXXZ=__ehhandler$?initialize_normal_scene_managers@th105@@YAXXZ",
   "___security_cookie=___security_cookie",
-  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
 ]
 
@@ -13370,7 +13370,7 @@ rel32_targets = [
 dir32_targets = [
   "__ehhandler$?initialize_arcade_scene_managers@th105@@YAXXZ=__ehhandler$?initialize_arcade_scene_managers@th105@@YAXXZ",
   "___security_cookie=___security_cookie",
-  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
 ]
 
@@ -13387,7 +13387,7 @@ dir32_targets = [
   "__ehhandler$?initialize_story_scene_managers@th105@@YAXXZ=__ehhandler$?initialize_story_scene_managers@th105@@YAXXZ",
   "___security_cookie=___security_cookie",
   "??_7CBattleManagerStory@th105@@6B@=??_7CBattleManagerStory@@6B@",
-  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
   "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
 ]
@@ -13400,7 +13400,7 @@ rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
-  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
   "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
 ]
@@ -25798,7 +25798,7 @@ rel32_targets = [
  "?select_deck@PracticePlayerSlotView@th105@@QAEXE@Z=0x004313B0",
 ]
 dir32_targets = [
- "?g_scene_renderer@th105@@3PAUPracticeSceneView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+ "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
  "?g_battle_input_gate@th105@@3PAUPracticeBattlePolicyView@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
  "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
  "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
@@ -25891,7 +25891,7 @@ rel32_targets = [
  "?prepare_next_spell_sequence_entry@Character@th105@@QAEXXZ=0x0045DC90",
 ]
 dir32_targets = [
- "?g_scene_renderer@th105@@3PAULocalPracticeSceneView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+ "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
  "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
  "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
 ]
@@ -25980,7 +25980,7 @@ rel32_targets = [
 
 ]
 dir32_targets = [
- "?g_scene_renderer@th105@@3PAUBattleNetworkUpdateRenderer@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+ "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
 ]
 
 [[units.exact-first-battle-network-update.functions]]
@@ -25996,7 +25996,7 @@ rel32_targets = [
 
 ]
 dir32_targets = [
- "?g_scene_renderer@th105@@3PAUBattleNetworkUpdateRenderer@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+ "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
 ]
 
 [units.exact-first-select-scene-entry]
@@ -26330,7 +26330,7 @@ dir32_targets = ["?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manage
 [[units.exact-first-effect-global-forwarders.functions]]
 address = "0x006609F0"
 symbol_base = "?set_scene_state@InfoEffectGlobalCalls@th105@@QAEXH@Z"
-dir32_targets = ["?g_effect_scene_state@th105@@3PAUEffectSceneStateView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A"]
+dir32_targets = ["?g_effect_scene_state@th105@@3PAUEffectSceneStateView@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 [[units.exact-first-effect-global-forwarders.functions]]
 address = "0x00665470"
 symbol_base = "?emit_weather_effect@th105@@YAPAVWeatherEffectObject@@HMMHH@Z"

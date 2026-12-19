@@ -26,11 +26,11 @@ void BattleController::initialize_round_state()
         get_player2_input()->publish_synchronized_control_bits_427ac0();
     }
 
-    fighter_0c->update_scripted_input_state();
-    fighter_10->update_scripted_input_state();
+    fighters[0]->update_scripted_input_state();
+    fighters[1]->update_scripted_input_state();
 
     if (!get_network_session() && get_session_setup_option() != 2) {
-        Character **fighter = &fighter_0c;
+        Character **fighter = &fighters[0];
         int count = 2;
         do {
             FighterRoundTransitionLink *link =
@@ -52,10 +52,10 @@ void BattleController::initialize_round_state()
         get_player2_input()->collect_battle_control_bits_42a560();
     }
 
-    if (phase_88 == 2 || phase_88 == 3) {
+    if (battle_phase == 2 || battle_phase == 3) {
         return;
     }
-    if (phase_88 != 1) {
+    if (battle_phase != 1) {
         reset_fighter_fields_6bc_728(
             reinterpret_cast<CollisionContext *>(this));
         return;

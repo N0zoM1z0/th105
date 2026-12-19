@@ -63,8 +63,8 @@ void __cdecl set_session_setup_option(unsigned);
 void ContinueOwnerRuntimeView::reset_battle_round_471180()
 {
     set_session_setup_option(0);
-    reinterpret_cast<RoundFighterVirtual *>(fighter_0c)->prepare44();
-    reinterpret_cast<RoundFighterVirtual *>(fighter_10)->prepare44();
+    reinterpret_cast<RoundFighterVirtual *>(fighters[0])->prepare44();
+    reinterpret_cast<RoundFighterVirtual *>(fighters[1])->prepare44();
     g_battle_camera.follow_target();
     g_battle_camera.snap_to_target();
     reinterpret_cast<BattlePhaseBlockRoundView *>(g_battle_phase_block)->restore_round_state();
@@ -77,7 +77,7 @@ void ContinueOwnerRuntimeView::reset_battle_round_471180()
     g_round_counter = 0;
     std::memset(stage_surface_heights, 0, sizeof(stage_surface_heights));
     post->reset0c();
-    fighter_0c->terminal_delay = 3;
+    fighters[0]->terminal_delay = 3;
     if (reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
             ->dispatch_owned_string(std::string("Continue")))
         while (g_battle_phase_block->run_scenario_step()) {}

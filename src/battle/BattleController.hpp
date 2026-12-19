@@ -101,11 +101,10 @@ struct BattleController : ::Environment {
 
     unsigned frame_counter;
     unsigned char unknown_08[0x04];
-    Character *fighter_0c;
-    Character *fighter_10;
+    Character *fighters[2];
     unsigned char unknown_14[0x70];
-    int result_84;
-    int phase_88;
+    int scene_result;
+    int battle_phase;
     CInfoManagerStory *info_manager;
     unsigned char field_90;
     unsigned char transition_flag;

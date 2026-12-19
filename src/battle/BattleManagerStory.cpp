@@ -92,10 +92,10 @@ int CBattleManagerStory::run_120_frame_pipeline()
         if (mode_90 == 2 && frame_counter > threshold)
             reset_fighter_fields_6b4_728_view();
 
-        unsigned char was_pending = fighter_0c->terminal_pending;
+        unsigned char was_pending = fighters[0]->terminal_pending;
         run_global_action_owned_phase_view();
-        if (was_pending != 0 && fighter_0c->terminal_pending == 0)
-            fighter_0c->attack_state.health = fighter_0c->attack_state.max_health;
+        if (was_pending != 0 && fighters[0]->terminal_pending == 0)
+            fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
 
         reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
@@ -103,7 +103,7 @@ int CBattleManagerStory::run_120_frame_pipeline()
     }
 
     run_post_update_callbacks_view();
-    if ((fighter_10->byte_4ec & fighter_0c->byte_4ec) != 0)
+    if ((fighters[1]->byte_4ec & fighters[0]->byte_4ec) != 0)
         transition_slot_34(2);
     return 0;
 }
@@ -124,7 +124,7 @@ int CBattleManagerStory::run_180_frame_pipeline()
     run_post_update_callbacks_view();
     if (frame_counter > 300) {
         if (get_session_setup_option() == 2) {
-            if (fighter_0c->terminal_finalize == 0) {
+            if (fighters[0]->terminal_finalize == 0) {
                 BattlePhaseStoryView *phase =
                     reinterpret_cast<BattlePhaseStoryView *>(g_battle_phase_block);
                 if (phase->current_594() < phase->limit_595()) {
@@ -151,7 +151,7 @@ int CBattleManagerStory::run_info_phase_pipeline()
         ++info_manager->slide_progress;
 
     if (g_battle_phase_block->run_scenario_step() <= 0) {
-        if (fighter_0c->terminal_finalize != 0) {
+        if (fighters[0]->terminal_finalize != 0) {
             transition_slot_34(6);
             return 0;
         }

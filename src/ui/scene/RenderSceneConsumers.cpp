@@ -1,4 +1,5 @@
 #include "Fade.hpp"
+#include "battle/BattleManagerBase.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "Opening.hpp"
 #include "Ending.hpp"
@@ -14,32 +15,10 @@ namespace th105 {
 
 extern float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
-struct SceneRendererView {
-#define TH105_SCENE_SLOT(N) virtual void scene_slot_##N() = 0;
-    TH105_SCENE_SLOT(0)
-    TH105_SCENE_SLOT(1)
-    TH105_SCENE_SLOT(2)
-    TH105_SCENE_SLOT(3)
-    TH105_SCENE_SLOT(4)
-    TH105_SCENE_SLOT(5)
-    TH105_SCENE_SLOT(6)
-    TH105_SCENE_SLOT(7)
-    TH105_SCENE_SLOT(8)
-    TH105_SCENE_SLOT(9)
-    TH105_SCENE_SLOT(10)
-    TH105_SCENE_SLOT(11)
-    TH105_SCENE_SLOT(12)
-    TH105_SCENE_SLOT(13)
-#undef TH105_SCENE_SLOT
-    virtual void render() = 0;
-};
-
-extern SceneRendererView *g_scene_renderer;
-
 bool CBattle::render()
 {
     if (g_render_mode_manager.begin_frame()) {
-        g_scene_renderer->render();
+        g_scene_renderer->render_battle();
         g_render_mode_manager.finish_frame();
         return true;
     }

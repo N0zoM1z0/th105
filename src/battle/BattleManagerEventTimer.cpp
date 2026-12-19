@@ -11,7 +11,7 @@ int __cdecl selector_random_roll(int limit);
 
 void CBattleManager::update_presentation()
 {
-    if (phase_88 == 2) {
+    if (battle_phase == 2) {
         if (g_weather != 16) {
             g_weather_timer -= (g_pair_state & 1);
             if (g_weather_timer <= 0) {

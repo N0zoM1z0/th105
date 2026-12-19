@@ -38,47 +38,47 @@ void BattleController::advance_round_resolution()
 {
     unsigned char advanced_terminal_delay = 0;
 
-    if (fighter_0c->terminal_pending != 0) {
+    if (fighters[0]->terminal_pending != 0) {
         transition_flag = 1;
-        if (fighter_0c->terminal_delay <= 0) {
-            fighter_0c->terminal_finalize = 1;
-            fighter_10->finalize_sequence_entry_45bb10(0);
-            fighter_10->statistic_candidate = -1;
+        if (fighters[0]->terminal_delay <= 0) {
+            fighters[0]->terminal_finalize = 1;
+            fighters[1]->finalize_sequence_entry_45bb10(0);
+            fighters[1]->statistic_candidate = -1;
             dispatch_round_phase_34(4);
             return;
         }
-        --fighter_0c->terminal_delay;
+        --fighters[0]->terminal_delay;
         advanced_terminal_delay = 1;
     }
 
-    if (fighter_10->terminal_pending != 0) {
-        if (fighter_10->post_advance_value > 0) {
-            if (fighter_10->statistic_enable_655 == 0 ||
+    if (fighters[1]->terminal_pending != 0) {
+        if (fighters[1]->post_advance_value > 0) {
+            if (fighters[1]->statistic_enable_655 == 0 ||
                 transition_flag != 0) {
-                fighter_10->statistic_enable_655 = 0;
+                fighters[1]->statistic_enable_655 = 0;
                 --tally_third;
             }
-            if (fighter_10->statistic_candidate == 0) {
+            if (fighters[1]->statistic_candidate == 0) {
                 --tally_second;
             }
         }
         transition_flag = 0;
 
-        if (fighter_10->consume_spell_sequence_entry() != 0) {
+        if (fighters[1]->consume_spell_sequence_entry() != 0) {
             info_manager->bind_story_values_471d00();
             dispatch_round_phase_34(3);
             return;
         }
 
-        if (fighter_0c->attack_state.round_damage > 5000) {
+        if (fighters[0]->attack_state.round_damage > 5000) {
             outcome_band = -3;
-        } else if (fighter_0c->attack_state.round_damage > 2500) {
+        } else if (fighters[0]->attack_state.round_damage > 2500) {
             outcome_band = -2;
-        } else if (fighter_0c->attack_state.round_damage > 0) {
+        } else if (fighters[0]->attack_state.round_damage > 0) {
             outcome_band = -1;
         }
 
-        fighter_10->terminal_finalize = 1;
+        fighters[1]->terminal_finalize = 1;
         if (g_battle_phase_block != 0) {
             reinterpret_cast<PhaseTallyView *>(
                 reinterpret_cast<unsigned char *>(g_battle_phase_block) +
@@ -86,8 +86,8 @@ void BattleController::advance_round_resolution()
                 ->add_clamped_counts(
                     outcome_band, tally_second, tally_third);
         }
-        fighter_0c->terminal_pending = 0;
-        fighter_0c->terminal_finalize = 0;
+        fighters[0]->terminal_pending = 0;
+        fighters[0]->terminal_finalize = 0;
         dispatch_round_phase_34(4);
         return;
     }

@@ -11,7 +11,7 @@ namespace th105 {
 struct CBattleManager : CBattleManagerBase {
     CBattleManager();
     virtual void prepare_battle_setup(MatchSetup *setup);
-    virtual int dispatch_battle_state_frame_472b20();
+    virtual int update_frame();
     virtual int run_pipeline_and_transition();
     virtual int run_reset_pipeline();
     virtual int run_full_pipeline();
@@ -26,9 +26,6 @@ struct CBattleManager : CBattleManagerBase {
     virtual void update_presentation();
     virtual void pre_reset_slot_40();
 
-    unsigned char reserved_74[0x10];
-    int state_84;
-    int phase_88;
     CScenarioData phase_object;
     unsigned char transition;
 
@@ -49,7 +46,7 @@ struct CBattleManager : CBattleManagerBase {
 typedef char BattleManagerSize[sizeof(CBattleManager) == 0x5b4 ? 1 : -1];
 typedef char BattleManagerTransition[offsetof(CBattleManager, transition) == 0x5b0 ? 1 : -1];
 typedef char CBattleManager_phase_offset_must_be_0x88[
-    offsetof(CBattleManager, phase_88) == 0x88 ? 1 : -1];
+    offsetof(CBattleManager, battle_phase) == 0x88 ? 1 : -1];
 typedef char CBattleManager_phase_object_offset_must_be_0x8c[
     offsetof(CBattleManager, phase_object) == 0x8c ? 1 : -1];
 

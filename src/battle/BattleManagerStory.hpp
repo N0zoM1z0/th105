@@ -11,7 +11,7 @@ struct CInfoManagerStory;
 // additional nontrivial members are constructed at the two allocation sites.
 struct CBattleManagerStory : CBattleManagerBase {
     virtual void prepare_battle_setup(MatchSetup *setup);
-    virtual int dispatch_battle_state_frame_472b20();
+    virtual int update_frame();
     virtual int run_pipeline_and_transition();
     virtual int run_reset_pipeline();
     virtual int run_full_pipeline();
@@ -26,9 +26,6 @@ struct CBattleManagerStory : CBattleManagerBase {
     virtual void update_presentation();
     virtual void pre_reset_slot_40();
 
-    unsigned char reserved_74[0x10];
-    int result_84;
-    int phase_88;
     CInfoManagerStory *info_manager;
     signed char mode_90;
     unsigned char transition_flag;
@@ -50,7 +47,7 @@ struct CBattleManagerStory : CBattleManagerBase {
 
 typedef char BattleManagerStorySize[sizeof(CBattleManagerStory) == 0xa8 ? 1 : -1];
 typedef char BattleManagerStoryOffsets[
-    offsetof(CBattleManagerStory, phase_88) == 0x88 &&
+    offsetof(CBattleManagerStory, battle_phase) == 0x88 &&
     offsetof(CBattleManagerStory, info_manager) == 0x8c &&
     offsetof(CBattleManagerStory, mode_90) == 0x90 &&
     offsetof(CBattleManagerStory, transition) == 0xa4 ? 1 : -1];

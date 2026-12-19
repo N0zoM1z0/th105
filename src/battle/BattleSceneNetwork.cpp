@@ -1,4 +1,5 @@
 #include "BattleScenes.hpp"
+#include "battle/BattleManagerBase.hpp"
 
 #include "GameMode.hpp"
 #include "engine/CriticalSectionWrapper.hpp"
@@ -21,17 +22,6 @@ struct SceneEventWait {
     ~SceneEventWait() { CloseHandle(handle); }
     void wait() { WaitForSingleObject(handle, wait_ms); }
 };
-
-struct BattleSceneRendererView {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual int scene_phase();
-    int state_88() const {
-        return *reinterpret_cast<const int *>(reinterpret_cast<const unsigned char *>(this) + 0x88);
-    }
-};
-extern BattleSceneRendererView *g_scene_renderer;
 
 struct BattleNetworkSessionView {
     virtual void slot0(); virtual void slot1(); virtual void slot2();
@@ -67,7 +57,7 @@ static unsigned read_watch_ready_state() {
 
 int CBattle::update()
 {
-    switch (g_scene_renderer->scene_phase()) {
+    switch (g_scene_renderer->update_frame()) {
     case 1:
         if (get_session_setup_option() == 2)
             return 2;
@@ -146,10 +136,10 @@ int CBattleWatch::update()
     session->pump_watch();
     if (session->transition_mode() != 3) {
         while (session->continue_transition()) {
-            int phase = g_scene_renderer->scene_phase();
+            int phase = g_scene_renderer->update_frame();
             if (phase > 0 && phase <= 2)
                 return 12;
-            if (g_scene_renderer->state_88() == 5) {
+            if (g_scene_renderer->battle_phase == 5) {
                 session->prepare_watch_transition();
                 return 12;
             }

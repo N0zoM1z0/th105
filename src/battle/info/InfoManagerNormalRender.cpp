@@ -1,4 +1,5 @@
 #include "engine/Sprite.hpp"
+#include "battle/BattleManagerBase.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "engine/RenderModeManager.hpp"
@@ -28,11 +29,7 @@ struct InfoDesignNormalRenderView {
     virtual void render_object_18(float x, float y, int id);
     virtual void move_1c(float x, float y);
 };
-struct NormalSceneRendererProfileView {
-    unsigned char reserved_000[0x0c];
-    Character *fighter_0c;
-    Character *fighter_10;
-};
+
 struct NetworkProfileRenderView {
     unsigned char reserved_000[0x24];
     char profile_name[1];
@@ -43,7 +40,6 @@ struct PlayerSlotNormalRenderView {
     std::string string_098;
     std::string string_0b4;
 };
-extern NormalSceneRendererProfileView *g_scene_renderer;
 
 static __forceinline bool hide_profile(Character *fighter)
 {
@@ -77,7 +73,7 @@ void CInfoManagerNormal::render_info()
     (*reinterpret_cast<Renderable2DNormalView **>(self + 0x480))
         ->render(640.0f, negative_shift);
 
-    if (!hide_profile(g_scene_renderer->fighter_0c)) {
+    if (!hide_profile(g_scene_renderer->fighters[0])) {
         if (get_network_session() != 0) {
             unsigned name_length = strlen(
                 reinterpret_cast<NetworkProfileRenderView *>(
@@ -98,7 +94,7 @@ void CInfoManagerNormal::render_info()
         }
     }
 
-    if (!hide_profile(g_scene_renderer->fighter_10)) {
+    if (!hide_profile(g_scene_renderer->fighters[1])) {
         if (get_network_session() != 0) {
             network_profile_sprite(
                 reinterpret_cast<NetworkProfileRenderView *>(

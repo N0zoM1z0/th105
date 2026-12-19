@@ -16,19 +16,19 @@ namespace {
 
 void CBattleManager::post_pipeline_slot_30()
 {
-    Character *first = fighter_0c;
+    Character *first = fighters[0];
     if (first->terminal_pending != 0) {
-        Character *second = fighter_10;
+        Character *second = fighters[1];
         if (second->terminal_pending != 0) {
             ++first->terminal_delay;
-            ++fighter_10->terminal_delay;
+            ++fighters[1]->terminal_delay;
             transition_state_5b0() = 2;
 
-            second = fighter_10;
-            first = fighter_0c;
+            second = fighters[1];
+            first = fighters[0];
             if (first->terminal_delay == second->terminal_delay) {
                 second->terminal_delay = 1;
-                fighter_0c->terminal_delay = 1;
+                fighters[0]->terminal_delay = 1;
                 transition_slot_34(3);
                 return;
             }
@@ -41,8 +41,8 @@ void CBattleManager::post_pipeline_slot_30()
         }
 
         ++second->terminal_delay;
-        if (fighter_10->terminal_delay == 2) {
-            fighter_0c->terminal_finalize = 1;
+        if (fighters[1]->terminal_delay == 2) {
+            fighters[0]->terminal_finalize = 1;
             transition_state_5b0() = 2;
             transition_slot_34(4);
             return;
@@ -52,10 +52,10 @@ void CBattleManager::post_pipeline_slot_30()
         return;
     }
 
-    if (fighter_10->terminal_pending != 0) {
+    if (fighters[1]->terminal_pending != 0) {
         ++first->terminal_delay;
-        if (fighter_0c->terminal_delay == 2) {
-            fighter_10->terminal_finalize = 1;
+        if (fighters[0]->terminal_delay == 2) {
+            fighters[1]->terminal_finalize = 1;
             transition_state_5b0() = 2;
             transition_slot_34(4);
             return;
@@ -79,7 +79,7 @@ void CBattleManager::mark_terminal_pending_if_state_not_3_472490(Character *figh
 void CBattleManager::render_battle()
 {
     CBattleManagerBase::render_battle();
-    if (phase_88 == 5 || phase_88 == 6)
+    if (battle_phase == 5 || battle_phase == 6)
         phase_object.render();
 }
 
@@ -129,13 +129,13 @@ int CBattleManager::run_120_frame_pipeline()
         if (frame_counter > 120)
             reset_fighter_fields_6bc_728(this);
         run_global_action_owned_phase_view();
-        if (fighter_0c->byte_4ec == 0 || fighter_10->byte_4ec == 0)
+        if (fighters[0]->byte_4ec == 0 || fighters[1]->byte_4ec == 0)
             reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
     run_post_update_callbacks_and_global_state(this);
-    if (fighter_0c->byte_4ec != 0 && fighter_10->byte_4ec != 0)
+    if (fighters[0]->byte_4ec != 0 && fighters[1]->byte_4ec != 0)
         transition_slot_34(1);
     return 0;
 }

@@ -3,17 +3,17 @@
 namespace th105 {
 void CBattleManagerArcade::post_pipeline_slot_30()
 {
-    if (fighter_0c->terminal_pending != 0) {
-        if (fighter_10->terminal_pending != 0) {
-            fighter_10->terminal_delay = 1;
-            fighter_0c->terminal_delay = 1;
+    if (fighters[0]->terminal_pending != 0) {
+        if (fighters[1]->terminal_pending != 0) {
+            fighters[1]->terminal_delay = 1;
+            fighters[0]->terminal_delay = 1;
             transition = 2;
             transition_slot_34(3);
             return;
         }
-        ++fighter_10->terminal_delay;
-        if (fighter_10->terminal_delay == 2) {
-            fighter_0c->terminal_finalize = 1;
+        ++fighters[1]->terminal_delay;
+        if (fighters[1]->terminal_delay == 2) {
+            fighters[0]->terminal_finalize = 1;
             transition = 2;
             transition_slot_34(4);
             return;
@@ -22,10 +22,10 @@ void CBattleManagerArcade::post_pipeline_slot_30()
         transition_slot_34(3);
         return;
     }
-    if (fighter_10->terminal_pending != 0) {
-        ++fighter_0c->terminal_delay;
-        if (fighter_0c->terminal_delay == 2) {
-            fighter_10->terminal_finalize = 1;
+    if (fighters[1]->terminal_pending != 0) {
+        ++fighters[0]->terminal_delay;
+        if (fighters[0]->terminal_delay == 2) {
+            fighters[1]->terminal_finalize = 1;
             transition = 2;
             transition_slot_34(4);
             return;

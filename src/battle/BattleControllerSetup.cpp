@@ -48,28 +48,28 @@ void BattleController::prepare_match_roster()
             current_phase_setup_slot(), get_match_setup());
     }
 
-    effect_sink_for_setup()->publish_roster_fighter_20(fighter_10);
+    effect_sink_for_setup()->publish_roster_fighter_20(fighters[1]);
     g_fighter_phase_context->begin_slot(1);
     g_fighter_phase_context->swap_slots(1, 2);
-    fighter_10 =
+    fighters[1] =
         reinterpret_cast<Character *>(g_fighter_phase_context->get_slot_character(1));
 
     if (!g_fighter_phase_context->is_slot_active(1)) {
-        fighter_10->reset_for_roster(fighter_0c);
+        fighters[1]->reset_for_roster(fighters[0]);
         reinterpret_cast<FighterVslot44>(
-            (*reinterpret_cast<void ***>(fighter_10))[17])(fighter_10);
+            (*reinterpret_cast<void ***>(fighters[1]))[17])(fighters[1]);
         g_fighter_phase_context->finish_fighter_slot_setup(1);
     }
 
-    fighter_0c->reset_for_roster(fighter_10);
+    fighters[0]->reset_for_roster(fighters[1]);
     g_battle_camera.track_positions(
-        &fighter_0c->position_x,
-        &fighter_0c->position_y,
-        &fighter_10->position_x,
-        &fighter_10->position_y);
+        &fighters[0]->position_x,
+        &fighters[0]->position_y,
+        &fighters[1]->position_x,
+        &fighters[1]->position_y);
     frame_counter = 0;
     *reinterpret_cast<int *>(unknown_08) = 0;
-    fighter_0c->attack_state.health = fighter_0c->attack_state.max_health;
+    fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
     info_manager->refresh_roster_state_471ec0();
     g_battle_phase_block->advance_scenario_script_page_458d10();
     dispatch_round_phase_34(0);
@@ -138,7 +138,7 @@ void BattleController::initialize_or_transition(MatchSetup *setup)
     g_round_counter = 0;
     phase_a0 = 3;
     transition = 0;
-    fighter_0c->terminal_delay = 3;
+    fighters[0]->terminal_delay = 3;
     g_battle_camera.follow_target();
 }
 

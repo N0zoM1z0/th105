@@ -1,4 +1,5 @@
 #include "battle/BattleScenes.hpp"
+#include "battle/BattleManagerBase.hpp"
 #include "input/InputSelection.hpp"
 #include "input/InputManager.hpp"
 #include "ui/select/UiSelectionState.hpp"
@@ -21,24 +22,17 @@ struct BattleNetworkUpdateSessionView {
 struct BattleNetworkUpdatePeer {
     virtual void slot00();virtual void update();
 };
-struct BattleNetworkUpdateRenderer {
-    virtual void slot00();virtual void slot04();virtual void slot08();
-    virtual int scene_phase();
-    unsigned char unknown_004[0x84];
-    int phase;
-};
-extern BattleNetworkUpdateRenderer *g_scene_renderer;
 
 int CBattleSV::update()
 {
     BattleNetworkUpdateSessionView *session=reinterpret_cast<BattleNetworkUpdateSessionView *>(get_network_session());
     if(session->disconnected())return 2;
-    if(!has_ui_selection_state_changed() && g_scene_renderer->phase!=5) {
+    if(!has_ui_selection_state_changed() && g_scene_renderer->battle_phase!=5) {
         reinterpret_cast<BattleNetworkUpdatePeer *>(battle_peer)->update();
         session->advance();
         if(session->transition_mode()!=3) {
             while(session->continue_transition()) {
-                switch(g_scene_renderer->scene_phase()) {
+                switch(g_scene_renderer->update_frame()) {
                 case 1:
                     reinterpret_cast<NetworkSessionState *>(session)->copy_session_field_6c8_if_unset();
                     return 8;
@@ -51,7 +45,7 @@ int CBattleSV::update()
         }
     } else {
         if(!session->sink)session->sink=session->pending_sink;
-        switch(g_scene_renderer->scene_phase()) {
+        switch(g_scene_renderer->update_frame()) {
         case 1:return 8;
         }
     }
@@ -62,12 +56,12 @@ int CBattleCL::update()
 {
     BattleNetworkUpdateSessionView *session=reinterpret_cast<BattleNetworkUpdateSessionView *>(get_network_session());
     if(session->disconnected())return 2;
-    if(!has_ui_selection_state_changed() && g_scene_renderer->phase!=5) {
+    if(!has_ui_selection_state_changed() && g_scene_renderer->battle_phase!=5) {
         reinterpret_cast<BattleNetworkUpdatePeer *>(battle_peer)->update();
         session->advance();
         if(session->transition_mode()!=3) {
             while(session->continue_transition()) {
-                switch(g_scene_renderer->scene_phase()) {
+                switch(g_scene_renderer->update_frame()) {
                 case 1:
                     reinterpret_cast<NetworkSessionState *>(session)->copy_session_field_6c8_if_unset();
                     return 9;
@@ -80,7 +74,7 @@ int CBattleCL::update()
         }
     } else {
         if(!session->sink)session->sink=session->pending_sink;
-        switch(g_scene_renderer->scene_phase()) {
+        switch(g_scene_renderer->update_frame()) {
         case 1:
             reinterpret_cast<CInputManager *>(get_combined_menu_input())->reset_counters();
             return 8;

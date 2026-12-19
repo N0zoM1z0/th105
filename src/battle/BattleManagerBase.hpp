@@ -17,7 +17,7 @@ struct CBattleManagerBase : ::Environment {
     virtual ~CBattleManagerBase();
     virtual void prepare_battle_setup(MatchSetup *setup) = 0;
     virtual void slot_08();
-    virtual int dispatch_battle_state_frame_472b20() = 0;
+    virtual int update_frame() = 0;
     virtual int run_pipeline_and_transition() = 0;
     virtual int run_reset_pipeline() = 0;
     virtual int run_full_pipeline() = 0;
@@ -34,20 +34,26 @@ struct CBattleManagerBase : ::Environment {
 
     unsigned frame_counter;
     int pending;
-    Character *fighter_0c;
-    Character *fighter_10;
+    Character *fighters[2];
     unsigned char reserved_14[0x18];
     CollisionList group_2c[2];
     CollisionList group_44[2];
     CollisionList group_5c[2];
+    unsigned char reserved_74[0x10];
+    // What update_frame returns while a menu is up: 0 keep playing, else
+    // the scene's exit code.
+    int scene_result;
+    // Selects the pipeline update_frame runs this frame (0..6).
+    int battle_phase;
 };
 
 extern CBattleManagerBase *g_scene_renderer;
 
-typedef char BattleManagerBaseSize[sizeof(CBattleManagerBase) == 0x74 ? 1 : -1];
+typedef char BattleManagerBaseSize[sizeof(CBattleManagerBase) == 0x8c ? 1 : -1];
 typedef char BattleManagerBaseCollisionOffsets[
     offsetof(CBattleManagerBase, group_2c) == 0x2c &&
     offsetof(CBattleManagerBase, group_44) == 0x44 &&
-    offsetof(CBattleManagerBase, group_5c) == 0x5c ? 1 : -1];
+    offsetof(CBattleManagerBase, group_5c) == 0x5c &&
+    offsetof(CBattleManagerBase, battle_phase) == 0x88 ? 1 : -1];
 
 } // namespace th105

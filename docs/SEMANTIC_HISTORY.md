@@ -1916,3 +1916,30 @@ hand-written renames must too.
 Oracles: 348 affected units replay exact. In the game nine callers of the
 HUD's virtuals (the battle pipelines, Story's post-update wrapper and
 `crush_spirit_orbs`) changed under LTCG; their units replay exact.
+
+### The battle manager base owns the fighter pair and the phase — 2026-12-19
+
+Seven views of `g_scene_renderer` (a `CBattleManagerBase *`) read the two
+fighters at +0x0C/+0x10, some by a variable index, the phase at +0x88 and
+vslot 3, and call vslot 14 (`render_battle`). Normal and Story both keep
++0x74..+0x8B the same way, so those words move into the base:
+`Character *fighters[2]`, `scene_result` (+0x84, what the frame update
+returns while a menu is up) and `battle_phase` (+0x88, which selects the
+pipeline the frame update runs). Vslot 3, `dispatch_battle_state_frame_472b20`,
+is `update_frame`; the network battle scenes call it once per received
+frame and switch on its result. `SceneRendererView`,
+`BattleSceneRendererView`, `BattleNetworkUpdateRenderer`,
+`SceneRendererFighterPairView`, `NormalSceneRendererProfileView`,
+`LocalPracticeSceneView`, `PracticeSceneView` and `WinQuoteOwnerView` are
+gone.
+
+Oracles: 51 affected units replay exact. In the game the two network
+battle updates and the Story HUD's `bind_fighters` changed under LTCG; their
+units replay exact.
+
+Runtime trace, build `ffe1c9ca`: the Reimu vs Marisa replay played to its
+end with 10,936 frames in common with the original's trace; one frame
+(round 5, frame 1425) differs only in the RNG index and three fields the
+next frame agrees on, a snapshot taken mid-update. The run used Wine with
+no PulseAudio and ALSA's `null` device: with every audio driver disabled
+TH105 reports that DirectSound failed and exits.

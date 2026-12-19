@@ -7,7 +7,7 @@ namespace th105 {
 int BattleController::dispatch_battle_state_frame_470940()
 {
     if (has_ui_selection_state_changed()) {
-        return result_84;
+        return scene_result;
     }
 
     if (is_menu_initial_press(1, 0, 0, 0)) {
@@ -24,10 +24,10 @@ int BattleController::dispatch_battle_state_frame_470940()
         BattleInputGate *input = get_player2_input();
         if (!input->poll_synchronized_input()) {
             do {
-                if (phase_88 == 0) {
+                if (battle_phase == 0) {
                     ++frame_counter;
                     run_phase_0_470940();
-                } else if (phase_88 == 5) {
+                } else if (battle_phase == 5) {
                     ++frame_counter;
                     run_phase_5_470940();
                 } else {
@@ -43,7 +43,7 @@ dispatch_once:
     int retries = 0;
     do {
         ++frame_counter;
-        switch (phase_88) {
+        switch (battle_phase) {
         case 0: return run_phase_0_470940();
         case 1: return run_phase_1_470940();
         case 2: return run_phase_2_470940();

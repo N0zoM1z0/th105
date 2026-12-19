@@ -16,32 +16,32 @@ void __fastcall reset_fighter_round_counters(Character *fighter);
 
 void CBattleManager::transition_slot_34(int phase)
 {
-    phase_88 = phase;
+    battle_phase = phase;
     switch (phase) {
     case 1:
-        reset_fighter_round_counters(fighter_0c);
-        reset_fighter_round_counters(fighter_10);
+        reset_fighter_round_counters(fighters[0]);
+        reset_fighter_round_counters(fighters[1]);
         g_info_manager->publish_transition_effect(
             static_cast<signed char>(transition_state_5b0()) + 10);
         if (transition_state_5b0() == 0)
             g_info_manager->publish_transition_effect_at(400.0f);
-        fighter_0c->attack_state.health = fighter_0c->attack_state.max_health;
-        fighter_10->attack_state.health = fighter_10->attack_state.max_health;
+        fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
+        fighters[1]->attack_state.health = fighters[1]->attack_state.max_health;
         break;
     case 2:
-        fighter_0c->byte_4ec = 0;
-        fighter_10->byte_4ec = 0;
+        fighters[0]->byte_4ec = 0;
+        fighters[1]->byte_4ec = 0;
         break;
     case 3:
-        fighter_0c->byte_4ec = fighter_0c->terminal_pending == 0;
-        fighter_10->byte_4ec = fighter_10->terminal_pending == 0;
+        fighters[0]->byte_4ec = fighters[0]->terminal_pending == 0;
+        fighters[1]->byte_4ec = fighters[1]->terminal_pending == 0;
         g_info_manager->publish_transition_effect(16);
         break;
     case 4:
-        if (fighter_0c->terminal_delay >= 2)
-            fighter_0c->byte_4ec = fighter_0c->terminal_pending == 0;
-        if (fighter_10->terminal_delay >= 2)
-            fighter_10->byte_4ec = fighter_10->terminal_pending == 0;
+        if (fighters[0]->terminal_delay >= 2)
+            fighters[0]->byte_4ec = fighters[0]->terminal_pending == 0;
+        if (fighters[1]->terminal_delay >= 2)
+            fighters[1]->byte_4ec = fighters[1]->terminal_pending == 0;
         g_info_manager->publish_transition_effect(17);
         break;
     case 5:

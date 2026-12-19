@@ -30,32 +30,32 @@ void __cdecl install_menu_object_thunk(void *object);
 
 void BattleController::dispatch_round_phase_34(int phase)
 {
-    phase_88 = phase;
+    battle_phase = phase;
     switch (phase) {
     case 0:
         outcome_band = 0;
         tally_second = 0;
         tally_third = 0;
         transition_flag = 0;
-        fighter_0c->attack_state.round_damage = 0;
+        fighters[0]->attack_state.round_damage = 0;
         break;
     case 1:
-        reinterpret_cast<FighterTransitionView *>(fighter_0c)
+        reinterpret_cast<FighterTransitionView *>(fighters[0])
             ->reset_transition_counters();
-        reinterpret_cast<FighterTransitionView *>(fighter_10)
+        reinterpret_cast<FighterTransitionView *>(fighters[1])
             ->reset_transition_counters();
         info_manager->publish_transition_effect(13);
         info_manager->publish_transition_effect_at(480.0f);
         break;
     case 2:
-        fighter_0c->byte_4ec = 0;
-        fighter_10->byte_4ec = 0;
+        fighters[0]->byte_4ec = 0;
+        fighters[1]->byte_4ec = 0;
         break;
     case 3:
-        fighter_0c->byte_4ec = fighter_0c->terminal_pending == 0;
-        fighter_10->byte_4ec = fighter_10->terminal_pending == 0;
+        fighters[0]->byte_4ec = fighters[0]->terminal_pending == 0;
+        fighters[1]->byte_4ec = fighters[1]->terminal_pending == 0;
         field_90 = 0;
-        if (fighter_10->terminal_pending != 0) {
+        if (fighters[1]->terminal_pending != 0) {
             field_90 = reinterpret_cast<ScenarioTransitionView *>(
                 g_battle_phase_block)->consume_transition_code();
             switch (static_cast<signed char>(field_90)) {
@@ -69,12 +69,12 @@ void BattleController::dispatch_round_phase_34(int phase)
                 info_manager->publish_transition_effect(17);
                 break;
             }
-        } else if (fighter_0c->terminal_pending != 0) {
+        } else if (fighters[0]->terminal_pending != 0) {
             info_manager->publish_transition_effect(22);
         }
         break;
     case 4:
-        if (fighter_0c->terminal_finalize == 0 &&
+        if (fighters[0]->terminal_finalize == 0 &&
             g_battle_phase_block != 0 &&
             *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x594) <
                 *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x595)) {
@@ -83,7 +83,7 @@ void BattleController::dispatch_round_phase_34(int phase)
         info_manager->publish_transition_effect(17);
         break;
     case 5:
-        if (fighter_0c->terminal_finalize != 0) {
+        if (fighters[0]->terminal_finalize != 0) {
             if (g_battle_stage == 6) {
                 dispatch_round_phase_34(6);
                 break;

@@ -1,4 +1,5 @@
 #include "AnimationSequenceVirtuals.hpp"
+#include "battle/BattleManagerBase.hpp"
 
 #include "battle/collision/Collision.hpp"
 
@@ -8,9 +9,7 @@ struct OpaqueWaveHandleService {
     unsigned char opaque_00[0x68];
     void dispatch_wave_handle(unsigned handle);
 };
-struct SceneRendererView;
 extern OpaqueWaveHandleService g_wave_handle_service;
-extern SceneRendererView *g_scene_renderer;
 
 
 

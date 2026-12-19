@@ -22,10 +22,10 @@ struct CMenuPracticeDispatchView {
 
 void __cdecl install_menu_object(void *object);
 void __cdecl dispatch_indexed_event(unsigned event_id);
-int CBattleManager::dispatch_battle_state_frame_472b20()
+int CBattleManager::update_frame()
 {
     if (has_ui_selection_state_changed())
-        return state_84;
+        return scene_result;
 
     if (get_network_session() != 0) {
         if (is_menu_initial_press(1, false, false, false)) {
@@ -55,7 +55,7 @@ int CBattleManager::dispatch_battle_state_frame_472b20()
     }
 
     ++frame_counter;
-    switch (phase_88) {
+    switch (battle_phase) {
     case 0: return run_pipeline_and_transition();
     case 1: return run_reset_pipeline();
     case 2: return run_full_pipeline();

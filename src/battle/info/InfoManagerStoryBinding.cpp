@@ -1,13 +1,12 @@
 #include "characters/Character.hpp"
+#include "battle/BattleManagerBase.hpp"
 #include "battle/info/InfoManager.hpp"
 namespace th105 {
 class Character;
-struct SceneRendererFighterPairView { unsigned char reserved_000[0x0c]; Character *fighters_0c[2]; };
-extern SceneRendererFighterPairView *g_scene_renderer;
 void CInfoManagerStory::refresh_roster_state_471ec0()
 {
     unsigned char *self = reinterpret_cast<unsigned char *>(this);
-    Character *fighter = g_scene_renderer->fighters_0c[1];
+    Character *fighter = g_scene_renderer->fighters[1];
     short_records[1].bind_46a620(&combo, fighter);
     *reinterpret_cast<void **>(self + 0x480) = reinterpret_cast<unsigned char *>(fighter) + 0x33c;
     record_590.attach_story_fighter(fighter);
@@ -21,7 +20,7 @@ void CInfoManagerStory::bind_fighters()
         self + 0x08)->release_all_tracked_objects();
     Character *fighters[2];
     for (int i = 0; i < 2; ++i) {
-        fighters[i] = g_scene_renderer->fighters_0c[i];
+        fighters[i] = g_scene_renderer->fighters[i];
         short_records[i].bind_46a620(&combo, fighters[i]);
         *reinterpret_cast<void **>(self + 0x47c + i * 4) = reinterpret_cast<unsigned char *>(fighters[i]) + 0x33c;
     }

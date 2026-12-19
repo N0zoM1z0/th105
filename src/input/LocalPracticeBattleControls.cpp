@@ -1,4 +1,5 @@
 #include "battle/BattleController.hpp"
+#include "battle/BattleManagerBase.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/PairEmbeddedMode.hpp"
@@ -9,11 +10,7 @@ CNetworkBase *get_network_session();
 struct LocalPracticeSettingsView {
     int unknown_00,restore,mode_lock;
 };
-struct LocalPracticeSceneView {
-    unsigned char unknown_00[0x0c];
-    Character *first,*second;
-};
-extern LocalPracticeSceneView *g_scene_renderer;
+
 extern short g_weather_timer;
 extern int g_weather;
 
@@ -41,23 +38,23 @@ void BattleInputGate::update_local_practice_battle_controls_427190()
     if(get_game_mode()==GAME_MODE_VS_PLAYER ||
        get_game_mode()==GAME_MODE_NETWORK_SERVER ||
        get_game_mode()==GAME_MODE_PRACTICE) {
-        if(is_state_13c_in_32_95(g_scene_renderer->first) ||
-           is_state_13c_in_32_95(g_scene_renderer->second))
+        if(is_state_13c_in_32_95(g_scene_renderer->fighters[0]) ||
+           is_state_13c_in_32_95(g_scene_renderer->fighters[1]))
             return;
         if(is_menu_initial_press(61,0,0,0)) {
             int count=5;
             do {
-                g_scene_renderer->first->advance_fighter_sequence_55c();
-                g_scene_renderer->second->advance_fighter_sequence_55c();
+                g_scene_renderer->fighters[0]->advance_fighter_sequence_55c();
+                g_scene_renderer->fighters[1]->advance_fighter_sequence_55c();
             }while(--count!=0);
-            g_scene_renderer->first->spell_deck.set_sequence_mode(1);
-            g_scene_renderer->second->spell_deck.set_sequence_mode(1);
+            g_scene_renderer->fighters[0]->spell_deck.set_sequence_mode(1);
+            g_scene_renderer->fighters[1]->spell_deck.set_sequence_mode(1);
         }
         if(is_menu_initial_press(60,0,0,0)) {
             int count=5;
             do {
-                g_scene_renderer->first->prepare_next_spell_sequence_entry();
-                g_scene_renderer->second->prepare_next_spell_sequence_entry();
+                g_scene_renderer->fighters[0]->prepare_next_spell_sequence_entry();
+                g_scene_renderer->fighters[1]->prepare_next_spell_sequence_entry();
             }while(--count!=0);
         }
     }
