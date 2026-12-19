@@ -11,8 +11,8 @@ void AnimationObject::render_main()
 
     prepare_render_transform();
 
-    AnimationRenderFrameView *const frame = static_cast<AnimationRenderFrameView *>(render_frame);
-    switch (frame->render_mode) {
+    th105::FrameData *const frame = render_frame;
+    switch (static_cast<signed char>(frame->tag)) {
     case 0:
         g_render_mode_manager.set_blend_mode(1);
         sprite.set_color(color);
@@ -22,8 +22,8 @@ void AnimationObject::render_main()
         sprite.set_color(color);
         break;
     case 2:
-        g_render_mode_manager.set_blend_mode(frame->mode_values[0]);
-        sprite.set_color(frame->mode_values[1]);
+        g_render_mode_manager.set_blend_mode(frame->optional_mode_payload->blend_mode);
+        sprite.set_color(frame->optional_mode_payload->color);
         sprite.multiply_color(color);
         break;
     default:

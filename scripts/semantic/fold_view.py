@@ -39,6 +39,8 @@ FIGHTERS = set('Reimu Marisa Sakuya Alice Patchouli Youmu Remilia Yuyuko Yukari 
                'Komachi Aya Iku Tenshi'.split())
 # Global classes: the fighters and their object classes.
 ROSTER = FIGHTERS | {f'{n}Object' for n in FIGHTERS}
+# Classes outside namespace th105 that a view can fold into.
+GLOBAL_OWNERS = ROSTER | {'AttackObject', 'AnimationObject', 'AnimationObjectBase', 'CharacterObject'}
 FILLER = re.compile(r'^(unknown|pad|reserved|opaque|gap|storage|raw)_?')
 
 
@@ -84,7 +86,7 @@ def owner_members(owner: str):
     header = ('characters/RosterObjectPools.hpp' if owner.endswith('Object') and owner in ROSTER
               else 'characters/RosterFighters.hpp' if owner in ROSTER else 'characters/CharacterEx.hpp')
     probe.write_text(f'#include "{header}"\nint probe_size = sizeof(th105::{owner}) ;\n'
-                     if owner not in ROSTER else f'#include "{header}"\nint probe_size = sizeof({owner});\n')
+                     if owner not in GLOBAL_OWNERS else f'#include "{header}"\nint probe_size = sizeof({owner});\n')
     members, slots = parse_class(report(probe, owner), owner)
     expanded = []
     for offset, typ, name in members:
@@ -615,7 +617,7 @@ def main() -> int:
         owned = om and ((om.group(2) in ('Character', 'CharacterEx') and om.group(3))
                         or (om.group(2) in ('AttackObject', 'AnimationObject', 'AnimationObjectBase',
                                             'CharacterObject') and not om.group(3))
-                        or (om.group(2) == owner and (owner in ROSTER) != bool(om.group(3))))
+                        or (om.group(2) == owner and (owner in GLOBAL_OWNERS) != bool(om.group(3))))
         if owned:
             if om.group(1) != name:
                 renames[name] = om.group(1)
@@ -732,7 +734,7 @@ def main() -> int:
         elif re.fullmatch(r'\w+', renames.get(fn, '')):
             head = re.sub(r'%s::%s\b' % (owner, fn), f'{owner}::{renames[fn]}', head)
         chunk = head + brace + body
-        if owner in ROSTER:
+        if owner in GLOBAL_OWNERS:
             chunk = '} // namespace th105\n\n' + chunk + '\n\nnamespace th105 {'
         text = text[:s] + chunk + text[e:]
     # Macros written for the view's bodies get the same renames.
@@ -822,7 +824,7 @@ def main() -> int:
         if owner in ROSTER and needed not in text:
             text = text[:at] + f'#include "{needed}"\n' + text[at:]
             at = text.index('\n', at) + 1
-    if owner in ROSTER and 'using namespace th105;' not in text:
+    if owner in GLOBAL_OWNERS and 'using namespace th105;' not in text:
         text = text[:at] + '\nusing namespace th105;\n\n' + text[at:]
     elif 'characters/Character' not in text and 'RosterFighters' not in text:
         text = text[:at] + '#include "characters/CharacterEx.hpp"\n\n' + text[at:]
@@ -909,11 +911,11 @@ def main() -> int:
     # Bindings whose owner was a method of the view now name the owner class.
     link = ROOT / 'scripts/probe-game-link.py'
     ltext = link.read_text()
-    qualified = f'@{owner}@th105@@' if owner not in ROSTER else f'@{owner}@@'
+    qualified = f'@{owner}@th105@@' if owner not in GLOBAL_OWNERS else f'@{owner}@@'
     for name in defined:
         final = owner_names.get(name, name)
         pattern = r"(\?)%s@%s@th105@@([\w@$]*)" % (re.escape(name), re.escape(view))
-        if owner in ROSTER:
+        if owner in GLOBAL_OWNERS:
             ltext = re.sub(pattern + r"(?=')", lambda m: m.group(1) + final + qualified + m.group(2)
                            if not re.search(r'@\d', m.group(2)) else m.group(0), ltext)
         else:

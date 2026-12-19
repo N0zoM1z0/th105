@@ -1,35 +1,35 @@
-#include "AnimationSpriteFrame.hpp"
+#include "AttackObject.hpp"
 #include "SpriteTextureSetup.hpp"
 
-namespace th105 {
+using namespace th105;
 
-void AnimationSpriteFrameView::apply_current_frame()
+void AnimationObject::apply_current_frame()
 {
     int texture_height = static_cast<short>(render_frame->texture_height_bits);
     int texture_width = static_cast<short>(render_frame->texture_width_bits);
     int texture_y = static_cast<short>(render_frame->texture_y_bits);
     int texture_x = static_cast<short>(render_frame->texture_x_bits);
     unsigned texture = texture_handles->at(static_cast<short>(render_frame->texture_index_bits));
-    CSpriteEx *sprite = &sprite_state.sprite;
-    sprite->set_texture_options(
+    CSpriteEx *frame_sprite = &sprite;
+    frame_sprite->set_texture_options(
         texture, texture_x, texture_y, texture_width, texture_height, 0, 0);
-    sprite->reset_transform();
+    frame_sprite->reset_transform();
 
     switch (static_cast<signed char>(render_frame->tag)) {
     case 0:
-        sprite->scale_x(2.0f);
-        sprite->scale_y(2.0f);
+        frame_sprite->scale_x(2.0f);
+        frame_sprite->scale_y(2.0f);
         break;
 
     case 2: {
         FrameData *frame = render_frame;
-        sprite->scale_xyz_pivots(
+        frame_sprite->scale_xyz_pivots(
             frame->optional_mode_payload->shared_scale_08,
             frame->optional_mode_payload->shared_scale_0c,
             frame->optional_mode_payload->shared_scale_10,
             static_cast<short>(render_frame->pivot_x_bits),
             static_cast<short>(render_frame->pivot_y_bits), 0.0f);
-        sprite->rotate_xyz(
+        frame_sprite->rotate_xyz(
             frame->optional_mode_payload->scale_14,
             frame->optional_mode_payload->scale_18,
             frame->optional_mode_payload->scale_1c,
@@ -39,7 +39,5 @@ void AnimationSpriteFrameView::apply_current_frame()
     }
     }
 
-    sprite->commit_transform();
+    frame_sprite->commit_transform();
 }
-
-} // namespace th105

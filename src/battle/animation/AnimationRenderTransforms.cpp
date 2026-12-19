@@ -1,24 +1,12 @@
 #include "battle/animation/AttackObject.hpp"
 #include "battle/BattleRenderHelpers.hpp"
 
-namespace {
-
-struct AnimationRenderFrame {
-    unsigned char unknown_00[0x04];
-    short pivot_x_04;
-    short pivot_y_06;
-    unsigned char unknown_08[0x80];
-};
-
-} // namespace
-
 using namespace th105;
 
 void AnimationObject::prepare_render_transform()
 {
-    AnimationRenderFrame *const frame = static_cast<AnimationRenderFrame *>(render_frame);
-    const float &pivot_x = frame->pivot_x_04;
-    const float &pivot_y = frame->pivot_y_06;
+    const float &pivot_x = static_cast<short>(render_frame->pivot_x_bits);
+    const float &pivot_y = static_cast<short>(render_frame->pivot_y_bits);
 
     sprite.reset_transform();
     sprite.scale_x(static_cast<float>(facing));
@@ -59,9 +47,8 @@ void AnimationObject::render_to_battle_scene()
     if (!flag_005)
         return;
 
-    AnimationRenderFrame *const frame = static_cast<AnimationRenderFrame *>(render_frame);
-    const float &pivot_x = frame->pivot_x_04;
-    const float &pivot_y = frame->pivot_y_06;
+    const float &pivot_x = static_cast<short>(render_frame->pivot_x_bits);
+    const float &pivot_y = static_cast<short>(render_frame->pivot_y_bits);
 
     sprite.reset_transform();
     sprite.scale_x(static_cast<float>(facing));

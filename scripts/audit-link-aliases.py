@@ -69,7 +69,7 @@ REVIEWED = {
     '?render_debug_geometry@CollisionDebugObjectView@th105@@QAEXXZ':
         'only CharacterObjectManagerBaseRuntime::invoke_each calls it, through a member pointer, '
         'and discards the result',
-    '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ':
+    '?apply_current_frame@AnimationObject@@QAEXXZ':
         'the int only travels up apply_sequence_frame and set_sequence_frame to sequence slots '
         'that every caller declares void; nothing reads it',
 }

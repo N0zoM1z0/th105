@@ -1748,7 +1748,7 @@ LINK_ALIASES = (
     ('?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ',
      '?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ'),  # 0x00434F30
     ('?reset_for_new_record@YoumuObjectRecordState@th105@@QAEXXZ',
-     '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x00436760
+     '?apply_current_frame@AnimationObject@@QAEXXZ'),  # 0x00436760
     ('?g_battle_scene_renderer@th105@@3PAEA',
      '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
     # Concrete fighter and pooled object slots, followed by each manager's
@@ -1850,12 +1850,8 @@ LINK_ALIASES = (
      '?set_action@AnimationSequenceObjectView@th105@@QAEXF@Z'),  # 0x00435200
     ('?set_action_sequence@AnimationObject@@UAEXFH@Z',
      '?set_action_sequence@AnimationSequenceObjectView@th105@@QAEXFH@Z'),  # 0x00435220
-    ('?apply_current_frame@AnimationObject@@QAEXXZ',
-     '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x00436760
     ('?apply_current_frame@AnimationSequenceObjectView@th105@@QAEHXZ',
-     '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x00436760
-    ('?prepare_render_transform@CSelectObject@@UAEXXZ',
-     '?prepare_select_transform@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x0041FAD0
+     '?apply_current_frame@AnimationObject@@QAEXXZ'),  # 0x00436760
     ('?update_slot_28@InfoEffectObject@@UAEXXZ', '?update_65cb40@InfoEffectUpdateView@th105@@QAEXXZ'),
     ('?prepare_render_transform@InfoEffectObject@@UAEXXZ', '?transform@InfoEffectVisualView@th105@@QAEXXZ'),
     ('?initialize_effect_action@InfoEffectObject@@UAEXXZ', '?initialize_action@InfoEffectVisualView@th105@@QAEXXZ'),

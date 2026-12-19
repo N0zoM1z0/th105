@@ -19,8 +19,13 @@ struct PatGroupDequeView {
 };
 
 struct PatOptionalModePayload20 {
-    unsigned mode_00;
-    unsigned char bytes_04[4];
+    // Render state for frames drawn with mode 3: a blend mode (1-3) and an
+    // ARGB colour the loaders read byte by byte from the high end.
+    unsigned blend_mode;
+    union {
+        unsigned char bytes_04[4];
+        unsigned color;
+    };
     float shared_scale_08;
     float shared_scale_0c;
     float shared_scale_10;

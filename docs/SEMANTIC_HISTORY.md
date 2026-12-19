@@ -1575,3 +1575,21 @@ doll slot they stand for in `AliceObject::doll_index`, a `short` at +0x388
 now maps array members of peer views onto the owner's arrays, scans the
 pointee's own header for arrays, and types a peer-view local from its
 initializer. Affected units replay exact.
+
+### The frame on screen is a FrameData — 2026-12-19
+
+`AnimationObject::render_frame` (+0x150) is a `th105::FrameData *`: fighter
+and object sequences point it at a `PatRecord88`, effects at a plain
+`FrameData`. The render code reads the record's own fields instead of three
+local frame views: `pivot_x_bits`/`pivot_y_bits`, the render `tag`, and the
+optional payload's `blend_mode` and ARGB `color` (the loaders fill that
+colour byte by byte; `mode_00` was the blend mode). `render_main` keeps its
+frame local, which the target holds in `ebx`.
+
+`AnimationSpriteFrameView` is gone: `apply_current_frame` (0x00436760) is
+`AnimationObject`'s, and the select-screen transform (0x0041FAD0) is
+`CSelectObject::prepare_render_transform`, the override it was bound to.
+`fold_view.py` now folds into the global bases (`AnimationObject` and the
+rest) as well as the roster classes.
+
+Oracles: game bodies unchanged; 397 affected units replay exact.

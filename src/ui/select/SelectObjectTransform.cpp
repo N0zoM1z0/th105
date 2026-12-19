@@ -1,13 +1,11 @@
-#include "battle/animation/AnimationSpriteFrame.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
 
-namespace th105 {
-void AnimationSpriteFrameView::prepare_select_transform()
+// Character-select portraits: place the frame by its pivot, mirrored by facing.
+void CSelectObject::prepare_render_transform()
 {
     const float &pivot_x = static_cast<short>(render_frame->pivot_x_bits);
     const float &pivot_y = static_cast<short>(render_frame->pivot_y_bits);
-    sprite_state.sprite.reset_transform();
-    sprite_state.sprite.translate(
-        static_cast<float>(-sprite_state.facing) * pivot_x, -pivot_y, 0.0f);
-    sprite_state.sprite.translate(sprite_state.position_x, sprite_state.position_y, 0.0f);
-}
+    sprite.reset_transform();
+    sprite.translate(static_cast<float>(-facing) * pivot_x, -pivot_y, 0.0f);
+    sprite.translate(position_x, position_y, 0.0f);
 }

@@ -3,6 +3,7 @@
 #include "AnimationSpriteState.hpp"
 #include "AnimationAuxiliarySprite.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
+#include "PatResourceContracts.hpp"
 
 #include <stddef.h>
 #include <vector>
@@ -135,7 +136,8 @@ public:
     short field_14a;
     short frame_duration;
     short field_14e;
-    void *render_frame;
+    // The frame on screen: a pattern record of the current block.
+    th105::FrameData *render_frame;
     // Owned by replace_auxiliary_sprite45CD70:0x108, with CSpriteEx at zero.
     th105::AuxiliarySpriteRuntimeView *aux_sprite;
 };

@@ -151,9 +151,9 @@ void Character::load_pat_data_and_palette_resources()
                 short mode;
                 read_file_buffer(file.reader, &mode, 2);
                 switch (mode) {
-                case 0: frame.optional_mode_payload->mode_00 = 1; break;
-                case 1: frame.optional_mode_payload->mode_00 = 2; break;
-                case 2: frame.optional_mode_payload->mode_00 = 3; break;
+                case 0: frame.optional_mode_payload->blend_mode = 1; break;
+                case 1: frame.optional_mode_payload->blend_mode = 2; break;
+                case 2: frame.optional_mode_payload->blend_mode = 3; break;
                 }
                 read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[3], 1);
                 read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[2], 1);

@@ -20811,7 +20811,7 @@ notes = "Shared AnimationObject current-frame sprite application436760. Actual c
 
 [[units.cross-v106a-animation-sprite-frame.functions]]
 address = "0x00436760"
-symbol_base = "?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ"
+symbol_base = "AnimationObject_apply_current_frame"
 rel32_targets = [
   "?at@?$vector@IV?$allocator@I@std@@@std@@QAEAAII@Z=0x0040C100",
   "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
@@ -26060,7 +26060,7 @@ notes = "Current41FAD0 SelectObject transform: rounded signed frame pivots, rese
 
 [[units.exact-first-select-object-transform.functions]]
 address = "0x0041FAD0"
-symbol_base = "?prepare_select_transform@AnimationSpriteFrameView@th105@@QAEXXZ"
+symbol_base = "?prepare_render_transform@CSelectObject@@UAEXXZ"
 rel32_targets = [
  "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
  "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0",
