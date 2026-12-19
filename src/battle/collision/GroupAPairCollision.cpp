@@ -2,61 +2,36 @@
 #include "battle/collision/Collision.hpp"
 #include <stddef.h>
 namespace th105 {
-namespace {
-// Pointer-only view; exact geometry preparation establishes both five-box
-// groups and the actual descriptor-storage/primary-box interval.
-struct PreparedPairView {
- unsigned char prefix[0x1af];
- signed char count_a, count_b;
- unsigned char alignment[3];
- CollisionAabb boxes_b[5];
- CollisionAabb boxes_a[5];
- ShapeWords shapes_a[5];
- ShapeWords shapes_b[5];
- CollisionAabb primary_box;
- ShapeWords *descriptors_a[5];
- ShapeWords *descriptors_b[5];
-};
-typedef char PairCountA[offsetof(PreparedPairView,count_a)==0x1af?1:-1];
-typedef char PairCountB[offsetof(PreparedPairView,count_b)==0x1b0?1:-1];
-typedef char PairBoxesA[offsetof(PreparedPairView,boxes_a)==0x204?1:-1];
-typedef char PairBoxesB[offsetof(PreparedPairView,boxes_b)==0x1b4?1:-1];
-typedef char PairDescriptorsA[offsetof(PreparedPairView,descriptors_a)==0x304?1:-1];
-typedef char PairDescriptorsB[offsetof(PreparedPairView,descriptors_b)==0x318?1:-1];
-PreparedPairView *prepared(::AttackObject *object)
-{ return reinterpret_cast<PreparedPairView *>(object); }
-}
-
 int CBattleManagerBase::test_group_a_against_group_b(
     ::AttackObject *first,
     ::AttackObject *second)
 {
-    const signed char &second_count = prepared(second)->count_b;
+    const signed char &second_count = second->attack_state.hurt_box_count;
     int result = 0;
-    for (signed char first_index = 0; first_index < prepared(first)->count_a; ++first_index) {
-        if (prepared(first)->descriptors_a[first_index] != 0) {
+    for (signed char first_index = 0; first_index < first->attack_state.attack_box_count; ++first_index) {
+        if (first->attack_state.attack_box_shape_ptrs[first_index] != 0) {
             for (signed char second_index = 0; second_index < second_count; ++second_index) {
                 ShapeWords *second_descriptor =
-                    prepared(second)->descriptors_b[second_index];
+                    second->attack_state.hurt_box_shape_ptrs[second_index];
                 if (second_descriptor != 0)
                     result |= test_descriptor_shapes_overlap(
-                        (&prepared(first)->boxes_a[first_index]), prepared(first)->descriptors_a[first_index],
-                        (&prepared(second)->boxes_b[second_index]), second_descriptor);
+                        (&first->attack_state.attack_boxes[first_index]), first->attack_state.attack_box_shape_ptrs[first_index],
+                        (&second->attack_state.hurt_boxes[second_index]), second_descriptor);
                 else
                     result |= test_aabb_against_descriptor_shape(
-                        (&prepared(first)->boxes_a[first_index]), prepared(first)->descriptors_a[first_index], (&prepared(second)->boxes_b[second_index]));
+                        (&first->attack_state.attack_boxes[first_index]), first->attack_state.attack_box_shape_ptrs[first_index], (&second->attack_state.hurt_boxes[second_index]));
             }
         } else {
             for (signed char second_index = 0; second_index < second_count; ++second_index) {
                 ShapeWords *second_descriptor =
-                    prepared(second)->descriptors_b[second_index];
+                    second->attack_state.hurt_box_shape_ptrs[second_index];
                 int hit;
                 if (second_descriptor != 0) {
                     hit = test_aabb_against_descriptor_shape(
-                        (&prepared(second)->boxes_b[second_index]), second_descriptor, (&prepared(first)->boxes_a[first_index]));
+                        (&second->attack_state.hurt_boxes[second_index]), second_descriptor, (&first->attack_state.attack_boxes[first_index]));
                 } else {
-                    CollisionAabb *second_box = (&prepared(second)->boxes_b[second_index]);
-                    CollisionAabb *first_box = (&prepared(first)->boxes_a[first_index]);
+                    LocalAabb *second_box = (&second->attack_state.hurt_boxes[second_index]);
+                    LocalAabb *first_box = (&first->attack_state.attack_boxes[first_index]);
                     unsigned overlap = static_cast<unsigned>(second_box->top) - first_box->bottom;
                     overlap &= static_cast<unsigned>(first_box->top) - second_box->bottom;
                     overlap &= static_cast<unsigned>(first_box->left) - second_box->right;

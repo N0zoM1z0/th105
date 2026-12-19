@@ -13,8 +13,8 @@ void CBattleManagerBase::reset_collision_extents()
 }
 
 void CBattleManagerBase::accumulate_collision_extents(
-    const CollisionAabb *first,
-    const CollisionAabb *second)
+    const LocalAabb *first,
+    const LocalAabb *second)
 {
     // X endpoints may arrive reversed; narrow the running intersection with
     // the lesser and greater endpoint of each box in turn.

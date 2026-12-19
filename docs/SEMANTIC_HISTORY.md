@@ -2831,3 +2831,12 @@ owned-manager view's slot 2 for `object_manager->release_all()`, the
 outcome code's fighter view for the virtual `set_action`, and BG04's
 camera view for `g_battle_camera.offset_x`. 7 affected units replay
 exact and the game's code is identical.
+
+### One box type — 2026-12-19
+
+`CollisionAabb` and `LocalAabb` were the same 16-byte integer box under
+two names; the collision geometry uses `LocalAabb` throughout now. The
+group A/B pair tests read the attack state's boxes, shape pointers and
+counts directly instead of through `PreparedPairView` and
+`PreparedGroupBView`. 243 affected units replay exact and the game's code
+is identical to the previous build.

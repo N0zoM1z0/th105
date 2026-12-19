@@ -3,11 +3,11 @@
 namespace th105 {
 
 void CBattleManagerBase::accumulate_descriptor_extents(
-    const CollisionAabb *first,
+    const LocalAabb *first,
     const ShapeWords *descriptor,
-    const CollisionAabb *second)
+    const LocalAabb *second)
 {
-    CollisionAabb local;
+    LocalAabb local;
     local.left = first->left;
     local.right = first->right;
     local.top = descriptor->y0 + first->top;
@@ -16,13 +16,13 @@ void CBattleManagerBase::accumulate_descriptor_extents(
 }
 
 void CBattleManagerBase::accumulate_descriptor_pair_extents(
-    const CollisionAabb *first,
+    const LocalAabb *first,
     const ShapeWords *first_descriptor,
-    const CollisionAabb *second,
+    const LocalAabb *second,
     const ShapeWords *second_descriptor)
 {
-    CollisionAabb first_local;
-    CollisionAabb second_local;
+    LocalAabb first_local;
+    LocalAabb second_local;
     first_local.left = first->left;
     first_local.right = first->right;
     first_local.top = first_descriptor->y0 + first->top;
@@ -35,7 +35,7 @@ void CBattleManagerBase::accumulate_descriptor_pair_extents(
 }
 
 int CBattleManagerBase::test_descriptor_point_inside(
-    const CollisionAabb *aabb,
+    const LocalAabb *aabb,
     const ShapeWords *descriptor,
     int x,
     int y)
@@ -54,9 +54,9 @@ int CBattleManagerBase::test_descriptor_point_inside(
 }
 
 int CBattleManagerBase::test_aabb_against_descriptor_shape(
-    const CollisionAabb *first,
+    const LocalAabb *first,
     const ShapeWords *descriptor,
-    const CollisionAabb *second)
+    const LocalAabb *second)
 {
     // The native broad phase ANDs four 32-bit wrapped endpoint differences.
     // Unsigned arithmetic makes that wrapping explicit in C++.
@@ -91,9 +91,9 @@ int CBattleManagerBase::test_aabb_against_descriptor_shape(
 }
 
 int CBattleManagerBase::test_descriptor_shapes_overlap(
-    const CollisionAabb *first,
+    const LocalAabb *first,
     const ShapeWords *first_descriptor,
-    const CollisionAabb *second,
+    const LocalAabb *second,
     const ShapeWords *second_descriptor)
 {
     // Like the single-descriptor gate, combine wrapped endpoint differences.

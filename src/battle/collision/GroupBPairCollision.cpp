@@ -2,56 +2,38 @@
 #include "Collision.hpp"
 #include <stddef.h>
 namespace th105 {
-namespace {
-// Pointer-only prepared-geometry view; the group-B block has five physical
-// boxes before group A starts at204 and five descriptor pointers at318.
-struct PreparedGroupBView {
- unsigned char prefix[0x1b0];
- signed char count;
- unsigned char alignment[3];
- CollisionAabb boxes[5];
- unsigned char gap_204[0x114];
- ShapeWords *descriptors[5];
-};
-typedef char GroupBCountOffset[offsetof(PreparedGroupBView, count) == 0x1b0 ? 1 : -1];
-typedef char GroupBBoxesOffset[offsetof(PreparedGroupBView, boxes) == 0x1b4 ? 1 : -1];
-typedef char GroupBDescriptorsOffset[offsetof(PreparedGroupBView, descriptors) == 0x318 ? 1 : -1];
-PreparedGroupBView *group_b(::AttackObject *object)
-{ return reinterpret_cast<PreparedGroupBView *>(object); }
-}
-
 int CBattleManagerBase::test_group_b_against_group_b(
     ::AttackObject *first,
     ::AttackObject *second)
 {
-    const signed char &second_count = group_b(second)->count;
+    const signed char &second_count = second->attack_state.hurt_box_count;
     int result = 0;
-    for (signed char first_index = 0; first_index < group_b(first)->count; ++first_index) {
-        if (group_b(first)->descriptors[first_index] != 0) {
+    for (signed char first_index = 0; first_index < first->attack_state.hurt_box_count; ++first_index) {
+        if (first->attack_state.hurt_box_shape_ptrs[first_index] != 0) {
             for (signed char second_index = 0; second_index < second_count; ++second_index) {
                 ShapeWords *second_descriptor =
-                    group_b(second)->descriptors[second_index];
+                    second->attack_state.hurt_box_shape_ptrs[second_index];
                 if (second_descriptor != 0)
                     result |= test_descriptor_shapes_overlap(
-                        (&group_b(first)->boxes[first_index]), group_b(first)->descriptors[first_index],
-                        (&group_b(second)->boxes[second_index]), second_descriptor);
+                        (&first->attack_state.hurt_boxes[first_index]), first->attack_state.hurt_box_shape_ptrs[first_index],
+                        (&second->attack_state.hurt_boxes[second_index]), second_descriptor);
                 else
                     result |= test_aabb_against_descriptor_shape(
-                        (&group_b(first)->boxes[first_index]), group_b(first)->descriptors[first_index],
-                        (&group_b(second)->boxes[second_index]));
+                        (&first->attack_state.hurt_boxes[first_index]), first->attack_state.hurt_box_shape_ptrs[first_index],
+                        (&second->attack_state.hurt_boxes[second_index]));
             }
         } else {
             for (signed char second_index = 0; second_index < second_count; ++second_index) {
                 ShapeWords *second_descriptor =
-                    group_b(second)->descriptors[second_index];
+                    second->attack_state.hurt_box_shape_ptrs[second_index];
                 int hit;
                 if (second_descriptor != 0) {
                     hit = test_aabb_against_descriptor_shape(
-                        (&group_b(second)->boxes[second_index]), second_descriptor,
-                        (&group_b(first)->boxes[first_index]));
+                        (&second->attack_state.hurt_boxes[second_index]), second_descriptor,
+                        (&first->attack_state.hurt_boxes[first_index]));
                 } else {
-                    CollisionAabb *second_box = (&group_b(second)->boxes[second_index]);
-                    CollisionAabb *first_box = (&group_b(first)->boxes[first_index]);
+                    LocalAabb *second_box = (&second->attack_state.hurt_boxes[second_index]);
+                    LocalAabb *first_box = (&first->attack_state.hurt_boxes[first_index]);
                     unsigned overlap = static_cast<unsigned>(second_box->top) - first_box->bottom;
                     overlap &= static_cast<unsigned>(first_box->top) - second_box->bottom;
                     overlap &= static_cast<unsigned>(first_box->left) - second_box->right;

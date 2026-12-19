@@ -16,7 +16,6 @@ namespace th105 {
 
 class Character;
 struct ActorPosition;
-struct CollisionAabb;
 struct WorldAabb;
 
 void __fastcall release_owned_pointer_buffer(void *buffer);
@@ -62,13 +61,6 @@ struct ActorPosition {
     float y;
     unsigned char unknown_f4[0x10];
     signed char facing;
-};
-
-struct CollisionAabb {
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 

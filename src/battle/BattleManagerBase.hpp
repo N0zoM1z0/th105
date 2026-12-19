@@ -11,7 +11,6 @@ namespace th105 {
 class Character;
 struct MatchSetup;
 struct ActorPosition;
-struct CollisionAabb;
 struct LocalAabb;
 struct ShapeWords;
 struct WorldAabb;
@@ -50,7 +49,7 @@ struct CBattleManagerBase : ::Environment {
 
     // Collision resolution, run on the manager's lists each frame.
     void reset_collision_extents();
-    void accumulate_collision_extents(const CollisionAabb *first, const CollisionAabb *second);
+    void accumulate_collision_extents(const LocalAabb *first, const LocalAabb *second);
     void accumulate_float_collision_extents(
         WorldAabb *first,
         WorldAabb *second);
@@ -62,13 +61,13 @@ struct CBattleManagerBase : ::Environment {
         const LocalAabb *local,
         WorldAabb *world);
     void accumulate_descriptor_extents(
-        const struct CollisionAabb *first,
+        const LocalAabb *first,
         const struct ShapeWords *descriptor,
-        const struct CollisionAabb *second);
+        const LocalAabb *second);
     void accumulate_descriptor_pair_extents(
-        const struct CollisionAabb *first,
+        const LocalAabb *first,
         const struct ShapeWords *first_descriptor,
-        const struct CollisionAabb *second,
+        const LocalAabb *second,
         const struct ShapeWords *second_descriptor);
     bool try_frame_flag_pair_outcome(
         ::AttackObject *candidate,
@@ -78,18 +77,18 @@ struct CBattleManagerBase : ::Environment {
         Character *fighter);
     void emit_effect_at_collision_center(short effect_code, unsigned char direction);
     int test_descriptor_point_inside(
-        const struct CollisionAabb *aabb,
+        const LocalAabb *aabb,
         const struct ShapeWords *descriptor,
         int x,
         int y);
     int test_aabb_against_descriptor_shape(
-        const struct CollisionAabb *first,
+        const LocalAabb *first,
         const struct ShapeWords *descriptor,
-        const struct CollisionAabb *second);
+        const LocalAabb *second);
     int test_descriptor_shapes_overlap(
-        const struct CollisionAabb *first,
+        const LocalAabb *first,
         const struct ShapeWords *first_descriptor,
-        const struct CollisionAabb *second,
+        const LocalAabb *second,
         const struct ShapeWords *second_descriptor);
     int test_group_a_against_primary_box(
         ::AttackObject *first,

@@ -4,9 +4,9 @@ namespace th105 {
 
 namespace {
 
-CollisionAabb *prepared_box(::AttackObject *object, int base, signed char index)
+LocalAabb *prepared_box(::AttackObject *object, int base, signed char index)
 {
-    return reinterpret_cast<CollisionAabb *>(
+    return reinterpret_cast<LocalAabb *>(
         reinterpret_cast<unsigned char *>(object) + base + index * 0x10);
 }
 
@@ -19,9 +19,9 @@ ShapeWords *prepared_descriptor(
         reinterpret_cast<unsigned char *>(object) + base)[index];
 }
 
-CollisionAabb *primary_box(::AttackObject *object)
+LocalAabb *primary_box(::AttackObject *object)
 {
-    return *reinterpret_cast<CollisionAabb **>(
+    return *reinterpret_cast<LocalAabb **>(
         reinterpret_cast<unsigned char *>(object) + 0x32c);
 }
 
@@ -44,13 +44,13 @@ int CBattleManagerBase::test_group_a_against_primary_box(
         ShapeWords *descriptor = prepared_descriptor(first, 0x304, index);
 
         if (descriptor != 0) {
-            CollisionAabb *aabb = prepared_box(first, 0x204, index);
+            LocalAabb *aabb = prepared_box(first, 0x204, index);
             const int shaped_hit = test_aabb_against_descriptor_shape(
                 aabb, descriptor, primary_box(second));
             result |= shaped_hit;
         } else {
-            CollisionAabb *const primary = primary_box(second);
-            CollisionAabb *aabb = prepared_box(first, 0x204, index);
+            LocalAabb *const primary = primary_box(second);
+            LocalAabb *aabb = prepared_box(first, 0x204, index);
             int hit;
             unsigned overlap = static_cast<unsigned>(primary->top) - aabb->bottom;
             overlap &= static_cast<unsigned>(aabb->top) - primary->bottom;
