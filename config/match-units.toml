@@ -14710,7 +14710,7 @@ link_data_targets = [
   "__imp__wsprintfA=__imp__wsprintfA",
   "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA",
   "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA",
-  "?g_texture_palette@th105@@3VPaletteDataView@1@A=?g_texture_palette@th105@@3VPaletteDataView@1@A",
+  "?g_texture_palette@th105@@3VPaletteData@1@A=?g_texture_palette@th105@@3VPaletteData@1@A",
   "__imp__CreateFileA@28=__imp__CreateFileA@28",
   "__imp__SetFilePointer@16=__imp__SetFilePointer@16",
   "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
@@ -18487,7 +18487,7 @@ dir32_targets = ["??_7CBitmapData@@6B@=??_7CBitmapData@@6B@"]
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x0041ABD0"
-symbol_base = "?copy_from@CBitmapData@@UAEXPBUCBitmapSourceView@th105@@@Z"
+symbol_base = "?copy_from@CBitmapData@@UAEXPBUBitmapSource@th105@@@Z"
 rel32_targets = ["??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30"]
 
 
@@ -18765,16 +18765,16 @@ rel32_targets = [
 
 [units.gpt-web-csv-reader-lifetime]
 kind = "probe"
-source = "src/assets/CsvReaderLifetime.cpp"
-object = "build/match-units/GptWeb_CsvReaderLifetime.obj"
+source = "src/config/DefaultDeckLoader.cpp"
+object = "build/match-units/GptWeb_CsvContextDestructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Target EH cleanup proves a real non-throwing CsvReader destructor entry at 0x0042E980 which tail-enters clear_rows 0x0040FDB0. The 0x30 lifetime facade intentionally keeps the already-proved native container members opaque so C++ emits the source-level destructor call rather than recursively destroying a duplicate native view."
+notes = "The compiler-generated CsvContext destructor (0x0042E980): EH cleanups call this out-of-line copy, which tail-enters the rows deque _Tidy (0x0040FDB0). Its COMDAT is emitted by the deck loader TU."
 
 [[units.gpt-web-csv-reader-lifetime.functions]]
 address = "0x0042E980"
-symbol_base = "??1CsvReaderLifetimeView@th105@@QAE@XZ"
-rel32_targets = ["?clear_rows@CsvReaderLifetimeView@th105@@QAEXXZ=0x0040FDB0"]
+symbol_base = "??1CsvContext@th105@@QAE@XZ"
+rel32_targets = ["?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ=0x0040FDB0"]
 
 [units.cross-v106a-application-startup-options]
 kind = "probe"
@@ -22235,7 +22235,7 @@ notes = "Complete JP1.06a CSelect::CSelect (0x004231A0), canonical exact 4247/42
 [[units.exact-first-select-constructor.functions]]
 address = "0x004231A0"
 symbol_base = "??0CSelect@th105@@QAE@XZ"
-rel32_targets = ["??0CDesignBase@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1CSprite@@UAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@PaletteDecodeMode@th105@@QAE_NPBDPAVPaletteDataView@2@E@Z=0x00408F70", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXUDesignTextureHandle@th105@@HHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80", "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090", "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0", "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20"]
+rel32_targets = ["??0CDesignBase@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1CSprite@@UAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@PaletteDecodeMode@th105@@QAE_NPBDPAVPaletteData@2@E@Z=0x00408F70", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXUDesignTextureHandle@th105@@HHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80", "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090", "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0", "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20"]
 dir32_targets = ["??_7CSprite@@6B@=_select_sprite_vtable_anchor", "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback", "??0CSprite@@QAE@XZ=??0UiSprite94@th105@@QAE@XZ", "__real@4040000000000000=_select_ctor_double_32", "__real@4020000000000000=_select_ctor_double_8", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA"]
 
 [units.exact-first-reimu-action-initialization]
@@ -24381,7 +24381,7 @@ rel32_targets = [
   "?erase@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@2@V32@0@Z=0x00461320",
   "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
   "?insert@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHPAUPatGroup@th105@@@2@@Z=0x004606E0",
-  "?load_palette@PaletteDecodeMode@th105@@QAE_NPBDPAVPaletteDataView@2@E@Z=0x00408F70",
+  "?load_palette@PaletteDecodeMode@th105@@QAE_NPBDPAVPaletteData@2@E@Z=0x00408F70",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
   "@__security_check_cookie@4=0x00689D25",
@@ -26159,7 +26159,7 @@ notes = "Full845-byte CSelect normal destructor canonical exact through actual p
 [[units.exact-first-select-destructor.functions]]
 address = "0x00424260"
 symbol_base = "??1CSelect@th105@@UAE@XZ"
-rel32_targets = ["?_Tidy@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@IAEXXZ=0x00420A80", "??1CInputManager@@UAE@XZ=0x00409D50", "??0CDesignBase@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1UiSprite94@th105@@QAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@PaletteDecodeMode@th105@@QAE_NPBDPAVPaletteDataView@2@E@Z=0x00408F70", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80", "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090", "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0", "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??3@YAXPAX@Z=0x006898EA", "??1CSprite@@UAE@XZ=0x0040AD50"]
+rel32_targets = ["?_Tidy@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@IAEXXZ=0x00420A80", "??1CInputManager@@UAE@XZ=0x00409D50", "??0CDesignBase@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1UiSprite94@th105@@QAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@PaletteDecodeMode@th105@@QAE_NPBDPAVPaletteData@2@E@Z=0x00408F70", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80", "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090", "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0", "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??3@YAXPAX@Z=0x006898EA", "??1CSprite@@UAE@XZ=0x0040AD50"]
 dir32_targets = ["_title_color_vtable_anchor=_title_color_vtable_anchor_external", "__ehhandler$??1CSelect@th105@@UAE@XZ=_select_destructor_eh", "___security_cookie=___security_cookie", "??_7CSelect@th105@@6B@=??_7CSelect@th105@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback"]
 
 [units.exact-first-replay-storage-constructor]
@@ -28069,13 +28069,13 @@ notes = "Actual initializer/listener/critical-section CIL context; real named D3
 address = "0x00417FF0"
 symbol_base = "?initialize@BattleBaseEffect@th105@@QAE_NPBXI@Z"
 rel32_targets = [
-  "?register_reset_listener@D3DBackendListenerRuntimeView@th105@@QAEXPAUDeviceResetListener@2@@Z=0x00414CB0",
+  "?register_reset_listener@D3DBackend@th105@@QAEXPAUDeviceResetListener@2@@Z=0x00414CB0",
   "_D3DXCreateEffect@36=0x006898A2",
 ]
 
 [[units.exact-first-battle-base-effect-initialize-linked.functions]]
 address = "0x00414CB0"
-symbol_base = "?register_reset_listener@D3DBackendListenerRuntimeView@th105@@QAEXPAUDeviceResetListener@2@@Z"
+symbol_base = "?register_reset_listener@D3DBackend@th105@@QAEXPAUDeviceResetListener@2@@Z"
 private_from = { caller = "0x00417FF0", site = "0x00418006" }
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
@@ -29163,7 +29163,7 @@ link_runtime_data = ["___security_cookie"]
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/design/CNumberNativeProviders.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/design/DesignRenderNativeProviders.cpp"]
 include_dirs = ["src/ui"]
 notes = "Real reader/bitmap/design context with native background, number, scenario-owner and rectangle allocator/cleanup providers. The rectangle fill is visible to LTCG with a public cdecl entry. The CSV loader witnesses the private parser entry, including its switch payload and cleanup EH. The exact bitmap loader witnesses the private uploader and both of its switch tables and index maps."
-link_data_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__wsprintfA=__imp__wsprintfA", "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA", "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA", "?g_texture_palette@th105@@3VPaletteDataView@1@A=?g_texture_palette@th105@@3VPaletteDataView@1@A", "__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__SetFilePointer@16=__imp__SetFilePointer@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA", "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_device_base", "__imp__ReadFile@20=__imp__ReadFile@20", "__imp__CloseHandle@4=__imp__CloseHandle@4"]
+link_data_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__wsprintfA=__imp__wsprintfA", "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA", "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA", "?g_texture_palette@th105@@3VPaletteData@1@A=?g_texture_palette@th105@@3VPaletteData@1@A", "__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__SetFilePointer@16=__imp__SetFilePointer@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA", "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_device_base", "__imp__ReadFile@20=__imp__ReadFile@20", "__imp__CloseHandle@4=__imp__CloseHandle@4"]
 preserve_public_members = ["?clear_commands@CScript@@QAEXXZ", "?case_insensitive_crc32@th105@@YAIPBEH@Z", "?mt19937_seed_u32@th105@@YAXI@Z", "??1ScopedTextureManagerLock@th105@@QAE@XZ", "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z"]
 
 link_literals = [
@@ -29370,12 +29370,12 @@ rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileR
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x00408F70"
-symbol_base = "?load_palette@PaletteDecodeMode@th105@@QAE_NPBDPAVPaletteDataView@2@E@Z"
-rel32_targets = ["?load_raw_palette@PaletteDataView@th105@@QAE_NPBD@Z=0x00419E80", "?load_bmp_palette@PaletteDataView@th105@@QAE_NPBDE@Z=0x00419A60", "_strcpy_s=0x0068AD95", "@__security_check_cookie@4=0x00689D25"]
+symbol_base = "?load_palette@PaletteDecodeMode@th105@@QAE_NPBDPAVPaletteData@2@E@Z"
+rel32_targets = ["?load_raw_palette@PaletteData@th105@@QAE_NPBD@Z=0x00419E80", "?load_bmp_palette@PaletteData@th105@@QAE_NPBDE@Z=0x00419A60", "_strcpy_s=0x0068AD95", "@__security_check_cookie@4=0x00689D25"]
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x00419A60"
-symbol_base = "?load_bmp_palette@PaletteDataView@th105@@QAE_NPBDE@Z"
+symbol_base = "?load_bmp_palette@PaletteData@th105@@QAE_NPBDE@Z"
 private_from = { caller = "0x00408F70", site = "0x00408FF6", through_exact_caller = true }
 alignment_sites = ["0x00419BAA", "0x00419D4A"]
 eh_cleanup = { handler = "0x006BDC9B", info = "0x006E430C" }
@@ -29383,7 +29383,7 @@ rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileR
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x00419E80"
-symbol_base = "?load_raw_palette@PaletteDataView@th105@@QAE_NPBD@Z"
+symbol_base = "?load_raw_palette@PaletteData@th105@@QAE_NPBD@Z"
 private_from = { caller = "0x00408F70", site = "0x00408FCD", through_exact_caller = true }
 eh_cleanup = { handler = "0x006BDC68", info = "0x006E42E0" }
 rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20", "??_U@YAPAXI@Z=0x00665B8A", "??3@YAXPAX@Z=0x006898EA", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
@@ -30758,7 +30758,7 @@ notes = "Complete142-byte renderer initialization through the actual RenderModeM
 [[units.exact-first-render-mode-initialize.functions]]
 address = "0x00401430"
 symbol_base = "?initialize_render_mode_manager@th105@@YA_NXZ"
-rel32_targets = ["?register_reset_listener@D3DBackendListenerRuntimeView@th105@@QAEXPAUDeviceResetListener@2@@Z=0x00414CB0"]
+rel32_targets = ["?register_reset_listener@D3DBackend@th105@@QAEXPAUDeviceResetListener@2@@Z=0x00414CB0"]
 
 [units.exact-first-render-mode-lost]
 kind = "probe"

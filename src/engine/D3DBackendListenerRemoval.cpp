@@ -5,7 +5,7 @@ namespace th105 {
 // Both native shutdown paths call this shared stack-argument entry.
 extern "C" __declspec(noinline) void __stdcall remove_reset_listener(DeviceResetListener *listener)
 {
-    D3DBackendListenerRuntimeView *backend = d3d_backend_listener_runtime();
+    D3DBackend *backend = &g_d3d_backend;
     backend->critical_section_000.enter();
     std::list<DeviceResetListener *>::iterator found =
         std::find(backend->reset_listeners.begin(), backend->reset_listeners.end(), listener);

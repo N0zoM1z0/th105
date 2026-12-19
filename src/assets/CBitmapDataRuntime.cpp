@@ -384,7 +384,7 @@ bool CBitmapData::load_png(const char *path)
 
 
 
-void CBitmapData::copy_from(const th105::CBitmapSourceView *source)
+void CBitmapData::copy_from(const th105::BitmapSource *source)
 {
     field_08 = source->field_00;
     field_0c = source->field_04;
@@ -409,7 +409,7 @@ void CBitmapData::copy_from(const th105::CBitmapSourceView *source)
 }
 
 typedef char CBitmapDataSize[sizeof(CBitmapData) == 0x20 ? 1 : -1];
-typedef char CBitmapSourceViewSize[
-    sizeof(th105::CBitmapSourceView) == 0x18 ? 1 : -1];
+typedef char BitmapSourceSize[
+    sizeof(th105::BitmapSource) == 0x18 ? 1 : -1];
 
 #include "CBitmapFileLoad.cpp"

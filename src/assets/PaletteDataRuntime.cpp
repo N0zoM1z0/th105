@@ -38,13 +38,13 @@ struct PaletteSourceColor {
     unsigned char reserved;
 };
 
-PaletteDataView::~PaletteDataView()
+PaletteData::~PaletteData()
 {
     if (data_04)
         ::operator delete(data_04);
 }
 
-bool PaletteDataView::load_bmp_palette(
+bool PaletteData::load_bmp_palette(
     const char *path,
     unsigned char output_format)
 {
@@ -97,7 +97,7 @@ bool PaletteDataView::load_bmp_palette(
     return true;
 }
 
-bool PaletteDataView::load_raw_palette(const char *path)
+bool PaletteData::load_raw_palette(const char *path)
 {
     FileReaderOwner file;
     if (!file.open(path))
@@ -119,7 +119,7 @@ bool PaletteDataView::load_raw_palette(const char *path)
     return true;
 }
 
-typedef char PaletteDataViewSize[sizeof(PaletteDataView) == 8 ? 1 : -1];
+typedef char PaletteDataViewSize[sizeof(PaletteData) == 8 ? 1 : -1];
 typedef char BitmapFileHeader14Size[sizeof(BitmapFileHeader14) == 14 ? 1 : -1];
 typedef char BitmapInfoHeader40Size[sizeof(BitmapInfoHeader40) == 40 ? 1 : -1];
 

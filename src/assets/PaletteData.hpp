@@ -2,9 +2,9 @@
 
 namespace th105 {
 
-class PaletteDataView {
+class PaletteData {
 public:
-    ~PaletteDataView();
+    ~PaletteData();
     bool load_bmp_palette(const char *path, unsigned char output_format);
     bool load_raw_palette(const char *path);
     const void *data() const { return data_04; }
@@ -17,11 +17,11 @@ private:
 
 struct PaletteDecodeMode {
     bool encoded;
-    bool load_palette(const char *path, PaletteDataView *palette, unsigned char format);
+    bool load_palette(const char *path, PaletteData *palette, unsigned char format);
 };
 
 typedef char PaletteDecodeModeSize[sizeof(PaletteDecodeMode) == 1 ? 1 : -1];
 extern PaletteDecodeMode g_bootstrap_mode;
-extern PaletteDataView g_texture_palette;
+extern PaletteData g_texture_palette;
 
 } // namespace th105

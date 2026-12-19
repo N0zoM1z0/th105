@@ -16,7 +16,7 @@ SLOTS = {
     "?load_bitmap@CBitmapData@@UAE_NPBD@Z": 0x00419FF0,
     "?load_png@CBitmapData@@UAE_NPBD@Z": 0x0041A910,
     "?load_from_file@CBitmapData@@UAE_NPBD@Z": 0x0041ACA0,
-    "?copy_from@CBitmapData@@UAEXPBUCBitmapSourceView@th105@@@Z": 0x0041ABD0,
+    "?copy_from@CBitmapData@@UAEXPBUBitmapSource@th105@@@Z": 0x0041ABD0,
 }
 
 

@@ -182,6 +182,8 @@ struct D3DBackend {
     D3DHResult cooperative_result;
     unsigned unknown_1a8;
     std::list<DeviceResetListener *> reset_listeners;
+
+    void register_reset_listener(DeviceResetListener *listener);
 };
 
 extern D3DBackend g_d3d_backend;

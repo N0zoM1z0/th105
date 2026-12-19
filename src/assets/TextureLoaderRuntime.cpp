@@ -10,6 +10,6 @@ namespace th105 {
 
 int g_bitmap_texture_levels = 1;
 int g_bitmap_texture_base_level;
-PaletteDataView g_texture_palette;
+PaletteData g_texture_palette;
 
 } // namespace th105

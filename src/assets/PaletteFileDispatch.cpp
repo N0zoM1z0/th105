@@ -2,7 +2,7 @@
 #include <cstring>
 
 namespace th105 {
-bool PaletteDecodeMode::load_palette(const char *path, PaletteDataView *palette, unsigned char format)
+bool PaletteDecodeMode::load_palette(const char *path, PaletteData *palette, unsigned char format)
 {
  if(encoded){
   char alternate[260];unsigned length=std::strlen(path);

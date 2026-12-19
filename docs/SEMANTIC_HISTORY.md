@@ -3067,3 +3067,18 @@ opponent's deck.
 
 Oracles: 504 affected units replay exact; 12 functions differ in the
 game under LTCG.
+
+### Small owners — 2026-12-19
+
+- The 5-byte function at 0x0042E980 is `CsvContext`'s compiler-generated
+  destructor, which EH cleanups call out of line (normal paths inline it
+  and call the rows deque's `_Tidy`). Its unit now compiles the deck
+  loader, whose TU emits the COMDAT; `CsvReaderLifetimeView` and its
+  file are gone.
+- `D3DBackend::register_reset_listener` (0x00414CB0) is the backend's own
+  member; `D3DBackendListenerRuntimeView` is gone.
+- `PaletteDataView` was the real palette type (`g_texture_palette`) and
+  is `PaletteData`; `CBitmapSourceView` is the `BitmapSource` description
+  that `CBitmapData::copy_from` reads.
+
+Oracles: 111 affected units replay exact; the game's code is identical.

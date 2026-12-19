@@ -6,7 +6,7 @@ namespace th105 {
 bool initialize_render_mode_manager()
 {
     g_render_mode_manager.device = g_d3d_backend.device_020;
-    d3d_backend_listener_runtime()->register_reset_listener(&g_render_mode_manager);
+    g_d3d_backend.register_reset_listener(&g_render_mode_manager);
     g_render_mode_manager.clear_color = 0;
     g_render_mode_manager.reset_flag = 0;
     g_render_mode_manager.state_2c = 0;

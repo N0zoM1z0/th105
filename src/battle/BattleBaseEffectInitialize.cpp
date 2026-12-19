@@ -18,7 +18,7 @@ bool BattleBaseEffect::initialize(const void *data, unsigned size)
 {
     if (effect_04 != 0)
         return false;
-    d3d_backend_listener_runtime()->register_reset_listener(this);
+    g_d3d_backend.register_reset_listener(this);
     return D3DXCreateEffect(
         g_d3d_backend.device_020, data, size, 0, 0, 0, 0, &effect_04, 0) == 0;
 }

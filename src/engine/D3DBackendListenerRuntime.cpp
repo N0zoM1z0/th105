@@ -1,7 +1,7 @@
 #include "D3DBackendListenerRuntime.hpp"
 #include <algorithm>
 namespace th105 {
-void D3DBackendListenerRuntimeView::register_reset_listener(DeviceResetListener *listener)
+void D3DBackend::register_reset_listener(DeviceResetListener *listener)
 {
     critical_section_000.enter();
     std::list<DeviceResetListener *>::iterator found =

@@ -1374,8 +1374,8 @@ CBitmapData_load_from_file,0x0041ACA0,function
 CBitmapData_load_bitmap,0x00419FF0,function
 FileBufferView_load_plain,0x00419860,function
 PackageFileIndexNode_dtor,0x0041B850,function
-PaletteDataView_load_bmp_palette,0x00419A60,function
-PaletteDataView_load_raw_palette,0x00419E80,function
+PaletteData_load_bmp_palette,0x00419A60,function
+PaletteData_load_raw_palette,0x00419E80,function
 CSelectObject_ctor,0x00422140,function
 AnimationObject_scalar_deleting_destructor,0x00422190,function
 InfoEffectObject_ctor,0x0046F150,function
@@ -1406,7 +1406,7 @@ PlayerInfoPanel_bind_fighter,0x0046FA90,function
 CsvReader_next_string,0x0040F580,function
 CsvReader_advance_row,0x0040F680,function
 std_deque_CsvRow_Tidy,0x0040FDB0,function
-CsvReader_dtor,0x0042E980,function
+CsvContext_dtor,0x0042E980,function
 CNumber_dtor,0x0040ADB0,function
 CNumber_set_color,0x0040ADE0,function
 CNumber_set_vertex_colors,0x0040ADF0,function

@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-struct CBitmapSourceView {
+struct BitmapSource {
     int field_00;
     int field_04;
     int field_08;
@@ -25,7 +25,7 @@ public:
     virtual bool load_bitmap(const char *path);
     virtual bool load_png(const char *path);
     virtual bool load_from_file(const char *path);
-    virtual void copy_from(const th105::CBitmapSourceView *source);
+    virtual void copy_from(const th105::BitmapSource *source);
 
 private:
     friend struct th105::TextureFileLoading;
