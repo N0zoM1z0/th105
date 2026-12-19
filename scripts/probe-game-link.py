@@ -1063,7 +1063,6 @@ LINK_ALIASES = (
     )),
     *((view, '?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z') for view in (  # 0x00435D60
         '?alice_stage_surface_height_at_x@th105@@YIMPAVAliceFighterActionStateView@1@@Z',
-        '?aya_stage_surface_height_at_x@th105@@YIMPAVAyaObjectActionView@1@@Z',
         '?aya_surface@th105@@YIMPAVAyaActionStateView@1@@Z',
         '?marisa_surface@th105@@YIMPAVMarisaActionStateView@1@@Z',
         '?reimu_stage_surface_height_at_x@th105@@YIMPAVReimuActionStatePreludeView@1@@Z',
@@ -1087,7 +1086,6 @@ LINK_ALIASES = (
         '?advance@SakuyaActionStateView@th105@@QAEEXZ',
         '?advance@SuikaActionStateView@th105@@QAEEXZ',
         '?advance_frame_and_dispatch@AliceFighterActionStateView@th105@@QAEEXZ',
-        '?advance_frame_and_dispatch@AyaObjectActionView@th105@@QAEEXZ',
         '?advance_frame_and_dispatch@ReimuActionStatePreludeView@th105@@QAEEXZ',
     )),
     *((view, '?emit_effect@AttackObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
@@ -1176,7 +1174,6 @@ LINK_ALIASES = (
         '?crossed@SakuyaActionStateView@th105@@QAEHXZ',
         '?crossed@SuikaActionStateView@th105@@QAEHXZ',
         '?has_crossed_stage_surface_while_descending@AliceFighterActionStateView@th105@@QAEHXZ',
-        '?has_crossed_stage_surface_while_descending@AyaObjectActionView@th105@@QAEHXZ',
         '?has_crossed_stage_surface_while_descending@ReimuActionStatePreludeView@th105@@QAEHXZ',
         '?has_crossed_stage_surface_while_descending@ReimuObject@reimu_object_model@th105@@QAEHXZ',
     )),
@@ -1493,8 +1490,7 @@ LINK_ALIASES = (
     *((view, '?initialize_common_action_entry@CharacterEx@th105@@QAEXXZ') for view in (  # 0x00477830
         '?initialize_common_action_state@UdongeActionEntryView@th105@@QAEXXZ',
     )),
-    *((view, '?is_y_at_or_below_stage_surface@th105@@YIHPAVCharacter@1@@Z') for view in (  # 0x00435DC0
-        '?aya_is_y_at_or_below_stage_surface@th105@@YIHPAVAyaObjectActionView@1@@Z',
+    *((view, '?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z') for view in (  # 0x00435DC0
         '?aya_on_surface@th105@@YIHPAVAyaActionStateView@1@@Z',
         '?is_y_at_or_below_stage_surface@th105@@YIHPAX@Z',
         '?marisa_on_surface@th105@@YIEPAVMarisaActionStateView@1@@Z',
@@ -1542,7 +1538,6 @@ LINK_ALIASES = (
         '?resolve_stage_surface_landing_transition@ReimuActionStatePreludeView@th105@@QAEEXZ',
     )),
     *((view, object_helper('continue_action_980', 'QAEXXZ', view)) for view in (  # 0x00596370
-        '?continue_action_980_596370@AyaObjectActionView@th105@@QAEXXZ',
     )),
     *((view, object_helper('update_ping_pong_motion_and_periodic_spawn', 'QAEXXZ', view)) for view in (  # 0x0053CBC0
     )),
@@ -1555,7 +1550,6 @@ LINK_ALIASES = (
         '?shared_second@SuikaActionStateView@th105@@QAECCM@Z',
     )),
     *((view, object_helper('advance_phase_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x0064CD00
-        '?advance_phase_counter_conditional@AyaObjectActionView@th105@@QAEEH@Z',
     )),
     *((view, '?atan2_degrees@th105@@YAMMM@Z') for view in (  # 0x00406540
         '?aya_atan@th105@@YAMMM@Z',
@@ -1706,7 +1700,7 @@ LINK_ALIASES = (
     ('?reduce_card_gauge@UdongeUpdateOwnerView@th105@@QAEXF@Z',
      '?reduce_card_gauge@Character@th105@@QAEXF@Z'),  # 0x0045D510
     ('?is_at_stage_surface@ReimuActionStatePreludeView@th105@@QAEEXZ',
-     '?is_y_at_or_below_stage_surface@th105@@YIHPAVCharacter@1@@Z'),  # 0x00435DC0; AL is 0 or 1
+     '?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z'),  # 0x00435DC0; AL is 0 or 1
     ('?tenshi_play_bgm@th105@@YAXPBD@Z', '_play_bgm'),  # 0x0043CF80
     ('?render_main@AnimationRenderObjectView@th105@@UAEXXZ',
      '?render_main@AnimationObject@@UAEXXZ'),  # 0x00435280
@@ -1739,10 +1733,6 @@ LINK_ALIASES = (
      '?dispatch_action_state_vslot28@SuikaActionStateView@th105@@QAEXXZ'),  # 0x00598990
     ('?finalize_action@Udonge@@UAEXXZ',
      '?initialize_action_entry@UdongeActionEntryView@th105@@QAEXXZ'),  # 0x005D0E60
-    ('?update_slot_28@AyaObject@@UAEXXZ',
-     '?update_action_state@AyaObjectActionView@th105@@UAEXXZ'),  # 0x0061A290
-    ('?finalize_action@AyaObject@@UAEXXZ',
-     '?initialize_action_entry@AyaObjectActionView@th105@@UAEXXZ'),  # 0x0061F0B0
     ('?update_slot_28@ReimuObject@@UAEXXZ',
      '?dispatch_action_state@ReimuObject@reimu_object_model@th105@@UAEXXZ'),  # 0x00496540
     ('?preallocate_object_pool@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXI@Z',

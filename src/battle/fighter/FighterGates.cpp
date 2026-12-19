@@ -18,9 +18,9 @@ int __fastcall is_positive_y_and_state_window(Character *fighter)
         fighter->current_action >= 0x32 && fighter->current_action < 0x96;
 }
 
-int __fastcall is_y_at_or_below_stage_surface(Character *fighter)
+int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object)
 {
-    return fighter->position_y <= stage_surface_height_at_x(fighter);
+    return object->position_y <= stage_surface_height_at_x(object);
 }
 
 } // namespace th105

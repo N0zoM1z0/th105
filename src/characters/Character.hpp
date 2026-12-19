@@ -236,7 +236,7 @@ void __fastcall reset_input_history(Character *fighter);
 float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 // A battle random number in [0, limit).
 int __cdecl selector_random_roll(int limit);
-int __fastcall is_y_at_or_below_stage_surface(Character *fighter);
+int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 
 typedef char CharacterSpriteResourceSize[sizeof(CharacterSpriteResource98) == 0x98 &&
     offsetof(CharacterSpriteResource98, sprite) == 4 ? 1 : -1];

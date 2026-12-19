@@ -189,6 +189,20 @@ def declared_type(cls, member: str, text: str) -> str | None:
     return {'signed short': 'short', 'unsigned int': 'unsigned', 'signed int': 'int'}.get(m.group(1), m.group(1))
 
 
+def view_header(source: Path, view: str) -> Path:
+    """The header declaring the view: the source's namesake, or one it includes."""
+    sibling = source.with_suffix('.hpp')
+    pattern = re.compile(r'^(?:class|struct)\s+%s\b[^;]*$' % re.escape(view), re.M)
+    if sibling.exists() and pattern.search(sibling.read_text()):
+        return sibling
+    for inc in re.findall(r'^#include "([^"]+)"', source.read_text(), re.M):
+        for base in (source.parent, ROOT / 'src'):
+            path = base / inc
+            if path.exists() and pattern.search(path.read_text()):
+                return path
+    return sibling
+
+
 def class_span(text: str, view: str):
     m = re.search(r'^(?:class|struct)\s+%s\b[^;{]*\{' % re.escape(view), text, re.M)
     if not m:
@@ -304,8 +318,8 @@ def main() -> int:
                               % (re.escape(name), re.escape(params.strip())), base_text))
     # Inline accessors that only compute an address from this: a field at a
     # fixed offset, the object itself, or its AnimationObjectBase at +4.
-    source_text = source.read_text() + (source.with_suffix('.hpp').read_text()
-                                        if source.with_suffix('.hpp').exists() else '')
+    source_text = source.read_text() + (view_header(source, view).read_text()
+                                        if view_header(source, view).exists() else '')
     accessors = {}
     accessor_types = {}
     for am in re.finditer(r'(\w[\w\s]*?)\s*([&*])\s*(\w+)\s*\(\s*\)\s*\{\s*return\s*(\*?)\s*reinterpret_cast<\s*(?:const\s+)?(\w+)\s*\*\s*>\(\s*'
@@ -322,7 +336,7 @@ def main() -> int:
     def inherited(name, params, base=inherited):
         return name in accessors or base(name, params)
     text = hoist_inline_methods(source.read_text(), view, inherited=inherited)
-    sibling = source.with_suffix('.hpp')
+    sibling = view_header(source, view)
     pending_header = None
     if class_span(text, view) is None and sibling.exists() and not dry:
         # The view lives in the header: its inline helpers move to the source.
@@ -339,9 +353,9 @@ def main() -> int:
     # A view embedded at offset 0 is the object itself: use its fields directly.
     self_embedded = []
     embedded_types = {name: typ for typ, name in re.findall(r'^\s*(\w+)\s+(\w+)\s*;', text + (pending_header or ''), re.M)}
-    if source.with_suffix('.hpp').exists():
+    if view_header(source, view).exists():
         embedded_types.update({name: typ for typ, name in re.findall(
-            r'^\s*(\w+)\s+(\w+)\s*;', source.with_suffix('.hpp').read_text(), re.M)})
+            r'^\s*(\w+)\s+(\w+)\s*;', view_header(source, view).read_text(), re.M)})
     for o, t, n in list(vmembers):
         etype = embedded_types.get(n)
         if o == 0 and etype and etype[0].isupper() and etype != view:
@@ -354,7 +368,7 @@ def main() -> int:
     for o, t, n in omembers:
         by_offset.setdefault(o, []).append((t, n))
 
-    header = source.with_suffix('.hpp')
+    header = view_header(source, view)
     span = class_span(text, view)
     htext = None
     if span is None and header.exists():

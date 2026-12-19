@@ -1649,3 +1649,21 @@ units replay exact.
 `ReimuObject::finalize_action` replaces its view. Fields read through an
 accessor returning another view of the object (`effect_emitter()->...`) map onto
 the object's own fields by offset. Affected units replay exact.
+
+### Aya's object entry and update — 2026-12-19
+
+`AyaObject::finalize_action` and `AyaObject::update_slot_28` replace
+`AyaObjectActionView`, which both roots shared from its own header.
+`is_y_at_or_below_stage_surface` (0x00435DC0) takes an `AnimationObject *`
+like `stage_surface_height_at_x`, so Aya's objects call both directly
+instead of their `aya_*` aliases; owner reads through `owner` locals and
+raw +0x13C/+0x13E/+0x174/+0x751 offsets name `current_action`,
+`sequence_index`, `attack_state.health` and `work_flag_1`. The Aya spawns
+still go through the two local call views noted earlier.
+
+`fold_view.py` finds a view declared in any header the source includes.
+When two sources share a view, the second fold needs the view's header
+restored and its rel32 names remapped from the previous bindings, as done
+here by hand.
+
+Oracles: 328 affected units replay exact.

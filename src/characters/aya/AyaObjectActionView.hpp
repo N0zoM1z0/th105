@@ -14,8 +14,6 @@ namespace th105 {
 // The primary vtable at 0x6C624C binds both methods and selects sequences at +0x0C.
 // That callee consumes a low word in a four-byte slot; see the 202-byte witness
 // in docs/AYA_ENTRY_SEQUENCE_WORD_ABI_2026_10_19.md.
-
-// Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 class AyaLifetimeBase {
 public:
     __forceinline void retire() { --active; }
@@ -77,92 +75,7 @@ public:
     unsigned char unknown_185[0x1ab];
 };
 
-class AyaObjectActionView : public AyaLifetimeBase, public AyaAttackBase {
-public:
-    virtual void update_action_state();
-    virtual void initialize_action_entry();
 
-    void continue_action_980_596370();
 
-    int has_crossed_stage_surface_while_descending();
-    unsigned char advance_frame_and_dispatch();
-    unsigned char advance_state_six_counter_conditional(int limit);
-    unsigned char advance_phase_counter_conditional(int limit);
-
-    unsigned char unknown_338[8];
-    float *spawn_params;
-    short state_344;
-    unsigned char unknown_346[2];
-    CharacterObjectEffectEmitter *owner_character;
-    CharacterObjectEffectEmitter *parent_object;
-    unsigned char unknown_350[0x14];
-    short work_short_0;
-    short work_short_1;
-    short work_short_2;
-    short work_short_3;
-    short work_short_4;
-    unsigned char unknown_36e[2];
-    float work_float_0;
-    float work_float_1;
-    float work_float_2;
-    float work_float_3;
-    float work_float_4;
-    short graze_count;
-    short work_short_5;
-
-    float &velocity_x()
-    {
-        return *reinterpret_cast<float *>(
-            reinterpret_cast<unsigned char *>(this) + 0xf4);
-    }
-    float &velocity_y()
-    {
-        return *reinterpret_cast<float *>(
-            reinterpret_cast<unsigned char *>(this) + 0xf8);
-    }
-    AnimationObjectBase *motion_core()
-    {
-        return reinterpret_cast<AnimationObjectBase *>(
-            reinterpret_cast<unsigned char *>(this) + 4);
-    }
-
-    CharacterObjectEffectEmitter *effect_emitter()
-    {
-        return reinterpret_cast<CharacterObjectEffectEmitter *>(this);
-    }
-};
-
-typedef char AyaObjectAction_sprite_004_offset[
-    offsetof(AyaObjectActionView, sprite_state) == 0x4 ? 1 : -1];
-typedef char AyaObjectAction_action_id_13c_offset[
-    offsetof(AyaObjectActionView, current_action) == 0x13c ? 1 : -1];
-typedef char AyaObjectAction_sequence_index_13e_offset[
-    offsetof(AyaObjectActionView, sequence_index) == 0x13e ? 1 : -1];
-typedef char AyaObjectAction_state_174_offset[
-    offsetof(AyaObjectActionView, state_174) == 0x174 ? 1 : -1];
-typedef char AyaObjectAction_phase_state_180_offset[
-    offsetof(AyaObjectActionView, collision_result) == 0x180 ? 1 : -1];
-typedef char AyaObjectAction_phase_index_184_offset[
-    offsetof(AyaObjectActionView, remaining_hits) == 0x184 ? 1 : -1];
-typedef char AyaObjectAction_lifetime_330_offset[
-    offsetof(AyaObjectActionView, active) == 0x330 ? 1 : -1];
-typedef char AyaObjectAction_heading_340_offset[
-    offsetof(AyaObjectActionView, spawn_params) == 0x340 ? 1 : -1];
-typedef char AyaObjectAction_state_344_offset[
-    offsetof(AyaObjectActionView, state_344) == 0x344 ? 1 : -1];
-typedef char AyaObjectAction_fighter_owner_348_offset[
-    offsetof(AyaObjectActionView, owner_character) == 0x348 ? 1 : -1];
-typedef char AyaObjectAction_related_34c_offset[
-    offsetof(AyaObjectActionView, parent_object) == 0x34c ? 1 : -1];
-typedef char AyaObjectAction_state_364_offset[
-    offsetof(AyaObjectActionView, work_short_0) == 0x364 ? 1 : -1];
-typedef char AyaObjectAction_state_370_offset[
-    offsetof(AyaObjectActionView, work_float_0) == 0x370 ? 1 : -1];
-typedef char AyaObjectAction_state_six_counter_384_offset[
-    offsetof(AyaObjectActionView, graze_count) == 0x384 ? 1 : -1];
-typedef char AyaObjectAction_phase_counter_386_offset[
-    offsetof(AyaObjectActionView, work_short_5) == 0x386 ? 1 : -1];
-typedef char AyaObjectAction_prefix_size[
-    sizeof(AyaObjectActionView) == 0x388 ? 1 : -1];
 
 } // namespace th105
