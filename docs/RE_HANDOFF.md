@@ -63,8 +63,15 @@ compile log, and link log in `build/game-link/application/`. See
   0x140/0x141 the last saved and the loaded slot; `SynchronizedInputState`
   is the slot); the `CNetworkUDP` transport (0x3b4 in the session, still
   a family of views whose thread-handle and critical-section twins model
-  LTCG inlining); and the connect-menu views. The network session itself
-  is folded (see its history entry).
+  LTCG inlining); `MenuString`, a hand-written `std::string` twin used by
+  the profile and connect menus; and the connect-menu views. The network
+  session and the replay storage are folded (see their history entries).
+  `fold_view.py Alice AliceFighterActionStateView` folds Alice's root to
+  four mismatching sites: 0x7a4 needs a union (`doll_counter_pair`, one
+  dword store clears two counters), and the four `SPAWN(821, facing *
+  packet[0] + position_x, ...)` calls load `packet[0]` before `facing`;
+  the spawn signature is not the cause (tested), so bisect the fold's
+  other changes in that function.
 - **Runtime:** every mode has been played, including a story ending and
   spectating. Playing one replay in both executables, or a native-host vs
   original-client network match with patch data, is the strongest gameplay
