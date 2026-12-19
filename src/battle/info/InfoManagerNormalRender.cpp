@@ -122,8 +122,8 @@ void CInfoManagerNormal::render_info()
     short_records[1].render_46a800();
     records[0].render_470710(shift);
     records[1].render_470710(shift);
-    long_records[0].render_4325c0();
-    long_records[1].render_4325c0();
+    long_records[0].render();
+    long_records[1].render();
     effect->set_phase(1);
     g_render_mode_manager.set_blend_mode(1);
     reinterpret_cast<InfoDesignNormalRenderView *>(self + 0x98)

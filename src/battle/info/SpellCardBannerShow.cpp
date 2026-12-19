@@ -1,33 +1,34 @@
-#include "SpellRuntime.hpp"
+#include "battle/spell/SpellRuntime.hpp"
+#include "battle/info/SpellCardBanner.hpp"
 
 namespace th105 {
 
-void PlayerIndexedCallbackView::invoke_indexed_record(
+void SpellCardBanner::show_spell_card(
     int record_id,
-    int source_token)
+    int hold_frames)
 {
-    if (source_token == 0) {
+    if (hold_frames == 0) {
         active = 0;
         return;
     }
 
-    angle_start = 0.0f;
-    angle_end = 360.0f;
-    source = 0;
-    angle_step = 12.0f;
-    color = 15;
-    intensity = 5;
-    height_scale = 7.0f;
-    width_scale = 21.0f;
+    x = 0.0f;
+    y = 360.0f;
+    elapsed = 0;
+    velocity_x = 12.0f;
+    alpha_primary = 15;
+    alpha_secondary = 5;
+    name_scale = 7.0f;
+    velocity_y = 21.0f;
 
     SpellRecordView *record =
-        spell_data->find_local_then_common_spell_record(record_id);
+        spell_deck->find_local_then_common_spell_record(record_id);
     int name_length = record->name_00.size();
     int unclamped_width = name_length * 8;
     int width = unclamped_width >= 272 ? 272 : unclamped_width;
 
-    if (!alternate_alignment) {
-        display_sprite.set_texture_options(
+    if (!mirrored) {
+        name_sprite.set_texture_options(
             record->batch_texture_handle,
             0,
             record->value_48,
@@ -36,7 +37,7 @@ void PlayerIndexedCallbackView::invoke_indexed_record(
             10,
             9);
     } else {
-        display_sprite.set_texture_options(
+        name_sprite.set_texture_options(
             record->batch_texture_handle,
             0,
             record->value_48,
@@ -46,7 +47,7 @@ void PlayerIndexedCallbackView::invoke_indexed_record(
             9);
     }
     active = 1;
-    source_token_150 = source_token;
+    duration = hold_frames;
 }
 
 } // namespace th105

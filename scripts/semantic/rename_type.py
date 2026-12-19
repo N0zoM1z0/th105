@@ -15,15 +15,16 @@ ROOT = Path(__file__).resolve().parents[2]
 pairs = [a.split('=', 1) for a in sys.argv[1:]]
 sources = [p for p in (ROOT / 'src').rglob('*') if p.suffix in ('.cpp', '.hpp', '.h', '.inl', '.inc')]
 for path in sources:
-    text = path.read_text(errors='replace')
+    text = path.read_bytes().decode('latin-1')
     new = text
     for old, name in pairs:
         new = '\n'.join(l if l.lstrip().startswith('#include') else re.sub(r'\b%s\b' % re.escape(old), name, l)
                         for l in new.split('\n'))
     if new != text:
-        path.write_text(new)
+        path.write_bytes(new.encode('latin-1'))
         print(path.relative_to(ROOT))
-others = [ROOT / 'config/match-units.toml', ROOT / 'scripts/probe-game-link.py'] + sorted((ROOT / 'config').glob('*.csv'))
+others = [ROOT / 'scripts/probe-game-link.py'] + sorted((ROOT / 'config').glob('*.toml')) \
+    + sorted((ROOT / 'config').glob('*.csv'))
 for path in others:
     text = path.read_text()
     new = text

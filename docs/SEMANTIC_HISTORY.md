@@ -1894,3 +1894,25 @@ vtable views are gone.
 
 Oracles: 254 affected units replay exact on the first build. In the game
 only the three Story functions that call the Story HUD changed.
+
+### Spell card banner — 2026-12-19
+
+`PlayerIndexedCallbackView` (0x00432DE0) and the byte alias
+`g_battle_scene_renderer + 0x1D4 + i * 0x154` addressed the HUD's
+`long_records[i]`, whose render (0x004325C0) and update (0x004327C0) slide
+a frame sprite and a name sprite in, hold them and fade them out. 0x00432DE0
+resets that animation and loads the declared card's name from the
+fighter's spell deck (bound at 0x00432550 from `fighter + 0x4F0`, now
+`&fighter->spell_deck`). The class is `SpellCardBanner` with `bind`,
+`render`, `update` and `show_spell_card(record_id, hold_frames)`; the
+view's angle and colour names were wrong guesses for the position,
+velocity, alpha and name scale.
+
+Plain member names collided twice with locals (`float scale = scale`,
+`int timer = timer`) and once with a parameter (`duration = duration`);
+each compiled and failed its unit. `rename_members.py` checks for this;
+hand-written renames must too.
+
+Oracles: 348 affected units replay exact. In the game nine callers of the
+HUD's virtuals (the battle pipelines, Story's post-update wrapper and
+`crush_spirit_orbs`) changed under LTCG; their units replay exact.

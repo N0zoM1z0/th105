@@ -41,13 +41,13 @@ static __forceinline unsigned char *bytes(void *manager)
 
 void CInfoManagerNormal::update_info()
 {
-    InfoLongRecord154Runtime *long_record = long_records;
+    SpellCardBanner *long_record = long_records;
     InfoShortRecord34Runtime *short_record = short_records;
     PlayerInfoPanel *battle_record = records;
     for (int count = 2; count != 0; --count) {
         battle_record->update_runtime();
         short_record->update_46ac30();
-        long_record->update_4327c0();
+        long_record->update();
         ++short_record;
         ++battle_record;
         ++long_record;
@@ -70,11 +70,11 @@ void CInfoManagerStory::update_info()
     record_498.update_runtime();
     record_590.update_story();
 
-    InfoLongRecord154Runtime *long_record = long_records;
+    SpellCardBanner *long_record = long_records;
     InfoShortRecord34Runtime *short_record = short_records;
     for (int count = 2; count != 0; --count) {
         short_record->update_46ac30();
-        long_record->update_4327c0();
+        long_record->update();
         ++short_record;
         ++long_record;
     }
@@ -114,8 +114,8 @@ void CInfoManagerStory::render_info()
     short_records[1].render_46a800();
     record_498.render_470710(shift);
     record_590.render(shift);
-    long_records[0].render_4325c0();
-    long_records[1].render_4325c0();
+    long_records[0].render();
+    long_records[1].render();
     effect->set_phase(1);
     effect->set_phase(0);
 }

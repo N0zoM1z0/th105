@@ -215,7 +215,7 @@ battle/spell/SpellRuntime.cpp
 battle/spell/SpellDataRuntime.cpp
 battle/spell/SpellDataShuffle.cpp
 battle/spell/SpellDataInputSetup.cpp
-battle/spell/SpellDisplayCallback.cpp
+battle/info/SpellCardBannerShow.cpp
 battle/fighter/FighterSequenceFinalize.cpp
 battle/fighter/FighterSequenceEffect.cpp
 config/ScoreObservations.cpp
@@ -298,8 +298,8 @@ battle/info/InfoComboResourceRelease.cpp
 battle/info/InfoComboRuntime.cpp
 battle/info/InfoShortRecordBinding.cpp
 battle/info/InfoShortRecordRuntime.cpp
-battle/info/InfoLongRecordBinding.cpp
-battle/info/InfoLongRecordRuntime.cpp
+battle/info/SpellCardBannerBind.cpp
+battle/info/SpellCardBanner.cpp
 battle/info/BattleInfoRecord.cpp
 battle/info/PlayerInfoPanelLifetime.cpp
 battle/info/BattleInfoRecordEffectRuntime.cpp

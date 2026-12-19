@@ -1,3 +1,4 @@
+#include "characters/Character.hpp"
 #include "battle/info/InfoManager.hpp"
 namespace th105 {
 class Character;
@@ -15,7 +16,7 @@ void CInfoManagerNormal::bind_fighters()
         fighters[i] = g_scene_renderer->fighters_0c[i];
         short_records[i].bind_46a620(&combo, fighters[i]);
         records[i].bind_fighter(fighters[i]);
-        long_records[i].bind_432550(reinterpret_cast<unsigned char *>(fighters[i]) + 0x4f0, i);
+        long_records[i].bind(&fighters[i]->spell_deck, i);
         *reinterpret_cast<void **>(self + 0x47c + i * 4) = reinterpret_cast<unsigned char *>(fighters[i]) + 0x33c;
     }
 }

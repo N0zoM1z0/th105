@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/info/InfoManager.hpp"
 #include <deque>
 #include "battle/animation/EffectSprite.hpp"
 #include "SpellRuntime.hpp"
@@ -67,10 +68,7 @@ unsigned char Character::consume_spell_sequence_entry()
         return 0;
     }
 
-    reinterpret_cast<PlayerIndexedCallbackView *>(
-            reinterpret_cast<unsigned char *>(g_info_manager) +
-            static_cast<int>(player_index) * 0x154 + 0x1d4)
-        ->invoke_indexed_record(
+    g_info_manager->long_records[player_index].show_spell_card(
             static_cast<short>(
                 sequence_queue(this)[0].record_id_00),
             0);

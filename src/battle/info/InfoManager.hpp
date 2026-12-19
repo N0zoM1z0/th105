@@ -1,7 +1,7 @@
 #pragma once
 
 #include "InfoComboRuntime.hpp"
-#include "InfoLongRecordRuntime.hpp"
+#include "SpellCardBanner.hpp"
 #include "InfoManagerResources.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 
@@ -31,7 +31,7 @@ struct CInfoManagerBase : ::Environment {
     CDesignBase lower;
     InfoComboResourceRuntimeView combo;
     InfoShortRecord34Runtime short_records[2];
-    InfoLongRecord154Runtime long_records[2];
+    SpellCardBanner long_records[2];
     CSprite *fighter_sprites[2];
     int ticks;
     float counter_488;

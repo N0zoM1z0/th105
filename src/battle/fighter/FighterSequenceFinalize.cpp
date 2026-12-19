@@ -1,4 +1,5 @@
 #include "FighterSequenceEffect.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 
@@ -26,10 +27,7 @@ void Character::finalize_sequence_entry_45bb10(int outcome)
             ->reset_and_set_color();
     }
 
-    reinterpret_cast<PlayerIndexedCallbackView *>(
-            reinterpret_cast<unsigned char *>(g_info_manager) +
-            static_cast<int>(player_index) * 0x154 + 0x1d4)
-        ->invoke_indexed_record(
+    g_info_manager->long_records[player_index].show_spell_card(
             (&hand[0])->record_id_00,
             outcome);
 }

@@ -48,8 +48,8 @@ address = "0x0046E950"
 size = 15
 sha256 = "13c246d3bcc6065db09caa3462cda670cb28700f35ea08b13ad1be865e9506e7"
 unit = "cross-v106a-info-manager-base-lifetime"
-symbol_base = "??1InfoLongRecord154Runtime@th105@@QAE@XZ"
-emitted_symbol = "??1InfoLongRecord154Runtime@th105@@QAE@XZ"
+symbol_base = "??1SpellCardBanner@th105@@QAE@XZ"
+emitted_symbol = "??1SpellCardBanner@th105@@QAE@XZ"
 kind = "destructor"
 
 
