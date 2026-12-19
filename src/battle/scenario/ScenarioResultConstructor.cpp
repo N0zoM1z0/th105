@@ -18,9 +18,7 @@ ScenarioResultResource::ScenarioResultResource()
     primary_03c[2]->enabled = true;
     primary_03c[3]->enabled = true;
 
-    unsigned int loaded;
-    texture = *g_title_resource_manager.load_texture(
-        &loaded, "data/infoeffect/result/rankFont.bmp", 0, 0);
+    texture = g_title_resource_manager.load_texture("data/infoeffect/result/rankFont.bmp", 0, 0);
     tile_05c.set_texture_options(texture, 0, 0, 64, 64, 32, 32);
 
     for (int i = 0; i < 3; ++i) {

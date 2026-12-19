@@ -433,7 +433,7 @@ signed char CScenarioData::update()
             if (scenario_text_available(it, s.text_entries)) {
                 ScenarioTextEntryDC &entry = scenario_text_entry(it);
                 ScenarioStandPath path;
-                unsigned int width, height, handle;
+                unsigned int width, height;
                 if (!c->arg1.empty()) {
                     // The map key may be a role such as "win" or "lose".
                     // The record text holds the character resource directory.
@@ -441,8 +441,7 @@ signed char CScenarioData::update()
                                 c->arg1 + ".bmp";
                     g_title_resource_manager.release_title_resource_handle(
                         entry.resource_handle);
-                    entry.resource_handle = *g_title_resource_manager.load_texture(
-                        &handle, scenario_string_data(path.text), &width, &height);
+                    entry.resource_handle = g_title_resource_manager.load_texture(scenario_string_data(path.text), &width, &height);
                     entry.sprite_004.set_texture_options(
                         entry.resource_handle, 0, 0, width, height, width >> 1, height);
                     entry.sprite_004.set_scale(static_cast<float>(entry.flag_0d5), 1.0f);
@@ -529,13 +528,12 @@ signed char CScenarioData::update()
             if (!c->arg0.empty()) {
                 scenario_append_render_entry(s.render_entries_338,
                 ScenarioRenderEntry9C());
-                unsigned int width, height, handle;
+                unsigned int width, height;
                 const char *filename = scenario_string_data(c->arg0);
                 ScenarioRenderEntry9C &destination =
                     scenario_last_render_entry(s.render_entries_338);
                 destination.resource_handle =
-                    *g_title_resource_manager.load_texture(
-                        &handle, filename, &width, &height);
+                    g_title_resource_manager.load_texture(filename, &width, &height);
                 scenario_last_render_entry(s.render_entries_338)
                     .sprite_004.set_texture(
                         scenario_last_render_entry(s.render_entries_338)
@@ -563,13 +561,12 @@ signed char CScenarioData::update()
                 scenario_last_render_entry(s.render_entries_344).sprite_004.set_color(0);
                 s.field_520 = 4;
             } else if (!c->arg0.empty()) {
-                unsigned int width, height, handle;
+                unsigned int width, height;
                 const char *filename = scenario_string_data(c->arg0);
                 ScenarioRenderEntry9C &destination =
                     scenario_last_render_entry(s.render_entries_344);
                 destination.resource_handle =
-                    *g_title_resource_manager.load_texture(
-                        &handle, filename, &width, &height);
+                    g_title_resource_manager.load_texture(filename, &width, &height);
                 scenario_last_render_entry(s.render_entries_344)
                     .sprite_004.set_texture_options(
                         scenario_last_render_entry(s.render_entries_344)

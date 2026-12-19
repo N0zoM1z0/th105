@@ -956,8 +956,8 @@ LINK_ALIASES = (
     ('?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z',
      '??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z'),  # 0x00429970
     # Replay and result menus use the existing title options and replay input owners.
-    ('?load_texture@ResultTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
-     '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
+    ('?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z',
+     '?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z'),  # 0x00404C90; hidden result spelled out
     ('?assign@StringAssignCallGate@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0; same storage, result unused
     ('?publish_callback@NetworkWinsockState314CtorView@th105@@QAEXPAX@Z',
@@ -1107,8 +1107,6 @@ LINK_ALIASES = (
     ('?update_slot_28@EffectObject@@UAEXXZ', '?update_slot_28@EffectObject@@QAEXXZ'),
     ('?initialize_effect_action@EffectObject@@UAEXXZ', '?initialize_effect_action@EffectObject@@QAEXXZ'),
     # VC8 returns the texture handle via the same hidden output pointer.
-    ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
-     '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
 )
 
 

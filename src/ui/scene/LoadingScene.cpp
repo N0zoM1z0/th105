@@ -11,9 +11,7 @@ using namespace th105;
 
 CLoading::CLoading()
 {
-    unsigned loaded;
-    texture.value = *g_title_resource_manager.load_texture(
-        &loaded, "data/scene/logo/0002.bmp", 0, 0);
+    texture.value = g_title_resource_manager.load_texture("data/scene/logo/0002.bmp", 0, 0);
     sprite_08.set_texture(texture, 0, 0, 128, 32);
     start_async_engine_scene_load(3);
 }

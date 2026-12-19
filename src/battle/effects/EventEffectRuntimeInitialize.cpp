@@ -15,10 +15,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...
 
 namespace th105 {
 
-struct EventTextureLoadView {
-    DesignTextureHandle load_texture(const char *,unsigned *,unsigned *);
-};
-
 extern int g_event_runtime_state;
 extern int g_event_runtime_zero;
 extern unsigned char g_battle_stage;
@@ -36,7 +32,7 @@ void EventEffectStateData::initialize_effect_runtime()
         wsprintfA(path, "data/weather/%02d.bmp", i);
         unsigned width;
         unsigned height;
-        resources[i] = reinterpret_cast<EventTextureLoadView *>(&g_title_resource_manager)->load_texture(path, &width, &height).value;
+        resources[i] = g_title_resource_manager.load_texture(path, &width, &height).value;
         sprites[i].set_texture_options(
                 resources[i], 0, 0, width, height, width >> 1, height);
     }

@@ -126,8 +126,7 @@ void CDesignBase::load(const char *path)
         reader->read(&filename_size, 4);
         reader->read(filename, filename_size);
         ::wsprintfA(texture_path, "%s%s", directory, filename);
-        unsigned int handle;
-        g_title_resource_manager.load_texture(&handle, texture_path, 0, 0);
+        unsigned int handle = g_title_resource_manager.load_texture(texture_path, 0, 0);
         texture_handles.at(index) = handle;
         reader->read(&rectangles.at(index).x, 4);
         reader->read(&rectangles.at(index).y, 4);

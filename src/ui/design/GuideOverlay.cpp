@@ -24,11 +24,9 @@ void GuideOverlay::load(int guide_id)
     char path[260];
     wsprintfA(path, guide_texture_path_format, guide_id);
 
-    unsigned int handle;
     unsigned int width;
     unsigned int height;
-    unsigned int loaded = *g_title_resource_manager.load_texture(
-        &handle, path, &width, &height);
+    unsigned int loaded = g_title_resource_manager.load_texture(path, &width, &height);
     sprite_08.set_texture(texture = loaded, 0, 0, width, height);
     wrap_width = static_cast<float>(width);
     scroll = 0.0f;

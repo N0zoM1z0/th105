@@ -44,7 +44,11 @@ CProfileDeckEdit::CProfileDeckEdit(
     char path[260];
     wsprintfA(path, deck_name_path_format, character_key_to_name(character));
     unsigned width, height;
-    texture_300 = g_title_resource_manager.load_texture(path, &width, &height);
+    {
+        unsigned result;
+        texture_300 = DesignTextureHandle(
+            *g_title_resource_manager.load_texture(&result, path, &width, &height));
+    }
     sprite_304.set_texture(texture_300, 0, 0, width, height);
 
     TextFontConfig128 config;

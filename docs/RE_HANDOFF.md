@@ -52,9 +52,11 @@ compile log, and link log in `build/game-link/application/`. See
   until the views are gone.
   Open structural items, roughly in order of reach:
   `prepare_collision_geometry_from_frame`, still on its view (see its
-  history entry); `TitleResourceManager::load_texture`,
-  whose call sites spell the hidden result pointer while two views show the
-  by-value form; the replay storage behind `BattleInputGate` (it is
+  history entry); the callers of `TitleResourceManager::load_texture` that
+  still spell its hidden result (most of them read an `unsigned`
+  container that is really `DesignTextureHandle`: the effect and fighter
+  PAT loaders through `effect_member`/`pat_member` offsets, the spell
+  parsers, the background constructors); the replay storage behind `BattleInputGate` (it is
   `ReplayStorageLifetime`: 0x00 the two link managers, 0x08 two injected
   `CInputManagerEx`, 0xd8 two `PlayerInputLink`s, 0xf0 the link mask,
   0xf4 the saved `ReplayStorageSlot`s (character, palette, category and

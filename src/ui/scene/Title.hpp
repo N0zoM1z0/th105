@@ -22,17 +22,17 @@ typedef DesignTextureHandle TextureHandleResult;
 // CHandleManager<IDirect3DTexture9 *> instance.
 // In particular, its eight cache cells begin at +0x64.
 struct TitleResourceManager : CHandleManager4 {
+    // 0x00404C90: load a texture file; a zero handle when it fails.
+    TextureHandleResult load_texture(
+        const char *path, unsigned int *width, unsigned int *height);
+    // The same function with its hidden result spelled out: 21 callers
+    // keep the result in a named local, which the by-value call does not
+    // reproduce.
     unsigned int *load_texture(
         unsigned int *result,
         const char *path,
         unsigned int *width,
         unsigned int *height);
-    TextureHandleResult load_texture(
-        const char *path, unsigned int *width, unsigned int *height)
-    {
-        unsigned int result;
-        return *load_texture(&result, path, width, height);
-    }
     TextureHandleResult create_text_texture(
         const char *text,
         const void *config,

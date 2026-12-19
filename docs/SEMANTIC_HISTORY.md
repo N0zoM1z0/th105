@@ -3082,3 +3082,22 @@ game under LTCG.
   that `CBitmapData::copy_from` reads.
 
 Oracles: 111 affected units replay exact; the game's code is identical.
+
+### The texture loader returns its handle — 2026-12-19
+
+`TitleResourceManager::load_texture` (0x00404C90) is defined as what it
+is, a by-value `DesignTextureHandle` return (the class has a
+constructor, so VC8 returns it through a hidden pointer). The event
+effect initializer and the result menu call it directly; their two
+by-value views are gone. Most callers now spell it by value. Where a
+caller's frame shows a named result local instead of the call's
+temporary, the call keeps the pointer spelling, declared beside the
+real one and bound to it: the background constructors and fighter
+resource loaders that store into `unsigned` containers, the spell
+parsers, the scene timeline, the select scenario screens and the deck
+editor (`DesignTextureHandle(*load_texture(&result, ...))` in a block,
+which is what the old inline wrapper expanded to). The base background
+initializer assigns the returned handle to its `DesignTextureHandle`
+element directly.
+
+Oracles: 168 affected units replay exact.

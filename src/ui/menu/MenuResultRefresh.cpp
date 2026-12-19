@@ -10,10 +10,6 @@ extern "C" th105::CInputManager *g_active_menu_input;
 namespace th105 {
 const char *__cdecl character_key_to_name(int character_key);
 
-struct ResultTextureCall {
-    TextureHandleResult load_texture(const char *, unsigned *, unsigned *);
-};
-
 void CMenuResult::refresh_selected_character()
 {
     char path[260];
@@ -24,8 +20,7 @@ void CMenuResult::refresh_selected_character()
             path,
             scenario_stand_path_format,
             character_key_to_name(selected_character));
-        texture = reinterpret_cast<ResultTextureCall *>(&g_title_resource_manager)
-            ->load_texture(path, 0, 0).value;
+        texture = g_title_resource_manager.load_texture(path, 0, 0).value;
         if (texture != 0) {
             character_sprite.set_texture(
                 texture, 0, 0, 0x200, 0x1E0);

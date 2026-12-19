@@ -11,8 +11,8 @@ static __forceinline unsigned packed_resource_token(const ResourceHandleToken &t
     return packed;
 }
 
-unsigned *TitleResourceManager::load_texture(unsigned *result,const char *path,
-                                             unsigned *width,unsigned *height)
+TextureHandleResult TitleResourceManager::load_texture(const char *path,
+                                                    unsigned *width,unsigned *height)
 {
     ResourceHandleToken token;
     memset(&token, 0, sizeof token);
@@ -20,10 +20,8 @@ unsigned *TitleResourceManager::load_texture(unsigned *result,const char *path,
     *cell = 0;
     if (TextureFileLoading::load(reinterpret_cast<DdsTexture9 **>(cell),path,width,height)<0) {
         tokens.release(packed_resource_token(token));
-        *result = 0;
-        return result;
+        return 0;
     }
-    *result = packed_resource_token(token);
-    return result;
+    return packed_resource_token(token);
 }
 } // namespace th105

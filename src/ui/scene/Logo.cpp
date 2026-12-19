@@ -14,9 +14,7 @@ CLogo::CLogo()
     typedef char TileOffset[offsetof(CLogo, tile) == 0xf0 ? 1 : -1];
     typedef char StateOffset[offsetof(CLogo, state_194) == 0x194 ? 1 : -1];
 
-    unsigned loaded;
-    texture.value = *g_title_resource_manager.load_texture(
-        &loaded, "data/scene/logo/0000.bmp", 0, 0);
+    texture.value = g_title_resource_manager.load_texture("data/scene/logo/0000.bmp", 0, 0);
     sprite_08.set_texture_options(texture.value, 0, 0, 640, 480, 0, 0);
     state_194 = 0;
 }

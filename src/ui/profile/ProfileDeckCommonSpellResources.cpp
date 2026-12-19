@@ -25,9 +25,7 @@ void ProfileDeckRefreshFacade::clear_common_resources()
 unsigned char ProfileDeckRefreshFacade::reload_common_resources(
     unsigned char red, unsigned char green, unsigned char blue)
 {
-    unsigned int handle;
-    g_common_spell_extra_handle = *g_title_resource_manager.load_texture(
-        &handle, common_spell_bar_path, 0, 0);
+    g_common_spell_extra_handle = g_title_resource_manager.load_texture(common_spell_bar_path, 0, 0);
 
     TextFontConfig128 config;
     config.set_face(profile_ui_effect_label);
