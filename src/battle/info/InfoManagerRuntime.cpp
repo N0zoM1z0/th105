@@ -1,43 +1,12 @@
 #include "InfoManager.hpp"
 #include "engine/RenderModeManager.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 namespace th105 {
 
 float __cdecl lookup_orientation_cosine(int angle);
 extern short g_weather_timer;
 extern int g_weather;
-
-struct InfoRuntimeUiGate {
-    unsigned char reserved_000[0x14];
-    unsigned char enabled_14;
-};
-
-struct InfoEffectRuntimeView {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void slot_08();
-    virtual void slot_0c();
-    virtual void slot_10();
-    virtual void slot_14();
-    virtual void set_phase(int phase);
-};
-
-struct Renderable2DView {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void slot_08();
-    virtual void slot_0c();
-    virtual void slot_10();
-    virtual void slot_14();
-    virtual void slot_18();
-    virtual void render(float x, float y);
-};
-
-static __forceinline unsigned char *bytes(void *manager)
-{
-    return reinterpret_cast<unsigned char *>(manager);
-}
-
 
 void CInfoManagerNormal::update_info()
 {
@@ -53,16 +22,11 @@ void CInfoManagerNormal::update_info()
         ++long_record;
     }
 
-    *reinterpret_cast<float *>(bytes(this) + 0x488) =
-        static_cast<float>(g_weather_timer) / 10.0f;
-    reinterpret_cast<InfoRuntimeUiGate *>(
-        *reinterpret_cast<void **>(bytes(this) + 0x48c))->enabled_14 =
-        g_weather == 16;
-    reinterpret_cast<InfoRuntimeUiGate *>(
-        *reinterpret_cast<void **>(bytes(this) + 0x490))->enabled_14 =
-        g_weather != 16;
-    reinterpret_cast<InfoEffectRuntimeView *>(bytes(this) + 0x04)->slot_14();
-    ++*reinterpret_cast<int *>(bytes(this) + 0x484);
+    weather_seconds = static_cast<float>(g_weather_timer) / 10.0f;
+    weather_numbers[0]->enabled = g_weather == 16;
+    weather_numbers[1]->enabled = g_weather != 16;
+    effect_004.update_effects();
+    ++ticks;
 }
 
 void CInfoManagerStory::update_info()
@@ -79,8 +43,8 @@ void CInfoManagerStory::update_info()
         ++long_record;
     }
 
-    reinterpret_cast<InfoEffectRuntimeView *>(bytes(this) + 0x04)->slot_14();
-    ++*reinterpret_cast<int *>(bytes(this) + 0x484);
+    effect_004.update_effects();
+    ++ticks;
 }
 
 void CInfoManagerStory::bind_story_values_471d00()
@@ -95,29 +59,24 @@ void CInfoManagerStory::render_info()
 
     const float shift = static_cast<float>(
         (1.0f - lookup_orientation_cosine(
-            *reinterpret_cast<int *>(bytes(this) + 0x494) * 3)) * 200.0);
+            slide_progress * 3)) * 200.0);
     const float negative_shift = -shift;
 
-    (*reinterpret_cast<Renderable2DView **>(bytes(this) + 0x47c))
-        ->render(0.0f, negative_shift);
-    (*reinterpret_cast<Renderable2DView **>(bytes(this) + 0x480))
-        ->render(640.0f, negative_shift);
-    reinterpret_cast<Renderable2DView *>(bytes(this) + 0x98)
-        ->render(0.0f, negative_shift);
-    reinterpret_cast<Renderable2DView *>(bytes(this) + 0xcc)
-        ->render(0.0f, shift);
+    fighter_sprites[0]->render(0.0f, negative_shift);
+    fighter_sprites[1]->render(640.0f, negative_shift);
+    upper.render_offset(0.0f, negative_shift);
+    lower.render_offset(0.0f, shift);
 
-    InfoEffectRuntimeView *effect =
-        reinterpret_cast<InfoEffectRuntimeView *>(bytes(this) + 0x04);
-    effect->set_phase(2);
+    InfoEffectManager *effect = &effect_004;
+    effect->render_effects_for_layer(2);
     short_records[0].render_46a800();
     short_records[1].render_46a800();
     record_498.render_hand(shift);
     record_590.render(shift);
     long_records[0].render();
     long_records[1].render();
-    effect->set_phase(1);
-    effect->set_phase(0);
+    effect->render_effects_for_layer(1);
+    effect->render_effects_for_layer(0);
 }
 
 } // namespace th105

@@ -34,8 +34,8 @@ struct CInfoManagerBase : ::Environment {
     SpellCardBanner long_records[2];
     CSprite *fighter_sprites[2];
     int ticks;
-    float counter_488;
-    ::CDesignObjectBase *numbers[2];
+    float weather_seconds;
+    ::CDesignObjectBase *weather_numbers[2];
     // Frames of the HUD's slide-in, counted up to 30 and back down.
     int slide_progress;
 };

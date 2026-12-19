@@ -4,6 +4,8 @@
 #include "battle/info/InfoManager.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "input/InputSelection.hpp"
+#include "network/NetworkOwners.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
 #include "ui/design/UiPrimitives.hpp"
 
 #include <string>
@@ -13,75 +15,36 @@ namespace th105 {
 
 float __cdecl lookup_orientation_cosine(int angle);
 
-struct InfoEffectNormalRenderView {
-    virtual void slot_00(); virtual void slot_04(); virtual void slot_08();
-    virtual void slot_0c(); virtual void slot_10(); virtual void slot_14();
-    virtual void set_phase(int phase);
-};
-struct Renderable2DNormalView {
-    virtual void slot_00(); virtual void slot_04(); virtual void slot_08();
-    virtual void slot_0c(); virtual void slot_10(); virtual void slot_14();
-    virtual void slot_18(); virtual void render(float x, float y);
-};
-struct InfoDesignNormalRenderView {
-    virtual void slot_00(); virtual void slot_04(); virtual void slot_08();
-    virtual void slot_0c(); virtual void slot_10(); virtual void slot_14();
-    virtual void render_object_18(float x, float y, int id);
-    virtual void move_1c(float x, float y);
-};
-
-struct NetworkProfileRenderView {
-    unsigned char reserved_000[0x24];
-    char profile_name[1];
-};
-struct PlayerSlotNormalRenderView {
-    unsigned texture;
-    CSprite sprite_004;
-    std::string string_098;
-    std::string string_0b4;
-};
-
-static __forceinline bool hide_profile(Character *fighter)
+// Reached through an inline accessor: calling get_player_slot_record
+// directly leaves VC8 computing &string_0b4 once more before the second call.
+static __forceinline PlayerSlotRecord *player_slot(unsigned slot)
 {
-    return reinterpret_cast<unsigned char *>(fighter)[0x72c] != 0;
+    return get_player_slot_record(slot);
 }
-static __forceinline CSprite *network_profile_sprite(
-    NetworkProfileRenderView *session, unsigned offset)
+
+// The local profile's name in a network session, drawn right-aligned.
+static __forceinline const char *network_profile_name(CNetworkBase *session)
 {
-    return reinterpret_cast<CSprite *>(
-        reinterpret_cast<unsigned char *>(session) + offset);
-}
-static __forceinline PlayerSlotNormalRenderView *player_slot(unsigned slot)
-{
-    return reinterpret_cast<PlayerSlotNormalRenderView *>(
-        get_player_slot_record(slot));
+    return reinterpret_cast<const char *>(session->reserved_004 + 0x20);
 }
 
 void CInfoManagerNormal::render_info()
 {
-    unsigned char *self = reinterpret_cast<unsigned char *>(this);
     g_render_mode_manager.set_state_22(1);
     g_render_mode_manager.set_blend_mode(1);
 
     const float shift = static_cast<float>(
         (1.0f - lookup_orientation_cosine(
-            *reinterpret_cast<int *>(self + 0x494) * 3)) * 200.0);
+            slide_progress * 3)) * 200.0);
     const float negative_shift = -shift;
 
-    (*reinterpret_cast<Renderable2DNormalView **>(self + 0x47c))
-        ->render(0.0f, negative_shift);
-    (*reinterpret_cast<Renderable2DNormalView **>(self + 0x480))
-        ->render(640.0f, negative_shift);
+    fighter_sprites[0]->render(0.0f, negative_shift);
+    fighter_sprites[1]->render(640.0f, negative_shift);
 
-    if (!hide_profile(g_scene_renderer->fighters[0])) {
+    if (g_scene_renderer->fighters[0]->fighter_category == 0) {
         if (get_network_session() != 0) {
-            unsigned name_length = strlen(
-                reinterpret_cast<NetworkProfileRenderView *>(
-                    get_network_session())->profile_name);
-            network_profile_sprite(
-                reinterpret_cast<NetworkProfileRenderView *>(
-                    get_network_session()), 0x27c)
-                ->render(
+            unsigned name_length = strlen(network_profile_name(get_network_session()));
+            get_network_session()->sprites[0].render(
                     static_cast<float>(
                         212.0 - static_cast<float>(static_cast<float>(name_length) * 7.0)),
                     8.0f - shift);
@@ -94,25 +57,19 @@ void CInfoManagerNormal::render_info()
         }
     }
 
-    if (!hide_profile(g_scene_renderer->fighters[1])) {
+    if (g_scene_renderer->fighters[1]->fighter_category == 0) {
         if (get_network_session() != 0) {
-            network_profile_sprite(
-                reinterpret_cast<NetworkProfileRenderView *>(
-                    get_network_session()), 0x310)
-                ->render(428.0f, 8.0f - shift);
+            get_network_session()->sprites[1].render(428.0f, 8.0f - shift);
         } else if (get_session_setup_option() != 2) {
             player_slot(1)->sprite_004.render(428.0f, 8.0f - shift);
         }
     }
 
-    reinterpret_cast<InfoDesignNormalRenderView *>(self + 0x98)
-        ->render_object_18(0.0f, negative_shift, 26);
-    reinterpret_cast<InfoDesignNormalRenderView *>(self + 0xcc)
-        ->move_1c(0.0f, shift);
+    upper.render_offset_through(0.0f, negative_shift, 26);
+    lower.render_offset(0.0f, shift);
 
-    InfoEffectNormalRenderView *effect =
-        reinterpret_cast<InfoEffectNormalRenderView *>(self + 0x04);
-    effect->set_phase(2);
+    InfoEffectManager *effect = &effect_004;
+    effect->render_effects_for_layer(2);
     g_render_mode_manager.set_blend_mode(1);
     short_records[0].render_46a800();
     short_records[1].render_46a800();
@@ -120,11 +77,10 @@ void CInfoManagerNormal::render_info()
     records[1].render_hand(shift);
     long_records[0].render();
     long_records[1].render();
-    effect->set_phase(1);
+    effect->render_effects_for_layer(1);
     g_render_mode_manager.set_blend_mode(1);
-    reinterpret_cast<InfoDesignNormalRenderView *>(self + 0x98)
-        ->move_1c(0.0f, negative_shift);
-    effect->set_phase(0);
+    upper.render_offset(0.0f, negative_shift);
+    effect->render_effects_for_layer(0);
 }
 
 } // namespace th105

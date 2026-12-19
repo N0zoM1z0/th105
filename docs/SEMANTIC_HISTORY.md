@@ -2401,3 +2401,25 @@ the fighter's `unknown_4e7` is set.
 
 Oracles: 44 affected units replay exact and the game's code is identical
 to the previous build.
+
+### The HUD's update and render — 2026-12-19
+
+`CInfoManagerNormal::render_info`, `update_info` and the story manager's
+pair read their own members through `this + offset` and seven local
+vtable views. They now use `fighter_sprites`, `upper`/`lower`
+(`render_offset_through` is slot 6, `render_offset` slot 7),
+`effect_004` (`update_effects`, `render_effects_for_layer`), `ticks`,
+`slide_progress` and the weather display, now `weather_seconds` and
+`weather_numbers` (one shown under weather 16, the other otherwise). A
+fighter's profile name is hidden when `fighter_category` is nonzero; in a
+network session the names come from `CNetworkBase::sprites`, otherwise
+from the player slot records.
+
+One finding: the render only matches when the player slot record is
+reached through an inline accessor. Calling `get_player_slot_record(0)`
+directly for both the name length and the sprite leaves VC8 computing
+`&string_0b4` again (a dead `add eax, 0xB4`). The record's type makes no
+difference; a full-layout copy and `PlayerSlotRecord` behave the same.
+
+Oracles: 37 affected units replay exact and the game's code is identical
+to the previous build.
