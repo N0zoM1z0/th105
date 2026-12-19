@@ -2,8 +2,8 @@
 
 ## Four words recover the raw collision-vector insertion
 
-`PatRaw16` holds four 32-bit words, not a character array. In VC8 SP1,
-`vector<PatRaw16>::_Insert_n` makes a local copy of the fill value in case
+`LocalAabb` holds four 32-bit words, not a character array. In VC8 SP1,
+`vector<LocalAabb>::_Insert_n` makes a local copy of the fill value in case
 it aliases an element. The byte-array view made that copy a `/GS` buffer,
 so VC8 relocated arguments and checked the cookie on normal return. The
 four-word type retains the target's EH cookie but restores its original
@@ -26,7 +26,7 @@ also replayed, along with the existing PAT origin anchors.
 
 ## Copy assignment identifies the shared 16-byte allocator path
 
-The existing `std::vector<PatRaw16>` copy assignment matches all **317
+The existing `std::vector<LocalAabb>` copy assignment matches all **317
 bytes** at `0x00460AD0`. It clears on empty input, copies in place when the
 size suffices, appends into spare capacity, or deletes and buys a new
 buffer. `clear` at `0x0045FD10` (57 bytes) and the unchecked copy at

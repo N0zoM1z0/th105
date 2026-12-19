@@ -34,19 +34,16 @@ struct PatOptionalModePayload20 {
     float scale_1c;
 };
 
-// The collision views interpret these four words according to the record's use.
-struct PatRaw16 {
-    unsigned int word_00;
-    unsigned int word_04;
-    unsigned int word_08;
-    unsigned int word_0c;
+// A frame's collision box in frame coordinates: the body box, the hit and
+// hurt boxes, and the oriented-box descriptors all use this 16-byte shape.
+struct LocalAabb {
+    int left;
+    int top;
+    int right;
+    int bottom;
 };
 
-typedef char PatRaw16_word_layout[
-    sizeof(PatRaw16) == 0x10 &&
-    offsetof(PatRaw16, word_04) == 0x04 &&
-    offsetof(PatRaw16, word_08) == 0x08 &&
-    offsetof(PatRaw16, word_0c) == 0x0c ? 1 : -1];
+typedef char LocalAabb_size[sizeof(LocalAabb) == 0x10 ? 1 : -1];
 
 class FrameData {
 public:
@@ -102,10 +99,10 @@ public:
     unsigned flags_4c;
     unsigned flags_50;
     // Collision preparation interprets these raw records as boxes/descriptors.
-    PatRaw16 *primary_collision_box;
-    std::vector<PatRaw16> group_b_collision_boxes;
-    std::vector<PatRaw16> group_a_collision_boxes;
-    std::vector<PatRaw16 *> group_a_descriptors;
+    LocalAabb *primary_collision_box;
+    std::vector<LocalAabb> group_b_collision_boxes;
+    std::vector<LocalAabb> group_a_collision_boxes;
+    std::vector<LocalAabb *> group_a_descriptors;
 };
 
 struct PatGroup {

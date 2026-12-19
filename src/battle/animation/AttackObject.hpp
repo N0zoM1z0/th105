@@ -10,7 +10,6 @@
 
 namespace th105 {
 class Character;
-struct FighterFrame;
 
 // An attack object's bounding box, allocated on first use.
 struct AttackBounds {
@@ -177,7 +176,8 @@ public:
         skill_index = -1;
     }
 
-    th105::FighterFrame *collision_frame;
+    // The pattern record collision tests use (usually the frame on screen).
+    th105::PatRecord88 *collision_frame;
     unsigned char unknown_004[0x04];
     unsigned action_tree;
     unsigned *wave_handles;

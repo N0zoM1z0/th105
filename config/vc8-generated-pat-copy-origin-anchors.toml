@@ -21,12 +21,12 @@ symbol = "??$_Construct@UPatGroup@th105@@U12@@std@@YAXPAUPatGroup@th105@@ABU12@@
 [[anchors]]
 address = "0x004607F0"
 size = 230
-symbol = "??0?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@QAE@ABV01@@Z"
+symbol = "??0?$vector@ULocalAabb@th105@@V?$allocator@ULocalAabb@th105@@@std@@@std@@QAE@ABV01@@Z"
 
 [[anchors]]
 address = "0x004608E0"
 size = 149
-symbol = "??0?$vector@PAUPatRaw16@th105@@V?$allocator@PAUPatRaw16@th105@@@std@@@std@@QAE@ABV01@@Z"
+symbol = "??0?$vector@PAULocalAabb@th105@@V?$allocator@PAULocalAabb@th105@@@std@@@std@@QAE@ABV01@@Z"
 
 [[anchors]]
 address = "0x00460F50"

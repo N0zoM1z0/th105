@@ -199,25 +199,25 @@ void Character::load_pat_data_and_palette_resources()
             signed char count;
             read_file_buffer(file.reader, &count, 1);
             if (count != 0) {
-                frame.primary_collision_box = new PatRaw16;
+                frame.primary_collision_box = new LocalAabb;
                 read_file_buffer(file.reader, frame.primary_collision_box, 16);
             }
             read_file_buffer(file.reader, &count, 1);
-            frame.group_b_collision_boxes.assign(count, PatRaw16());
+            frame.group_b_collision_boxes.assign(count, LocalAabb());
             for (int index = 0; index < count; ++index) {
                 read_file_buffer(file.reader, &frame.group_b_collision_boxes[index], 16);
                 // Preserve the observed second checked access after the reader callback.
                 frame.group_b_collision_boxes[index];
             }
             read_file_buffer(file.reader, &count, 1);
-            frame.group_a_collision_boxes.assign(count, PatRaw16());
-            frame.group_a_descriptors.assign(count, static_cast<PatRaw16 *>(0));
+            frame.group_a_collision_boxes.assign(count, LocalAabb());
+            frame.group_a_descriptors.assign(count, static_cast<LocalAabb *>(0));
             for (int index = 0; index < count; ++index) {
                 read_file_buffer(file.reader, &frame.group_a_collision_boxes[index], 16);
                 signed char has_pointer;
                 read_file_buffer(file.reader, &has_pointer, 1);
                 if (has_pointer != 0) {
-                    frame.group_a_descriptors[index] = new PatRaw16;
+                    frame.group_a_descriptors[index] = new LocalAabb;
                     read_file_buffer(file.reader, frame.group_a_descriptors[index], 16);
                 }
             }

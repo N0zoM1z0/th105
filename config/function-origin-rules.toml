@@ -647,7 +647,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The exact PAT loader's four-word collision record naturally emits the 600-byte VC8 vector<PatRaw16>::_Insert_n body, including both catches and the EH-only cookie. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md."
+evidence = "The exact PAT loader's four-word collision record naturally emits the 600-byte VC8 vector<LocalAabb>::_Insert_n body, including both catches and the EH-only cookie. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md."
 required_body_hashes = [{ address = "0x0045FD70", size = 600, sha256 = "0173438f0ba38ccd0ff2f2c71699a57418a5622cb555f4ec11f24a84271943da" }]
 required_direct_edges = [{ caller = "0x00460C10", site = "0x00460C7D", target = "0x0045FD70" }]
 
@@ -660,7 +660,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "current PatGroup/PatRecord88/PatRaw16 vector copy, checked copy/fill, uninitialized construction and std::_Construct helpers are inventory-unique relocation-masked COMDAT fingerprints freshly generated from a tracked VC8 probe; only one explicit 0xCC alignment byte is permitted after any recorded body"
+evidence = "current PatGroup/PatRecord88/LocalAabb vector copy, checked copy/fill, uninitialized construction and std::_Construct helpers are inventory-unique relocation-masked COMDAT fingerprints freshly generated from a tracked VC8 probe; only one explicit 0xCC alignment byte is permitted after any recorded body"
 
 [[rules]]
 id = "vc8-generated-pat-nested-value-erase-106a"
@@ -671,7 +671,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "current checked PatRaw16 vector erase/assignment plus explicitly bounded destructor and pointer-vector erase clone groups are relocation-masked COMDAT fingerprints freshly generated from the tracked nested-vector probe by the SHA-pinned VC8 SP1 compiler; each equivalence group must equal the complete current-inventory fingerprint hit set"
+evidence = "current checked LocalAabb vector erase/assignment plus explicitly bounded destructor and pointer-vector erase clone groups are relocation-masked COMDAT fingerprints freshly generated from the tracked nested-vector probe by the SHA-pinned VC8 SP1 compiler; each equivalence group must equal the complete current-inventory fingerprint hit set"
 
 [[rules]]
 id = "vc8-generated-pat-record-copy-106a"

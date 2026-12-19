@@ -15,7 +15,6 @@ namespace th105 {
 
 class Character;
 struct ActorPosition;
-struct LocalAabb;
 struct CollisionAabb;
 struct WorldAabb;
 
@@ -41,13 +40,6 @@ struct InfoManager {
 extern InfoManager *g_info_manager;
 
 typedef PatRecord88 AttackCandidateFrame;
-
-struct FighterFrame {
-    unsigned char unknown_00[0x4c];
-    unsigned flags_4c;
-    unsigned char unknown_50[0x04];
-    LocalAabb *body_aabb;
-};
 
 struct AttackCandidate {
     unsigned char unknown_000[0x104];
@@ -286,13 +278,6 @@ struct ActorPosition {
     float y;
     unsigned char unknown_f4[0x10];
     signed char facing;
-};
-
-struct LocalAabb {
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 struct CollisionAabb {

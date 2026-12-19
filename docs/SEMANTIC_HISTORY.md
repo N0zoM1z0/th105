@@ -1593,3 +1593,20 @@ frame local, which the target holds in `ebx`.
 rest) as well as the roster classes.
 
 Oracles: game bodies unchanged; 397 affected units replay exact.
+
+### Collision boxes are LocalAabbs; the collision frame is a PatRecord88 — 2026-12-19
+
+The pattern record's 16-byte collision records (`PatRaw16`) are the
+`LocalAabb` boxes the collision code already read them as: left, top,
+right, bottom. `PatRecord88` now holds `LocalAabb *primary_collision_box`
+and vectors of `LocalAabb`, and the loader, the vector instantiations, the
+nested-vector probe and its origin anchors use the one type.
+
+`AttackObjectState::collision_frame` is a `PatRecord88 *`, the record
+`AnimationSequenceVirtuals` stores there; the `FighterFrame` view of it
+(flags at +0x4C, the body box at +0x54) is gone and body collision reads
+`collision_frame->primary_collision_box`.
+
+Oracles: game bodies unchanged; 397 affected units replay exact.
+`function-origins.py --check` already fails on HEAD at 0x00414D50, so the
+renamed anchors were checked only by the exact replay.
