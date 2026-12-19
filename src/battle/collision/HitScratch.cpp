@@ -15,7 +15,7 @@ void CBattleManagerBase::reset_hit_exchange_scratch(
     owner->combo_damage = 0;
     owner->combo_limit = 0;
     owner->combo_modifiers = 0;
-    g_info_manager->short_records[
+    g_info_manager->combo_counters[
         owner->player_index
     ].reset_combo();
 }

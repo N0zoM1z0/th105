@@ -141,7 +141,7 @@ CFileReader_read
 CFileReader_size
 calculate_descriptor_scaled_quantity_1c
 calculate_descriptor_scaled_quantity_20
-InfoShortRecord34Runtime_reset_combo
+ComboCounter_reset_combo
 initialize_collision_list
 CLoadingSV_update
 CTitle_on_scene_exit

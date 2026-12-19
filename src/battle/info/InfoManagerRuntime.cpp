@@ -10,12 +10,12 @@ extern int g_weather;
 
 void CInfoManagerNormal::update_info()
 {
-    SpellCardBanner *long_record = long_records;
-    InfoShortRecord34Runtime *short_record = short_records;
+    SpellCardBanner *long_record = spell_banners;
+    ComboCounter *short_record = combo_counters;
     PlayerInfoPanel *battle_record = records;
     for (int count = 2; count != 0; --count) {
         battle_record->update_runtime();
-        short_record->update_46ac30();
+        short_record->update();
         long_record->update();
         ++short_record;
         ++battle_record;
@@ -34,10 +34,10 @@ void CInfoManagerStory::update_info()
     record_498.update_runtime();
     record_590.update_story();
 
-    SpellCardBanner *long_record = long_records;
-    InfoShortRecord34Runtime *short_record = short_records;
+    SpellCardBanner *long_record = spell_banners;
+    ComboCounter *short_record = combo_counters;
     for (int count = 2; count != 0; --count) {
-        short_record->update_46ac30();
+        short_record->update();
         long_record->update();
         ++short_record;
         ++long_record;
@@ -69,12 +69,12 @@ void CInfoManagerStory::render_info()
 
     InfoEffectManager *effect = &effect_004;
     effect->render_effects_for_layer(2);
-    short_records[0].render_46a800();
-    short_records[1].render_46a800();
+    combo_counters[0].render();
+    combo_counters[1].render();
     record_498.render_hand(shift);
     record_590.render(shift);
-    long_records[0].render();
-    long_records[1].render();
+    spell_banners[0].render();
+    spell_banners[1].render();
     effect->render_effects_for_layer(1);
     effect->render_effects_for_layer(0);
 }

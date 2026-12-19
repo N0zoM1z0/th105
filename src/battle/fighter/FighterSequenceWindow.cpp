@@ -8,7 +8,7 @@ namespace th105 {
 
 static SpellCardBanner *player_indexed_callback_at(int player_index)
 {
-    return &g_info_manager->long_records[player_index];
+    return &g_info_manager->spell_banners[player_index];
 }
 
 typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;

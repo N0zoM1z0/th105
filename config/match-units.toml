@@ -2471,7 +2471,7 @@ notes = "Whole-corpus retained-source recovery of hit-exchange scratch reset; sh
 [[units.cross-v106a-hit-exchange-reset.functions]]
 address = "0x0046B350"
 symbol_base = "reset_hit_exchange_scratch"
-rel32_targets = ["?reset_combo@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046A8A0"]
+rel32_targets = ["?reset_combo@ComboCounter@th105@@QAEXXZ=0x0046A8A0"]
 dir32_targets = ["?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A"]
 
 
@@ -2713,7 +2713,7 @@ notes = "TH105 1.06a InfoManager indexed-entry reset recovered from zero non-rel
 [[units.cross-v106a-hit-scratch-entry-reset.functions]]
 address = "0x0046A8A0"
 symbol_base = "reset_combo"
-rel32_targets = ["?clear@?$deque@UInfoComboEntry@th105@@V?$allocator@UInfoComboEntry@th105@@@std@@@std@@QAEXXZ=0x00420A80"]
+rel32_targets = ["?clear@?$deque@UComboLabel@th105@@V?$allocator@UComboLabel@th105@@@std@@@std@@QAEXXZ=0x00420A80"]
 
 [units.cross-v106a-collision-list-init]
 kind = "probe"
@@ -5546,7 +5546,7 @@ notes = "TH105 1.06a CInfoManagerBase resource load/release facades. Current lif
 address = "0x0046E960"
 symbol_base = "?load_resources@CInfoManagerBase@th105@@UAEXXZ"
 rel32_targets = [
-  "?load_combo@InfoComboResourceRuntimeView@th105@@QAEXXZ=0x0046A8C0",
+  "?load_combo@ComboDisplay@th105@@QAEXXZ=0x0046A8C0",
 ]
 dir32_targets = [
   "??_C@_0BL@GKGBIJHA@data?1infoEffect?1effect?4pat?$AA@=??_C@_0BL@GKGBIJHA@data?1infoEffect?1effect?4pat?$AA@",
@@ -5556,7 +5556,7 @@ dir32_targets = [
 address = "0x0046E990"
 symbol_base = "?release_resources@CInfoManagerBase@th105@@UAEXXZ"
 rel32_targets = [
-  "?release_combo@InfoComboResourceRuntimeView@th105@@QAEXXZ=0x0046A610",
+  "?release_combo@ComboDisplay@th105@@QAEXXZ=0x0046A610",
 ]
 
 [units.cross-v106a-info-manager-story-resources]
@@ -9736,7 +9736,7 @@ address = "0x0046E5A0"
 symbol_base = "?update_info@CInfoManagerNormal@th105@@UAEXXZ"
 rel32_targets = [
   "?update_runtime@PlayerInfoPanel@th105@@QAEXXZ=0x0046FF30",
-  "?update_46ac30@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046AC30",
+  "?update@ComboCounter@th105@@QAEXXZ=0x0046AC30",
   "?update@SpellCardBanner@th105@@QAEXXZ=0x004327C0",
 ]
 
@@ -9746,7 +9746,7 @@ symbol_base = "?update_info@CInfoManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?update_runtime@PlayerInfoPanel@th105@@QAEXXZ=0x0046FF30",
   "?update_story@StoryInfoRecord80@th105@@QAEXXZ=0x00471930",
-  "?update_46ac30@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046AC30",
+  "?update@ComboCounter@th105@@QAEXXZ=0x0046AC30",
   "?update@SpellCardBanner@th105@@QAEXXZ=0x004327C0",
 ]
 
@@ -9764,7 +9764,7 @@ rel32_targets = [
   "?set_state_22@RenderModeManager@th105@@QAEXH@Z=0x00404A40",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
-  "?render_46a800@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046A800",
+  "?render@ComboCounter@th105@@QAEXXZ=0x0046A800",
   "?render_hand@PlayerInfoPanel@th105@@QAEXM@Z=0x00470710",
   "?render@StoryInfoRecord80@th105@@QAEXM@Z=0x0044E8E0",
   "?render@SpellCardBanner@th105@@QAEXXZ=0x004325C0",
@@ -11420,8 +11420,8 @@ dir32_targets = [
   "__ehhandler$??0CInfoManagerBase@th105@@QAE@XZ=__ehhandler$??0CInfoManagerBaseLifecycle@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
   "??_7CInfoManagerBase@th105@@6B@=??_7CInfoManagerBaseLifecycle@th105@@6B@",
-  "??0InfoShortRecord34Runtime@th105@@QAE@XZ=??0InfoRecord34Lifecycle@th105@@QAE@XZ",
-  "??1InfoShortRecord34Runtime@th105@@QAE@XZ=??1InfoRecord34Lifecycle@th105@@QAE@XZ",
+  "??0ComboCounter@th105@@QAE@XZ=??0InfoRecord34Lifecycle@th105@@QAE@XZ",
+  "??1ComboCounter@th105@@QAE@XZ=??1InfoRecord34Lifecycle@th105@@QAE@XZ",
   "??0SpellCardBanner@th105@@QAE@XZ=??0InfoRecord154Lifecycle@th105@@QAE@XZ",
   "??1SpellCardBanner@th105@@QAE@XZ=??1InfoRecord154Lifecycle@th105@@QAE@XZ",
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
@@ -11439,7 +11439,7 @@ dir32_targets = [
   "__ehhandler$??1CInfoManagerBase@th105@@UAE@XZ=__ehhandler$??1CInfoManagerBaseLifecycle@th105@@UAE@XZ",
   "___security_cookie=___security_cookie",
   "??_7CInfoManagerBase@th105@@6B@=??_7CInfoManagerBaseLifecycle@th105@@6B@",
-  "??1InfoShortRecord34Runtime@th105@@QAE@XZ=??1InfoRecord34Lifecycle@th105@@QAE@XZ",
+  "??1ComboCounter@th105@@QAE@XZ=??1InfoRecord34Lifecycle@th105@@QAE@XZ",
   "??1SpellCardBanner@th105@@QAE@XZ=??1InfoRecord154Lifecycle@th105@@QAE@XZ",
 ]
 
@@ -11521,7 +11521,7 @@ notes = "Current 0x34 InfoManager short-record binder. Native field layout publi
 
 [[units.cross-v106a-info-short-record-binding.functions]]
 address = "0x0046A620"
-symbol_base = "?bind_46a620@InfoShortRecord34Runtime@th105@@QAEXPAVInfoComboResourceRuntimeView@2@PAVCharacter@2@@Z"
+symbol_base = "?bind@ComboCounter@th105@@QAEXPAVComboDisplay@2@PAVCharacter@2@@Z"
 
 [units.cross-v106a-info-manager-base-binding]
 kind = "probe"
@@ -11536,7 +11536,7 @@ address = "0x0046EF40"
 symbol_base = "?bind_fighters@CInfoManagerNormal@th105@@UAEXXZ"
 rel32_targets = [
   "?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
-  "?bind_46a620@InfoShortRecord34Runtime@th105@@QAEXPAVInfoComboResourceRuntimeView@2@PAVCharacter@2@@Z=0x0046A620",
+  "?bind@ComboCounter@th105@@QAEXPAVComboDisplay@2@PAVCharacter@2@@Z=0x0046A620",
   "?bind_fighter@PlayerInfoPanel@th105@@QAEXPAVCharacter@2@@Z=0x0046FA90",
   "?bind@SpellCardBanner@th105@@QAEXPAUSpellDeck@2@E@Z=0x00432550",
 ]
@@ -11563,7 +11563,7 @@ notes = "Current CInfoManagerStory roster refresh, pair bind and side-zero effec
 address = "0x00471EC0"
 symbol_base = "?refresh_roster_state_471ec0@CInfoManagerStory@th105@@QAEXXZ"
 rel32_targets = [
-  "?bind_46a620@InfoShortRecord34Runtime@th105@@QAEXPAVInfoComboResourceRuntimeView@2@PAVCharacter@2@@Z=0x0046A620",
+  "?bind@ComboCounter@th105@@QAEXPAVComboDisplay@2@PAVCharacter@2@@Z=0x0046A620",
   "?attach_story_fighter@StoryInfoRecord80@th105@@QAEXPAVCharacter@2@@Z=0x00471BE0",
   "?bind@SpellCardBanner@th105@@QAEXPAUSpellDeck@2@E@Z=0x00432550",
 ]
@@ -11576,7 +11576,7 @@ address = "0x00471F10"
 symbol_base = "?bind_fighters@CInfoManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
-  "?bind_46a620@InfoShortRecord34Runtime@th105@@QAEXPAVInfoComboResourceRuntimeView@2@PAVCharacter@2@@Z=0x0046A620",
+  "?bind@ComboCounter@th105@@QAEXPAVComboDisplay@2@PAVCharacter@2@@Z=0x0046A620",
   "?bind_fighter@PlayerInfoPanel@th105@@QAEXPAVCharacter@2@@Z=0x0046FA90",
   "?bind@SpellCardBanner@th105@@QAEXPAUSpellDeck@2@E@Z=0x00432550",
   "?attach_story_fighter@StoryInfoRecord80@th105@@QAEXPAVCharacter@2@@Z=0x00471BE0",
@@ -11620,7 +11620,7 @@ dir32_targets = [
 address = "0x0046F850"
 symbol_base = "??1CInfoManagerNormal@th105@@UAE@XZ"
 rel32_targets = [
-  "?release_combo@InfoComboResourceRuntimeView@th105@@QAEXXZ=0x0046A610",
+  "?release_combo@ComboDisplay@th105@@QAEXXZ=0x0046A610",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
   "??1CInfoManagerBase@th105@@UAE@XZ=0x0046F6A0",
 ]
@@ -11645,7 +11645,7 @@ rel32_targets = [
 address = "0x0046EB90"
 symbol_base = "?load_resources@CInfoManagerNormal@th105@@UAEXXZ"
 rel32_targets = [
-  "?load_combo@InfoComboResourceRuntimeView@th105@@QAEXXZ=0x0046A8C0",
+  "?load_combo@ComboDisplay@th105@@QAEXXZ=0x0046A8C0",
   "?initialize@PlayerInfoPanel@th105@@QAEXHPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
   "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -11658,11 +11658,11 @@ source = "src/battle/info/InfoComboRuntime.cpp"
 object = "build/match-units/CrossV106a_InfoComboRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current InfoComboResource render core. A native checked std::deque<12-byte InfoComboEntry> uses VC8 block-size one, reproducing the target repeated checked subscript topology and six UI item updates without manual container arithmetic."
+notes = "Current InfoComboResource render core. A native checked std::deque<12-byte ComboLabel> uses VC8 block-size one, reproducing the target repeated checked subscript topology and six UI item updates without manual container arithmetic."
 
 [[units.cross-v106a-info-combo-runtime.functions]]
 address = "0x0046A660"
-symbol_base = "?render_combo@InfoComboResourceRuntimeView@th105@@QAEXMMPAVCharacter@2@PAV?$deque@UInfoComboEntry@th105@@V?$allocator@UInfoComboEntry@th105@@@std@@@std@@@Z"
+symbol_base = "?render_combo@ComboDisplay@th105@@QAEXMMPAVCharacter@2@PAV?$deque@UComboLabel@th105@@V?$allocator@UComboLabel@th105@@@std@@@std@@@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.cross-v106a-info-short-record-runtime]
@@ -11671,19 +11671,19 @@ source = "src/battle/info/InfoShortRecordRuntime.cpp"
 object = "build/match-units/CrossV106a_InfoShortRecordRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current 0x34 InfoShortRecord update/render pair. Physical fields plus native checked deque<InfoComboEntry> reproduce push/update animation and render forwarding together; the combo render definition remains in a separate TU so the target call stays out of line."
+notes = "Current 0x34 InfoShortRecord update/render pair. Physical fields plus native checked deque<ComboLabel> reproduce push/update animation and render forwarding together; the combo render definition remains in a separate TU so the target call stays out of line."
 
 [[units.cross-v106a-info-short-record-runtime.functions]]
 address = "0x0046A800"
-symbol_base = "?render_46a800@InfoShortRecord34Runtime@th105@@QAEXXZ"
+symbol_base = "?render@ComboCounter@th105@@QAEXXZ"
 rel32_targets = [
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
-  "?render_combo@InfoComboResourceRuntimeView@th105@@QAEXMMPAVCharacter@2@PAV?$deque@UInfoComboEntry@th105@@V?$allocator@UInfoComboEntry@th105@@@std@@@std@@@Z=0x0046A660",
+  "?render_combo@ComboDisplay@th105@@QAEXMMPAVCharacter@2@PAV?$deque@UComboLabel@th105@@V?$allocator@UComboLabel@th105@@@std@@@std@@@Z=0x0046A660",
 ]
 
 [[units.cross-v106a-info-short-record-runtime.functions]]
 address = "0x0046AC30"
-symbol_base = "?update_46ac30@InfoShortRecord34Runtime@th105@@QAEXXZ"
+symbol_base = "?update@ComboCounter@th105@@QAEXXZ"
 rel32_targets = [
   "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -11708,7 +11708,7 @@ rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
-  "?render_46a800@InfoShortRecord34Runtime@th105@@QAEXXZ=0x0046A800",
+  "?render@ComboCounter@th105@@QAEXXZ=0x0046A800",
   "?render_hand@PlayerInfoPanel@th105@@QAEXM@Z=0x00470710",
   "?render@SpellCardBanner@th105@@QAEXXZ=0x004325C0",
 ]
@@ -18172,7 +18172,7 @@ notes = "Current InfoManager combo-resource subobject virtual-release facade @ 0
 
 [[units.gpt-web-info-combo-resource-release.functions]]
 address = "0x0046A610"
-symbol_base = "?release_combo@InfoComboResourceRuntimeView@th105@@QAEXXZ"
+symbol_base = "?release_combo@ComboDisplay@th105@@QAEXXZ"
 
 [units.gpt-web-ui-scene-state-facades]
 kind = "probe"
@@ -25906,7 +25906,7 @@ notes = "Complete 413-byte combo loader through the real CDesignBase/CDesignNumb
 
 [[units.exact-first-info-combo-load.functions]]
 address = "0x0046A8C0"
-symbol_base = "?load_combo@InfoComboResourceRuntimeView@th105@@QAEXXZ"
+symbol_base = "?load_combo@ComboDisplay@th105@@QAEXXZ"
 rel32_targets = [
  "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
  "??2@YAPAXI@Z=0x00689DCB",
@@ -32691,7 +32691,7 @@ dir32_targets = ["_profile_stand_path_format=_scenario_stand_path_format"]
 
 [[units.cross-v106a-info-manager-base-lifetime.functions]]
 address = "0x0046EF30"
-symbol_base = "??1InfoComboResourceRuntimeView@th105@@QAE@XZ"
+symbol_base = "??1ComboDisplay@th105@@QAE@XZ"
 rel32_targets = ["??1CDesignBase@@UAE@XZ=0x00421890"]
 
 [units.exact-first-sprite-texture-options]

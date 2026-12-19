@@ -68,7 +68,7 @@ unsigned char Character::consume_spell_sequence_entry()
         return 0;
     }
 
-    g_info_manager->long_records[player_index].show_spell_card(
+    g_info_manager->spell_banners[player_index].show_spell_card(
             static_cast<short>(
                 sequence_queue(this)[0].record_id_00),
             0);

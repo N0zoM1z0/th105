@@ -6,71 +6,71 @@ namespace th105 {
 
 float __cdecl lookup_orientation_cosine(int angle);
 
-void InfoShortRecord34Runtime::render_46a800()
+void ComboCounter::render()
 {
-    if (progress == 0)
+    if (visible_frames == 0)
         return;
 
-    float render_x = fighter_04->player_index == 0
-        ? 0.0f - x_08
-        : x_08 + 520.0f;
-    y_0c = 0.0f;
+    float render_x = fighter->player_index == 0
+        ? 0.0f - slide_x
+        : slide_x + 520.0f;
+    y = 0.0f;
 
     unsigned char alpha = 0xff;
-    if (progress < 30)
-        alpha = static_cast<unsigned char>(progress * 255 / 30);
+    if (visible_frames < 30)
+        alpha = static_cast<unsigned char>(visible_frames * 255 / 30);
 
     g_render_mode_manager.set_blend_mode(1);
-    combo_00->design.set_color(
+    display->design.set_color(
         (static_cast<unsigned>(alpha) << 24) | 0x00ffffff);
-    combo_00->render_combo(render_x, y_0c, fighter_04, &entries_20);
+    display->render_combo(render_x, y, fighter, &labels);
 }
 
-void InfoShortRecord34Runtime::update_46ac30()
+void ComboCounter::update()
 {
-    int current = fighter_04->combo_hits;
-    if (current != previous_value) {
-        previous_value = current;
+    int current = fighter->combo_hits;
+    if (current != shown_hits) {
+        shown_hits = current;
         if (current >= 2)
-            progress = 180;
+            visible_frames = 180;
 
-        if (fighter_04->combo_modifiers > active_mask) {
+        if (fighter->combo_modifiers > shown_modifiers) {
             for (int i = 0; i < 6; ++i) {
-                if (((fighter_04->combo_modifiers - active_mask) & (1 << i)) != 0) {
-                    InfoComboEntry entry;
-                    entry.value_00 = 0.0f;
-                    entry.timer_04 = 10;
-                    entry.item_index = static_cast<unsigned char>(i);
-                    entries_20.push_back(entry);
+                if (((fighter->combo_modifiers - shown_modifiers) & (1 << i)) != 0) {
+                    ComboLabel entry;
+                    entry.offset_x = 0.0f;
+                    entry.slide_timer = 10;
+                    entry.modifier = static_cast<unsigned char>(i);
+                    labels.push_back(entry);
                 }
             }
-            active_mask = fighter_04->combo_modifiers;
+            shown_modifiers = fighter->combo_modifiers;
         }
     }
 
-    if (progress == 0)
+    if (visible_frames == 0)
         return;
 
-    --progress;
-    if (timer_14 != 0) {
-        x_08 =
-            (1.0f - lookup_orientation_cosine(timer_14 * 9)) * 300.0f;
-        --timer_14;
+    --visible_frames;
+    if (slide_in != 0) {
+        slide_x =
+            (1.0f - lookup_orientation_cosine(slide_in * 9)) * 300.0f;
+        --slide_in;
     } else {
-        x_08 = 0.0f;
+        slide_x = 0.0f;
     }
 
-    for (std::deque<InfoComboEntry>::iterator it = entries_20.begin();
-         it != entries_20.end(); ++it) {
-        if (it->timer_04 != 0) {
-            --it->timer_04;
-            if (fighter_04->player_index == 0) {
-                it->value_00 =
-                    (1.0f - lookup_orientation_cosine(it->timer_04 * 9)) *
+    for (std::deque<ComboLabel>::iterator it = labels.begin();
+         it != labels.end(); ++it) {
+        if (it->slide_timer != 0) {
+            --it->slide_timer;
+            if (fighter->player_index == 0) {
+                it->offset_x =
+                    (1.0f - lookup_orientation_cosine(it->slide_timer * 9)) *
                     -300.0f;
             } else {
-                it->value_00 =
-                    (1.0f - lookup_orientation_cosine(it->timer_04 * 9)) *
+                it->offset_x =
+                    (1.0f - lookup_orientation_cosine(it->slide_timer * 9)) *
                     300.0f;
             }
         }

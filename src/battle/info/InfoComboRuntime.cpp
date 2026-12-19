@@ -3,26 +3,26 @@
 
 namespace th105 {
 
-void InfoComboResourceRuntimeView::render_combo(
+void ComboDisplay::render_combo(
     float x,
     float y,
     Character *fighter,
-    std::deque<InfoComboEntry> *entries)
+    std::deque<ComboLabel> *entries)
 {
-    value_60 = fighter->combo_damage;
-    value_5c = fighter->combo_hits > 99 ? 99 : fighter->combo_hits;
-    value_64 = static_cast<float>(fighter->combo_rate * 100.0);
-    value_68 = fighter->combo_limit;
+    damage = fighter->combo_damage;
+    hits = fighter->combo_hits > 99 ? 99 : fighter->combo_hits;
+    rate_percent = static_cast<float>(fighter->combo_rate * 100.0);
+    limit = fighter->combo_limit;
 
     float item_y = 0.0f;
     for (int i = 0; i < 6; ++i)
-        items[i]->enabled = 0;
+        labels[i]->enabled = 0;
 
-    for (std::deque<InfoComboEntry>::iterator it = entries->begin();
+    for (std::deque<ComboLabel>::iterator it = entries->begin();
          it != entries->end(); ++it) {
-        items[it->item_index]->enabled = 1;
-        items[it->item_index]->origin_x = it->value_00;
-        items[it->item_index]->origin_y = item_y;
+        labels[it->modifier]->enabled = 1;
+        labels[it->modifier]->origin_x = it->offset_x;
+        labels[it->modifier]->origin_y = item_y;
         item_y += 12.0f;
     }
 

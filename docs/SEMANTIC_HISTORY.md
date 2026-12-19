@@ -2423,3 +2423,18 @@ difference; a full-layout copy and `PlayerSlotRecord` behave the same.
 
 Oracles: 37 affected units replay exact and the game's code is identical
 to the previous build.
+
+### The combo counter — 2026-12-19
+
+`InfoComboResourceRuntimeView` was no view: it is the HUD's shared combo
+layout, now `ComboDisplay`, with `hits`, `damage`, `rate_percent` and
+`limit` bound to its four numbers and six modifier `labels`.
+`InfoShortRecord34Runtime` is a side's `ComboCounter` (`bind`, `update`,
+`render`, `reset_combo`): it shows once a combo reaches two hits, stays
+`visible_frames` (180) after the last one, slides in over `slide_in`
+frames and queues a `ComboLabel` for each new bit of the fighter's
+`combo_modifiers`. `CInfoManagerBase` holds them as `combo_display`,
+`combo_counters` and `spell_banners`.
+
+Oracles: 43 affected units replay exact and the game's code is identical
+to the previous build.

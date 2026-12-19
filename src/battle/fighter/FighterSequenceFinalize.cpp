@@ -27,7 +27,7 @@ void Character::finalize_sequence_entry_45bb10(int outcome)
             ->reset_and_set_color();
     }
 
-    g_info_manager->long_records[player_index].show_spell_card(
+    g_info_manager->spell_banners[player_index].show_spell_card(
             (&hand[0])->record_id_00,
             outcome);
 }

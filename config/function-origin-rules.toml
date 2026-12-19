@@ -1189,7 +1189,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of the canonical-exact InfoShortRecord runtime TU regenerates the block-size-one checked std::deque<12-byte InfoComboEntry> _Growmap and push_back COMDATs; each relocation-masked fingerprint is inventory-unique across the complete current candidate inventory"
+evidence = "SHA-pinned VC8 SP1 rebuild of the canonical-exact InfoShortRecord runtime TU regenerates the block-size-one checked std::deque<12-byte ComboLabel> _Growmap and push_back COMDATs; each relocation-masked fingerprint is inventory-unique across the complete current candidate inventory"
 
 [[rules]]
 id = "vc8-generated-uint-set-tree-family-106a"

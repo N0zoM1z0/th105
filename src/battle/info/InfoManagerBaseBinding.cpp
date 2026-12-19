@@ -13,9 +13,9 @@ void CInfoManagerNormal::bind_fighters()
     Character *fighters[2];
     for (int i = 0; i < 2; ++i) {
         fighters[i] = g_scene_renderer->fighters[i];
-        short_records[i].bind_46a620(&combo, fighters[i]);
+        combo_counters[i].bind(&combo_display, fighters[i]);
         records[i].bind_fighter(fighters[i]);
-        long_records[i].bind(&fighters[i]->spell_deck, i);
+        spell_banners[i].bind(&fighters[i]->spell_deck, i);
         *reinterpret_cast<void **>(self + 0x47c + i * 4) = reinterpret_cast<unsigned char *>(fighters[i]) + 0x33c;
     }
 }

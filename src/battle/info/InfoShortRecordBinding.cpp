@@ -2,13 +2,13 @@
 
 namespace th105 {
 
-void InfoShortRecord34Runtime::bind_46a620(InfoComboResourceRuntimeView *combo, Character *fighter)
+void ComboCounter::bind(ComboDisplay *combo, Character *owner)
 {
-    combo_00 = combo;
-    fighter_04 = fighter;
-    timer_14 = 90;
-    progress = 0;
-    active_mask = 0;
+    display = combo;
+    fighter = owner;
+    slide_in = 90;
+    visible_frames = 0;
+    shown_modifiers = 0;
 }
 
 } // namespace th105

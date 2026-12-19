@@ -15,9 +15,9 @@ alignment_tail_hex = "cc"
 [[anchors]]
 address = "0x0046AA60"
 size = 341
-symbol = "?_Growmap@?$deque@UInfoComboEntry@th105@@V?$allocator@UInfoComboEntry@th105@@@std@@@std@@IAEXI@Z"
+symbol = "?_Growmap@?$deque@UComboLabel@th105@@V?$allocator@UComboLabel@th105@@@std@@@std@@IAEXI@Z"
 
 [[anchors]]
 address = "0x0046ABC0"
 size = 101
-symbol = "?push_back@?$deque@UInfoComboEntry@th105@@V?$allocator@UInfoComboEntry@th105@@@std@@@std@@QAEXABUInfoComboEntry@th105@@@Z"
+symbol = "?push_back@?$deque@UComboLabel@th105@@V?$allocator@UComboLabel@th105@@@std@@@std@@QAEXABUComboLabel@th105@@@Z"

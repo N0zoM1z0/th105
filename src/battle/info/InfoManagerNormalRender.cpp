@@ -71,12 +71,12 @@ void CInfoManagerNormal::render_info()
     InfoEffectManager *effect = &effect_004;
     effect->render_effects_for_layer(2);
     g_render_mode_manager.set_blend_mode(1);
-    short_records[0].render_46a800();
-    short_records[1].render_46a800();
+    combo_counters[0].render();
+    combo_counters[1].render();
     records[0].render_hand(shift);
     records[1].render_hand(shift);
-    long_records[0].render();
-    long_records[1].render();
+    spell_banners[0].render();
+    spell_banners[1].render();
     effect->render_effects_for_layer(1);
     g_render_mode_manager.set_blend_mode(1);
     upper.render_offset(0.0f, negative_shift);
