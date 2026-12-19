@@ -5,14 +5,7 @@
 
 namespace th105 {
 
-struct KomachiEntryMotionView {
-    unsigned char base_000;
-    void set_components(float angle, float magnitude);
-};
-
 // Pointer-only primary-vtable view. Never construct or embed this receiver.
-
-
 
 int __cdecl selector_random_roll(int limit);
 unsigned __cdecl mt19937_next_u32();

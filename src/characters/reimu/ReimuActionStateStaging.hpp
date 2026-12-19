@@ -8,29 +8,12 @@ namespace th105 {
 // Typed receiver/peer views and prelude helper shared by the exact Reimu
 // Character +0x28 action-state root (0x00478FA0) in ReimuActionStateRoot.cpp.
 // Numeric field labels preserve unresolved meanings; never instantiate as a
-struct ReimuPreludePeerView {
-    unsigned char reserved_000[0xec];
-    float position_x;
-    float position_y;
-    unsigned char reserved_0f4[0x80];
-    short health;
-    unsigned char reserved_176[0x316];
-    short time_stop;
-};
 
 // The range wrapper ignores ECX, but Reimu callers supply the subobject at +4.
 class ReimuRandomReceiverView {
 public:
     int selector_random_range(int lower, int upper);
 };
-
-
-
-typedef char ReimuPrelude_peer_offsets[(offsetof(ReimuPreludePeerView, health) == 0x174 && offsetof(ReimuPreludePeerView, time_stop) == 0x48c) ? 1 : -1];
-
-
-
-
 
 // The complete VC8 object comparisons establish the float-return ABI for
 // both quantized orientation table lookups.
@@ -46,6 +29,5 @@ extern int g_battle_difficulty;
 struct ReimuRecoverySpriteView {
     void reset_transform();
 };
-
 
 } // namespace th105

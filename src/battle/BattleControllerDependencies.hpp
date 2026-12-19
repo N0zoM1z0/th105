@@ -50,11 +50,6 @@ typedef char FixedSlotEnvelopeVector_size_must_be_0x10[
 // One-hop contracts reached directly from the BattleController island. These
 // names are neutral reconstruction views; no original class ownership is
 // claimed beyond the observed __thiscall receiver.
-struct BattleControlBridgeView {
-    int update_local_practice_battle_controls();
-    int publish_synchronized_control_bits();
-    int collect_battle_control_bits();
-};
 
 struct BattleSetupOwner {
     void save_battle_setup_slot(signed char slot, const void *setup);
@@ -63,27 +58,6 @@ struct BattleSetupOwner {
         signed char slot_count,
         signed char game_mode);
     bool load_battle_input_recording(const char *path);
-};
-
-struct ScenarioBattleView {
-    int advance_scenario_script_page();
-    void initialize_character_story_script(
-        signed char character_key,
-        int argument0,
-        int argument1);
-    void parse_scenario_event_row(void *destination);
-};
-
-struct BattleMenuView {
-    void *construct_battle_menu(unsigned selection);
-};
-
-struct BattleRenderStateView {
-    int reset_battle_render_state_and_signal();
-};
-
-struct BattlePairContextView {
-    int initialize_battle_fighter_pair();
 };
 
 unsigned int __thiscall update_fighter_scripted_input_state(Character *fighter);

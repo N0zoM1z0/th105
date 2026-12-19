@@ -7,12 +7,6 @@ namespace th105 {
 
 // Neutral source-facing layouts recovered from 0x00460B50.  Names describe
 // ownership and storage only; the original .pat field terminology is unknown.
-struct PaletteHandleVectorView {
-    unsigned char allocator[4];
-    unsigned *begin;
-    unsigned *end;
-    unsigned *capacity_end;
-};
 
 struct PatGroupDequeView {
     unsigned char storage_00[0x14];
@@ -132,8 +126,6 @@ int PatRecord88_resize_raw16_values(void *self, int count, void *source);
 int __cdecl PatGroup_copy_construct(void *destination, void const *source);
 int PatGroup_resize_records(PatGroup *self, int count, void *source);
 
-typedef char PaletteHandleVectorView_size_must_be_0x10[
-    sizeof(PaletteHandleVectorView) == 0x10 ? 1 : -1];
 typedef char PatGroupDequeView_size_must_be_0x14[
     sizeof(PatGroupDequeView) == 0x14 ? 1 : -1];
 typedef char PatGroup_size_must_be_0x20[

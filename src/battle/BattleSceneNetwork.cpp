@@ -33,11 +33,6 @@ struct BattleSceneRendererView {
 };
 extern BattleSceneRendererView *g_scene_renderer;
 
-struct BattleScenePeerView {
-    virtual void slot0();
-    virtual void advance();
-};
-
 struct BattleNetworkSessionView {
     virtual void slot0(); virtual void slot1(); virtual void slot2();
     virtual bool accept_match_setup(MatchSetup *setup);

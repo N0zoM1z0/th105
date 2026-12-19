@@ -1719,3 +1719,13 @@ Oracles: 331 affected units replay exact.
 `Udonge::reset_action_visual_state` (0x005D06D0) replace their views. All
 15 fighters' action entries are now `finalize_action` overrides on their
 own classes. 124 affected units replay exact.
+
+### Dead views removed — 2026-12-19
+
+`scripts/semantic/drop_dead_views.py` deletes view classes that no source
+line uses outside their own declaration and offset/size checks, repeating
+until nothing changes, and drops the bindings named after them. The first
+run removed 21: the per-fighter `*EntryMotionView` helpers left behind by
+the object folds, Iku's and Reimu's peer views, five unused battle
+controller dependency views and a few loader views. Game bodies unchanged;
+408 affected units replay exact.

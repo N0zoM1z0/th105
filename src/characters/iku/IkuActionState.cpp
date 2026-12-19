@@ -17,16 +17,6 @@ int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 struct IkuEventPairView { void *set_global_pair(float first, float second); };
 struct IkuActionScratchView { void reset_transform(); };
 
-struct IkuPeerView {
-    unsigned char reserved_000[0xec];
-    float position_x;
-    float position_y;
-    unsigned char reserved_0f4[0x80];
-    short health;
-    unsigned char reserved_176[0x316];
-    short time_stop;
-};
-
 } // namespace th105
 
 __forceinline int Iku::signed_facing()
@@ -3359,7 +3349,5 @@ void Iku::update_slot_28()
 }
 
 namespace th105 {
-
-typedef char IkuPeer_off[(offsetof(IkuPeerView, health) == 0x174 && offsetof(IkuPeerView, time_stop) == 0x48c) ? 1 : -1];
 
 } // namespace th105
