@@ -5,7 +5,7 @@
 #include <stddef.h>
 
 namespace th105 {
-class SecondaryAnimationRenderRuntimeView;
+class SecondaryAnimation;
 }
 
 
@@ -57,7 +57,7 @@ public:
     void replace_secondary_animation(short key, float half_width, int subdivision_count,
                                      int band_count, int blend_mode);
 
-    th105::SecondaryAnimationRenderRuntimeView *secondary_renderer;
+    th105::SecondaryAnimation *secondary_renderer;
     signed char draw_layer;
     unsigned char unknown_33d[0x03];
     float *spawn_params;

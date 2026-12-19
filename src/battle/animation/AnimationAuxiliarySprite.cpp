@@ -15,7 +15,7 @@ void AttackObject::replace_auxiliary_sprite(short resource_id)
 {
     if (aux_sprite)
         delete aux_sprite;
-    aux_sprite = new AuxiliarySpriteRuntimeView;
+    aux_sprite = new AuxiliarySprite;
 
     // The checked iterator remains alive through the frame access. Splitting
     // off a sequence pointer changes its lifetime and the target stack reuse.

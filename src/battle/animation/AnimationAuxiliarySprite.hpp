@@ -12,8 +12,10 @@ namespace th105 {
 // the frame offsets/scales/angle below. Youmu entry code accesses x/y/facing.
 // Composition reproduces the observed CSpriteEx RTTI and ordinary lifetime;
 // it does not claim recovery of the original wrapper's source declaration.
-struct AuxiliarySpriteRuntimeView {
+struct AuxiliarySprite {
     void render_auxiliary();
+    // 0x004350F0: close the render pass (restores mode 1, advances the pass).
+    void finish_render_pass();
 
     CSpriteEx sprite;
     float position_x;
@@ -26,13 +28,13 @@ struct AuxiliarySpriteRuntimeView {
     signed char facing;
 };
 
-typedef char AuxiliarySpriteRuntimeView_size[
-    sizeof(AuxiliarySpriteRuntimeView) == 0x108 ? 1 : -1];
-typedef char AuxiliarySpriteRuntimeView_x_offset[
-    offsetof(AuxiliarySpriteRuntimeView, position_x) == 0xe8 ? 1 : -1];
-typedef char AuxiliarySpriteRuntimeView_frame_x_offset[
-    offsetof(AuxiliarySpriteRuntimeView, pivot_x) == 0xf0 ? 1 : -1];
-typedef char AuxiliarySpriteRuntimeView_facing_offset[
-    offsetof(AuxiliarySpriteRuntimeView, facing) == 0x104 ? 1 : -1];
+typedef char AuxiliarySprite_size[
+    sizeof(AuxiliarySprite) == 0x108 ? 1 : -1];
+typedef char AuxiliarySprite_x_offset[
+    offsetof(AuxiliarySprite, position_x) == 0xe8 ? 1 : -1];
+typedef char AuxiliarySprite_frame_x_offset[
+    offsetof(AuxiliarySprite, pivot_x) == 0xf0 ? 1 : -1];
+typedef char AuxiliarySprite_facing_offset[
+    offsetof(AuxiliarySprite, facing) == 0x104 ? 1 : -1];
 
 } // namespace th105

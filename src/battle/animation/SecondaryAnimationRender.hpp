@@ -1,6 +1,9 @@
 #pragma once
 
 #include "battle/animation/EffectSprite.hpp"
+#include "battle/animation/PatResourceContracts.hpp"
+
+class AnimationObject;
 
 #include <deque>
 #include <stddef.h>
@@ -58,30 +61,14 @@ struct SecondaryAnimationPoint {
     }
 };
 
-struct SecondaryAnimationOwnerRuntimeView {
-    unsigned char reserved_000[0xec];
-    float source_x;
-    float source_y;
-    unsigned char reserved_0f4[0x3c];
-    std::vector<unsigned int> *texture_handles;
-};
-
-struct SecondaryAnimationFrameRuntimeView {
-    unsigned char reserved_00[0x0a];
-    short texture_index;
-    unsigned char reserved_0c[4];
-    short texture_width_10;
-    short texture_height_12;
-};
-
-class SecondaryAnimationRenderRuntimeView {
+class SecondaryAnimation {
 public:
-    SecondaryAnimationRenderRuntimeView();
-    ~SecondaryAnimationRenderRuntimeView();
+    SecondaryAnimation();
+    ~SecondaryAnimation();
 
     void initialize(
-        SecondaryAnimationOwnerRuntimeView *owner,
-        const SecondaryAnimationFrameRuntimeView *frame,
+        ::AnimationObject *object,
+        const PatRecord88 *frame,
         float half_width,
         int subdivision_count,
         int band_count,
@@ -96,7 +83,8 @@ public:
     }
 
 private:
-    SecondaryAnimationOwnerRuntimeView *owner_00;
+    // The object the ribbon trails.
+    ::AnimationObject *owner;
     int subdivision_count_04;
     int band_count_08;
     int elapsed;
@@ -113,11 +101,7 @@ private:
     SpriteVertex28 *vertices;
 };
 
-typedef char SecondaryAnimationRenderRuntimeView_size[
-    sizeof(SecondaryAnimationRenderRuntimeView) == 0x54 ? 1 : -1];
-typedef char SecondaryAnimationOwnerRuntimeView_texture_handles_offset[
-    offsetof(SecondaryAnimationOwnerRuntimeView, texture_handles) == 0x130 ? 1 : -1];
-typedef char SecondaryAnimationFrameRuntimeView_texture_index_offset[
-    offsetof(SecondaryAnimationFrameRuntimeView, texture_index) == 0x0a ? 1 : -1];
+typedef char SecondaryAnimation_size[
+    sizeof(SecondaryAnimation) == 0x54 ? 1 : -1];
 
 } // namespace th105

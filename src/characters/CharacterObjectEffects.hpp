@@ -37,7 +37,7 @@ struct CharacterObjectEffectEmitter {
     unsigned char unknown_174[0x1bc];
     int active;
     unsigned char unknown_334[0x04];
-    SecondaryAnimationRenderRuntimeView *secondary_renderer_338;
+    SecondaryAnimation *secondary_renderer_338;
     unsigned char draw_layer;
     unsigned char unknown_33d[0x03];
     float *spawn_params;

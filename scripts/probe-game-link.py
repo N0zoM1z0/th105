@@ -926,7 +926,7 @@ LINK_ALIASES = (
     ('?release_handle@CharacterObjectPoolRuntime50@th105@@QAEXI@Z',
      '?release_handle@?$CHandleManagerEx@VReimuObject@@@@QAEXI@Z'),  # 0x0056D8F0
     ('?on_character_object_update@CharacterManagerLinkedRuntimeView@th105@@QAEXXZ',
-     '?update_secondary@SecondaryAnimationRenderRuntimeView@th105@@QAEXXZ'),  # 0x004309F0
+     '?update_secondary@SecondaryAnimation@th105@@QAEXXZ'),  # 0x004309F0
     ('?render_group_callback@CharacterManagerObjectRuntimeView@th105@@QAEXC@Z',
      '?render_group_callback@AnimationRenderObjectView@th105@@QAEXC@Z'),  # 0x00493820
     ('?render_special@CharacterManagerObjectRuntimeView@th105@@QAEHXZ',
@@ -1362,10 +1362,6 @@ LINK_ALIASES = (
      '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ'),  # 0x005F9310
     ('?render_main@AnimationRenderObjectView@th105@@UAEXXZ',
      '?render_main@AnimationObject@@UAEXXZ'),  # 0x00435280
-    ('?render_secondary@SecondaryAnimationRenderView@th105@@QAEXXZ',
-     '?render_secondary@SecondaryAnimationRenderRuntimeView@th105@@QAEXXZ'),  # 0x004302A0
-    ('?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ',
-     '?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ'),  # 0x00434F30
     ('?g_battle_scene_renderer@th105@@3PAEA',
      '?g_info_manager@th105@@3PAUCInfoManagerBase@1@A'),  # 0x006FBCA8
     # Concrete fighter and pooled object slots, followed by each manager's

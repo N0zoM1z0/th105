@@ -145,7 +145,7 @@ public:
     // The frame on screen: a pattern record of the current block.
     th105::FrameData *render_frame;
     // Owned by replace_auxiliary_sprite45CD70:0x108, with CSpriteEx at zero.
-    th105::AuxiliarySpriteRuntimeView *aux_sprite;
+    th105::AuxiliarySprite *aux_sprite;
 };
 
 

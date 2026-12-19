@@ -1,4 +1,5 @@
 #include "SecondaryAnimationRender.hpp"
+#include "battle/animation/AttackObject.hpp"
 #include "battle/BattleCamera.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "ui/scene/Title.hpp"
@@ -18,14 +19,14 @@ extern "C" SecondaryAnimationPoint *__stdcall D3DXVec2Normalize(
     SecondaryAnimationPoint *destination,
     const SecondaryAnimationPoint *source);
 
-void SecondaryAnimationRenderRuntimeView::set_vertex_color(unsigned int color)
+void SecondaryAnimation::set_vertex_color(unsigned int color)
 {
     int count = 2 * subdivision_count_04 * band_count_08 + 2;
     for (int index = 0; index < count; ++index)
         vertices[index].color = color;
 }
 
-void SecondaryAnimationRenderRuntimeView::update_secondary()
+void SecondaryAnimation::update_secondary()
 {
     int expired_segments;
     if (source_points.size() > static_cast<unsigned int>(subdivision_count_04)) {
@@ -53,8 +54,8 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
         return;
 
     source_points.push_back(SecondaryAnimationPoint(
-        owner_00->source_x,
-        owner_00->source_y));
+        owner->position_x,
+        owner->position_y));
 
     SecondaryAnimationPoint zero(0.0f, 0.0f);
     SecondaryAnimationPoint normal;
@@ -211,12 +212,12 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
     }
 }
 
-SecondaryAnimationRenderRuntimeView::SecondaryAnimationRenderRuntimeView()
+SecondaryAnimation::SecondaryAnimation()
     : texture_handle(0), vertices(0)
 {
 }
 
-SecondaryAnimationRenderRuntimeView::~SecondaryAnimationRenderRuntimeView()
+SecondaryAnimation::~SecondaryAnimation()
 {
     if (vertices != 0) {
         delete[] vertices;
@@ -224,15 +225,15 @@ SecondaryAnimationRenderRuntimeView::~SecondaryAnimationRenderRuntimeView()
     }
 }
 
-void SecondaryAnimationRenderRuntimeView::initialize(
-    SecondaryAnimationOwnerRuntimeView *owner,
-    const SecondaryAnimationFrameRuntimeView *frame,
+void SecondaryAnimation::initialize(
+    ::AnimationObject *object,
+    const PatRecord88 *frame,
     float half_width,
     int subdivision_count,
     int band_count,
     int blend_mode)
 {
-    owner_00 = owner;
+    owner = object;
     half_width_10 = half_width;
     subdivision_count_04 = subdivision_count;
     band_count_08 = band_count;
@@ -242,23 +243,23 @@ void SecondaryAnimationRenderRuntimeView::initialize(
     points.clear();
 
     SecondaryAnimationPoint source;
-    source.x = owner_00->source_x;
-    source.y = owner_00->source_y;
+    source.x = owner->position_x;
+    source.y = owner->position_y;
     source_points.push_back(source);
     points.push_back(source_points.front());
     points.push_back(source_points.front());
 
     elapsed = -1;
     texture_handle =
-        owner_00->texture_handles->at(frame->texture_index);
+        owner->texture_handles->at(static_cast<short>(frame->texture_index_bits));
     unsigned int texture_width;
     unsigned int texture_height;
     g_title_resource_manager.get_texture_size(
         texture_handle, &texture_width, &texture_height);
     texture_u_extent =
-        static_cast<float>(frame->texture_width_10) / texture_width;
+        static_cast<float>(static_cast<short>(frame->texture_width_bits)) / texture_width;
     texture_v_extent =
-        static_cast<float>(frame->texture_height_12) / texture_height;
+        static_cast<float>(static_cast<short>(frame->texture_height_bits)) / texture_height;
 
     int vertex_count =
         2 * subdivision_count_04 * band_count_08 + 2;
@@ -293,7 +294,7 @@ struct SecondaryAnimationRenderLayoutChecks {
     SpriteVertex28 *vertices;
 };
 
-void SecondaryAnimationRenderRuntimeView::render_secondary()
+void SecondaryAnimation::render_secondary()
 {
     unsigned int point_count = points.size();
     if (point_count <= 2)
@@ -330,11 +331,11 @@ typedef char SecondaryAnimationPoint_size[
     sizeof(SecondaryAnimationPoint) == 0x08 ? 1 : -1];
 
 
-typedef char SecondaryAnimationRenderRuntimeView_size[
-    sizeof(SecondaryAnimationRenderRuntimeView) == 0x54 ? 1 : -1];
-typedef char SecondaryAnimationRenderRuntimeView_points_offset[
+typedef char SecondaryAnimation_size[
+    sizeof(SecondaryAnimation) == 0x54 ? 1 : -1];
+typedef char SecondaryAnimation_points_offset[
     offsetof(SecondaryAnimationRenderLayoutChecks, points) == 0x3c ? 1 : -1];
-typedef char SecondaryAnimationRenderRuntimeView_vertices_offset[
+typedef char SecondaryAnimation_vertices_offset[
     offsetof(SecondaryAnimationRenderLayoutChecks, vertices) == 0x50 ? 1 : -1];
 
 } // namespace th105

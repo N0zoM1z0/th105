@@ -1526,7 +1526,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Canonical-exact SecondaryAnimationRenderRuntimeView::initialize carries the full VC8 decorated std::vector<unsigned>::at identity to 0x0040C100. Target code is the checked-vector bounds/iterator validation lowering with _Xran and invalid-parameter calls. Exact-caller template identity proves compiler ownership; no authored credit is assigned."
+evidence = "Canonical-exact SecondaryAnimation::initialize carries the full VC8 decorated std::vector<unsigned>::at identity to 0x0040C100. Target code is the checked-vector bounds/iterator validation lowering with _Xran and invalid-parameter calls. Exact-caller template identity proves compiler ownership; no authored credit is assigned."
 
 [[rules]]
 id = "vc8-string-insert-caller-identity-106a"

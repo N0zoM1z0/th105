@@ -17,7 +17,7 @@ void CharacterObject::replace_secondary_animation(
     {
         if (secondary_renderer)
             delete secondary_renderer;
-        secondary_renderer = new SecondaryAnimationRenderRuntimeView;
+        secondary_renderer = new SecondaryAnimation;
     }
 
     // A real temporary checked iterator lets VC8 reuse the completed new
@@ -26,7 +26,6 @@ void CharacterObject::replace_secondary_animation(
         attack_state.action_tree->find(key)->second;
     AnimationSequenceFrame &frame = block->records[0];
     secondary_renderer->initialize(
-        reinterpret_cast<SecondaryAnimationOwnerRuntimeView *>(this),
-        reinterpret_cast<const SecondaryAnimationFrameRuntimeView *>(&frame),
+        this, &frame,
         half_width, subdivision_count, band_count, blend_mode);
 }

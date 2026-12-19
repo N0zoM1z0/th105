@@ -2289,3 +2289,20 @@ code is unchanged; 565 affected units replay exact.
 
 Runtime trace, build `24e79d01`: the Youmu vs Marisa replay matched the
 original's trace on all 5,813 common frames.
+
+### Auxiliary sprites and secondary animations — 2026-12-19
+
+The object an animation's `aux_sprite` points at (0x108 bytes, a
+`CSpriteEx` and its own transform) and the trailing ribbon a character
+object's `secondary_renderer` owns (0x54 bytes, two point deques and a
+vertex strip) were complete classes named as views; they are
+`AuxiliarySprite` and `SecondaryAnimation`, and their pointer-only twins
+(`AuxiliarySpriteRenderView`, `SecondaryAnimationRenderView`) are merged
+into them, `finish_render_pass` (0x004350F0) included. The ribbon's
+`initialize` (0x00430750) took views of its owner and frame record; they
+are an `AnimationObject` (position, texture handles) and a `PatRecord88`,
+whose texture index and size words the ribbon reads as signed
+(`static_cast<short>(texture_index_bits)`).
+
+Oracles: 400 affected units replay exact. In the game the ribbon's update
+and render and two render callbacks changed under LTCG.

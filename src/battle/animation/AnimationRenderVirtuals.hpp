@@ -1,19 +1,12 @@
 #pragma once
 
 #include "battle/animation/AnimationSpriteState.hpp"
+#include "battle/animation/AnimationAuxiliarySprite.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
 
 #include <stddef.h>
 
 namespace th105 {
-
-struct AuxiliarySpriteRenderView {
-    void render_auxiliary();
-    void finish_render_pass();
-};
-
-struct SecondaryAnimationRenderView {
-    void render_secondary();
-};
 
 struct AnimationRenderFrameView {
     unsigned char unknown_00[0x14];
@@ -45,9 +38,9 @@ struct AnimationRenderObjectView {
     AnimationSpriteState sprite_state;
     unsigned char unknown_130[0x20];
     AnimationRenderFrameView *render_frame;
-    AuxiliarySpriteRenderView *aux_sprite;
+    AuxiliarySprite *aux_sprite;
     unsigned char unknown_158[0x1e0];
-    SecondaryAnimationRenderView *secondary_renderer_338;
+    SecondaryAnimation *secondary_renderer_338;
     signed char render_group_33c;
 };
 

@@ -277,7 +277,7 @@ notes = "Shared CharacterObjectEffectEmitter primitives recovered from RTTI-owne
 address = "0x004963F0"
 symbol_base = "CharacterObject_release_secondary_animation_renderer"
 rel32_targets = [
-  "??1SecondaryAnimationRenderRuntimeView@th105@@QAE@XZ=0x00430080",
+  "??1SecondaryAnimation@th105@@QAE@XZ=0x00430080",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
@@ -285,7 +285,7 @@ rel32_targets = [
 address = "0x00496370"
 symbol_base = "?set_secondary_animation_alpha@CharacterObject@@QAEXE@Z"
 rel32_targets = [
-  "?set_vertex_color@SecondaryAnimationRenderRuntimeView@th105@@QAEXI@Z=0x0042FD80",
+  "?set_vertex_color@SecondaryAnimation@th105@@QAEXI@Z=0x0042FD80",
 ]
 
 [[units.cross-v106a-character-object-effects.functions]]
@@ -328,13 +328,13 @@ notes = "All 274 bytes at 0x00496420 match using native checked std::map::find(k
 address = "0x00496420"
 symbol_base = "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z"
 rel32_targets = [
-  "??1SecondaryAnimationRenderRuntimeView@th105@@QAE@XZ=0x00430080",
+  "??1SecondaryAnimation@th105@@QAE@XZ=0x00430080",
   "??3@YAXPAX@Z=0x006898EA",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0SecondaryAnimationRenderRuntimeView@th105@@QAE@XZ=0x00430050",
+  "??0SecondaryAnimation@th105@@QAE@XZ=0x00430050",
   "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?initialize@SecondaryAnimationRenderRuntimeView@th105@@QAEXPAUSecondaryAnimationOwnerRuntimeView@2@PBUSecondaryAnimationFrameRuntimeView@2@MHHH@Z=0x00430750",
+  "?initialize@SecondaryAnimation@th105@@QAEXPAVAnimationObject@@PBVPatRecord88@2@MHHH@Z=0x00430750",
 ]
 dir32_targets = [
   "__ehhandler$?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=__ehhandler$?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z",
@@ -765,7 +765,7 @@ address = "0x00492ED0"
 symbol_base = "??1CharacterObject@@UAE@XZ"
 rel32_targets = [
   "??_V@YAXPAX@Z=0x0068AA26",
-  "??1SecondaryAnimationRenderRuntimeView@th105@@QAE@XZ=0x00430080",
+  "??1SecondaryAnimation@th105@@QAE@XZ=0x00430080",
   "??3@YAXPAX@Z=0x006898EA",
   "??1AttackObject@@UAE@XZ=0x0045F8E0",
 ]
@@ -9483,7 +9483,7 @@ notes = "RTTI/vtable-owned AnimationObject shared render orchestrator. Preserves
 address = "0x00435280"
 symbol_base = "?render_main@AnimationObject@@UAEXXZ"
 rel32_targets = [
-  "?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ=0x00434F30",
+  "?render_auxiliary@AuxiliarySprite@th105@@QAEXXZ=0x00434F30",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?apply_render_mode@RenderModeManager@th105@@QAEHHE@Z=0x00404A90",
 ]
@@ -11032,7 +11032,7 @@ notes = "Current render callback loads aux_renderer_154 into ECX before this hel
 
 [[units.cross-v106a-animation-render-pass-finalizer.functions]]
 address = "0x004350F0"
-symbol_base = "?finish_render_pass@AuxiliarySpriteRenderView@th105@@QAEXXZ"
+symbol_base = "?finish_render_pass@AuxiliarySprite@th105@@QAEXXZ"
 rel32_targets = ["?apply_render_mode@RenderModeManager@th105@@QAEHHE@Z=0x00404A90"]
 dir32_targets = [
   "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
@@ -11051,10 +11051,10 @@ notes = "Current callback registration at 0x0064B560 passes target 0x00493820 as
 address = "0x00493820"
 symbol_base = "?render_group_callback@AnimationRenderObjectView@th105@@QAEXC@Z"
 rel32_targets = [
-  "?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ=0x00434F30",
-  "?render_secondary@SecondaryAnimationRenderView@th105@@QAEXXZ=0x004302A0",
+  "?render_auxiliary@AuxiliarySprite@th105@@QAEXXZ=0x00434F30",
+  "?render_secondary@SecondaryAnimation@th105@@QAEXXZ=0x004302A0",
   "?render_main@AnimationRenderObjectView@th105@@UAEXXZ=0x00435280",
-  "?finish_render_pass@AuxiliarySpriteRenderView@th105@@QAEXXZ=0x004350F0",
+  "?finish_render_pass@AuxiliarySprite@th105@@QAEXXZ=0x004350F0",
 ]
 
 [units.cross-v106a-hit-scalars]
@@ -17107,15 +17107,15 @@ notes = "Current 0x54 secondary-animation runtime owned by object callback 0x004
 
 [[units.gpt-web-secondary-animation-runtime.functions]]
 address = "0x0042FD80"
-symbol_base = "?set_vertex_color@SecondaryAnimationRenderRuntimeView@th105@@QAEXI@Z"
+symbol_base = "?set_vertex_color@SecondaryAnimation@th105@@QAEXI@Z"
 
 [[units.gpt-web-secondary-animation-runtime.functions]]
 address = "0x00430050"
-symbol_base = "??0SecondaryAnimationRenderRuntimeView@th105@@QAE@XZ"
+symbol_base = "??0SecondaryAnimation@th105@@QAE@XZ"
 
 [[units.gpt-web-secondary-animation-runtime.functions]]
 address = "0x00430080"
-symbol_base = "??1SecondaryAnimationRenderRuntimeView@th105@@QAE@XZ"
+symbol_base = "??1SecondaryAnimation@th105@@QAE@XZ"
 rel32_targets = [
   "??_V@YAXPAX@Z=0x0068AA26",
   "?_Tidy@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@IAEXXZ=0x00420A80",
@@ -17123,7 +17123,7 @@ rel32_targets = [
 
 [[units.gpt-web-secondary-animation-runtime.functions]]
 address = "0x004302A0"
-symbol_base = "?render_secondary@SecondaryAnimationRenderRuntimeView@th105@@QAEXXZ"
+symbol_base = "?render_secondary@SecondaryAnimation@th105@@QAEXXZ"
 rel32_targets = [
   "??A?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAEAAUSecondaryAnimationPoint@th105@@I@Z=0x004300B0",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
@@ -17137,7 +17137,7 @@ dir32_targets = [
 
 [[units.gpt-web-secondary-animation-runtime.functions]]
 address = "0x004309F0"
-symbol_base = "?update_secondary@SecondaryAnimationRenderRuntimeView@th105@@QAEXXZ"
+symbol_base = "?update_secondary@SecondaryAnimation@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "??G?$_Deque_iterator@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@$00@std@@QBE?AV01@H@Z=0x00430000",
@@ -17154,7 +17154,7 @@ rel32_targets = [
 
 [[units.gpt-web-secondary-animation-runtime.functions]]
 address = "0x00430750"
-symbol_base = "?initialize@SecondaryAnimationRenderRuntimeView@th105@@QAEXPAUSecondaryAnimationOwnerRuntimeView@2@PBUSecondaryAnimationFrameRuntimeView@2@MHHH@Z"
+symbol_base = "?initialize@SecondaryAnimation@th105@@QAEXPAVAnimationObject@@PBVPatRecord88@2@MHHH@Z"
 rel32_targets = [
   "?_Tidy@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@IAEXXZ=0x00420A80",
   "?push_back@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAEXABUSecondaryAnimationPoint@th105@@@Z=0x004306D0",
@@ -20834,7 +20834,7 @@ notes = "Complete441-byte auxiliary sprite render434F30. Actual stencil/render-p
 
 [[units.cross-v106a-animation-auxiliary-render.functions]]
 address = "0x00434F30"
-symbol_base = "?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ"
+symbol_base = "?render_auxiliary@AuxiliarySprite@th105@@QAEXXZ"
 rel32_targets = [
   "?apply_render_mode@RenderModeManager@th105@@QAEHHE@Z=0x00404A90",
   "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",

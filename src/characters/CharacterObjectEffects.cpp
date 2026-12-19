@@ -98,7 +98,7 @@ void CharacterObject::set_secondary_animation_alpha(unsigned char alpha)
 void CharacterObject::set_secondary_animation_runtime_flags(
     unsigned char render_enabled, unsigned char update_step)
 {
-    SecondaryAnimationRenderRuntimeView *const renderer = secondary_renderer;
+    SecondaryAnimation *const renderer = secondary_renderer;
     if (renderer)
         renderer->set_runtime_flags(render_enabled, update_step);
 }

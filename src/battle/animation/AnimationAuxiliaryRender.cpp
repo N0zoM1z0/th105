@@ -6,7 +6,7 @@ namespace th105 {
 
 extern unsigned char g_battle_render_pass;
 
-void AuxiliarySpriteRuntimeView::render_auxiliary()
+void AuxiliarySprite::render_auxiliary()
 {
     if (g_battle_render_pass > 250) {
         g_battle_render_pass = 0;
