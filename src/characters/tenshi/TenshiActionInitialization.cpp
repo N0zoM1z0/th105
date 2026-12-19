@@ -1,5 +1,4 @@
 // JP1.06a64A0A0: complete target-reviewed action initializer.
-#include "TenshiActionInitialization.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
 

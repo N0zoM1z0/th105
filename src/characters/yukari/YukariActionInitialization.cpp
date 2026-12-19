@@ -1,5 +1,4 @@
 // JP1.06a58A4F0: complete target-reviewed action initialization.
-#include "YukariActionInitialization.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -131,7 +130,7 @@ void Yukari::finalize_action()
         return;
 
     case 214:
-        reinterpret_cast<YukariEntryScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
+        reset_transform();
         velocity_x = 0;
         velocity_y = 0;
         work_short_3 = 0;

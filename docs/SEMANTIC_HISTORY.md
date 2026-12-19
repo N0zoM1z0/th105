@@ -1746,3 +1746,13 @@ Removed 87 classes, among them the stale `ProfileMenuBaseDataLifetime`
 (now `PlayerSlotRecord`), `ScoreDefaultRecord24`, `SelectString24` and
 three headers left empty. 35 bindings named the deleted views. Game
 bodies unchanged; 464 affected units replay exact.
+
+### Entry scratch resets are `reset_transform` — 2026-12-19
+
+Six action entries (Aya, Iku, Komachi, Marisa, Patchouli, Yukari) reset
+the sprite transform through `reinterpret_cast<*EntryScratchView *>(this
++ 4)->reset()`. `+4` is the `AnimationObjectBase` subobject behind
+`AnimationObject`'s vptr and the callee is 0x00435110, so they now call
+`reset_transform()` directly. The 13 `*ActionInitialization.hpp` and
+similar headers this left empty are deleted. Game bodies unchanged; 15
+affected units replay exact.

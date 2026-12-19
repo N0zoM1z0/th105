@@ -1,4 +1,3 @@
-#include "SakuyaActionInitialization.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;

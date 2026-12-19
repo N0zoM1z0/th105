@@ -1,5 +1,4 @@
 // JP1.06a 0x477830, exact.
-#include "CommonFighterActionInitialization.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 #include "characters/CharacterEx.hpp"

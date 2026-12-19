@@ -1,5 +1,4 @@
 // JP 1.06a Reimu action initializer at 0x491C40.
-#include "ReimuActionInitialization.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;

@@ -26,7 +26,7 @@ void Patchouli::finalize_action()
         return;
 
     case 214:
-        reinterpret_cast<PatchouliEntryScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
+        reset_transform();
         velocity_x = 0;
         work_short_3 = 0;
         velocity_y = 0;

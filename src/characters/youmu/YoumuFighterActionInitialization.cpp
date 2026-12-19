@@ -1,5 +1,4 @@
 // JP1.06a53A1D0: complete independently reviewed Character initializer.
-#include "YoumuFighterActionInitialization.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;

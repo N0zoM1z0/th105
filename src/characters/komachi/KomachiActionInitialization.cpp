@@ -1,5 +1,4 @@
 // JP1.06a5F6700: complete action initializer, independently reviewed.
-#include "KomachiActionInitialization.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -16,7 +15,7 @@ void Komachi::finalize_action()
         return;
 
     case 214:
-        reinterpret_cast<KomachiEntryScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
+        reset_transform();
         velocity_x = 0;
         work_short_3 = 0;
         velocity_y = 0;

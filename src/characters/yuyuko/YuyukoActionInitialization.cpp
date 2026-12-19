@@ -1,5 +1,4 @@
 // JP1.06a56C840: complete target-reviewed action initializer.
-#include "YuyukoActionInitialization.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
