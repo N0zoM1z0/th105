@@ -1,4 +1,5 @@
 #include "battle/BattleManagerStory.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "characters/Character.hpp"
 #include "battle/BattlePhaseBlock.hpp"
@@ -44,7 +45,7 @@ void CBattleManagerStory::continue_battle()
     g_battle_camera.follow_target();
     g_battle_camera.snap_to_target();
     reinterpret_cast<BattlePhaseBlockRoundView *>(g_battle_phase_block)->restore_round_state();
-    g_effect_sink->unknown_10();
+    g_battle_effect_pool->release_all_effects();
     reset_collision_extents();
     scene_result = 0;
     g_pair_state = 0;

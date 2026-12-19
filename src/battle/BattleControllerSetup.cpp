@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
@@ -29,10 +30,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     const char *format,
     ...);
 
-inline EffectSink *effect_sink_for_setup()
-{
-    return g_effect_sink;
-}
 
 inline signed char current_phase_setup_slot()
 {
@@ -49,7 +46,8 @@ void CBattleManagerStory::prepare_match_roster()
             current_phase_setup_slot(), get_match_setup());
     }
 
-    effect_sink_for_setup()->publish_roster_fighter_20(fighters[1]);
+    // Drop the effects the outgoing fighter spawned.
+    g_battle_effect_pool->clear_effect_context(reinterpret_cast<int>(fighters[1]));
     g_fighter_phase_context->begin_slot(1);
     g_fighter_phase_context->swap_slots(1, 2);
     fighters[1] =

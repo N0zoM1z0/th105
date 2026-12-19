@@ -1317,8 +1317,6 @@ LINK_ALIASES = (
      '?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z'),  # 0x00401180
     ('?has_crossed_stage_surface_while_descending@KomachiObject@@QAEEXZ',
      '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ'),  # 0x005F9310
-    ('?g_battle_scene_renderer@th105@@3PAEA',
-     '?g_info_manager@th105@@3PAUCInfoManagerBase@1@A'),  # 0x006FBCA8
     # Concrete fighter and pooled object slots, followed by each manager's
     # secondary-base preallocation and primary spawn slot. All use ECX
     # unadjusted relative to the corresponding vtable's subobject.
@@ -1399,10 +1397,6 @@ LINK_ALIASES = (
      '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240
     ('?update_slot_28@EffectObject@@UAEXXZ', '?update_slot_28@EffectObject@@QAEXXZ'),
     ('?initialize_effect_action@EffectObject@@UAEXXZ', '?initialize_effect_action@EffectObject@@QAEXXZ'),
-    ('?set_components@WeatherMotionView@th105@@QAEXMM@Z',
-     '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z'),  # 0x00435160
-    ('?set_components@EffectObjectMotionView@th105@@QAEXMM@Z',
-     '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z'),  # 0x00435160
     # VC8 returns the texture handle via the same hidden output pointer.
     ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
@@ -1422,8 +1416,6 @@ LINK_ALIASES = (
     ('?clear_rows@CsvReader@th105@@QAEXXZ', '?clear_rows@CsvContext@th105@@QAEXXZ'),  # 0x0040FDB0
     ('?update_background_pattern@th105@@YAXH@Z',
      '?update_weather_emission@th105@@YAXH@Z'),  # 0x00660B30
-    ('?g_effect_sink@th105@@3PAUEffectSink@1@A',
-     '?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A'),  # 0x006FBCB0
     ('?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',

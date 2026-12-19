@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/collision/Collision.hpp"
@@ -42,7 +43,7 @@ void CBattleManagerBase::initialize_fighter_pair()
         &fighters[1]->position_x,
         &fighters[1]->position_y);
 
-    g_effect_sink->unknown_10();
+    g_battle_effect_pool->release_all_effects();
     reset_collision_extents();
 
     scene_result = zero;

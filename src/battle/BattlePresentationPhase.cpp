@@ -20,7 +20,7 @@ void CBattleManagerBase::update_presentation()
     if (get_game_mode() != GAME_MODE_NETWORK_CLIENT &&
         get_game_mode() != GAME_MODE_NETWORK_WATCH)
         g_practice_settings->apply_to_fighters();
-    g_effect_sink->unknown_14();
+    g_battle_effect_pool->update_effects();
     g_battle_object_manager->update_background_runtime();
     ++g_pair_state;
 }

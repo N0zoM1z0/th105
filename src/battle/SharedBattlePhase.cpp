@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "SharedBattlePhase.hpp"
 #include "BattleManagerBase.hpp"
@@ -47,6 +48,6 @@ void AnimationObject::emit_effect(
     unsigned char direction,
     int trailing_value)
 {
-    th105::g_effect_sink->emit_effect(
-        effect_code, x, y, direction, trailing_value, this);
+    th105::g_battle_effect_pool->spawn_effect(
+        effect_code, x, y, direction, trailing_value, reinterpret_cast<int>(this));
 }

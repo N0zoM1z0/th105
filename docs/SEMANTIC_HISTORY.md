@@ -2574,3 +2574,17 @@ is a `CBattleManagerBase`; its `menu_state` was `scene_result`),
 Oracles: 44 affected units replay exact. In the game 34 functions change
 under LTCG, the menus' constructors and the newly direct helpers among
 them.
+
+### The battle effect pool — 2026-12-19
+
+`g_effect_sink` (`EffectSink`, a nine-slot vtable view) was the battle
+effect pool, `g_battle_effect_pool`, a `CEffectManager<EffectObject>`:
+`release_all_effects` (slot 4), `update_effects` (5), `spawn_effect` (3)
+and `clear_effect_context` (8), which the setup code calls with the
+outgoing fighter as the context to drop the effects it spawned. Spawned
+effects record their spawner as `spawn_context`, so
+`AnimationObject::emit_effect` passes `reinterpret_cast<int>(this)`. The
+relocation key and three stale alias rows are gone.
+
+Oracles: 241 affected units replay exact. In the game
+`CharacterEx::update_shared_state` changes under LTCG.

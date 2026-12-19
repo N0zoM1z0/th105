@@ -119,26 +119,6 @@ typedef char Fighter_spell_owner_layout[
 
 bool __fastcall update_fighter_facing_from_other_x(Character *fighter);
 
-struct EffectSink {
-    virtual void unknown_00();
-    virtual void unknown_04();
-    virtual void unknown_08();
-    virtual void *emit_effect(
-        short effect_code,
-        float x,
-        float y,
-        unsigned char direction,
-        int one,
-        void *context);
-    virtual void unknown_10();
-    virtual void unknown_14();
-    virtual void phase_18(int value);
-    virtual void unknown_1c();
-    virtual void publish_roster_fighter_20(Character *fighter);
-};
-
-extern EffectSink *g_effect_sink;
-
 void __fastcall clear_fighter_attack_input(CBattleManagerBase *context);
 void __fastcall clear_fighter_input(CBattleManagerBase *context);
 bool __fastcall is_state_13c_in_32_95(Character *fighter);
