@@ -150,7 +150,7 @@ __forceinline void Remilia::air800(float low, float high, int x, double y)
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         if (!input_b) work_flag_0 = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index < 2) { select_sequence(2); byte_47f = 0; position_y = stage_surface_height_at_x(this); zero_velocity_acceleration(); return; }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index < 2) { select_sequence(2); air_action_count = 0; position_y = stage_surface_height_at_x(this); zero_velocity_acceleration(); return; }
         if (advance_frame_and_dispatch()) set_action(0);
         if (entry(1) || entry(2)) { set_action(9); return; }
         if (!sequence_index) {
@@ -740,7 +740,7 @@ case 561:
     }return;
 case 564:{
     if(sequence_index==3)resolve_stage_surface_landing_transition();if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){velocity_y-=acceleration_y;velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>-2.0f)velocity_x=-2.0f;}
-    double y=position_y+static_cast<double>(velocity_y);if(stage_surface_height_at_x(this)>=y && velocity_y<0.0f){select_sequence(3);byte_47f=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
+    double y=position_y+static_cast<double>(velocity_y);if(stage_surface_height_at_x(this)>=y && velocity_y<0.0f){select_sequence(3);air_action_count=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
     if(advance_frame_and_dispatch())set_action(0);return;}
 case 565:diving826(20.0f);return;
 case 566:diving826(40.0f);return;

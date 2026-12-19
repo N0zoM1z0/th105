@@ -1086,7 +1086,7 @@ case 414:
     if(sequence_index==1)resolve_stage_surface_landing_transition();
     velocity_y-=acceleration_y;
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<1) {
-        select_sequence(1);byte_47f=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
+        select_sequence(1);air_action_count=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
     }
     if(sequence_index<2 && !input_c)work_flag_0=0;
     if(advance_frame_and_dispatch())set_action(0);
@@ -1099,7 +1099,7 @@ case 415:
     if(sequence_index==2)resolve_stage_surface_landing_transition();
     velocity_y-=acceleration_y;
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<2) {
-        select_sequence(2);byte_47f=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
+        select_sequence(2);air_action_count=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
     }
     if(!input_c)work_flag_0=0;
     pair801_tick(70,115.0);
@@ -1467,7 +1467,7 @@ case 567:
     if(sequence_index==1)resolve_stage_surface_landing_transition();
     attack_state.skill_index=8;velocity_y-=acceleration_y;
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<1) {
-        select_sequence(1);byte_47f=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
+        select_sequence(1);air_action_count=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
     }
     if(!input_b)work_flag_0=0;
     if(advance_frame_and_dispatch())set_action(0);
@@ -1485,7 +1485,7 @@ case 568:
     if(sequence_index==1)resolve_stage_surface_landing_transition();
     attack_state.skill_index=8;velocity_y-=acceleration_y;
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<1) {
-        select_sequence(1);byte_47f=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
+        select_sequence(1);air_action_count=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
     }
     if(!input_b)work_flag_0=0;
     if(advance_frame_and_dispatch())set_action(0);

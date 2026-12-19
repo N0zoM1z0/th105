@@ -20,6 +20,13 @@ public:
     void initialize_common_action_entry();
     // 0x004740C0: the shared per-frame update the fighters' +0x28 calls first.
     void update_common_action_state();
+    unsigned char try_dispatch_flagged_gate_actions_220_224();
+    unsigned char try_dispatch_flagged_gate_actions_225_226();
+    // Flight (action 214): stores the input direction's angle in work_float_1.
+    unsigned char try_dispatch_action_214_with_direction_angle(
+        int window_value,
+        int bypass_window_gate,
+        int maximum_count);
 
     // Work slots: every action and event handler gives them its own meaning
     // and clears them on entry. They are separate members in the target; an

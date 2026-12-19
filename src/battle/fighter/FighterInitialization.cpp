@@ -154,7 +154,7 @@ void Character::initialize_fighter_battle_state()
     field_4a4 = 0;
     hit_by_melee = 0;
     landing_slide = 0;
-    byte_47f = 0;
+    air_action_count = 0;
     byte_480 = 0;
     gate_4b4 = 0;
     card_gauge = 0;

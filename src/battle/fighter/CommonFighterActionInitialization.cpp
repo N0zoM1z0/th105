@@ -228,7 +228,7 @@ void CharacterEx::initialize_common_action_entry()
 
     case 98:
         zero_velocity_acceleration();
-        byte_47f = 0;
+        air_action_count = 0;
         work_short_0 = 0;
         return;
 
@@ -237,7 +237,7 @@ void CharacterEx::initialize_common_action_entry()
         work_float_0 = 0;
         work_float_1 = 0;
         work_float_2 = 0;
-        byte_47f = 0;
+        air_action_count = 0;
         work_float_3 = 0;
         work_short_0 = 0;
         work_float_4 = 0;

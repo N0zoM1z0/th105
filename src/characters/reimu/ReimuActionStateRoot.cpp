@@ -2735,7 +2735,7 @@ reimu_action_320_advance:
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
                     && sequence_index < 8) {
                 select_sequence(8);
-                byte_47f = 0;
+                air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 work_short_0 = 0;
@@ -2876,7 +2876,7 @@ reimu_action_320_advance:
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
                     && sequence_index < 8) {
                 select_sequence(8);
-                byte_47f = 0;
+                air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 work_short_0 = 0;
@@ -3049,7 +3049,7 @@ reimu_action_320_advance:
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
                     && sequence_index < 8) {
                 select_sequence(8);
-                byte_47f = 0;
+                air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 work_short_0 = 0;
@@ -3190,7 +3190,7 @@ reimu_action_320_advance:
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
                     && sequence_index < 8) {
                 select_sequence(8);
-                byte_47f = 0;
+                air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 work_short_0 = 0;

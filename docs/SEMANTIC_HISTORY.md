@@ -2087,3 +2087,22 @@ existed because, earlier, the growing `Character` type made VC8 hoist the
 opponent load, which no longer happens.
 
 Oracles: 339 affected units replay exact; the game's code is unchanged.
+
+### Command gates read named members — 2026-12-19
+
+`CommandGates.cpp` reached its fields through byte offsets and a
+`FighterActionRepeatView`. Mapped through the compiler's layout of
+`Character` and `CharacterEx`: +0x724 is `primary_command_flags`
+(also tested as a byte, `test byte ptr`, which the `int` member emits the
+same way), +0x13E `sequence_index`, +0x12C `rotation_z`, +0x75A
+`opponent_in_spell`, +0x740 `work_float_1` (the flight direction's angle)
+and +0x47F the count of air dashes and flights since the fighter last
+touched the ground: `update_movement_action_state` clears it on landing,
+actions 202, 203 and 214 increment it and refuse above a limit. It is now
+`air_action_count` (was `byte_47f`). The three gates that touch
+`CharacterEx` fields (220–224, 225–226 and 214) are `CharacterEx` methods;
+`set_action` is called as the virtual it is.
+
+Oracles: 339 affected units replay exact. In the game the three gates
+202, 203 and 214 and the 15 `dispatch_input` overrides that call the gates
+changed under LTCG.

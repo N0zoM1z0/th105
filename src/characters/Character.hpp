@@ -51,7 +51,7 @@ public:
     unsigned char unknown_468[0x14];
     short health_bar_target;
     signed char landing_slide;
-    unsigned char byte_47f;
+    unsigned char air_action_count;
     unsigned char byte_480;
     unsigned char unknown_481;
     short spirit;
@@ -203,8 +203,6 @@ public:
     void initialize_fighter_spell_resources();
     void crush_spirit_orbs(char count);
     unsigned char try_dispatch_signed_gate_actions_208_210();
-    unsigned char try_dispatch_flagged_gate_actions_220_224();
-    unsigned char try_dispatch_flagged_gate_actions_225_226();
     void set_action_and_finalize_command(int action_id, int window_value);
     short lookup_command_gate_value(short command_key);
     unsigned char try_dispatch_threshold_gated_actions_208_210(
@@ -223,10 +221,6 @@ public:
         int bypass_window_gate,
         int repeat_limit,
         int same_action_minimum);
-    unsigned char try_dispatch_action_214_with_direction_angle(
-        int window_value,
-        int bypass_window_gate,
-        int maximum_count);
     unsigned char try_dispatch_front_word_actions_690_696(
         int window_value);
     int select_outcome_path_from_frame_flags(unsigned frame_flags);

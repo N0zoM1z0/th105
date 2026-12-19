@@ -1,4 +1,5 @@
 #include "CommandGates.hpp"
+#include "characters/CharacterEx.hpp"
 
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
@@ -6,39 +7,6 @@
 namespace th105 {
 
 namespace {
-
-typedef void (__thiscall *SetFighterAction)(Character *, int);
-
-struct FighterActionRepeatView {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void set_action(int action);
-    unsigned char unknown_004[0x47b];
-    unsigned char repeat_count;
-};
-
-__forceinline void set_fighter_action(Character *fighter, int action)
-{
-    void **const vtable = *reinterpret_cast<void ***>(fighter);
-    reinterpret_cast<SetFighterAction>(vtable[2])(fighter, action);
-}
-
-__forceinline int &field_int(Character *fighter, unsigned offset)
-{
-    return *reinterpret_cast<int *>(
-        reinterpret_cast<unsigned char *>(fighter) + offset);
-}
-
-__forceinline unsigned char &field_byte(Character *fighter, unsigned offset)
-{
-    return *(reinterpret_cast<unsigned char *>(fighter) + offset);
-}
-
-__forceinline float &field_float(Character *fighter, unsigned offset)
-{
-    return *reinterpret_cast<float *>(
-        reinterpret_cast<unsigned char *>(fighter) + offset);
-}
 
 } // namespace
 
@@ -49,27 +17,27 @@ unsigned char Character::try_dispatch_signed_gate_actions_208_210()
             input_horizontal * facing;
         if (product > 0) {
             reset_input_history(this);
-            set_fighter_action(this, 209);
+            set_action(209);
             return 1;
         }
         if (product < 0) {
             reset_input_history(this);
-            set_fighter_action(this, 210);
+            set_action(210);
             return 1;
         }
         if (input_horizontal == 0) {
             reset_input_history(this);
-            set_fighter_action(this, 208);
+            set_action(208);
             return 1;
         }
     }
     return 0;
 }
 
-unsigned char Character::try_dispatch_flagged_gate_actions_220_224()
+unsigned char CharacterEx::try_dispatch_flagged_gate_actions_220_224()
 {
-    if ((field_int(this, 0x724) & 0x20) == 0 ||
-        field_byte(this, 0x75a) != 0 ||
+    if ((primary_command_flags & 0x20) == 0 ||
+        opponent_in_spell != 0 ||
         current_action < 150 || current_action > 157 ||
         (max_spirit < 200 && weather != 0)) {
         return 0;
@@ -82,7 +50,7 @@ unsigned char Character::try_dispatch_flagged_gate_actions_220_224()
         if (product <= 0) {
             if (product < 0) {
                 reset_input_history(this);
-                set_fighter_action(this, 222);
+                set_action(222);
                 if (weather != 0) {
                     crush_spirit_orbs(1);
                     return 1;
@@ -94,7 +62,7 @@ unsigned char Character::try_dispatch_flagged_gate_actions_220_224()
             }
         }
         reset_input_history(this);
-        set_fighter_action(this, 220);
+        set_action(220);
         if (weather != 0) {
             crush_spirit_orbs(1);
         }
@@ -104,10 +72,10 @@ positive_success:
 
     if (facing * input_horizontal > 0) {
         reset_input_history(this);
-        set_fighter_action(this, 223);
+        set_action(223);
     } else {
         reset_input_history(this);
-        set_fighter_action(this, 224);
+        set_action(224);
     }
 
     if (weather != 0) {
@@ -116,17 +84,17 @@ positive_success:
     return 1;
 }
 
-unsigned char Character::try_dispatch_flagged_gate_actions_225_226()
+unsigned char CharacterEx::try_dispatch_flagged_gate_actions_225_226()
 {
-    if ((field_int(this, 0x724) & 0x20) != 0 &&
-        field_byte(this, 0x75a) == 0 &&
+    if ((primary_command_flags & 0x20) != 0 &&
+        opponent_in_spell == 0 &&
         current_action == 158 &&
         (max_spirit >= 200 || weather == 0)) {
         int const product =
             facing * input_horizontal;
         if (product > 0) {
             reset_input_history(this);
-            set_fighter_action(this, 226);
+            set_action(226);
             if (weather != 0) {
                 crush_spirit_orbs(1);
             }
@@ -134,7 +102,7 @@ unsigned char Character::try_dispatch_flagged_gate_actions_225_226()
         }
 
         reset_input_history(this);
-        set_fighter_action(this, 225);
+        set_action(225);
         if (weather != 0) {
             crush_spirit_orbs(1);
         }
@@ -150,10 +118,9 @@ void Character::set_action_and_finalize_command(
     if (window_value >= 10) {
         combo_modifiers |= 0x10;
     }
-    set_fighter_action(this, action_id);
+    set_action(action_id);
     reset_input_history(this);
-    *reinterpret_cast<float *>(
-        reinterpret_cast<unsigned char *>(this) + 0x12c) = 0.0f;
+    rotation_z = 0.0f;
 }
 
 short Character::lookup_command_gate_value(short command_key)
@@ -168,7 +135,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
     int window_value,
     int bypass_window_gate)
 {
-    if (((field_byte(this, 0x724) & 0x04) != 0 ||
+    if (((primary_command_flags & 0x04) != 0 ||
          (input_d > 0 &&
           input_vertical < 0 && input_horizontal == 0) ||
          (input_vertical < 0 && input_horizontal == 0 && window_value >= 40)) &&
@@ -178,12 +145,12 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 208);
+            set_action(208);
             return 1;
         }
     }
 
-    if (((field_byte(this, 0x724) & 0x10) != 0 ||
+    if (((primary_command_flags & 0x10) != 0 ||
          (input_d > 0 && input_vertical < 0 &&
           input_horizontal * facing > 0) ||
          (input_vertical < 0 &&
@@ -195,12 +162,12 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 209);
+            set_action(209);
             return 1;
         }
     }
 
-    if (((field_byte(this, 0x724) & 0x08) != 0 ||
+    if (((primary_command_flags & 0x08) != 0 ||
          (input_d > 0 && input_vertical < 0 &&
           input_horizontal * facing < 0) ||
          (input_vertical < 0 &&
@@ -212,7 +179,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 210);
+            set_action(210);
             return 1;
         }
     }
@@ -223,7 +190,7 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
     int window_value,
     int action_201_override)
 {
-    int const first_flags = field_int(this, 0x724);
+    int const first_flags = primary_command_flags;
     if ((((first_flags & 1) != 0 && facing == 1) ||
          ((first_flags & 2) != 0 && facing == -1) ||
          (input_d > 0 && input_vertical == 0 &&
@@ -234,12 +201,12 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 200);
+            set_action(200);
             return 1;
         }
     }
 
-    int const second_flags = field_int(this, 0x724);
+    int const second_flags = primary_command_flags;
     if ((((second_flags & 2) != 0 && facing == 1) ||
          ((second_flags & 1) != 0 && facing == -1) ||
          (input_d > 0 && input_vertical == 0 &&
@@ -250,7 +217,7 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 201);
+            set_action(201);
             return 1;
         }
     }
@@ -263,15 +230,14 @@ unsigned char Character::try_dispatch_action_202(
     int repeat_limit,
     int same_action_minimum)
 {
-    if (static_cast<signed char>(field_byte(this, 0x47f)) >= repeat_limit ||
+    if (static_cast<signed char>(air_action_count) >= repeat_limit ||
         (current_action == 202 &&
-         *reinterpret_cast<short *>(
-             reinterpret_cast<unsigned char *>(this) + 0x13e) <
+         sequence_index <
              same_action_minimum)) {
         return 0;
     }
 
-    int const flags = field_int(this, 0x724);
+    int const flags = primary_command_flags;
     if ((((flags & 1) == 0 || facing != 1) &&
          ((flags & 2) == 0 || facing != -1)) ||
         (window_value > lookup_command_gate_value(202) &&
@@ -287,10 +253,8 @@ unsigned char Character::try_dispatch_action_202(
     }
 
     reset_input_history(this);
-    FighterActionRepeatView *const action_view =
-        reinterpret_cast<FighterActionRepeatView *>(this);
-    ++action_view->repeat_count;
-    action_view->set_action(202);
+    ++air_action_count;
+    set_action(202);
     return 1;
 }
 
@@ -300,15 +264,14 @@ unsigned char Character::try_dispatch_action_203(
     int repeat_limit,
     int same_action_minimum)
 {
-    if (static_cast<signed char>(field_byte(this, 0x47f)) >= repeat_limit ||
+    if (static_cast<signed char>(air_action_count) >= repeat_limit ||
         (current_action == 203 &&
-         *reinterpret_cast<short *>(
-             reinterpret_cast<unsigned char *>(this) + 0x13e) <
+         sequence_index <
              same_action_minimum)) {
         return 0;
     }
 
-    int const flags = field_int(this, 0x724);
+    int const flags = primary_command_flags;
     if ((((flags & 2) == 0 || facing != 1) &&
          ((flags & 1) == 0 || facing != -1)) ||
         (window_value > lookup_command_gate_value(203) &&
@@ -324,19 +287,17 @@ unsigned char Character::try_dispatch_action_203(
     }
 
     reset_input_history(this);
-    FighterActionRepeatView *const action_view =
-        reinterpret_cast<FighterActionRepeatView *>(this);
-    ++action_view->repeat_count;
-    action_view->set_action(203);
+    ++air_action_count;
+    set_action(203);
     return 1;
 }
 
-unsigned char Character::try_dispatch_action_214_with_direction_angle(
+unsigned char CharacterEx::try_dispatch_action_214_with_direction_angle(
     int window_value,
     int bypass_window_gate,
     int maximum_count)
 {
-    if (static_cast<signed char>(field_byte(this, 0x47f)) >= maximum_count ||
+    if (static_cast<signed char>(air_action_count) >= maximum_count ||
         input_d < 1 ||
         (input_horizontal == 0 && input_vertical == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0)) ||
@@ -352,48 +313,45 @@ unsigned char Character::try_dispatch_action_214_with_direction_angle(
         int const horizontal =
             input_horizontal * facing;
         if (horizontal > 0) {
-            field_float(this, 0x740) = -45.0f;
+            work_float_1 = -45.0f;
         }
         if (horizontal < 0) {
-            field_float(this, 0x740) = -135.0f;
+            work_float_1 = -135.0f;
         }
         if (horizontal == 0) {
-            field_float(this, 0x740) = -90.0f;
+            work_float_1 = -90.0f;
         }
     }
     if (vertical < 0) {
         int const horizontal =
             input_horizontal * facing;
         if (horizontal > 0) {
-            field_float(this, 0x740) = 45.0f;
+            work_float_1 = 45.0f;
         }
         if (horizontal < 0) {
-            field_float(this, 0x740) = 135.0f;
+            work_float_1 = 135.0f;
         }
         if (horizontal == 0) {
-            field_float(this, 0x740) = 90.0f;
+            work_float_1 = 90.0f;
         }
     }
     if (vertical == 0) {
         int const horizontal =
             input_horizontal * facing;
         if (horizontal > 0) {
-            field_float(this, 0x740) = 0.0f;
+            work_float_1 = 0.0f;
         }
         if (horizontal < 0) {
-            field_float(this, 0x740) = 180.0f;
+            work_float_1 = 180.0f;
         }
         if (horizontal == 0) {
-            field_float(this, 0x740) = 0.0f;
+            work_float_1 = 0.0f;
         }
     }
 
     reset_input_history(this);
-    SetFighterAction const action =
-        reinterpret_cast<SetFighterAction>(
-            (*reinterpret_cast<void ***>(this))[2]);
-    ++field_byte(this, 0x47f);
-    action(this, 214);
+    ++air_action_count;
+    set_action(214);
     return 1;
 }
 
@@ -411,7 +369,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 690);
+            set_action(690);
             return 1;
         }
     }
@@ -425,7 +383,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 691);
+            set_action(691);
             return 1;
         }
     }
@@ -439,7 +397,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 695);
+            set_action(695);
             return 1;
         }
     }
@@ -450,7 +408,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
             ((current_action > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
                 current_action < 300)) {
             reset_input_history(this);
-            set_fighter_action(this, 696);
+            set_action(696);
             return 1;
         }
     }
@@ -461,7 +419,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 692);
+            set_action(692);
             return 1;
         }
     }
@@ -472,7 +430,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 693);
+            set_action(693);
             return 1;
         }
     }
@@ -483,7 +441,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_fighter_action(this, 694);
+            set_action(694);
             return 1;
         }
     }

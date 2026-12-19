@@ -8,7 +8,7 @@ void Character::update_movement_action_state()
 {
     Character *fighter = reinterpret_cast<Character *>(this);
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
-        byte_47f = 0;
+        air_action_count = 0;
         byte_480 = 0;
     }
 

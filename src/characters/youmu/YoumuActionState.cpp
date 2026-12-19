@@ -1919,7 +1919,7 @@ void Youmu::update_slot_28()
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 next_sequence_block();
-                byte_47f = 0;
+                air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -1958,7 +1958,7 @@ void Youmu::update_slot_28()
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 next_sequence_block();
-                byte_47f = 0;
+                air_action_count = 0;
                 {
                     position_y = stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
@@ -2068,7 +2068,7 @@ void Youmu::update_slot_28()
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 select_sequence(v71);
-                byte_47f = 0;
+                air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -2114,7 +2114,7 @@ void Youmu::update_slot_28()
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 select_sequence(v71);
-                byte_47f = 0;
+                air_action_count = 0;
                 {
                     position_y = stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
@@ -2154,7 +2154,7 @@ void Youmu::update_slot_28()
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 select_sequence(v71);
-                byte_47f = 0;
+                air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;

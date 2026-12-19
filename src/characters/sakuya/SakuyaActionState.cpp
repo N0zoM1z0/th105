@@ -1286,7 +1286,7 @@ namespace th105 {
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2) {
                     select_sequence(2);
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -1358,7 +1358,7 @@ namespace th105 {
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2) {
                     select_sequence(2);
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -1430,7 +1430,7 @@ namespace th105 {
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2) {
                     select_sequence(2);
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -1637,7 +1637,7 @@ namespace th105 {
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2) {
                     select_sequence(2);
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -1689,7 +1689,7 @@ namespace th105 {
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2) {
                     select_sequence(2);
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -1750,7 +1750,7 @@ namespace th105 {
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2) {
                     select_sequence(2);
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -2413,7 +2413,7 @@ namespace th105 {
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<1) {
                     select_sequence(1);
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -2484,7 +2484,7 @@ namespace th105 {
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<1) {
                     select_sequence(1);
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -2680,7 +2680,7 @@ namespace th105 {
                 if(!input_b)work_flag_0=0;
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<4) {
-                    byte_47f=0;
+                    air_action_count=0;
                     zero_velocity_acceleration();
                     position_y=stage_surface_height_at_x(this);
                     select_sequence(4);
@@ -2753,7 +2753,7 @@ namespace th105 {
                 if(!input_b)work_flag_0=0;
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<4) {
-                    byte_47f=0;
+                    air_action_count=0;
                     zero_velocity_acceleration();
                     position_y=stage_surface_height_at_x(this);
                     select_sequence(4);
@@ -2957,7 +2957,7 @@ namespace th105 {
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<5) {
                     select_sequence(5);
                     acceleration_y=0.0;
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -3106,7 +3106,7 @@ namespace th105 {
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<5) {
                     select_sequence(5);
                     acceleration_y=0.0;
-                    byte_47f=0;
+                    air_action_count=0;
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;

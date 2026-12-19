@@ -904,7 +904,7 @@ case 404: {
         if(sequence_index<2 && !input_b)work_flag_0=0;
         velocity_y-=acceleration_y;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<2) {
-            select_sequence(2);byte_47f=0;
+            select_sequence(2);air_action_count=0;
             position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
         }
         if(advance_frame_and_dispatch())set_action(0);
@@ -930,7 +930,7 @@ case 405: {
         if(sequence_index<2 && !input_b)work_flag_0=0;
         velocity_y-=acceleration_y;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<2) {
-            select_sequence(2);byte_47f=0;
+            select_sequence(2);air_action_count=0;
             position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
         }
         if(advance_frame_and_dispatch())set_action(0);
@@ -956,7 +956,7 @@ case 406: {
         if(sequence_index<2 && !input_b)work_flag_0=0;
         velocity_y-=acceleration_y;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<2) {
-            select_sequence(2);byte_47f=0;
+            select_sequence(2);air_action_count=0;
             position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
         }
         if(advance_frame_and_dispatch())set_action(0);
@@ -1065,7 +1065,7 @@ case 416:
     if(sequence_index==1)resolve_stage_surface_landing_transition();
     velocity_y-=acceleration_y;
     if(sequence_index<1 && static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        select_sequence(1);byte_47f=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
+        select_sequence(1);air_action_count=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
     }
     if(advance_frame_and_dispatch())set_action(0);
     if(ENTRY(1)){set_action(9);return;}
@@ -1393,7 +1393,7 @@ case 567:
     {
         double next_y=static_cast<double>(velocity_y)+position_y;
         if(stage_surface_height_at_x(this)>=next_y && velocity_y<0.0f && sequence_index<5) {
-            select_sequence(5);byte_47f=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
+            select_sequence(5);air_action_count=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
         }
     }
     if(sequence_index<2 && !input_c)work_flag_0=0;
