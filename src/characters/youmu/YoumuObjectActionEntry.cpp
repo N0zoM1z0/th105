@@ -222,7 +222,7 @@ void YoumuObject::finalize_action()
         return;
 
     case 851:
-        field_344 = 1;
+        ignores_time_stop = 1;
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
@@ -237,7 +237,7 @@ void YoumuObject::finalize_action()
         return;
 
     case 853:
-        field_344 = 1;
+        ignores_time_stop = 1;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 2)
@@ -247,12 +247,12 @@ void YoumuObject::finalize_action()
         return;
 
     case 854:
-        field_344 = 1;
+        ignores_time_stop = 1;
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
     case 855:
-        field_344 = 1;
+        ignores_time_stop = 1;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {

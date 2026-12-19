@@ -268,7 +268,7 @@ void SuikaObject::finalize_action() {
             rotation_z = spawn_params[0];
         return;
     case 850:
-        field_344 = 1;
+        ignores_time_stop = 1;
         SELECT();
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;

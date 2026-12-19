@@ -87,7 +87,7 @@ void SakuyaObject::finalize_action()
     case 805:
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this); return;
     case 810:
-        rotation_x=0.0f; attack_state.skill_index=0; rotation_y=0.0f; field_344=1; select_requested_sequence(this); return;
+        rotation_x=0.0f; attack_state.skill_index=0; rotation_y=0.0f; ignores_time_stop=1; select_requested_sequence(this); return;
     case 811: {
         float payload[4];
         attack_state.skill_index=1; attack_state.remaining_hits=3; select_requested_sequence(this);
@@ -105,7 +105,7 @@ void SakuyaObject::finalize_action()
         return;
     }
     case 813:
-        work_float_0=1.0f; attack_state.skill_index=3; field_344=1; select_requested_sequence(this);
+        work_float_0=1.0f; attack_state.skill_index=3; ignores_time_stop=1; select_requested_sequence(this);
         if (sequence_index<=5) {
             rotation_z=random_float(90)-45.0;
             work_short_0=static_cast<short>(selector_random_roll(11));
@@ -151,15 +151,15 @@ void SakuyaObject::finalize_action()
     case 818:
         attack_state.skill_index=7; attack_state.remaining_hits=1; rotation_z=spawn_params[0]; attack_state.collision_result=0; select_requested_sequence(this);
         if (sequence_index==0) {
-            field_344=1;
+            ignores_time_stop=1;
             MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
-        if (sequence_index==2) { field_344=1; scale_x=1.5f; scale_y=1.5f; }
+        if (sequence_index==2) { ignores_time_stop=1; scale_x=1.5f; scale_y=1.5f; }
         return;
-    case 849: field_344=1; select_requested_sequence(this); return;
+    case 849: ignores_time_stop=1; select_requested_sequence(this); return;
     case 850:
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this); return;
-    case 851: field_344=1; color_alpha=0; select_requested_sequence(this); return;
+    case 851: ignores_time_stop=1; color_alpha=0; select_requested_sequence(this); return;
     case 852: {
         scale_y=scale_x=static_cast<float>(random_float(7)*static_cast<double>(0.1f)+1.0);
         rotation_x=static_cast<unsigned>(selector_random_roll(50))+30.0f+(static_cast<unsigned>(selector_random_roll(100))<50)*180;
@@ -181,7 +181,7 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
-    case 854: color_alpha=0; field_344=1; select_requested_sequence(this); return;
+    case 854: color_alpha=0; ignores_time_stop=1; select_requested_sequence(this); return;
     case 855:
         select_requested_sequence(this);
         if (sequence_index==0) {
@@ -309,7 +309,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index<=1) {
             work_float_1=10.0f; work_float_0=random_float(10)+20.0;
             if (static_cast<unsigned>(selector_random_roll(100))<50) work_float_0*=-1.0;
-            attack_state.remaining_hits=1; field_344=1;
+            attack_state.remaining_hits=1; ignores_time_stop=1;
             MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
             payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 920, payload, 3);
         }
@@ -318,7 +318,7 @@ void SakuyaObject::finalize_action()
             MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
             payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 920, payload, 3);
         }
-        if (sequence_index==3) { field_344=1; rotation_z=spawn_params[0]; }
+        if (sequence_index==3) { ignores_time_stop=1; rotation_z=spawn_params[0]; }
         return;
     }
     case 930: {
@@ -327,7 +327,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index<=1) {
             work_float_1=10.0f; work_float_0=random_float(10)+20.0;
             if (static_cast<unsigned>(selector_random_roll(100))<50) work_float_0*=-1.0;
-            attack_state.remaining_hits=1; field_344=1;
+            attack_state.remaining_hits=1; ignores_time_stop=1;
             MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
             payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 930, payload, 3);
         }
@@ -336,7 +336,7 @@ void SakuyaObject::finalize_action()
             MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
             payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 930, payload, 3);
         }
-        if (sequence_index==3) { field_344=1; rotation_z=spawn_params[0]; }
+        if (sequence_index==3) { ignores_time_stop=1; rotation_z=spawn_params[0]; }
         return;
     }
     case 980: continue_action_980(); return;

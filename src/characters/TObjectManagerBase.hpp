@@ -10,6 +10,7 @@
 
 class SakuyaObject;
 class CharacterObject;
+namespace th105 { class Character; }
 class ReimuObject;
 class MarisaObject;
 class AliceObject;
@@ -54,6 +55,10 @@ public:
     void invoke_each(
         void (BaseObjectType::*method)(signed char), signed char value);
     void invoke_each(void (BaseObjectType::*method)(int), int value);
+    void invoke_each(void (BaseObjectType::*method)());
+    void invoke_each(
+        void (BaseObjectType::*method)(th105::Character *, th105::Character *),
+        th105::Character *first, th105::Character *second);
 
     CHandleManagerEx<ObjectType> handle_pool;
     std::list<BaseObjectType *> linked_objects;

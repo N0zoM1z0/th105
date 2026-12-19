@@ -366,14 +366,14 @@ void MarisaObject::finalize_action() {
             rotation_z = modulo_float(360);
         }
         if (sequence_index == 10) {
-            field_344 = 1;
+            ignores_time_stop = 1;
             work_float_0 = 1;
             scale_x = 0;
             scale_y = 0;
             rotation_x = 75;
         }
         if (sequence_index == 11) {
-            field_344 = 1;
+            ignores_time_stop = 1;
             scale_y = scale_x = spawn_params[1];
             rotation_x = 75;
         }
@@ -401,7 +401,7 @@ void MarisaObject::finalize_action() {
         SELECT();
         return;
     case 858:
-        field_344 = 1;
+        ignores_time_stop = 1;
         SELECT();
         if (sequence_index == 4) {
             attack_state.remaining_hits = 1;

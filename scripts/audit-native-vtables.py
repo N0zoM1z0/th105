@@ -65,13 +65,7 @@ EXACT_ELSEWHERE = {
 
 # Native slot functions whose source is a thin call into the exact body for the
 # same target address, which LTCG then inlined away. Keyed by symbol pattern.
-SOURCE_FORWARDERS = {
-    r'^\?(invoke_slot_40_each|update_objects|render_group_each|invoke_slot_30_each|render_each|'
-    r'replace_parent_each)@\?\$CharacterObjectManager@':
-        'CharacterObjectManagerCtors.cpp calls CharacterObjectManagerRuntime::<same method> explicitly',
-    r'^\?(release_all|objects)@\?\$CharacterObjectManager@':
-        'CharacterObjectManagerCtors.cpp repeats the one-statement CharacterObjectManagerRuntime body',
-}
+SOURCE_FORWARDERS = {}
 
 
 def vtables(pe: pefile.PE, is_function) -> dict[tuple[str, int], tuple[int, list[int]]]:

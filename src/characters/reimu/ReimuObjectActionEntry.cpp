@@ -311,7 +311,7 @@ zero_scales_angle_and_positive_sequence:
         return;
     }
     case 866:
-        field_344 = 1;
+        ignores_time_stop = 1;
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
@@ -323,7 +323,7 @@ zero_scales_angle_and_positive_sequence:
     case 869:
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
-        field_344 = 1;
+        ignores_time_stop = 1;
         switch (sequence_index) {
         case 0:
             work_float_0 = 0.2f;

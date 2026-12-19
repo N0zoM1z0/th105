@@ -401,7 +401,7 @@ void YoumuObject::update_slot_28()
  case 899:
   attack_state.opponent=owner_character->attack_state.opponent;
   if(sequence_index!=1 && sequence_index!=4 && sequence_index!=6 && sequence_index!=7 && (owner_character->current_action==602 || owner_character->current_action==605)) {
-   attack_state.health=0; owner_character->word_7e6=0; select_sequence(6); work_short_0=0; field_344=1; return;
+   attack_state.health=0; owner_character->word_7e6=0; select_sequence(6); work_short_0=0; ignores_time_stop=1; return;
   }
   switch(sequence_index) {
   case 0:
@@ -489,7 +489,7 @@ void YoumuObject::update_slot_28()
   case 7:
    owner_character->word_7e6=0; owner_character->byte_7e5=1;
    if(owner_character->word_7ea>0) { color_mode=1; apply_owner_record(10); return; }
-   owner_character->byte_7e5=0; field_344=0; color_mode=0; color_alpha=255; select_sequence(0); work_short_0=0; return;
+   owner_character->byte_7e5=0; ignores_time_stop=0; color_mode=0; color_alpha=255; select_sequence(0); work_short_0=0; return;
   case 8:
    owner_character->word_7e6=0; advance_state_six_counter_conditional(0);
    if(attack_state.collision_result==1) owner_character->word_7e8=180;

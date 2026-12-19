@@ -1,134 +1,108 @@
-#include "CharacterObjectManagerRuntime.hpp"
+#include "CharacterObjectManager.hpp"
+#include "RosterFighters.hpp"
+#include "RosterObjectPools.hpp"
+#include "TrackedObjectList.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
 
-namespace th105 {
-
-void CharacterManagerObjectRuntimeView::update_for_manager()
+void CharacterObject::update_for_manager()
 {
-    if (related_fighter->time_stop == 0 ||
-        active_during_hitstop_344 != 0) {
-        if (update_delay_186 != 0) {
-            --update_delay_186;
+    if (attack_state.related_object->time_stop == 0 || ignores_time_stop != 0) {
+        if (attack_state.hit_stop != 0) {
+            --attack_state.hit_stop;
             return;
         }
 
         update_slot_28();
-        if (linked_runtime_338)
-            linked_runtime_338->on_character_object_update();
+        if (secondary_renderer)
+            secondary_renderer->update_secondary();
     }
 }
 
-void CharacterManagerObjectRuntimeView::replace_parent(
-    CharacterManagerObjectRuntimeView *old_parent,
-    CharacterManagerObjectRuntimeView *new_parent)
+void CharacterObject::replace_opponent(
+    th105::Character *old_opponent, th105::Character *new_opponent)
 {
-    if (parent_170 == old_parent)
-        parent_170 = new_parent;
+    if (attack_state.opponent == old_opponent)
+        attack_state.opponent = new_opponent;
 }
 
-void CharacterObjectManagerBaseRuntime::update_and_prune(
-    void (CharacterManagerObjectRuntimeView::*method)())
+// The fifteen specializations compile to the same code; the target keeps one
+// body per member.
+template <typename FighterType, typename ObjectType>
+void CharacterObjectManager<FighterType, ObjectType>::release_all()
 {
-    typedef std::list<CharacterManagerObjectRuntimeView *> ObjectList;
-
-    for (ObjectList::iterator it = linked_objects.begin();
-         it != linked_objects.end();) {
-        ((*it)->*method)();
-        if ((*it)->active != 0) {
-            ++it;
-        } else {
-            const unsigned &token = (*it)->pool_handle;
-            pool_04.release_handle(token);
-            it = linked_objects.erase(it);
-        }
-    }
+    this->release_all_tracked_objects();
 }
 
-void CharacterObjectManagerBaseRuntime::invoke_each(
-    int (CharacterManagerObjectRuntimeView::*method)())
+template <typename FighterType, typename ObjectType>
+void CharacterObjectManager<FighterType, ObjectType>::invoke_slot_40_each()
 {
-    typedef std::list<CharacterManagerObjectRuntimeView *> ObjectList;
-
-    for (ObjectList::iterator it = linked_objects.begin();
-         it != linked_objects.end(); ++it)
-        ((*it)->*method)();
+    this->invoke_each(&CharacterObject::on_manager_callback);
 }
 
-void CharacterObjectManagerBaseRuntime::invoke_each(
-    void (CharacterManagerObjectRuntimeView::*method)(
-        CharacterManagerObjectRuntimeView *,
-        CharacterManagerObjectRuntimeView *),
-    CharacterManagerObjectRuntimeView *old_parent,
-    CharacterManagerObjectRuntimeView *new_parent)
+template <typename FighterType, typename ObjectType>
+void CharacterObjectManager<FighterType, ObjectType>::update_objects()
 {
-    typedef std::list<CharacterManagerObjectRuntimeView *> ObjectList;
-
-    for (ObjectList::iterator it = linked_objects.begin();
-         it != linked_objects.end(); ++it)
-        ((*it)->*method)(old_parent, new_parent);
+    if (owner_64->attack_state.opponent->time_stop == 0)
+        this->update_and_prune(&CharacterObject::update_for_manager);
 }
 
-void CharacterObjectManagerBaseRuntime::invoke_each(
-    void (CharacterManagerObjectRuntimeView::*method)(signed char),
-    signed char group)
+template <typename FighterType, typename ObjectType>
+void CharacterObjectManager<FighterType, ObjectType>::render_group_each(signed char group)
 {
-    typedef std::list<CharacterManagerObjectRuntimeView *> ObjectList;
-
-    for (ObjectList::iterator it = linked_objects.begin();
-         it != linked_objects.end(); ++it)
-        ((*it)->*method)(group);
+    this->invoke_each(&CharacterObject::render_group_callback, group);
 }
 
-void CharacterObjectManagerRuntime::release_all()
+template <typename FighterType, typename ObjectType>
+void CharacterObjectManager<FighterType, ObjectType>::invoke_slot_30_each()
 {
-    CharacterObjectManagerBaseRuntime::release_all_tracked_objects();
+    this->invoke_each(&CharacterObject::render_to_battle_scene);
 }
 
-void CharacterObjectManagerRuntime::invoke_slot_40_each()
+template <typename FighterType, typename ObjectType>
+void CharacterObjectManager<FighterType, ObjectType>::render_each()
 {
-    CharacterObjectManagerBaseRuntime::invoke_each(
-        &CharacterManagerObjectRuntimeView::callback_slot_40);
+    this->invoke_each(&CharacterObject::render_debug_geometry);
 }
 
-void CharacterObjectManagerRuntime::update_objects()
+template <typename FighterType, typename ObjectType>
+void CharacterObjectManager<FighterType, ObjectType>::replace_opponent_each(
+    th105::Character *old_opponent, th105::Character *new_opponent)
 {
-    if (owner_64->related_fighter_170->time_stop == 0) {
-        CharacterObjectManagerBaseRuntime::update_and_prune(
-            &CharacterManagerObjectRuntimeView::update_for_manager);
-    }
+    this->invoke_each(&CharacterObject::replace_opponent, old_opponent, new_opponent);
 }
 
-void CharacterObjectManagerRuntime::render_group_each(signed char group)
+template <typename FighterType, typename ObjectType>
+std::list<CharacterObject *> &CharacterObjectManager<FighterType, ObjectType>::objects()
 {
-    CharacterObjectManagerBaseRuntime::invoke_each(
-        &CharacterManagerObjectRuntimeView::render_group_callback, group);
+    return this->linked_objects;
 }
 
-void CharacterObjectManagerRuntime::invoke_slot_30_each()
-{
-    CharacterObjectManagerBaseRuntime::invoke_each(
-        &CharacterManagerObjectRuntimeView::callback_slot_30);
-}
+#define TH105_INSTANTIATE_MANAGER_RUNTIME(Fighter)                              \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::release_all(); \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::invoke_slot_40_each(); \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::update_objects(); \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::render_group_each(signed char); \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::invoke_slot_30_each(); \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::render_each(); \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::replace_opponent_each( \
+        th105::Character *, th105::Character *);                               \
+    template std::list<CharacterObject *> &                                    \
+        CharacterObjectManager<Fighter, Fighter##Object>::objects()
 
-void CharacterObjectManagerRuntime::render_each()
-{
-    CharacterObjectManagerBaseRuntime::invoke_each(
-        &CharacterManagerObjectRuntimeView::render_special);
-}
+TH105_INSTANTIATE_MANAGER_RUNTIME(Reimu);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Marisa);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Sakuya);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Alice);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Patchouli);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Youmu);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Remilia);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Yuyuko);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Yukari);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Suika);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Udonge);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Komachi);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Aya);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Iku);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Tenshi);
 
-void CharacterObjectManagerRuntime::replace_parent_each(
-    CharacterManagerObjectRuntimeView *old_parent,
-    CharacterManagerObjectRuntimeView *new_parent)
-{
-    CharacterObjectManagerBaseRuntime::invoke_each(
-        &CharacterManagerObjectRuntimeView::replace_parent,
-        old_parent,
-        new_parent);
-}
-
-std::list<CharacterManagerObjectRuntimeView *> &
-CharacterObjectManagerRuntime::objects()
-{
-    return linked_objects;
-}
-
-} // namespace th105
+#undef TH105_INSTANTIATE_MANAGER_RUNTIME

@@ -282,7 +282,7 @@ void YukariObject::finalize_action() {
         MAYSELECT();
         if (sequence_index == 0) {
             work_float_0 = 1;
-            field_344 = 1;
+            ignores_time_stop = 1;
             scale_x = 0;
             scale_y = 3;
         }
@@ -318,7 +318,7 @@ void YukariObject::finalize_action() {
             work_float_0 = 1;
             attack_state.remaining_hits = 1;
             scale_x = 0;
-            field_344 = 1;
+            ignores_time_stop = 1;
             scale_y = 3;
         }
         return;
@@ -341,7 +341,7 @@ void YukariObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
-            field_344 = 1;
+            ignores_time_stop = 1;
             scale_y = 0;
             work_float_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
             work_float_1 = 1;

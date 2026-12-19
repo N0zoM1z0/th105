@@ -19,7 +19,8 @@ public:
     virtual void render_group_each(signed char group) = 0;
     virtual void invoke_slot_30_each() = 0;
     virtual void render_each() = 0;
-    virtual void replace_parent_each(CharacterObject *old_parent, CharacterObject *new_parent) = 0;
+    // When a fighter is replaced, retarget the objects aimed at it.
+    virtual void replace_opponent_each(th105::Character *old_opponent, th105::Character *new_opponent) = 0;
     virtual std::list<CharacterObject *> &objects() = 0;
 };
 
@@ -40,7 +41,7 @@ public:
     virtual void render_group_each(signed char group);
     virtual void invoke_slot_30_each();
     virtual void render_each();
-    virtual void replace_parent_each(CharacterObject *old_parent, CharacterObject *new_parent);
+    virtual void replace_opponent_each(th105::Character *old_opponent, th105::Character *new_opponent);
     virtual std::list<CharacterObject *> &objects();
 
     FighterType *owner_64;

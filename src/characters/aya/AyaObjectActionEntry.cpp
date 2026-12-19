@@ -310,9 +310,9 @@ void AyaObject::finalize_action()
         work_float_0 = 0.5f;
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
-            field_344 = 1;
+            ignores_time_stop = 1;
         if (sequence_index == 2 || sequence_index == 3) {
-            field_344 = 1;
+            ignores_time_stop = 1;
             float const scale = unsigned_mt_mod_as_float(50) * 0.01f;
             scale_x = scale;
             scale_y = scale;

@@ -1884,7 +1884,7 @@ void SuikaObject::update_slot_28()
                                     position_y = static_cast<float>(owner_character->position_y+89.0);
                                 }
                                 if (owner_character->frame_index == 2) {
-                                    field_344 = 0;
+                                    ignores_time_stop = 0;
                                     work_short_0 = 1;
                                     owner_character->dispatch_character_wave_handle(51);
                                     float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
@@ -1946,7 +1946,7 @@ void SuikaObject::update_slot_28()
                             position_y = parent_object->position_y+work_float_1;
                         }
                     } else {
-                        field_344 = 0;
+                        ignores_time_stop = 0;
                         if (work_short_1 == 0) {
                             work_short_1 = 1;
                             float speed = static_cast<float>(RF(200)*static_cast<double>(0.1f));
@@ -2140,7 +2140,7 @@ void SuikaObject::update_slot_28()
                             position_y = parent_object->position_y+work_float_1;
                         }
                     } else {
-                        field_344 = 0;
+                        ignores_time_stop = 0;
                         if (work_short_1 == 0) {
                             work_short_1 = 1;
                             float speed = static_cast<float>(RF(200)*static_cast<double>(0.1f));

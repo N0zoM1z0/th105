@@ -111,7 +111,7 @@ void IkuObject::finalize_action()
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
-            field_344 = 1;
+            ignores_time_stop = 1;
         return;
 
     case 812:
@@ -356,7 +356,7 @@ void IkuObject::finalize_action()
     }
 
     case 857:
-        field_344 = 1;
+        ignores_time_stop = 1;
         SELECT();
         if (sequence_index == 1) {
             scale_y = scale_x = static_cast<float>(random_float(5)*static_cast<double>(0.1f) + 0.5);

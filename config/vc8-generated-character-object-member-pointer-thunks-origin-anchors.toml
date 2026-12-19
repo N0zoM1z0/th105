@@ -11,9 +11,9 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x004938A0"
 size = 5
-symbol = "??_9CharacterManagerObjectRuntimeView@th105@@$BDA@AE"
+symbol = "??_9AnimationObject@@$BDA@AE"
 
 [[anchors]]
 address = "0x004938B0"
 size = 5
-symbol = "??_9CharacterManagerObjectRuntimeView@th105@@$BEA@AE"
+symbol = "??_9CharacterObject@@$BEA@AE"

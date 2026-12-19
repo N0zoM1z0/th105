@@ -1,5 +1,6 @@
 #include "EffectManager.hpp"
 #include "EffectObjectHierarchy.hpp"
+#include "characters/TrackedObjectList.hpp"
 #include "ui/scene/Title.hpp"
 
 #include <list>
@@ -15,50 +16,6 @@ void EffectObjectBase::clear_context_if(int context)
 {
     if (spawn_context == context)
         spawn_context = 0;
-}
-
-
-template <typename ObjectType, typename BaseObjectType>
-void TObjectManagerBase<ObjectType, BaseObjectType>::update_and_prune(
-    void (BaseObjectType::*method)())
-{
-    typedef std::list<BaseObjectType *> ObjectList;
-
-    for (ObjectList::iterator it = linked_objects.begin();
-         it != linked_objects.end();) {
-        ((*it)->*method)();
-        if ((*it)->active != 0) {
-            ++it;
-        } else {
-            const unsigned &token = (*it)->pool_handle;
-            handle_pool.release_handle(token);
-            it = linked_objects.erase(it);
-        }
-    }
-}
-
-
-template <typename ObjectType, typename BaseObjectType>
-void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
-    void (BaseObjectType::*method)(signed char), signed char value)
-{
-    typedef std::list<BaseObjectType *> ObjectList;
-
-    for (ObjectList::iterator it = linked_objects.begin();
-         it != linked_objects.end(); ++it)
-        ((*it)->*method)(value);
-}
-
-
-template <typename ObjectType, typename BaseObjectType>
-void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
-    void (BaseObjectType::*method)(int), int value)
-{
-    typedef std::list<BaseObjectType *> ObjectList;
-
-    for (ObjectList::iterator it = linked_objects.begin();
-         it != linked_objects.end(); ++it)
-        ((*it)->*method)(value);
 }
 
 

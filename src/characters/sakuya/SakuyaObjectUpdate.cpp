@@ -602,7 +602,7 @@ void SakuyaObject::update_slot_28()
    if (frame_index == 1) {
     if (owner_character->time_stop <= 0) {
      next_sequence_frame();
-     field_344 = 0;
+     ignores_time_stop = 0;
      replace_secondary_animation(994, 4.0f, 10, 2, 2);
      float payload[3] = {spawn_params[0], 0, 1};
      PARENTED(818, -1, 3);
@@ -1023,13 +1023,13 @@ void SakuyaObject::update_slot_28()
        rotation_z = spawn_params[0];
       }
      } else {
-      field_344 = 0;
+      ignores_time_stop = 0;
      }
     }
-    if(sequence_index==2){field_344=0;MOVE();rotation_z=spawn_params[0];}
+    if(sequence_index==2){ignores_time_stop=0;MOVE();rotation_z=spawn_params[0];}
    }
    if (frame_index == 2) {
-    field_344 = 0;
+    ignores_time_stop = 0;
     rotation_z -= 30.0;
     velocity_y -= 0.5;
     if (color_alpha <= 10) RETIRE();
@@ -1062,11 +1062,11 @@ void SakuyaObject::update_slot_28()
      velocity_x = -velocity_x * (0.5 - random_float(30) * D(0.01f));
      velocity_y = static_cast<float>(random_float(30) * D(0.05f)) + 5.0;
     }
-    if(sequence_index==0 || sequence_index==1){if(frame_index==0){if(AT(owner_character,short,0x7a4)>0){attack_state.remaining_hits=0;if(AT(owner_character,short,0x7a4)==60){next_sequence_block();return;}if(AT(owner_character,short,0x7a4)==1){attack_state.remaining_hits=1;attack_state.collision_result=0;}}}else field_344=0;}
-    if(sequence_index==2){field_344=0;MOVE();rotation_z=spawn_params[0];}
+    if(sequence_index==0 || sequence_index==1){if(frame_index==0){if(AT(owner_character,short,0x7a4)>0){attack_state.remaining_hits=0;if(AT(owner_character,short,0x7a4)==60){next_sequence_block();return;}if(AT(owner_character,short,0x7a4)==1){attack_state.remaining_hits=1;attack_state.collision_result=0;}}}else ignores_time_stop=0;}
+    if(sequence_index==2){ignores_time_stop=0;MOVE();rotation_z=spawn_params[0];}
    }
    if (frame_index == 2) {
-    field_344 = 0;
+    ignores_time_stop = 0;
     rotation_z -= 30.0;
     velocity_y -= 0.5;
     if (color_alpha <= 10) RETIRE();

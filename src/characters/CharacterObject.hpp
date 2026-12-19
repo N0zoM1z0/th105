@@ -53,6 +53,12 @@ public:
     void turn_heading_toward_related(float heading_bias, float max_step, float y_offset);
     void release_secondary_animation_renderer();
     void render_group_callback(signed char group);
+    // 0x004937D0: the manager's per-frame update, held while the fighter's
+    // time is stopped unless the object runs through it, and while hit stop
+    // lasts.
+    void update_for_manager();
+    // 0x00493880
+    void replace_opponent(th105::Character *old_opponent, th105::Character *new_opponent);
     void set_secondary_animation_alpha(unsigned char alpha);
     void set_secondary_animation_runtime_flags(unsigned char render_enabled, unsigned char update_step);
     void replace_secondary_animation(short key, float half_width, int subdivision_count,
@@ -62,7 +68,7 @@ public:
     signed char draw_layer;
     unsigned char unknown_33d[0x03];
     float *spawn_params;
-    short field_344;
+    short ignores_time_stop;
     short field_346;
 };
 

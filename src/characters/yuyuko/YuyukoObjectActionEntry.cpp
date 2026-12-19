@@ -529,7 +529,7 @@ void YuyukoObject::finalize_action() {
         }
         if (sequence_index == 14) {
             scale_y = scale_x = 0.1f;
-            field_344 = 1;
+            ignores_time_stop = 1;
             work_float_0 = 1;
             center_y = 200;
         }

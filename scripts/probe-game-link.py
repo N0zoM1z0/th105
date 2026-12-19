@@ -862,16 +862,6 @@ LINK_ALIASES = (
      '?unknown_menu_method@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60
     ('?on_scene_exit@Ending@th105@@UAEXH@Z',
      '?on_scene_exit@CSelectScenario@th105@@UAEXH@Z'),  # 0x0041FB70
-    ('?release_all_tracked_objects@CharacterObjectManagerBaseRuntime@th105@@QAEXXZ',
-     '?release_all_tracked_objects@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXXZ'),  # 0x0056DA90
-    ('?release_handle@CharacterObjectPoolRuntime50@th105@@QAEXI@Z',
-     '?release_handle@?$CHandleManagerEx@VReimuObject@@@@QAEXI@Z'),  # 0x0056D8F0
-    ('?on_character_object_update@CharacterManagerLinkedRuntimeView@th105@@QAEXXZ',
-     '?update_secondary@SecondaryAnimation@th105@@QAEXXZ'),  # 0x004309F0
-    ('?render_group_callback@CharacterManagerObjectRuntimeView@th105@@QAEXC@Z',
-     '?render_group_callback@CharacterObject@@QAEXC@Z'),  # 0x00493820
-    ('?render_special@CharacterManagerObjectRuntimeView@th105@@QAEHXZ',
-     '?render_debug_geometry@AttackObject@@QAEXXZ'),  # 0x0045E950; result unused
     # Shared helper calls reached from the exact fighter and object roots.
     # These groups keep the catalogued REL32 destination and call signature.
     # The no-stack-argument stage query receives the same +0xEC reader in ECX.

@@ -44,3 +44,71 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::preallocate_object_pool(
     }
     release_all_tracked_objects();
 }
+
+template <typename ObjectType, typename BaseObjectType>
+void TObjectManagerBase<ObjectType, BaseObjectType>::update_and_prune(
+    void (BaseObjectType::*method)())
+{
+    typedef std::list<BaseObjectType *> ObjectList;
+
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end();) {
+        ((*it)->*method)();
+        if ((*it)->active != 0) {
+            ++it;
+        } else {
+            const unsigned &token = (*it)->pool_handle;
+            handle_pool.release_handle(token);
+            it = linked_objects.erase(it);
+        }
+    }
+}
+
+
+template <typename ObjectType, typename BaseObjectType>
+void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
+    void (BaseObjectType::*method)(signed char), signed char value)
+{
+    typedef std::list<BaseObjectType *> ObjectList;
+
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
+        ((*it)->*method)(value);
+}
+
+
+template <typename ObjectType, typename BaseObjectType>
+void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
+    void (BaseObjectType::*method)(int), int value)
+{
+    typedef std::list<BaseObjectType *> ObjectList;
+
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
+        ((*it)->*method)(value);
+}
+
+
+template <typename ObjectType, typename BaseObjectType>
+void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
+    void (BaseObjectType::*method)())
+{
+    typedef std::list<BaseObjectType *> ObjectList;
+
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
+        ((*it)->*method)();
+}
+
+
+template <typename ObjectType, typename BaseObjectType>
+void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
+    void (BaseObjectType::*method)(th105::Character *, th105::Character *),
+    th105::Character *first, th105::Character *second)
+{
+    typedef std::list<BaseObjectType *> ObjectList;
+
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
+        ((*it)->*method)(first, second);
+}

@@ -354,7 +354,7 @@ void TenshiObject::finalize_action() {
             work_float_0 = scale + static_cast<double>(0.2f);
         }
         if (sequence_index == 3) {
-            field_344 = 1;
+            ignores_time_stop = 1;
             color_alpha = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 work_float_1 = 1;
@@ -529,7 +529,7 @@ void TenshiObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             rotation_z = random_float(360);
-            field_344 = 1;
+            ignores_time_stop = 1;
             color_alpha = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 work_float_1 = 1;

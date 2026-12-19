@@ -176,7 +176,7 @@ void RemiliaObject::finalize_action() {
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 850:
-        field_344 = 1;
+        ignores_time_stop = 1;
         attack_state.remaining_hits = 1;
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
@@ -185,7 +185,7 @@ void RemiliaObject::finalize_action() {
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0 || sequence_index == 1)
-            field_344 = 1;
+            ignores_time_stop = 1;
         if (sequence_index == 2 || sequence_index == 3) {
             double const angle = spawn_params[0];
             attack_state.remaining_hits = 1;
@@ -195,7 +195,7 @@ void RemiliaObject::finalize_action() {
             work_float_0 = 0.25f;
         return;
     case 852:
-        field_344 = 1;
+        ignores_time_stop = 1;
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0 || sequence_index == 1) {
@@ -207,7 +207,7 @@ void RemiliaObject::finalize_action() {
         }
         return;
     case 853:
-        field_344 = 1;
+        ignores_time_stop = 1;
         attack_state.remaining_hits = 1;
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
@@ -228,7 +228,7 @@ void RemiliaObject::finalize_action() {
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0 || sequence_index == 1)
-            field_344 = 1;
+            ignores_time_stop = 1;
         if (sequence_index == 2) {
             rotation_z = spawn_params[0];
             attack_state.remaining_hits = 5;

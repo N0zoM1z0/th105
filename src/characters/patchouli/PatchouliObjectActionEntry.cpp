@@ -400,7 +400,7 @@ void PatchouliObject::finalize_action() {
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            field_344 = 1;
+            ignores_time_stop = 1;
             scale_y = scale_x = 0;
             attack_state.remaining_hits = 1;
         }
@@ -446,7 +446,7 @@ void PatchouliObject::finalize_action() {
         return;
     case 853:
         rotation_z = spawn_params[0];
-        field_344 = 1;
+        ignores_time_stop = 1;
         SELECT();
         if (sequence_index == 0)
             work_float_0 = 1;
@@ -476,7 +476,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 0) {
             work_float_0 = 1;
             scale_y = scale_x = 0;
-            field_344 = 1;
+            ignores_time_stop = 1;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
@@ -488,12 +488,12 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 1) {
             color_alpha = 0;
             work_float_0 = 1;
-            field_344 = 1;
+            ignores_time_stop = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
         }
         if (sequence_index == 2) {
-            field_344 = 1;
+            ignores_time_stop = 1;
             work_float_0 = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
@@ -601,7 +601,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     case 861:
-        field_344 = 1;
+        ignores_time_stop = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
@@ -611,7 +611,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     case 890:
-        field_344 = 1;
+        ignores_time_stop = 1;
         return;
     case 900:
         rotation_z = spawn_params[0];

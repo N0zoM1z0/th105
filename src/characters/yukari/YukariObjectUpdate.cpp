@@ -1198,7 +1198,7 @@ void YukariObject::update_slot_28()
             work_float_0 *= D(0.8f);
             if (work_float_0 <= 0.005f) {
                 work_float_0 = 0;
-                field_344 = 0;
+                ignores_time_stop = 0;
             }
             if (owner_character->current_action == 601 && owner_character->frame_index == 6) {
                 SCALE(1.0);
@@ -1458,7 +1458,7 @@ void YukariObject::update_slot_28()
             work_float_0 *= D(0.8f);
             if (work_float_0 <= 0.005f) {
                 work_float_0 = 0;
-                field_344 = 0;
+                ignores_time_stop = 0;
             }
             if (owner_character->current_action == 604 && owner_character->frame_index == 6) {
                 SCALE(1.0);

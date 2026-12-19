@@ -2739,3 +2739,28 @@ gone. This settles the question that kept `AttackCandidate`,
 
 Oracles: 411 affected units replay exact and the game's code is identical
 to the previous build.
+
+### The object managers' per-frame members — 2026-12-19
+
+`CharacterObjectManager<F, T>`'s virtuals forwarded, through a cast, to a
+non-template `CharacterObjectManagerRuntime` built on three views
+(`CharacterManagerObjectRuntimeView` for the object,
+`CharacterObjectManagerBaseRuntime` for the base, `CharacterObjectPoolRuntime50`
+for the pool) and five aliases. They are now the template's own bodies:
+`update_objects` skips the frame while the owner's opponent has stopped
+time and otherwise runs `update_and_prune(&CharacterObject::update_for_manager)`;
+the others call `invoke_each` with `on_manager_callback`,
+`render_to_battle_scene`, `render_group_callback`,
+`AttackObject::render_debug_geometry` and `replace_opponent`.
+`CharacterObject::update_for_manager` (0x004937D0) holds an object while
+its fighter's time is stopped unless `ignores_time_stop` (+0x344) is set,
+then counts down hit stop before updating. What the runtime called
+`replace_parent_each` retargets objects aimed at a replaced fighter: it is
+`replace_opponent_each`. The iteration templates moved to
+`TrackedObjectList.hpp` beside the acquire templates, with two new
+overloads. The 15 specializations compile to the same code; the unit
+checks Reimu's, and the vtable audit needs no forwarder rule any more.
+
+Oracles: 430 affected units replay exact; the vtable audit reports 0
+wrong. In the game the 15 copies now each exist (the link keeps them
+apart) where the forwarders inlined one body.

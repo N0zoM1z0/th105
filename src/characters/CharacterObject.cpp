@@ -8,7 +8,7 @@ CharacterObject::CharacterObject()
 {
     spawn_params = 0;
     secondary_renderer = 0;
-    field_344 = 0;
+    ignores_time_stop = 0;
     field_346 = 0;
     attack_state.health = 0;
     attack_state.max_health = 0;
