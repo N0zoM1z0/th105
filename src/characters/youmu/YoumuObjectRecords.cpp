@@ -1,33 +1,33 @@
 #include "YoumuObjectRecords.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
 
-namespace th105 {
+using namespace th105;
 
-unsigned char YoumuObjectRecordState::apply_owner_record(unsigned int index)
+unsigned char YoumuObject::apply_owner_record(unsigned int index)
 {
     YoumuObjectRecord *record =
         &owner_character->records.at(index);
-    if (record->identifier_00 != collision_frame) {
-        field_150 = collision_frame = record->identifier_00;
-        reset_for_new_record();
+    if (record->frame != attack_state.collision_frame) {
+        render_frame = attack_state.collision_frame = record->frame;
+        apply_current_frame();
     }
 
-    unsigned char const phase = record->phase_29;
+    unsigned char const phase = record->phase;
     if (phase) {
-        remaining_hits = phase;
-        collision_result = 0;
+        attack_state.remaining_hits = phase;
+        attack_state.collision_result = 0;
     }
 
-    position_x = record->x_04;
-    position_y = record->y_08;
-    center_x = record->field_0c;
-    center_y = record->field_10;
-    scale_x = record->field_14;
-    scale_y = record->field_18;
-    rotation_x = record->field_1c;
-    rotation_y = record->field_20;
-    rotation_z = record->field_24;
-    facing = record->facing_28;
+    position_x = record->position_x;
+    position_y = record->position_y;
+    center_x = record->center_x;
+    center_y = record->center_y;
+    scale_x = record->scale_x;
+    scale_y = record->scale_y;
+    rotation_x = record->rotation_x;
+    rotation_y = record->rotation_y;
+    rotation_z = record->rotation_z;
+    facing = record->facing;
     return phase;
 }
-
-} // namespace th105

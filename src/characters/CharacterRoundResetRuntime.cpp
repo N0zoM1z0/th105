@@ -70,8 +70,8 @@ void Patchouli::initialize_battle_state()
 void Youmu::initialize_battle_state()
 {
     battle_y_offset = -6.0f;
-    record.identifier_00 = 0;
-    record.phase_29 = 0;
+    record.frame = 0;
+    record.phase = 0;
     field_7f0 = 0.0f;
     flag_7e4 = 0;
     field_7f4 = 0.0f;

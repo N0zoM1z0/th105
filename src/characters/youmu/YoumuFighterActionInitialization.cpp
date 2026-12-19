@@ -47,7 +47,7 @@ void Youmu::finalize_action()
         }
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         return;
 
     case 302:
@@ -58,7 +58,7 @@ void Youmu::finalize_action()
         work_short_4 = 0;
         work_flag_0 = 1;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         return;
 
     case 304:
@@ -66,7 +66,7 @@ void Youmu::finalize_action()
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         zero_velocity_acceleration();
         return;
 
@@ -74,7 +74,7 @@ void Youmu::finalize_action()
     case 308:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         return;
 
     case 306:
@@ -82,7 +82,7 @@ void Youmu::finalize_action()
         attack_state.collision_result = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         return;
 
     case 307:
@@ -91,7 +91,7 @@ void Youmu::finalize_action()
         work_float_0 = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         return;
 
     case 310:
@@ -107,7 +107,7 @@ void Youmu::finalize_action()
         landing_slide = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         return;
 
     case 400:
@@ -144,7 +144,7 @@ void Youmu::finalize_action()
         velocity_y = 0;
         attack_state.remaining_hits = 1;
         acceleration_y = 0;
-        record.phase_29 = 1;
+        record.phase = 1;
         return;
 
     case 414:
@@ -169,7 +169,7 @@ void Youmu::finalize_action()
         work_short_0 = 0;
         velocity_y = 0;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         return;
 
     case 500:
@@ -202,7 +202,7 @@ void Youmu::finalize_action()
     case 545:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
@@ -211,7 +211,7 @@ void Youmu::finalize_action()
     case 526: {
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         zero_velocity_acceleration();
         signed char sequence = skill_levels[5];
         work_flag_0 = 1;
@@ -226,7 +226,7 @@ void Youmu::finalize_action()
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         zero_velocity_acceleration();
         return;
 
@@ -241,7 +241,7 @@ void Youmu::finalize_action()
     case 546:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 3;
-        record.phase_29 = 3;
+        record.phase = 3;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_flag_0 = 1;
@@ -251,7 +251,7 @@ void Youmu::finalize_action()
     case 603:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase_29 = 1;
+        record.phase = 1;
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;
@@ -260,7 +260,7 @@ void Youmu::finalize_action()
         phase = 5;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = phase;
-        record.phase_29 = phase;
+        record.phase = phase;
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;
@@ -269,7 +269,7 @@ void Youmu::finalize_action()
         phase = 6;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = phase;
-        record.phase_29 = phase;
+        record.phase = phase;
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;

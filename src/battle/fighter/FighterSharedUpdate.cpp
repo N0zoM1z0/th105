@@ -1,5 +1,7 @@
+#include "battle/collision/Collision.hpp"
 #include <math.h>
 #include <stddef.h>
+#include "characters/CharacterEx.hpp"
 
 namespace th105 {
 
@@ -7,92 +9,7 @@ int __cdecl selector_random_roll(int limit);
 extern int g_weather;
 extern short g_weather_timer;
 
-struct FighterSharedUpdateView;
-bool __fastcall is_state_13c_in_32_95(FighterSharedUpdateView *fighter);
-float __fastcall stage_surface_height_at_x(FighterSharedUpdateView *fighter);
-
-struct FighterSharedUpdateView {
-    void finalize_sequence_entry_45bb10(int sequence);
-    void publish_texture_state(signed char texture_index, short duration);
-    void emit_effect(
-        int effect_id, float x, float y, int direction, int arg5);
-    int spawn_owned_object_via_manager(
-        int object_id, float x, float y, int direction,
-        unsigned char arg5, int arg6, int arg7);
-    void update_shared_state_slot();
-
-    unsigned char unknown_000[0xec];
-    float position_x;
-    float position_y;
-    unsigned char unknown_0f4[0x10];
-    unsigned char facing;
-    unsigned char unknown_105[0x37];
-    short current_action;
-    unsigned char unknown_13e[0x32];
-    FighterSharedUpdateView *opponent;
-    short health;
-    short max_health;
-    unsigned char unknown_178[4];
-    signed char state_17c;
-    unsigned char unknown_17d[0x1b7];
-    signed char player_index;
-    unsigned char unknown_335[0x157];
-    short time_stop;
-    short guard_disabled_time;
-    unsigned char unknown_490[0x12];
-    short limit;
-    short field_4a4;
-    unsigned char unknown_4a6[0x0a];
-    short gate_4b0;
-    short weather_seal_time;
-    short gate_4b4;
-    signed char trigger_4b6;
-    unsigned char unknown_4b7;
-    int weather;
-    float attack_multiplier;
-    float damage_taken_multiplier;
-    float threshold_scale_4c4;
-    float source_modifier_4c8;
-    float source_modifier_4cc;
-    float card_gain_multiplier;
-    float factor_4d4;
-    float scale_4d8;
-    unsigned char unknown_4dc[8];
-    signed char gate_4e4;
-    signed char unknown_4e5;
-    signed char gate_4e6;
-    signed char unknown_4e7;
-    unsigned char unknown_4e8[0x1c4];
-    float corner_pushback;
-    unsigned char unknown_6b0[0x7c];
-    signed char fighter_category;
-    unsigned char unknown_72d[0x26];
-    signed char limit_effect_shown;
-    signed char skill_cancel_0;
-    signed char skill_cancel_1;
-    signed char skill_cancel_2;
-    signed char skill_cancel_3;
-    signed char skill_cancel_4;
-    signed char seal_aura_active;
-    signed char opponent_in_spell;
-    unsigned char unknown_75b;
-    int seal_aura_period;
-    int seal_aura_duration;
-};
-
-#define OFFCHECK(name, off) typedef char offcheck_##name[offsetof(FighterSharedUpdateView, name)==off?1:-1]
-OFFCHECK(position_x,0xec); OFFCHECK(position_y,0xf0); OFFCHECK(facing,0x104);
-OFFCHECK(current_action,0x13c); OFFCHECK(opponent,0x170);
-OFFCHECK(health,0x174); OFFCHECK(state_17c,0x17c); OFFCHECK(player_index,0x334);
-OFFCHECK(time_stop,0x48c); OFFCHECK(limit,0x4a2); OFFCHECK(field_4a4,0x4a4);
-OFFCHECK(gate_4b0,0x4b0); OFFCHECK(weather_seal_time,0x4b2); OFFCHECK(gate_4b4,0x4b4);
-OFFCHECK(trigger_4b6,0x4b6); OFFCHECK(weather,0x4b8); OFFCHECK(attack_multiplier,0x4bc);
-OFFCHECK(corner_pushback,0x6ac); OFFCHECK(fighter_category,0x72c);
-OFFCHECK(limit_effect_shown,0x753); OFFCHECK(seal_aura_active,0x759); OFFCHECK(seal_aura_period,0x75c);
-OFFCHECK(seal_aura_duration,0x760);
-#undef OFFCHECK
-
-void FighterSharedUpdateView::update_shared_state_slot()
+void CharacterEx::update_shared_state()
 {
     if (weather_seal_time > 0 && time_stop == 0) {
         seal_aura_active = 1;
@@ -100,19 +17,19 @@ void FighterSharedUpdateView::update_shared_state_slot()
         seal_aura_active = 0;
     }
 
-    FighterSharedUpdateView *const peer = opponent;
+    th105::Character *const peer = attack_state.opponent;
     if (peer->current_action >= 600 && peer->current_action <= 689)
         opponent_in_spell = 1;
     else
         opponent_in_spell = 0;
 
-    const short current_health = health;
+    const short current_health = attack_state.health;
     if (current_health <= 0) {
         gate_4b0 = 0;
         weather_seal_time = 0;
         gate_4b4 = 0;
     }
-    if (peer->health <= 0) {
+    if (peer->attack_state.health <= 0) {
         gate_4b0 = 0;
         weather_seal_time = 0;
     }
@@ -127,19 +44,19 @@ void FighterSharedUpdateView::update_shared_state_slot()
         if (is_state_13c_in_32_95(this))
             gate_4b4 = 0;
 
-        health += 4;
-        if (health >= max_health)
-            health = max_health;
+        attack_state.health += 4;
+        if (attack_state.health >= attack_state.max_health)
+            attack_state.health = attack_state.max_health;
 
         if (gate_4b4 % 15 == 0) {
             emit_effect(
-                151, position_x, position_y, facing, 1);
+                151, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         if (gate_4b4 % 10 == 0) {
             const double y = position_y;
             if (stage_surface_height_at_x(this) >= y) {
                 emit_effect(
-                    150, position_x, position_y, facing, -1);
+                    150, position_x, position_y, static_cast<unsigned char>(facing), -1);
             }
         }
         --gate_4b4;
@@ -161,10 +78,10 @@ void FighterSharedUpdateView::update_shared_state_slot()
     if (limit >= 100 && limit_effect_shown == 0) {
         const float effect_y_112 = static_cast<float>(position_y + 100.0);
         emit_effect(
-            112, position_x, effect_y_112, facing, -1);
+            112, position_x, effect_y_112, static_cast<unsigned char>(facing), -1);
         const float effect_y_137 = static_cast<float>(position_y + 100.0);
         emit_effect(
-            137, position_x, effect_y_137, facing, -1);
+            137, position_x, effect_y_137, static_cast<unsigned char>(facing), -1);
         limit_effect_shown = 1;
     }
 
@@ -203,7 +120,7 @@ void FighterSharedUpdateView::update_shared_state_slot()
                 static_cast<unsigned char>(facing),
                 static_cast<unsigned char>(
                     1 - 2 * (vertical_offset >= 0.0f)),
-                reinterpret_cast<int>(parameters),
+                reinterpret_cast<const unsigned *>(parameters),
                 3);
             zero = 0.0f;
                 } else {
@@ -212,7 +129,7 @@ void FighterSharedUpdateView::update_shared_state_slot()
     }
 
     const int mode = weather;
-    state_17c = -1;
+    attack_state.skill_index = -1;
 
     if (mode != 3 || weather_seal_time > 0) {
         skill_cancel_0 = 1;
@@ -289,7 +206,7 @@ void FighterSharedUpdateView::update_shared_state_slot()
     case 12:
         if (current_action <= 599 &&
             (current_action <= 99 || current_action >= 112)) {
-            FighterSharedUpdateView *const peer = opponent;
+            th105::Character *const peer = attack_state.opponent;
             const float delta_x = peer->position_x - position_x;
             const float absolute_delta_x = static_cast<float>(fabs(delta_x));
             float adjustment = static_cast<float>(
@@ -301,7 +218,7 @@ void FighterSharedUpdateView::update_shared_state_slot()
 
             peer->corner_pushback =
                 ((peer->position_x < position_x && facing == 1) ||
-                 (peer->position_x > position_x && facing == 0xff))
+                 (peer->position_x > position_x && facing == -1))
                     ? peer->corner_pushback - adjustment
                     : adjustment;
         }

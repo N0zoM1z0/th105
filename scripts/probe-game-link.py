@@ -995,32 +995,14 @@ LINK_ALIASES = (
      '?initialize_fighter_battle_state@Character@th105@@QAEXXZ'),  # 0x00460200
     ('?update_movement_action_state@Character@th105@@UAEXXZ',
      '?update_movement_action_state@FighterMovementActionStateView@th105@@QAEXXZ'),  # 0x0045AF60
-    ('?update_shared_state@CharacterEx@th105@@UAEXXZ',
-     '?update_shared_state_slot@FighterSharedUpdateView@th105@@QAEXXZ'),  # 0x00476D10
     ('?unknown_menu_method@CMenuResult@th105@@UAEXXZ',
      '?unknown_menu_method@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60
     ('?on_scene_exit@Ending@th105@@UAEXH@Z',
      '?on_scene_exit@CSelectScenario@th105@@UAEXH@Z'),  # 0x0041FB70
-    ('?update_shared_state@Youmu@@UAEXXZ',
-     '?update_history@YoumuHistoryView@th105@@QAEXXZ'),  # 0x00539B70
-    ('?update_common_history@YoumuHistoryBaseView@th105@@QAEXXZ',
-     '?update_shared_state_slot@FighterSharedUpdateView@th105@@QAEXXZ'),  # 0x00476D10
     ('?handle_system_command@CharacterEx@th105@@UAEEH@Z',
      '?handle_system_command_4773a0@FighterSystemCommandView@th105@@QAEEH@Z'),  # 0x004773A0
     ('?build_command_flags@CharacterEx@th105@@UAEEXZ',
      '?build_command_flags_476b10@FighterCommandFlagsView@th105@@QAEEXZ'),  # 0x00476B10
-    ('?finalize_sequence_entry_45bb10@FighterSharedUpdateView@th105@@QAEXH@Z',
-     '?finalize_sequence_entry_45bb10@Character@th105@@QAEXH@Z'),  # 0x0045D110
-    ('?publish_texture_state@FighterSharedUpdateView@th105@@QAEXCF@Z',
-     '?publish_texture_state@Character@th105@@QAEXCF@Z'),  # 0x0045F560
-    ('?is_state_13c_in_32_95@th105@@YI_NPAUFighterSharedUpdateView@1@@Z',
-     '?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z'),  # 0x0045E0E0
-    ('?emit_effect@FighterSharedUpdateView@th105@@QAEXHMMHH@Z',
-     '?emit_effect@AttackObject@@QAEXFMMEH@Z'),  # 0x00435240
-    ('?stage_surface_height_at_x@th105@@YIMPAUFighterSharedUpdateView@1@@Z',
-     '?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z'),  # 0x00435D60
-    ('?spawn_owned_object_via_manager@FighterSharedUpdateView@th105@@QAEHHMMHEHH@Z',
-     '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z'),  # 0x00465190
     ('?set_target_20_enabled_2c@SharedEventStateSystemView@th105@@QAEEEM@Z',
      '?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z'),  # 0x00427290
     ('?set_target_28_enabled_2e@SharedEventStateSystemView@th105@@QAEEEM@Z',
@@ -1737,7 +1719,7 @@ LINK_ALIASES = (
     ('?reduce_card_gauge@UdongeUpdateOwnerView@th105@@QAEXF@Z',
      '?reduce_card_gauge@Character@th105@@QAEXF@Z'),  # 0x0045D510
     ('?apply_owner_record@YoumuObjectUpdateView@th105@@QAEEI@Z',
-     '?apply_owner_record@YoumuObjectRecordState@th105@@QAEEI@Z'),  # 0x0053CDF0
+     '?apply_owner_record@YoumuObject@@QAEEI@Z'),  # 0x0053CDF0
     ('?is_at_stage_surface@ReimuActionStatePreludeView@th105@@QAEEXZ',
      '?is_y_at_or_below_stage_surface@th105@@YIHPAVCharacter@1@@Z'),  # 0x00435DC0; AL is 0 or 1
     ('?tenshi_play_bgm@th105@@YAXPBD@Z', '_play_bgm'),  # 0x0043CF80
@@ -1747,8 +1729,6 @@ LINK_ALIASES = (
      '?render_secondary@SecondaryAnimationRenderRuntimeView@th105@@QAEXXZ'),  # 0x004302A0
     ('?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ',
      '?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ'),  # 0x00434F30
-    ('?reset_for_new_record@YoumuObjectRecordState@th105@@QAEXXZ',
-     '?apply_current_frame@AnimationObject@@QAEXXZ'),  # 0x00436760
     ('?g_battle_scene_renderer@th105@@3PAEA',
      '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
     # Concrete fighter and pooled object slots, followed by each manager's

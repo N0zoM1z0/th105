@@ -1610,3 +1610,22 @@ nested-vector probe and its origin anchors use the one type.
 Oracles: game bodies unchanged; 397 affected units replay exact.
 `function-origins.py --check` already fails on HEAD at 0x00414D50, so the
 renamed anchors were checked only by the exact replay.
+
+### Shared fighter update and Youmu's afterimages — 2026-12-19
+
+`CharacterEx::update_shared_state` (0x00476D10, vtable +0x40) replaces
+`FighterSharedUpdateView`. Two types came out of it: the seal aura's
+`seal_aura_period` and `seal_aura_duration` are `int`s (they count down
+with signed tests), and its facing check reads `facing == -1`.
+
+Youmu's override records one afterimage per frame and then calls
+`CharacterEx::update_shared_state()`; her objects replay the records with
+`YoumuObject::apply_owner_record`. `YoumuObjectRecord` is named field by
+field: the `PatRecord88 *frame` drawn (it was an `unsigned` identifier),
+the transform, `facing` and `phase`. Both views are gone.
+
+`fold_view.py` maps bare helper names in rel32 lists. It still writes a
+non-virtual suffix when it retargets a binding to a virtual override;
+that one binding was fixed by hand.
+
+Oracles: 130 affected units replay exact.

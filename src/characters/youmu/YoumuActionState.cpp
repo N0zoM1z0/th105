@@ -2467,7 +2467,7 @@ void Youmu::update_slot_28()
                 dispatch_character_wave_handle(4u);
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 1;
-                record.phase_29 = 1;
+                record.phase = 1;
                 velocity_x = 15.0;
                 velocity_y = 17.5;
                 acceleration_y = 0.75;
@@ -2779,7 +2779,7 @@ void Youmu::update_slot_28()
                         dispatch_character_wave_handle(0xCu);
                         attack_state.collision_result = 0;
                         attack_state.remaining_hits = 1;
-                        record.phase_29 = 1;
+                        record.phase = 1;
                     }
                     if ( !frame_timer && frame_index == 12 )
                     {

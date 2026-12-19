@@ -47,8 +47,8 @@ public:
     unsigned char seal_aura_active;
     unsigned char opponent_in_spell;
     unsigned char reserved_75b;
-    unsigned seal_aura_period;
-    unsigned seal_aura_duration;
+    int seal_aura_period;
+    int seal_aura_duration;
     short control_word_0;
     short control_word_1;
     short control_delay;

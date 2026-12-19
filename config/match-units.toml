@@ -722,10 +722,10 @@ notes = "TH105 1.06a structural-remap exact Youmu owner-record adapter; both cur
 
 [[units.cross-v106a-youmu-object-record.functions]]
 address = "0x0053CDF0"
-symbol_base = "apply_owner_record"
+symbol_base = "YoumuObject_apply_owner_record"
 rel32_targets = [
   "?at@?$deque@UYoumuObjectRecord@th105@@V?$allocator@UYoumuObjectRecord@th105@@@std@@@std@@QAEAAUYoumuObjectRecord@th105@@I@Z=0x0053CD90",
-  "reset_for_new_record=0x00436760",
+  "?apply_current_frame@AnimationObject@@QAEXXZ=0x00436760",
 ]
 
 [units.cross-v106a-attack-object-ctor]
@@ -17213,10 +17213,10 @@ notes = "Current RTTI-owned Youmu Fighter primary-vtable +0x40 override. Native 
 
 [[units.gpt-web-youmu-history-virtual.functions]]
 address = "0x00539B70"
-symbol_base = "?update_history@YoumuHistoryView@th105@@QAEXXZ"
+symbol_base = "Youmu_update_shared_state"
 rel32_targets = [
   "?push_front@?$deque@UYoumuObjectRecord@th105@@V?$allocator@UYoumuObjectRecord@th105@@@std@@@std@@QAEXABUYoumuObjectRecord@th105@@@Z=0x00539B00",
-  "?update_common_history@YoumuHistoryBaseView@th105@@QAEXXZ=0x00476D10",
+  "?update_shared_state@CharacterEx@th105@@UAEXXZ=0x00476D10",
 ]
 
 [units.gpt-web-remilia-control-mode]
@@ -17385,15 +17385,15 @@ notes = "Current TH105 1.06a roster-shared Fighter primary-vtable +0x40 runtime.
 
 [[units.gpt-web-fighter-shared-update-40.functions]]
 address = "0x00476D10"
-symbol_base = "?update_shared_state_slot@FighterSharedUpdateView@th105@@QAEXXZ"
+symbol_base = "CharacterEx_update_shared_state"
 rel32_targets = [
-  "?finalize_sequence_entry_45bb10@FighterSharedUpdateView@th105@@QAEXH@Z=0x0045D110",
-  "?publish_texture_state@FighterSharedUpdateView@th105@@QAEXCF@Z=0x0045F560",
-  "?is_state_13c_in_32_95@th105@@YI_NPAUFighterSharedUpdateView@1@@Z=0x0045E0E0",
-  "?emit_effect@FighterSharedUpdateView@th105@@QAEXHMMHH@Z=0x00435240",
-  "?stage_surface_height_at_x@th105@@YIMPAUFighterSharedUpdateView@1@@Z=0x00435D60",
+  "?finalize_sequence_entry_45bb10@Character@th105@@QAEXH@Z=0x0045D110",
+  "?publish_texture_state@Character@th105@@QAEXCF@Z=0x0045F560",
+  "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
+  "?emit_effect@AttackObject@@QAEXFMMEH@Z=0x00435240",
+  "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-  "?spawn_owned_object_via_manager@FighterSharedUpdateView@th105@@QAEHHMMHEHH@Z=0x00465190",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
 ]
 dir32_targets = [
   "?g_weather@th105@@3HA=?g_weather@th105@@3HA",

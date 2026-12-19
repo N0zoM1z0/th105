@@ -901,6 +901,7 @@ def main() -> int:
         for name, key in helper_keys.items():
             block = re.sub(r'"\?%s@%s@th105@@[^"=]*=' % (re.escape(name), re.escape(view)), f'"{key}=', block)
             block = block.replace(f'"{view}_{name}=', f'"{key}=')
+            block = block.replace(f'"{name}=', f'"{key}=')
         blocks[i] = block
     manifest.write_text(''.join(blocks))
     drop = [v for v, o in aliases() if re.match(r'\?\w+@%s@th105@@' % re.escape(view), v)
