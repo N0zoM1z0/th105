@@ -33,9 +33,6 @@ struct OwnedManagerInitializationView {
     virtual void reset_08();
 };
 
-typedef char FighterAnimation_action_offset[
-    offsetof(Character, current_action) == offsetof(AnimationSequenceObjectView, current_action) ? 1 : -1];
-
 __forceinline FighterSequenceSlot *checked_front_sequence_slot(
     FighterSequenceDeque *controller)
 {
@@ -189,8 +186,7 @@ void Character::initialize_fighter_battle_state()
 
     attack_state.remaining_hits = 0;
     attack_state.collision_result = 0;
-    reinterpret_cast<AnimationSequenceObjectView *>(this)
-        ->set_action_and_finalize(0);
+    set_action(0);
     state_4ea = 0;
     terminal_pending = 0;
     terminal_finalize = 0;
@@ -234,13 +230,11 @@ void Character::initialize_fighter_battle_state()
             const int selected_id = selected.record_id_00;
             record = lookup->find_local_then_common_spell_record(selected_id);
             post_advance_value = record->value_3c;
-            reinterpret_cast<AnimationSequenceObjectView *>(this)
-                ->set_action_and_finalize(700);
+            set_action(700);
             return;
         }
         post_advance_value = -1;
-        reinterpret_cast<AnimationSequenceObjectView *>(this)
-            ->set_action_and_finalize(700);
+        set_action(700);
         return;
     }
 

@@ -913,20 +913,6 @@ LINK_ALIASES = (
      '?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z'),  # 0x00420B90
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
-    ('?select_sequence@AttackObject@@UAEXF@Z',
-     '?select_sequence@AnimationSequenceObjectView@th105@@UAEHF@Z'),  # 0x0045C390
-    ('?reset_sequence@AttackObject@@UAEXXZ',
-     '?reset_sequence@AnimationSequenceObjectView@th105@@UAEHXZ'),  # 0x0045C460
-    ('?next_sequence_block@AttackObject@@UAEEXZ',
-     '?next_sequence_block@AnimationSequenceObjectView@th105@@UAEEXZ'),  # 0x0045C220
-    ('?previous_sequence_block@AttackObject@@UAEXXZ',
-     '?previous_sequence_block@AnimationSequenceObjectView@th105@@UAEHXZ'),  # 0x0045C2B0
-    ('?set_sequence_frame@AttackObject@@UAEXF@Z',
-     '?set_sequence_frame@AnimationSequenceObjectView@th105@@UAEHF@Z'),  # 0x0045C180
-    ('?next_sequence_frame@AttackObject@@UAEEXZ',
-     '?next_sequence_frame@AnimationSequenceObjectView@th105@@UAEEXZ'),  # 0x0045C1A0
-    ('?previous_sequence_frame@AttackObject@@UAEXXZ',
-     '?previous_sequence_frame@AnimationSequenceObjectView@th105@@UAEHXZ'),  # 0x0045C1F0
     ('?load_wave_handle@OpaqueWaveHandleService@th105@@QAEPAIPAIPBD@Z',
      '?load_wave@WaveServiceLifetime@th105@@QAE?AUWaveLoadResult@2@PBD@Z'),  # 0x00401AF0
     ('?initialize_battle_state@Character@th105@@UAEXXZ',
@@ -1457,12 +1443,6 @@ LINK_ALIASES = (
      '?preallocate_object_pool@TenshiObjectManagerBase@th105@@QAEXI@Z'),  # 0x0064B400
     ('?spawn_object@?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@TenshiObjectManager@th105@@QAEPAVTenshiObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0064B580
-    ('?set_action@AnimationObject@@UAEXF@Z',
-     '?set_action@AnimationSequenceObjectView@th105@@QAEXF@Z'),  # 0x00435200
-    ('?set_action_sequence@AnimationObject@@UAEXFH@Z',
-     '?set_action_sequence@AnimationSequenceObjectView@th105@@QAEXFH@Z'),  # 0x00435220
-    ('?apply_current_frame@AnimationSequenceObjectView@th105@@QAEHXZ',
-     '?apply_current_frame@AnimationObject@@QAEXXZ'),  # 0x00436760
     ('?update_slot_28@InfoEffectObject@@UAEXXZ', '?update_65cb40@InfoEffectUpdateView@th105@@QAEXXZ'),
     ('?prepare_render_transform@InfoEffectObject@@UAEXXZ', '?transform@InfoEffectVisualView@th105@@QAEXXZ'),
     ('?initialize_effect_action@InfoEffectObject@@UAEXXZ', '?initialize_action@InfoEffectVisualView@th105@@QAEXXZ'),

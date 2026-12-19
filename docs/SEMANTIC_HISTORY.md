@@ -2154,3 +2154,23 @@ policy (`CpuActionPolicies.cpp`, bound to eleven classes) are named; the
 opponent reads `PEER(0xF0)` etc. are `attack_state.opponent->position_y`.
 
 Oracles: 339 affected units replay exact; the game's code is unchanged.
+
+### Attack objects own their sequence virtuals — 2026-12-19
+
+`AnimationSequenceObjectView` held the bodies of `AnimationObject::set_action`
+and `set_action_sequence` (0x00435200, 0x00435220) and of AttackObject's
+seven sequence virtuals and `apply_sequence_frame` (0x0045C110..), each
+bound to its owner. Its fields name what `AttackObjectState` kept as bytes:
++0x15C is the current block (`PatGroup *sequence_block`; `PatGroup` is the
+sequence block, `AnimationSequenceBlock` a typedef of it) and +0x160 the
+fighter's `std::map<int, PatGroup *> *action_tree` (was `unsigned`), whose
+blocks chain through `next`/`previous_18`. The bodies are now the owners'
+methods. The view returned `int` from the tail calls; the declarations and
+the effect hierarchy's overrides return `void`, and the `void` bodies
+compile to the same tail jumps. Three fighter calls through the view's
+slot 2 are plain `set_action` calls.
+
+Oracles: 390 affected units replay exact; vtable audit 0 wrong. In the game
+`apply_current_frame`, both `apply_sequence_frame`s, AttackObject's
+`set_action`/`set_action_sequence` and Youmu's `apply_owner_record` changed
+under LTCG now that they call each other directly.

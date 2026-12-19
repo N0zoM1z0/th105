@@ -188,8 +188,7 @@ action_decided:
         update_fighter_facing_from_other_x(fighter);
     }
     if (static_cast<short>(selected_action) >= 0) {
-        reinterpret_cast<AnimationSequenceObjectView *>(fighter)
-            ->set_action_and_finalize(static_cast<short>(selected_action));
+        fighter->set_action(static_cast<short>(selected_action));
     }
     emit_effect_at_collision_center(
         frame->effect, candidate->facing);

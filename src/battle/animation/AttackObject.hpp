@@ -6,6 +6,7 @@
 #include "PatResourceContracts.hpp"
 
 #include <stddef.h>
+#include <map>
 #include <vector>
 
 namespace th105 {
@@ -178,8 +179,10 @@ public:
 
     // The pattern record collision tests use (usually the frame on screen).
     th105::PatRecord88 *collision_frame;
-    unsigned char unknown_004[0x04];
-    unsigned action_tree;
+    // The current block of the current action's sequence chain.
+    th105::PatGroup *sequence_block;
+    // The fighter's actions: action number to the first block of its chain.
+    std::map<int, th105::PatGroup *> *action_tree;
     unsigned *wave_handles;
     th105::Character *owner_fighter;
     void *related_object;
@@ -241,6 +244,8 @@ public:
                               short forwarded_counter_delta, signed char use_dynamic_scalar);
 
     AttackObjectState attack_state;
+    // Show frame frame_index of the current block.
+    void apply_sequence_frame();
 };
 
 

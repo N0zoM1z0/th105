@@ -9312,46 +9312,46 @@ notes = "Current AnimationObject/AttackObject/CharacterObject/CharacterObjectEx 
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x00435200"
-symbol_base = "set_action"
+symbol_base = "AnimationObject_set_action"
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x00435220"
-symbol_base = "set_action_sequence"
+symbol_base = "AnimationObject_set_action_sequence"
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x0045C110"
-symbol_base = "apply_sequence_frame"
+symbol_base = "AttackObject_apply_sequence_frame"
 rel32_targets = [
-  "?apply_current_frame@AnimationSequenceObjectView@th105@@QAEHXZ=0x00436760",
+  "?apply_current_frame@AnimationObject@@QAEXXZ=0x00436760",
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x0045C180"
-symbol_base = "set_sequence_frame"
-rel32_targets = ["?apply_sequence_frame@AnimationSequenceObjectView@th105@@QAEHXZ=0x0045C110"]
+symbol_base = "AttackObject_set_sequence_frame"
+rel32_targets = ["AttackObject_apply_sequence_frame=0x0045C110"]
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x0045C1A0"
-symbol_base = "next_sequence_frame"
-rel32_targets = ["?apply_sequence_frame@AnimationSequenceObjectView@th105@@QAEHXZ=0x0045C110"]
+symbol_base = "AttackObject_next_sequence_frame"
+rel32_targets = ["AttackObject_apply_sequence_frame=0x0045C110"]
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x0045C1F0"
-symbol_base = "previous_sequence_frame"
-rel32_targets = ["?apply_sequence_frame@AnimationSequenceObjectView@th105@@QAEHXZ=0x0045C110"]
+symbol_base = "AttackObject_previous_sequence_frame"
+rel32_targets = ["AttackObject_apply_sequence_frame=0x0045C110"]
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x0045C220"
-symbol_base = "next_sequence_block"
+symbol_base = "AttackObject_next_sequence_block"
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x0045C2B0"
-symbol_base = "previous_sequence_block"
+symbol_base = "AttackObject_previous_sequence_block"
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x0045C390"
-symbol_base = "select_sequence"
+symbol_base = "AttackObject_select_sequence"
 rel32_targets = [
   # Retain the independent short-parameter ABI witness binding.
   "?lower_bound@AnimationSequenceTree@th105@@QAEPAUAnimationSequenceTreeIterator@2@PAU32@PBH@Z=0x0045C320",
@@ -9361,7 +9361,7 @@ rel32_targets = [
 
 [[units.cross-v106a-animation-sequence-virtuals.functions]]
 address = "0x0045C460"
-symbol_base = "reset_sequence"
+symbol_base = "AttackObject_reset_sequence"
 rel32_targets = [
   "?lower_bound@AnimationSequenceTree@th105@@QAEPAUAnimationSequenceTreeIterator@2@PAU32@PBH@Z=0x0045C320",
   "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
