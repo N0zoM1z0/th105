@@ -1,8 +1,8 @@
 #include "SpriteRenderEffects.hpp"
 
-namespace th105 {
+using namespace th105;
 
-void SpriteRenderEffectView::render_rgb(float red, float green, float blue)
+void CSpriteEx::render_rgb(float red, float green, float blue)
 {
     if (red == 0.0f && green == 0.0f && blue == 0.0f) {
         finalize_render();
@@ -19,7 +19,7 @@ void SpriteRenderEffectView::render_rgb(float red, float green, float blue)
     service->End();
 }
 
-void SpriteRenderEffectView::render_alpha_rgb(
+void CSpriteEx::render_alpha_rgb(
     float alpha, float red, float green, float blue)
 {
     if (alpha != 0.0f) {
@@ -37,7 +37,7 @@ void SpriteRenderEffectView::render_alpha_rgb(
     finalize_render();
 }
 
-void SpriteRenderEffectView::render_luma(float red, float green, float blue)
+void CSpriteEx::render_luma(float red, float green, float blue)
 {
     float value[4] = {red, green, blue, 0.0f};
     RenderEffectService *const service = g_battle_effect.effect();
@@ -49,5 +49,3 @@ void SpriteRenderEffectView::render_luma(float red, float green, float blue)
     service->EndPass();
     service->End();
 }
-
-} // namespace th105

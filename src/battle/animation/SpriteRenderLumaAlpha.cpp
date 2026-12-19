@@ -1,8 +1,8 @@
 #include "SpriteRenderEffects.hpp"
 
-namespace th105 {
+using namespace th105;
 
-void SpriteRenderEffectView::render_luma_alpha(
+void CSpriteEx::render_luma_alpha(
     float luma_red, float luma_green, float luma_blue,
     float alpha, float red, float green, float blue)
 {
@@ -22,5 +22,3 @@ void SpriteRenderEffectView::render_luma_alpha(
     }
     render_luma(luma_red, luma_green, luma_blue);
 }
-
-} // namespace th105

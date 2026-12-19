@@ -24,8 +24,7 @@ void BG02::render_back()
     sprites_b[base].translate(value_44, value_48, 0.0f);
     g_battle_camera.place_background_sprite(
         &sprites_b[base], 1.0f, 1.0f);
-    reinterpret_cast<SpriteRenderEffectView *>(&sprites_b[base])
-        ->render_rgb(value_50, value_54, value_58);
+    sprites_b[base].render_rgb(value_50, value_54, value_58);
 
     sprites_b[base + 1].reset_transform();
     {
@@ -37,8 +36,7 @@ void BG02::render_back()
     sprites_b[base + 1].translate(54.0f, -472.0f, 0.0f);
     g_battle_camera.place_background_sprite(
         &sprites_b[base + 1], 1.0f, 1.0f);
-    reinterpret_cast<SpriteRenderEffectView *>(&sprites_b[base + 1])
-        ->render_rgb(value_50, value_54, value_58);
+    sprites_b[base + 1].render_rgb(value_50, value_54, value_58);
 
     sprites_b[base + 2].reset_transform();
     {
@@ -51,8 +49,7 @@ void BG02::render_back()
     sprites_b[base + 2].translate(value_44, value_48, 0.0f);
     g_battle_camera.place_background_sprite(
         &sprites_b[base + 2], 1.0f, 1.0f);
-    reinterpret_cast<SpriteRenderEffectView *>(&sprites_b[base + 2])
-        ->render_rgb(value_50, value_54, value_58);
+    sprites_b[base + 2].render_rgb(value_50, value_54, value_58);
 
     g_render_mode_manager.set_mode(1);
     g_render_mode_manager.set_blend_mode(1);

@@ -32,8 +32,7 @@ void BG04::render_front()
 
     sprites_b[0].translate(value_44 - reinterpret_cast<BackgroundCameraView *>(&g_battle_camera)->camera_x, value_48, 0.0f);
     g_battle_camera.place_background_sprite(&sprites_b[0], 1.0f, 1.0f);
-    reinterpret_cast<SpriteRenderEffectView *>(&sprites_b[0])
-        ->render_rgb(value_50, value_54, value_58);
+    sprites_b[0].render_rgb(value_50, value_54, value_58);
 
     g_render_mode_manager.set_sampler_state(0, 2, 1);
     g_render_mode_manager.set_mode(1);

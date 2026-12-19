@@ -2276,3 +2276,16 @@ Oracles: 396 affected units replay exact. In the game the three folded
 functions, `emit_info_effect`, the network battle updates and Story's
 `bind_fighters` (readers of the battle manager the alias hid) changed under
 LTCG.
+
+### Tinted sprite draws belong to CSpriteEx — 2026-12-19
+
+`SpriteRenderEffectView` added no fields to `CSpriteEx`; its four methods
+(0x006654D0 `render_rgb`, `render_alpha_rgb`, `render_luma`, 0x006656E0
+`render_luma_alpha`) set the battle effect's tint vectors and draw the
+sprite through it, or draw it plainly when the tints are zero. They are
+`CSpriteEx` methods now, and the animation colour modes and the
+background layers call them on their sprites without a cast. The game's
+code is unchanged; 565 affected units replay exact.
+
+Runtime trace, build `24e79d01`: the Youmu vs Marisa replay matched the
+original's trace on all 5,813 common frames.

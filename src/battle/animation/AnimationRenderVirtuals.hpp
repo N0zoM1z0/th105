@@ -23,15 +23,6 @@ struct AnimationRenderFrameView {
     unsigned char unknown_1c[0x6c];
 };
 
-struct SpriteRenderEffectView : CSpriteEx {
-    void render_rgb(float red, float green, float blue);
-    void render_alpha_rgb(float alpha, float red, float green, float blue);
-    void render_luma(float red, float green, float blue);
-    void render_luma_alpha(
-        float luma_red, float luma_green, float luma_blue,
-        float alpha, float red, float green, float blue);
-};
-
 struct AnimationRenderObjectView {
     virtual void slot_00();
     virtual void slot_04();

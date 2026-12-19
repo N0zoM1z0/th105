@@ -81,6 +81,14 @@ public:
         float pivot_x, float pivot_y, float pivot_z);
     void transform_six(float a, float b, float c, float d, float e, float f);
     void finalize_render();
+    // Draw through the battle effect with a colour tint, an alpha and tint,
+    // a luma tint or both (0x006654D0..0x006656E0); zero tints draw plainly.
+    void render_rgb(float red, float green, float blue);
+    void render_alpha_rgb(float alpha, float red, float green, float blue);
+    void render_luma(float red, float green, float blue);
+    void render_luma_alpha(
+        float luma_red, float luma_green, float luma_blue,
+        float alpha, float red, float green, float blue);
     void set_uv_size(float width, float height);
     void set_texture(
         unsigned int handle, int x, int y, int width, int height);

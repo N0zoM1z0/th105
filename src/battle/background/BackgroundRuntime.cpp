@@ -16,7 +16,7 @@ void BackgroundBase::render_base_sprites() {
    } else if(sprite.working_quad[3].y < 0.0f) {
    } else if(sprite.working_quad[0].y > 480.0) {
    } else {
-    reinterpret_cast<SpriteRenderEffectView *>(&sprite)->render_rgb(value_50,value_54,value_58);
+    sprite.render_rgb(value_50,value_54,value_58);
    }
   }
   ++i;
