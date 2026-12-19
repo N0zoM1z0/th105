@@ -2705,3 +2705,22 @@ With `linked_objects` a real `std::list`, the effect managers'
 `TrackedObjectReleaseView` and the effect object's `pool_handle` prefix
 view are gone: the template bodies use `linked_objects`, `handle_pool`
 and `pool_handle` directly. 11 affected units replay exact.
+
+### The object managers' template bodies — 2026-12-19
+
+The 15 fighters' object pools and managers were stamped out by macros on
+stand-in classes (`ReimuObjectPool`, `ReimuObjectManagerBase`,
+`ReimuObjectManager`, Sakuya's hand-written copies) whose functions 30
+link aliases bound to the template instantiations the vtables name. Their
+bodies were the template bodies, already written once for the effect
+managers. They are now: `CHandleManagerEx<T>::acquire`
+(`ObjectPoolAcquire.hpp`), `TObjectManagerBase<T, B>::acquire_and_link_object`
+and `preallocate_object_pool` (`TrackedObjectList.hpp`, now shared with
+the effect managers) and `CharacterObjectManager<F, T>::spawn_object`
+(`CharacterObjectSpawn.hpp`), with explicit instantiations for each
+fighter. `SakuyaObjectManager.hpp` and the mirror types in
+`RosterOwnedObjects.hpp` are gone; the pool acquire mappings use the
+template's names.
+
+Oracles: 46 affected units replay exact. In the game the 30 bodies are
+the same code under their template names.

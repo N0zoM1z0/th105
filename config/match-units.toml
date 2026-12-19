@@ -1163,7 +1163,7 @@ notes = "TH105 1.06a exact fifteen-member roster ObjectPool::acquire family. The
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x00493340"
-symbol_base = "?acquire@ReimuObjectPool@th105@@QAEPAVReimuObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VReimuObject@@@@QAEPAVReimuObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1176,14 +1176,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@ReimuObjectPool@th105@@QAEPAVReimuObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VReimuObject@@@@QAEPAVReimuObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7ReimuObject@@6B@=??_7ReimuObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x004B9920"
-symbol_base = "?acquire@MarisaObjectPool@th105@@QAEPAVMarisaObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VMarisaObject@@@@QAEPAVMarisaObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1196,14 +1196,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@MarisaObjectPool@th105@@QAEPAVMarisaObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VMarisaObject@@@@QAEPAVMarisaObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7MarisaObject@@6B@=??_7MarisaObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x004DEE40"
-symbol_base = "?acquire@SakuyaObjectPool@th105@@QAEPAVSakuyaObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VSakuyaObject@@@@QAEPAVSakuyaObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1216,14 +1216,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@SakuyaObjectPool@th105@@QAEPAVSakuyaObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VSakuyaObject@@@@QAEPAVSakuyaObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7SakuyaObject@@6B@=??_7SakuyaObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x004FA630"
-symbol_base = "?acquire@AliceObjectPool@th105@@QAEPAVAliceObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VAliceObject@@@@QAEPAVAliceObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1236,14 +1236,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@AliceObjectPool@th105@@QAEPAVAliceObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VAliceObject@@@@QAEPAVAliceObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7AliceObject@@6B@=??_7AliceObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x0051E8F0"
-symbol_base = "?acquire@PatchouliObjectPool@th105@@QAEPAVPatchouliObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VPatchouliObject@@@@QAEPAVPatchouliObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1256,14 +1256,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@PatchouliObjectPool@th105@@QAEPAVPatchouliObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VPatchouliObject@@@@QAEPAVPatchouliObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7PatchouliObject@@6B@=??_7PatchouliObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x0053ACB0"
-symbol_base = "?acquire@YoumuObjectPool@th105@@QAEPAVYoumuObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VYoumuObject@@@@QAEPAVYoumuObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1276,14 +1276,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@YoumuObjectPool@th105@@QAEPAVYoumuObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VYoumuObject@@@@QAEPAVYoumuObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7YoumuObject@@6B@=??_7YoumuObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x00555A00"
-symbol_base = "?acquire@RemiliaObjectPool@th105@@QAEPAVRemiliaObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VRemiliaObject@@@@QAEPAVRemiliaObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1296,14 +1296,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@RemiliaObjectPool@th105@@QAEPAVRemiliaObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VRemiliaObject@@@@QAEPAVRemiliaObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7RemiliaObject@@6B@=??_7RemiliaObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x0056D6E0"
-symbol_base = "?acquire@YuyukoObjectPool@th105@@QAEPAVYuyukoObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VYuyukoObject@@@@QAEPAVYuyukoObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1316,14 +1316,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@YuyukoObjectPool@th105@@QAEPAVYuyukoObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VYuyukoObject@@@@QAEPAVYuyukoObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7YuyukoObject@@6B@=??_7YuyukoObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x0058B990"
-symbol_base = "?acquire@YukariObjectPool@th105@@QAEPAVYukariObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VYukariObject@@@@QAEPAVYukariObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1336,14 +1336,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@YukariObjectPool@th105@@QAEPAVYukariObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VYukariObject@@@@QAEPAVYukariObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7YukariObject@@6B@=??_7YukariObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x005AE670"
-symbol_base = "?acquire@SuikaObjectPool@th105@@QAEPAVSuikaObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VSuikaObject@@@@QAEPAVSuikaObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1356,14 +1356,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@SuikaObjectPool@th105@@QAEPAVSuikaObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VSuikaObject@@@@QAEPAVSuikaObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7SuikaObject@@6B@=??_7SuikaObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x005D25C0"
-symbol_base = "?acquire@UdongeObjectPool@th105@@QAEPAVUdongeObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VUdongeObject@@@@QAEPAVUdongeObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1376,14 +1376,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@UdongeObjectPool@th105@@QAEPAVUdongeObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VUdongeObject@@@@QAEPAVUdongeObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7UdongeObject@@6B@=??_7UdongeObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x005F7440"
-symbol_base = "?acquire@KomachiObjectPool@th105@@QAEPAVKomachiObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VKomachiObject@@@@QAEPAVKomachiObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1396,14 +1396,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@KomachiObjectPool@th105@@QAEPAVKomachiObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VKomachiObject@@@@QAEPAVKomachiObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7KomachiObject@@6B@=??_7KomachiObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x00617DF0"
-symbol_base = "?acquire@AyaObjectPool@th105@@QAEPAVAyaObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VAyaObject@@@@QAEPAVAyaObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1416,14 +1416,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@AyaObjectPool@th105@@QAEPAVAyaObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VAyaObject@@@@QAEPAVAyaObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7AyaObject@@6B@=??_7AyaObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x00630CA0"
-symbol_base = "?acquire@IkuObjectPool@th105@@QAEPAVIkuObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VIkuObject@@@@QAEPAVIkuObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1436,14 +1436,14 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@IkuObjectPool@th105@@QAEPAVIkuObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VIkuObject@@@@QAEPAVIkuObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7IkuObject@@6B@=??_7IkuObject@@6B@",
 ]
 
 [[units.cross-v106a-roster-object-pool-acquire.functions]]
 address = "0x0064B070"
-symbol_base = "?acquire@TenshiObjectPool@th105@@QAEPAVTenshiObject@@PAI@Z"
+symbol_base = "?acquire@?$CHandleManagerEx@VTenshiObject@@@@QAEPAVTenshiObject@@PAI@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -1456,7 +1456,7 @@ rel32_targets = [
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 dir32_targets = [
-  "__ehhandler$?acquire@TenshiObjectPool@th105@@QAEPAVTenshiObject@@PAI@Z=_roster_object_pool_acquire_eh",
+  "__ehhandler$?acquire@?$CHandleManagerEx@VTenshiObject@@@@QAEPAVTenshiObject@@PAI@Z=_roster_object_pool_acquire_eh",
   "___security_cookie=___security_cookie",
   "??_7TenshiObject@@6B@=??_7TenshiObject@@6B@",
 ]
@@ -1471,9 +1471,9 @@ notes = "TH105 1.06a exact 14-member roster spawn clone family; each current can
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x004938D0"
-symbol_base = "?spawn_object@ReimuObjectManager@th105@@QAEPAVReimuObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@ReimuObjectManagerBase@th105@@QAEPAVReimuObject@@XZ=0x004935E0",
+  "?acquire_and_link_object@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEPAVReimuObject@@XZ=0x004935E0",
   "?push_back@?$deque@PAVReimuObject@@V?$allocator@PAVReimuObject@@@std@@@std@@QAEXABQAVReimuObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1481,9 +1481,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x004B9DB0"
-symbol_base = "?spawn_object@MarisaObjectManager@th105@@QAEPAVMarisaObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VMarisa@@VMarisaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@MarisaObjectManagerBase@th105@@QAEPAVMarisaObject@@XZ=0x004B9BA0",
+  "?acquire_and_link_object@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEPAVMarisaObject@@XZ=0x004B9BA0",
   "?push_back@?$deque@PAVMarisaObject@@V?$allocator@PAVMarisaObject@@@std@@@std@@QAEXABQAVMarisaObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1491,9 +1491,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x004FAAD0"
-symbol_base = "?spawn_object@AliceObjectManager@th105@@QAEPAVAliceObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VAlice@@VAliceObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@AliceObjectManagerBase@th105@@QAEPAVAliceObject@@XZ=0x004FA8D0",
+  "?acquire_and_link_object@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEPAVAliceObject@@XZ=0x004FA8D0",
   "?push_back@?$deque@PAVAliceObject@@V?$allocator@PAVAliceObject@@@std@@@std@@QAEXABQAVAliceObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1501,9 +1501,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0051ED70"
-symbol_base = "?spawn_object@PatchouliObjectManager@th105@@QAEPAVPatchouliObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VPatchouli@@VPatchouliObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@PatchouliObjectManagerBase@th105@@QAEPAVPatchouliObject@@XZ=0x0051EB70",
+  "?acquire_and_link_object@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEPAVPatchouliObject@@XZ=0x0051EB70",
   "?push_back@?$deque@PAVPatchouliObject@@V?$allocator@PAVPatchouliObject@@@std@@@std@@QAEXABQAVPatchouliObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1511,9 +1511,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0053B1C0"
-symbol_base = "?spawn_object@YoumuObjectManager@th105@@QAEPAVYoumuObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@YoumuObjectManagerBase@th105@@QAEPAVYoumuObject@@XZ=0x0053AF30",
+  "?acquire_and_link_object@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEPAVYoumuObject@@XZ=0x0053AF30",
   "?push_back@?$deque@PAVYoumuObject@@V?$allocator@PAVYoumuObject@@@std@@@std@@QAEXABQAVYoumuObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1521,9 +1521,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x00555E80"
-symbol_base = "?spawn_object@RemiliaObjectManager@th105@@QAEPAVRemiliaObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VRemilia@@VRemiliaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@RemiliaObjectManagerBase@th105@@QAEPAVRemiliaObject@@XZ=0x00555C80",
+  "?acquire_and_link_object@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEPAVRemiliaObject@@XZ=0x00555C80",
   "?push_back@?$deque@PAVRemiliaObject@@V?$allocator@PAVRemiliaObject@@@std@@@std@@QAEXABQAVRemiliaObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1531,9 +1531,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0056DCB0"
-symbol_base = "?spawn_object@YuyukoObjectManager@th105@@QAEPAVYuyukoObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VYuyuko@@VYuyukoObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@YuyukoObjectManagerBase@th105@@QAEPAVYuyukoObject@@XZ=0x0056DA30",
+  "?acquire_and_link_object@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEPAVYuyukoObject@@XZ=0x0056DA30",
   "?push_back@?$deque@PAVYuyukoObject@@V?$allocator@PAVYuyukoObject@@@std@@@std@@QAEXABQAVYuyukoObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1541,9 +1541,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0058BF80"
-symbol_base = "?spawn_object@YukariObjectManager@th105@@QAEPAVYukariObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VYukari@@VYukariObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@YukariObjectManagerBase@th105@@QAEPAVYukariObject@@XZ=0x0058BC10",
+  "?acquire_and_link_object@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEPAVYukariObject@@XZ=0x0058BC10",
   "?push_back@?$deque@PAVYukariObject@@V?$allocator@PAVYukariObject@@@std@@@std@@QAEXABQAVYukariObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1551,9 +1551,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x005AEB10"
-symbol_base = "?spawn_object@SuikaObjectManager@th105@@QAEPAVSuikaObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VSuika@@VSuikaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@SuikaObjectManagerBase@th105@@QAEPAVSuikaObject@@XZ=0x005AE910",
+  "?acquire_and_link_object@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEPAVSuikaObject@@XZ=0x005AE910",
   "?push_back@?$deque@PAVSuikaObject@@V?$allocator@PAVSuikaObject@@@std@@@std@@QAEXABQAVSuikaObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1561,9 +1561,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x005D2A80"
-symbol_base = "?spawn_object@UdongeObjectManager@th105@@QAEPAVUdongeObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VUdonge@@VUdongeObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@UdongeObjectManagerBase@th105@@QAEPAVUdongeObject@@XZ=0x005D2860",
+  "?acquire_and_link_object@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEPAVUdongeObject@@XZ=0x005D2860",
   "?push_back@?$deque@PAVUdongeObject@@V?$allocator@PAVUdongeObject@@@std@@@std@@QAEXABQAVUdongeObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1571,9 +1571,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x005F78C0"
-symbol_base = "?spawn_object@KomachiObjectManager@th105@@QAEPAVKomachiObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VKomachi@@VKomachiObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@KomachiObjectManagerBase@th105@@QAEPAVKomachiObject@@XZ=0x005F76C0",
+  "?acquire_and_link_object@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEPAVKomachiObject@@XZ=0x005F76C0",
   "?push_back@?$deque@PAVKomachiObject@@V?$allocator@PAVKomachiObject@@@std@@@std@@QAEXABQAVKomachiObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1581,9 +1581,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x00618470"
-symbol_base = "?spawn_object@AyaObjectManager@th105@@QAEPAVAyaObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VAya@@VAyaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@AyaObjectManagerBase@th105@@QAEPAVAyaObject@@XZ=0x00618090",
+  "?acquire_and_link_object@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEPAVAyaObject@@XZ=0x00618090",
   "?push_back@?$deque@PAVAyaObject@@V?$allocator@PAVAyaObject@@@std@@@std@@QAEXABQAVAyaObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1591,9 +1591,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x00631140"
-symbol_base = "?spawn_object@IkuObjectManager@th105@@QAEPAVIkuObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VIku@@VIkuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@IkuObjectManagerBase@th105@@QAEPAVIkuObject@@XZ=0x00630F40",
+  "?acquire_and_link_object@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEPAVIkuObject@@XZ=0x00630F40",
   "?push_back@?$deque@PAVIkuObject@@V?$allocator@PAVIkuObject@@@std@@@std@@QAEXABQAVIkuObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -1601,9 +1601,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0064B580"
-symbol_base = "?spawn_object@TenshiObjectManager@th105@@QAEPAVTenshiObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@TenshiObjectManagerBase@th105@@QAEPAVTenshiObject@@XZ=0x0064B310",
+  "?acquire_and_link_object@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEPAVTenshiObject@@XZ=0x0064B310",
   "?push_back@?$deque@PAVTenshiObject@@V?$allocator@PAVTenshiObject@@@std@@@std@@QAEXABQAVTenshiObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -8787,9 +8787,9 @@ notes = "TH105 1.06a Sakuya roster spawn. Current allocator chain/class vtable p
 
 [[units.cross-v106a-sakuya-object-spawn.functions]]
 address = "0x004DF2C0"
-symbol_base = "?spawn_object@SakuyaObjectManager@th105@@QAEPAVSakuyaObject@@PAV3@0HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VSakuya@@VSakuyaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
 rel32_targets = [
-  "?acquire_and_link_object@SakuyaObjectManagerBase@th105@@QAEPAVSakuyaObject@@XZ=0x004DF0C0",
+  "?acquire_and_link_object@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEPAVSakuyaObject@@XZ=0x004DF0C0",
   "?push_back@?$deque@PAVSakuyaObject@@V?$allocator@PAVSakuyaObject@@@std@@@std@@QAEXABQAVSakuyaObject@@@Z=0x006183F0",
   "??_U@YAPAXI@Z=0x00665B8A",
   "_memcpy=0x0068AA30",
@@ -9899,9 +9899,9 @@ notes = "TH105 1.06a fourteen-member roster TObjectManagerBase preallocate famil
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x004936D0"
-symbol_base = "?preallocate_object_pool@ReimuObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "ReimuObjectPool_acquire=0x00493340",
+  "?acquire@?$CHandleManagerEx@VReimuObject@@@@QAEPAVReimuObject@@PAI@Z=0x00493340",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9909,9 +9909,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x004B9C90"
-symbol_base = "?preallocate_object_pool@MarisaObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "MarisaObjectPool_acquire=0x004B9920",
+  "?acquire@?$CHandleManagerEx@VMarisaObject@@@@QAEPAVMarisaObject@@PAI@Z=0x004B9920",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9919,9 +9919,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x004FA9C0"
-symbol_base = "?preallocate_object_pool@AliceObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "AliceObjectPool_acquire=0x004FA630",
+  "?acquire@?$CHandleManagerEx@VAliceObject@@@@QAEPAVAliceObject@@PAI@Z=0x004FA630",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9929,9 +9929,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0051EC60"
-symbol_base = "?preallocate_object_pool@PatchouliObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "PatchouliObjectPool_acquire=0x0051E8F0",
+  "?acquire@?$CHandleManagerEx@VPatchouliObject@@@@QAEPAVPatchouliObject@@PAI@Z=0x0051E8F0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9939,9 +9939,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0053B020"
-symbol_base = "?preallocate_object_pool@YoumuObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "YoumuObjectPool_acquire=0x0053ACB0",
+  "?acquire@?$CHandleManagerEx@VYoumuObject@@@@QAEPAVYoumuObject@@PAI@Z=0x0053ACB0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9949,9 +9949,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x00555D70"
-symbol_base = "?preallocate_object_pool@RemiliaObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "RemiliaObjectPool_acquire=0x00555A00",
+  "?acquire@?$CHandleManagerEx@VRemiliaObject@@@@QAEPAVRemiliaObject@@PAI@Z=0x00555A00",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9959,9 +9959,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0056DBA0"
-symbol_base = "?preallocate_object_pool@YuyukoObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "YuyukoObjectPool_acquire=0x0056D6E0",
+  "?acquire@?$CHandleManagerEx@VYuyukoObject@@@@QAEPAVYuyukoObject@@PAI@Z=0x0056D6E0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9969,9 +9969,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0058BD00"
-symbol_base = "?preallocate_object_pool@YukariObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "YukariObjectPool_acquire=0x0058B990",
+  "?acquire@?$CHandleManagerEx@VYukariObject@@@@QAEPAVYukariObject@@PAI@Z=0x0058B990",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9979,9 +9979,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x005AEA00"
-symbol_base = "?preallocate_object_pool@SuikaObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "SuikaObjectPool_acquire=0x005AE670",
+  "?acquire@?$CHandleManagerEx@VSuikaObject@@@@QAEPAVSuikaObject@@PAI@Z=0x005AE670",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9989,9 +9989,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x005D2950"
-symbol_base = "?preallocate_object_pool@UdongeObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "UdongeObjectPool_acquire=0x005D25C0",
+  "?acquire@?$CHandleManagerEx@VUdongeObject@@@@QAEPAVUdongeObject@@PAI@Z=0x005D25C0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -9999,9 +9999,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x005F77B0"
-symbol_base = "?preallocate_object_pool@KomachiObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "KomachiObjectPool_acquire=0x005F7440",
+  "?acquire@?$CHandleManagerEx@VKomachiObject@@@@QAEPAVKomachiObject@@PAI@Z=0x005F7440",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -10009,9 +10009,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x00618180"
-symbol_base = "?preallocate_object_pool@AyaObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "AyaObjectPool_acquire=0x00617DF0",
+  "?acquire@?$CHandleManagerEx@VAyaObject@@@@QAEPAVAyaObject@@PAI@Z=0x00617DF0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -10019,9 +10019,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x00631030"
-symbol_base = "?preallocate_object_pool@IkuObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "IkuObjectPool_acquire=0x00630CA0",
+  "?acquire@?$CHandleManagerEx@VIkuObject@@@@QAEPAVIkuObject@@PAI@Z=0x00630CA0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -10029,9 +10029,9 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0064B400"
-symbol_base = "?preallocate_object_pool@TenshiObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "TenshiObjectPool_acquire=0x0064B070",
+  "?acquire@?$CHandleManagerEx@VTenshiObject@@@@QAEPAVTenshiObject@@PAI@Z=0x0064B070",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -10047,9 +10047,9 @@ notes = "TH105 1.06a Sakuya member of the roster preallocate family. Its exact O
 
 [[units.cross-v106a-sakuya-object-tracked-list.functions]]
 address = "0x004DF1B0"
-symbol_base = "?preallocate_object_pool@SakuyaObjectManagerBase@th105@@QAEXI@Z"
+symbol_base = "?preallocate_object_pool@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEXI@Z"
 rel32_targets = [
-  "SakuyaObjectPool_acquire=0x004DEE40",
+  "?acquire@?$CHandleManagerEx@VSakuyaObject@@@@QAEPAVSakuyaObject@@PAI@Z=0x004DEE40",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
   "?release_all_tracked_objects@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
@@ -10105,135 +10105,135 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x004935E0"
-symbol_base = "?acquire_and_link_object@ReimuObjectManagerBase@th105@@QAEPAVReimuObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEPAVReimuObject@@XZ"
 rel32_targets = [
-  "ReimuObjectPool_acquire=0x00493340",
+  "?acquire@?$CHandleManagerEx@VReimuObject@@@@QAEPAVReimuObject@@PAI@Z=0x00493340",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x004B9BA0"
-symbol_base = "?acquire_and_link_object@MarisaObjectManagerBase@th105@@QAEPAVMarisaObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEPAVMarisaObject@@XZ"
 rel32_targets = [
-  "MarisaObjectPool_acquire=0x004B9920",
+  "?acquire@?$CHandleManagerEx@VMarisaObject@@@@QAEPAVMarisaObject@@PAI@Z=0x004B9920",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x004FA8D0"
-symbol_base = "?acquire_and_link_object@AliceObjectManagerBase@th105@@QAEPAVAliceObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEPAVAliceObject@@XZ"
 rel32_targets = [
-  "AliceObjectPool_acquire=0x004FA630",
+  "?acquire@?$CHandleManagerEx@VAliceObject@@@@QAEPAVAliceObject@@PAI@Z=0x004FA630",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0051EB70"
-symbol_base = "?acquire_and_link_object@PatchouliObjectManagerBase@th105@@QAEPAVPatchouliObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEPAVPatchouliObject@@XZ"
 rel32_targets = [
-  "PatchouliObjectPool_acquire=0x0051E8F0",
+  "?acquire@?$CHandleManagerEx@VPatchouliObject@@@@QAEPAVPatchouliObject@@PAI@Z=0x0051E8F0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0053AF30"
-symbol_base = "?acquire_and_link_object@YoumuObjectManagerBase@th105@@QAEPAVYoumuObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEPAVYoumuObject@@XZ"
 rel32_targets = [
-  "YoumuObjectPool_acquire=0x0053ACB0",
+  "?acquire@?$CHandleManagerEx@VYoumuObject@@@@QAEPAVYoumuObject@@PAI@Z=0x0053ACB0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x00555C80"
-symbol_base = "?acquire_and_link_object@RemiliaObjectManagerBase@th105@@QAEPAVRemiliaObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEPAVRemiliaObject@@XZ"
 rel32_targets = [
-  "RemiliaObjectPool_acquire=0x00555A00",
+  "?acquire@?$CHandleManagerEx@VRemiliaObject@@@@QAEPAVRemiliaObject@@PAI@Z=0x00555A00",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0056DA30"
-symbol_base = "?acquire_and_link_object@YuyukoObjectManagerBase@th105@@QAEPAVYuyukoObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEPAVYuyukoObject@@XZ"
 rel32_targets = [
-  "YuyukoObjectPool_acquire=0x0056D6E0",
+  "?acquire@?$CHandleManagerEx@VYuyukoObject@@@@QAEPAVYuyukoObject@@PAI@Z=0x0056D6E0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0058BC10"
-symbol_base = "?acquire_and_link_object@YukariObjectManagerBase@th105@@QAEPAVYukariObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEPAVYukariObject@@XZ"
 rel32_targets = [
-  "YukariObjectPool_acquire=0x0058B990",
+  "?acquire@?$CHandleManagerEx@VYukariObject@@@@QAEPAVYukariObject@@PAI@Z=0x0058B990",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x005AE910"
-symbol_base = "?acquire_and_link_object@SuikaObjectManagerBase@th105@@QAEPAVSuikaObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEPAVSuikaObject@@XZ"
 rel32_targets = [
-  "SuikaObjectPool_acquire=0x005AE670",
+  "?acquire@?$CHandleManagerEx@VSuikaObject@@@@QAEPAVSuikaObject@@PAI@Z=0x005AE670",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x005D2860"
-symbol_base = "?acquire_and_link_object@UdongeObjectManagerBase@th105@@QAEPAVUdongeObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEPAVUdongeObject@@XZ"
 rel32_targets = [
-  "UdongeObjectPool_acquire=0x005D25C0",
+  "?acquire@?$CHandleManagerEx@VUdongeObject@@@@QAEPAVUdongeObject@@PAI@Z=0x005D25C0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x005F76C0"
-symbol_base = "?acquire_and_link_object@KomachiObjectManagerBase@th105@@QAEPAVKomachiObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEPAVKomachiObject@@XZ"
 rel32_targets = [
-  "KomachiObjectPool_acquire=0x005F7440",
+  "?acquire@?$CHandleManagerEx@VKomachiObject@@@@QAEPAVKomachiObject@@PAI@Z=0x005F7440",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x00618090"
-symbol_base = "?acquire_and_link_object@AyaObjectManagerBase@th105@@QAEPAVAyaObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEPAVAyaObject@@XZ"
 rel32_targets = [
-  "AyaObjectPool_acquire=0x00617DF0",
+  "?acquire@?$CHandleManagerEx@VAyaObject@@@@QAEPAVAyaObject@@PAI@Z=0x00617DF0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x00630F40"
-symbol_base = "?acquire_and_link_object@IkuObjectManagerBase@th105@@QAEPAVIkuObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEPAVIkuObject@@XZ"
 rel32_targets = [
-  "IkuObjectPool_acquire=0x00630CA0",
+  "?acquire@?$CHandleManagerEx@VIkuObject@@@@QAEPAVIkuObject@@PAI@Z=0x00630CA0",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-roster-object-tracked-list.functions]]
 address = "0x0064B310"
-symbol_base = "?acquire_and_link_object@TenshiObjectManagerBase@th105@@QAEPAVTenshiObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEPAVTenshiObject@@XZ"
 rel32_targets = [
-  "TenshiObjectPool_acquire=0x0064B070",
+  "?acquire@?$CHandleManagerEx@VTenshiObject@@@@QAEPAVTenshiObject@@PAI@Z=0x0064B070",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
 
 [[units.cross-v106a-sakuya-object-tracked-list.functions]]
 address = "0x004DF0C0"
-symbol_base = "?acquire_and_link_object@SakuyaObjectManagerBase@th105@@QAEPAVSakuyaObject@@XZ"
+symbol_base = "?acquire_and_link_object@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEPAVSakuyaObject@@XZ"
 rel32_targets = [
-  "SakuyaObjectPool_acquire=0x004DEE40",
+  "?acquire@?$CHandleManagerEx@VSakuyaObject@@@@QAEPAVSakuyaObject@@PAI@Z=0x004DEE40",
   "_Buynode=0x00421F30",
   "_Incsize=0x00440370",
 ]
