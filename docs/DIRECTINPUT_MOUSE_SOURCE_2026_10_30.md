@@ -46,4 +46,4 @@ The property failure passes the CP932 message at `0x006D6BC8` to the
 reporter. The reporter uses the global DirectInput window, title and the
 `MessageBoxA` IAT entry. The earlier retained mouse source omitted that
 notification. The checked COM slots and GUID declarations remain in
-`src/input/DirectInputDeviceViews.hpp`.
+`src/input/DirectInputInterfaces.hpp`.

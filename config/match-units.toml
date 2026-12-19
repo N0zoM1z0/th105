@@ -29950,7 +29950,7 @@ notes = "Unchanged real checked-vector back()/SetProperty source now closes the 
 
 [[units.exact-first-directinput-axis.functions]]
 address = "0x0040DB40"
-symbol_base = "?configure_gamepad_axis@th105@@YGHPBUDirectInputObjectInstanceView@1@PAX@Z"
+symbol_base = "?configure_gamepad_axis@th105@@YGHPBUDIDEVICEOBJECTINSTANCE@1@PAX@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.exact-first-directinput-gamepad-bootstrap]
@@ -29977,8 +29977,8 @@ link_data_targets = [
   "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
   "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
 ]
-link_code_addresses = ["?configure_gamepad_axis@th105@@YGHPBUDirectInputObjectInstanceView@1@PAX@Z=0x0040DB40"]
-preserve_public_members = ["?configure_gamepad_axis@th105@@YGHPBUDirectInputObjectInstanceView@1@PAX@Z"]
+link_code_addresses = ["?configure_gamepad_axis@th105@@YGHPBUDIDEVICEOBJECTINSTANCE@1@PAX@Z=0x0040DB40"]
+preserve_public_members = ["?configure_gamepad_axis@th105@@YGHPBUDIDEVICEOBJECTINSTANCE@1@PAX@Z"]
 notes = "Exact device enumeration with its actual axis callback. The explicit SDK back() instance retains the private EAX receiver. AngleLookup prevents incoming EBX transport, leaving ESI and a stacked value reference for the pointer append."
 
 [[units.exact-first-directinput-gamepad-bootstrap.functions]]

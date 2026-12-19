@@ -9,14 +9,14 @@ struct RectangleColorVertex {
 
 namespace {
 // A borrowed four-vertex strip; Direct3D reads the backing array during submission.
-struct RectangleStripView {
+struct RectangleStrip {
     const RectangleColorVertex (&vertices)[4];
 
-    explicit RectangleStripView(const RectangleColorVertex (&strip)[4]) : vertices(strip) {}
-    RectangleStripView(const RectangleStripView &strip) : vertices(strip.vertices) {}
+    explicit RectangleStrip(const RectangleColorVertex (&strip)[4]) : vertices(strip) {}
+    RectangleStrip(const RectangleStrip &strip) : vertices(strip.vertices) {}
 };
 
-__forceinline const void *vertex_stream_data(RectangleStripView strip)
+__forceinline const void *vertex_stream_data(RectangleStrip strip)
 {
     return strip.vertices;
 }
@@ -52,7 +52,7 @@ int RenderModeManager::draw_rect(
     g_title_resource_manager.bind_texture(DesignTextureHandle(), 0);
     device->SetFVF(0x44);
     return device->DrawPrimitiveUP(5, 2,
-        vertex_stream_data(RectangleStripView(vertices)), sizeof(vertices[0]));
+        vertex_stream_data(RectangleStrip(vertices)), sizeof(vertices[0]));
 }
 #pragma fenv_access(off)
 } // namespace th105

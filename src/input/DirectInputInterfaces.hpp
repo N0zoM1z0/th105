@@ -4,33 +4,33 @@
 #include <windows.h>
 
 namespace th105 {
-struct DirectInput8View;
-struct DirectInputDevice8View;
-struct DirectInput8VtableView {
+struct IDirectInput8;
+struct IDirectInputDevice8;
+struct IDirectInput8Vtbl {
     void *slots_00[3];
     long (__stdcall *create_device)(
-        DirectInput8View *, const GUID *, DirectInputDevice8View **, void *);
+        IDirectInput8 *, const GUID *, IDirectInputDevice8 **, void *);
     void *slots_10[3];
-    long (__stdcall *initialize)(DirectInput8View *, HINSTANCE, unsigned long);
+    long (__stdcall *initialize)(IDirectInput8 *, HINSTANCE, unsigned long);
 };
-struct DirectInput8View {
-    DirectInput8VtableView *vtable;
+struct IDirectInput8 {
+    IDirectInput8Vtbl *vtable;
 };
 
-struct DirectInputDevice8VtableView {
+struct IDirectInputDevice8Vtbl {
     void *slots_00[6];
-    long (__stdcall *set_property)(DirectInputDevice8View *, const GUID *, const void *);
-    long (__stdcall *acquire)(DirectInputDevice8View *);
+    long (__stdcall *set_property)(IDirectInputDevice8 *, const GUID *, const void *);
+    long (__stdcall *acquire)(IDirectInputDevice8 *);
     void *slot_20;
-    long (__stdcall *get_device_state)(DirectInputDevice8View *, unsigned long, void *);
+    long (__stdcall *get_device_state)(IDirectInputDevice8 *, unsigned long, void *);
     void *slot_28;
-    long (__stdcall *set_data_format)(DirectInputDevice8View *, const void *);
+    long (__stdcall *set_data_format)(IDirectInputDevice8 *, const void *);
     void *slot_30;
     long (__stdcall *set_cooperative_level)(
-        DirectInputDevice8View *, HWND, unsigned long);
+        IDirectInputDevice8 *, HWND, unsigned long);
 };
-struct DirectInputDevice8View {
-    DirectInputDevice8VtableView *vtable;
+struct IDirectInputDevice8 {
+    IDirectInputDevice8Vtbl *vtable;
 
     long acquire() { return vtable->acquire(this); }
     long get_device_state(unsigned long bytes, void *output)
@@ -39,9 +39,9 @@ struct DirectInputDevice8View {
     }
 };
 typedef char DirectInputDeviceAcquireSlot[
-    offsetof(DirectInputDevice8VtableView, acquire) == 0x1c ? 1 : -1];
+    offsetof(IDirectInputDevice8Vtbl, acquire) == 0x1c ? 1 : -1];
 typedef char DirectInputDeviceGetStateSlot[
-    offsetof(DirectInputDevice8VtableView, get_device_state) == 0x24 ? 1 : -1];
+    offsetof(IDirectInputDevice8Vtbl, get_device_state) == 0x24 ? 1 : -1];
 
 // DIMOUSESTATE2 returned by the control thread's get_device_state call.
 struct ControlMouseState20 {

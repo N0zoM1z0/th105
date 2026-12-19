@@ -15,7 +15,7 @@ struct EnumGamepadDevice;
 struct EnumGamepadVtable {
  void *unused_00[3];
  long (__stdcall *get_caps)(EnumGamepadDevice *,GamepadCaps *);
- long (__stdcall *enum_objects)(EnumGamepadDevice *,int (__stdcall *)(const DirectInputObjectInstanceView *,void *),void *,unsigned);
+ long (__stdcall *enum_objects)(EnumGamepadDevice *,int (__stdcall *)(const DIDEVICEOBJECTINSTANCE *,void *),void *,unsigned);
  void *unused_14[6];
  long (__stdcall *set_format)(EnumGamepadDevice *,const void *);
  void *unused_30;

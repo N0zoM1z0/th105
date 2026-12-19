@@ -1,7 +1,7 @@
 #include "platform/SystemUtilities.hpp"
 #include "assets/PaletteData.hpp"
 #include "audio/DirectSound.hpp"
-#include "input/DirectInputDeviceViews.hpp"
+#include "input/DirectInputInterfaces.hpp"
 
 namespace th105 {
 

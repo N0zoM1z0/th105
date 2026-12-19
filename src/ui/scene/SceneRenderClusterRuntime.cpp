@@ -10,34 +10,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 namespace th105 {
 
-struct SceneAnimatedObjectUpdateView {
-    unsigned char reserved_00[0x28];
-    float current_28;
-    float current_2c;
-    float current_30;
-    float current_34;
-    float current_38;
-    float current_3c;
-    float current_40;
-    float output_44;
-    float output_48;
-    float output_4c;
-    float output_50;
-    unsigned char output_byte_54;
-    unsigned char current_byte_55;
-    unsigned char output_byte_56;
-    unsigned char current_byte_57;
-    unsigned char output_byte_58;
-    unsigned char current_byte_59;
-    unsigned char output_byte_5a;
-    unsigned char current_byte_5b;
-    float output_5c;
-    float output_60;
-    float output_64;
-    unsigned char reserved_68[0x24];
-    unsigned char active_8c;
-};
-
 typedef char SceneInterpolationEntry24_size[
     sizeof(SceneInterpolationEntry24) == 0x18 ? 1 : -1];
 bool SceneRenderCluster::update_451400()
@@ -64,74 +36,72 @@ bool SceneRenderCluster::update_451400()
         if (it->type_14 == 16) {
             field_8c = 1;
         } else {
-            SceneAnimatedObjectUpdateView *object =
-                reinterpret_cast<SceneAnimatedObjectUpdateView *>(
-                    objects.find(it->object_id)->second);
+            RenderTimelineEntry *object = objects.find(it->object_id)->second;
 
             switch (it->type_14) {
             case 3:
                 interpolate_scene_float(
-                    &object->current_28, &object->output_44,
+                    &object->translate_x, &object->translate_secondary_x,
                     &*it,
                     elapsed_08);
                 break;
             case 4:
                 interpolate_scene_float(
-                    &object->current_2c, &object->output_48,
+                    &object->translate_y, &object->translate_secondary_y,
                     &*it,
                     elapsed_08);
                 break;
             case 7:
                 interpolate_scene_byte(
-                    &object->output_byte_56, &object->current_byte_57,
+                    &object->red, &object->color_57,
                     &*it,
                     elapsed_08);
                 break;
             case 8:
                 interpolate_scene_byte(
-                    &object->output_byte_58, &object->current_byte_59,
+                    &object->green, &object->color_59,
                     &*it,
                     elapsed_08);
                 break;
             case 9:
                 interpolate_scene_byte(
-                    &object->output_byte_5a, &object->current_byte_5b,
+                    &object->blue, &object->color_5b,
                     &*it,
                     elapsed_08);
                 break;
             case 5:
                 interpolate_scene_float(
-                    &object->current_30, &object->output_4c,
+                    &object->uv_width, &object->uv_secondary_width,
                     &*it,
                     elapsed_08);
                 break;
             case 6:
                 interpolate_scene_float(
-                    &object->current_34, &object->output_50,
+                    &object->uv_height, &object->uv_secondary_height,
                     &*it,
                     elapsed_08);
                 break;
             case 10:
                 interpolate_scene_byte(
-                    &object->output_byte_54, &object->current_byte_55,
+                    &object->alpha, &object->flag_55,
                     &*it,
                     elapsed_08);
                 break;
             case 11:
                 interpolate_scene_float(
-                    &object->current_38, &object->output_5c,
+                    &object->scale_x, &object->scale_secondary_x,
                     &*it,
                     elapsed_08);
                 break;
             case 12:
                 interpolate_scene_float(
-                    &object->current_3c, &object->output_60,
+                    &object->scale_y, &object->scale_secondary_y,
                     &*it,
                     elapsed_08);
                 break;
             case 13:
                 interpolate_scene_float(
-                    &object->current_40, &object->output_64,
+                    &object->rotation_z, &object->rotation_secondary_z,
                     &*it,
                     elapsed_08);
                 break;

@@ -1,4 +1,4 @@
-#include "input/DirectInputDeviceViews.hpp"
+#include "input/DirectInputInterfaces.hpp"
 
 namespace th105 {
 

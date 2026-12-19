@@ -3101,3 +3101,16 @@ initializer assigns the returned handle to its `DesignTextureHandle`
 element directly.
 
 Oracles: 168 affected units replay exact.
+
+### Scene timeline entries; DirectInput interface names — 2026-12-19
+
+The scene cluster's timeline update interpolates `RenderTimelineEntry`
+members (`translate_x`, `alpha`, the secondary targets, ...) on the entry
+its `objects` map holds; `SceneAnimatedObjectUpdateView` is gone. The
+hand-written DirectInput COM declarations (the toolchain has no DirectX
+SDK) are named after the SDK interfaces they stand for:
+`IDirectInput8`/`IDirectInput8Vtbl`, `IDirectInputDevice8`/
+`IDirectInputDevice8Vtbl` and `DIDEVICEOBJECTINSTANCE`, in
+`DirectInputInterfaces.hpp`. `RectangleStripView`, a borrowed vertex
+array rather than an overlay, is `RectangleStrip`. 12 affected units
+replay exact and the game's code is identical.

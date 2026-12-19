@@ -106,7 +106,7 @@ void poll_direct_input_gamepads()
 }
 
 
-struct DirectInputObjectInstanceView {
+struct DIDEVICEOBJECTINSTANCE {
     unsigned char reserved_000[24];
     unsigned int type_018;
 };
@@ -121,7 +121,7 @@ struct DirectInputRangeProperty {
 };
 
 int __stdcall configure_gamepad_axis(
-    const DirectInputObjectInstanceView *object, void *)
+    const DIDEVICEOBJECTINSTANCE *object, void *)
 {
     DirectInputRangeProperty property;
     property.object = object->type_018;

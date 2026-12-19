@@ -4,7 +4,7 @@
 #include "engine/RenderModeManager.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
-#include "input/DirectInputDeviceViews.hpp"
+#include "input/DirectInputInterfaces.hpp"
 #include "input/InputManager.hpp"
 #include "ui/scene/Fade.hpp"
 #include <float.h>
@@ -66,20 +66,20 @@ extern "C" void __cdecl application_control_worker()
             }
             if (self.options_08.input_enabled) {
                 poll_direct_input_gamepads();
-                DirectInputDevice8View *keyboard = static_cast<DirectInputDevice8View *>(
+                IDirectInputDevice8 *keyboard = static_cast<IDirectInputDevice8 *>(
                     g_direct_input_backend.keyboard_device);
                 if (keyboard && keyboard->get_device_state(
                         sizeof(g_direct_input_backend.raw_keyboard_state),
                         g_direct_input_backend.raw_keyboard_state) < 0) {
-                    static_cast<DirectInputDevice8View *>(g_direct_input_backend.keyboard_device)->acquire();
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)->acquire();
                     memset(g_direct_input_backend.raw_keyboard_state, 0,
                         sizeof(g_direct_input_backend.raw_keyboard_state));
                 }
-                DirectInputDevice8View *mouse = static_cast<DirectInputDevice8View *>(
+                IDirectInputDevice8 *mouse = static_cast<IDirectInputDevice8 *>(
                     g_direct_input_backend.mouse_device);
                 if (mouse && mouse->get_device_state(
                         sizeof(g_control_mouse_state), &g_control_mouse_state) < 0)
-                    static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device)->acquire();
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)->acquire();
             }
             self.manager->update();
             if (self.active_state == self.requested_state) {
