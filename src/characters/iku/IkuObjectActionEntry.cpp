@@ -7,7 +7,6 @@ using namespace th105;
 // JP1.06a 0x0063B310, exact.
 namespace th105 {
 #define SKILL (owner_character->skill_levels[11])
-#define MOTION reinterpret_cast<IkuEntryMotionView *>(reinterpret_cast<unsigned char *>(this)+4)
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
 #define SPAWN(a,x,y,layer) spawn_parented_related_object(a,x,y,static_cast<unsigned char>(facing),layer,reinterpret_cast<const unsigned *>(payload),3)
@@ -578,6 +577,5 @@ namespace th105 {
 #undef SPAWN
 #undef MOVE
 #undef SELECT
-#undef MOTION
 #undef SKILL
 }

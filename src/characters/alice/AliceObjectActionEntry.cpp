@@ -9,7 +9,6 @@
 using namespace th105;
 
 namespace th105 {
-#define MOTION reinterpret_cast<AliceEntryMotionView *>(reinterpret_cast<unsigned char *>(this)+4)
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
 #define SPAWN(a,l,c) spawn_parented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(payload),c)
@@ -790,5 +789,4 @@ namespace th105 {
 #undef SPAWN
 #undef MOVE
 #undef SELECT
-#undef MOTION
 }

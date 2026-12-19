@@ -1060,10 +1060,7 @@ LINK_ALIASES = (
     *((view, '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z') for view in (  # 0x00435160
         '?oriented_components@RemiliaActionScratch@th105@@QAEXMM@Z',
         '?oriented_components@SuikaActionScratch@th105@@QAEXMM@Z',
-        '?set_components@AliceEntryMotionView@th105@@QAEXMM@Z',
-        '?set_components@IkuEntryMotionView@th105@@QAEXMM@Z',
         '?set_oriented_components@AyaActionScratch@th105@@QAEXMM@Z',
-        '?set_velocity_polar@FighterActionScratchView@th105@@QAEXMM@Z',
     )),
     *((view, '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z') for view in (  # 0x004359F0
         '?dispatch_indexed_event_member@AliceFighterActionStateView@th105@@QAEXI@Z',
@@ -1078,7 +1075,6 @@ LINK_ALIASES = (
     *((view, '?reset_transform@AnimationObjectBase@@QAEXXZ') for view in (  # 0x00435110
         '?reset@AliceFighterScratchView@th105@@QAEXXZ',
         '?reset@AyaActionScratch@th105@@QAEXXZ',
-        '?reset@FighterActionScratchView@th105@@QAEXXZ',
         '?reset@KomachiActionScratch@th105@@QAEXXZ',
         '?reset@MarisaActionScratch@th105@@QAEXXZ',
         '?reset@PatchouliActionScratch@th105@@QAEXXZ',
@@ -1088,8 +1084,6 @@ LINK_ALIASES = (
         '?reset@UdongeActionScratch@th105@@QAEXXZ',
         '?reset@YukariActionScratch@th105@@QAEXXZ',
         '?reset@YuyukoActionScratch@th105@@QAEXXZ',
-        '?reset_transform@FighterActionScratchView@th105@@QAEXXZ',
-        '?reset_transform@IkuActionScratchView@th105@@QAEXXZ',
         '?reset_transform@ReimuRecoverySpriteView@th105@@QAEXXZ',
     )),
     *((view, '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ') for view in (  # 0x005F9310
@@ -1515,7 +1509,6 @@ LINK_ALIASES = (
     )),
     *((view, '?set_global_pair@Environment@@QAEPAXMM@Z') for view in (  # 0x00434E10
         '?pair@TenshiEvent130@th105@@QAEPAXMM@Z',
-        '?set_global_pair@IkuEventPairView@th105@@QAEPAXMM@Z',
     )),
     *((view, '?set_sprite_uv_size@AnimationObject@@QAEXMM@Z') for view in (  # 0x00435520
     )),

@@ -1756,3 +1756,18 @@ the sprite transform through `reinterpret_cast<*EntryScratchView *>(this
 `reset_transform()` directly. The 13 `*ActionInitialization.hpp` and
 similar headers this left empty are deleted. Game bodies unchanged; 15
 affected units replay exact.
+
+### Subobject call views in the action states — 2026-12-19
+
+Youmu's and Iku's action states called `reset_transform` (0x00435110) and
+`set_velocity_polar` (0x00435160) through views of `this + 4` and
+`Environment::set_global_pair` (0x00434E10) through a view of
+`this + 0x130`; both offsets are base subobjects of `AnimationObject`, so
+the calls are now plain member calls. Sakuya's objects test the wide
+retire bounds with `SakuyaObject::is_outside_wide`, an inline method on
+`position_x`/`position_y`, instead of a view of `this + 4`. The unused
+`MOTION` macros and their views in Alice's and Iku's object entries are
+gone. Alice's action state keeps its scratch view until it is folded.
+
+Oracles: 46 affected units replay exact. In the game only Sakuya's object
+update (the root that now calls the inline method) changed.

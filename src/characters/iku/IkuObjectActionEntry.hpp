@@ -8,12 +8,6 @@ namespace th105 {
 // Local slot0C call view uses a signed-WORD carrier in a four-byte slot.
 // The existing shared selector implementation/prototype is not changed.
 
-
-
-class IkuEntryMotionView {
-public:
-    void set_components(float angle, float magnitude);
-};
 int __cdecl selector_random_roll(int limit);
 }
 #endif

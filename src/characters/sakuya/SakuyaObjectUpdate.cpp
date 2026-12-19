@@ -398,7 +398,7 @@ void SakuyaObject::update_slot_28()
   }
   if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 811:
-  if(attack_state.collision_result==5 || reinterpret_cast<const SakuyaMotionView *>(reinterpret_cast<const unsigned char *>(this)+4)->is_outside_wide())RETIRE();
+  if(attack_state.collision_result==5 || is_outside_wide())RETIRE();
   if(sequence_index<=2 && frame_index<2 && emit_repeated_effects_for_owner_state(0,0,3))RETIRE();
   if(sequence_index==0 || sequence_index==1 || sequence_index==2) {
    if(frame_index==0) {
@@ -770,7 +770,7 @@ void SakuyaObject::update_slot_28()
   if(sequence_index==2 && ((owner_character->current_action>49 && owner_character->current_action<150) || owner_character->current_action!=605 || sequence_time>=40))RETIRE();
   STEP();if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 856:
-  if(attack_state.collision_result==5 || reinterpret_cast<const SakuyaMotionView *>(reinterpret_cast<const unsigned char *>(this)+4)->is_outside_wide())RETIRE();
+  if(attack_state.collision_result==5 || is_outside_wide())RETIRE();
   if(sequence_index<=2){
    if(frame_index==0){
     if(CONTACT24768){next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x*0.5;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}
@@ -871,7 +871,7 @@ void SakuyaObject::update_slot_28()
   }
   FRAME_EXIT();
  case 900:
-  if(attack_state.collision_result==5 || reinterpret_cast<const SakuyaMotionView *>(reinterpret_cast<const unsigned char *>(this)+4)->is_outside_wide())RETIRE();
+  if(attack_state.collision_result==5 || is_outside_wide())RETIRE();
   if(sequence_index<=2){
    if(frame_index==0){CORE->advance_state_six_counter_conditional(3);
     if (owner_character->attack_state.health <= 0 || CONTACT24768) {

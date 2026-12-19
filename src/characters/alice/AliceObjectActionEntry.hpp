@@ -5,9 +5,6 @@
 namespace th105 {
 // Pointer-only primary call view. Never construct or embed this receiver.
 
-
-
-class AliceEntryMotionView { public: void set_components(float angle,float magnitude); };
 int __cdecl selector_random_roll(int limit);
 }
 #endif

@@ -14,8 +14,6 @@ extern int g_battle_difficulty;
 
 float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
-struct IkuEventPairView { void *set_global_pair(float first, float second); };
-struct IkuActionScratchView { void reset_transform(); };
 
 } // namespace th105
 
@@ -973,7 +971,7 @@ void Iku::update_slot_28()
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             position_y = stage_surface_height_at_x(this); velocity_y = 0.0f; acceleration_y = 0.0f;
             if (sequence_index < 9) {
-                reinterpret_cast<IkuActionScratchView *>(reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+                reset_transform();
                 set_action(215);
             } else {
                 set_action(10); zero_velocity_acceleration();
@@ -3256,8 +3254,7 @@ void Iku::update_slot_28()
                     float_7b4 = 0.0f;
                 }
             }
-            reinterpret_cast<IkuEventPairView *>(reinterpret_cast<unsigned char *>(this) + 0x130)
-            ->set_global_pair(0.0f, float_7b4);
+            set_global_pair(0.0f, float_7b4);
             if (work_short_1 == 1) { set_action(700); return; }
         } break; }
         break;

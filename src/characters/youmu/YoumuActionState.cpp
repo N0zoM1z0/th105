@@ -11,7 +11,6 @@ float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 
-struct FighterActionScratchView { void reset(); void set_velocity_polar(float, float); };
 
 // Target-pinned Character prefix and sequence slots +8/+0C/+14/+1C.
 // The opponent uses the same accessed layout; offsets below are checked by VC8.
@@ -925,7 +924,7 @@ void Youmu::update_slot_28()
                 }
                 if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                     if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
-                        reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
+                        reset_transform();
                         if (sequence_index == 1 || sequence_index == 2) {
                             if (facing == 1) {
                                 if (position_x > attack_state.opponent->position_x) {
@@ -965,7 +964,7 @@ void Youmu::update_slot_28()
                 acceleration_y = 0.0f;
                 velocity_y = 0.0f;
                 if (sequence_index < 5) {
-                    reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
+                    reset_transform();
                     set_action(215);
                 } else {
                     set_action(10);
@@ -1566,7 +1565,7 @@ void Youmu::update_slot_28()
             {
                 if ( frame_index >= 3 && frame_index <= 5 )
                 {
-                    reinterpret_cast<FighterActionScratchView *>(raw + 4)->set_velocity_polar(15.0, work_float_0);
+                    set_velocity_polar(15.0, work_float_0);
                     work_float_0 = work_float_0 - 2.5;
                     if ( work_float_0 <= 2.0 )
                         work_float_0 = 2.0;
@@ -3129,7 +3128,7 @@ void Youmu::update_slot_28()
                         velocity_x = 0.0;
                 }
                 if ( !frame_timer && frame_index == 10 )
-                    reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
+                    reset_transform();
             }
         }
         else
@@ -3329,7 +3328,7 @@ void Youmu::update_slot_28()
                     zero_velocity_acceleration();
                     next_sequence_block();
                     position_x = attack_state.opponent->position_x;
-                    reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
+                    reset_transform();
                     attack_state.collision_result = 0;
                 }
                 if ( frame_index <= 8 && attack_state.collision_result )
@@ -3399,7 +3398,7 @@ void Youmu::update_slot_28()
                 }
                 if ( !frame_timer && frame_index == 10 )
                 {
-                    reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
+                    reset_transform();
                 }
             }
             if (sequence_index == 2) {
@@ -3758,7 +3757,7 @@ void Youmu::update_slot_28()
                     velocity_x = 0.0;
             }
             if ( !frame_timer && frame_index == 10 )
-                reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
+                reset_transform();
         }
         return;
     case 607:
@@ -4043,7 +4042,7 @@ void Youmu::update_slot_28()
                     velocity_x = 0.0;
             }
             if ( !frame_timer && frame_index == 1 )
-                reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
+                reset_transform();
         }
         return;
     case 730:
@@ -4118,7 +4117,7 @@ void Youmu::update_slot_28()
         if ( sequence_index == 1 )
         {
             if ( !sequence_time && !frame_timer && !frame_index )
-                reinterpret_cast<FighterActionScratchView *>(raw + 4)->reset();
+                reset_transform();
             velocity_x = (640.0 - position_x) / 30.0 * (double)facing;
             velocity_y = (350.0 - position_y) / 30.0;
             if ( velocity_x > 30.0 )
