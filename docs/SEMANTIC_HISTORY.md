@@ -1690,3 +1690,25 @@ declares `is_state_13c_in_32_95`. `fold_view.py` finds indented view
 classes and drops forward declarations of the view instead of turning them
 into a second, namespaced declaration of the owner. 329 affected units
 replay exact.
+
+### Suika's action state; input counters are unsigned — 2026-12-19
+
+`Suika::update_slot_28` (0x00598990) replaces its action-state view. Two
+`Character` types came out of it, both matching the views that had them:
+
+- `released_a` .. `released_bc` are `unsigned`: Suika tests
+  `released_a > 0 && released_a < 3` with unsigned jumps.
+- `FighterInputSnapshotValues::buttons` (the previous frame's press
+  counters, `previous_input.buttons[0..5]`) are `unsigned`, like the
+  `input_a` .. `input_bc` counters they copy.
+
+`fold_view.py` maps view members onto arrays inside expanded members
+(`previous_input.buttons[1]`). Suika's grab poses call the opponent's
+`set_action`, which its view had named `set_action_and_finalize`.
+
+Aya's action state (0x00602250) folds and compiles but its object-816 spawn
+adds `packet[2] + position_y` with the operands loaded the other way round;
+none of the differing field types moved it. Aya's local loop counter is now
+`shot`, freeing the name of the `counter` helper.
+
+Oracles: 331 affected units replay exact.

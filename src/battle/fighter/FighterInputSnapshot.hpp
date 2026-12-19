@@ -5,7 +5,7 @@ namespace th105 {
 struct FighterInputSnapshotValues {
     int horizontal;
     int vertical;
-    int buttons[6];
+    unsigned buttons[6];
 };
 
 } // namespace th105

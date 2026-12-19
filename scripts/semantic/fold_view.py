@@ -391,11 +391,15 @@ def main() -> int:
                                                    ROOT / 'src/characters/CharacterEx.hpp',
                                                    owner_header(owner)) if p.exists())
     starts = {n: o for o, t, n in omembers}
+    header_text += ''.join((ROOT / p).read_text() for p in ('src/battle/fighter/FighterInputSnapshot.hpp',)
+                           if (ROOT / p).exists())
     for m in re.finditer(r'^\s*((?:signed |unsigned )?(?:char|short|int|float|unsigned))\s+(\w+)((?:\[\w+\])+);',
                          header_text, re.M):
-        if m.group(2) in starts:
+        # A top-level array, or one inside an expanded member (previous_input.buttons).
+        for full in [n for n in starts if n == m.group(2) or n.endswith('.' + m.group(2))]:
             dims = [int(d, 0) for d in re.findall(r'\[(\w+)\]', m.group(3))]
-            arrays.append((starts[m.group(2)], m.group(2), sizes[m.group(1)], dims))
+            if (starts[full], full, sizes[m.group(1)], dims) not in arrays:
+                arrays.append((starts[full], full, sizes[m.group(1)], dims))
 
     def array_element(offset):
         for base, name, size, dims in arrays:

@@ -143,12 +143,12 @@ public:
     unsigned input_ab;
     unsigned input_bc;
     FighterInputSnapshotValues previous_input;
-    int released_a;
-    int released_b;
-    int released_c;
-    int released_d;
-    int released_ab;
-    int released_bc;
+    unsigned released_a;
+    unsigned released_b;
+    unsigned released_c;
+    unsigned released_d;
+    unsigned released_ab;
+    unsigned released_bc;
     signed char snapshot_timer_70c;
     unsigned char unknown_70d[3];
     std::deque<short> history_710;

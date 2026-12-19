@@ -16,6 +16,35 @@ public:
 
     short word_7a4;
     short word_7a6;
+    __forceinline void aim_float(float minimum, float maximum);
+    __forceinline void aim_short(short low, short high);
+    __forceinline void burst999();
+    __forceinline void dash_dust(bool reverse);
+    __forceinline void dash_effects(bool reverse, double height, bool ahead);
+    __forceinline void decelerate(double step, bool clear);
+    __forceinline void ending_fragments811();
+    __forceinline void ending_smoke999();
+    __forceinline bool entry(short seq);
+    __forceinline void giant_ring855(float *p, float count, double spacing, float speed, int xoff);
+    __forceinline void giant_ring920(int object, float *p, float count, double spacing, float speed, int xoff);
+    __forceinline void grab_impact_effect(int object, int xoff);
+    __forceinline void ground_face();
+    __forceinline void idle_motion();
+    __forceinline void impact_fragments811();
+    __forceinline void mist817();
+    __forceinline void moving_grab_pose(float rotation, double xoff, double height);
+    __forceinline void moving_grab_vertical();
+    __forceinline void orbit_particle930();
+    __forceinline void pose_grab_peer(float rotation, int xoff, double height);
+    __forceinline void release_fragments811();
+    __forceinline void reset_action_scratch();
+    __forceinline void shot808_burst(bool air, bool phase);
+    __forceinline void shot_particle930();
+    __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1);
+    __forceinline void spell_flash(int xoff, double height, int window);
+    __forceinline void steer_cloud(double rate);
+    __forceinline void sync_grab_peer();
+    __forceinline void update_oriented_velocity();
 };
 
 typedef char SuikaAllocationSize[sizeof(Suika) == 0x7a8 ? 1 : -1];
