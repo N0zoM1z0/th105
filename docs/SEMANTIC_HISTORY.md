@@ -2027,3 +2027,21 @@ thiscall `_view` wrappers of them are gone.
 Oracles: 236 affected units replay exact. In the game the helpers whose
 aliases went away (`clear_fighter_*`, body collision) and the 13 manager
 pipelines that call them changed under LTCG.
+
+### GameConfig's network settings — 2026-12-19
+
+The connect menu's three views of `GameConfig` name what the
+configuration loader stored as `timeout_38`, `values`, `timeout_44` and
+`recent_entries`: the hosting port (default 10800), the remote address
+(default 192.168.0.1), the remote port and the connect history the menu
+lists (at most ten entries of up to 1024 bytes are saved). They are now
+`server_port`, `remote_address[4]`, `remote_port` and `connect_history`.
+The menu's views of the config still have to be replaced.
+
+Also found while tracing the network owner: `CriticalSectionWrapper` is
+0x1C bytes, so the two `ScenePacket0C` records sit at +0x64 and +0x70 as
+the base constructor stores their vptrs, and the client's and server's
+`set_state`/`state` (0x0043CD10, 0x0043CBA0) are `payload[0]` of the first
+and second packet, read with `movsx`.
+
+Oracles: 36 affected units replay exact; the game's code is unchanged.

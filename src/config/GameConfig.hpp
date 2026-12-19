@@ -20,10 +20,10 @@ struct GameConfig {
             std::string profile_paths_00[2];
         };
     };
-    int timeout_38;
-    unsigned short values[4];
-    int timeout_44;
-    std::deque<std::string> recent_entries;
+    int server_port;
+    unsigned short remote_address[4];
+    int remote_port;
+    std::deque<std::string> connect_history;
     unsigned char flag_5c;
     unsigned char flag_5d;
     unsigned char flag_5e;
@@ -41,10 +41,10 @@ struct GameConfig {
 typedef char GameConfigLayout[
     offsetof(GameConfig, profile_paths_00) == 0x00 &&
     offsetof(GameConfig, secondary_profile_1c) == 0x1c &&
-    offsetof(GameConfig, timeout_38) == 0x38 &&
-    offsetof(GameConfig, values) == 0x3c &&
-    offsetof(GameConfig, timeout_44) == 0x44 &&
-    offsetof(GameConfig, recent_entries) == 0x48 &&
+    offsetof(GameConfig, server_port) == 0x38 &&
+    offsetof(GameConfig, remote_address) == 0x3c &&
+    offsetof(GameConfig, remote_port) == 0x44 &&
+    offsetof(GameConfig, connect_history) == 0x48 &&
     offsetof(GameConfig, flag_5c) == 0x5c &&
     offsetof(GameConfig, mode_60) == 0x60 &&
     offsetof(GameConfig, difficulty) == 0x64 &&

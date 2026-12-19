@@ -60,10 +60,10 @@ unsigned char GameConfig::load_config()
         }
     }
 
-    ReadFile(reader.file, &timeout_38, 4, &reader.bytes_read, 0);
+    ReadFile(reader.file, &server_port, 4, &reader.bytes_read, 0);
     for (int i = 0; i < 4; ++i)
-        ReadFile(reader.file, &values[i], 2, &reader.bytes_read, 0);
-    ReadFile(reader.file, &timeout_44, 4, &reader.bytes_read, 0);
+        ReadFile(reader.file, &remote_address[i], 2, &reader.bytes_read, 0);
+    ReadFile(reader.file, &remote_port, 4, &reader.bytes_read, 0);
 
     unsigned count;
     ReadFile(reader.file, &count, 4, &reader.bytes_read, 0);
@@ -78,7 +78,7 @@ unsigned char GameConfig::load_config()
         memset(buffer, 0, sizeof(buffer));
         if (read_length != 0) {
             ReadFile(reader.file, buffer, read_length, &reader.bytes_read, 0);
-            recent_entries.push_back(std::string(buffer));
+            connect_history.push_back(std::string(buffer));
         }
     }
 

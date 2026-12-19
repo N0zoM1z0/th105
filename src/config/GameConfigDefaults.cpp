@@ -9,13 +9,13 @@ GameConfig::GameConfig()
 {
     profile_paths_00[0].assign("Profile1P.dat", sizeof("Profile1P.dat") - 1);
     profile_paths_00[1].assign("Profile2P.dat", sizeof("Profile2P.dat") - 1);
-    timeout_38 = 10800;
-    values[0] = 192;
-    values[1] = 168;
-    values[2] = 0;
-    values[3] = 1;
-    timeout_44 = 10800;
-    recent_entries.clear();
+    server_port = 10800;
+    remote_address[0] = 192;
+    remote_address[1] = 168;
+    remote_address[2] = 0;
+    remote_address[3] = 1;
+    remote_port = 10800;
+    connect_history.clear();
     volume_bgm = 100;
     volume_se = 100;
     flag_5c = true;

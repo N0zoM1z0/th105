@@ -19,17 +19,17 @@ void GameConfig::save_427390()
         if (length != 0)
             writer.write(profile_paths_00[i].c_str(), length);
     }
-    writer.write(&timeout_38, sizeof(timeout_38));
+    writer.write(&server_port, sizeof(server_port));
     for (int i=0;i<4;++i)
-        writer.write(&values[i], sizeof(values[i]));
-    writer.write(&timeout_44, sizeof(timeout_44));
-    unsigned count = recent_entries.size() > 10 ? 10 : recent_entries.size();
+        writer.write(&remote_address[i], sizeof(remote_address[i]));
+    writer.write(&remote_port, sizeof(remote_port));
+    unsigned count = connect_history.size() > 10 ? 10 : connect_history.size();
     writer.write(&count, sizeof(count));
     for (unsigned i=0;i<count;++i) {
-        length = recent_entries[i].size() > 1024 ? 1024 : recent_entries[i].size();
+        length = connect_history[i].size() > 1024 ? 1024 : connect_history[i].size();
         writer.write(&length, sizeof(length));
         if (length != 0)
-            writer.write(recent_entries[i].c_str(), length);
+            writer.write(connect_history[i].c_str(), length);
     }
     writer.write(&flag_5c,1);
     writer.write(&flag_5d,1);
