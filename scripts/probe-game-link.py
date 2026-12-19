@@ -1443,26 +1443,15 @@ LINK_ALIASES = (
      '?preallocate_object_pool@TenshiObjectManagerBase@th105@@QAEXI@Z'),  # 0x0064B400
     ('?spawn_object@?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',
      '?spawn_object@TenshiObjectManager@th105@@QAEPAVTenshiObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0064B580
-    ('?update_slot_28@InfoEffectObject@@UAEXXZ', '?update_65cb40@InfoEffectUpdateView@th105@@QAEXXZ'),
-    ('?prepare_render_transform@InfoEffectObject@@UAEXXZ', '?transform@InfoEffectVisualView@th105@@QAEXXZ'),
-    ('?initialize_effect_action@InfoEffectObject@@UAEXXZ', '?initialize_action@InfoEffectVisualView@th105@@QAEXXZ'),
     ('?update_slot_28@WeatherEffectObject@@UAEXXZ', '?update_slot_28@WeatherEffectObject@@QAEXXZ'),
     ('?emit_effect@EffectObjectBase@@QAEXHMMHH@Z',
      '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240
     ('?update_slot_28@EffectObject@@UAEXXZ', '?update_slot_28@EffectObject@@QAEXXZ'),
     ('?initialize_effect_action@EffectObject@@UAEXXZ', '?initialize_effect_action@EffectObject@@QAEXXZ'),
-    ('?prepare_render_transform@InfoEffectVisualView@th105@@QAEXXZ',
-     '?prepare_render_transform@AnimationObject@@UAEXXZ'),  # 0x00435360
-    ('?advance_frame_and_dispatch@InfoEffectUpdateView@th105@@QAEEXZ',
-     '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
     ('?set_components@WeatherMotionView@th105@@QAEXMM@Z',
      '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z'),  # 0x00435160
     ('?set_components@EffectObjectMotionView@th105@@QAEXMM@Z',
      '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z'),  # 0x00435160
-    ('?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
-    ('?dispatch_indexed_event_member@InfoEffectUpdateView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
     # VC8 returns the texture handle via the same hidden output pointer.
     ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
@@ -1482,12 +1471,6 @@ LINK_ALIASES = (
     ('?clear_rows@CsvReader@th105@@QAEXXZ', '?clear_rows@CsvContext@th105@@QAEXXZ'),  # 0x0040FDB0
     ('?update_background_pattern@th105@@YAXH@Z',
      '?update_weather_emission@th105@@YAXH@Z'),  # 0x00660B30
-    ('?dispatch_info_state@InfoEffectUpdateView@th105@@QAEXH@Z',
-     '?set_scene_state@InfoEffectGlobalCalls@th105@@QAEXH@Z'),  # 0x006609F0
-    ('?emit_info_effect@InfoEffectUpdateView@th105@@QAEPAVInfoEffectObject@@HMMHH@Z',
-     '?emit@InfoEffectGlobalCalls@th105@@QAEPAVInfoEffectObject@@HMMHH@Z'),  # 0x006609C0
-    ('?g_effect_scene_state@th105@@3PAUEffectSceneStateView@1@A',
-     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?g_effect_sink@th105@@3PAUEffectSink@1@A',
      '?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A'),  # 0x006FBCB0
     ('?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A',

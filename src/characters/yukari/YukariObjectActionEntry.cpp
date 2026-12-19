@@ -605,7 +605,7 @@ void YukariObject::finalize_action() {
         return;
     case 999:
         center_x = 60;
-        flag_004 = 0;
+        screen_space = 0;
         center_y = 135;
         return;
     }

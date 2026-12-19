@@ -556,7 +556,7 @@ void IkuObject::finalize_action()
         return;
 
     case 995:
-        flag_004 = 1;
+        screen_space = 1;
         if (spawn_params[2]>0.0f)
             SELECT();
         if (sequence_index == 1) {

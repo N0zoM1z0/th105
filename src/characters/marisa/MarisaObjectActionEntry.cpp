@@ -749,7 +749,7 @@ void MarisaObject::finalize_action() {
         continue_action_980();
         return;
     case 990:
-        flag_004 = 0;
+        screen_space = 0;
         return;
     case 998:
         rotation_z = 0;

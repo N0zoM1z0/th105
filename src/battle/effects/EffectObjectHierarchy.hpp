@@ -63,9 +63,14 @@ public:
     virtual void update_slot_28();
     virtual void prepare_render_transform();
     virtual void initialize_effect_action();
+    // 0x006609C0: a HUD effect; the object only provides the call.
+    InfoEffectObject *emit_info_effect(int effect_id, float x, float y, int facing, int flag);
+    // 0x006609F0: store the battle manager's pending word.
+    void set_battle_pending(int value);
 
-    unsigned unknown_170;
-    unsigned unknown_174;
+    // How far the effect slides with the HUD: 1 down, -1 up, 0 not at all.
+    float slide_factor;
+    float fade_timer;
 };
 
 class WeatherEffectObject : public EffectObjectBase {

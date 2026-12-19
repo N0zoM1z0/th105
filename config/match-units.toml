@@ -25045,13 +25045,13 @@ notes = "JP1.06a InfoEffect update. Exact over 14783 callable bytes and a 15330-
 
 [[units.exact-first-info-effect-update.functions]]
 address = "0x0065CB40"
-symbol_base = "?update_65cb40@InfoEffectUpdateView@th105@@QAEXXZ"
+symbol_base = "?update_slot_28@InfoEffectObject@@UAEXXZ"
 rel32_targets = [
-  "?dispatch_indexed_event_member@InfoEffectUpdateView@th105@@QAEXI@Z=0x004359F0",
-  "?emit_info_effect@InfoEffectUpdateView@th105@@QAEPAVInfoEffectObject@@HMMHH@Z=0x006609C0",
+  "?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z=0x004359F0",
+  "?emit_info_effect@InfoEffectObject@@QAEPAV1@HMMHH@Z=0x006609C0",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
-  "?dispatch_info_state@InfoEffectUpdateView@th105@@QAEXH@Z=0x006609F0",
-  "?advance_frame_and_dispatch@InfoEffectUpdateView@th105@@QAEEXZ=0x004351C0",
+  "?set_battle_pending@InfoEffectObject@@QAEXH@Z=0x006609F0",
+  "?advance_frame_and_dispatch@AnimationObject@@QAEEXZ=0x004351C0",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
 ]
@@ -26300,9 +26300,9 @@ enable_gs = false
 notes = "Complete660730 transform and660780 action visual initialization; ordinary typed effect sprite ownership."
 [[units.exact-first-info-effect-visual.functions]]
 address = "0x00660730"
-symbol_base = "?transform@InfoEffectVisualView@th105@@QAEXXZ"
+symbol_base = "?prepare_render_transform@InfoEffectObject@@UAEXXZ"
 rel32_targets = [
- "?prepare_render_transform@InfoEffectVisualView@th105@@QAEXXZ=0x00435360",
+ "?prepare_render_transform@AnimationObject@@UAEXXZ=0x00435360",
  "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
  "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0",
 ]
@@ -26312,8 +26312,8 @@ dir32_targets = [
 ]
 [[units.exact-first-info-effect-visual.functions]]
 address = "0x00660780"
-symbol_base = "?initialize_action@InfoEffectVisualView@th105@@QAEXXZ"
-rel32_targets = ["?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z=0x004359F0"]
+symbol_base = "?initialize_effect_action@InfoEffectObject@@UAEXXZ"
+rel32_targets = ["?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z=0x004359F0"]
 
 [units.exact-first-effect-global-forwarders]
 kind = "probe"
@@ -26324,13 +26324,13 @@ enable_gs = false
 notes = "Current info6609C0/6609F0 member-compatible global policy and weather665470 cdecl forwarding; no incoming receiver read."
 [[units.exact-first-effect-global-forwarders.functions]]
 address = "0x006609C0"
-symbol_base = "?emit@InfoEffectGlobalCalls@th105@@QAEPAVInfoEffectObject@@HMMHH@Z"
+symbol_base = "?emit_info_effect@InfoEffectObject@@QAEPAV1@HMMHH@Z"
 rel32_targets = ["?emit_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@HMMHH@Z=0x0046E9D0"]
 dir32_targets = ["?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A"]
 [[units.exact-first-effect-global-forwarders.functions]]
 address = "0x006609F0"
-symbol_base = "?set_scene_state@InfoEffectGlobalCalls@th105@@QAEXH@Z"
-dir32_targets = ["?g_effect_scene_state@th105@@3PAUEffectSceneStateView@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
+symbol_base = "?set_battle_pending@InfoEffectObject@@QAEXH@Z"
+dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 [[units.exact-first-effect-global-forwarders.functions]]
 address = "0x00665470"
 symbol_base = "?emit_weather_effect@th105@@YAPAVWeatherEffectObject@@HMMHH@Z"

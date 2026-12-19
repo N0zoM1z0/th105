@@ -2257,3 +2257,22 @@ out), `spawn_weather` (that weather at spawn, 16 for none), `drift` and
 Oracles: 12 affected units replay exact. In the game the folded update,
 `AnimationObject::set_sprite_uv_size` (no longer reached through an alias)
 and Iku's and Komachi's object updates, which call it, changed under LTCG.
+
+### HUD effects — 2026-12-19
+
+`InfoEffectObject`'s update (0x0065CB40), render transform and action entry
+replace `InfoEffectUpdateView` and `InfoEffectVisualView`. Its +0x170/+0x174
+are `slide_factor` (1, -1 or 0: how the effect follows the HUD's slide-in,
+`(1 - cos(3 * slide_progress)) * 200 * slide_factor` pixels) and
+`fade_timer`. The two helpers 0x006609C0 and 0x006609F0 ignore their
+receiver while every caller loads the effect into ECX, so they are
+`InfoEffectObject::emit_info_effect` (a HUD effect through the info
+manager) and `set_battle_pending` (stores `g_scene_renderer->pending`;
+`g_effect_scene_state` was an alias of the battle manager). The
+`AnimationObject` byte at +0x134 draws the sprite in screen coordinates,
+skipping the camera and the y flip: `screen_space` (was `flag_004`).
+
+Oracles: 396 affected units replay exact. In the game the three folded
+functions, `emit_info_effect`, the network battle updates and Story's
+`bind_fighters` (readers of the battle manager the alias hid) changed under
+LTCG.

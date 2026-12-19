@@ -88,7 +88,7 @@ public:
     AnimationObject()
     {
         aux_sprite = 0;
-        flag_004 = 0;
+        screen_space = 0;
         flag_005 = 0;
     }
     virtual ~AnimationObject() throw()
@@ -129,7 +129,7 @@ public:
 
     // The owning fighter's texture handles; objects copy the pointer.
     std::vector<unsigned int> *texture_handles;
-    unsigned char flag_004;
+    unsigned char screen_space;
     unsigned char flag_005;
     unsigned char unknown_006[2];
     float battle_y_offset;
@@ -259,7 +259,7 @@ typedef char AnimationObject_owned_state_offset[
 typedef char AnimationObject_position_offset_must_be_0xec[
     offsetof(AnimationObject, position_x) == 0xec ? 1 : -1];
 typedef char AnimationObject_environment_flag_offset_must_be_0x134[
-    offsetof(AnimationObject, flag_004) == 0x134 ? 1 : -1];
+    offsetof(AnimationObject, screen_space) == 0x134 ? 1 : -1];
 typedef char AnimationObject_action_offset[offsetof(AnimationObject, current_action) == 0x13c ? 1 : -1];
 typedef char AnimationObject_frame_offset[offsetof(AnimationObject, render_frame) == 0x150 ? 1 : -1];
 typedef char AnimationObject_pointer_offset_must_be_0x154[

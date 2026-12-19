@@ -34,7 +34,7 @@ void AnimationObject::prepare_render_transform()
         -pivot_y,
         0.0f);
 
-    if (flag_004) {
+    if (screen_space) {
         sprite.translate(position_x, position_y, 0.0f);
     } else {
         sprite.translate(position_x, -position_y, 0.0f);

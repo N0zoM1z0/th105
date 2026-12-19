@@ -1,21 +1,13 @@
 #include "battle/GameMode.hpp"
-#include "battle/effects/InfoEffectState.hpp"
-class InfoEffectObject;
+#include "battle/effects/EffectObjectHierarchy.hpp"
 namespace th105 {
 extern int g_announced_weather;
 extern int g_weather_forecast;
 extern int g_weather;
 float __cdecl lookup_orientation_cosine_quantized_abs(float);
 float __cdecl lookup_orientation_sine_quantized_abs(float);
-struct InfoEffectUpdateView : InfoEffectState {
-    InfoEffectObject *emit_info_effect(int, float, float, int, int);
-    void dispatch_info_state(int);
-    void update_65cb40();
-    unsigned char advance_frame_and_dispatch();
-    void dispatch_indexed_event_member(unsigned);
-};
 static inline void fade_late_info_effect(
-    const short &frame, unsigned char &alpha, unsigned &state)
+    const short &frame, unsigned char &alpha, int &state)
 {
     if (frame > 150) {
         alpha -= 5;
@@ -23,7 +15,11 @@ static inline void fade_late_info_effect(
     }
 }
 
-void InfoEffectUpdateView::update_65cb40()
+} // namespace th105
+
+using namespace th105;
+
+void InfoEffectObject::update_slot_28()
 {
     switch (current_action) {
     case 1:
@@ -49,7 +45,7 @@ void InfoEffectUpdateView::update_65cb40()
         }
         if (advance_frame_and_dispatch()) --active; return;
     case 15: {
-        if (sequence_time == 30) dispatch_info_state(1);
+        if (sequence_time == 30) set_battle_pending(1);
         if (scale_x <= 1.5) {
             scale_x = static_cast<float>(scale_x + 0.2f);
             scale_y = static_cast<float>(scale_y + 0.2f);
@@ -1316,5 +1312,4 @@ void InfoEffectUpdateView::update_65cb40()
         return;
     default: return;
     }
-}
 }

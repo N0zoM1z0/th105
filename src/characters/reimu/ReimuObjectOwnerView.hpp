@@ -59,7 +59,7 @@ public:
     virtual void prepare_render_transform();
     virtual void render_color_mode();
     unsigned owner_field;
-    unsigned char flag_004;
+    unsigned char screen_space;
     unsigned char flag_005;
     unsigned char unknown_006[0x1e];
     void *aux_sprite;
