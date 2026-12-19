@@ -3,6 +3,7 @@
 #include "battle/spell/SpellRuntime.hpp"
 
 #include "input/InputManager.hpp"
+#include "characters/CharacterObjectManager.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 
 #include <cstring>
@@ -26,12 +27,6 @@ typedef char FighterSequenceDeque_size[
 typedef char FighterSelectionCount_offset[
     offsetof(Character, spell_deck) + offsetof(SpellDeck, selection_ids) +
         offsetof(ShortDeque8, live_count) == 0x534 ? 1 : -1];
-
-struct OwnedManagerInitializationView {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void reset_08();
-};
 
 __forceinline FighterSequenceSlot *checked_front_sequence_slot(
     FighterSequenceDeque *controller)
@@ -93,8 +88,7 @@ void Character::initialize_fighter_battle_state()
     if (input_binding != 0) {
         input_binding->manager->reset_counters();
     }
-    reinterpret_cast<OwnedManagerInitializationView *>(object_manager)
-        ->reset_08();
+    object_manager->release_all();
 
     input_horizontal = 0;
     input_vertical = 0;

@@ -2820,3 +2820,14 @@ the casts from `void *` at every use are gone, and the list's out-of-line
 constructor and destructor (0x0046B1D0, 0x0046B1F0) are that
 instantiation's. 244 affected units replay exact and the game's code is
 identical to the previous build.
+
+### Five battle one-liners — 2026-12-19
+
+Five local views each stood for one real member: the presentation
+phase's fighter view for `texture_state_duration`, the round tally view
+for the story block's `script.result_resources.add_nonnegative`
+(+0x3F8 = the script at +0x68 plus its result resources at +0x390), the
+owned-manager view's slot 2 for `object_manager->release_all()`, the
+outcome code's fighter view for the virtual `set_action`, and BG04's
+camera view for `g_battle_camera.offset_x`. 7 affected units replay
+exact and the game's code is identical.

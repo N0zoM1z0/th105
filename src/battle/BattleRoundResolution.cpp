@@ -7,10 +7,6 @@
 
 namespace th105 {
 
-struct PhaseTallyView {
-    void add_clamped_counts(int first, int second, int third);
-};
-
 extern unsigned char g_round_counter;
 
 void CBattleManagerStory::on_fighter_defeated(Character *fighter)
@@ -78,10 +74,7 @@ void CBattleManagerStory::advance_round_resolution()
 
         fighters[1]->lost_match = 1;
         if (g_battle_phase_block != 0) {
-            reinterpret_cast<PhaseTallyView *>(
-                reinterpret_cast<unsigned char *>(g_battle_phase_block) +
-                0x3f8)
-                ->add_clamped_counts(
+            g_battle_phase_block->script.result_resources.add_nonnegative(
                     outcome_band, tally_second, tally_third);
         }
         fighters[0]->defeated = 0;

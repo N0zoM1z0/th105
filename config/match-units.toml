@@ -904,7 +904,7 @@ rel32_targets = [
   "?finalize_sequence_entry_45bb10@Character@th105@@QAEXH@Z=0x0045D110",
   "?consume_spell_sequence_entry@Character@th105@@QAEEXZ=0x0045D230",
   "?bind_story_values_471d00@CInfoManagerStory@th105@@QAEXXZ=0x00471D00",
-  "?add_clamped_counts@PhaseTallyView@th105@@QAEXHHH@Z=0x004547E0",
+  "?add_nonnegative@ScenarioResultResource@th105@@QAEXHHH@Z=0x004547E0",
 ]
 dir32_targets = ["?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A"]
 

@@ -2,20 +2,11 @@
 
 namespace th105 {
 
-// This caller consumes only AL from the current helper.  Keep the shared
-// callee declaration unchanged and use a narrow caller-facing view here.
-
 namespace {
-
-struct FighterVirtualView {
-    virtual void unknown_00();
-    virtual void unknown_04();
-    virtual void set_action(short action);
-};
 
 void set_fighter_action(Character *fighter, short action)
 {
-    reinterpret_cast<FighterVirtualView *>(fighter)->set_action(action);
+    fighter->set_action(action);
 }
 
 

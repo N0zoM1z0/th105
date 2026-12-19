@@ -5,11 +5,6 @@
 
 namespace th105 {
 
-struct BackgroundCameraView {
-    unsigned char reserved_00[0x0c];
-    float camera_x;
-};
-
 void BG04::render_front()
 {
     g_render_mode_manager.set_blend_mode(1);
@@ -20,7 +15,7 @@ void BG04::render_front()
     sprites_b[0].set_uv_size(
         static_cast<float>(
             static_cast<double>(state_64) * 0.25 -
-            static_cast<double>(reinterpret_cast<BackgroundCameraView *>(&g_battle_camera)->camera_x) / 2.5),
+            static_cast<double>(g_battle_camera.offset_x) / 2.5),
         0.0f);
 
     {
@@ -30,7 +25,7 @@ void BG04::render_front()
         sprite.scale_z(1.0f);
     }
 
-    sprites_b[0].translate(value_44 - reinterpret_cast<BackgroundCameraView *>(&g_battle_camera)->camera_x, value_48, 0.0f);
+    sprites_b[0].translate(value_44 - g_battle_camera.offset_x, value_48, 0.0f);
     g_battle_camera.place_background_sprite(&sprites_b[0], 1.0f, 1.0f);
     sprites_b[0].render_rgb(value_50, value_54, value_58);
 
