@@ -19906,17 +19906,17 @@ notes = "Complete native checked-list collision phase 0x0046DFF0; 1452/1452 cano
 
 [[units.gpt-web-battle-collision-phase.functions]]
 address = "0x0046DFF0"
-symbol_base = "?run_attack_projectile_collision_phase@CollisionPhase@th105@@QAEXXZ"
+symbol_base = "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
   "__invalid_parameter_noinfo=0x0068A143",
   "?_Buynode@?$list@PAXV?$allocator@PAX@std@@@std@@IAEPAU_Node@?$_List_nod@PAXV?$allocator@PAX@std@@@2@PAU342@0ABQAX@Z=0x00421F30",
   "?_Incsize@?$list@PAXV?$allocator@PAX@std@@@std@@IAEXI@Z=0x00440370",
   "?prepare_collision_geometry_from_frame@th105@@YIXPAX@Z=0x0045C500",
-  "?resolve_object_clashes@CollisionPhase@th105@@QAEXXZ=0x0046DD40",
-  "?resolve_attacks_on_objects@CollisionPhase@th105@@QAEXXZ=0x0046DB30",
-  "?resolve_attack_candidate_against_fighter@CollisionPhase@th105@@QAEXPAXPAUPhaseFighter@2@@Z=0x0046DA10",
-  "?reduce_card_gauge@PhaseFighter@th105@@QAEXF@Z=0x0045D510",
+  "?resolve_object_clashes@CBattleManagerBase@th105@@QAEXXZ=0x0046DD40",
+  "?resolve_attacks_on_objects@CBattleManagerBase@th105@@QAEXXZ=0x0046DB30",
+  "?resolve_attack_candidate_against_fighter@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046DA10",
+  "?reduce_card_gauge@Character@th105@@QAEXF@Z=0x0045D510",
 ]
 
 [units.gpt-web-family1-object-clashes]
@@ -19929,10 +19929,10 @@ notes = "Complete native checked-list family1 dispatcher46DD40:686 target bytes,
 
 [[units.gpt-web-family1-object-clashes.functions]]
 address = "0x0046DD40"
-symbol_base = "?resolve_object_clashes@ClashContext@th105@@QAEXXZ"
+symbol_base = "?resolve_object_clashes@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?resolve_group_b_object_clash@ClashContext@th105@@QAEXPAX0@Z=0x0046CA80",
+  "?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAUCollisionObject@2@0@Z=0x0046CA80",
 ]
 
 [units.gpt-web-reimu-object-action-state]

@@ -177,6 +177,7 @@ public:
     void consume_spirit(short amount, int floor_value);
     void add_card_gauge(short amount);
     void reduce_card_gauge(short amount);
+    void add_health(short amount);
     void advance_fighter_sequence_55c();
     void finalize_sequence_entry_45bb10(int index);
     void reset_for_roster(Character *other);

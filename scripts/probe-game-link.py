@@ -809,18 +809,6 @@ LINK_ALIASES = (
      '?run_full_pipeline@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
     ('?constant_one@CBattleManagerStory@th105@@UAEHXZ',
      '?constant_one@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
-    ('?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ',
-     '?run_attack_projectile_collision_phase@CollisionPhase@th105@@QAEXXZ'),  # 0x0046DFF0
-    ('?resolve_object_clashes@CollisionPhase@th105@@QAEXXZ',
-     '?resolve_object_clashes@ClashContext@th105@@QAEXXZ'),  # 0x0046DD40
-    ('?resolve_attacks_on_objects@CollisionPhase@th105@@QAEXXZ',
-     '?resolve_attacks_on_objects@CBattleManagerBase@th105@@QAEXXZ'),  # 0x0046DB30
-    ('?resolve_attack_candidate_against_fighter@CollisionPhase@th105@@QAEXPAXPAUPhaseFighter@2@@Z',
-     '?resolve_attack_candidate_against_fighter@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z'),  # 0x0046DA10
-    ('?resolve_group_b_object_clash@ClashContext@th105@@QAEXPAX0@Z',
-     '?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAUCollisionObject@2@0@Z'),  # 0x0046CA80
-    ('?reduce_card_gauge@PhaseFighter@th105@@QAEXF@Z',
-     '?reduce_card_gauge@Character@th105@@QAEXF@Z'),  # 0x0045D510
     ('?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?get_network_session_for_control_collect@th105@@YAPAUCNetworkBase@1@XZ',

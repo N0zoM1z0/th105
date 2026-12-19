@@ -2781,3 +2781,18 @@ and the hand-written node walk are gone.
 
 Oracles: 316 affected units replay exact. In the game ten functions
 change under LTCG.
+
+### The collision phase is the battle manager's — 2026-12-19
+
+`CollisionPhase` (a view of the battle manager with `PhaseFighter` and
+`PhaseObject` views of the fighters and objects) and `ClashContext` (with
+`ClashObject`) carried `run_attack_projectile_collision_phase`
+(0x0046DFF0) and `resolve_object_clashes` (0x0046DD40); six alias rows
+bound them to `CBattleManagerBase`. They are its methods now, over
+`Character` and `AttackObject`: the objects come from the fighter's
+`object_manager->objects()` (called twice, for `begin` and `end`, as the
+target does), the fighter's `state_4ea` copies `defeated`, and the
+healing gathered during the pass goes through `Character::add_health`.
+
+Oracles: 354 affected units replay exact. In the game 19 functions
+change under LTCG.
