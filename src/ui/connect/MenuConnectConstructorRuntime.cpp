@@ -45,7 +45,7 @@ CMenuConnect::CMenuConnect()
     cursor_3bc.item_count = 7;
     cursor_3bc.page_size = 0;
 
-    hide_profile_message_43f8d0();
+    hide_profile_message();
     state_008 = 0;
     initialize_profile_menu();
 

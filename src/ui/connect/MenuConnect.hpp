@@ -23,7 +23,6 @@ public:
     virtual void render();
 
 private:
-    void hide_profile_message_43f8d0();
     bool update_state_zero();
     bool update_state_one();
     bool update_state_middle();

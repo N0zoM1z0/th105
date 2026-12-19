@@ -12,7 +12,6 @@ public:
  void update_endpoint_history();
  void update_endpoint_clipboard();
  void finish_transition();
- void hide_profile_message_43f8d0();
 };
 bool ConnectJoinStateView::update_join_state()
 {
@@ -61,7 +60,7 @@ bool ConnectJoinStateView::update_join_state()
   default:break;
   }
   if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(1,0,0,0)) {
-   dispatch_indexed_event(0x29);field<signed char>(8)=0;hide_profile_message_43f8d0();
+   dispatch_indexed_event(0x29);field<signed char>(8)=0;hide_profile_message();
    clear_network_session();field<void *>(4)=0;
   }
   break;
@@ -96,7 +95,7 @@ bool ConnectJoinStateView::update_join_state()
   default:break;
   }
   if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(1,0,0,0)) {
-   dispatch_indexed_event(0x29);field<signed char>(8)=0;hide_profile_message_43f8d0();
+   dispatch_indexed_event(0x29);field<signed char>(8)=0;hide_profile_message();
    clear_network_session();field<void *>(4)=0;
   }
   break;

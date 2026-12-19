@@ -7435,7 +7435,7 @@ symbol_base = "?set_texture@CSprite@@UAEXUDesignTextureHandle@th105@@HHHH@Z"
 
 [[units.cross-v106a-profile-ui-infrastructure.functions]]
 address = "0x0043F8D0"
-symbol_base = "hide_profile_message"
+symbol_base = "?hide_profile_message@Menu@th105@@IAEXXZ"
 dir32_targets = [
   "?g_profile_message_main@th105@@3PAVCDesignObjectBase@@A=?g_profile_message_main@th105@@3PAVCDesignObjectBase@@A",
   "?g_profile_message_choice_a@th105@@3PAVCDesignObjectBase@@A=?g_profile_message_choice_a@th105@@3PAVCDesignObjectBase@@A",
@@ -8034,7 +8034,7 @@ symbol_base = "CMenuEnd_ctor"
 rel32_targets = [
   "??0CDesignBase@@QAE@XZ=0x004217F0",
   "?initialize_runtime@CMenuEnd@th105@@AAEXXZ=0x004404F0",
-  "?hide_profile_message_43f8d0@CMenuEnd@th105@@AAEXXZ=0x0043F8D0",
+  "?hide_profile_message@Menu@th105@@IAEXXZ=0x0043F8D0",
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
 ]
 dir32_targets = [
@@ -14514,7 +14514,7 @@ symbol_base = "?update_state_one@CMenuConnectStateRuntimeView@th105@@QAE_NXZ"
 rel32_targets = [
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
-  "?hide_profile_message_43f8d0@CMenuConnectStateRuntimeView@th105@@AAEXXZ=0x0043F8D0",
+  "?hide_profile_message@Menu@th105@@IAEXXZ=0x0043F8D0",
   "_clear_network_session=0x0043B0A0",
   "?reset_state_4422f0@CMenuConnectStateRuntimeView@th105@@QAEIXZ=0x004422F0",
   "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0",
@@ -14747,7 +14747,7 @@ rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
   "??2@YAPAXI@Z=0x00689DCB",
   "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
-  "?hide_profile_message_43f8d0@CMenuConnect@th105@@AAEXXZ=0x0043F8D0",
+  "?hide_profile_message@Menu@th105@@IAEXXZ=0x0043F8D0",
   "?initialize_profile_menu@Menu@th105@@IAEXXZ=0x0043FBF0",
   "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
@@ -30113,7 +30113,7 @@ notes = "Exact 699-byte connection join-state callable. Switch cases break to on
 [[units.exact-first-connect-join-state.functions]]
 address = "0x00444490"
 symbol_base = "?update_join_state@ConnectJoinStateView@th105@@QAE_NXZ"
-rel32_targets = ["?update_endpoint_digits@ConnectJoinStateView@th105@@QAEXXZ=0x00442CE0", "?update_endpoint_history@ConnectJoinStateView@th105@@QAEXXZ=0x004430D0", "?update_endpoint_clipboard@ConnectJoinStateView@th105@@QAEXXZ=0x004424D0", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?finalize_message@CMenuConnectStateRuntimeView@th105@@QAEDXZ=0x004425D0", "?status@JoinStatusView@th105@@QAEHXZ=0x00415D50", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?hide_profile_message_43f8d0@ConnectJoinStateView@th105@@QAEXXZ=0x0043F8D0", "_clear_network_session=0x0043B0A0", "?finish_transition@ConnectJoinStateView@th105@@QAEXXZ=0x00443D70", "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870"]
+rel32_targets = ["?update_endpoint_digits@ConnectJoinStateView@th105@@QAEXXZ=0x00442CE0", "?update_endpoint_history@ConnectJoinStateView@th105@@QAEXXZ=0x004430D0", "?update_endpoint_clipboard@ConnectJoinStateView@th105@@QAEXXZ=0x004424D0", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?finalize_message@CMenuConnectStateRuntimeView@th105@@QAEDXZ=0x004425D0", "?status@JoinStatusView@th105@@QAEHXZ=0x00415D50", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?hide_profile_message@Menu@th105@@IAEXXZ=0x0043F8D0", "_clear_network_session=0x0043B0A0", "?finish_transition@ConnectJoinStateView@th105@@QAEXXZ=0x00443D70", "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870"]
 
 [units.exact-first-connect-endpoint-actions]
 kind = "probe"

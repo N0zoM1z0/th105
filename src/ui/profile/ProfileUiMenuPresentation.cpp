@@ -9,7 +9,7 @@
 
 namespace th105 {
 
-void hide_profile_message()
+void Menu::hide_profile_message()
 {
     g_profile_message_main->enabled = false;
     g_profile_message_choice_b->enabled = false;

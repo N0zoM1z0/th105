@@ -2870,3 +2870,8 @@ loses its deck-edit stand-in the same way; five alias rows are gone.
 
 Oracles: 465 affected units replay exact. In the game nine menu functions
 change under LTCG.
+
+`hide_profile_message` (0x0043F8D0) follows the same pattern: three menus
+called it through their own `hide_profile_message_43f8d0` declarations
+and four alias rows; it is a `Menu` member now. 99 affected units replay
+exact.

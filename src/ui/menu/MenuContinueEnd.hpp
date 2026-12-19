@@ -27,7 +27,6 @@ public:
 
 private:
     void initialize_runtime();
-    void hide_profile_message_43f8d0();
 
     unsigned char state_04;
     CDesignBase design;

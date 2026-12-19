@@ -61,7 +61,7 @@ bool CMenuConnectStateRuntimeView::update_state_one()
         if (g_active_menu_input->hold.buttons[1] == 1 ||
             is_menu_initial_press(1, 0, 0, 0)) {
             dispatch_indexed_event(0x29);
-            hide_profile_message_43f8d0();
+            hide_profile_message();
             clear_network_session();
             field<void *>(0x04) = 0;
             field<signed char>(0x09) = 0;

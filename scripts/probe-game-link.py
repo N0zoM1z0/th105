@@ -821,8 +821,6 @@ LINK_ALIASES = (
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
     ('?push_back@ShortDeque8@th105@@QAEPAFPBF@Z',
      '?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z'),  # 0x0042AA90; return unused
-    ('?hide_profile_message_43f8d0@CMenuEnd@th105@@AAEXXZ',
-     '?hide_profile_message@th105@@YAXXZ'),  # 0x0043F8D0; receiver unused
     ('?g_player2_input_storage@th105@@3PAEA',
      '?g_replay_storage_lifetime@th105@@3UReplayStorageLifetime@1@A'),  # 0x006FBDD0
     ('?g_network_session@th105@@3PAUNetworkReplayNamesView@1@A',
@@ -919,10 +917,6 @@ LINK_ALIASES = (
         '?publish_texture_state@AliceFighterActionStateView@th105@@QAEXCF@Z',
         '?texture@AyaActionStateView@th105@@QAEXCF@Z',
     )),
-    *((view, '?hide_profile_message@th105@@YAXXZ') for view in (
-        '?hide_profile_message_43f8d0@ConnectJoinStateView@th105@@QAEXXZ',
-        '?hide_profile_message_43f8d0@CMenuConnectStateRuntimeView@th105@@AAEXXZ',
-    )),  # 0x0043F8D0; receiver unused
     ('?read_clipboard@ClipboardModulePathView@th105@@QAEXPADI@Z',
      '?read_clipboard_ansi@th105@@YGXPADI@Z'),  # 0x0040D160; receiver unused, callee pops both args
     ('_endpoint_edit_buttons', '_get_combined_menu_input_counters'),  # 0x0043B030
@@ -964,8 +958,6 @@ LINK_ALIASES = (
     *((f'?{name}@th105@@YAPAUConnectSessionRuntimeView@1@XZ',
        f'?{name}@th105@@YAPAUCNetworkBase@1@XZ')
       for name in ('create_connect_session', 'create_connect_client')),  # 0x0043CE00/0x0043CE80
-    ('?hide_profile_message_43f8d0@CMenuConnect@th105@@AAEXXZ',
-     '?hide_profile_message@th105@@YAXXZ'),  # 0x0043F8D0; receiver unused
     ('?g_connect_profile_list@th105@@3UConnectProfileListView@1@A',
      '?g_profile_ui_files@th105@@3VCProfileList@1@A'),  # 0x006FD2C8
     ('?shutdown@ConnectProfileListView@th105@@QAEXXZ', '?shutdown@CFileList@th105@@UAEXXZ'),  # 0x0043A0A0

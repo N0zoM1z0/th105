@@ -81,7 +81,6 @@ public:
 
 private:
     int update_address();
-    void hide_profile_message_43f8d0();
 };
 
 } // namespace th105
