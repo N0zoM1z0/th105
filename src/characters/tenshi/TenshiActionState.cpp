@@ -1,4 +1,8 @@
 #include <cmath>
+#include "ui/scene/SceneTransitionState.hpp"
+#include "engine/BattleMath.hpp"
+#include "audio/BgmTransition.hpp"
+#include "audio/BgmPlayback.hpp"
 #include "TenshiActionState.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -25,8 +29,8 @@ __forceinline void Tenshi::dash_dust(bool reverse)
 {
         double base=position_x+50.0;
         emit_effect(124,
-            static_cast<float>(base-static_cast<float>(tenshi_random_u32()%100u)),
-            static_cast<float>(static_cast<float>(tenshi_random_u32()%200u)+position_y),
+            static_cast<float>(base-static_cast<float>(mt19937_next_u32()%100u)),
+            static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),
             reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
     }
 
@@ -58,7 +62,7 @@ __forceinline void Tenshi::reset_action_scratch()
 __forceinline void Tenshi::aim(float low,float high)
 {
         float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*static_cast<double>(facing));
-        work_float_2=-tenshi_atan(attack_state.opponent->position_y-position_y,dx);
+        work_float_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);
         if(work_float_2<low)work_float_2=low;
         if(work_float_2>high)work_float_2=high;
     }
@@ -70,13 +74,13 @@ __forceinline void Tenshi::ring_801(double height)
             p[3]=static_cast<float>(n*36.0+18.0);
             p[0]=static_cast<float>(p[3]+90.0);p[1]=15.0f;p[2]=0.0f;
             {
-                spawn_owned_object_via_manager(801,tenshi_cosine(-p[3])*80.0*facing+position_x,
-                      tenshi_sine(-p[3])*80.0+position_y+height,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+                spawn_owned_object_via_manager(801,lookup_orientation_cosine_quantized_abs(-p[3])*80.0*facing+position_x,
+                      lookup_orientation_sine_quantized_abs(-p[3])*80.0+position_y+height,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
             }
             p[2]=2.0f;
             {
-                spawn_owned_object_via_manager(801,tenshi_cosine(-p[3])*80.0*facing+position_x,
-                      tenshi_sine(-p[3])*80.0+position_y+height,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+                spawn_owned_object_via_manager(801,lookup_orientation_cosine_quantized_abs(-p[3])*80.0*facing+position_x,
+                      lookup_orientation_sine_quantized_abs(-p[3])*80.0+position_y+height,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
             }
         }
     }
@@ -94,7 +98,7 @@ __forceinline void Tenshi::burst848(int offset,float mode)
 {
         float p[3]={0.0f,20.0f,mode};
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*45.0);
+            p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*45.0);
             if(p[0]>=0.0f && p[0]<=180.0f) {
                 int direction=static_cast<unsigned char>(facing);
                 float y=position_y;
@@ -112,8 +116,8 @@ __forceinline void Tenshi::burst848(int offset,float mode)
 __forceinline void Tenshi::dash825()
 {
         float p[3];
-        p[0]=static_cast<float>(tenshi_random(360));
-        p[1]=static_cast<float>(tenshi_random(6));p[2]=0.0f;
+        p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+        p[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));p[2]=0.0f;
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+112.0);
         float x=static_cast<float>(36*static_cast<signed char>(direction)+static_cast<double>(position_x));
@@ -132,7 +136,7 @@ __forceinline void Tenshi::spell_flash(int xoff,double yoff,int outcome)
 __forceinline void Tenshi::burst_payload(float *p,float count,double step,int xoff,double yoff,bool surface,int object)
 {
         for(float n=0.0f;n<count;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*step);
+            p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*step);
             if(p[0]>=0.0f && p[0]<=180.0f) {
                 int direction=static_cast<unsigned char>(facing);
                 spawn_owned_object_via_manager(object,xoff==0?position_x:static_cast<float>(xoff*facing+static_cast<double>(position_x)),
@@ -184,7 +188,7 @@ void Tenshi::update_slot_28()
             word_840=1;
             float payload[3]={0.0f,0.0f,0.0f};
             spawn_owned_object_via_manager(997,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(payload),3);
-            tenshi_bgm_volume(2000,0);
+            set_bgm_volume(2000,0);
         }
     }
     if(current_action>149 && current_action<159 && !work_flag_1) {
@@ -266,7 +270,7 @@ case 99:
     }
     if(sequence_index==4 && word_840==2) {
         if(++work_short_0==300) {
-            tenshi_fade_in(0xffffffffu,20);publish_battle_layout_scalar(10.0f);dispatch_character_wave_handle(54);
+            start_scene_fade_in(0xffffffffu,20);publish_battle_layout_scalar(10.0f);dispatch_character_wave_handle(54);
             work_short_0=0;
             float payload[3]={0.0f,0.0f,0.0f};
             for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
@@ -532,8 +536,8 @@ case 212: {
                         if (weather == 0) work_float_1 = static_cast<float>(work_float_1 - 1.5);
                         else work_float_1 = static_cast<float>(work_float_1 - 0.5);
                     }
-                    velocity_x = tenshi_cosine(work_float_1) * work_float_0;
-                    velocity_y = tenshi_sine(work_float_1) * work_float_0;
+                    velocity_x = lookup_orientation_cosine_quantized_abs(work_float_1) * work_float_0;
+                    velocity_y = lookup_orientation_sine_quantized_abs(work_float_1) * work_float_0;
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                     work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
                     if (work_float_0 > 12.0f) work_float_0 = 12.0f;
@@ -546,7 +550,7 @@ case 212: {
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                     if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                     if (sequence_time % 5 == 1) {
-                        emit_effect(125,                         tenshi_cosine(work_float_1) * 100.0 * facing + position_x,                         tenshi_sine(work_float_1) * 100.0 + position_y + 100.0,                         facing, 1);
+                        emit_effect(125,                         lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x,                         lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y + 100.0,                         facing, 1);
                     }
                     if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                         if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
@@ -814,7 +818,7 @@ case 308:
         next_sequence_block();position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();publish_battle_layout_scalar(5.0f);
         float payload[3]={0.0f,20.0f,1.0f};
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
-            payload[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*45.0);
+            payload[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*45.0);
             if(payload[0]>=0.0f && payload[0]<=180.0f)spawn_owned_object_via_manager(848,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(payload),3);
             else spawn_owned_object_via_manager(848,position_x,position_y,static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(payload),3);
         }
@@ -1113,27 +1117,27 @@ case 505:
             spawn_owned_object_via_manager(811,attack_state.opponent->position_x,attack_state.opponent->position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
         for(float n=0.0f;n<22.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(tenshi_random(360));p[1]=20.0f;p[2]=5.0f;
-            spawn_owned_object_via_manager(811,static_cast<float>(tenshi_random(40))+n*60.0,
-                  20.0-static_cast<float>(tenshi_random(40)),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+            p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));p[1]=20.0f;p[2]=5.0f;
+            spawn_owned_object_via_manager(811,static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))+n*60.0,
+                  20.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
         for(float n=0.0f;n<14.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(-static_cast<float>(tenshi_random(90))-45.0);
-            p[1]=static_cast<float>(static_cast<float>(tenshi_random(10))+5.0);p[2]=2.0f;
-            spawn_owned_object_via_manager(811,static_cast<float>(tenshi_random(60))+n*90.0,
-                  20.0-static_cast<float>(tenshi_random(40)),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+            p[0]=static_cast<float>(-static_cast<float>(static_cast<unsigned>(selector_random_roll(90)))-45.0);
+            p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))+5.0);p[2]=2.0f;
+            spawn_owned_object_via_manager(811,static_cast<float>(static_cast<unsigned>(selector_random_roll(60)))+n*90.0,
+                  20.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
         for(float n=0.0f;n<10.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(-static_cast<float>(tenshi_random(90))-45.0);
-            p[1]=static_cast<float>(static_cast<float>(tenshi_random(8))+4.0);p[2]=3.0f;
-            spawn_owned_object_via_manager(811,static_cast<float>(tenshi_random(100))+n*120.0,
-                  20.0-static_cast<float>(tenshi_random(40)),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+            p[0]=static_cast<float>(-static_cast<float>(static_cast<unsigned>(selector_random_roll(90)))-45.0);
+            p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+4.0);p[2]=3.0f;
+            spawn_owned_object_via_manager(811,static_cast<float>(static_cast<unsigned>(selector_random_roll(100)))+n*120.0,
+                  20.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(-static_cast<float>(tenshi_random(90))-45.0);
-            p[1]=static_cast<float>(static_cast<float>(tenshi_random(6))+3.0);p[2]=4.0f;
-            spawn_owned_object_via_manager(811,static_cast<float>(tenshi_random(120))+n*160.0,
-                  20.0-static_cast<float>(tenshi_random(40)),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+            p[0]=static_cast<float>(-static_cast<float>(static_cast<unsigned>(selector_random_roll(90)))-45.0);
+            p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(6)))+3.0);p[2]=4.0f;
+            spawn_owned_object_via_manager(811,static_cast<float>(static_cast<unsigned>(selector_random_roll(120)))+n*160.0,
+                  20.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
         emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
         emit_effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
@@ -1172,8 +1176,8 @@ case 525:
         float p[3];
         for(float n=0.0f;n<4.0f;n=static_cast<float>(n+1.0)) {
             p[0]=-n*90.0;p[1]=100.0f;p[2]=0.0f;
-            spawn_owned_object_via_manager(816,tenshi_cosine(-p[0])*p[1]*facing+position_x,
-                  tenshi_sine(-p[0])*(p[1]*0.25)+position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+            spawn_owned_object_via_manager(816,lookup_orientation_cosine_quantized_abs(-p[0])*p[1]*facing+position_x,
+                  lookup_orientation_sine_quantized_abs(-p[0])*(p[1]*0.25)+position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
             ++field_834;
         }
         word_82e=static_cast<short>(60*(skill_levels[5]+2));consume_spirit(200,45);charge_card_gauge(50);dispatch_character_wave_handle(16);
@@ -1311,7 +1315,7 @@ case 560:
         if(!frame_timer && frame_index==2 && skill_levels[3]>=4) {
         float p[3];p[1]=20.0f;p[2]=3.0f;
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*45.0);
+            p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*45.0);
             if(p[0]>=0.0f && p[0]<=180.0f) {
                 int direction=static_cast<unsigned char>(facing);
                 float y=position_y;
@@ -1352,7 +1356,7 @@ case 561:
         if(!frame_timer && frame_index==2 && skill_levels[3]>=4) {
         float p[3];p[1]=20.0f;p[2]=3.0f;
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*45.0);
+            p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*45.0);
             if(p[0]>=0.0f && p[0]<=180.0f) {
                 int direction=static_cast<unsigned char>(facing);
                 float y=position_y;
@@ -1399,7 +1403,7 @@ case 567:
     if(sequence_index<2 && !input_c)work_flag_0=0;
     if(sequence_index==2 && frame_index==2 && !frame_timer) {
         float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*static_cast<double>(facing));
-        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(tenshi_atan(attack_state.opponent->position_y-position_y,dx))));
+        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(attack_state.opponent->position_y-position_y,dx))));
         if(work_short_2<-10)work_short_2=-10;if(work_short_2>10)work_short_2=10;
         dispatch_character_wave_handle(29);attack_state.collision_result=1;consume_spirit(200,60);charge_card_gauge(50);
         float p[3]={0.0f,0.0f,0.0f};
@@ -1423,14 +1427,14 @@ case 567:
 
 case 599:
     if(work_short_0>0 && frame_index<7 && work_short_0<12) {
-        work_short_2=static_cast<short>(tenshi_random_u32()%35u);
+        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3];
         p[0]=static_cast<float>(-20-work_short_2);
-        p[1]=static_cast<float>(static_cast<short>(tenshi_random_u32()%5u+10u));p[2]=0.0f;
+        p[1]=static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10u));p[2]=0.0f;
         int direction=static_cast<unsigned char>(facing);
         float x=static_cast<float>(20*static_cast<signed char>(direction)*(work_short_0+1)+static_cast<double>(position_x));
         spawn_owned_object_via_manager(807,x,position_y,direction,1,reinterpret_cast<const unsigned *>(p),3);
-        p[0]=static_cast<float>(tenshi_random_u32()%360u);p[1]=0.0f;p[2]=1.0f;
+        p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         direction=static_cast<unsigned char>(facing);
         x=static_cast<float>(20*static_cast<signed char>(direction)*(work_short_0+1)+static_cast<double>(position_x));
         spawn_owned_object_via_manager(801,x,position_y,direction,1,reinterpret_cast<const unsigned *>(p),3);
@@ -1476,8 +1480,8 @@ case 602:
     if((!sequence_index && frame_index<=3) || sequence_index==4)resolve_stage_surface_landing_transition();
     if(sequence_index==1) {
         float p[3];
-        p[0]=static_cast<float>(static_cast<float>(tenshi_random(60))+80.0);
-        p[1]=static_cast<float>(static_cast<float>(tenshi_random(10))+5.0);p[2]=2.0f;
+        p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(60)))+80.0);
+        p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))+5.0);p[2]=2.0f;
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+166.0);
         float x=static_cast<float>(45*static_cast<signed char>(direction)+static_cast<double>(position_x));
         spawn_owned_object_via_manager(852,x,y,direction,1,reinterpret_cast<const unsigned *>(p),3);
@@ -1517,7 +1521,7 @@ case 603:
 case 604:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);
     if(work_short_0==1) {
-        work_float_0=static_cast<float>(tenshi_random(360));
+        work_float_0=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         float p[3]={static_cast<float>(work_float_0+180.0),300.0f,3.0f};
         spawn_owned_object_via_manager(854,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
     }
@@ -1539,7 +1543,7 @@ case 604:
                     float x=static_cast<float>(120*static_cast<signed char>(direction)+static_cast<double>(position_x));
                     spawn_owned_object_via_manager(854,x,y,direction,1,reinterpret_cast<const unsigned *>(p),3);
                     for(int n=0;n<4;++n) {
-                        p[0]=static_cast<float>(tenshi_random(360));p[1]=static_cast<float>(static_cast<float>(tenshi_random(5))+5.0);p[2]=7.0f;
+                        p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))+5.0);p[2]=7.0f;
                         direction=static_cast<unsigned char>(facing);y=static_cast<float>(position_y+90.0);
                         x=static_cast<float>(120*static_cast<signed char>(direction)+static_cast<double>(position_x));
                         spawn_owned_object_via_manager(854,x,y,direction,1,reinterpret_cast<const unsigned *>(p),3);
@@ -1572,7 +1576,7 @@ case 605:
             zero_velocity_acceleration();publish_battle_layout_scalar(20.0f);select_sequence(4);position_y=static_cast<float>(stage_surface_height_at_x(this)+150.0);
             float p[3]={0.0f,25.0f,1.0f};
             for(float n=0.0f;n<18.0f;n=static_cast<float>(n+1.0)) {
-                p[0]=static_cast<float>(static_cast<float>(tenshi_random(30))+n*20.0);
+                p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*20.0);
                 if(p[0]>=0.0f && p[0]<=180.0f)
                     spawn_owned_object_via_manager(848,static_cast<float>(100*facing+static_cast<double>(position_x)),stage_surface_height_at_x(this),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
                 else
@@ -1687,7 +1691,7 @@ case 720:
         velocity_y-=acceleration_y;
         if(sequence_time>=30) {
             float distance=position_x-attack_state.opponent->position_x;
-            if(tenshi_square(distance)<=400.0f){zero_velocity_acceleration();next_sequence_block();}
+            if(square_float_value(distance)<=400.0f){zero_velocity_acceleration();next_sequence_block();}
         }
         break;
     case 3:
@@ -1720,8 +1724,8 @@ case 720:
             dispatch_character_wave_handle(10);publish_battle_layout_scalar(4.0f);
             if(work_short_3==0) terrain_y[work_short_2]=0.0f;
             else {
-                if(work_short_2+work_short_3<=7)terrain_y[work_short_2+work_short_3]=static_cast<float>(tenshi_random(budget));
-                if(work_short_2-work_short_3>=0)terrain_y[work_short_2-work_short_3]=static_cast<float>(tenshi_random(budget));
+                if(work_short_2+work_short_3<=7)terrain_y[work_short_2+work_short_3]=static_cast<float>(static_cast<unsigned>(selector_random_roll(budget)));
+                if(work_short_2-work_short_3>=0)terrain_y[work_short_2-work_short_3]=static_cast<float>(static_cast<unsigned>(selector_random_roll(budget)));
             }
             ++work_short_3;
         }
@@ -1729,9 +1733,9 @@ case 720:
     }
     if(advance_frame_and_dispatch()) {
         face_opponent_and_flip_horizontal_velocity();
-        if(tenshi_random(100)>50u || attack_state.opponent->attack_state.health<=0) {
+        if(static_cast<unsigned>(selector_random_roll(100))>50u || attack_state.opponent->attack_state.health<=0) {
             set_action(701);
-            policy_x=static_cast<float>(-5.0-static_cast<float>(tenshi_random(15)));
+            policy_x=static_cast<float>(-5.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(15))));
             policy_y=10.0f;policy_scale=0.6f;
         } else {set_action(720);return;}
     }
@@ -1744,10 +1748,10 @@ case 730:
     if(sequence_index==1) {
         if(work_short_0%5==0 && work_float_0<=5.0f) {
             float p[3]={work_float_0,0.0f,0.0f};
-            spawn_owned_object_via_manager(920,(static_cast<double>(static_cast<float>(tenshi_random(100)))+200.0+200.0*work_float_0)*facing+position_x,
+            spawn_owned_object_via_manager(920,(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))))+200.0+200.0*work_float_0)*facing+position_x,
                   -100.0f,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
             p[0]=static_cast<float>(work_float_0+6.0);p[1]=0.0f;p[2]=0.0f;
-            spawn_owned_object_via_manager(920,position_x-(static_cast<double>(static_cast<float>(tenshi_random(100)))+200.0+200.0*work_float_0)*facing,
+            spawn_owned_object_via_manager(920,position_x-(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))))+200.0+200.0*work_float_0)*facing,
                   -100.0f,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);work_float_0=static_cast<float>(work_float_0+1.0);
         }
         if(work_short_0>=120){next_sequence_block();return;}
@@ -1760,11 +1764,11 @@ case 731:
     if(advance_frame_and_dispatch()) {
         face_opponent_and_flip_horizontal_velocity();set_action(701);
         if(static_cast<unsigned char>(facing)==1) {
-            if(position_x>=480.0f)policy_x=static_cast<float>(-5.0-static_cast<float>(tenshi_random(15)));
-            else policy_x=static_cast<float>(static_cast<float>(tenshi_random(10))+10.0);
+            if(position_x>=480.0f)policy_x=static_cast<float>(-5.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(15))));
+            else policy_x=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))+10.0);
         } else {
-            if(position_x<=800.0f)policy_x=static_cast<float>(-5.0-static_cast<float>(tenshi_random(15)));
-            else policy_x=static_cast<float>(static_cast<float>(tenshi_random(10))+10.0);
+            if(position_x<=800.0f)policy_x=static_cast<float>(-5.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(15))));
+            else policy_x=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))+10.0);
         }
         policy_y=15.0f;policy_scale=0.6f;
     }
@@ -1795,7 +1799,7 @@ case 740:
         int index=start_index;
         float *height=&terrain_y[0];
         for(int count=8;count;--count) {
-            *height=static_cast<float>(tenshi_random(150));
+            *height=static_cast<float>(static_cast<unsigned>(selector_random_roll(150)));
             work_float_0=static_cast<float>(budget-125*abs(index));
             *height=work_float_0+*height;
             if(*height<0.0f)*height=0.0f;
@@ -1823,11 +1827,11 @@ case 741:
         }
         if(sequence_time%interval==0) {
             dispatch_character_wave_handle(1);work_float_0=static_cast<float>(work_float_0+20.0);
-            float p[3];p[0]=work_float_0;p[1]=static_cast<float>(static_cast<float>(tenshi_random(4))+speed);p[2]=0.0f;
+            float p[3];p[0]=work_float_0;p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(4)))+speed);p[2]=0.0f;
             int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+290.0);
             float x=static_cast<float>(40*static_cast<signed char>(direction)+static_cast<double>(position_x));
             spawn_owned_object_via_manager(930,x,y,direction,1,reinterpret_cast<const unsigned *>(p),3);
-            p[0]=static_cast<float>(work_float_0+180.0);p[1]=static_cast<float>(static_cast<float>(tenshi_random(4))+speed);
+            p[0]=static_cast<float>(work_float_0+180.0);p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(4)))+speed);
             direction=static_cast<unsigned char>(facing);y=static_cast<float>(position_y+290.0);
             x=static_cast<float>(40*static_cast<signed char>(direction)+static_cast<double>(position_x));
             spawn_owned_object_via_manager(930,x,y,direction,1,reinterpret_cast<const unsigned *>(p),3);
@@ -1863,7 +1867,7 @@ case 750:
                 next_sequence_block();field_828=0.0f;event_owner()->pair(0.0f,-0.0f);work_short_0=0;return;
             }
         }
-        if(work_short_0==120){tenshi_fade_out(0xffffffffu,90);tenshi_play_bgm("data/bgm/st06.ogg");reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)->publish_transition_effect_at(480.0f);}
+        if(work_short_0==120){start_scene_fade_out(0xffffffffu,90);play_bgm("data/bgm/st06.ogg");reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)->publish_transition_effect_at(480.0f);}
     }
     if(sequence_index==1) {
         if(work_float_4>0.0f)work_float_4=static_cast<float>(work_float_4-1.0);

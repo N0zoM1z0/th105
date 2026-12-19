@@ -1407,71 +1407,16 @@ LINK_ALIASES = (
     *((view, object_helper('advance_phase_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x0064CD00
     )),
     *((view, '?atan2_degrees@th105@@YAMMM@Z') for view in (  # 0x00406540
-        '?aya_atan@th105@@YAMMM@Z',
-        '?komachi_atan@th105@@YAMMM@Z',
-        '?marisa_atan@th105@@YAMMM@Z',
-        '?patchouli_atan@th105@@YAMMM@Z',
-        '?remilia_atan@th105@@YAMMM@Z',
-        '?sakuya_atan@th105@@YAMMM@Z',
-        '?suika_atan@th105@@YAMMM@Z',
-        '?tenshi_atan@th105@@YAMMM@Z',
-        '?udonge_atan@th105@@YAMMM@Z',
-        '?yukari_atan@th105@@YAMMM@Z',
-        '?yuyuko_atan@th105@@YAMMM@Z',
     )),
     *((view, object_helper('advance_state_six_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x004963A0
     )),
     *((view, '?mt19937_next_u32@th105@@YAIXZ') for view in (  # 0x004066B0
-        '?aya_random_u32@th105@@YAIXZ',
-        '?komachi_random_u32@th105@@YAIXZ',
-        '?marisa_random_u32@th105@@YAIXZ',
-        '?patchouli_random_u32@th105@@YAIXZ',
-        '?remilia_random_u32@th105@@YAIXZ',
-        '?sakuya_random_u32@th105@@YAIXZ',
-        '?suika_random_u32@th105@@YAIXZ',
-        '?tenshi_random_u32@th105@@YAIXZ',
-        '?udonge_random_u32@th105@@YAIXZ',
-        '?yukari_random_u32@th105@@YAIXZ',
-        '?yuyuko_random_u32@th105@@YAIXZ',
     )),
     *((view, '?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z') for view in (  # 0x004063D0
-        '?aya_cosine@th105@@YAMM@Z',
-        '?komachi_cosine@th105@@YAMM@Z',
-        '?marisa_cosine@th105@@YAMM@Z',
-        '?patchouli_cosine@th105@@YAMM@Z',
-        '?remilia_cosine@th105@@YAMM@Z',
-        '?sakuya_cosine@th105@@YAMM@Z',
-        '?suika_cosine@th105@@YAMM@Z',
-        '?tenshi_cosine@th105@@YAMM@Z',
-        '?udonge_cosine@th105@@YAMM@Z',
-        '?yukari_cosine@th105@@YAMM@Z',
-        '?yuyuko_cosine@th105@@YAMM@Z',
     )),
     *((view, '?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z') for view in (  # 0x00406360
-        '?aya_sine@th105@@YAMM@Z',
-        '?komachi_sine@th105@@YAMM@Z',
-        '?marisa_sine@th105@@YAMM@Z',
-        '?patchouli_sine@th105@@YAMM@Z',
-        '?remilia_sine@th105@@YAMM@Z',
-        '?sakuya_sine@th105@@YAMM@Z',
-        '?suika_sine@th105@@YAMM@Z',
-        '?tenshi_sine@th105@@YAMM@Z',
-        '?udonge_sine@th105@@YAMM@Z',
-        '?yukari_sine@th105@@YAMM@Z',
-        '?yuyuko_sine@th105@@YAMM@Z',
     )),
     *((view, '?selector_random_roll@th105@@YAHH@Z') for view in (  # 0x004067D0
-        '?aya_random@th105@@YAHH@Z',
-        '?komachi_random@th105@@YAIH@Z',
-        '?marisa_random@th105@@YAIH@Z',
-        '?patchouli_random@th105@@YAIH@Z',
-        '?remilia_random@th105@@YAIH@Z',
-        '?sakuya_random@th105@@YAHH@Z',
-        '?suika_random@th105@@YAIH@Z',
-        '?tenshi_random@th105@@YAIH@Z',
-        '?udonge_random@th105@@YAIH@Z',
-        '?yukari_random@th105@@YAIH@Z',
-        '?yuyuko_random@th105@@YAIH@Z',
     )),
     *((view, object_helper('position_relative_to_owner_offsets', 'QAEPAVCharacter@th105@@HH@Z', view)) for view in (  # 0x005B0400
     )),
@@ -1485,14 +1430,8 @@ LINK_ALIASES = (
     *((view, '?replace_auxiliary_sprite@AttackObject@@QAEXF@Z') for view in (  # 0x0045CD70
     )),
     *((view, '?square_float_value@th105@@YAMM@Z') for view in (  # 0x00406580
-        '?marisa_square@th105@@YAMM@Z',
-        '?patchouli_square@th105@@YAMM@Z',
-        '?tenshi_square@th105@@YAMM@Z',
     )),
     *((view, '?absolute_scalar_float@th105@@YAMM@Z') for view in (  # 0x00406330
-        '?aya_absolute@th105@@YAMM@Z',
-        '?sakuya_absolute@th105@@YAMM@Z',
-        '?suika_absolute@th105@@YAMM@Z',
     )),
     *((view, '?set_shared_first_target@Character@th105@@QAEDDM@Z') for view in (  # 0x00476AB0
         '?shared_first@AyaActionStateView@th105@@QAECCM@Z',
@@ -1518,23 +1457,12 @@ LINK_ALIASES = (
      '?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z'),  # 0x00401180
     ('?has_crossed_stage_surface_while_descending@KomachiObject@@QAEEXZ',
      '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ'),  # 0x005F9310
-    ('?suika_sine_int@th105@@YAMH@Z',
-     '?lookup_orientation_sine@th105@@YAMH@Z'),  # 0x00406480
-    ('?tenshi_bgm_volume@th105@@YAXHH@Z',
-     '?set_bgm_volume@th105@@YAXHH@Z'),  # 0x0043B170
     ('?pair_mode@TenshiEvent130@th105@@QAEXHE@Z',
      '?set_weather@Environment@@QAEXHE@Z'),  # 0x00435CE0
     ('?music@TenshiEvent130@th105@@QAEXHH@Z',
      '?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z'),  # 0x00434DE0
     ('?trigger@TenshiEvent130@th105@@QAEXH@Z',
      '?announce_weather@Environment@@QAEXH@Z'),  # 0x00434E90
-    ('?tenshi_fade_in@th105@@YAXIH@Z',
-     '?start_scene_fade_in@th105@@YAXIH@Z'),  # 0x0043B280
-    ('?tenshi_fade_out@th105@@YAXIH@Z',
-     '?start_scene_fade_out@th105@@YAXIH@Z'),  # 0x0043B240
-    ('?udonge_tangent@th105@@YAMM@Z',
-     '?lookup_orientation_tangent@th105@@YAMM@Z'),  # 0x00406430
-    ('?tenshi_play_bgm@th105@@YAXPBD@Z', '_play_bgm'),  # 0x0043CF80
     ('?render_main@AnimationRenderObjectView@th105@@UAEXXZ',
      '?render_main@AnimationObject@@UAEXXZ'),  # 0x00435280
     ('?render_secondary@SecondaryAnimationRenderView@th105@@QAEXXZ',

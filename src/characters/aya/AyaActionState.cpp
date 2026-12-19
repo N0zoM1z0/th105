@@ -1,15 +1,10 @@
 #include <stddef.h>
+#include "engine/BattleMath.hpp"
 
 namespace th105 {
 class AyaActionStateView;
 float __fastcall aya_surface(AyaActionStateView *);
 int __fastcall aya_on_surface(AyaActionStateView *);
-float __cdecl aya_absolute(float);
-float __cdecl aya_sine(float);
-float __cdecl aya_cosine(float);
-float __cdecl aya_atan(float, float);
-unsigned __cdecl aya_random_u32();
-int __cdecl aya_random(int);
 extern int g_battle_difficulty;
 
 class AyaActionScratch {
@@ -210,17 +205,17 @@ AYA_ASSERT_OFFSET(AyaActionStateView, default_center_x, 0x7a0);
 AYA_ASSERT_OFFSET(AyaActionStateView, default_center_y, 0x7a2);
 #undef AYA_ASSERT_OFFSET
 
-#define URAND(n) static_cast<float>(static_cast<unsigned>(aya_random(n)))
+#define URAND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define JITTER_ANGLE(p,opposite) do {if(opposite)(p)[0]=static_cast<float>(URAND(40)*static_cast<double>(0.1f)+(work_float_1+180.0)-2.0);else(p)[0]=static_cast<float>(URAND(40)*static_cast<double>(0.1f)+work_float_1-2.0);}while(0)
 #define WIDE_ANGLE(p,opposite) do {if(opposite)(p)[0]=static_cast<float>(URAND(30)+(work_float_1+180.0)-15.0);else(p)[0]=static_cast<float>(URAND(30)+work_float_1-15.0);}while(0)
-#define ORBIT_SPAWN(p,radius,range,offset) do {spawn(903,static_cast<float>((URAND(range)+(aya_cosine(static_cast<float>(180.0-(p)[0]))*(radius)*facing+position_x))-(offset)),static_cast<float>((URAND(range)+(aya_sine(static_cast<float>(180.0-(p)[0]))*(radius)+(position_y+100.0)))-(offset)),facing,1,p,3);}while(0)
+#define ORBIT_SPAWN(p,radius,range,offset) do {spawn(903,static_cast<float>((URAND(range)+(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-(p)[0]))*(radius)*facing+position_x))-(offset)),static_cast<float>((URAND(range)+(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-(p)[0]))*(radius)+(position_y+100.0)))-(offset)),facing,1,p,3);}while(0)
 #define MOTION reinterpret_cast<AyaActionScratch *>(reinterpret_cast<unsigned char *>(this)+4)
 #define ENTRY(n) (sequence_time==0&&frame_timer==0&&frame_index==0&&sequence_index==(n))
 #define FRAME(n,f) (sequence_index==(n)&&frame_timer==0&&frame_index==(f))
 #define ADVANCE_TO(n) do {if(advance())set_action_and_finalize(n);}while(0)
 #define CHOOSE_FOLLOWUP(up) do {if(facing*input_horizontal>0){if(input_vertical<0)work_short_0=1;if(input_vertical>0)work_short_0=(up)?-1:0;if(!input_vertical)work_short_0=0;}if(!input_horizontal){if(input_vertical<0)work_short_0=2;if(input_vertical>0)work_short_0=(up)?-2:0;if(!input_vertical)work_short_0=0;}if(facing*input_horizontal<0){facing=-facing;if(input_vertical<0)work_short_0=1;if(input_vertical>0)work_short_0=(up)?-1:0;if(!input_vertical)work_short_0=0;}}while(0)
-#define AIM_SHORT() do {float dx=static_cast<float>((static_cast<double>(opponent->position_x)-position_x)*facing);work_short_2=static_cast<short>(-static_cast<int>(aya_atan(opponent->position_y-position_y,dx)));}while(0)
-#define SMOKE(dir) do {effect(124,static_cast<float>((position_x+50.0)-static_cast<float>(aya_random_u32()%100u)),static_cast<float>(static_cast<float>(aya_random_u32()%200u)+position_y),(dir),1);}while(0)
+#define AIM_SHORT() do {float dx=static_cast<float>((static_cast<double>(opponent->position_x)-position_x)*facing);work_short_2=static_cast<short>(-static_cast<int>(atan2_degrees(opponent->position_y-position_y,dx)));}while(0)
+#define SMOKE(dir) do {effect(124,static_cast<float>((position_x+50.0)-static_cast<float>(mt19937_next_u32()%100u)),static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),(dir),1);}while(0)
 
 void AyaActionStateView::dispatch_action_state_vslot28() {
 default_center_x=0;default_center_y=101;
@@ -405,8 +400,8 @@ case 214:{
   if(work_short_2<-180)work_short_2+=360;
   if(work_short_2>0){if(!weather)work_float_1+=2.0;else work_float_1+=1.0;}
   if(work_short_2<0){if(!weather)work_float_1-=2.0;else work_float_1-=1.0;}
-  velocity_x=aya_cosine(work_float_1)*work_float_0;
-  velocity_y=aya_sine(work_float_1)*work_float_0;
+  velocity_x=lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0;
+  velocity_y=lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0;
   if(position_y>680.0&&velocity_y>0.0)velocity_y=0.0;
   work_float_0+=static_cast<double>(0.3f);if(work_float_0>12.0)work_float_0=12.0;
   if(!weather)counter(5,1);else counter(10,1);
@@ -415,7 +410,7 @@ case 214:{
   if(velocity_x>=0.0f&&sequence_index==3)select_sequence(1);
   if(velocity_x<0.0f&&sequence_index==2)select_sequence(4);
   if(velocity_x>=0.0f&&sequence_index==4)select_sequence(2);
-  if(sequence_time%5==1){effect(125,static_cast<float>(aya_cosine(work_float_1)*100.0*facing+position_x),static_cast<float>(aya_sine(work_float_1)*100.0+position_y+100.0),facing,1);}
+  if(sequence_time%5==1){effect(125,static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*100.0*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*100.0+position_y+100.0),facing,1);}
   if((!input_d&&work_short_3>10)||spirit<=0){
    if((!input_d&&work_short_3>10)||spirit<=0){
     MOTION->reset();
@@ -721,7 +716,7 @@ case 505:{
  landing();skill_index=4;ADVANCE_TO(0);if(ENTRY(1)){set_action_and_finalize(0);return;}
  if(FRAME(0,4)){dispatch_character_wave_handle(14);counter(200,120);collision_result=1;charge_card_gauge(50);int count;if(skill_level_4>=4)count=4;if(skill_level_4<=3)count=3;if(skill_level_4<=1)count=2;
   float packet[3];for(int i=0;i<count;++i){packet[0]=i*-20+20.0;packet[1]=25.0f;packet[2]=0.0f;
-   spawn(811,(aya_cosine(-packet[0])*100.0+100.0)*facing+position_x,aya_sine(-packet[0])*100.0+(position_y+100.0),facing,1,packet,3);
+   spawn(811,(lookup_orientation_cosine_quantized_abs(-packet[0])*100.0+100.0)*facing+position_x,lookup_orientation_sine_quantized_abs(-packet[0])*100.0+(position_y+100.0),facing,1,packet,3);
   }
  }return;
 }
@@ -730,7 +725,7 @@ case 506:{
  landing();skill_index=4;ADVANCE_TO(0);if(ENTRY(1)){set_action_and_finalize(0);return;}
  if(FRAME(0,4)){dispatch_character_wave_handle(14);counter(200,120);collision_result=1;charge_card_gauge(50);int count;if(skill_level_4>=4)count=4;if(skill_level_4<=3)count=3;if(skill_level_4<=1)count=2;
   float packet[3];for(int i=0;i<count;++i){packet[0]=i*-20-30.0;packet[1]=25.0f;packet[2]=0.0f;
-   spawn(811,(aya_cosine(-packet[0])*100.0+100.0)*facing+position_x,aya_sine(-packet[0])*100.0+(position_y+100.0),facing,1,packet,3);
+   spawn(811,(lookup_orientation_cosine_quantized_abs(-packet[0])*100.0+100.0)*facing+position_x,lookup_orientation_sine_quantized_abs(-packet[0])*100.0+(position_y+100.0),facing,1,packet,3);
   }
  }return;
 }
@@ -740,7 +735,7 @@ case 507:{
  if(!sequence_index){
   if(!frame_timer&&frame_index==4){dispatch_character_wave_handle(14);counter(200,120);collision_result=1;charge_card_gauge(50);int count;if(skill_level_4>=4)count=4;if(skill_level_4<=3)count=3;if(skill_level_4<=1)count=2;
    float packet[3];for(int i=0;i<count;++i){packet[0]=i*-20+20.0;packet[1]=25.0f;packet[2]=0.0f;
-    spawn(811,(aya_cosine(-packet[0])*100.0+47.0)*facing+position_x,aya_sine(-packet[0])*100.0+(position_y+121.0),facing,1,packet,3);
+    spawn(811,(lookup_orientation_cosine_quantized_abs(-packet[0])*100.0+47.0)*facing+position_x,lookup_orientation_sine_quantized_abs(-packet[0])*100.0+(position_y+121.0),facing,1,packet,3);
    }
   }
   if(!frame_timer&&frame_index==8)acceleration_y=0.5f;
@@ -752,7 +747,7 @@ case 508:{
  if(!sequence_index){
   if(!frame_timer&&frame_index==4){dispatch_character_wave_handle(14);counter(200,120);collision_result=1;charge_card_gauge(50);int count;if(skill_level_4>=4)count=4;if(skill_level_4<=3)count=3;if(skill_level_4<=1)count=2;
    float packet[3];for(int i=0;i<count;++i){packet[0]=i*20+30.0;packet[1]=25.0f;packet[2]=0.0f;
-    spawn(811,(aya_cosine(-packet[0])*100.0+47.0)*facing+position_x,aya_sine(-packet[0])*100.0+(position_y+121.0),facing,1,packet,3);
+    spawn(811,(lookup_orientation_cosine_quantized_abs(-packet[0])*100.0+47.0)*facing+position_x,lookup_orientation_sine_quantized_abs(-packet[0])*100.0+(position_y+121.0),facing,1,packet,3);
    }
   }
   if(!frame_timer&&frame_index==8)acceleration_y=0.5f;
@@ -925,7 +920,7 @@ case 550:{
  if(sequence_index>0&&sequence_index<7)velocity_y-=acceleration_y;
  if(static_cast<unsigned char>(crossed())&&sequence_index<7){select_sequence(7);position_y=aya_surface(this);zero_motion();return;}
  if(sequence_index==1||sequence_index==2){
-  if(aya_absolute(position_x-opponent->position_x)<=100.0)work_short_0=1;
+  if(absolute_scalar_float(position_x-opponent->position_x)<=100.0)work_short_0=1;
   if(work_short_0==1)velocity_x*=static_cast<double>(0.92f);
   if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_level_10)*static_cast<double>(0.1f)+0.25);
   if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_level_10)*static_cast<double>(0.1f)+0.25);
@@ -948,7 +943,7 @@ case 551:{
  if(sequence_index>0&&sequence_index<7)velocity_y-=acceleration_y;
  if(static_cast<unsigned char>(crossed())&&sequence_index<7){select_sequence(7);position_y=aya_surface(this);zero_motion();return;}
  if(sequence_index==1||sequence_index==2){
-  if(aya_absolute(position_x-opponent->position_x)<=300.0)work_short_0=1;
+  if(absolute_scalar_float(position_x-opponent->position_x)<=300.0)work_short_0=1;
   if(work_short_0==1)velocity_x*=static_cast<double>(0.92f);
   if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_level_10)*static_cast<double>(0.1f)+0.25);
   if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_level_10)*static_cast<double>(0.1f)+0.25);
@@ -971,7 +966,7 @@ case 552:{
  if(sequence_index>0&&sequence_index<7)velocity_y-=acceleration_y;
  if(static_cast<unsigned char>(crossed())&&sequence_index<7){select_sequence(7);position_y=aya_surface(this);zero_motion();return;}
  if(sequence_index==1||sequence_index==2){
-  if(aya_absolute(position_x-opponent->position_x)<=100.0)work_short_0=1;
+  if(absolute_scalar_float(position_x-opponent->position_x)<=100.0)work_short_0=1;
   if(work_short_0==1)velocity_x*=static_cast<double>(0.92f);
   if(facing*input_horizontal>0)velocity_x+=0.25;
   if(facing*input_horizontal<0)velocity_x-=0.25;
@@ -994,7 +989,7 @@ case 553:{
  if(sequence_index>0&&sequence_index<7)velocity_y-=acceleration_y;
  if(static_cast<unsigned char>(crossed())&&sequence_index<7){select_sequence(7);position_y=aya_surface(this);zero_motion();return;}
  if(sequence_index==1||sequence_index==2){
-  if(aya_absolute(position_x-opponent->position_x)<=300.0)work_short_0=1;
+  if(absolute_scalar_float(position_x-opponent->position_x)<=300.0)work_short_0=1;
   if(work_short_0==1)velocity_x*=static_cast<double>(0.92f);
   if(facing*input_horizontal>0)velocity_x+=0.25;
   if(facing*input_horizontal<0)velocity_x-=0.25;
@@ -1027,7 +1022,7 @@ case 554:{
  if(FRAME(0,4)){dispatch_character_wave_handle(15);MOTION->set_oriented_components(70.0f,25.0f);charge_card_gauge(25);}
  if(FRAME(3,4)){dispatch_character_wave_handle(15);charge_card_gauge(25);}
  if(FRAME(6,3)){
-  work_float_2=-aya_atan(opponent->position_y-position_y,static_cast<float>((static_cast<double>(opponent->position_x)-position_x)*facing));
+  work_float_2=-atan2_degrees(opponent->position_y-position_y,static_cast<float>((static_cast<double>(opponent->position_x)-position_x)*facing));
   if(work_float_2>75.0)work_float_2=75.0;if(work_float_2<-30.0)work_float_2=-30.0;
   float packet[3]={work_float_2,15.0f,0.0f};spawn(822,47*facing+position_x,position_y+106.0,facing,1,packet,3);
   MOTION->set_oriented_components(0.0f,25.0f);counter(200,120);charge_card_gauge(25);dispatch_character_wave_handle(19);collision_result=1;velocity_y=7.5;velocity_x=-7.5;acceleration_y=0.5f;
@@ -1037,8 +1032,8 @@ case 554:{
 case 560:{
  landing();skill_index=3;
  if(work_short_0==1){if(!(work_short_1%4)&&work_short_1*0.25<=skill_level_3+5){
-  float packet[3];packet[0]=(static_cast<float>(static_cast<unsigned>(aya_random(400)))+position_x)-200.0;packet[1]=(position_y+175.0)+175.0;packet[2]=0.0f;
-  spawn(825,static_cast<float>(1380.0-1480*(facing==1)),static_cast<float>(static_cast<float>(static_cast<unsigned>(aya_random(300)))+(position_y+300.0)),facing,1,packet,3);
+  float packet[3];packet[0]=(static_cast<float>(static_cast<unsigned>(selector_random_roll(400)))+position_x)-200.0;packet[1]=(position_y+175.0)+175.0;packet[2]=0.0f;
+  spawn(825,static_cast<float>(1380.0-1480*(facing==1)),static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300)))+(position_y+300.0)),facing,1,packet,3);
  }++work_short_1;}
  ADVANCE_TO(0);if(FRAME(0,1)){dispatch_character_wave_handle(17);work_short_0=1;collision_result=1;counter(200,120);charge_card_gauge(50);}return;
 }
@@ -1046,8 +1041,8 @@ case 560:{
 case 561:{
  landing();skill_index=3;
  if(work_short_0==1){if(!(work_short_1%4)&&work_short_1*0.25<=skill_level_3+5){
-  float packet[3];packet[0]=(static_cast<float>(static_cast<unsigned>(aya_random(400)))+opponent->position_x)-200.0;packet[1]=(opponent->position_y+175.0)+175.0;packet[2]=0.0f;
-  spawn(825,static_cast<float>(1380.0-1480*(facing==1)),static_cast<float>(static_cast<float>(static_cast<unsigned>(aya_random(300)))+(position_y+300.0)),facing,1,packet,3);
+  float packet[3];packet[0]=(static_cast<float>(static_cast<unsigned>(selector_random_roll(400)))+opponent->position_x)-200.0;packet[1]=(opponent->position_y+175.0)+175.0;packet[2]=0.0f;
+  spawn(825,static_cast<float>(1380.0-1480*(facing==1)),static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300)))+(position_y+300.0)),facing,1,packet,3);
  }++work_short_1;}
  ADVANCE_TO(0);if(FRAME(0,1)){dispatch_character_wave_handle(17);work_short_0=1;collision_result=1;counter(200,120);charge_card_gauge(50);}return;
 }
@@ -1086,8 +1081,8 @@ case 603:{
  ADVANCE_TO(9);
  if(ENTRY(1)){pending_time_stop=40;event(23);effect(115,position_x,position_y+120.0,facing,1);sequence_window(0,3,60);secondary_cycle();}
  if(ENTRY(3)){dispatch_character_wave_handle(24);float packet[3]={0.0f,0.0f,8.0f};spawn(853,position_x,position_y,facing,1,packet,3);
-  for(int n=0;n<4;++n){packet[0]=static_cast<float>(static_cast<unsigned>(aya_random(60)))+60.0;packet[1]=static_cast<float>(static_cast<unsigned>(aya_random(10)))+15.0;packet[2]=4.0f;spawn(853,position_x,position_y,facing,1,packet,3);}
-  for(int n=0;n<8;++n){packet[0]=static_cast<float>(static_cast<unsigned>(aya_random(100)))+40.0;packet[1]=static_cast<float>(static_cast<unsigned>(aya_random(15)))+5.0;packet[2]=6.0f;spawn(853,position_x,position_y,facing,1,packet,3);}
+  for(int n=0;n<4;++n){packet[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(60)))+60.0;packet[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))+15.0;packet[2]=4.0f;spawn(853,position_x,position_y,facing,1,packet,3);}
+  for(int n=0;n<8;++n){packet[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(100)))+40.0;packet[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(15)))+5.0;packet[2]=6.0f;spawn(853,position_x,position_y,facing,1,packet,3);}
   velocity_x=0.0;velocity_y=17.5;acceleration_y=0.5f;
  }
  if(FRAME(0,5)){float packet[3]={0.0f,0.0f,0.0f};dispatch_character_wave_handle(6);spawn(853,position_x,position_y,facing,1,packet,3);}return;
@@ -1122,18 +1117,18 @@ case 606:{
    if(!work_short_1&&opponent->position_x<640.0)work_short_1=1;
    if(position_y<960.0){
     dispatch_character_wave_handle(22);
-    if(!(work_short_1%2)){packet[0]=0.0f;packet[1]=120.0f;packet[2]=1.0f;spawn(856,1380.0f,static_cast<float>((position_y+300.0)-static_cast<float>(static_cast<unsigned>(aya_random(400)))),-1,1,packet,3);++work_short_1;work_short_0=static_cast<short>(30-work_short_1);if(work_short_0<15)work_short_0=15;}
-    else{packet[0]=0.0f;packet[1]=120.0f;packet[2]=1.0f;spawn(856,-100.0f,static_cast<float>((position_y+300.0)-static_cast<float>(static_cast<unsigned>(aya_random(400)))),1,1,packet,3);++work_short_1;work_short_0=static_cast<short>(30-work_short_1);if(work_short_0<10)work_short_0=10;}
+    if(!(work_short_1%2)){packet[0]=0.0f;packet[1]=120.0f;packet[2]=1.0f;spawn(856,1380.0f,static_cast<float>((position_y+300.0)-static_cast<float>(static_cast<unsigned>(selector_random_roll(400)))),-1,1,packet,3);++work_short_1;work_short_0=static_cast<short>(30-work_short_1);if(work_short_0<15)work_short_0=15;}
+    else{packet[0]=0.0f;packet[1]=120.0f;packet[2]=1.0f;spawn(856,-100.0f,static_cast<float>((position_y+300.0)-static_cast<float>(static_cast<unsigned>(selector_random_roll(400)))),1,1,packet,3);++work_short_1;work_short_0=static_cast<short>(30-work_short_1);if(work_short_0<10)work_short_0=10;}
    }
   }
   if(sequence_time>=20&&--work_short_2<=0&&position_y<960.0){
-   if(!(work_short_3%2)){packet[0]=4.0-static_cast<float>(static_cast<unsigned>(aya_random(8)));packet[1]=work_short_3+120.0;packet[2]=3.0f;spawn(856,1380.0f,static_cast<float>(static_cast<unsigned>(aya_random(200)))+position_y,-1,1,packet,3);}
-   else{packet[0]=4.0-static_cast<float>(static_cast<unsigned>(aya_random(8)));packet[1]=work_short_3+120.0;packet[2]=3.0f;spawn(856,-100.0f,static_cast<float>(static_cast<unsigned>(aya_random(200)))+position_y,1,1,packet,3);}
+   if(!(work_short_3%2)){packet[0]=4.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));packet[1]=work_short_3+120.0;packet[2]=3.0f;spawn(856,1380.0f,static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))+position_y,-1,1,packet,3);}
+   else{packet[0]=4.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));packet[1]=work_short_3+120.0;packet[2]=3.0f;spawn(856,-100.0f,static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))+position_y,1,1,packet,3);}
    ++work_short_3;work_short_2=static_cast<short>(25-work_short_3);if(work_short_2<10)work_short_2=10;
   }
   if(sequence_time>=100&&!(sequence_time%14)&&position_y<960.0){
-   if(!(work_short_4%2)){packet[0]=4.0-static_cast<float>(static_cast<unsigned>(aya_random(8)));packet[1]=static_cast<float>(static_cast<unsigned>(aya_random(50)))+150.0;packet[2]=2.0f;spawn(856,1380.0f,static_cast<float>(static_cast<unsigned>(aya_random(200)))+position_y,-1,1,packet,3);}
-   else{packet[0]=4.0-static_cast<float>(static_cast<unsigned>(aya_random(8)));packet[1]=static_cast<float>(static_cast<unsigned>(aya_random(50)))+150.0;packet[2]=2.0f;spawn(856,-100.0f,static_cast<float>(static_cast<unsigned>(aya_random(200)))+position_y,1,1,packet,3);}++work_short_4;
+   if(!(work_short_4%2)){packet[0]=4.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));packet[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(50)))+150.0;packet[2]=2.0f;spawn(856,1380.0f,static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))+position_y,-1,1,packet,3);}
+   else{packet[0]=4.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));packet[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(50)))+150.0;packet[2]=2.0f;spawn(856,-100.0f,static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))+position_y,1,1,packet,3);}++work_short_4;
   }
   if(sequence_time>=300){packet[0]=90.0f;packet[1]=30.0f;packet[2]=5.0f;spawn(856,640.0f,position_y+100.0,1,1,packet,3);packet[0]=-90.0f;spawn(856,640.0f,position_y+100.0,1,1,packet,3);packet[2]=4.0f;spawn(856,opponent->position_x,position_y+100.0,1,1,packet,3);next_sequence_block();return;}
  }
@@ -1189,10 +1184,10 @@ case 710:{
  if(FRAME(0,2)){float packet[3]={0.0f,0.0f,5.0f};spawn(821,position_x,position_y,facing,-1,packet,3);packet[2]=6.0f;spawn(821,position_x,position_y,facing,-1,packet,3);for(int angle=0;angle<480;angle+=60){packet[0]=angle+45.0;packet[1]=15.0f;packet[2]=1.0f;if(packet[0]>=0.0f&&packet[0]<=180.0f)spawn(821,position_x,position_y,facing,1,packet,3);else spawn(821,position_x,position_y,facing,-1,packet,3);}}return;
 }
 
-case 720:{landing();if(advance()){set_action_and_finalize(700);return;}if(!frame_timer&&frame_index==8){float packet[3];float base;switch(g_battle_difficulty){case 3:{base=static_cast<float>(static_cast<unsigned>(aya_random(360)));for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+base;packet[1]=10.0f;packet[2]=3.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+30.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 2:{base=static_cast<float>(static_cast<unsigned>(aya_random(360)));for(float shot=0.0f;shot<5.0;shot+=1.0){packet[0]=shot*72.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<5.0;shot+=1.0){packet[0]=shot*72.0+36.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 1:{base=static_cast<float>(static_cast<unsigned>(aya_random(360)));for(float shot=0.0f;shot<4.0;shot+=1.0){packet[0]=shot*90.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<4.0;shot+=1.0){packet[0]=shot*90.0+45.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 0:{base=static_cast<float>(static_cast<unsigned>(aya_random(360)));for(float shot=0.0f;shot<3.0;shot+=1.0){packet[0]=shot*120.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<3.0;shot+=1.0){packet[0]=shot*120.0+60.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}}dispatch_character_wave_handle(20);}return;}
+case 720:{landing();if(advance()){set_action_and_finalize(700);return;}if(!frame_timer&&frame_index==8){float packet[3];float base;switch(g_battle_difficulty){case 3:{base=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+base;packet[1]=10.0f;packet[2]=3.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+30.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 2:{base=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));for(float shot=0.0f;shot<5.0;shot+=1.0){packet[0]=shot*72.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<5.0;shot+=1.0){packet[0]=shot*72.0+36.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 1:{base=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));for(float shot=0.0f;shot<4.0;shot+=1.0){packet[0]=shot*90.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<4.0;shot+=1.0){packet[0]=shot*90.0+45.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 0:{base=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));for(float shot=0.0f;shot<3.0;shot+=1.0){packet[0]=shot*120.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<3.0;shot+=1.0){packet[0]=shot*120.0+60.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}}dispatch_character_wave_handle(20);}return;}
 
 case 721:{if(!sequence_index||sequence_index==5)landing();if(sequence_index==1||sequence_index==2){velocity_y-=acceleration_y;velocity_x*=static_cast<double>(0.98f);if(velocity_y<0.0)velocity_y=0.0;}if(sequence_index==4){velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){select_sequence(5);zero_motion();position_y=aya_surface(this);return;}}
- if(advance()){set_action_and_finalize(700);return;}if(ENTRY(1)){velocity_y=17.5;velocity_x=static_cast<float>(static_cast<unsigned>(aya_random(10)))-5.0;acceleration_y=0.5f;}if(ENTRY(3))zero_motion();if(sequence_index==3&&!frame_timer){if(frame_index==8){float packet[3];float base;switch(g_battle_difficulty){case 3:{base=static_cast<float>(static_cast<unsigned>(aya_random(360)));for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+base;packet[1]=10.0f;packet[2]=3.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+30.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 2:{base=static_cast<float>(static_cast<unsigned>(aya_random(360)));for(float shot=0.0f;shot<5.0;shot+=1.0){packet[0]=shot*72.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<5.0;shot+=1.0){packet[0]=shot*72.0+36.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 1:{base=static_cast<float>(static_cast<unsigned>(aya_random(360)));for(float shot=0.0f;shot<4.0;shot+=1.0){packet[0]=shot*90.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<4.0;shot+=1.0){packet[0]=shot*90.0+45.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 0:{base=static_cast<float>(static_cast<unsigned>(aya_random(360)));for(float shot=0.0f;shot<3.0;shot+=1.0){packet[0]=shot*120.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<3.0;shot+=1.0){packet[0]=shot*120.0+60.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}}dispatch_character_wave_handle(20);}if(!frame_timer&&frame_index==15)acceleration_y=0.5f;}return;}
+ if(advance()){set_action_and_finalize(700);return;}if(ENTRY(1)){velocity_y=17.5;velocity_x=static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))-5.0;acceleration_y=0.5f;}if(ENTRY(3))zero_motion();if(sequence_index==3&&!frame_timer){if(frame_index==8){float packet[3];float base;switch(g_battle_difficulty){case 3:{base=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+base;packet[1]=10.0f;packet[2]=3.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<6.0;shot+=1.0){packet[0]=shot*60.0+30.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 2:{base=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));for(float shot=0.0f;shot<5.0;shot+=1.0){packet[0]=shot*72.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<5.0;shot+=1.0){packet[0]=shot*72.0+36.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 1:{base=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));for(float shot=0.0f;shot<4.0;shot+=1.0){packet[0]=shot*90.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<4.0;shot+=1.0){packet[0]=shot*90.0+45.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}case 0:{base=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));for(float shot=0.0f;shot<3.0;shot+=1.0){packet[0]=shot*120.0+base;packet[1]=10.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,facing,1,packet,3);}for(float shot=0.0f;shot<3.0;shot+=1.0){packet[0]=shot*120.0+60.0+base;packet[1]=6.0f;packet[2]=0.0f;spawn(901,position_x,position_y+100.0,static_cast<unsigned char>(-facing),1,packet,3);}break;}}dispatch_character_wave_handle(20);}if(!frame_timer&&frame_index==15)acceleration_y=0.5f;}return;}
 
 case 730:{landing();if(sequence_index==1&&sequence_time>60){next_sequence_block();return;}ADVANCE_TO(700);if(!sequence_index){if(frame_index<=4&&!(sequence_time%3)){work_float_0-=16.0;if(work_float_0<=-180.0)work_float_0+=360.0;float packet[3]={work_float_0,15.0f,1.0f};if(packet[0]>=0.0f&&packet[0]<=180.0f)spawn(821,position_x,position_y,facing,1,packet,3);else spawn(821,position_x,position_y,facing,-1,packet,3);}if(!frame_timer&&frame_index==6){float packet[3]={0.0f,15.0f,0.0f};spawn(902,80*facing+position_x,position_y,facing,1,packet,3);dispatch_character_wave_handle(10);}}return;}
 
@@ -1208,7 +1203,7 @@ case 740:{
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,100,50.0);}
    if(!(work_short_3%3)){
     packet[1]=static_cast<double>(work_short_4)+static_cast<double>(work_short_4)+100.0;if(packet[1]>=100.0)packet[1]=100.0f;packet[2]=2.0f;
-    if(static_cast<unsigned>(aya_random(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
+    if(static_cast<unsigned>(selector_random_roll(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
     else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,300,150.0);}
    }
   }
@@ -1218,7 +1213,7 @@ case 740:{
  if(sequence_index==2){
   if(!(work_short_1%60))owner_fighter->dispatch_character_wave_handle(10);
   ++work_short_1;--work_short_2;--work_short_3;
-  work_float_0=-aya_atan(opponent->position_y-position_y,static_cast<float>((static_cast<double>(opponent->position_x)-position_x)*facing));work_float_1+=1.0;
+  work_float_0=-atan2_degrees(opponent->position_y-position_y,static_cast<float>((static_cast<double>(opponent->position_x)-position_x)*facing));work_float_1+=1.0;
   switch(g_battle_difficulty){case 3:MOTION->set_oriented_components(work_float_0,1.5f);break;case 2:MOTION->set_oriented_components(work_float_0,1.0f);break;case 1:case 0:MOTION->set_oriented_components(work_float_0,0.75f);break;}
   if(!(work_short_1%20)){float packet[3];JITTER_ANGLE(packet,0);packet[1]=URAND(30)+60.0;packet[2]=6.0f;ORBIT_SPAWN(packet,1680.0,100,50.0);}
   switch(g_battle_difficulty){
@@ -1232,11 +1227,11 @@ case 740:{
    break;
   }
   if(work_short_2<=0){work_short_2=10;dispatch_character_wave_handle(22);float packet[3];packet[1]=URAND(30)+120.0;packet[2]=3.0f;
-   if(static_cast<unsigned>(aya_random(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
+   if(static_cast<unsigned>(selector_random_roll(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,300,150.0);}
   }
   if(!work_short_3){work_short_4-=10;if(work_short_4<5)work_short_4=5;work_short_3=work_short_4;float packet[3];packet[1]=static_cast<double>(work_short_4)+static_cast<double>(work_short_4)+100.0;if(packet[1]>=180.0)packet[1]=180.0f;packet[2]=2.0f;
-   if(static_cast<unsigned>(aya_random(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
+   if(static_cast<unsigned>(selector_random_roll(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,300,150.0);}
   }
  }

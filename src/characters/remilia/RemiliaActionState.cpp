@@ -1,4 +1,5 @@
 #include "characters/remilia/RemiliaActionState.hpp"
+#include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -24,12 +25,12 @@ __forceinline void Remilia::dash_dust(bool reverse)
 {
         double base = position_x + 50.0;
         if (reverse) {
-            emit_effect(124, static_cast<float>(base - static_cast<float>(remilia_random_u32() % 100u)),
-                   static_cast<float>(static_cast<float>(remilia_random_u32() % 200u) + position_y),
+            emit_effect(124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+                   static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
                    static_cast<unsigned char>(-facing), 1);
         } else {
-            emit_effect(124, static_cast<float>(base - static_cast<float>(remilia_random_u32() % 100u)),
-                   static_cast<float>(static_cast<float>(remilia_random_u32() % 200u) + position_y),
+            emit_effect(124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+                   static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
                    static_cast<unsigned char>(facing), 1);
         }
     }
@@ -118,7 +119,7 @@ __forceinline void Remilia::interval_clear()
 
 __forceinline void Remilia::aim800(float low, float high)
 {
-        work_float_2 = -remilia_atan(attack_state.opponent->position_y - position_y, static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<double>(facing)));
+        work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<double>(facing)));
         if (work_float_2 < static_cast<double>(low)) work_float_2 = low;
         if (work_float_2 > high) work_float_2 = high;
     }
@@ -134,7 +135,7 @@ __forceinline void Remilia::charge(int xoff, double y)
 __forceinline void Remilia::fan800(int count, int random_range, double bias, double speed, int x, double y)
 {
         float p[3];
-        for (int n = 0; n < count; ++n) { p[0] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(random_range))) + (work_float_2 - bias)); p[1] = static_cast<float>(n + speed); p[2] = 0.0f; spawn_offset(800, x, y, p, 3); }
+        for (int n = 0; n < count; ++n) { p[0] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(random_range)))) + (work_float_2 - bias)); p[1] = static_cast<float>(n + speed); p[2] = 0.0f; spawn_offset(800, x, y, p, 3); }
     }
 
 __forceinline void Remilia::shot800(float low, float high, int count, int range, double bias, double speed, int x, double y, bool air)
@@ -172,7 +173,7 @@ __forceinline void Remilia::start801(int x, double y, float angle)
 __forceinline void Remilia::ring810()
 {
         float p[3]; p[2] = 0.0f; p[1] = 30.0f;
-        for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(25))) + n * 45.0); signed char layer = static_cast<signed char>(2 * (remilia_sine(p[0]) >= 0.0) - 1); spawn_owned_object_via_manager(810, position_x, position_y, facing, layer, reinterpret_cast<const unsigned *>(p), 3); }
+        for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(25)))) + n * 45.0); signed char layer = static_cast<signed char>(2 * (lookup_orientation_sine_quantized_abs(p[0]) >= 0.0) - 1); spawn_owned_object_via_manager(810, position_x, position_y, facing, layer, reinterpret_cast<const unsigned *>(p), 3); }
     }
 
 __forceinline void Remilia::packet811(float mode)
@@ -213,16 +214,16 @@ __forceinline void Remilia::fan817(double offset, bool charged)
             for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
                 p[0] = offset == 0.0 ? static_cast<float>(work_float_2 - n * 6.0) : static_cast<float>(work_float_2 - n * 6.0 - offset); p[1] = 35.0f; p[2] = 0.0f;
                 spawn_owned_object_via_manager(817,
-                    static_cast<float>((remilia_cosine(-p[0]) * 200.0 - 120.0) * facing + position_x),
-                    static_cast<float>(remilia_sine(-p[0]) * 200.0 + position_y + 100.0),
+                    static_cast<float>((lookup_orientation_cosine_quantized_abs(-p[0]) * 200.0 - 120.0) * facing + position_x),
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 200.0 + position_y + 100.0),
                     facing, 1, reinterpret_cast<const unsigned *>(p), 4);
             }
         } else {
             for (float n = 0.0f; n < skill_levels[9] + 1; n = static_cast<float>(n + 1.0)) {
                 p[0] = offset == 0.0 ? static_cast<float>(work_float_2 - n * 6.0) : static_cast<float>(work_float_2 - n * 6.0 - offset); p[1] = 35.0f; p[2] = 0.0f;
                 spawn_owned_object_via_manager(817,
-                    static_cast<float>((remilia_cosine(-p[0]) * 200.0 - 120.0) * facing + position_x),
-                    static_cast<float>(remilia_sine(-p[0]) * 200.0 + position_y + 100.0),
+                    static_cast<float>((lookup_orientation_cosine_quantized_abs(-p[0]) * 200.0 - 120.0) * facing + position_x),
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 200.0 + position_y + 100.0),
                     facing, 1, reinterpret_cast<const unsigned *>(p), 4);
             }
         }
@@ -256,7 +257,7 @@ __forceinline void Remilia::diving826(float vx)
                 float p[3] = {0.0f, 0.0f, 0.0f}; spawn_owned_object_via_manager(826, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(p), 3);
                 p[1] = 15.0f; p[2] = 1.0f;
                 for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
-                    p[0] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(30))) + (n * 60.0 + 30.0));
+                    p[0] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))) + (n * 60.0 + 30.0));
                     if (p[0] >= 0.0f && p[0] <= 180.0f) spawn_owned_object_via_manager(826, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(p), 3);
                     else spawn_owned_object_via_manager(826, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(p), 3);
                 }
@@ -302,29 +303,29 @@ __forceinline void Remilia::contact_interval()
 
 __forceinline void Remilia::aim_unbounded()
 {
-        work_float_2 = -remilia_atan(attack_state.opponent->position_y - position_y, static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<double>(facing)));
+        work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<double>(facing)));
     }
 
 __forceinline void Remilia::random902(int range)
 {
         dispatch_character_wave_handle(58);
-        float p[3]; p[0] = static_cast<float>(remilia_random(360)); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(range))) * static_cast<double>(0.1f) + 4.0); p[2] = 0.0f; spawn_offset(902, 30, 90.0, p, 3);
+        float p[3]; p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360))); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(range)))) * static_cast<double>(0.1f) + 4.0); p[2] = 0.0f; spawn_offset(902, 30, 90.0, p, 3);
     }
 
 __forceinline void Remilia::ring902(float *p, int count)
 {
         for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) {
-            p[0] = static_cast<float>(remilia_random(360)); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(12))) + 18.0); p[2] = 1.0f;
+            p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360))); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(12)))) + 18.0); p[2] = 1.0f;
             spawn_owned_object_via_manager(902,
-                static_cast<float>(remilia_cosine(static_cast<float>(180.0 - p[0])) * (p[1] * 60.0) * facing + position_x),
-                static_cast<float>(remilia_sine(static_cast<float>(180.0 - p[0])) * (p[1] * 60.0) + (static_cast<double>(position_y) + 100.0)),
+                static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0 - p[0])) * (p[1] * 60.0) * facing + position_x),
+                static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0 - p[0])) * (p[1] * 60.0) + (static_cast<double>(position_y) + 100.0)),
                 facing, 1, reinterpret_cast<const unsigned *>(p), 3);
         }
     }
 
 __forceinline void Remilia::burst902(float *p, int count, double bias)
 {
-        for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(remilia_random(360)); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(10))) + bias); p[2] = 5.0f; spawn_offset(902, 0, 100.0, p, 3); }
+        for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360))); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))) + bias); p[2] = 5.0f; spawn_offset(902, 0, 100.0, p, 3); }
     }
 
 __forceinline void Remilia::teleport902(float vx, float vy)
@@ -351,7 +352,7 @@ __forceinline void Remilia::teleport902(float vx, float vy)
                 p[0] = 0.0f; p[1] = 0.0f; p[2] = 2.0f;
                 spawn_offset(902, 0, 100.0, p, 3); spawn_offset(902, 0, 100.0, p, 3); spawn_offset(902, 0, 100.0, p, 3);
                 p[2] = 4.0f; spawn_offset(902, 0, 100.0, p, 3); p[2] = 3.0f;
-                for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(remilia_random(360)); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(22))) + 8.0); spawn_offset(902, 0, 100.0, p, 3); }
+                for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360))); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(22)))) + 8.0); spawn_offset(902, 0, 100.0, p, 3); }
                 select_sequence(4); return;
             }
         }
@@ -366,13 +367,13 @@ __forceinline void Remilia::spell_finish()
 
 __forceinline void Remilia::ring903(float *p, int count, double step)
 {
-        float angle = static_cast<float>(remilia_random(360));
+        float angle = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(n * step + angle); p[1] = 0.0f; p[2] = 0.0f; spawn_offset(903, 0, 230.0, p, 3); }
     }
 
 __forceinline void Remilia::burst903(float *p, int count, double bias)
 {
-        for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(remilia_random(360)); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(40))) * static_cast<double>(0.1f) + bias); p[2] = 3.0f; spawn_offset(903, 0, 230.0, p, 3); }
+        for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360))); p[1] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) * static_cast<double>(0.1f) + bias); p[2] = 3.0f; spawn_offset(903, 0, 230.0, p, 3); }
     }
 
 void Remilia::update_slot_28() {
@@ -484,8 +485,8 @@ case 214:
     if(sequence_index==3 || sequence_index==4)velocity_y-=acceleration_y;
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){position_y=stage_surface_height_at_x(this);velocity_y=0.0f;if(sequence_index==1 || sequence_index==2){reset_action_scratch();set_action(215);}else{set_action(10);zero_velocity_acceleration();}return;}
     if(advance_frame_and_dispatch()){set_action(9);return;}if(entry(4)){set_action(9);return;}
-    if(entry(1)){if(!weather)consume_spirit(100,45);else consume_spirit(200,45);dispatch_indexed_event_member(31);work_short_2=static_cast<short>(work_short_1-static_cast<int>(work_float_1));velocity_x=static_cast<float>(remilia_cosine(work_float_1)*work_float_0);velocity_y=static_cast<float>(remilia_sine(work_float_1)*work_float_0);rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-work_float_1);if(velocity_x<0.0f && sequence_index==1)select_sequence(2);return;}
-    if((sequence_index==1 || sequence_index==2) && !frame_timer && frame_index==7){reset_action_scratch();velocity_x=static_cast<float>(remilia_cosine(work_float_1)*4.0);velocity_y=static_cast<float>(remilia_sine(work_float_1)*4.0);face_opponent_and_flip_horizontal_velocity();}
+    if(entry(1)){if(!weather)consume_spirit(100,45);else consume_spirit(200,45);dispatch_indexed_event_member(31);work_short_2=static_cast<short>(work_short_1-static_cast<int>(work_float_1));velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0);velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0);rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-work_float_1);if(velocity_x<0.0f && sequence_index==1)select_sequence(2);return;}
+    if((sequence_index==1 || sequence_index==2) && !frame_timer && frame_index==7){reset_action_scratch();velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*4.0);velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*4.0);face_opponent_and_flip_horizontal_velocity();}
     if(entry(2)){reset_action_scratch();select_sequence(3);}else if(entry(3))reset_action_scratch();return;
 
 case 215:
@@ -591,7 +592,7 @@ case 325:
 case 400:
     resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;if(advance_frame_and_dispatch())set_action(0);if(entry(1)){set_action(0);return;}
     if(!sequence_index){if(!frame_timer && frame_index==2 && work_flag_0==1){charge(-22,96.0);return;}
-        if(!frame_timer && frame_index==5){attack_state.collision_result=1;aim800(-5.0f,5.0f);consume_spirit(200,45);charge_card_gauge(30);dispatch_character_wave_handle(0);float p[3];for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(20)))+(work_float_2-10.0));p[1]=static_cast<float>(n+15.0);p[2]=0.0f;spawn_offset(800,70,108.0,p,3);}}}
+        if(!frame_timer && frame_index==5){attack_state.collision_result=1;aim800(-5.0f,5.0f);consume_spirit(200,45);charge_card_gauge(30);dispatch_character_wave_handle(0);float p[3];for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(20))))+(work_float_2-10.0));p[1]=static_cast<float>(n+15.0);p[2]=0.0f;spawn_offset(800,70,108.0,p,3);}}}
     if(sequence_index==1 && !frame_timer && frame_index==4)shot800(-5.0f,5.0f,10,30,15.0,10.0,70,108.0,false);return;
 case 401:
     resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;if(advance_frame_and_dispatch())set_action(0);if(entry(1)){set_action(0);return;}
@@ -746,10 +747,10 @@ case 566:diving826(40.0f);return;
 
 case 599:
     if(work_short_0>0 && frame_index<7 && work_short_0<12){
-        work_short_2=static_cast<short>(remilia_random_u32()%35u);
-        float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(remilia_random_u32()%5u+10)),0.0f};
+        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
+        float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(807,static_cast<float>(20*facing*(work_short_0+1)+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
-        p[0]=static_cast<float>(remilia_random_u32()%360u);p[1]=0.0f;p[2]=1.0f;
+        p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         spawn_owned_object_via_manager(801,static_cast<float>(20*facing*(work_short_0+1)+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         if(work_short_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++work_short_0;
     }
@@ -769,7 +770,7 @@ case 601:
 case 602:
     if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();
     if(sequence_index<=3){publish_texture_state(6,2);if(sequence_index==3 && ++work_short_0>=30){acceleration_y=0.5f;next_sequence_block();velocity_y=static_cast<float>(velocity_y*0.5);velocity_x=static_cast<float>(0.5*velocity_x);return;}}
-    if(sequence_index==2 || sequence_index==3){float p[3]={0.0f,0.0f,static_cast<float>(remilia_random(2))};spawn_offset(852,75,145.0,p,3);}
+    if(sequence_index==2 || sequence_index==3){float p[3]={0.0f,0.0f,static_cast<float>(static_cast<unsigned>(selector_random_roll(2)))};spawn_offset(852,75,145.0,p,3);}
     if(sequence_index==4 || sequence_index==5){velocity_x=static_cast<float>(velocity_x-static_cast<double>(0.2f));if(velocity_x<2.0f)velocity_x=2.0f;velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);select_sequence(6);return;}}
     contact_interval();if(advance_frame_and_dispatch())set_action(0);
     if(!sequence_index && !frame_timer && frame_index==3)spell_flash(-53,76.0,2);
@@ -778,7 +779,7 @@ case 603:
     if(sequence_index==6)resolve_stage_surface_landing_transition();publish_texture_state(6,2);
     if(sequence_index==2){
         if(!(sequence_time%7)){float p[3]={0.0f,0.0f,6.0f};
-            spawn_owned_object_via_manager(853,static_cast<float>((position_x+400.0)-static_cast<double>(static_cast<float>(remilia_random(800)))),static_cast<float>((stage_surface_height_at_x(this)+50.0)-static_cast<double>(static_cast<float>(remilia_random(100)))),facing,1,reinterpret_cast<const unsigned *>(p),3);}
+            spawn_owned_object_via_manager(853,static_cast<float>((position_x+400.0)-static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(800))))),static_cast<float>((stage_surface_height_at_x(this)+50.0)-static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))))),facing,1,reinterpret_cast<const unsigned *>(p),3);}
         if(sequence_time>=120){next_sequence_block();return;}
     }
     if(sequence_index==3 && sequence_time>=24){next_sequence_block();acceleration_y=0.4f;return;}
@@ -796,7 +797,7 @@ case 604:
 case 605:
     if(!sequence_index || sequence_index==4)resolve_stage_surface_landing_transition();
     if(sequence_index<=1){publish_texture_state(6,2);if(sequence_index==1 && ++work_short_0>=45){acceleration_y=0.5f;next_sequence_block();velocity_y=static_cast<float>(velocity_y*0.5);velocity_x=static_cast<float>(0.5*velocity_x);return;}}
-    if(sequence_index==1){float p[3]={0.0f,0.0f,static_cast<float>(remilia_random(2))};spawn_offset(855,90,125.0,p,3);}
+    if(sequence_index==1){float p[3]={0.0f,0.0f,static_cast<float>(static_cast<unsigned>(selector_random_roll(2)))};spawn_offset(855,90,125.0,p,3);}
     if(sequence_index==2 || sequence_index==3){velocity_x=static_cast<float>(velocity_x-static_cast<double>(0.2f));if(velocity_x<2.0f)velocity_x=2.0f;velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);select_sequence(4);return;}}
     contact_interval();if(advance_frame_and_dispatch())set_action(0);
     if(!sequence_index && !frame_timer && frame_index==3)spell_flash(-53,76.0,5);
@@ -809,7 +810,7 @@ case 606:
     if(sequence_index==1 || sequence_index==2)velocity_y-=acceleration_y;
     if(sequence_index==2){if(classify_fighter_x_boundary()){velocity_x=0.0f;velocity_y=0.0f;acceleration_y=0.0f;next_sequence_block();return;}if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){zero_velocity_acceleration();select_sequence(5);position_y=stage_surface_height_at_x(this);return;}}
     if(sequence_index==3 && !frame_timer && frame_index==3)spell_flash(-53,76.0,3);
-    if(sequence_index==4){float p[3]={0.0f,0.0f,static_cast<float>(remilia_random(2))};spawn_offset(856,90,125.0,p,3);
+    if(sequence_index==4){float p[3]={0.0f,0.0f,static_cast<float>(static_cast<unsigned>(selector_random_roll(2)))};spawn_offset(856,90,125.0,p,3);
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){reset_action_scratch();position_y=stage_surface_height_at_x(this);velocity_y=0.0f;next_sequence_block();}}
     if(sequence_index==5)decelerate(5.0,false);return;
 case 607:
@@ -889,7 +890,7 @@ case 720:
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){
             next_sequence_block();publish_battle_layout_scalar(8.0f);dispatch_character_wave_handle(57);position_y=stage_surface_height_at_x(this);velocity_x=-15.0f;velocity_y=15.0f;acceleration_y=0.4f;
             float p[3]={0.0f,0.0f,0.0f};spawn_owned_object_via_manager(901,position_x,position_y,static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);p[1]=25.0f;p[2]=1.0f;
-            for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(30)))+(n*45.0+30.0));
+            for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30))))+(n*45.0+30.0));
                 if(p[0]>=0.0f && p[0]<=180.0f)spawn_owned_object_via_manager(901,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);else spawn_owned_object_via_manager(901,position_x,position_y,static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);}
             p[0]=0.0f;p[1]=35.0f;p[2]=4.0f;
             spawn_owned_object_via_manager(901,static_cast<float>(50*facing+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
@@ -911,7 +912,7 @@ case 720:
     if(advance_frame_and_dispatch())set_action(700);if(entry(1)){dispatch_character_wave_handle(13);velocity_x=0.0f;velocity_y=40.0f;}return;
 case 721:
     if(sequence_index==7)resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(700);
-    if(entry(1)){work_short_0=1;velocity_x=-30.0f;velocity_y=static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(12)))+10.0);acceleration_y=0.3f;dispatch_character_wave_handle(13);}
+    if(entry(1)){work_short_0=1;velocity_x=-30.0f;velocity_y=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(12))))+10.0);acceleration_y=0.3f;dispatch_character_wave_handle(13);}
     if(entry(4)){aim800(10.0f,70.0f);work_float_2=0.0f;set_velocity_polar(0.0f,50.0f);center_x=0.0f;center_y=80.0f;rotation_z=work_float_2;dispatch_character_wave_handle(14);
         float p[3]={rotation_z,0.0f,9.0f};spawn_owned_object_via_manager(901,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);return;}
     if(sequence_index==1 || sequence_index==2)velocity_y-=acceleration_y;
@@ -955,8 +956,8 @@ case 741:
             float p[3];
             if(!work_short_1){dispatch_character_wave_handle(61);p[0]=0.0f;p[1]=0.0f;p[2]=7.0f;spawn_offset(903,0,230.0,p,3);}
             if(!(sequence_time%6)){
-                p[0]=static_cast<float>(remilia_random(360));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(remilia_random(600)))+100.0);p[2]=5.0f;
-                spawn_owned_object_via_manager(903,static_cast<float>(remilia_cosine(-p[0])*p[1]*facing+position_x),static_cast<float>(remilia_sine(-p[0])*p[1]+(static_cast<double>(position_y)+230.0)),facing,1,reinterpret_cast<const unsigned *>(p),3);
+                p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(600))))+100.0);p[2]=5.0f;
+                spawn_owned_object_via_manager(903,static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0])*p[1]*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0])*p[1]+(static_cast<double>(position_y)+230.0)),facing,1,reinterpret_cast<const unsigned *>(p),3);
             }
             switch(g_battle_difficulty){
             case 3:if(!work_short_1)ring903(p,12,30.0);if(work_short_1>=90){work_short_1=0;work_short_0=2;}else ++work_short_1;break;

@@ -1771,3 +1771,21 @@ gone. Alice's action state keeps its scratch view until it is folded.
 
 Oracles: 46 affected units replay exact. In the game only Sakuya's object
 update (the root that now calls the inline method) changed.
+
+### Engine math helpers have one declaration — 2026-12-19
+
+Eleven action states declared their own names for the engine's angle and
+random helpers (`aya_atan`, `komachi_random`, `suika_sine_int`, ...),
+each bound to the real function in the game link. `engine/BattleMath.hpp`
+now declares the helpers at 0x00406330..0x004067D0 once, and the action
+states call them by name; Tenshi's BGM and fade calls use
+`set_bgm_volume`, `start_scene_fade_in/out` and `play_bgm`. Where an
+alias returned `unsigned` for `selector_random_roll` (all but Aya's and
+Sakuya's), the call is cast to `unsigned`, which keeps the unsigned
+arithmetic the targets compile. 72 bindings are gone.
+
+Oracles: 11 affected units replay exact. In the game, LTCG now sees the
+helpers' callers directly: `absolute_scalar_float`,
+`lookup_orientation_tangent`, `set_bgm_volume` and `start_scene_fade_out`
+changed convention or were inlined, so the 18 roots that call them
+changed too; no other body changed.

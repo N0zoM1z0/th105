@@ -1,4 +1,5 @@
 #include "characters/komachi/KomachiActionState.hpp"
+#include "engine/BattleMath.hpp"
 #include "battle/GlobalBattlePairState.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -31,8 +32,8 @@ __forceinline void Komachi::reset_action_scratch()
 __forceinline void Komachi::dash_dust(bool reverse)
 {
         emit_effect(124,
-               static_cast<float>(position_x + 50.0 - static_cast<float>(komachi_random_u32()%100u)),
-               static_cast<float>(static_cast<float>(komachi_random_u32()%200u)+position_y),
+               static_cast<float>(position_x + 50.0 - static_cast<float>(mt19937_next_u32()%100u)),
+               static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),
                reverse?static_cast<unsigned char>(-facing):ufacing(),1);
     }
 
@@ -154,7 +155,7 @@ __forceinline void Komachi::ring817()
 {
         dispatch_indexed_event_member(29);
         for(int angle=0;angle<360;angle+=45){
-            float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0)),10.0f,2.0f};
+            float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0)),10.0f,2.0f};
             spawn_ring817(p,228);
         }
     }
@@ -169,7 +170,7 @@ __forceinline void Komachi::spawn_offset(int object,int xoff,double height,float
 __forceinline void Komachi::aim(float low,float high)
 {
         float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(facing));
-        work_float_2=-komachi_atan(peer()->position_y-position_y,dx);
+        work_float_2=-atan2_degrees(peer()->position_y-position_y,dx);
         if(work_float_2<low)work_float_2=low;if(work_float_2>high)work_float_2=high;
     }
 
@@ -206,13 +207,13 @@ __forceinline void Komachi::emit801(float *p,double xoff,double yoff)
 {
         if(xoff==0.0) {
             spawn_owned_object_via_manager(801,
-                  static_cast<float>(komachi_cosine(-p[0])*150.0*facing+position_x),
-                  static_cast<float>(komachi_sine(-p[0])*150.0+position_y+yoff),
+                  static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0])*150.0*facing+position_x),
+                  static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0])*150.0+position_y+yoff),
                   static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         } else {
             spawn_owned_object_via_manager(801,
-                  static_cast<float>((komachi_cosine(-p[0])*150.0+xoff)*facing+position_x),
-                  static_cast<float>(komachi_sine(-p[0])*150.0+position_y+yoff),
+                  static_cast<float>((lookup_orientation_cosine_quantized_abs(-p[0])*150.0+xoff)*facing+position_x),
+                  static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0])*150.0+position_y+yoff),
                   static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
     }
@@ -246,7 +247,7 @@ __forceinline void Komachi::stream815(double speed)
         if(work_short_0==1){
             int limit=5;if(skill_levels[1]>=2)limit=6;if(skill_levels[1]>=4)limit=8;
             if(work_short_1<limit){
-                if(!(work_short_2%3)){float p[3];p[0]=static_cast<float>(-80.0-static_cast<double>(static_cast<float>(komachi_random(20))));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(50)))*static_cast<double>(0.1f)+speed);p[2]=0.0f;
+                if(!(work_short_2%3)){float p[3];p[0]=static_cast<float>(-80.0-static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(20)))));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(50))))*static_cast<double>(0.1f)+speed);p[2]=0.0f;
                     spawn_owned_object_via_manager(815,static_cast<float>(113*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);++work_short_1;}
                 ++work_short_2;
             }
@@ -258,9 +259,9 @@ __forceinline void Komachi::stream815(double speed)
 __forceinline bool Komachi::sweep817(float mode,double speed,int timeout)
 {
         if(attack_state.remaining_hits>0 && attack_state.collision_result && ++work_short_0>=5){attack_state.collision_result=0;work_short_0=0;}
-        if(!(sequence_time%5)){dispatch_character_wave_handle(29);float p[3]={mode,static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(5)))+speed),0.0f};spawn_offset(817,120,140.0,p,3);}
+        if(!(sequence_time%5)){dispatch_character_wave_handle(29);float p[3]={mode,static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(5))))+speed),0.0f};spawn_offset(817,120,140.0,p,3);}
         if(!(sequence_time%15)){
-            for(int angle=0;angle<360;angle+=60){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(30)))+(static_cast<double>(angle)+30.0)),10.0f,2.0f};
+            for(int angle=0;angle<360;angle+=60){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30))))+(static_cast<double>(angle)+30.0)),10.0f,2.0f};
                 spawn_ring817(p,120);}
         }
         if(sequence_time>=timeout){next_sequence_block();return true;}return false;
@@ -304,7 +305,7 @@ __forceinline void Komachi::movement822(unsigned &control,unsigned &alternate,bo
         if(!sequence_index && frame_index>=4){accelerate822();publish822();}
         if(sequence_index==1){
             accelerate822();
-            if(!(sequence_time%3)){float p[3]={static_cast<float>(komachi_random(360)),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(150)))+250.0),0.0f};spawn_owned_object_via_manager(822,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);}
+            if(!(sequence_time%3)){float p[3]={static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(150))))+250.0),0.0f};spawn_owned_object_via_manager(822,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);}
             publish822();
             if(sequence_time>=10){
                 if(!work_flag_0 || sequence_time>=90){if(clear_first){attack_state.collision_result=0;next_sequence_block();}else{next_sequence_block();attack_state.collision_result=0;}return;}
@@ -316,7 +317,7 @@ __forceinline void Komachi::movement822(unsigned &control,unsigned &alternate,bo
         if(entry(1)){dispatch_character_wave_handle(20);attack_state.collision_result=1;}if(entry(3))set_action(0);
         if(!sequence_index && !frame_timer && frame_index==5){consume_spirit(200,120);charge_card_gauge(50);}
         if(sequence_index==2 && !frame_timer && frame_index==3){dispatch_character_wave_handle(16);
-            for(int angle=0;angle<360;angle+=60){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(30)))+(static_cast<double>(angle)+30.0)),10.0f,2.0f};spawn_ring817(p,120);}
+            for(int angle=0;angle<360;angle+=60){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30))))+(static_cast<double>(angle)+30.0)),10.0f,2.0f};spawn_ring817(p,120);}
         }
     }
 
@@ -345,13 +346,13 @@ __forceinline void Komachi::ground825(unsigned &control)
 __forceinline void Komachi::aim_short()
 {
         float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(facing));
-        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(komachi_atan(peer()->position_y-position_y,dx))));
+        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
         if(work_short_2<-10)work_short_2=-10;if(work_short_2>10)work_short_2=10;
     }
 
 __forceinline void Komachi::burst808()
 {
-        float p[3];p[0]=static_cast<float>(static_cast<double>(work_short_2)+30.0-static_cast<double>(static_cast<float>(komachi_random_u32()%60u)));p[1]=15.0f;p[2]=static_cast<float>(komachi_random(4));spawn_offset(808,44,85.0,p,3);
+        float p[3];p[0]=static_cast<float>(static_cast<double>(work_short_2)+30.0-static_cast<double>(static_cast<float>(mt19937_next_u32()%60u)));p[1]=15.0f;p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));spawn_offset(808,44,85.0,p,3);
     }
 
 __forceinline void Komachi::ground827(unsigned &control)
@@ -378,13 +379,13 @@ __forceinline void Komachi::spell_flash(int xoff,double height,int outcome)
 
 __forceinline void Komachi::ring817_at(float *p,int xoff)
 {
-        for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+        for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
             spawn_ring817(p,xoff);}
     }
 
 __forceinline void Komachi::spell_ground_particles(int object,int random_range,double bias,double speed,float mode)
 {
-        float p[3];p[0]=static_cast<float>(bias-static_cast<double>(static_cast<float>(komachi_random(random_range))));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(5)))+speed);p[2]=mode;
+        float p[3];p[0]=static_cast<float>(bias-static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(random_range)))));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(5))))+speed);p[2]=mode;
         spawn_owned_object_via_manager(object,static_cast<float>(80*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
     }
 
@@ -603,8 +604,8 @@ case 214:
         if(work_short_2>180)work_short_2-=360;if(work_short_2<-180)work_short_2+=360;
         if(work_short_2>0){if(!weather)work_float_1=static_cast<float>(work_float_1+1.5);else work_float_1=static_cast<float>(work_float_1+0.5);}
         if(work_short_2<0){if(!weather)work_float_1=static_cast<float>(work_float_1-1.5);else work_float_1=static_cast<float>(work_float_1-0.5);}
-        velocity_x=static_cast<float>(komachi_cosine(work_float_1)*work_float_0);
-        velocity_y=static_cast<float>(komachi_sine(work_float_1)*work_float_0);
+        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0);
+        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.3f));if(work_float_0>12.0f)work_float_0=12.0f;
         if(!weather)consume_spirit(5,1);else consume_spirit(10,1);
@@ -615,8 +616,8 @@ case 214:
         if(velocity_x>=0.0f && sequence_index==4)select_sequence(2);
         if(sequence_time%5==1){
             emit_effect(125,
-                   static_cast<float>(komachi_cosine(work_float_1)*100.0*facing+position_x),
-                   static_cast<float>(komachi_sine(work_float_1)*100.0+position_y+100.0),
+                   static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*100.0*facing+position_x),
+                   static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*100.0+position_y+100.0),
                    static_cast<unsigned char>(facing),1);
         }
         if((!input_d && work_short_3>10) || spirit<=0){
@@ -765,8 +766,8 @@ case 412:
     if(!sequence_index && !frame_timer && frame_index==13){
         charge_card_gauge(50);field_7a8=10;consume_spirit(200,60);dispatch_character_wave_handle(15);
         float p[3]={0.0f,85.0f,4.0f};spawn_owned_object_via_manager(801,static_cast<float>(84*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
-        p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(80)))-40.0);p[1]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(80)))-40.0);spawn_owned_object_via_manager(801,static_cast<float>(84*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
-        p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(80)))-40.0);p[1]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(80)))-40.0);spawn_owned_object_via_manager(801,static_cast<float>(84*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
+        p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(80))))-40.0);p[1]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(80))))-40.0);spawn_owned_object_via_manager(801,static_cast<float>(84*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
+        p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(80))))-40.0);p[1]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(80))))-40.0);spawn_owned_object_via_manager(801,static_cast<float>(84*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
     }return;
 case 414:
     if(sequence_index==2)resolve_stage_surface_landing_transition();velocity_y-=acceleration_y;
@@ -850,12 +851,12 @@ case 540:{
             p[1]=1.0f;spawn_owned_object_via_manager(820,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
             if(skill_levels[2]!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(p[0]>=0.0f && p[0]<=180.0f)spawn_owned_object_via_manager(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);}
             }
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(!(p[0]>=0.0f && p[0]<=180.0f))spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);}
             }
@@ -876,12 +877,12 @@ case 541:{
             p[1]=0.0f;p[2]=2.0f;spawn_offset(820,0,100.0,p,3);
             p[1]=1.0f;spawn_owned_object_via_manager(820,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(p[0]>=0.0f && p[0]<=180.0f)spawn_owned_object_via_manager(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);}
             }
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(!(p[0]>=0.0f && p[0]<=180.0f))spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);}
             }
@@ -890,8 +891,8 @@ case 541:{
                 for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
                     float angle=static_cast<float>(-n*60.0);
                     spawn_owned_object_via_manager(820,
-                          static_cast<float>(komachi_cosine(angle)*200.0*facing+position_x),
-                          static_cast<float>(komachi_sine(angle)*200.0+(static_cast<double>(position_y)+100.0)),
+                          static_cast<float>(lookup_orientation_cosine_quantized_abs(angle)*200.0*facing+position_x),
+                          static_cast<float>(lookup_orientation_sine_quantized_abs(angle)*200.0+(static_cast<double>(position_y)+100.0)),
                           static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(ring),3);
                 }
             }else{peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
@@ -912,12 +913,12 @@ case 542:{
             p[1]=0.0f;p[2]=2.0f;spawn_offset(820,0,100.0,p,3);
             p[1]=1.0f;spawn_owned_object_via_manager(820,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(p[0]>=0.0f && p[0]<=180.0f)spawn_owned_object_via_manager(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);}
             }
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(!(p[0]>=0.0f && p[0]<=180.0f))spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);}
             }
@@ -939,12 +940,12 @@ case 543:{
             p[1]=0.0f;p[2]=2.0f;spawn_offset(820,0,100.0,p,3);
             p[1]=1.0f;spawn_owned_object_via_manager(820,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(p[0]>=0.0f && p[0]<=180.0f)spawn_owned_object_via_manager(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);}
             }
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(!(p[0]>=0.0f && p[0]<=180.0f))spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);}
             }
@@ -953,8 +954,8 @@ case 543:{
                 for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
                     float angle=static_cast<float>(-n*60.0);
                     spawn_owned_object_via_manager(820,
-                          static_cast<float>(komachi_cosine(angle)*200.0*facing+position_x),
-                          static_cast<float>(komachi_sine(angle)*200.0+(static_cast<double>(position_y)+100.0)),
+                          static_cast<float>(lookup_orientation_cosine_quantized_abs(angle)*200.0*facing+position_x),
+                          static_cast<float>(lookup_orientation_sine_quantized_abs(angle)*200.0+(static_cast<double>(position_y)+100.0)),
                           static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(ring),3);
                 }
             }else{peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
@@ -1002,10 +1003,10 @@ case 567:{
 
 case 599:
     if(work_short_0>0 && frame_index<7 && work_short_0<12){
-        work_short_2=static_cast<short>(komachi_random_u32()%35u);
-        float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(komachi_random_u32()%5u+10)),0.0f};
+        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
+        float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(807,static_cast<float>(20*signed_facing()*(work_short_0+1)+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
-        p[0]=static_cast<float>(komachi_random_u32()%360u);p[1]=0.0f;p[2]=1.0f;
+        p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         spawn_owned_object_via_manager(801,static_cast<float>(20*signed_facing()*(work_short_0+1)+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
         if(work_short_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++work_short_0;
     }
@@ -1045,9 +1046,9 @@ case 603:
     if(sequence_index==1){
         velocity_x=static_cast<float>(velocity_x+static_cast<double>(0.1f));if(velocity_x>4.0f)velocity_x=3.0f;
         if(!(sequence_time%2))spell_ground_particles(853,90,-45.0,5.0,3.0f);
-        if(!(sequence_time%4) && sequence_time<=120){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(12)))+6.0),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(8)))+2.0),0.0f};
-            if(facing==1)spawn_owned_object_via_manager(853,static_cast<float>(g_global_battle_setup_state.viewport_left-50.0),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(300)))+(static_cast<double>(position_y)+20.0)),1,1,reinterpret_cast<const unsigned *>(p),3);
-            else spawn_owned_object_via_manager(853,static_cast<float>(g_global_battle_setup_state.viewport_right+50.0),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(300)))+(static_cast<double>(position_y)+20.0)),facing,1,reinterpret_cast<const unsigned *>(p),3);}
+        if(!(sequence_time%4) && sequence_time<=120){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(12))))+6.0),static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))))+2.0),0.0f};
+            if(facing==1)spawn_owned_object_via_manager(853,static_cast<float>(g_global_battle_setup_state.viewport_left-50.0),static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300))))+(static_cast<double>(position_y)+20.0)),1,1,reinterpret_cast<const unsigned *>(p),3);
+            else spawn_owned_object_via_manager(853,static_cast<float>(g_global_battle_setup_state.viewport_right+50.0),static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300))))+(static_cast<double>(position_y)+20.0)),facing,1,reinterpret_cast<const unsigned *>(p),3);}
         if(sequence_time>=150){next_sequence_block();return;}
     }
     if(sequence_index==2 && frame_index<=1){decelerate(static_cast<double>(0.1f),false);spell_ground_particles(853,60,-10.0,10.0,3.0f);}
@@ -1070,9 +1071,9 @@ case 604:
             Character *other=peer();work_float_0=static_cast<float>(other->attack_state.health);work_float_1=static_cast<float>(attack_state.health);other->attack_state.health=static_cast<short>(static_cast<int>(work_float_1));attack_state.health=static_cast<short>(static_cast<int>(work_float_0));
             publish_battle_layout_scalar(3.0f);float p[3];ring817_at(p,120);
             p[0]=0.0f;p[1]=0.0f;p[2]=5.0f;spawn_owned_object_via_manager(854,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
-            for(int n=6;n;--n){p[0]=static_cast<float>(komachi_random(360));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(75)))*static_cast<double>(0.1f)+10.0);p[2]=4.0f;spawn_owned_object_via_manager(854,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,reinterpret_cast<const unsigned *>(p),3);}
+            for(int n=6;n;--n){p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(75))))*static_cast<double>(0.1f)+10.0);p[2]=4.0f;spawn_owned_object_via_manager(854,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,reinterpret_cast<const unsigned *>(p),3);}
             p[0]=0.0f;p[1]=0.0f;p[2]=5.0f;spawn_offset(854,0,100.0,p,3);
-            for(int n=6;n;--n){p[0]=static_cast<float>(komachi_random(360));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(75)))*static_cast<double>(0.1f)+10.0);p[2]=4.0f;spawn_owned_object_via_manager(854,position_x,position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);}
+            for(int n=6;n;--n){p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));p[1]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(75))))*static_cast<double>(0.1f)+10.0);p[2]=4.0f;spawn_owned_object_via_manager(854,position_x,position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);}
             dispatch_character_wave_handle(56);work_short_0=2;work_short_1=0;
         }
         if(work_short_0==2 && ++work_short_1>=30){peer()->attack_state.hit_velocity_x=5.0f;peer()->attack_state.hit_velocity_y=10.0f;peer()->set_action(71);next_sequence_block();}
@@ -1103,12 +1104,12 @@ case 710:
         if(sequence_time>=120)next_sequence_block();
         if(!(sequence_time%work_short_3)){
             dispatch_character_wave_handle(1);float p[3]={0.0f,static_cast<float>(static_cast<double>(work_short_0)+work_short_0),0.0f};
-            work_float_2=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(150)))+50.0);
-            double x_offset=komachi_cosine(static_cast<float>(komachi_random(360)))*work_float_2;
+            work_float_2=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(150))))+50.0);
+            double x_offset=lookup_orientation_cosine_quantized_abs(static_cast<float>(static_cast<unsigned>(selector_random_roll(360))))*work_float_2;
             work_float_0=static_cast<float>(x_offset+peer()->position_x);
             if(work_float_0<-50.0f)work_float_0=-50.0f;
             if(work_float_1<-150.0f)work_float_1=-150.0f;
-            double y_offset=komachi_sine(static_cast<float>(komachi_random(360)))*work_float_2;
+            double y_offset=lookup_orientation_sine_quantized_abs(static_cast<float>(static_cast<unsigned>(selector_random_roll(360))))*work_float_2;
             work_float_1=static_cast<float>(y_offset+peer()->position_y);
             spawn_owned_object_via_manager(900,work_float_0,work_float_1,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);++work_short_0;
         }
@@ -1123,7 +1124,7 @@ case 720:
     if(sequence_index==1 && sequence_time>=120)next_sequence_block();if(advance_frame_and_dispatch())set_action(700);
     if(entry(1)){
         dispatch_character_wave_handle(19);float p[3];
-        for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+        for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
             if(!(p[0]>=0.0f && p[0]<=180.0f))spawn_owned_object_via_manager(817,position_x,position_y,ufacing(),-1,reinterpret_cast<const unsigned *>(p),3);else spawn_owned_object_via_manager(817,position_x,position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);}
         p[0]=0.0f;p[1]=10.0f;p[2]=0.0f;spawn_owned_object_via_manager(901,peer()->position_x,position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
         p[2]=4.0f;spawn_owned_object_via_manager(901,peer()->position_x,position_y,ufacing(),-1,reinterpret_cast<const unsigned *>(p),3);
@@ -1145,9 +1146,9 @@ case 730:
         set_action(700);
     if (entry(1)) {
         dispatch_character_wave_handle(12);
-        float base_angle = static_cast<float>(komachi_random(360));
+        float base_angle = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         float jitter = static_cast<float>(
-            static_cast<double>(static_cast<float>(komachi_random(20))) - 10.0);
+            static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(20)))) - 10.0);
         float coord;
         float packet[3];
         switch (g_battle_difficulty) {
@@ -1158,8 +1159,8 @@ case 730:
                 packet[1] = 6.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(902,
-                      komachi_cosine(-coord) * 500.0 * facing + attack_state.opponent->position_x,
-                      komachi_sine(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
+                      lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
+                      lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
                       static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
             }
             for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
@@ -1169,8 +1170,8 @@ case 730:
                 packet[1] = 4.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(902,
-                      komachi_cosine(-coord) * 500.0 * facing + attack_state.opponent->position_x,
-                      komachi_sine(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
+                      lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
+                      lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
                       static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
             }
             break;
@@ -1182,8 +1183,8 @@ case 730:
                 packet[1] = 5.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(902,
-                      komachi_cosine(-coord) * 500.0 * facing + attack_state.opponent->position_x,
-                      komachi_sine(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
+                      lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
+                      lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
                       static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
             }
             break;
@@ -1195,8 +1196,8 @@ case 730:
                 packet[1] = 5.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(902,
-                      komachi_cosine(-coord) * 500.0 * facing + attack_state.opponent->position_x,
-                      komachi_sine(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
+                      lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
+                      lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
                       static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
             }
             break;
@@ -1208,8 +1209,8 @@ case 730:
                 packet[1] = 5.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(902,
-                      komachi_cosine(-coord) * 500.0 * facing + attack_state.opponent->position_x,
-                      komachi_sine(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
+                      lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
+                      lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
                       static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
             }
             break;
@@ -1227,12 +1228,12 @@ case 732:
             p[1]=0.0f;p[2]=2.0f;spawn_offset(930,0,100.0,p,3);
             p[1]=1.0f;spawn_owned_object_via_manager(930,peer()->position_x,static_cast<float>(peer()->position_y+100.0),ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(p[0]>=0.0f && p[0]<=180.0f)spawn_owned_object_via_manager(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);}
             }
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
-                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(40)))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
+                for(int angle=0;angle<360;angle+=45){p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))+(static_cast<double>(angle)+30.0));p[1]=13.0f;p[2]=2.0f;
                     if(!(p[0]>=0.0f && p[0]<=180.0f))spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,ufacing(),-1,reinterpret_cast<const unsigned *>(p),3);
                     else spawn_owned_object_via_manager(817,peer()->position_x,peer()->position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);}
             }

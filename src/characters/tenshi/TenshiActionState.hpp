@@ -1,5 +1,6 @@
 #pragma once
 #include <math.h>
+#include "engine/BattleMath.hpp"
 #include <stddef.h>
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/fighter/PostSequenceTransition.hpp"
@@ -10,16 +11,6 @@ namespace th105 {
 
 struct InfoManager;
 extern InfoManager *g_info_manager;
-unsigned __cdecl tenshi_random(int);
-unsigned __cdecl tenshi_random_u32();
-float __cdecl tenshi_atan(float,float);
-float __cdecl tenshi_sine(float);
-float __cdecl tenshi_cosine(float);
-float __cdecl tenshi_square(float);
-void __cdecl tenshi_bgm_volume(int,int);
-void __cdecl tenshi_fade_in(unsigned,int);
-void __cdecl tenshi_fade_out(unsigned,int);
-void __cdecl tenshi_play_bgm(const char *);
 extern int g_battle_difficulty;
 extern int g_weather;
 extern short g_weather_timer;

@@ -1,4 +1,5 @@
 #include "characters/yuyuko/YuyukoActionState.hpp"
+#include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -29,8 +30,8 @@ __forceinline void Yuyuko::ground_face()
 __forceinline void Yuyuko::dash_dust(bool reverse)
 {
         double base=position_x+50.0;
-        emit_effect(124,static_cast<float>(base-static_cast<float>(yuyuko_random_u32()%100u)),
-               static_cast<float>(static_cast<float>(yuyuko_random_u32()%200u)+position_y),reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
+        emit_effect(124,static_cast<float>(base-static_cast<float>(mt19937_next_u32()%100u)),
+               static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
     }
 
 __forceinline void Yuyuko::dash_effects(bool reverse,double height,bool ahead)
@@ -105,7 +106,7 @@ __forceinline void Yuyuko::charge_flash(int xoff,double height)
 __forceinline void Yuyuko::aim_fan()
 {
         float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(signed_facing()));
-        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(yuyuko_atan(peer()->position_y-position_y,dx))));
+        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
         if(work_short_2<-20)work_short_2=-20;
         if(work_short_2>20)work_short_2=20;
         work_short_0=1;consume_spirit(200,45);
@@ -119,8 +120,8 @@ __forceinline void Yuyuko::fan_charge()
 
 __forceinline void Yuyuko::circle801(float *p)
 {
-        spawn_owned_object_via_manager(801,static_cast<float>(yuyuko_cosine(-p[0])*100.0*facing+position_x),
-              static_cast<float>(yuyuko_sine(p[0])*100.0+position_y+100.0),
+        spawn_owned_object_via_manager(801,static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0])*100.0*facing+position_x),
+              static_cast<float>(lookup_orientation_sine_quantized_abs(p[0])*100.0+position_y+100.0),
               static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
     }
 
@@ -148,10 +149,10 @@ __forceinline void Yuyuko::arc812_emit(float limit,double angle_scale,double spe
 {
         if(work_float_1<limit) {
             float p[4];p[0]=static_cast<float>(80.0-work_float_1*9.0);
-            p[1]=static_cast<float>(yuyuko_sine(static_cast<float>(work_float_1*angle_scale))*speed_scale+2.0);
+            p[1]=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_float_1*angle_scale))*speed_scale+2.0);
             p[2]=0.0f;p[3]=work_float_1;
-            spawn_owned_object_via_manager(812,static_cast<float>((yuyuko_cosine(-p[0])*100.0+(work_float_1*5.0-85.0))*facing+position_x),
-                  static_cast<float>(yuyuko_sine(-p[0])*40.0+(static_cast<double>(position_y)+120.0)),
+            spawn_owned_object_via_manager(812,static_cast<float>((lookup_orientation_cosine_quantized_abs(-p[0])*100.0+(work_float_1*5.0-85.0))*facing+position_x),
+                  static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0])*40.0+(static_cast<double>(position_y)+120.0)),
                   static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),4);
         }
         work_float_1=static_cast<float>(work_float_1+1.0);
@@ -171,15 +172,15 @@ __forceinline void Yuyuko::ring820(float mode)
         float p[3];int n=0;
         for(int angle=0;angle<360;++n,angle+=60) {
             p[0]=static_cast<float>(angle);p[1]=300.0f;p[2]=mode;
-            spawn_owned_object_via_manager(820,static_cast<float>((yuyuko_cosine(static_cast<float>(static_cast<float>(n)*60.0))*300.0+50.0)*facing+position_x),
-                  static_cast<float>(yuyuko_sine(static_cast<float>(static_cast<float>(n)-6.0))*300.0+(position_y+170.0)),
+            spawn_owned_object_via_manager(820,static_cast<float>((lookup_orientation_cosine_quantized_abs(static_cast<float>(static_cast<float>(n)*60.0))*300.0+50.0)*facing+position_x),
+                  static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(static_cast<float>(n)-6.0))*300.0+(position_y+170.0)),
                   static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
     }
 
 __forceinline void Yuyuko::petal826(int xoff,double height)
 {
-        float p[3]={static_cast<float>(yuyuko_random(360)),0.0f,0.0f};spawn_offset(826,xoff,height,p,3);
+        float p[3]={static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),0.0f,0.0f};spawn_offset(826,xoff,height,p,3);
     }
 
 __forceinline void Yuyuko::spell_flash(int xoff,double height,int outcome)
@@ -194,12 +195,12 @@ __forceinline void Yuyuko::spell_flash(int xoff,double height,int outcome)
 __forceinline void Yuyuko::orbit_spell(int object,float *p,bool reverse)
 {
         if(reverse) {
-            spawn_owned_object_via_manager(object,static_cast<float>(position_x-yuyuko_cosine(-p[0])*100.0*facing),
-                  static_cast<float>(yuyuko_sine(-p[0])*100.0+position_y+100.0),
+            spawn_owned_object_via_manager(object,static_cast<float>(position_x-lookup_orientation_cosine_quantized_abs(-p[0])*100.0*facing),
+                  static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0])*100.0+position_y+100.0),
                   static_cast<unsigned char>(-facing),1,reinterpret_cast<const unsigned *>(p),3);
         } else {
-            spawn_owned_object_via_manager(object,static_cast<float>(yuyuko_cosine(-p[0])*100.0*facing+position_x),
-                  static_cast<float>(yuyuko_sine(-p[0])*100.0+position_y+100.0),
+            spawn_owned_object_via_manager(object,static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0])*100.0*facing+position_x),
+                  static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0])*100.0+position_y+100.0),
                   static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
     }
@@ -219,9 +220,9 @@ __forceinline void Yuyuko::ring_spell(int object,bool growing)
 
 __forceinline void Yuyuko::pair857(bool air)
 {
-        float radius=static_cast<float>(static_cast<float>(yuyuko_random(125))+50.0);
+        float radius=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(125)))+50.0);
         float height=static_cast<float>(work_short_0*60.0+100.0);
-        float p[3]={static_cast<float>(5.0-static_cast<float>(yuyuko_random(10))),35.0f,12.0f};
+        float p[3]={static_cast<float>(5.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))),35.0f,12.0f};
         spawn_owned_object_via_manager(857,static_cast<float>(signed_facing()*static_cast<double>(radius)+position_x),air?static_cast<float>(position_y+height):height,static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);
         spawn_owned_object_via_manager(857,static_cast<float>(position_x-signed_facing()*static_cast<double>(radius)),air?static_cast<float>(position_y+height):height,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         dispatch_character_wave_handle(16);++work_short_0;
@@ -229,20 +230,20 @@ __forceinline void Yuyuko::pair857(bool air)
 
 __forceinline void Yuyuko::difficulty900(float *p,bool every_wave)
 {
-        float phase=static_cast<float>(yuyuko_random(360));if(!every_wave)dispatch_character_wave_handle(13);
+        float phase=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));if(!every_wave)dispatch_character_wave_handle(13);
         int n=0;
         for(int angle=0;angle<360;++n,angle+=40) {
             if(every_wave)dispatch_character_wave_handle(13);
             p[0]=static_cast<float>(static_cast<double>(angle)+phase);p[1]=700.0f;p[2]=0.0f;
-            spawn_owned_object_via_manager(900,static_cast<float>((yuyuko_cosine(static_cast<float>(static_cast<float>(n)*60.0))*300.0+50.0)*facing+position_x),
-                  static_cast<float>(yuyuko_sine(static_cast<float>(static_cast<float>(n)-6.0))*300.0+(position_y+170.0)),
+            spawn_owned_object_via_manager(900,static_cast<float>((lookup_orientation_cosine_quantized_abs(static_cast<float>(static_cast<float>(n)*60.0))*300.0+50.0)*facing+position_x),
+                  static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(static_cast<float>(n)-6.0))*300.0+(position_y+170.0)),
                   static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         }
     }
 
 __forceinline void Yuyuko::difficulty901(float *p,int period,double turn)
 {
-        if(!sequence_time)work_float_1=static_cast<float>(yuyuko_random(360));
+        if(!sequence_time)work_float_1=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         if(sequence_time%period==0 && work_float_0<=100.0f) {
         dispatch_character_wave_handle(10);p[0]=static_cast<float>(work_float_0*turn+work_float_1);p[1]=6.0f;p[2]=0.0f;
         spawn_offset(901,0,120.0,p,3);p[2]=5.0f;spawn_offset(901,0,120.0,p,3);work_float_0=static_cast<float>(work_float_0+1.0);
@@ -534,8 +535,8 @@ case 214: {
             if(!weather)work_float_1=static_cast<float>(work_float_1-6.0);
             else work_float_1=static_cast<float>(work_float_1-5.0);
         }
-        velocity_x=static_cast<float>(yuyuko_cosine(work_float_1)*work_float_0);
-        velocity_y=static_cast<float>(yuyuko_sine(work_float_1)*work_float_0);
+        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0);
+        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         if(!weather)consume_spirit(4,1);else consume_spirit(8,1);
         if((sequence_index==1 || sequence_index==2) && (work_float_1>60.0f || work_float_1<-60.0f)){select_sequence(3);return;}
@@ -901,8 +902,8 @@ case 402:
     if(work_short_0==1) {
         if(work_short_1%3==0 && work_short_2<4) {
             float p[3];
-            for(n=0;n<30;n+=10){p[0]=static_cast<float>(-20*work_short_2);p[1]=static_cast<float>(n+10.0);p[2]=static_cast<float>(work_short_2+12.0);spawn_owned_object_via_manager(800,position_x,static_cast<float>(yuyuko_sine(static_cast<float>(20*work_short_2))*150.0+position_y+50.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);}
-            for(n=4;n;--n){p[0]=static_cast<float>(yuyuko_random(360));p[1]=static_cast<float>(static_cast<float>(yuyuko_random(50))*static_cast<double>(0.1f)+5.0);p[2]=static_cast<float>(work_short_2+4.0);spawn_owned_object_via_manager(800,position_x,static_cast<float>(yuyuko_sine(static_cast<float>(20*work_short_2))*150.0+position_y+50.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);}
+            for(n=0;n<30;n+=10){p[0]=static_cast<float>(-20*work_short_2);p[1]=static_cast<float>(n+10.0);p[2]=static_cast<float>(work_short_2+12.0);spawn_owned_object_via_manager(800,position_x,static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(20*work_short_2))*150.0+position_y+50.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);}
+            for(n=4;n;--n){p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(50)))*static_cast<double>(0.1f)+5.0);p[2]=static_cast<float>(work_short_2+4.0);spawn_owned_object_via_manager(800,position_x,static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(20*work_short_2))*150.0+position_y+50.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);}
             ++work_short_2;
         }
         ++work_short_1;
@@ -1359,10 +1360,10 @@ case 560:{
             velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<9.0f)velocity_x=9.0f;
             if(sequence_time>=25 || (peer()->position_x-position_x)*static_cast<double>(signed_facing())<=120.0){next_sequence_block();return;}
             if(sequence_time%2==0) {
-                float p[3]={static_cast<float>(yuyuko_random(360)),static_cast<float>(static_cast<float>(yuyuko_random(50))*static_cast<double>(0.1f)+5.0),1.0f};
+                float p[3]={static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(50)))*static_cast<double>(0.1f)+5.0),1.0f};
                 double base=position_x+50.0;
-                spawn_owned_object_via_manager(825,static_cast<float>(base-static_cast<float>(yuyuko_random(100))),
-                      static_cast<float>(static_cast<float>(yuyuko_random(200))+position_y),
+                spawn_owned_object_via_manager(825,static_cast<float>(base-static_cast<float>(static_cast<unsigned>(selector_random_roll(100)))),
+                      static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))+position_y),
                       static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
             }
         }
@@ -1382,10 +1383,10 @@ case 561:{
             velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<11.0f)velocity_x=11.0f;
             if(sequence_time>=40 || (peer()->position_x-position_x)*static_cast<double>(signed_facing())<=120.0){next_sequence_block();return;}
             if(sequence_time%2==0) {
-                float p[3]={static_cast<float>(yuyuko_random(360)),static_cast<float>(static_cast<float>(yuyuko_random(50))*static_cast<double>(0.1f)+5.0),1.0f};
+                float p[3]={static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(50)))*static_cast<double>(0.1f)+5.0),1.0f};
                 double base=position_x+50.0;
-                spawn_owned_object_via_manager(825,static_cast<float>(base-static_cast<float>(yuyuko_random(100))),
-                      static_cast<float>(static_cast<float>(yuyuko_random(200))+position_y),
+                spawn_owned_object_via_manager(825,static_cast<float>(base-static_cast<float>(static_cast<unsigned>(selector_random_roll(100)))),
+                      static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))+position_y),
                       static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
             }
         }
@@ -1408,11 +1409,11 @@ case 562: {
         if(work_short_0%4==1) {
             charge_card_gauge(10);attack_state.collision_result=1;
             float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(signed_facing()));
-            work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(yuyuko_atan(peer()->position_y-position_y,dx))));
+            work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
             if(work_short_2<-10)work_short_2=-10;if(work_short_2>10)work_short_2=10;
             dispatch_character_wave_handle(9);
-            if(work_short_4==1){double base=work_short_2+30.0;float first[3];first[0]=static_cast<float>(base-static_cast<float>(yuyuko_random_u32()%60u));first[1]=15.0f;first[2]=static_cast<float>(yuyuko_random(4));spawn_offset(808,44,85.0,first,3);}
-            else{double base=work_short_2+30.0;float second[3];second[0]=static_cast<float>(base-static_cast<float>(yuyuko_random_u32()%60u));second[1]=15.0f;second[2]=static_cast<float>(yuyuko_random(4));spawn_offset(808,44,85.0,second,3);}
+            if(work_short_4==1){double base=work_short_2+30.0;float first[3];first[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));first[1]=15.0f;first[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));spawn_offset(808,44,85.0,first,3);}
+            else{double base=work_short_2+30.0;float second[3];second[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));second[1]=15.0f;second[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));spawn_offset(808,44,85.0,second,3);}
         }
         ++work_short_0;
     }
@@ -1471,10 +1472,10 @@ case 567:
     if(sequence_index==1 && sequence_time>=50)set_action(9);return;
 case 599:
     if(work_short_0>0 && frame_index<7 && work_short_0<12) {
-        work_short_2=static_cast<short>(yuyuko_random_u32()%35u);
-        float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(yuyuko_random_u32()%5u+10)),0.0f};
+        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
+        float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(807,static_cast<float>(20*signed_facing()*(work_short_0+1)+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
-        p[0]=static_cast<float>(yuyuko_random_u32()%360u);p[1]=0.0f;p[2]=1.0f;
+        p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         spawn_owned_object_via_manager(801,static_cast<float>(20*signed_facing()*(work_short_0+1)+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
         if(work_short_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++work_short_0;
     }
@@ -1593,15 +1594,15 @@ difficulty901_done:
     if(sequence_index==2 || sequence_index==3){velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){select_sequence(4);zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);return;}}
     if(advance_frame_and_dispatch())set_action(700);
     if(!sequence_time){if((!sequence_time && !frame_timer && !frame_index && sequence_index==1))zero_velocity_acceleration();if((!sequence_time && !frame_timer && !frame_index && sequence_index==3)){double y=position_y;if(stage_surface_height_at_x(this)>=y)set_action(700);else acceleration_y=0.2f;}}
-    if(!sequence_index && !frame_timer && frame_index==2){velocity_y=static_cast<float>(static_cast<float>(yuyuko_random(13))+2.0);acceleration_y=0.25f;}return;
+    if(!sequence_index && !frame_timer && frame_index==2){velocity_y=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(13)))+2.0);acceleration_y=0.25f;}return;
 }
 case 725:
     fade_alpha();if(advance_frame_and_dispatch())set_action(700);
-    if(!sequence_time){if((!sequence_time && !frame_timer && !frame_index && sequence_index==1))dispatch_character_wave_handle(55);if(!sequence_time){if((!sequence_time && !frame_timer && !frame_index && sequence_index==3)){position_x=static_cast<float>(static_cast<float>(yuyuko_random(300))+250.0+position_x);dispatch_character_wave_handle(55);}if((!sequence_time && !frame_timer && !frame_index && sequence_index==4))return;}}
+    if(!sequence_time){if((!sequence_time && !frame_timer && !frame_index && sequence_index==1))dispatch_character_wave_handle(55);if(!sequence_time){if((!sequence_time && !frame_timer && !frame_index && sequence_index==3)){position_x=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300)))+250.0+position_x);dispatch_character_wave_handle(55);}if((!sequence_time && !frame_timer && !frame_index && sequence_index==4))return;}}
     // Native 56B556..56B574 falls through to 726 except entry 4.
 case 726:
     fade_alpha();if(advance_frame_and_dispatch())set_action(700);
-    if(!sequence_time){if((!sequence_time && !frame_timer && !frame_index && sequence_index==1))dispatch_character_wave_handle(55);if((!sequence_time && !frame_timer && !frame_index && sequence_index==3)){double x=position_x;position_x=static_cast<float>(x-(static_cast<float>(yuyuko_random(300))+250.0));dispatch_character_wave_handle(55);}}return;
+    if(!sequence_time){if((!sequence_time && !frame_timer && !frame_index && sequence_index==1))dispatch_character_wave_handle(55);if((!sequence_time && !frame_timer && !frame_index && sequence_index==3)){double x=position_x;position_x=static_cast<float>(x-(static_cast<float>(static_cast<unsigned>(selector_random_roll(300)))+250.0));dispatch_character_wave_handle(55);}}return;
 case 730:
     if(sequence_index>=1){velocity_y-=acceleration_y;if(++work_short_0>=60){zero_velocity_acceleration();set_action(731);return;}}
     if(advance_frame_and_dispatch())set_action(700);
@@ -1609,13 +1610,13 @@ case 730:
 case 731:
     position_x=640.0f;
     if(!sequence_index && frame_index<=2 && sequence_time%5==0){
-        float p[3]={static_cast<float>(yuyuko_random(360)),static_cast<float>(static_cast<float>(yuyuko_random(250))+50.0),3.0f};
-        spawn_owned_object_via_manager(922,static_cast<float>(yuyuko_cosine(-p[0])*p[1]*facing+position_x),
-              static_cast<float>(yuyuko_cosine(-p[0])*p[1]+(static_cast<double>(position_y)+100.0)),
+        float p[3]={static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(250)))+50.0),3.0f};
+        spawn_owned_object_via_manager(922,static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0])*p[1]*facing+position_x),
+              static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0])*p[1]+(static_cast<double>(position_y)+100.0)),
               static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);
     }
     if(sequence_index==1 && sequence_time>=120){next_sequence_block();return;}
-    if(sequence_index==2){position_y=static_cast<float>(yuyuko_sine(static_cast<float>(sequence_time*3.0))*work_float_2+work_float_1);work_float_2=static_cast<float>(work_float_2+static_cast<double>(0.1f));if(work_float_2>=60.0f)work_float_2=60.0f;}
+    if(sequence_index==2){position_y=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*work_float_2+work_float_1);work_float_2=static_cast<float>(work_float_2+static_cast<double>(0.1f));if(work_float_2>=60.0f)work_float_2=60.0f;}
     if(advance_frame_and_dispatch())set_action(700);
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){finish_story_state();float p[3]={0.0f,0.0f,4.0f};spawn_offset(922,0,100.0,p,3);p[2]=0.0f;spawn_owned_object_via_manager(922,position_x,position_y,static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);dispatch_character_wave_handle(17);}
     if(!sequence_index && !frame_timer && frame_index==2){float p[3]={0.0f,0.0f,2.0f};spawn_owned_object_via_manager(922,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);dispatch_character_wave_handle(18);}return;

@@ -1,4 +1,5 @@
 #include "characters/yukari/YukariActionState.hpp"
+#include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -19,12 +20,12 @@ __forceinline void Yukari::dash_dust(bool reverse)
 {
         double base = position_x + 50.0;
         if (reverse) {
-            emit_effect(124, static_cast<float>(base - static_cast<float>(yukari_random_u32() % 100u)),
-                   static_cast<float>(static_cast<float>(yukari_random_u32() % 200u) + position_y),
+            emit_effect(124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+                   static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
                    static_cast<unsigned char>(-facing), 1);
         } else {
-            emit_effect(124, static_cast<float>(base - static_cast<float>(yukari_random_u32() % 100u)),
-                   static_cast<float>(static_cast<float>(yukari_random_u32() % 200u) + position_y),
+            emit_effect(124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+                   static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
                    static_cast<unsigned char>(facing), 1);
         }
     }
@@ -143,7 +144,7 @@ __forceinline void Yukari::packet848(float mode, int layer)
 
 __forceinline void Yukari::aim800(float cap)
 {
-        work_float_2 = -yukari_atan(attack_state.opponent->position_y - position_y, static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<double>(facing)));
+        work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<double>(facing)));
         if (work_float_2 < -cap) work_float_2 = -cap;
         if (work_float_2 > cap) work_float_2 = cap;
     }
@@ -181,7 +182,7 @@ __forceinline void Yukari::ground800()
             if (!frame_timer && frame_index == 2 && work_flag_0) { charge800(); return; }
             if (!frame_timer && frame_index == 3) {
                 work_short_0 = 1;
-                work_float_2 = -yukari_atan(attack_state.opponent->position_y - position_y, static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<double>(facing)));
+                work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<double>(facing)));
                 consume_spirit(200, 45);
                 if (work_float_2 < -30.0f) work_float_2 = -30.0f; if (work_float_2 > 30.0f) work_float_2 = 30.0f;
             }
@@ -246,10 +247,10 @@ __forceinline void Yukari::air802(float speed, float first_x, float first_square
         }
         if (sequence_index == 3 && !sequence_time) {
             consume_spirit(200, 120); attack_state.collision_result = 1; charge_card_gauge(50); float p[3] = {0.0f, speed, 0.0f}; spawn_offset(802, 43, 107.0, p, 3);
-            p[0] = yukari_atan(135.0f, first_x); float first_speed = static_cast<float>(sqrt_float_value(first_square) / 15.0); p[1] = first_speed; p[2] = 2.0f; spawn_offset(802, 43, 107.0, p, 3);
-            p[0] = yukari_atan(-135.0f, first_x); p[1] = first_speed; spawn_offset(802, 43, 107.0, p, 3);
-            p[0] = yukari_atan(-115.0f, second_x); float second_speed = static_cast<float>(sqrt_float_value(second_square) / 15.0); p[1] = second_speed; spawn_offset(802, 43, 107.0, p, 3);
-            p[0] = yukari_atan(115.0f, second_x); p[1] = second_speed; spawn_offset(802, 43, 107.0, p, 3);
+            p[0] = atan2_degrees(135.0f, first_x); float first_speed = static_cast<float>(sqrt_float_value(first_square) / 15.0); p[1] = first_speed; p[2] = 2.0f; spawn_offset(802, 43, 107.0, p, 3);
+            p[0] = atan2_degrees(-135.0f, first_x); p[1] = first_speed; spawn_offset(802, 43, 107.0, p, 3);
+            p[0] = atan2_degrees(-115.0f, second_x); float second_speed = static_cast<float>(sqrt_float_value(second_square) / 15.0); p[1] = second_speed; spawn_offset(802, 43, 107.0, p, 3);
+            p[0] = atan2_degrees(115.0f, second_x); p[1] = second_speed; spawn_offset(802, 43, 107.0, p, 3);
         }
         if (advance_frame_and_dispatch()) set_action(0); if (entry(5)) { set_action(9); return; } if (sequence_index == 1 && sequence_time > 0) next_sequence_block();
     }
@@ -384,8 +385,8 @@ __forceinline void Yukari::shower856()
             dispatch_character_wave_handle(21); float p[3] = {0.0f, work_float_0, 0.0f};
             double base_y = position_y + 350.0;
             spawn_owned_object_via_manager(856,
-                static_cast<float>((100.0 - static_cast<double>(static_cast<float>(yukari_random(300)))) * facing + position_x),
-                static_cast<float>(base_y - static_cast<double>(static_cast<float>(yukari_random(400)))),
+                static_cast<float>((100.0 - static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300))))) * facing + position_x),
+                static_cast<float>(base_y - static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(400))))),
                 facing, -1, reinterpret_cast<const unsigned *>(p), 3);
             work_float_0 = static_cast<float>(work_float_0 + 1.0);
         }
@@ -423,11 +424,11 @@ __forceinline void Yukari::burst910(float *p, int count, double angle, int range
 {
         work_short_4 = 1;
         for (int i = 0; i < count; ++i) {
-            p[0] = static_cast<float>(angle - static_cast<float>(yukari_random(range)));
-            p[1] = static_cast<float>(static_cast<float>(yukari_random(speed_range)) * static_cast<double>(0.1f) + speed);
+            p[0] = static_cast<float>(angle - static_cast<float>(static_cast<unsigned>(selector_random_roll(range))));
+            p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(speed_range))) * static_cast<double>(0.1f) + speed);
             p[2] = 12.0f;
             double base = position_x + 100.0;
-            spawn_owned_object_via_manager(910, static_cast<float>(base - static_cast<float>(yukari_random(200))), attack_state.owner_fighter->position_y, facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+            spawn_owned_object_via_manager(910, static_cast<float>(base - static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))), attack_state.owner_fighter->position_y, facing, 1, reinterpret_cast<const unsigned *>(p), 3);
         }
     }
 
@@ -639,8 +640,8 @@ case 214: {
         if(work_short_2>180)work_short_2-=360;if(work_short_2<-180)work_short_2+=360;
         if(work_short_2>0){if(!weather)work_float_1=static_cast<float>(work_float_1+3.0);else work_float_1=static_cast<float>(work_float_1+1.0);}
         if(work_short_2<0){if(!weather)work_float_1=static_cast<float>(work_float_1-3.0);else work_float_1=static_cast<float>(work_float_1-1.0);}
-        velocity_x=static_cast<float>(yukari_cosine(work_float_1)*work_float_0);
-        velocity_y=static_cast<float>(yukari_sine(work_float_1)*work_float_0);
+        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0);
+        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.3f));if(work_float_0>10.0f)work_float_0=10.0f;
         if(!weather)consume_spirit(5,1);else consume_spirit(10,1);
@@ -651,8 +652,8 @@ case 214: {
         if(velocity_x>=0.0f && sequence_index==4)select_sequence(2);
         if(sequence_time%5==1) {
             emit_effect(125,
-                static_cast<float>(yukari_cosine(work_float_1)*100.0*facing+position_x),
-                static_cast<float>(yukari_sine(work_float_1)*100.0+position_y+100.0),
+                static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*100.0*facing+position_x),
+                static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*100.0+position_y+100.0),
                 static_cast<unsigned char>(facing),1);
         }
         // Native duplicates this gate without an intervening write/call.
@@ -931,7 +932,7 @@ case 607:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);if(advance_frame_and_dispatch())set_action(0);if(entry(1)){set_action(0);return;}
     if(work_short_0==1){if(work_short_1%5==0){if(work_short_2<4){dispatch_character_wave_handle(21);float p[3]={0.0f,0.0f,0.0f};
         if(!work_short_2)spawn_owned_object_via_manager(857,attack_state.opponent->position_x,static_cast<float>(attack_state.opponent->position_y+100.0),facing,1,reinterpret_cast<const unsigned *>(p),3);
-        else{float x=static_cast<float>(static_cast<float>(yukari_random(640))+attack_state.opponent->position_x);if(x>1200.0f)x=1200.0f;else if(x<80.0f)x=80.0f;float y=static_cast<float>(static_cast<float>(yukari_random(480))-140.0);if(y<-50.0f)y=-50.0f;else if(y>680.0f)y=680.0f;spawn_owned_object_via_manager(857,x,y,facing,1,reinterpret_cast<const unsigned *>(p),3);}}++work_short_2;}++work_short_1;}
+        else{float x=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(640)))+attack_state.opponent->position_x);if(x>1200.0f)x=1200.0f;else if(x<80.0f)x=80.0f;float y=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(480)))-140.0);if(y<-50.0f)y=-50.0f;else if(y>680.0f)y=680.0f;spawn_owned_object_via_manager(857,x,y,facing,1,reinterpret_cast<const unsigned *>(p),3);}}++work_short_2;}++work_short_1;}
     if(!sequence_index){if(!frame_timer && frame_index==4)spell_flash(-8,141.0,2);if(!frame_timer && frame_index==5)work_short_0=1;}return;
 case 615:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);if(advance_frame_and_dispatch())set_action(0);
@@ -947,7 +948,7 @@ case 710:
     if(sequence_index>=1 && sequence_index<=3){velocity_x=static_cast<float>(velocity_x*static_cast<double>(0.98f));velocity_y-=acceleration_y;if(velocity_y<0.0f && !work_short_0){velocity_y=0.0f;work_short_0=1;}}
     if(sequence_index==3){if(velocity_y<0.0f)velocity_y=0.0f;if(work_short_0==1){if(work_short_1>=390){next_sequence_block();acceleration_y=0.15f;return;}switch(g_battle_difficulty){case 3:difficulty900(60,2);break;case 2:difficulty900(72,2);break;case 1:difficulty900(72,3);break;case 0:difficulty900(90,0);break;}++work_short_1;}}
     if(sequence_index==4){velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){next_sequence_block();return;}}
-    if(advance_frame_and_dispatch())set_action(700);if(entry(1)){velocity_x=static_cast<float>(static_cast<float>(yukari_random(10))-5.0);velocity_y=10.0f;acceleration_y=0.25f;}return;
+    if(advance_frame_and_dispatch())set_action(700);if(entry(1)){velocity_x=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))-5.0);velocity_y=10.0f;acceleration_y=0.25f;}return;
 case 720:
     if(sequence_index==3)resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(700);if(entry(1))velocity_x=30.0f;
     if(!sequence_index){if(!frame_timer && frame_index==1)opening910();if(!frame_timer && frame_index==5){packet910(5.0f);dispatch_character_wave_handle(5);}}
@@ -957,22 +958,22 @@ case 720:
 case 721:
     if(sequence_index==3)resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(700);
     if(!sequence_index){if(!frame_timer && frame_index==1)opening910();if(!frame_timer && frame_index==5){packet910(5.0f);dispatch_character_wave_handle(5);}}
-    if(sequence_index==1){if(!frame_timer && !frame_index){velocity_y=0.0f;float choice=static_cast<float>(yukari_random(3));if(choice==0.0f)position_y=0.0f;if(choice==1.0f)position_y=200.0f;if(choice==2.0f)position_y=400.0f;packet910(6.0f);}
+    if(sequence_index==1){if(!frame_timer && !frame_index){velocity_y=0.0f;float choice=static_cast<float>(static_cast<unsigned>(selector_random_roll(3)));if(choice==0.0f)position_y=0.0f;if(choice==1.0f)position_y=200.0f;if(choice==2.0f)position_y=400.0f;packet910(6.0f);}
         if(!frame_index){if(frame_timer<10)velocity_x=7.0f;if(frame_timer==10)launch910(10.0f,7.0f);}if(frame_index==1)interval_clear();}
     if(sequence_index==2)falling826();return;
 case 730:
     velocity_x=static_cast<float>(velocity_x*static_cast<double>(0.98f));velocity_y=static_cast<float>(static_cast<double>(0.98f)*velocity_y);
     if(sequence_index==1 && sequence_time>=120){next_sequence_block();return;}
-    if(advance_frame_and_dispatch()){set_action(704);word_7c0=static_cast<short>(yukari_random(60)+120);return;}
+    if(advance_frame_and_dispatch()){set_action(704);word_7c0=static_cast<short>(static_cast<unsigned>(selector_random_roll(60))+120);return;}
     if(entry(1)){switch(g_battle_difficulty){case 3:word_7be=270;break;case 2:word_7be=240;break;case 1:word_7be=210;break;case 0:word_7be=180;break;}}
-    if(entry(3)){double y=position_y;if(stage_surface_height_at_x(this)>=y){zero_velocity_acceleration();set_action(700);word_7c0=static_cast<short>(yukari_random(60)+120);}}return;
+    if(entry(3)){double y=position_y;if(stage_surface_height_at_x(this)>=y){zero_velocity_acceleration();set_action(700);word_7c0=static_cast<short>(static_cast<unsigned>(selector_random_roll(60))+120);}}return;
 case 740:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(700);if(entry(1)){set_action(0);return;}
     if(work_short_0==1){if(work_short_1%5==0){int limit;switch(g_battle_difficulty){case 3:limit=5;break;case 2:limit=4;break;case 1:case 0:limit=3;break;}
         // Native invalid-difficulty path reads an uninitialized local (588718).
         if(work_short_2<static_cast<short>(limit)){dispatch_character_wave_handle(21);float p[3]={0.0f,0.0f,0.0f};
             if(!work_short_2)spawn_owned_object_via_manager(930,attack_state.opponent->position_x,static_cast<float>(attack_state.opponent->position_y+100.0),facing,1,reinterpret_cast<const unsigned *>(p),3);
-            else{float x=static_cast<float>(static_cast<float>(yukari_random(640))+attack_state.opponent->position_x);if(x>1200.0f)x=1200.0f;else if(x<80.0f)x=80.0f;float y=static_cast<float>(static_cast<float>(yukari_random(480))-140.0);if(y<-50.0f)y=-50.0f;else if(y>680.0f)y=680.0f;spawn_owned_object_via_manager(930,x,y,facing,1,reinterpret_cast<const unsigned *>(p),3);}}++work_short_2;}++work_short_1;}
+            else{float x=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(640)))+attack_state.opponent->position_x);if(x>1200.0f)x=1200.0f;else if(x<80.0f)x=80.0f;float y=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(480)))-140.0);if(y<-50.0f)y=-50.0f;else if(y>680.0f)y=680.0f;spawn_owned_object_via_manager(930,x,y,facing,1,reinterpret_cast<const unsigned *>(p),3);}}++work_short_2;}++work_short_1;}
     if(!sequence_index && !frame_timer && frame_index==5)work_short_0=1;return;
 case 741:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(700);if(entry(1)){set_action(0);return;}

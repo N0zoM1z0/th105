@@ -1,4 +1,5 @@
 #include "characters/suika/SuikaActionState.hpp"
+#include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -19,8 +20,8 @@ __forceinline void Suika::reset_action_scratch()
 __forceinline void Suika::dash_dust(bool reverse)
 {
         emit_effect(124,
-            static_cast<float>(position_x + 50.0 - static_cast<float>(suika_random_u32() % 100u)),
-            static_cast<float>(static_cast<float>(suika_random_u32() % 200u) + position_y),
+            static_cast<float>(position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u)),
+            static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
     }
 
@@ -74,7 +75,7 @@ __forceinline void Suika::ground_face()
 __forceinline void Suika::aim_short(short low, short high)
 {
         float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * facing);
-        work_short_2 = static_cast<short>(-static_cast<short>(static_cast<int>(suika_atan(attack_state.opponent->position_y - position_y, dx))));
+        work_short_2 = static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(attack_state.opponent->position_y - position_y, dx))));
         if (work_short_2 < low) work_short_2 = low;
         if (work_short_2 > high) work_short_2 = high;
     }
@@ -82,7 +83,7 @@ __forceinline void Suika::aim_short(short low, short high)
 __forceinline void Suika::aim_float(float minimum, float maximum)
 {
         float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * facing);
-        work_float_2 = -suika_atan(attack_state.opponent->position_y - position_y, dx);
+        work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
         if (work_float_2 < minimum) work_float_2 = minimum;
         if (work_float_2 > maximum) work_float_2 = maximum;
     }
@@ -91,8 +92,8 @@ __forceinline void Suika::release_fragments811()
 {
         work_short_1 = 1; float p[3]; p[2] = 1.0f; float n = 0.0f;
         do {
-            p[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(suika_random(40)));
-            p[1] = static_cast<float>(static_cast<float>(suika_random(8)) + 30.0);
+            p[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
+            p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
             if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
             spawn_offset(811, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
             n = static_cast<float>(n + 1.0);
@@ -104,8 +105,8 @@ __forceinline void Suika::impact_fragments811()
         float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(811, 40, 0.0, p, 3);
         p[2] = 2.0f; spawn_offset(811, 40, 0.0, p, 3, -1); p[2] = 1.0f; float n = 0.0f;
         do {
-            p[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(suika_random(40)));
-            p[1] = static_cast<float>(static_cast<float>(suika_random(8)) + 30.0);
+            p[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
+            p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
             if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
             spawn_offset(811, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
             n = static_cast<float>(n + 1.0);
@@ -115,12 +116,12 @@ __forceinline void Suika::impact_fragments811()
 __forceinline void Suika::mist817()
 {
         float p[3];
-        p[0] = static_cast<float>(suika_random(360));
-        p[1] = static_cast<float>(static_cast<float>(suika_random(5)) + 5.0);
+        p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+        p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(5))) + 5.0);
         p[2] = 5.0f;
         spawn_owned_object_via_manager(817,
-            static_cast<float>(static_cast<double>(static_cast<float>(suika_random(60))) + position_x - 30.0),
-            static_cast<float>(static_cast<double>(static_cast<float>(suika_random(60))) + position_y + 30.0),
+            static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(60)))) + position_x - 30.0),
+            static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(60)))) + position_y + 30.0),
             facing, 1, reinterpret_cast<const unsigned *>(p), 3);
     }
 
@@ -143,11 +144,11 @@ __forceinline void Suika::shot808_burst(bool air, bool phase)
                 if (!air) emit_effect(129, position_x, position_y, facing, -1);
                 if (air ? work_short_4 == 1 : work_flag_0 == 1) {
                     double base = work_short_2 + 30.0;
-                    float p[3]; p[0] = static_cast<float>(base - static_cast<float>(suika_random_u32() % 60u)); p[1] = 15.0f; p[2] = static_cast<float>(suika_random(4));
+                    float p[3]; p[0] = static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 60u)); p[1] = 15.0f; p[2] = static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
                     spawn_offset(808, 44, 85.0, p, 3);
                 } else {
                     double base = work_short_2 + 30.0;
-                    float p[3]; p[0] = static_cast<float>(base - static_cast<float>(suika_random_u32() % 60u)); p[1] = 15.0f; p[2] = static_cast<float>(suika_random(4));
+                    float p[3]; p[0] = static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 60u)); p[1] = 15.0f; p[2] = static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
                     spawn_offset(808, 44, 85.0, p, 3);
                 }
             }
@@ -180,8 +181,8 @@ __forceinline void Suika::pose_grab_peer(float rotation, int xoff, double height
 
 __forceinline void Suika::ending_smoke999()
 {
-        float p[3]; p[0] = static_cast<float>(suika_random(360));
-        p[1] = static_cast<float>(static_cast<float>(static_cast<float>(suika_random(50)) * static_cast<double>(0.1f)) + 6.0);
+        float p[3]; p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+        p[1] = static_cast<float>(static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) * static_cast<double>(0.1f)) + 6.0);
         p[2] = 1.0f;
         spawn_offset(999, 0, 100.0, p, 3);
     }
@@ -190,8 +191,8 @@ __forceinline void Suika::ending_fragments811()
 {
         float p[3]; float n = 0.0f;
         do {
-            p[0] = static_cast<float>((n * 36.0 - 20.0) + static_cast<float>(suika_random(40)));
-            p[1] = static_cast<float>(static_cast<float>(suika_random(8)) + 30.0);
+            p[0] = static_cast<float>((n * 36.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
+            p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
             p[2] = 1.0f;
             if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
             spawn_offset(811, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
@@ -203,8 +204,8 @@ __forceinline void Suika::burst999()
 {
         float n = 0.0f; float p[3];
         do {
-            p[0] = static_cast<float>((n * 45.0 - 20.0) + static_cast<float>(suika_random(40)));
-            p[1] = static_cast<float>(static_cast<float>(suika_random(13)) + 12.0);
+            p[0] = static_cast<float>((n * 45.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
+            p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(13))) + 12.0);
             p[2] = 0.0f;
             spawn_offset(999, 0, 100.0, p, 3);
             n = static_cast<float>(n + 1.0);
@@ -213,20 +214,20 @@ __forceinline void Suika::burst999()
 
 __forceinline void Suika::orbit_particle930()
 {
-        float p[3]; p[0] = static_cast<float>(suika_random(360)); p[1] = static_cast<float>(suika_random(120)); p[2] = 1.0f;
+        float p[3]; p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360))); p[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(120))); p[2] = 1.0f;
         spawn_owned_object_via_manager(930,
-            static_cast<float>(suika_cosine(-p[0]) * p[1] + position_x),
-            static_cast<float>(suika_sine(-p[0]) * p[1] + position_y),
+            static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * p[1] + position_x),
+            static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * p[1] + position_y),
             facing, 1, reinterpret_cast<const unsigned *>(p), 3);
     }
 
 __forceinline void Suika::shot_particle930()
 {
-        float p[3]; p[0] = static_cast<float>(suika_random(360)); p[1] = 0.0f; p[2] = 4.0f;
-        float radius = static_cast<float>(suika_random(120));
+        float p[3]; p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360))); p[1] = 0.0f; p[2] = 4.0f;
+        float radius = static_cast<float>(static_cast<unsigned>(selector_random_roll(120)));
         spawn_owned_object_via_manager(930,
-            static_cast<float>(suika_cosine(-p[0]) * radius + position_x),
-            static_cast<float>(suika_sine(-p[0]) * radius + position_y),
+            static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * radius + position_x),
+            static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * radius + position_y),
             facing, 1, reinterpret_cast<const unsigned *>(p), 3);
     }
 
@@ -256,7 +257,7 @@ __forceinline void Suika::giant_ring855(float *p, float count, double spacing, f
 {
         float n = 0.0f;
         do {
-            p[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(suika_random(40)));
+            p[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
             p[1] = speed; p[2] = 2.0f;
             if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
             spawn_offset(855, xoff, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
@@ -268,7 +269,7 @@ __forceinline void Suika::giant_ring920(int object, float *p, float count, doubl
 {
         float n = 0.0f;
         do {
-            p[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(suika_random(40)));
+            p[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
             p[1] = speed; p[2] = 2.0f;
             if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
             spawn_offset(object, xoff, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
@@ -423,8 +424,8 @@ case 214: {
             if(!weather)work_float_1=static_cast<float>(work_float_1-1.5);
             else work_float_1=static_cast<float>(work_float_1-0.5);
         }
-        velocity_x=static_cast<float>(suika_cosine(work_float_1)*work_float_0);
-        velocity_y=static_cast<float>(suika_sine(work_float_1)*work_float_0);
+        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0);
+        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.3f));if(work_float_0>12.0f)work_float_0=12.0f;
         if(!weather)consume_spirit(5,1);else consume_spirit(10,1);
@@ -435,8 +436,8 @@ case 214: {
         if(velocity_x>=0.0f && sequence_index==4)select_sequence(2);
         if(sequence_time%5==1){
             emit_effect(125,
-                static_cast<float>(suika_cosine(work_float_1)*100.0*facing+position_x),
-                static_cast<float>(suika_sine(work_float_1)*100.0+position_y+100.0),
+                static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*100.0*facing+position_x),
+                static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*100.0+position_y+100.0),
                 facing,1);
         }
         // Native duplicates this gate without an intervening write/call.
@@ -664,7 +665,7 @@ case 402:
         if(!frame_timer && frame_index==3){
             velocity_x=0.0f;dispatch_character_wave_handle(1);consume_spirit(200,45);charge_card_gauge(30);emit_effect(58,static_cast<float>(198*facing+position_x),0.0f,facing,-1);publish_battle_layout_scalar(7.0f);
             float p[3]={0.0f,0.0f,7.0f};spawn_offset(800,210,0.0,p,3);float n=0.0f;
-            do{p[0]=static_cast<float>((n*60.0-20.0)+static_cast<float>(suika_random(40)));p[1]=static_cast<float>(static_cast<float>(suika_random(8))+30.0);p[2]=1.0f;
+            do{p[0]=static_cast<float>((n*60.0-20.0)+static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+30.0);p[2]=1.0f;
                if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;
                spawn_offset(811,40,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);
             }while(n<6.0f);
@@ -897,13 +898,13 @@ case 525:
     resolve_stage_surface_landing_transition();attack_state.skill_index=5;if(advance_frame_and_dispatch())set_action(0);
     if(!frame_timer && frame_index==6){
         publish_battle_layout_scalar(8.0f);float p[3];p[2]=2.0f;float n=0.0f;
-        do{p[0]=static_cast<float>((n*60.0-20.0)+static_cast<float>(suika_random(40)));p[1]=static_cast<float>(static_cast<float>(suika_random(8))+30.0);
+        do{p[0]=static_cast<float>((n*60.0-20.0)+static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+30.0);
            if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;
            spawn_offset(816,103,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);
         }while(n<6.0f);
         p[2]=3.0f;spawn_offset(816,103,0.0,p,3,-1);p[2]=0.0f;
         float limit=static_cast<float>(skill_levels[5]+5.0);float m=0.0f;double count=limit;
-        if(0.0<limit){do{p[0]=static_cast<float>(-static_cast<float>(suika_random(80))-20.0);p[1]=static_cast<float>(static_cast<float>(suika_random(18))+7.0);
+        if(0.0<limit){do{p[0]=static_cast<float>(-static_cast<float>(static_cast<unsigned>(selector_random_roll(80)))-20.0);p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(18)))+7.0);
             if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;
             spawn_offset(816,103,0.0,p,3);m=static_cast<float>(m+1.0);
         }while(m<count);}
@@ -913,13 +914,13 @@ case 526:
     resolve_stage_surface_landing_transition();attack_state.skill_index=5;if(advance_frame_and_dispatch())set_action(0);
     if(!frame_timer && frame_index==6){
         publish_battle_layout_scalar(8.0f);float p[3];p[2]=2.0f;float n=0.0f;
-        do{p[0]=static_cast<float>((n*60.0-20.0)+static_cast<float>(suika_random(40)));p[1]=static_cast<float>(static_cast<float>(suika_random(8))+30.0);
+        do{p[0]=static_cast<float>((n*60.0-20.0)+static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+30.0);
            if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;
            spawn_offset(816,103,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);
         }while(n<6.0f);
         p[2]=3.0f;spawn_offset(816,103,0.0,p,3,-1);p[2]=0.0f;
         float limit=static_cast<float>(skill_levels[5]+7.0);float m=0.0f;double count=limit;
-        if(0.0<limit){do{p[0]=static_cast<float>(-static_cast<float>(suika_random(80))-20.0);p[1]=static_cast<float>(static_cast<float>(suika_random(20))+10.0);
+        if(0.0<limit){do{p[0]=static_cast<float>(-static_cast<float>(static_cast<unsigned>(selector_random_roll(80)))-20.0);p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(20)))+10.0);
             if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;
             spawn_offset(816,103,0.0,p,3);m=static_cast<float>(m+1.0);
         }while(m<count);}
@@ -936,8 +937,8 @@ case 540:
     if(!sequence_index && !frame_timer && frame_index==6){
         charge_card_gauge(50);consume_spirit(200,120);attack_state.collision_result=1;float p[3];p[2]=0.0f;
         for(int n=0;n<skill_levels[2]+6;++n){
-            p[0]=static_cast<float>(static_cast<float>(static_cast<float>(suika_random(50))*static_cast<double>(0.1f))+5.0);
-            p[1]=static_cast<float>(static_cast<float>(suika_random(14))-7.0);
+            p[0]=static_cast<float>(static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(50)))*static_cast<double>(0.1f))+5.0);
+            p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(14)))-7.0);
             spawn_offset(812,43,116.0,p,3);
         }dispatch_character_wave_handle(13);
     }return;
@@ -946,7 +947,7 @@ case 541:
     if(!sequence_index && !frame_timer && frame_index==6){
         charge_card_gauge(50);consume_spirit(200,120);attack_state.collision_result=1;float p[3];p[2]=2.0f;
         for(int n=0;n<skill_levels[2]+6;++n){
-            p[0]=static_cast<float>(-static_cast<float>(suika_random(45))-10.0);p[1]=static_cast<float>(suika_random(6)+6u);
+            p[0]=static_cast<float>(-static_cast<float>(static_cast<unsigned>(selector_random_roll(45)))-10.0);p[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6))+6u);
             spawn_offset(812,43,116.0,p,3);
         }dispatch_character_wave_handle(13);
     }return;
@@ -955,7 +956,7 @@ case 545:
     if(sequence_index>=2){velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);return;}}
     if(advance_frame_and_dispatch())set_action(9);
     if(!sequence_index){
-        if(!frame_timer && frame_index==3){charge_card_gauge(50);consume_spirit(200,120);work_float_2=static_cast<float>(suika_random(45));work_float_0=10.0f;work_float_1=15.0f;attack_state.collision_result=1;dispatch_character_wave_handle(19);}
+        if(!frame_timer && frame_index==3){charge_card_gauge(50);consume_spirit(200,120);work_float_2=static_cast<float>(static_cast<unsigned>(selector_random_roll(45)));work_float_0=10.0f;work_float_1=15.0f;attack_state.collision_result=1;dispatch_character_wave_handle(19);}
         if(frame_index>=2){if(sequence_time%2==0)mist817();if(frame_index==3){if(color_alpha>=15)color_alpha-=15;else color_alpha=0;}}
     }
     if(sequence_index==1){
@@ -979,7 +980,7 @@ case 546:
     if(sequence_index>=2){velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);return;}}
     if(advance_frame_and_dispatch())set_action(9);
     if(!sequence_index && !frame_timer && frame_index==3){
-        charge_card_gauge(50);consume_spirit(200,120);work_float_2=static_cast<float>(suika_random(45));work_float_0=10.0f;work_float_1=15.0f;attack_state.collision_result=1;dispatch_character_wave_handle(19);
+        charge_card_gauge(50);consume_spirit(200,120);work_float_2=static_cast<float>(static_cast<unsigned>(selector_random_roll(45)));work_float_0=10.0f;work_float_1=15.0f;attack_state.collision_result=1;dispatch_character_wave_handle(19);
         float n=0.0f;do{float p[3]={static_cast<float>(n*45.0+work_float_2),0.0f,0.0f};spawn_offset(817,0,100.0,p,3);n=static_cast<float>(n+1.0);}while(n<8.0f);
     }
     if(sequence_index==1){
@@ -1028,10 +1029,10 @@ case 566:
     if(sequence_index==1 && !frame_timer && frame_index==3){float p[3]={15.0f,10.0f,3.0f};spawn_offset(818,100,85.0,p,3);consume_spirit(200,120);charge_card_gauge(50);dispatch_character_wave_handle(14);}return;
 case 599:
     if(work_short_0>0 && frame_index<7 && work_short_0<12){
-        work_short_2=static_cast<short>(suika_random_u32()%35u);
-        float p[3];p[0]=static_cast<float>(-20-work_short_2);p[1]=static_cast<float>(static_cast<short>(static_cast<short>(suika_random_u32()%5u)+10));p[2]=0.0f;
+        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
+        float p[3];p[0]=static_cast<float>(-20-work_short_2);p[1]=static_cast<float>(static_cast<short>(static_cast<short>(mt19937_next_u32()%5u)+10));p[2]=0.0f;
         spawn_owned_object_via_manager(807,static_cast<float>((work_short_0+1)*facing*20+static_cast<double>(position_x)),position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
-        p[0]=static_cast<float>(suika_random_u32()%360u);p[1]=0.0f;p[2]=1.0f;
+        p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         spawn_owned_object_via_manager(801,static_cast<float>((work_short_0+1)*facing*20+static_cast<double>(position_x)),position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
         if(work_short_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++work_short_0;
     }
@@ -1073,7 +1074,7 @@ case 602:
     if(advance_frame_and_dispatch())set_action(0);
     if(!frame_timer && frame_index==6){
         float p[3]={0.0f,0.0f,0.0f};spawn_offset(852,0,0.0,p,3,-1);float n=0.0f;
-        do{p[0]=static_cast<float>((n*45.0-20.0)+static_cast<float>(suika_random(40)));p[1]=30.0f;p[2]=1.0f;if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(811,40,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<8.0f);
+        do{p[0]=static_cast<float>((n*45.0-20.0)+static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));p[1]=30.0f;p[2]=1.0f;if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(811,40,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<8.0f);
         dispatch_character_wave_handle(53);
     }
     if(!frame_timer && frame_index==18)dispatch_character_wave_handle(54);
@@ -1243,7 +1244,7 @@ case 607:
         if(!frame_timer && frame_index==7){
             publish_battle_layout_scalar(8.0f);float p[3]={-82.0f,30.0f,0.0f};spawn_offset(857,100,0.0,p,3);emit_effect(127,position_x,position_y,facing,-1);dispatch_character_wave_handle(59);
             p[2]=1.0f;float n=0.0f;
-            do{p[0]=static_cast<float>(n*36.0+static_cast<float>(suika_random(20)));p[1]=static_cast<float>(static_cast<float>(suika_random(8))+30.0);if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(811,100,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<10.0f);
+            do{p[0]=static_cast<float>(n*36.0+static_cast<float>(static_cast<unsigned>(selector_random_roll(20))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+30.0);if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(811,100,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<10.0f);
         }
     }return;
 case 608:
@@ -1308,7 +1309,7 @@ case 608:
             if(!frame_timer){
                 if(!weather_seal_time&&weather==1)forward_hit_quantity(1250,980,1,1);else forward_hit_quantity(1000,980,1,1);grab_impact_effect(3,95);dispatch_character_wave_handle(5);
                 float p[3];p[2]=1.0f;float n=0.0f;
-                do{p[0]=static_cast<float>(n*36.0+static_cast<float>(suika_random(20)));p[1]=static_cast<float>(static_cast<float>(suika_random(8))+30.0);if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(811,95,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<10.0f);
+                do{p[0]=static_cast<float>(n*36.0+static_cast<float>(static_cast<unsigned>(selector_random_roll(20))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+30.0);if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(811,95,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<10.0f);
             }break;
         case 4:moving_grab_pose(0.0f,60.0,55.0);attack_state.opponent->set_action(103);break;
         case 5:moving_grab_pose(0.0f,48.0,120.0);attack_state.opponent->set_action(103);break;
@@ -1335,9 +1336,9 @@ case 608:
             dispatch_character_wave_handle(51);publish_battle_layout_scalar(20.0f);dispatch_character_wave_handle(12);attack_state.opponent->position_x=static_cast<float>(60*facing+position_x);attack_state.opponent->position_y=stage_surface_height_at_x(attack_state.opponent);
             if(!weather_seal_time&&weather==1)forward_hit_quantity(6875,980,1,1);else forward_hit_quantity(5500,980,1,1);grab_impact_effect(4,37);attack_state.opponent->rotation_z=0.0f;attack_state.opponent->attack_state.hit_stop=44;
             float p[3];p[2]=0.0f;float n=0.0f;
-            do{p[0]=static_cast<float>(n*36.0+static_cast<float>(suika_random(20)));p[1]=static_cast<float>(static_cast<float>(suika_random(8))+45.0);if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(858,37,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<10.0f);
+            do{p[0]=static_cast<float>(n*36.0+static_cast<float>(static_cast<unsigned>(selector_random_roll(20))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+45.0);if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(858,37,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<10.0f);
             p[2]=3.0f;n=0.0f;
-            do{p[0]=static_cast<float>(n*(-36.0)-static_cast<float>(suika_random(20)));p[1]=static_cast<float>(static_cast<float>(suika_random(25))+60.0);spawn_offset(858,37,0.0,p,3);n=static_cast<float>(n+1.0);}while(n<5.0f);
+            do{p[0]=static_cast<float>(n*(-36.0)-static_cast<float>(static_cast<unsigned>(selector_random_roll(20))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(25)))+60.0);spawn_offset(858,37,0.0,p,3);n=static_cast<float>(n+1.0);}while(n<5.0f);
             p[2]=1.0f;spawn_offset(858,37,0.0,p,3);p[2]=2.0f;spawn_offset(858,37,0.0,p,3,-1);
         }
         switch(frame_index){
@@ -1477,11 +1478,11 @@ case 730:
             case 1:{p[0]=0.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);return;}
             case 2:{
                 p[0]=0.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);int n=10;
-                do{p[0]=static_cast<float>(15.0-static_cast<float>(suika_random(30)));p[1]=static_cast<float>(static_cast<float>(suika_random(60))*static_cast<double>(0.1f)+6.0);p[2]=4.0f;p[3]=0.0f;spawn_offset(921,420,200.0,p,4);--n;}while(n);return;
+                do{p[0]=static_cast<float>(15.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(30))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(60)))*static_cast<double>(0.1f)+6.0);p[2]=4.0f;p[3]=0.0f;spawn_offset(921,420,200.0,p,4);--n;}while(n);return;
             }
             case 3:{
                 p[0]=0.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);int n=20;
-                do{p[0]=static_cast<float>(35.0-static_cast<float>(suika_random(70)));p[1]=static_cast<float>(static_cast<float>(suika_random(60))*static_cast<double>(0.1f)+6.0);p[2]=4.0f;p[3]=0.0f;spawn_offset(921,420,200.0,p,4);--n;}while(n);return;
+                do{p[0]=static_cast<float>(35.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(70))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(60)))*static_cast<double>(0.1f)+6.0);p[2]=4.0f;p[3]=0.0f;spawn_offset(921,420,200.0,p,4);--n;}while(n);return;
             }
             }
         }break;
@@ -1494,11 +1495,11 @@ case 730:
             case 1:{p[0]=-65.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);return;}
             case 2:{
                 p[0]=-65.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);int n=10;
-                do{p[0]=static_cast<float>(static_cast<float>(suika_random(30))-80.0);p[1]=static_cast<float>(static_cast<float>(suika_random(60))*static_cast<double>(0.1f)+6.0);p[2]=4.0f;p[3]=0.0f;spawn_offset(921,420,200.0,p,4);--n;}while(n);return;
+                do{p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))-80.0);p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(60)))*static_cast<double>(0.1f)+6.0);p[2]=4.0f;p[3]=0.0f;spawn_offset(921,420,200.0,p,4);--n;}while(n);return;
             }
             case 3:{
                 p[0]=-65.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);int n=20;
-                do{p[0]=static_cast<float>(static_cast<float>(suika_random(70))-100.0);p[1]=static_cast<float>(static_cast<float>(suika_random(60))*static_cast<double>(0.1f)+6.0);p[2]=4.0f;p[3]=0.0f;spawn_offset(921,420,200.0,p,4);--n;}while(n);return;
+                do{p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(70)))-100.0);p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(60)))*static_cast<double>(0.1f)+6.0);p[2]=4.0f;p[3]=0.0f;spawn_offset(921,420,200.0,p,4);--n;}while(n);return;
             }
             }
         }break;
@@ -1509,14 +1510,14 @@ case 740:
     if(sequence_index==1){
         damage_taken_multiplier=0.2f;if(sequence_time%6==0)orbit_particle930();
         if(work_float_0>0.0f){velocity_y=work_float_0;work_float_0=static_cast<float>(work_float_0*static_cast<double>(0.95f));if(work_float_0<=static_cast<double>(0.1f)){work_float_0=0.0f;velocity_y=0.0f;}}
-        if(work_float_0==0.0f){++work_short_0;if(work_short_0>=10){work_float_0=-1.0f;attack_state.remaining_hits=1;float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*facing);work_float_2=-suika_atan(attack_state.opponent->position_y-position_y,dx);work_short_0=0;}}
+        if(work_float_0==0.0f){++work_short_0;if(work_short_0>=10){work_float_0=-1.0f;attack_state.remaining_hits=1;float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*facing);work_float_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);work_short_0=0;}}
         if(work_float_0==-1.0f){
             ++work_short_0;
             if(work_short_0<=600){
                 if(attack_state.collision_result==6){attack_state.remaining_hits=1;attack_state.collision_result=0;}
                 if(attack_state.collision_result){++work_short_2;if(work_short_2>=5){work_short_2=0;attack_state.remaining_hits=1;attack_state.collision_result=0;}}
-                float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*facing);float desired=-suika_atan(attack_state.opponent->position_y-position_y,dx);float delta=desired-work_float_2;
-                if(suika_cosine(delta)<=0.0){work_float_1=static_cast<float>(work_float_1-static_cast<double>(0.05f));if(work_float_1<0.0f)work_float_1=0.0f;}
+                float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*facing);float desired=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);float delta=desired-work_float_2;
+                if(lookup_orientation_cosine_quantized_abs(delta)<=0.0){work_float_1=static_cast<float>(work_float_1-static_cast<double>(0.05f));if(work_float_1<0.0f)work_float_1=0.0f;}
                 else work_float_1=static_cast<float>(work_float_1+0.25);
                 // No native initialized fallback is established outside difficulty0..3.
                 float turn;int period;
@@ -1527,7 +1528,7 @@ case 740:
                 case 0:turn=0.8f;period=10;if(work_float_1>=6.0f)work_float_1=6.0f;break;
                 }
                 float wrapped=static_cast<float>(static_cast<int>(delta)%360);if(wrapped>180.0f)wrapped=static_cast<float>(wrapped-360.0);if(wrapped<-180.0f)wrapped=static_cast<float>(wrapped+360.0);
-                if(suika_absolute(wrapped)<=turn)work_float_2=desired;
+                if(absolute_scalar_float(wrapped)<=turn)work_float_2=desired;
                 else{if(wrapped<0.0f)work_float_2-=turn;else if(wrapped>0.0f)work_float_2+=turn;}
                 if(sequence_time%period==0){dispatch_character_wave_handle(60);shot_particle930();}
             }else{attack_state.remaining_hits=0;work_float_1=static_cast<float>(work_float_1-static_cast<double>(0.2f));work_float_3=static_cast<float>(work_float_3+static_cast<double>(0.05f));if(work_float_1<0.0f)work_float_1=0.0f;
@@ -1574,10 +1575,10 @@ case 795:
     if(!sequence_index){
         if(sequence_time%4==0)ending_smoke999();
         velocity_y=static_cast<float>(-position_y*static_cast<double>(0.1f));if(velocity_y<-12.0f)velocity_y=-12.0f;if(velocity_y>-2.0f)velocity_y=-2.0f;velocity_y=-4.0f;
-        position_x=suika_sine_int(sequence_time*3)*work_float_0+work_float_1;work_float_0=static_cast<float>(work_float_0*static_cast<double>(0.9f));
+        position_x=lookup_orientation_sine(sequence_time*3)*work_float_0+work_float_1;work_float_0=static_cast<float>(work_float_0*static_cast<double>(0.9f));
         double y=position_y;if(stage_surface_height_at_x(this)>=y){
             position_y=stage_surface_height_at_x(this);next_sequence_block();velocity_y=0.0f;position_x=work_float_1;float n=0.0f;float p[3];
-            do{p[0]=static_cast<float>((n*45.0-20.0)+static_cast<float>(suika_random(40)));p[1]=static_cast<float>(static_cast<float>(suika_random(13))+12.0);p[2]=0.0f;spawn_offset(999,0,100.0,p,3);n=static_cast<float>(n+1.0);}while(n<8.0f);
+            do{p[0]=static_cast<float>((n*45.0-20.0)+static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(13)))+12.0);p[2]=0.0f;spawn_offset(999,0,100.0,p,3);n=static_cast<float>(n+1.0);}while(n<8.0f);
         }
     }
     if((sequence_index==1 && sequence_time>=120) || (sequence_index==2 && work_short_2==1)){next_sequence_block();return;}

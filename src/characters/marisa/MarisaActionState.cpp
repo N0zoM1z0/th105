@@ -1,16 +1,11 @@
 #include <stddef.h>
+#include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
 
 namespace th105 {
     extern int g_battle_difficulty;
-    unsigned __cdecl marisa_random(int);
-    unsigned __cdecl marisa_random_u32();
-    float __cdecl marisa_atan(float,float);
-    float __cdecl marisa_square(float);
-    float __cdecl marisa_sine(float);
-    float __cdecl marisa_cosine(float);
     struct MarisaActionScratch {
         void reset();
     };
@@ -42,7 +37,7 @@ __forceinline void Marisa::reset_action_scratch()
 __forceinline void Marisa::dash_dust(bool reverse)
 {
             double base=position_x+50.0;
-            emit_effect(124,             static_cast<float>(base-static_cast<float>(marisa_random_u32()%100u)),             static_cast<float>(static_cast<float>(marisa_random_u32()%200u)+position_y),             reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
+            emit_effect(124,             static_cast<float>(base-static_cast<float>(mt19937_next_u32()%100u)),             static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),             reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
         }
 
 __forceinline void Marisa::dash_effects(bool reverse,double height,bool ahead)
@@ -71,10 +66,10 @@ __forceinline void Marisa::aimed900(int xoff,double height)
             face_opponent_and_flip_horizontal_velocity();
             float dx=static_cast<float>((peer()->position_x-position_x)*signed_facing());
             float p[3];
-            work_float_2=-marisa_atan(peer()->position_y-position_y,dx);
+            work_float_2=-atan2_degrees(peer()->position_y-position_y,dx);
             p[0]=work_float_2;
             p[1]=15.0f;
-            p[2]=static_cast<float>(marisa_random(4));
+            p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
             spawn_offset(900,xoff,height,p,3);
             p[2]=4.0f;
             spawn_offset(900,xoff,height,p,3);
@@ -102,17 +97,17 @@ __forceinline void Marisa::shot825_burst(bool air,bool phase)
                     if(air?work_short_4==1:work_flag_0==1){
                         double base=work_short_2+30.0;
                         float p[3];
-                        p[0]=static_cast<float>(base-static_cast<float>(marisa_random_u32()%60u));
+                        p[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));
                         p[1]=15.0f;
-                        p[2]=static_cast<float>(marisa_random(4));
+                        p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
                         spawn_offset(825,44,85.0,p,3);
                     }
                     else{
                         double base=work_short_2+30.0;
                         float p[3];
-                        p[0]=static_cast<float>(base-static_cast<float>(marisa_random_u32()%60u));
+                        p[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));
                         p[1]=15.0f;
-                        p[2]=static_cast<float>(marisa_random(4));
+                        p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
                         spawn_offset(825,44,85.0,p,3);
                     }
                 }
@@ -123,17 +118,17 @@ __forceinline void Marisa::shot825_burst(bool air,bool phase)
 __forceinline void Marisa::rising_trail()
 {
             float p[3];
-            p[0]=static_cast<float>(static_cast<float>(marisa_random_u32()%60u)+95.0-30.0);
-            float speed=static_cast<float>(static_cast<double>(static_cast<float>(marisa_random(100)))*static_cast<double>(0.1f));
+            p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+95.0-30.0);
+            float speed=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))))*static_cast<double>(0.1f));
             p[1]=static_cast<float>(speed+10.0);
-            p[2]=static_cast<float>(marisa_random_u32()&3u);
+            p[2]=static_cast<float>(mt19937_next_u32()&3u);
             spawn_offset(810,40,51.0,p,3);
         }
 
 __forceinline void Marisa::aim_short(short low,short high)
 {
             float dx=static_cast<float>((peer()->position_x-position_x)*signed_facing());
-            work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(marisa_atan(peer()->position_y-position_y,dx))));
+            work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
             if(work_short_2<low)work_short_2=low;
             if(work_short_2>high)work_short_2=high;
         }
@@ -247,7 +242,7 @@ namespace th105 {
                     value_7b0=static_cast<float>(value_7b0+static_cast<double>(0.1f));
                     if(value_7b0>3.0f)value_7b0=12.0f;
                 }
-                if(word_7a8%5==0 && word_7a4==1 && word_7a8>0)word_7a4=static_cast<short>(marisa_random(4)+2);
+                if(word_7a8%5==0 && word_7a4==1 && word_7a8>0)word_7a4=static_cast<short>(static_cast<unsigned>(selector_random_roll(4))+2);
             }
             if(word_7a4==8){
                 if(value_7b0>0.5f){
@@ -730,8 +725,8 @@ namespace th105 {
                         if (weather == 0) work_float_1 = static_cast<float>(work_float_1 - 1.5);
                         else work_float_1 = static_cast<float>(work_float_1 - 0.5);
                     }
-                    velocity_x = marisa_cosine(work_float_1) * work_float_0;
-                    velocity_y = marisa_sine(work_float_1) * work_float_0;
+                    velocity_x = lookup_orientation_cosine_quantized_abs(work_float_1) * work_float_0;
+                    velocity_y = lookup_orientation_sine_quantized_abs(work_float_1) * work_float_0;
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                     work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
                     if (work_float_0 > 12.0f) work_float_0 = 12.0f;
@@ -744,7 +739,7 @@ namespace th105 {
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                     if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                     if (sequence_time % 5 == 1) {
-                        emit_effect(125,                         marisa_cosine(work_float_1) * 100.0 * facing + position_x,                         marisa_sine(work_float_1) * 100.0 + position_y + 100.0,                         facing, 1);
+                        emit_effect(125,                         lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x,                         lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y + 100.0,                         facing, 1);
                     }
                     if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                         if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
@@ -1334,9 +1329,9 @@ namespace th105 {
                     dispatch_character_wave_handle(0);
                     charge_card_gauge(5);
                     float p[3];
-                    p[0]=static_cast<float>(static_cast<float>(marisa_random_u32()%30u)-15.0);
+                    p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%30u)-15.0);
                     p[1]=static_cast<float>(15+2*work_short_1);
-                    p[2]=static_cast<float>(static_cast<float>(marisa_random_u32()&3u)+2.0);
+                    p[2]=static_cast<float>(static_cast<float>(mt19937_next_u32()&3u)+2.0);
                     spawn_offset(800,87,67.0,p,3);
                     work_short_0=4;
                     ++work_short_1;
@@ -1765,9 +1760,9 @@ namespace th105 {
                 }
                 if(sequence_time%3==0){
                     float p[3];
-                    p[0]=static_cast<float>(static_cast<float>(marisa_random_u32()%60u)+180.0-30.0);
+                    p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+180.0-30.0);
                     p[1]=15.0f;
-                    p[2]=static_cast<float>(marisa_random_u32()&3u);
+                    p[2]=static_cast<float>(mt19937_next_u32()&3u);
                     spawn_offset(810,-95,100.0,p,3);
                 }
                 if(attack_state.collision_result!=0 && attack_state.collision_result!=1 && attack_state.collision_result!=3){
@@ -2225,7 +2220,7 @@ namespace th105 {
                 float p[3];
                 p[0]=-90.0f;
                 p[1]=20.0f;
-                p[2]=static_cast<float>(marisa_random(6));
+                p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
                 spawn_offset(822,53,124.0,p,3);
             }
             return;
@@ -2237,7 +2232,7 @@ namespace th105 {
                 float p[3];
                 p[0]=180.0f;
                 p[1]=20.0f;
-                p[2]=static_cast<float>(marisa_random(6));
+                p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
                 spawn_offset(822,53,124.0,p,3);
             }
             return;
@@ -2894,13 +2889,13 @@ namespace th105 {
             return;
         case 599:
             if(work_short_0>0 && frame_index<7 && work_short_0<12){
-                work_short_2=static_cast<short>(marisa_random_u32()%35u);
+                work_short_2=static_cast<short>(mt19937_next_u32()%35u);
                 float p[3];
                 p[0]=static_cast<float>(-20-work_short_2);
-                p[1]=static_cast<float>(static_cast<short>(static_cast<short>(marisa_random_u32()%5u)+10));
+                p[1]=static_cast<float>(static_cast<short>(static_cast<short>(mt19937_next_u32()%5u)+10));
                 p[2]=0.0f;
                 spawn_owned_object_via_manager(807,static_cast<float>((work_short_0+1)*signed_facing()*20+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
-                p[0]=static_cast<float>(marisa_random_u32()%360u);
+                p[0]=static_cast<float>(mt19937_next_u32()%360u);
                 p[1]=0.0f;
                 p[2]=1.0f;
                 spawn_owned_object_via_manager(801,static_cast<float>((work_short_0+1)*signed_facing()*20+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
@@ -3008,8 +3003,8 @@ namespace th105 {
                 }
                 if(signed_facing()*input_horizontal>0 || input_vertical<0)work_float_0=static_cast<float>(work_float_0-static_cast<double>(0.2f));
                 if(signed_facing()*input_horizontal<0 || input_vertical>0)work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.2f));
-                velocity_x=static_cast<float>(marisa_cosine(static_cast<float>(180.0-work_float_0))*3.0);
-                velocity_y=static_cast<float>(marisa_sine(static_cast<float>(180.0-work_float_0))*3.0);
+                velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-work_float_0))*3.0);
+                velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-work_float_0))*3.0);
                 if(sequence_time>120){
                     next_sequence_block();
                     return;
@@ -3090,8 +3085,8 @@ namespace th105 {
                     acceleration_y=0.5f;
                 }
                 float p[3];
-                p[0]=static_cast<float>(static_cast<float>(marisa_random_u32()%60u)-30.0);
-                p[1]=static_cast<float>(marisa_random_u32()%10u+15u);
+                p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)-30.0);
+                p[1]=static_cast<float>(mt19937_next_u32()%10u+15u);
                 p[2]=2.0f;
                 spawn_owned_object_via_manager(810,static_cast<float>(position_x-static_cast<float>(90*signed_facing())),static_cast<float>(position_y+95.0),static_cast<unsigned char>(-facing),1,reinterpret_cast<const unsigned *>(p),3);
             }
@@ -3140,9 +3135,9 @@ namespace th105 {
                 if(sequence_time>40)next_sequence_block();
                 if(sequence_time%3==0){
                     float p[3];
-                    p[0]=static_cast<float>(static_cast<float>(marisa_random_u32()%60u)+95.0-30.0);
+                    p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+95.0-30.0);
                     p[1]=15.0f;
-                    p[2]=static_cast<float>(marisa_random_u32()&3u);
+                    p[2]=static_cast<float>(mt19937_next_u32()&3u);
                     spawn_offset(810,40,51.0,p,3);
                 }
                 if(attack_state.collision_result){
@@ -3230,9 +3225,9 @@ namespace th105 {
                 if(sequence_index<=3 && work_short_0%4==1){
                     dispatch_character_wave_handle(19);
                     float p[4];
-                    p[0]=static_cast<float>(static_cast<double>(static_cast<float>(marisa_random(40)))-20.0);
+                    p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))-20.0);
                     p[1]=10.0f;
-                    p[2]=static_cast<float>(marisa_random(4));
+                    p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
                     p[3]=0.0f;
                     spawn_offset(859,25,87.0,p,4);
                 }
@@ -3263,9 +3258,9 @@ namespace th105 {
                 if(sequence_index<=3 && work_short_0%4==1){
                     dispatch_character_wave_handle(19);
                     float p[4];
-                    p[0]=static_cast<float>(static_cast<double>(static_cast<float>(marisa_random(40)))-20.0);
+                    p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))-20.0);
                     p[1]=10.0f;
-                    p[2]=static_cast<float>(marisa_random(4));
+                    p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
                     p[3]=0.0f;
                     spawn_offset(859,25,107.0,p,4);
                 }
@@ -3437,7 +3432,7 @@ namespace th105 {
                     }
                     while(n<4.0f);
                     for(int angle=0;angle<360;angle+=45){
-                        p[0]=static_cast<float>(static_cast<double>(angle)+30.0+static_cast<double>(static_cast<float>(marisa_random(40))));
+                        p[0]=static_cast<float>(static_cast<double>(angle)+30.0+static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))));
                         p[1]=13.0f;
                         p[2]=2.0f;
                         if(p[0]>=0.0f && p[0]<=180.0f)spawn_owned_object_via_manager(848,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
@@ -3569,7 +3564,7 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(700);
             if(entry(1)){
                 velocity_y=14.0f;
-                velocity_x=static_cast<float>(static_cast<double>(static_cast<float>(marisa_random(10)))-5.0);
+                velocity_x=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10))))-5.0);
                 acceleration_y=0.3f;
             }
             if(sequence_index==1 && !frame_timer && frame_index==7){
@@ -3593,9 +3588,9 @@ namespace th105 {
                 }
             }
             if(entry(2)){
-                if(position_x<640.0f)work_float_4=static_cast<float>(static_cast<double>(static_cast<float>(marisa_random(360)))+700.0);
-                else work_float_4=static_cast<float>(580.0-static_cast<double>(static_cast<float>(marisa_random(360))));
-                work_float_3=static_cast<float>(static_cast<double>(static_cast<float>(marisa_random(260)))+60.0);
+                if(position_x<640.0f)work_float_4=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(360))))+700.0);
+                else work_float_4=static_cast<float>(580.0-static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(360)))));
+                work_float_3=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(260))))+60.0);
                 if(position_x>work_float_4)facing=-1;
                 else facing=1;
             }
@@ -3604,8 +3599,8 @@ namespace th105 {
                 work_short_4=0;
                 velocity_x=static_cast<float>((work_float_4-position_x)*static_cast<double>(0.05f)*signed_facing());
                 velocity_y=static_cast<float>((work_float_3-position_y)*static_cast<double>(0.05f));
-                double dy=marisa_square(work_float_3-position_y);
-                if(marisa_square(work_float_4-position_x)+dy<=900.0){
+                double dy=square_float_value(work_float_3-position_y);
+                if(square_float_value(work_float_4-position_x)+dy<=900.0){
                     next_sequence_block();
                     return;
                 }
@@ -3616,7 +3611,7 @@ namespace th105 {
             }
             if(sequence_index==5 && sequence_time>=20){
                 work_short_4=1;
-                if(sequence_time%5==0)work_short_3=static_cast<short>(static_cast<short>(marisa_random(6))+1);
+                if(sequence_time%5==0)work_short_3=static_cast<short>(static_cast<short>(static_cast<unsigned>(selector_random_roll(6)))+1);
             }
             if(sequence_index==6 && sequence_time>=20)work_short_4=1;
             if(sequence_index==7 && sequence_time>=60)work_short_4=1;

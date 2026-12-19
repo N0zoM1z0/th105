@@ -1,4 +1,5 @@
 #include "characters/udonge/UdongeActionState.hpp"
+#include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -64,8 +65,8 @@ __forceinline void Udonge::dash_dust(bool reverse)
 {
         emit_effect(
             124,
-            static_cast<float>(position_x + 50.0 - static_cast<float>(udonge_random_u32() % 100u)),
-            static_cast<float>(static_cast<float>(udonge_random_u32() % 200u) + position_y),
+            static_cast<float>(position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u)),
+            static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
             1);
     }
@@ -90,14 +91,14 @@ __forceinline void Udonge::dash_effects(bool reverse, double height, bool ahead)
 __forceinline void Udonge::aim_to_peer()
 {
         float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<signed char>(facing));
-        work_float_2 = -udonge_atan(attack_state.opponent->position_y - position_y, dx);
+        work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
     }
 
 __forceinline void Udonge::fan800(int xoff, double height, bool aimed)
 {
         float p[3];
-        if (aimed) work_float_2 = static_cast<float>((static_cast<float>(udonge_random(9)) - 4.0) + work_float_2);
-        else work_float_2 = static_cast<float>(static_cast<float>(udonge_random(9)) - 4.0);
+        if (aimed) work_float_2 = static_cast<float>((static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0) + work_float_2);
+        else work_float_2 = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0);
         p[0] = work_float_2; p[1] = 25.0f; p[2] = 0.0f; spawn_offset(800, xoff, height, p, 3);
         p[2] = 1.0f; spawn_offset(800, xoff, height, p, 3);
         p[0] = static_cast<float>(work_float_2 + 5.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
@@ -110,7 +111,7 @@ __forceinline void Udonge::fan800(int xoff, double height, bool aimed)
 __forceinline void Udonge::aim_short(short lo, short hi)
 {
         float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<signed char>(facing));
-        work_short_2 = static_cast<short>(-static_cast<short>(static_cast<int>(udonge_atan(attack_state.opponent->position_y - position_y, dx))));
+        work_short_2 = static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(attack_state.opponent->position_y - position_y, dx))));
         if (work_short_2 < lo) work_short_2 = lo;
         if (work_short_2 > hi) work_short_2 = hi;
     }
@@ -142,12 +143,12 @@ __forceinline void Udonge::spawn_at_peer(int object, float *p)
 __forceinline bool Udonge::peer_in_cone()
 {
         if (facing == 1 && attack_state.opponent->position_x > position_x &&
-            attack_state.opponent->position_y < udonge_tangent(value_7b0) * (attack_state.opponent->position_x - position_x) + position_y &&
-            attack_state.opponent->position_y > udonge_tangent(-value_7b0) * (attack_state.opponent->position_x - position_x) + position_y)
+            attack_state.opponent->position_y < lookup_orientation_tangent(value_7b0) * (attack_state.opponent->position_x - position_x) + position_y &&
+            attack_state.opponent->position_y > lookup_orientation_tangent(-value_7b0) * (attack_state.opponent->position_x - position_x) + position_y)
             return true;
         if (facing == -1 && attack_state.opponent->position_x < position_x &&
-            attack_state.opponent->position_y < udonge_tangent(value_7b0) * (position_x - attack_state.opponent->position_x) + position_y &&
-            attack_state.opponent->position_y > udonge_tangent(-value_7b0) * (position_x - attack_state.opponent->position_x) + position_y)
+            attack_state.opponent->position_y < lookup_orientation_tangent(value_7b0) * (position_x - attack_state.opponent->position_x) + position_y &&
+            attack_state.opponent->position_y > lookup_orientation_tangent(-value_7b0) * (position_x - attack_state.opponent->position_x) + position_y)
             return true;
         return false;
     }
@@ -197,8 +198,8 @@ __forceinline void Udonge::orbit900(float *p)
 {
         spawn_owned_object_via_manager(
             900,
-            static_cast<float>(udonge_cosine(-p[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
-            static_cast<float>(udonge_sine(-p[0]) * 100.0 + position_y + 85.0),
+            static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
+            static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 + position_y + 85.0),
             facing,
             1,
             reinterpret_cast<const unsigned *>(p),
@@ -209,8 +210,8 @@ __forceinline void Udonge::orbit852(float *p)
 {
         spawn_owned_object_via_manager(
             852,
-            static_cast<float>(udonge_cosine(-p[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
-            static_cast<float>(udonge_sine(-p[0]) * 100.0 + (position_y + 130.0)),
+            static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
+            static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 + (position_y + 130.0)),
             facing,
             1,
             reinterpret_cast<const unsigned *>(p),
@@ -263,15 +264,15 @@ void Udonge::update_slot_28() {
         if (value_7b4 > 1.0f && field_7b8 % 45 == 0) {
             float p[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(859,
-                  static_cast<float>(static_cast<float>(udonge_random(200)) + position_x - 100.0),
-                  static_cast<float>(static_cast<float>(udonge_random(100)) + position_y - 50.0),
+                  static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
+                  static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
                   facing, 1, reinterpret_cast<const unsigned *>(p), 3);
         }
         if (value_7b4 > 2.0f && field_7b8 % 40 == 0) {
             float p[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(859,
-                  static_cast<float>(static_cast<float>(udonge_random(200)) + position_x - 100.0),
-                  static_cast<float>(static_cast<float>(udonge_random(100)) + position_y - 50.0),
+                  static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
+                  static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
                   facing, 1, reinterpret_cast<const unsigned *>(p), 3);
         }
         ++field_7b8;
@@ -531,8 +532,8 @@ void Udonge::update_slot_28() {
                 if (!weather) work_float_1 = static_cast<float>(work_float_1 - 1.5);
                 else work_float_1 = static_cast<float>(work_float_1 - 0.5);
             }
-            velocity_x = static_cast<float>(udonge_cosine(work_float_1) * work_float_0);
-            velocity_y = static_cast<float>(udonge_sine(work_float_1) * work_float_0);
+            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1) * work_float_0);
+            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1) * work_float_0);
             if (position_y > 680.0f && velocity_y > 0.0f) velocity_y = 0.0f;
             work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
             if (work_float_0 > 12.0f) work_float_0 = 12.0f;
@@ -547,8 +548,8 @@ void Udonge::update_slot_28() {
             if (sequence_time % 5 == 1) {
                 emit_effect(
                     125,
-                    static_cast<float>(udonge_cosine(work_float_1) * 100.0 * static_cast<signed char>(facing) + position_x),
-                    static_cast<float>(udonge_sine(work_float_1) * 100.0 + position_y + 100.0),
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * static_cast<signed char>(facing) + position_x),
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y + 100.0),
                     facing,
                     1);
             }
@@ -1086,7 +1087,7 @@ void Udonge::update_slot_28() {
         }
         if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
+            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
             if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(816, p); }
         }
         if (advance_frame_and_dispatch()) set_action(0);
@@ -1104,7 +1105,7 @@ void Udonge::update_slot_28() {
         }
         if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
+            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
             if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(816, p); }
         }
         if (advance_frame_and_dispatch()) set_action(0);
@@ -1124,7 +1125,7 @@ void Udonge::update_slot_28() {
         }
         if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
+            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
             if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(816, p); }
         }
         if (advance_frame_and_dispatch()) set_action(9);
@@ -1145,7 +1146,7 @@ void Udonge::update_slot_28() {
         }
         if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
+            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))), 0.0f, 3.0f}; spawn_at_peer(816, p); dispatch_character_wave_handle(14);
             if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(816, p); }
         }
         if (advance_frame_and_dispatch()) set_action(9);
@@ -1338,7 +1339,7 @@ void Udonge::update_slot_28() {
                 float p[3] = {0.0f, 10.0f, 0.0f}; spawn_offset(856, 150, 110.0, p, 3);
                 int angle = 0;
                 do {
-                    p[0] = static_cast<float>(static_cast<float>(udonge_random(30)) + (static_cast<float>(angle) + 30.0));
+                    p[0] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + (static_cast<float>(angle) + 30.0));
                     p[1] = 10.0f; p[2] = 8.0f;
                     if (p[0] >= 0.0f && p[0] <= 180.0f) spawn_offset(856, 150, 0.0, p, 3, 1);
                     else spawn_offset(856, 150, 0.0, p, 3, -1);
@@ -1357,7 +1358,7 @@ void Udonge::update_slot_28() {
                 p[2] = 1.0f; spawn_offset(857, 70, 96.0, p, 3);
                 int angle = 0;
                 do {
-                    p[0] = static_cast<float>(static_cast<float>(udonge_random(30)) + (static_cast<float>(angle) + 30.0));
+                    p[0] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + (static_cast<float>(angle) + 30.0));
                     p[1] = 10.0f; p[2] = 8.0f;
                     if (p[0] >= 0.0f && p[0] <= 180.0f) spawn_offset(856, 96, 0.0, p, 3, 1);
                     else spawn_offset(856, 96, 0.0, p, 3, -1);
@@ -1508,7 +1509,7 @@ void Udonge::update_slot_28() {
         }
         if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(udonge_random(360)), 0.0f, 3.0f}; spawn_at_peer(912, p); dispatch_character_wave_handle(14);
+            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))), 0.0f, 3.0f}; spawn_at_peer(912, p); dispatch_character_wave_handle(14);
         }
         if (advance_frame_and_dispatch()) set_action(0);
         if (!sequence_index && !frame_timer && frame_index == 8) {
@@ -1530,12 +1531,12 @@ void Udonge::update_slot_28() {
             case 1: work_short_3 = 4; break;
             case 0: work_short_3 = 2; break;
             }
-            if (entry(1)) work_short_1 = static_cast<short>(udonge_random(work_short_3));
+            if (entry(1)) work_short_1 = static_cast<short>(static_cast<unsigned>(selector_random_roll(work_short_3)));
             if (work_short_0 >= work_short_3) { if (opacity < 30) { next_sequence_block(); return; } opacity = static_cast<short>(opacity - 30); }
             if (sequence_time % 15 == 0 && work_short_0 < work_short_3) {
                 dispatch_character_wave_handle(19);
-                float p[4]; p[0] = static_cast<float>(-45.0 - static_cast<float>(udonge_random(40)));
-                p[1] = static_cast<float>(static_cast<float>(udonge_random(5)) + 20.0); p[2] = 1.0f; p[3] = 0.0f;
+                float p[4]; p[0] = static_cast<float>(-45.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
+                p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(5))) + 20.0); p[2] = 1.0f; p[3] = 0.0f;
                 if (work_short_1 == work_short_0) p[3] = 1.0f;
                 if (work_short_0 % 2 == 0) spawn_owned_object_via_manager(920, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(p), 4);
                 else spawn_owned_object_via_manager(920, position_x, position_y, static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(p), 4);
