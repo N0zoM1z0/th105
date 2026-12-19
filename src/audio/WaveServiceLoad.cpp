@@ -47,7 +47,7 @@ WaveLoadResult WaveServiceLifetime::load_wave(const char *path)
     *slot = new CDSBuffer;
     if (!(*slot)->load_wave_file(path)) {
         delete *slot;
-        sound_handles.release(result.packed());
+        sound_handles.release(result.value);
         return WaveLoadResult();
     }
     __declspec(align(8)) const float default_gain = gain_454;

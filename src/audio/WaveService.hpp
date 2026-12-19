@@ -9,15 +9,11 @@
 namespace th105 {
 
 struct __declspec(align(4)) WaveLoadResult {
-    ResourceHandleToken token;
-    WaveLoadResult() { memset(&token, 0, sizeof token); }
-
-    unsigned packed() const
-    {
+    union {
+        ResourceHandleToken token;
         unsigned value;
-        memcpy(&value, &token, sizeof value);
-        return value;
-    }
+    };
+    WaveLoadResult() { memset(&token, 0, sizeof token); }
 };
 
 typedef char WaveLoadResultSize[sizeof(WaveLoadResult) == 4 ? 1 : -1];

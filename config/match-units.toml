@@ -4587,14 +4587,14 @@ address = "0x0045F680"
 symbol_base = "load_indexed_character_wave_resources"
 rel32_targets = [
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
-  "?load_wave_handle@OpaqueWaveHandleService@th105@@QAEPAIPAIPBD@Z=0x00401AF0",
+  "?load_wave@WaveServiceLifetime@th105@@QAE?AUWaveLoadResult@2@PBD@Z=0x00401AF0",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
   "___security_cookie=___security_cookie",
   "__imp__wsprintfA=__imp__wsprintfA",
   "??_C@_0BE@KPICLJDF@data?1se?1?$CFs?1?$CF03d?4wav?$AA@=??_C@_0BE@KPICLJDF@data?1se?1?$CFs?1?$CF03d?4wav?$AA@",
-  "?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A=?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A",
+  "?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A",
 ]
 
 [[units.cross-v106a-fighter-wave-resources.functions]]
@@ -9397,8 +9397,8 @@ notes = "Shared AttackObject helpers: bounded 64-entry character wave dispatch a
 [[units.cross-v106a-animation-sequence-dispatch.functions]]
 address = "0x0045C030"
 symbol_base = "dispatch_character_wave_handle"
-rel32_targets = ["?dispatch_wave_handle@OpaqueWaveHandleService@th105@@QAEXI@Z=0x00401D50"]
-dir32_targets = ["?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A=?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A"]
+rel32_targets = ["?dispatch_wave_handle@WaveServiceLifetime@th105@@QAEXI@Z=0x00401D50"]
+dir32_targets = ["?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A"]
 
 [[units.cross-v106a-animation-sequence-dispatch.functions]]
 address = "0x0045C060"
@@ -9425,7 +9425,7 @@ rel32_targets = [
 
 [[units.cross-v106a-battle-render-helpers.functions]]
 address = "0x00466AB0"
-symbol_base = "?dispatch_render_sprite@BattleObjectManagerRenderView@th105@@QAEXPAVCSpriteEx@@@Z"
+symbol_base = "?render_sprite@BattleObjectManager@th105@@QAEXPAVCSpriteEx@@@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-animation-render-transforms]
@@ -9462,12 +9462,12 @@ rel32_targets = [
   "?scale_y@CSpriteEx@@QAEXMM@Z=0x00407580",
   "?rotate_xyz@CSpriteEx@@QAEXMMMMMM@Z=0x00407680",
   "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0",
-  "?dispatch_render_sprite@BattleObjectManagerRenderView@th105@@QAEXPAVCSpriteEx@@@Z=0x00466AB0",
+  "?render_sprite@BattleObjectManager@th105@@QAEXPAVCSpriteEx@@@Z=0x00466AB0",
   "?apply_to_sprite@BattleCamera@th105@@QAEXPAVCSpriteEx@@@Z=0x004271B0",
   "?finalize_render@CSpriteEx@@QAEXXZ=0x00407AD0",
 ]
 dir32_targets = [
-  "?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
+  "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_battle_camera@th105@@3UBattleCamera@1@A=?g_battle_camera@th105@@3UBattleCamera@1@A",
 ]
 
@@ -18331,7 +18331,7 @@ rel32_targets = [
 dir32_targets = [
   "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
   "?g_bgm_service@th105@@3UBgmService@1@A=?g_bgm_service@th105@@3UBgmServiceView@1@A",
-  "?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A",
+  "?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A",
 ]
 
 [[units.gpt-web-scene-manager-initialize.functions]]
@@ -18344,7 +18344,7 @@ rel32_targets = [
 ]
 dir32_targets = [
  "?g_bgm_service@th105@@3UBgmService@1@A=?g_bgm_service@th105@@3UBgmServiceView@1@A",
- "?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A",
+ "?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A",
 ]
 
 [units.gpt-web-ogg-data-source-callbacks]
@@ -28405,7 +28405,7 @@ rel32_targets = [
  "?_Xran@?$deque@IV?$allocator@I@std@@@std@@KAXXZ=0x00431610",
 ]
 dir32_targets = [
- "?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A",
+ "?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A",
 ]
 
 [units.exact-first-network-replay-consumer]

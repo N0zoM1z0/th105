@@ -834,10 +834,6 @@ LINK_ALIASES = (
      '?reduce_card_gauge@Character@th105@@QAEXF@Z'),  # 0x0045D510
     ('?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
-    ('?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A',
-     '?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A'),  # 0x00702288
-    ('?dispatch_wave_handle@OpaqueWaveHandleService@th105@@QAEXI@Z',
-     '?dispatch_wave_handle@WaveServiceLifetime@th105@@QAEXI@Z'),  # 0x00401D50
     ('?get_network_session_for_control_collect@th105@@YAPAUCNetworkBase@1@XZ',
      '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
     ('?configure_session_input@BattleInputGate@th105@@QAEXCH@Z',
@@ -870,8 +866,6 @@ LINK_ALIASES = (
      '?select_slot_4275e0@FixedSlotStoreView@th105@@QAEPAUFixedBattleSetupSlotView@2@H@Z'),  # 0x004284C0
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
-    ('?load_wave_handle@OpaqueWaveHandleService@th105@@QAEPAIPAIPBD@Z',
-     '?load_wave@WaveServiceLifetime@th105@@QAE?AUWaveLoadResult@2@PBD@Z'),  # 0x00401AF0
     ('?initialize_battle_state@Character@th105@@UAEXXZ',
      '?initialize_fighter_battle_state@Character@th105@@QAEXXZ'),  # 0x00460200
     ('?unknown_menu_method@CMenuResult@th105@@UAEXXZ',
@@ -1416,8 +1410,6 @@ LINK_ALIASES = (
     ('?clear_rows@CsvReader@th105@@QAEXXZ', '?clear_rows@CsvContext@th105@@QAEXXZ'),  # 0x0040FDB0
     ('?update_background_pattern@th105@@YAXH@Z',
      '?update_weather_emission@th105@@YAXH@Z'),  # 0x00660B30
-    ('?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A',
-     '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',
      '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0
     ('?configure_watch_player@LoadingPlayer2InputView@th105@@QAEXCPAUMatchSetup@2@@Z',

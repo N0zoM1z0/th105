@@ -2588,3 +2588,19 @@ relocation key and three stale alias rows are gone.
 
 Oracles: 241 affected units replay exact. In the game
 `CharacterEx::update_shared_state` changes under LTCG.
+
+### Sound handles and the background sprite hand-off — 2026-12-19
+
+`OpaqueWaveHandleService g_wave_handle_service` (two declarations) was
+`g_wave_service_lifetime`, the `WaveServiceLifetime`. The character's 64
+sound handles load with `attack_state.wave_handles[i].value =
+g_wave_service_lifetime.load_wave(path).value`: `WaveLoadResult` now
+overlays its handle token with a dword `value`, which the target's order
+needs (the old inline `packed()` memcpy made VC8 read the result before
+the array pointer); `packed()` is gone. `BattleObjectManagerRenderView`
+was `BattleObjectManager::render_sprite` (0x00466AB0), which hands a
+sprite to the topmost background renderer.
+
+Oracles: 37 affected units replay exact. In the game 107 functions change
+under LTCG: the sound-playing callers now see `dispatch_wave_handle`
+directly.

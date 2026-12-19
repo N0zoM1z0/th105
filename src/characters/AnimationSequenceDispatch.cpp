@@ -1,15 +1,11 @@
 #include "AnimationSequenceVirtuals.hpp"
+#include "audio/WaveService.hpp"
 #include "battle/BattleManagerBase.hpp"
 
 #include "battle/collision/Collision.hpp"
 
 namespace th105 {
 
-struct OpaqueWaveHandleService {
-    unsigned char opaque_00[0x68];
-    void dispatch_wave_handle(unsigned handle);
-};
-extern OpaqueWaveHandleService g_wave_handle_service;
 
 
 
@@ -18,7 +14,7 @@ extern OpaqueWaveHandleService g_wave_handle_service;
 void AttackObject::dispatch_character_wave_handle(unsigned index)
 {
     if (index <= 0x3f)
-        th105::g_wave_handle_service.dispatch_wave_handle(attack_state.wave_handles[index].value);
+        th105::g_wave_service_lifetime.dispatch_wave_handle(attack_state.wave_handles[index].value);
 }
 
 void AttackObject::forward_hit_quantity(

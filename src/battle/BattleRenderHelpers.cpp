@@ -1,5 +1,6 @@
 #include "BattleRenderHelpers.hpp"
 #include "battle/animation/EffectSprite.hpp"
+#include "battle/BattleObjectManagerRuntime.hpp"
 
 #include <list>
 
@@ -12,11 +13,9 @@ void BattleCamera::apply_to_sprite(CSpriteEx *sprite)
     sprite->scale_y(scale);
 }
 
-void BattleObjectManagerRenderView::dispatch_render_sprite(CSpriteEx *sprite)
+// 0x00466AB0: hand the sprite to the topmost background renderer.
+void BattleObjectManager::render_sprite(CSpriteEx *sprite)
 {
-    std::list<BackgroundBase *> &renderers =
-        *reinterpret_cast<std::list<BackgroundBase *> *>(
-            reinterpret_cast<unsigned char *>(this) + 0x28);
     if (!renderers.empty())
         renderers.back()->render_sprite(sprite);
 }

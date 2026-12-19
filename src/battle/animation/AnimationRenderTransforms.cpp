@@ -1,5 +1,6 @@
 #include "battle/animation/AttackObject.hpp"
 #include "battle/BattleRenderHelpers.hpp"
+#include "battle/BattleObjectManagerRuntime.hpp"
 
 using namespace th105;
 
@@ -80,7 +81,7 @@ void AnimationObject::render_to_battle_scene()
         -position_y - battle_y_offset,
         0.0f);
 
-    g_battle_object_manager_render->dispatch_render_sprite(&sprite);
+    g_battle_object_manager->render_sprite(&sprite);
     g_battle_camera.apply_to_sprite(&sprite);
     sprite.finalize_render();
 }

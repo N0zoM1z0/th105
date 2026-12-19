@@ -5,6 +5,7 @@
 #include "battle/spell/SpellData.hpp"
 
 #include "ui/scene/Title.hpp"
+#include "audio/WaveService.hpp"
 
 #include <deque>
 
@@ -18,17 +19,9 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     ...);
 const char *__cdecl character_key_to_name(int character_key);
 
-// Native load_wave returns a four-byte aggregate through a hidden result
-// pointer and returns that pointer in EAX. Keep this call boundary for the
-// immediate dereference while linking to the same WaveServiceLifetime body.
-struct OpaqueWaveHandleService {
-    unsigned *load_wave_handle(unsigned *out_handle, const char *path);
-};
-extern OpaqueWaveHandleService g_wave_handle_service;
 
 void Character::load_indexed_character_wave_resources()
 {
-    unsigned loaded_handle;
     char path[260];
     const char *const character_name = character_key_to_name(character_key_330);
 
@@ -38,9 +31,8 @@ void Character::load_indexed_character_wave_resources()
             "data/se/%s/%03d.wav",
             character_name,
             index);
-        (*reinterpret_cast<WaveHandle **>(
-            reinterpret_cast<unsigned char *>(this) + 0x164))[index].value =
-            *g_wave_handle_service.load_wave_handle(&loaded_handle, path);
+        attack_state.wave_handles[index].value =
+            g_wave_service_lifetime.load_wave(path).value;
     }
 }
 
