@@ -50,6 +50,16 @@ compile log, and link log in `build/game-link/application/`. See
   `scripts/semantic/gate.sh` when an edit leaves anchored source pins
   stale. The translation-unit merge waits
   until the views are gone.
+  Open structural items, roughly in order of reach: the type of
+  `AttackObjectState::related_object` and `opponent` (spawns store any
+  `AttackObject`, collision and the object-manager runtime read a fighter;
+  it gates folding `AttackCandidate`, `CollisionObject` and the
+  `CharacterObjectManagerRuntime` lane); the battle manager's six
+  `CollisionList`s, which should be `std::list`s like the object managers'
+  (`ObjectAttacks.cpp` walks their nodes); `TitleResourceManager::load_texture`,
+  whose call sites spell the hidden result pointer while two views show the
+  by-value form; the per-mode battle input objects behind `BattleInputGate`;
+  and the network and connect-menu views.
 - **Runtime:** every mode has been played, including a story ending and
   spectating. Playing one replay in both executables, or a native-host vs
   original-client network match with patch data, is the strongest gameplay
