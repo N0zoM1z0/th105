@@ -3,4 +3,4 @@
 #include "characters/CharacterObjectSpawn.hpp"
 
 template CharacterObject *CharacterObjectManager<Sakuya, SakuyaObject>::spawn_object(
-    CharacterObject *, AttackObject *, int, float, float, signed char, unsigned char, const unsigned *, int);
+    CharacterObject *, th105::Character *, int, float, float, signed char, unsigned char, const unsigned *, int);

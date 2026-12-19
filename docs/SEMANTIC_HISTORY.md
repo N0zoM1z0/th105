@@ -2724,3 +2724,18 @@ template's names.
 
 Oracles: 46 affected units replay exact. In the game the 30 bodies are
 the same code under their template names.
+
+### An object's fighter — 2026-12-19
+
+`AttackObjectState::related_object` was a `void *`. Every spawn passes a
+fighter as `related` — the fighter itself, or an object's own
+`related_object` — and the collision and manager code read fighter fields
+through it, so it is a `Character *`, the fighter an object belongs to;
+`opponent`, already typed, is copied from that fighter's. The spawn
+interface takes `Character *related` and three casts at call sites are
+gone. This settles the question that kept `AttackCandidate`,
+`CollisionObject` and the object-manager runtime lane apart from
+`AttackObject`.
+
+Oracles: 411 affected units replay exact and the game's code is identical
+to the previous build.

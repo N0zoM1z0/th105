@@ -50,11 +50,10 @@ compile log, and link log in `build/game-link/application/`. See
   `scripts/semantic/gate.sh` when an edit leaves anchored source pins
   stale. The translation-unit merge waits
   until the views are gone.
-  Open structural items, roughly in order of reach: the type of
-  `AttackObjectState::related_object` and `opponent` (spawns store any
-  `AttackObject`, collision and the object-manager runtime read a fighter;
-  it gates folding `AttackCandidate`, `CollisionObject` and the
-  `CharacterObjectManagerRuntime` lane); the battle manager's six
+  Open structural items, roughly in order of reach: folding
+  `AttackCandidate`, `CollisionObject` and the
+  `CharacterObjectManagerRuntime` lane into `AttackObject` (their fighter
+  links are now typed); the battle manager's six
   `CollisionList`s, which should be `std::list`s like the object managers'
   (`ObjectAttacks.cpp` walks their nodes); `TitleResourceManager::load_texture`,
   whose call sites spell the hidden result pointer while two views show the

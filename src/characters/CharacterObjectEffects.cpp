@@ -40,12 +40,12 @@ unsigned char KomachiObject::emit_owner_gated_object_826_pair()
         payload[1] = 1.0f;
         payload[2] = 1.0f;
         owner_character->object_manager->spawn_object(
-            0, static_cast<AttackObject *>(attack_state.related_object), 826,
+            0, attack_state.related_object, 826,
             position_x, position_y, facing, 1,
             reinterpret_cast<const unsigned *>(payload), 3);
         payload[2] = 2.0f;
         owner_character->object_manager->spawn_object(
-            0, static_cast<AttackObject *>(attack_state.related_object), 826,
+            0, attack_state.related_object, 826,
             position_x, position_y, facing, 1,
             reinterpret_cast<const unsigned *>(payload), 3);
         return 1;

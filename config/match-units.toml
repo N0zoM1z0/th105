@@ -1471,7 +1471,7 @@ notes = "TH105 1.06a exact 14-member roster spawn clone family; each current can
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x004938D0"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEPAVReimuObject@@XZ=0x004935E0",
   "?push_back@?$deque@PAVReimuObject@@V?$allocator@PAVReimuObject@@@std@@@std@@QAEXABQAVReimuObject@@@Z=0x006183F0",
@@ -1481,7 +1481,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x004B9DB0"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VMarisa@@VMarisaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VMarisa@@VMarisaObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEPAVMarisaObject@@XZ=0x004B9BA0",
   "?push_back@?$deque@PAVMarisaObject@@V?$allocator@PAVMarisaObject@@@std@@@std@@QAEXABQAVMarisaObject@@@Z=0x006183F0",
@@ -1491,7 +1491,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x004FAAD0"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VAlice@@VAliceObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VAlice@@VAliceObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEPAVAliceObject@@XZ=0x004FA8D0",
   "?push_back@?$deque@PAVAliceObject@@V?$allocator@PAVAliceObject@@@std@@@std@@QAEXABQAVAliceObject@@@Z=0x006183F0",
@@ -1501,7 +1501,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0051ED70"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VPatchouli@@VPatchouliObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VPatchouli@@VPatchouliObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEPAVPatchouliObject@@XZ=0x0051EB70",
   "?push_back@?$deque@PAVPatchouliObject@@V?$allocator@PAVPatchouliObject@@@std@@@std@@QAEXABQAVPatchouliObject@@@Z=0x006183F0",
@@ -1511,7 +1511,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0053B1C0"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEPAVYoumuObject@@XZ=0x0053AF30",
   "?push_back@?$deque@PAVYoumuObject@@V?$allocator@PAVYoumuObject@@@std@@@std@@QAEXABQAVYoumuObject@@@Z=0x006183F0",
@@ -1521,7 +1521,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x00555E80"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VRemilia@@VRemiliaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VRemilia@@VRemiliaObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEPAVRemiliaObject@@XZ=0x00555C80",
   "?push_back@?$deque@PAVRemiliaObject@@V?$allocator@PAVRemiliaObject@@@std@@@std@@QAEXABQAVRemiliaObject@@@Z=0x006183F0",
@@ -1531,7 +1531,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0056DCB0"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VYuyuko@@VYuyukoObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VYuyuko@@VYuyukoObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEPAVYuyukoObject@@XZ=0x0056DA30",
   "?push_back@?$deque@PAVYuyukoObject@@V?$allocator@PAVYuyukoObject@@@std@@@std@@QAEXABQAVYuyukoObject@@@Z=0x006183F0",
@@ -1541,7 +1541,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0058BF80"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VYukari@@VYukariObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VYukari@@VYukariObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEPAVYukariObject@@XZ=0x0058BC10",
   "?push_back@?$deque@PAVYukariObject@@V?$allocator@PAVYukariObject@@@std@@@std@@QAEXABQAVYukariObject@@@Z=0x006183F0",
@@ -1551,7 +1551,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x005AEB10"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VSuika@@VSuikaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VSuika@@VSuikaObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEPAVSuikaObject@@XZ=0x005AE910",
   "?push_back@?$deque@PAVSuikaObject@@V?$allocator@PAVSuikaObject@@@std@@@std@@QAEXABQAVSuikaObject@@@Z=0x006183F0",
@@ -1561,7 +1561,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x005D2A80"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VUdonge@@VUdongeObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VUdonge@@VUdongeObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEPAVUdongeObject@@XZ=0x005D2860",
   "?push_back@?$deque@PAVUdongeObject@@V?$allocator@PAVUdongeObject@@@std@@@std@@QAEXABQAVUdongeObject@@@Z=0x006183F0",
@@ -1571,7 +1571,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x005F78C0"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VKomachi@@VKomachiObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VKomachi@@VKomachiObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEPAVKomachiObject@@XZ=0x005F76C0",
   "?push_back@?$deque@PAVKomachiObject@@V?$allocator@PAVKomachiObject@@@std@@@std@@QAEXABQAVKomachiObject@@@Z=0x006183F0",
@@ -1581,7 +1581,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x00618470"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VAya@@VAyaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VAya@@VAyaObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEPAVAyaObject@@XZ=0x00618090",
   "?push_back@?$deque@PAVAyaObject@@V?$allocator@PAVAyaObject@@@std@@@std@@QAEXABQAVAyaObject@@@Z=0x006183F0",
@@ -1591,7 +1591,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x00631140"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VIku@@VIkuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VIku@@VIkuObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEPAVIkuObject@@XZ=0x00630F40",
   "?push_back@?$deque@PAVIkuObject@@V?$allocator@PAVIkuObject@@@std@@@std@@QAEXABQAVIkuObject@@@Z=0x006183F0",
@@ -1601,7 +1601,7 @@ rel32_targets = [
 
 [[units.cross-v106a-roster-object-spawns.functions]]
 address = "0x0064B580"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEPAVTenshiObject@@XZ=0x0064B310",
   "?push_back@?$deque@PAVTenshiObject@@V?$allocator@PAVTenshiObject@@@std@@@std@@QAEXABQAVTenshiObject@@@Z=0x006183F0",
@@ -8787,7 +8787,7 @@ notes = "TH105 1.06a Sakuya roster spawn. Current allocator chain/class vtable p
 
 [[units.cross-v106a-sakuya-object-spawn.functions]]
 address = "0x004DF2C0"
-symbol_base = "?spawn_object@?$CharacterObjectManager@VSakuya@@VSakuyaObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z"
+symbol_base = "?spawn_object@?$CharacterObjectManager@VSakuya@@VSakuyaObject@@@@UAEPAVCharacterObject@@PAV2@PAVCharacter@th105@@HMMCEPBIH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEPAVSakuyaObject@@XZ=0x004DF0C0",
   "?push_back@?$deque@PAVSakuyaObject@@V?$allocator@PAVSakuyaObject@@@std@@@std@@QAEXABQAVSakuyaObject@@@Z=0x006183F0",

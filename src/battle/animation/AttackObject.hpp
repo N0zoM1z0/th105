@@ -191,7 +191,9 @@ public:
     std::map<int, th105::PatGroup *> *action_tree;
     th105::WaveHandle *wave_handles;
     th105::Character *owner_fighter;
-    void *related_object;
+    // The fighter an object belongs to (a fighter's is itself); hits it
+    // lands count toward this fighter's combo.
+    th105::Character *related_object;
     th105::Character *opponent;
     short health;
     short max_health;
