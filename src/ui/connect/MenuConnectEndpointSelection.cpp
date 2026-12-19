@@ -1,10 +1,11 @@
 #include "ui/connect/MenuConnectStateRuntime.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "input/Input.hpp"
 #include <deque>
 #include <string>
 namespace th105 {
 extern "C" const char connect_endpoint_edit_prompt[];
-extern UiDesignObject *g_profile_message_main;
+extern ::CDesignObjectBase *g_profile_message_main;
 struct ConnectHistoryButtons { int horizontal, vertical, confirm, cancel; };
 extern "C" ConnectHistoryButtons *__cdecl connect_history_buttons();
 class ConnectEndpointSelectionView : public CMenuConnectStateRuntimeView {

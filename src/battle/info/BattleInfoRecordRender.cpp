@@ -1,4 +1,5 @@
 #include "InfoManagerResources.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "engine/RenderModeManager.hpp"
@@ -30,18 +31,18 @@ void PlayerInfoPanel::render_470710(float shift)
         float x;
         if (index > 0) {
             if (mode_00 == 0)
-                x = group_88[index]->x;
+                x = group_88[index]->position_x;
             else
-                x = group_88[index]->x - height_ratio_08 * primary_height;
+                x = group_88[index]->position_x - height_ratio_08 * primary_height;
 
             set_sprite_scale(
                 &fighter_18->hand[index].sprite_04,
                 height_ratio_08);
         } else {
             if (mode_00 == 0)
-                x = group_88[index]->x;
+                x = group_88[index]->position_x;
             else
-                x = group_88[index]->x - primary_height;
+                x = group_88[index]->position_x - primary_height;
 
             set_sprite_scale(
                 &fighter_18->hand[index].sprite_04,
@@ -52,7 +53,7 @@ void PlayerInfoPanel::render_470710(float shift)
         NativeSequenceDeque *sequence = reinterpret_cast<NativeSequenceDeque *>(
             &fighter_18->hand);
         (*sequence)[static_cast<unsigned>(index)].sprite_04.render(
-            x, group_88[index]->y + shift);
+            x, group_88[index]->position_y + shift);
 
         --index;
     } while (index >= 0);

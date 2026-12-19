@@ -1,5 +1,6 @@
 // Complete JP1.06a4231A0 hypothesis, including natural member unwinding.
 #include "SelectConstructor.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "assets/PaletteData.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "battle/fighter/CharacterPolicyMaps.hpp"
@@ -32,11 +33,11 @@ CSelect::CSelect()
  int flags;
  unsigned char *network=reinterpret_cast<unsigned char *>(get_network_session());
  if(network) {
-  slots_610[0]=network+0x27c;slots_610[1]=network+0x310;
+  player_names[0]=reinterpret_cast<CSprite *>(network+0x27c);player_names[1]=reinterpret_cast<CSprite *>(network+0x310);
   flags=AT(network,int,0x3b0);locked=false;
  } else {
-  slots_610[0]=&get_player_slot_record(0)->sprite_004;
-  slots_610[1]=&get_player_slot_record(1)->sprite_004;
+  player_names[0]=&get_player_slot_record(0)->sprite_004;
+  player_names[1]=&get_player_slot_record(1)->sprite_004;
   flags=get_score_data()->flags_04;locked=flags==0;
  }
  for(int i=0;i<16;++i) { character_design.bind_object_alt(&slots_5bc[i],i+100);slots_5bc[i]->enabled=true; }
@@ -61,7 +62,7 @@ CSelect::CSelect()
  back_textures[1]=g_title_resource_manager.load_texture(select_ctor_back2,&width,&height);
  for(int i=0;i<2;++i) {
   back_images[i].set_texture(back_textures[i],0,0,width,height);
-  back_images[i].reset_transform();back_images[i].translate(anchor->x,anchor->y,0);
+  back_images[i].reset_transform();back_images[i].translate(anchor->position_x,anchor->position_y,0);
  }
  background_design.load(select_ctor_bg_design);
  for(int i=0;i<choice_count;++i) {
@@ -88,8 +89,8 @@ CSelect::CSelect()
   wsprintfA(name,select_ctor_stand_format,character_key_to_name(i));
   SelectEffectCall *manager=reinterpret_cast<SelectEffectCall *>(&effects[i][0]);
   manager->load_04(name,0);
-  manager->spawn_0c(0,static_cast<float>(slots_604[0]->x+32.0),static_cast<float>(slots_604[0]->y+8.0),1,0,0);
-  manager->spawn_0c(0,static_cast<float>(slots_604[1]->x+32.0),static_cast<float>(slots_604[1]->y+8.0),1,1,0);
+  manager->spawn_0c(0,static_cast<float>(slots_604[0]->position_x+32.0),static_cast<float>(slots_604[0]->position_y+8.0),1,0,0);
+  manager->spawn_0c(0,static_cast<float>(slots_604[1]->position_x+32.0),static_cast<float>(slots_604[1]->position_y+8.0),1,1,0);
  }
 }
 #undef AT

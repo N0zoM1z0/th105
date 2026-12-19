@@ -1,6 +1,7 @@
 // JP1.06a deck category selection. Native callable1375 bytes; full owned
 // COFF1396 including alignment and five-way table is independently equal.
 #include <map>
+#include "ui/design/DesignObjects.hpp"
 #include <deque>
 #include "battle/spell/SpellData.hpp"
 #include "ui/design/UiPrimitives.hpp"
@@ -16,7 +17,7 @@ typedef std::map<short, signed char> FilterCountMap;
 // Pointer-only view, never constructed. Unaccessed ranges retain native offsets.
 struct ProfileDeckFilterView {
  unsigned char prefix_00[0x44];
- UiDesignObject *objects[20];
+ ::CDesignObjectBase *objects[20];
  unsigned char gap_94[0x3b8-0x94];
  FilterSpellMap *local_tree;
  FilterSpellMap *common_tree;

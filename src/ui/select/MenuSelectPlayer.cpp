@@ -1,4 +1,5 @@
 #include "MenuSelect.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 #include "input/InputSelection.hpp"
 
@@ -11,7 +12,7 @@ bool CMenuSelect::update_player_assignment()
     guides[1].visible = true;
 
     int index = 0;
-    UiDesignObject **item = items;
+    ::CDesignObjectBase **item = items;
     do {
         if (cursor.selection == index)
             (*item)->set_color(0xFFFFFFFF);

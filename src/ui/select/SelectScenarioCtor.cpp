@@ -1,4 +1,5 @@
 #include "SelectScenario.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 #include "input/InputSelection.hpp"
 #include "config/ScoreData.hpp"

@@ -10,34 +10,34 @@ void CDesignSprite::set_render_parameters(unsigned, unsigned, float scale)
 
 void CDesignGage::render()
 {
-    if (enabled_14)
-        gage_18.render(x_0c + base_x_04, y_10 + base_y_08);
+    if (enabled)
+        gage_18.render(position_x + origin_x, position_y + origin_y);
 }
 void CDesignGage::render_offset(float x, float y)
 {
-    if (enabled_14)
-        gage_18.render(x_0c + base_x_04 + x, y_10 + base_y_08 + y);
+    if (enabled)
+        gage_18.render(position_x + origin_x + x, position_y + origin_y + y);
 }
 void CDesignSprite::render()
 {
-    if (enabled_14)
-        sprite_18.render(x_0c + base_x_04, y_10 + base_y_08);
+    if (enabled)
+        sprite_18.render(position_x + origin_x, position_y + origin_y);
 }
 void CDesignSprite::render_offset(float x, float y)
 {
-    if (enabled_14)
-        sprite_18.render(x_0c + base_x_04 + x, y_10 + base_y_08 + y);
+    if (enabled)
+        sprite_18.render(position_x + origin_x + x, position_y + origin_y + y);
 }
 typedef char ColorViewSize[sizeof(IColor) == 4 ? 1 : -1];
 typedef char GageMemberSize[sizeof(CGage) == 0xa4 ? 1 : -1];
 typedef char DesignBaseSize[sizeof(CDesignObjectBase) == 0x18 ? 1 : -1];
 typedef char DesignGageSize[sizeof(CDesignGage) == 0xbc ? 1 : -1];
 typedef char GageMemberOffset[offsetof(CDesignGage, gage_18) == 0x18 ? 1 : -1];
-typedef char BaseXOffset[offsetof(CDesignObjectBase, base_x_04) == 4 ? 1 : -1];
-typedef char BaseYOffset[offsetof(CDesignObjectBase, base_y_08) == 8 ? 1 : -1];
-typedef char XOffset[offsetof(CDesignObjectBase, x_0c) == 0xc ? 1 : -1];
-typedef char YOffset[offsetof(CDesignObjectBase, y_10) == 0x10 ? 1 : -1];
-typedef char EnabledOffset[offsetof(CDesignObjectBase, enabled_14) == 0x14 ? 1 : -1];
+typedef char BaseXOffset[offsetof(CDesignObjectBase, origin_x) == 4 ? 1 : -1];
+typedef char BaseYOffset[offsetof(CDesignObjectBase, origin_y) == 8 ? 1 : -1];
+typedef char XOffset[offsetof(CDesignObjectBase, position_x) == 0xc ? 1 : -1];
+typedef char YOffset[offsetof(CDesignObjectBase, position_y) == 0x10 ? 1 : -1];
+typedef char EnabledOffset[offsetof(CDesignObjectBase, enabled) == 0x14 ? 1 : -1];
 typedef char DesignSpriteSize[sizeof(CDesignSprite) == 0xac ? 1 : -1];
 typedef char DesignSpriteMemberOffset[offsetof(CDesignSprite, sprite_18) == 0x18 ? 1 : -1];
 typedef char SpriteScaleXOffset[offsetof(CSprite, scale_x) == 0x88 ? 1 : -1];

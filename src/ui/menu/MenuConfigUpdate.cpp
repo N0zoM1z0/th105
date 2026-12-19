@@ -1,4 +1,5 @@
 #include "MenuConfig.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ConfigAudioHelpers.hpp"
 #include "ui/design/UiPrimitives.hpp"
 #include "ui/select/UiSelectionState.hpp"

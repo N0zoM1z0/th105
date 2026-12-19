@@ -3,10 +3,11 @@
 #include <stddef.h>
 #include "battle/effects/EffectManager.hpp"
 
+class CDesignObjectBase;
+
 namespace th105 {
 
 class Character;
-struct UiDesignObject;
 
 typedef CEffectManager<InfoEffectObject> InfoEffectManager;
 
@@ -47,23 +48,23 @@ struct PlayerInfoPanel {
         Character *fighter_18;
     };
     union {
-        UiDesignObject *primary_1c;
+        ::CDesignObjectBase *primary_1c;
         Character *story_fighter;
     };
-    UiDesignObject *secondary_20;
-    UiDesignObject *group_24[5];
-    UiDesignObject *group_38[5];
-    UiDesignObject *group_4c[5];
-    UiDesignObject *group_60[5];
-    UiDesignObject *group_74[5];
-    UiDesignObject *group_88[5];
-    UiDesignObject *group_9c[5];
-    UiDesignObject *group_b0[5];
-    UiDesignObject *group_c4[5];
+    ::CDesignObjectBase *secondary_20;
+    ::CDesignObjectBase *group_24[5];
+    ::CDesignObjectBase *group_38[5];
+    ::CDesignObjectBase *group_4c[5];
+    ::CDesignObjectBase *group_60[5];
+    ::CDesignObjectBase *group_74[5];
+    ::CDesignObjectBase *group_88[5];
+    ::CDesignObjectBase *group_9c[5];
+    ::CDesignObjectBase *group_b0[5];
+    ::CDesignObjectBase *group_c4[5];
     void *owned_effect[5];
-    UiDesignObject *tail_ec;
-    UiDesignObject *tail_f0;
-    UiDesignObject *tail_f4;
+    ::CDesignObjectBase *tail_ec;
+    ::CDesignObjectBase *tail_f0;
+    ::CDesignObjectBase *tail_f4;
 
     void initialize_46fd20(
         int index,
@@ -92,11 +93,11 @@ struct StoryInfoRecord80 {
     unsigned char reserved_15[3];
     InfoEffectManager *story_context;
     Character *story_fighter;
-    UiDesignObject *secondary_20;
-    UiDesignObject *group_24[1];
+    ::CDesignObjectBase *secondary_20;
+    ::CDesignObjectBase *group_24[1];
     unsigned char reserved_28[0x38];
-    UiDesignObject *group_60[5];
-    UiDesignObject *group_74[3];
+    ::CDesignObjectBase *group_60[5];
+    ::CDesignObjectBase *group_74[3];
 
     void initialize_story(InfoDesignResourceSubobject *upper,
                                 InfoDesignResourceSubobject *lower,

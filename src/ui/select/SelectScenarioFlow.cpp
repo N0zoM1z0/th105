@@ -1,4 +1,5 @@
 #include "SelectScenario.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "UiSelectionState.hpp"

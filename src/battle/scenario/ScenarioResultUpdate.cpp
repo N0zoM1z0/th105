@@ -21,10 +21,10 @@ bool ScenarioResultResource::update()
     case 1:
         for (int i = 0; i < 3; ++i) {
             if (counter_004 >= 15 * i + 15 && counter_004 <= 15 * i + 45) {
-                ScenarioResultPositionObject *object = primary_03c[i + 1];
-                object->x_04 =
+                ::CDesignObjectBase *object = primary_03c[i + 1];
+                object->origin_x =
                     (1.0f - lookup_orientation_sine((counter_004 - 15 * i - 15) * 3)) * 640.0f;
-                object->y_08 = 0.0f;
+                object->origin_y = 0.0f;
             }
             set_entry_level(i, counter_004 - 15 * i - 15);
         }
@@ -37,10 +37,10 @@ bool ScenarioResultResource::update()
         for (int i = 0; i < 3; ++i) {
             int wave_input = (counter_004 - 10 * i - 10) * 3;
             if (wave_input >= 1 && wave_input <= 89) {
-                ScenarioResultPositionObject *object = primary_03c[i + 1];
-                object->x_04 =
+                ::CDesignObjectBase *object = primary_03c[i + 1];
+                object->origin_x =
                     (1.0f - lookup_orientation_cosine(wave_input)) * -640.0f;
-                object->y_08 = 0.0f;
+                object->origin_y = 0.0f;
             }
         }
         if (counter_004 == 60)

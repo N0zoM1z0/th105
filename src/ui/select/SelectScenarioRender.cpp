@@ -1,4 +1,5 @@
 #include "SelectScenario.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "config/ScoreData.hpp"
 
@@ -32,15 +33,15 @@ bool CSelectScenario::render()
 
         std::vector<int> &ids = scenario_ids;
         color_174.render(
-            static_cast<UiDesignObject *>(selection_data)->x,
-            static_cast<UiDesignObject *>(selection_data)->y + offset,
+            static_cast<::CDesignObjectBase *>(selection_data)->position_x,
+            static_cast<::CDesignObjectBase *>(selection_data)->position_y + offset,
             0, ids[scenario_index]);
 
         if ((get_score_data()->event_columns[ids[scenario_index]] &
                 (1 << match_setup->difficulty)) != 0) {
             color_dc.set_color(color);
             color_dc.render(
-                design_100->x, design_100->y + offset);
+                design_100->position_x, design_100->position_y + offset);
         }
     }
 
@@ -53,9 +54,9 @@ bool CSelectScenario::render()
     design_500[2]->set_color(color);
     design_2e4.render();
 
-    UiDesignObject *scenario = static_cast<UiDesignObject *>(scenario_data);
+    ::CDesignObjectBase *scenario = static_cast<::CDesignObjectBase *>(scenario_data);
     preview_data->render(
-        scenario->x + 88.0, scenario->y + 10.0);
+        scenario->position_x + 88.0, scenario->position_y + 10.0);
 
     g_render_mode_manager.set_mode(1);
     guide.render();

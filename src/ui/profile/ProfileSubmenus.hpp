@@ -26,7 +26,7 @@ private:
     unsigned field_a4;
     CSprite portrait;
     CDesignBase design;
-    UiDesignObject *items[17];
+    ::CDesignObjectBase *items[17];
     MenuCursorState column;
     MenuCursorState row_1c8;
     GuideOverlay guide;
@@ -48,7 +48,7 @@ private:
     CTile tile_40;
     DesignTextureHandle texture_e4;
     CTile tile_e8;
-    UiDesignObject *objects[4];
+    ::CDesignObjectBase *objects[4];
     GuideOverlay guides[2];
     signed char character;
     int keys[11];

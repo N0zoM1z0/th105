@@ -1,4 +1,5 @@
 #include "ProfileSubmenus.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ui/design/GuideOverlay.hpp"
 #include "ui/menu/Menu.hpp"
 #include "ui/menu/MenuCursor.hpp"

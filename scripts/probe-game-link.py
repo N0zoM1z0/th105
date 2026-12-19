@@ -907,10 +907,10 @@ LINK_ALIASES = (
      '?select_slot_4275e0@FixedSlotStoreView@th105@@QAEPAUFixedBattleSetupSlotView@2@H@Z'),  # 0x004284C0
     ('??0TitleDesignResource@th105@@QAE@XZ', '??0CDesignBase@@QAE@XZ'),  # 0x004217F0
     ('??1TitleDesignResource@th105@@QAE@XZ', '??1CDesignBase@@UAE@XZ'),  # 0x00421890
-    ('?bind_object@TitleDesignResource@th105@@QAEXPAPAUUiDesignObject@2@H@Z',
-     '?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z'),  # 0x0040CC50
-    ('?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAUUiDesignObject@2@H@Z',
-     '?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z'),  # 0x00420B90
+    ('?bind_object@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z',
+     '?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z'),  # 0x0040CC50
+    ('?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z',
+     '?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z'),  # 0x00420B90
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
     ('?load_wave_handle@OpaqueWaveHandleService@th105@@QAEPAIPAIPBD@Z',

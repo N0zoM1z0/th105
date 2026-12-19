@@ -21,7 +21,7 @@ private:
 
     signed char state_04;
     CDesignBase design;
-    UiDesignObject *items[5];
+    ::CDesignObjectBase *items[5];
     MenuCursorState cursor_50;
     std::vector<int> menu_entries;
     CBattleManagerBase *owner_74;

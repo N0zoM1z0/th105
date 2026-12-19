@@ -1,4 +1,5 @@
 #include "MenuSelect.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 extern "C" void __stdcall render_menu_list(bool alternate);
 extern "C" const char menu_select_design_path[];
@@ -22,7 +23,7 @@ CMenuSelect::CMenuSelect()
     cursor.item_count = 8;
 
     int object_id = 100;
-    UiDesignObject **item = items;
+    ::CDesignObjectBase **item = items;
     do {
         design.bind_object_alt(item, object_id);
         (*item)->enabled = true;
@@ -69,8 +70,8 @@ void CMenuSelect::render()
         render_menu_list(true);
     } else {
         render_menu_list(false);
-        UiDesignObject *item = items[cursor.selection];
-        render_cursor(item->x, item->y + 8.0f, 256.0f);
+        ::CDesignObjectBase *item = items[cursor.selection];
+        render_cursor(item->position_x, item->position_y + 8.0f, 256.0f);
     }
 
     design.render();

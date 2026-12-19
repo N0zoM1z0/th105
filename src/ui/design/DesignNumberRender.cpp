@@ -21,13 +21,13 @@ void __stdcall render_bound(CNumber *number, float x, float y);
 
 void CDesignNumber::render()
 {
-    if (enabled_14)
-        th105::render_bound(&number_18, x_0c + base_x_04, y_10 + base_y_08);
+    if (enabled)
+        th105::render_bound(&number_18, position_x + origin_x, position_y + origin_y);
 }
 void CDesignNumber::render_offset(float x, float y)
 {
-    if (enabled_14)
-        th105::render_bound(&number_18, x_0c + base_x_04 + x, y_10 + base_y_08 + y);
+    if (enabled)
+        th105::render_bound(&number_18, position_x + origin_x + x, position_y + origin_y + y);
 }
 
 namespace th105 {

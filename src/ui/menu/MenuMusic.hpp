@@ -34,7 +34,7 @@ private:
 
     MusicList music_list;
     CDesignBase design;
-    UiDesignObject *row_anchor;
+    ::CDesignObjectBase *row_anchor;
     unsigned int reserved_118;
     MenuCursorState cursors[2];
     GuideOverlay guide;

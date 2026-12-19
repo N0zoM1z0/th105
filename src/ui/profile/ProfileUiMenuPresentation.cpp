@@ -1,4 +1,5 @@
 #include "engine/Sprite.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ProfileMenu.hpp"
 #include "ui/design/UiPrimitives.hpp"
 #include "ProfileUiInfrastructure.hpp"
@@ -37,8 +38,8 @@ void Menu::render_profile_menu_footer()
     if (g_profile_message_main->enabled) {
         g_profile_footer_background.CDesignBase::render();
         g_profile_message_sprite.render(
-            static_cast<float>(g_profile_message_main->x + 4.0),
-            static_cast<float>(g_profile_message_main->y + 10.0));
+            static_cast<float>(g_profile_message_main->position_x + 4.0),
+            static_cast<float>(g_profile_message_main->position_y + 10.0));
     }
 }
 
@@ -74,10 +75,10 @@ void Menu::render_profile_player_slot(
     PlayerSlotRecord *player, float x, float y)
 {
     g_profile_player_list.CDesignBase::render_offset(x, y);
-    UiDesignObject *anchor = g_profile_player_anchor;
+    ::CDesignObjectBase *anchor = g_profile_player_anchor;
     player->sprite_004.render(
-            static_cast<float>(anchor->x + 88.0 + x),
-            static_cast<float>(anchor->y + 10.0 + y));
+            static_cast<float>(anchor->position_x + 88.0 + x),
+            static_cast<float>(anchor->position_y + 10.0 + y));
 }
 
 extern unsigned char g_round_counter;

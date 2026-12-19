@@ -48,7 +48,7 @@ private:
     bool initialized[15];
     unsigned char reserved_104f;
     TitleDesignResource design;
-    UiDesignObject *selection;
+    ::CDesignObjectBase *selection;
     int reserved_1088;
     MenuCursorState result_cursor;
     GuideOverlay guide;

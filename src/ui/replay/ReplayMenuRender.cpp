@@ -1,14 +1,15 @@
 #include "ReplayMenu.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 namespace th105 {
 
 void CMenuReplay::render()
 {
     if (!state_04) {
-        UiDesignObject *item = items[mode_cursor.selection];
+        ::CDesignObjectBase *item = items[mode_cursor.selection];
         render_cursor(
-            item->x,
-            static_cast<float>(item->y + 4.0),
+            item->position_x,
+            static_cast<float>(item->position_y + 4.0),
             128.0f);
     } else {
         render_cursor(

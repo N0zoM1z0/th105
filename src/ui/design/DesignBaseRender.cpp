@@ -41,11 +41,11 @@ void CDesignBase::render()
 
 void CDesignBase::render_through(unsigned int object_id)
 {
-    th105::UiDesignObject *last;
+    ::CDesignObjectBase *last;
     find_object(&last, object_id);
     while (current_2c != objects.end()) {
         (*current_2c)->render();
-        if (reinterpret_cast<th105::UiDesignObject *>(*current_2c) == last) {
+        if (reinterpret_cast<::CDesignObjectBase *>(*current_2c) == last) {
             ++current_2c;
             break;
         }
@@ -57,11 +57,11 @@ void CDesignBase::render_through(unsigned int object_id)
 
 void CDesignBase::render_offset_through(float x, float y, unsigned int object_id)
 {
-    th105::UiDesignObject *last;
+    ::CDesignObjectBase *last;
     find_object(&last, object_id);
     while (current_2c != objects.end()) {
         (*current_2c)->render_offset(x, y);
-        if (reinterpret_cast<th105::UiDesignObject *>(*current_2c) == last) {
+        if (reinterpret_cast<::CDesignObjectBase *>(*current_2c) == last) {
             ++current_2c;
             break;
         }

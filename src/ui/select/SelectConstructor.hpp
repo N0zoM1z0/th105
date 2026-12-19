@@ -55,9 +55,9 @@ public:
  DesignTextureHandle names_34c;::CTile names_350;
  DesignTextureHandle random_names_3f4;::CSprite random_names_3f8;
  DesignTextureHandle extra_textures[2];::CSprite extra_images[2];
- UiDesignObject *slots_5bc[16];
- UiDesignObject *slots_5fc[2];UiDesignObject *slots_604[2];
- int field_60c;void *slots_610[2];UiDesignObject *anchor;
+ ::CDesignObjectBase *slots_5bc[16];
+ ::CDesignObjectBase *slots_5fc[2];::CDesignObjectBase *slots_604[2];
+ int field_60c;CSprite *player_names[2];::CDesignObjectBase *anchor;
  DesignTextureHandle back_textures[2];CSpriteEx back_images[2];
  int field_7f4;unsigned char fields_7f8[4];
  CEffectManager<CSelectObject> effects[15][2];
@@ -66,9 +66,9 @@ public:
  CDesignBase background_design;
  DesignTextureHandle pictures[16],names_19f8[16];
  ::CSprite picture_images[16],name_images[16];
- UiDesignObject *slots_2cb8[3];UiDesignObject *background_anchor_2cc4,*background_anchor_2cc8;
+ ::CDesignObjectBase *slots_2cb8[3];::CDesignObjectBase *background_anchor_2cc4,*background_anchor_2cc8;
  DesignTextureHandle music_2ccc;::CTile music_2cd0;
- UiDesignObject *music_anchor;unsigned char guide_mix;
+ ::CDesignObjectBase *music_anchor;unsigned char guide_mix;
  int field_2d7c;float field_2d80,field_2d84;
  GuideOverlay guides[2];
 };

@@ -1,5 +1,6 @@
 #include "Menu.hpp"
 #include "ui/connect/MenuConnect.hpp"
+#include "ui/design/DesignObjects.hpp"
 #ifndef TH105_MENU_OVERLAY_LEAVES_ELSEWHERE
 #include "MenuConfigPresentation.cpp"
 #include "BattleMenuRender.cpp"
@@ -16,7 +17,7 @@ extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
 
-extern UiDesignObject *g_profile_message_main;
+extern ::CDesignObjectBase *g_profile_message_main;
 void CMenuConnect::unknown_menu_method()
 {
     field<unsigned char>(8)=0;
@@ -34,7 +35,7 @@ bool CMenuConnect::update()
         ++guide;
     } while (--guide_count);
 
-    UiDesignObject **item = &field<UiDesignObject *>(0x40);
+    ::CDesignObjectBase **item = &field<::CDesignObjectBase *>(0x40);
     if (field<signed char>(0x08) != 6) {
         int remaining = 7;
         do {

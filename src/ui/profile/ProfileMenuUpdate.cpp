@@ -1,10 +1,11 @@
 #include "ProfileMenu.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 namespace th105 {
 
 bool CProfileMenu::update()
 {
-    UiDesignObject **item = items;
+    ::CDesignObjectBase **item = items;
     if (state_340 == 0) {
         int count = 7;
         do {

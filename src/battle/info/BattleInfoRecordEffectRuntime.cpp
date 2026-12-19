@@ -1,4 +1,5 @@
 #include "InfoManagerResources.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 #include "ui/design/UiPrimitives.hpp"
 #include <stddef.h>
@@ -6,12 +7,12 @@
 namespace th105 {
 
 static void read_design_object_position(
-    const UiDesignObject *object,
+    const ::CDesignObjectBase *object,
     float *out_x,
     float *out_y)
 {
-    *out_x = object->x;
-    *out_y = object->y;
+    *out_x = object->position_x;
+    *out_y = object->position_y;
 }
 
 void PlayerInfoPanel::emit_group_effect(

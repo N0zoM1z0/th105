@@ -1,4 +1,5 @@
 #include "ResultMenu.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 #include "config/ScoreData.hpp"
 #include "input/InputManager.hpp"
@@ -75,8 +76,8 @@ void CMenuResult::render()
     if (texture != 0)
         character_sprite.render(-64.0f, 0.0f);
 
-    const float x = selection->x + 128.0f;
-    const float y = selection->y;
+    const float x = selection->position_x + 128.0f;
+    const float y = selection->position_y;
     render_cursor(
         x,
         y + static_cast<float>(

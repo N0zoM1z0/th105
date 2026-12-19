@@ -10,20 +10,20 @@ void draw_profile_overlay(unsigned char alpha);
 
 void ScenarioResultResource::hide_and_reset()
 {
-    ScenarioResultPositionObject *object = primary_03c[1];
+    ::CDesignObjectBase *object = primary_03c[1];
     colors[0] = 0;
-    object->x_04 = 640.0f;
-    object->y_08 = 0.0f;
+    object->origin_x = 640.0f;
+    object->origin_y = 0.0f;
 
     object = primary_03c[2];
     colors[1] = 0;
-    object->x_04 = 640.0f;
-    object->y_08 = 0.0f;
+    object->origin_x = 640.0f;
+    object->origin_y = 0.0f;
 
     object = primary_03c[3];
     colors[2] = 0;
-    object->x_04 = 640.0f;
-    object->y_08 = 0.0f;
+    object->origin_x = 640.0f;
+    object->origin_y = 0.0f;
 
     phase = 0;
     counter_004 = 0;
@@ -60,20 +60,20 @@ void ScenarioResultResource::reset()
     values[1] = 3;
     values[2] = 3;
 
-    ScenarioResultPositionObject *object = primary_03c[1];
+    ::CDesignObjectBase *object = primary_03c[1];
     colors[0] = 0;
-    object->x_04 = 640.0f;
-    object->y_08 = 0.0f;
+    object->origin_x = 640.0f;
+    object->origin_y = 0.0f;
 
     object = primary_03c[2];
     colors[1] = 0;
-    object->x_04 = 640.0f;
-    object->y_08 = 0.0f;
+    object->origin_x = 640.0f;
+    object->origin_y = 0.0f;
 
     object = primary_03c[3];
     colors[2] = 0;
-    object->x_04 = 640.0f;
-    object->y_08 = 0.0f;
+    object->origin_x = 640.0f;
+    object->origin_y = 0.0f;
 
     phase = 0;
     counter_004 = 0;
@@ -116,14 +116,14 @@ void ScenarioResultResource::render()
         tile->scale_x = current_scale;
         tile->scale_y = current_scale;
 
-        ScenarioResultSecondaryObject *secondary =
+        ::CDesignObjectBase *secondary =
             secondary_04c[index];
-        ScenarioResultPositionObject *primary =
+        ::CDesignObjectBase *primary =
             primary_03c[index + 1];
         const int mode = values[index];
         tile->render(
-            primary->x_04 + secondary->x_0c,
-            secondary->y_10,
+            primary->origin_x + secondary->position_x,
+            secondary->position_y,
             mode,
             0);
     }

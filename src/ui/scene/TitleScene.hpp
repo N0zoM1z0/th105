@@ -25,7 +25,7 @@ private:
     CTile color_138;
     CDesignBase design;
     MenuCursorState cursor;
-    UiDesignObject *menu_items[12];
+    ::CDesignObjectBase *menu_items[12];
     float menu_item_wave_offsets[12];
     int reserved_0284;
     int menu_item_wave_counter;

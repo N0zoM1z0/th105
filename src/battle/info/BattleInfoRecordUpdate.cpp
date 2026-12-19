@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/info/InfoManagerResources.hpp"
 #include "ui/design/UiPrimitives.hpp"
@@ -146,8 +147,8 @@ void PlayerInfoPanel::update_runtime()
                 (i > 0) + 32);
             owned_effect[i] = effect_manager_14->spawn_effect(
                     effect_id,
-                    group_88[i]->x,
-                    group_88[i]->y,
+                    group_88[i]->position_x,
+                    group_88[i]->position_y,
                     direction,
                     1,
                     0);

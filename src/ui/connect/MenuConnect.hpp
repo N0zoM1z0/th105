@@ -39,7 +39,7 @@ private:
     unsigned char substate;
     unsigned char reserved_00a[2];
     TitleDesignResource design;
-    UiDesignObject *items[7];
+    ::CDesignObjectBase *items[7];
     unsigned char reserved_05c[4];
     DesignTextureHandle texture_060;
     CTile tile_064;

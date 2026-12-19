@@ -1,4 +1,5 @@
 #include "ui/select/SelectConstructor.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/design/UiPrimitives.hpp"

@@ -12,7 +12,6 @@ class CDesignObjectBase;
 
 namespace th105 {
 
-struct UiDesignObject;
 
 // The primary IColor interface contributes its vptr. The native vector at +4
 // contains an allocator subobject before its three pointers at +8/+C/+10.
@@ -39,8 +38,8 @@ public:
     virtual void render_offset(float x, float y);
     virtual void render_through(unsigned int object_id);
     virtual void render();
-    void find_object(th105::UiDesignObject **object, int object_id);
-    void bind_object_alt(th105::UiDesignObject **object, int object_id);
+    void find_object(::CDesignObjectBase **object, int object_id);
+    void bind_object_alt(::CDesignObjectBase **object, int object_id);
 
     std::vector<th105::DesignTextureHandle> texture_handles;
     std::list< ::CDesignObjectBase *> objects;

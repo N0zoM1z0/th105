@@ -1,4 +1,5 @@
 #include "ProfileMenu.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ProfileUiFont.hpp"
 
 #include "input/InputManager.hpp"
@@ -54,14 +55,14 @@ void CProfileMenu::render()
 {
     if (state_340 == 0 || state_340 == 1) {
         render_menu_list(false);
-        UiDesignObject *item = items[cursor.selection];
-        render_cursor(item->x, item->y + 4.0f, 256.0f);
+        ::CDesignObjectBase *item = items[cursor.selection];
+        render_cursor(item->position_x, item->position_y + 4.0f, 256.0f);
     } else {
         render_menu_list(true);
     }
 
     design.render();
-    editor.render(label->x + 116.0f, label->y + 25.0f);
+    editor.render(label->position_x + 116.0f, label->position_y + 25.0f);
 
     GuideOverlay *guide = guides;
     int count = 5;

@@ -2314,3 +2314,19 @@ the layer with the object's `draw_layer` (+0x33C) and draws the auxiliary
 sprite, the ribbon and the frame. It is `CharacterObject::render_group_callback`;
 `AnimationRenderObjectView` and its frame view are gone. 131 affected
 units replay exact.
+
+### Design objects are CDesignObjectBase — 2026-12-19
+
+Every menu, HUD and result screen held its design objects as
+`UiDesignObject *`, a view with a raw vtable array and `x`, `y` and
+`enabled` members. The objects are the `CDesignObjectBase` the design
+loader creates (sprites, gauges and numbers, seven-slot vtables), so
+the view is gone and all 49 files use the class. Its members now have
+names: `origin_x`/`origin_y` (+0x04/+0x08), `position_x`/`position_y`
+(+0x0C/+0x10) and `enabled` (+0x14). The scenario result screen's two
+object views went the same way. The character select's per-player name
+pointers, cast to a design object to reach vtable slot 7, are
+`CSprite *player_names[2]`: slot 7 of `CSprite` is `render(x, y)`.
+
+Oracles: 269 affected units replay exact and the game's code is
+identical to the previous build.

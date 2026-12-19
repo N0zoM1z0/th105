@@ -1,4 +1,5 @@
 #include "ui/menu/Menu.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ui/replay/FileList.hpp"
 #include "ProfileUiInfrastructure.hpp"
 #include "ProfileUiFont.hpp"

@@ -1,4 +1,5 @@
 #include "ui/menu/MenuCursor.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "ui/design/UiPrimitives.hpp"
@@ -6,7 +7,7 @@
 namespace th105 {
 struct EndpointEditButtons { int horizontal, vertical, confirm, cancel; };
 extern "C" EndpointEditButtons *__cdecl endpoint_edit_buttons();
-extern UiDesignObject *g_profile_message_main;
+extern ::CDesignObjectBase *g_profile_message_main;
 struct ConnectDigitEditorView {
     unsigned char prefix_000[0x3f8];
     MenuCursorState cursors[2];

@@ -6,7 +6,7 @@
 
 class CDesignObjectBase : public IColor {
 public:
-    CDesignObjectBase() : base_x_04(0.0f), base_y_08(0.0f), enabled_14(true) {}
+    CDesignObjectBase() : origin_x(0.0f), origin_y(0.0f), enabled(true) {}
     virtual ~CDesignObjectBase() {}
     virtual void set_color(unsigned int) {}
     virtual void set_vertex_colors(const unsigned int *) {}
@@ -15,8 +15,8 @@ public:
     virtual void render() {}
     // The third word is observed as float in the sprite override.
     virtual void set_render_parameters(unsigned int, unsigned int, float) {}
-    float base_x_04, base_y_08, x_0c, y_10;
-    bool enabled_14;
+    float origin_x, origin_y, position_x, position_y;
+    bool enabled;
 };
 
 class CDesignSprite : public CDesignObjectBase {
@@ -53,11 +53,11 @@ public:
 };
 
 typedef char DesignObjectBaseSize[sizeof(CDesignObjectBase) == 0x18 ? 1 : -1];
-typedef char DesignObjectBaseX[offsetof(CDesignObjectBase, base_x_04) == 4 ? 1 : -1];
-typedef char DesignObjectBaseY[offsetof(CDesignObjectBase, base_y_08) == 8 ? 1 : -1];
-typedef char DesignObjectX[offsetof(CDesignObjectBase, x_0c) == 0x0c ? 1 : -1];
-typedef char DesignObjectY[offsetof(CDesignObjectBase, y_10) == 0x10 ? 1 : -1];
-typedef char DesignObjectEnabled[offsetof(CDesignObjectBase, enabled_14) == 0x14 ? 1 : -1];
+typedef char DesignObjectBaseX[offsetof(CDesignObjectBase, origin_x) == 4 ? 1 : -1];
+typedef char DesignObjectBaseY[offsetof(CDesignObjectBase, origin_y) == 8 ? 1 : -1];
+typedef char DesignObjectX[offsetof(CDesignObjectBase, position_x) == 0x0c ? 1 : -1];
+typedef char DesignObjectY[offsetof(CDesignObjectBase, position_y) == 0x10 ? 1 : -1];
+typedef char DesignObjectEnabled[offsetof(CDesignObjectBase, enabled) == 0x14 ? 1 : -1];
 typedef char DesignSpriteSize[sizeof(CDesignSprite) == 0xac ? 1 : -1];
 typedef char DesignGageSize[sizeof(CDesignGage) == 0xbc ? 1 : -1];
 typedef char DesignNumberSize[sizeof(CDesignNumber) == 0xe4 ? 1 : -1];

@@ -1,4 +1,5 @@
 #include "engine/Sprite.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ProfileUiInfrastructure.hpp"
 #include "ui/select/UiSelectionState.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
@@ -67,10 +68,10 @@ bool __cdecl render_profile_ui_frame()
         do {
             CSprite *player = players[index];
             player->set_color(color);
-            UiDesignObject *anchor = g_profile_player_buttons[index];
+            ::CDesignObjectBase *anchor = g_profile_player_buttons[index];
             player->render(
-                static_cast<float>(anchor->x + 88.0),
-                static_cast<float>(anchor->y + 10.0));
+                static_cast<float>(anchor->position_x + 88.0),
+                static_cast<float>(anchor->position_y + 10.0));
             player->set_color(0xffffffffu);
             ++index;
         } while (index < 2);

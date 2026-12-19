@@ -6,9 +6,10 @@
 class CDesignBase;
 class CInputManager;
 
+class CDesignObjectBase;
+
 namespace th105 {
 
-struct UiDesignObject;
 class CProfileList;
 
 bool __cdecl initialize_profile_ui(CInputManager *input);
@@ -29,13 +30,13 @@ extern CSprite g_profile_character_background;
 extern CSprite g_menu_cursor_sprite;
 extern CTile g_profile_tile;
 
-extern UiDesignObject *g_profile_player_buttons[2];
-extern UiDesignObject *g_profile_player_anchor;
-extern UiDesignObject *g_profile_message_main;
-extern UiDesignObject *g_profile_message_choice_a;
-extern UiDesignObject *g_profile_message_choice_b;
-extern UiDesignObject *g_profile_message_choice_c;
-extern UiDesignObject *g_profile_message_choice_d;
+extern ::CDesignObjectBase *g_profile_player_buttons[2];
+extern ::CDesignObjectBase *g_profile_player_anchor;
+extern ::CDesignObjectBase *g_profile_message_main;
+extern ::CDesignObjectBase *g_profile_message_choice_a;
+extern ::CDesignObjectBase *g_profile_message_choice_b;
+extern ::CDesignObjectBase *g_profile_message_choice_c;
+extern ::CDesignObjectBase *g_profile_message_choice_d;
 extern MenuCursorState g_profile_global_cursor;
 extern MenuCursorState g_profile_message_cursor;
 extern unsigned char g_profile_network_pair;

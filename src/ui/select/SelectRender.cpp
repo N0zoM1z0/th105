@@ -1,4 +1,5 @@
 #include "ui/select/SelectConstructor.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "engine/RenderModeManager.hpp"
 #include <math.h>
@@ -19,10 +20,10 @@ bool CSelect::render()
     background_2b8.render(0.0f, 0.0f);
     for (int i = 0; i < 16; ++i) {
         if (slots_5bc[i]->enabled) {
-            g_render_mode_manager.draw_rect(slots_5bc[i]->x,
-                static_cast<float>(slots_5bc[i]->y + 95.0),
-                static_cast<float>(slots_5bc[i]->x + 47.0),
-                static_cast<float>(slots_5bc[i]->y + 95.0 + 5.0), 0x60000000, 1);
+            g_render_mode_manager.draw_rect(slots_5bc[i]->position_x,
+                static_cast<float>(slots_5bc[i]->position_y + 95.0),
+                static_cast<float>(slots_5bc[i]->position_x + 47.0),
+                static_cast<float>(slots_5bc[i]->position_y + 95.0 + 5.0), 0x60000000, 1);
         }
     }
     character_design.render_through(115);
@@ -38,27 +39,27 @@ bool CSelect::render()
         if (fields_090[player]) {
             MenuCursorState *cursor = character_cursors[player];
             int selected = cursor[0].selection + 4 * cursor[1].selection;
-            cursor_images[player].render(slots_5bc[selected]->x, slots_5bc[selected]->y);
+            cursor_images[player].render(slots_5bc[selected]->position_x, slots_5bc[selected]->position_y);
             int character = select_character_ids_61c8[selected];
             if (character != 15)
-                names_350.render(slots_5fc[player]->x, slots_5fc[player]->y, 0, character);
+                names_350.render(slots_5fc[player]->position_x, slots_5fc[player]->position_y, 0, character);
             else
-                random_names_3f8.render(slots_5fc[player]->x, slots_5fc[player]->y);
+                random_names_3f8.render(slots_5fc[player]->position_x, slots_5fc[player]->position_y);
         }
     }
     character_design.render_through(301);
     for (int player = 0; player < 2; ++player) {
         if (fields_090[player] && slots_604[player]->enabled)
-            reinterpret_cast<UiDesignObject *>(slots_610[player])->render(
-                static_cast<float>(slots_604[player]->x + 88.0),
-                static_cast<float>(slots_604[player]->y + 10.0));
+            player_names[player]->render(
+                static_cast<float>(slots_604[player]->position_x + 88.0),
+                static_cast<float>(slots_604[player]->position_y + 10.0));
     }
     character_design.render();
     if (guide_mix) {
         draw_profile_overlay(guide_mix);
         g_render_mode_manager.draw_rect(0.0f,
-            static_cast<float>(background_anchor_2cc4->y - 6.0),
-            640.0f, static_cast<float>(background_anchor_2cc4->y + 80.0 - 6.0),
+            static_cast<float>(background_anchor_2cc4->position_y - 6.0),
+            640.0f, static_cast<float>(background_anchor_2cc4->position_y + 80.0 - 6.0),
             (static_cast<unsigned>(guide_mix) << 23) | 0xFFFFFF, 1);
         background_design.set_color(
             (static_cast<unsigned>(guide_mix) << 24) | 0xFFFFFF);
@@ -67,12 +68,12 @@ bool CSelect::render()
             int selected = (stage_cursor.selection + count + row - 3) % count;
             float distance = static_cast<float>(row - 3 + static_cast<double>(field_2d80));
             distance = static_cast<float>(distance * 80.0);
-            float picture_x = background_anchor_2cc4->x;
-            float picture_y = background_anchor_2cc4->y + distance;
-            float name_x = background_anchor_2cc8->x;
-            float name_y = background_anchor_2cc8->y + distance;
-            float music_x = music_anchor->x;
-            float music_y = music_anchor->y + distance;
+            float picture_x = background_anchor_2cc4->position_x;
+            float picture_y = background_anchor_2cc4->position_y + distance;
+            float name_x = background_anchor_2cc8->position_x;
+            float name_y = background_anchor_2cc8->position_y + distance;
+            float music_x = music_anchor->position_x;
+            float music_y = music_anchor->position_y + distance;
             double alpha = (255.0 - static_cast<float>(fabs(distance))) *
                 guide_mix / 255.0;
             if (alpha < 0.0)

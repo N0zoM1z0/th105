@@ -1,4 +1,5 @@
 #include "ProfileMenu.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "ProfileMenuControllerRuntime.hpp"
 

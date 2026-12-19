@@ -29,7 +29,7 @@ private:
     unsigned char reserved_06[2];
     CReplayList replay_list;
     TitleDesignResource design;
-    UiDesignObject *items[3];
+    ::CDesignObjectBase *items[3];
     MenuCursorState mode_cursor;
     MenuCursorState file_cursor;
     GuideOverlay guides[2];

@@ -1,4 +1,5 @@
 #include "MenuSelect.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "ui/profile/ProfileSubmenus.hpp"
@@ -20,7 +21,7 @@ bool CMenuSelect::update_primary_selection()
     if (cursor.update())
         dispatch_indexed_event(0x27);
 
-    UiDesignObject **item = items;
+    ::CDesignObjectBase **item = items;
     int count = 8;
     do {
         (*item)->set_color(0xFFFFFFFF);

@@ -1,5 +1,6 @@
 // JP1.06a 0x446860: replay browse policy.
 #include "ui/replay/ReplayMenu.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "ui/replay/ReplayHeaderService.hpp"
 #include "input/InputManager.hpp"

@@ -1,5 +1,6 @@
 // JP1.06a practice menu construction; ordinary ownership and temporary result.
 #include "ui/menu/MenuPractice.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "input/InputManager.hpp"
 #ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/menu/MenuCursorBindings.cpp"
@@ -21,7 +22,7 @@ CMenuPractice::CMenuPractice(PracticeOwnerView *owner) : texture(0)
         design.bind_object_alt(&category_items[category], category * 100 + 1000);
         category_items[category]->enabled = true;
         for (int i = 0; i < counts[category]; ++i) {
-            UiDesignObject *object;
+            ::CDesignObjectBase *object;
             design.find_object(&object, i + category * 100);
             groups[category].push_back(object);
             groups[category][i]->enabled = true;

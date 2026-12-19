@@ -1,4 +1,5 @@
 #include "ProfileMenu.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 extern "C" th105::ProfileNameList g_profile_name_list;
 extern "C" const char profile_name_empty[];

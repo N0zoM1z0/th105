@@ -27,10 +27,10 @@ public:
     unsigned grid_height;
     CDesignBase design;
     unsigned char unknown_21c[8];
-    UiDesignObject *items[6];
-    UiDesignObject *option_objects[4];
-    UiDesignObject *window_objects[4];
-    UiDesignObject *option_toggle_objects[2];
+    ::CDesignObjectBase *items[6];
+    ::CDesignObjectBase *option_objects[4];
+    ::CDesignObjectBase *window_objects[4];
+    ::CDesignObjectBase *option_toggle_objects[2];
     MenuCursorState primary_264;
     MenuCursorState secondary;
 

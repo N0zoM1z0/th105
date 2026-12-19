@@ -1,4 +1,5 @@
 #include "ReplayMenu.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 #include "input/InputManager.hpp"
 

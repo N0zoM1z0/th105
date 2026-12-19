@@ -1,5 +1,6 @@
 // Original JP1.06a CMenuBattle constructor at 0x00440B50.
 #include "ui/menu/BattleMenu.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/menu/MenuCursorBindings.cpp"

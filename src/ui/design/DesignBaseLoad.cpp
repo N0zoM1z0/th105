@@ -66,9 +66,9 @@ static inline void read_design_position(CFileReader &reader,
     CDesignObjectBase &object, int &coordinate)
 {
     reader.read(&coordinate, 4);
-    object.x_0c = static_cast<float>(coordinate);
+    object.position_x = static_cast<float>(coordinate);
     reader.read(&coordinate, 4);
-    object.y_10 = static_cast<float>(coordinate);
+    object.position_y = static_cast<float>(coordinate);
 }
 
 #if !_HAS_ITERATOR_DEBUGGING
@@ -98,7 +98,7 @@ static __forceinline void publish_design_entry(
 {
     if (id != 0) {
         tree.insert(std::make_pair(id, entry));
-        entry->enabled_14 = false;
+        entry->enabled = false;
     }
 }
 
@@ -164,7 +164,7 @@ void CDesignBase::load(const char *path)
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {
                 object_tree.insert(std::make_pair(object_id, entry));
-                object->enabled_14 = false;
+                object->enabled = false;
             }
             objects.push_back(entry);
             break;
@@ -205,7 +205,7 @@ void CDesignBase::load(const char *path)
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {
                 object_tree.insert(std::make_pair(object_id, entry));
-                object->enabled_14 = false;
+                object->enabled = false;
             }
             objects.push_back(entry);
             break;

@@ -80,8 +80,8 @@ private:
     signed char substate;
     unsigned char reserved_345[3];
     TitleDesignResource design;
-    UiDesignObject *label;
-    UiDesignObject *items[7];
+    ::CDesignObjectBase *label;
+    ::CDesignObjectBase *items[7];
     MenuCursorState cursor;
     ProfileEditor168 editor;
     std::string string_518;

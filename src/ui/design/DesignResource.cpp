@@ -3,7 +3,7 @@
 namespace th105 {
 
 void TitleDesignResource::bind_object(
-    UiDesignObject **result, int object_id)
+    ::CDesignObjectBase **result, int object_id)
 {
     unsigned int key = object_id;
     UiDesignTree *tree = &object_tree;
@@ -26,7 +26,7 @@ void TitleDesignResource::bind_object(
 }
 
 void TitleDesignResource::bind_object_alt(
-    UiDesignObject **result, int object_id)
+    ::CDesignObjectBase **result, int object_id)
 {
     unsigned int key = object_id;
     UiDesignTree *tree = &object_tree;

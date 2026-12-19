@@ -1,4 +1,5 @@
 #include "ProfileUiInfrastructure.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "ProfileUiFont.hpp"
 #include "assets/TextFontOwner.hpp"

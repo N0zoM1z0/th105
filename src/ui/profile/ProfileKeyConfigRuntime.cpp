@@ -1,4 +1,5 @@
 #include "ui/profile/ProfileSubmenus.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "ui/select/MenuSelect.hpp"
@@ -70,15 +71,15 @@ void CProfileKeyConfig::render()
 {
     float cursor_index = static_cast<float>(count_324);
     float cursor_y = static_cast<float>(
-        objects[1]->y + static_cast<double>(cursor_index) * 20.0);
+        objects[1]->position_y + static_cast<double>(cursor_index) * 20.0);
     float cursor_x = static_cast<float>(
-        objects[1]->x + static_cast<double>(cursor_index) * 16.0);
+        objects[1]->position_x + static_cast<double>(cursor_index) * 16.0);
     render_cursor(cursor_x, cursor_y, 512.0f);
 
     design.render();
 
-    float x = static_cast<float>(objects[1]->x + 176.0);
-    float y = objects[1]->y;
+    float x = static_cast<float>(objects[1]->position_x + 176.0);
+    float y = objects[1]->position_y;
     if (character == -1) {
         for (int i = 0; i < 11; ++i) {
             if (keys[i] >= 0) {

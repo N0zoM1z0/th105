@@ -38,7 +38,7 @@ private:
     int character_08;
     CSprite *stand_0c;
     CDesignBase design;
-    UiDesignObject *objects[20];
+    ::CDesignObjectBase *objects[20];
     DesignTextureHandle texture_94;
     CSprite sprite_98;
     unsigned field_12c;

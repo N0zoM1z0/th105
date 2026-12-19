@@ -1,4 +1,5 @@
 #include "InfoManagerResources.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "battle/collision/Collision.hpp"
 #include "../../ui/design/DesignBaseLifetime.hpp"
 #include "../../ui/design/UiPrimitives.hpp"
@@ -7,12 +8,12 @@ namespace th105 {
 
 extern "C" int __cdecl _ftol2_sse(double value);
 
-static __forceinline void set_enabled(UiDesignObject *object)
+static __forceinline void set_enabled(::CDesignObjectBase *object)
 {
     object->enabled = true;
 }
 
-static __forceinline float object_metric_90(UiDesignObject *object)
+static __forceinline float object_metric_90(::CDesignObjectBase *object)
 {
     return *reinterpret_cast<float *>(
         reinterpret_cast<unsigned char *>(object) + 0x90);

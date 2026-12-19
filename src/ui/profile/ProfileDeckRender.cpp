@@ -1,4 +1,5 @@
 #include "ui/profile/ProfileDeckEdit.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ui/design/UiPrimitives.hpp"
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "ui/profile/ProfileMenu.hpp"
@@ -25,11 +26,11 @@ void CProfileDeckEdit::render()
     objects[18]->enabled = total != 20;
     objects[19]->enabled = !objects[18]->enabled;
     stand_0c->render(-64.0f, 0.0f);
-    render_cursor(static_cast<float>(objects[0]->x + 8.0),
-                  static_cast<float>(deck_render_field<float>(objects[0], 8) + objects[0]->y),
+    render_cursor(static_cast<float>(objects[0]->position_x + 8.0),
+                  static_cast<float>(deck_render_field<float>(objects[0], 8) + objects[0]->position_y),
                   384.0f);
-    float grid_x = static_cast<float>(objects[2]->x + 304.0 - 128.0);
-    float grid_y = static_cast<float>(objects[2]->y + 64.0 + 2.0);
+    float grid_x = static_cast<float>(objects[2]->position_x + 304.0 - 128.0);
+    float grid_y = static_cast<float>(objects[2]->position_y + 64.0 + 2.0);
     ProfileDeckCountMap::iterator count;
     count = counts.begin();
     int pending = 0;
@@ -66,8 +67,8 @@ void CProfileDeckEdit::render()
     if (common_tree == 0)
         _invalid_parameter_noinfo();
     for (int row = 0; row < 15 && row + cursor_3e4.window_start < static_cast<int>(filtered.size()); ++row) {
-        float x = static_cast<float>(objects[0]->x + 16.0);
-        float y = static_cast<float>(16.0f * row + objects[0]->y);
+        float x = static_cast<float>(objects[0]->position_x + 16.0);
+        float y = static_cast<float>(16.0f * row + objects[0]->position_y);
         int available = available_count_for_index(cursor_3e4.window_start + row);
         if (available != 0) {
             int width = static_cast<int>(DECK_INDEX(cursor_3e4.window_start + row)->second.name_00.size()) * 8 < 200
@@ -87,15 +88,15 @@ void CProfileDeckEdit::render()
             owned = count->second;
         const int highlight = cursor_3e4.window_start + row == cursor_3e4.selection && flags_40c[3] != 0;
         tile.render(
-            static_cast<float>(objects[1]->x + 40.0 + 21.0), y,
+            static_cast<float>(objects[1]->position_x + 40.0 + 21.0), y,
             highlight,
             available % 10);
         tile.render(
-            static_cast<float>(objects[1]->x + 40.0 + 7.0), y,
+            static_cast<float>(objects[1]->position_x + 40.0 + 7.0), y,
             (cursor_3e4.window_start + row == cursor_3e4.selection && flags_40c[3] != 0) + 2,
             available / 10);
         tile.render(
-            static_cast<float>(objects[1]->x + 40.0), y,
+            static_cast<float>(objects[1]->position_x + 40.0), y,
             cursor_3e4.window_start + row == cursor_3e4.selection && flags_40c[3] != 0,
             owned);
     }

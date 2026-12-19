@@ -1,4 +1,5 @@
 #include "ui/menu/MenuPractice.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "input/InputManager.hpp"

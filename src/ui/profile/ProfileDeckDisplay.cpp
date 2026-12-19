@@ -1,6 +1,7 @@
 // JP1.06a selected-card refresh, exact.
 // Actual global nine-slot CSprite; no manually loaded vtable.
 #include "ui/scene/Title.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ui/design/UiPrimitives.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "battle/animation/EffectSprite.hpp"
@@ -14,7 +15,7 @@ extern unsigned g_spell_texture_upload_state;
 // Only accessed member offsets are represented; no objects of this view are made.
 struct ProfileDeckDisplayView {
  unsigned char prefix_00[0x44];
- UiDesignObject *objects[20];
+ ::CDesignObjectBase *objects[20];
  DesignTextureHandle texture_94;
  CSprite sprite_98;
  unsigned field_12c;

@@ -8,7 +8,7 @@ class CDesignObjectBase;
 typedef std::_Tree<std::_Tmap_traits<unsigned int,
     CDesignObjectBase *, std::less<unsigned int>,
     std::allocator<std::pair<const unsigned int, CDesignObjectBase *> >,
-    false> > UiDesignObjectTreeForAbi;
+    false> > DesignObjectTreeForAbi;
 
-template UiDesignObjectTreeForAbi::iterator
-    UiDesignObjectTreeForAbi::find(const unsigned int &);
+template DesignObjectTreeForAbi::iterator
+    DesignObjectTreeForAbi::find(const unsigned int &);

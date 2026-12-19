@@ -16,13 +16,13 @@ void InfoComboResourceRuntimeView::render_combo(
 
     float item_y = 0.0f;
     for (int i = 0; i < 6; ++i)
-        items[i]->enabled_14 = 0;
+        items[i]->enabled = 0;
 
     for (std::deque<InfoComboEntry>::iterator it = entries->begin();
          it != entries->end(); ++it) {
-        items[it->item_index]->enabled_14 = 1;
-        items[it->item_index]->base_x_04 = it->value_00;
-        items[it->item_index]->base_y_08 = item_y;
+        items[it->item_index]->enabled = 1;
+        items[it->item_index]->origin_x = it->value_00;
+        items[it->item_index]->origin_y = item_y;
         item_y += 12.0f;
     }
 

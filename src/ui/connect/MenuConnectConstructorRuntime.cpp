@@ -1,4 +1,5 @@
 #include "MenuConnect.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "MenuConnectStateRuntime.hpp"
 #include "ui/profile/ProfileUiFont.hpp"
 

@@ -4,6 +4,8 @@ extern "C" const unsigned int title_color_vtable_anchor[];
 extern "C" const unsigned int select_sprite_vtable_anchor[];
 extern "C" const unsigned int select_tile_vtable_anchor[];
 
+class CDesignObjectBase;
+
 namespace th105 {
 
 struct UiSprite94 {
@@ -74,27 +76,6 @@ struct UiTileA4 {
     void set_texture(
         unsigned int handle, int x, int y, unsigned int width,
         unsigned int height);
-};
-
-struct UiDesignObject {
-    typedef void (__thiscall *SetColor)(UiDesignObject *, unsigned int);
-    typedef void (__thiscall *Render)(UiDesignObject *, float, float);
-
-    const unsigned int *vtable;
-    unsigned char reserved_04[8];
-    float x;
-    float y;
-    bool enabled;
-
-    void set_color(unsigned int color)
-    {
-        reinterpret_cast<SetColor>(vtable[1])(this, color);
-    }
-
-    void render(float render_x, float render_y)
-    {
-        reinterpret_cast<Render>(vtable[7])(this, render_x, render_y);
-    }
 };
 
 typedef char UiSprite94_size_must_be_0x94[

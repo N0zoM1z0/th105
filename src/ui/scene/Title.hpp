@@ -9,9 +9,10 @@
 extern "C" const unsigned int title_color_vtable_anchor[];
 extern "C" void __cdecl _invalid_parameter_noinfo();
 
+class CDesignObjectBase;
+
 namespace th105 {
 
-struct UiDesignObject;
 
 struct UiDesignTree;
 
@@ -20,7 +21,7 @@ struct UiDesignTreeNode {
     UiDesignTreeNode *parent;
     UiDesignTreeNode *right;
     unsigned int key;
-    UiDesignObject *value;
+    ::CDesignObjectBase *value;
     unsigned char color;
     unsigned char is_nil;
     unsigned char reserved_16[2];
@@ -100,9 +101,9 @@ struct TitleDesignResource {
     TitleDesignResource();
     ~TitleDesignResource();
 
-    void bind_object(UiDesignObject **result, int object_id);
-    void bind_object_alt(UiDesignObject **result, int object_id);
-    __forceinline void find_object_into(UiDesignObject **result, int object_id)
+    void bind_object(::CDesignObjectBase **result, int object_id);
+    void bind_object_alt(::CDesignObjectBase **result, int object_id);
+    __forceinline void find_object_into(::CDesignObjectBase **result, int object_id)
     {
         unsigned int key = object_id;
         UiDesignTreeIterator found = object_tree.find(&key);
@@ -123,7 +124,7 @@ struct TitleDesignResource {
         *result = node->value;
     }
 
-    __forceinline UiDesignObject *find_object(int object_id)
+    __forceinline ::CDesignObjectBase *find_object(int object_id)
     {
         unsigned int key = object_id;
         UiDesignTreeIterator found = object_tree.find(&key);

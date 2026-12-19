@@ -1,4 +1,5 @@
 #include "MenuMusic.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 #include "ui/profile/ProfileMenu.hpp"
 #include "ui/select/UiSelectionState.hpp"
@@ -96,14 +97,14 @@ void CMenuMusic::render()
         return;
 
     const float left_x = static_cast<float>(
-        static_cast<double>(row_anchor->x) + 4.0);
-    const float top_y = row_anchor->y;
+        static_cast<double>(row_anchor->position_x) + 4.0);
+    const float top_y = row_anchor->position_y;
     const float cursor_x = static_cast<float>(
         static_cast<double>(cursors[0].selection) * 256.0 +
-        static_cast<double>(row_anchor->x));
+        static_cast<double>(row_anchor->position_x));
     const float cursor_y = static_cast<float>(
         static_cast<double>(cursors[1].selection) * 16.0 +
-        static_cast<double>(row_anchor->y));
+        static_cast<double>(row_anchor->position_y));
     render_cursor(cursor_x, cursor_y, 256.0f);
 
     const float right_x = static_cast<float>(

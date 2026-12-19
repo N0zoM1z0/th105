@@ -1,4 +1,5 @@
 #pragma once
+#include "ui/design/DesignObjects.hpp"
 
 #include "ScriptCommandRegistry.hpp"
 #include "battle/effects/SystemEffectManager.hpp"
@@ -84,30 +85,14 @@ typedef char ScenarioEffectConfig128_size_must_be_0x128[
 // The result resource owns one CDesignBase, four primary design objects, three
 // secondary position objects, one tile, and three parallel value/color/scale
 // arrays.  Runtime methods below independently exercise every named tail field.
-struct ScenarioResultPositionObject {
-    virtual void slot_00();
-    virtual void set_color(unsigned int color);
-    float x_04;
-    float y_08;
-    unsigned char reserved_0c[8];
-    unsigned char enabled_14;
-};
-
-struct ScenarioResultSecondaryObject {
-    void *vtable;
-    unsigned char reserved_04[8];
-    float x_0c;
-    float y_10;
-};
-
 struct ScenarioResultResource {
     unsigned char active;
     signed char phase;
     unsigned char reserved_002[2];
     int counter_004;
     CDesignBase design_008;
-    ScenarioResultPositionObject *primary_03c[4];
-    ScenarioResultSecondaryObject *secondary_04c[3];
+    ::CDesignObjectBase *primary_03c[4];
+    ::CDesignObjectBase *secondary_04c[3];
     DesignTextureHandle texture;
     CTile tile_05c;
     int values[3];

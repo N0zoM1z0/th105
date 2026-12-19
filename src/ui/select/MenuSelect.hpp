@@ -76,7 +76,7 @@ private:
     unsigned char reserved_05;
     unsigned char reserved_06[2];
     TitleDesignResource design;
-    UiDesignObject *items[8];
+    ::CDesignObjectBase *items[8];
     MenuCursorState cursor;
     signed char active_player;
     unsigned char reserved_71[3];

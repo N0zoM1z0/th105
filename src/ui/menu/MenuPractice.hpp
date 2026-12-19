@@ -48,14 +48,14 @@ public:
     CTile weather_tile;
     unsigned int unknown_15c;
     CDesignBase design;
-    UiDesignObject *category_items[10];
-    std::vector<UiDesignObject *> groups[10];
+    ::CDesignObjectBase *category_items[10];
+    std::vector<::CDesignObjectBase *> groups[10];
     MenuCursorState cursors[2];
     PracticeOwnerView *owner_284;
 };
 
 typedef char CMenuPractice_vector_size_must_be_0x10[
-    sizeof(std::vector<UiDesignObject *>) == 0x10 ? 1 : -1];
+    sizeof(std::vector<::CDesignObjectBase *>) == 0x10 ? 1 : -1];
 typedef char CMenuPractice_size_must_be_0x288[
     sizeof(CMenuPractice) == 0x288 ? 1 : -1];
 
