@@ -30,8 +30,8 @@ it reaches another manager. Priorities, in order:
    global means the sources do not yet say that two names are one object.
    Rename the alias onto its owner, or give the view its real owner type.
 2. **Overlay views.** Replace a `*View` by its real owner type once the
-   owner is established. The fighter and character-object views are folded;
-   most remaining views overlay battle, network, UI and input owners.
+   owner is established. The fighter, character-object, network session
+   and replay storage views are folded; the handoff lists what remains.
 3. **Address-named identifiers.** Rename when producers and consumers support a
    role; keep the address in a declaration comment.
 4. **Offset-named members.** One owner and field family at a time.
@@ -136,6 +136,33 @@ functions) is not scanned; use IDA `get_xrefs_to` after
   from HEAD, fold the second, and remap its unit's rel32 names from HEAD's
   bindings. Retargeted bindings to a virtual override need the `UAE` suffix
   by hand.
+- When a fold leaves one site wrong and the cause is not a type, bisect:
+  copy HEAD's file beside the new one (`git show HEAD:... > _old_x.cpp`,
+  with HEAD's header under another name when the new header no longer
+  declares the view), check that it reproduces the target, then move one
+  piece of the new code into it at a time. This found that
+  `load_setup_slot` needs one alias of `this` taken before its bounds
+  check, and that the scenario update's inlined replay peek needs the
+  deque's length field rather than `size()` (both in the replay storage
+  history entry). Delete the copies before replaying.
+- `/GS` treats a named local whose type contains byte arrays as a buffer and
+  moves it next to the cookie; a temporary of the same type is not
+  classified. A frame that differs only in such a local's position wants
+  the temporary (`v.assign(n, T())`).
+- A frame one dword short or long usually means a conversion temporary:
+  pushing an `unsigned short` into a `deque<short>` (or the reverse) makes
+  one, so the element types of containers show in the callers' frames.
+  `deque<short>` and `deque<unsigned short>` bodies are folded by ICF, so
+  both decorated names map to the same addresses in `match-units.toml`.
+- An override of a second base's virtual (the network UDP callbacks)
+  compiles with `this` at that base; there is no need for a negative-offset
+  view of the derived object.
+- A by-value return of a class with a constructor goes through a hidden
+  pointer. Callers that keep the result in a named local and callers that
+  use the call's temporary produce different frames, so match each caller
+  to its own spelling.
+- Never edit sources while `replay_changed.py` or a relink runs in the
+  background; they compile the tree as they find it.
 
 ## Acceptance
 
@@ -203,6 +230,28 @@ more.
 covers, such as a layout, view or storage-owner change in non-exact source.
 Then replay the five recorded battles with `trace-battle-frames.py` and
 compare with `compare-battle-frames.py`.
+
+A run that worked on 2026-12-19: stage a directory with the rebuilt EXE as
+`th105.exe`, symlinks to the three local DATs, a copy of the install's
+`configex.ini`, `config.dat`, `score.dat` and `Profile/`, and one replay in
+`Replay/`. Start Xvfb, then run the tracer silently, because the host's
+audio is in use; disabling Wine's audio drivers makes TH105 exit, so
+route ALSA to a null device instead:
+
+```sh
+printf 'pcm.!default { type null }\npcm.null { type null }\n' > asound-null.conf
+DISPLAY=:93 PULSE_SERVER=unix:/nonexistent/pulse \
+ALSA_CONFIG_PATH=$PWD/asound-null.conf \
+WINEDLLOVERRIDES="winepulse.drv,wineoss.drv=d" \
+scripts/repo-python scripts/trace-battle-frames.py STAGE \
+  --map build/game-link/variants/reloc/th105-game.map --out new.log --status new.scene
+```
+
+Drive the menus to the replay with `xdotool` (z; six Downs to Replay; z
+three times) and wait for the status file to leave scene 5. Trace the
+original with `--original` the same way. `pactl list clients short` should
+list no Wine client during the run. The reloc build's replay of a
+5813-frame battle matched the original on every frame.
 
 ## Batch record
 

@@ -16,27 +16,36 @@ are current. For method and acceptance rules see
 | Battle camera | [BattleCamera.hpp](../src/battle/BattleCamera.hpp), [BattleSetupStateHelpers.cpp](../src/battle/BattleSetupStateHelpers.cpp) | [Battle camera](SEMANTIC_HISTORY.md#battle-camera--2026-12-19) | One object at 0x006FBCC0: target, eased view, forced values, shake, tracked fighter positions and viewport. World y grows upward. |
 | Battle HUD | [InfoManager.hpp](../src/battle/info/InfoManager.hpp) (`CInfoManagerBase`, Normal, Story) | [HUD owner](SEMANTIC_HISTORY.md#the-battle-hud-owns-its-effects-and-counters--2026-12-19) | `g_info_manager` is a `CInfoManagerBase *`; its effect manager sits at +4 over the empty `Environment` base. |
 | Battle setup | [GameMode.hpp](../src/battle/GameMode.hpp), [GameConfig.hpp](../src/config/GameConfig.hpp) | [Battle difficulty and stage](SEMANTIC_HISTORY.md#battle-difficulty-and-stage--2026-12-17) | Difficulty comes from the configuration; the stage byte from `publish_stage`. |
+| Story block | [BattlePhaseBlock.hpp](../src/battle/BattlePhaseBlock.hpp) | [Story block members](SEMANTIC_HISTORY.md#the-story-blocks-own-members--2026-12-19) | Two outcome-code lists (the working one and the copy a continue restores); `page_count` is the first value of the character's story.csv. |
+| Network session | [NetworkOwners.hpp](../src/network/NetworkOwners.hpp) (`CNetworkBase`, `CNetworkServer`, `CNetworkClient`) | [Session fold](SEMANTIC_HISTORY.md#the-network-session-is-cnetworkbase-cnetworkserver-and-cnetworkclient--2026-12-19); [its users](SEMANTIC_HISTORY.md#the-sessions-users-call-its-members--2026-12-19) | A real `MatchSetup` at +0x20c; scene packets [0] server, [1] client; input and replay words are `unsigned short`. The transport at +0x3b4 is still views. |
+| Replay storage | [ReplayStorage.hpp](../src/input/ReplayStorage.hpp) (`ReplayStorage`, `ReplayStorageSlot`) | [Replay storage](SEMANTIC_HISTORY.md#the-replay-storage--2026-12-19) | `get_player2_input()` returns it; it records and plays back both sides' control words. Slots fill from temporaries (a named slot local is a /GS buffer). |
+| Decks | [GameMode.hpp](../src/battle/GameMode.hpp), [PlayerSlotRecord.hpp](../src/ui/profile/PlayerSlotRecord.hpp) | [Short decks](SEMANTIC_HISTORY.md#decks-hold-short-card-ids--2026-12-19) | Every deck is `std::deque<short>`. |
+| Menus | [Menu.hpp](../src/ui/menu/Menu.hpp), [ProfileDeckEdit.hpp](../src/ui/profile/ProfileDeckEdit.hpp) | [Message box helpers](SEMANTIC_HISTORY.md#spell-card-records-the-message-box-helpers-are-menu-members--2026-12-19); [deck editor](SEMANTIC_HISTORY.md#the-deck-editors-own-members--2026-12-19) | The shared message box helpers are non-static `Menu` members whose bodies ignore `this`. |
 
 ## Open structure
 
 Run `scripts/repo-python scripts/report-semantic-debt.py` for current
-counts; about 290 view classes and 530 link bindings remained on
-2026-12-19.
+counts; 61 view classes and 142 link bindings remained on 2026-12-19.
+[RE_HANDOFF.md](RE_HANDOFF.md#where-to-pick-up) lists the open groups in
+order: the connect menu and `MenuString`, the `CNetworkUDP` transport,
+the character roots below, the texture-handle containers of the PAT
+loaders, and a few single files.
 
-- **Open character folds** (the first two compile but their exact units
-  differ; see SEMANTIC_HISTORY):
+- **Open character folds** (see SEMANTIC_HISTORY and the handoff):
   - Alice's action state (0x004E9F50) and Aya's (0x00602250): an x87
     operand order in an object spawn call (Alice's 821, Aya's 816). Types
-    tried and ruled out are listed in the history.
+    tried and ruled out are listed in the history; for Alice the spawn
+    signature is ruled out too.
   - Aya's object update keeps its direct spawns on an `int`-slot call view
     (`AyaObjectSpawnWordCallView`).
   - Reimu's object update is bound to the namespaced model class
     `th105::reimu_object_model::ReimuObject` in
     `characters/reimu/ReimuObjectOwnerView.hpp`, not yet folded.
-- **Remaining views** overlay battle owners (`src/battle`, `battle/fighter`,
-  `battle/info`, `battle/effects`), network (`src/network`), the connect UI
-  and input. The bindings in `scripts/probe-game-link.py` pair each view
-  method with its owner's symbol, which tells the owner to fold into.
+- The bindings in `scripts/probe-game-link.py` pair each remaining view
+  method with its owner's symbol, which tells the owner to fold into. A few
+  bindings are deliberate: `TitleResourceManager::load_texture`'s pointer
+  spelling (21 callers keep a named result local), and LTCG artifacts
+  such as the BGM twins listed in the handoff.
 - Generic member stems (`color`, `cursor`, `config`, ...) keep offset
   suffixes where a base class or local makes the plain name unsafe.
 - File layout. The Rich header lists 42 objects compiled as C++ with LTCG
@@ -54,6 +63,23 @@ counts; about 290 view classes and 530 link bindings remained on
   some function. Merging files towards class-sized translation units waits
   for the remaining folds: per-file views would clash, and the exact units
   compile one file without LTCG, where a merge can change inlining.
+
+## Former names
+
+Dated notes from the exact phase use the names of their time. The views
+folded on 2026-12-19 map as follows; earlier renames are in
+SEMANTIC_HISTORY and `config/functions.csv` keeps every address.
+
+| Former name | Current owner |
+| --- | --- |
+| `BattleInputGate`, `ReplayStorageLifetime`, `NetworkInputSinkView`, `ReplayFilenameView`, `ReplayHeaderServiceView` | `ReplayStorage` |
+| `SynchronizedInputState`, `FixedSlotEnvelope(View)`, `FixedBattleSetupSlotView` | `ReplayStorageSlot` |
+| `NetworkStateRecord4C`, `NetworkQueuePair48`, `NetworkQueueSlot20` | `MatchSetup`, `MatchSetup::Side` |
+| `CNetwork{Server,Client}*View`, `ClientPacingView`, `ClientImportView`, `DispatchOwner`, `NetworkSessionResultView` | `CNetworkServer`, `CNetworkClient`, `CNetworkBase` |
+| `ScenarioTransitionView`, `BattlePhaseStoryView` | `BattlePhaseBlock` |
+| `SpellRecordView` | `SpellCardRecord` |
+| `PaletteDataView`, `CBitmapSourceView`, `CsvReaderLifetimeView` | `PaletteData`, `BitmapSource`, `CsvContext` |
+| `DirectInput8View`, `DirectInputDevice8View` (and `*VtableView`) | `IDirectInput8`, `IDirectInputDevice8` (`*Vtbl`) |
 
 ## Lookup
 

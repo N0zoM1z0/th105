@@ -271,8 +271,8 @@ assignments in any order, chained assignment or a zero local all interleave.
 `float portal_x_7ac[2], portal_y_7b4[2]` cleared by `for (portal = 0; portal < 2;
 ++portal)` is exact 125/125. The override also returns `int` like its slot-17
 siblings, which is byte-neutral. The same holds for `import_ack_info_tail`
-0x44E6D0: its two side-tail copies are `for (side = 0; side < 2; ++side)` over
-`NetworkStateRecord4C::sides_008`, now a real `NetworkStateSide20[2]`. The
+0x44E6D0 (now `CNetworkClient::import_setup`): its two side-tail copies are
+`for (side = 0; side < 2; ++side)` over `MatchSetup::sides`. The
 scalar copies scheduled the second store after the `leave` receiver load.
 
 **A cap written as `__min` re-evaluates its operand.** `adjust_capped_counter_558`
@@ -1114,8 +1114,10 @@ scope. Do not move symbol numbers with inert parameters or locals.
   remaining difference is that ours keeps zero in ECX for the offset resets and the
   first `entry_at_checked(0)` push.
 - **Battle setup slot load: payload LEA base/index order (resolved in `c502625b`).**
-  `BattleInputGate_load_battle_setup_slot` (`0x0042BAF0`) is now canonical exact
-  332/332 in `cross-v106a-fixed-slot-select`.
+  `ReplayStorage::load_setup_slot` (`0x0042BAF0`, formerly
+  `BattleInputGate_load_battle_setup_slot`) is canonical exact 332/332 in
+  `cross-v106a-fixed-slot-select`; on the real types it needs one alias of
+  `this` taken before the bounds check (see SEMANTIC_HISTORY).
 - **The 64-byte-frame island looks globally unoptimized.** The quantized angle
   lookups 0x406360/0x4063D0 share 0x418990's `and esp, -64; sub esp, 0x40`
   frame and float store/reload chain. They also compute `index % 3600` with

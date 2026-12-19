@@ -1490,9 +1490,11 @@ the CNetworkServer/CNetworkClient construction/factory quartet.
 
 An exact caller edge proves identity and a call-site ABI, **not callee exactness**.
 The callee can also reveal a stronger local source fact without requiring every
-caller facade to be rewritten. `BattleInputGate::queue_control_word @ 0x0042B270`
-is the reference case: its own target body proves a 32-bit argument slot whose
-low 16 bits are normalized in place before `deque<short>::push_back`, while an
+caller facade to be rewritten. `ReplayStorage::queue_control_word @ 0x0042B270`
+(formerly `BattleInputGate::queue_control_word`) is the reference case: its own
+target body proves a 32-bit argument slot whose low 16 bits are normalized in
+place before the control deque's `push_back` (the source copies its
+`unsigned short` argument to a local before the push), while an
 already-exact caller remains byte-correct with a narrower `unsigned short`
 declaration. Preserve both independently supported views and replay affected
 callers before changing a shared header. Do not “standardize” signatures merely

@@ -38,46 +38,65 @@ compile log, and link log in `build/game-link/application/`. See
   every exact unit stays byte-identical. Method, tools and the per-batch
   checks are in [semantic reconstruction](SEMANTIC_RECONSTRUCTION.md); what
   is done and what is open is in the [semantic index](SEMANTIC_INDEX.md),
-  batch by batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md). All
-  fighter and character-object roots are folded into their classes except
-  the ones the index lists as open; the remaining views are battle,
-  network, UI and input overlays. Before the first batch, build the game
-  once and copy `build/game-link/variants/reloc/th105-game.exe` to
+  batch by batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md).
+  `scripts/repo-python scripts/report-semantic-debt.py` gives the current
+  counts: on 2026-12-19, 61 view classes in about 25 files and 142 link
+  bindings remained.
+
+  Setup: build the game once and copy
+  `build/game-link/variants/reloc/th105-game.exe` to
   `build/semantic/base.exe` (the relocatable relink is
   `scripts/repo-python scripts/probe-game-link.py --variant reloc
-  --relocatable`); `scripts/semantic/check_same_code.sh` compares against
-  it. Pass the branch point, `git merge-base main semantic-readable`, to
-  `scripts/semantic/gate.sh` when an edit leaves anchored source pins
-  stale. The translation-unit merge waits
-  until the views are gone.
-  Open structural items, roughly in order of reach:
-  `prepare_collision_geometry_from_frame`, still on its view (see its
-  history entry); the callers of `TitleResourceManager::load_texture` that
-  still spell its hidden result (most of them read an `unsigned`
-  container that is really `DesignTextureHandle`: the effect and fighter
-  PAT loaders through `effect_member`/`pat_member` offsets, the spell
-  parsers, the background constructors); the replay storage behind `BattleInputGate` (it is
-  `ReplayStorageLifetime`: 0x00 the two link managers, 0x08 two injected
-  `CInputManagerEx`, 0xd8 two `PlayerInputLink`s, 0xf0 the link mask,
-  0xf4 the saved `ReplayStorageSlot`s (character, palette, category and
-  player index bytes per side, the decks, combo buttons, stage, music,
-  seed and the control words), 0x104 the selected slot, 0x124 the lock,
-  0x140/0x141 the last saved and the loaded slot; `SynchronizedInputState`
-  is the slot); the `CNetworkUDP` transport (0x3b4 in the session, still
-  a family of views whose thread-handle and critical-section twins model
-  LTCG inlining); `MenuString`, a hand-written `std::string` twin used by
-  the profile and connect menus; and the connect-menu views. The network
-  session and the replay storage are folded (see their history entries).
-  `fold_view.py Alice AliceFighterActionStateView` folds Alice's root to
-  four mismatching sites: 0x7a4 needs a union (`doll_counter_pair`, one
-  dword store clears two counters), and the four `SPAWN(821, facing *
-  packet[0] + position_x, ...)` calls load `packet[0]` before `facing`;
-  the spawn signature is not the cause (tested), so bisect the fold's
-  other changes in that function.
+  --relocatable`). Per batch: `scripts/semantic/replay_changed.py` replays
+  every unit whose inputs changed, `scripts/semantic/check_same_code.sh`
+  relinks and compares the game's code with `base.exe` (differences in
+  functions whose units are exact are LTCG effects), `scripts/semantic/gate.sh`
+  runs tracking, the binding and vtable audits and CI; then add a
+  SEMANTIC_HISTORY entry, commit and copy the new reloc EXE to `base.exe`.
+  Never edit sources while a replay or relink runs in the background: it
+  compiles the tree as it finds it. Commit subjects on this branch carry no
+  model prefix and no trailer (the user's instruction).
+
+  Open, roughly in order of reach:
+  - **Connect menu** (`src/ui/connect`, 14 views) and `MenuString`, a
+    hand-written `std::string` twin (`ui/select/MenuSelect.hpp`) used by the
+    connect and profile menus. Folding the connect views also removes
+    `ConnectSessionRuntimeView`/`ConnectStatusRuntimeView`, which still
+    reach the session's transport.
+  - **Transport** (`src/network/transport`, 11 views): the 0x200-byte
+    `CNetworkUDP` (base `CNetworkWinsock`, 0x5c bytes) at session+0x3b4,
+    today `NetworkWinsockState314CtorView` plus per-function views. Its
+    thread-handle and critical-section twins (`NetworkThreadHandleCtorView`,
+    `NetworkUdpPacketCriticalSectionView`) and the `*Linked.cpp` files model
+    LTCG inlining of `BattleThreadHandle` and `CriticalSectionWrapper`;
+    decide per function whether the twin can go.
+  - **Character roots**: Alice's and Aya's action states, Aya's object
+    update and Reimu's object update (see the index). For Alice,
+    `fold_view.py Alice AliceFighterActionStateView` folds to four
+    mismatching sites: 0x7a4 needs a union (`doll_counter_pair`: one dword
+    store clears two counters), and the four `SPAWN(821, facing *
+    packet[0] + position_x, ...)` calls load `packet[0]` before `facing`.
+    The spawn signature is not the cause (tested); bisect the fold's other
+    changes in that function.
+  - **Texture handle containers**: the callers of
+    `TitleResourceManager::load_texture` that still spell its hidden result
+    (21) mostly store into `unsigned` containers that are really
+    `DesignTextureHandle`: the effect and fighter PAT loaders through
+    `effect_member`/`pat_member` offsets, the spell parsers, the background
+    constructors. `PatGroupDequeView`/`PatGroupDequeReadView` belong to the
+    same PAT loader work.
+  - `prepare_collision_geometry_from_frame` is still on its view (see its
+    history entry); `CHandleManagerLookupView`, the two BGM stream views and
+    `GameConfigFileReaderView` (an inline twin of `CFileReader`) are single
+    files.
+  - Then the translation-unit merge (see the index's file layout note).
+
 - **Runtime:** every mode has been played, including a story ending and
   spectating. Playing one replay in both executables, or a native-host vs
   original-client network match with patch data, is the strongest gameplay
-  check; desync shows within seconds. Rerun it, and
+  check; desync shows within seconds. Keep runs silent: route Wine's audio
+  to an ALSA null device (disabling the audio drivers makes TH105 exit).
+  Rerun it, and
   the vtable audit, after a change to shared battle, input or link code.
   Test the rebuilt EXE, not the original control or a fixture.
 - **Position independence:** [the PI notes](POSITION_INDEPENDENCE.md) describe
@@ -131,11 +150,13 @@ compile log, and link log in `build/game-link/application/`. See
 - For deterministic match fixtures, mount the DATs before seeding the RNG:
   mounting advances the shared state. See `build/game-link/match-runtime/`.
 - Replay, Result, Profile, Profile Deck and Connect all have linked menu
-  constructors. The network owners in `src/network/NetworkOwners.hpp` have
-  17 primary slots and six UDP callbacks. The callback receiver is at
-  `+0x6DC`; keep that adjustment when binding a secondary call. Full
-  network-base constructor EH replay and menu/runtime evidence are in
-  `build/game-link/network-owners/` and `build/game-link/menu-link/`.
+  constructors. `CNetworkBase`/`CNetworkServer`/`CNetworkClient` in
+  `src/network/NetworkOwners.hpp` have 17 primary slots; the six UDP
+  callbacks are ordinary overrides of `INetworkUDPEventProc` (at +0x6DC),
+  which VC8 compiles with `this` at that base. The network-base
+  constructor EH replay is `scripts/audit-network-base-constructor-eh.py`;
+  menu/runtime evidence is in `build/game-link/network-owners/` and
+  `build/game-link/menu-link/`.
 - `TextureLoaderRuntime.cpp` includes `SpriteTextureSetup.cpp` via
   `DesignBaseLoadLinked.cpp`; do not add a second copy to the game link.
   Keep narrow, address-backed ABI bindings rather than linker stubs or code
