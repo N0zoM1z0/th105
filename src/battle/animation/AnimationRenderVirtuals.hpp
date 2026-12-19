@@ -8,55 +8,6 @@
 
 namespace th105 {
 
-struct AnimationRenderFrameView {
-    unsigned char unknown_00[0x14];
-    signed char render_mode;
-    unsigned char unknown_15[3];
-    unsigned *mode_values;
-    unsigned char unknown_1c[0x6c];
-};
-
-struct AnimationRenderObjectView {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void slot_08();
-    virtual void slot_0c();
-    virtual void slot_10();
-    virtual void slot_14();
-    virtual void slot_18();
-    virtual void slot_1c();
-    virtual void slot_20();
-    virtual void slot_24();
-    virtual void slot_28();
-    virtual void render_main();
-    virtual void render_to_battle_scene();
-    virtual void prepare_render_transform();
-    virtual void render_color_mode();
-
-    void render_group_callback(signed char group);
-
-    AnimationSpriteState sprite_state;
-    unsigned char unknown_130[0x20];
-    AnimationRenderFrameView *render_frame;
-    AuxiliarySprite *aux_sprite;
-    unsigned char unknown_158[0x1e0];
-    SecondaryAnimation *secondary_renderer_338;
-    signed char render_group_33c;
-};
-
-typedef char AnimationRenderFrame_size_must_be_0x88[
-    sizeof(AnimationRenderFrameView) == 0x88 ? 1 : -1];
-typedef char AnimationRenderObject_sprite_offset_must_be_0x04[
-    offsetof(AnimationRenderObjectView, sprite_state) == 0x04 ? 1 : -1];
-typedef char AnimationRenderObject_frame_offset_must_be_0x150[
-    offsetof(AnimationRenderObjectView, render_frame) == 0x150 ? 1 : -1];
-typedef char AnimationRenderObject_aux_offset_must_be_0x154[
-    offsetof(AnimationRenderObjectView, aux_sprite) == 0x154 ? 1 : -1];
-typedef char AnimationRenderObject_secondary_offset_must_be_0x338[
-    offsetof(AnimationRenderObjectView, secondary_renderer_338) == 0x338 ? 1 : -1];
-typedef char AnimationRenderObject_group_offset_must_be_0x33c[
-    offsetof(AnimationRenderObjectView, render_group_33c) == 0x33c ? 1 : -1];
-
 extern unsigned char g_battle_render_pass;
 
 } // namespace th105

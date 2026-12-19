@@ -52,6 +52,7 @@ public:
     // max_step degrees.
     void turn_heading_toward_related(float heading_bias, float max_step, float y_offset);
     void release_secondary_animation_renderer();
+    void render_group_callback(signed char group);
     void set_secondary_animation_alpha(unsigned char alpha);
     void set_secondary_animation_runtime_flags(unsigned char render_enabled, unsigned char update_step);
     void replace_secondary_animation(short key, float half_width, int subdivision_count,

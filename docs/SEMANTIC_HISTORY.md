@@ -2306,3 +2306,11 @@ whose texture index and size words the ribbon reads as signed
 
 Oracles: 400 affected units replay exact. In the game the ribbon's update
 and render and two render callbacks changed under LTCG.
+
+### Character objects draw their own layer — 2026-12-19
+
+0x00493820, which the object managers call for each draw layer, compares
+the layer with the object's `draw_layer` (+0x33C) and draws the auxiliary
+sprite, the ribbon and the frame. It is `CharacterObject::render_group_callback`;
+`AnimationRenderObjectView` and its frame view are gone. 131 affected
+units replay exact.

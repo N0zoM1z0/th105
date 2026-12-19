@@ -11049,11 +11049,11 @@ notes = "Current callback registration at 0x0064B560 passes target 0x00493820 as
 
 [[units.cross-v106a-animation-render-callback.functions]]
 address = "0x00493820"
-symbol_base = "?render_group_callback@AnimationRenderObjectView@th105@@QAEXC@Z"
+symbol_base = "?render_group_callback@CharacterObject@@QAEXC@Z"
 rel32_targets = [
   "?render_auxiliary@AuxiliarySprite@th105@@QAEXXZ=0x00434F30",
   "?render_secondary@SecondaryAnimation@th105@@QAEXXZ=0x004302A0",
-  "?render_main@AnimationRenderObjectView@th105@@UAEXXZ=0x00435280",
+  "?render_main@AnimationObject@@UAEXXZ=0x00435280",
   "?finish_render_pass@AuxiliarySprite@th105@@QAEXXZ=0x004350F0",
 ]
 

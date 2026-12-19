@@ -928,7 +928,7 @@ LINK_ALIASES = (
     ('?on_character_object_update@CharacterManagerLinkedRuntimeView@th105@@QAEXXZ',
      '?update_secondary@SecondaryAnimation@th105@@QAEXXZ'),  # 0x004309F0
     ('?render_group_callback@CharacterManagerObjectRuntimeView@th105@@QAEXC@Z',
-     '?render_group_callback@AnimationRenderObjectView@th105@@QAEXC@Z'),  # 0x00493820
+     '?render_group_callback@CharacterObject@@QAEXC@Z'),  # 0x00493820
     ('?render_special@CharacterManagerObjectRuntimeView@th105@@QAEHXZ',
      '?render_debug_geometry@CollisionDebugObjectView@th105@@QAEXXZ'),  # 0x0045E950; result unused
     # Shared helper calls reached from the exact fighter and object roots.
@@ -1360,8 +1360,6 @@ LINK_ALIASES = (
      '?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z'),  # 0x00401180
     ('?has_crossed_stage_surface_while_descending@KomachiObject@@QAEEXZ',
      '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ'),  # 0x005F9310
-    ('?render_main@AnimationRenderObjectView@th105@@UAEXXZ',
-     '?render_main@AnimationObject@@UAEXXZ'),  # 0x00435280
     ('?g_battle_scene_renderer@th105@@3PAEA',
      '?g_info_manager@th105@@3PAUCInfoManagerBase@1@A'),  # 0x006FBCA8
     # Concrete fighter and pooled object slots, followed by each manager's
