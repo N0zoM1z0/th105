@@ -1,18 +1,21 @@
 #include "battle/effects/EffectObjectState.hpp"
+#include "characters/Character.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
+
+using namespace th105;
+
 namespace th105 {
 unsigned __cdecl mt19937_next_u32();
 int __cdecl selector_random_roll(int limit);
 float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
 float __cdecl lookup_orientation_sine_quantized_abs(float angle);
 // Pointer-only receiver, never instantiated or embedded as a complete owner.
-struct EffectObjectEntryView : EffectObjectState {
-    void initialize_action_65bf90();
-    void emit_effect(int id, float x, float y, int facing, int layer);
-    void dispatch_indexed_event_member(unsigned id);
-};
+
 #define R(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define MT(n) static_cast<float>(mt19937_next_u32() % (n##u))
-void EffectObjectEntryView::initialize_action_65bf90()
+} // namespace th105
+
+void EffectObject::initialize_effect_action()
 {
     switch (current_action) {
     case 51:
@@ -47,12 +50,12 @@ void EffectObjectEntryView::initialize_action_65bf90()
         scale_x = 3.0f; scale_y = 3.0f;
         rotation_z = static_cast<float>(R(360)); break;
     case 125:
-        if (spawn_context->current_action == 214) {
-            if (spawn_context->sequence_index == 1 || spawn_context->sequence_index == 2)
-                rotation_z = spawn_context->rotation_z;
-            if (spawn_context->current_action == 214) {
-                if (spawn_context->sequence_index == 3 || spawn_context->sequence_index == 4)
-                    rotation_z = static_cast<float>(spawn_context->rotation_z + 180.0);
+        if (context_fighter()->current_action == 214) {
+            if (context_fighter()->sequence_index == 1 || context_fighter()->sequence_index == 2)
+                rotation_z = context_fighter()->rotation_z;
+            if (context_fighter()->current_action == 214) {
+                if (context_fighter()->sequence_index == 3 || context_fighter()->sequence_index == 4)
+                    rotation_z = static_cast<float>(context_fighter()->rotation_z + 180.0);
             }
         }
         break;
@@ -63,14 +66,14 @@ void EffectObjectEntryView::initialize_action_65bf90()
         color_alpha = 0;
         break;
     case 140:
-        state_170 = 1.0f;
+        work_float_0 = 1.0f;
         rotation_z = static_cast<float>(R(360));
         rotation_x = static_cast<float>(R(140) - 70.0);
         rotation_y = static_cast<float>(R(140) - 70.0);
         break;
-    case 142: state_170 = 1.0f; break;
-    case 150: case 152: case 154: state_170 = 0.0f; break;
-    case 151: case 153: case 155: state_170 = 0.0f; color_alpha = 0; break;
+    case 142: work_float_0 = 1.0f; break;
+    case 150: case 152: case 154: work_float_0 = 0.0f; break;
+    case 151: case 153: case 155: work_float_0 = 0.0f; color_alpha = 0; break;
     case 160:
         rotation_z = static_cast<float>(R(360));
         velocity_y = static_cast<float>(R(30) * 0.1f + 6.0);
@@ -88,8 +91,8 @@ void EffectObjectEntryView::initialize_action_65bf90()
     case 162: case 163: case 164:
         rotation_z = static_cast<float>(R(360));
         scale_x = static_cast<float>(R(60) * 0.01f + 0.7f);
-        state_170 = static_cast<float>(R(6) + 4.0);
-        state_174 = static_cast<float>(7.0 - R(14));
+        work_float_0 = static_cast<float>(R(6) + 4.0);
+        work_float_1 = static_cast<float>(7.0 - R(14));
         scale_y = scale_x;
         velocity_y = static_cast<float>(R(120) * 0.1f + 2.0);
         velocity_x = static_cast<float>(R(300) * 0.1f + 20.0);
@@ -122,6 +125,8 @@ void EffectObjectEntryView::initialize_action_65bf90()
         rotation_z = 10.0f; color_alpha = 0; break;
     }
 }
+
+namespace th105 {
 #undef MT
 #undef R
 } // namespace th105

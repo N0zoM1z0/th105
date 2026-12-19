@@ -2186,3 +2186,25 @@ now `AnimationObject` methods, which fighters, objects and effects
 inherit.
 
 Oracles: 390 affected units replay exact; the game's code is unchanged.
+
+### Effect object entry — 2026-12-19
+
+`fold_view.py` now folds into the effect classes (`EffectObjectBase`,
+`EffectObject`, `WeatherEffectObject`, `InfoEffectObject`,
+`CSelectObject`, declared in `EffectObjectHierarchy.hpp`).
+`EffectObject::initialize_effect_action` (0x0065BF90) replaces
+`EffectObjectEntryView`. `EffectObject`'s +0x170/+0x174 are per-action
+floats (`work_float_0/1`: a growth rate, a fade phase, an alpha decay, a
+spin). The effect managers pass the emitting object as an `int`
+`spawn_context`; the effects that read it are emitted by fighters
+(`limit` at +0x4A2), so `context_fighter()` reinterprets it as a
+`Character *`, reading it anew each time as the target does.
+
+Open: `EffectObject::update_slot_28` (0x00659AA0) folds and compiles but
+loads `position_y + velocity_y` in case 101 with the operands swapped,
+like Alice's and Aya's action states; the `active` and spawn-context types
+and the operand spelling did not move it. The weather and HUD effect
+views need their owners' +0x170.. fields typed first.
+
+Oracles: 9 affected units replay exact. In the game only the folded entry
+changed.

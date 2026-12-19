@@ -24898,14 +24898,14 @@ notes = "Complete2676-byte EffectObject slot3C with2980-byte full payload; nativ
 
 [[units.exact-first-effect-object-entry.functions]]
 address = "0x0065BF90"
-symbol_base = "?initialize_action_65bf90@EffectObjectEntryView@th105@@QAEXXZ"
+symbol_base = "EffectObject_initialize_effect_action"
 rel32_targets = [
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-  "?emit_effect@EffectObjectEntryView@th105@@QAEXHMMHH@Z=0x00435240",
-  "?dispatch_indexed_event_member@EffectObjectEntryView@th105@@QAEXI@Z=0x004359F0",
+  "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
+  "?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z=0x004359F0",
 ]
 
 [units.exact-first-effect-object-entry.functions.switch_payload]

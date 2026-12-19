@@ -49,7 +49,10 @@ FIGHTERS = set('Reimu Marisa Sakuya Alice Patchouli Youmu Remilia Yuyuko Yukari 
 # Global classes: the fighters and their object classes.
 ROSTER = FIGHTERS | {f'{n}Object' for n in FIGHTERS}
 # Classes outside namespace th105 that a view can fold into.
-GLOBAL_OWNERS = ROSTER | {'AttackObject', 'AnimationObject', 'AnimationObjectBase', 'CharacterObject'}
+# Effect classes: AnimationObject plus a CObjectBase at +0x158.
+EFFECT_OWNERS = {'EffectObjectBase', 'EffectObject', 'WeatherEffectObject', 'InfoEffectObject', 'CSelectObject'}
+EFFECT_HEADER = 'battle/effects/EffectObjectHierarchy.hpp'
+GLOBAL_OWNERS = ROSTER | EFFECT_OWNERS | {'AttackObject', 'AnimationObject', 'AnimationObjectBase', 'CharacterObject'}
 FILLER = re.compile(r'^(unknown|pad|reserved|opaque|gap|storage|raw)_?')
 
 
@@ -92,7 +95,8 @@ def parse_class(text: str, cls: str):
 
 def owner_members(owner: str):
     probe = LAYOUT / f'owner_{owner}.cpp'
-    header = ('characters/RosterObjectPools.hpp' if owner.endswith('Object') and owner in ROSTER
+    header = (EFFECT_HEADER if owner in EFFECT_OWNERS
+              else 'characters/RosterObjectPools.hpp' if owner.endswith('Object') and owner in ROSTER
               else 'characters/RosterFighters.hpp' if owner in ROSTER else 'characters/CharacterEx.hpp')
     probe.write_text(f'#include "{header}"\nint probe_size = sizeof(th105::{owner}) ;\n'
                      if owner not in GLOBAL_OWNERS else f'#include "{header}"\nint probe_size = sizeof({owner});\n')
@@ -134,6 +138,8 @@ def owner_header(owner: str) -> Path:
         return ROOT / 'src/characters' / fighter.lower() / f'{owner}.hpp'
     if owner in ('Character', 'CharacterEx'):
         return ROOT / 'src/characters' / f'{owner}.hpp'
+    if owner in EFFECT_OWNERS:
+        return ROOT / 'src' / EFFECT_HEADER
     return ROOT / 'src/battle/animation/AttackObject.hpp'
 
 
@@ -256,7 +262,7 @@ def aliases():
 DECL_HEADERS = ['src/characters/Character.hpp', 'src/characters/CharacterEx.hpp',
                 'src/characters/RosterObjectBase.hpp', 'src/characters/CharacterObject.hpp',
                 'src/battle/animation/AttackObject.hpp',
-                'src/battle/animation/AnimationAuxiliarySprite.hpp']
+                'src/battle/animation/AnimationAuxiliarySprite.hpp', 'src/' + EFFECT_HEADER]
 SCALAR_SIZES = {'char': 1, 'signed char': 1, 'unsigned char': 1, 'short': 2, 'unsigned short': 2,
                 'int': 4, 'unsigned': 4, 'unsigned int': 4, 'float': 4}
 
@@ -280,10 +286,11 @@ def class_layout(cls: str):
         members, _ = owner_members(cls)
     else:
         probe = LAYOUT / f'pointee_{cls}.cpp'
-        qualified = cls if cls in ('AttackObject', 'AnimationObject', 'AnimationObjectBase') else f'th105::{cls}'
+        qualified = cls if cls in ('AttackObject', 'AnimationObject', 'AnimationObjectBase') or cls in EFFECT_OWNERS else f'th105::{cls}'
         probe.write_text('#include "characters/RosterObjectPools.hpp"\n'
                          '#include "characters/RosterFighters.hpp"\n'
                          '#include "battle/animation/AnimationAuxiliarySprite.hpp"\n'
+                         '#include "%s"\n' % EFFECT_HEADER +
                          f'int probe_size = sizeof({qualified});\n')
         members, _ = parse_class(report(probe, cls), cls)
     by_offset = {}
@@ -895,6 +902,9 @@ def main() -> int:
         if owner in ROSTER and needed not in text:
             text = text[:at] + f'#include "{needed}"\n' + text[at:]
             at = text.index('\n', at) + 1
+    if owner in EFFECT_OWNERS and EFFECT_HEADER not in text:
+        text = text[:at] + f'#include "{EFFECT_HEADER}"\n' + text[at:]
+        at = text.index('\n', at) + 1
     if owner in GLOBAL_OWNERS and 'using namespace th105;' not in text:
         text = text[:at] + '\nusing namespace th105;\n\n' + text[at:]
     elif 'characters/Character' not in text and 'RosterFighters' not in text:

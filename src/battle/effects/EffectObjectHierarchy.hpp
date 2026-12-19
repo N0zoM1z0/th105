@@ -6,6 +6,8 @@
 
 #include <stddef.h>
 
+namespace th105 { class Character; }
+
 // Current 1.06a RTTI for CSelectObject and InfoEffectObject proves a shared
 // completed-object hierarchy: polymorphic AnimationObject is the primary base
 // at +0, while the non-polymorphic CObjectBase handle state is laid out at
@@ -28,10 +30,18 @@ public:
     void apply_sequence_frame();
 
     std::map<int, th105::EffectResourceGroup *> *action_tree;
+    // The object that emitted the effect, passed through the effect managers
+    // as an int; 0 once that object is released.
     int spawn_context;
     th105::EffectResourceGroup *sequence_block;
     signed char render_layer;
     unsigned char unknown_16d[3];
+
+    // The emitter for effects that only fighters emit.
+    __forceinline th105::Character *context_fighter() const
+    {
+        return reinterpret_cast<th105::Character *>(spawn_context);
+    }
 
     void render_if_layer(signed char layer);
     void clear_context_if(int context);
@@ -66,7 +76,9 @@ class EffectObject : public EffectObjectBase {
 public:
     virtual void update_slot_28();
     virtual void initialize_effect_action();
-    unsigned char unknown_170[8];
+    // Per-action scratch: a growth rate, a fade phase, an alpha decay or a spin.
+    float work_float_0;
+    float work_float_1;
 };
 
 typedef char EffectObjectBase_size_must_be_0x170[
