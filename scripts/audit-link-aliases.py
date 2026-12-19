@@ -47,7 +47,7 @@ REVIEWED = {
     '?emit_effect@AttackObject@@QAEXFMMEH@Z':
         'direction is forwarded to EffectSink::emit_effect as unsigned char; '
         'CEffectManager::spawn_effect reads one byte',
-    **{f'?{helper}@?$CharacterObjectEx@V{fighter}@@V{fighter}Object@@@@QAEPAXHMMECPBIH@Z':
+    **{f'?{helper}@?$CharacterObjectEx@V{fighter}@@V{fighter}Object@@@@QAEPAXHMMCCPBIH@Z':
        'the facing and group bytes are forwarded unchanged to '
        'ICharacterObjectManager::spawn_object (signed char facing, unsigned char group)'
        for helper in ('spawn_unparented_related_object', 'spawn_parented_related_object')

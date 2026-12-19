@@ -18,8 +18,6 @@ struct PatchouliAuxView {
     float position_x;
     float position_y;
 };
-
-// Pointer-only fighter view used for both owner_character and opponent.
 struct PatchouliUpdateFighterView {
     unsigned char pad_000[0xec];
     float position_x;
@@ -124,120 +122,15 @@ public:
 };
 
 // Pointer-only primary call view: never construct or embed this receiver.
-class PatchouliObjectUpdateView : public PatchouliLifetimeBase, public PatchouliAttackBase {
-public:
-    virtual void update_action_state();
 
-    unsigned char advance_frame();
-    unsigned char advance_six(int limit);
-    unsigned char advance_phase(int limit);
-    unsigned char emit_repeated(int mode, int count200, int count201);
-    void replace_secondary(int action, float scale, int a2, int a3, int a4);
-    void release_secondary();
-    void release_auxiliary();
-    void turn_heading(float bias, float max_step, float y_offset);
-    float stage_surface_height();
-    int has_crossed_stage_surface_while_descending();
-    void publish_battle_layout_scalar(float value);
-    void *spawn_unparented(
-        int action,
-        float x,
-        float y,
-        signed char facing,
-        signed char layer,
-        const void *words,
-        int count);
-    void *spawn_parented(
-        int action,
-        float x,
-        float y,
-        signed char facing,
-        signed char layer,
-        const void *words,
-        int count);
-    void publish_bounds_descriptor(int a0, int a1, int a2, int a3, short a4, short a5, short a6);
-    PatchouliUpdateFighterView *position_relative_to_owner(int x, int y);
-    void update_ping_pong_motion();
 
-    unsigned char pad_338[0x4];
-    signed char draw_layer;
-    unsigned char pad_33d[0x3];
-    float *spawn_params;
-    unsigned char pad_344[0x4];
-    PatchouliUpdateFighterView *owner_character;
-    PatchouliObjectUpdateView *parent_object;
-    unsigned char pad_350[0x14];
-    short work_short_0;
-    short work_short_1;
-    short work_short_2;
-    short work_short_3;
-    short work_short_4;
-    unsigned char pad_36e[0x2];
-    float work_float_0;
-    float work_float_1;
-    float work_float_2;
-};
 
-#define PATCHOULI_UPD_CHECK(T, M, OFF) \
-    typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
-PATCHOULI_UPD_CHECK(PatchouliAuxView, position_x, 0x0e8);
-PATCHOULI_UPD_CHECK(PatchouliAuxView, position_y, 0x0ec);
-
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, position_x, 0x0ec);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, position_y, 0x0f0);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, facing, 0x104);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, current_action, 0x13c);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, sequence_index, 0x13e);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, frame_index, 0x140);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, frame_timer, 0x142);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, health, 0x174);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, collision_result, 0x180);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, hit_stop, 0x186);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, spirit, 0x482);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, melee_invulnerable_time, 0x4a8);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, bullet_invulnerable_time, 0x4ac);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, skill_level_0, 0x604);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, skill_level_1, 0x605);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, skill_level_3, 0x607);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, skill_level_6, 0x60a);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, skill_level_7, 0x60b);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, work_short_0, 0x730);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, work_flag_1, 0x751);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, word_7a4, 0x7a4);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, word_7a6, 0x7a6);
-PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, word_7b0, 0x7b0);
 
 typedef char Check_PatchouliLifetimeBase_size[sizeof(PatchouliLifetimeBase) == 0x08 ? 1 : -1];
 typedef char Check_PatchouliAttackBase_size[sizeof(PatchouliAttackBase) == 0x330 ? 1 : -1];
 
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, sprite_state, 0x004);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, position_x, 0x0ec);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, velocity_y, 0x0f8);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, facing, 0x104);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, color_blue, 0x110);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, color_alpha, 0x113);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, scale_x, 0x11c);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, rotation_y, 0x128);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, rotation_z, 0x12c);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, current_action, 0x13c);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, sequence_time, 0x144);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, aux_sprite, 0x154);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, opponent, 0x170);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, health, 0x174);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, collision_result, 0x180);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, remaining_hits, 0x184);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, active, 0x330);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, draw_layer, 0x33c);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, spawn_params, 0x340);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, owner_character, 0x348);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, parent_object, 0x34c);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, work_short_0, 0x364);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, work_short_4, 0x36c);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, work_float_0, 0x370);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, work_float_2, 0x378);
 
-#undef PATCHOULI_UPD_CHECK
 
 int __cdecl selector_random_roll(int limit);
 float __cdecl lookup_orientation_sine_quantized_abs(float angle);

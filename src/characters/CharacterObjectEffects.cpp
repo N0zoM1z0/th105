@@ -22,7 +22,7 @@ typedef void *(__thiscall *SpawnOwnedObject)(
     int action_id,
     float x,
     float y,
-    unsigned char facing_value,
+    signed char facing_value,
     signed char draw_layer,
     const unsigned *copied_words,
     int copied_word_count);
@@ -116,7 +116,7 @@ void *CharacterObjectEx<FighterType, ObjectType>::spawn_unparented_related_objec
     int action_id,
     float x,
     float y,
-    unsigned char facing_value,
+    signed char facing_value,
     signed char draw_layer,
     const unsigned *copied_words,
     int copied_word_count)
@@ -143,7 +143,7 @@ void *CharacterObjectEx<FighterType, ObjectType>::spawn_parented_related_object(
     int action_id,
     float x,
     float y,
-    unsigned char facing_value,
+    signed char facing_value,
     signed char draw_layer,
     const unsigned *copied_words,
     int copied_word_count)
@@ -297,9 +297,9 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
 
 #define TH105_OBJECT_HELPERS(Fighter)                                                      \
     template void *CharacterObjectEx<Fighter, Fighter##Object>::spawn_unparented_related_object( \
-        int, float, float, unsigned char, signed char, const unsigned *, int);                               \
+        int, float, float, signed char, signed char, const unsigned *, int);                               \
     template void *CharacterObjectEx<Fighter, Fighter##Object>::spawn_parented_related_object(   \
-        int, float, float, unsigned char, signed char, const unsigned *, int);                               \
+        int, float, float, signed char, signed char, const unsigned *, int);                               \
     template th105::Character *                                                             \
         CharacterObjectEx<Fighter, Fighter##Object>::position_relative_to_owner_offsets(int, int); \
     template void                                                                           \

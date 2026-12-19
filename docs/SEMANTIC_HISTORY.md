@@ -1546,3 +1546,15 @@ gave the same callee but would drop that `lea ecx` from folded callers.
 
 With the random range on `AnimationObjectBase`, `YukariObject::finalize_action`
 folds without hand edits. Affected units replay exact.
+
+### Spawn facing is a signed char; Patchouli object update — 2026-12-18
+
+The spawn helpers' facing parameter is a `signed char`, the type of the
+manager's `spawn_object` it is forwarded to. Patchouli's object update
+passes a literal `-1` as both facing and layer and shares the 32-bit -1
+register between them; with an `unsigned char` facing the -1 becomes 255
+and the register is lost. Iku's `neg dl; push edx` and Suika's
+zero-extending load only needed a byte parameter, and every affected unit
+replays exact with the signed one. `PatchouliObject::update_slot_28` now
+replaces its view; with the random range on `AnimationObjectBase` its
+register allocation matches as well.
