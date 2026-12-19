@@ -2045,3 +2045,16 @@ the base constructor stores their vptrs, and the client's and server's
 and second packet, read with `movsx`.
 
 Oracles: 36 affected units replay exact; the game's code is unchanged.
+
+### Obsolete uncompiled variants — 2026-12-19
+
+37 sources are compiled by no exact unit and no game file and included by
+none. Five of them were superseded copies whose functions the compiled
+sources define: the two file-buffer loaders (now
+`FileBufferContext::load_plain`/`load_encoded` in `CsvFileLoading.cpp`, which
+deletes with `delete[]` as the target does), a BGM handle allocation and
+service shutdown (the methods of the BGM load service), and an older title
+resource release (`TextureHandleRuntime.cpp`). They are deleted with their
+views. The rest hold the only source of some function (Ogg decoding, SFL
+loop metadata, the spell texture pool, explicit STL instantiations) and
+stay. The game's code is unchanged.

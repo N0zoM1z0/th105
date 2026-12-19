@@ -32,9 +32,7 @@ C2 select private manager protocols. Release keeps the zero-handle guard,
 eight cache cells, typed COM release and token recycling.
 
 Earlier 93-byte load and 119-byte release contexts were failed controls, not the
-selected providers. `TitleResourceRelease.cpp` remains an alternative probe;
-its old nonexact result must not be confused with the accepted release in
-`TextureHandleRuntime.cpp`.
+selected providers; the accepted release is in `TextureHandleRuntime.cpp`.
 
 The separate 167-byte manager-release acceptance at `405200`, reconstructed
 through `NetworkUdpPacketHandleManager64::release`, remains independent. The
