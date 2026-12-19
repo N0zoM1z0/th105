@@ -1544,7 +1544,6 @@ LINK_ALIASES = (
     *((view, object_helper('continue_action_980', 'QAEXXZ', view)) for view in (  # 0x00596370
         '?continue_action_980_596370@AyaObjectActionView@th105@@QAEXXZ',
         '?continue_action_980_596370@ReimuObjectActionEntryView@th105@@QAEXXZ',
-        '?continue_action_980_596370@YoumuObjectActionEntryView@th105@@QAEXXZ',
     )),
     *((view, object_helper('update_ping_pong_motion_and_periodic_spawn', 'QAEXXZ', view)) for view in (  # 0x0053CBC0
     )),
@@ -1749,8 +1748,6 @@ LINK_ALIASES = (
      '?dispatch_action_state@ReimuObject@reimu_object_model@th105@@UAEXXZ'),  # 0x00496540
     ('?finalize_action@ReimuObject@@UAEXXZ',
      '?initialize_action_entry@ReimuObjectActionEntryView@th105@@UAEXXZ'),  # 0x004A1CE0
-    ('?finalize_action@YoumuObject@@UAEXXZ',
-     '?initialize_action_entry@YoumuObjectActionEntryView@th105@@UAEXXZ'),  # 0x00543670
     ('?preallocate_object_pool@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@ReimuObjectManagerBase@th105@@QAEXI@Z'),  # 0x004936D0
     ('?spawn_object@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',

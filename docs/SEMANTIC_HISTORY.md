@@ -1634,3 +1634,12 @@ Oracles: 130 affected units replay exact.
 
 `YoumuObject::update_slot_28` replaces its view, calling the
 `apply_owner_record` helper on the object itself. Affected units replay exact.
+
+### Youmu object entry — 2026-12-19
+
+`YoumuObject::finalize_action` replaces its view; its owner gate reads
+`owner_character->skill_levels[0]`. `fold_view.py` now recognises inline
+accessors that only compute an address from `this` (a field at a fixed
+offset, the object itself, or its `AnimationObjectBase` at +4), rewrites
+their calls into the fields and base methods, and drops them. Affected
+units replay exact.

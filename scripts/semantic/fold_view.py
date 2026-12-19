@@ -302,6 +302,23 @@ def main() -> int:
     def inherited(name, params):
         return bool(re.search(r'\b(?:void|int|bool|unsigned char|float)\s+%s\s*\(\s*%s\s*\)\s*(?:const\s*)?[{;]'
                               % (re.escape(name), re.escape(params.strip())), base_text))
+    # Inline accessors that only compute an address from this: a field at a
+    # fixed offset, the object itself, or its AnimationObjectBase at +4.
+    source_text = source.read_text() + (source.with_suffix('.hpp').read_text()
+                                        if source.with_suffix('.hpp').exists() else '')
+    accessors = {}
+    for am in re.finditer(r'(\w[\w\s]*?)\s*([&*])\s*(\w+)\s*\(\s*\)\s*\{\s*return\s*(\*?)\s*reinterpret_cast<\s*(?:const\s+)?(\w+)\s*\*\s*>\(\s*'
+                          r'(?:reinterpret_cast<\s*unsigned char\s*\*\s*>\(\s*this\s*\)\s*\+\s*(0x[0-9a-fA-F]+|\d+)|this)\s*\)\s*;\s*\}',
+                          source_text):
+        kind, name, deref, typ, offset = am.group(2), am.group(3), am.group(4), am.group(5), am.group(6)
+        offset = int(offset, 0) if offset else 0
+        if kind == '&' and deref:
+            accessors[name] = ('field', offset)
+        elif kind == '*' and not deref and (offset == 0 or (offset == 4 and typ == 'AnimationObjectBase')):
+            accessors[name] = ('self', offset)
+
+    def inherited(name, params, base=inherited):
+        return name in accessors or base(name, params)
     text = hoist_inline_methods(source.read_text(), view, inherited=inherited)
     sibling = source.with_suffix('.hpp')
     pending_header = None
@@ -463,6 +480,17 @@ def main() -> int:
                 free_symbols_base[v] = o
                 free_symbols_base[f'{typ}_{vm.group(1)}'] = o
                 helper_members_used.add(acc)
+
+    def apply_accessors(chunk):
+        for name, (kind, offset) in accessors.items():
+            if kind == 'self':
+                chunk = re.sub(r'(?<![\w.>])%s\s*\(\s*\)\s*->\s*' % re.escape(name), '', chunk)
+                chunk = re.sub(r'(?<![\w.>])%s\s*\(\s*\)' % re.escape(name), 'this', chunk)
+            else:
+                cands = [c for c in by_offset.get(offset, []) if not c[1].endswith(('attack_state', 'previous_input'))]
+                if cands:
+                    chunk = re.sub(r'(?<![\w.>])%s\s*\(\s*\)' % re.escape(name), cands[0][1], chunk)
+        return chunk
 
     def byte_offset_fields(chunk):
         # *reinterpret_cast<T *>(pointer + 0xNNN) on an owner pointer member
@@ -682,6 +710,7 @@ def main() -> int:
     for fn, s, e in sorted(bodies, key=lambda b: -b[1]):
         chunk = text[s:e]
         head, brace, body = chunk.partition('{')
+        body = apply_accessors(body)
         body = apply_base_calls(body)
         for old, new in renames.items():
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])(?:this->)?%s\b' % re.escape(old), new, body)
@@ -739,7 +768,7 @@ def main() -> int:
         text = text[:s] + chunk + text[e:]
     # Macros written for the view's bodies get the same renames.
     def rename_macro(m):
-        line = apply_base_calls(m.group(0))
+        line = apply_base_calls(apply_accessors(m.group(0)))
         for old in qualifier_drops:
             line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\.\s*' % re.escape(old), '', line)
         for old, new in renames.items():
