@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "input/InputSelection.hpp"
@@ -38,7 +39,7 @@ inline signed char current_phase_setup_slot()
     return *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x594);
 }
 
-void BattleController::prepare_match_roster()
+void CBattleManagerStory::prepare_match_roster()
 {
     if (get_session_setup_option() == 2) {
         get_player2_input()->load_battle_setup_slot(
@@ -68,14 +69,14 @@ void BattleController::prepare_match_roster()
         &fighters[1]->position_x,
         &fighters[1]->position_y);
     frame_counter = 0;
-    *reinterpret_cast<int *>(unknown_08) = 0;
+    pending = 0;
     fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
     info_manager->refresh_roster_state_471ec0();
     g_battle_phase_block->advance_scenario_script_page_458d10();
-    dispatch_round_phase_34(0);
+    enter_battle_phase(0);
 }
 
-void BattleController::initialize_or_transition(MatchSetup *setup)
+void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 
@@ -113,7 +114,7 @@ void BattleController::initialize_or_transition(MatchSetup *setup)
     object_manager->reset_render_state();
     g_fighter_phase_context->initialize_slot(0, &setup->sides[0], false);
     g_fighter_phase_context->initialize_slot(1, &setup->sides[1], false);
-    initialize_battle_fighter_pair_46a490();
+    initialize_fighter_pair();
 
     if (g_battle_phase_block != 0) {
         g_battle_phase_block->advance_scenario_script_page_458d10();
@@ -132,7 +133,7 @@ void BattleController::initialize_or_transition(MatchSetup *setup)
             arcade_bgm_path_format,
             setup->bgm_id);
         play_bgm(path);
-        dispatch_round_phase_34(1);
+        enter_battle_phase(1);
     }
 
     g_round_counter = 0;

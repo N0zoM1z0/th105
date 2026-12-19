@@ -19,12 +19,12 @@ struct CBattleManager : CBattleManagerBase {
     virtual int run_180_frame_pipeline();
     virtual int run_info_phase_pipeline();
     virtual int constant_one();
-    virtual void mark_terminal_pending_if_state_not_3_472490(Character *fighter);
-    virtual void post_pipeline_slot_30();
-    virtual void transition_slot_34(int value);
+    virtual void on_fighter_defeated(Character *fighter);
+    virtual void advance_round_resolution();
+    virtual void enter_battle_phase(int value);
     virtual void render_battle();
     virtual void update_presentation();
-    virtual void pre_reset_slot_40();
+    virtual void update_battle_input();
 
     CScenarioData phase_object;
     unsigned char transition;

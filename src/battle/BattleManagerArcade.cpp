@@ -41,8 +41,7 @@ void CBattleManagerArcade::prepare_arcade_transition()
     g_fighter_phase_context->swap_slots(1, 2);
     *reinterpret_cast<unsigned char *>(
         reinterpret_cast<unsigned char *>(this) + 0x5b0) = 0;
-    reinterpret_cast<BattleController *>(this)
-        ->initialize_battle_fighter_pair_46a490();
+    initialize_fighter_pair();
     ++*reinterpret_cast<unsigned *>(
         reinterpret_cast<unsigned char *>(this) + 0x5c0);
 
@@ -65,7 +64,7 @@ int CBattleManagerArcade::run_info_phase_pipeline()
         return 0;
     }
 
-    pre_reset_slot_40();
+    update_battle_input();
     reset_fighter_fields_6b4_728(this);
 
     if (g_info_manager->slide_progress < 30) {
@@ -79,7 +78,7 @@ int CBattleManagerArcade::run_info_phase_pipeline()
             start_scene_fade_in(0xff000000u, 60);
             progress.fade_pending = 1;
         } else {
-            transition_slot_34(6);
+            enter_battle_phase(6);
         }
     }
 

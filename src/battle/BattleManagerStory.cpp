@@ -49,7 +49,7 @@ int CBattleManagerStory::run_pipeline_and_transition()
 {
     reset_fighter_fields_6b4_728_view();
     if (!g_battle_phase_block->run_scenario_step())
-        transition_slot_34(1);
+        enter_battle_phase(1);
     run_global_action_owned_phase_view();
     run_global_position_status_timer_phase_view();
     run_post_update_callbacks_view();
@@ -60,14 +60,14 @@ int CBattleManagerStory::run_reset_pipeline()
 {
     if (info_manager->slide_progress != 0)
         --info_manager->slide_progress;
-    pre_reset_slot_40();
+    update_battle_input();
     reset_fighter_fields_6bc_728_view();
     run_global_action_owned_phase_view();
     resolve_fighter_body_collision();
     run_global_position_status_timer_phase_view();
     run_post_update_callbacks_view();
     if (pending != 0)
-        transition_slot_34(2);
+        enter_battle_phase(2);
     return 0;
 }
 
@@ -88,7 +88,7 @@ int CBattleManagerStory::run_120_frame_pipeline()
 
     unsigned frame = frame_counter;
     if (frame >= threshold || (static_cast<unsigned char>(frame) & 3) == 0) {
-        pre_reset_slot_40();
+        update_battle_input();
         if (mode_90 == 2 && frame_counter > threshold)
             reset_fighter_fields_6b4_728_view();
 
@@ -104,7 +104,7 @@ int CBattleManagerStory::run_120_frame_pipeline()
 
     run_post_update_callbacks_view();
     if ((fighters[1]->byte_4ec & fighters[0]->byte_4ec) != 0)
-        transition_slot_34(2);
+        enter_battle_phase(2);
     return 0;
 }
 
@@ -112,7 +112,7 @@ int CBattleManagerStory::run_180_frame_pipeline()
 {
     unsigned frame = frame_counter;
     if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
-        pre_reset_slot_40();
+        update_battle_input();
         if (frame_counter >= 180)
             reset_fighter_fields_6b4_728_view();
         run_global_action_owned_phase_view();
@@ -138,7 +138,7 @@ int CBattleManagerStory::run_180_frame_pipeline()
         }
         if (static_cast<int>(get_game_mode()) == 7)
             return 2;
-        transition_slot_34(5);
+        enter_battle_phase(5);
     }
     return 0;
 }
@@ -152,7 +152,7 @@ int CBattleManagerStory::run_info_phase_pipeline()
 
     if (g_battle_phase_block->run_scenario_step() <= 0) {
         if (fighters[0]->terminal_finalize != 0) {
-            transition_slot_34(6);
+            enter_battle_phase(6);
             return 0;
         }
         if (reinterpret_cast<BattlePhaseStoryView *>(g_battle_phase_block)

@@ -806,7 +806,7 @@ notes = "TH105 1.06a structural-remap terminal round effect publisher; round cou
 
 [[units.cross-v106a-battle-round-resolution.functions]]
 address = "0x00470D00"
-symbol_base = "publish_fighter_terminal_effect"
+symbol_base = "?on_fighter_defeated@CBattleManagerStory@th105@@UAEXPAVCharacter@2@@Z"
 rel32_targets = ["?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650"]
 dir32_targets = ["?g_round_counter@th105@@3EA=?g_round_counter@th105@@3EA"]
 
@@ -820,14 +820,14 @@ notes = "TH105 1.06a full-boundary exact central battle dispatcher; current 535-
 
 [[units.cross-v106a-battle-dispatcher.functions]]
 address = "0x00471340"
-symbol_base = "dispatch_battle_state_frame_470940"
+symbol_base = "?update_frame@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "_has_ui_selection_state_changed=0x0043B6E0",
   "?is_menu_initial_press@th105@@YA_NHHHH@Z=0x0043ABD0",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "operator_new=0x00689DCB",
-  "??0SceneExitTransition@th105@@QAE@PAUBattleController@1@@Z=0x00440B50",
+  "??0SceneExitTransition@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?poll_synchronized_input@BattleInputGate@th105@@QAEEXZ=0x004712B0",
@@ -880,7 +880,7 @@ notes = "TH105 1.06a structural-remap round initialization candidate; current ID
 
 [[units.cross-v106a-battle-round-initialization.functions]]
 address = "0x00470BC0"
-symbol_base = "initialize_round_state"
+symbol_base = "?update_battle_input@CBattleManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
@@ -889,7 +889,7 @@ rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "operator_new=0x00689DCB",
-  "??0SceneExitTransition@th105@@QAE@PAUBattleController@1@@Z=0x00440B50",
+  "??0SceneExitTransition@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?update_local_practice_battle_controls_427190@BattleInputGate@th105@@QAEXXZ=0x00428070",
   "?collect_battle_control_bits_42a560@BattleInputGate@th105@@QAEXXZ=0x0042B460",
@@ -899,7 +899,7 @@ rel32_targets = [
 
 [[units.cross-v106a-battle-round-resolution.functions]]
 address = "0x00470D60"
-symbol_base = "advance_round_resolution"
+symbol_base = "?advance_round_resolution@CBattleManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?finalize_sequence_entry_45bb10@Character@th105@@QAEXH@Z=0x0045D110",
   "?consume_spell_sequence_entry@Character@th105@@QAEEXZ=0x0045D230",
@@ -918,7 +918,7 @@ notes = "TH105 1.06a pair initialization exact recovery after current-target glo
 
 [[units.cross-v106a-battle-pair-initialization.functions]]
 address = "0x0046AE70"
-symbol_base = "initialize_battle_fighter_pair_46a490"
+symbol_base = "?initialize_fighter_pair@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "?get_slot_character@FighterPhaseContext@th105@@QBEPAUFighterPhaseObjectView@2@I@Z=0x00464290",
   "?reset_for_roster@Character@th105@@QAEXPAV12@@Z=0x0045F640",
@@ -1009,7 +1009,7 @@ notes = "TH105 1.06a structural-remap exact seven-way battle phase transition; c
 
 [[units.cross-v106a-battle-round-transition.functions]]
 address = "0x00470F00"
-symbol_base = "dispatch_round_phase_34"
+symbol_base = "?enter_battle_phase@CBattleManagerStory@th105@@UAEXH@Z"
 rel32_targets = [
   "?reset_transition_counters@FighterTransitionView@th105@@QAEXXZ=0x0045F610",
   "?publish_transition_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H@Z=0x0046EA10",
@@ -1019,12 +1019,12 @@ rel32_targets = [
   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z=0x00401DC0",
   "?dispatch_owned_string@ScenarioTransitionView@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0045A450",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0ContinueMenu@th105@@QAE@PAUBattleController@1@@Z=0x00444E80",
-  "??0EndMenu@th105@@QAE@PAUBattleController@1@@Z=0x00445100",
+  "??0ContinueMenu@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00444E80",
+  "??0EndMenu@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00445100",
   "?install_menu_object_thunk@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
-  "__ehhandler$?dispatch_round_phase_34@BattleController@th105@@UAEXH@Z=__ehhandler$?dispatch_round_phase_34@BattleController@th105@@UAEXH@Z",
+  "__ehhandler$?enter_battle_phase@CBattleManagerStory@th105@@UAEXH@Z=__ehhandler$?enter_battle_phase@CBattleManagerStory@th105@@UAEXH@Z",
   "___security_cookie=___security_cookie",
   "__real@43f00000=__real@43f00000",
   "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
@@ -1092,7 +1092,7 @@ notes = "TH105 1.06a exact controller setup pair after current-target migration 
 
 [[units.cross-v106a-battle-controller-setup.functions]]
 address = "0x00470880"
-symbol_base = "initialize_or_transition"
+symbol_base = "?prepare_battle_setup@CBattleManagerStory@th105@@UAEXPAUMatchSetup@2@@Z"
 rel32_targets = [
   "get_game_mode=0x0043AC40",
   "get_session_setup_option=0x0043B070",
@@ -1107,7 +1107,7 @@ rel32_targets = [
   "mt19937_seed_u32=0x00406670",
   "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
   "?initialize_slot@FighterPhaseContext@th105@@QAEXIPAUSide@MatchSetup@2@_N@Z=0x00465130",
-  "BattleController_initialize_battle_fighter_pair_46a490=0x0046AE70",
+  "CBattleManagerBase_initialize_fighter_pair=0x0046AE70",
   "BattlePhaseBlock_advance_scenario_script_page_458d10=0x0045A2E0",
   "get_stage_for_character=0x0043C0B0",
   "get_bgm_for_character=0x0043C100",
@@ -1130,7 +1130,7 @@ dir32_targets = [
 
 [[units.cross-v106a-battle-controller-setup.functions]]
 address = "0x00470A60"
-symbol_base = "prepare_match_roster"
+symbol_base = "?prepare_match_roster@CBattleManagerStory@th105@@QAEXXZ"
 rel32_targets = [
   "get_session_setup_option=0x0043B070",
   "get_match_setup=0x0043AC50",
@@ -5308,11 +5308,11 @@ symbol_base = "constant_one"
 
 [[units.cross-v106a-battle-manager-virtuals.functions]]
 address = "0x00472370"
-symbol_base = "post_pipeline_slot_30"
+symbol_base = "?advance_round_resolution@CBattleManager@th105@@UAEXXZ"
 
 [[units.cross-v106a-battle-manager-virtuals.functions]]
 address = "0x00472490"
-symbol_base = "mark_terminal_pending_if_state_not_3_472490"
+symbol_base = "on_fighter_defeated"
 
 [[units.cross-v106a-battle-manager-virtuals.functions]]
 address = "0x004724B0"
@@ -5476,7 +5476,7 @@ rel32_targets = [
   "_load_bgm_source=0x0043CF00",
   "?begin_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
   "?swap_slots@FighterPhaseContext@th105@@QAEXII@Z=0x004642B0",
-  "?initialize_battle_fighter_pair_46a490@BattleController@th105@@QAEXXZ=0x0046AE70",
+  "?initialize_fighter_pair@CBattleManagerBase@th105@@QAEXXZ=0x0046AE70",
   "?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z=0x0043FC40",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -8864,7 +8864,7 @@ rel32_targets = [
   "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
   "_load_bgm_source=0x0043CF00",
   "?initialize_slot@FighterPhaseContext@th105@@QAEXIPAUSide@MatchSetup@2@_N@Z=0x00465130",
-  "?initialize_battle_fighter_pair_46a490@BattleController@th105@@QAEXXZ=0x0046AE70",
+  "?initialize_fighter_pair@CBattleManagerBase@th105@@QAEXXZ=0x0046AE70",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -8992,7 +8992,7 @@ notes = "Current CBattleManager vtable slot +0x34 phase transition. Repeated exa
 
 [[units.cross-v106a-battle-manager-transition.functions]]
 address = "0x004728C0"
-symbol_base = "?transition_slot_34@CBattleManager@th105@@UAEXH@Z"
+symbol_base = "?enter_battle_phase@CBattleManager@th105@@UAEXH@Z"
 rel32_targets = [
   "?reset_fighter_round_counters@th105@@YIXPAVCharacter@1@@Z=0x0045F610",
   "?publish_transition_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H@Z=0x0046EA10",
@@ -9003,7 +9003,7 @@ rel32_targets = [
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
-  "__ehhandler$?transition_slot_34@CBattleManager@th105@@UAEXH@Z=_cbattle_manager_transition_eh",
+  "__ehhandler$?enter_battle_phase@CBattleManager@th105@@UAEXH@Z=_cbattle_manager_transition_eh",
   "___security_cookie=___security_cookie",
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
   "__real@43c80000=_cbattle_manager_transition_position",
@@ -11859,13 +11859,13 @@ source = "src/battle/BattleManagerArcadeTransition.cpp"
 object = "build/match-units/CrossV106a_BattleManagerArcadeTransition.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CBattleManagerArcade vtable slot +0x34 owns the 231-byte phase transition override. Sparse switch source preserves target phase-4/phase-6 lowering: phase 4 publishes effect 17 and advances the Arcade round through the out-of-line 0x00473110 helper using fighter_10 terminal fields; phase 6 installs the independently exact 0x44 CMenuEnd allocation; all other phases delegate to exact base transition_slot_34."
+notes = "Current CBattleManagerArcade vtable slot +0x34 owns the 231-byte phase transition override. Sparse switch source preserves target phase-4/phase-6 lowering: phase 4 publishes effect 17 and advances the Arcade round through the out-of-line 0x00473110 helper using fighter_10 terminal fields; phase 6 installs the independently exact 0x44 CMenuEnd allocation; all other phases delegate to exact base enter_battle_phase."
 
 [[units.cross-v106a-battle-manager-arcade-transition-override.functions]]
 address = "0x00473250"
-symbol_base = "?transition_slot_34@CBattleManagerArcade@th105@@UAEXH@Z"
+symbol_base = "?enter_battle_phase@CBattleManagerArcade@th105@@UAEXH@Z"
 rel32_targets = [
-  "?transition_slot_34@CBattleManager@th105@@UAEXH@Z=0x004728C0",
+  "?enter_battle_phase@CBattleManager@th105@@UAEXH@Z=0x004728C0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0CMenuEndArcadeDispatchView@th105@@QAE@PAUCBattleManager@1@@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
@@ -25847,7 +25847,7 @@ notes = "Current472230 pre-reset virtual; real shared CMenuPractice0x288 layout 
 
 [[units.exact-first-battle-manager-pre-reset.functions]]
 address = "0x00472230"
-symbol_base = "?pre_reset_slot_40@CBattleManager@th105@@UAEXXZ"
+symbol_base = "?update_battle_input@CBattleManager@th105@@UAEXXZ"
 rel32_targets = [
  "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
  "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
@@ -25858,13 +25858,13 @@ rel32_targets = [
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
  "??2@YAPAXI@Z=0x00689DCB",
  "??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z=0x00446170",
- "??0SceneExitTransition@th105@@QAE@PAUBattleController@1@@Z=0x00440B50",
+ "??0SceneExitTransition@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
  "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
  "?update_local_practice_battle_controls_427190@BattleInputGate@th105@@QAEXXZ=0x00428070",
  "?collect_battle_control_bits_42a560@BattleInputGate@th105@@QAEXXZ=0x0042B460",
 ]
 dir32_targets = [
- "__ehhandler$?pre_reset_slot_40@CBattleManager@th105@@UAEXXZ=_battle_manager_pre_reset_eh",
+ "__ehhandler$?update_battle_input@CBattleManager@th105@@UAEXXZ=_battle_manager_pre_reset_eh",
  "___security_cookie=___security_cookie",
  "?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
 ]
@@ -28295,7 +28295,7 @@ rel32_targets = [
 ]
 
 dir32_targets = [
- "__ehhandler$??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=__ehhandler$??0BattleMenuConstructorView@th105@@QAE@PAUBattleController@1@@Z",
+ "__ehhandler$??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=__ehhandler$??0BattleMenuConstructorView@th105@@QAE@PAUCBattleManagerBase@1@@Z",
 ]
 
 [[units.exact-first-battle-menu-constructor.functions]]
@@ -33433,7 +33433,7 @@ notes = "Native Arcade slot30 transition policy; derived layout beyond the obser
 
 [[units.exact-first-arcade-post-pipeline.functions]]
 address = "0x00472F80"
-symbol_base = "?post_pipeline_slot_30@CBattleManagerArcade@th105@@UAEXXZ"
+symbol_base = "?advance_round_resolution@CBattleManagerArcade@th105@@UAEXXZ"
 
 [units.exact-first-battle-event-timer]
 kind = "probe"

@@ -12,12 +12,12 @@ class Character;
 struct CInfoManagerStory;
 struct MatchSetup;
 struct BattleInputGate;
-struct BattleController;
+struct CBattleManagerBase;
 
 struct SceneExitTransition {
     unsigned char storage_00[0x78];
 
-    explicit SceneExitTransition(BattleController *controller);
+    explicit SceneExitTransition(CBattleManagerBase *manager);
 };
 
 bool __cdecl is_menu_initial_press(
@@ -83,52 +83,7 @@ typedef char BattleInputGate_consumed_offset_must_be_0x141[
 typedef char FighterControlInput_size_must_be_0x64[
     sizeof(FighterControlInput) == 0x64 ? 1 : -1];
 
-struct BattleController : ::Environment {
-    virtual int unused_vslot_00();
-    virtual int unused_vslot_04();
-    virtual int unused_vslot_08();
-    virtual int unused_vslot_0c();
-    virtual int run_phase_0_470940();
-    virtual int run_phase_1_470940();
-    virtual int run_phase_2_470940();
-    virtual int run_phase_3_470940();
-    virtual int run_phase_4_470940();
-    virtual int run_phase_5_470940();
-    virtual int run_phase_6_470940();
-    virtual int unused_vslot_2c();
-    virtual int unused_vslot_30();
-    virtual void dispatch_round_phase_34(int phase);
 
-    unsigned frame_counter;
-    unsigned char unknown_08[0x04];
-    Character *fighters[2];
-    unsigned char unknown_14[0x70];
-    int scene_result;
-    int battle_phase;
-    CInfoManagerStory *info_manager;
-    unsigned char field_90;
-    unsigned char transition_flag;
-    unsigned char unknown_92[0x02];
-    int outcome_band;
-    int tally_second;
-    int tally_third;
-    int phase_a0;
-    unsigned char transition;
-    unsigned char unknown_a5[3];
-
-    void initialize_or_transition(MatchSetup *setup);
-    void prepare_match_roster();
-    void initialize_round_state();
-    void publish_fighter_terminal_effect(Character *fighter);
-    void advance_round_resolution();
-    int reset_battle_round_470780();
-    int dispatch_battle_state_frame_470940();
-    void initialize_battle_fighter_pair_46a490();
-
-};
-
-typedef char BattleController_observed_prefix_must_be_0xa8[
-    sizeof(BattleController) == 0xa8 ? 1 : -1];
 typedef char SceneExitTransition_size_must_be_0x78[
     sizeof(SceneExitTransition) == 0x78 ? 1 : -1];
 

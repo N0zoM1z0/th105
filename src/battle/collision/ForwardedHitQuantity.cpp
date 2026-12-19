@@ -45,7 +45,7 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
     if (fighter->attack_state.health <= 0) {
         fighter->attack_state.health = 0;
         reinterpret_cast<CBattleManager *>(this)
-            ->mark_terminal_pending_if_state_not_3_472490(fighter);
+            ->on_fighter_defeated(fighter);
     }
     fighter->attack_state.round_damage += applied_quantity;
 }

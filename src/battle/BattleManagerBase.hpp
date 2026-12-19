@@ -25,12 +25,15 @@ struct CBattleManagerBase : ::Environment {
     virtual int run_180_frame_pipeline() = 0;
     virtual int run_info_phase_pipeline() = 0;
     virtual int constant_one() = 0;
-    virtual void mark_terminal_pending_if_state_not_3_472490(Character *fighter) = 0;
-    virtual void post_pipeline_slot_30() = 0;
-    virtual void transition_slot_34(int value) = 0;
+    virtual void on_fighter_defeated(Character *fighter) = 0;
+    virtual void advance_round_resolution() = 0;
+    virtual void enter_battle_phase(int value) = 0;
     virtual void render_battle();
     virtual void update_presentation();
-    virtual void pre_reset_slot_40() = 0;
+    virtual void update_battle_input() = 0;
+
+    // 0x0046AE70: bind the two fighters, reset the round and enter phase 0.
+    void initialize_fighter_pair();
 
     unsigned frame_counter;
     int pending;

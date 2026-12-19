@@ -1,10 +1,11 @@
 #include "BattleController.hpp"
+#include "BattleManagerStory.hpp"
 
 #include <new>
 
 namespace th105 {
 
-int BattleController::dispatch_battle_state_frame_470940()
+int CBattleManagerStory::update_frame()
 {
     if (has_ui_selection_state_changed()) {
         return scene_result;
@@ -26,10 +27,10 @@ int BattleController::dispatch_battle_state_frame_470940()
             do {
                 if (battle_phase == 0) {
                     ++frame_counter;
-                    run_phase_0_470940();
+                    run_pipeline_and_transition();
                 } else if (battle_phase == 5) {
                     ++frame_counter;
-                    run_phase_5_470940();
+                    run_info_phase_pipeline();
                 } else {
                     goto dispatch_once;
                 }
@@ -44,13 +45,13 @@ dispatch_once:
     do {
         ++frame_counter;
         switch (battle_phase) {
-        case 0: return run_phase_0_470940();
-        case 1: return run_phase_1_470940();
-        case 2: return run_phase_2_470940();
-        case 3: return run_phase_3_470940();
-        case 4: return run_phase_4_470940();
-        case 5: return run_phase_5_470940();
-        case 6: return run_phase_6_470940();
+        case 0: return run_pipeline_and_transition();
+        case 1: return run_reset_pipeline();
+        case 2: return run_full_pipeline();
+        case 3: return run_120_frame_pipeline();
+        case 4: return run_180_frame_pipeline();
+        case 5: return run_info_phase_pipeline();
+        case 6: return constant_one();
         default: break;
         }
     } while (++retries < 1);

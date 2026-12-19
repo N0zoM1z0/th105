@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "BattleManagerStory.hpp"
 
 #include "battle/collision/Collision.hpp"
 
@@ -20,7 +21,7 @@ struct FighterRoundTransitionLink {
 
 extern BattleInputGate *g_battle_input_gate;
 
-void BattleController::initialize_round_state()
+void CBattleManagerStory::update_battle_input()
 {
     if (get_session_setup_option() == 2) {
         get_player2_input()->publish_synchronized_control_bits_427ac0();

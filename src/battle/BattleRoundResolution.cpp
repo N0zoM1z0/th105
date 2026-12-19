@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 
@@ -12,7 +13,7 @@ struct PhaseTallyView {
 
 extern unsigned char g_round_counter;
 
-void BattleController::publish_fighter_terminal_effect(Character *fighter)
+void CBattleManagerStory::on_fighter_defeated(Character *fighter)
 {
     const signed char one = 1;
 
@@ -34,7 +35,7 @@ void BattleController::publish_fighter_terminal_effect(Character *fighter)
         ->emit_effect_at_collision_center(67, fighter->facing);
 }
 
-void BattleController::advance_round_resolution()
+void CBattleManagerStory::advance_round_resolution()
 {
     unsigned char advanced_terminal_delay = 0;
 
@@ -44,7 +45,7 @@ void BattleController::advance_round_resolution()
             fighters[0]->terminal_finalize = 1;
             fighters[1]->finalize_sequence_entry_45bb10(0);
             fighters[1]->statistic_candidate = -1;
-            dispatch_round_phase_34(4);
+            enter_battle_phase(4);
             return;
         }
         --fighters[0]->terminal_delay;
@@ -66,7 +67,7 @@ void BattleController::advance_round_resolution()
 
         if (fighters[1]->consume_spell_sequence_entry() != 0) {
             info_manager->bind_story_values_471d00();
-            dispatch_round_phase_34(3);
+            enter_battle_phase(3);
             return;
         }
 
@@ -88,12 +89,12 @@ void BattleController::advance_round_resolution()
         }
         fighters[0]->terminal_pending = 0;
         fighters[0]->terminal_finalize = 0;
-        dispatch_round_phase_34(4);
+        enter_battle_phase(4);
         return;
     }
 
     if (advanced_terminal_delay != 0) {
-        dispatch_round_phase_34(3);
+        enter_battle_phase(3);
     }
 }
 

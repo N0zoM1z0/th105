@@ -24,8 +24,8 @@ struct CBattleManagerArcade : CBattleManager {
     CBattleManagerArcade();
     virtual void prepare_battle_setup(MatchSetup *setup);
     virtual int run_info_phase_pipeline();
-    virtual void post_pipeline_slot_30();
-    virtual void transition_slot_34(int value);
+    virtual void advance_round_resolution();
+    virtual void enter_battle_phase(int value);
 
     ArcadeOpponentProgress progress_5b4;
 

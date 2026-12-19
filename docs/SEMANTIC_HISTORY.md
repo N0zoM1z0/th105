@@ -1943,3 +1943,27 @@ end with 10,936 frames in common with the original's trace; one frame
 next frame agrees on, a snapshot taken mid-update. The run used Wine with
 no PulseAudio and ALSA's `null` device: with every audio driver disabled
 TH105 reports that DirectSound failed and exits.
+
+### BattleController is the Story battle manager — 2026-12-19
+
+`BattleController` had Story's 0xA8 layout, and the link bound each of
+Story's virtual slots to one of its methods; its `run_phase_0..6` are the
+base's pipeline slots 4..10 in the same order as the Normal manager's
+`update_frame` switch. Its methods are now Story's overrides, and the pair
+setup 0x0046AE70, which Normal and Arcade also call, is
+`CBattleManagerBase::initialize_fighter_pair`.
+
+The base's address- and slot-named virtuals take the names their
+implementations support: slot 11 `on_fighter_defeated(fighter)` (Normal
+marks the fighter's KO), slot 12 `advance_round_resolution`, slot 13
+`enter_battle_phase(phase)` (every implementation first stores
+`battle_phase`) and slot 16 `update_battle_input` (scripted input, the
+pause menu, practice controls). The menu constructors that took a
+`BattleController *` take a `CBattleManagerBase *`.
+
+A method rename also has to rewrite bare `symbol_base` keys, and two
+classes' methods that end up with the same new name must keep their own
+units: the slot-12 rename briefly pointed Normal's unit at Story's symbol.
+
+Oracles: 50 affected units replay exact. In the game five functions of the
+Story manager and its HUD and phase-context callees changed under LTCG.

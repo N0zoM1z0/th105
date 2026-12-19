@@ -2,6 +2,7 @@
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "battle/BattleController.hpp"
+#include "battle/BattleManagerStory.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/scenario/ScenarioTransition.hpp"
 #include "battle/info/InfoManager.hpp"
@@ -16,19 +17,19 @@ struct FighterTransitionView {
 
 struct ContinueMenu {
     unsigned char storage_00[0x40];
-    explicit ContinueMenu(BattleController *controller);
+    explicit ContinueMenu(CBattleManagerBase *manager);
 };
 
 struct EndMenu {
     unsigned char storage_00[0x44];
-    explicit EndMenu(BattleController *controller);
+    explicit EndMenu(CBattleManagerBase *manager);
 };
 
 extern unsigned char g_battle_stage;
 unsigned char __cdecl start_async_engine_scene_load(int scene);
 void __cdecl install_menu_object_thunk(void *object);
 
-void BattleController::dispatch_round_phase_34(int phase)
+void CBattleManagerStory::enter_battle_phase(int phase)
 {
     battle_phase = phase;
     switch (phase) {
@@ -54,11 +55,11 @@ void BattleController::dispatch_round_phase_34(int phase)
     case 3:
         fighters[0]->byte_4ec = fighters[0]->terminal_pending == 0;
         fighters[1]->byte_4ec = fighters[1]->terminal_pending == 0;
-        field_90 = 0;
+        mode_90 = 0;
         if (fighters[1]->terminal_pending != 0) {
-            field_90 = reinterpret_cast<ScenarioTransitionView *>(
+            mode_90 = reinterpret_cast<ScenarioTransitionView *>(
                 g_battle_phase_block)->consume_transition_code();
-            switch (static_cast<signed char>(field_90)) {
+            switch (static_cast<signed char>(mode_90)) {
             case 0:
                 info_manager->publish_transition_effect(22);
                 break;
@@ -85,7 +86,7 @@ void BattleController::dispatch_round_phase_34(int phase)
     case 5:
         if (fighters[0]->terminal_finalize != 0) {
             if (g_battle_stage == 6) {
-                dispatch_round_phase_34(6);
+                enter_battle_phase(6);
                 break;
             }
             reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)

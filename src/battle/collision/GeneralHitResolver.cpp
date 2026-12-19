@@ -178,7 +178,7 @@ action_decided:
         if (fighter->attack_state.health <= 0) {
             fighter->attack_state.health = 0;
             reinterpret_cast<CBattleManager *>(this)
-                ->mark_terminal_pending_if_state_not_3_472490(fighter);
+                ->on_fighter_defeated(fighter);
             selected_action = frame->action_code == 0x46 ? 0x47 :
                 frame->action_code;
         }

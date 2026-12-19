@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/collision/Collision.hpp"
 #include "BattleCamera.hpp"
@@ -20,7 +21,7 @@ extern EventEffectStateData *g_event_effect_state;
 extern int g_pair_state;
 extern short g_weather_timer;
 
-void BattleController::initialize_battle_fighter_pair_46a490()
+void CBattleManagerBase::initialize_fighter_pair()
 {
     int zero = 0;
 
@@ -50,7 +51,7 @@ void BattleController::initialize_battle_fighter_pair_46a490()
     scene_result = zero;
     g_pair_state = zero;
     frame_counter = zero;
-    *reinterpret_cast<int *>(unknown_08) = zero;
+    pending = zero;
     std::memset(
         stage_surface_heights,
         zero,
@@ -61,13 +62,12 @@ void BattleController::initialize_battle_fighter_pair_46a490()
     g_event_effect_state->reset_runtime_state_469f40();
 
     g_weather_timer = static_cast<short>(zero);
-    reinterpret_cast<Environment *>(&frame_counter)
-        ->set_weather(16, 1);
+    set_weather(16, 1);
 
     g_pair_input_state->reset();
 
     scene_result = zero;
-    dispatch_round_phase_34(zero);
+    enter_battle_phase(zero);
 }
 
 } // namespace th105

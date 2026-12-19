@@ -16,7 +16,7 @@ struct PreResetInputLink {
 };
 extern BattleInputGate *g_battle_input_gate;
 
-void CBattleManager::pre_reset_slot_40()
+void CBattleManager::update_battle_input()
 {
     if(get_session_setup_option()==2)
         get_player2_input()->publish_synchronized_control_bits_427ac0();
@@ -33,7 +33,7 @@ void CBattleManager::pre_reset_slot_40()
                 if(get_game_mode()==GAME_MODE_PRACTICE)
                     menu=new CMenuPractice(reinterpret_cast<PracticeOwnerView *>(this));
                 else
-                    menu=new SceneExitTransition(reinterpret_cast<BattleController *>(this));
+                    menu=new SceneExitTransition(this);
                 install_menu_object(menu);
             }
             ++fighter;

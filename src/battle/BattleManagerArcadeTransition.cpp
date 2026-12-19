@@ -14,7 +14,7 @@ struct CMenuEndArcadeDispatchView {
 void __cdecl install_menu_object(void *object);
 extern unsigned char g_round_counter;
 
-void CBattleManagerArcade::transition_slot_34(int phase)
+void CBattleManagerArcade::enter_battle_phase(int phase)
 {
     battle_phase = phase;
 
@@ -33,7 +33,7 @@ void CBattleManagerArcade::transition_slot_34(int phase)
         install_menu_object(new CMenuEndArcadeDispatchView(this));
         break;
     default:
-        CBattleManager::transition_slot_34(phase);
+        CBattleManager::enter_battle_phase(phase);
         break;
     }
 

@@ -807,24 +807,10 @@ LINK_ALIASES = (
 
     # The Story vtable shares two Normal slots. The other entries below use
     # the established Story receiver layout in BattleController.hpp.
-    ('?prepare_battle_setup@CBattleManagerStory@th105@@UAEXPAUMatchSetup@2@@Z',
-     '?initialize_or_transition@BattleController@th105@@QAEXPAUMatchSetup@2@@Z'),  # 0x00470880
-    ('?update_frame@CBattleManagerStory@th105@@UAEHXZ',
-     '?dispatch_battle_state_frame_470940@BattleController@th105@@QAEHXZ'),  # 0x00471340
     ('?run_full_pipeline@CBattleManagerStory@th105@@UAEHXZ',
      '?run_full_pipeline@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
     ('?constant_one@CBattleManagerStory@th105@@UAEHXZ',
      '?constant_one@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
-    ('?mark_terminal_pending_if_state_not_3_472490@CBattleManagerStory@th105@@UAEXPAVCharacter@2@@Z',
-     '?publish_fighter_terminal_effect@BattleController@th105@@QAEXPAVCharacter@2@@Z'),  # 0x00470D00
-    ('?post_pipeline_slot_30@CBattleManagerStory@th105@@UAEXXZ',
-     '?advance_round_resolution@BattleController@th105@@QAEXXZ'),  # 0x00470D60
-    ('?transition_slot_34@CBattleManagerStory@th105@@UAEXH@Z',
-     '?dispatch_round_phase_34@BattleController@th105@@UAEXH@Z'),  # 0x00470F00
-    ('?pre_reset_slot_40@CBattleManagerStory@th105@@UAEXXZ',
-     '?initialize_round_state@BattleController@th105@@QAEXXZ'),  # 0x00470BC0
-    ('?prepare_match_roster@CBattleManagerStory@th105@@QAEXXZ',
-     '?prepare_match_roster@BattleController@th105@@QAEXXZ'),  # 0x00470A60
     ('?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ',
      '?run_global_fighter_action_owned_object_phase@th105@@YAXXZ'),  # 0x0046AF90
     ('?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ',
@@ -905,7 +891,7 @@ LINK_ALIASES = (
      '?install_menu_object@th105@@YAXPAX@Z'),  # 0x0043B0F0
     ('??0CMenuBattleDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
      '??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z'),  # 0x00440B50
-    ('??0SceneExitTransition@th105@@QAE@PAUBattleController@1@@Z',
+    ('??0SceneExitTransition@th105@@QAE@PAUCBattleManagerBase@1@@Z',
      '??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z'),  # 0x00440B50
     ('??0CMenuPracticeDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
      '??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z'),  # 0x00446170
@@ -913,9 +899,9 @@ LINK_ALIASES = (
      '??0CMenuEnd@th105@@QAE@PAX@Z'),  # 0x00445100
     ('??0CMenuEndArcadeDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
      '??0CMenuEnd@th105@@QAE@PAX@Z'),  # 0x00445100
-    ('??0EndMenu@th105@@QAE@PAUBattleController@1@@Z',
+    ('??0EndMenu@th105@@QAE@PAUCBattleManagerBase@1@@Z',
      '??0CMenuEnd@th105@@QAE@PAX@Z'),  # 0x00445100
-    ('??0ContinueMenu@th105@@QAE@PAUBattleController@1@@Z',
+    ('??0ContinueMenu@th105@@QAE@PAUCBattleManagerBase@1@@Z',
      '??0CMenuContinue@th105@@QAE@PAX@Z'),  # 0x00444E80
     ('?message_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_message'),  # 0x0043F6E0
     ('?confirmation_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_confirmation'),  # 0x0043F870
