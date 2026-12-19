@@ -6,79 +6,35 @@ CNetworkBase::~CNetworkBase()
 {
 }
 
-// Method-focused view of the same physical owner.  Keeping the two endpoint
-// accesses through one short-lived element pointer reproduces the current
-// source dataflow: queue.clear() and CInputManager::reset_counters() consume
-// the same 0x7c element before advancing to the next one.
-struct CNetworkBaseResetView {
-    void reset_runtime();
-
-    unsigned char reserved_000[0x48];
-    CriticalSectionWrapper critical_048;
-    unsigned char reserved_064[0x08];
-    unsigned char peer_byte;
-    unsigned char reserved_06d[0x0f];
-    unsigned short state_07c;
-    unsigned short state_07e;
-    unsigned char reserved_080[2];
-    unsigned char state_082;
-    unsigned char state_083;
-    unsigned int state_084;
-    unsigned int state_088;
-    unsigned int state_08c;
-    unsigned char reserved_090[0x08];
-    unsigned int state_098;
-    unsigned char reserved_09c[0x04];
-    std::deque<short> queue_0a0;
-    unsigned char reserved_0b4[0x28];
-    CriticalSectionWrapper critical_0dc;
-    NetworkInputEndpoint7C inputs[2];
-    unsigned char reserved_1f0[0x18];
-    CInputManager *input;
-    unsigned char reserved_20c[0x199];
-    unsigned char export_pending;
-    unsigned char ack_pending;
-    unsigned char state_3a7;
-};
-
-void CNetworkBaseResetView::reset_runtime()
+// Each endpoint goes through one short-lived pointer: queue.clear() and
+// reset_counters() consume the same element before the next one.
+void CNetworkBase::reset_runtime()
 {
-    critical_048.enter();
-    critical_0dc.enter();
+    packet_lock.enter();
+    input_lock.enter();
     input->reset_counters();
 
-    NetworkInputEndpoint7C *endpoint = &inputs[0];
+    NetworkInputEndpoint7C *endpoint = &endpoints[0];
     endpoint->queue_068.clear();
     endpoint->input_000.reset_counters();
-    endpoint = &inputs[1];
+    endpoint = &endpoints[1];
     endpoint->queue_068.clear();
     endpoint->input_000.reset_counters();
 
-    state_083 = 0;
-    state_082 = 0;
-    state_084 = 0;
-    state_088 = 0;
-    state_08c = 0;
-    state_07c = 0;
-    state_07e = 0;
-    state_098 = 0;
-    queue_0a0.clear();
+    wait_frames = 0;
+    pacing = 0;
+    frame_counters.ahead = 0;
+    frame_counters.behind = 0;
+    frame_counters.drift = 0;
+    server_input = 0;
+    client_input = 0;
+    input_packet.sequence_008 = 0;
+    input_packet.values_010.clear();
     export_pending = 0;
     ack_pending = 0;
-    state_3a7 = 0;
-    critical_0dc.leave();
-    critical_048.leave();
+    terminated = 0;
+    input_lock.leave();
+    packet_lock.leave();
 }
-
-typedef char NetworkInputEndpoint7C_size_must_be_0x7c[
-    sizeof(NetworkInputEndpoint7C) == 0x7c ? 1 : -1];
-typedef char NetworkQueueSlot20_size_must_be_0x20[
-    sizeof(NetworkQueueSlot20) == 0x20 ? 1 : -1];
-typedef char CNetworkBaseResetView_input_offset_must_be_0xf8[
-    offsetof(CNetworkBaseResetView, inputs) == 0xf8 ? 1 : -1];
-typedef char CNetworkBaseResetView_input_pointer_offset_must_be_0x208[
-    offsetof(CNetworkBaseResetView, input) == 0x208 ? 1 : -1];
-typedef char CNetworkBaseResetView_flags_offset_must_be_0x3a5[
-    offsetof(CNetworkBaseResetView, export_pending) == 0x3a5 ? 1 : -1];
 
 } // namespace th105

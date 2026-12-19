@@ -2906,3 +2906,63 @@ copies them straight into `CDesignObjectBase::enabled`, which an
 
 Oracles: 103 affected units replay exact; the game's code is identical
 except for the removed duplicate and three LTCG differences.
+
+### The network session is CNetworkBase, CNetworkServer and CNetworkClient — 2026-12-19
+
+Thirty-five views of the session object are gone; its 17 primary slots,
+the UDP callbacks and the replay helpers are members of the three RTTI
+classes. The layout, all of it typed now:
+
+- 0x04 `NetworkSessionProfile` (both names and the score flags; the
+  server sends this 0x44-byte record when it accepts a peer).
+- 0x64 two scene packets, the server's and the client's. Each side tags
+  its input packets with its own scene; `peer_scene`/`set_peer_scene`
+  read and force the other side's (both signed bytes: `bind_result_input`
+  stores -1 to them and to the input tag from the register that later
+  holds the dword -1, which an unsigned byte would not share).
+- 0x7c the server's and the client's input, 0x80 the adaptive and base
+  delay, pacing and wait bytes, 0x84 `NetworkFrameCounters` (frames
+  ahead/behind and their 60-frame sum; the client's pacing sums them in
+  the struct's own `sample`, and the flat-member spelling loads them in the
+  other order).
+- 0x1f0 the two `PlayerInputLink`s the match reads, 0x200 the local
+  profile's link, 0x204/0x208 the local input.
+- 0x20c a real `MatchSetup`. The old `NetworkStateRecord4C` and the
+  "queue pair" were the same 0x50 bytes; the constructor's EH unwind calls
+  `MatchSetup`'s own destructor (0x0043C380) and `Side`'s (0x0043BF50),
+  which `audit-network-base-constructor-eh.py` replays exactly under those
+  names. Select publishes its setup with `import_setup` and takes the
+  negotiated one back with `export_setup`.
+- 0x3a4 `peer_joined`, `export_pending`, `ack_pending`, `terminated`,
+  `option_flag`, `option_bits`, `score_flags`; 0x3b4 the 0x200-byte
+  transport (`CNetworkUDP`, still a view family), 0x5b4 the send buffer,
+  0x6b4 the replay storage, 0x6b8 the ACK sequence, the replay sequence,
+  the replay end frame and 0x6c8 the replay words.
+- `CNetworkServer` adds the delay samples and the acknowledged sequence;
+  `CNetworkClient` adds `watching`. `INetworkUDPEventProc` is the bare
+  interface: the dword after it differs per class.
+
+The UDP callbacks are ordinary overrides. VC8 compiles an override of a
+second base's slot with `this` at that base, so `on_primary_data`,
+`on_accepted`, `route_payload` and the others reproduce the old
+negative-offset view bodies exactly; their forwarders and alias rows are
+gone.
+
+All input and replay words in the packets are `unsigned short`
+(`deque<unsigned short>`), as are the decks in `NetworkAckInfoPacket40`,
+whose fields are named after the `MatchSetup` entries they carry. Three
+units fix this together: the replay consumer keeps `this` in EDI only
+when it pushes an unsigned word onto an unsigned deque, the replay
+dispatch pushes replay words into a packet of the same element type, and
+the client's packet dispatch tail-merges the replay packet's destructor
+with the input packet's. The ICF-folded deque bodies give both element
+types the same addresses.
+
+`MatchSetup::Side` names `player_index` and `palette` (the character's
+`palette` byte); the story block's `BattlePhaseBlock` ledger names follow
+the earlier fold.
+
+Oracles: 438 affected units replay exact; the network constructor EH
+audit is exact; the game builds with 6795 functions (forwarders and a
+duplicate gone) and 29 network functions differ under LTCG. 174 link
+bindings remain.

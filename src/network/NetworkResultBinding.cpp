@@ -1,35 +1,34 @@
-#include "NetworkSessionResultView.hpp"
+#include "NetworkOwners.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 
 namespace th105 {
 
-void NetworkSessionResultView::bind_result_input(
-    CInputManager *input, PlayerSlotRecord *player_records)
+// Binds the local player's input and profile for a match: the two endpoints
+// become the match's input links, both scenes start unknown (-1).
+void CNetworkBase::bind_result_input(CInputManager *input_manager, PlayerSlotRecord *player)
 {
-    field<CInputManager *>(0x204) = input;
-    field<CInputManager *>(0x208) = input;
-    field<PlayerInputLink *>(0x200) = &player_records->input_link;
+    local_input = input_manager;
+    input = static_cast<CInputManagerEx *>(input_manager);
+    local_link = &player->input_link;
 
     unsigned char one = 1;
-    void *primary_input = reinterpret_cast<unsigned char *>(this) + 0xf8;
-    void *alternate_input = reinterpret_cast<unsigned char *>(this) + 0x174;
-    field<void *>(0x1f0) = primary_input;
-    field<void *>(0x1f8) = alternate_input;
-    field<unsigned char>(0x80) = one;
-    field<unsigned char>(0x81) = one;
+    links[0].manager = &endpoints[0].input_000;
+    links[1].manager = &endpoints[1].input_000;
+    adaptive_delay = one;
+    delay = one;
 
     signed char minus_one = -1;
-    field<signed char>(0x78) = minus_one;
-    field<signed char>(0x6c) = minus_one;
-    field<signed char>(0x9c) = minus_one;
-    field<unsigned char>(0x6b8) = 0;
-    reset_slot_04();
+    scene_packets[1].scene = minus_one;
+    scene_packets[0].scene = minus_one;
+    input_packet.tag_00c = minus_one;
+    ack_sequence = 0;
+    reset_runtime();
 
     int zero = 0;
-    field<int>(0x6bc) = -1;
-    field<int>(0x6c4) = zero;
-    field<int>(0x6c0) = zero;
-    finalize_result_binding();
+    replay_sequence = -1;
+    recovery_frames = zero;
+    replay_end = zero;
+    create_name_texture();
 }
 
 } // namespace th105

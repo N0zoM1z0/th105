@@ -1,23 +1,8 @@
+#include "NetworkOwners.hpp"
 #include "network/packets/NetworkReplayRequestPacket.hpp"
-#include <stddef.h>
 #include <string.h>
 
 namespace th105 {
-
-struct NetworkClientOwnerSecondaryView {
-    void dispatch_secondary_request(int context, const void *packet);
-
-    unsigned char reserved_000[0x04];
-    unsigned char state_blob_004[0x44];
-    unsigned char reserved_048[0x360];
-    unsigned char option_flag;
-    unsigned char reserved_3a9[3];
-    int option_bits;
-    int copied_state;
-    unsigned char reserved_3b4[0x11c];
-    int mode_4d0;
-    unsigned char reserved_4d4[0x208];
-};
 
 #pragma pack(push, 1)
 struct NetworkInboundReplay6 {
@@ -27,71 +12,41 @@ struct NetworkInboundReplay6 {
 };
 #pragma pack(pop)
 
-
-// The factory at 0x0043CEA1 allocates 0x6E4 bytes.  Current RTTI fixes this
-// secondary subobject at +0x6DC, so the interface itself is eight bytes:
-// vfptr + one state dword.  Its methods use the current-proven owner relation
-// rather than pretending the secondary object is standalone.
-class CNetworkClientSecondaryView {
-public:
-    virtual void configure(
-        int flags, const void *state_blob, int unused);
-    virtual void set_option_bits(int value);
-    virtual void slot_2();
-    virtual void handle_request(
-        int context, const NetworkInboundReplay6 *packet, int unused);
-
-    int secondary_state;
-
-private:
-    NetworkClientOwnerSecondaryView *owner()
-    {
-        return reinterpret_cast<NetworkClientOwnerSecondaryView *>(
-            reinterpret_cast<unsigned char *>(this) - 0x6dc);
-    }
-};
-
-void CNetworkClientSecondaryView::configure(
-    int flags, const void *state_blob, int)
+// The server accepted this client: flag bit 0 makes it a watcher, bit 4 lets
+// it relay to watchers. The payload is the server's profile record.
+void CNetworkClient::on_accepted(unsigned code, const void *payload, unsigned)
 {
-    NetworkClientOwnerSecondaryView *primary = owner();
-    primary->option_bits = flags;
-    if ((flags & 1) != 0) {
-        secondary_state = 1;
-        primary->mode_4d0 = 4;
+    option_bits = code;
+    if ((code & 1) != 0) {
+        watching = 1;
+        socket_3b4.peer_limit = 4;
     } else {
-        secondary_state = 0;
+        watching = 0;
     }
-    primary->option_flag = static_cast<unsigned char>(
-        (static_cast<unsigned int>(flags) & 0x10u) > 0);
-    memcpy(primary->state_blob_004, state_blob, 0x44);
-    primary->copied_state =
-        *reinterpret_cast<const int *>(primary->state_blob_004 + 0x40);
+    option_flag = static_cast<unsigned char>((code & 0x10u) > 0);
+    memcpy(&profile, payload, 0x44);
+    score_flags = profile.score_flags;
 }
 
-void CNetworkClientSecondaryView::set_option_bits(int value)
+void CNetworkClient::on_rejected(unsigned code)
 {
-    owner()->option_bits = value;
+    option_bits = code;
 }
 
-void CNetworkClientSecondaryView::handle_request(
-    int context, const NetworkInboundReplay6 *packet, int)
+// A watcher of this client asks for replay frames.
+void CNetworkClient::on_peer_data(unsigned slot, const void *payload, int)
 {
+    const NetworkInboundReplay6 *packet =
+        static_cast<const NetworkInboundReplay6 *>(payload);
     if (packet->type_000 == 11) {
         NetworkRequestReplay10 request;
         request.value_008 = packet->value_001;
         request.tag_00c = packet->tag;
-        owner()->dispatch_secondary_request(context, &request);
+        dispatch_replay_request(slot, &request);
     }
 }
 
-typedef char NetworkClientOwnerSecondaryView_size_must_be_0x6dc[
-    sizeof(NetworkClientOwnerSecondaryView) == 0x6dc ? 1 : -1];
 typedef char NetworkInboundReplay6_size_must_be_0x06[
     sizeof(NetworkInboundReplay6) == 0x06 ? 1 : -1];
-typedef char NetworkRequestReplay10_size_must_be_0x10[
-    sizeof(NetworkRequestReplay10) == 0x10 ? 1 : -1];
-typedef char CNetworkClientSecondaryView_size_must_be_0x08[
-    sizeof(CNetworkClientSecondaryView) == 0x08 ? 1 : -1];
 
 } // namespace th105

@@ -22,10 +22,10 @@ static __forceinline PlayerSlotRecord *player_slot(unsigned slot)
     return get_player_slot_record(slot);
 }
 
-// The local profile's name in a network session, drawn right-aligned.
+// The second player's name in a network session, drawn right-aligned.
 static __forceinline const char *network_profile_name(CNetworkBase *session)
 {
-    return reinterpret_cast<const char *>(session->reserved_004 + 0x20);
+    return session->profile.names[1];
 }
 
 void CInfoManagerNormal::render_info()

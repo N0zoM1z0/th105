@@ -16,8 +16,8 @@ Character::Character(const MatchSetup::Side *setup)
     input_binding = 0;
 
     character_key_330 = setup->character_key_00;
-    option_335 = setup->fighter_option_05;
-    player_index = setup->fighter_option_04;
+    palette = setup->palette;
+    player_index = setup->player_index;
     spell_deck.initialize_side_payload(
         reinterpret_cast<const ShortDeque8 *>(&setup->deck));
     input_binding = setup->transition_link;

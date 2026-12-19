@@ -38,7 +38,7 @@ public:
 
     int character_key_330;
     signed char player_index;
-    unsigned char option_335;
+    unsigned char palette;
     unsigned char reserved_336[2];
     DesignTextureHandle face_texture;
     CSprite face_sprite;

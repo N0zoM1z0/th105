@@ -2,7 +2,7 @@
 #include "input/InputSelection.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "input/ReplayStorage.hpp"
-#include "network/NetworkSessionResultView.hpp"
+#include "network/NetworkOwners.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 
@@ -13,7 +13,6 @@
 
 namespace th105 {
 
-extern CNetworkBase *g_network_session;
 extern unsigned g_session_setup_option;
 
 void __cdecl prepare_title_match_mode(int mode, int option)
@@ -33,14 +32,14 @@ void __cdecl prepare_title_match_mode(int mode, int option)
     rebind_selected_input(0, 0);
     switch (g_game_mode) {
     case 4: case 5:
-        reinterpret_cast<NetworkSessionResultView *>(g_network_session)->bind_result_input(g_selected_inputs[0], g_player_slot_records);
-        reinterpret_cast<NetworkSessionResultView *>(g_network_session)->local_replay() = &g_replay_storage_lifetime;
-        g_selected_inputs[0] = reinterpret_cast<NetworkSessionResultView *>(g_network_session)->primary_input();
-        g_selected_inputs[1] = reinterpret_cast<NetworkSessionResultView *>(g_network_session)->alternate_input();
+        g_network_session->bind_result_input(g_selected_inputs[0], g_player_slot_records);
+        g_network_session->replay_storage = &g_replay_storage_lifetime;
+        g_selected_inputs[0] = g_network_session->links[0].manager;
+        g_selected_inputs[1] = g_network_session->links[1].manager;
         break;
     case 6:
-        reinterpret_cast<NetworkSessionResultView *>(g_network_session)->bind_result_input(g_selected_inputs[0], g_player_slot_records);
-        reinterpret_cast<NetworkSessionResultView *>(g_network_session)->local_replay() = &g_replay_storage_lifetime;
+        g_network_session->bind_result_input(g_selected_inputs[0], g_player_slot_records);
+        g_network_session->replay_storage = &g_replay_storage_lifetime;
         break;
     }
     start_async_engine_scene_load(2);

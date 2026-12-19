@@ -63,7 +63,7 @@ int CSelect::update_characters()
                     bind_character(i, setup->sides[i].character_key_00);
                 } else if (inputs[i]->counters[2] == 1) {
                     dispatch_indexed_event(40);
-                    setup->sides[i].fighter_option_05 =
+                    setup->sides[i].palette =
                         static_cast<unsigned>(inputs[i]->counters[5]) > 0u;
                     fields_7f8[i] = 1;
                 } else if (inputs[i]->counters[3] == 1) {

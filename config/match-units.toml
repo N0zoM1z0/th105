@@ -12680,8 +12680,8 @@ notes = "Current network result-input binding member. Source-level ownership wri
 
 [[units.gpt-web-network-result-binding.functions]]
 address = "0x0043B410"
-symbol_base = "?bind_result_input@NetworkSessionResultView@th105@@QAEXPAVCInputManager@@PAUPlayerSlotRecord@2@@Z"
-rel32_targets = ["?finalize_result_binding@NetworkSessionResultView@th105@@QAEXXZ=0x0044DCB0"]
+symbol_base = "?bind_result_input@CNetworkBase@th105@@QAEXPAVCInputManager@@PAUPlayerSlotRecord@2@@Z"
+rel32_targets = ["?create_name_texture@CNetworkBase@th105@@QAEXXZ=0x0044DCB0"]
 
 [units.gpt-web-network-result-finalize]
 kind = "probe"
@@ -12693,7 +12693,7 @@ notes = "Current 623-byte network result text finalizer. Reuses the independentl
 
 [[units.gpt-web-network-result-finalize.functions]]
 address = "0x0044DCB0"
-symbol_base = "?finalize_result_binding@NetworkSessionResultView@th105@@QAEXXZ"
+symbol_base = "?create_name_texture@CNetworkBase@th105@@QAEXXZ"
 rel32_targets = [
   "??0TextFontOwner194@th105@@QAE@XZ=0x00411430",
   "_strcpy_s=0x0068AD95",
@@ -12706,7 +12706,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?finalize_result_binding@NetworkSessionResultView@th105@@QAEXXZ=__ehhandler$?finalize_result_binding@NetworkSessionResultView@th105@@QAEXXZ",
+  "__ehhandler$?create_name_texture@CNetworkBase@th105@@QAEXXZ=__ehhandler$?create_name_texture@CNetworkBase@th105@@QAEXXZ",
   "___security_cookie=___security_cookie",
   "_profile_ui_effect_label=_profile_ui_effect_label",
   "??_C@_0BD@GMLBIENH@?$DMbr?$DO?$DMcolor?5FF8080?$DO?$AA@=??_C@_0BD@GMLBIENH@?$DMbr?$DO?$DMcolor?5FF8080?$DO?$AA@",
@@ -14578,9 +14578,9 @@ address = "0x00442530"
 symbol_base = "?finalize_state@CMenuConnectStateRuntimeView@th105@@QAE_NXZ"
 rel32_targets = [
   "_clear_network_session=0x0043B0A0",
-  "?create_connect_session@th105@@YAPAUConnectSessionRuntimeView@1@XZ=0x0043CE00",
+  "?create_connect_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043CE00",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
-  "?apply_profile@ConnectSessionRuntimeView@th105@@QAEXPBDE@Z=0x0044D7D0",
+  "?apply_profile@CNetworkBase@th105@@QAEXPBDE@Z=0x0044D7D0",
   "?get_connect_key@th105@@YA?AUConnectKey16@1@XZ=0x0043ABA0",
   "?configure_412e10@ConnectStatusRuntimeView@th105@@QAE_NPBUConnectKey16@2@H@Z=0x00412E10",
 ]
@@ -14598,7 +14598,7 @@ address = "0x004425D0"
 symbol_base = "?finalize_message@CMenuConnectStateRuntimeView@th105@@QAEDXZ"
 rel32_targets = [
   "_clear_network_session=0x0043B0A0",
-  "?create_connect_client@th105@@YAPAUConnectSessionRuntimeView@1@XZ=0x0043CE80",
+  "?create_connect_client@th105@@YAPAUCNetworkBase@1@XZ=0x0043CE80",
   "?has_file@ConnectConfigIniView@th105@@QAE_NPBD@Z=0x0040F0B0",
   "?read_uint@ConnectConfigIniView@th105@@QAEIPBD0@Z=0x0040F100",
   "?get_connect_key@th105@@YA?AUConnectKey16@1@XZ=0x0043ABA0",
@@ -14843,15 +14843,17 @@ address = "0x0043C950"
 symbol_base = "??1CNetworkBase@th105@@UAE@XZ"
 rel32_targets = [
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
   "??1NetworkWinsockState314CtorView@th105@@UAE@XZ=0x00412CC0",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
   "??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10",
 ]
 dir32_targets = [
   "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback",
-  "??1NetworkQueueSlot20@th105@@QAE@XZ=??1NetworkQueueSlot20@th105@@QAE@XZ",
+  "??1Side@MatchSetup@th105@@QAE@XZ=??1Side@MatchSetup@th105@@QAE@XZ",
   "??1NetworkInputEndpoint7C@th105@@QAE@XZ=??1NetworkInputEndpoint7C@th105@@QAE@XZ",
   "??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+  "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
   "??_7CNetworkBase@th105@@6B@=??_7CNetworkBaseFullLifetimeView@th105@@6B@",
   "__ehhandler$??1CNetworkBase@th105@@UAE@XZ=__ehhandler$??1CNetworkBaseFullLifetimeView@th105@@UAE@XZ",
   "___security_cookie=___security_cookie",
@@ -14867,12 +14869,13 @@ rel32_targets = [
 
 [[units.gpt-web-network-base-runtime.functions]]
 address = "0x0043CA60"
-symbol_base = "?reset_runtime@CNetworkBaseResetView@th105@@QAEXXZ"
+symbol_base = "?reset_runtime@CNetworkBase@th105@@UAEXXZ"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "?reset_counters@CInputManager@@QAEXXZ=0x00409F40",
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
 ]
 
 [units.gpt-web-network-base-constructor-runtime]
@@ -14891,6 +14894,7 @@ rel32_targets = [
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
   "??0NetworkWinsockState314CtorView@th105@@QAE@XZ=0x00412B10",
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
 ]
 dir32_targets = [
   "__ehhandler$??0CNetworkBase@th105@@QAE@XZ=__ehhandler$??0CNetworkBaseConstructorView@th105@@QAE@XZ",
@@ -14899,11 +14903,13 @@ dir32_targets = [
   "??_7ScenePacket0C@th105@@6B@=??_7ScenePacket0C@th105@@6B@",
   "??_7InputPacket24@th105@@6B@=??_7InputPacket24@th105@@6B@",
   "??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+  "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
   "??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+  "??0?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
   "??1NetworkInputEndpoint7C@th105@@QAE@XZ=??1NetworkInputEndpoint7C@th105@@QAE@XZ",
   "??0NetworkInputEndpoint7C@th105@@QAE@XZ=??0NetworkInputEndpoint7C@th105@@QAE@XZ",
-  "??1NetworkQueueSlot20@th105@@QAE@XZ=??1NetworkQueueSlot20@th105@@QAE@XZ",
-  "??0NetworkQueueSlot20@th105@@QAE@XZ=??0NetworkQueueSlot20@th105@@QAE@XZ",
+  "??1Side@MatchSetup@th105@@QAE@XZ=??1Side@MatchSetup@th105@@QAE@XZ",
+  "??0Side@MatchSetup@th105@@QAE@XZ=??0Side@MatchSetup@th105@@QAE@XZ",
   "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback",
   "??0CSprite@@QAE@XZ=??0UiSprite94@th105@@QAE@XZ",
 ]
@@ -14918,29 +14924,33 @@ notes = "Current CNetworkServer primary vtable 0x006C16EC owns state import/expo
 
 [[units.gpt-web-network-server-state-runtime.functions]]
 address = "0x0044FD80"
-symbol_base = "?import_state@CNetworkServerStateView@th105@@QAEXPBUNetworkStateRecord4C@2@@Z"
+symbol_base = "?import_setup@CNetworkServer@th105@@UAEXPBUMatchSetup@2@@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
+  "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
 ]
 
 [[units.gpt-web-network-server-state-runtime.functions]]
 address = "0x0044FFE0"
-symbol_base = "?export_state@CNetworkServerStateView@th105@@QAE_NPAUNetworkStateRecord4C@2@@Z"
+symbol_base = "?export_setup@CNetworkServer@th105@@UAE_NPAUMatchSetup@2@@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
+  "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
 ]
 
 [[units.gpt-web-network-server-state-runtime.functions]]
 address = "0x0044F930"
-symbol_base = "?consume_ack@CNetworkServerAckRecordView@th105@@QAEXPBUNetworkAckRecord24@2@@Z"
+symbol_base = "?consume_input@CNetworkServer@th105@@UAEXPBVInputPacket24@2@@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??A?$deque@FV?$allocator@F@std@@@std@@QBEABFI@Z=0x0042D140",
+  "??A?$deque@GV?$allocator@G@std@@@std@@QBEABGI@Z=0x0042D140",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 
@@ -14954,16 +14964,16 @@ notes = "Current RTTI-owned CNetworkServer primary vtable 0x006C16EC. Vslot-1 re
 
 [[units.gpt-web-network-server-continuation-runtime.functions]]
 address = "0x0043CBD0"
-symbol_base = "?reset_server@CNetworkServerSmallRuntimeView@th105@@QAEXXZ"
+symbol_base = "?reset_runtime@CNetworkServer@th105@@UAEXXZ"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
-  "?reset_base@CNetworkServerSmallRuntimeView@th105@@QAEXXZ=0x0043CA60",
+  "?reset_runtime@CNetworkBase@th105@@UAEXXZ=0x0043CA60",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 
 [[units.gpt-web-network-server-continuation-runtime.functions]]
 address = "0x0044F8E0"
-symbol_base = "?maintain_endpoints@CNetworkServerSmallRuntimeView@th105@@QAE_NXZ"
+symbol_base = "?advance_frame@CNetworkServer@th105@@UAE_NXZ"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?advance_delay_queue@NetworkInputDelayQueueView@th105@@QAEXXZ=0x0044EA80",
@@ -14972,21 +14982,24 @@ rel32_targets = [
 
 [[units.gpt-web-network-server-continuation-runtime.functions]]
 address = "0x0044FF90"
-symbol_base = "?import_aux@CNetworkServerSmallRuntimeView@th105@@QAEXPBUNetworkAuxRecord39@2@@Z"
+symbol_base = "?consume_ack_info@CNetworkServer@th105@@UAEXPBVNetworkAckInfoPacket40@2@@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
+  "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
 ]
 
 [[units.gpt-web-network-server-continuation-runtime.functions]]
 address = "0x0044F390"
-symbol_base = "?publish_snapshot@CNetworkClientPublishView@th105@@QAE_NPAUNetworkStateRecord4C@2@@Z"
+symbol_base = "?export_setup@CNetworkClient@th105@@UAE_NPAUMatchSetup@2@@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
   "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
+  "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
 ]
 
 [units.gpt-web-network-client-replay-runtime]
@@ -14999,12 +15012,14 @@ notes = "Current CNetworkClient primary-vtable replay/sequence consumer. A 0x24 
 
 [[units.gpt-web-network-client-replay-runtime.functions]]
 address = "0x0044EDB0"
-symbol_base = "?consume_sequence@CNetworkClientReplayView@th105@@QAEXPBUNetworkReplayRecord24@2@@Z"
+symbol_base = "?consume_input@CNetworkClient@th105@@UAEXPBVInputPacket24@2@@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "??A?$deque@FV?$allocator@F@std@@@std@@QBEABFI@Z=0x0042D140",
+  "??A?$deque@GV?$allocator@G@std@@@std@@QBEABGI@Z=0x0042D140",
   "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
+  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
 ]
 
 [units.gpt-web-network-request-info-runtime]
@@ -15017,13 +15032,13 @@ notes = "Current Server/Client request-info sends construct the RTTI-proved two-
 
 [[units.gpt-web-network-request-info-runtime.functions]]
 address = "0x0044F7E0"
-symbol_base = "?send_request_info@CNetworkServerRequestView@th105@@QAEXXZ"
+symbol_base = "?send_request_info@CNetworkServer@th105@@UAEXXZ"
 rel32_targets = ["?send_server@NetworkWinsockSendClientView@th105@@QAEXIPBXIIPAI@Z=0x00416B60"]
 dir32_targets = ["??_7NetworkRequestInfo8@th105@@6B@=??_7NetworkRequestInfo8@th105@@6B@"]
 
 [[units.gpt-web-network-request-info-runtime.functions]]
 address = "0x0044E9A0"
-symbol_base = "?send_request_info@CNetworkClientRequestView@th105@@QAEXXZ"
+symbol_base = "?send_request_info@CNetworkClient@th105@@UAEXXZ"
 rel32_targets = ["?send_client@NetworkWinsockSendClientView@th105@@QAEHPBXIIPAI@Z=0x00416990"]
 dir32_targets = ["??_7NetworkRequestInfo8@th105@@6B@=??_7NetworkRequestInfo8@th105@@6B@"]
 
@@ -15037,16 +15052,16 @@ notes = "Current factory allocation at 0x0043CEA1 is 0x6E4 bytes while RTTI fixe
 
 [[units.gpt-web-network-client-secondary-runtime.functions]]
 address = "0x0044E7E0"
-symbol_base = "?configure@CNetworkClientSecondaryView@th105@@UAEXHPBXH@Z"
+symbol_base = "?on_accepted@CNetworkClient@th105@@UAEXIPBXI@Z"
 
 [[units.gpt-web-network-client-secondary-runtime.functions]]
 address = "0x0044E840"
-symbol_base = "?set_option_bits@CNetworkClientSecondaryView@th105@@UAEXH@Z"
+symbol_base = "?on_rejected@CNetworkClient@th105@@UAEXI@Z"
 
 [[units.gpt-web-network-client-secondary-runtime.functions]]
 address = "0x0044EA30"
-symbol_base = "?handle_request@CNetworkClientSecondaryView@th105@@UAEXHPBUNetworkInboundReplay6@2@H@Z"
-rel32_targets = ["?dispatch_secondary_request@NetworkClientOwnerSecondaryView@th105@@QAEXHPBX@Z=0x0044E460"]
+symbol_base = "?on_peer_data@CNetworkClient@th105@@UAEXIPBXH@Z"
+rel32_targets = ["?dispatch_replay_request@CNetworkBase@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z=0x0044E460"]
 dir32_targets = ["??_7NetworkRequestReplay10@th105@@6B@=??_7NetworkRequestReplay10@th105@@6B@"]
 
 
@@ -15092,12 +15107,12 @@ notes = "Current CNetworkClient primary-vtable protocol continuation. Byte-retur
 
 [[units.gpt-web-network-client-primary-protocol.functions]]
 address = "0x0044E730"
-symbol_base = "?send_state_ready@CNetworkClientPrimaryProtocolView@th105@@QAEEXZ"
+symbol_base = "?disconnected@CNetworkClient@th105@@UAEEXZ"
 rel32_targets = ["?status@NetworkSendStateView@th105@@QAEHXZ=0x00415D50"]
 
 [[units.gpt-web-network-client-primary-protocol.functions]]
 address = "0x0044E750"
-symbol_base = "?send_if_needed@CNetworkClientPrimaryProtocolView@th105@@QAE_NXZ"
+symbol_base = "?finish_session@CNetworkClient@th105@@UAEEXZ"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
@@ -15106,7 +15121,7 @@ rel32_targets = [
 
 [[units.gpt-web-network-client-primary-protocol.functions]]
 address = "0x0044E9E0"
-symbol_base = "?send_delay@CNetworkClientPrimaryProtocolView@th105@@QAEHE@Z"
+symbol_base = "?send_delay@CNetworkClient@th105@@QAEHE@Z"
 rel32_targets = ["?send_client@NetworkWinsockSendClientView@th105@@QAEHPBXIIPAI@Z=0x00416990"]
 dir32_targets = ["??_7NetworkDelayPacket12@th105@@6B@=??_7NetworkDelayPacket12@th105@@6B@"]
 
@@ -15125,11 +15140,11 @@ notes = "Current secondary-vtable slot-4 routes use the factory/RTTI-proved this
 
 [[units.gpt-web-network-secondary-route-runtime.functions]]
 address = "0x0044E880"
-symbol_base = "?route_payload@CNetworkClientSecondaryRouteView@th105@@UAEHHPAHPBEHPAPAXPAG@Z"
+symbol_base = "?route_payload@CNetworkClient@th105@@UAEHIPAHPBEHPAPAXPAG@Z"
 
 [[units.gpt-web-network-secondary-route-runtime.functions]]
 address = "0x0044F600"
-symbol_base = "?route_payload@CNetworkServerSecondaryRouteView@th105@@UAEHIPAHPBEHPAPAXPAG@Z"
+symbol_base = "?route_payload@CNetworkServer@th105@@UAEHIPAHPBEHPAPAXPAG@Z"
 rel32_targets = ["_strncpy_s=0x0068B2A8"]
 
 [units.gpt-web-network-server-primary-protocol]
@@ -15142,7 +15157,7 @@ notes = "Current CNetworkServer primary-vtable protocol leaves. Positive check/p
 
 [[units.gpt-web-network-server-primary-protocol.functions]]
 address = "0x0044F520"
-symbol_base = "?flush_send_state@CNetworkServerPrimaryProtocolView@th105@@QAE_NXZ"
+symbol_base = "?disconnected@CNetworkServer@th105@@UAEEXZ"
 rel32_targets = [
   "?check@NetworkSendStateView@th105@@QAE_NH@Z=0x00413390",
   "?remove_peer@NetworkWinsockPeerRemovalView@th105@@QAEXI@Z=0x00413170",
@@ -15150,12 +15165,12 @@ rel32_targets = [
 
 [[units.gpt-web-network-server-primary-protocol.functions]]
 address = "0x0044F4E0"
-symbol_base = "?send_packet@CNetworkServerPrimaryProtocolView@th105@@QAEXIPAVNetworkGenericPacket8@2@H@Z"
+symbol_base = "?send_packet@CNetworkServer@th105@@QAEXIPAUNetworkPacketBase8@2@H@Z"
 rel32_targets = ["?send_server@NetworkWinsockSendClientView@th105@@QAEXIPBXIIPAI@Z=0x00416B60"]
 
 [[units.gpt-web-network-server-primary-protocol.functions]]
 address = "0x0044F830"
-symbol_base = "?send_state_or_terminate@CNetworkServerPrimaryProtocolView@th105@@QAEEXZ"
+symbol_base = "?finish_session@CNetworkServer@th105@@UAEEXZ"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
@@ -15173,7 +15188,7 @@ notes = "Current CNetworkClient/CNetworkServer primary-vtable state continuation
 
 [[units.gpt-web-network-primary-state-runtime.functions]]
 address = "0x0044E8F0"
-symbol_base = "?sync_peer_state@CNetworkClientPrimaryStateView@th105@@QAEEE@Z"
+symbol_base = "?enter_scene@CNetworkClient@th105@@UAEEC@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
@@ -15182,18 +15197,20 @@ rel32_targets = [
 
 [[units.gpt-web-network-primary-state-runtime.functions]]
 address = "0x0044ED10"
-symbol_base = "?publish_input_value@CNetworkClientPrimaryStateView@th105@@QAEXXZ"
+symbol_base = "?publish_input@CNetworkClient@th105@@UAEXXZ"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140",
+  "??A?$deque@GV?$allocator@G@std@@@std@@QAEAAGI@Z=0x0042D140",
   "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
+  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
   "?send_client@NetworkWinsockSendClientView@th105@@QAEHPBXIIPAI@Z=0x00416990",
 ]
 
 [[units.gpt-web-network-primary-state-runtime.functions]]
 address = "0x0044F730"
-symbol_base = "?sync_peer_state@CNetworkServerPrimaryStateView@th105@@QAEEE@Z"
+symbol_base = "?enter_scene@CNetworkServer@th105@@UAEEC@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
@@ -15210,26 +15227,28 @@ notes = "Current CNetworkClient secondary-vtable slot +0x08 packet dispatcher. K
 
 [[units.gpt-web-network-client-secondary-dispatch-runtime.functions]]
 address = "0x0044EE80"
-symbol_base = "?dispatch_packet@CNetworkClientSecondaryDispatchView@th105@@UAEXPBEH@Z"
+symbol_base = "?on_primary_data@CNetworkClient@th105@@UAEXPBXH@Z"
 dir32_targets = [
-  "__ehhandler$?dispatch_packet@CNetworkClientSecondaryDispatchView@th105@@UAEXPBEH@Z=__ehhandler$?dispatch_packet@CNetworkClientSecondaryDispatchView@th105@@UAEXPBEH@Z",
+  "__ehhandler$?on_primary_data@CNetworkClient@th105@@UAEXPBXH@Z=__ehhandler$?on_primary_data@CNetworkClient@th105@@UAEXPBXH@Z",
   "??_7SceneAckPacket0C@th105@@6B@=??_7SceneAckPacket0C@th105@@6B@",
   "??_7InputPacket24@th105@@6B@=??_7InputPacket24@th105@@6B@",
   "??_7NetworkTerminatePacket8@th105@@6B@=??_7NetworkTerminatePacket8@th105@@6B@",
   "??_7ReplayPacket28@th105@@6B@=??_7NetworkReplayPacket28@th105@@6B@",
   "??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+  "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
 ]
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
-  "?send_scene_packet@NetworkClientPrimarySecondaryDispatchView@th105@@QAEHPAXH@Z=0x0044E6A0",
-  "?send_simple_packet@NetworkClientPrimarySecondaryDispatchView@th105@@QAEHPAXH@Z=0x0044D770",
+  "?send_packet@CNetworkClient@th105@@QAEHPAUNetworkPacketBase8@2@H@Z=0x0044E6A0",
+  "?send_simple_packet@CNetworkClient@th105@@QAEHPAUNetworkPacketBase8@2@H@Z=0x0044D770",
   "?parse@InputPacket24@th105@@UAEXPBE@Z=0x0044E050",
   "??0NetworkAckInfoPacket40@th105@@QAE@XZ=0x0044DAC0",
   "?parse@NetworkAckInfoPacket40@th105@@UAEXPBE@Z=0x0044E0A0",
   "?parse@ReplayPacket28@th105@@UAEXPBE@Z=0x0044E160",
-  "?consume_replay@NetworkClientPrimarySecondaryDispatchView@th105@@QAEXPAVReplayPacket28@2@@Z=0x0044E210",
+  "?consume_replay@CNetworkClient@th105@@QAEXPAVReplayPacket28@2@@Z=0x0044E210",
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -15249,17 +15268,21 @@ rel32_targets = ["??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C"]
 dir32_targets = [
   "??_7NetworkAckInfoPacket40@th105@@6B@=??_7NetworkAckInfoPacket40@th105@@6B@",
   "??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??0?$deque@GV?$allocator@G@std@@@std@@QAE@XZ",
+  "??0?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??0?$deque@GV?$allocator@G@std@@@std@@QAE@XZ",
   "??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ",
+  "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ",
 ]
 
 [[units.gpt-web-network-ack-info-senders-runtime.functions]]
 address = "0x0044F0F0"
-symbol_base = "?send_ack_info_if_ready@CNetworkClientAckSenderView@th105@@QAEXXZ"
+symbol_base = "?send_ack_info_if_ready@CNetworkClient@th105@@UAEXXZ"
 dir32_targets = [
-  "__ehhandler$?send_ack_info_if_ready@CNetworkClientAckSenderView@th105@@QAEXXZ=__ehhandler$?send_ack_info_if_ready@CNetworkClientAckSenderView@th105@@QAEXXZ",
+  "__ehhandler$?send_ack_info_if_ready@CNetworkClient@th105@@UAEXXZ=__ehhandler$?send_ack_info_if_ready@CNetworkClient@th105@@UAEXXZ",
   "??_7NetworkAckInfoPacket40@th105@@6B@=??_7NetworkAckInfoPacket40@th105@@6B@",
   "??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+  "??0?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
   "??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+  "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
 ]
 rel32_targets = [
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
@@ -15267,18 +15290,21 @@ rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
+  "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
   "?send_client@NetworkWinsockSendClientView@th105@@QAEHPBXIIPAI@Z=0x00416990",
   "@__security_check_cookie@4=0x00689D25",
 ]
 
 [[units.gpt-web-network-ack-info-senders-runtime.functions]]
 address = "0x0044FE30"
-symbol_base = "?send_ack_info_if_ready@CNetworkServerAckSenderView@th105@@QAEXXZ"
+symbol_base = "?send_ack_info_if_ready@CNetworkServer@th105@@UAEXXZ"
 dir32_targets = [
-  "__ehhandler$?send_ack_info_if_ready@CNetworkServerAckSenderView@th105@@QAEXXZ=__ehhandler$?send_ack_info_if_ready@CNetworkServerAckSenderView@th105@@QAEXXZ",
+  "__ehhandler$?send_ack_info_if_ready@CNetworkServer@th105@@UAEXXZ=__ehhandler$?send_ack_info_if_ready@CNetworkServer@th105@@UAEXXZ",
   "??_7NetworkAckInfoPacket40@th105@@6B@=??_7NetworkAckInfoPacket40@th105@@6B@",
   "??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+  "??0?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
   "??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+  "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
 ]
 rel32_targets = [
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
@@ -15286,6 +15312,7 @@ rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
+  "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
   "?send_server@NetworkWinsockSendClientView@th105@@QAEXIPBXIIPAI@Z=0x00416B60",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -15300,21 +15327,23 @@ notes = "Current CNetworkServer secondary-vtable slot +0x0C. The standard ABI di
 
 [[units.gpt-web-network-server-secondary-dispatch-runtime.functions]]
 address = "0x0044FB40"
-symbol_base = "?dispatch_packet@CNetworkServerSecondaryDispatchView@th105@@UAEXIPBEH@Z"
+symbol_base = "?on_peer_data@CNetworkServer@th105@@UAEXIPBXH@Z"
 dir32_targets = [
-  "__ehhandler$?dispatch_packet@CNetworkServerSecondaryDispatchView@th105@@UAEXIPBEH@Z=__ehhandler$?dispatch_packet@CNetworkServerSecondaryDispatchView@th105@@UAEXIPBEH@Z",
+  "__ehhandler$?on_peer_data@CNetworkServer@th105@@UAEXIPBXH@Z=__ehhandler$?on_peer_data@CNetworkServer@th105@@UAEXIPBXH@Z",
   "??_7NetworkRequestReplay10@th105@@6B@=??_7NetworkRequestReplay10@th105@@6B@",
   "??_7SceneAckPacket0C@th105@@6B@=??_7SceneAckPacket0C@th105@@6B@",
   "??_7InputPacket24@th105@@6B@=??_7InputPacket24@th105@@6B@",
   "??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+  "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
 ]
 rel32_targets = [
-  "?dispatch_secondary_request@NetworkServerPrimarySecondaryDispatchView@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z=0x0044E460",
+  "?dispatch_replay_request@CNetworkBase@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z=0x0044E460",
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
-  "?send_packet@NetworkServerPrimarySecondaryDispatchView@th105@@QAEXIPAXH@Z=0x0044F4E0",
+  "?send_packet@CNetworkServer@th105@@QAEXIPAUNetworkPacketBase8@2@H@Z=0x0044F4E0",
   "?parse@InputPacket24@th105@@UAEXPBE@Z=0x0044E050",
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
   "??0NetworkAckInfoPacket40@th105@@QAE@XZ=0x0044DAC0",
   "?parse@NetworkAckInfoPacket40@th105@@UAEXPBE@Z=0x0044E0A0",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
@@ -15539,7 +15568,9 @@ address = "0x0044E0A0"
 symbol_base = "?parse@NetworkAckInfoPacket40@th105@@UAEXPBE@Z"
 rel32_targets = [
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
   "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
+  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
 ]
 
 [units.gpt-web-network-packet-leaf-runtime]
@@ -15555,12 +15586,14 @@ address = "0x0044E050"
 symbol_base = "?parse@InputPacket24@th105@@UAEXPBE@Z"
 rel32_targets = [
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
   "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
+  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
 ]
 
 [[units.gpt-web-network-packet-leaf-runtime.functions]]
 address = "0x0044D770"
-symbol_base = "?send_simple_packet@NetworkClientPacketOwnerView@th105@@QAEHPAVPacketSerializeView@2@H@Z"
+symbol_base = "?send_simple_packet@CNetworkClient@th105@@QAEHPAUNetworkPacketBase8@2@H@Z"
 rel32_targets = [
   "?send_client@NetworkWinsockSendClientView@th105@@QAEHPBXIIPAI@Z=0x00416990",
 ]
@@ -15580,16 +15613,16 @@ dir32_targets = [
 
 [[units.gpt-web-network-packet-leaf-runtime.functions]]
 address = "0x0044D800"
-symbol_base = "?flush_replay_values@NetworkClientPacketOwnerView@th105@@QAEXXZ"
+symbol_base = "?flush_replay_values@CNetworkBase@th105@@QAEXXZ"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
-  "?flush_to@NetworkInputSinkView@th105@@QAEXPAV?$deque@FV?$allocator@F@std@@@std@@@Z=0x0042B540",
+  "?flush_to@NetworkInputSinkView@th105@@QAEXPAV?$deque@GV?$allocator@G@std@@@std@@@Z=0x0042B540",
 ]
 
 [[units.gpt-web-network-packet-leaf-runtime.functions]]
 address = "0x0044D7D0"
-symbol_base = "?apply_profile@ConnectSessionRuntimeView@th105@@QAEXPBDE@Z"
+symbol_base = "?apply_profile@CNetworkBase@th105@@QAEXPBDE@Z"
 rel32_targets = ["_strcpy_s=0x0068AD95"]
 
 [[units.gpt-web-network-packet-leaf-runtime.functions]]
@@ -15605,6 +15638,7 @@ address = "0x0044D920"
 symbol_base = "?serialize@InputPacket24@th105@@UAEIPAX@Z"
 rel32_targets = [
   "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140",
+  "??A?$deque@GV?$allocator@G@std@@@std@@QAEAAGI@Z=0x0042D140",
 ]
 
 [[units.gpt-web-network-packet-leaf-runtime.functions]]
@@ -15612,6 +15646,7 @@ address = "0x0044DAB0"
 symbol_base = "??1ReplayPacketDequeOwner28@th105@@QAE@XZ"
 rel32_targets = [
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
 ]
 
 [[units.gpt-web-network-packet-leaf-runtime.functions]]
@@ -15620,7 +15655,9 @@ symbol_base = "?parse@ReplayPacket28@th105@@UAEXPBE@Z"
 rel32_targets = [
   "_decompress_network_replay=0x00406890",
   "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
   "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
+  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = ["___security_cookie=___security_cookie"]
@@ -15637,7 +15674,7 @@ dir32_targets = ["___security_cookie=___security_cookie"]
 
 [[units.gpt-web-network-packet-leaf-runtime.functions]]
 address = "0x0044E2C0"
-symbol_base = "?save_replay_if_enabled@NetworkClientPacketOwnerView@th105@@QAEXXZ"
+symbol_base = "?save_replay_if_enabled@CNetworkBase@th105@@QAEXXZ"
 rel32_targets = [
   "?has_file@ConnectConfigIniView@th105@@QAE_NPBD@Z=0x0040F0B0",
   "?read_uint@ConnectConfigIniView@th105@@QAEIPBD0@Z=0x0040F100",
@@ -15651,7 +15688,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?save_replay_if_enabled@NetworkClientPacketOwnerView@th105@@QAEXXZ=__ehhandler$?save_replay_if_enabled@NetworkClientPacketOwnerView@th105@@QAEXXZ",
+  "__ehhandler$?save_replay_if_enabled@CNetworkBase@th105@@QAEXXZ=__ehhandler$?save_replay_if_enabled@CNetworkBase@th105@@QAEXXZ",
   "___security_cookie=___security_cookie",
   "_connect_config_file=_connect_config_file",
   "_connect_config_section=_connect_config_section",
@@ -15669,14 +15706,14 @@ notes = "Current Client packet/result send and ACK tail import plus Server adapt
 
 [[units.gpt-web-network-primary-packet-continuation.functions]]
 address = "0x0044E6A0"
-symbol_base = "?send_packet_with_result@CNetworkClientPacketContinuationView@th105@@QAEHPAVNetworkPacketWithResult8@2@H@Z"
+symbol_base = "?send_packet@CNetworkClient@th105@@QAEHPAUNetworkPacketBase8@2@H@Z"
 rel32_targets = [
   "?send_client@NetworkWinsockSendClientView@th105@@QAEHPBXIIPAI@Z=0x00416990",
 ]
 
 [[units.gpt-web-network-primary-packet-continuation.functions]]
 address = "0x0044F550"
-symbol_base = "?update_adaptive_delay@CNetworkServerInputPublishView@th105@@UAEXH@Z"
+symbol_base = "?update_delay@CNetworkServer@th105@@UAEXH@Z"
 
 [units.gpt-web-network-replay-request-pump]
 kind = "probe"
@@ -15688,7 +15725,7 @@ notes = "Current Client replay request pump. This callable belongs to the non-/G
 
 [[units.gpt-web-network-replay-request-pump.functions]]
 address = "0x0044D880"
-symbol_base = "?pump_replay_request@NetworkClientPacketOwnerView@th105@@QAEXXZ"
+symbol_base = "?pump_replay_request@CNetworkClient@th105@@QAEXXZ"
 rel32_targets = [
   "?send_client@NetworkWinsockSendClientView@th105@@QAEHPBXIIPAI@Z=0x00416990",
 ]
@@ -16406,16 +16443,17 @@ notes = "Current synchronized-input flush member. Exact queue consumers establis
 
 [[units.gpt-web-battle-input-flush.functions]]
 address = "0x0042B540"
-symbol_base = "?flush_to@NetworkInputSinkView@th105@@QAEXPAV?$deque@FV?$allocator@F@std@@@std@@@Z"
+symbol_base = "?flush_to@NetworkInputSinkView@th105@@QAEXPAV?$deque@GV?$allocator@G@std@@@std@@@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
+  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "__invalid_parameter_noinfo=0x0068A143",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?flush_to@NetworkInputSinkView@th105@@QAEXPAV?$deque@FV?$allocator@F@std@@@std@@@Z=__ehhandler$?flush_to@NetworkInputSinkView@th105@@QAEXPAV?$deque@FV?$allocator@F@std@@@std@@@Z",
+  "__ehhandler$?flush_to@NetworkInputSinkView@th105@@QAEXPAV?$deque@GV?$allocator@G@std@@@std@@@Z=__ehhandler$?flush_to@NetworkInputSinkView@th105@@QAEXPAV?$deque@GV?$allocator@G@std@@@std@@@Z",
   "___security_cookie=___security_cookie",
 ]
 
@@ -18192,7 +18230,7 @@ symbol_base = "?status@NetworkSendStateView@th105@@QAEHXZ"
 [[units.gpt-web-network-small-accessors.functions]]
 address = "0x00428B70"
 symbol_base = "?reset_428b70@NetworkReplayBufferView@th105@@QAEXXZ"
-rel32_targets = ["?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80"]
+rel32_targets = ["?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80", "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80"]
 
 [units.gpt-web-input-active-source-facade]
 kind = "probe"
@@ -27944,27 +27982,27 @@ notes = "Six RTTI-owned primary Server/Client virtual byte accessors, complete10
 
 [[units.exact-first-network-primary-byte-accessors.functions]]
 address = "0x0043CBA0"
-symbol_base = "?set_state@NetworkServerByteView@th105@@QAEXC@Z"
+symbol_base = "?set_peer_scene@CNetworkServer@th105@@UAEXC@Z"
 
 [[units.exact-first-network-primary-byte-accessors.functions]]
 address = "0x0043CBB0"
-symbol_base = "?state@NetworkServerByteView@th105@@QBEHXZ"
+symbol_base = "?peer_scene@CNetworkServer@th105@@UBEHXZ"
 
 [[units.exact-first-network-primary-byte-accessors.functions]]
 address = "0x0043CBC0"
-symbol_base = "?read_byte_80@NetworkServerByteView@th105@@QBECXZ"
+symbol_base = "?current_delay@CNetworkServer@th105@@UBECXZ"
 
 [[units.exact-first-network-primary-byte-accessors.functions]]
 address = "0x0043CD10"
-symbol_base = "?set_state@NetworkClientByteView@th105@@QAEXC@Z"
+symbol_base = "?set_peer_scene@CNetworkClient@th105@@UAEXC@Z"
 
 [[units.exact-first-network-primary-byte-accessors.functions]]
 address = "0x0043CD20"
-symbol_base = "?state@NetworkClientByteView@th105@@QBEHXZ"
+symbol_base = "?peer_scene@CNetworkClient@th105@@UBEHXZ"
 
 [[units.exact-first-network-primary-byte-accessors.functions]]
 address = "0x0043CD30"
-symbol_base = "?read_byte_81@NetworkClientByteView@th105@@QBECXZ"
+symbol_base = "?current_delay@CNetworkClient@th105@@UBECXZ"
 
 [units.exact-first-group-a-primary-collision]
 kind = "probe"
@@ -28398,11 +28436,13 @@ notes = "Complete170-byte replay consumer. Unsigned16-bit queue values and pre-l
 
 [[units.exact-first-network-replay-consumer.functions]]
 address = "0x0044E210"
-symbol_base = "?consume@ReplayConsumerView@th105@@QAEXPAUReplayInputPacketView@2@@Z"
+symbol_base = "?consume_replay@CNetworkClient@th105@@QAEXPAVReplayPacket28@2@@Z"
 rel32_targets = [
  "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
- "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140",
- "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
+ "??A?$deque@FV?$allocator@F@std@@@std@@QBEABFI@Z=0x0042D140", "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140",
+ "??A?$deque@GV?$allocator@G@std@@@std@@QBEABGI@Z=0x0042D140", "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140",
+ "??A?$deque@FV?$allocator@F@std@@@std@@QBEABFI@Z=0x0042D140", "??A?$deque@GV?$allocator@G@std@@@std@@QAEAAGI@Z=0x0042D140",
+ "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90", "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
  "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
  "?append@ReplayInputSinkView@th105@@QAEXG@Z=0x0042B270",
 ]
@@ -28418,12 +28458,12 @@ notes = "Complete48-byte shared NetworkInputEndpoint7C constructor with CInputMa
 [[units.exact-first-network-input-constructor.functions]]
 address = "0x0044D8F0"
 symbol_base = "??0NetworkInputEndpoint7C@th105@@QAE@XZ"
-rel32_targets = ["??0CInputManager@@QAE@XZ=0x00409CF0", "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80"]
+rel32_targets = ["??0CInputManager@@QAE@XZ=0x00409CF0", "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80", "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80"]
 
 [[units.exact-first-network-input-constructor.functions]]
 address = "0x0043BEA0"
 symbol_base = "??1NetworkInputEndpoint7C@th105@@QAE@XZ"
-rel32_targets = ["??1CInputManager@@UAE@XZ=0x00409D50", "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80"]
+rel32_targets = ["??1CInputManager@@UAE@XZ=0x00409D50", "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80", "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80"]
 
 [units.exact-first-profile-defaults]
 kind = "probe"
@@ -28557,7 +28597,7 @@ symbol_base = "?prepare_title_match_mode@th105@@YAXHH@Z"
 rel32_targets = [
  "?get_active_source@CInputManagerCluster@@QBECXZ=0x0040A4E0",
  "??A?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@QAEAAVCInputManagerEx@@I@Z=0x0043B300",
- "?bind_result_input@NetworkSessionResultView@th105@@QAEXPAVCInputManager@@PAUPlayerSlotRecord@2@@Z=0x0043B410",
+ "?bind_result_input@CNetworkBase@th105@@QAEXPAVCInputManager@@PAUPlayerSlotRecord@2@@Z=0x0043B410",
  "?start_async_engine_scene_load@th105@@YAEH@Z=0x0043B840",
 ]
 dir32_targets = [
@@ -32598,7 +32638,7 @@ symbol_base = "??1CSprite@@UAE@XZ"
 [[units.gpt-web-network-base-constructor-runtime.functions]]
 address = "0x0043BE90"
 symbol_base = "??1InputPacket24@th105@@QAE@XZ"
-rel32_targets = ["?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80"]
+rel32_targets = ["?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80", "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80"]
 
 [units.exact-first-sprite-primary-render]
 kind = "probe"
@@ -32648,13 +32688,13 @@ rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?update@Me
 
 [[units.gpt-web-network-primary-packet-continuation.functions]]
 address = "0x0044E6D0"
-symbol_base = "?import_ack_info_tail@CNetworkClientPacketContinuationView@th105@@QAEXPBUNetworkStateRecord4C@2@@Z"
+symbol_base = "?import_setup@CNetworkClient@th105@@UAEXPBUMatchSetup@2@@Z"
 rel32_targets = ["?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30", "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40"]
 
 [[units.gpt-web-network-primary-packet-continuation.functions]]
 address = "0x0044F9A0"
-symbol_base = "?publish_input_frame@CNetworkServerInputPublishView@th105@@UAEXXZ"
-rel32_targets = ["?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30", "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40", "?send_server@NetworkWinsockSendClientView@th105@@QAEXIPBXIIPAI@Z=0x00416B60", "?push_front@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042A4B0", "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90"]
+symbol_base = "?publish_input@CNetworkServer@th105@@UAEXXZ"
+rel32_targets = ["?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30", "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40", "?send_server@NetworkWinsockSendClientView@th105@@QAEXIPBXIIPAI@Z=0x00416B60", "?push_front@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042A4B0", "?push_front@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042A4B0", "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90", "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90"]
 
 [units.exact-first-profile-character-preview]
 kind = "probe"
@@ -32957,25 +32997,31 @@ notes = "Network request replay/ACK dispatch44E460; complete native body and rea
 
 [[units.exact-first-network-replay-request-dispatch.functions]]
 address = "0x0044E460"
-symbol_base = "?dispatch@DispatchOwner@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z"
+symbol_base = "?dispatch_replay_request@CNetworkBase@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z"
 rel32_targets = [
  "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
  "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
  "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
  "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
  "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
- "?send@DispatchSend@th105@@QAEXIPBXIHPAI@Z=0x00416B60",
+ "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
+ "?send_server@NetworkWinsockSendClientView@th105@@QAEXIPBXIIPAI@Z=0x00416B60",
  "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140",
+ "??A?$deque@GV?$allocator@G@std@@@std@@QAEAAGI@Z=0x0042D140",
  "?push_front@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042A4B0",
+ "?push_front@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042A4B0",
  "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+ "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
  "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
- "__ehhandler$?dispatch@DispatchOwner@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z=__ehhandler$?dispatch_secondary_request@CNetworkClientReplayDispatchView@th105@@QAEXIPBUNetworkRequestReplay10@2@@Z",
+ "__ehhandler$?dispatch_replay_request@CNetworkBase@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z=__ehhandler$?dispatch_secondary_request@CNetworkClientReplayDispatchView@th105@@QAEXIPBUNetworkRequestReplay10@2@@Z",
  "??_7NetworkAckInfoPacket40@th105@@6B@=??_7NetworkAckInfoPacket40@th105@@6B@",
  "??_7ReplayPacket28@th105@@6B@=??_7NetworkReplayPacket28@th105@@6B@",
  "??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+ "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
  "??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
+ "??0?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ",
  "___security_cookie=___security_cookie",
 ]
 
@@ -33546,7 +33592,7 @@ notes = "Canonical exact 573-byte client frame pacing body with the periodic cou
 
 [[units.exact-first-network-client-pacing.functions]]
 address = "0x0044EAD0"
-symbol_base = "?advance_frame@ClientPacingView@th105@@UAE_NXZ"
+symbol_base = "?advance_frame@CNetworkClient@th105@@UAE_NXZ"
 rel32_targets = [
  "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
  "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
@@ -33584,16 +33630,17 @@ notes = "Exact 399-byte client snapshot import callable. The scoped critical-sec
 
 [[units.exact-first-network-client-snapshot-import.functions]]
 address = "0x0044F200"
-symbol_base = "?import_snapshot@ClientImportView@th105@@UAEXPBVNetworkAckInfoPacket40@2@@Z"
+symbol_base = "?consume_ack_info@CNetworkClient@th105@@UAEXPBVNetworkAckInfoPacket40@2@@Z"
 rel32_targets = [
  "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
  "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
  "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
+ "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
  "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
  "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E50",
 ]
 dir32_targets = [
- "__ehhandler$?import_snapshot@ClientImportView@th105@@UAEXPBVNetworkAckInfoPacket40@2@@Z=__ehhandler$?import_snapshot@CNetworkClientSnapshotView@th105@@QAEXPBUNetworkClientWire40@2@@Z",
+ "__ehhandler$?consume_ack_info@CNetworkClient@th105@@UAEXPBVNetworkAckInfoPacket40@2@@Z=__ehhandler$?import_snapshot@CNetworkClientSnapshotView@th105@@QAEXPBUNetworkClientWire40@2@@Z",
  "___security_cookie=___security_cookie",
 ]
 

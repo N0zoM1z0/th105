@@ -23,10 +23,10 @@ void CBattleManagerArcade::finalize_arcade_round()
     MatchSetup *setup = get_match_setup();
     setup->sides[1].character_key_00 = character;
     if (setup->sides[0].character_key_00 == character)
-        setup->sides[1].fighter_option_05 =
-            setup->sides[0].fighter_option_05 == 0;
+        setup->sides[1].palette =
+            setup->sides[0].palette == 0;
     else
-        setup->sides[1].fighter_option_05 = 0;
+        setup->sides[1].palette = 0;
 
     if ((get_score_data()->flags_04 & 0x100) != 0) {
         if (setup->sides[0].character_key_00 == 6)
@@ -79,7 +79,7 @@ void CBattleManagerArcade::finalize_arcade_round()
 
 void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
 {
-    setup->sides[1].fighter_option_05 = 0;
+    setup->sides[1].palette = 0;
 
     std::deque<int> available;
     for (int character = 0; character < 13; ++character) {

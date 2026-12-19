@@ -1,3 +1,4 @@
+#include "network/NetworkOwners.hpp"
 #include "network/transport/NetworkWinsockSendClient.hpp"
 #include "ui/connect/ConnectConfigFile.hpp"
 #include "NetworkInputPacket.hpp"
@@ -10,16 +11,9 @@
 
 namespace th105 {
 
-class PacketSerializeView {
-public:
-    virtual unsigned int serialize(void *buffer);
-};
-
-
-
 struct ReplayPacketDequeOwner28 {
     unsigned char reserved_000[0x14];
-    std::deque<short> values_014;
+    std::deque<unsigned short> values_014;
 
     ~ReplayPacketDequeOwner28();
 };
@@ -27,7 +21,7 @@ struct ReplayPacketDequeOwner28 {
 
 class NetworkInputSinkView {
 public:
-    void flush_to(std::deque<short> *destination);
+    void flush_to(std::deque<unsigned short> *destination);
     void reset_locked();
     void append_replay_value(unsigned short value);
     void build_replay_filename(
@@ -41,40 +35,6 @@ public:
 extern "C" const char connect_config_file[];
 extern "C" const char connect_config_section[];
 extern "C" const char network_save_replay_key[] = "savereplay";
-
-class NetworkClientPacketOwnerView {
-public:
-    virtual ~NetworkClientPacketOwnerView();
-    int send_simple_packet(PacketSerializeView *packet, int option);
-    void pump_replay_request();
-    void flush_replay_values();
-    void save_replay_if_enabled();
-
-    char player0_name_004[0x20];
-    char player1_name_024[0x20];
-    unsigned char reserved_044[0x98];
-    CriticalSectionWrapper replay_critical;
-    unsigned char reserved_0f8[0x2bc];
-    NetworkWinsockSendClientView sender;
-    unsigned char packet_buffer[0x100];
-    NetworkInputSinkView *input_sink;
-    unsigned char expected_tag;
-    unsigned char reserved_6b9[3];
-    unsigned int replay_sequence;
-    unsigned int replay_metadata;
-    unsigned char reserved_6c4[4];
-    std::deque<short> replay_values;
-};
-
-class ConnectSessionRuntimeView {
-public:
-    void apply_profile(const char *profile, unsigned char side);
-
-    unsigned char reserved_000[4];
-    char profile_004[0x20];
-    unsigned char reserved_024[0x384];
-    unsigned char side_3a8;
-};
 
 class NetworkReplayBufferView {
 public:
@@ -113,7 +73,7 @@ struct ReplayDecoded256 {
     unsigned int metadata;
     unsigned char tag;
     unsigned char count_009;
-    short values_00a[123];
+    unsigned short values_00a[123];
 };
 
 extern "C" void __cdecl decompress_network_replay(
@@ -161,7 +121,7 @@ void InputPacket24::parse(const unsigned char *input)
     if (count >= 100)
         return;
     for (unsigned char index = 0; index < count; ++index) {
-        values_010.push_back(*reinterpret_cast<const short *>(input));
+        values_010.push_back(*reinterpret_cast<const unsigned short *>(input));
         input += 2;
     }
 }
@@ -178,7 +138,7 @@ unsigned int InputPacket24::serialize(void *buffer)
         unsigned int index = 0;
         if (values_010.size() > 0) {
             do {
-                const short &value = values_010[index];
+                const unsigned short &value = values_010[index];
                 memcpy(output, &value, sizeof(value));
                 output += 2;
                 ++index;
@@ -198,9 +158,9 @@ unsigned int ReplayPacket28::serialize(void *buffer)
     decoded.sequence = sequence_008;
     decoded.metadata = metadata;
     decoded.tag = tag_010;
-    const std::deque<short> &values = values_014;
+    const std::deque<unsigned short> &values = values_014;
     decoded.count_009 = static_cast<unsigned char>(values.size());
-    short *value = decoded.values_00a;
+    unsigned short *value = decoded.values_00a;
     unsigned int index = 0;
     if (values.size() > 0) {
         do {
@@ -229,7 +189,7 @@ void ReplayPacket28::parse(const unsigned char *input)
     metadata = decoded.metadata;
     tag_010 = decoded.tag;
     unsigned char count = decoded.count_009;
-    const short *value = decoded.values_00a;
+    const unsigned short *value = decoded.values_00a;
     values_014.clear();
     if (count > 100) {
         sequence_008 = 0;
@@ -243,34 +203,35 @@ void ReplayPacket28::parse(const unsigned char *input)
     }
 }
 
-int NetworkClientPacketOwnerView::send_simple_packet(
-    PacketSerializeView *packet, int option)
+int CNetworkClient::send_simple_packet(
+    NetworkPacketBase8 *packet, int option)
 {
-    return sender.send_client(
+    return sender().send_client(
         packet_buffer,
         packet->serialize(packet_buffer),
         option,
         0);
 }
 
-void NetworkClientPacketOwnerView::flush_replay_values()
+void CNetworkBase::flush_replay_values()
 {
-    if (input_sink != 0) {
-        CriticalSectionWrapper *lock = &replay_critical;
+    if (replay_storage != 0) {
+        CriticalSectionWrapper *lock = &input_lock;
         lock->enter();
-        input_sink->flush_to(&replay_values);
+        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->flush_to(&replay_values);
         lock->leave();
     }
 }
 
-void NetworkClientPacketOwnerView::pump_replay_request()
+// A watcher asks the server for more replay frames every fourth frame.
+void CNetworkClient::pump_replay_request()
 {
     if (++g_replay_request_poll_counter % 4 == 0) {
         NetworkRequestReplay10 packet;
-        packet.tag_00c = expected_tag;
+        packet.tag_00c = ack_sequence;
         packet.value_008 = replay_sequence;
         NetworkPacketBase8 *request = &packet;
-        sender.send_client(
+        sender().send_client(
             packet_buffer,
             request->serialize(packet_buffer),
             0x20,
@@ -278,32 +239,31 @@ void NetworkClientPacketOwnerView::pump_replay_request()
     }
 }
 
-void NetworkClientPacketOwnerView::save_replay_if_enabled()
+void CNetworkBase::save_replay_if_enabled()
 {
     char path[260];
     if (g_connect_config_ini.has_file(connect_config_file) &&
         g_connect_config_ini.read_uint(
             connect_config_section, network_save_replay_key)) {
-        ScopedNetworkCriticalSection scope(&replay_critical);
-        input_sink->reset_locked();
-        for (std::deque<short>::iterator it = replay_values.begin();
+        ScopedNetworkCriticalSection scope(&input_lock);
+        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->reset_locked();
+        for (std::deque<unsigned short>::iterator it = replay_values.begin();
              it != replay_values.end();
              ++it) {
-            input_sink->append_replay_value(
+            reinterpret_cast<NetworkInputSinkView *>(replay_storage)->append_replay_value(
                 static_cast<unsigned short>(*it));
         }
-        input_sink->build_replay_filename(
-            path, player0_name_004, player1_name_024);
-        input_sink->save_replay(path);
-        input_sink->reset_locked();
+        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->build_replay_filename(
+            path, profile.names[0], profile.names[1]);
+        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->save_replay(path);
+        reinterpret_cast<NetworkInputSinkView *>(replay_storage)->reset_locked();
     }
 }
 
-void ConnectSessionRuntimeView::apply_profile(
-    const char *profile, unsigned char side)
+void CNetworkBase::apply_profile(const char *name, unsigned char option)
 {
-    strcpy_s(profile_004, sizeof(profile_004), profile);
-    side_3a8 = side;
+    strcpy_s(profile.names[0], sizeof(profile.names[0]), name);
+    option_flag = option;
 }
 
 void NetworkReplayStateView::reset_locked()
@@ -320,12 +280,7 @@ typedef char ReplayPacketDequeOwner28_size[
     sizeof(ReplayPacketDequeOwner28) == 0x28 ? 1 : -1];
 typedef char ReplayDecoded256_size[
     sizeof(ReplayDecoded256) == 0x100 ? 1 : -1];
-typedef char NetworkClientPacketOwnerView_replay_offset[
-    offsetof(NetworkClientPacketOwnerView, replay_values) == 0x6c8 ? 1 : -1];
 typedef char NetworkReplayStateView_critical_offset[
     offsetof(NetworkReplayStateView, critical_124) == 0x124 ? 1 : -1];
 
 } // namespace th105
-
-typedef char NetworkClientPacketSenderOffset[offsetof(th105::NetworkClientPacketOwnerView,sender)==0x3b4?1:-1];
-typedef char NetworkClientPacketBufferOffset[offsetof(th105::NetworkClientPacketOwnerView,packet_buffer)==0x5b4?1:-1];

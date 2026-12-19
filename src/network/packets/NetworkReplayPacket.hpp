@@ -14,7 +14,7 @@ public:
     unsigned int metadata;
     unsigned char tag_010;
     unsigned char reserved_011[3];
-    std::deque<short> values_014;
+    std::deque<unsigned short> values_014;
 };
 
 } // namespace th105

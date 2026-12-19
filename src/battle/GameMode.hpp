@@ -21,8 +21,8 @@ enum GameMode {
 struct MatchSetup {
     struct Side {
         int character_key_00;
-        unsigned char fighter_option_04;
-        unsigned char fighter_option_05;
+        unsigned char player_index;
+        unsigned char palette;
         unsigned char fighter_category_06;
         unsigned char unknown_07;
         std::deque<unsigned short> deck;

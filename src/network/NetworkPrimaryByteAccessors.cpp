@@ -1,64 +1,35 @@
-#include <stddef.h>
+#include "NetworkOwners.hpp"
 
 namespace th105 {
 
-// Pointer-only field prefixes. RTTI fixes the owning primary vtables, not
-// unique source class names or a complete allocation declaration.
-struct NetworkServerByteView {
-    unsigned char reserved_000[0x78];
-    signed char state_078;
-    unsigned char reserved_079[7];
-    signed char byte_080;
-
-    void set_state(signed char value);
-    int state() const;
-    signed char read_byte_80() const;
-};
-
-struct NetworkClientByteView {
-    unsigned char reserved_000[0x6c];
-    signed char state_06c;
-    unsigned char reserved_06d[0x14];
-    signed char byte_081;
-
-    void set_state(signed char value);
-    int state() const;
-    signed char read_byte_81() const;
-};
-
-void NetworkServerByteView::set_state(signed char value)
+void CNetworkServer::set_peer_scene(signed char scene)
 {
-    state_078 = value;
+    scene_packets[1].scene = scene;
 }
 
-int NetworkServerByteView::state() const
+int CNetworkServer::peer_scene() const
 {
-    return state_078;
+    return scene_packets[1].scene;
 }
 
-signed char NetworkServerByteView::read_byte_80() const
+signed char CNetworkServer::current_delay() const
 {
-    return byte_080;
+    return adaptive_delay;
 }
 
-void NetworkClientByteView::set_state(signed char value)
+void CNetworkClient::set_peer_scene(signed char scene)
 {
-    state_06c = value;
+    scene_packets[0].scene = scene;
 }
 
-int NetworkClientByteView::state() const
+int CNetworkClient::peer_scene() const
 {
-    return state_06c;
+    return scene_packets[0].scene;
 }
 
-signed char NetworkClientByteView::read_byte_81() const
+signed char CNetworkClient::current_delay() const
 {
-    return byte_081;
+    return delay;
 }
-
-typedef char ServerStateOffset[offsetof(NetworkServerByteView, state_078) == 0x78 ? 1 : -1];
-typedef char ServerByteOffset[offsetof(NetworkServerByteView, byte_080) == 0x80 ? 1 : -1];
-typedef char ClientStateOffset[offsetof(NetworkClientByteView, state_06c) == 0x6c ? 1 : -1];
-typedef char ClientByteOffset[offsetof(NetworkClientByteView, byte_081) == 0x81 ? 1 : -1];
 
 } // namespace th105

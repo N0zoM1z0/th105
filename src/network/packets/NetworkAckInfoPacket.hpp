@@ -12,13 +12,14 @@ public:
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *input);
 
-    unsigned char value_008[2];
-    unsigned char status_00a[2];
-    std::deque<short> values_00c[2];
-    unsigned char peer_034[2];
-    unsigned char tail_036;
-    unsigned char tail_037;
-    unsigned int tail_038;
+    // Each side's MatchSetup entries, then the stage, music and seed.
+    unsigned char character_keys[2];
+    unsigned char palettes[2];
+    std::deque<unsigned short> decks[2];
+    unsigned char combo_buttons[2];
+    signed char stage;
+    signed char bgm_id;
+    unsigned int seed;
     unsigned char sequence;
     unsigned char reserved_03d[3];
 };

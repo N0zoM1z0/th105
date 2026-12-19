@@ -40,7 +40,7 @@ typedef char NetworkPeerIndex0C_size[
     sizeof(NetworkPeerIndex0C) == 0x0c ? 1 : -1];
 typedef char NetworkPendingTreeSize[sizeof(NetworkPendingTree0C)==0x0c?1:-1];
 typedef char NetworkWinsockState314CtorView_size[
-    sizeof(NetworkWinsockState314CtorView) == 0x314 ? 1 : -1];
+    sizeof(NetworkWinsockState314CtorView) == 0x200 ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_heap_offset[
     offsetof(NetworkWinsockState314CtorView, heap_buffer) == 0x78 ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_records_offset[

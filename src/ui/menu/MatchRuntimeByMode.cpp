@@ -32,18 +32,18 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
     const GameMode mode = g_game_mode;
     const unsigned char one = 1;
 
-    g_match_setup.sides[0].fighter_option_04 = 0;
-    g_match_setup.sides[1].fighter_option_04 = one;
+    g_match_setup.sides[0].player_index = 0;
+    g_match_setup.sides[1].player_index = one;
     g_match_setup.sides[0].fighter_category_06 = one;
     g_match_setup.sides[1].fighter_category_06 =
         mode == GAME_MODE_PRACTICE ? 3 : 1;
 
     const int deck_index = g_match_setup.sides[0].character_key_00;
     if (deck_index == g_match_setup.sides[1].character_key_00 &&
-        g_match_setup.sides[0].fighter_option_05 == g_match_setup.sides[1].fighter_option_05) {
-        g_match_setup.sides[1].fighter_option_05 =
+        g_match_setup.sides[0].palette == g_match_setup.sides[1].palette) {
+        g_match_setup.sides[1].palette =
             static_cast<unsigned char>(
-                one - g_match_setup.sides[0].fighter_option_05);
+                one - g_match_setup.sides[0].palette);
     }
 
     switch (mode) {

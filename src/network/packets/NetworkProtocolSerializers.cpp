@@ -7,13 +7,13 @@ unsigned int ScenePacket0C::serialize(void *buffer)
 {
     unsigned char *out = static_cast<unsigned char *>(buffer);
     out[0] = 1;
-    out[1] = payload[0];
+    out[1] = scene;
     return 2;
 }
 
 void ScenePacket0C::parse(const unsigned char *in)
 {
-    payload[0] = in[1];
+    scene = in[1];
 }
 
 unsigned int SceneAckPacket0C::serialize(void *buffer)

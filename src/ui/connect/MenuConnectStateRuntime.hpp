@@ -12,6 +12,8 @@
 
 namespace th105 {
 
+struct CNetworkBase;
+
 extern "C" CInputManager *g_active_menu_input;
 extern "C" void __cdecl clear_network_session();
 void close_config_menu();
@@ -52,7 +54,6 @@ struct ConnectStatusRuntimeView {
 };
 
 struct ConnectSessionRuntimeView {
-    void apply_profile(const char *source, unsigned char flag);
     unsigned char reserved_00[0x3B4];
     ConnectStatusRuntimeView status_3b4;
 };
@@ -60,8 +61,8 @@ struct ConnectSessionRuntimeView {
 typedef char ConnectSessionRuntimeView_status_offset_must_be_0x3b4[
     offsetof(ConnectSessionRuntimeView, status_3b4) == 0x3B4 ? 1 : -1];
 
-ConnectSessionRuntimeView *__cdecl create_connect_session();
-ConnectSessionRuntimeView *__cdecl create_connect_client();
+CNetworkBase *__cdecl create_connect_session();
+CNetworkBase *__cdecl create_connect_client();
 ConnectKey16 __cdecl get_connect_key();
 
 class CMenuConnectStateRuntimeView : public Menu {

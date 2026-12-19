@@ -6,13 +6,13 @@ namespace th105 {
 CNetworkBase::CNetworkBase()
     : texture(0)
 {
-    state_3a4 = 0;
-    state_3ac = 0;
-    queue_pair.slots[0].input_01c = input_records;
-    queue_pair.slots[1].input_01c = input_records + 8;
-    queue_pair.slots[0].side = 0;
-    queue_pair.slots[1].side = 1;
-    score_value = get_score_data()->flags_04;
+    peer_joined = 0;
+    option_bits = 0;
+    setup.sides[0].transition_link = &links[0];
+    setup.sides[1].transition_link = &links[1];
+    setup.sides[0].player_index = 0;
+    setup.sides[1].player_index = 1;
+    score_flags = get_score_data()->flags_04;
 }
 
 } // namespace th105

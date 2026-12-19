@@ -1,4 +1,5 @@
 #include "MenuConnectStateRuntime.hpp"
+#include "network/NetworkOwners.hpp"
 #include "input/Input.hpp"
 #include "input/InputCluster.hpp"
 
@@ -41,7 +42,7 @@ bool CMenuConnectStateRuntimeView::finalize_state()
         reinterpret_cast<unsigned char *>(get_player_slot_record(0));
     MenuString *profile_path =
         reinterpret_cast<MenuString *>(slot + 0xB4);
-    reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
+    static_cast<CNetworkBase *>(field<void *>(0x04))
         ->apply_profile(
             profile_path->c_str(), field<unsigned char>(0x3B9));
 

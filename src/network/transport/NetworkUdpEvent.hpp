@@ -11,9 +11,7 @@ public:
         const unsigned char *payload, int size, void **reply,
         unsigned short *reply_size);
     virtual void on_peer_removed(unsigned slot);
-private:
-    int state_04;
 };
 
 typedef char NetworkUdpEventInterfaceSize[
-    sizeof(INetworkUDPEventProc) == 8 ? 1 : -1];
+    sizeof(INetworkUDPEventProc) == 4 ? 1 : -1];

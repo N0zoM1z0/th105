@@ -55,7 +55,9 @@ public:
     NetworkCriticalSectionCtorView critical_0e0;
     NetworkPeerIndex0C peer_index;
     std::vector<NetworkSendRecord20CtorView> records;
-    unsigned char reserved_118[8];
+    unsigned int active_count;
+    // A watcher relays to at most this many peers.
+    int peer_limit;
     NetworkCriticalSectionCtorView critical_120;
     NetworkThreadHandleCtorView worker_13c;
     unsigned char reserved_144[8];
@@ -65,7 +67,6 @@ public:
     NetworkUdpPacketHandleManager64 send_pool;
     void *event_1e0;
     NetworkCriticalSectionCtorView critical_1e4;
-    unsigned char reserved_200[0x114];
 };
 
 } // namespace th105

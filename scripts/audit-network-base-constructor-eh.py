@@ -14,12 +14,12 @@ UNIT='gpt-web-network-base-constructor-runtime'
 SPRITE_UNIT='gpt-web-ui-sprite-lifetime'
 OWNER='??0CNetworkBase@th105@@QAE@XZ'
 PACKET='??1InputPacket24@th105@@QAE@XZ'
-GROUP='??1NetworkQueuePair48@th105@@QAE@XZ'
-SLOT='??1NetworkQueueSlot20@th105@@QAE@XZ'
+GROUP='??1MatchSetup@th105@@QAE@XZ'
+SLOT='??1Side@MatchSetup@th105@@QAE@XZ'
 ARRAY='??_M@YGXPAXIHP6EX0@Z@Z'
 OFFSETS=[0,11,25,49,63,87,101,115,142,156]
-CALLS={'??1CriticalSectionWrapper@th105@@UAE@XZ':0x40ac10,PACKET:0x43be90,ARRAY:0x68a2a9,GROUP:0x43c380,'??1NetworkWinsockState314CtorView@th105@@UAE@XZ':0x412cc0,'??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ':0x448de0,'@__security_check_cookie@4':0x689d25,'___CxxFrameHandler3':0x6899e7}
-REFS=[(7,20,'??1CriticalSectionWrapper@th105@@UAE@XZ'),(21,20,PACKET),(26,6,'??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ'),(44,20,ARRAY),(59,20,'??1CriticalSectionWrapper@th105@@UAE@XZ'),(64,6,'??1NetworkInputEndpoint7C@th105@@QAE@XZ'),(82,20,ARRAY),(97,20,GROUP),(111,20,'??1CriticalSectionWrapper@th105@@UAE@XZ'),(116,6,'??1CSprite@@UAE@XZ'),(137,20,ARRAY),(152,20,'??1NetworkWinsockState314CtorView@th105@@UAE@XZ'),(166,20,'??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ'),(183,20,'@__security_check_cookie@4'),(188,6,'__ehfuncinfo$'+OWNER),(193,20,'___CxxFrameHandler3')]
+CALLS={'??1CriticalSectionWrapper@th105@@UAE@XZ':0x40ac10,PACKET:0x43be90,ARRAY:0x68a2a9,GROUP:0x43c380,'??1NetworkWinsockState314CtorView@th105@@UAE@XZ':0x412cc0,'??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ':0x448de0,'??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ':0x448de0,'@__security_check_cookie@4':0x689d25,'___CxxFrameHandler3':0x6899e7}
+REFS=[(7,20,'??1CriticalSectionWrapper@th105@@UAE@XZ'),(21,20,PACKET),(26,6,'??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ'),(44,20,ARRAY),(59,20,'??1CriticalSectionWrapper@th105@@UAE@XZ'),(64,6,'??1NetworkInputEndpoint7C@th105@@QAE@XZ'),(82,20,ARRAY),(97,20,GROUP),(111,20,'??1CriticalSectionWrapper@th105@@UAE@XZ'),(116,6,'??1CSprite@@UAE@XZ'),(137,20,ARRAY),(152,20,'??1NetworkWinsockState314CtorView@th105@@UAE@XZ'),(166,20,'??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ'),(183,20,'@__security_check_cookie@4'),(188,6,'__ehfuncinfo$'+OWNER),(193,20,'___CxxFrameHandler3')]
 def load(name,file):
     sp=importlib.util.spec_from_file_location(name,ROOT/'scripts'/file);m=importlib.util.module_from_spec(sp);sys.modules[name]=m;sp.loader.exec_module(m);return m
 EH=load('network_ctor_eh_sections','audit-select-constructor.py')
@@ -55,11 +55,11 @@ def audit(read=None):
         if tail and tail.mnemonic=='jmp':
             require(tail.size==5 and tail.bytes[0]==0xe9,'network EH exit is not original E9');to=tail.address+5+struct.unpack_from('<i',tail.bytes,1)[0];require(to in CALLS.values(),'network EH exit is not a named cleanup/runtime target');exits[tail.address]=to
         core.decode_closed_body(body,0x6ba400+lo,tail=bool(exits),external_exits=exits);decoded.append(dict(address=hex(0x6ba400+lo),size=hi-lo,instructions=len(ins)))
-    # The previously flattened owner+20C object has a real 19-byte helper.
+    # The MatchSetup at owner+20C has its real 19-byte destructor.
     require(r.symbol(GROUP).value==0 and r.section(GROUP).raw_size==19 and r.refs(GROUP,19)==[(1,6,SLOT),(14,20,ARRAY)],'network real queue-pair cleanup differs')
-    slot=c.coff_symbol_bytes(p,SLOT,0x43bf50,8,{'?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ':0x420a80},known);require(len(slot)==8 and slot==read(0x43bf50,8),'network actual queue-slot cleanup differs')
+    slot=c.coff_symbol_bytes(p,SLOT,0x43bf50,8,{'?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ':0x420a80},known);require(len(slot)==8 and slot==read(0x43bf50,8),'network actual queue-slot cleanup differs')
     group=c.coff_symbol_bytes(p,GROUP,0x43c380,19,{ARRAY:0x68a2a9},known|{SLOT:(0x43bf50,slot,frozenset({0}),'address')});require(group[5:14]==bytes.fromhex('6a026a2083c10851e8'),'network group count2/stride32/member8 differs');core.decode_closed_body(group,0x43c380)
-    packet=c.coff_symbol_bytes(p,PACKET,0x43be90,8,{'?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ':0x420a80},known);require(r.section(PACKET).raw_size==8 and len(packet)==8,'network entire implicit packet cleanup differs');core.decode_closed_body(packet,0x43be90,tail=True,external_exits={0x43be93:0x420a80})
+    packet=c.coff_symbol_bytes(p,PACKET,0x43be90,8,{'?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ':0x420a80},known);require(r.section(PACKET).raw_size==8 and len(packet)==8,'network entire implicit packet cleanup differs');core.decode_closed_body(packet,0x43be90,tail=True,external_exits={0x43be93:0x420a80})
     sprite={}
     for sf in su['functions']:
         at=int(sf['address'],0);size=16 if at==0x40ada0 else 7;require(at in [0x40ada0,0x40ad50],'unexpected sprite lifetime selection');b=c.coff_symbol_bytes(sp,sf['symbol_base'],at,size,{},known,dict(x.rsplit('=',1)for x in sf.get('dir32_targets',[])));require(len(b)==size and b==read(at,size),'network natural sprite callback differs');sprite[sf['address']]=digest(b)

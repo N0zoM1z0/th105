@@ -11,9 +11,9 @@ public:
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *input);
     unsigned int sequence_008;
-    unsigned char tag_00c;
+    signed char tag_00c;
     unsigned char reserved_00d[3];
-    std::deque<short> values_010;
+    std::deque<unsigned short> values_010;
 };
 
 } // namespace th105

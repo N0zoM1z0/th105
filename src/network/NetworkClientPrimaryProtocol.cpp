@@ -4,7 +4,7 @@
 #include "NetworkInputDelayQueue.hpp"
 #include "../engine/CriticalSectionWrapper.hpp"
 #include "network/packets/NetworkInputPacket.hpp"
-#include "NetworkBaseMembers.hpp"
+#include "NetworkOwners.hpp"
 
 #include <stddef.h>
 
@@ -12,30 +12,9 @@ template short &std::deque<short>::front();
 
 namespace th105 {
 
-struct CNetworkClientPrimaryProtocolView {
-    unsigned char send_state_ready();
-    bool send_if_needed();
-    int send_delay(unsigned char value);
-
-    unsigned char reserved_000[0x48];
-    CriticalSectionWrapper critical_048;
-    ScenePacket0C packet_064;
-    ScenePacket0C packet_070;
-    unsigned char reserved_07c[4];
-    unsigned char reserved_080;
-    unsigned char delay_081;
-    unsigned char reserved_082[0x0e];
-    InputPacket24 input_packet;
-    unsigned char reserved_0b4[0x2f3];
-    unsigned char pending_3a7;
-    unsigned char reserved_3a8[0x0c];
-    NetworkWinsockSendClientView send;
-    unsigned char buffer_5b4[0x50];
-};
-
-unsigned char CNetworkClientPrimaryProtocolView::send_state_ready()
+unsigned char CNetworkClient::disconnected()
 {
-    int state = reinterpret_cast<NetworkSendStateView *>(&send)->status();
+    int state = reinterpret_cast<NetworkSendStateView *>(&socket_3b4)->status();
     if (state == 0)
         return false;
     if (state == 2)
@@ -43,32 +22,33 @@ unsigned char CNetworkClientPrimaryProtocolView::send_state_ready()
     return state != 3;
 }
 
-bool CNetworkClientPrimaryProtocolView::send_if_needed()
+// Keep sending the last input until the server's terminate packet arrives.
+unsigned char CNetworkClient::finish_session()
 {
-    CriticalSectionWrapper *critical = &critical_048;
+    CriticalSectionWrapper *critical = &packet_lock;
     critical->enter();
-    const unsigned char pending = pending_3a7;
+    const unsigned char pending = terminated;
     critical->leave();
     if (pending)
         return true;
 
     critical->enter();
     NetworkPacketBase8 *packet = &input_packet;
-    unsigned char *buffer = buffer_5b4;
-    send.send_client(
+    unsigned char *buffer = packet_buffer;
+    sender().send_client(
         buffer, packet->serialize(buffer), 0x50, &packet->result_004.value);
     critical->leave();
     return false;
 }
 
-int CNetworkClientPrimaryProtocolView::send_delay(unsigned char value)
+int CNetworkClient::send_delay(unsigned char value)
 {
-    delay_081 = value;
+    delay = value;
     NetworkDelayPacket12 packet;
     NetworkDelayPacket12 *request = &packet;
     request->delay = value;
-    return send.send_client(
-        buffer_5b4, request->serialize(buffer_5b4), 0, 0);
+    return sender().send_client(
+        packet_buffer, request->serialize(packet_buffer), 0, 0);
 }
 
 void NetworkInputDelayQueueView::advance_delay_queue()
@@ -88,13 +68,5 @@ void NetworkInputDelayQueueView::advance_delay_queue()
 }
 
 typedef char NetworkDelayPacket12_size[sizeof(NetworkDelayPacket12) == 0x0c ? 1 : -1];
-typedef char ClientCriticalOff[
-    offsetof(CNetworkClientPrimaryProtocolView, critical_048) == 0x48 ? 1 : -1];
-typedef char ClientDelayOff[
-    offsetof(CNetworkClientPrimaryProtocolView, delay_081) == 0x81 ? 1 : -1];
-typedef char ClientSendOff[
-    offsetof(CNetworkClientPrimaryProtocolView, send) == 0x3b4 ? 1 : -1];
-typedef char ClientBufferOff[
-    offsetof(CNetworkClientPrimaryProtocolView, buffer_5b4) == 0x5b4 ? 1 : -1];
 
 } // namespace th105

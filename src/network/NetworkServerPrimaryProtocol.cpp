@@ -1,68 +1,43 @@
+#include "NetworkOwners.hpp"
 #include "network/packets/NetworkSimplePackets.hpp"
 #include "network/transport/NetworkSendState.hpp"
 #include "network/transport/NetworkWinsockPeerRemoval.hpp"
 #include "network/transport/NetworkWinsockSendClient.hpp"
-#include "../engine/CriticalSectionWrapper.hpp"
-#include "network/packets/NetworkInputPacket.hpp"
-
-#include <stddef.h>
 
 namespace th105 {
 
-class NetworkGenericPacket8 {
-public:
-    virtual unsigned int serialize(void *buffer);
-    unsigned int result_004;
-};
-
-struct CNetworkServerPrimaryProtocolView {
-    bool flush_send_state();
-    void send_packet(
-        unsigned int channel,
-        NetworkGenericPacket8 *packet,
-        int option);
-    unsigned char send_state_or_terminate();
-
-    unsigned char reserved_000[0x48];
-    CriticalSectionWrapper critical_048;
-    unsigned char reserved_064[0x2c];
-    InputPacket24 input_packet;
-    unsigned char reserved_0b4[0x300];
-    NetworkWinsockSendClientView send;
-    unsigned char buffer_5b4[0x134];
-    unsigned int last_sequence;
-};
-
-bool CNetworkServerPrimaryProtocolView::flush_send_state()
+unsigned char CNetworkServer::disconnected()
 {
-    if (reinterpret_cast<NetworkSendStateView *>(&send)->check(0)) {
-        reinterpret_cast<NetworkWinsockPeerRemovalView *>(&send)->remove_peer(0);
+    if (reinterpret_cast<NetworkSendStateView *>(&socket_3b4)->check(0)) {
+        reinterpret_cast<NetworkWinsockPeerRemovalView *>(&socket_3b4)->remove_peer(0);
         return true;
     }
     return false;
 }
 
-void CNetworkServerPrimaryProtocolView::send_packet(
+void CNetworkServer::send_packet(
     unsigned int channel,
-    NetworkGenericPacket8 *packet,
+    NetworkPacketBase8 *packet,
     int option)
 {
-    send.send_server(
+    sender().send_server(
         channel,
-        buffer_5b4,
-        packet->serialize(buffer_5b4),
+        packet_buffer,
+        packet->serialize(packet_buffer),
         option,
-        &packet->result_004);
+        &packet->result_004.value);
 }
 
-unsigned char CNetworkServerPrimaryProtocolView::send_state_or_terminate()
+// Resend input until the client has acknowledged all of it, then send the
+// terminate packet until the client answers with its own.
+unsigned char CNetworkServer::finish_session()
 {
-    CriticalSectionWrapper *critical = &critical_048;
+    CriticalSectionWrapper *critical = &packet_lock;
     critical->enter();
-    unsigned char *buffer = buffer_5b4;
-    if (input_packet.sequence_008 != last_sequence) {
+    unsigned char *buffer = packet_buffer;
+    if (input_packet.sequence_008 != acked_sequence) {
         NetworkPacketBase8 *packet = &input_packet;
-        send.send_server(
+        sender().send_server(
             0,
             buffer,
             packet->serialize(buffer),
@@ -74,29 +49,15 @@ unsigned char CNetworkServerPrimaryProtocolView::send_state_or_terminate()
 
     NetworkTerminatePacket8 packet;
     NetworkTerminatePacket8 *request = &packet;
-    send.send_server(
+    sender().send_server(
         0,
         buffer,
         request->serialize(buffer),
         0x50,
         &request->result_004.value);
-    const unsigned char pending =
-        reinterpret_cast<unsigned char *>(this)[0x3a7];
+    const unsigned char pending = terminated;
     critical->leave();
     return pending;
 }
-
-typedef char NetworkTerminatePacket8_size[
-    sizeof(NetworkTerminatePacket8) == 0x08 ? 1 : -1];
-typedef char ServerCriticalOff[
-    offsetof(CNetworkServerPrimaryProtocolView, critical_048) == 0x48 ? 1 : -1];
-typedef char ServerPacketOff[
-    offsetof(CNetworkServerPrimaryProtocolView, input_packet) == 0x90 ? 1 : -1];
-typedef char ServerSendOff[
-    offsetof(CNetworkServerPrimaryProtocolView, send) == 0x3b4 ? 1 : -1];
-typedef char ServerBufferOff[
-    offsetof(CNetworkServerPrimaryProtocolView, buffer_5b4) == 0x5b4 ? 1 : -1];
-typedef char ServerLastOff[
-    offsetof(CNetworkServerPrimaryProtocolView, last_sequence) == 0x6e8 ? 1 : -1];
 
 } // namespace th105

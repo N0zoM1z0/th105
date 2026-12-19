@@ -21,18 +21,18 @@ struct NetworkInputSinkView {
     unsigned char reserved_108[0x1c];
     CriticalSectionWrapper lock_124;
 
-    void flush_to(std::deque<short> *destination);
+    void flush_to(std::deque<unsigned short> *destination);
 };
 
-void NetworkInputSinkView::flush_to(std::deque<short> *destination)
+void NetworkInputSinkView::flush_to(std::deque<unsigned short> *destination)
 {
     CriticalSectionScopeFlush scope(&lock_124);
 
     unsigned int index = destination->size();
-    while (index < reinterpret_cast<std::deque<short> *>(
+    while (index < reinterpret_cast<std::deque<unsigned short> *>(
                        &input_104->controls)->size()) {
         destination->push_back(
-            (*reinterpret_cast<std::deque<short> *>(
+            (*reinterpret_cast<std::deque<unsigned short> *>(
                 &input_104->controls))[index]);
         ++index;
     }

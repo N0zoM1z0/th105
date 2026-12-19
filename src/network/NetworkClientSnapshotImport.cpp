@@ -1,17 +1,10 @@
+#include "NetworkOwners.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
 #include "input/InputSelection.hpp"
 #include "network/packets/NetworkAckInfoPacket.hpp"
-#include <deque>
-#include <stddef.h>
+
 namespace th105 {
-struct NetworkImportPeer { unsigned char reserved[4]; unsigned char value_004; };
-struct ClientImportSlot {
-    unsigned int value_000;
-    unsigned char reserved_004, tag, reserved_006[2];
-    std::deque<short> queue;
-    NetworkImportPeer *peer;
-};
+
 class ScopedClientStateLock {
 public:
     explicit ScopedClientStateLock(CriticalSectionWrapper *lock) : lock_(lock) { lock_->enter(); }
@@ -19,64 +12,43 @@ public:
 private:
     CriticalSectionWrapper *lock_;
 };
-class ClientImportView {
-public:
-    virtual ~ClientImportView();
-    virtual void slot_04(); virtual void slot_08(); virtual void slot_0c();
-    virtual void slot_10(); virtual void slot_14();
-    virtual void import_snapshot(const NetworkAckInfoPacket40 *packet);
-    virtual void slot_1c(); virtual void slot_20(); virtual void slot_24();
-    virtual void slot_28(); virtual void set_state(unsigned char);
-    unsigned char reserved_004[0x20c];
-    unsigned char flag_210, flag_211, reserved_212[2];
-    ClientImportSlot slots_214[2];
-    unsigned int value_254;
-    unsigned char reserved_258[4];
-    CriticalSectionWrapper critical_25c;
-    unsigned char reserved_278[0x12d];
-    unsigned char pending_3a5;
-    unsigned char reserved_3a6[0x312];
-    unsigned char sequence_6b8;
-    unsigned char reserved_6b9[3];
-    unsigned int value_6bc, value_6c0;
-    unsigned char reserved_6c4[0x1c];
-    int mode_6e0;
-};
-typedef char ImportPacketExtent[sizeof(NetworkAckInfoPacket40)==0x40?1:-1];
-typedef char ImportLockOffset[offsetof(ClientImportView,critical_25c)==0x25c?1:-1];
-typedef char ImportModeOffset[offsetof(ClientImportView,mode_6e0)==0x6e0?1:-1];
-void ClientImportView::import_snapshot(const NetworkAckInfoPacket40 *packet)
+
+// A watcher takes both sides from each new ACK info; a player takes the
+// server's side and loads its own deck from the local profile.
+void CNetworkClient::consume_ack_info(const NetworkAckInfoPacket40 *packet)
 {
-    ScopedClientStateLock scope(&critical_25c);
-    if (mode_6e0 == 1) {
-        if (sequence_6b8 != packet->sequence) {
-            set_state(3);
-            sequence_6b8 = packet->sequence;
-            value_6bc = 0;
-            value_6c0 = 0;
+    ScopedClientStateLock scope(&setup_lock);
+    if (watching == 1) {
+        if (ack_sequence != packet->sequence) {
+            set_peer_scene(3);
+            ack_sequence = packet->sequence;
+            replay_sequence = 0;
+            replay_end = 0;
             for (int i = 0; i < 2; ++i) {
-                slots_214[i].value_000 = packet->value_008[i];
-                slots_214[i].tag = packet->status_00a[i];
-                slots_214[i].queue = packet->values_00c[i];
-                slots_214[i].peer->value_004 = packet->peer_034[i];
+                setup.sides[i].character_key_00 = packet->character_keys[i];
+                setup.sides[i].palette = packet->palettes[i];
+                setup.sides[i].deck = packet->decks[i];
+                setup.sides[i].transition_link->direct_combo_buttons =
+                    packet->combo_buttons[i];
             }
-            flag_210 = packet->tail_036;
-            flag_211 = packet->tail_037;
-            value_254 = packet->tail_038;
+            setup.stage = packet->stage;
+            setup.bgm_id = packet->bgm_id;
+            setup.seed_48 = packet->seed;
         }
     } else {
-        slots_214[0].value_000 = packet->value_008[0];
-        slots_214[0].tag = packet->status_00a[0];
-        slots_214[1].value_000 = packet->value_008[1];
-        slots_214[1].tag = packet->status_00a[1];
-        slots_214[0].queue = packet->values_00c[0];
-        slots_214[0].peer->value_004 = packet->peer_034[0];
-        reinterpret_cast<PlayerSlotRecord *>(get_player_slot_record(0))->copy_deck(
-            reinterpret_cast<std::deque<unsigned short> *>(&slots_214[1].queue), slots_214[1].value_000);
-        flag_210 = packet->tail_036;
-        flag_211 = packet->tail_037;
-        value_254 = packet->tail_038;
+        setup.sides[0].character_key_00 = packet->character_keys[0];
+        setup.sides[0].palette = packet->palettes[0];
+        setup.sides[1].character_key_00 = packet->character_keys[1];
+        setup.sides[1].palette = packet->palettes[1];
+        setup.sides[0].deck = packet->decks[0];
+        setup.sides[0].transition_link->direct_combo_buttons = packet->combo_buttons[0];
+        get_player_slot_record(0)->copy_deck(
+            &setup.sides[1].deck, setup.sides[1].character_key_00);
+        setup.stage = packet->stage;
+        setup.bgm_id = packet->bgm_id;
+        setup.seed_48 = packet->seed;
     }
-    pending_3a5 = 1;
+    export_pending = 1;
 }
-}
+
+} // namespace th105
