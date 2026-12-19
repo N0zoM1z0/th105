@@ -1343,7 +1343,7 @@ LINK_ALIASES = (
     *((view, '?selector_random_range@AnimationObjectBase@@QAEHHH@Z') for view in (  # 0x004351A0
         '?selector_random_range@ReimuRandomReceiverView@th105@@QAEHHH@Z',
     )),
-    *((view, '?set_global_pair@Environment@@QAEPAXMM@Z') for view in (  # 0x00434E10
+    *((view, '?Environment_set_background_offset@Environment@@QAEPAXMM@Z') for view in (  # 0x00434E10
     )),
     *((view, '?set_sprite_uv_size@AnimationObject@@QAEXMM@Z') for view in (  # 0x00435520
     )),

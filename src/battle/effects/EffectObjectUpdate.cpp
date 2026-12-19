@@ -11,8 +11,6 @@ extern int g_weather;
 extern short g_weather_timer;
 // Pointer-only EffectObject runtime view; never instantiated or allocated.
 
-struct EffectObjectMotionView { void set_components(float angle, float magnitude); };
-#define MOTION reinterpret_cast<EffectObjectMotionView *>(reinterpret_cast<unsigned char *>(this)+4)
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define RF(n) static_cast<float>(R(n))
 #define MT(n) (mt19937_next_u32() % (n##u))
@@ -550,7 +548,6 @@ void EffectObject::update_slot_28()
 }
 
 namespace th105 {
-#undef MOTION
 #undef KILL
 #undef FINISH
 #undef PAIRS

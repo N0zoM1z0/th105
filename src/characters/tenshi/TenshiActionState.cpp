@@ -1808,7 +1808,7 @@ case 740:
         field_828+=work_float_1;work_float_1=static_cast<float>(work_float_1-1.0);
         if(work_float_1<0.0f)work_float_1=0.0f;
         if(field_828>=800.0f)field_828=800.0f;
-        set_global_pair(0.0f,field_828);
+        set_background_offset(0.0f,field_828);
     }
     return;
 case 741:
@@ -1856,11 +1856,11 @@ case 750:
             terrain_y[4]=static_cast<float>(terrain_y[4]-1.0);terrain_y[5]=static_cast<float>(terrain_y[5]-1.0);
             terrain_y[6]=static_cast<float>(terrain_y[6]-1.0);terrain_y[7]=static_cast<float>(terrain_y[7]-1.0);
             field_828=terrain_y[0];if(field_828<0.0f)field_828=0.0f;
-            set_global_pair(0.0f,-field_828);
+            set_background_offset(0.0f,-field_828);
             if(terrain_y[0]<=0.0f) {
                 terrain_y[0]=0.0f;terrain_y[1]=0.0f;terrain_y[2]=0.0f;terrain_y[3]=0.0f;
                 terrain_y[4]=0.0f;terrain_y[5]=0.0f;terrain_y[6]=0.0f;terrain_y[7]=0.0f;
-                next_sequence_block();field_828=0.0f;set_global_pair(0.0f,-0.0f);work_short_0=0;return;
+                next_sequence_block();field_828=0.0f;set_background_offset(0.0f,-0.0f);work_short_0=0;return;
             }
         }
         if(work_short_0==120){start_scene_fade_out(0xffffffffu,90);play_bgm("data/bgm/st06.ogg");g_info_manager->publish_transition_effect_at(480.0f);}

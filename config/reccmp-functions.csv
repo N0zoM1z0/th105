@@ -276,7 +276,7 @@ try_dispatch_flagged_gate_actions_220_224,0x00493B40,function
 BattleCamera_force_center_y,0x004272B0,function
 BattleCamera_force_scale,0x004272D0,function
 BattleCamera_snap_to_target,0x004272F0,function
-set_global_pair,0x00434E10,function
+Environment_set_background_offset,0x00434E10,function
 force_camera_center_y,0x00476AD0,function
 character_key_to_name,0x0043BF80,function
 has_ui_selection_state_changed,0x0043B6E0,function

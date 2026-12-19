@@ -4990,7 +4990,7 @@ rel32_targets = [
   "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
-  "?set_global_pair@Environment@@QAEPAXMM@Z=0x00434E10",
+  "?set_background_offset@Environment@@QAEPAUBattleObjectManager@th105@@MM@Z=0x00434E10",
 ]
 dir32_targets = [
   "?g_battle_camera@th105@@3UBattleCamera@1@A=?g_battle_camera@th105@@3UBattleCamera@1@A",
@@ -5007,7 +5007,7 @@ notes = "TH105 1.06a BattleEnvironment helper family. Fourteen exact roster brid
 
 [[units.cross-v106a-event-subobject130.functions]]
 address = "0x00434E10"
-symbol_base = "set_global_pair"
+symbol_base = "set_background_offset"
 dir32_targets = [
   "?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
 ]
@@ -15460,7 +15460,7 @@ rel32_targets = [
   "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
   "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
   "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
-  "?set_global_pair@Environment@@QAEPAXMM@Z=0x00434E10",
+  "?set_background_offset@Environment@@QAEPAUBattleObjectManager@th105@@MM@Z=0x00434E10",
   "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
   "_play_bgm=0x0043CF80",
 ]
@@ -17031,9 +17031,9 @@ symbol_base = "?clear_effects_and_resources@?$CEffectManager@VCSelectObject@@@@U
 rel32_targets = [
   "?release_all_tracked_objects@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "_invalid_parameter_noinfo=0x0068A143",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "?_Xran@?$vector@IV?$allocator@I@std@@@std@@KAXXZ=0x0040C350",
-  "?erase_range@EffectResourceVectorEraseView@@QAE?AV?$_Vector_iterator@IV?$allocator@I@std@@@std@@V23@0@Z=0x0040C270",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70",
+  "?_Xran@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@KAXXZ=0x0040C350",
+  "?erase@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@2@V32@0@Z=0x0040C270",
 ]
 dir32_targets = [
   "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
@@ -17159,7 +17159,7 @@ rel32_targets = [
   "?_Tidy@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@IAEXXZ=0x00420A80",
   "?push_back@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAEXABUSecondaryAnimationPoint@th105@@@Z=0x004306D0",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?at@?$vector@IV?$allocator@I@std@@@std@@QAEAAII@Z=0x0040C100",
+  "?at@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@QAEAAUDesignTextureHandle@th105@@I@Z=0x0040C100",
   "?get_texture_size@TitleResourceManager@th105@@QAEXIPAI0@Z=0x00404E60",
   "??_U@YAPAXI@Z=0x00665B8A",
 ]
@@ -19548,7 +19548,7 @@ rel32_targets = [
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
   "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-  "?set_global_pair@Environment@@QAEPAXMM@Z=0x00434E10",
+  "?set_background_offset@Environment@@QAEPAUBattleObjectManager@th105@@MM@Z=0x00434E10",
   "?force_camera_center_x@Character@th105@@QAEDDM@Z=0x00476AB0",
   "?force_camera_center_y@Character@th105@@QAEDDM@Z=0x00476AD0",
   "?force_camera_scale@Character@th105@@QAEDDM@Z=0x00476AF0",
@@ -19891,8 +19891,8 @@ rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
   "??2@YAPAXI@Z=0x00689DCB",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
-  "?at@?$vector@IV?$allocator@I@std@@@std@@QAEAAII@Z=0x0040C100",
+  "?set_texture_options@CSpriteEx@@QAEXUDesignTextureHandle@th105@@HHHHHH@Z=0x00407160",
+  "?at@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@QAEAAUDesignTextureHandle@th105@@I@Z=0x0040C100",
   "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
 ]
 
@@ -20813,8 +20813,8 @@ notes = "Shared AnimationObject current-frame sprite application436760. Actual c
 address = "0x00436760"
 symbol_base = "AnimationObject_apply_current_frame"
 rel32_targets = [
-  "?at@?$vector@IV?$allocator@I@std@@@std@@QAEAAII@Z=0x0040C100",
-  "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
+  "?at@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@QAEAAUDesignTextureHandle@th105@@I@Z=0x0040C100",
+  "?set_texture_options@CSpriteEx@@QAEXUDesignTextureHandle@th105@@HHHHHH@Z=0x00407160",
   "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
   "?scale_xyz_pivots@CSpriteEx@@QAEXMMMMMM@Z=0x00434C10",
   "?rotate_xyz@CSpriteEx@@QAEXMMMMMM@Z=0x00407680",
@@ -25003,7 +25003,7 @@ rel32_targets = [
   "?set_sprite_uv_size@AnimationObject@@QAEXMM@Z=0x00435520",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
-  "?set_components@WeatherMotionView@th105@@QAEXMM@Z=0x00435160",
+  "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
 ]
 
 [units.exact-first-weather-effect-update.functions.switch_payload]
@@ -25138,7 +25138,7 @@ rel32_targets = [
     "?forward_hit_quantity@AttackObject@@QAEXHHFC@Z=0x0045C060",
     "?sin@@YAMM@Z=0x0063D3C0",
     "?square_float_value@th105@@YAMM@Z=0x00406580",
-    "?set_global_pair@Environment@@QAEPAXMM@Z=0x00434E10",
+    "?set_background_offset@Environment@@QAEPAUBattleObjectManager@th105@@MM@Z=0x00434E10",
     "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
     "_play_bgm=0x0043CF80",
     "?publish_transition_effect_at@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",

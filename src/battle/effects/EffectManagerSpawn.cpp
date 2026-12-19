@@ -1,5 +1,5 @@
 #include "EffectManager.hpp"
-#include "EffectSpawnObjectView.hpp"
+#include "EffectObjectHierarchy.hpp"
 
 
 template <typename ObjectType>
@@ -9,19 +9,15 @@ ObjectType *CEffectManager<ObjectType>::spawn_effect(
 {
     ObjectType *object =
         TObjectManagerBase<ObjectType, EffectObjectBase>::acquire_and_link_object();
-    th105::EffectSpawnObjectView *view = reinterpret_cast<th105::EffectSpawnObjectView *>(object);
-
-    view->spawn_context = spawn_context;
-    view->manager_anchor_130 =
-        reinterpret_cast<unsigned char *>(this) + 0x64;
-    view->action_tree =
-        reinterpret_cast<unsigned char *>(this) + 0x88;
-    view->set_effect_id_08(effect_id);
-    view->position_x = x;
-    view->position_y = y;
-    view->facing = facing;
-    view->render_layer = spawn_flag;
-    view->finalize_3c();
+    object->spawn_context = spawn_context;
+    object->texture_handles = &resources_64;
+    object->action_tree = &lookup;
+    object->set_action(effect_id);
+    object->position_x = x;
+    object->position_y = y;
+    object->facing = facing;
+    object->render_layer = spawn_flag;
+    object->initialize_effect_action();
     return object;
 }
 

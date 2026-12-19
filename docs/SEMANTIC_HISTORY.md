@@ -2438,3 +2438,35 @@ frames and queues a `ComboLabel` for each new bit of the fighter's
 
 Oracles: 43 affected units replay exact and the game's code is identical
 to the previous build.
+
+### Effect spawning, texture handles and the background offset — 2026-12-19
+
+`CEffectManager::spawn_effect` (both copies) wrote the new object through
+`EffectSpawnObjectView`; the fields are `EffectObjectBase`'s own:
+`texture_handles = &resources_64`, `action_tree = &lookup`,
+`spawn_context`, `position_x/y`, `facing`, `render_layer`, then the
+virtual `set_action` (slot 2) and `initialize_effect_action` (slot 15).
+The weather and effect "motion" views were `AnimationObjectBase::
+set_velocity_polar` on the +4 subobject. `Environment::set_global_pair`
+(0x00434E10) sets `BattleObjectManager::background_offset_x/y`; it is
+`set_background_offset` and returns the manager.
+
+The texture handle vectors hold `DesignTextureHandle`. The evidence: the
+character constructor allocates `std::vector<DesignTextureHandle>` for
+`texture_handles`; the one out-of-line `erase` the effect manager calls
+(0x0040C270) is that instantiation's, and VC8 inlines
+`vector<unsigned>::erase` but keeps the handle vector's out of line, so
+`clear_effects_and_resources` matches with `resources_64.clear()` and no
+noinline wrapper. The frame and auxiliary sprite readers match with a
+`DesignTextureHandle` local passed to the handle overload of
+`set_texture_options`. The two PAT loaders (`load_effect_resource`,
+`load_pat_data_and_palette_resources`) still reach the vector through
+offset casts as `vector<unsigned>`: spelled with the handle type their
+frames shift by four bytes, which `assign`'s fill value does not explain.
+They are the next thing to look at in this area, together with the
+loader living on `IEffectManager` instead of being a `CEffectManager<T>`
+member that ICF folds.
+
+Oracles: 428 affected units replay exact. In the game the effect manager
+clears and the two loaders change under LTCG with the vector
+instantiation.

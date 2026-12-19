@@ -166,7 +166,7 @@ unsigned char Iku::handle_character_event(int event_code)
         control_word_2 = 255;
         announce_weather(13);
         float_7b4 = 300.0f;
-        set_global_pair(0.0f, 300.0f);
+        set_background_offset(0.0f, 300.0f);
         return false;
     case 139:
         position_x = 1280.0f;
@@ -182,7 +182,7 @@ unsigned char Iku::handle_character_event(int event_code)
         control_word_2 = 255;
         announce_weather(13);
         float_7b4 = 300.0f;
-        set_global_pair(0.0f, 300.0f);
+        set_background_offset(0.0f, 300.0f);
         return false;
     }
     return true;

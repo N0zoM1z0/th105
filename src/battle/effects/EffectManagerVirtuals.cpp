@@ -5,19 +5,6 @@
 
 #include <list>
 
-// The shipped manager calls checked vector::erase out of line.
-class EffectResourceVectorEraseView : public std::vector<unsigned> {
-public:
-    __declspec(noinline) iterator erase_range(iterator first, iterator last);
-};
-
-EffectResourceVectorEraseView::iterator
-EffectResourceVectorEraseView::erase_range(iterator first, iterator last)
-{
-    return erase(first, last);
-}
-
-
 void EffectObjectBase::render_if_layer(signed char layer)
 {
     if (layer == render_layer)
@@ -98,9 +85,7 @@ void CEffectManager<ObjectType>::clear_effects_and_resources()
     TObjectManagerBase<ObjectType, EffectObjectBase>::release_all_tracked_objects();
     for (unsigned i = 0; i < resources_64.size(); ++i)
         th105::g_title_resource_manager.release_title_resource_handle(resources_64.at(i));
-    EffectResourceVectorEraseView &resources =
-        reinterpret_cast<EffectResourceVectorEraseView &>(resources_64);
-    resources.erase_range(resources.begin(), resources.end());
+    resources_64.clear();
 }
 
 

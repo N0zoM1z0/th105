@@ -10,7 +10,6 @@ float __cdecl lookup_orientation_sine(int);
 float __cdecl lookup_orientation_cosine(int);
 float __cdecl lookup_orientation_cosine_quantized_abs(float);
 float __cdecl lookup_orientation_sine_quantized_abs(float);
-struct WeatherMotionView { void set_components(float, float); };
 
 } // namespace th105
 
@@ -328,7 +327,7 @@ void WeatherEffectObject::update_slot_28()
         return;
     }
     case 121: {
-        reinterpret_cast<WeatherMotionView *>(reinterpret_cast<unsigned char *>(this)+4)->set_components(-10.0f,100.0f);
+        set_velocity_polar(-10.0f,100.0f);
         if (position_x > 1880.0) { --active; return; }
         position_x = velocity_x + position_x;
         position_y = velocity_y + position_y;

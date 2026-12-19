@@ -2,8 +2,10 @@
 
 // Shared native RTTI tag. ScenarioData places it at +4 over its first member,
 // while AnimationObject places it at +0x130 over its own state. It carries no
-// instance storage. Its methods announce the weather and publish a shared
-// pair on the battle object manager.
+// instance storage. Its methods announce the weather and move the stage
+// background.
+namespace th105 { struct BattleObjectManager; }
+
 class Environment {
 public:
     // 0x00434DE0: publish the stage and its music to the battle object
@@ -11,7 +13,8 @@ public:
     void set_stage_music(int stage, int value);
     void announce_weather(int value);
     void announce_weather_forecast(int event_id);
-    void *set_global_pair(float first, float second);
+    // 0x00434E10: offset the stage background (screen shake and the like).
+    th105::BattleObjectManager *set_background_offset(float x, float y);
     // 0x00435CE0: set the weather (14 picks one at random), announcing it
     // when publish is set.
     void set_weather(int mode, unsigned char publish);

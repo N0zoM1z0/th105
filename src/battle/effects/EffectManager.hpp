@@ -6,6 +6,7 @@
 #include <deque>
 #include <map>
 #include <vector>
+#include "engine/TextureHandleValue.hpp"
 
 
 class CSelectObject;
@@ -53,7 +54,7 @@ public:
     virtual void clear_effect_context(int context);
 
     // VC8 checked containers observed at +0x64, +0x74, and +0x88.
-    std::vector<unsigned> resources_64;
+    std::vector<th105::DesignTextureHandle> resources_64;
     EffectResourceDeque owned;
     EffectResourceMap lookup;
 };

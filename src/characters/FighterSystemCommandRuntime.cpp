@@ -53,21 +53,21 @@ unsigned char CharacterEx::handle_system_command(int command)
         seal_aura_active = 0;
         return 0;
     case 180:
-        set_global_pair(0.0f, 0.0f);
+        set_background_offset(0.0f, 0.0f);
         if (g_battle_stage == 6) {
             set_stage_music(5, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
     case 181:
-        set_global_pair(0.0f, 0.0f);
+        set_background_offset(0.0f, 0.0f);
         if (g_battle_stage == 6) {
             set_stage_music(10, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
     case 182:
-        set_global_pair(0.0f, 0.0f);
+        set_background_offset(0.0f, 0.0f);
         if (g_battle_stage == 6) {
             set_stage_music(0, 0);
             play_bgm("data/bgm/st05.ogg");

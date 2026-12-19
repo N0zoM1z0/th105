@@ -3254,7 +3254,7 @@ void Iku::update_slot_28()
                     float_7b4 = 0.0f;
                 }
             }
-            set_global_pair(0.0f, float_7b4);
+            set_background_offset(0.0f, float_7b4);
             if (work_short_1 == 1) { set_action(700); return; }
         } break; }
         break;

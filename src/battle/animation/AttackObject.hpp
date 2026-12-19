@@ -128,7 +128,7 @@ public:
     unsigned char advance_frame_and_dispatch();
 
     // The owning fighter's texture handles; objects copy the pointer.
-    std::vector<unsigned int> *texture_handles;
+    std::vector<th105::DesignTextureHandle> *texture_handles;
     unsigned char screen_space;
     unsigned char flag_005;
     unsigned char unknown_006[2];

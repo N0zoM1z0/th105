@@ -25,7 +25,7 @@ void AttackObject::replace_auxiliary_sprite(short resource_id)
     int const width = static_cast<short>(frame.texture_width_bits);
     int const y = static_cast<short>(frame.texture_y_bits);
     int const x = static_cast<short>(frame.texture_x_bits);
-    unsigned const texture = texture_handles->at(static_cast<short>(frame.texture_index_bits));
+    DesignTextureHandle const texture = texture_handles->at(static_cast<short>(frame.texture_index_bits));
     aux_sprite->sprite.set_texture_options(
             texture, x, y, width, height, 0, 0);
     aux_sprite->pivot_x = static_cast<short>(frame.pivot_x_bits);

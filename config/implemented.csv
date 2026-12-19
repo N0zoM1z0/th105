@@ -251,7 +251,7 @@ try_dispatch_flagged_gate_actions_220_224
 BattleCamera_force_center_y
 BattleCamera_force_scale
 BattleCamera_snap_to_target
-set_global_pair
+Environment_set_background_offset
 force_camera_center_y
 character_key_to_name
 has_ui_selection_state_changed
