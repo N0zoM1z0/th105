@@ -164,6 +164,10 @@ public:
     void zero_velocity_acceleration();
     int configure_render_history(int countdown, signed char period, int color_mask);
     int charge_card_gauge(int value);
+    // At or below the stage surface, as a byte. Its body is the free
+    // is_y_at_or_below_stage_surface (0x00435DC0); the two declarations
+    // reach the same identical-code-folded function.
+    unsigned char is_at_stage_surface();
     unsigned char try_dispatch_directional_action_208_210(int option);
     // These forward to g_shared_event_state and do not read the fighter.
     char set_shared_first_target(char enabled, float target);

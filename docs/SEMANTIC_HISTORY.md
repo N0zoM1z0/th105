@@ -1667,3 +1667,17 @@ restored and its rel32 names remapped from the previous bindings, as done
 here by hand.
 
 Oracles: 328 affected units replay exact.
+
+### Reimu's action state — 2026-12-19
+
+`Reimu::update_slot_28` (0x00478FA0) replaces `ReimuActionStatePreludeView`.
+Reimu, Marisa and Suika test the stage-surface check at 0x00435DC0 as a
+byte (`test al, al`) where other callers test the full `int`, so
+`Character` declares `unsigned char is_at_stage_surface()` bound to the
+same body as the free `is_y_at_or_below_stage_surface`, as with Komachi's
+landing check. 327 affected units replay exact.
+
+Alice's action state folds and compiles but still schedules the x87 loads
+of `facing * packet[0]` in its four object-821 spawns differently from the
+target; swapping the operands and narrowing the group argument did not
+move it.

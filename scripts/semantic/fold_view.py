@@ -954,6 +954,7 @@ def main() -> int:
         block = re.sub(r'PA[UV]%s@' % re.escape(view), 'PAVCharacter@', block)
         for old_name, new_name in free_renames.items():
             block = block.replace(f'"?{old_name}@th105@@', f'"?{new_name}@th105@@')
+            block = block.replace(f'"{old_name}=', f'"{new_name}=')
         for name, key in helper_keys.items():
             block = re.sub(r'"\?%s@%s@th105@@[^"=]*=' % (re.escape(name), re.escape(view)), f'"{key}=', block)
             block = block.replace(f'"{view}_{name}=', f'"{key}=')
