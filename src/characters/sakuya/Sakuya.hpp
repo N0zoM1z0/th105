@@ -16,6 +16,7 @@ public:
 
     short word_7a4;
     short word_7a6;
+    __forceinline void idle_motion();
 };
 
 typedef char SakuyaAllocationSize[sizeof(Sakuya) == 0x7a8 ? 1 : -1];

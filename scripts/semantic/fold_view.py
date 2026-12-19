@@ -192,7 +192,7 @@ def declared_type(cls, member: str, text: str) -> str | None:
 def view_header(source: Path, view: str) -> Path:
     """The header declaring the view: the source's namesake, or one it includes."""
     sibling = source.with_suffix('.hpp')
-    pattern = re.compile(r'^(?:class|struct)\s+%s\b[^;]*$' % re.escape(view), re.M)
+    pattern = re.compile(r'^[ \t]*(?:class|struct)\s+%s\b[^;]*$' % re.escape(view), re.M)
     if sibling.exists() and pattern.search(sibling.read_text()):
         return sibling
     for inc in re.findall(r'^#include "([^"]+)"', source.read_text(), re.M):
@@ -204,7 +204,7 @@ def view_header(source: Path, view: str) -> Path:
 
 
 def class_span(text: str, view: str):
-    m = re.search(r'^(?:class|struct)\s+%s\b[^;{]*\{' % re.escape(view), text, re.M)
+    m = re.search(r'^[ \t]*(?:class|struct)\s+%s\b[^;{]*\{' % re.escape(view), text, re.M)
     if not m:
         return None
     depth, i = 1, m.end()
@@ -856,6 +856,8 @@ def main() -> int:
     text = re.sub(r'^(?:class|struct) %s;\n' % re.escape(view), '', text, flags=re.M)
     pointer_type = f'::{owner}' if owner.endswith('Object') and owner in ROSTER else 'Character'
     text = re.sub(r'\b%s(\s*\*)' % re.escape(view), pointer_type + r'\1', text)
+    # Forward declarations of the view go; the owner is declared already.
+    text = re.sub(r'^[ \t]*(?:class|struct)\s+%s\s*;[ \t]*\n' % re.escape(view), '', text, flags=re.M)
     text = re.sub(r'\b%s\b' % re.escape(view), owner, text)
     text = re.sub(r'namespace th105 \{\s*\} // namespace th105\n*', '', text)
     # Peer views the folded bodies no longer name.

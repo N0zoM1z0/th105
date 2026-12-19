@@ -1032,8 +1032,6 @@ LINK_ALIASES = (
     # The no-stack-argument stage query receives the same +0xEC reader in ECX.
     *((view, '?zero_velocity_acceleration@Character@th105@@QAEXXZ') for view in (  # 0x0045AF40
         '?zero_motion@AyaActionStateView@th105@@QAEXXZ',
-        '?zero_motion@MarisaActionStateView@th105@@QAEXXZ',
-        '?zero_motion@SakuyaActionStateView@th105@@QAEXXZ',
         '?zero_motion@SuikaActionStateView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@AliceFighterActionStateView@th105@@QAEXXZ',
         '?zero_velocity_acceleration@UdongeActionEntryView@th105@@QAEXXZ',
@@ -1044,12 +1042,10 @@ LINK_ALIASES = (
         '?dispatch_character_wave_handle@AyaActionStateView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@IkuUpdateFighterView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@KomachiUpdateOwnerView@th105@@QAEXI@Z',
-        '?dispatch_character_wave_handle@MarisaActionStateView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@MarisaSpawnOwnerView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@PatchouliUpdateFighterView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@RemiliaUpdateOwnerView@th105@@QAEXI@Z',
-        '?dispatch_character_wave_handle@SakuyaActionStateView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@SuikaActionStateView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@SuikaUpdateOwnerView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@TenshiUpdateFighterView@th105@@QAEXI@Z',
@@ -1062,8 +1058,6 @@ LINK_ALIASES = (
     *((view, '?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z') for view in (  # 0x00435D60
         '?alice_stage_surface_height_at_x@th105@@YIMPAVAliceFighterActionStateView@1@@Z',
         '?aya_surface@th105@@YIMPAVAyaActionStateView@1@@Z',
-        '?marisa_surface@th105@@YIMPAVMarisaActionStateView@1@@Z',
-        '?sakuya_surface@th105@@YIMPAVSakuyaActionStateView@1@@Z',
         '?stage_surface_height@IkuUpdateFighterView@th105@@QAEMXZ',
         '?stage_surface_height@TenshiUpdateFighterView@th105@@QAEMXZ',
         '?stage_surface_height@YukariUpdateOwnerView@th105@@QAEMXZ',
@@ -1072,14 +1066,10 @@ LINK_ALIASES = (
     *((view, '?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ') for view in (  # 0x00478E60
         '?face_opponent_and_flip_horizontal_velocity@AliceFighterActionStateView@th105@@QAEXXZ',
         '?flip@AyaActionStateView@th105@@QAEXXZ',
-        '?flip@MarisaActionStateView@th105@@QAEXXZ',
-        '?flip@SakuyaActionStateView@th105@@QAEXXZ',
         '?flip@SuikaActionStateView@th105@@QAEXXZ',
     )),
     *((view, '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ') for view in (  # 0x004351C0
         '?advance@AyaActionStateView@th105@@QAEEXZ',
-        '?advance@MarisaActionStateView@th105@@QAEEXZ',
-        '?advance@SakuyaActionStateView@th105@@QAEEXZ',
         '?advance@SuikaActionStateView@th105@@QAEEXZ',
         '?advance_frame_and_dispatch@AliceFighterActionStateView@th105@@QAEEXZ',
     )),
@@ -1122,13 +1112,10 @@ LINK_ALIASES = (
         '?dispatch_indexed_event_member@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z',
         '?dispatch_indexed_event_member@UdongeActionEntryView@th105@@QAEXI@Z',
         '?event@AyaActionStateView@th105@@QAEXI@Z',
-        '?event@MarisaActionStateView@th105@@QAEXI@Z',
-        '?event@SakuyaActionStateView@th105@@QAEXI@Z',
         '?event@SuikaActionStateView@th105@@QAEXI@Z',
     )),
     *((view, '?publish_battle_layout_scalar@AttackObject@@QAEXM@Z') for view in (  # 0x004359D0
         '?layout@AyaActionStateView@th105@@QAEXM@Z',
-        '?layout@SakuyaActionStateView@th105@@QAEXM@Z',
         '?layout@SuikaActionStateView@th105@@QAEXM@Z',
         '?publish_battle_layout_scalar@KomachiUpdateOwnerView@th105@@QAEXM@Z',
         '?publish_battle_layout_scalar@ReimuObject@reimu_object_model@th105@@QAEXM@Z',
@@ -1163,31 +1150,23 @@ LINK_ALIASES = (
     )),
     *((view, '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ') for view in (  # 0x005F9310
         '?crossed@AyaActionStateView@th105@@QAEHXZ',
-        '?crossed@MarisaActionStateView@th105@@QAEHXZ',
-        '?crossed@SakuyaActionStateView@th105@@QAEHXZ',
         '?crossed@SuikaActionStateView@th105@@QAEHXZ',
         '?has_crossed_stage_surface_while_descending@AliceFighterActionStateView@th105@@QAEHXZ',
         '?has_crossed_stage_surface_while_descending@ReimuObject@reimu_object_model@th105@@QAEHXZ',
     )),
     *((view, '?copy_action_word_176_to_174@Character@th105@@QAEXXZ') for view in (  # 0x0045B250
         '?copy_action_word@AyaActionStateView@th105@@QAEXXZ',
-        '?copy_action_word@SakuyaActionStateView@th105@@QAEXXZ',
         '?copy_action_word_176_to_174@AliceFighterActionStateView@th105@@QAEXXZ',
-        '?copy_health@MarisaActionStateView@th105@@QAEXXZ',
         '?copy_health@SuikaActionStateView@th105@@QAEXXZ',
     )),
     *((view, '?finalize_sequence_entry_45bb10@Character@th105@@QAEXH@Z') for view in (  # 0x0045D110
         '?finalize@AyaActionStateView@th105@@QAEXH@Z',
-        '?finalize@MarisaActionStateView@th105@@QAEXH@Z',
-        '?finalize@SakuyaActionStateView@th105@@QAEXH@Z',
         '?finalize@SuikaActionStateView@th105@@QAEXH@Z',
         '?finalize_sequence_entry@AliceFighterActionStateView@th105@@QAEXH@Z',
     )),
     *((view, '?publish_texture_state@Character@th105@@QAEXCF@Z') for view in (  # 0x0045F560
         '?publish_texture_state@AliceFighterActionStateView@th105@@QAEXCF@Z',
         '?texture@AyaActionStateView@th105@@QAEXCF@Z',
-        '?texture@MarisaActionStateView@th105@@QAEXCF@Z',
-        '?texture@SakuyaActionStateView@th105@@QAEXCF@Z',
         '?texture@SuikaActionStateView@th105@@QAEXCF@Z',
     )),
     *((view, '?hide_profile_message@th105@@YAXXZ') for view in (
@@ -1427,8 +1406,6 @@ LINK_ALIASES = (
     # consumes facing and layer as bytes.
     *((view, '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z') for view in (  # 0x00465190
         '?spawn@AyaActionStateView@th105@@QAEHHMMCHPBXH@Z',
-        '?spawn@MarisaActionStateView@th105@@QAEHHMMCHPBXH@Z',
-        '?spawn@SakuyaActionStateView@th105@@QAEHHMMCHPBXH@Z',
         '?spawn@SuikaActionStateView@th105@@QAEHHMMCHPBXH@Z',
         '?spawn_owned@MarisaOwnerView@th105@@QAEHHMMEHPBIH@Z',
         '?spawn_owned@MarisaSpawnOwnerView@th105@@QAEHHMMEHPBXH@Z',
@@ -1438,8 +1415,6 @@ LINK_ALIASES = (
     )),
     *((view, '?emit_effect@AttackObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
         '?effect@AyaActionStateView@th105@@QAEXHMMEH@Z',
-        '?effect@MarisaActionStateView@th105@@QAEXHMMEH@Z',
-        '?effect@SakuyaActionStateView@th105@@QAEXHMMEH@Z',
         '?effect@SuikaActionStateView@th105@@QAEXHMMEH@Z',
         '?emit_effect@MarisaSpawnOwnerView@th105@@QAEXHMMEH@Z',
         '?emit_effect@UdongeActionEntryView@th105@@QAEXHMMEH@Z',
@@ -1457,15 +1432,11 @@ LINK_ALIASES = (
         '?advance_secondary_event_effect_cycle@AliceFighterActionStateView@th105@@QAEXXZ',
         '?advance_secondary_event_effect_cycle@UdongeActionEntryView@th105@@QAEXXZ',
         '?secondary_cycle@AyaActionStateView@th105@@QAEXXZ',
-        '?secondary_cycle@MarisaActionStateView@th105@@QAEXXZ',
-        '?secondary_cycle@SakuyaActionStateView@th105@@QAEXXZ',
         '?secondary_cycle@SuikaActionStateView@th105@@QAEXXZ',
     )),
     *((view, '?dispatch_indexed_sequence_window@Character@th105@@QAEXCHH@Z') for view in (  # 0x0045DEB0
         '?dispatch_indexed_sequence_window@AliceFighterActionStateView@th105@@QAEXCHH@Z',
         '?sequence_window@AyaActionStateView@th105@@QAEXCHH@Z',
-        '?sequence_window@MarisaActionStateView@th105@@QAEXCHH@Z',
-        '?sequence_window@SakuyaActionStateView@th105@@QAEXCHH@Z',
         '?sequence_window@SuikaActionStateView@th105@@QAEXCHH@Z',
     )),
     *((view, '?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z') for view in (  # 0x00496420
@@ -1478,42 +1449,30 @@ LINK_ALIASES = (
         '?is_at_stage_surface@Character@th105@@QAEEXZ',
         '?aya_on_surface@th105@@YIHPAVAyaActionStateView@1@@Z',
         '?is_y_at_or_below_stage_surface@th105@@YIHPAX@Z',
-        '?marisa_on_surface@th105@@YIEPAVMarisaActionStateView@1@@Z',
-        '?sakuya_on_surface@th105@@YIHPAVSakuyaActionStateView@1@@Z',
         '?suika_on_surface@th105@@YIEPAVSuikaActionStateView@1@@Z',
     )),
     *((view, '?update_common_action_state@CharacterEx@th105@@QAEXXZ') for view in (  # 0x004740C0
         '?common_update@AyaActionStateView@th105@@QAEXXZ',
-        '?common_update@MarisaActionStateView@th105@@QAEXXZ',
-        '?common_update@SakuyaActionStateView@th105@@QAEXXZ',
         '?common_update@SuikaActionStateView@th105@@QAEXXZ',
         '?update_common_action_state@AliceFighterActionStateView@th105@@QAEXXZ',
     )),
     *((view, '?charge_card_gauge@Character@th105@@QAEHH@Z') for view in (  # 0x00478DF0
         '?charge_card_gauge@AliceFighterActionStateView@th105@@QAEHH@Z',
         '?charge_card_gauge@AyaActionStateView@th105@@QAEHH@Z',
-        '?charge_card_gauge@MarisaActionStateView@th105@@QAEHH@Z',
-        '?charge_card_gauge@SakuyaActionStateView@th105@@QAEHH@Z',
         '?charge_card_gauge@SuikaActionStateView@th105@@QAEHH@Z',
     )),
     *((view, '?consume_spirit@Character@th105@@QAEXFH@Z') for view in (  # 0x0046BF30
         '?consume_spirit@AliceFighterActionStateView@th105@@QAEXFH@Z',
         '?counter@AyaActionStateView@th105@@QAEXFH@Z',
-        '?counter@MarisaActionStateView@th105@@QAEXFH@Z',
-        '?counter@SakuyaActionStateView@th105@@QAEXFH@Z',
         '?counter@SuikaActionStateView@th105@@QAEXFH@Z',
     )),
     *((view, '?try_dispatch_directional_action_208_210@Character@th105@@QAEEH@Z') for view in (  # 0x00478EE0
         '?directional@AyaActionStateView@th105@@QAEEH@Z',
-        '?directional@MarisaActionStateView@th105@@QAEEH@Z',
-        '?directional@SakuyaActionStateView@th105@@QAEEH@Z',
         '?directional@SuikaActionStateView@th105@@QAEEH@Z',
         '?try_dispatch_directional_action_208_210@AliceFighterActionStateView@th105@@QAEEH@Z',
     )),
     *((view, '?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ') for view in (  # 0x00473DD0
         '?landing@AyaActionStateView@th105@@QAEEXZ',
-        '?landing@MarisaActionStateView@th105@@QAEEXZ',
-        '?landing@SakuyaActionStateView@th105@@QAEEXZ',
         '?landing@SuikaActionStateView@th105@@QAEEXZ',
         '?resolve_stage_surface_landing_transition@AliceFighterActionStateView@th105@@QAEEXZ',
     )),
@@ -1603,7 +1562,6 @@ LINK_ALIASES = (
     *((view, '?publish_bounds_descriptor@AttackObject@@QAEXHHHHFFF@Z') for view in (  # 0x004FC710
     )),
     *((view, '?classify_fighter_x_boundary@Character@th105@@QAECXZ') for view in (  # 0x00435910
-        '?classify_fighter_x_boundary@MarisaActionStateView@th105@@QAECXZ',
         '?classify_fighter_x_boundary@SuikaActionStateView@th105@@QAECXZ',
         '?x_boundary@AyaActionStateView@th105@@QAECXZ',
     )),
@@ -1651,8 +1609,6 @@ LINK_ALIASES = (
      '?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z'),  # 0x00401180
     ('?has_crossed_stage_surface_while_descending@KomachiObject@@QAEEXZ',
      '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ'),  # 0x005F9310
-    ('?sakuya_state_13c_in_32_95@th105@@YI_NPAVSakuyaActionStateView@1@@Z',
-     '?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z'),  # 0x0045E0E0
     ('?consume_steps@SuikaActionStateView@th105@@QAEXC@Z',
      '?crush_spirit_orbs@Character@th105@@QAEXD@Z'),  # 0x0045B260
     ('?suika_sine_int@th105@@YAMH@Z',
@@ -1699,10 +1655,6 @@ LINK_ALIASES = (
     *((f'?update_cpu_action_policy@{fighter}@@UAEXXZ', '?update_cpu_action_policy@Komachi@@UAEXXZ')
       for fighter in ('Sakuya', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko', 'Yukari', 'Suika',
                       'Udonge', 'Iku', 'Tenshi')),  # 0x005F1F80
-    ('?update_slot_28@Marisa@@UAEXXZ',
-     '?dispatch_action_state_vslot28@MarisaActionStateView@th105@@QAEXXZ'),  # 0x004A3710
-    ('?update_slot_28@Sakuya@@UAEXXZ',
-     '?dispatch_action_state_vslot28@SakuyaActionStateView@th105@@QAEXXZ'),  # 0x004CADB0
     ('?update_slot_28@Suika@@UAEXXZ',
      '?dispatch_action_state_vslot28@SuikaActionStateView@th105@@QAEXXZ'),  # 0x00598990
     ('?finalize_action@Udonge@@UAEXXZ',

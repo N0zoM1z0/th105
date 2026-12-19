@@ -1681,3 +1681,12 @@ Alice's action state folds and compiles but still schedules the x87 loads
 of `facing * packet[0]` in its four object-821 spawns differently from the
 target; swapping the operands and narrowing the group argument did not
 move it.
+
+### Marisa's and Sakuya's action states — 2026-12-19
+
+`Marisa::update_slot_28` (0x004A3710) and `Sakuya::update_slot_28`
+(0x004CADB0) replace their action-state views. `Character.hpp` now also
+declares `is_state_13c_in_32_95`. `fold_view.py` finds indented view
+classes and drops forward declarations of the view instead of turning them
+into a second, namespaced declaration of the owner. 329 affected units
+replay exact.
