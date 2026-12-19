@@ -56,7 +56,7 @@ public:
     void invoke_each(void (BaseObjectType::*method)(int), int value);
 
     CHandleManagerEx<ObjectType> handle_pool;
-    th105::CollisionList linked_objects;
+    std::list<BaseObjectType *> linked_objects;
 };
 
 

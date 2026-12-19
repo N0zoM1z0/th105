@@ -20,7 +20,7 @@ public:
     virtual void invoke_slot_30_each() = 0;
     virtual void render_each() = 0;
     virtual void replace_parent_each(CharacterObject *old_parent, CharacterObject *new_parent) = 0;
-    virtual th105::CollisionList &objects() = 0;
+    virtual std::list<CharacterObject *> &objects() = 0;
 };
 
 template <typename FighterType, typename ObjectType>
@@ -41,7 +41,7 @@ public:
     virtual void invoke_slot_30_each();
     virtual void render_each();
     virtual void replace_parent_each(CharacterObject *old_parent, CharacterObject *new_parent);
-    virtual th105::CollisionList &objects();
+    virtual std::list<CharacterObject *> &objects();
 
     FighterType *owner_64;
 };

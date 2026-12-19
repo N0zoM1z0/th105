@@ -82,7 +82,7 @@ void CharacterObjectManager<FighterType, ObjectType>::replace_parent_each(
 }
 
 template <typename FighterType, typename ObjectType>
-th105::CollisionList &CharacterObjectManager<FighterType, ObjectType>::objects()
+std::list<CharacterObject *> &CharacterObjectManager<FighterType, ObjectType>::objects()
 {
     return this->linked_objects;
 }

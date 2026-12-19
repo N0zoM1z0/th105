@@ -1620,7 +1620,7 @@ notes = "TH105 1.06a exact fifteen-member roster TObjectManagerBase ctor clone f
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x00493570"
 symbol_base = "??0?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50", "?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0",
   "??0?$CHandleManagerEx@VReimuObject@@@@QAE@XZ=0x004932B0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1633,7 +1633,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x004B9B30"
 symbol_base = "??0?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VMarisaObject@@@@QAE@XZ=0x004B9890",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1646,7 +1646,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x004DF050"
 symbol_base = "??0?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VSakuyaObject@@@@QAE@XZ=0x004DEDB0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1659,7 +1659,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x004FA860"
 symbol_base = "??0?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VAliceObject@@@@QAE@XZ=0x004FA5A0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1672,7 +1672,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x0051EB00"
 symbol_base = "??0?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VPatchouliObject@@@@QAE@XZ=0x0051E860",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1685,7 +1685,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x0053AEC0"
 symbol_base = "??0?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VYoumuObject@@@@QAE@XZ=0x0053AC20",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1698,7 +1698,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x00555C10"
 symbol_base = "??0?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VRemiliaObject@@@@QAE@XZ=0x00555970",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1711,7 +1711,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x0056D9C0"
 symbol_base = "??0?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VYuyukoObject@@@@QAE@XZ=0x0056D650",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1724,7 +1724,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x0058BBA0"
 symbol_base = "??0?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VYukariObject@@@@QAE@XZ=0x0058B900",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1737,7 +1737,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x005AE8A0"
 symbol_base = "??0?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VSuikaObject@@@@QAE@XZ=0x005AE5E0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1750,7 +1750,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x005D27F0"
 symbol_base = "??0?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VUdongeObject@@@@QAE@XZ=0x005D2530",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1763,7 +1763,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x005F7650"
 symbol_base = "??0?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VKomachiObject@@@@QAE@XZ=0x005F73B0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1776,7 +1776,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x00618020"
 symbol_base = "??0?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VAyaObject@@@@QAE@XZ=0x00617D60",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1789,7 +1789,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x00630ED0"
 symbol_base = "??0?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VIkuObject@@@@QAE@XZ=0x00630C10",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -1802,7 +1802,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-ctors.functions]]
 address = "0x0064B2A0"
 symbol_base = "??0?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VTenshiObject@@@@QAE@XZ=0x0064AFE0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -4133,7 +4133,7 @@ notes = "TH105 1.06a fifteen standalone TObjectManagerBase destructors plus thei
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x00493640"
 symbol_base = "??1?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50", "?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0",
   "?release_all_tracked_objects@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VReimuObject@@@@UAE@XZ=0x00492FE0",
@@ -4147,7 +4147,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x004B9C00"
 symbol_base = "??1?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VMarisaObject@@@@UAE@XZ=0x004B95A0",
@@ -4161,7 +4161,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x004DF120"
 symbol_base = "??1?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VSakuyaObject@@@@UAE@XZ=0x004DEAC0",
@@ -4175,7 +4175,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x004FA930"
 symbol_base = "??1?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VAliceObject@@@@UAE@XZ=0x004FA250",
@@ -4189,7 +4189,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0051EBD0"
 symbol_base = "??1?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VPatchouliObject@@@@UAE@XZ=0x0051E570",
@@ -4203,7 +4203,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0053AF90"
 symbol_base = "??1?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VYoumuObject@@@@UAE@XZ=0x0053A930",
@@ -4217,7 +4217,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x00555CE0"
 symbol_base = "??1?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VRemiliaObject@@@@UAE@XZ=0x00555680",
@@ -4231,7 +4231,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0058BC70"
 symbol_base = "??1?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VYukariObject@@@@UAE@XZ=0x0058B610",
@@ -4245,7 +4245,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x005AE970"
 symbol_base = "??1?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VSuikaObject@@@@UAE@XZ=0x005AE290",
@@ -4259,7 +4259,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x005D28C0"
 symbol_base = "??1?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VUdongeObject@@@@UAE@XZ=0x005D2260",
@@ -4273,7 +4273,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x005F7720"
 symbol_base = "??1?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VKomachiObject@@@@UAE@XZ=0x005F70C0",
@@ -4287,7 +4287,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x006180F0"
 symbol_base = "??1?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VAyaObject@@@@UAE@XZ=0x00617A20",
@@ -4301,7 +4301,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x00630FA0"
 symbol_base = "??1?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VIkuObject@@@@UAE@XZ=0x00630940",
@@ -4315,7 +4315,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0064B370"
 symbol_base = "??1?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VTenshiObject@@@@UAE@XZ=0x0064AC70",
@@ -4329,7 +4329,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0056DB10"
 symbol_base = "??1?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEXXZ=0x0056DA90",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VYuyukoObject@@@@UAE@XZ=0x0056D2A0",
@@ -4343,7 +4343,7 @@ dir32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x004936B0"
 symbol_base = "??_G?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@UAE@XZ=0x00493640",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4351,7 +4351,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x004B9C70"
 symbol_base = "??_G?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@UAE@XZ=0x004B9C00",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4359,7 +4359,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x004DF190"
 symbol_base = "??_G?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@UAE@XZ=0x004DF120",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4367,7 +4367,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x004FA9A0"
 symbol_base = "??_G?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@UAE@XZ=0x004FA930",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4375,7 +4375,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0051EC40"
 symbol_base = "??_G?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@UAE@XZ=0x0051EBD0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4383,7 +4383,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0053B000"
 symbol_base = "??_G?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@UAE@XZ=0x0053AF90",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4391,7 +4391,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x00555D50"
 symbol_base = "??_G?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@UAE@XZ=0x00555CE0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4399,7 +4399,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0056DB80"
 symbol_base = "??_G?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@UAE@XZ=0x0056DB10",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4407,7 +4407,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0058BCE0"
 symbol_base = "??_G?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@UAE@XZ=0x0058BC70",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4415,7 +4415,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x005AE9E0"
 symbol_base = "??_G?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@UAE@XZ=0x005AE970",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4423,7 +4423,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x005D2930"
 symbol_base = "??_G?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@UAE@XZ=0x005D28C0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4431,7 +4431,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x005F7790"
 symbol_base = "??_G?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@UAE@XZ=0x005F7720",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4439,7 +4439,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x00618160"
 symbol_base = "??_G?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@UAE@XZ=0x006180F0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4447,7 +4447,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x00631010"
 symbol_base = "??_G?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@UAE@XZ=0x00630FA0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -4455,7 +4455,7 @@ rel32_targets = [
 [[units.cross-v106a-roster-manager-base-dtors.functions]]
 address = "0x0064B3E0"
 symbol_base = "??_G?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@UAE@XZ=0x0064B370",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -5614,7 +5614,7 @@ notes = "TH105 1.06a TObjectManagerBase<InfoEffectObject,EffectObjectBase> speci
 [[units.cross-v106a-info-effect-object-manager-base.functions]]
 address = "0x0046EE40"
 symbol_base = "??0?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0",
   "??0?$CHandleManagerEx@VInfoEffectObject@@@@QAE@XZ=0x0046EDB0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -5627,7 +5627,7 @@ dir32_targets = [
 [[units.cross-v106a-info-effect-object-manager-base.functions]]
 address = "0x0046F020"
 symbol_base = "??1?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VInfoEffectObject@@@@UAE@XZ=0x0046EC80",
@@ -5641,7 +5641,7 @@ dir32_targets = [
 [[units.cross-v106a-info-effect-object-manager-base.functions]]
 address = "0x0046F4E0"
 symbol_base = "??_G?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@UAE@XZ=0x0046F020",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -6337,7 +6337,7 @@ notes = "TH105 1.06a effect/UI TObjectManagerBase specialization family. Current
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x00421780"
 symbol_base = "??0?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0",
   "??0?$CHandleManagerEx@VCSelectObject@@@@QAE@XZ=0x004216F0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -6350,7 +6350,7 @@ dir32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x00421950"
 symbol_base = "??1?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VCSelectObject@@@@UAE@XZ=0x00420C60",
@@ -6364,7 +6364,7 @@ dir32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x004230b0"
 symbol_base = "??_G?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@UAE@XZ=0x00421950",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -6372,7 +6372,7 @@ rel32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x00436d80"
 symbol_base = "??0?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VWeatherEffectObject@@@@QAE@XZ=0x004368B0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -6385,7 +6385,7 @@ dir32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x00437210"
 symbol_base = "??1?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VWeatherEffectObject@@@@UAE@XZ=0x00436090",
@@ -6399,7 +6399,7 @@ dir32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x004378c0"
 symbol_base = "??_G?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@UAE@XZ=0x00437210",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -6407,7 +6407,7 @@ rel32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x00436df0"
 symbol_base = "??0?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VEffectObject@@@@QAE@XZ=0x00436940",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -6420,7 +6420,7 @@ dir32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x004372f0"
 symbol_base = "??1?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VEffectObject@@@@UAE@XZ=0x004362B0",
@@ -6434,7 +6434,7 @@ dir32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x00437d00"
 symbol_base = "??_G?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@UAE@XZ=0x004372F0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -6442,7 +6442,7 @@ rel32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x00456e40"
 symbol_base = "??0?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "??0?$CHandleManagerEx@VSystemEffectObject@@@@QAE@XZ=0x004569A0",
   "?buy_sentinel@CollisionList@th105@@QAEPAUCollisionListNode@2@XZ=0x00435E50",
 ]
@@ -6455,7 +6455,7 @@ dir32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x00437280"
 symbol_base = "??1?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@UAE@XZ"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "?release_all_tracked_objects@?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAEXXZ=0x00436E60",
   "??1CollisionList@th105@@QAE@XZ=0x00435EB0",
   "??1?$CHandleManagerEx@VSystemEffectObject@@@@UAE@XZ=0x004361A0",
@@ -6469,7 +6469,7 @@ dir32_targets = [
 [[units.cross-v106a-effect-object-manager-base-lifetimes.functions]]
 address = "0x004583c0"
 symbol_base = "??_G?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@UAEPAXI@Z"
-rel32_targets = [
+rel32_targets = ["?_Tidy@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Tidy@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0", "?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@XZ=0x00435E50", "?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@XZ=0x00435E50",
   "??1?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@UAE@XZ=0x00437280",
   "??3@YAXPAX@Z=0x006898EA",
 ]

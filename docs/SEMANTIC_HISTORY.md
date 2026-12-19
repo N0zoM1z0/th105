@@ -2680,3 +2680,20 @@ local state pointer adds a frame slot. Its three helpers stay with it.
 
 Oracles: 430 affected units replay exact. In the game the debug geometry
 and `draw_line` change under LTCG.
+
+### Object managers hold a std::list — 2026-12-19
+
+`TObjectManagerBase::linked_objects` was the hand-rolled `CollisionList`
+(a sentinel node, out-of-line `buy_sentinel` and destructor) while every
+function that walks it went through a view declaring
+`std::list<BaseObjectType *>` at the same offset. It is that
+`std::list` now, and `ICharacterObjectManager::objects()` returns
+`std::list<CharacterObject *> &`. The 15 character object managers'
+constructors match unchanged; the four manager-base lifetime units map
+the list's `_Buynode` (0x00435E50) and `_Tidy` (0x00435EB0) — the
+functions `CollisionList::buy_sentinel` and its destructor stood for —
+in each function's relocation list. The views that existed for this
+member go in the following batches.
+
+Oracles: 157 affected units replay exact. In the game 60 functions
+change under LTCG, the object managers' lifetimes among them.
