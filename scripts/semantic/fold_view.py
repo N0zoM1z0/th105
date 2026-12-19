@@ -266,6 +266,8 @@ def class_layout(cls: str):
         by_offset.setdefault(o, []).append((t, n))
     starts = {n: o for o, t, n in members}
     text = ''.join((ROOT / p).read_text() for p in DECL_HEADERS if (ROOT / p).exists())
+    if cls in ROSTER and owner_header(cls).exists():
+        text += owner_header(cls).read_text()
     arrays = []
     for m in re.finditer(r'^\s*((?:signed |unsigned )?(?:char|short|int|float|unsigned))\s+(\w+)((?:\[\w+\])+);',
                          text, re.M):
@@ -545,7 +547,10 @@ def main() -> int:
                 problems.append(f'peer {ptype}.{n} at {o:#x} has no member in {pointee or owner}')
                 continue
             element = p_element(o)
-            if element and element.split('[')[0] == cands[0][1].split('.')[-1]:
+            if element and re.search(r'->\s*%s\s*\[' % re.escape(n), used_text) and element.endswith('[0]'):
+                pmap[n] = element[:-3]    # the view's array is the owner's array
+                continue
+            if element and cands and element.split('[')[0] == cands[0][1].split('.')[-1]:
                 pmap[n] = element    # one element of an owner array
                 continue
             if cands[0][1] != n:
@@ -690,11 +695,31 @@ def main() -> int:
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\((\s*\))?' % re.escape(old),
                          lambda m, call=call: f'{call}(this)' if m.group(1) else f'{call}(this, ', body)
         local_calls, local_renames = [], {}
+        by_type = {}
         for ptype, qualified, pointer in peer_locals:
-            for lm in re.finditer(r'\b%s(\s*\*\s*(?:const\s+)?)(\w+)(?=\s*[=;])' % re.escape(ptype), body):
-                local_renames[lm.group(2)] = peer_renames.get(pointer, {})
-                local_calls += [(lm.group(2), m, c) for p, m, c in peer_calls if p == pointer]
-            body = re.sub(r'\b%s(?=\s*\*\s*(?:const\s+)?\w+\s*[=;])' % re.escape(ptype), qualified, body)
+            by_type.setdefault(ptype, []).append((qualified, pointer))
+
+        def retype(lm):
+            choices = by_type[lm.group(1)]
+            init = (lm.group(4) or '').strip()
+            match = next(((q, p) for q, p in choices if p == init), None)
+            if match is None and init:
+                # Another path to a pointer member: use its declared class.
+                last = re.split(r'->|\.', init)[-1]
+                pointee = declared_pointee(last, header_text)
+                if pointee == 'FighterType' and owner.endswith('Object'):
+                    pointee = owner[:-len('Object')]
+                q = (f'::{pointee}' if pointee in ROSTER else
+                     pointee if pointee in ('AttackObject', 'AnimationObject', 'AnimationObjectBase')
+                     else f'th105::{pointee}') if pointee else None
+                match = next(((cq, cp) for cq, cp in choices if cq == q), (q, None) if q else None)
+            qualified, pointer = match or choices[0]
+            local_renames[lm.group(3)] = peer_renames.get(pointer, {})
+            local_calls.extend((lm.group(3), m, c) for p, m, c in peer_calls if p == pointer)
+            return qualified + lm.group(2) + lm.group(3)
+        if by_type:
+            body = re.sub(r'\b(%s)(\s*\*\s*(?:const\s+)?)(\w+)(?=\s*(?:=\s*([\w.>-]+?)\s*)?[=;])'
+                          % '|'.join(map(re.escape, by_type)), retype, body)
         for pointer, method, call in peer_calls + local_calls:
             body = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(\s*\)' % (re.escape(pointer), method), f'{call}({pointer})', body)
             body = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(' % (re.escape(pointer), method), f'{call}({pointer}, ', body)

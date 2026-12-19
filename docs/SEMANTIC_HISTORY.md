@@ -1565,3 +1565,13 @@ register allocation matches as well.
 `owner_character` (a `Sakuya *`) and the child spawns through the object helpers.
 The register-allocation difference seen earlier came from the free random-range
 call and the byte spawn types, fixed above. Affected units replay exact.
+
+### Alice object update — 2026-12-18
+
+`AliceObject::update_slot_28` replaces its view. Alice's objects keep the
+doll slot they stand for in `AliceObject::doll_index`, a `short` at +0x388
+(it was an `unsigned int` placeholder), and read the owner's
+`doll_counters`, `doll_x`, `doll_y` and `doll_flags` arrays. `fold_view.py`
+now maps array members of peer views onto the owner's arrays, scans the
+pointee's own header for arrays, and types a peer-view local from its
+initializer. Affected units replay exact.
