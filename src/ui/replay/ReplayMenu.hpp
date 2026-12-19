@@ -28,7 +28,7 @@ private:
     signed char state_05;
     unsigned char reserved_06[2];
     CReplayList replay_list;
-    TitleDesignResource design;
+    CDesignBase design;
     ::CDesignObjectBase *items[3];
     MenuCursorState mode_cursor;
     MenuCursorState file_cursor;

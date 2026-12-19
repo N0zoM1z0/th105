@@ -39,6 +39,15 @@ public:
     virtual void render_through(unsigned int object_id);
     virtual void render();
     void find_object(::CDesignObjectBase **object, int object_id);
+    // find_object as LTCG inlines it into the scenario select constructor.
+    __forceinline void find_object_inlined(::CDesignObjectBase **object, int object_id)
+    {
+        std::map<unsigned int, ::CDesignObjectBase *>::iterator it = object_tree.find(object_id);
+        if (it == object_tree.end())
+            *object = 0;
+        else
+            *object = it->second;
+    }
     void bind_object_alt(::CDesignObjectBase **object, int object_id);
 
     std::vector<th105::DesignTextureHandle> texture_handles;

@@ -2394,11 +2394,11 @@ address = "0x0044D4F0"
 symbol_base = "CProfileMenu_ctor"
 rel32_targets = [
   "??0PlayerSlotRecord@th105@@QAE@XZ=0x0042D260",
-  "??0TitleDesignResource@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??0ProfileEditor168@th105@@QAE@XZ=0x00428000",
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
   "?initialize@ProfileEditor168@th105@@QAEXPAXH@Z=0x00427BD0",
-  "?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
+  "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
   "?initialize_profile_menu@Menu@th105@@IAEXXZ=0x0043FBF0",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
 ]
@@ -2521,9 +2521,9 @@ notes = "Whole-corpus retained-source recovery of CMenuSelect ctor/dtor/render; 
 address = "0x004482E0"
 symbol_base = "CMenuSelect_ctor"
 rel32_targets = [
-  "??0TitleDesignResource@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
-  "?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
+  "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
   "?initialize_profile_menu@Menu@th105@@IAEXXZ=0x0043FBF0",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
 ]
@@ -2543,7 +2543,7 @@ address = "0x00448250"
 symbol_base = "CMenuSelect_dtor"
 rel32_targets = [
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
-  "??1TitleDesignResource@th105@@QAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
 ]
 dir32_targets = [
   "__ehhandler$??1CMenuSelect@th105@@UAE@XZ=__ehhandler$??1CMenuSelect@th105@@UAE@XZ",
@@ -2995,9 +2995,9 @@ address = "0x00447690"
 symbol_base = "??0CMenuResult@th105@@QAE@XZ"
 rel32_targets = [
  "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
- "??0TitleDesignResource@th105@@QAE@XZ=0x004217F0",
+ "??0CDesignBase@@QAE@XZ=0x004217F0",
  "??0GuideOverlay@th105@@QAE@XZ=0x0043F540",
- "?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
+ "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
  "__invalid_parameter_noinfo=0x0068A143",
  "?erase@?$vector@JV?$allocator@J@std@@@std@@QAE?AV?$_Vector_iterator@JV?$allocator@J@std@@@2@V32@0@Z=0x00424E20",
  "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
@@ -3249,7 +3249,7 @@ symbol_base = "CMenuResult_dtor"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
-  "??1TitleDesignResource@th105@@QAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
   "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -3278,7 +3278,7 @@ symbol_base = "CSelectScenario_dtor"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
-  "??1TitleDesignResource@th105@@QAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
@@ -3424,7 +3424,7 @@ rel32_targets = [
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
   "??3@YAXPAX@Z=0x006898EA",
   "??1ProfileEditor168@th105@@QAE@XZ=0x00427BC0",
-  "??1TitleDesignResource@th105@@QAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "??1PlayerSlotRecord@th105@@QAE@XZ=0x0042D320",
 ]
 dir32_targets = [
@@ -7812,7 +7812,7 @@ source = "src/ui/profile/ProfileDeckLifetime.cpp"
 object = "build/match-units/CrossV106a_ProfileDeckLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CProfileDeckEdit 0x6B0 lifetime. Ctor/dtor and exact container callers close the natural TitleDesignResource/UI/resource/map/deque/cursor/GuideOverlay member chain; implicit CSpriteBase-derived subobject dtors reproduce the target final IColor-vptr scheduling without manual vptr stores."
+notes = "Current CProfileDeckEdit 0x6B0 lifetime. Ctor/dtor and exact container callers close the natural CDesignBase/UI/resource/map/deque/cursor/GuideOverlay member chain; implicit CSpriteBase-derived subobject dtors reproduce the target final IColor-vptr scheduling without manual vptr stores."
 
 [[units.cross-v106a-profile-deck-lifetime.functions]]
 address = "0x0044A950"
@@ -8340,17 +8340,17 @@ source = "src/ui/replay/ReplayMenuLifetime.cpp"
 object = "build/match-units/CrossV106a_ReplayMenuLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current RTTI owns CMenuReplay. The 0x280 layout closes naturally as Menu, signed state bytes +0x04/+0x05, CReplayList +0x08, TitleDesignResource +0xBC, three UiDesignObject pointers, two MenuCursorState values, GuideOverlay[2], and checked list<int> +0x274. Restoring the ordinary inline vertical-cursor binder shared with refresh_file_list naturally delays the ctor receiver load and closes the former scheduling residual without fake liveness or register forcing."
+notes = "Current RTTI owns CMenuReplay. The 0x280 layout closes naturally as Menu, signed state bytes +0x04/+0x05, CReplayList +0x08, CDesignBase +0xBC, three UiDesignObject pointers, two MenuCursorState values, GuideOverlay[2], and checked list<int> +0x274. Restoring the ordinary inline vertical-cursor binder shared with refresh_file_list naturally delays the ctor receiver load and closes the former scheduling residual without fake liveness or register forcing."
 
 [[units.cross-v106a-replay-menu-lifetime.functions]]
 address = "0x00446DE0"
 symbol_base = "??0CMenuReplay@th105@@QAE@XZ"
 rel32_targets = [
   "??0CReplayList@th105@@QAE@XZ=0x0042A0A0",
-  "??0TitleDesignResource@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
   "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@XZ=0x00435E50",
-  "?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
+  "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
   "?refresh_file_list@CMenuReplay@th105@@AAEXXZ=0x00446770",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
 ]
@@ -8372,7 +8372,7 @@ symbol_base = "CMenuReplay_dtor"
 rel32_targets = [
   "?_Tidy@?$list@HV?$allocator@H@std@@@std@@IAEXXZ=0x00435EB0",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
-  "??1TitleDesignResource@th105@@QAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "??1CFileList@th105@@UAE@XZ=0x00439FC0",
 ]
 dir32_targets = [
@@ -12945,7 +12945,7 @@ source = "src/ui/menu/MenuMusicRuntime.cpp"
 object = "build/match-units/GptWeb_MenuMusicRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current RTTI-owned CMenuMusic runtime island. The 0x1EC class embeds MusicList +0x04, TitleDesignResource +0xE0, object anchor +0x114, two contiguous MenuCursorState records +0x11C/+0x130, and GuideOverlay +0x144. The ctor reuses one active-input pointer and the exact cursor-binder publication order; render is the real two-column 2x16 grid and preserves unsigned-row-to-float conversion before the 16.0 double multiply."
+notes = "Current RTTI-owned CMenuMusic runtime island. The 0x1EC class embeds MusicList +0x04, CDesignBase +0xE0, object anchor +0x114, two contiguous MenuCursorState records +0x11C/+0x130, and GuideOverlay +0x144. The ctor reuses one active-input pointer and the exact cursor-binder publication order; render is the real two-column 2x16 grid and preserves unsigned-row-to-float conversion before the 16.0 double multiply."
 
 [[units.gpt-web-menu-music-runtime.functions]]
 address = "0x00445360"
@@ -14758,7 +14758,7 @@ notes = "Current RTTI-owned 0x118C CMenuConnect constructor at 0x00444190. Real 
 address = "0x00444190"
 symbol_base = "??0CMenuConnect@th105@@QAE@XZ"
 rel32_targets = [
-  "??0TitleDesignResource@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
@@ -14766,7 +14766,7 @@ rel32_targets = [
   "?initialize@CNumber@@QAEXUDesignTextureHandle@th105@@HHHHHMHHH@Z=0x00414E40",
   "??3@YAXPAX@Z=0x006898EA",
   "??2@YAPAXI@Z=0x00689DCB",
-  "?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
+  "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
   "?hide_profile_message_43f8d0@CMenuConnect@th105@@AAEXXZ=0x0043F8D0",
   "?initialize_profile_menu@Menu@th105@@IAEXXZ=0x0043FBF0",
   "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10",
@@ -16057,7 +16057,7 @@ notes = "Current CSelectScenario constructor. Target-backed 0x10 checked-vector 
 address = "0x00425350"
 symbol_base = "??0CSelectScenario@th105@@QAE@XZ"
 rel32_targets = [
-  "??0TitleDesignResource@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??0GuideOverlay@th105@@QAE@XZ=0x0043F540",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
@@ -16065,9 +16065,9 @@ rel32_targets = [
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
   "?erase@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@0@Z=0x00424E20",
   "?push_back@?$vector@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x004251A0",
-  "?bind_object@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z=0x0040CC50",
-  "?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
-  "?find@UiDesignTree@th105@@QAE?AUUiDesignTreeIterator@2@PBI@Z=0x0040CDA0",
+  "?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x0040CC50",
+  "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
+  "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0",
   "__invalid_parameter_noinfo=0x0068A143",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
   "@__security_check_cookie@4=0x00689D25",
@@ -30544,7 +30544,7 @@ notes = "Complete CMenuConnect normal destructor443C30/315 canonical exact with 
 [[units.exact-first-connect-menu-lifetime.functions]]
 address = "0x00443C30"
 symbol_base = "??1CMenuConnect@th105@@UAE@XZ"
-rel32_targets = ["?shutdown@ConnectProfileListView@th105@@QAEXXZ=0x0043A0A0", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??1TitleDesignResource@th105@@QAE@XZ=0x00421890", "??3@YAXPAX@Z=0x006898EA", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90"]
+rel32_targets = ["?shutdown@ConnectProfileListView@th105@@QAEXXZ=0x0043A0A0", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??1CDesignBase@@UAE@XZ=0x00421890", "??3@YAXPAX@Z=0x006898EA", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90"]
 dir32_targets = ["__ehhandler$??1CMenuConnect@th105@@UAE@XZ=__ehhandler$??1CMenuConnectLifetime@th105@@UAE@XZ", "??_7CMenuConnect@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@@6B@=??_7CNumber@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_connect_profile_list@th105@@3UConnectProfileListView@1@A=_g_profile_name_list"]
 
 [units.exact-first-wave-service-lifetime]

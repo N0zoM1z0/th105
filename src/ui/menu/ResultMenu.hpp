@@ -47,7 +47,7 @@ private:
     ResultList results[15];
     bool initialized[15];
     unsigned char reserved_104f;
-    TitleDesignResource design;
+    CDesignBase design;
     ::CDesignObjectBase *selection;
     int reserved_1088;
     MenuCursorState result_cursor;

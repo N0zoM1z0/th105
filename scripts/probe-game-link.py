@@ -483,7 +483,6 @@ ui/design/CNumberNativeProviders.cpp
 ui/design/DesignBaseRender.cpp
 ui/design/DesignObjectBinding.cpp
 ui/design/DesignObjectLookup.cpp
-ui/design/DesignTree.cpp
 ui/design/DesignRenderNativeProviders.cpp
 ui/profile/ProfileRenderListColorRuntime.cpp
 ui/menu/MenuCursor.cpp
@@ -905,12 +904,6 @@ LINK_ALIASES = (
      '?serialize_fixed_slot_envelope@FixedSlotEnvelope@th105@@QAEXPAUFileWriter@2@@Z'),  # 0x00428B80
     ('?select_slot_4284c0@ReplayFilenameSlots@th105@@QAEPAUReplayFilenameSlot@2@H@Z',
      '?select_slot_4275e0@FixedSlotStoreView@th105@@QAEPAUFixedBattleSetupSlotView@2@H@Z'),  # 0x004284C0
-    ('??0TitleDesignResource@th105@@QAE@XZ', '??0CDesignBase@@QAE@XZ'),  # 0x004217F0
-    ('??1TitleDesignResource@th105@@QAE@XZ', '??1CDesignBase@@UAE@XZ'),  # 0x00421890
-    ('?bind_object@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z',
-     '?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z'),  # 0x0040CC50
-    ('?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAVCDesignObjectBase@@H@Z',
-     '?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z'),  # 0x00420B90
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
     ('?load_wave_handle@OpaqueWaveHandleService@th105@@QAEPAIPAIPBD@Z',

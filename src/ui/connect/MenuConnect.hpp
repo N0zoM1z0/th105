@@ -38,7 +38,7 @@ private:
     signed char state_008;
     unsigned char substate;
     unsigned char reserved_00a[2];
-    TitleDesignResource design;
+    CDesignBase design;
     ::CDesignObjectBase *items[7];
     unsigned char reserved_05c[4];
     DesignTextureHandle texture_060;

@@ -99,7 +99,7 @@ private:
     CSprite *preview_data;
     MenuCursorState player_cursor;
     MenuCursorState scenario_cursor;
-    TitleDesignResource design_2e4;
+    CDesignBase design_2e4;
     ::CDesignObjectBase *design_500[3];
     ::CDesignObjectBase *design_100;
     ::CDesignObjectBase *design_600[4];

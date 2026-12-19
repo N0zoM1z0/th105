@@ -2330,3 +2330,25 @@ pointers, cast to a design object to reach vtable slot 7, are
 
 Oracles: 269 affected units replay exact and the game's code is
 identical to the previous build.
+
+### Menus hold a CDesignBase — 2026-12-19
+
+Seven menus (connect, select, scenario select, profile, replay, result,
+music) held `TitleDesignResource`, a copy of `CDesignBase` with a raw
+vtable array, a hand-written red-black tree (`UiDesignTree`) and its own
+`bind_object`/`bind_object_alt` definitions that the game link bound to
+the real ones. They hold a `CDesignBase` now; `prepare(id)` was
+`render_through` (slot 8). `DesignResource.cpp`, `DesignTree.cpp` and
+four link aliases are gone.
+
+A probe settled the one doubt: VC8 does not devirtualize a call on a
+member object (`design.render()` loads the vtable), so the menus' indirect
+calls need no pointer. The scenario select constructor (0x00425350) is
+the one place where the target inlines `find_object`, with `this` in a
+register; `CDesignBase::find_object_inlined` is that body, and spelling
+the lookup out with the member's `std::map` instead left the loop's
+registers different.
+
+Oracles: 251 affected units replay exact. In the game the menus'
+constructors and destructors change, because they now call
+`CDesignBase`'s constructor and destructor directly and LTCG inlines them.

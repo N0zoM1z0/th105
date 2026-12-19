@@ -16,7 +16,7 @@ bool CSelectScenario::render()
     g_render_mode_manager.prepare_frame();
     color_44.render(0.0f, 0.0f);
     color_21c.render(0.0f, 0.0f);
-    design_2e4.prepare(501);
+    design_2e4.render_through(501);
 
     for (int item = 0; item < 7; ++item) {
         unsigned int scenario_index =

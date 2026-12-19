@@ -14,18 +14,6 @@ extern "C" const char select_design_path[];
 
 namespace th105 {
 
-namespace {
-
-struct SelectDesignVirtualCallView {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void slot_08();
-    virtual void slot_0c();
-    virtual void load_10(const char *path);
-};
-
-} // namespace
-
 CSelectScenario::CSelectScenario()
     : texture_40(0), texture_d8(0), texture_170(0), texture_218(0)
 {
@@ -60,9 +48,8 @@ CSelectScenario::CSelectScenario()
     } while (scenario_id < 15);
     scenario_count = scenario_ids.size();
 
-    reinterpret_cast<SelectDesignVirtualCallView *>(&design_2e4)
-        ->load_10(select_design_path);
-    design_2e4.bind_object(&selection_data, 200);
+    design_2e4.load(select_design_path);
+    design_2e4.find_object(&selection_data, 200);
     design_2e4.bind_object_alt(&scenario_data, 300);
     scenario_data->enabled = true;
 
@@ -73,11 +60,11 @@ CSelectScenario::CSelectScenario()
         ++index;
     } while (index < 3);
 
-    design_2e4.find_object_into(&design_100, 100);
+    design_2e4.find_object_inlined(&design_100, 100);
 
     index = 0;
     do {
-        design_2e4.bind_object(&design_600[index], index + 600);
+        design_2e4.find_object(&design_600[index], index + 600);
         ++index;
     } while (index < 4);
 

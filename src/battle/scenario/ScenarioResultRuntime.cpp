@@ -107,7 +107,7 @@ void ScenarioResultResource::render()
         draw_profile_overlay(alpha_124);
     primary_03c[0]->set_color(
         (static_cast<unsigned>(alpha_124) << 24) | 0x00ffffffu);
-    reinterpret_cast<TitleDesignResource *>(&design_008)->render();
+    design_008.render();
 
     CTile *tile = &tile_05c;
     for (unsigned int index = 0; index < 3; ++index) {

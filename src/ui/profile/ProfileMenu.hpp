@@ -79,7 +79,7 @@ private:
     int state_340;
     signed char substate;
     unsigned char reserved_345[3];
-    TitleDesignResource design;
+    CDesignBase design;
     ::CDesignObjectBase *label;
     ::CDesignObjectBase *items[7];
     MenuCursorState cursor;
