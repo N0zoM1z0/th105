@@ -8,7 +8,7 @@ struct BgmLoadLookupLock {
     BgmLoadLookupLock(CriticalSectionWrapper *p):lock(p) { EnterCriticalSection(&lock->critical_section_04); }
     ~BgmLoadLookupLock() { LeaveCriticalSection(&lock->critical_section_04); }
 };
-BgmStreamRuntime *BgmLoadManagerView::lookup(unsigned handle)
+BgmStreamRuntime *BgmStreamManager::lookup(unsigned handle)
 {
     BgmLoadLookupLock guard(&lock_34);
     ResourceHandleToken token;

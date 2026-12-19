@@ -36,13 +36,13 @@ void run_bgm_playback_worker()
     }
 }
 
-typedef char BgmWorkerPlaybackEvent[offsetof(BgmLoadServiceView, playback_event) == 0x10 ? 1 : -1];
-typedef char BgmWorkerLoadingEvent[offsetof(BgmLoadServiceView, loading_event) == 0x14 ? 1 : -1];
-typedef char BgmWorkerRunning[offsetof(BgmLoadServiceView, running) == 0x18 ? 1 : -1];
-typedef char BgmWorkerLock[offsetof(BgmLoadServiceView, lock) +
+typedef char BgmWorkerPlaybackEvent[offsetof(BgmService, playback_event) == 0x10 ? 1 : -1];
+typedef char BgmWorkerLoadingEvent[offsetof(BgmService, loading_event) == 0x14 ? 1 : -1];
+typedef char BgmWorkerRunning[offsetof(BgmService, running) == 0x18 ? 1 : -1];
+typedef char BgmWorkerLock[offsetof(BgmService, lock) +
     offsetof(CriticalSectionWrapper, critical_section_04) == 0x20 ? 1 : -1];
-typedef char BgmWorkerManager[offsetof(BgmLoadServiceView, manager) == 0x38 ? 1 : -1];
-typedef char BgmWorkerActive[offsetof(BgmLoadServiceView, active_88) == 0x88 ? 1 : -1];
-typedef char BgmWorkerRetired[offsetof(BgmLoadServiceView, retired_a0) == 0xa0 ? 1 : -1];
+typedef char BgmWorkerManager[offsetof(BgmService, manager) == 0x38 ? 1 : -1];
+typedef char BgmWorkerActive[offsetof(BgmService, active_88) == 0x88 ? 1 : -1];
+typedef char BgmWorkerRetired[offsetof(BgmService, retired_a0) == 0xa0 ? 1 : -1];
 
 } // namespace th105

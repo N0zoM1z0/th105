@@ -65,7 +65,7 @@ void BgmStreamRuntime::transition(int delay, float level, int retire, int durati
     }
 }
 
-void BgmLoadServiceView::schedule_or_start(unsigned handle, int delay)
+void BgmService::schedule_or_start(unsigned handle, int delay)
 {
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *stream = manager.lookup(handle);
@@ -83,7 +83,7 @@ void BgmLoadServiceView::schedule_or_start(unsigned handle, int delay)
     LeaveCriticalSection(&lock.critical_section_04);
 }
 
-void BgmLoadServiceView::stop(unsigned handle)
+void BgmService::stop(unsigned handle)
 {
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *stream = manager.lookup(handle);
@@ -96,7 +96,7 @@ void BgmLoadServiceView::stop(unsigned handle)
     LeaveCriticalSection(&lock.critical_section_04);
 }
 
-void BgmLoadServiceView::fade(unsigned handle, int duration, int delay, int retire)
+void BgmService::fade(unsigned handle, int duration, int delay, int retire)
 {
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *stream = manager.lookup(handle);
@@ -105,7 +105,7 @@ void BgmLoadServiceView::fade(unsigned handle, int duration, int delay, int reti
     LeaveCriticalSection(&lock.critical_section_04);
 }
 
-void BgmLoadServiceView::set_level(unsigned handle, int duration, int delay, float gain)
+void BgmService::set_level(unsigned handle, int duration, int delay, float gain)
 {
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *stream = manager.lookup(handle);

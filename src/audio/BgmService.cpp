@@ -8,19 +8,19 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 
 namespace th105 {
 
-BgmLoadServiceView g_bgm_service;
+BgmService g_bgm_service;
 
-BgmLoadManagerView::BgmLoadManagerView() : generation_30(0)
+BgmStreamManager::BgmStreamManager() : generation_30(0)
 {
 }
 
-BgmLoadManagerView::~BgmLoadManagerView()
+BgmStreamManager::~BgmStreamManager()
 {
     for (unsigned index = 0; index < streams.size(); ++index)
         delete streams[index];
 }
 
-BgmStreamRuntime *BgmLoadManagerView::acquire(BgmHandleResult &result)
+BgmStreamRuntime *BgmStreamManager::acquire(BgmHandleResult &result)
 {
     struct Lock {
         explicit Lock(CriticalSectionWrapper &owner) : section(&owner.critical_section_04)
@@ -57,19 +57,19 @@ BgmStreamRuntime *BgmLoadManagerView::acquire(BgmHandleResult &result)
     return streams.at(slot);
 }
 
-BgmHandleResult BgmLoadServiceView::allocate_handle()
+BgmHandleResult BgmService::allocate_handle()
 {
     BgmHandleResult result;
     manager.acquire(result);
     return result;
 }
 
-BgmLoadServiceView::BgmLoadServiceView()
+BgmService::BgmService()
     : playback_event(0), loading_event(0), running(false)
 {
 }
 
-void BgmLoadServiceView::shutdown()
+void BgmService::shutdown()
 {
     running = false;
     if (loading_event)

@@ -10,9 +10,9 @@
 
 namespace th105 {
 
-struct BgmLoadManagerView {
-    BgmLoadManagerView();
-    virtual ~BgmLoadManagerView();
+struct BgmStreamManager {
+    BgmStreamManager();
+    virtual ~BgmStreamManager();
 
     std::vector<BgmStreamRuntime *> streams;
     std::vector<unsigned> generations;
@@ -27,8 +27,8 @@ struct BgmLoadManagerView {
 
 // Single 0xb4-byte owner at 0x007026E0. The two workers, token allocator
 // and scene manager all use these events, queues and the same stream lock.
-struct BgmLoadServiceView {
-    BgmLoadServiceView();
+struct BgmService {
+    BgmService();
     void initialize();
     void shutdown();
     BgmHandleResult allocate_handle();
@@ -45,22 +45,22 @@ struct BgmLoadServiceView {
     void *loading_event;
     bool running;
     CriticalSectionWrapper lock;
-    BgmLoadManagerView manager;
+    BgmStreamManager manager;
     std::list<BgmHandleResult> active_88, pending_94, retired_a0;
     float gain_ac, gain_b0;
 };
 
-extern BgmLoadServiceView g_bgm_service;
+extern BgmService g_bgm_service;
 extern const float bgm_minimum_gain;
 
 void run_bgm_playback_worker();
 void run_bgm_loading_worker();
 
-typedef char BgmManagerExtent[sizeof(BgmLoadManagerView) == 0x50 ? 1 : -1];
-typedef char BgmServiceExtent[sizeof(BgmLoadServiceView) == 0xb4 ? 1 : -1];
-typedef char BgmLockOffset[offsetof(BgmLoadServiceView, lock) == 0x1c ? 1 : -1];
-typedef char BgmManagerOffset[offsetof(BgmLoadServiceView, manager) == 0x38 ? 1 : -1];
-typedef char BgmActiveOffset[offsetof(BgmLoadServiceView, active_88) == 0x88 ? 1 : -1];
-typedef char BgmGainOffset[offsetof(BgmLoadServiceView, gain_ac) == 0xac ? 1 : -1];
+typedef char BgmManagerExtent[sizeof(BgmStreamManager) == 0x50 ? 1 : -1];
+typedef char BgmServiceExtent[sizeof(BgmService) == 0xb4 ? 1 : -1];
+typedef char BgmLockOffset[offsetof(BgmService, lock) == 0x1c ? 1 : -1];
+typedef char BgmManagerOffset[offsetof(BgmService, manager) == 0x38 ? 1 : -1];
+typedef char BgmActiveOffset[offsetof(BgmService, active_88) == 0x88 ? 1 : -1];
+typedef char BgmGainOffset[offsetof(BgmService, gain_ac) == 0xac ? 1 : -1];
 
 } // namespace th105

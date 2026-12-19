@@ -49,7 +49,7 @@ RENAMED = {
     'CNetworkUDP': 'NetworkWinsockState314CtorView',
     'CNetworkWinsock': 'NetworkWinsockPolymorphicBase',
     '?$CHandleManager@UNET_PACKET_UDP_BUFFER@@': 'NetworkUdpPacketHandleManager64',
-    '?$CHandleManagerEx@VBgmBuffer@@': 'BgmLoadManagerView',
+    '?$CHandleManagerEx@VBgmBuffer@@': 'BgmStreamManager',
     'ICommandFactory@CScript': 'CCommandFactoryBase@CScript',
     'PatternData': 'EffectResourceGroup',
 }

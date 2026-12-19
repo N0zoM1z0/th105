@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
 
 namespace th105 {
 
-void BgmLoadManagerView::release(unsigned handle)
+void BgmStreamManager::release(unsigned handle)
 {
     EnterCriticalSection(&lock_34.critical_section_04);
     __declspec(align(8)) ResourceHandleToken token;
@@ -61,12 +61,12 @@ void run_bgm_loading_worker()
     }
 }
 
-typedef char LoadingWorkerEvent[offsetof(BgmLoadServiceView, loading_event)==0x14?1:-1];
-typedef char LoadingWorkerRunning[offsetof(BgmLoadServiceView, running)==0x18?1:-1];
-typedef char LoadingWorkerLock[offsetof(BgmLoadServiceView, lock) +
+typedef char LoadingWorkerEvent[offsetof(BgmService, loading_event)==0x14?1:-1];
+typedef char LoadingWorkerRunning[offsetof(BgmService, running)==0x18?1:-1];
+typedef char LoadingWorkerLock[offsetof(BgmService, lock) +
     offsetof(CriticalSectionWrapper, critical_section_04)==0x20?1:-1];
-typedef char LoadingWorkerManager[offsetof(BgmLoadServiceView, manager)==0x38?1:-1];
-typedef char LoadingWorkerPending[offsetof(BgmLoadServiceView, pending_94)==0x94?1:-1];
-typedef char LoadingWorkerRetired[offsetof(BgmLoadServiceView, retired_a0)==0xa0?1:-1];
+typedef char LoadingWorkerManager[offsetof(BgmService, manager)==0x38?1:-1];
+typedef char LoadingWorkerPending[offsetof(BgmService, pending_94)==0x94?1:-1];
+typedef char LoadingWorkerRetired[offsetof(BgmService, retired_a0)==0xa0?1:-1];
 
 } // namespace th105

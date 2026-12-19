@@ -5,7 +5,7 @@ extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
 
 namespace th105 {
 
-void BgmLoadServiceView::link_handles(unsigned first, unsigned second)
+void BgmService::link_handles(unsigned first, unsigned second)
 {
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *first_stream = manager.lookup(first);

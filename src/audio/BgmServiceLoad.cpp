@@ -26,7 +26,7 @@ void BgmStreamRuntime::prepare(std::string path, float master, float gain)
 // Keep the immediate-start caller visible without making start inherit its alignment.
 #pragma optimize("g", off)
 #endif
-bool BgmLoadServiceView::play(BgmHandleResult handle, const char *path, bool queued, float gain)
+bool BgmService::play(BgmHandleResult handle, const char *path, bool queued, float gain)
 {
     BgmStreamRuntime *stream = manager.lookup(handle.value);
     if (stream) {
@@ -56,7 +56,7 @@ namespace th105 {
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)
 #pragma float_control(except, off)
-void BgmLoadServiceView::set_master_gain(float requested_gain)
+void BgmService::set_master_gain(float requested_gain)
 {
     __declspec(align(8)) const float gain = requested_gain;
     if (gain < 0.0f) gain_ac = 0.0f;

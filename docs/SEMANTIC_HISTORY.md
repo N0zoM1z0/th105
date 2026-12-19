@@ -2058,3 +2058,19 @@ resource release (`TextureHandleRuntime.cpp`). They are deleted with their
 views. The rest hold the only source of some function (Ogg decoding, SFL
 loop metadata, the spell texture pool, explicit STL instantiations) and
 stay. The game's code is unchanged.
+
+### BGM service names — 2026-12-19
+
+The game's BGM owner at 0x007026E0 and its stream allocator were complete
+classes named as views: `BgmLoadServiceView` is now `BgmService` and
+`BgmLoadManagerView` `BgmStreamManager`. The exact unit
+`exact-first-bgm-service-lifetime` still verifies the constructor,
+destructor, shutdown, handle allocation and stream allocator through its
+hand-copied context (`BgmServiceLifetime.cpp`, `BgmStreamAllocation.cpp`).
+Renaming that context's classes to the production names broke its LTCG
+link (its export and preserve lists name the copies, and
+`exact-first-bgm-stream-lifetime` compiles `BgmStreamAllocation.cpp` on its
+own), so the copies keep their names until the unit is rebuilt on the
+production sources.
+
+Oracles: 12 affected units replay exact; the game's code is unchanged.

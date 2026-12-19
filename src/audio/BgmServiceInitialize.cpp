@@ -22,7 +22,7 @@ int BattleThreadHandle::set_priority(int priority)
 }
 #endif
 
-void BgmLoadServiceView::initialize()
+void BgmService::initialize()
 {
     running = true;
     playback_event = CreateEventA(0,0,0,0);
