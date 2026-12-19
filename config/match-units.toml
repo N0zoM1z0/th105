@@ -253,7 +253,7 @@ symbol_base = "?size@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th10
 address = "0x0045C0B0"
 symbol_base = "calculate_descriptor_scaled_quantity_1c"
 rel32_targets = [
-  "?calculate_base_hit_quantity@AttackCandidate@th105@@QAEMXZ=0x0045B600",
+  "?calculate_base_hit_quantity@AttackObject@@QAEMXZ=0x0045B600",
   "__ftol2_sse=0x0068A1A0",
 ]
 
@@ -261,7 +261,7 @@ rel32_targets = [
 address = "0x0045C0E0"
 symbol_base = "calculate_descriptor_scaled_quantity_20"
 rel32_targets = [
-  "?calculate_base_hit_quantity@AttackCandidate@th105@@QAEMXZ=0x0045B600",
+  "?calculate_base_hit_quantity@AttackObject@@QAEMXZ=0x0045B600",
   "__ftol2_sse=0x0068A1A0",
 ]
 
@@ -534,9 +534,9 @@ rel32_targets = [
 
 [[units.cross-v106a-object-responses.functions]]
 address = "0x0046C930"
-symbol_base = "?try_group_a_vs_group_b_interaction@CBattleManagerBase@th105@@QAE_NPAUCollisionObject@2@0@Z"
+symbol_base = "?try_group_a_vs_group_b_interaction@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z"
 rel32_targets = [
-  "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BB10",
+  "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
@@ -544,9 +544,9 @@ rel32_targets = [
 
 [[units.cross-v106a-object-responses.functions]]
 address = "0x0046CA80"
-symbol_base = "?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAUCollisionObject@2@0@Z"
+symbol_base = "?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAVAttackObject@@0@Z"
 rel32_targets = [
-  "?test_group_b_against_group_b@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BCA0",
+  "?test_group_b_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BCA0",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
 ]
 
@@ -2100,12 +2100,12 @@ address = "0x0046DA10"
 symbol_base = "resolve_attack_candidate_against_fighter"
 rel32_targets = [
   "?is_positive_y_and_state_window@th105@@YIHPAVCharacter@1@@Z=0x0045E390",
-  "?test_group_a_against_primary_box@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046B940",
-  "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BB10",
-  "?try_frame_flag_pair_outcome@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046C8A0",
-  "?try_candidate_flag_outcome@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046C7F0",
-  "?dispatch_outcome_path@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046D830",
-  "?resolve_general_attack_hit@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046BF80",
+  "?test_group_a_against_primary_box@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046B940",
+  "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
+  "?try_frame_flag_pair_outcome@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C8A0",
+  "?try_candidate_flag_outcome@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C7F0",
+  "?dispatch_outcome_path@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D830",
+  "?resolve_general_attack_hit@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z=0x0046BF80",
 ]
 
 [units.cross-v106a-character-effect-repeat]
@@ -9383,7 +9383,7 @@ dir32_targets = ["?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_w
 [[units.cross-v106a-animation-sequence-dispatch.functions]]
 address = "0x0045C060"
 symbol_base = "forward_hit_quantity"
-rel32_targets = ["?apply_forwarded_quantity_to_pair@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@HHFC@Z=0x0046C5B0"]
+rel32_targets = ["?apply_forwarded_quantity_to_pair@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@HHFC@Z=0x0046C5B0"]
 dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 
 [units.cross-v106a-battle-render-helpers]
@@ -11083,7 +11083,7 @@ symbol_base = "try_outcome_path_a"
 rel32_targets = [
   "is_state_13c_in_32_95=0x0045E0E0",
   "CBattleManagerBase_reset_hit_exchange_scratch=0x0046B350",
-  "AttackCandidate_calculate_descriptor_scaled_quantity_20=0x0045C0E0",
+  "AttackObject_calculate_descriptor_scaled_quantity_20=0x0045C0E0",
   "__ftol2_sse=0x0068A1A0",
   "Character_select_outcome_path_from_frame_flags=0x0045E120",
   "CBattleManagerBase_apply_terminal_outcome=0x0046C6E0",
@@ -11096,11 +11096,11 @@ rel32_targets = [
 
 [[units.cross-v106a-outcome-path-a.functions]]
 address = "0x0046D830"
-symbol_base = "?dispatch_outcome_path@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z"
+symbol_base = "?dispatch_outcome_path@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z"
 rel32_targets = [
   "?select_outcome_path_from_frame_flags@Character@th105@@QAEHI@Z=0x0045E120",
-  "?try_outcome_path_a@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046D3F0",
-  "?try_outcome_path_b@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046D610",
+  "?try_outcome_path_a@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D3F0",
+  "?try_outcome_path_b@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D610",
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
 ]
@@ -11118,8 +11118,8 @@ address = "0x0046DB30"
 symbol_base = "resolve_attacks_on_objects"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?try_group_b_pair_response@CBattleManagerBase@th105@@QAE_NPAUCollisionObject@2@0@Z=0x0046C9E0",
-  "?try_group_a_vs_group_b_interaction@CBattleManagerBase@th105@@QAE_NPAUCollisionObject@2@0@Z=0x0046C930",
+  "?try_group_b_pair_response@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z=0x0046C9E0",
+  "?try_group_a_vs_group_b_interaction@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z=0x0046C930",
 ]
 
 [units.cross-v106a-player-slot-color]
@@ -19915,7 +19915,7 @@ rel32_targets = [
   "?prepare_collision_geometry_from_frame@th105@@YIXPAX@Z=0x0045C500",
   "?resolve_object_clashes@CBattleManagerBase@th105@@QAEXXZ=0x0046DD40",
   "?resolve_attacks_on_objects@CBattleManagerBase@th105@@QAEXXZ=0x0046DB30",
-  "?resolve_attack_candidate_against_fighter@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046DA10",
+  "?resolve_attack_candidate_against_fighter@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z=0x0046DA10",
   "?reduce_card_gauge@Character@th105@@QAEXF@Z=0x0045D510",
 ]
 
@@ -19932,7 +19932,7 @@ address = "0x0046DD40"
 symbol_base = "?resolve_object_clashes@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAUCollisionObject@2@0@Z=0x0046CA80",
+  "?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAVAttackObject@@0@Z=0x0046CA80",
 ]
 
 [units.gpt-web-reimu-object-action-state]
@@ -27975,7 +27975,7 @@ enable_gs = false
 notes = "Exact Group-A collision against the primary box. Bind the count before the opposing-box guard and accumulate each branch's hit in that branch. Compares all 197 bytes including the internal alignment instruction and both REL32 calls."
 [[units.exact-first-group-a-primary-collision.functions]]
 address = "0x0046B940"
-symbol_base = "?test_group_a_against_primary_box@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z"
+symbol_base = "?test_group_a_against_primary_box@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z"
 rel32_targets = [
  "?test_aabb_against_descriptor_shape@CBattleManagerBase@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
  "?accumulate_collision_extents@CBattleManagerBase@th105@@QAEXPBUCollisionAabb@2@0@Z=0x0046B3B0",
@@ -28127,7 +28127,7 @@ notes = "Exact 1579-byte general hit resolver. A float resource local restores F
 
 [[units.exact-first-general-hit-resolver.functions]]
 address = "0x0046BF80"
-symbol_base = "?resolve_general_attack_hit@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z"
+symbol_base = "?resolve_general_attack_hit@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z"
 rel32_targets = [
   "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
   "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
@@ -28136,7 +28136,7 @@ rel32_targets = [
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
   "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
-  "?calculate_descriptor_scaled_quantity_1c@AttackCandidate@th105@@QAEHXZ=0x0045C0B0",
+  "?calculate_descriptor_scaled_quantity_1c@AttackObject@@QAEHXZ=0x0045C0B0",
   "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
@@ -31149,7 +31149,7 @@ notes = "Exact 398-byte group-A/B traversal. The second count reference places t
 
 [[units.exact-first-group-a-pair-collision.functions]]
 address = "0x0046BB10"
-symbol_base = "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z"
+symbol_base = "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z"
 rel32_targets = [
  "?test_descriptor_shapes_overlap@CBattleManagerBase@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@01@Z=0x0046BA10",
  "?test_aabb_against_descriptor_shape@CBattleManagerBase@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
@@ -32775,11 +32775,11 @@ notes = "Complete 301-byte forwarded hit quantity policy 0x0046C5B0; 301/301 can
 
 [[units.exact-first-forwarded-hit-quantity.functions]]
 address = "0x0046C5B0"
-symbol_base = "?apply_forwarded_quantity_to_pair@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@HHFC@Z"
+symbol_base = "?apply_forwarded_quantity_to_pair@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@HHFC@Z"
 rel32_targets = [
  "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
  "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
- "?calculate_forwarded_quantity@AttackCandidate@th105@@QAEMXZ=0x0045B4A0",
+ "?calculate_forwarded_quantity@AttackObject@@QAEMXZ=0x0045B4A0",
  "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
  "__ftol2_sse=0x0068A1A0",
 ]
@@ -32795,18 +32795,18 @@ notes = "Canonical exact 542/542 outcome path B. Using direct if/else fighter->c
 
 [[units.exact-first-outcome-path-b.functions]]
 address = "0x0046D610"
-symbol_base = "?try_outcome_path_b@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z"
+symbol_base = "?try_outcome_path_b@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z"
 rel32_targets = [
  "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
  "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
- "?calculate_descriptor_scaled_quantity_20@AttackCandidate@th105@@QAEHXZ=0x0045C0E0",
+ "?calculate_descriptor_scaled_quantity_20@AttackObject@@QAEHXZ=0x0045C0E0",
  "__ftol2_sse=0x0068A1A0",
  "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
  "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
  "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
  "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
- "?apply_terminal_outcome@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046C6E0",
+ "?apply_terminal_outcome@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z=0x0046C6E0",
 ]
 
 [units.exact-first-outcome-selector]

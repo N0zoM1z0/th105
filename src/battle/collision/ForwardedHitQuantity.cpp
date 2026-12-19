@@ -6,7 +6,7 @@ namespace th105 {
 static void add_fighter_health(Character *owner, short amount);
 
 void CBattleManagerBase::apply_forwarded_quantity_to_pair(
-    AttackCandidate *candidate,
+    ::AttackObject *candidate,
     Character *fighter,
     int quantity,
     int scalar_per_thousand,
@@ -16,7 +16,7 @@ void CBattleManagerBase::apply_forwarded_quantity_to_pair(
     if (static_cast<signed char>(
             is_state_13c_in_32_95(fighter)) == 0 &&
         fighter->field_4a4 == 0) {
-        reset_hit_exchange_scratch(candidate->related_object, fighter);
+        reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
 
     int applied_quantity = quantity;
@@ -27,15 +27,15 @@ void CBattleManagerBase::apply_forwarded_quantity_to_pair(
 
     fighter->add_card_gauge(
         static_cast<short>(applied_quantity / 20));
-    candidate->related_object->combo_hits += forwarded_counter_delta;
-    candidate->related_object->combo_rate =
+    candidate->attack_state.related_object->combo_hits += forwarded_counter_delta;
+    candidate->attack_state.related_object->combo_rate =
         (static_cast<float>(scalar_per_thousand) / 1000.0f) *
-        candidate->related_object->combo_rate;
-    candidate->related_object->combo_damage +=
+        candidate->attack_state.related_object->combo_rate;
+    candidate->attack_state.related_object->combo_damage +=
         static_cast<short>(applied_quantity);
 
-    if (candidate->related_object->factor_4d4 > 0.0f) {
-        Character *owner = candidate->related_object;
+    if (candidate->attack_state.related_object->factor_4d4 > 0.0f) {
+        Character *owner = candidate->attack_state.related_object;
         add_fighter_health(
             owner,
             static_cast<short>(owner->factor_4d4 * applied_quantity));

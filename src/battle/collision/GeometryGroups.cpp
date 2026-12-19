@@ -4,14 +4,14 @@ namespace th105 {
 
 namespace {
 
-CollisionAabb *prepared_box(CollisionObject *object, int base, signed char index)
+CollisionAabb *prepared_box(::AttackObject *object, int base, signed char index)
 {
     return reinterpret_cast<CollisionAabb *>(
         reinterpret_cast<unsigned char *>(object) + base + index * 0x10);
 }
 
 ShapeWords *prepared_descriptor(
-    CollisionObject *object,
+    ::AttackObject *object,
     int base,
     signed char index)
 {
@@ -19,7 +19,7 @@ ShapeWords *prepared_descriptor(
         reinterpret_cast<unsigned char *>(object) + base)[index];
 }
 
-CollisionAabb *primary_box(CollisionObject *object)
+CollisionAabb *primary_box(::AttackObject *object)
 {
     return *reinterpret_cast<CollisionAabb **>(
         reinterpret_cast<unsigned char *>(object) + 0x32c);
@@ -28,8 +28,8 @@ CollisionAabb *primary_box(CollisionObject *object)
 } // namespace
 
 int CBattleManagerBase::test_group_a_against_primary_box(
-    CollisionObject *first,
-    CollisionObject *second)
+    ::AttackObject *first,
+    ::AttackObject *second)
 {
     const signed char &count = *reinterpret_cast<const signed char *>(
         reinterpret_cast<const unsigned char *>(first) + 0x1af);

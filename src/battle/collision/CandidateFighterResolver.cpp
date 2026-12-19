@@ -3,10 +3,10 @@
 namespace th105 {
 
 void CBattleManagerBase::resolve_attack_candidate_against_fighter(
-    AttackCandidate *candidate,
+    ::AttackObject *candidate,
     Character *fighter)
 {
-    if (candidate->owner_fighter->state_4ea != 0) {
+    if (candidate->attack_state.owner_fighter->state_4ea != 0) {
         return;
     }
     if (fighter->state_4ea == 2) {
@@ -20,7 +20,7 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
         return;
     }
 
-    const unsigned flags = candidate->prepared_frame->flags_50;
+    const unsigned flags = candidate->attack_state.prepared_frame->flags_50;
     if ((flags & 0x00400000) != 0) {
         if ((flags & 0x00040000) == 0) {
             if (fighter->bullet_invulnerable_time != 0 ||
@@ -40,19 +40,19 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
             return;
         }
         overlap = test_group_a_against_primary_box(
-            reinterpret_cast<CollisionObject *>(candidate),
-            reinterpret_cast<CollisionObject *>(fighter));
+            reinterpret_cast<::AttackObject *>(candidate),
+            reinterpret_cast<::AttackObject *>(fighter));
     } else {
         overlap = test_group_a_against_group_b(
-            reinterpret_cast<CollisionObject *>(candidate),
-            reinterpret_cast<CollisionObject *>(fighter));
+            reinterpret_cast<::AttackObject *>(candidate),
+            reinterpret_cast<::AttackObject *>(fighter));
     }
     if (overlap == 0) {
         return;
     }
 
     fighter->hit_by_melee = static_cast<unsigned char>(
-        ~(candidate->prepared_frame->flags_50 >> 22) & 1);
+        ~(candidate->attack_state.prepared_frame->flags_50 >> 22) & 1);
     if (try_frame_flag_pair_outcome(candidate, fighter)) {
         return;
     }

@@ -23,13 +23,13 @@ typedef char PairBoxesA[offsetof(PreparedPairView,boxes_a)==0x204?1:-1];
 typedef char PairBoxesB[offsetof(PreparedPairView,boxes_b)==0x1b4?1:-1];
 typedef char PairDescriptorsA[offsetof(PreparedPairView,descriptors_a)==0x304?1:-1];
 typedef char PairDescriptorsB[offsetof(PreparedPairView,descriptors_b)==0x318?1:-1];
-PreparedPairView *prepared(CollisionObject *object)
+PreparedPairView *prepared(::AttackObject *object)
 { return reinterpret_cast<PreparedPairView *>(object); }
 }
 
 int CBattleManagerBase::test_group_a_against_group_b(
-    CollisionObject *first,
-    CollisionObject *second)
+    ::AttackObject *first,
+    ::AttackObject *second)
 {
     const signed char &second_count = prepared(second)->count_b;
     int result = 0;

@@ -2796,3 +2796,19 @@ healing gathered during the pass goes through `Character::add_health`.
 
 Oracles: 354 affected units replay exact. In the game 19 functions
 change under LTCG.
+
+### Collision code works on AttackObject — 2026-12-19
+
+`AttackCandidate` and `CollisionObject` were two partial views of
+`AttackObject` used by every hit, clash and outcome function. With the
+attack state complete and its fighter links typed, they are gone: the
+collision functions take `AttackObject *`, reach `attack_state` for the
+prepared frame, results, hit counts and hit stop, and `PatGroup`'s
+`field_10`/`field_12` for the clash ranks (the view's
+`CollisionObjectClashFrame`). The view's `counter_188` and `gate_189` are
+the state's `flag_030` and `flag_031`. The four hit-quantity helpers are
+`AttackObject` methods. Typing the battle manager's collision lists as
+`AttackObject *` is the remaining step here.
+
+Oracles: 416 affected units replay exact and the game's code is identical
+to the previous build.

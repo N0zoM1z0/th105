@@ -3,10 +3,10 @@
 namespace th105 {
 
 bool CBattleManagerBase::try_candidate_flag_outcome(
-    AttackCandidate *candidate,
+    ::AttackObject *candidate,
     Character *fighter)
 {
-    const unsigned flags = candidate->prepared_frame->flags_50;
+    const unsigned flags = candidate->attack_state.prepared_frame->flags_50;
     if ((flags & 0x00400000) == 0) {
         return false;
     }
@@ -23,8 +23,8 @@ bool CBattleManagerBase::try_candidate_flag_outcome(
         }
         fighter->consume_spirit(4, 30);
     }
-    candidate->collision_result = 6;
-    candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
+    candidate->attack_state.collision_result = 6;
+    candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
     ++fighter->graze_count;
     emit_effect_at_collision_center(0x34, fighter->facing);
     reset_collision_extents();

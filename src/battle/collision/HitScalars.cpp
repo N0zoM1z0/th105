@@ -1,37 +1,37 @@
 #include "Collision.hpp"
 
-namespace th105 {
+using namespace th105;
 
-float AttackCandidate::calculate_forwarded_quantity()
+float AttackObject::calculate_forwarded_quantity()
 {
-    float result = owner_fighter->attack_multiplier *
-        related_fighter_170->damage_taken_multiplier;
-    result = result * related_object->combo_rate;
+    float result = attack_state.owner_fighter->attack_multiplier *
+        attack_state.opponent->damage_taken_multiplier;
+    result = result * attack_state.related_object->combo_rate;
 
-    if (related_fighter_170->attack_state.health < 0) {
+    if (attack_state.opponent->attack_state.health < 0) {
         result = result * 0.7f;
-    } else if (related_fighter_170->attack_state.max_health > related_fighter_170->attack_state.health) {
+    } else if (attack_state.opponent->attack_state.max_health > attack_state.opponent->attack_state.health) {
         result =
-            ((static_cast<float>(related_fighter_170->attack_state.health) /
-              static_cast<float>(related_fighter_170->attack_state.max_health)) * 0.3f + 0.7f) *
+            ((static_cast<float>(attack_state.opponent->attack_state.health) /
+              static_cast<float>(attack_state.opponent->attack_state.max_health)) * 0.3f + 0.7f) *
             result;
     }
 
-    if (skill_index >= 0 && skill_index < 0x20) {
+    if (attack_state.skill_index >= 0 && attack_state.skill_index < 0x20) {
         result =
-            ((static_cast<float>(owner_fighter->skill_levels[
-                  skill_index]) / 10.0f) + 1.0f) * result;
+            ((static_cast<float>(attack_state.owner_fighter->skill_levels[
+                  attack_state.skill_index]) / 10.0f) + 1.0f) * result;
     }
 
-    const unsigned flags = collision_frame->flags_50;
+    const unsigned flags = attack_state.collision_frame->flags_50;
     if ((flags & 0x1000) != 0) {
-        result = owner_fighter->source_modifier_4c8 * result;
+        result = attack_state.owner_fighter->source_modifier_4c8 * result;
     }
     if ((flags & 0x800) != 0) {
-        result = owner_fighter->source_modifier_4cc * result;
+        result = attack_state.owner_fighter->source_modifier_4cc * result;
     }
 
-    const unsigned char modifiers = related_object->combo_modifiers;
+    const unsigned char modifiers = attack_state.related_object->combo_modifiers;
     if ((modifiers & 1) != 0) {
         result = result * 0.8f;
     }
@@ -50,36 +50,36 @@ float AttackCandidate::calculate_forwarded_quantity()
     return result;
 }
 
-float AttackCandidate::calculate_base_hit_quantity()
+float AttackObject::calculate_base_hit_quantity()
 {
-    float result = owner_fighter->attack_multiplier *
-        related_fighter_170->damage_taken_multiplier;
-    result = result * related_object->combo_rate;
+    float result = attack_state.owner_fighter->attack_multiplier *
+        attack_state.opponent->damage_taken_multiplier;
+    result = result * attack_state.related_object->combo_rate;
 
-    if (related_fighter_170->attack_state.prepared_health < 0) {
+    if (attack_state.opponent->attack_state.prepared_health < 0) {
         result = result * 0.7f;
-    } else if (related_fighter_170->attack_state.max_health > related_fighter_170->attack_state.prepared_health) {
+    } else if (attack_state.opponent->attack_state.max_health > attack_state.opponent->attack_state.prepared_health) {
         result =
-            ((static_cast<float>(related_fighter_170->attack_state.prepared_health) /
-              static_cast<float>(related_fighter_170->attack_state.max_health)) * 0.3f + 0.7f) *
+            ((static_cast<float>(attack_state.opponent->attack_state.prepared_health) /
+              static_cast<float>(attack_state.opponent->attack_state.max_health)) * 0.3f + 0.7f) *
             result;
     }
 
-    if (skill_index >= 0 && skill_index < 0x20) {
+    if (attack_state.skill_index >= 0 && attack_state.skill_index < 0x20) {
         result =
-            ((static_cast<float>(owner_fighter->skill_levels[
-                  skill_index]) / 10.0f) + 1.0f) * result;
+            ((static_cast<float>(attack_state.owner_fighter->skill_levels[
+                  attack_state.skill_index]) / 10.0f) + 1.0f) * result;
     }
 
-    const unsigned flags = prepared_frame->flags_50;
+    const unsigned flags = attack_state.prepared_frame->flags_50;
     if ((flags & 0x1000) != 0) {
-        result = owner_fighter->source_modifier_4c8 * result;
+        result = attack_state.owner_fighter->source_modifier_4c8 * result;
     }
     if ((flags & 0x800) != 0) {
-        result = owner_fighter->source_modifier_4cc * result;
+        result = attack_state.owner_fighter->source_modifier_4cc * result;
     }
 
-    const unsigned char modifiers = related_object->combo_modifiers;
+    const unsigned char modifiers = attack_state.related_object->combo_modifiers;
     if ((modifiers & 1) != 0) {
         result = result * 0.8f;
     }
@@ -97,5 +97,3 @@ float AttackCandidate::calculate_base_hit_quantity()
     }
     return result;
 }
-
-} // namespace th105

@@ -25,7 +25,7 @@ void AttackObject::forward_hit_quantity(
 {
     th105::g_scene_renderer->
         apply_forwarded_quantity_to_pair(
-            reinterpret_cast<th105::AttackCandidate *>(this),
+            reinterpret_cast<::AttackObject *>(this),
             attack_state.opponent,
             quantity,
             scalar_per_thousand,

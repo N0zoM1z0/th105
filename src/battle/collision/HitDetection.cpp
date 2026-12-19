@@ -3,10 +3,10 @@
 namespace th105 {
 
 bool CBattleManagerBase::try_frame_flag_pair_outcome(
-    AttackCandidate *candidate,
+    ::AttackObject *candidate,
     Character *fighter)
 {
-    const unsigned candidate_flags = candidate->prepared_frame->flags_50;
+    const unsigned candidate_flags = candidate->attack_state.prepared_frame->flags_50;
 
     if ((candidate_flags & 0x2000) &&
         (fighter->attack_state.collision_frame->flags_4c & 0x8000)) {
@@ -27,7 +27,7 @@ bool CBattleManagerBase::try_frame_flag_pair_outcome(
     return false;
 
 matched:
-    candidate->collision_result = 3;
+    candidate->attack_state.collision_result = 3;
     fighter->attack_state.collision_result = 3;
     reset_collision_extents();
     return true;

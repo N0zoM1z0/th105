@@ -261,6 +261,13 @@ public:
                                    short angle, short pivot_x, short pivot_y);
     // 0x0045E950: outline the object's boxes.
     void render_debug_geometry();
+    // The damage scale of a hit from this object: the owner's attack
+    // multiplier, the opponent's damage-taken multiplier, the combo rate,
+    // the opponent's health, the skill level and the combo modifiers.
+    float calculate_forwarded_quantity();
+    float calculate_base_hit_quantity();
+    int calculate_descriptor_scaled_quantity_1c();
+    int calculate_descriptor_scaled_quantity_20();
     void replace_auxiliary_sprite(short resource_id);
     // 0x0045C060: pass a hit quantity on to the opponent pair.
     void forward_hit_quantity(int quantity, int scalar_per_thousand,

@@ -16,13 +16,13 @@ struct PreparedGroupBView {
 typedef char GroupBCountOffset[offsetof(PreparedGroupBView, count) == 0x1b0 ? 1 : -1];
 typedef char GroupBBoxesOffset[offsetof(PreparedGroupBView, boxes) == 0x1b4 ? 1 : -1];
 typedef char GroupBDescriptorsOffset[offsetof(PreparedGroupBView, descriptors) == 0x318 ? 1 : -1];
-PreparedGroupBView *group_b(CollisionObject *object)
+PreparedGroupBView *group_b(::AttackObject *object)
 { return reinterpret_cast<PreparedGroupBView *>(object); }
 }
 
 int CBattleManagerBase::test_group_b_against_group_b(
-    CollisionObject *first,
-    CollisionObject *second)
+    ::AttackObject *first,
+    ::AttackObject *second)
 {
     const signed char &second_count = group_b(second)->count;
     int result = 0;

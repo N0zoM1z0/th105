@@ -59,9 +59,9 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
         std::list<void *>::iterator it=fighter_attackers[slot].begin();
         std::list<void *>::iterator end=fighter_attackers[slot].end();
         for (;it!=end;++it) {
-            resolve_attack_candidate_against_fighter(static_cast<AttackCandidate *>(*it),other);
+            resolve_attack_candidate_against_fighter(static_cast<::AttackObject *>(*it),other);
             if ((static_cast<AttackObject *>(*it)->attack_state.prepared_frame->flags_50 & 0x100000)!=0)
-                resolve_attack_candidate_against_fighter(static_cast<AttackCandidate *>(*it),fighters[slot]);
+                resolve_attack_candidate_against_fighter(static_cast<::AttackObject *>(*it),fighters[slot]);
         }
     }
     for (slot=0;slot<2;++slot) {

@@ -4,14 +4,14 @@
 #include "battle/effects/BattleEnvironment.hpp"
 #include <stddef.h>
 
+class AttackObject;
+
 namespace th105 {
 
 class Character;
 struct MatchSetup;
 struct ActorPosition;
-struct AttackCandidate;
 struct CollisionAabb;
-struct CollisionObject;
 struct LocalAabb;
 struct ShapeWords;
 struct WorldAabb;
@@ -71,10 +71,10 @@ struct CBattleManagerBase : ::Environment {
         const struct CollisionAabb *second,
         const struct ShapeWords *second_descriptor);
     bool try_frame_flag_pair_outcome(
-        AttackCandidate *candidate,
+        ::AttackObject *candidate,
         Character *fighter);
     bool try_candidate_flag_outcome(
-        AttackCandidate *candidate,
+        ::AttackObject *candidate,
         Character *fighter);
     void emit_effect_at_collision_center(short effect_code, unsigned char direction);
     int test_descriptor_point_inside(
@@ -92,42 +92,42 @@ struct CBattleManagerBase : ::Environment {
         const struct CollisionAabb *second,
         const struct ShapeWords *second_descriptor);
     int test_group_a_against_primary_box(
-        CollisionObject *first,
-        CollisionObject *second);
+        ::AttackObject *first,
+        ::AttackObject *second);
     int test_group_b_against_group_b(
-        CollisionObject *source,
-        CollisionObject *other);
+        ::AttackObject *source,
+        ::AttackObject *other);
     int test_group_a_against_group_b(
-        CollisionObject *source,
-        CollisionObject *other);
+        ::AttackObject *source,
+        ::AttackObject *other);
     bool try_group_a_vs_group_b_interaction(
-        CollisionObject *source,
-        CollisionObject *other);
+        ::AttackObject *source,
+        ::AttackObject *other);
     bool try_group_b_pair_response(
-        CollisionObject *source,
-        CollisionObject *other);
+        ::AttackObject *source,
+        ::AttackObject *other);
     void resolve_group_b_object_clash(
-        CollisionObject *left,
-        CollisionObject *right);
+        ::AttackObject *left,
+        ::AttackObject *right);
     void reset_hit_exchange_scratch(Character *owner, Character *fighter);
     void apply_terminal_outcome(
-        AttackCandidate *candidate,
+        ::AttackObject *candidate,
         Character *fighter);
-    bool try_outcome_path_a(AttackCandidate *candidate, Character *fighter);
-    bool try_outcome_path_b(AttackCandidate *candidate, Character *fighter);
-    bool dispatch_outcome_path(AttackCandidate *candidate, Character *fighter);
+    bool try_outcome_path_a(::AttackObject *candidate, Character *fighter);
+    bool try_outcome_path_b(::AttackObject *candidate, Character *fighter);
+    bool dispatch_outcome_path(::AttackObject *candidate, Character *fighter);
     void resolve_general_attack_hit(
-        AttackCandidate *candidate,
+        ::AttackObject *candidate,
         Character *fighter);
     void apply_forwarded_quantity_to_pair(
-        AttackCandidate *candidate,
+        ::AttackObject *candidate,
         Character *fighter,
         int quantity,
         int scalar_per_thousand,
         short forwarded_counter_delta,
         signed char use_dynamic_scalar);
     void resolve_attack_candidate_against_fighter(
-        AttackCandidate *candidate,
+        ::AttackObject *candidate,
         Character *fighter);
     void resolve_attacks_on_objects();
     void resolve_object_clashes();

@@ -23,7 +23,7 @@ void CBattleManagerBase::resolve_object_clashes()
                         static_cast<AttackObject *>(*inner)->attack_state.prepared_remaining_hits!=0 &&
                         (static_cast<AttackObject *>(*inner)->attack_state.prepared_frame->flags_4c&0x80000)==0 &&
                         *inner!=*outer) {
-                        resolve_group_b_object_clash(static_cast<CollisionObject *>(*outer),static_cast<CollisionObject *>(*inner));
+                        resolve_group_b_object_clash(static_cast<::AttackObject *>(*outer),static_cast<::AttackObject *>(*inner));
                     }
                 }
             }
@@ -44,7 +44,7 @@ void CBattleManagerBase::resolve_object_clashes()
                 if ((static_cast<AttackObject *>(*inner)->attack_state.prepared_frame->flags_4c&0x40)==0 &&
                     static_cast<AttackObject *>(*inner)->attack_state.prepared_remaining_hits!=0 &&
                     (static_cast<AttackObject *>(*inner)->attack_state.prepared_frame->flags_4c&0x80000)==0) {
-                    resolve_group_b_object_clash(static_cast<CollisionObject *>(*outer),static_cast<CollisionObject *>(*inner));
+                    resolve_group_b_object_clash(static_cast<::AttackObject *>(*outer),static_cast<::AttackObject *>(*inner));
                 }
             }
         }
