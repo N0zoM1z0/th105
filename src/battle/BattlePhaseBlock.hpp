@@ -1,7 +1,7 @@
 #pragma once
 
 #include "battle/scenario/ScenarioData.hpp"
-#include "assets/CsvReader.hpp"
+#include "assets/CsvContext.hpp"
 #include <string>
 
 namespace th105 {
@@ -20,7 +20,7 @@ struct BattlePhaseBlock {
 
     std::string character_name;
     std::string secondary_name;
-    CsvReader reader;
+    CsvContext reader;
     CScenarioData script;
     void *selected_input_58c;
     int selected_column_590;

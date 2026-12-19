@@ -1,4 +1,5 @@
 #include "battle/effects/EventEffectStateData.hpp"
+#include "assets/CsvContext.hpp"
 #include "battle/effects/EffectManager.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "battle/effects/EventEffectState.hpp"
@@ -13,33 +14,6 @@
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 namespace th105 {
-
-struct CsvReaderRuntimeInit {
-    unsigned unknown_00;
-    void *row_map;
-    unsigned row_map_capacity;
-    unsigned row_start;
-    unsigned row_count;
-    unsigned outer_iterator_aux;
-    CsvReaderRuntimeInit *outer_iterator_owner;
-    unsigned outer_row_position;
-    unsigned inner_iterator_aux;
-    void *current_row;
-    unsigned current_field_position;
-    unsigned char parser_comment;
-    unsigned char parser_quote;
-
-    CsvReaderRuntimeInit()
-        : row_map(0), row_map_capacity(0), row_start(0), row_count(0),
-          outer_iterator_aux(0), outer_iterator_owner(0), outer_row_position(0),
-          inner_iterator_aux(0), current_row(0), current_field_position(0)
-    {}
-    ~CsvReaderRuntimeInit() throw() { clear_rows(); }
-    bool load(const char *path);
-    int next_int();
-    bool advance_row();
-    void clear_rows() throw();
-};
 
 struct EventTextureLoadView {
     DesignTextureHandle load_texture(const char *,unsigned *,unsigned *);
@@ -67,7 +41,7 @@ void EventEffectStateData::initialize_effect_runtime()
                 resources[i], 0, 0, width, height, width >> 1, height);
     }
 
-    CsvReaderRuntimeInit reader;
+    CsvContext reader;
     reader.load("data/csv/background/sky.csv");
     // Advance while the row remains alive; native cleanup follows that call.
     for (;;) {

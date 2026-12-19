@@ -1,5 +1,5 @@
 #include "battle/spell/SpellData.hpp"
-#include "assets/CsvReader.hpp"
+#include "assets/CsvContext.hpp"
 #include "assets/TextFontOwner.hpp"
 #include "ui/scene/Title.hpp"
 #include <set>
@@ -31,20 +31,7 @@ void SpellDeck::parse_spell_csv_via_325b0(
     typedef char map_layout[sizeof(RecordMap) == sizeof(SpellTree) ? 1 : -1];
     typedef char deque_layout[
         sizeof(std::deque<unsigned>) == sizeof(DwordDeque4) ? 1 : -1];
-    struct OwningCsvReader : CsvReader {
-        OwningCsvReader() {
-            row_map = 0;
-            row_map_capacity = 0;
-            row_start = 0;
-            row_count = 0;
-            outer_iterator_aux = 0;
-            outer_iterator_owner = 0;
-            outer_row_position = 0;
-            inner_iterator_aux = 0;
-            current_row = 0;
-            current_field_position = 0;
-        }
-    } reader;
+    CsvContext reader;
     reader.load(path);
 
     std::set<short> selected_ids;
@@ -59,10 +46,10 @@ void SpellDeck::parse_spell_csv_via_325b0(
     do {
         SpellRecordView parsed;
         const int key = reader.next_int();
-        reader.next_string(&parsed.name_00);
+        reader.next_string(parsed.name_00);
         parsed.selector = static_cast<signed char>(reader.next_int());
         parsed.value_1e = static_cast<short>(reader.next_int());
-        reader.next_string(&parsed.description);
+        reader.next_string(parsed.description);
         parsed.value_3c = static_cast<short>(reader.next_int());
         parsed.value_3e = static_cast<short>(reader.next_int());
 

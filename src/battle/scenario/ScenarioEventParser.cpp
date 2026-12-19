@@ -14,7 +14,7 @@ void BattlePhaseBlock::parse_scenario_event_row_4591d0(void *destination)
     MatchSetup::Side &output = *static_cast<MatchSetup::Side *>(destination);
     reader.next_int();
     std::string event_name;
-    reader.next_string(&event_name);
+    reader.next_string(event_name);
     output.character_key_00 = resolve_scenario_event_name(
         std::string(event_name, 0, static_cast<unsigned int>(-1)));
     int row_count = reader.next_int();

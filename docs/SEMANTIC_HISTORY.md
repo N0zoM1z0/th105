@@ -2604,3 +2604,19 @@ sprite to the topmost background renderer.
 Oracles: 37 affected units replay exact. In the game 107 functions change
 under LTCG: the sound-playing callers now see `dispatch_wave_handle`
 directly.
+
+### One CSV reader — 2026-12-19
+
+`CsvReader` and `CsvReaderRuntimeInit` were byte-for-byte copies of
+`CsvContext` (a deque of rows, a row and a field iterator, two parser
+flags) with hand-written zeroing constructors and a destructor that
+called `clear_rows`. The story script block, the filtered spell CSV
+parser and the weather initializer now hold a plain `CsvContext`, like
+the four readers that already matched with it. The implicit destructor
+calls the rows deque's `_Tidy`, the same function as `clear_rows`
+(0x0040FDB0), so those units map both names to it. `CsvReader.hpp` and
+nine alias rows are gone; `next_string` takes a `std::string &`.
+
+Oracles: 18 affected units replay exact. In the game 25 functions change
+under LTCG, among them the block's constructor and destructor and the
+filtered parser.

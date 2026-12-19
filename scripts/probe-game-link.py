@@ -1394,20 +1394,6 @@ LINK_ALIASES = (
     # VC8 returns the texture handle via the same hidden output pointer.
     ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
-    ('?load@CsvReaderRuntimeInit@th105@@QAE_NPBD@Z',
-     '?load@CsvContext@th105@@QAE_NPBD@Z'),  # 0x0040F150
-    ('?advance_row@CsvReaderRuntimeInit@th105@@QAE_NXZ',
-     '?advance_row@CsvContext@th105@@QAE_NXZ'),  # 0x0040F680
-    ('?next_int@CsvReaderRuntimeInit@th105@@QAEHXZ',
-     '?next_int@CsvContext@th105@@QAEHXZ'),  # 0x0040F480
-    ('?clear_rows@CsvReaderRuntimeInit@th105@@QAEXXZ',
-     '?clear_rows@CsvContext@th105@@QAEXXZ'),  # 0x0040FDB0
-    ('?load@CsvReader@th105@@QAE_NPBD@Z', '?load@CsvContext@th105@@QAE_NPBD@Z'),  # 0x0040F150
-    ('?advance_row@CsvReader@th105@@QAE_NXZ', '?advance_row@CsvContext@th105@@QAE_NXZ'),  # 0x0040F680
-    ('?next_int@CsvReader@th105@@QAEHXZ', '?next_int@CsvContext@th105@@QAEHXZ'),  # 0x0040F480
-    ('?next_string@CsvReader@th105@@QAEPAXPAX@Z',
-     '?next_string@CsvContext@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z'),  # 0x0040F580; return unused
-    ('?clear_rows@CsvReader@th105@@QAEXXZ', '?clear_rows@CsvContext@th105@@QAEXXZ'),  # 0x0040FDB0
     ('?update_background_pattern@th105@@YAXH@Z',
      '?update_weather_emission@th105@@YAXH@Z'),  # 0x00660B30
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',
