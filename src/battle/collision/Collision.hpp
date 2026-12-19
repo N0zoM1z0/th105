@@ -143,12 +143,6 @@ struct CollisionAabb {
     int bottom;
 };
 
-struct ShapeWords {
-    int x0;
-    int y0;
-    int x1;
-    int y1;
-};
 
 struct WorldAabb {
     float left;

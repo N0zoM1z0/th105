@@ -2653,3 +2653,30 @@ declarations now; the relocation key at 0x006FD2C8 is the C++ name.
 
 Oracles: 35 affected units replay exact. In the game 10 functions change
 under LTCG.
+
+### The attack state's collision tail — 2026-12-19
+
+`AttackObjectState` ended in 0x153 unnamed bytes and an eleven-word
+`tail_1ac`. The collision preparation view spells them out, and they are
+now members: the prepared snapshot (`prepared_collision_result`,
+`prepared_remaining_hits`, `prepared_frame` as a `PatRecord88 *`,
+`prepared_sequence`, `prepared_action`, `prepared_facing`), the
+`attack_box_count` and `hurt_box_count` (signed, as every reader treats
+them), five `hurt_boxes` and `attack_boxes`, their `ShapeWords` edge
+vectors and pointers, and the body `collision_box` with its pointer.
+`ShapeWords` moved next to `LocalAabb`, and a frame's
+`group_a_descriptors` holds `ShapeWords *` (the loader allocates them as
+shapes). `AttackBounds` is the oriented extra box a script attaches: a
+`LocalAabb box` plus `angle`, `pivot_x` and `pivot_y`.
+
+`CollisionDebugObjectView` was `AttackObject::render_debug_geometry`
+(0x0045E950): it outlines the boxes with
+`RenderModeManager::draw_line` and draws a fighter's `untech_time` as a
+bar. The preparation function itself (0x0045C500) stays on its view for
+now: written against `AttackObject` and `PatRecord88` it compiles to the
+same instructions except that VC8 swaps the base and index registers of
+two descriptor loads, both as a free function and as a member, and a
+local state pointer adds a frame slot. Its three helpers stay with it.
+
+Oracles: 430 affected units replay exact. In the game the debug geometry
+and `draw_line` change under LTCG.

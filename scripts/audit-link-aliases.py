@@ -63,7 +63,7 @@ REVIEWED = {
         'the views declare member functions only and no storage',
     '_profile_editor_records':
         'both declarations name th105::TextFontOwner194',
-    '?render_debug_geometry@CollisionDebugObjectView@th105@@QAEXXZ':
+    '?render_debug_geometry@AttackObject@@QAEXXZ':
         'only CharacterObjectManagerBaseRuntime::invoke_each calls it, through a member pointer, '
         'and discards the result',
     '?apply_current_frame@AnimationObject@@QAEXXZ':

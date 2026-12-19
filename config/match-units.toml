@@ -4533,7 +4533,7 @@ rel32_targets = [
   "_memset=0x0068A440",
   "__invalid_parameter_noinfo=0x0068A143",
   "?erase@?$vector@ULocalAabb@th105@@V?$allocator@ULocalAabb@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@ULocalAabb@th105@@V?$allocator@ULocalAabb@th105@@@std@@@2@V32@0@Z=0x0045FBD0",
-  "?erase@?$vector@PAULocalAabb@th105@@V?$allocator@PAULocalAabb@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@PAULocalAabb@th105@@V?$allocator@PAULocalAabb@th105@@@std@@@2@V32@0@Z=0x00464B40",
+  "?erase@?$vector@PAUShapeWords@th105@@V?$allocator@PAUShapeWords@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUShapeWords@th105@@V?$allocator@PAUShapeWords@th105@@@std@@@2@V32@0@Z=0x00464B40",
 ]
 dir32_targets = [
   "__ehhandler$??0PatRecord88@th105@@QAE@XZ=__ehhandler$??0PatRecord88@th105@@QAE@XZ",
@@ -24347,7 +24347,7 @@ rel32_targets = [
   "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@XZ=0x00435E50",
   "?_Growmap@?$deque@UPatGroup@th105@@V?$allocator@UPatGroup@th105@@@std@@@std@@IAEXI@Z=0x00422770",
   "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370",
-  "?_Insert_n@?$vector@PAULocalAabb@th105@@V?$allocator@PAULocalAabb@th105@@@std@@@std@@IAEXV?$_Vector_iterator@PAULocalAabb@th105@@V?$allocator@PAULocalAabb@th105@@@std@@@2@IABQAULocalAabb@th105@@@Z=0x00445F10",
+  "?_Insert_n@?$vector@PAUShapeWords@th105@@V?$allocator@PAUShapeWords@th105@@@std@@@std@@IAEXV?$_Vector_iterator@PAUShapeWords@th105@@V?$allocator@PAUShapeWords@th105@@@std@@@2@IABQAUShapeWords@th105@@@Z=0x00445F10",
   "?_Xran@?$vector@IV?$allocator@I@std@@@std@@KAXXZ=0x0040C350",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
   "?erase@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z=0x0043C660",
@@ -24494,9 +24494,9 @@ notes = "Complete3087-byte debug collision geometry45E950. First complete3087-by
 
 [[units.exact-first-collision-debug-geometry.functions]]
 address = "0x0045E950"
-symbol_base = "?render_debug_geometry@CollisionDebugObjectView@th105@@QAEXXZ"
+symbol_base = "?render_debug_geometry@AttackObject@@QAEXXZ"
 rel32_targets = [
-  "?draw_line@CollisionDebugLineView@th105@@QAEHMMMMI@Z=0x00401180",
+  "?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z=0x00401180",
   "?draw_rect@RenderModeManager@th105@@QAEHMMMMIE@Z=0x004012A0",
 ]
 
@@ -30364,7 +30364,7 @@ notes = "Compiler-generated PatRecord88 assignment305/305; actual base is eight 
 [[units.vc8-pat-record-assignment-origin.functions]]
 address = "0x00460DD0"
 symbol_base = "??4PatRecord88@th105@@QAEAAV01@ABV01@@Z"
-rel32_targets = ["??4?$vector@ULocalAabb@th105@@V?$allocator@ULocalAabb@th105@@@std@@@std@@QAEAAV01@ABV01@@Z=0x00460AD0", "??4?$vector@PAULocalAabb@th105@@V?$allocator@PAULocalAabb@th105@@@std@@@std@@QAEAAV01@ABV01@@Z=0x00460980"]
+rel32_targets = ["??4?$vector@ULocalAabb@th105@@V?$allocator@ULocalAabb@th105@@@std@@@std@@QAEAAV01@ABV01@@Z=0x00460AD0", "??4?$vector@PAUShapeWords@th105@@V?$allocator@PAUShapeWords@th105@@@std@@@std@@QAEAAV01@ABV01@@Z=0x00460980"]
 
 [units.vc8-pat-base-copy-origin]
 kind = "probe"

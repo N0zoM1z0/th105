@@ -39,6 +39,14 @@ struct LocalAabb {
 
 typedef char LocalAabb_size[sizeof(LocalAabb) == 0x10 ? 1 : -1];
 
+// A rotated box's two edge vectors (x0, y0) and (x1, y1).
+struct ShapeWords {
+    int x0;
+    int y0;
+    int x1;
+    int y1;
+};
+
 class FrameData {
 public:
     FrameData();
@@ -96,7 +104,7 @@ public:
     LocalAabb *primary_collision_box;
     std::vector<LocalAabb> group_b_collision_boxes;
     std::vector<LocalAabb> group_a_collision_boxes;
-    std::vector<LocalAabb *> group_a_descriptors;
+    std::vector<ShapeWords *> group_a_descriptors;
 };
 
 struct PatGroup {

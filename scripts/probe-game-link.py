@@ -871,7 +871,7 @@ LINK_ALIASES = (
     ('?render_group_callback@CharacterManagerObjectRuntimeView@th105@@QAEXC@Z',
      '?render_group_callback@CharacterObject@@QAEXC@Z'),  # 0x00493820
     ('?render_special@CharacterManagerObjectRuntimeView@th105@@QAEHXZ',
-     '?render_debug_geometry@CollisionDebugObjectView@th105@@QAEXXZ'),  # 0x0045E950; result unused
+     '?render_debug_geometry@AttackObject@@QAEXXZ'),  # 0x0045E950; result unused
     # Shared helper calls reached from the exact fighter and object roots.
     # These groups keep the catalogued REL32 destination and call signature.
     # The no-stack-argument stage query receives the same +0xEC reader in ECX.
@@ -1287,8 +1287,6 @@ LINK_ALIASES = (
     )),
     *((view, '?set_pending_gate_48a@Character@th105@@QAEXF@Z') for view in (  # 0x004776C0
     )),
-    ('?draw_line@CollisionDebugLineView@th105@@QAEHMMMMI@Z',
-     '?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z'),  # 0x00401180
     ('?has_crossed_stage_surface_while_descending@KomachiObject@@QAEEXZ',
      '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ'),  # 0x005F9310
     # Concrete fighter and pooled object slots, followed by each manager's

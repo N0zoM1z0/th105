@@ -14,14 +14,13 @@ namespace th105 {
 class Character;
 
 // An attack object's bounding box, allocated on first use.
+// An extra attack box a script attaches to an object, rotated by angle
+// degrees about (pivot_x, pivot_y) when angle is nonzero.
 struct AttackBounds {
-    int min_x;
-    int min_y;
-    int max_x;
-    int max_y;
-    short metadata_10;
-    short metadata_12;
-    short metadata_14;
+    LocalAabb box;
+    short angle;
+    short pivot_x;
+    short pivot_y;
     short reserved_16;
 };
 }
@@ -157,19 +156,19 @@ class AttackObjectState {
 public:
     __forceinline AttackObjectState()
     {
-        tail_1ac[0] = 0;
-        tail_1ac[1] = 0;
-        tail_1ac[2] = 0;
-        tail_1ac[3] = 0;
-        tail_1ac[4] = 0;
-        tail_1ac[5] = 0;
-        tail_1ac[6] = 0;
-        tail_1ac[7] = 0;
-        tail_1ac[8] = 0;
-        tail_1ac[9] = 0;
+        attack_box_shape_ptrs[0] = 0;
+        attack_box_shape_ptrs[1] = 0;
+        attack_box_shape_ptrs[2] = 0;
+        attack_box_shape_ptrs[3] = 0;
+        attack_box_shape_ptrs[4] = 0;
+        hurt_box_shape_ptrs[0] = 0;
+        hurt_box_shape_ptrs[1] = 0;
+        hurt_box_shape_ptrs[2] = 0;
+        hurt_box_shape_ptrs[3] = 0;
+        hurt_box_shape_ptrs[4] = 0;
         attack_box_count = 0;
         hurt_box_count = 0;
-        tail_1ac[10] = 0;
+        collision_box_ptr = 0;
         prepared_frame = 0;
         bounds = 0;
         collision_result = 0;
@@ -209,14 +208,31 @@ public:
     float hit_velocity_x;
     float hit_velocity_y;
     th105::AttackBounds *bounds;
+    // Hit resolution reads this snapshot of the object as collision
+    // preparation left it, not the live fields above.
     short prepared_health;
-    unsigned char unknown_042[0x0a];
-    void *prepared_frame;
-    unsigned char unknown_050[0x07];
-    unsigned char attack_box_count;
-    unsigned char hurt_box_count;
-    unsigned char unknown_059[0x153];
-    unsigned tail_1ac[11];
+    unsigned char unknown_042[0x02];
+    unsigned prepared_collision_result;
+    unsigned char prepared_remaining_hits;
+    unsigned char unknown_049;
+    unsigned short prepared_04a;
+    th105::PatRecord88 *prepared_frame;
+    th105::PatGroup *prepared_sequence;
+    short prepared_action;
+    signed char prepared_facing;
+    signed char attack_box_count;
+    signed char hurt_box_count;
+    unsigned char unknown_059[0x03];
+    // The current frame's boxes in world coordinates; a box rotated by the
+    // frame carries its two edge vectors as a shape.
+    th105::LocalAabb hurt_boxes[5];
+    th105::LocalAabb attack_boxes[5];
+    th105::ShapeWords attack_box_shapes[5];
+    th105::ShapeWords hurt_box_shapes[5];
+    th105::LocalAabb collision_box;
+    th105::ShapeWords *attack_box_shape_ptrs[5];
+    th105::ShapeWords *hurt_box_shape_ptrs[5];
+    th105::LocalAabb *collision_box_ptr;
 };
 
 
@@ -240,7 +256,9 @@ public:
     // Set the battle background layout's runtime scalar (0x004359D0).
     void publish_battle_layout_scalar(float value);
     void publish_bounds_descriptor(int x1, int y1, int x2, int y2,
-                                   short metadata_10, short metadata_12, short metadata_14);
+                                   short angle, short pivot_x, short pivot_y);
+    // 0x0045E950: outline the object's boxes.
+    void render_debug_geometry();
     void replace_auxiliary_sprite(short resource_id);
     // 0x0045C060: pass a hit quantity on to the opponent pair.
     void forward_hit_quantity(int quantity, int scalar_per_thousand,
