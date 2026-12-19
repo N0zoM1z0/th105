@@ -10,20 +10,6 @@ struct FighterEmbeddedState3d0 {
 };
 
 
-struct FighterIndexedEventDispatchView {
-    void dispatch_action_indexed_event(unsigned event_index);
-};
-
-namespace {
-
-short &fighter_short(Character *fighter, unsigned offset)
-{
-    return *reinterpret_cast<short *>(
-        reinterpret_cast<unsigned char *>(fighter) + offset);
-}
-
-} // namespace
-
 void __fastcall process_fighter_transient_status(Character *fighter)
 {
     unsigned char *raw = reinterpret_cast<unsigned char *>(fighter);
@@ -54,14 +40,11 @@ void __fastcall process_fighter_transient_status(Character *fighter)
 
     reinterpret_cast<FighterEmbeddedState3d0 *>(raw + 0x3d0)->step();
 
-    int &countdown_670 = *reinterpret_cast<int *>(raw + 0x670);
-    if (countdown_670 > 0) {
-        --countdown_670;
+    if (fighter->render_countdown > 0) {
+        --fighter->render_countdown;
     }
 
-    unsigned short const weather_seal_time =
-        *reinterpret_cast<unsigned short *>(raw + 0x4b2);
-    if (weather_seal_time != 0) {
+    if (fighter->weather_seal_time != 0) {
         fighter->weather = 16;
     } else {
         fighter->weather = g_weather;
@@ -147,9 +130,9 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
         return;
     }
 
-    short const countdown_6a0 = fighter_short(fighter, 0x6a0);
-    if (countdown_6a0 > 0) {
-        fighter_short(fighter, 0x6a0) = countdown_6a0 - 1;
+    short const texture_frames = fighter->texture_state_duration;
+    if (texture_frames > 0) {
+        fighter->texture_state_duration = texture_frames - 1;
     }
     if (fighter->value_4a0 != 0) {
         --fighter->value_4a0;
@@ -157,14 +140,12 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
 
     if (fighter->limit != 0) {
         if (fighter->current_action >= 197 && fighter->current_action <= 199) {
-            short *raw = reinterpret_cast<short *>(fighter);
-            raw[594] = 0;
-            raw[593] = 0;
+            fighter->field_4a4 = 0;
+            fighter->limit = 0;
         } else if (fighter->field_4a4 == 0 &&
                    !is_state_13c_in_32_95(fighter)) {
-            short *raw = reinterpret_cast<short *>(fighter);
-            raw[594] = 0;
-            raw[593] = 0;
+            fighter->field_4a4 = 0;
+            fighter->limit = 0;
         }
     }
     if (fighter->field_4a4 != 0) {
@@ -197,8 +178,8 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
         --fighter->statistic_candidate;
     }
 
-    short &gate_4b0 = fighter_short(fighter, 0x4b0);
-    short &weather_seal_time = fighter_short(fighter, 0x4b2);
+    short &gate_4b0 = fighter->gate_4b0;
+    short &weather_seal_time = fighter->weather_seal_time;
     if (gate_4b0 > 0) {
         --gate_4b0;
     }
@@ -211,8 +192,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
         fighter->hand_count < threshold_state &&
         fighter->fighter_category != 2) {
         fighter->prepare_next_spell_sequence_entry();
-        reinterpret_cast<FighterIndexedEventDispatchView *>(fighter)
-            ->dispatch_action_indexed_event(0x24);
+        fighter->dispatch_indexed_event_member(0x24);
         fighter->card_gauge = 0;
         update_fighter_counter_thresholds(fighter);
         return;

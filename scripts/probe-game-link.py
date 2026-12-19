@@ -837,8 +837,6 @@ LINK_ALIASES = (
      '?process_fighter_transient_status@th105@@YIXPAVCharacter@1@@Z'),  # 0x0045E3D0
     ('?step@FighterEmbeddedState3d0@th105@@QAEXXZ',
      '?step_4652f0@FighterEmbeddedState3d0Runtime@th105@@QAEXXZ'),  # 0x004652F0
-    ('?dispatch_action_indexed_event@FighterIndexedEventDispatchView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
     ('?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A',

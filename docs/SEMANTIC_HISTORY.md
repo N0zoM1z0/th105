@@ -2106,3 +2106,18 @@ actions 202, 203 and 214 increment it and refuse above a limit. It is now
 Oracles: 339 affected units replay exact. In the game the three gates
 202, 203 and 214 and the 15 `dispatch_input` overrides that call the gates
 changed under LTCG.
+
+### Common fighter update and timers — 2026-12-19
+
+The common update calls the fighter's vslots 18 and 20
+(`update_movement_action_state`, `dispatch_input`) and the state window
+vslot 2 (`set_action`) as virtual calls instead of through slot views. One
+call stays hand-written: the random retreat (actions 0xB4/0xB5) loads the
+vtable before it rolls, which a virtual call with the roll as its argument
+does not. The per-frame timer pass names what it reached by offset:
+`render_countdown`, `weather_seal_time`, `texture_state_duration`,
+`gate_4b0`, and `field_4a4`/`limit` (cleared as `short` index 594/593), and
+calls `dispatch_indexed_event_member` directly.
+
+Oracles: 4 affected units replay exact. In the game only
+`decrement_fighter_timers_and_cleanup`, which lost its alias call, changed.

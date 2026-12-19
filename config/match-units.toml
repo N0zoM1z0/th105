@@ -1842,7 +1842,7 @@ symbol_base = "?decrement_fighter_timers_and_cleanup@th105@@YIXPAX@Z"
 rel32_targets = [
   "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
   "?prepare_next_spell_sequence_entry@Character@th105@@QAEXXZ=0x0045DC90",
-  "?dispatch_action_indexed_event@FighterIndexedEventDispatchView@th105@@QAEXI@Z=0x004359F0",
+  "?dispatch_indexed_event_member@Character@th105@@QAEXI@Z=0x004359F0",
   "?update_fighter_counter_thresholds@th105@@YIXPAVCharacter@1@@Z=0x0045B300",
 ]
 
