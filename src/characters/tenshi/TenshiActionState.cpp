@@ -305,9 +305,9 @@ case 99:
     advance_frame_and_dispatch();
     if(ENTRY(2)) {
         if(fighter_category==2 && hand_count==1 && card()>=16 && card()<=19) select_sequence(4);
-        else if(!terminal_finalize) {
+        else if(!lost_match) {
             if(static_cast<signed char>(hand_count)>0 && fighter_category==2 && card()>=248) copy_action_word_176_to_174();
-            set_action(199);terminal_pending=0;byte_4ec=1;
+            set_action(199);defeated=0;phase_ready=1;
         }
     }
     return;
@@ -1869,7 +1869,7 @@ case 750:
         if(work_float_4>0.0f)work_float_4=static_cast<float>(work_float_4-1.0);
         if(!sequence_time) {
             finalize_sequence_entry_45bb10(-1);statistic_enable_655=1;set_weather(15,1);copy_action_word_176_to_174();
-            control_phase=1;control_step=0;control_count=0;terminal_pending=0;byte_4ec=1;
+            control_phase=1;control_step=0;control_count=0;defeated=0;phase_ready=1;
             control_word_1=0;control_delay=120;control_word_0=0;dispatch_indexed_event_member(23);work_short_3=1;
         }
         position_y=static_cast<float>(stage_surface_height_at_x(this)+200.0);position_x=800.0f;

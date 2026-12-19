@@ -1,10 +1,8 @@
 #pragma once
 #include "engine/Sprite.hpp"
 #include <new>
-namespace th105 {
-// Existing float-returning value interface used by the gauge renderer.
-struct GageValueView { virtual float value() = 0; };
-}
+// The value a gauge shows, as a fraction of its span.
+struct IGageValue { virtual float value() = 0; };
 // Native RTTI: CGage -> CSprite -> CSpriteBase -> IColor.
 class CGage : public CSprite {
 public:
@@ -14,7 +12,7 @@ public:
     virtual void render_fvf4142(float x, float y);
     float u_span, v_span;
     int fill_mode;
-    th105::GageValueView *value_a0;
+    IGageValue *value_a0;
 };
 typedef char CGage_size[sizeof(CGage) == 0xA4 ? 1 : -1];
 typedef char CGage_value_offset[offsetof(CGage, value_a0) == 0xA0 ? 1 : -1];

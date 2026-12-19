@@ -159,7 +159,7 @@ void Character::initialize_fighter_battle_state()
     spirit = 1000;
     spirit_regen_delay = 0;
     combo_rate = 1.0f;
-    accumulated_counter_488 = 0;
+    orb_repair = 0;
     texture_state_duration = 0;
     attack_multiplier = 1.0f;
     combo_hits = 0;
@@ -188,10 +188,10 @@ void Character::initialize_fighter_battle_state()
     attack_state.collision_result = 0;
     set_action(0);
     state_4ea = 0;
-    terminal_pending = 0;
-    terminal_finalize = 0;
-    byte_4ec = 0;
-    terminal_delay = 0;
+    defeated = 0;
+    lost_match = 0;
+    phase_ready = 0;
+    round_marks = 0;
     gate_4ed = 0;
     primary_command_flags = 0;
     secondary_command_flags = 0;

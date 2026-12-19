@@ -17,7 +17,7 @@ void CBattleManager::begin_win_quote()
     int i = 0;
     Character **cursor = fighters;
     for (; i < 2; ++i, ++cursor) {
-        if ((*cursor)->terminal_finalize != 0) {
+        if ((*cursor)->lost_match != 0) {
             int winner_key = fighters[i]->attack_state.opponent->character_key_330;
             loser_key = fighters[i]->character_key_330;
             wsprintfA(path, "data/scenario/%s/win.txt", character_key_to_name(winner_key));

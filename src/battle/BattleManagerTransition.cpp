@@ -29,19 +29,19 @@ void CBattleManager::enter_battle_phase(int phase)
         fighters[1]->attack_state.health = fighters[1]->attack_state.max_health;
         break;
     case 2:
-        fighters[0]->byte_4ec = 0;
-        fighters[1]->byte_4ec = 0;
+        fighters[0]->phase_ready = 0;
+        fighters[1]->phase_ready = 0;
         break;
     case 3:
-        fighters[0]->byte_4ec = fighters[0]->terminal_pending == 0;
-        fighters[1]->byte_4ec = fighters[1]->terminal_pending == 0;
+        fighters[0]->phase_ready = fighters[0]->defeated == 0;
+        fighters[1]->phase_ready = fighters[1]->defeated == 0;
         g_info_manager->publish_transition_effect(16);
         break;
     case 4:
-        if (fighters[0]->terminal_delay >= 2)
-            fighters[0]->byte_4ec = fighters[0]->terminal_pending == 0;
-        if (fighters[1]->terminal_delay >= 2)
-            fighters[1]->byte_4ec = fighters[1]->terminal_pending == 0;
+        if (fighters[0]->round_marks >= 2)
+            fighters[0]->phase_ready = fighters[0]->defeated == 0;
+        if (fighters[1]->round_marks >= 2)
+            fighters[1]->phase_ready = fighters[1]->defeated == 0;
         g_info_manager->publish_transition_effect(17);
         break;
     case 5:

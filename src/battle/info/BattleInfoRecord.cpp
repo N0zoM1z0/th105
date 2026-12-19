@@ -1,4 +1,5 @@
 #include "InfoManagerResources.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "battle/collision/Collision.hpp"
 #include "../../ui/design/DesignBaseLifetime.hpp"
@@ -17,12 +18,6 @@ static __forceinline float object_metric_90(::CDesignObjectBase *object)
 {
     return *reinterpret_cast<float *>(
         reinterpret_cast<unsigned char *>(object) + 0x90);
-}
-
-static __forceinline void release_reference_158(void *object)
-{
-    --*reinterpret_cast<int *>(
-        reinterpret_cast<unsigned char *>(object) + 0x158);
 }
 
 void PlayerInfoPanel::initialize_46fd20(
@@ -63,7 +58,7 @@ void PlayerInfoPanel::initialize_46fd20(
         lower_design->bind_object_alt(&group_c4[i], i + 10 * mode_00 + 205);
         set_enabled(group_b0[i]);
         if (owned_effect[i] != 0) {
-            release_reference_158(owned_effect[i]);
+            owned_effect[i]->retire();
             owned_effect[i] = 0;
         }
     }

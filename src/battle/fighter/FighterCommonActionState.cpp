@@ -565,7 +565,7 @@ finish_common_action:
           if (advance_frame_and_dispatch())
           {
             set_action(98);
-            if ( terminal_pending )
+            if ( defeated )
               set_action(99);
           }
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
@@ -621,7 +621,7 @@ finish_common_action:
           && !frame_timer
           && !frame_index
           && sequence_index == 2
-          && !terminal_finalize )
+          && !lost_match )
         {
           if ( hand_count > 0
             && fighter_category == 2
@@ -630,8 +630,8 @@ finish_common_action:
             copy_action_word_176_to_174();
           }
           set_action(199);
-          terminal_pending = 0;
-          byte_4ec = 1;
+          defeated = 0;
+          phase_ready = 1;
         }
         return;
       case 140:
@@ -1064,10 +1064,10 @@ LABEL_357:
           goto LABEL_522;
         if ( max_spirit < 1000 )
         {
-          v46 = accumulated_counter_488;
+          v46 = orb_repair;
           if (v46 < 4800) {
-            if ((accumulated_counter_488 += 240) >= 4800)
-              accumulated_counter_488 = 4799;
+            if ((orb_repair += 240) >= 4800)
+              orb_repair = 4799;
           }
         }
         if ( !(sequence_time % 15) )

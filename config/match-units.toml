@@ -18706,11 +18706,11 @@ notes = "Game TGageValue int*/short* virtuals20/27 and complete PlayerInfoPanel 
 
 [[units.gpt-web-battle-info-gauge-runtime.functions]]
 address = "0x0046FA50"
-symbol_base = "?value@?$TGageValue@PAH@th105@@UAEMXZ"
+symbol_base = "?value@?$TGageValue@PAH@@UAEMXZ"
 
 [[units.gpt-web-battle-info-gauge-runtime.functions]]
 address = "0x0046FA70"
-symbol_base = "?value@?$TGageValue@PAF@th105@@UAEMXZ"
+symbol_base = "?value@?$TGageValue@PAF@@UAEMXZ"
 
 [[units.gpt-web-battle-info-gauge-runtime.functions]]
 address = "0x0046FA90"
@@ -18720,8 +18720,8 @@ rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
-  "??_7?$TGageValue@PAH@th105@@6B@=??_7?$TGageValue@PAH@th105@@6B@",
-  "??_7?$TGageValue@PAF@th105@@6B@=??_7?$TGageValue@PAF@th105@@6B@",
+  "??_7?$TGageValue@PAH@@6B@=??_7?$TGageValue@PAH@@6B@",
+  "??_7?$TGageValue@PAF@@6B@=??_7?$TGageValue@PAF@@6B@",
   "__real@0000000000000000=__real@0000000000000000",
   "__real@4069000000000000=__real@4069000000000000",
   "__real@40b2c00000000000=__real@40b2c00000000000",

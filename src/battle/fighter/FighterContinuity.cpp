@@ -72,34 +72,34 @@ void __fastcall update_fighter_counter_thresholds(Character *fighter)
 {
     short const counter = fighter->max_spirit;
     if (counter < 1000) {
-        short const accumulated = fighter->accumulated_counter_488;
+        short const accumulated = fighter->orb_repair;
         if (accumulated < 4800) {
             if (fighter->weather == 8) {
-                fighter->accumulated_counter_488 = accumulated + 50;
+                fighter->orb_repair = accumulated + 50;
             } else {
                 if (counter <= 800) {
-                    fighter->accumulated_counter_488 = accumulated + 5;
+                    fighter->orb_repair = accumulated + 5;
                 }
                 if (counter <= 600) {
-                    fighter->accumulated_counter_488 += 2;
+                    fighter->orb_repair += 2;
                 }
                 if (counter <= 400) {
-                    fighter->accumulated_counter_488 += 3;
+                    fighter->orb_repair += 3;
                 }
                 if (counter <= 200) {
-                    fighter->accumulated_counter_488 += 8;
+                    fighter->orb_repair += 8;
                 }
                 if (counter <= 0) {
-                    fighter->accumulated_counter_488 += 10;
+                    fighter->orb_repair += 10;
                 }
             }
 
-            if (fighter->accumulated_counter_488 >= 4800) {
+            if (fighter->orb_repair >= 4800) {
                 g_info_manager->emit_record_effect(2,
                     fighter->player_index,
                     counter / 200);
                 fighter->max_spirit += 200;
-                fighter->accumulated_counter_488 = 0;
+                fighter->orb_repair = 0;
             }
         }
     }

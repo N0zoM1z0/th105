@@ -2352,3 +2352,29 @@ registers different.
 Oracles: 251 affected units replay exact. In the game the menus'
 constructors and destructors change, because they now call
 `CDesignBase`'s constructor and destructor directly and LTCG inlines them.
+
+### HUD gauges and round outcomes — 2026-12-19
+
+The player panel bound its gauges through three views: one for the
+gauge's value slot (+0x18+0xA0), one for the fighter's values and one for
+`enabled`. The gauges are `CDesignGage` objects whose `CGage::value_a0`
+takes a `TGageValue<T>`, and the target's RTTI shows that class is
+`TGageValue<T> : IGageValue` at global scope; the source had it in
+`th105` with no base, and the view interface `GageValueView` is now
+`IGageValue`. The fighter values are `attack_state.health`/`max_health`,
+`health_bar_target`, `spirit`, `card_gauge` and the field at +0x488, which
+counts toward 4800 to give back a broken spirit orb (`orb_repair`). The
+panel's effects are `InfoEffectObject`s released with `retire()`, and the
+count the card row reads at +0x534 is the deck's
+`spell_deck.selection_ids.size()`.
+
+The battle managers' round bookkeeping had placeholder names:
+`terminal_pending` is `defeated` (set by `on_fighter_defeated`),
+`terminal_delay` is `round_marks` (rounds won in versus, counted up to 2;
+the story player's remaining rounds, counted down from 3; the HUD shows
+one marker per round), `terminal_finalize` is `lost_match` and `byte_4ec`
+is `phase_ready` (the managers wait for both fighters before entering the
+next phase).
+
+Oracles: 439 affected units replay exact and the game's code is identical
+to the previous build.

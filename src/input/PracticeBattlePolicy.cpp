@@ -45,7 +45,7 @@ void PracticeBattlePolicyView::update_428260()
             fighters[0]->max_spirit=1000;
             fighters[0]->spirit=1000;
             fighters[0]->spirit_regen_delay=0;
-            fighters[0]->accumulated_counter_488=0;
+            fighters[0]->orb_repair=0;
         }
         if(is_state_13c_below_32(fighters[1])) {
             fighters[1]->attack_state.health=fighters[1]->attack_state.max_health;
@@ -53,7 +53,7 @@ void PracticeBattlePolicyView::update_428260()
             if(fighters[1]->spirit<spirit)spirit=fighters[1]->spirit;
             fighters[1]->spirit=static_cast<short>(spirit);
             fighters[1]->max_spirit=1000;
-            fighters[1]->accumulated_counter_488=0;
+            fighters[1]->orb_repair=0;
         }
         int mode;
         if(mode_10!=0) {
@@ -87,7 +87,7 @@ void PracticeBattlePolicyView::update_428260()
                 fighter->max_spirit=1000;
                 fighter->spirit=1000;
                 fighter->spirit_regen_delay=0;
-                fighter->accumulated_counter_488=0;
+                fighter->orb_repair=0;
             }
         }
     }

@@ -21,9 +21,9 @@ void CBattleManagerArcade::enter_battle_phase(int phase)
     switch (phase) {
     case 4:
         g_info_manager->publish_transition_effect(17);
-        if (fighters[1]->terminal_finalize != 0) {
+        if (fighters[1]->lost_match != 0) {
             finalize_arcade_round();
-            if (fighters[1]->terminal_delay != 0)
+            if (fighters[1]->round_marks != 0)
                 g_round_counter += 1;
             else
                 g_round_counter += 2;

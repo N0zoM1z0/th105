@@ -2,27 +2,20 @@
 #include "ui/design/DesignObjects.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/info/InfoManagerResources.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
 #include "ui/design/UiPrimitives.hpp"
 #include <deque>
 
 namespace th105 {
 
-static inline void release_effect(void *&effect)
+static inline void release_effect(InfoEffectObject *&effect)
 {
     if (effect != 0) {
-        --*reinterpret_cast<int *>(
-            reinterpret_cast<unsigned char *>(effect) + 0x158);
+        effect->retire();
         effect = 0;
     }
 }
 
-// Pointer-only view: the native HUD update consumes the 0x534 dword as a
-// signed count. It is not constructed or embedded here.
-struct FighterGaugeCountView {
-    unsigned char prefix_000[0x534];
-    int count_534;
-};
-typedef char FighterGaugeCount_offset[offsetof(FighterGaugeCountView, count_534) == 0x534 ? 1 : -1];
 typedef char NativeSequence_size[sizeof(std::deque<FighterSequenceSlot>) == sizeof(FighterSequenceController) ? 1 : -1];
 void PlayerInfoPanel::update_runtime()
 {
@@ -47,17 +40,17 @@ void PlayerInfoPanel::update_runtime()
         gauge_10 = lower_target;
     }
 
-    if (fighter->terminal_delay > 0)
+    if (fighter->round_marks > 0)
         tail_ec->enabled = true;
     else if (tail_ec != 0)
         tail_ec->enabled = false;
 
-    if (fighter_18->terminal_delay > 1)
+    if (fighter_18->round_marks > 1)
         tail_f0->enabled = true;
     else if (tail_f0 != 0)
         tail_f0->enabled = false;
 
-    if (fighter_18->terminal_delay > 2)
+    if (fighter_18->round_marks > 2)
         tail_f4->enabled = true;
     else if (tail_f4 != 0)
         tail_f4->enabled = false;
@@ -79,7 +72,7 @@ void PlayerInfoPanel::update_runtime()
     Character *status_fighter = fighter_18;
     const int state_index = status_fighter->hand_count;
     const int total = state_index +
-        reinterpret_cast<FighterGaugeCountView *>(status_fighter)->count_534;
+        static_cast<int>(status_fighter->spell_deck.selection_ids.size());
 
     if (status_fighter->unknown_4e7 != 0) {
 #define RESET_ACTIVE_ROW(I)                                                  \

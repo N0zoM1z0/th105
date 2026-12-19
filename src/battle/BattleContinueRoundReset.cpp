@@ -53,7 +53,7 @@ void CBattleManagerStory::continue_battle()
     g_round_counter = 0;
     std::memset(stage_surface_heights, 0, sizeof(stage_surface_heights));
     info_manager->bind_fighters();
-    fighters[0]->terminal_delay = 3;
+    fighters[0]->round_marks = 3;
     if (reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
             ->dispatch_owned_string(std::string("Continue")))
         while (g_battle_phase_block->run_scenario_step()) {}

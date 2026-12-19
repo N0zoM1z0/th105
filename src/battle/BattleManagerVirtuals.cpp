@@ -15,32 +15,32 @@ namespace {
 void CBattleManager::advance_round_resolution()
 {
     Character *first = fighters[0];
-    if (first->terminal_pending != 0) {
+    if (first->defeated != 0) {
         Character *second = fighters[1];
-        if (second->terminal_pending != 0) {
-            ++first->terminal_delay;
-            ++fighters[1]->terminal_delay;
+        if (second->defeated != 0) {
+            ++first->round_marks;
+            ++fighters[1]->round_marks;
             transition_state_5b0() = 2;
 
             second = fighters[1];
             first = fighters[0];
-            if (first->terminal_delay == second->terminal_delay) {
-                second->terminal_delay = 1;
-                fighters[0]->terminal_delay = 1;
+            if (first->round_marks == second->round_marks) {
+                second->round_marks = 1;
+                fighters[0]->round_marks = 1;
                 enter_battle_phase(3);
                 return;
             }
-            if (first->terminal_delay == 2)
-                second->terminal_finalize = 1;
+            if (first->round_marks == 2)
+                second->lost_match = 1;
             else
-                first->terminal_finalize = 1;
+                first->lost_match = 1;
             enter_battle_phase(4);
             return;
         }
 
-        ++second->terminal_delay;
-        if (fighters[1]->terminal_delay == 2) {
-            fighters[0]->terminal_finalize = 1;
+        ++second->round_marks;
+        if (fighters[1]->round_marks == 2) {
+            fighters[0]->lost_match = 1;
             transition_state_5b0() = 2;
             enter_battle_phase(4);
             return;
@@ -50,10 +50,10 @@ void CBattleManager::advance_round_resolution()
         return;
     }
 
-    if (fighters[1]->terminal_pending != 0) {
-        ++first->terminal_delay;
-        if (fighters[0]->terminal_delay == 2) {
-            fighters[1]->terminal_finalize = 1;
+    if (fighters[1]->defeated != 0) {
+        ++first->round_marks;
+        if (fighters[0]->round_marks == 2) {
+            fighters[1]->lost_match = 1;
             transition_state_5b0() = 2;
             enter_battle_phase(4);
             return;
@@ -71,7 +71,7 @@ int CBattleManager::constant_one()
 void CBattleManager::on_fighter_defeated(Character *fighter)
 {
     if (fighter->fighter_category != 3)
-        fighter->terminal_pending = 1;
+        fighter->defeated = 1;
 }
 
 void CBattleManager::render_battle()
@@ -127,13 +127,13 @@ int CBattleManager::run_120_frame_pipeline()
         if (frame_counter > 120)
             clear_fighter_attack_input(this);
         run_global_action_owned_phase_view();
-        if (fighters[0]->byte_4ec == 0 || fighters[1]->byte_4ec == 0)
+        if (fighters[0]->phase_ready == 0 || fighters[1]->phase_ready == 0)
             run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
     run_post_update_callbacks_and_global_state(this);
-    if (fighters[0]->byte_4ec != 0 && fighters[1]->byte_4ec != 0)
+    if (fighters[0]->phase_ready != 0 && fighters[1]->phase_ready != 0)
         enter_battle_phase(1);
     return 0;
 }

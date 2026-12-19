@@ -17,7 +17,7 @@ void CBattleManagerStory::on_fighter_defeated(Character *fighter)
 {
     const signed char one = 1;
 
-    fighter->terminal_pending = 2;
+    fighter->defeated = 2;
     if (fighter->fighter_category == 2) {
         if (fighter->hand_count > one) {
             emit_effect_at_collision_center(64, fighter->facing);
@@ -34,22 +34,22 @@ void CBattleManagerStory::on_fighter_defeated(Character *fighter)
 
 void CBattleManagerStory::advance_round_resolution()
 {
-    unsigned char advanced_terminal_delay = 0;
+    unsigned char spent_round = 0;
 
-    if (fighters[0]->terminal_pending != 0) {
+    if (fighters[0]->defeated != 0) {
         transition_flag = 1;
-        if (fighters[0]->terminal_delay <= 0) {
-            fighters[0]->terminal_finalize = 1;
+        if (fighters[0]->round_marks <= 0) {
+            fighters[0]->lost_match = 1;
             fighters[1]->finalize_sequence_entry_45bb10(0);
             fighters[1]->statistic_candidate = -1;
             enter_battle_phase(4);
             return;
         }
-        --fighters[0]->terminal_delay;
-        advanced_terminal_delay = 1;
+        --fighters[0]->round_marks;
+        spent_round = 1;
     }
 
-    if (fighters[1]->terminal_pending != 0) {
+    if (fighters[1]->defeated != 0) {
         if (fighters[1]->post_advance_value > 0) {
             if (fighters[1]->statistic_enable_655 == 0 ||
                 transition_flag != 0) {
@@ -76,7 +76,7 @@ void CBattleManagerStory::advance_round_resolution()
             outcome_band = -1;
         }
 
-        fighters[1]->terminal_finalize = 1;
+        fighters[1]->lost_match = 1;
         if (g_battle_phase_block != 0) {
             reinterpret_cast<PhaseTallyView *>(
                 reinterpret_cast<unsigned char *>(g_battle_phase_block) +
@@ -84,13 +84,13 @@ void CBattleManagerStory::advance_round_resolution()
                 ->add_clamped_counts(
                     outcome_band, tally_second, tally_third);
         }
-        fighters[0]->terminal_pending = 0;
-        fighters[0]->terminal_finalize = 0;
+        fighters[0]->defeated = 0;
+        fighters[0]->lost_match = 0;
         enter_battle_phase(4);
         return;
     }
 
-    if (advanced_terminal_delay != 0) {
+    if (spent_round != 0) {
         enter_battle_phase(3);
     }
 }

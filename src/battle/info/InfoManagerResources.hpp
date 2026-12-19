@@ -61,7 +61,7 @@ struct PlayerInfoPanel {
     ::CDesignObjectBase *group_9c[5];
     ::CDesignObjectBase *group_b0[5];
     ::CDesignObjectBase *group_c4[5];
-    void *owned_effect[5];
+    InfoEffectObject *owned_effect[5];
     ::CDesignObjectBase *tail_ec;
     ::CDesignObjectBase *tail_f0;
     ::CDesignObjectBase *tail_f4;

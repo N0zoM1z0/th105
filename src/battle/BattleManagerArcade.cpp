@@ -72,7 +72,7 @@ int CBattleManagerArcade::run_info_phase_pipeline()
 
     if (phase_object.update() <= 0) {
         if (!progress.opponents_00.empty() &&
-            fighters[0]->terminal_finalize == 0) {
+            fighters[0]->lost_match == 0) {
             fade_bgm(1000, 0);
             start_scene_fade_in(0xff000000u, 60);
             progress.fade_pending = 1;

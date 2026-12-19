@@ -1,161 +1,121 @@
 #include "InfoManagerResources.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
+
+#include "characters/Character.hpp"
+#include "ui/design/DesignObjects.hpp"
 
 #include <new>
-#include "../../ui/design/CNumberRuntime.hpp"
 
-namespace th105 {
-
+// Reads a fighter value through a pointer and maps [start, end] to [0, 1].
 template <typename T>
-class TGageValue {
+class TGageValue : public IGageValue {
 public:
-    TGageValue(T target, float start, float span)
-        : target_04(target), start_08(start), span_0c(span - start)
+    TGageValue(T target, float start, float end)
+        : target(target), start(start), span(end - start)
     {
     }
 
     virtual float value();
 
-    T target_04;
-    float start_08;
-    float span_0c;
+    T target;
+    float start;
+    float span;
 };
 
 template <typename T>
 float TGageValue<T>::value()
 {
-    return (static_cast<float>(*target_04) - start_08) / span_0c;
+    return (static_cast<float>(*target) - start) / span;
 }
 
 template class TGageValue<int *>;
 template class TGageValue<short *>;
 
+typedef char TGageValueIntPtrSize[sizeof(TGageValue<int *>) == 0x10 ? 1 : -1];
+typedef char TGageValueShortPtrSize[sizeof(TGageValue<short *>) == 0x10 ? 1 : -1];
 
-struct UiEnabledView {
-    unsigned char reserved_000[0x14];
-    unsigned char enabled_14;
-};
+namespace th105 {
 
-// Live binding receiver at UI-object +0x18; gauge slot at receiver +0xA0.
-// This bounded view does not assign the original UI class name.
-struct GaugeBindingView {
-    unsigned char reserved_000[0xa0];
-    void *gauge;
-};
-
-struct GaugeUiObjectView {
-    unsigned char reserved_000[0x18];
-    GaugeBindingView binding_18;
-};
-
-struct FighterGaugeView {
-    unsigned char reserved_000[0x174];
-    short health;
-    short max_health;
-    unsigned char reserved_178[0x304];
-    short health_bar_target;
-    unsigned char reserved_47e[0x04];
-    short group24_values_482[3];
-    short group38_value_488;
-    unsigned char reserved_48a[0xce];
-    short card_gauge;
-};
-
-static void release_gauge(GaugeBindingView *object)
+static CGage *gauge_of(::CDesignObjectBase *object)
 {
-    if (object->gauge != 0)
-        ::operator delete(object->gauge);
+    return &static_cast<CDesignGage *>(object)->gage_18;
+}
+
+static void release_value(CGage *gauge)
+{
+    if (gauge->value_a0 != 0)
+        ::operator delete(gauge->value_a0);
 }
 
 void PlayerInfoPanel::bind_fighter(Character *fighter)
 {
     PlayerInfoPanel *record = this;
-    FighterGaugeView *values = reinterpret_cast<FighterGaugeView *>(fighter);
     record->fighter_18 = fighter;
-    record->gauge = values->health;
-    record->gauge_10 = values->health_bar_target;
+    record->gauge = fighter->attack_state.health;
+    record->gauge_10 = fighter->health_bar_target;
 
-    GaugeBindingView *primary =
-        &reinterpret_cast<GaugeUiObjectView *>(record->primary_1c)->binding_18;
-    float primary_span = static_cast<float>(values->max_health);
-    release_gauge(primary);
-    primary->gauge = new TGageValue<int *>(&record->gauge, 0.0f, primary_span);
+    CGage *primary = gauge_of(record->primary_1c);
+    float primary_span = static_cast<float>(fighter->attack_state.max_health);
+    release_value(primary);
+    primary->value_a0 = new TGageValue<int *>(&record->gauge, 0.0f, primary_span);
 
-    GaugeBindingView *secondary =
-        &reinterpret_cast<GaugeUiObjectView *>(record->secondary_20)->binding_18;
-    float secondary_span = static_cast<float>(
-        reinterpret_cast<FighterGaugeView *>(record->fighter_18)->max_health);
-    release_gauge(secondary);
-    secondary->gauge = new TGageValue<int *>(&record->gauge_10, 0.0f, secondary_span);
+    CGage *secondary = gauge_of(record->secondary_20);
+    float secondary_span = static_cast<float>(record->fighter_18->attack_state.max_health);
+    release_value(secondary);
+    secondary->value_a0 = new TGageValue<int *>(&record->gauge_10, 0.0f, secondary_span);
 
     for (int i = 0; i < 5; ++i) {
         double start = static_cast<double>(i) * 200.0;
         float start_value = static_cast<float>(start);
-        GaugeBindingView *group24 =
-            &reinterpret_cast<GaugeUiObjectView *>(record->group_24[i])->binding_18;
-        short *value24 = &reinterpret_cast<FighterGaugeView *>(
-            record->fighter_18)->group24_values_482[0];
-        release_gauge(group24);
-        group24->gauge = new TGageValue<short *>(
+        CGage *group24 = gauge_of(record->group_24[i]);
+        short *value24 = &record->fighter_18->spirit;
+        release_value(group24);
+        group24->value_a0 = new TGageValue<short *>(
             value24, start_value, static_cast<float>(start + 200.0));
 
-        GaugeBindingView *group38 =
-            &reinterpret_cast<GaugeUiObjectView *>(record->group_38[i])->binding_18;
-        short *value38 = &reinterpret_cast<FighterGaugeView *>(
-            record->fighter_18)->group38_value_488;
-        release_gauge(group38);
-        group38->gauge = new TGageValue<short *>(value38, 0.0f, 4800.0f);
+        CGage *group38 = gauge_of(record->group_38[i]);
+        short *value38 = &record->fighter_18->orb_repair;
+        release_value(group38);
+        group38->value_a0 = new TGageValue<short *>(value38, 0.0f, 4800.0f);
     }
 
     for (int i = 0; i < 5; ++i) {
-        GaugeBindingView *group88 =
-            &reinterpret_cast<GaugeUiObjectView *>(record->group_88[i])->binding_18;
-        short *value88 = &reinterpret_cast<FighterGaugeView *>(
-            record->fighter_18)->card_gauge;
-        release_gauge(group88);
-        group88->gauge = new TGageValue<short *>(value88, 0.0f, 500.0f);
+        CGage *group88 = gauge_of(record->group_88[i]);
+        short *value88 = &record->fighter_18->card_gauge;
+        release_value(group88);
+        group88->value_a0 = new TGageValue<short *>(value88, 0.0f, 500.0f);
         if (record->owned_effect[i] != 0) {
-            --*reinterpret_cast<int *>(
-                reinterpret_cast<unsigned char *>(record->owned_effect[i]) + 0x158);
+            record->owned_effect[i]->retire();
             record->owned_effect[i] = 0;
         }
     }
 
     if (record->tail_ec != 0)
-        reinterpret_cast<UiEnabledView *>(record->tail_ec)->enabled_14 = 0;
+        record->tail_ec->enabled = false;
     if (record->tail_f0 != 0)
-        reinterpret_cast<UiEnabledView *>(record->tail_f0)->enabled_14 = 0;
+        record->tail_f0->enabled = false;
     if (record->tail_f4 != 0)
-        reinterpret_cast<UiEnabledView *>(record->tail_f4)->enabled_14 = 0;
+        record->tail_f4->enabled = false;
 }
-
-typedef char GaugeBindingPointerOffset[
-    offsetof(GaugeBindingView, gauge) == 0xa0 ? 1 : -1];
-typedef char GaugeBindingReceiverOffset[
-    offsetof(GaugeUiObjectView, binding_18) == 0x18 ? 1 : -1];
-typedef char FighterSecondaryValueOffset[
-    offsetof(FighterGaugeView, health_bar_target) == 0x47c ? 1 : -1];
-
-typedef char TGageValueIntPtrSize[sizeof(TGageValue<int *>) == 0x10 ? 1 : -1];
-typedef char TGageValueShortPtrSize[sizeof(TGageValue<short *>) == 0x10 ? 1 : -1];
 
 void StoryInfoRecord80::bind_story_values_471a80()
 {
-    StoryInfoRecord80 *record=this;
-    FighterGaugeView *values=reinterpret_cast<FighterGaugeView *>(record->story_fighter);
-    record->story_health=values->health;
-    record->gauge=values->health_bar_target;
-    GaugeBindingView *primary=&reinterpret_cast<GaugeUiObjectView *>(record->secondary_20)->binding_18;
-    float primary_span=static_cast<float>(values->max_health);
-    release_gauge(primary);
-    primary->gauge=new TGageValue<int *>(&record->story_health,0.0f,primary_span);
+    StoryInfoRecord80 *record = this;
+    Character *fighter = record->story_fighter;
+    record->story_health = fighter->attack_state.health;
+    record->gauge = fighter->health_bar_target;
+    CGage *primary = gauge_of(record->secondary_20);
+    float primary_span = static_cast<float>(fighter->attack_state.max_health);
+    release_value(primary);
+    primary->value_a0 = new TGageValue<int *>(&record->story_health, 0.0f, primary_span);
 
-    GaugeBindingView *secondary=&reinterpret_cast<GaugeUiObjectView *>(record->group_24[0])->binding_18;
-    float secondary_span=static_cast<float>(reinterpret_cast<FighterGaugeView *>(record->story_fighter)->max_health);
-    release_gauge(secondary);
-    secondary->gauge=new TGageValue<int *>(&record->gauge,0.0f,secondary_span);
+    CGage *secondary = gauge_of(record->group_24[0]);
+    float secondary_span = static_cast<float>(record->story_fighter->attack_state.max_health);
+    release_value(secondary);
+    secondary->value_a0 = new TGageValue<int *>(&record->gauge, 0.0f, secondary_span);
 
-    reinterpret_cast<CNumber *>(reinterpret_cast<unsigned char *>(record->group_60[4])+0x18)->bind_value(&record->story_progress);
-    reinterpret_cast<CNumber *>(reinterpret_cast<unsigned char *>(record->group_74[0])+0x18)->bind_value(&record->story_progress);
+    static_cast<CDesignNumber *>(record->group_60[4])->number_18.bind_value(&record->story_progress);
+    static_cast<CDesignNumber *>(record->group_74[0])->number_18.bind_value(&record->story_progress);
 }
 
 } // namespace th105

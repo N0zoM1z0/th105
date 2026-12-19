@@ -57,7 +57,7 @@ public:
     short spirit;
     short max_spirit;
     short spirit_regen_delay;
-    short accumulated_counter_488;
+    short orb_repair;
     unsigned short pending_time_stop;
     short time_stop;
     short guard_disabled_time;
@@ -97,11 +97,11 @@ public:
     unsigned char unknown_4e5;
     unsigned char gate_4e6;
     unsigned char unknown_4e7;
-    signed char terminal_delay;
-    unsigned char terminal_pending;
+    signed char round_marks;
+    unsigned char defeated;
     unsigned char state_4ea;
-    unsigned char terminal_finalize;
-    unsigned char byte_4ec;
+    unsigned char lost_match;
+    unsigned char phase_ready;
     unsigned char gate_4ed;
     unsigned char unknown_4ee[2];
     SpellDeck spell_deck;

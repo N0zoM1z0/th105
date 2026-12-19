@@ -1,4 +1,5 @@
 #include "InfoManagerResources.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
 
 namespace th105 {
 
@@ -11,10 +12,10 @@ PlayerInfoPanel::PlayerInfoPanel()
     owned_effect[4] = 0;
 }
 
-static __forceinline void release_effect(void *&effect)
+static __forceinline void release_effect(InfoEffectObject *&effect)
 {
     if (effect != 0) {
-        --*reinterpret_cast<int *>(static_cast<unsigned char *>(effect) + 0x158);
+        effect->retire();
         effect = 0;
     }
 }
