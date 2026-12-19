@@ -33,12 +33,16 @@ struct CBattleManagerStory : CBattleManagerBase {
     int outcome_band;
     int tally_second;
     int tally_third;
-    int phase_a0;
-    unsigned char transition;
+    // Continues left in this story run; setup grants three.
+    int remaining_continues;
+    // Set once the player has continued.
+    unsigned char continued;
 
     void reset_fighter_fields_6b4_728_view();
     void reset_fighter_fields_6bc_728_view();
     void prepare_match_roster();
+    // 0x00471180: restart the round after the player continues.
+    void continue_battle();
     void run_global_action_owned_phase_view();
     void resolve_fighter_body_collision();
     void run_global_position_status_timer_phase_view();
@@ -50,6 +54,6 @@ typedef char BattleManagerStoryOffsets[
     offsetof(CBattleManagerStory, battle_phase) == 0x88 &&
     offsetof(CBattleManagerStory, info_manager) == 0x8c &&
     offsetof(CBattleManagerStory, mode_90) == 0x90 &&
-    offsetof(CBattleManagerStory, transition) == 0xa4 ? 1 : -1];
+    offsetof(CBattleManagerStory, continued) == 0xa4 ? 1 : -1];
 
 } // namespace th105

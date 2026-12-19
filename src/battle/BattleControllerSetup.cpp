@@ -137,8 +137,8 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     }
 
     g_round_counter = 0;
-    phase_a0 = 3;
-    transition = 0;
+    remaining_continues = 3;
+    continued = 0;
     fighters[0]->terminal_delay = 3;
     g_battle_camera.follow_target();
 }

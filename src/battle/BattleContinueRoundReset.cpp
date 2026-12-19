@@ -1,4 +1,6 @@
-#include "ui/menu/ContinueOwnerRuntime.hpp"
+#include "battle/BattleManagerStory.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "characters/Character.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/collision/Collision.hpp"
@@ -12,32 +14,6 @@
 extern float stage_surface_heights[1280];
 
 namespace th105 {
-struct RoundFighterVirtual {
-    virtual void slot00();
-    virtual void slot04();
-    virtual void slot08();
-    virtual void slot0c();
-    virtual void slot10();
-    virtual void slot14();
-    virtual void slot18();
-    virtual void slot1c();
-    virtual void slot20();
-    virtual void slot24();
-    virtual void slot28();
-    virtual void slot2c();
-    virtual void slot30();
-    virtual void slot34();
-    virtual void slot38();
-    virtual void slot3c();
-    virtual void slot40();
-    virtual void prepare44();
-};
-struct RoundPostVirtual {
-    virtual void slot00();
-    virtual void slot04();
-    virtual void slot08();
-    virtual void reset0c();
-};
 struct BattlePhaseBlockRoundView {
     unsigned char prefix[0x68];
     CScenarioData scenario;
@@ -60,28 +36,28 @@ typedef char RoundPhaseLists_dest[offsetof(BattlePhaseBlockRoundView,destination
 extern int g_pair_state;
 extern unsigned char g_round_counter;
 void __cdecl set_session_setup_option(unsigned);
-void ContinueOwnerRuntimeView::reset_battle_round_471180()
+void CBattleManagerStory::continue_battle()
 {
     set_session_setup_option(0);
-    reinterpret_cast<RoundFighterVirtual *>(fighters[0])->prepare44();
-    reinterpret_cast<RoundFighterVirtual *>(fighters[1])->prepare44();
+    fighters[0]->initialize_battle_state();
+    fighters[1]->initialize_battle_state();
     g_battle_camera.follow_target();
     g_battle_camera.snap_to_target();
     reinterpret_cast<BattlePhaseBlockRoundView *>(g_battle_phase_block)->restore_round_state();
     g_effect_sink->unknown_10();
     reinterpret_cast<CollisionContext *>(this)->reset_collision_extents();
-    end_pending = 0;
+    scene_result = 0;
     g_pair_state = 0;
-    frame = 0;
-    field_08 = 0;
+    frame_counter = 0;
+    pending = 0;
     g_round_counter = 0;
     std::memset(stage_surface_heights, 0, sizeof(stage_surface_heights));
-    post->reset0c();
+    info_manager->bind_fighters();
     fighters[0]->terminal_delay = 3;
     if (reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
             ->dispatch_owned_string(std::string("Continue")))
         while (g_battle_phase_block->run_scenario_step()) {}
-    dispatch34(1);
+    enter_battle_phase(1);
 }
 
 } // namespace th105

@@ -14,7 +14,6 @@ extern float stage_surface_heights[0x500];
 
 namespace th105 {
 
-typedef void (__thiscall *FighterVslot44)(Character *fighter);
 
 
 extern EventEffectStateData *g_event_effect_state;
@@ -31,10 +30,8 @@ void CBattleManagerBase::initialize_fighter_pair()
     fighters[0]->reset_for_roster(fighters[1]);
     fighters[1]->reset_for_roster(fighters[0]);
 
-    reinterpret_cast<FighterVslot44>(
-        (*reinterpret_cast<void ***>(fighters[0]))[17])(fighters[0]);
-    reinterpret_cast<FighterVslot44>(
-        (*reinterpret_cast<void ***>(fighters[1]))[17])(fighters[1]);
+    fighters[0]->initialize_battle_state();
+    fighters[1]->initialize_battle_state();
 
     g_fighter_phase_context->finish_fighter_slot_setup(zero);
     g_fighter_phase_context->finish_fighter_slot_setup(1);

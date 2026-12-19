@@ -1,4 +1,5 @@
 #include "MenuContinueEnd.hpp"
+#include "battle/BattleManagerStory.hpp"
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "config/GameConfig.hpp"
 #include "input/InputSelection.hpp"
@@ -8,18 +9,13 @@ extern "C" const char menu_end_design_path[];
 
 namespace th105 {
 
-struct ContinueOwnerView {
-    unsigned char unknown_000[0xa4];
-    unsigned char active;
-};
-
 void refresh_continue_network_state();
 
 CMenuContinue::CMenuContinue(void *owner) : owner_3c(owner)
 {
     design.load(menu_continue_design_path);
-    ContinueOwnerView *owner_view = static_cast<ContinueOwnerView *>(owner);
-    if (owner_view->active == 0) {
+    CBattleManagerStory *story = static_cast<CBattleManagerStory *>(owner);
+    if (story->continued == 0) {
         if (get_game_config()->continue_flag != 0)
             refresh_continue_network_state();
         else {

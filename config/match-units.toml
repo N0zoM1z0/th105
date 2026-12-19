@@ -13063,7 +13063,7 @@ rel32_targets = [
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
   "?is_scene_fade_in_progress@th105@@YAHXZ=0x0043B2C0",
-  "?reset_battle_round_471180@ContinueOwnerRuntimeView@th105@@QAEXXZ=0x00471180",
+  "?continue_battle@CBattleManagerStory@th105@@QAEXXZ=0x00471180",
   "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -33203,7 +33203,7 @@ notes = "Round reset with the phase block's inline list-copy/scenario-reset memb
 
 [[units.exact-first-continue-round-reset.functions]]
 address = "0x00471180"
-symbol_base = "?reset_battle_round_471180@ContinueOwnerRuntimeView@th105@@QAEXXZ"
+symbol_base = "?continue_battle@CBattleManagerStory@th105@@QAEXXZ"
 rel32_targets = [
   "?set_session_setup_option@th105@@YAXI@Z=0x0043B080",
   "?follow_target@BattleCamera@th105@@QAEXXZ=0x00426DF0",

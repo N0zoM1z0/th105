@@ -97,7 +97,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         }
         break;
     case 6:
-        if (phase_a0 > 0) {
+        if (remaining_continues > 0) {
             install_menu_object_thunk(new ContinueMenu(this));
         } else {
             install_menu_object_thunk(new EndMenu(this));

@@ -1,4 +1,4 @@
-#include "ContinueOwnerRuntime.hpp"
+#include "battle/BattleManagerStory.hpp"
 #include "MenuContinueEnd.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
@@ -24,8 +24,7 @@ void __cdecl install_menu_object(void *object);
 
 bool CMenuContinue::update()
 {
-    ContinueOwnerRuntimeView *owner =
-        static_cast<ContinueOwnerRuntimeView *>(owner_3c);
+    CBattleManagerStory *owner = static_cast<CBattleManagerStory *>(owner_3c);
 
     switch (static_cast<signed char>(state_04)) {
     case 0:
@@ -72,7 +71,7 @@ bool CMenuContinue::update()
             break;
         case 3:
             --owner->remaining_continues;
-            owner->active = 1;
+            owner->continued = 1;
             state_04 = 12;
             break;
         }
@@ -84,7 +83,7 @@ bool CMenuContinue::update()
     case 13:
         if (static_cast<unsigned char>(is_scene_fade_in_progress()))
             break;
-        owner->reset_battle_round_471180();
+        owner->continue_battle();
         start_scene_fade_out(0xFF000000u, 60);
         return false;
     }
@@ -99,18 +98,17 @@ void CMenuContinue::render()
 
 bool CMenuEnd::update()
 {
-    ContinueOwnerRuntimeView *owner =
-        static_cast<ContinueOwnerRuntimeView *>(owner_3c);
-    if (owner != 0 && owner->end_pending != 0)
+    CBattleManagerStory *owner = static_cast<CBattleManagerStory *>(owner_3c);
+    if (owner != 0 && owner->scene_result != 0)
         return true;
 
     switch (static_cast<signed char>(state_04)) {
     case 0:
         if (reinterpret_cast<int *>(get_combined_menu_input_counters())[2] != 1 &&
             reinterpret_cast<int *>(get_combined_menu_input_counters())[3] != 1 &&
-            !is_menu_initial_press(1, 0, 0, 0))
+            !::is_menu_initial_press(1, 0, 0, 0))
             return true;
-        dispatch_indexed_event(0x28);
+        ::dispatch_indexed_event(0x28);
         if (get_session_setup_option() != 1)
             goto complete;
         if (get_game_config()->continue_flag != 0) {
@@ -152,7 +150,7 @@ bool CMenuEnd::update()
 
 complete:
     if (owner != 0)
-        owner->end_pending = 1;
+        owner->scene_result = 1;
     else
         g_scene_mode = 2;
     return true;

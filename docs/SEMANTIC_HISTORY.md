@@ -1967,3 +1967,23 @@ units: the slot-12 rename briefly pointed Normal's unit at Story's symbol.
 
 Oracles: 50 affected units replay exact. In the game five functions of the
 Story manager and its HUD and phase-context callees changed under LTCG.
+
+### Story continues — 2026-12-19
+
+`ContinueOwnerRuntimeView` and `ContinueOwnerView` were two more views of
+the Story battle manager: the continue menu decrements +0xA0 and sets
++0xA4, Story setup stores 3 and 0 there, and the round transition offers
+a continue while +0xA0 is positive. They are
+`CBattleManagerStory::remaining_continues` and `continued`, and
+0x00471180, which the menu calls after a continue to restart the round, is
+`CBattleManagerStory::continue_battle`. Its two vtable views resolve to
+`Character::initialize_battle_state` (vslot 17) and the HUD's
+`bind_fighters`; the pair setup's vslot-17 cast is the same call.
+
+The continue menu declares `dispatch_indexed_event` and
+`is_menu_initial_press` with C linkage while `Collision.hpp` and
+`BattleController.hpp` declare C++ ones, so once the Story header is
+included the calls are qualified with `::`; the two declarations of each
+are still to merge.
+
+Oracles: 13 affected units replay exact; the game's code is unchanged.
