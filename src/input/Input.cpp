@@ -6,9 +6,9 @@ namespace th105 {
 
 extern CInputManagerCluster g_combined_menu_input;
 
-MenuInput *get_combined_menu_input()
+CInputManagerCluster *get_combined_menu_input()
 {
-    return reinterpret_cast<MenuInput *>(&g_combined_menu_input);
+    return &g_combined_menu_input;
 }
 
 BattleInputGate *get_player2_input()

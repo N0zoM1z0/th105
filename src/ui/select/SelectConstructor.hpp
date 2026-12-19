@@ -43,7 +43,7 @@ public:
  MatchSetup *setup;
  CInputManager *inputs[2];
  CInputManagerCluster input_018;
- unsigned char fields_090[3];bool locked;
+ bool fields_090[3];bool locked;
  int choice_count;
  std::vector<int> choices,variants,extras;
  std::string strings[2];
@@ -61,7 +61,8 @@ public:
  DesignTextureHandle back_textures[2];CSpriteEx back_images[2];
  int field_7f4;unsigned char fields_7f8[4];
  CEffectManager<CSelectObject> effects[15][2];
- void *selected_effects_1954[2];
+ // The effects of each side's chosen character; null for random.
+ CEffectManager<CSelectObject> *selected_effects[2];
  MenuCursorState stage_cursor,variant_cursor;
  CDesignBase background_design;
  DesignTextureHandle pictures[16],names_19f8[16];
@@ -74,7 +75,7 @@ public:
 };
 #define CHECK_FIELD(n,o) typedef char SelectLayout_##n[(offsetof(CSelect,n)==o)?1:-1]
 CHECK_FIELD(input_018,0x18);CHECK_FIELD(choices,0x98);
-CHECK_FIELD(character_cursors,0x100);CHECK_FIELD(selected_effects_1954,0x1954);
+CHECK_FIELD(character_cursors,0x100);CHECK_FIELD(selected_effects,0x1954);
 CHECK_FIELD(stage_cursor,0x195c);CHECK_FIELD(variant_cursor,0x1970);
 CHECK_FIELD(guide_mix,0x2d78);
 CHECK_FIELD(strings,0xc8);CHECK_FIELD(character_design,0x150);

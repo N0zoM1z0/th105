@@ -1,4 +1,5 @@
 #include "input/InputSelection.hpp"
+#include "input/InputCluster.hpp"
 #include "ui/profile/ProfileUiFont.hpp"
 #include "ui/scene/Title.hpp"
 #include "ui/design/Tile.hpp"
@@ -36,7 +37,7 @@ bool CMenuConnectHistoryListView::load_history_list_4434b0()
  }
  texture=g_title_resource_manager.create_text_texture(text.c_str(),&profile_editor_records,256,256,0,0).value;
  tile.set_texture(texture,0,0,256,16);
- cursor.bind_vertical(reinterpret_cast<CInputManager *>(get_combined_menu_input()),rows.size(),1);
+ cursor.bind_vertical(get_combined_menu_input(),rows.size(),1);
  return true;
 }
 }

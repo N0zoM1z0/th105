@@ -1,4 +1,5 @@
 #include "ui/select/SelectConstructor.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "battle/GameMode.hpp"
 #include "config/GameConfig.hpp"
@@ -13,7 +14,6 @@ void CSelect::on_scene_exit(int)
 }
 
 
-struct SelectEntryUiEnabledView { unsigned char unknown_00[0x14]; unsigned char enabled; };
 CInputManager *get_selected_input(unsigned slot);
 extern "C" void __cdecl play_bgm(const char *);
 extern "C" const char title_bgm_path[];
@@ -45,10 +45,10 @@ void CSelect::on_scene_enter(int previous_scene)
         bind_cursor(&cursors[side][0],bound,4,false);
         bind_cursor(&cursors[side][1],bound,4,true);
     }
-    SelectEntryUiEnabledView *primary=reinterpret_cast<SelectEntryUiEnabledView *>(slots_604[0]);
+    ::CDesignObjectBase *primary=slots_604[0];
     fields_090[2]=1;
     primary->enabled=fields_090[0];
-    reinterpret_cast<SelectEntryUiEnabledView *>(slots_604[1])->enabled=fields_090[1] &
+    slots_604[1]->enabled=fields_090[1] &
         (get_game_mode()!=GAME_MODE_VS_PLAYER && get_game_mode()!=GAME_MODE_PRACTICE);
     bind_cursor(&stage_cursor,&input_018,choice_count,true);
     bind_cursor(&variant_cursor,&input_018,2,false);
@@ -81,7 +81,7 @@ void CSelect::on_scene_enter(int previous_scene)
            select_ids_6288[stage_cursor.selection]>=0)
             variant_cursor.selection=1;
     }
-    reinterpret_cast<SelectEntryUiEnabledView *>(slots_2cb8[2])->enabled=extras[stage_cursor.selection]>=0;
+    slots_2cb8[2]->enabled=extras[stage_cursor.selection]>=0;
     setup->difficulty=get_game_config()->difficulty;
     bind_character(0,setup->sides[0].character_key_00);
     bind_character(1,setup->sides[1].character_key_00);

@@ -1,17 +1,17 @@
 #include "MenuConnectStateRuntime.hpp"
 #include "input/Input.hpp"
+#include "input/InputCluster.hpp"
 
 namespace th105 {
 
 unsigned int CMenuConnectStateRuntimeView::reset_state_4422f0()
 {
     show_profile_result(connect_address_result);
-    unsigned char *input =
-        reinterpret_cast<unsigned char *>(get_combined_menu_input());
+    CInputManagerCluster *input = get_combined_menu_input();
 
     MenuCursorState &first = field<MenuCursorState>(0x3F8);
     if (input != 0)
-        first.input_counter = reinterpret_cast<int *>(input + 0x38);
+        first.input_counter = &input->hold.horizontal;
     else
         first.input_counter = 0;
     first.selection = 0;
@@ -21,7 +21,7 @@ unsigned int CMenuConnectStateRuntimeView::reset_state_4422f0()
 
     MenuCursorState &second = field<MenuCursorState>(0x40C);
     if (input != 0)
-        second.input_counter = reinterpret_cast<int *>(input + 0x3C);
+        second.input_counter = &input->hold.vertical;
     else
         second.input_counter = 0;
     second.selection = 0;

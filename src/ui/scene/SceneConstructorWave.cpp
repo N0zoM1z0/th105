@@ -76,7 +76,7 @@ Opening::Opening()
 int Opening::update()
 {
     if (cluster.update_451400()) {
-        return (get_combined_menu_input_counters()[2] - 1) ? 1 : 2;
+        return (th105::get_combined_menu_input_counters()[2] - 1) ? 1 : 2;
     }
     fade->color = 0xFFFFFF;
     return 2;

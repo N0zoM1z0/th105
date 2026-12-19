@@ -15,13 +15,3 @@ void __stdcall clear_input_key_list_storage(std::vector<unsigned char> *storage)
 }
 
 } // namespace th105
-
-extern "C" CInputManagerCluster *__cdecl get_combined_menu_input()
-{
-    return &th105::g_combined_menu_input;
-}
-
-extern "C" int *__cdecl get_combined_menu_input_counters()
-{
-    return th105::g_combined_menu_input.counters;
-}

@@ -6936,7 +6936,7 @@ address = "0x0041F670"
 symbol_base = "?update@CLogo@@UAEHXZ"
 rel32_targets = [
   "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
-  "_get_combined_menu_input_counters=0x0043B030",
+  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
 ]
 
 [[units.exact-first-logo-owner.functions]]
@@ -7201,7 +7201,7 @@ symbol_base = "?update@CBattleWatch@th105@@UAEHXZ"
 rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
-  "?get_combined_menu_input_counters@th105@@YAPACXZ=0x0043B030",
+  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
   "?pump_watch@BattleNetworkSessionView@th105@@QAEXXZ=0x0044D880",
   "?prepare_watch_transition@BattleNetworkSessionView@th105@@QAEXXZ=0x0044E2C0",
 ]
@@ -7222,7 +7222,7 @@ rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?pump_watch@LoadingNetworkSessionView@th105@@QAEXXZ=0x0044D880",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
-  "?get_combined_menu_input_counters@th105@@YAPACXZ=0x0043B030",
+  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
   "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
@@ -13065,7 +13065,7 @@ rel32_targets = ["?render_profile_menu_footer@Menu@th105@@IAEXXZ=0x0043F970"]
 address = "0x00444FC0"
 symbol_base = "?update@CMenuEnd@th105@@UAE_NXZ"
 rel32_targets = [
-  "?get_combined_menu_input_counters@th105@@YAPACXZ=0x0043B030",
+  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
@@ -14252,7 +14252,7 @@ address = "0x0041F850"
 symbol_base = "?update@Opening@@UAEHXZ"
 rel32_targets = [
   "?update_451400@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
-  "_get_combined_menu_input_counters=0x0043B030",
+  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
 ]
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
@@ -14344,7 +14344,7 @@ rel32_targets = [
   "_has_ui_selection_state_changed=0x0043B6E0",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
   "?update_451400@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
-  "_get_combined_menu_input_counters=0x0043B030",
+  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -14444,7 +14444,7 @@ rel32_targets = [
   "??0CDesignBase@@QAE@XZ=0x004217F0",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0",
-  "_get_combined_menu_input=0x0043B020",
+  "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
   "?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x0040CC50",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
@@ -14480,7 +14480,7 @@ rel32_targets = [
   "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "_has_ui_selection_state_changed=0x0043B6E0",
-  "_get_combined_menu_input_counters=0x0043B030",
+  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -14569,7 +14569,7 @@ address = "0x004422F0"
 symbol_base = "?reset_state_4422f0@CMenuConnectStateRuntimeView@th105@@QAEIXZ"
 rel32_targets = [
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
-  "?get_combined_menu_input@th105@@YAPAUMenuInput@1@XZ=0x0043B020",
+  "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
 ]
 dir32_targets = ["_connect_address_result=_connect_address_result"]
 
@@ -25063,7 +25063,7 @@ address = "0x004724E0"
 symbol_base = "?begin_win_quote@CBattleManager@th105@@QAEXXZ"
 rel32_targets = [
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
-  "_get_combined_menu_input=0x0043B020",
+  "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
   "?load_story_page@CScenarioData@th105@@QAE_NPBD@Z=0x004583E0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?install_character@CScenarioData@th105@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HHHEEE@Z=0x00456EB0",
@@ -25971,7 +25971,7 @@ rel32_targets = [
  "_has_ui_selection_state_changed=0x0043B6E0",
  "?copy_session_field_6c8_if_unset@NetworkSessionState@th105@@QAEXXZ=0x00426160",
  "?flush_replay_values@BattleNetworkUpdateSessionView@th105@@QAEXXZ=0x0044D800",
- "?get_combined_menu_input@th105@@YAPAUMenuInput@1@XZ=0x0043B020",
+ "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
  "?reset_counters@CInputManager@@QAEXXZ=0x00409F40",
 
 ]
@@ -26223,7 +26223,7 @@ symbol_base = "?update@ConnectDigitEditorView@th105@@QAEHXZ"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
- "_endpoint_edit_buttons=0x0043B030",
+ "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
 dir32_targets = [
@@ -26236,7 +26236,7 @@ symbol_base = "?update_port@ConnectDigitEditorView@th105@@QAEHXZ"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
- "_endpoint_edit_buttons=0x0043B030",
+ "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
 dir32_targets = [
@@ -26255,7 +26255,7 @@ address = "0x00442390"
 symbol_base = "?begin_endpoint_edit@ConnectEndpointSelectionView@th105@@QAEXXZ"
 rel32_targets = [
  "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
- "?get_combined_menu_input@th105@@YAPAUMenuInput@1@XZ=0x0043B020",
+ "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
 ]
 dir32_targets = ["_connect_endpoint_edit_prompt=_connect_endpoint_edit_prompt"]
 [[units.exact-first-connect-endpoint-selection.functions]]
@@ -26264,7 +26264,7 @@ symbol_base = "?update_history_selection@ConnectEndpointSelectionView@th105@@QAE
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
- "_connect_history_buttons=0x0043B030",
+ "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
  "?parse_endpoint@ConnectEndpointSelectionView@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00442E30",
  "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z=0x00412980",
@@ -29826,7 +29826,7 @@ rel32_targets = [
  "??_V@YAXPAX@Z=0x0068AA26",
  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
  "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
- "?get_combined_menu_input@th105@@YAPAUMenuInput@1@XZ=0x0043B020",
+ "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
  "?bind_vertical@MenuCursorState@th105@@QAEXPAVCInputManager@@HH@Z=0x00420520",
  "@__security_check_cookie@4=0x00689D25",
 ]
@@ -29855,7 +29855,7 @@ rel32_targets = [
  "??3@YAXPAX@Z=0x006898EA",
  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
  "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
- "?get_combined_menu_input@th105@@YAPAUMenuInput@1@XZ=0x0043B020",
+ "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
  "@__security_check_cookie@4=0x00689D25",
 ]
 

@@ -130,7 +130,7 @@ int CBattleWatch::update()
         reinterpret_cast<BattleNetworkSessionView *>(get_network_session());
     if (session->disconnected() ||
         is_menu_initial_press(1, false, false, false) ||
-        *reinterpret_cast<int *>(get_combined_menu_input_counters() + 0x0c) == 1)
+        get_combined_menu_input_counters()[3] == 1)
         return 2;
 
     session->pump_watch();

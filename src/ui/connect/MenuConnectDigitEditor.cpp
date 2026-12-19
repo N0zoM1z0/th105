@@ -5,8 +5,6 @@
 #include "ui/design/UiPrimitives.hpp"
 #include <stddef.h>
 namespace th105 {
-struct EndpointEditButtons { int horizontal, vertical, confirm, cancel; };
-extern "C" EndpointEditButtons *__cdecl endpoint_edit_buttons();
 extern ::CDesignObjectBase *g_profile_message_main;
 struct ConnectDigitEditorView {
     unsigned char prefix_000[0x3f8];
@@ -70,11 +68,11 @@ int ConnectDigitEditorView::update()
                 power *= 10;
             }
         }
-    } else if (endpoint_edit_buttons()->confirm == 1) {
+    } else if (get_combined_menu_input_counters()[2] == 1) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x28);
         return 1;
-    } else if (endpoint_edit_buttons()->cancel == 1 || is_menu_initial_press(1,0,0,0)) {
+    } else if (get_combined_menu_input_counters()[3] == 1 || is_menu_initial_press(1,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x29);
         return 2;
@@ -105,11 +103,11 @@ int ConnectDigitEditorView::update_port()
             value /= 10;
             power *= 10;
         }
-    } else if (endpoint_edit_buttons()->confirm == 1) {
+    } else if (get_combined_menu_input_counters()[2] == 1) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x28);
         return 1;
-    } else if (endpoint_edit_buttons()->cancel == 1 || is_menu_initial_press(1,0,0,0)) {
+    } else if (get_combined_menu_input_counters()[3] == 1 || is_menu_initial_press(1,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x29);
         return 2;

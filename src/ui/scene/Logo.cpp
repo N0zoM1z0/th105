@@ -6,6 +6,7 @@
 
 using th105::g_render_mode_manager;
 using th105::g_title_resource_manager;
+using th105::get_combined_menu_input_counters;
 
 CLogo::CLogo()
 {

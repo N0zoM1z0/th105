@@ -1,6 +1,7 @@
 #pragma once
 
 #include "input/InputCluster.hpp"
+#include "input/Input.hpp"
 
 namespace th105 {
 
@@ -16,6 +17,3 @@ bool __cdecl is_menu_initial_press(unsigned char key, bool require_modifier_0,
 void __cdecl set_menu_input_state(unsigned char index, bool state);
 
 } // namespace th105
-
-extern "C" CInputManagerCluster *__cdecl get_combined_menu_input();
-extern "C" int *__cdecl get_combined_menu_input_counters();

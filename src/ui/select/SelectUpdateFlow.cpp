@@ -5,19 +5,14 @@ namespace th105 {
 
 float __cdecl lookup_orientation_cosine(int angle);
 
-// Pointer-only callback interface; slot identities other than14 remain unknown.
-struct SelectFlowCallback {
-    virtual void slot_00(); virtual void slot_04(); virtual void slot_08();
-    virtual void slot_0c(); virtual void slot_10(); virtual void update_14();
-};
 int CSelect::update_selection()
 {
     guides[0].update();
     guides[1].update();
-    if ((static_cast<SelectFlowCallback *>(selected_effects_1954[0])))
-        (static_cast<SelectFlowCallback *>(selected_effects_1954[0]))->update_14();
-    if ((static_cast<SelectFlowCallback *>(selected_effects_1954[0])) != (static_cast<SelectFlowCallback *>(selected_effects_1954[1])) && (static_cast<SelectFlowCallback *>(selected_effects_1954[1])))
-        (static_cast<SelectFlowCallback *>(selected_effects_1954[1]))->update_14();
+    if (selected_effects[0])
+        selected_effects[0]->update_effects();
+    if (selected_effects[0] != selected_effects[1] && selected_effects[1])
+        selected_effects[1]->update_effects();
     if (state_008 == 0) {
         guides[0].visible = true;
         guides[1].visible = false;

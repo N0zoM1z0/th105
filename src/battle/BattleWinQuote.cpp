@@ -1,11 +1,12 @@
 #include "battle/BattleManagerVirtuals.hpp"
 #include "battle/scenario/ScenarioData.hpp"
+#include "input/InputCluster.hpp"
+#include "input/Input.hpp"
 #include <windows.h>
 #include <string>
 
 namespace th105 {
 const char *__cdecl character_key_to_name(int);
-extern "C" void *__cdecl get_combined_menu_input();
 int __cdecl selector_random_roll(int);
 
 void CBattleManager::begin_win_quote()
@@ -23,7 +24,7 @@ void CBattleManager::begin_win_quote()
             wsprintfA(path, "data/scenario/%s/win.txt", character_key_to_name(winner_key));
             CScenarioData *scenario = reinterpret_cast<CScenarioData *>(
                 reinterpret_cast<unsigned char *>(this) + 0x8c);
-            scenario->configure(static_cast<CInputManager *>(get_combined_menu_input()));
+            scenario->configure(get_combined_menu_input());
             scenario->load_story_page(path);
             scenario->install_character("win", character_key_to_name(winner_key),
                 fighters[i]->attack_state.opponent->player_index,160,0,160,160,255);

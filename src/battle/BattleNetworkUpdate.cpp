@@ -1,6 +1,7 @@
 #include "battle/BattleScenes.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "input/InputSelection.hpp"
+#include "input/InputCluster.hpp"
 #include "input/InputManager.hpp"
 #include "ui/select/UiSelectionState.hpp"
 #include "network/NetworkSession.hpp"
@@ -76,7 +77,7 @@ int CBattleCL::update()
         if(!session->sink)session->sink=session->pending_sink;
         switch(g_scene_renderer->update_frame()) {
         case 1:
-            reinterpret_cast<CInputManager *>(get_combined_menu_input())->reset_counters();
+            get_combined_menu_input()->reset_counters();
             return 8;
         }
     }

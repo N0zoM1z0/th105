@@ -101,8 +101,8 @@ bool CMenuEnd::update()
 
     switch (static_cast<signed char>(state_04)) {
     case 0:
-        if (reinterpret_cast<int *>(get_combined_menu_input_counters())[2] != 1 &&
-            reinterpret_cast<int *>(get_combined_menu_input_counters())[3] != 1 &&
+        if (get_combined_menu_input_counters()[2] != 1 &&
+            get_combined_menu_input_counters()[3] != 1 &&
             !is_menu_initial_press(1, 0, 0, 0))
             return true;
         dispatch_indexed_event(0x28);

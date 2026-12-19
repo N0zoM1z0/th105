@@ -2884,3 +2884,25 @@ exact.
 passes it in `ECX`, so the `__stdcall` `read_clipboard_ansi` (0x0040D160)
 is its member `read_clipboard`; the stand-in view and alias are gone. 10
 affected units replay exact.
+
+### One menu input getter; the select scene's effects — 2026-12-19
+
+The combined menu input had two getters for each address: `extern "C"`
+copies in `MenuInputRuntime.cpp` and the matched `th105` functions, which
+returned an opaque `MenuInput *` and a `signed char *`. There is one of
+each now, `CInputManagerCluster *get_combined_menu_input()` (0x0043B020)
+and `int *get_combined_menu_input_counters()` (0x0043B030); the game
+build loses the duplicate. The connect menu's `endpoint_edit_buttons` and
+`connect_history_buttons` stand-ins were the same counters getter
+(confirm and cancel are counters 2 and 3), and its cursor binding reads
+`hold.horizontal`/`hold.vertical` instead of `+0x38`/`+0x3c`.
+
+`CSelect::selected_effects` (0x1954) points at the chosen character's
+`CEffectManager<CSelectObject>`; the select scene calls its
+`update_effects` and `render_effects_for_layer` slots instead of two
+callback views. The per-side flags at 0x90 are `bool`: the entry code
+copies them straight into `CDesignObjectBase::enabled`, which an
+`unsigned char` source would normalise.
+
+Oracles: 103 affected units replay exact; the game's code is identical
+except for the removed duplicate and three LTCG differences.

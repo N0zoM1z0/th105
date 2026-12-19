@@ -917,8 +917,6 @@ LINK_ALIASES = (
         '?publish_texture_state@AliceFighterActionStateView@th105@@QAEXCF@Z',
         '?texture@AyaActionStateView@th105@@QAEXCF@Z',
     )),
-    ('_endpoint_edit_buttons', '_get_combined_menu_input_counters'),  # 0x0043B030
-    ('_connect_history_buttons', '_get_combined_menu_input_counters'),  # 0x0043B030
     *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z') for view in (
         '?assign_bytes@EndpointAssignView@th105@@QAEXPBDI@Z',
         '?assign_bytes@ConnectStringAssignView@th105@@QAEXPBDI@Z',

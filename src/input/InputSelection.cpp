@@ -20,10 +20,9 @@ CInputManager *get_selected_input(unsigned slot)
     return g_selected_inputs[slot];
 }
 
-signed char *get_combined_menu_input_counters()
+int *get_combined_menu_input_counters()
 {
-    return reinterpret_cast<signed char *>(
-        g_combined_menu_input.counters);
+    return g_combined_menu_input.counters;
 }
 
 signed char get_selected_input_source(unsigned slot)

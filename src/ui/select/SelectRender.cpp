@@ -6,11 +6,6 @@
 namespace th105 {
 extern "C" const int select_character_ids_61c8[];
 void __cdecl draw_profile_overlay(unsigned char alpha);
-struct SelectRenderEffectView {
-    virtual void slot00(); virtual void slot04(); virtual void slot08();
-    virtual void slot0c(); virtual void slot10(); virtual void slot14();
-    virtual void render_side_18(int side);
-};
 
 bool CSelect::render()
 {
@@ -29,11 +24,11 @@ bool CSelect::render()
     character_design.render_through(115);
     if (extra_textures[0] && fields_090[0]) {
         extra_images[0].render(0.0f, 0.0f);
-        reinterpret_cast<SelectRenderEffectView *>(selected_effects_1954[0])->render_side_18(0);
+        selected_effects[0]->render_effects_for_layer(0);
     }
     if (extra_textures[1] && fields_090[1]) {
         extra_images[1].render(640.0f, 0.0f);
-        reinterpret_cast<SelectRenderEffectView *>(selected_effects_1954[1])->render_side_18(1);
+        selected_effects[1]->render_effects_for_layer(1);
     }
     for (int player = 0; player < 2; ++player) {
         if (fields_090[player]) {

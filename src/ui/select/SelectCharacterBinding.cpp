@@ -7,7 +7,6 @@ void CSelect::bind_character(int side,int character)
 {
     g_title_resource_manager.release_title_resource_handle(extra_textures[side]);
     extra_textures[side]=0;
-    void **selected_effects=selected_effects_1954;
     selected_effects[side]=0;
     if(character!=15) {
         char path[260];
