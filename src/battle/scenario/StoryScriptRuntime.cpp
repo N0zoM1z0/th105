@@ -35,7 +35,7 @@ void BattlePhaseBlock::initialize_character_story_script_458f10(
 
     std::string full_path = scenario_csv_prefix + character_name + scenario_story_suffix;
     reader.load(full_path.c_str());
-    story_character = static_cast<signed char>(reader.next_int());
+    page_count = static_cast<signed char>(reader.next_int());
     reader.advance_row();
     script.configure(static_cast<CInputManager *>(selected_input_58c));
 }

@@ -821,8 +821,6 @@ LINK_ALIASES = (
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
     ('?push_back@ShortDeque8@th105@@QAEPAFPBF@Z',
      '?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z'),  # 0x0042AA90; return unused
-    ('?consume_transition_code@ScenarioTransitionView@th105@@QAEHXZ',
-     '?consume_transition_code@ScenarioTransitionConsumeView@th105@@QAEHXZ'),  # 0x0045A360
     ('?message_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_message'),  # 0x0043F6E0
     ('?confirmation_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_confirmation'),  # 0x0043F870
     ('?hide_profile_message_43f8d0@CMenuEnd@th105@@AAEXXZ',

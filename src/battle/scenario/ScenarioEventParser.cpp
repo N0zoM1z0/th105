@@ -21,8 +21,8 @@ void BattlePhaseBlock::parse_scenario_event_row_4591d0(void *destination)
     reader.advance_row();
 
     output.deck.clear();
-    destination_values.clear();
-    source_values.clear();
+    transition_codes.clear();
+    saved_transition_codes.clear();
 
     if (row_count > 0) {
         int remaining = row_count;
@@ -39,16 +39,16 @@ void BattlePhaseBlock::parse_scenario_event_row_4591d0(void *destination)
                 output.deck.push_back(value);
             }
             int source_value = reader.next_int();
-            source_values.push_back(source_value);
+            saved_transition_codes.push_back(source_value);
             reader.advance_row();
         } while (--remaining);
     }
 
-    std::list<int> &source = source_values;
-    if (&destination_values != &source) {
+    std::list<int> &source = saved_transition_codes;
+    if (&transition_codes != &source) {
         std::list<int>::iterator first = source.begin();
         std::list<int>::iterator last = source.end();
-        destination_values.assign(first, last);
+        transition_codes.assign(first, last);
     }
 }
 

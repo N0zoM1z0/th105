@@ -1,23 +1,12 @@
-#include <list>
-#include <stddef.h>
+#include "battle/BattlePhaseBlock.hpp"
 
 namespace th105 {
 
-struct ScenarioTransitionConsumeView {
-    unsigned char reserved_000[0x5a4];
-    std::list<int> transition_codes;
-
-    int consume_transition_code();
-};
-
-int ScenarioTransitionConsumeView::consume_transition_code()
+int BattlePhaseBlock::consume_transition_code()
 {
     int value = transition_codes.front();
     transition_codes.erase(transition_codes.begin());
     return value;
 }
-
-typedef char ScenarioTransitionConsumeView_list_offset[
-    offsetof(ScenarioTransitionConsumeView, transition_codes) == 0x5a4 ? 1 : -1];
 
 } // namespace th105

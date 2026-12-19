@@ -23,20 +23,6 @@ struct StoryEventWait {
     void wait() { WaitForSingleObject(handle, wait_ms); }
 };
 
-struct BattlePhaseStoryView {
-    signed char current_594() const
-    {
-        return *reinterpret_cast<const signed char *>(
-            reinterpret_cast<const unsigned char *>(this) + 0x594);
-    }
-
-    signed char limit_595() const
-    {
-        return *reinterpret_cast<const signed char *>(
-            reinterpret_cast<const unsigned char *>(this) + 0x595);
-    }
-};
-
 extern short g_weather_timer;
 
 void CBattleManagerStory::update_presentation()
@@ -125,9 +111,8 @@ int CBattleManagerStory::run_180_frame_pipeline()
     if (frame_counter > 300) {
         if (get_session_setup_option() == 2) {
             if (fighters[0]->lost_match == 0) {
-                BattlePhaseStoryView *phase =
-                    reinterpret_cast<BattlePhaseStoryView *>(g_battle_phase_block);
-                if (phase->current_594() < phase->limit_595()) {
+                BattlePhaseBlock *phase = g_battle_phase_block;
+                if (phase->page_index < phase->page_count) {
                     // Both Story terminal gates are still open.
                 } else {
                     return 2;
@@ -155,10 +140,7 @@ int CBattleManagerStory::run_info_phase_pipeline()
             enter_battle_phase(6);
             return 0;
         }
-        if (reinterpret_cast<BattlePhaseStoryView *>(g_battle_phase_block)
-                ->current_594() >=
-            reinterpret_cast<BattlePhaseStoryView *>(g_battle_phase_block)
-                ->limit_595())
+        if (g_battle_phase_block->page_index >= g_battle_phase_block->page_count)
             return 3;
 
         StoryEventWait event;

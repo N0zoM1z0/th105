@@ -2840,3 +2840,15 @@ group A/B pair tests read the attack state's boxes, shape pointers and
 counts directly instead of through `PreparedPairView` and
 `PreparedGroupBView`. 243 affected units replay exact and the game's code
 is identical to the previous build.
+
+### The story block's own members — 2026-12-19
+
+Three views of `BattlePhaseBlock` are gone. Its two int lists are the
+story stage's outcome codes: `transition_codes`, consumed one per round
+by `consume_transition_code` (0x0045A360), and `saved_transition_codes`,
+which a continued round copies back (`restore_round_state`). The second
+byte after `page_index` is `page_count`, the first value of the
+character's story.csv; the story manager ends when `page_index` reaches
+it. `select_script_label` (0x0045A450) jumps the script to "Win", "Lose"
+or "Continue". 18 affected units replay exact and the game's code is
+identical.

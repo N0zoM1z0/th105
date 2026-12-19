@@ -1,14 +1,10 @@
-#include "battle/scenario/ScenarioTransition.hpp"
-#include "battle/scenario/ScenarioData.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 
 namespace th105 {
 
-unsigned char ScenarioTransitionView::dispatch_owned_string(
-    std::string value)
+unsigned char BattlePhaseBlock::select_script_label(std::string label)
 {
-    return reinterpret_cast<CScenarioData *>(
-        reinterpret_cast<unsigned char *>(this) + 0x68)
-        ->select_label(std::string(value, 0, static_cast<unsigned int>(-1)));
+    return script.select_label(std::string(label, 0, static_cast<unsigned int>(-1)));
 }
 
 } // namespace th105

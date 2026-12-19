@@ -1014,10 +1014,10 @@ rel32_targets = [
   "?reset_fighter_round_counters@th105@@YIXPAVCharacter@1@@Z=0x0045F610",
   "?publish_transition_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H@Z=0x0046EA10",
   "?publish_transition_effect_at@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
-  "?consume_transition_code@ScenarioTransitionView@th105@@QAEHXZ=0x0045A360",
+  "?consume_transition_code@BattlePhaseBlock@th105@@QAEHXZ=0x0045A360",
   "?start_async_engine_scene_load@th105@@YAEH@Z=0x0043B840",
   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z=0x00401DC0",
-  "?dispatch_owned_string@ScenarioTransitionView@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0045A450",
+  "?select_script_label@BattlePhaseBlock@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0045A450",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0CMenuContinue@th105@@QAE@PAX@Z=0x00444E80",
   "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
@@ -1043,14 +1043,14 @@ notes = "TH105 1.06a full-boundary exact owned std::string dispatch; current 130
 
 [[units.cross-v106a-scenario-string-dispatch.functions]]
 address = "0x0045A450"
-symbol_base = "dispatch_owned_string"
+symbol_base = "?select_script_label@BattlePhaseBlock@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "?select_label@CScenarioData@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00455490",
   "operator_delete=0x006898EA",
 ]
 dir32_targets = [
-  "__ehhandler$?dispatch_owned_string@ScenarioTransitionView@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=__ehhandler$?dispatch_owned_string@ScenarioTransitionView@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "__ehhandler$?select_script_label@BattlePhaseBlock@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=__ehhandler$?select_script_label@BattlePhaseBlock@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
   "___security_cookie=___security_cookie",
 ]
 
@@ -16306,7 +16306,7 @@ notes = "Current BattlePhaseBlock transition-code consumer. Exact battle transit
 
 [[units.gpt-web-scenario-transition-consume.functions]]
 address = "0x0045A360"
-symbol_base = "?consume_transition_code@ScenarioTransitionConsumeView@th105@@QAEHXZ"
+symbol_base = "?consume_transition_code@BattlePhaseBlock@th105@@QAEHXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z=0x0043FC40",
@@ -33192,7 +33192,7 @@ rel32_targets = [
   "?reset_runtime_state@CScenarioData@th105@@QAEXXZ=0x00457E40",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
   "_memset=0x0068A440",
-  "?dispatch_owned_string@ScenarioTransitionView@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0045A450",
+  "?select_script_label@BattlePhaseBlock@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0045A450",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "??$_Assign@V?$_Const_iterator@$00@?$list@HV?$allocator@H@std@@@std@@@?$list@HV?$allocator@H@std@@@std@@QAEXV?$_Const_iterator@$00@01@0Uinput_iterator_tag@1@@Z=0x0045A740",

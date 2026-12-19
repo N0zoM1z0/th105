@@ -4,7 +4,6 @@
 #include "battle/BattleController.hpp"
 #include "battle/BattleManagerStory.hpp"
 #include "battle/collision/Collision.hpp"
-#include "battle/scenario/ScenarioTransition.hpp"
 #include "battle/info/InfoManager.hpp"
 
 #include "ui/menu/MenuContinueEnd.hpp"
@@ -44,8 +43,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         fighters[1]->phase_ready = fighters[1]->defeated == 0;
         mode_90 = 0;
         if (fighters[1]->defeated != 0) {
-            mode_90 = reinterpret_cast<ScenarioTransitionView *>(
-                g_battle_phase_block)->consume_transition_code();
+            mode_90 = g_battle_phase_block->consume_transition_code();
             switch (static_cast<signed char>(mode_90)) {
             case 0:
                 info_manager->publish_transition_effect(22);
@@ -76,11 +74,9 @@ void CBattleManagerStory::enter_battle_phase(int phase)
                 enter_battle_phase(6);
                 break;
             }
-            reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
-                ->dispatch_owned_string(std::string("Lose"));
+            g_battle_phase_block->select_script_label(std::string("Lose"));
         } else {
-            reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
-                ->dispatch_owned_string(std::string("Win"));
+            g_battle_phase_block->select_script_label(std::string("Win"));
         }
         break;
     case 6:
