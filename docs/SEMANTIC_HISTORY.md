@@ -2208,3 +2208,20 @@ views need their owners' +0x170.. fields typed first.
 
 Oracles: 9 affected units replay exact. In the game only the folded entry
 changed.
+
+### Effect object update: the x87 order came from a callee signature — 2026-12-19
+
+The open swap in `EffectObject::update_slot_28` (0x00659AA0) is not a field
+type. Starting from the exact view source and changing one thing at a time,
+only the view's `emit_effect` declaration flips case 101's
+`fld [position_y]; fadd st, st(1)` to `fld st(0); fadd [position_y]`: the
+effect sources declare the facing argument `int`, fighters declare it
+`unsigned char`, and 22 fighter units stop matching with an `int` facing.
+So, as with Komachi's surface test, the original had two declarations of
+0x00435240 merged by identical-code folding: `EffectObjectBase::emit_effect
+(int, float, float, int, int)` is declared for the effects and bound to
+`AnimationObject::emit_effect`. With it the update folds exactly; the entry
+calls it too.
+
+Oracles: 10 affected units replay exact. In the game only the folded update
+changed.

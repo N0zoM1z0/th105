@@ -1,4 +1,9 @@
 #include "battle/effects/EffectObjectState.hpp"
+#include "characters/Character.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
+
+using namespace th105;
+
 namespace th105 {
 unsigned __cdecl mt19937_next_u32();
 int __cdecl selector_random_roll(int limit);
@@ -6,12 +11,7 @@ float __cdecl lookup_orientation_sine(int angle);
 extern int g_weather;
 extern short g_weather_timer;
 // Pointer-only EffectObject runtime view; never instantiated or allocated.
-struct EffectObjectUpdateView : EffectObjectState {
-    void update_659aa0();
-    void emit_effect(int id, float x, float y, int facing, int layer);
-    void dispatch_indexed_event_member(unsigned id);
-    unsigned char advance_frame_and_dispatch();
-};
+
 struct EffectObjectMotionView { void set_components(float angle, float magnitude); };
 #define MOTION reinterpret_cast<EffectObjectMotionView *>(reinterpret_cast<unsigned char *>(this)+4)
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
@@ -22,7 +22,9 @@ struct EffectObjectMotionView { void set_components(float angle, float magnitude
 #define PAIRS(count) { for (int repeat=count; repeat!=0; --repeat) { EMIT(102,1); EMIT(103,1); } }
 #define FINISH { if (advance_frame_and_dispatch()) --active; return; }
 #define KILL { --active; return; }
-void EffectObjectUpdateView::update_659aa0()
+} // namespace th105
+
+void EffectObject::update_slot_28()
 {
     short action = current_action;
     switch (action) {
@@ -270,7 +272,7 @@ void EffectObjectUpdateView::update_659aa0()
         else --active;
         FINISH;
     case 112: case 137: {
-        EffectObjectContextState *context=spawn_context;
+        th105::Character *context=context_fighter();
         if (!context) KILL;
         position_x=context->position_x;
         position_y=static_cast<float>(context->position_y+100.0);
@@ -391,8 +393,8 @@ void EffectObjectUpdateView::update_659aa0()
         FINISH;
     case 140: {
         unsigned char alpha=color_alpha;
-        scale_x=static_cast<float>(state_170*0.5+scale_x);
-        state_170*=0.94f; scale_y=scale_x;
+        scale_x=static_cast<float>(work_float_0*0.5+scale_x);
+        work_float_0*=0.94f; scale_y=scale_x;
         if (alpha<5) KILL;
         color_alpha=alpha-5; color_red-=5; color_green-=5;
         FINISH;
@@ -440,9 +442,9 @@ void EffectObjectUpdateView::update_659aa0()
         FINISH;
     }
     case 151: case 153: case 155:
-        if (state_170==0.0) {
+        if (work_float_0==0.0) {
             if (color_alpha<240) color_alpha+=15;
-            else { color_alpha=255; state_170=1.0f; }
+            else { color_alpha=255; work_float_0=1.0f; }
         } else {
             if (color_alpha<15) KILL;
             color_alpha-=15;
@@ -466,11 +468,11 @@ void EffectObjectUpdateView::update_659aa0()
         color_alpha-=15; velocity_y-=0.005f; position_y=velocity_y+position_y;
         FINISH;
     case 162: case 163: case 164: {
-        signed char decay=static_cast<signed char>(static_cast<int>(state_170));
+        signed char decay=static_cast<signed char>(static_cast<int>(work_float_0));
         unsigned char alpha=color_alpha;
         if (alpha<decay) KILL;
         color_alpha=static_cast<unsigned char>(alpha-decay);
-        rotation_z=state_174+rotation_z;
+        rotation_z=work_float_1+rotation_z;
         velocity_y-=0.3f; velocity_x*=0.92f;
         if (position_y+velocity_y<=0.0 && velocity_y<0.0) velocity_y=-velocity_y;
         position_x=velocity_x*facing+position_x; position_y=velocity_y+position_y;
@@ -484,7 +486,7 @@ void EffectObjectUpdateView::update_659aa0()
     case 200:
         if (sequence_time==0) {
             float speed=static_cast<float>(RF(10)+5.0);
-            MOTION->set_components(-RF(180),speed);
+            set_velocity_polar(-RF(180),speed);
         }
         rotation_z+=6.0; velocity_y-=0.5;
         if (R(100)<20) EMIT(202,1);
@@ -509,7 +511,7 @@ void EffectObjectUpdateView::update_659aa0()
     case 201:
         if (sequence_time==0) {
             float speed=static_cast<float>(RF(8)+4.0);
-            MOTION->set_components(-RF(180),speed);
+            set_velocity_polar(-RF(180),speed);
         }
         rotation_z-=12.0; velocity_y-=0.25;
         if (R(100)<10) EMIT(202,1);
@@ -532,7 +534,7 @@ void EffectObjectUpdateView::update_659aa0()
         position_x=facing*velocity_x+position_x; position_y=velocity_y+position_y;
         FINISH;
     case 202:
-        if (sequence_time==0) MOTION->set_components(-RF(360),1.0f);
+        if (sequence_time==0) set_velocity_polar(-RF(360),1.0f);
         velocity_y-=0.05f;
         if (scale_x>0.0) { scale_x-=0.01f; scale_y-=0.01f; }
         if (color_alpha>=15) {
@@ -547,6 +549,8 @@ void EffectObjectUpdateView::update_659aa0()
     }
     if (advance_frame_and_dispatch()) --active;
 }
+
+namespace th105 {
 #undef MOTION
 #undef KILL
 #undef FINISH

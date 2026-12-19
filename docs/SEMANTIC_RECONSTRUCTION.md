@@ -122,6 +122,10 @@ functions) is not scanned; use IDA `get_xrefs_to` after
   (`AnimationObject`, `AnimationObjectBase`, `AttackObject`,
   `Environment`). A callee that ignores `this` but whose callers load `ecx`
   is a member of the class at that offset, not a free `__stdcall` function.
+- x87 operand order in a large root also reacts to the parameter types of
+  calls it makes: Effect update's `position_y + velocity_y` flipped with
+  `emit_effect`'s facing declared `unsigned char` instead of `int`. Try the
+  callee signatures the view used before the field types.
 - Where callers disagree on a byte versus an `int` result or parameter for
   one address, the original had two declarations folded by identical-code
   folding; declare the second on the class that uses it and bind it (see

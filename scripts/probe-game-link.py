@@ -1449,13 +1449,13 @@ LINK_ALIASES = (
     ('?update_slot_28@WeatherEffectObject@@UAEXXZ', '?update_663b70@WeatherEffectUpdateView@th105@@QAEXXZ'),
     ('?initialize_effect_action@WeatherEffectObject@@UAEXXZ',
      '?initialize_action_664e10@WeatherEffectEntryView@th105@@QAEXXZ'),
-    ('?update_slot_28@EffectObject@@UAEXXZ', '?update_659aa0@EffectObjectUpdateView@th105@@QAEXXZ'),
+    ('?emit_effect@EffectObjectBase@@QAEXHMMHH@Z',
+     '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240
+    ('?update_slot_28@EffectObject@@UAEXXZ', '?update_slot_28@EffectObject@@QAEXXZ'),
     ('?initialize_effect_action@EffectObject@@UAEXXZ', '?initialize_effect_action@EffectObject@@QAEXXZ'),
     ('?prepare_render_transform@InfoEffectVisualView@th105@@QAEXXZ',
      '?prepare_render_transform@AnimationObject@@UAEXXZ'),  # 0x00435360
     ('?advance_frame_and_dispatch@WeatherEffectUpdateView@th105@@QAEEXZ',
-     '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
-    ('?advance_frame_and_dispatch@EffectObjectUpdateView@th105@@QAEEXZ',
      '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
     ('?advance_frame_and_dispatch@InfoEffectUpdateView@th105@@QAEEXZ',
      '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
@@ -1468,8 +1468,6 @@ LINK_ALIASES = (
     ('?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z',
      '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@InfoEffectUpdateView@th105@@QAEXI@Z',
-     '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
-    ('?dispatch_indexed_event_member@EffectObjectUpdateView@th105@@QAEXI@Z',
      '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
     # VC8 returns the texture handle via the same hidden output pointer.
     ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
@@ -1498,8 +1496,6 @@ LINK_ALIASES = (
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?g_effect_sink@th105@@3PAUEffectSink@1@A',
      '?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A'),  # 0x006FBCB0
-    ('?emit_effect@EffectObjectUpdateView@th105@@QAEXHMMHH@Z',
-     '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240
     ('?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',

@@ -28,6 +28,9 @@ public:
     virtual void initialize_effect_action() = 0;
 
     void apply_sequence_frame();
+    // AnimationObject::emit_effect (0x00435240) as the effect sources declare
+    // it, with int id and facing; identical-code folding merged the two.
+    void emit_effect(int effect_id, float x, float y, int facing, int layer);
 
     std::map<int, th105::EffectResourceGroup *> *action_tree;
     // The object that emitted the effect, passed through the effect managers
