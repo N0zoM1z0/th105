@@ -1643,3 +1643,9 @@ accessors that only compute an address from `this` (a field at a fixed
 offset, the object itself, or its `AnimationObjectBase` at +4), rewrites
 their calls into the fields and base methods, and drops them. Affected
 units replay exact.
+
+### Reimu object entry — 2026-12-19
+
+`ReimuObject::finalize_action` replaces its view. Fields read through an
+accessor returning another view of the object (`effect_emitter()->...`) map onto
+the object's own fields by offset. Affected units replay exact.

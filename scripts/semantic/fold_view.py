@@ -307,6 +307,7 @@ def main() -> int:
     source_text = source.read_text() + (source.with_suffix('.hpp').read_text()
                                         if source.with_suffix('.hpp').exists() else '')
     accessors = {}
+    accessor_types = {}
     for am in re.finditer(r'(\w[\w\s]*?)\s*([&*])\s*(\w+)\s*\(\s*\)\s*\{\s*return\s*(\*?)\s*reinterpret_cast<\s*(?:const\s+)?(\w+)\s*\*\s*>\(\s*'
                           r'(?:reinterpret_cast<\s*unsigned char\s*\*\s*>\(\s*this\s*\)\s*\+\s*(0x[0-9a-fA-F]+|\d+)|this)\s*\)\s*;\s*\}',
                           source_text):
@@ -316,6 +317,7 @@ def main() -> int:
             accessors[name] = ('field', offset)
         elif kind == '*' and not deref and (offset == 0 or (offset == 4 and typ == 'AnimationObjectBase')):
             accessors[name] = ('self', offset)
+            accessor_types[name] = typ
 
     def inherited(name, params, base=inherited):
         return name in accessors or base(name, params)
@@ -483,6 +485,17 @@ def main() -> int:
 
     def apply_accessors(chunk):
         for name, (kind, offset) in accessors.items():
+            if kind == 'self' and accessor_types.get(name) not in (None, view, 'AnimationObjectBase', owner):
+                # Fields of the other view the accessor returns, by offset.
+                typ = accessor_types[name]
+                for o, t, n in parse_class(report(source, typ), typ)[0]:
+                    cands = [c for c in by_offset.get(o + offset, [])
+                             if not c[1].endswith(('attack_state', 'previous_input'))]
+                    named = [c for c in cands if c[1] == n or c[1].endswith('.' + n)]
+                    pick = (named or cands or [None])[0]
+                    if pick:
+                        chunk = re.sub(r'(?<![\w.>])(%s\s*\(\s*\)\s*->\s*)%s\b' % (re.escape(name), re.escape(n)),
+                                       r'\g<1>' + pick[1], chunk)
             if kind == 'self':
                 chunk = re.sub(r'(?<![\w.>])%s\s*\(\s*\)\s*->\s*' % re.escape(name), '', chunk)
                 chunk = re.sub(r'(?<![\w.>])%s\s*\(\s*\)' % re.escape(name), 'this', chunk)
