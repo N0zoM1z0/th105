@@ -8093,10 +8093,10 @@ symbol_base = "CFileList_trim_item_text"
 rel32_targets = [
   "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z=0x00402290",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?extra_bytes@ModulePathTextView@th105@@QAEEE@Z=0x0040D1D0",
+  "?extra_bytes@ModulePathText@th105@@QAEEE@Z=0x0040D1D0",
 ]
 dir32_targets = [
-  "?g_module_path_text@th105@@3UModulePathTextView@1@A=_path_buffer_receiver",
+  "?g_module_path_text@th105@@3UModulePathText@1@A=_path_buffer_receiver",
 ]
 
 [[units.cross-v106a-cfile-list.functions]]
@@ -8502,9 +8502,9 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z=0x00402290",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?extra_bytes@ModulePathTextView@th105@@QAEEE@Z=0x0040D1D0",
+  "?extra_bytes@ModulePathText@th105@@QAEEE@Z=0x0040D1D0",
 ]
-dir32_targets = ["?g_module_path_text@th105@@3UModulePathTextView@1@A=_path_buffer_receiver"]
+dir32_targets = ["?g_module_path_text@th105@@3UModulePathText@1@A=_path_buffer_receiver"]
 
 [units.cross-v106a-system-utilities]
 kind = "probe"
@@ -8516,7 +8516,7 @@ notes = "Current platform/input utility island recovered entirely from 1.06a cal
 
 [[units.cross-v106a-system-utilities.functions]]
 address = "0x0040D0B0"
-symbol_base = "?split_path_components@ModulePathTextView@th105@@QAEHPAD00@Z"
+symbol_base = "?split_path_components@ModulePathText@th105@@QAEHPAD00@Z"
 rel32_targets = [
   "__splitpath_s=0x0068BE59",
   "_strcat_s=0x0068BDE8",
@@ -8526,7 +8526,7 @@ dir32_targets = ["___security_cookie=___security_cookie"]
 
 [[units.cross-v106a-system-utilities.functions]]
 address = "0x0040D160"
-symbol_base = "read_clipboard_ansi"
+symbol_base = "?read_clipboard@ModulePathText@th105@@QAEXPADI@Z"
 rel32_targets = ["_strncpy_s=0x0068B2A8"]
 dir32_targets = [
   "__imp__OpenClipboard@4=__imp__OpenClipboard@4",
@@ -8538,7 +8538,7 @@ dir32_targets = [
 
 [[units.cross-v106a-system-utilities.functions]]
 address = "0x0040D1D0"
-symbol_base = "?extra_bytes@ModulePathTextView@th105@@QAEEE@Z"
+symbol_base = "?extra_bytes@ModulePathText@th105@@QAEEE@Z"
 
 [[units.cross-v106a-system-utilities.functions]]
 address = "0x0040D360"
@@ -18929,7 +18929,7 @@ link_data_targets = [
   "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
   "?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A",
   "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A",
-  "?g_module_path_text@th105@@3UModulePathTextView@1@A=?g_module_path_text@th105@@3UModulePathTextView@1@A",
+  "?g_module_path_text@th105@@3UModulePathText@1@A=?g_module_path_text@th105@@3UModulePathText@1@A",
   "?graphics_create_error@th105@@3QBDB=?graphics_create_error@th105@@3QBDB",
   "?graphics_device_error@th105@@3QBDB=?graphics_device_error@th105@@3QBDB",
   "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",
@@ -19032,7 +19032,7 @@ link_data_targets = [
   "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
   "?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A",
   "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A",
-  "?g_module_path_text@th105@@3UModulePathTextView@1@A=?g_module_path_text@th105@@3UModulePathTextView@1@A",
+  "?g_module_path_text@th105@@3UModulePathText@1@A=?g_module_path_text@th105@@3UModulePathText@1@A",
   "?graphics_create_error@th105@@3QBDB=?graphics_create_error@th105@@3QBDB",
   "?graphics_device_error@th105@@3QBDB=?graphics_device_error@th105@@3QBDB",
   "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",
@@ -24536,7 +24536,7 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th105@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHPAUEffectResourceGroup@th105@@@2@@Z=0x004606E0",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
-  "?split_path_components@ModulePathTextView@th105@@QAEHPAD00@Z=0x0040D0B0",
+  "?split_path_components@ModulePathText@th105@@QAEHPAD00@Z=0x0040D0B0",
   "@__security_check_cookie@4=0x00689D25",
   "__invalid_parameter_noinfo=0x0068A143",
 ]
@@ -30004,7 +30004,7 @@ link_data_targets = [
   "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
   "?g_d3d_backend@th105@@3UD3DBackend@1@A=application_bootstrap_d3d_base",
   "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A",
-  "?g_module_path_text@th105@@3UModulePathTextView@1@A=?g_module_path_text@th105@@3UModulePathTextView@1@A",
+  "?g_module_path_text@th105@@3UModulePathText@1@A=?g_module_path_text@th105@@3UModulePathText@1@A",
   "?graphics_create_error@th105@@3QBDB=?graphics_create_error@th105@@3QBDB",
   "?graphics_device_error@th105@@3QBDB=?graphics_device_error@th105@@3QBDB",
   "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",
@@ -30177,7 +30177,7 @@ boost_regex_headers = true
 [[units.exact-first-connect-main-state.functions]]
 address = "0x00444830"
 symbol_base = "?update_main_state@ConnectMainStateView@th105@@QAE_NXZ"
-rel32_targets = ["?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?reset_host_editor@ConnectMainStateView@th105@@QAEIXZ=0x004422F0", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?begin_endpoint_edit@ConnectMainStateView@th105@@QAEXXZ=0x00442390", "?load_address_list@ConnectMainStateView@th105@@QAE_NXZ=0x00443130", "?load_history_list@ConnectMainStateView@th105@@QAE_NXZ=0x004434B0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?read_clipboard@ClipboardModulePathView@th105@@QAEXPADI@Z=0x0040D160", "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z=0x00401DC0", "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0", "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00", "?parse_endpoint@ConnectMainStateView@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00442E30", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "@__security_check_cookie@4=0x00689D25", "??0?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@PBDI@Z=0x00442710", "??0?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@ABV?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@std@@@Z=0x00443780", "??$regex_search@U?$char_traits@D@std@@V?$allocator@D@2@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@@Z=0x00444790", "?str@?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z=0x00442C00", "??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ=0x00442F40", "??1?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@XZ=0x00442440"]
+rel32_targets = ["?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?reset_host_editor@ConnectMainStateView@th105@@QAEIXZ=0x004422F0", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?begin_endpoint_edit@ConnectMainStateView@th105@@QAEXXZ=0x00442390", "?load_address_list@ConnectMainStateView@th105@@QAE_NXZ=0x00443130", "?load_history_list@ConnectMainStateView@th105@@QAE_NXZ=0x004434B0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?read_clipboard@ModulePathText@th105@@QAEXPADI@Z=0x0040D160", "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z=0x00401DC0", "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0", "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00", "?parse_endpoint@ConnectMainStateView@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00442E30", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "@__security_check_cookie@4=0x00689D25", "??0?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@PBDI@Z=0x00442710", "??0?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@ABV?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@std@@@Z=0x00443780", "??$regex_search@U?$char_traits@D@std@@V?$allocator@D@2@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@@Z=0x00444790", "?str@?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z=0x00442C00", "??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ=0x00442F40", "??1?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@XZ=0x00442440"]
 dir32_targets = ["_connect_main_select_prompt=_connect_main_select_prompt", "_connect_main_join_suffix=_connect_main_join_suffix", "_connect_main_regex=_connect_main_regex", "__ehhandler$?update_main_state@ConnectMainStateView@th105@@QAE_NXZ=__ehhandler$?update_main_state@ConnectMainStateView@th105@@QAE_NXZ"]
 
 [[units.exact-first-connect-main-state.functions]]
@@ -34209,7 +34209,7 @@ link_data_targets = [
   "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
   "?g_d3d_backend@th105@@3UD3DBackend@1@A=application_bootstrap_d3d_base",
   "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A",
-  "?g_module_path_text@th105@@3UModulePathTextView@1@A=?g_module_path_text@th105@@3UModulePathTextView@1@A",
+  "?g_module_path_text@th105@@3UModulePathText@1@A=?g_module_path_text@th105@@3UModulePathText@1@A",
   "?graphics_create_error@th105@@3QBDB=?graphics_create_error@th105@@3QBDB",
   "?graphics_device_error@th105@@3QBDB=?graphics_device_error@th105@@3QBDB",
   "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",

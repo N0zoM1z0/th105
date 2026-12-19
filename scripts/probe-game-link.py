@@ -917,8 +917,6 @@ LINK_ALIASES = (
         '?publish_texture_state@AliceFighterActionStateView@th105@@QAEXCF@Z',
         '?texture@AyaActionStateView@th105@@QAEXCF@Z',
     )),
-    ('?read_clipboard@ClipboardModulePathView@th105@@QAEXPADI@Z',
-     '?read_clipboard_ansi@th105@@YGXPADI@Z'),  # 0x0040D160; receiver unused, callee pops both args
     ('_endpoint_edit_buttons', '_get_combined_menu_input_counters'),  # 0x0043B030
     ('_connect_history_buttons', '_get_combined_menu_input_counters'),  # 0x0043B030
     *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z') for view in (

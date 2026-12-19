@@ -456,8 +456,8 @@ CFileWriter_dtor
 CFileWriter_write
 ProfileMenuBaseData_normalize_profile_name
 split_path_components
-read_clipboard_ansi
-ModulePathTextView_extra_bytes
+ModulePathText_read_clipboard
+ModulePathText_extra_bytes
 initialize_direct_input
 initialize_keyboard_device
 Reimu_construct

@@ -2875,3 +2875,12 @@ change under LTCG.
 called it through their own `hide_profile_message_43f8d0` declarations
 and four alias rows; it is a `Menu` member now. 99 affected units replay
 exact.
+
+### The module path object reads the clipboard — 2026-12-19
+
+`ModulePathTextView` was the real utility object behind
+`g_module_path_text` (the module directory, `split_path_components`,
+`extra_bytes`); it is `ModulePathText`. The connect menu's clipboard read
+passes it in `ECX`, so the `__stdcall` `read_clipboard_ansi` (0x0040D160)
+is its member `read_clipboard`; the stand-in view and alias are gone. 10
+affected units replay exact.

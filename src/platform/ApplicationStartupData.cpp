@@ -58,7 +58,7 @@ extern const Guid sound_listener_id = {
     0x279afa84, 0x4981, 0x11ce, {0xa5, 0x21, 0x00, 0x20, 0xaf, 0x0b, 0xe5, 0x60}
 };
 
-ModulePathTextView g_module_path_text;
+ModulePathText g_module_path_text;
 HWND__ *g_main_window;
 HINSTANCE__ *g_bootstrap_instance;
 PaletteDecodeMode g_bootstrap_mode;

@@ -16,7 +16,6 @@ extern "C" const char connect_main_join_suffix[]="\x20\x82\xd6\x90\xda\x91\xb1\x
 extern "C" const char connect_main_regex[]="(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\:(\\d{1,5})";
 namespace th105 {
 // Current4449AC prepares the existing path/text service receiver for40D160.
-struct ClipboardModulePathView {void read_clipboard(char *,unsigned);};
 typedef boost::regex EndpointRegex;
 typedef boost::smatch EndpointMatches;
 typedef boost::sub_match<std::string::const_iterator> RegexSubMatch;
@@ -73,8 +72,7 @@ bool ConnectMainStateView::update_main_state()
             break;
         case 4: {
             char clipboard[1024];
-            reinterpret_cast<ClipboardModulePathView *>(&g_module_path_text)
-                ->read_clipboard(clipboard,sizeof(clipboard));
+            g_module_path_text.read_clipboard(clipboard,sizeof(clipboard));
             std::string text(clipboard);
             EndpointRegex pattern(connect_main_regex,boost::regex::normal);
             EndpointMatches matches((std::allocator<RegexSubMatch>()));

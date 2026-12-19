@@ -8,7 +8,7 @@
 
 namespace th105 {
 
-int ModulePathTextView::split_path_components(
+int ModulePathText::split_path_components(
     char *full_path,
     char *directory,
     char *filename)
@@ -24,7 +24,7 @@ int ModulePathTextView::split_path_components(
         full_path, 0, 0, directory, 260, 0, 0, extension, sizeof(extension));
 }
 
-void __stdcall read_clipboard_ansi(char *destination, unsigned int size)
+void ModulePathText::read_clipboard(char *destination, unsigned int size)
 {
     if (destination == 0 || size == 0)
         return;
@@ -41,7 +41,7 @@ void __stdcall read_clipboard_ansi(char *destination, unsigned int size)
     CloseClipboard();
 }
 
-unsigned char ModulePathTextView::extra_bytes(unsigned char value)
+unsigned char ModulePathText::extra_bytes(unsigned char value)
 {
     if (value < 0x81)
         return 0;
