@@ -1558,3 +1558,10 @@ zero-extending load only needed a byte parameter, and every affected unit
 replays exact with the signed one. `PatchouliObject::update_slot_28` now
 replaces its view; with the random range on `AnimationObjectBase` its
 register allocation matches as well.
+
+### Sakuya object update — 2026-12-18
+
+`SakuyaObject::update_slot_28` replaces its view: the owner reads go through
+`owner_character` (a `Sakuya *`) and the child spawns through the object helpers.
+The register-allocation difference seen earlier came from the free random-range
+call and the byte spawn types, fixed above. Affected units replay exact.
