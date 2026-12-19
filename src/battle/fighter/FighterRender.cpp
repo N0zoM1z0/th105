@@ -51,6 +51,6 @@ void FighterRenderView::render()
             history_674.pop_front_if_any();
         }
     }
-    g_battle_background_layout.transform_sprite(&sprite_state.sprite);
+    g_battle_camera.apply_to_sprite(&sprite_state.sprite);
 }
 }

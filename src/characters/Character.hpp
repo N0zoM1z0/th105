@@ -169,10 +169,10 @@ public:
     // reach the same identical-code-folded function.
     unsigned char is_at_stage_surface();
     unsigned char try_dispatch_directional_action_208_210(int option);
-    // These forward to g_shared_event_state and do not read the fighter.
-    char set_shared_first_target(char enabled, float target);
-    char set_shared_second_target(char enabled, float target);
-    char set_shared_third_target(char enabled, float target);
+    // These forward to g_battle_camera and do not read the fighter.
+    char force_camera_center_x(char enabled, float target);
+    char force_camera_center_y(char enabled, float target);
+    char force_camera_scale(char enabled, float target);
     CharacterObject *spawn_owned_object_via_manager(
         int action, float x, float y, signed char facing, signed char group,
         const unsigned *words, int word_count);

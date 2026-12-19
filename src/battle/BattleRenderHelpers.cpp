@@ -5,11 +5,11 @@
 
 namespace th105 {
 
-void BattleBackgroundLayoutRenderView::transform_sprite(CSpriteEx *sprite)
+void BattleCamera::apply_to_sprite(CSpriteEx *sprite)
 {
     sprite->translate(offset_x, offset_y, 0.0f);
-    sprite->scale_x(scale_14);
-    sprite->scale_y(scale_14);
+    sprite->scale_x(scale);
+    sprite->scale_y(scale);
 }
 
 void BattleObjectManagerRenderView::dispatch_render_sprite(CSpriteEx *sprite)

@@ -1,6 +1,6 @@
 #include "characters/komachi/KomachiActionState.hpp"
 #include "engine/BattleMath.hpp"
-#include "battle/GlobalBattlePairState.hpp"
+#include "battle/BattleCamera.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -814,16 +814,16 @@ case 510:
     resolve_stage_surface_landing_transition();attack_state.skill_index=8;if(advance_frame_and_dispatch())set_action(0);if(entry(1))set_action(0);
     if(!sequence_index && !frame_timer && frame_index==10){
         float p[3]={0.0f,10.0f,0.0f};if(skill_levels[8]>=4)p[2]=2.0f;
-        if(facing==1)spawn_owned_object_via_manager(812,static_cast<float>(g_global_battle_setup_state.viewport_right+100.0),position_y,-1,1,reinterpret_cast<const unsigned *>(p),3);
-        else spawn_owned_object_via_manager(812,static_cast<float>(g_global_battle_setup_state.viewport_left-100.0),position_y,static_cast<signed char>(-facing),1,reinterpret_cast<const unsigned *>(p),3);
+        if(facing==1)spawn_owned_object_via_manager(812,static_cast<float>(g_battle_camera.viewport_right+100.0),position_y,-1,1,reinterpret_cast<const unsigned *>(p),3);
+        else spawn_owned_object_via_manager(812,static_cast<float>(g_battle_camera.viewport_left-100.0),position_y,static_cast<signed char>(-facing),1,reinterpret_cast<const unsigned *>(p),3);
         skill_cost(10);
     }return;
 case 511:
     resolve_stage_surface_landing_transition();attack_state.skill_index=8;if(advance_frame_and_dispatch())set_action(0);if(entry(1))set_action(0);
     if(!sequence_index && !frame_timer && frame_index==10){
         float p[3]={0.0f,10.0f,0.0f};if(skill_levels[8]>=4)p[2]=2.0f;
-        if(facing==-1)spawn_owned_object_via_manager(812,static_cast<float>(g_global_battle_setup_state.viewport_right+100.0),position_y,-1,1,reinterpret_cast<const unsigned *>(p),3);
-        else spawn_owned_object_via_manager(812,static_cast<float>(g_global_battle_setup_state.viewport_left-100.0),position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
+        if(facing==-1)spawn_owned_object_via_manager(812,static_cast<float>(g_battle_camera.viewport_right+100.0),position_y,-1,1,reinterpret_cast<const unsigned *>(p),3);
+        else spawn_owned_object_via_manager(812,static_cast<float>(g_battle_camera.viewport_left-100.0),position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
         skill_cost(10);
     }return;
 case 520:stream815(20.0);return;
@@ -1047,8 +1047,8 @@ case 603:
         velocity_x=static_cast<float>(velocity_x+static_cast<double>(0.1f));if(velocity_x>4.0f)velocity_x=3.0f;
         if(!(sequence_time%2))spell_ground_particles(853,90,-45.0,5.0,3.0f);
         if(!(sequence_time%4) && sequence_time<=120){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(12))))+6.0),static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))))+2.0),0.0f};
-            if(facing==1)spawn_owned_object_via_manager(853,static_cast<float>(g_global_battle_setup_state.viewport_left-50.0),static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300))))+(static_cast<double>(position_y)+20.0)),1,1,reinterpret_cast<const unsigned *>(p),3);
-            else spawn_owned_object_via_manager(853,static_cast<float>(g_global_battle_setup_state.viewport_right+50.0),static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300))))+(static_cast<double>(position_y)+20.0)),facing,1,reinterpret_cast<const unsigned *>(p),3);}
+            if(facing==1)spawn_owned_object_via_manager(853,static_cast<float>(g_battle_camera.viewport_left-50.0),static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300))))+(static_cast<double>(position_y)+20.0)),1,1,reinterpret_cast<const unsigned *>(p),3);
+            else spawn_owned_object_via_manager(853,static_cast<float>(g_battle_camera.viewport_right+50.0),static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(300))))+(static_cast<double>(position_y)+20.0)),facing,1,reinterpret_cast<const unsigned *>(p),3);}
         if(sequence_time>=150){next_sequence_block();return;}
     }
     if(sequence_index==2 && frame_index<=1){decelerate(static_cast<double>(0.1f),false);spell_ground_particles(853,60,-10.0,10.0,3.0f);}

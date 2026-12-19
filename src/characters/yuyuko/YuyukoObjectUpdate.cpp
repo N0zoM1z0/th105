@@ -1,7 +1,7 @@
 // Complete manual JP1.06a56F700 source hypothesis; not canonically exact.
 // Evidence: docs/YUYUKO_OBJECT_UPDATE_2026_10_25.md.
 #include "characters/yuyuko/YuyukoObjectUpdate.hpp"
-#include "battle/GlobalBattlePairState.hpp"
+#include "battle/BattleCamera.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -263,7 +263,7 @@ void YuyukoObject::update_slot_28()
                 PACKET(p216, 0, 0, 13);
                 spawn_unparented_related_object(810, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p216)), 3);
             }
-            if (position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left || position_y >= g_global_battle_setup_state.viewport_top) {
+            if (position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left || position_y >= g_battle_camera.viewport_top) {
                 retire();
                 owner_character->dispatch_character_wave_handle(11);
                 work_float_1 = -atan2_degrees((attack_state.opponent->position_y+100.0)-position_y, facing*(attack_state.opponent->position_x-position_x));
@@ -377,7 +377,7 @@ void YuyukoObject::update_slot_28()
                 PACKET(p192, 0, 0, 13);
                 spawn_unparented_related_object(811, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p192)), 3);
             }
-            if (!(position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left || position_y >= g_global_battle_setup_state.viewport_top)) {
+            if (!(position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left || position_y >= g_battle_camera.viewport_top)) {
                 MOVE();
                 break;
             }
@@ -1694,7 +1694,7 @@ void YuyukoObject::update_slot_28()
                 PACKET(p276, 0, 0, 13);
                 spawn_unparented_related_object(856, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p276)), 3);
             }
-            if (position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left || position_y >= g_global_battle_setup_state.viewport_top) {
+            if (position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left || position_y >= g_battle_camera.viewport_top) {
                 retire();
                 owner_character->dispatch_character_wave_handle(11);
                 work_float_1 = -atan2_degrees((attack_state.opponent->position_y+100.0)-position_y, facing*(attack_state.opponent->position_x-position_x));
@@ -1995,9 +1995,9 @@ void YuyukoObject::update_slot_28()
                 PACKET(p132, 0, 0, 3);
                 spawn_unparented_related_object(901, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p132)), 3);
             }
-            if (position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left || position_y >= g_global_battle_setup_state.viewport_top || position_y <= 0.0) {
-                if (position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left) velocity_x = -velocity_x;
-                if (position_y >= g_global_battle_setup_state.viewport_top || position_y <= 0.0) velocity_y = -velocity_y;
+            if (position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left || position_y >= g_battle_camera.viewport_top || position_y <= 0.0) {
+                if (position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left) velocity_x = -velocity_x;
+                if (position_y >= g_battle_camera.viewport_top || position_y <= 0.0) velocity_y = -velocity_y;
                 spawn_params[0] = -atan2_degrees(velocity_y, velocity_x);
                 owner_character->dispatch_character_wave_handle(11);
                 int n = 0;

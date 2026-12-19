@@ -4,7 +4,7 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/scenario/ScenarioData.hpp"
 #include "battle/scenario/ScenarioTransition.hpp"
-#include "battle/SharedEventState.hpp"
+#include "battle/BattleCamera.hpp"
 #include <string>
 #include <cstring>
 #include <list>
@@ -59,16 +59,14 @@ typedef char RoundPhaseLists_source[offsetof(BattlePhaseBlockRoundView,source)==
 typedef char RoundPhaseLists_dest[offsetof(BattlePhaseBlockRoundView,destination)==0x5a4?1:-1];
 extern int g_pair_state;
 extern unsigned char g_round_counter;
-extern unsigned char g_global_battle_setup_state[];
-void __fastcall update_global_battle_setup_state_second(void *);
 void __cdecl set_session_setup_option(unsigned);
 void ContinueOwnerRuntimeView::reset_battle_round_471180()
 {
     set_session_setup_option(0);
     reinterpret_cast<RoundFighterVirtual *>(fighter_0c)->prepare44();
     reinterpret_cast<RoundFighterVirtual *>(fighter_10)->prepare44();
-    update_global_battle_setup_state_second(g_global_battle_setup_state);
-    g_shared_event_state.synchronize_targets();
+    g_battle_camera.follow_target();
+    g_battle_camera.snap_to_target();
     reinterpret_cast<BattlePhaseBlockRoundView *>(g_battle_phase_block)->restore_round_state();
     g_effect_sink->unknown_10();
     reinterpret_cast<CollisionContext *>(this)->reset_collision_extents();

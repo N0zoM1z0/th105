@@ -1,7 +1,7 @@
 #include "audio/BgmPlayback.hpp"
 #include <stddef.h>
 #include "characters/CharacterEx.hpp"
-#include "battle/SharedEventState.hpp"
+#include "battle/BattleCamera.hpp"
 
 namespace th105 {
 extern unsigned char g_battle_stage;
@@ -16,10 +16,10 @@ unsigned char CharacterEx::handle_system_command(int command)
         set_action(700);
         return 0;
     case 150: {
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
+        g_battle_camera.force_center_x(1, 640.0f);
         float value = static_cast<float>(work_short_0);
-        set_shared_second_target(1, value);
-        g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
+        force_camera_center_y(1, value);
+        g_battle_camera.force_scale(1, 1.0f);
         set_action(799);
         return 0;
     }

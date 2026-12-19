@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "battle/SharedEventState.hpp"
+#include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -18,22 +18,22 @@ unsigned char Udonge::handle_character_event(int event_code)
         work_short_1 = 0;
     case 2:
     case 11:
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        g_shared_event_state.set_target_24_enabled_2d(1, 0.0f);
-        g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
-        g_shared_event_state.synchronize_targets();
+        g_battle_camera.force_center_x(1, 640.0f);
+        g_battle_camera.force_center_y(1, 0.0f);
+        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.snap_to_target();
         return false;
 
     case 3:
-        g_shared_event_state.set_target_20_enabled_2c(0, 640.0f);
-        g_shared_event_state.set_target_24_enabled_2d(0, 0.0f);
-        g_shared_event_state.set_target_28_enabled_2e(0, 1.0f);
+        g_battle_camera.force_center_x(0, 640.0f);
+        g_battle_camera.force_center_y(0, 0.0f);
+        g_battle_camera.force_scale(0, 1.0f);
         return false;
 
     case 4:
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        g_shared_event_state.set_target_24_enabled_2d(1, 0.0f);
-        g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
+        g_battle_camera.force_center_x(1, 640.0f);
+        g_battle_camera.force_center_y(1, 0.0f);
+        g_battle_camera.force_scale(1, 1.0f);
         return false;
 
     case 5:

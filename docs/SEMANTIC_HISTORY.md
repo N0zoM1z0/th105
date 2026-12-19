@@ -1825,3 +1825,41 @@ Oracles: 396 affected units replay exact. In the game, the three
 LTCG now that their callers name them, and the 26 callers (each fighter's
 `handle_character_event`, the battle-manager setup paths, the scenario
 update and the practice controls) changed with them.
+
+### Battle camera — 2026-12-19
+
+Question: are `GlobalBattlePairState`, `SharedEventState`,
+`BattleBackgroundLayoutView`, `BattleBackgroundLayoutRenderView` and the
+byte array `g_global_battle_setup_state[]` one object?
+
+Observed: all five name 0x006FBCC0, and their methods are the contiguous
+run 0x00426B80..0x00427320. Direct reads outside the methods touch only
++0x0C/+0x10/+0x14 (sprite transforms, collision debug, BG04) and the
+viewport +0x5C..+0x68 (object bounce and retire tests). Inside the
+methods, 0x00426BB0 frames the two tracked positions (+0x44..+0x50): the
+zoom from the diagonal of their span, clamped to [0.5, 1]; the centre from
+their midpoint; the lift from their height. Each of the three can be
+replaced by a forced value (+0x20/+0x24/+0x28, flags +0x2C..+0x2E) that
+the three setters 0x00427290..0x004272D0 write. 0x00426DF0 eases
++0x14/+0x18/+0x1C toward the target at fixed rates, runs a decaying shake
+(+0x30..+0x40, amplitude *0.95, phases +83 and +107 degrees a frame) and
+derives the screen offset +0x0C/+0x10 and the viewport. 0x00427280 only
+writes the shake amplitude; 0x00427200 places background layers from
+the centre plus shake, scaled by per-layer parallax.
+
+Names: `BattleCamera g_battle_camera` with `compute_target`,
+`follow_target`, `track_positions`, `reset_tracking`, `apply_to_sprite`,
+`place_background_sprite`, `start_shake`, `force_center_x/y`,
+`force_scale` and `snap_to_target`; the fighters' forwarders are
+`Character::force_camera_center_x/y` and `force_camera_scale`. The old
+background view's `left/top/right/bottom` at +0x18/+0x1C/+0x30/+0x34
+were the centre and the shake offset. The sources are
+`BattleCameraBackground.cpp`, `BattleCameraForcing.cpp` and
+`BattleCameraForwarders.cpp`; the two relocation rows are one.
+
+Layout: offsets of the forced values, shake, tracked pointers, viewport and
+the 0x6C size.
+
+Oracles: 336 affected units replay exact. In the game only the callers of
+`compute_target` and `follow_target` changed (they called a `__fastcall`
+alias before) and `snap_to_target`.

@@ -1,6 +1,6 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
-#include "GlobalBattlePairState.hpp"
+#include "BattleCamera.hpp"
 #include "SharedBattleRuntime.hpp"
 
 #include <math.h>
@@ -11,17 +11,17 @@ float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 // Static storage starts zeroed; pair setup supplies the live state later.
-GlobalBattlePairState::GlobalBattlePairState()
+BattleCamera::BattleCamera()
 {
 }
 
-void GlobalBattlePairState::update_first()
+void BattleCamera::compute_target()
 {
-    float horizontal_span = *first_x_44 - *second_x_48;
+    float horizontal_span = *tracked_first_x - *tracked_second_x;
     horizontal_span = static_cast<float>(fabs(horizontal_span));
     horizontal_span += 80.0;
 
-    float vertical_span = *first_y_4c - *second_y_50;
+    float vertical_span = *tracked_first_y - *tracked_second_y;
     vertical_span = static_cast<float>(fabs(vertical_span));
     if (vertical_span < 0.0f)
         vertical_span = 0.0f;
@@ -33,191 +33,191 @@ void GlobalBattlePairState::update_first()
         + horizontal_span * horizontal_span);
     float diagonal = static_cast<float>(sqrt(diagonal_squared));
     if (diagonal <= 0.0f)
-        source_08 = 1.0f;
-    source_08 = static_cast<float>(640.0 / diagonal);
-    if (enabled_2e)
-        source_08 = target_28;
-    if (source_08 < 0.5f)
-        source_08 = 0.5f;
-    else if (source_08 > 1.0f)
-        source_08 = 1.0f;
+        target_scale = 1.0f;
+    target_scale = static_cast<float>(640.0 / diagonal);
+    if (scale_forced)
+        target_scale = forced_scale;
+    if (target_scale < 0.5f)
+        target_scale = 0.5f;
+    else if (target_scale > 1.0f)
+        target_scale = 1.0f;
 
-    if (enabled_2c)
-        source_00 = scale;
+    if (center_x_forced)
+        target_center_x = forced_center_x;
     else
-        source_00 = static_cast<float>((*first_x_44 + *second_x_48) * 0.5);
-    if (source_00 > 960.0)
-        source_00 = 960.0f;
+        target_center_x = static_cast<float>((*tracked_first_x + *tracked_second_x) * 0.5);
+    if (target_center_x > 960.0)
+        target_center_x = 960.0f;
 
-    double horizontal_limit = 640.0 / source_08 * 0.5;
-    if (source_00 < horizontal_limit)
-        source_00 = horizontal_limit;
+    double horizontal_limit = 640.0 / target_scale * 0.5;
+    if (target_center_x < horizontal_limit)
+        target_center_x = horizontal_limit;
 
-    float scaled_height = (mirrored_14 - 0.5f) * 2.0;
-    float *first_y = first_y_4c;
-    float *second_y = second_y_50;
-    if (enabled_2d) {
-        source_04 = -target_24 * scaled_height;
-        if (source_04 < scaled_height * -420.0)
-            source_04 = static_cast<float>(scaled_height * -420.0);
+    float scaled_height = (scale - 0.5f) * 2.0;
+    float *first_y = tracked_first_y;
+    float *second_y = tracked_second_y;
+    if (center_y_forced) {
+        target_center_y = -forced_center_y * scaled_height;
+        if (target_center_y < scaled_height * -420.0)
+            target_center_y = static_cast<float>(scaled_height * -420.0);
     } else {
         float upper_fighter = *first_y < *second_y
             ? *first_y : *second_y;
         float separation = *first_y - *second_y;
         separation = static_cast<float>(fabs(separation));
-        source_04 = static_cast<float>(
+        target_center_y = static_cast<float>(
             -separation * 0.2f * scaled_height);
         if (upper_fighter > 270.0f)
-            source_04 = -upper_fighter * scaled_height;
-        if (source_04 < scaled_height * -420.0)
-            source_04 = static_cast<float>(scaled_height * -420.0);
+            target_center_y = -upper_fighter * scaled_height;
+        if (target_center_y < scaled_height * -420.0)
+            target_center_y = static_cast<float>(scaled_height * -420.0);
     }
 
-    midpoint_x = static_cast<float>((*first_x_44 + *second_x_48) * 0.5);
+    midpoint_x = static_cast<float>((*tracked_first_x + *tracked_second_x) * 0.5);
     midpoint_y = 0.5f * (*second_y + *first_y);
 }
 
-void GlobalBattlePairState::update_second()
+void BattleCamera::follow_target()
 {
-    if (mirrored_14 > source_08) {
-        mirrored_14 = static_cast<float>(
-            mirrored_14 - ((mirrored_14 - source_08) / 5.0 + 0.002f));
-        if (source_08 > mirrored_14)
-            mirrored_14 = source_08;
-    } else if (mirrored_14 < source_08) {
-        mirrored_14 = static_cast<float>(
-            mirrored_14 - ((mirrored_14 - source_08) / 80.0 - 0.002f));
-        if (source_08 < mirrored_14)
-            mirrored_14 = source_08;
+    if (scale > target_scale) {
+        scale = static_cast<float>(
+            scale - ((scale - target_scale) / 5.0 + 0.002f));
+        if (target_scale > scale)
+            scale = target_scale;
+    } else if (scale < target_scale) {
+        scale = static_cast<float>(
+            scale - ((scale - target_scale) / 80.0 - 0.002f));
+        if (target_scale < scale)
+            scale = target_scale;
     }
-    if (mirrored_14 > 1.0f)
-        mirrored_14 = 1.0f;
-    else if (mirrored_14 < 0.5f)
-        mirrored_14 = 0.5f;
+    if (scale > 1.0f)
+        scale = 1.0f;
+    else if (scale < 0.5f)
+        scale = 0.5f;
 
-    if (mirrored_18 < source_00) {
-        mirrored_18 = static_cast<float>(
-            mirrored_18 - ((mirrored_18 - source_00) / 30.0 - 5.0));
-        if (source_00 < mirrored_18)
-            mirrored_18 = source_00;
+    if (center_x < target_center_x) {
+        center_x = static_cast<float>(
+            center_x - ((center_x - target_center_x) / 30.0 - 5.0));
+        if (target_center_x < center_x)
+            center_x = target_center_x;
     } else {
-        mirrored_18 = static_cast<float>(
-            mirrored_18 - ((mirrored_18 - source_00) / 30.0 + 5.0));
-        if (source_00 > mirrored_18)
-            mirrored_18 = source_00;
+        center_x = static_cast<float>(
+            center_x - ((center_x - target_center_x) / 30.0 + 5.0));
+        if (target_center_x > center_x)
+            center_x = target_center_x;
     }
 
-    double horizontal_limit = 640.0 / mirrored_14 * 0.5;
-    if (mirrored_18 > 1280.0 - horizontal_limit)
-        mirrored_18 = static_cast<float>(1280.0 - horizontal_limit);
-    if (mirrored_18 < horizontal_limit)
-        mirrored_18 = horizontal_limit;
+    double horizontal_limit = 640.0 / scale * 0.5;
+    if (center_x > 1280.0 - horizontal_limit)
+        center_x = static_cast<float>(1280.0 - horizontal_limit);
+    if (center_x < horizontal_limit)
+        center_x = horizontal_limit;
 
-    float scaled_height = (mirrored_14 - 0.5f) * 2.0;
-    if (enabled_2d) {
-        if (mirrored_1c < source_04) {
-            mirrored_1c = static_cast<float>(
-                mirrored_1c - ((mirrored_1c - source_04) / 10.0 - 1.0));
-            if (source_04 < mirrored_1c)
-                mirrored_1c = source_04;
+    float scaled_height = (scale - 0.5f) * 2.0;
+    if (center_y_forced) {
+        if (center_y < target_center_y) {
+            center_y = static_cast<float>(
+                center_y - ((center_y - target_center_y) / 10.0 - 1.0));
+            if (target_center_y < center_y)
+                center_y = target_center_y;
         } else {
-            mirrored_1c = static_cast<float>(
-                mirrored_1c - ((mirrored_1c - source_04) / 10.0 + 1.0));
-            if (source_04 > mirrored_1c)
-                mirrored_1c = source_04;
+            center_y = static_cast<float>(
+                center_y - ((center_y - target_center_y) / 10.0 + 1.0));
+            if (target_center_y > center_y)
+                center_y = target_center_y;
         }
-    } else if (mirrored_1c < source_04) {
-        mirrored_1c = static_cast<float>(
-            mirrored_1c - ((mirrored_1c - source_04) / 20.0 - 1.0));
-        if (source_04 < mirrored_1c)
-            mirrored_1c = source_04;
+    } else if (center_y < target_center_y) {
+        center_y = static_cast<float>(
+            center_y - ((center_y - target_center_y) / 20.0 - 1.0));
+        if (target_center_y < center_y)
+            center_y = target_center_y;
     } else {
-        float upper_fighter = *first_y_4c < *second_y_50
-            ? *first_y_4c : *second_y_50;
+        float upper_fighter = *tracked_first_y < *tracked_second_y
+            ? *tracked_first_y : *tracked_second_y;
         if (upper_fighter > 270.0f) {
-            mirrored_1c = static_cast<float>(
-                mirrored_1c - ((mirrored_1c - source_04) / 10.0 + 1.0));
-            if (source_04 > mirrored_1c)
-                mirrored_1c = source_04;
+            center_y = static_cast<float>(
+                center_y - ((center_y - target_center_y) / 10.0 + 1.0));
+            if (target_center_y > center_y)
+                center_y = target_center_y;
         } else {
-            mirrored_1c = static_cast<float>(
-                mirrored_1c - ((mirrored_1c - source_04) / 30.0 + 1.0));
-            if (source_04 > mirrored_1c)
-                mirrored_1c = source_04;
+            center_y = static_cast<float>(
+                center_y - ((center_y - target_center_y) / 30.0 + 1.0));
+            if (target_center_y > center_y)
+                center_y = target_center_y;
         }
     }
 
     double vertical_limit = scaled_height * -420.0;
-    if (mirrored_1c < vertical_limit)
-        mirrored_1c = vertical_limit;
-    else if (mirrored_1c > 0.0f)
-        mirrored_1c = 0.0f;
+    if (center_y < vertical_limit)
+        center_y = vertical_limit;
+    else if (center_y > 0.0f)
+        center_y = 0.0f;
 
-    if (target_40 >= 1.0f) {
-        target_30 = lookup_orientation_cosine_quantized_abs(target_38) * target_40;
-        target_34 = lookup_orientation_sine_quantized_abs(target_3c) * target_40;
-        target_38 = static_cast<float>(target_38 + 83.0);
-        if (target_38 >= 360.0f)
-            target_38 = static_cast<float>(target_38 - 360.0);
-        target_3c = static_cast<float>(target_3c + 107.0);
-        if (target_3c >= 360.0f)
-            target_3c = static_cast<float>(target_3c - 360.0);
-        target_40 = static_cast<float>(target_40 * 0.949999988079071);
-        if (target_40 < 1.0f) {
-            target_40 = 0.0f;
-            target_30 = 0.0f;
-            target_34 = 0.0f;
+    if (shake_amplitude >= 1.0f) {
+        shake_x = lookup_orientation_cosine_quantized_abs(shake_phase_x) * shake_amplitude;
+        shake_y = lookup_orientation_sine_quantized_abs(shake_phase_y) * shake_amplitude;
+        shake_phase_x = static_cast<float>(shake_phase_x + 83.0);
+        if (shake_phase_x >= 360.0f)
+            shake_phase_x = static_cast<float>(shake_phase_x - 360.0);
+        shake_phase_y = static_cast<float>(shake_phase_y + 107.0);
+        if (shake_phase_y >= 360.0f)
+            shake_phase_y = static_cast<float>(shake_phase_y - 360.0);
+        shake_amplitude = static_cast<float>(shake_amplitude * 0.949999988079071);
+        if (shake_amplitude < 1.0f) {
+            shake_amplitude = 0.0f;
+            shake_x = 0.0f;
+            shake_y = 0.0f;
         }
     }
 
-    source_0c = static_cast<float>(
-        320.0 / mirrored_14 - (target_30 + mirrored_18));
-    source_10 = static_cast<float>(
-        420.0 / mirrored_14 - (target_34 + mirrored_1c));
-    viewport_left = -source_0c;
-    viewport_right = static_cast<float>(640.0 / mirrored_14 - source_0c);
-    viewport_top = source_10;
-    viewport_bottom = static_cast<float>(source_10 - 480.0 / mirrored_14);
+    offset_x = static_cast<float>(
+        320.0 / scale - (shake_x + center_x));
+    offset_y = static_cast<float>(
+        420.0 / scale - (shake_y + center_y));
+    viewport_left = -offset_x;
+    viewport_right = static_cast<float>(640.0 / scale - offset_x);
+    viewport_top = offset_y;
+    viewport_bottom = static_cast<float>(offset_y - 480.0 / scale);
 }
 
-void GlobalBattlePairState::copy_roster_metadata(
+void BattleCamera::track_positions(
     float *first_x,
     float *first_y,
     float *second_x,
     float *second_y)
 {
-    first_x_44 = first_x;
-    first_y_4c = first_y;
-    second_x_48 = second_x;
-    second_y_50 = second_y;
+    tracked_first_x = first_x;
+    tracked_first_y = first_y;
+    tracked_second_x = second_x;
+    tracked_second_y = second_y;
 }
 
-void GlobalBattlePairState::initialize_pair_metadata(
+void BattleCamera::reset_tracking(
     float *first_x,
     float *first_y,
     float *second_x,
     float *second_y)
 {
-    target_30 = 0.0f;
-    target_34 = 0.0f;
-    enabled_2c = 0;
-    target_40 = 0.0f;
-    enabled_2d = 0;
-    target_38 = 0.0f;
-    enabled_2e = 0;
-    target_3c = 0.0f;
-    mirrored_14 = 1.0f;
-    first_x_44 = first_x;
-    first_y_4c = first_y;
-    second_x_48 = second_x;
-    second_y_50 = second_y;
+    shake_x = 0.0f;
+    shake_y = 0.0f;
+    center_x_forced = 0;
+    shake_amplitude = 0.0f;
+    center_y_forced = 0;
+    shake_phase_x = 0.0f;
+    scale_forced = 0;
+    shake_phase_y = 0.0f;
+    scale = 1.0f;
+    tracked_first_x = first_x;
+    tracked_first_y = first_y;
+    tracked_second_x = second_x;
+    tracked_second_y = second_y;
 
-    update_first();
-    mirrored_18 = source_00;
-    mirrored_1c = source_04;
-    mirrored_14 = source_08;
-    update_first();
-    update_second();
+    compute_target();
+    center_x = target_center_x;
+    center_y = target_center_y;
+    scale = target_scale;
+    compute_target();
+    follow_target();
 }
 
 void PairInputState::reset()
@@ -249,7 +249,5 @@ unsigned char FighterPhaseContext::finish_fighter_slot_setup(int slot)
     return 0;
 }
 
-typedef char GlobalBattlePairState_size_must_be_0x6c[
-    sizeof(GlobalBattlePairState) == 0x6c ? 1 : -1];
 
 } // namespace th105

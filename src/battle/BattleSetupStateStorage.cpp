@@ -1,4 +1,4 @@
-#include "GlobalBattlePairState.hpp"
+#include "BattleCamera.hpp"
 #include "SharedBattleRuntime.hpp"
 
 namespace th105 {
@@ -8,7 +8,7 @@ struct EventEffectStateData;
 struct FighterPhaseContext;
 struct InfoManager;
 
-GlobalBattlePairState g_global_battle_setup_state;
+BattleCamera g_battle_camera;
 FighterPhaseContext *g_fighter_phase_context;
 PairInputState *g_pair_input_state;
 CEffectManager<EffectObject> *g_battle_effect_pool;

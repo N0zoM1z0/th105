@@ -259,7 +259,7 @@ battle/fighter/FighterPhaseContextRuntime.cpp
 battle/fighter/FighterPhaseRenderState.cpp
 battle/fighter/FighterEmbeddedStateRuntime.cpp
 battle/BattleRenderHelpers.cpp
-battle/BattleBackgroundLayout.cpp
+battle/BattleCameraBackground.cpp
 battle/BattleObjectManagerRuntime.cpp
 battle/BattleObjectRenderTail.cpp
 battle/BattleObjectDispatch.cpp
@@ -330,7 +330,7 @@ battle/fighter/FighterInputSnapshotResetRuntime.cpp
 battle/fighter/FighterRender.cpp
 battle/fighter/FighterSharedUpdate.cpp
 battle/fighter/FighterTextureState.cpp
-battle/SharedEventStateForwarder.cpp
+battle/BattleCameraForwarders.cpp
 characters/CharacterObjectRuntime.cpp
 battle/fighter/FighterPatResourceLoading.cpp
 battle/fighter/FighterResourceInitialization.cpp
@@ -541,7 +541,7 @@ ui/connect/MenuConnectStateUtilities.cpp
 ui/menu/MenuOverlayWave.cpp
 config/ScoreDisplayName.cpp
 battle/BattleContinueRoundReset.cpp
-battle/SharedEventState.cpp
+battle/BattleCameraForcing.cpp
 battle/input/BattleInputRecordingSave.cpp
 battle/input/BattleInputRecording.cpp
 battle/input/FixedSlotEnvelopeDeserialize.cpp
@@ -891,12 +891,6 @@ LINK_ALIASES = (
      '?refresh_roster_state_471ec0@CInfoManagerStory@th105@@QAEXXZ'),  # 0x00471EC0
     ('?update_after_sequence_consume@PostSequenceContextView@th105@@QAEXXZ',
      '?bind_story_values_471d00@CInfoManagerStory@th105@@QAEXXZ'),  # 0x00471D00
-    ('?update_global_battle_setup_state_first@th105@@YIXPAX@Z',
-     '?update_first@GlobalBattlePairState@th105@@QAEXXZ'),  # 0x00426BB0
-    ('?update_global_battle_setup_state_second@th105@@YIXPAX@Z',
-     '?update_second@GlobalBattlePairState@th105@@QAEXXZ'),  # 0x00426DF0
-    ('?g_global_battle_setup_state@th105@@3PAEA',
-     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
     ('?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A',
      '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
     ('?g_battle_input_gate@th105@@3PAUPresentationInputView@1@A',
@@ -959,8 +953,6 @@ LINK_ALIASES = (
      '?serialize_fixed_slot_envelope@FixedSlotEnvelope@th105@@QAEXPAUFileWriter@2@@Z'),  # 0x00428B80
     ('?select_slot_4284c0@ReplayFilenameSlots@th105@@QAEPAUReplayFilenameSlot@2@H@Z',
      '?select_slot_4275e0@FixedSlotStoreView@th105@@QAEPAUFixedBattleSetupSlotView@2@H@Z'),  # 0x004284C0
-    ('?g_shared_event_state@th105@@3USharedEventState@1@A',
-     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
     ('_dispatch_indexed_event', '?dispatch_indexed_event@th105@@YAXI@Z'),  # 0x0043B1A0
     ('??0TitleDesignResource@th105@@QAE@XZ', '??0CDesignBase@@QAE@XZ'),  # 0x004217F0
     ('??1TitleDesignResource@th105@@QAE@XZ', '??1CDesignBase@@UAE@XZ'),  # 0x00421890
@@ -1383,7 +1375,7 @@ LINK_ALIASES = (
     )),
     *((view, object_helper('emit_repeated_effects_for_owner_state', 'QAEEHHH@Z', view)) for view in (  # 0x005575C0
     )),
-    *((view, '?set_shared_second_target@Character@th105@@QAEDDM@Z') for view in (  # 0x00476AD0
+    *((view, '?force_camera_center_y@Character@th105@@QAEDDM@Z') for view in (  # 0x00476AD0
         '?shared_second@AyaActionStateView@th105@@QAECCM@Z',
     )),
     *((view, object_helper('advance_phase_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x0064CD00
@@ -1415,7 +1407,7 @@ LINK_ALIASES = (
     )),
     *((view, '?absolute_scalar_float@th105@@YAMM@Z') for view in (  # 0x00406330
     )),
-    *((view, '?set_shared_first_target@Character@th105@@QAEDDM@Z') for view in (  # 0x00476AB0
+    *((view, '?force_camera_center_x@Character@th105@@QAEDDM@Z') for view in (  # 0x00476AB0
         '?shared_first@AyaActionStateView@th105@@QAECCM@Z',
     )),
     *((view, '?forward_hit_quantity@AttackObject@@QAEXHHFC@Z') for view in (  # 0x0045C060
@@ -1586,10 +1578,6 @@ LINK_ALIASES = (
      '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
     ('?g_info_visual_manager@th105@@3PAUInfoVisualManagerView@1@A',
      '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
-    ('?g_battle_background_layout@th105@@3UBattleBackgroundLayoutView@1@A',
-     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
-    ('?g_battle_background_layout@th105@@3UBattleBackgroundLayoutRenderView@1@A',
-     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
     ('?g_effect_sink@th105@@3PAUEffectSink@1@A',
      '?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A'),  # 0x006FBCB0
     ('?emit_effect@EffectObjectEntryView@th105@@QAEXHMMHH@Z',

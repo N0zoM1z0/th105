@@ -1,5 +1,5 @@
 #include "battle/animation/PatResourceContracts.hpp"
-#include "battle/GlobalBattlePairState.hpp"
+#include "battle/BattleCamera.hpp"
 #include "engine/RenderModeManager.hpp"
 
 namespace th105 {
@@ -14,8 +14,8 @@ template<class T> static T &debug_field(void *object, unsigned offset)
 {
     return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset);
 }
-#define DX(value) static_cast<float>(((value) + g_global_battle_setup_state.source_0c) * g_global_battle_setup_state.mirrored_14)
-#define DY(value) static_cast<float>(((value) + g_global_battle_setup_state.source_10) * g_global_battle_setup_state.mirrored_14)
+#define DX(value) static_cast<float>(((value) + g_battle_camera.offset_x) * g_battle_camera.scale)
+#define DY(value) static_cast<float>(((value) + g_battle_camera.offset_y) * g_battle_camera.scale)
 #define LINE(x1,y1,x2,y2,color) reinterpret_cast<CollisionDebugLineView *>(&g_render_mode_manager)->draw_line(DX(x1), DY(y1), DX(x2), DY(y2), color)
 
 void CollisionDebugObjectView::render_debug_geometry()
@@ -83,10 +83,10 @@ void CollisionDebugObjectView::render_debug_geometry()
         if (width >= 300)
             width = 300;
         g_render_mode_manager.draw_rect(
-            static_cast<float>((debug_field<float>(this, 0xEC) + g_global_battle_setup_state.source_0c) * g_global_battle_setup_state.mirrored_14),
-            static_cast<float>((g_global_battle_setup_state.source_10 - debug_field<float>(this, 0xF0)) * g_global_battle_setup_state.mirrored_14),
-            static_cast<float>((width + debug_field<float>(this, 0xEC) + g_global_battle_setup_state.source_0c) * g_global_battle_setup_state.mirrored_14),
-            static_cast<float>((4.0 - debug_field<float>(this, 0xF0) + g_global_battle_setup_state.source_10) * g_global_battle_setup_state.mirrored_14),
+            static_cast<float>((debug_field<float>(this, 0xEC) + g_battle_camera.offset_x) * g_battle_camera.scale),
+            static_cast<float>((g_battle_camera.offset_y - debug_field<float>(this, 0xF0)) * g_battle_camera.scale),
+            static_cast<float>((width + debug_field<float>(this, 0xEC) + g_battle_camera.offset_x) * g_battle_camera.scale),
+            static_cast<float>((4.0 - debug_field<float>(this, 0xF0) + g_battle_camera.offset_y) * g_battle_camera.scale),
             0xFFFF0000u, 1);
     }
 }

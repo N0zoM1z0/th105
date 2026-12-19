@@ -1,5 +1,5 @@
 #include "SecondaryAnimationRender.hpp"
-#include "battle/GlobalBattlePairState.hpp"
+#include "battle/BattleCamera.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "ui/scene/Title.hpp"
 
@@ -299,9 +299,9 @@ void SecondaryAnimationRenderRuntimeView::render_secondary()
     if (point_count <= 2)
         return;
 
-    float x_offset = g_global_battle_setup_state.source_0c;
-    float y_origin = g_global_battle_setup_state.source_10;
-    float scale = g_global_battle_setup_state.mirrored_14;
+    float x_offset = g_battle_camera.offset_x;
+    float y_origin = g_battle_camera.offset_y;
+    float scale = g_battle_camera.scale;
     for (unsigned int i = 0; i < point_count; ++i) {
         vertices[i].x = (points[i].x + x_offset) * scale;
         vertices[i].y = (y_origin - points[i].y) * scale;

@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "battle/SharedEventState.hpp"
+#include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -15,15 +15,15 @@ unsigned char Tenshi::handle_character_event(int event_code)
         position_x = 100.0f;
         work_short_0 = 640;
         work_short_1 = 0;
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(work_short_0));
-        g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
-        g_shared_event_state.synchronize_targets();
+        g_battle_camera.force_center_x(1, 640.0f);
+        force_camera_center_y(1, static_cast<float>(work_short_0));
+        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.snap_to_target();
         return false;
     case 2:
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(work_short_0));
-        g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
+        g_battle_camera.force_center_x(1, 640.0f);
+        force_camera_center_y(1, static_cast<float>(work_short_0));
+        g_battle_camera.force_scale(1, 1.0f);
         work_short_0 -= 5;
         if (work_short_0 <= 0) {
             ++work_short_1;
@@ -33,14 +33,14 @@ unsigned char Tenshi::handle_character_event(int event_code)
         }
         return true;
     case 3:
-        g_shared_event_state.set_target_20_enabled_2c(0, 640.0f);
-        g_shared_event_state.set_target_24_enabled_2d(0, 0.0f);
-        g_shared_event_state.set_target_28_enabled_2e(0, 1.0f);
+        g_battle_camera.force_center_x(0, 640.0f);
+        g_battle_camera.force_center_y(0, 0.0f);
+        g_battle_camera.force_scale(0, 1.0f);
         return false;
     case 4:
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        g_shared_event_state.set_target_24_enabled_2d(1, 0.0f);
-        g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
+        g_battle_camera.force_center_x(1, 640.0f);
+        g_battle_camera.force_center_y(1, 0.0f);
+        g_battle_camera.force_scale(1, 1.0f);
         return false;
     case 5:
         position_x = 0.0f;
@@ -77,10 +77,10 @@ unsigned char Tenshi::handle_character_event(int event_code)
         set_action(797);
         return false;
     case 11:
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        g_shared_event_state.set_target_24_enabled_2d(1, 0.0f);
-        g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
-        g_shared_event_state.synchronize_targets();
+        g_battle_camera.force_center_x(1, 640.0f);
+        g_battle_camera.force_center_y(1, 0.0f);
+        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.snap_to_target();
         return false;
     case 50:
         position_x = 480.0f;
@@ -121,15 +121,15 @@ unsigned char Tenshi::handle_character_event(int event_code)
     case 130:
         work_short_0 = 180;
         work_short_1 = 0;
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(work_short_0));
-        g_shared_event_state.set_target_28_enabled_2e(1, 1.0f);
-        g_shared_event_state.synchronize_targets();
+        g_battle_camera.force_center_x(1, 640.0f);
+        force_camera_center_y(1, static_cast<float>(work_short_0));
+        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.snap_to_target();
         return false;
     case 131:
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        set_shared_second_target(1, static_cast<float>(work_short_0));
-        g_shared_event_state.synchronize_targets();
+        g_battle_camera.force_center_x(1, 640.0f);
+        force_camera_center_y(1, static_cast<float>(work_short_0));
+        g_battle_camera.snap_to_target();
         return --work_short_0 > 0;
     case 132:
         set_action(788);
@@ -141,8 +141,8 @@ unsigned char Tenshi::handle_character_event(int event_code)
         set_action(780);
         position_x = 800.0f;
         position_y = 100.0f;
-        g_shared_event_state.set_target_20_enabled_2c(1, 640.0f);
-        g_shared_event_state.set_target_24_enabled_2d(1, 0.0f);
+        g_battle_camera.force_center_x(1, 640.0f);
+        g_battle_camera.force_center_y(1, 0.0f);
         publish_battle_layout_scalar(25.0f);
         return false;
     case 135:

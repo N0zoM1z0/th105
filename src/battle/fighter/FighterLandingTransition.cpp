@@ -1,6 +1,6 @@
 #include <stddef.h>
 
-#include "battle/BattleBackgroundLayout.hpp"
+#include "battle/BattleCamera.hpp"
 #include "characters/Character.hpp"
 
 namespace th105 {
@@ -70,7 +70,7 @@ void Character::dispatch_indexed_event_member(unsigned index)
 
 void AttackObject::publish_battle_layout_scalar(float value)
 {
-    th105::g_battle_background_layout.set_runtime_scalar(value);
+    th105::g_battle_camera.start_shake(value);
 }
 
 int AnimationObject::has_crossed_stage_surface_while_descending()

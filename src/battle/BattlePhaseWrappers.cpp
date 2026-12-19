@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/BattleCamera.hpp"
 
 namespace th105 {
 
@@ -6,9 +7,6 @@ struct FighterPhaseContext;
 extern FighterPhaseContext *g_fighter_phase_context;
 void __fastcall run_active_character_and_owned_object_callbacks(void *context);
 void __fastcall commit_fighter_physics_status_timers(void *context);
-void __fastcall update_global_battle_setup_state_first(void *state);
-void __fastcall update_global_battle_setup_state_second(void *state);
-extern unsigned char g_global_battle_setup_state[];
 
 void __cdecl run_global_fighter_action_owned_object_phase()
 {
@@ -51,8 +49,8 @@ void __fastcall run_post_update_callbacks_and_global_state(void *raw_context)
         reinterpret_cast<InfoManagerVirtualView *>(g_info_manager);
     manager->vtable[4](manager);
 
-    update_global_battle_setup_state_first(g_global_battle_setup_state);
-    update_global_battle_setup_state_second(g_global_battle_setup_state);
+    g_battle_camera.compute_target();
+    g_battle_camera.follow_target();
 }
 
 } // namespace th105

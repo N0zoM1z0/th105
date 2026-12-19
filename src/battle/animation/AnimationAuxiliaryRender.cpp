@@ -32,7 +32,7 @@ void AuxiliarySpriteRuntimeView::render_auxiliary()
         position_x - static_cast<float>(facing) * pivot_x,
         -position_y - pivot_y, 0.0f);
 
-    g_battle_background_layout.transform_sprite(&sprite);
+    g_battle_camera.apply_to_sprite(&sprite);
     sprite.finalize_render();
     g_render_mode_manager.apply_render_mode(
         3, static_cast<unsigned char>(g_battle_render_pass + 1));

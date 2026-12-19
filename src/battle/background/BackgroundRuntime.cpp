@@ -1,6 +1,6 @@
 #include "battle/background/BackgroundBase.hpp"
 #include "battle/animation/AnimationRenderVirtuals.hpp"
-#include "battle/BattleBackgroundLayout.hpp"
+#include "battle/BattleCamera.hpp"
 #include "engine/RenderModeManager.hpp"
 namespace th105 {
 void BackgroundBase::render_base_sprites() {
@@ -10,7 +10,7 @@ void BackgroundBase::render_base_sprites() {
   if(handles_a[i]!=0) {
    CSpriteEx &sprite=sprites_a[i];
    sprite.reset_transform(); sprite.translate(value_44,value_48,0.0f);
-   g_battle_background_layout.place_sprite(&sprite,1.0f,1.0f);
+   g_battle_camera.place_background_sprite(&sprite,1.0f,1.0f);
    if(sprite.working_quad[3].x < 0.0f) {
    } else if(sprite.working_quad[0].x > 640.0f) {
    } else if(sprite.working_quad[3].y < 0.0f) {

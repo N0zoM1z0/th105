@@ -1,7 +1,7 @@
 // Canonical exact JP1.06a 0x0058DB80 YukariObject slot +0x28 action-state update root.
 // Evidence: docs/YUKARI_OBJECT_UPDATE_2026_10_25.md.
 #include "characters/yukari/YukariObjectUpdate.hpp"
-#include "battle/GlobalBattlePairState.hpp"
+#include "battle/BattleCamera.hpp"
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -1285,15 +1285,15 @@ void YukariObject::update_slot_28()
                 STEP();
                 if (spawn_params[0] == 0.0) {
                     position_y = 0;
-                    if (facing != 0 && position_x >= g_global_battle_setup_state.viewport_right) {
-                        position_x = g_global_battle_setup_state.viewport_right;
+                    if (facing != 0 && position_x >= g_battle_camera.viewport_right) {
+                        position_x = g_battle_camera.viewport_right;
                         spawn_params[0] = -90;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
                         ++work_short_0;
                     }
-                    if (facing == -1 && position_x <= g_global_battle_setup_state.viewport_left) {
-                        position_x = g_global_battle_setup_state.viewport_left;
+                    if (facing == -1 && position_x <= g_battle_camera.viewport_left) {
+                        position_x = g_battle_camera.viewport_left;
                         spawn_params[0] = -90;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
@@ -1301,10 +1301,10 @@ void YukariObject::update_slot_28()
                     }
                 }
                 if (spawn_params[0] == -90.0f) {
-                    if (facing != 0) position_x = g_global_battle_setup_state.viewport_right;
-                    if (facing == -1) position_x = g_global_battle_setup_state.viewport_left;
-                    if (position_y >= g_global_battle_setup_state.viewport_top) {
-                        position_y = g_global_battle_setup_state.viewport_top;
+                    if (facing != 0) position_x = g_battle_camera.viewport_right;
+                    if (facing == -1) position_x = g_battle_camera.viewport_left;
+                    if (position_y >= g_battle_camera.viewport_top) {
+                        position_y = g_battle_camera.viewport_top;
                         spawn_params[0] = 180;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
@@ -1312,16 +1312,16 @@ void YukariObject::update_slot_28()
                     }
                 }
                 if (spawn_params[0] == 180.0f) {
-                    position_y = g_global_battle_setup_state.viewport_top;
-                    if (facing == -1 && position_x >= g_global_battle_setup_state.viewport_right) {
-                        position_x = g_global_battle_setup_state.viewport_right;
+                    position_y = g_battle_camera.viewport_top;
+                    if (facing == -1 && position_x >= g_battle_camera.viewport_right) {
+                        position_x = g_battle_camera.viewport_right;
                         spawn_params[0] = 90;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
                         ++work_short_0;
                     }
-                    if (facing == 1 && position_x <= g_global_battle_setup_state.viewport_left) {
-                        position_x = g_global_battle_setup_state.viewport_left;
+                    if (facing == 1 && position_x <= g_battle_camera.viewport_left) {
+                        position_x = g_battle_camera.viewport_left;
                         spawn_params[0] = 90;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
@@ -1329,8 +1329,8 @@ void YukariObject::update_slot_28()
                     }
                 }
                 if (spawn_params[0] == 90.0f) {
-                    if (facing == -1) position_x = g_global_battle_setup_state.viewport_right;
-                    if (facing == 1) position_x = g_global_battle_setup_state.viewport_left;
+                    if (facing == -1) position_x = g_battle_camera.viewport_right;
+                    if (facing == 1) position_x = g_battle_camera.viewport_left;
                     if (position_y <= 0.0) {
                         position_y = 0;
                         spawn_params[0] = 0;
@@ -1477,7 +1477,7 @@ void YukariObject::update_slot_28()
         case 1:
         case 2:
             {
-                if ((facing*velocity_x > 0.0 && position_x >= g_global_battle_setup_state.viewport_right) || (facing*velocity_x < 0.0 && position_x <= g_global_battle_setup_state.viewport_left)) {
+                if ((facing*velocity_x > 0.0 && position_x >= g_battle_camera.viewport_right) || (facing*velocity_x < 0.0 && position_x <= g_battle_camera.viewport_left)) {
                     velocity_x = -velocity_x;
                     owner_character->dispatch_character_wave_handle(57);
                 }
@@ -1542,34 +1542,34 @@ void YukariObject::update_slot_28()
                 PACKET(p168, RND(360), RND(30)*D(0.1f)+2.0, 1);
                 SPAWN(855, 1, p168);
             }
-            if (position_x >= g_global_battle_setup_state.viewport_right && spawn_params[0] == 0.0) {
+            if (position_x >= g_battle_camera.viewport_right && spawn_params[0] == 0.0) {
                 PACKET(p360, 90, 6, 3);
                 p360[3] = 1;
-                spawn_unparented_related_object(855, g_global_battle_setup_state.viewport_right, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p360)), 4);
+                spawn_unparented_related_object(855, g_battle_camera.viewport_right, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p360)), 4);
                 p360[0] = -90;
-                spawn_unparented_related_object(855, g_global_battle_setup_state.viewport_right, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p360)), 4);
+                spawn_unparented_related_object(855, g_battle_camera.viewport_right, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p360)), 4);
                 {
                     retire();
                     return;
                 }
             }
-            if (position_x <= g_global_battle_setup_state.viewport_left && spawn_params[0] == 180.0f) {
+            if (position_x <= g_battle_camera.viewport_left && spawn_params[0] == 180.0f) {
                 PACKET(p344, 90, 6, 3);
                 p344[3] = -1;
-                spawn_unparented_related_object(855, g_global_battle_setup_state.viewport_left, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p344)), 4);
+                spawn_unparented_related_object(855, g_battle_camera.viewport_left, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p344)), 4);
                 p344[0] = -90;
-                spawn_unparented_related_object(855, g_global_battle_setup_state.viewport_left, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p344)), 4);
+                spawn_unparented_related_object(855, g_battle_camera.viewport_left, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p344)), 4);
                 {
                     retire();
                     return;
                 }
             }
-            if (position_y >= g_global_battle_setup_state.viewport_top && spawn_params[0] == -90.0f) {
+            if (position_y >= g_battle_camera.viewport_top && spawn_params[0] == -90.0f) {
                 PACKET(p328, 0, 6, 3);
                 p328[3] = 2;
-                spawn_unparented_related_object(855, position_x, g_global_battle_setup_state.viewport_top, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p328)), 4);
+                spawn_unparented_related_object(855, position_x, g_battle_camera.viewport_top, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p328)), 4);
                 p328[0] = 180;
-                spawn_unparented_related_object(855, position_x, g_global_battle_setup_state.viewport_top, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p328)), 4);
+                spawn_unparented_related_object(855, position_x, g_battle_camera.viewport_top, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p328)), 4);
                 {
                     retire();
                     return;
@@ -1616,38 +1616,38 @@ void YukariObject::update_slot_28()
             }
             if (spawn_params[3] == -2.0f) {
                 position_y = 0;
-                if (position_x >= g_global_battle_setup_state.viewport_right && velocity_x > 0.0) {
-                    position_x = g_global_battle_setup_state.viewport_right;
+                if (position_x >= g_battle_camera.viewport_right && velocity_x > 0.0) {
+                    position_x = g_battle_camera.viewport_right;
                     velocity_x = -velocity_x;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                 }
-                if (position_x <= g_global_battle_setup_state.viewport_left && velocity_x < 0.0) {
-                    position_x = g_global_battle_setup_state.viewport_left;
+                if (position_x <= g_battle_camera.viewport_left && velocity_x < 0.0) {
+                    position_x = g_battle_camera.viewport_left;
                     velocity_x = -velocity_x;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                 }
             }
             if (spawn_params[3] == 2.0f) {
-                position_y = g_global_battle_setup_state.viewport_top;
-                if (position_x >= g_global_battle_setup_state.viewport_right && velocity_x > 0.0) {
-                    position_x = g_global_battle_setup_state.viewport_right;
+                position_y = g_battle_camera.viewport_top;
+                if (position_x >= g_battle_camera.viewport_right && velocity_x > 0.0) {
+                    position_x = g_battle_camera.viewport_right;
                     velocity_x = -velocity_x;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                 }
-                if (position_x <= g_global_battle_setup_state.viewport_left && velocity_x < 0.0) {
-                    position_x = g_global_battle_setup_state.viewport_left;
+                if (position_x <= g_battle_camera.viewport_left && velocity_x < 0.0) {
+                    position_x = g_battle_camera.viewport_left;
                     velocity_x = -velocity_x;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                 }
             }
             if (spawn_params[3] == 1.0) {
-                position_x = g_global_battle_setup_state.viewport_right;
-                if (position_y >= g_global_battle_setup_state.viewport_top && velocity_y > 0.0) {
-                    position_y = g_global_battle_setup_state.viewport_top;
+                position_x = g_battle_camera.viewport_right;
+                if (position_y >= g_battle_camera.viewport_top && velocity_y > 0.0) {
+                    position_y = g_battle_camera.viewport_top;
                     velocity_y = -velocity_y;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
@@ -1660,9 +1660,9 @@ void YukariObject::update_slot_28()
                 }
             }
             if (spawn_params[3] == -1.0f) {
-                position_x = g_global_battle_setup_state.viewport_left;
-                if (position_y >= g_global_battle_setup_state.viewport_top && velocity_y > 0.0) {
-                    position_y = g_global_battle_setup_state.viewport_top;
+                position_x = g_battle_camera.viewport_left;
+                if (position_y >= g_battle_camera.viewport_top && velocity_y > 0.0) {
+                    position_y = g_battle_camera.viewport_top;
                     velocity_y = -velocity_y;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
@@ -1681,9 +1681,9 @@ void YukariObject::update_slot_28()
             FADE(15, 15);
             {
                 if (spawn_params[0] == 0.0) position_y = 0;
-                if (spawn_params[0] == 180.0f) position_y = g_global_battle_setup_state.viewport_top;
-                if (spawn_params[0] == -90.0f) position_x = g_global_battle_setup_state.viewport_right;
-                if (spawn_params[0] == 90.0f) position_x = g_global_battle_setup_state.viewport_left;
+                if (spawn_params[0] == 180.0f) position_y = g_battle_camera.viewport_top;
+                if (spawn_params[0] == -90.0f) position_x = g_battle_camera.viewport_right;
+                if (spawn_params[0] == 90.0f) position_x = g_battle_camera.viewport_left;
             }
             break;
         }

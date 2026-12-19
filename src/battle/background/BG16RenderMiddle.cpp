@@ -1,5 +1,5 @@
 #include "battle/background/BackgroundDerived.hpp"
-#include "battle/BattleBackgroundLayout.hpp"
+#include "battle/BattleCamera.hpp"
 #include "engine/RenderModeManager.hpp"
 namespace th105 {
 extern float __cdecl lookup_orientation_sine(int angle);
@@ -20,7 +20,7 @@ void BG16::render_middle()
         sprite.scale_z(1.0f);
     }
     sprites_b[0].translate(value_44, value_48, 0.0f);
-    g_battle_background_layout.place_sprite(&sprites_b[0], 1.0f, 1.0f);
+    g_battle_camera.place_background_sprite(&sprites_b[0], 1.0f, 1.0f);
     sprites_b[0].finalize_render();
 
     sprites_b[1].reset_transform();
@@ -35,7 +35,7 @@ void BG16::render_middle()
         sprite.scale_z(1.0f);
     }
     sprites_b[1].translate(value_44, value_48, 0.0f);
-    g_battle_background_layout.place_sprite(&sprites_b[1], 1.0f, 1.0f);
+    g_battle_camera.place_background_sprite(&sprites_b[1], 1.0f, 1.0f);
     sprites_b[1].finalize_render();
 
     g_render_mode_manager.set_mode(2);
@@ -64,7 +64,7 @@ void BG16::render_middle()
             y_positions[i] - 860.0f,
             0.0f);
         sprites_b[3].translate(value_44, value_48, 0.0f);
-        g_battle_background_layout.place_sprite(&sprites_b[3], 1.0f, 1.0f);
+        g_battle_camera.place_background_sprite(&sprites_b[3], 1.0f, 1.0f);
         sprites_b[3].finalize_render();
     }
 

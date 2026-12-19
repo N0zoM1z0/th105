@@ -1,7 +1,7 @@
 #include "characters/RosterObjectPools.hpp"
 // Manual source hypothesis for JP1.06a SakuyaObject slot28, 4E0D30.
 #include "SakuyaObjectUpdate.hpp"
-#include "battle/GlobalBattlePairState.hpp"
+#include "battle/BattleCamera.hpp"
 #include "characters/CharacterObjectRuntime.hpp"
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
@@ -211,8 +211,8 @@ void SakuyaObject::update_slot_28()
      set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
     }
     else if(sequence_index==3) {
-     if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right) {owner_character->dispatch_character_wave_handle(3);velocity_x=-velocity_x;attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-     if(facing*velocity_x<0 && position_x<=g_global_battle_setup_state.viewport_left) {owner_character->dispatch_character_wave_handle(3);velocity_x=-velocity_x;attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(facing*velocity_x>0 && position_x>=g_battle_camera.viewport_right) {owner_character->dispatch_character_wave_handle(3);velocity_x=-velocity_x;attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(facing*velocity_x<0 && position_x<=g_battle_camera.viewport_left) {owner_character->dispatch_character_wave_handle(3);velocity_x=-velocity_x;attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
     }
    }
    if (frame_index == 1) {
@@ -405,9 +405,9 @@ void SakuyaObject::update_slot_28()
     if(CONTACT24768){next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x*0.5;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}
     if(attack_state.remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
     else if(sequence_index<2) {
-     if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-     if(facing*velocity_x<0 && position_x<=g_global_battle_setup_state.viewport_left){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-     if(velocity_y>0 && position_y>=g_global_battle_setup_state.viewport_top){velocity_y=-velocity_y;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(facing*velocity_x>0 && position_x>=g_battle_camera.viewport_right){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(facing*velocity_x<0 && position_x<=g_battle_camera.viewport_left){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(velocity_y>0 && position_y>=g_battle_camera.viewport_top){velocity_y=-velocity_y;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
     }
    }
    if(frame_index==1){rotation_z+=30.0;velocity_y-=0.5;if(position_y+velocity_y<=0 && velocity_y<0)velocity_y=-velocity_y*0.5;if(sequence_time>=30){if(color_alpha<=20)RETIRE();color_alpha-=20;}}
@@ -520,28 +520,28 @@ void SakuyaObject::update_slot_28()
      if (work_float_1 < 0) RETIRE();
      set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
     } else if (sequence_index <= 2 && attack_state.remaining_hits > 1) {
-     if (facing * velocity_x > 0 && position_x >= g_global_battle_setup_state.viewport_right) {
+     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
       owner_character->dispatch_character_wave_handle(3);
       velocity_x = -velocity_x;
       if (attack_state.collision_result == 0) --attack_state.remaining_hits;
       attack_state.collision_result = 0;
       rotation_z = -atan2_degrees(velocity_y, velocity_x);
      }
-     if (facing * velocity_x < 0 && position_x <= g_global_battle_setup_state.viewport_left) {
+     if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
       owner_character->dispatch_character_wave_handle(3);
       velocity_x = -velocity_x;
       if (attack_state.collision_result == 0) --attack_state.remaining_hits;
       attack_state.collision_result = 0;
       rotation_z = -atan2_degrees(velocity_y, velocity_x);
      }
-     if (velocity_y > 0 && position_y >= g_global_battle_setup_state.viewport_top) {
+     if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
       owner_character->dispatch_character_wave_handle(3);
       velocity_y = -velocity_y;
       if (attack_state.collision_result == 0) --attack_state.remaining_hits;
       attack_state.collision_result = 0;
       rotation_z = -atan2_degrees(velocity_y, velocity_x);
      }
-     if (velocity_y < 0 && position_y <= g_global_battle_setup_state.viewport_bottom) {
+     if (velocity_y < 0 && position_y <= g_battle_camera.viewport_bottom) {
       owner_character->dispatch_character_wave_handle(3);
       velocity_y = -velocity_y;
       if (attack_state.collision_result == 0) --attack_state.remaining_hits;
@@ -776,9 +776,9 @@ void SakuyaObject::update_slot_28()
     if(CONTACT24768){next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x*0.5;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}
     if(attack_state.remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
     else if(sequence_index<1){
-     if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-     if(facing*velocity_x<0 && position_x<=g_global_battle_setup_state.viewport_left){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-     if(velocity_y>0 && position_y>=g_global_battle_setup_state.viewport_top){velocity_y=-velocity_y;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(facing*velocity_x>0 && position_x>=g_battle_camera.viewport_right){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(facing*velocity_x<0 && position_x<=g_battle_camera.viewport_left){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(velocity_y>0 && position_y>=g_battle_camera.viewport_top){velocity_y=-velocity_y;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
      if(velocity_y<0 && position_y<=0){velocity_y=-velocity_y;owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
     }
    }
@@ -802,9 +802,9 @@ void SakuyaObject::update_slot_28()
   if(attack_state.collision_result==5)RETIRE();
   if(sequence_index==0){if(sequence_time==0 && frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
    if(frame_index==0){
-    if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented_related_object(858,1280.0f,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(WORDS(child)),4);owner_character->dispatch_character_wave_handle(7);velocity_x=-velocity_x;attack_state.collision_result=0;attack_state.remaining_hits=1;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-    if(facing*velocity_x<0 && position_x<=g_global_battle_setup_state.viewport_left && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented_related_object(858,0,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(WORDS(child)),4);owner_character->dispatch_character_wave_handle(7);velocity_x=-velocity_x;attack_state.collision_result=0;attack_state.remaining_hits=1;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-    if(velocity_y>0 && position_y>=g_global_battle_setup_state.viewport_top && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented_related_object(858,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(WORDS(child)),4);owner_character->dispatch_character_wave_handle(7);velocity_y=-velocity_y;attack_state.collision_result=0;attack_state.remaining_hits=1;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+    if(facing*velocity_x>0 && position_x>=g_battle_camera.viewport_right && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented_related_object(858,1280.0f,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(WORDS(child)),4);owner_character->dispatch_character_wave_handle(7);velocity_x=-velocity_x;attack_state.collision_result=0;attack_state.remaining_hits=1;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+    if(facing*velocity_x<0 && position_x<=g_battle_camera.viewport_left && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented_related_object(858,0,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(WORDS(child)),4);owner_character->dispatch_character_wave_handle(7);velocity_x=-velocity_x;attack_state.collision_result=0;attack_state.remaining_hits=1;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+    if(velocity_y>0 && position_y>=g_battle_camera.viewport_top && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented_related_object(858,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(WORDS(child)),4);owner_character->dispatch_character_wave_handle(7);velocity_y=-velocity_y;attack_state.collision_result=0;attack_state.remaining_hits=1;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
     if(velocity_y<0 && position_y<=0 && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented_related_object(858,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(WORDS(child)),4);owner_character->dispatch_character_wave_handle(7);velocity_y=-velocity_y;attack_state.collision_result=0;attack_state.remaining_hits=1;++work_short_0;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
     if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
    }
@@ -884,9 +884,9 @@ void SakuyaObject::update_slot_28()
     }
     if(attack_state.remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
     else if(sequence_index==0 || (sequence_index==1 && (g_battle_difficulty==3 || g_battle_difficulty==2))){
-     if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right){velocity_x=-velocity_x;if(sequence_index==0){velocity_x*=0.5;velocity_y*=0.5;}owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-     if(facing*velocity_x<0 && position_x<=g_global_battle_setup_state.viewport_left){velocity_x=-velocity_x;if(sequence_index==0){velocity_x*=0.5;velocity_y*=0.5;}owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-     if(velocity_y>0 && position_y>=g_global_battle_setup_state.viewport_top){velocity_y=-velocity_y;if(sequence_index==0){velocity_x*=0.5;velocity_y*=0.5;}owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(facing*velocity_x>0 && position_x>=g_battle_camera.viewport_right){velocity_x=-velocity_x;if(sequence_index==0){velocity_x*=0.5;velocity_y*=0.5;}owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(facing*velocity_x<0 && position_x<=g_battle_camera.viewport_left){velocity_x=-velocity_x;if(sequence_index==0){velocity_x*=0.5;velocity_y*=0.5;}owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+     if(velocity_y>0 && position_y>=g_battle_camera.viewport_top){velocity_y=-velocity_y;if(sequence_index==0){velocity_x*=0.5;velocity_y*=0.5;}owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
      if(velocity_y<0 && position_y<=0){velocity_y=-velocity_y;if(sequence_index==0){velocity_x*=0.5;velocity_y*=0.5;}owner_character->dispatch_character_wave_handle(3);attack_state.collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
     }
    }

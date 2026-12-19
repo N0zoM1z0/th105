@@ -6,7 +6,7 @@
 #include "BattleObjectManagerRuntime.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "battle/collision/Collision.hpp"
-#include "GlobalBattlePairState.hpp"
+#include "BattleCamera.hpp"
 #include "GameMode.hpp"
 
 namespace th105 {
@@ -65,7 +65,7 @@ void BattleController::prepare_match_roster()
     }
 
     fighter_0c->reset_for_roster(fighter_10);
-    g_global_battle_setup_state.copy_roster_metadata(
+    g_battle_camera.track_positions(
         &fighter_0c->position_x,
         &fighter_0c->position_y,
         &fighter_10->position_x,
@@ -143,7 +143,7 @@ void BattleController::initialize_or_transition(MatchSetup *setup)
     phase_a0 = 3;
     transition = 0;
     fighter_0c->terminal_delay = 3;
-    g_global_battle_setup_state.update_second();
+    g_battle_camera.follow_target();
 }
 
 } // namespace th105

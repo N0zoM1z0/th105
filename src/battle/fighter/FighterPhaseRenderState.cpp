@@ -73,7 +73,7 @@ void FighterPhaseRenderState::render_45aa00()
         sprite.vertices[1].color = color;
         sprite.vertices[0].color = color;
 
-        g_battle_background_layout.transform_sprite(&sprite);
+        g_battle_camera.apply_to_sprite(&sprite);
         sprite.finalize_render();
     }
 }

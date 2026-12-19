@@ -38,7 +38,7 @@ void AnimationObject::prepare_render_transform()
         sprite.translate(position_x, position_y, 0.0f);
     } else {
         sprite.translate(position_x, -position_y, 0.0f);
-        g_battle_background_layout.transform_sprite(&sprite);
+        g_battle_camera.apply_to_sprite(&sprite);
     }
 }
 
@@ -81,6 +81,6 @@ void AnimationObject::render_to_battle_scene()
         0.0f);
 
     g_battle_object_manager_render->dispatch_render_sprite(&sprite);
-    g_battle_background_layout.transform_sprite(&sprite);
+    g_battle_camera.apply_to_sprite(&sprite);
     sprite.finalize_render();
 }

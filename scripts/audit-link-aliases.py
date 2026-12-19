@@ -57,9 +57,6 @@ REVIEWED = {
         'the callee truncates key to short before use',
     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z':
         'the callee truncates the control word to unsigned short before use',
-    '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A':
-        'the 0x6C-byte pair state at 0x006FBCC0; every view keeps floats at +0x00..+0x28, +0x30..+0x40 '
-        'and enable bytes at +0x2C..+0x2E (reccmp-relocations.csv attests +0x0C/+0x10/+0x14 and +0x5C..+0x68)',
     '?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A':
         'opaque views span at most 0x68 bytes of the 0x458-byte service',
     '?g_profile_ui_files@th105@@3VCProfileList@1@A':

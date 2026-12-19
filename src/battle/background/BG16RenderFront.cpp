@@ -1,5 +1,5 @@
 #include "battle/background/BackgroundDerived.hpp"
-#include "battle/BattleBackgroundLayout.hpp"
+#include "battle/BattleCamera.hpp"
 #include "engine/RenderModeManager.hpp"
 
 namespace th105 {
@@ -25,7 +25,7 @@ void BG16::render_front()
         sprite.scale_z(1.0f);
     }
     sprites_b[2].translate(value_44, value_48, 0.1f);
-    g_battle_background_layout.place_sprite(&sprites_b[2], 1.0f, 1.0f);
+    g_battle_camera.place_background_sprite(&sprites_b[2], 1.0f, 1.0f);
     sprites_b[2].finalize_render();
 
     sprites_b[2].reset_transform();
@@ -36,7 +36,7 @@ void BG16::render_front()
         sprite.scale_z(1.0f);
     }
     sprites_b[2].translate(value_44, value_48, 0.1f);
-    g_battle_background_layout.place_sprite(&sprites_b[2], 1.0f, 1.0f);
+    g_battle_camera.place_background_sprite(&sprites_b[2], 1.0f, 1.0f);
     sprites_b[2].finalize_render();
 
     g_render_mode_manager.set_sampler_state(0, 1, 1);

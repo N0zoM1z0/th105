@@ -3241,9 +3241,9 @@ void Iku::update_slot_28()
             }
         } break; case 1: {
             word_78c = 1;
-            set_shared_first_target(1, 640.0f);
-            set_shared_second_target(1, 0.0f);
-            set_shared_third_target(1, 1.0f);
+            force_camera_center_x(1, 640.0f);
+            force_camera_center_y(1, 0.0f);
+            force_camera_scale(1, 1.0f);
             if (work_short_1 == 0) {
                 double step_y = work_float_0; work_float_1 = static_cast<float>(step_y + work_float_1);
                 work_float_0 = static_cast<float>(work_float_0 - 0.5);

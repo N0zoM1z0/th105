@@ -1,6 +1,6 @@
 #include "EventEffectState.hpp"
 #include "EventEffectStateData.hpp"
-#include "battle/BattleBackgroundLayout.hpp"
+#include "battle/BattleCamera.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "engine/RenderModeManager.hpp"
 
@@ -43,7 +43,7 @@ void EventEffectStateData::render_background_effects()
             sprite->scale_y(3.0f);
             sprite->scale_z(3.0f);
             sprite->translate(0.0f, -100.0f, 0.0f);
-            g_battle_background_layout.place_sprite(sprite, 1.0f, 1.0f);
+            g_battle_camera.place_background_sprite(sprite, 1.0f, 1.0f);
             sprite->set_color((static_cast<unsigned int>(it->alpha) << 24) |
                               0x00ffffffu);
             sprite->finalize_render();

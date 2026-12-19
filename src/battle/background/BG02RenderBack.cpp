@@ -1,6 +1,6 @@
 #include "battle/animation/AnimationRenderVirtuals.hpp"
 #include "battle/background/BackgroundDerived.hpp"
-#include "battle/BattleBackgroundLayout.hpp"
+#include "battle/BattleCamera.hpp"
 #include "engine/RenderModeManager.hpp"
 
 namespace th105 {
@@ -22,7 +22,7 @@ void BG02::render_back()
     }
     sprites_b[base].translate(-332.0f, -472.0f, 0.0f);
     sprites_b[base].translate(value_44, value_48, 0.0f);
-    g_battle_background_layout.place_sprite(
+    g_battle_camera.place_background_sprite(
         &sprites_b[base], 1.0f, 1.0f);
     reinterpret_cast<SpriteRenderEffectView *>(&sprites_b[base])
         ->render_rgb(value_50, value_54, value_58);
@@ -35,7 +35,7 @@ void BG02::render_back()
         sprite.scale_z(1.0f);
     }
     sprites_b[base + 1].translate(54.0f, -472.0f, 0.0f);
-    g_battle_background_layout.place_sprite(
+    g_battle_camera.place_background_sprite(
         &sprites_b[base + 1], 1.0f, 1.0f);
     reinterpret_cast<SpriteRenderEffectView *>(&sprites_b[base + 1])
         ->render_rgb(value_50, value_54, value_58);
@@ -49,7 +49,7 @@ void BG02::render_back()
     }
     sprites_b[base + 2].translate(312.0f, -472.0f, 0.0f);
     sprites_b[base + 2].translate(value_44, value_48, 0.0f);
-    g_battle_background_layout.place_sprite(
+    g_battle_camera.place_background_sprite(
         &sprites_b[base + 2], 1.0f, 1.0f);
     reinterpret_cast<SpriteRenderEffectView *>(&sprites_b[base + 2])
         ->render_rgb(value_50, value_54, value_58);

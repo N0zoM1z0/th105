@@ -1,6 +1,6 @@
 #include "BattleController.hpp"
 #include "battle/collision/Collision.hpp"
-#include "GlobalBattlePairState.hpp"
+#include "BattleCamera.hpp"
 #include "PairEmbeddedMode.hpp"
 #include "battle/effects/EventEffectStateData.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
@@ -43,7 +43,7 @@ void BattleController::initialize_battle_fighter_pair_46a490()
     g_fighter_phase_context->finish_fighter_slot_setup(zero);
     g_fighter_phase_context->finish_fighter_slot_setup(1);
 
-    g_global_battle_setup_state.initialize_pair_metadata(
+    g_battle_camera.reset_tracking(
         &fighter_0c->position_x,
         &fighter_0c->position_y,
         &fighter_10->position_x,
