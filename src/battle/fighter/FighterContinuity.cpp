@@ -5,14 +5,8 @@ namespace th105 {
 
 extern int g_weather;
 
-struct FighterEmbeddedState3d0 {
-    void step();
-};
-
-
 void __fastcall process_fighter_transient_status(Character *fighter)
 {
-    unsigned char *raw = reinterpret_cast<unsigned char *>(fighter);
     if (fighter->time_stop != 0) {
         --fighter->time_stop;
     }
@@ -38,7 +32,7 @@ void __fastcall process_fighter_transient_status(Character *fighter)
         fighter->health_bar_target = fighter->attack_state.health;
     }
 
-    reinterpret_cast<FighterEmbeddedState3d0 *>(raw + 0x3d0)->step();
+    fighter->cut_in.update();
 
     if (fighter->render_countdown > 0) {
         --fighter->render_countdown;
@@ -119,9 +113,8 @@ void __fastcall update_fighter_counter_thresholds(Character *fighter)
     }
 }
 
-void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
+void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
 {
-    Character *fighter = static_cast<Character *>(raw_fighter);
     if (fighter->attack_state.opponent->time_stop != 0) {
         return;
     }

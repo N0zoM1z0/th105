@@ -44,22 +44,22 @@ void Character::load_indexed_character_wave_resources()
     }
 }
 
-void FighterCutinResource::load_for_character(
+void SpellCutIn::load(
     int character_key,
-    int selector)
+    int portrait_side)
 {
     unsigned first_loader_extent;
     unsigned second_loader_extent;
     unsigned loaded_handle;
     char path[260];
 
-    selector_98 = selector;
+    side = portrait_side;
     wsprintfA(
         path,
         "data/stand/cutin/%s.bmp",
         character_key_to_name(character_key));
-    sprite_04.set_texture(
-        handle_00 = *g_title_resource_manager.load_texture(
+    sprite.set_texture(
+        handle = *g_title_resource_manager.load_texture(
             &loaded_handle,
             path,
             &first_loader_extent,
@@ -69,12 +69,12 @@ void FighterCutinResource::load_for_character(
         first_loader_extent - 1,
         second_loader_extent);
 
-    CSprite *const sprite = &sprite_04;
-    if (selector_98 == 1) {
-        sprite->scale_x = -1.0f;
-        sprite->scale_y = 1.0f;
+    CSprite *const portrait = &sprite;
+    if (side == 1) {
+        portrait->scale_x = -1.0f;
+        portrait->scale_y = 1.0f;
     }
-    state_9c = -1;
+    state = -1;
 }
 
 void Character::initialize_fighter_spell_resources()
@@ -99,11 +99,8 @@ void Character::initialize_fighter_spell_resources()
         character_name,
         0);
 
-    FighterFaceResource *const face =
-        reinterpret_cast<FighterFaceResource *>(
-            reinterpret_cast<unsigned char *>(this) + 0x338);
-    face->sprite_04.set_texture(
-        face->handle_00 = *g_title_resource_manager.load_texture(
+    face_sprite.set_texture(
+        face_texture = *g_title_resource_manager.load_texture(
             &loaded_handle,
             path,
             &first_loader_extent,
@@ -113,7 +110,7 @@ void Character::initialize_fighter_spell_resources()
         first_loader_extent,
         second_loader_extent);
 
-    CSprite *const sprite = &face->sprite_04;
+    CSprite *const sprite = &face_sprite;
     if (player_index == 1) {
         sprite->scale_x = -1.0f;
         sprite->scale_y = 1.0f;
@@ -139,10 +136,7 @@ void Character::initialize_fighter_spell_resources()
         back_resources->push_back(loaded_handle);
     }
 
-    reinterpret_cast<FighterCutinResource *>(
-        reinterpret_cast<unsigned char *>(this) + 0x3d0)->load_for_character(
-            character_key_330,
-            static_cast<signed char>(player_index));
+    cut_in.load(character_key_330, static_cast<signed char>(player_index));
 }
 
 } // namespace th105

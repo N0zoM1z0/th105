@@ -1,17 +1,14 @@
 #include "FighterPhaseContext.hpp"
 #include "battle/BattleSetup.hpp"
+#include "characters/Character.hpp"
 
 #include <windows.h>
 #include <string.h>
 
-template void std::list<th105::FighterPhaseObjectView *>::push_back(th105::FighterPhaseObjectView *const &);
+template void std::list<th105::Character *>::push_back(th105::Character *const &);
 template void std::list<th105::FighterPhaseInitRequest>::push_back(const th105::FighterPhaseInitRequest &);
 
 namespace th105 {
-
-struct FighterPhaseOwnedHandle {
-    virtual ~FighterPhaseOwnedHandle();
-};
 
 unsigned long __stdcall pending_worker_entry(void *context);
 unsigned long __stdcall released_worker_entry(void *context);
@@ -42,15 +39,15 @@ FighterPhaseContext::~FighterPhaseContext()
     CloseHandle(done);
 
     while (released.size() != 0) {
-        FighterPhaseObjectView *handle = released.front();
+        Character *handle = released.front();
         if (handle != 0)
-            delete reinterpret_cast<FighterPhaseOwnedHandle *>(handle);
+            delete handle;
         released.pop_front();
     }
 
     for (int i = 0; i < 3; ++i) {
         if (owned_slots[i] != 0) {
-            delete reinterpret_cast<FighterPhaseOwnedHandle *>(owned_slots[i]);
+            delete owned_slots[i];
             owned_slots[i] = 0;
         }
     }
@@ -85,7 +82,7 @@ void FighterPhaseContext::swap_slots(
     unsigned first,
     unsigned second)
 {
-    FighterPhaseObjectView *pointer = owned_slots[first];
+    Character *pointer = owned_slots[first];
     owned_slots[first] = owned_slots[second];
     owned_slots[second] = pointer;
     unsigned char a = active_slots[second];
@@ -117,9 +114,9 @@ void FighterPhaseContext::released_worker_loop()
     while (running) {
         WaitForSingleObject(done, INFINITE);
         while (released.size() != 0) {
-            FighterPhaseObjectView *handle = released.front();
+            Character *handle = released.front();
             if (handle != 0)
-                delete reinterpret_cast<FighterPhaseOwnedHandle *>(handle);
+                delete handle;
             released.pop_front();
         }
     }
@@ -129,7 +126,7 @@ void FighterPhaseContext::reset_slot_state()
 {
     fighters.clear();
     for (int i = 0; i < 3; ++i) {
-        FighterPhaseObjectView *&owned = owned_slots[i];
+        Character *&owned = owned_slots[i];
         if (owned != 0 && active_slots[i] != 0)
             fighters.push_back(owned);
     }

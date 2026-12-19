@@ -2507,3 +2507,28 @@ of a +0x58 view.
 Oracles: 506 affected units replay exact. In the game
 `update_scripted_input_state` and the two `update_battle_input`s change
 under LTCG now that the function is defined directly.
+
+### The spell card cut-in and the fighter phase lists — 2026-12-19
+
+Five views covered one 0xAC-byte object at `Character+0x3D0`: the
+portrait from data/stand/cutin that slides across the screen when a
+fighter declares a spell card. It is `SpellCutIn` (`load` 0x004651E0,
+`start` 0x004652B0, `update` 0x004652F0, `render` 0x004653F0, destructor
+0x00465420), a `Character` member named `cut_in`; the views were
+`CharacterSpriteResource98` plus 20 unnamed bytes, `FighterCutinResource`,
+`FighterSequenceEffectView`, `FighterEmbeddedState3d0` and its runtime
+twin, whose "color" vtable was the sprite's (`set_color`, slot 7
+`render`). The face portrait at +0x338/+0x33C is `face_texture` and
+`face_sprite`; the loader matches with `face_texture` as a
+`DesignTextureHandle`, and the destructor then passes `face_texture.value`
+(the handle overload shifts its registers).
+
+`FighterPhaseContext`'s slot, fighter and release lists hold
+`Character *`. The phase loops call `update_shared_state`,
+`update_slot_28`, `render_main`, `render_to_battle_scene` and the object
+manager's `invoke_slot_40_each`, `update_objects`, `render_group_each` and
+`invoke_slot_30_each` instead of numbered view slots, and the four phase
+helpers take `Character *` (one link alias fewer).
+
+Oracles: 357 affected units replay exact. In the game three renamed
+helpers and one caller change.

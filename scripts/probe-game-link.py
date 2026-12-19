@@ -832,10 +832,6 @@ LINK_ALIASES = (
      '?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAUCollisionObject@2@0@Z'),  # 0x0046CA80
     ('?reduce_card_gauge@PhaseFighter@th105@@QAEXF@Z',
      '?reduce_card_gauge@Character@th105@@QAEXF@Z'),  # 0x0045D510
-    ('?process_fighter_transient_status@th105@@YIXPAX@Z',
-     '?process_fighter_transient_status@th105@@YIXPAVCharacter@1@@Z'),  # 0x0045E3D0
-    ('?step@FighterEmbeddedState3d0@th105@@QAEXXZ',
-     '?step_4652f0@FighterEmbeddedState3d0Runtime@th105@@QAEXXZ'),  # 0x004652F0
     ('?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A',

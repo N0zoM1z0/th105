@@ -2,7 +2,7 @@
 
 #include <windows.h>
 
-extern template void std::list<th105::FighterPhaseObjectView *>::push_back(th105::FighterPhaseObjectView *const &);
+extern template void std::list<th105::Character *>::push_back(th105::Character *const &);
 
 namespace th105 {
 
@@ -11,7 +11,7 @@ void FighterPhaseContext::begin_slot(unsigned slot)
     if (slot > 2)
         return;
 
-    FighterPhaseObjectView *&handle = owned_slots[slot];
+    Character *&handle = owned_slots[slot];
     if (handle == 0)
         return;
 

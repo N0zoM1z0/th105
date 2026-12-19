@@ -9,7 +9,7 @@
 
 namespace th105 {
 
-struct FighterPhaseObjectView;
+class Character;
 
 // The loader and release workers share this 0x54-byte context with the
 // checked fighter vector consumed by the render and simulation phases.
@@ -20,10 +20,10 @@ struct FighterPhaseContext {
     BattleThreadHandle worker1;
     void *wake;
     void *done;
-    FighterPhaseObjectView *owned_slots[3];
+    Character *owned_slots[3];
     unsigned char active_slots[3];
-    std::vector<FighterPhaseObjectView *> fighters;
-    std::list<FighterPhaseObjectView *> released;
+    std::vector<Character *> fighters;
+    std::list<Character *> released;
 
     FighterPhaseContext();
     ~FighterPhaseContext();
@@ -34,7 +34,7 @@ struct FighterPhaseContext {
 
     void initialize_slot(unsigned slot, MatchSetup::Side *side, bool asynchronous);
     void begin_slot(unsigned slot);
-    FighterPhaseObjectView *get_slot_character(unsigned slot) const;
+    Character *get_slot_character(unsigned slot) const;
     unsigned char is_slot_active(unsigned slot) const;
     unsigned char finish_fighter_slot_setup(int slot);
     void reset_slot_state();

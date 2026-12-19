@@ -1,14 +1,14 @@
-#include "FighterSequenceEffect.hpp"
+#include "SpellCutIn.hpp"
 
 namespace th105 {
 
-void FighterSequenceEffectView::reset_and_set_color()
+void SpellCutIn::start()
 {
-    reset_count_9c = 0;
-    reset_y = -640.0f;
-    reset_count_a0 = 0;
-    reset_alpha = 0x80;
-    sprite_04.set_color(0x80ffffff);
+    state = 0;
+    x = -640.0f;
+    timer = 0;
+    alpha = 0x80;
+    sprite.set_color(0x80ffffff);
 }
 
 } // namespace th105

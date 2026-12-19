@@ -4,7 +4,7 @@
 namespace th105 {
 
 Character::Character(const MatchSetup::Side *setup)
-    : texture_338(0)
+    : face_texture(0)
 {
     attack_state.related_object = this;
     attack_state.owner_fighter = this;

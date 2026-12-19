@@ -1,4 +1,3 @@
-#include "FighterSequenceEffect.hpp"
 #include "battle/info/InfoManager.hpp"
 #include <deque>
 #include "battle/spell/SpellRuntime.hpp"
@@ -44,9 +43,7 @@ void Character::dispatch_indexed_sequence_window(
     }
 
     if ((*iterator).record_id_00 >= 200) {
-        reinterpret_cast<FighterSequenceEffectView *>(
-            reinterpret_cast<unsigned char *>(this) + 0x3d0)
-            ->reset_and_set_color();
+        cut_in.start();
     }
 
     player_indexed_callback_at(player_index)

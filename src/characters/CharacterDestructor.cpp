@@ -17,7 +17,7 @@ Character::~Character()
     for (unsigned i = 0; i < textures_68c.size(); ++i)
         g_title_resource_manager.release_title_resource_handle(textures_68c.at(i));
     textures_68c.clear();
-    g_title_resource_manager.release_title_resource_handle(texture_338);
+    g_title_resource_manager.release_title_resource_handle(face_texture.value);
     AttackObjectState *state = &attack_state;
     for (unsigned i = 0; i < 64; ++i)
         g_wave_service_lifetime.release_handle(state->wave_handles[i].value);

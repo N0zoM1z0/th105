@@ -2,6 +2,7 @@
 
 #include "battle/animation/AttackObject.hpp"
 #include "battle/fighter/FighterPhaseRenderState.hpp"
+#include "battle/fighter/SpellCutIn.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/animation/PatResourceContracts.hpp"
 #include "battle/spell/SpellRuntime.hpp"
@@ -15,12 +16,6 @@ class ICharacterObjectManager;
 class CharacterObject;
 
 namespace th105 {
-
-struct CharacterSpriteResource98 {
-    DesignTextureHandle handle;
-    CSprite sprite;
-    ~CharacterSpriteResource98();
-};
 
 typedef std::map<int, PatGroup *> CharacterActionTree;
 
@@ -45,10 +40,9 @@ public:
     signed char player_index;
     unsigned char option_335;
     unsigned char reserved_336[2];
-    unsigned texture_338;
-    CSprite sprite_33c;
-    CharacterSpriteResource98 resource_3d0;
-    unsigned char unknown_468[0x14];
+    DesignTextureHandle face_texture;
+    CSprite face_sprite;
+    SpellCutIn cut_in;
     short health_bar_target;
     signed char landing_slide;
     unsigned char air_action_count;
@@ -240,16 +234,14 @@ int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 // True while the fighter is in an ordinary action (32..95).
 bool __fastcall is_state_13c_in_32_95(Character *fighter);
 
-typedef char CharacterSpriteResourceSize[sizeof(CharacterSpriteResource98) == 0x98 &&
-    offsetof(CharacterSpriteResource98, sprite) == 4 ? 1 : -1];
 typedef char CharacterPhaseSize[sizeof(FighterPhaseRenderState) == 0x14 ? 1 : -1];
 typedef char CharacterSpellSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];
 typedef char CharacterSize[sizeof(Character) == 0x730 ? 1 : -1];
 #define TH105_CHARACTER_OFFSET(member, offset) \
     typedef char CharacterOffset_##member[offsetof(Character, member) == offset ? 1 : -1]
 TH105_CHARACTER_OFFSET(character_key_330, 0x330);
-TH105_CHARACTER_OFFSET(sprite_33c, 0x33c);
-TH105_CHARACTER_OFFSET(resource_3d0, 0x3d0);
+TH105_CHARACTER_OFFSET(face_sprite, 0x33c);
+TH105_CHARACTER_OFFSET(cut_in, 0x3d0);
 TH105_CHARACTER_OFFSET(health_bar_target, 0x47c);
 TH105_CHARACTER_OFFSET(spirit, 0x482);
 TH105_CHARACTER_OFFSET(weather, 0x4b8);

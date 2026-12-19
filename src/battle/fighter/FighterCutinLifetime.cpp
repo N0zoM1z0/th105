@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-CharacterSpriteResource98::~CharacterSpriteResource98()
+SpellCutIn::~SpellCutIn()
 {
     if (handle != 0) {
         g_title_resource_manager.release_title_resource_handle(handle);
