@@ -986,7 +986,6 @@ LINK_ALIASES = (
     ('?finish_transition@ConnectJoinStateView@th105@@QAEXXZ',
      '?finish_transition_443d70@CMenuConnectHistoryView@th105@@QAEXXZ'),  # 0x00443D70
     ('?status@JoinStatusView@th105@@QAEHXZ', '?status@NetworkSendStateView@th105@@QAEHXZ'),  # 0x00415D50
-    ('_close_config_menu', '?close_config_menu@th105@@YAXXZ'),  # 0x0043CDD0
     ('?configure_412e10@ConnectStatusRuntimeView@th105@@QAE_NPBUConnectKey16@2@H@Z',
      '?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z'),  # 0x00412E10
     ('?send_415340@ConnectStatusRuntimeView@th105@@QAEDPBDGPBUConnectPacket40@2@G@Z',
@@ -1025,10 +1024,6 @@ LINK_ALIASES = (
      '?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z'),  # 0x004317A0; AL ignored
     ('?render_profile_menu_footer@DeckFooterView@th105@@QAEXXZ',
      '?render_profile_menu_footer@Menu@th105@@IAEXXZ'),  # 0x0043F970
-    ('_reset_profile_menu_data', '?initialize_default_player_profiles@th105@@YAXXZ'),  # 0x0043AF30
-    ('_g_profile_name_list', '?g_profile_ui_files@th105@@3VCProfileList@1@A'),  # 0x006FD2C8
-    ('?contains@ProfileNameList@th105@@QBE_NPBUMenuString@2@@Z',
-     '?contains@CFileList@th105@@QBE_NPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z'),  # 0x00439810
     ('?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0
     *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z') for view in (
@@ -1050,11 +1045,6 @@ LINK_ALIASES = (
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
     ('?assign@StringAssignCallGate@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0; same storage, result unused
-    ('?battle_input_recording_format_marker@th105@@YAIXZ',
-     '?get_current_replay_header_code@th105@@YAHXZ'),  # 0x0043AA40
-    ('_prepare_result_match', '?prepare_title_match_mode@th105@@YAXHH@Z'),  # 0x0043B8F0
-    ('_prepare_scenario_match', '?prepare_scenario_match@th105@@YAXH@Z'),  # 0x0043AE90
-    ('_get_scenario_name', '?character_key_to_name@th105@@YAPBDH@Z'),  # 0x0043BF80
     # Primary session vtables use the owner at offset zero. Return widths at
     # slots 15/16 are one byte in both implementations.
     ('?reset_runtime@CNetworkBase@th105@@UAEXXZ',
@@ -1384,8 +1374,6 @@ LINK_ALIASES = (
     # VC8 returns the texture handle via the same hidden output pointer.
     ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
      '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
-    ('?update_background_pattern@th105@@YAXH@Z',
-     '?update_weather_emission@th105@@YAXH@Z'),  # 0x00660B30
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',
      '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0
     ('?configure_watch_player@LoadingPlayer2InputView@th105@@QAEXCPAUMatchSetup@2@@Z',

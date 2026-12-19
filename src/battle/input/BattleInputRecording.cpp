@@ -52,7 +52,7 @@ typedef char FixedSlotPrivatePayloadOffset[offsetof(FixedSlotEnvelope, private_p
 // This value is deliberately a call rather than an inlined literal.  The
 // target obtains the recording-format marker through a constant-return helper
 // at 0x0043AA40.
-unsigned __cdecl battle_input_recording_format_marker();
+int __cdecl get_current_replay_header_code();
 
 // The surrounding BattleInputGate ownership is still being recovered.  This
 // view records only fields read or written by 0x0042C5C0; it agrees with the
@@ -109,7 +109,7 @@ bool BattleInputRecordingView::load_battle_input_recording(const char *path)
     string_gate(&source_path)->assign(path, std::strlen(path));
     unsigned marker;
     reader.read(&marker, 4);
-    if (marker != battle_input_recording_format_marker()) {
+    if (marker != get_current_replay_header_code()) {
         string_gate(&source_path)->assign("", 0u);
         return false;
     }

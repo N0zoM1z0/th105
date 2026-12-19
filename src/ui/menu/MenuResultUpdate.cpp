@@ -9,11 +9,11 @@
 #include "input/InputManager.hpp"
 
 extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" void __cdecl prepare_result_match(int mode, int player);
-extern "C" void __cdecl prepare_scenario_match(int player);
 extern "C" int g_next_scene_mode;
 
 namespace th105 {
+void __cdecl prepare_scenario_match(int player);
+void __cdecl prepare_title_match_mode(int mode, int option);
 
 void __cdecl install_menu_object(void *object);
 
@@ -51,7 +51,7 @@ bool CMenuResult::update_active()
             result_cursor.selection];
         if (*replay >= 0) {
             dispatch_indexed_event(0x28);
-            prepare_result_match(7, 0);
+            prepare_title_match_mode(7, 0);
             reinterpret_cast<int *>(get_match_setup())[2] =
                 selected_character;
             reinterpret_cast<unsigned int *>(get_match_setup())[0] =

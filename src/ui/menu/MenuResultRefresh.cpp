@@ -5,10 +5,10 @@
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
 extern "C" const char scenario_stand_path_format[];
-extern "C" const char *__cdecl get_scenario_name(int scenario_id);
 extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
+const char *__cdecl character_key_to_name(int character_key);
 
 struct ResultTextureCall {
     TextureHandleResult load_texture(const char *, unsigned *, unsigned *);
@@ -23,7 +23,7 @@ void CMenuResult::refresh_selected_character()
         wsprintfA(
             path,
             scenario_stand_path_format,
-            get_scenario_name(selected_character));
+            character_key_to_name(selected_character));
         texture = reinterpret_cast<ResultTextureCall *>(&g_title_resource_manager)
             ->load_texture(path, 0, 0).value;
         if (texture != 0) {

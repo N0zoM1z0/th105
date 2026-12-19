@@ -1,11 +1,12 @@
 #include "ProfileMenu.hpp"
+#include "ui/profile/ProfileUiInfrastructure.hpp"
+#include "ui/replay/FileList.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "ProfileMenuControllerRuntime.hpp"
 
 #include <string.h>
 
-extern "C" th105::ProfileNameList g_profile_name_list;
 extern "C" const char profile_name_empty[];
 extern "C" const char profile_file_extension[];
 extern "C" const char profile_copy_suffix[];
@@ -52,7 +53,7 @@ bool CProfileMenu::update_rename()
                     profile_file_extension));
 
                 if (_stricmp(string_550.c_str(), string_518.c_str()) != 0) {
-                    if (g_profile_name_list.contains(reinterpret_cast<MenuString *>(&string_550))) {
+                    if (g_profile_ui_files.contains(&string_550)) {
                         reinterpret_cast<MenuString *>(&string_588)->assign(
                             concatenate_profile_string(
                                 *reinterpret_cast<MenuString *>(&string_56c),

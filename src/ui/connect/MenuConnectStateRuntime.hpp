@@ -16,7 +16,7 @@ extern "C" CInputManager *g_active_menu_input;
 extern "C" int __cdecl update_profile_message();
 extern "C" int __cdecl update_profile_confirmation();
 extern "C" void __cdecl clear_network_session();
-extern "C" void __cdecl close_config_menu();
+void close_config_menu();
 extern "C" int g_next_scene_mode;
 
 extern "C" const char connect_enable_prompt[];

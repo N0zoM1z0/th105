@@ -7,10 +7,10 @@
 extern "C" const char profile_menu_design_path[] = "data/profile/profile.dat";
 
 extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" void __cdecl reset_profile_menu_data();
 extern "C" void __stdcall render_menu_list(bool alternate);
 
 namespace th105 {
+void __cdecl initialize_default_player_profiles();
 
 CProfileMenu::CProfileMenu()
 {
@@ -48,7 +48,7 @@ CProfileMenu::~CProfileMenu()
     design.virtual_cleanup();
     editor.shutdown();
     base_data.cleanup();
-    reset_profile_menu_data();
+    initialize_default_player_profiles();
 }
 
 void CProfileMenu::render()

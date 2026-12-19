@@ -2339,7 +2339,7 @@ rel32_targets = [
   "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
   "__stricmp=0x0068B038",
-  "?contains@ProfileNameList@th105@@QBE_NPBUMenuString@2@@Z=0x00439810",
+  "?contains@CFileList@th105@@QBE_NPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00439810",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_confirmation=0x0043F870",
   "_update_profile_message=0x0043F6E0",
@@ -2349,7 +2349,7 @@ dir32_targets = [
   "__ehhandler$?update_rename@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?update_rename@CProfileMenu@th105@@AAE_NXZ",
   "___security_cookie=___security_cookie",
   "_g_profile_menu_controller=_g_profile_menu_controller",
-  "_g_profile_name_list=_g_profile_name_list",
+  "?g_profile_ui_files@th105@@3VCProfileList@1@A=?g_profile_ui_files@th105@@3VCProfileList@1@A",
   "_profile_name_empty=_profile_name_empty",
   "_profile_file_extension=_profile_file_extension",
   "_profile_copy_suffix=_profile_copy_suffix",
@@ -3420,7 +3420,7 @@ symbol_base = "??1CProfileMenu@th105@@UAE@XZ"
 rel32_targets = [
   "?shutdown@ProfileEditor168@th105@@QAEXXZ=0x00427C40",
   "?cleanup@PlayerSlotRecord@th105@@QAEXXZ=0x00431390",
-  "_reset_profile_menu_data=0x0043AF30",
+  "?initialize_default_player_profiles@th105@@YAXXZ=0x0043AF30",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
   "??3@YAXPAX@Z=0x006898EA",
   "??1ProfileEditor168@th105@@QAE@XZ=0x00427BC0",
@@ -7472,7 +7472,7 @@ rel32_targets = [
   "?item_count@CFileList@th105@@QBEHXZ=0x004395E0",
 ]
 dir32_targets = [
-  "?g_profile_ui_files@th105@@3VCProfileList@1@A=_g_profile_name_list",
+  "?g_profile_ui_files@th105@@3VCProfileList@1@A=?g_profile_ui_files@th105@@3VCProfileList@1@A",
   "_g_active_menu_input=_g_active_menu_input",
   "?g_profile_global_cursor@th105@@3UMenuCursorState@1@A=?g_profile_global_cursor@th105@@3UMenuCursorState@1@A",
 ]
@@ -7512,7 +7512,7 @@ dir32_targets = [
   "__real@4060000000000000=__real@4060000000000000",
   "__real@43c20000=__real@43c20000",
   "__real@4f800000=__real@4f800000",
-  "?g_profile_ui_files@th105@@3VCProfileList@1@A=_g_profile_name_list",
+  "?g_profile_ui_files@th105@@3VCProfileList@1@A=?g_profile_ui_files@th105@@3VCProfileList@1@A",
   "__real@43c40000=__real@43c40000",
 ]
 
@@ -7654,7 +7654,7 @@ rel32_targets = [
 ]
 dir32_targets = [
   "?g_ui_selection_snapshot@th105@@3EA=?g_ui_selection_snapshot@th105@@3EA",
-  "?g_profile_ui_files@th105@@3VCProfileList@1@A=_g_profile_name_list",
+  "?g_profile_ui_files@th105@@3VCProfileList@1@A=?g_profile_ui_files@th105@@3VCProfileList@1@A",
   "?g_profile_overlay_list@th105@@3VCDesignBase@@A=?g_profile_overlay_list@th105@@3VCDesignBase@@A",
   "?g_profile_menu_background@th105@@3VCDesignBase@@A=?g_profile_menu_background@th105@@3VCDesignBase@@A",
   "?g_profile_player_list@th105@@3VCDesignBase@@A=?g_profile_player_list@th105@@3VCDesignBase@@A",
@@ -8839,7 +8839,7 @@ rel32_targets = [
   "?trim_item_text@CFileList@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00439910",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
-dir32_targets = ["?g_profile_ui_files@th105@@3VCProfileList@1@A=_g_profile_name_list"]
+dir32_targets = ["?g_profile_ui_files@th105@@3VCProfileList@1@A=?g_profile_ui_files@th105@@3VCProfileList@1@A"]
 
 [units.cross-v106a-battle-manager-setup]
 kind = "probe"
@@ -14567,7 +14567,7 @@ rel32_targets = [
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "?load_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x00431AC0",
   "?set_profile_color@PlayerSlotRecord@th105@@QAEXEEE@Z=0x00431440",
-  "_close_config_menu=0x0043CDD0",
+  "?close_config_menu@th105@@YAXXZ=0x0043CDD0",
   "??3@YAXPAX@Z=0x006898EA",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -26218,7 +26218,7 @@ symbol_base = "?refresh_selected_character@CMenuResult@th105@@AAEXXZ"
 rel32_targets = [
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "?load_texture@ResultTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
- "_get_scenario_name=0x0043BF80",
+ "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
  "?item_count@CFileList@th105@@QBEHXZ=0x004395E0",
  "@__security_check_cookie@4=0x00689D25",
 ]
@@ -29810,7 +29810,7 @@ rel32_targets = [
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
  "?assign@StringAssignCallGate@th105@@QAEXPBDI@Z=0x004021C0",
- "?battle_input_recording_format_marker@th105@@YAIXZ=0x0043AA40",
+ "?get_current_replay_header_code@th105@@YAHXZ=0x0043AA40",
  "?deserialize_fixed_slot_envelope@FixedSlotEnvelope@th105@@QAE_NPAUFileReader@2@@Z=0x0042B2F0",
  "?clear@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@QAEXXZ=0x0042C020",
  "?_Assign_n@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEXIABUFixedSlotEnvelope@th105@@@Z=0x0042C3F0",
@@ -30546,7 +30546,7 @@ notes = "Complete CMenuConnect normal destructor443C30/315 canonical exact with 
 address = "0x00443C30"
 symbol_base = "??1CMenuConnect@th105@@UAE@XZ"
 rel32_targets = ["?shutdown@ConnectProfileListView@th105@@QAEXXZ=0x0043A0A0", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??1CDesignBase@@UAE@XZ=0x00421890", "??3@YAXPAX@Z=0x006898EA", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90"]
-dir32_targets = ["__ehhandler$??1CMenuConnect@th105@@UAE@XZ=__ehhandler$??1CMenuConnectLifetime@th105@@UAE@XZ", "??_7CMenuConnect@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@@6B@=??_7CNumber@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_connect_profile_list@th105@@3UConnectProfileListView@1@A=_g_profile_name_list"]
+dir32_targets = ["__ehhandler$??1CMenuConnect@th105@@UAE@XZ=__ehhandler$??1CMenuConnectLifetime@th105@@UAE@XZ", "??_7CMenuConnect@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@@6B@=??_7CNumber@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_connect_profile_list@th105@@3UConnectProfileListView@1@A=?g_profile_ui_files@th105@@3VCProfileList@1@A"]
 
 [units.exact-first-wave-service-lifetime]
 kind = "linked_candidate"
@@ -31136,7 +31136,7 @@ rel32_targets = [
 address = "0x00466F40"
 symbol_base = "?update_background_runtime@BattleObjectManager@th105@@QAEXXZ"
 rel32_targets = [
- "?update_background_pattern@th105@@YAXH@Z=0x00660B30",
+ "?update_weather_emission@th105@@YAXH@Z=0x00660B30",
  "?update_background_entries@EventEffectStateData@th105@@QAEXXZ=0x00469B70",
  "__invalid_parameter_noinfo=0x0068A143",
  "?step_transition@BackgroundBase@th105@@QAEXXZ=0x004656A0",
@@ -33037,7 +33037,7 @@ notes = "Complete active result-menu policy with native checked containers and C
 [[units.exact-first-result-menu-active.functions]]
 address = "0x004472A0"
 symbol_base = "?update_active@CMenuResult@th105@@AAE_NXZ"
-rel32_targets = ["?update@GuideOverlay@th105@@QAEXXZ=0x0043F450", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "__invalid_parameter_noinfo=0x0068A143", "?refresh_selected_character@CMenuResult@th105@@AAEXXZ=0x00447080", "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140", "_prepare_result_match=0x0043B8F0", "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50", "??A?$deque@HV?$allocator@H@std@@@std@@QAEAAHI@Z=0x0042D1B0", "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80", "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90", "_prepare_scenario_match=0x0043AE90", "??2@YAPAXI@Z=0x00689DCB", "??0CProfileMenu@th105@@QAE@XZ=0x0044D4F0", "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0"]
+rel32_targets = ["?update@GuideOverlay@th105@@QAEXXZ=0x0043F450", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "__invalid_parameter_noinfo=0x0068A143", "?refresh_selected_character@CMenuResult@th105@@AAEXXZ=0x00447080", "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140", "?prepare_title_match_mode@th105@@YAXHH@Z=0x0043B8F0", "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50", "??A?$deque@HV?$allocator@H@std@@@std@@QAEAAHI@Z=0x0042D1B0", "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80", "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90", "?prepare_scenario_match@th105@@YAXH@Z=0x0043AE90", "??2@YAPAXI@Z=0x00689DCB", "??0CProfileMenu@th105@@QAE@XZ=0x0044D4F0", "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0"]
 
 [units.exact-first-background-set-transition]
 kind = "probe"
@@ -33163,7 +33163,7 @@ rel32_targets = [
   "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z=0x00408C40",
   "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
-  "?contains@ProfileNameList@th105@@QBE_NPBUMenuString@2@@Z=0x00439810",
+  "?contains@CFileList@th105@@QBE_NPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00439810",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_confirmation=0x0043F870",
   "_update_profile_message=0x0043F6E0",

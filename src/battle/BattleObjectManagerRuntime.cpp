@@ -117,7 +117,7 @@ DWORD WINAPI battle_object_manager_worker_proc(void *argument)
 
 namespace th105 {
 
-void __cdecl update_background_pattern(int background_id);
+void __cdecl update_weather_emission(int event);
 
 void BattleObjectManager::update_background_runtime()
 {
@@ -130,13 +130,13 @@ void BattleObjectManager::update_background_runtime()
         else
             effect_level = static_cast<unsigned char>(level);
         effect_level_delta = 0;
-        update_background_pattern(16);
+        update_weather_emission(16);
     } else {
         if (effect_level < 245)
             effect_level += 10;
         else
             effect_level = 255;
-        update_background_pattern(g_event_effect_state->current_event_id);
+        update_weather_emission(g_event_effect_state->current_event_id);
     }
 
     drift_e0 += 0.005f;

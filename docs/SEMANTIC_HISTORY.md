@@ -2636,3 +2636,20 @@ five alias rows are gone.
 
 Oracles: 243 affected units replay exact. In the game 14 functions change
 under LTCG.
+
+### Call sites use the real function names — 2026-12-19
+
+Nine callers declared a function or global under a local name that a
+link alias bound to the real one: `update_background_pattern`
+(`update_weather_emission`), `battle_input_recording_format_marker`
+(`get_current_replay_header_code`), the `extern "C"` names
+`close_config_menu`, `get_scenario_name` (`character_key_to_name`),
+`prepare_result_match` (`prepare_title_match_mode`),
+`prepare_scenario_match`, `reset_profile_menu_data`
+(`initialize_default_player_profiles`) and `g_profile_name_list`, which
+is `g_profile_ui_files`, the `CProfileList` whose `CFileList::contains`
+the profile create and rename screens call. They use the real
+declarations now; the relocation key at 0x006FD2C8 is the C++ name.
+
+Oracles: 35 affected units replay exact. In the game 10 functions change
+under LTCG.

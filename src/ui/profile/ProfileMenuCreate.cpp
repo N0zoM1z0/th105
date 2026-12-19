@@ -1,7 +1,8 @@
 #include "ProfileMenu.hpp"
+#include "ui/profile/ProfileUiInfrastructure.hpp"
+#include "ui/replay/FileList.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-extern "C" th105::ProfileNameList g_profile_name_list;
 extern "C" const char profile_name_empty[];
 extern "C" const char profile_file_extension[];
 extern "C" const char profile_copy_suffix[] = " \x82\xc9\x8f\xe3\x8f\x91\x82\xab\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
@@ -24,7 +25,7 @@ bool CProfileMenu::update_create()
             if (!(string_56c == profile_name_empty)) {
                 reinterpret_cast<MenuString *>(&string_550)->assign(
                     concatenate_profile_string(*reinterpret_cast<MenuString *>(&string_56c), profile_file_extension));
-                if (g_profile_name_list.contains(reinterpret_cast<MenuString *>(&string_550))) {
+                if (g_profile_ui_files.contains(&string_550)) {
                     reinterpret_cast<MenuString *>(&string_588)->assign(
                         concatenate_profile_string(*reinterpret_cast<MenuString *>(&string_56c), profile_copy_suffix));
                     show_profile_message(string_588.c_str(), 0);
