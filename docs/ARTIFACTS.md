@@ -18,7 +18,10 @@ comparison. Keep SDK and third-party import libraries used as link inputs.
 The native launcher uses `build/game-link/application/th105-game.exe` without
 reading the `application/obj/` cache. Regenerate that cache with
 `scripts/repo-python scripts/probe-game-link.py` if a fixture needs the objects.
-Keep the production map and logs with the EXE. For runtime evidence, keep the
+Keep the production map and logs with the EXE. `build/semantic/base.exe`
+is the relocatable relink that `scripts/semantic/check_same_code.sh`
+compares against; `build/semantic/tmp/` and `build/semantic/layout/` are
+scratch for the folding tools and can be deleted. For runtime evidence, keep the
 launch hash, input log and captures rather than duplicate staged EXEs. Preserve
 original DATs and saves; the Linux-local DATs under `build/game-link/local-data/`
 avoid the WSL archive slowdown described in [Native runtime](NATIVE_RUNTIME.md).

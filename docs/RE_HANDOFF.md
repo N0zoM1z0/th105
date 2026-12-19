@@ -33,6 +33,23 @@ compile log, and link log in `build/game-link/application/`. See
 
 ## Where to pick up
 
+- **Semantic readability (current phase, branch `semantic-readable`):**
+  replace `*View` overlays and link bindings with the real owners while
+  every exact unit stays byte-identical. Method, tools and the per-batch
+  checks are in [semantic reconstruction](SEMANTIC_RECONSTRUCTION.md); what
+  is done and what is open is in the [semantic index](SEMANTIC_INDEX.md),
+  batch by batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md). All
+  fighter and character-object roots are folded into their classes except
+  the ones the index lists as open; the remaining views are battle,
+  network, UI and input overlays. Before the first batch, build the game
+  once and copy `build/game-link/variants/reloc/th105-game.exe` to
+  `build/semantic/base.exe` (the relocatable relink is
+  `scripts/repo-python scripts/probe-game-link.py --variant reloc
+  --relocatable`); `scripts/semantic/check_same_code.sh` compares against
+  it. Pass the branch point, `git merge-base main semantic-readable`, to
+  `scripts/semantic/gate.sh` when an edit leaves anchored source pins
+  stale. The translation-unit merge waits
+  until the views are gone.
 - **Runtime:** every mode has been played, including a story ending and
   spectating. Playing one replay in both executables, or a native-host vs
   original-client network match with patch data, is the strongest gameplay
@@ -56,7 +73,7 @@ compile log, and link log in `build/game-link/application/`. See
   - `scripts/repo-python scripts/audit-link-aliases.py` checks the ABI of all
     `/ALTERNATENAME` bindings and `extern "C"` declarations (needs
     `llvm-undname`). It also resolves both sides of every binding to a
-    target address and fails on a mismatch; all 1,597 agree. A symbol gets
+    target address and fails on a mismatch; all of them agree. A symbol gets
     its address from a unit's `symbol_base`, from the unit REL32 tables
     (resolved like `compare-function.py`: decorated name, `Class_method`,
     then the bare method only for units that name the class), from

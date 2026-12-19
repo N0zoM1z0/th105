@@ -18,7 +18,8 @@ evidence only. Accepted batches are recorded in
 The report is a work selector, not a completion metric. Baseline at the
 start of the phase (2026-12-17): 90,567 offset-suffixed and 26,713 anonymous
 member uses, 4,781 `*View` overlay uses (533 types), 1,254 address-named
-uses, 251 raw byte-offset accesses and 1,597 link bindings.
+uses, 251 raw byte-offset accesses and 1,597 link bindings. Run the report
+for the current figures.
 
 Start each batch from one question about one owner: who owns this storage,
 what state transition a field takes part in, which values form one protocol,
@@ -29,8 +30,8 @@ it reaches another manager. Priorities, in order:
    global means the sources do not yet say that two names are one object.
    Rename the alias onto its owner, or give the view its real owner type.
 2. **Overlay views.** Replace a `*View` by its real owner type once the
-   owner is established. Most views are per-file partial layouts of the
-   fighter object (`Character`, `CharacterEx` and the roster classes).
+   owner is established. The fighter and character-object views are folded;
+   most remaining views overlay battle, network, UI and input owners.
 3. **Address-named identifiers.** Rename when producers and consumers support a
    role; keep the address in a declaration comment.
 4. **Offset-named members.** One owner and field family at a time.
@@ -81,10 +82,65 @@ functions) is not scanned; use IDA `get_xrefs_to` after
 - `scripts/verify-exact-units.py --units FILE --jobs 12` replays the listed
   units in parallel; `--all --jobs 12` replays every accepted function in
   about five minutes.
+- `scripts/semantic/fold_view.py SOURCE VIEW OWNER [--dry-run]` turns a
+  view's methods in SOURCE into methods of OWNER (a roster fighter or
+  object class, `Character`, `CharacterEx`, or a global base such as
+  `AnimationObject`). It maps view members onto the owner's by offset from
+  the compiler's `/d1reportSingleClassLayout` report (expanding
+  `attack_state` and `previous_input`, arrays included), renames virtual
+  slots and bound helpers, rewrites calls through peer pointers, `+4`
+  helpers and accessors, updates the unit's manifest block and the link
+  bindings, and deletes the view. It stops, writing nothing, on a member or
+  helper it cannot resolve; `--dry-run` lists those. `fold_one.sh OWNER VIEW
+  [SOURCE]` runs it and replays the folded unit.
+- `scripts/semantic/old_new_diff.sh SOURCE OLD_SYMBOL NEW_SYMBOL` compiles
+  HEAD's and the working copy of a source and diffs one function. HEAD's
+  view version was exact, so the diff is the defect.
+- `scripts/semantic/drop_dead_views.py [--dry-run]` deletes view classes no
+  source line uses any more, with their checks and bindings.
+- `scripts/semantic/gate.sh [PIN_BASE]` is the pre-commit gate: tracking,
+  binding audit with no warnings, vtable audit, basic CI.
+
+### Folding notes
+
+- A fold is a layout change: the folded root compiles against the owner's
+  declarations, so every type the view declared differently is tested. When
+  the unit fails, diff it with `old_new_diff.sh` and fix the owner's type
+  where the view had it right (signedness of `facing`, `draw_layer`, the
+  input counters and `hit_stop` were all found this way), not the fold.
+- x87 operand order and register allocation in a large root react to types
+  and call signatures anywhere in the function. A swapped `fld`/`fadd` pair
+  is usually a type difference elsewhere; find it by trying the differing
+  field types one at a time.
+- A helper both fighters and objects call belongs on a shared base
+  (`AnimationObject`, `AnimationObjectBase`, `AttackObject`,
+  `Environment`). A callee that ignores `this` but whose callers load `ecx`
+  is a member of the class at that offset, not a free `__stdcall` function.
+- Where callers disagree on a byte versus an `int` result or parameter for
+  one address, the original had two declarations folded by identical-code
+  folding; declare the second on the class that uses it and bind it (see
+  Komachi's `has_crossed_stage_surface_while_descending`).
+- Several headers use CRLF line endings; edit them with byte-exact Python,
+  not `sed` patterns anchored at `$`.
+- When two sources share one view, fold the first, restore the view header
+  from HEAD, fold the second, and remap its unit's rel32 names from HEAD's
+  bindings. Retargeted bindings to a virtual override need the `UAE` suffix
+  by hand.
 
 ## Acceptance
 
-Verification is tiered so that small batches stay cheap.
+Verification is tiered so that small batches stay cheap. A folding or
+retyping batch runs, in order:
+
+    scripts/semantic/check_same_code.sh
+    scripts/repo-python scripts/semantic/replay_changed.py
+    scripts/semantic/gate.sh
+
+then copies the relocatable relink over `build/semantic/base.exe` after the
+commit. In the game link, a folded root and the helpers it now calls
+directly may change through LTCG (custom conventions, inlining); that is
+expected when their exact units replay exact. Any other changed body is a
+defect.
 
 **Every batch:** replay only the units the working-tree change can reach.
 

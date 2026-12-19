@@ -3,23 +3,30 @@
 
 usage: scripts/repo-python scripts/semantic/fold_view.py FILE VIEW OWNER [--dry-run]
 
-OWNER is `Character` or a roster class (`Komachi`, ...). The compiler's
-layout reports (/d1reportSingleClassLayout) give every view member's offset
-and the owner's member at that offset, with `attack_state` and
-`previous_input` expanded; the vftables give the owner's name for each view
-slot. The script then
+OWNER is `Character`, `CharacterEx`, a roster fighter or object class
+(`Komachi`, `KomachiObject`, ...) or a global base (`AnimationObject`,
+`AttackObject`, ...). The view may be declared in FILE, its namesake header
+or a header FILE includes. The compiler's layout reports
+(/d1reportSingleClassLayout) give every view member's offset and the
+owner's member at that offset, with `attack_state` and `previous_input`
+expanded and array members resolved to elements; the vftables give the
+owner's name for each view slot. The script then
 
 - renames the view's members, virtual slots and bound helpers inside the
-  view's method bodies to the owner's names,
-- defines the view's methods on OWNER and deletes the view class and its
-  offset checks,
-- rewrites the file's exact-unit keys to `OWNER_method` and drops the view's
-  link bindings.
+  view's method bodies and macros to the owner's names,
+- maps fields read through peer pointers onto the class each pointer really
+  points to, retypes peer-view locals, and rewrites calls through peers,
+  through helper views at +4, through accessors computed from `this` and
+  through byte offsets on a typed owner pointer,
+- defines the view's methods on OWNER, declares them in OWNER's header and
+  deletes the view class and its offset checks,
+- rewrites the unit's keys and rel32 names and the view's link bindings.
 
 It stops before writing when a used member has no owner member at its
-offset, when a helper is bound to something other than an owner method, or
-when a method body declares a local with a member's name. Compile and
-replay afterwards: the layout match does not check member types.
+offset, when a helper is bound to something it cannot place, or when a
+method body declares a local with a member's name. Compile and replay
+afterwards: the layout match does not check member types, and the
+remaining manual cases are listed in docs/SEMANTIC_RECONSTRUCTION.md.
 """
 from __future__ import annotations
 
