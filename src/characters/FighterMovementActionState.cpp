@@ -1,38 +1,15 @@
 #include "battle/collision/Collision.hpp"
 #include <stddef.h>
+#include "characters/CharacterEx.hpp"
 
 namespace th105 {
 
-struct FighterMovementActionStateView {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void set_action(int action);
-
-    unsigned char reserved_004[0x100];
-    signed char facing;
-    unsigned char reserved_105[0x37];
-    unsigned short current_action;
-    unsigned char reserved_13e[0x341];
-    unsigned char repeat_47f;
-    unsigned char repeat_480;
-    unsigned char reserved_481[0x233];
-    int input_horizontal;
-    int input_vertical;
-
-    void update_movement_action_state();
-};
-
-typedef char CheckFacing[(offsetof(FighterMovementActionStateView, facing) == 0x104) ? 1 : -1];
-typedef char CheckState[(offsetof(FighterMovementActionStateView, current_action) == 0x13c) ? 1 : -1];
-typedef char CheckRepeat[(offsetof(FighterMovementActionStateView, repeat_47f) == 0x47f) ? 1 : -1];
-typedef char CheckField6b4[(offsetof(FighterMovementActionStateView, input_horizontal) == 0x6b4) ? 1 : -1];
-
-void FighterMovementActionStateView::update_movement_action_state()
+void Character::update_movement_action_state()
 {
     Character *fighter = reinterpret_cast<Character *>(this);
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
-        repeat_47f = 0;
-        repeat_480 = 0;
+        byte_47f = 0;
+        byte_480 = 0;
     }
 
     if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))

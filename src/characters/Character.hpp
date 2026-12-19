@@ -122,7 +122,8 @@ public:
     unsigned char reserved_656[2];
     ICharacterObjectManager *object_manager;
     std::deque<PatGroup> groups_65c;
-    unsigned render_countdown;
+    // Frames the render history keeps recording; at or below zero it drains.
+    int render_countdown;
     FighterPhaseRenderState phase_674;
     unsigned char field_688;
     unsigned char unknown_689[3];

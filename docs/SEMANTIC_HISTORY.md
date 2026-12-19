@@ -2074,3 +2074,16 @@ own), so the copies keep their names until the unit is rebuilt on the
 production sources.
 
 Oracles: 12 affected units replay exact; the game's code is unchanged.
+
+### Fighter movement, render and facing views — 2026-12-19
+
+`FighterMovementActionStateView` and `FighterRenderView` fold into
+`Character` (`update_movement_action_state`, 0x0045AF60, and `render`).
+The render history countdown at +0x670 is tested with a signed jump
+(`countdown <= 0`), so `Character::render_countdown` is an `int`, as the
+view had it. The facing update 0x0045E070 (`update_fighter_facing_from_other_x`)
+now reads the fighter and its opponent through `Character`; its view
+existed because, earlier, the growing `Character` type made VC8 hoist the
+opponent load, which no longer happens.
+
+Oracles: 339 affected units replay exact; the game's code is unchanged.

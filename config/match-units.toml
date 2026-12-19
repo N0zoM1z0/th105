@@ -17280,7 +17280,7 @@ notes = "Current shared Fighter primary-vtable +0x48 movement/action-state updat
 
 [[units.gpt-web-fighter-movement-action-state.functions]]
 address = "0x0045AF60"
-symbol_base = "?update_movement_action_state@FighterMovementActionStateView@th105@@QAEXXZ"
+symbol_base = "Character_update_movement_action_state"
 rel32_targets = [
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
@@ -28490,7 +28490,7 @@ notes = "Exact 570-byte shared roster render transform/history virtual. Const re
 
 [[units.exact-first-fighter-render.functions]]
 address = "0x0045E6E0"
-symbol_base = "?render@FighterRenderView@th105@@QAEXXZ"
+symbol_base = "Character_prepare_render_transform"
 rel32_targets = [
  "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
  "?scale_x@CSpriteEx@@QAEXM@Z=0x004074A0",

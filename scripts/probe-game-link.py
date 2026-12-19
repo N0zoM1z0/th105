@@ -931,12 +931,8 @@ LINK_ALIASES = (
      '?previous_sequence_frame@AnimationSequenceObjectView@th105@@UAEHXZ'),  # 0x0045C1F0
     ('?load_wave_handle@OpaqueWaveHandleService@th105@@QAEPAIPAIPBD@Z',
      '?load_wave@WaveServiceLifetime@th105@@QAE?AUWaveLoadResult@2@PBD@Z'),  # 0x00401AF0
-    ('?prepare_render_transform@Character@th105@@UAEXXZ',
-     '?render@FighterRenderView@th105@@QAEXXZ'),  # 0x0045E6E0
     ('?initialize_battle_state@Character@th105@@UAEXXZ',
      '?initialize_fighter_battle_state@Character@th105@@QAEXXZ'),  # 0x00460200
-    ('?update_movement_action_state@Character@th105@@UAEXXZ',
-     '?update_movement_action_state@FighterMovementActionStateView@th105@@QAEXXZ'),  # 0x0045AF60
     ('?unknown_menu_method@CMenuResult@th105@@UAEXXZ',
      '?unknown_menu_method@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60
     ('?on_scene_exit@Ending@th105@@UAEXH@Z',
