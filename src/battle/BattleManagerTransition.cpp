@@ -1,15 +1,10 @@
 #include "BattleManagerVirtuals.hpp"
 #include "battle/info/InfoManager.hpp"
-#include "battle/info/InfoManager.hpp"
+#include "ui/menu/MenuContinueEnd.hpp"
 
 #include <new>
 
 namespace th105 {
-
-struct CMenuEndDispatchView {
-    unsigned char observed_extent[0x44];
-    explicit CMenuEndDispatchView(CBattleManager *owner);
-};
 
 void __cdecl install_menu_object(void *object);
 void __fastcall reset_fighter_round_counters(Character *fighter);
@@ -48,7 +43,7 @@ void CBattleManager::enter_battle_phase(int phase)
         begin_win_quote();
         break;
     case 6:
-        install_menu_object(new CMenuEndDispatchView(this));
+        install_menu_object(new CMenuEnd(this));
         break;
     }
 

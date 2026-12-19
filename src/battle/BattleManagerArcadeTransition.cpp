@@ -1,15 +1,10 @@
 #include "BattleManagerArcade.hpp"
 #include "battle/info/InfoManager.hpp"
-#include "battle/info/InfoManager.hpp"
+#include "ui/menu/MenuContinueEnd.hpp"
 
 #include <new>
 
 namespace th105 {
-
-struct CMenuEndArcadeDispatchView {
-    unsigned char observed_extent[0x44];
-    explicit CMenuEndArcadeDispatchView(CBattleManager *owner);
-};
 
 void __cdecl install_menu_object(void *object);
 extern unsigned char g_round_counter;
@@ -30,7 +25,7 @@ void CBattleManagerArcade::enter_battle_phase(int phase)
         }
         break;
     case 6:
-        install_menu_object(new CMenuEndArcadeDispatchView(this));
+        install_menu_object(new CMenuEnd(this));
         break;
     default:
         CBattleManager::enter_battle_phase(phase);

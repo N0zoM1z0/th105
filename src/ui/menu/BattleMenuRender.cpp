@@ -27,7 +27,7 @@ void CMenuPractice::render()
 
     ::CDesignObjectBase *&y_source = groups[1][0];
     ::CDesignObjectBase *&x_source = groups[1][0];
-    int row = settings->category_value[1];
+    int row = settings->options[1];
     weather_tile.render(x_source->position_x + 18.0f, y_source->position_y, 0, row);
 
     guide.render();

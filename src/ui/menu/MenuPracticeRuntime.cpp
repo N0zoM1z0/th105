@@ -29,14 +29,14 @@ void CMenuPractice::configure_subcursor(int category)
                 &cursor,
                 g_active_menu_input,
                 static_cast<int>(groups[category].size()));
-            cursor.selection = settings->category_value[category];
+            cursor.selection = settings->options[category];
         } else {
             bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 1);
         }
         break;
     case 1:
         bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 15);
-        cursor.selection = settings->category_value[1];
+        cursor.selection = settings->options[1];
         break;
     }
 }

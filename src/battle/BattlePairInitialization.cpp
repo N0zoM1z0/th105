@@ -61,7 +61,7 @@ void CBattleManagerBase::initialize_fighter_pair()
     g_weather_timer = static_cast<short>(zero);
     set_weather(16, 1);
 
-    g_pair_input_state->reset();
+    g_practice_settings->reset();
 
     scene_result = zero;
     enter_battle_phase(zero);

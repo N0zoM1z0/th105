@@ -1,9 +1,9 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 
 namespace th105 {
 
 struct BattleInputGate;
-extern BattleInputGate *g_battle_input_gate;
 
 int __cdecl selector_random_roll(int limit);
 
@@ -31,9 +31,7 @@ void __fastcall update_common_fighter_state_window(void *raw_fighter)
         return;
     }
     if (fighter->input_binding == 0 && fighter->fighter_category == 3) {
-        switch (*reinterpret_cast<int *>(
-            reinterpret_cast<unsigned char *>(g_battle_input_gate) +
-            0x28)) {
+        switch (g_practice_settings->recovery) {
         case 0:
             fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);

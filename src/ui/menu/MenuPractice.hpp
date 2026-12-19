@@ -8,26 +8,19 @@
 #include "ui/design/UiPrimitives.hpp"
 #include "ui/design/Tile.hpp"
 
+#include "battle/SharedBattleRuntime.hpp"
 #include <vector>
 
 namespace th105 {
 
-struct PracticeBattleSettingsView {
-    unsigned char unknown_000[0x0c];
-    int category_value[8];
-};
-
-struct PracticeOwnerView {
-    unsigned char unknown_000[0x84];
-    int menu_state;
-};
+struct CBattleManagerBase;
 
 // Current RTTI owns a 0x288 CMenuPractice.  Constructor/destructor xrefs and
 // the already exact render close every member boundary below.  Keep this as
 // the shared source layout instead of reintroducing offset-only facades.
 class CMenuPractice : public Menu {
 public:
-    explicit CMenuPractice(PracticeOwnerView *owner);
+    explicit CMenuPractice(CBattleManagerBase *owner);
     virtual ~CMenuPractice();
     virtual bool update();
     virtual void render();
@@ -40,7 +33,7 @@ public:
             reinterpret_cast<unsigned char *>(this) + offset);
     }
 
-    PracticeBattleSettingsView *settings;
+    PracticeSettings *settings;
     GuideOverlay guide;
     unsigned char field_0b0;
     unsigned char reserved_0b1[3];
@@ -51,7 +44,7 @@ public:
     ::CDesignObjectBase *category_items[10];
     std::vector<::CDesignObjectBase *> groups[10];
     MenuCursorState cursors[2];
-    PracticeOwnerView *owner_284;
+    CBattleManagerBase *owner_284;
 };
 
 typedef char CMenuPractice_vector_size_must_be_0x10[

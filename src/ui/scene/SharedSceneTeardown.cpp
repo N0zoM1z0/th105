@@ -15,7 +15,7 @@ void __cdecl destroy_shared_battle_runtime()
     destroy_scene_managers();
     g_event_effect_state->prepare_shutdown();
     g_battle_effect_pool->clear_effects_and_resources();
-    operator delete(g_pair_input_state);
+    operator delete(g_practice_settings);
     delete g_battle_effect_pool;
     delete g_event_effect_state;
     delete g_battle_object_manager;

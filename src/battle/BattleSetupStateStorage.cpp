@@ -11,7 +11,7 @@ struct InfoManager;
 
 BattleCamera g_battle_camera;
 FighterPhaseContext *g_fighter_phase_context;
-PairInputState *g_pair_input_state;
+PracticeSettings *g_practice_settings;
 CEffectManager<EffectObject> *g_battle_effect_pool;
 std::map<unsigned int, unsigned short> g_info_effect_lookup_map;
 BattleObjectManager *g_battle_object_manager;

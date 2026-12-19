@@ -3,37 +3,34 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/PairEmbeddedMode.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 
 namespace th105 {
 struct CNetworkBase;
 CNetworkBase *get_network_session();
-struct LocalPracticeSettingsView {
-    int unknown_00,restore,mode_lock;
-};
 
 extern short g_weather_timer;
 extern int g_weather;
 
-void BattleInputGate::update_local_practice_battle_controls_427190()
+void PracticeSettings::handle_function_keys()
 {
     if(get_network_session())return;
-    LocalPracticeSettingsView *settings=reinterpret_cast<LocalPracticeSettingsView *>(this);
     if(get_game_mode()==GAME_MODE_VS_PLAYER || get_game_mode()==GAME_MODE_NETWORK_SERVER) {
         if(is_menu_initial_press(65,0,0,0)) {
-            settings->mode_lock=0;
+            weather_locked=0;
             g_weather_timer=0;
-            reinterpret_cast<Environment *>(this)->set_weather(16,1);
+            set_weather(16,1);
         }
         if(is_menu_initial_press(64,0,0,0)) {
-            settings->mode_lock=1;
-            reinterpret_cast<Environment *>(this)->set_weather((g_weather+13)%14,1);
+            weather_locked=1;
+            set_weather((g_weather+13)%14,1);
         }
         if(is_menu_initial_press(63,0,0,0)) {
-            settings->mode_lock=1;
-            reinterpret_cast<Environment *>(this)->set_weather((g_weather+1)%14,1);
+            weather_locked=1;
+            set_weather((g_weather+1)%14,1);
         }
         if(is_menu_initial_press(59,0,0,0))
-            settings->restore=(settings->restore+1)%2;
+            restore=(restore+1)%2;
     }
     if(get_game_mode()==GAME_MODE_VS_PLAYER ||
        get_game_mode()==GAME_MODE_NETWORK_SERVER ||

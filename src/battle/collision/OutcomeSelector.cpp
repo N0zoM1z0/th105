@@ -1,9 +1,9 @@
 #include "Collision.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 
 namespace th105 {
 
 struct BattleInputGate;
-extern BattleInputGate *g_battle_input_gate;
 extern int g_battle_difficulty;
 
 int __cdecl selector_random_roll(int limit);
@@ -28,9 +28,9 @@ int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
     if (static_cast<unsigned char>(is_state_13c_in_96_c7(this)) != 0) {
         if (input_binding == 0) {
             if (fighter_category == 3) {
-                if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 2) {
+                if (g_practice_settings->guard_policy == 2) {
                     input_vertical = 0;
-                } else if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 3) {
+                } else if (g_practice_settings->guard_policy == 3) {
                     input_vertical = 1;
                 } else if ((frame_flags & 2) == 0) {
                     input_vertical = 1;
@@ -49,7 +49,7 @@ int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
             if (fighter_category == 3) {
                 input_vertical = 0;
                 input_horizontal = 0;
-                ready = reinterpret_cast<int *>(g_battle_input_gate)[3] > 0;
+                ready = g_practice_settings->guard > 0;
             } else {
                 switch (g_battle_difficulty) {
                 case 0:
@@ -75,9 +75,9 @@ int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
                     input_horizontal = 1;
                 }
                 if (fighter_category == 3) {
-                    if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 2) {
+                    if (g_practice_settings->guard_policy == 2) {
                         input_vertical = 0;
-                    } else if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 3) {
+                    } else if (g_practice_settings->guard_policy == 3) {
                         input_vertical = 1;
                     } else if ((frame_flags & 2) == 0) {
                         input_vertical = 1;

@@ -17,7 +17,7 @@ void __cdecl initialize_shared_battle_runtime()
     g_battle_object_manager = new BattleObjectManager;
     g_event_effect_state = new EventEffectStateData;
     g_battle_effect_pool = new CEffectManager<EffectObject>;
-    g_pair_input_state = new PairInputState;
+    g_practice_settings = new PracticeSettings;
 
     g_battle_effect_pool->load_effect_resource_and_preallocate(
         "data/effect/effect.pat", 256);

@@ -7,27 +7,16 @@
 #include "battle/scenario/ScenarioTransition.hpp"
 #include "battle/info/InfoManager.hpp"
 
+#include "ui/menu/MenuContinueEnd.hpp"
 #include <new>
 
 namespace th105 {
 
-struct FighterTransitionView {
-    void reset_transition_counters();
-};
-
-struct ContinueMenu {
-    unsigned char storage_00[0x40];
-    explicit ContinueMenu(CBattleManagerBase *manager);
-};
-
-struct EndMenu {
-    unsigned char storage_00[0x44];
-    explicit EndMenu(CBattleManagerBase *manager);
-};
+void __fastcall reset_fighter_round_counters(Character *fighter);
 
 extern unsigned char g_battle_stage;
 unsigned char __cdecl start_async_engine_scene_load(int scene);
-void __cdecl install_menu_object_thunk(void *object);
+void __cdecl install_menu_object(void *object);
 
 void CBattleManagerStory::enter_battle_phase(int phase)
 {
@@ -41,10 +30,8 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         fighters[0]->attack_state.round_damage = 0;
         break;
     case 1:
-        reinterpret_cast<FighterTransitionView *>(fighters[0])
-            ->reset_transition_counters();
-        reinterpret_cast<FighterTransitionView *>(fighters[1])
-            ->reset_transition_counters();
+        reset_fighter_round_counters(fighters[0]);
+        reset_fighter_round_counters(fighters[1]);
         info_manager->publish_transition_effect(13);
         info_manager->publish_transition_effect_at(480.0f);
         break;
@@ -98,9 +85,9 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         break;
     case 6:
         if (remaining_continues > 0) {
-            install_menu_object_thunk(new ContinueMenu(this));
+            install_menu_object(new CMenuContinue(this));
         } else {
-            install_menu_object_thunk(new EndMenu(this));
+            install_menu_object(new CMenuEnd(this));
         }
         break;
     }

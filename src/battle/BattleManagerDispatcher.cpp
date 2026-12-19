@@ -3,6 +3,8 @@
 #include "BattleController.hpp"
 #include "GameMode.hpp"
 #include "ui/select/UiSelectionState.hpp"
+#include "ui/menu/BattleMenu.hpp"
+#include "ui/menu/MenuPractice.hpp"
 
 #include <new>
 
@@ -10,16 +12,6 @@ namespace th105 {
 
 struct CNetworkBase;
 CNetworkBase *get_network_session();
-
-struct CMenuBattleDispatchView {
-    unsigned char storage_00[0x78];
-    explicit CMenuBattleDispatchView(CBattleManager *owner);
-};
-
-struct CMenuPracticeDispatchView {
-    unsigned char storage_00[0x288];
-    explicit CMenuPracticeDispatchView(CBattleManager *owner);
-};
 
 void __cdecl install_menu_object(void *object);
 int CBattleManager::update_frame()
@@ -39,9 +31,9 @@ int CBattleManager::update_frame()
 
         void *menu;
         if (get_game_mode() == GAME_MODE_PRACTICE)
-            menu = new CMenuPracticeDispatchView(this);
+            menu = new CMenuPractice(this);
         else
-            menu = new CMenuBattleDispatchView(this);
+            menu = new CMenuBattle(this);
         install_menu_object(menu);
         return 0;
     }

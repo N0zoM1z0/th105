@@ -2,25 +2,17 @@
 #include "battle/BattleManagerBase.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/PairEmbeddedMode.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 #include "input/InputSelection.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 
 namespace th105 {
 bool __fastcall is_state_13c_below_32(void *);
 
-struct PracticeBattlePolicyView {
-    int unknown_00,restore,mode_lock,guard;
-    int mode_10,spirit_14,input,unknown_1c,guard_policy;
-    void update_428260();
-};
-struct PracticePlayerSlotView {
-    void select_deck(unsigned char source);
-};
-extern PracticeBattlePolicyView *g_battle_input_gate;
 extern short g_weather_timer;
 extern int g_weather;
 
-void PracticeBattlePolicyView::update_428260()
+void PracticeSettings::apply_to_fighters()
 {
     Character *fighters[2] = {
         g_scene_renderer->fighters[0],
@@ -50,35 +42,35 @@ void PracticeBattlePolicyView::update_428260()
         }
         if(is_state_13c_below_32(fighters[1])) {
             fighters[1]->attack_state.health=fighters[1]->attack_state.max_health;
-            int spirit=g_battle_input_gate->spirit_14*1000/5;
+            int spirit=g_practice_settings->dummy_spirit*1000/5;
             if(fighters[1]->spirit<spirit)spirit=fighters[1]->spirit;
             fighters[1]->spirit=static_cast<short>(spirit);
             fighters[1]->max_spirit=1000;
             fighters[1]->orb_repair=0;
         }
         int mode;
-        if(mode_10!=0) {
-            mode=mode_10-1;
+        if(weather!=0) {
+            mode=weather-1;
             g_weather_timer=999;
         } else {
             mode=16;
             g_weather_timer=0;
         }
         if(mode!=g_weather)
-            reinterpret_cast<Environment *>(this)->set_weather(mode,1);
-        if(input==3) {
+            set_weather(mode,1);
+        if(dummy_stance==3) {
             if(fighters[1]->input_binding==0) {
                 rebind_selected_input(1,1);
                 if(get_selected_input(1)) {
-                    reinterpret_cast<PracticePlayerSlotView *>(get_player_slot_record(1))
-                        ->select_deck(static_cast<unsigned char>(get_selected_input_source(1)));
+                    get_player_slot_record(1)->select_deck(
+                        static_cast<signed char>(get_selected_input_source(1)));
                     fighters[1]->input_binding=&get_player_slot_record(1)->input_link;
                 }
             }
         } else fighters[1]->input_binding=0;
         return;
     }
-    if(mode_lock!=0)g_weather_timer=999;
+    if(weather_locked!=0)g_weather_timer=999;
     if(restore==1) {
         for(int i=0;i<2;++i) {
             Character *fighter=fighters[i];

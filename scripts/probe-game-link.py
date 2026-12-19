@@ -840,16 +840,6 @@ LINK_ALIASES = (
      '?dispatch_wave_handle@WaveServiceLifetime@th105@@QAEXI@Z'),  # 0x00401D50
     ('?get_network_session_for_control_collect@th105@@YAPAUCNetworkBase@1@XZ',
      '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
-    ('?select_deck@PracticePlayerSlotView@th105@@QAEXE@Z',
-     '?select_deck@PlayerSlotRecord@th105@@QAEXC@Z'),  # 0x004313B0; slot byte
-    ('?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A',
-     '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
-    ('?g_battle_input_gate@th105@@3PAUPresentationInputView@1@A',
-     '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
-    ('?g_battle_input_gate@th105@@3PAUPracticeBattlePolicyView@1@A',
-     '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
-    ('?update_428260@PresentationInputView@th105@@QAEXXZ',
-     '?update_428260@PracticeBattlePolicyView@th105@@QAEXXZ'),  # 0x00428260
     ('?configure_session_input@BattleInputGate@th105@@QAEXCH@Z',
      '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0; low byte
     ('?poll_synchronized_input@BattleInputGate@th105@@QAEEXZ',
@@ -858,34 +848,14 @@ LINK_ALIASES = (
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
     ('?push_back@ShortDeque8@th105@@QAEPAFPBF@Z',
      '?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z'),  # 0x0042AA90; return unused
-    ('?reset_transition_counters@FighterTransitionView@th105@@QAEXXZ',
-     '?reset_fighter_round_counters@th105@@YIXPAVCharacter@1@@Z'),  # 0x0045F610
     ('?add_clamped_counts@PhaseTallyView@th105@@QAEXHHH@Z',
      '?add_nonnegative@ScenarioResultResource@th105@@QAEXHHH@Z'),  # 0x004547E0
     ('?consume_transition_code@ScenarioTransitionView@th105@@QAEHXZ',
      '?consume_transition_code@ScenarioTransitionConsumeView@th105@@QAEHXZ'),  # 0x0045A360
-    ('?install_menu_object_thunk@th105@@YAXPAX@Z',
-     '?install_menu_object@th105@@YAXPAX@Z'),  # 0x0043B0F0
-    ('??0CMenuBattleDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
-     '??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z'),  # 0x00440B50
-    ('??0SceneExitTransition@th105@@QAE@PAUCBattleManagerBase@1@@Z',
-     '??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z'),  # 0x00440B50
-    ('??0CMenuPracticeDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
-     '??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z'),  # 0x00446170
-    ('??0CMenuEndDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
-     '??0CMenuEnd@th105@@QAE@PAX@Z'),  # 0x00445100
-    ('??0CMenuEndArcadeDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
-     '??0CMenuEnd@th105@@QAE@PAX@Z'),  # 0x00445100
-    ('??0EndMenu@th105@@QAE@PAUCBattleManagerBase@1@@Z',
-     '??0CMenuEnd@th105@@QAE@PAX@Z'),  # 0x00445100
-    ('??0ContinueMenu@th105@@QAE@PAUCBattleManagerBase@1@@Z',
-     '??0CMenuContinue@th105@@QAE@PAX@Z'),  # 0x00444E80
     ('?message_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_message'),  # 0x0043F6E0
     ('?confirmation_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_confirmation'),  # 0x0043F870
     ('?hide_profile_message_43f8d0@CMenuEnd@th105@@AAEXXZ',
      '?hide_profile_message@th105@@YAXXZ'),  # 0x0043F8D0; receiver unused
-    ('?g_practice_settings@th105@@3PAUPracticeBattleSettingsView@1@A',
-     '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
     ('?g_player2_input_storage@th105@@3PAEA',
      '?g_replay_storage_lifetime@th105@@3UReplayStorageLifetime@1@A'),  # 0x006FBDD0
     ('?g_network_session@th105@@3PAUNetworkReplayNamesView@1@A',

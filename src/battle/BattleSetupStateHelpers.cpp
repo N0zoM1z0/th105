@@ -220,21 +220,21 @@ void BattleCamera::reset_tracking(
     follow_target();
 }
 
-void PairInputState::reset()
+void PracticeSettings::reset()
 {
     flag_2c = 0;
     flag_2e = 0;
-    value_04 = 0;
-    value_08 = 0;
-    value_0c = 0;
-    value_10 = 0;
-    value_18 = 0;
+    restore = 0;
+    weather_locked = 0;
+    guard = 0;
+    weather = 0;
+    dummy_stance = 0;
     enabled = 1;
-    value_14 = 5;
-    value_1c = 3;
-    value_20 = 1;
-    value_24 = 1;
-    value_28 = 3;
+    dummy_spirit = 5;
+    dummy_movement = 3;
+    guard_policy = 1;
+    counter_hit = 1;
+    recovery = 3;
 }
 
 unsigned char FighterPhaseContext::finish_fighter_slot_setup(int slot)

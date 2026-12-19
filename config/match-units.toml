@@ -827,7 +827,7 @@ rel32_targets = [
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "operator_new=0x00689DCB",
-  "??0SceneExitTransition@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
+  "??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?poll_synchronized_input@BattleInputGate@th105@@QAEEXZ=0x004712B0",
@@ -889,9 +889,9 @@ rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "operator_new=0x00689DCB",
-  "??0SceneExitTransition@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
+  "??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
-  "?update_local_practice_battle_controls_427190@BattleInputGate@th105@@QAEXXZ=0x00428070",
+  "?handle_function_keys@PracticeSettings@th105@@QAEXXZ=0x00428070",
   "?collect_battle_control_bits_42a560@BattleInputGate@th105@@QAEXXZ=0x0042B460",
   "?clear_fighter_attack_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046AFF0",
   "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
@@ -928,7 +928,7 @@ rel32_targets = [
   "_memset=0x0068A440",
   "?reset_runtime_state_469f40@EventEffectStateData@th105@@QAEXXZ=0x00469F40",
   "?set_weather@Environment@@QAEXHE@Z=0x00435CE0",
-  "?reset@PairInputState@th105@@QAEXXZ=0x00428030",
+  "?reset@PracticeSettings@th105@@QAEXXZ=0x00428030",
 ]
 dir32_targets = [
   "?g_pair_state@th105@@3HA=?g_pair_state@th105@@3HA",
@@ -938,7 +938,7 @@ dir32_targets = [
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
   "?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_event_effect_state@th105@@3PAUEventEffectStateView@1@A",
   "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
-  "?g_pair_input_state@th105@@3PAUPairInputState@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
+  "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A",
 ]
 
 [units.character-spell-resource-clear]
@@ -1011,7 +1011,7 @@ notes = "TH105 1.06a structural-remap exact seven-way battle phase transition; c
 address = "0x00470F00"
 symbol_base = "?enter_battle_phase@CBattleManagerStory@th105@@UAEXH@Z"
 rel32_targets = [
-  "?reset_transition_counters@FighterTransitionView@th105@@QAEXXZ=0x0045F610",
+  "?reset_fighter_round_counters@th105@@YIXPAVCharacter@1@@Z=0x0045F610",
   "?publish_transition_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H@Z=0x0046EA10",
   "?publish_transition_effect_at@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
   "?consume_transition_code@ScenarioTransitionView@th105@@QAEHXZ=0x0045A360",
@@ -1019,9 +1019,9 @@ rel32_targets = [
   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z=0x00401DC0",
   "?dispatch_owned_string@ScenarioTransitionView@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0045A450",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0ContinueMenu@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00444E80",
-  "??0EndMenu@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00445100",
-  "?install_menu_object_thunk@th105@@YAXPAX@Z=0x0043B0F0",
+  "??0CMenuContinue@th105@@QAE@PAX@Z=0x00444E80",
+  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
+  "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
   "__ehhandler$?enter_battle_phase@CBattleManagerStory@th105@@UAEXH@Z=__ehhandler$?enter_battle_phase@CBattleManagerStory@th105@@UAEXH@Z",
@@ -2774,7 +2774,7 @@ rel32_targets = [
   "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
-dir32_targets = ["?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A"]
+dir32_targets = ["?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A"]
 
 [units.cross-v106a-collision-effect-center]
 kind = "probe"
@@ -8971,8 +8971,8 @@ rel32_targets = [
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuPracticeDispatchView@th105@@QAE@PAUCBattleManager@1@@Z=0x00446170",
-  "??0CMenuBattleDispatchView@th105@@QAE@PAUCBattleManager@1@@Z=0x00440B50",
+  "??0CMenuPractice@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00446170",
+  "??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?poll_synchronized_input@BattleInputGate@th105@@QAEEXZ=0x004712B0",
@@ -8999,7 +8999,7 @@ rel32_targets = [
   "?publish_transition_effect_at@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
   "?begin_win_quote@CBattleManager@th105@@QAEXXZ=0x004724E0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuEndDispatchView@th105@@QAE@PAUCBattleManager@1@@Z=0x00445100",
+  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
@@ -11867,7 +11867,7 @@ symbol_base = "?enter_battle_phase@CBattleManagerArcade@th105@@UAEXH@Z"
 rel32_targets = [
   "?enter_battle_phase@CBattleManager@th105@@UAEXH@Z=0x004728C0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuEndArcadeDispatchView@th105@@QAE@PAUCBattleManager@1@@Z=0x00445100",
+  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?publish_transition_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H@Z=0x0046EA10",
   "?finalize_arcade_round@CBattleManagerArcade@th105@@QAEXXZ=0x00473110",
@@ -13448,7 +13448,7 @@ dir32_targets = [
   "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_event_effect_state@th105@@3PAUEventEffectStateView@1@A",
   "?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A=?g_effect_sink@th105@@3PAUEffectSink@1@A",
-  "?g_pair_input_state@th105@@3PAUPairInputState@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
+  "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A",
   "?g_info_effect_lookup_map@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A=?g_info_effect_lookup_map@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A",
   "__imp__wsprintfA=__imp__wsprintfA",
   "??_C@_0BH@JBCJGMGH@data?1effect?1effect?4pat?$AA@=??_C@_0BH@JBCJGMGH@data?1effect?1effect?4pat?$AA@",
@@ -13612,7 +13612,7 @@ dir32_targets = [
   "?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_event_effect_state@th105@@3PAUEventEffectStateView@1@A",
   "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
-  "?g_pair_input_state@th105@@3PAUPairInputState@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
+  "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A",
 ]
 
 [units.gpt-web-event-effect-state-runtime]
@@ -15533,7 +15533,7 @@ address = "0x004633E0"
 symbol_base = "?update_cpu_input@Character@th105@@QAEXXZ"
 rel32_targets = ["?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910"]
 dir32_targets = [
-  "?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
+  "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A",
   "__real@441d8000=__real@441d8000",
   "__real@44228000=__real@44228000",
 ]
@@ -15990,7 +15990,7 @@ rel32_targets = [
 
 [[units.gpt-web-battle-setup-state-helpers.functions]]
 address = "0x00428030"
-symbol_base = "?reset@PairInputState@th105@@QAEXXZ"
+symbol_base = "?reset@PracticeSettings@th105@@QAEXXZ"
 
 [[units.gpt-web-battle-setup-state-helpers.functions]]
 address = "0x00465100"
@@ -25764,11 +25764,11 @@ address = "0x0046B160"
 symbol_base = "?update_presentation@CBattleManagerBase@th105@@UAEXXZ"
 rel32_targets = [
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
-  "?update_428260@PresentationInputView@th105@@QAEXXZ=0x00428260",
+  "?apply_to_fighters@PracticeSettings@th105@@QAEXXZ=0x00428260",
   "?update_background_runtime@BattleObjectManager@th105@@QAEXXZ=0x00466F40",
 ]
 dir32_targets = [
-  "?g_battle_input_gate@th105@@3PAUPresentationInputView@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
+  "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A",
   "?g_effect_sink@th105@@3PAUEffectSink@1@A=?g_effect_sink@th105@@3PAUEffectSink@1@A",
   "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_pair_state@th105@@3HA=?g_pair_state@th105@@3HA",
@@ -25780,11 +25780,11 @@ source = "src/input/PracticeBattlePolicy.cpp"
 object = "build/match-units/ExactFirst_PracticeBattlePolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Canonical exact 0x00428260 PracticeBattlePolicy_update (553/553 callable bytes, 576/576 full switch payload with 5-entry guard table)."
+notes = "Canonical exact 0x00428260 PracticeSettings_apply_to_fighters (553/553 callable bytes, 576/576 full switch payload with 5-entry guard table)."
 
 [[units.exact-first-practice-battle-policy.functions]]
 address = "0x00428260"
-symbol_base = "?update_428260@PracticeBattlePolicyView@th105@@QAEXXZ"
+symbol_base = "?apply_to_fighters@PracticeSettings@th105@@QAEXXZ"
 rel32_targets = [
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
  "?is_state_13c_below_32@th105@@YI_NPAX@Z=0x0045E0D0",
@@ -25795,11 +25795,11 @@ rel32_targets = [
  "?get_selected_input@th105@@YAPAVCInputManager@@I@Z=0x0043B010",
  "?get_selected_input_source@th105@@YACI@Z=0x0043B040",
  "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
- "?select_deck@PracticePlayerSlotView@th105@@QAEXE@Z=0x004313B0",
+ "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
 ]
 dir32_targets = [
  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
- "?g_battle_input_gate@th105@@3PAUPracticeBattlePolicyView@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
+ "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A",
  "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
  "?g_weather@th105@@3HA=?g_weather@th105@@3HA",
 ]
@@ -25857,16 +25857,16 @@ rel32_targets = [
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
  "??2@YAPAXI@Z=0x00689DCB",
- "??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z=0x00446170",
- "??0SceneExitTransition@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
+ "??0CMenuPractice@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00446170",
+ "??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
  "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
- "?update_local_practice_battle_controls_427190@BattleInputGate@th105@@QAEXXZ=0x00428070",
+ "?handle_function_keys@PracticeSettings@th105@@QAEXXZ=0x00428070",
  "?collect_battle_control_bits_42a560@BattleInputGate@th105@@QAEXXZ=0x0042B460",
 ]
 dir32_targets = [
  "__ehhandler$?update_battle_input@CBattleManager@th105@@UAEXXZ=_battle_manager_pre_reset_eh",
  "___security_cookie=___security_cookie",
- "?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
+ "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A",
 ]
 
 [units.exact-first-local-practice-controls]
@@ -25879,7 +25879,7 @@ notes = "Current428070 local/practice controls; network early exit, mode cycling
 
 [[units.exact-first-local-practice-controls.functions]]
 address = "0x00428070"
-symbol_base = "?update_local_practice_battle_controls_427190@BattleInputGate@th105@@QAEXXZ"
+symbol_base = "?handle_function_keys@PracticeSettings@th105@@QAEXXZ"
 rel32_targets = [
  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
@@ -30103,8 +30103,8 @@ notes = "Complete826-byte CMenuPractice constructor with shared real cursor/look
 
 [[units.exact-first-practice-menu-constructor.functions]]
 address = "0x00446170"
-symbol_base = "??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z"
-dir32_targets = ["__ehhandler$??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z=__ehhandler$??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z", "___security_cookie=___security_cookie", "_g_scene_mode=_g_scene_mode", "??_7CMenuPractice@th105@@6B@=??_7CMenuPractice@th105@@6B@", "_select_tile_vtable_anchor=_select_tile_vtable_anchor", "??1?$vector@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@QAE@XZ=??1?$vector@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@QAE@XZ", "??0?$vector@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@QAE@XZ=??0?$vector@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@QAE@XZ", "?g_practice_settings@th105@@3PAUPracticeBattleSettingsView@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A", "_g_active_menu_input=_g_active_menu_input", "??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@=??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@", "??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@=??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"]
+symbol_base = "??0CMenuPractice@th105@@QAE@PAUCBattleManagerBase@1@@Z"
+dir32_targets = ["__ehhandler$??0CMenuPractice@th105@@QAE@PAUCBattleManagerBase@1@@Z=__ehhandler$??0CMenuPractice@th105@@QAE@PAUCBattleManagerBase@1@@Z", "___security_cookie=___security_cookie", "_g_scene_mode=_g_scene_mode", "??_7CMenuPractice@th105@@6B@=??_7CMenuPractice@th105@@6B@", "_select_tile_vtable_anchor=_select_tile_vtable_anchor", "??1?$vector@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@QAE@XZ=??1?$vector@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@QAE@XZ", "??0?$vector@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@QAE@XZ=??0?$vector@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@QAE@XZ", "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A", "_g_active_menu_input=_g_active_menu_input", "??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@=??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@", "??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@=??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"]
 rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??0CDesignBase@@QAE@XZ=0x004217F0", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "__invalid_parameter_noinfo=0x0068A143", "?insert@?$vector@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@QAE?AV?$_Vector_iterator@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@2@V32@ABQAVCDesignObjectBase@@@Z=0x004460E0", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?configure_subcursor@CMenuPractice@th105@@QAEXH@Z=0x00445C80"]
 
 [units.exact-first-config-menu-constructor]
@@ -32845,7 +32845,7 @@ rel32_targets = [
  "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 dir32_targets = [
- "?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
+ "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A",
  "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
  "__real@0000000000000000=__real@0000000000000000",
 ]

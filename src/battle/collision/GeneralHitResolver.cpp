@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/BattleManagerVirtuals.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
@@ -6,7 +7,6 @@
 namespace th105 {
 // JP1.06a general hit resolver; see docs/GENERAL_HIT_RESOLVER_2026_10_27.md.
 struct BattleInputGate;
-extern BattleInputGate *g_battle_input_gate;
 
 void CBattleManagerBase::resolve_general_attack_hit(
     AttackCandidate *candidate,
@@ -60,7 +60,7 @@ threshold_done:
             (fighter->gate_4e6 != 0 &&
              candidate->related_object->combo_hits == 0);
         if (get_game_mode() == GAME_MODE_PRACTICE &&
-            *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_battle_input_gate) + 0x24) == 0 &&
+            g_practice_settings->counter_hit == 0 &&
             candidate->related_object->combo_hits == 0) {
             boost_gate = true;
         }

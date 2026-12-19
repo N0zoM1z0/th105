@@ -2547,3 +2547,30 @@ token sources, the Aya scaffold) stay.
 
 Oracles: 383 affected units replay exact and the game's code is identical
 to the previous build.
+
+### Practice settings and the battle menus — 2026-12-19
+
+The 0x30-byte object at 0x006FA888 was `PairInputState` in one file and
+`g_battle_input_gate`, `PresentationInputView`, `PracticeBattlePolicyView`,
+`LocalPracticeSettingsView`, `PracticeBattleSettingsView` and raw `[8]`,
+`+0x24` and `+0x28` reads elsewhere, held together by five link aliases.
+It is `PracticeSettings` (`g_practice_settings`): `restore` and
+`weather_locked` (the versus F-key toggles) and the practice menu's eight
+`options` — `guard` (set each frame from `guard_policy`), `weather`,
+`dummy_spirit`, `dummy_stance` (3 hands the dummy to player 2),
+`dummy_movement`, `guard_policy`, `counter_hit` and `recovery`. Its three
+functions are `reset` (0x00428030), `handle_function_keys` (0x00428070) and
+`apply_to_fighters` (0x00428260); it derives from the empty `Environment`
+tag, so `set_weather` needs no cast. `BattleInputGate` (the player 2 input
+object) loses the two practice fields it had borrowed.
+
+The battle managers built their menus through size-only stand-ins
+(`SceneExitTransition`, the three `*DispatchView`s, `ContinueMenu`,
+`EndMenu`); they now construct `CMenuBattle`, `CMenuPractice` (whose owner
+is a `CBattleManagerBase`; its `menu_state` was `scene_result`),
+`CMenuContinue` and `CMenuEnd`. The round reset calls
+`reset_fighter_round_counters` directly. 15 link aliases are gone.
+
+Oracles: 44 affected units replay exact. In the game 34 functions change
+under LTCG, the menus' constructors and the newly direct helpers among
+them.

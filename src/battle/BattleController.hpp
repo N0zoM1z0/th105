@@ -16,12 +16,6 @@ struct MatchSetup;
 struct BattleInputGate;
 struct CBattleManagerBase;
 
-struct SceneExitTransition {
-    unsigned char storage_00[0x78];
-
-    explicit SceneExitTransition(CBattleManagerBase *manager);
-};
-
 unsigned __cdecl get_session_setup_option();
 BattleInputGate *__cdecl get_player2_input();
 void __cdecl install_menu_object(void *object);
@@ -42,10 +36,7 @@ struct FighterControlInput {
 struct BattleInputGate {
     FighterControlInput *first_control_input;
     FighterControlInput *second_control_input;
-    unsigned char unknown_008[0x10];
-    int cpu_vertical_mode;
-    int cpu_horizontal_mode;
-    unsigned char unknown_020[0x48];
+    unsigned char unknown_008[0x60];
     unsigned short first_control_low_bits;
     unsigned char unknown_06a[0x66];
     unsigned short second_control_low_bits;
@@ -59,7 +50,6 @@ struct BattleInputGate {
     unsigned char consumed;
 
     unsigned char poll_synchronized_input();
-    void update_local_practice_battle_controls_427190();
     void publish_synchronized_control_bits_427ac0();
     void save_battle_setup_slot(signed char slot, MatchSetup *setup);
     void configure_watch_player(signed char slot, MatchSetup *setup);
@@ -79,8 +69,5 @@ typedef char BattleInputGate_consumed_offset_must_be_0x141[
 typedef char FighterControlInput_size_must_be_0x64[
     sizeof(FighterControlInput) == 0x64 ? 1 : -1];
 
-
-typedef char SceneExitTransition_size_must_be_0x78[
-    sizeof(SceneExitTransition) == 0x78 ? 1 : -1];
 
 } // namespace th105

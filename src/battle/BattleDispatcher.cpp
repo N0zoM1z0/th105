@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "ui/menu/BattleMenu.hpp"
 #include "BattleManagerStory.hpp"
 
 #include <new>
@@ -14,7 +15,7 @@ int CBattleManagerStory::update_frame()
     if (is_menu_initial_press(1, 0, 0, 0)) {
         if (get_session_setup_option() != 2) {
             dispatch_indexed_event(0x29);
-            SceneExitTransition *transition = new SceneExitTransition(this);
+            CMenuBattle *transition = new CMenuBattle(this);
             install_menu_object(transition);
             return 0;
         }

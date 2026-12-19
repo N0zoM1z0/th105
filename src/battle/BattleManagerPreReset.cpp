@@ -1,4 +1,6 @@
 #include "battle/BattleManagerVirtuals.hpp"
+#include "ui/menu/BattleMenu.hpp"
+#include "battle/SharedBattleRuntime.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/GameMode.hpp"
 #include "ui/menu/MenuPractice.hpp"
@@ -8,7 +10,6 @@
 namespace th105 {
 struct CNetworkBase;
 CNetworkBase *get_network_session();
-extern BattleInputGate *g_battle_input_gate;
 
 void CBattleManager::update_battle_input()
 {
@@ -26,15 +27,15 @@ void CBattleManager::update_battle_input()
                 dispatch_indexed_event(0x29);
                 void *menu;
                 if(get_game_mode()==GAME_MODE_PRACTICE)
-                    menu=new CMenuPractice(reinterpret_cast<PracticeOwnerView *>(this));
+                    menu=new CMenuPractice(this);
                 else
-                    menu=new SceneExitTransition(this);
+                    menu=new CMenuBattle(this);
                 install_menu_object(menu);
             }
             ++fighter;
         }while(--count!=0);
     }
-    g_battle_input_gate->update_local_practice_battle_controls_427190();
+    g_practice_settings->handle_function_keys();
     if(get_session_setup_option()==1)
         get_player2_input()->collect_battle_control_bits_42a560();
 }

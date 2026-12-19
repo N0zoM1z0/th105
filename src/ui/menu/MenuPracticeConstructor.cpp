@@ -10,8 +10,7 @@
 #endif
 namespace th105 {
 extern "C" CInputManager *g_active_menu_input;
-extern PracticeBattleSettingsView *g_practice_settings;
-CMenuPractice::CMenuPractice(PracticeOwnerView *owner) : texture(0)
+CMenuPractice::CMenuPractice(CBattleManagerBase *owner) : texture(0)
 {
     owner_284 = owner;
     settings = g_practice_settings;
