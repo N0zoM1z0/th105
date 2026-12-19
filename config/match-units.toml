@@ -24859,7 +24859,7 @@ rel32_targets = [
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
   "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E50",
   "?export_deck_counts@CProfileDeckEdit@th105@@QAEXPAV?$deque@FV?$allocator@F@std@@@std@@@Z=0x00449DF0",
-  "?save_to_profile@DeckUpdatePlayerView@th105@@QAEXPBD@Z=0x004317A0",
+  "?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x004317A0",
   "??A?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@@3@@std@@QAEAAViterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@1@I@Z=0x004300B0",
   "__invalid_parameter_noinfo=0x0068A143",
   "?find@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABF@Z=0x00448D70",
@@ -24871,8 +24871,8 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBFC@2@@Z=0x004499C0",
   "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAEXXZ=0x0042CD00",
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
-  "?show_spell_record@DeckUpdateMenuView@th105@@QAEXPAUSpellCardRecord@2@@Z=0x00448B40",
-  "?select_filter_449e90@DeckUpdateMenuView@th105@@QAEXE@Z=0x00449E90",
+  "?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellCardRecord@2@@Z=0x00448B40",
+  "?select_filter@CProfileDeckEdit@th105@@AAEXC@Z=0x00449E90",
 ]
 
 [units.exact-first-select-stage-update]
@@ -28254,7 +28254,7 @@ notes = "Complete1375-byte callable plus independently equal1396-byte owned exte
 
 [[units.exact-first-profile-deck-filter.functions]]
 address = "0x00449E90"
-symbol_base = "?select_filter@ProfileDeckFilterView@th105@@QAEXC@Z"
+symbol_base = "?select_filter@CProfileDeckEdit@th105@@AAEXC@Z"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?erase@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z=0x0043C3A0",
@@ -28262,11 +28262,11 @@ rel32_targets = [
   "?_Tidy@?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@@3@@std@@IAEXXZ=0x00420A80",
   "?push_back@?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@@3@@std@@QAEXABViterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@2@@Z=0x00449D70",
   "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@QAEXXZ=0x0042CC90",
-  "?select_filter@ProfileDeckFilterView@th105@@QAEXC@Z=0x00449E90",
+  "?select_filter@CProfileDeckEdit@th105@@AAEXC@Z=0x00449E90",
   "?find@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABF@Z=0x00448D70",
-  "?available_count@ProfileDeckFilterView@th105@@QAEHH@Z=0x00448DF0",
+  "?available_count_for_index@CProfileDeckEdit@th105@@QAEHH@Z=0x00448DF0",
   "??A?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@@3@@std@@QAEAAViterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@1@I@Z=0x004300B0",
-  "?show_record@ProfileDeckFilterView@th105@@QAEXPAUSpellCardRecord@2@@Z=0x00448B40",
+  "?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellCardRecord@2@@Z=0x00448B40",
 ]
 
 [units.exact-first-profile-deck-display]
@@ -28279,7 +28279,7 @@ notes = "Exact 439-byte selected-card display callable at 0x00448B40. Class-type
 
 [[units.exact-first-profile-deck-display.functions]]
 address = "0x00448B40"
-symbol_base = "?show_record@ProfileDeckDisplayView@th105@@QAEXPAUSpellCardRecord@2@@Z"
+symbol_base = "?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellCardRecord@2@@Z"
 rel32_targets = [
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",

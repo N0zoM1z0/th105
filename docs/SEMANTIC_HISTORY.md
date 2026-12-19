@@ -3034,3 +3034,14 @@ endpoint's next delayed word to its injected input with the deque's own
 `front` (out of line, 0x004321B0) and `pop_front`; the
 `NetworkInputDelayQueueView` and its `front_checked` binding are gone.
 43 affected units replay exact.
+
+### The deck editor's own members — 2026-12-19
+
+`CProfileDeckEdit::select_filter` (0x00449E90) and `show_record`
+(0x00448B40) were defined on `ProfileDeckFilterView` and
+`ProfileDeckDisplayView` and reached from `update` through
+`DeckUpdateMenuView`; they are the class's own private members now, and
+the save goes straight to `PlayerSlotRecord::save_to_profile`. The four
+bytes at 0x40c are the filter `category` (signed: the filter indexes
+its marks with it), `result_open`, `save_prompt_open` and `card_held`.
+Nine affected units replay exact; seven link bindings are gone.

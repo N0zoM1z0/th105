@@ -85,18 +85,18 @@ void CProfileDeckEdit::render()
             static_cast<short>(static_cast<unsigned short>(DECK_INDEX(cursor_3e4.window_start + row)->first)));
         if (count != counts.end())
             owned = count->second;
-        const int highlight = cursor_3e4.window_start + row == cursor_3e4.selection && flags_40c[3] != 0;
+        const int highlight = cursor_3e4.window_start + row == cursor_3e4.selection && card_held != 0;
         tile.render(
             static_cast<float>(objects[1]->position_x + 40.0 + 21.0), y,
             highlight,
             available % 10);
         tile.render(
             static_cast<float>(objects[1]->position_x + 40.0 + 7.0), y,
-            (cursor_3e4.window_start + row == cursor_3e4.selection && flags_40c[3] != 0) + 2,
+            (cursor_3e4.window_start + row == cursor_3e4.selection && card_held != 0) + 2,
             available / 10);
         tile.render(
             static_cast<float>(objects[1]->position_x + 40.0), y,
-            cursor_3e4.window_start + row == cursor_3e4.selection && flags_40c[3] != 0,
+            cursor_3e4.window_start + row == cursor_3e4.selection && card_held != 0,
             owned);
     }
     if (available_count_for_index(cursor_3e4.selection) != 0) {

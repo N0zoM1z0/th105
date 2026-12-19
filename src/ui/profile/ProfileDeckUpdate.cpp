@@ -9,23 +9,6 @@
 extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
-typedef std::map<int, SpellCardRecord> DeckUpdateSpellMap;
-typedef std::deque<DeckUpdateSpellMap::iterator> DeckUpdateIteratorDeque;
-// The target explicitly supplies ECX for both no-stack-argument menu calls.
-// Their bodies do not read it; original source-level static/member identity
-// remains unknown. These declarations preserve this caller ABI, not a new
-// implementation or ownership claim for those helpers.
-// Declaration-only call receivers; no objects of these partial views are made.
-struct DeckUpdateMenuView {
-    void select_filter_449e90(unsigned char category);
-    void show_spell_record(SpellCardRecord *record);
-};
-struct DeckUpdatePlayerView {
-    void save_to_profile(const char *path);
-};
-#define SPELL_INDEX(index) reinterpret_cast<DeckUpdateIteratorDeque &>(filtered)[index]
-#define MENU_VIEW reinterpret_cast<DeckUpdateMenuView *>(this)
-#define PLAYER_VIEW reinterpret_cast<DeckUpdatePlayerView *>(player_04)
 
 bool CProfileDeckEdit::update()
 {
@@ -33,28 +16,28 @@ bool CProfileDeckEdit::update()
         guides[i].update();
         guides[i].visible = false;
     }
-    if (flags_40c[1]) {
+    if (result_open) {
         guides[3].visible = true;
         if (update_profile_confirmation())
-            flags_40c[1] = 0;
+            result_open = 0;
         return true;
     }
-    if (flags_40c[2]) {
+    if (save_prompt_open) {
         guides[2].visible = true;
         switch (update_profile_message()) {
         case 2:
-            flags_40c[2] = 0;
+            save_prompt_open = 0;
             return true;
         case 3:
             if (total != 20) {
                 show_profile_result("\x83\x66\x83\x62\x83\x4c\x82\xaa\x32\x30\x96\x87\x82\xc5\x82\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1");
-                flags_40c[1] = 1;
-                flags_40c[2] = 0;
+                result_open = 1;
+                save_prompt_open = 0;
                 return true;
             }
             export_deck_counts(reinterpret_cast<ProfileDeckKeyDeque *>(
-                reinterpret_cast<PlayerSlotRecord *>(player_04)->copy_deck(0, character_08)));
-            PLAYER_VIEW->save_to_profile(0);
+                player_04->copy_deck(0, character_08)));
+            player_04->save_to_profile(0);
             return false;
         case 4:
             return false;
@@ -63,32 +46,32 @@ bool CProfileDeckEdit::update()
         }
     }
     ProfileDeckCountMap::iterator count = counts.find(
-        static_cast<short>(static_cast<unsigned short>(SPELL_INDEX(cursor_3e4.selection)->first)));
+        static_cast<short>(static_cast<unsigned short>(filtered[cursor_3e4.selection]->first)));
     if (g_active_menu_input->hold.buttons[0] == 1) {
         if (available_count_for_index(cursor_3e4.selection)) {
             dispatch_indexed_event(40);
-            flags_40c[3] = !flags_40c[3];
+            card_held = !card_held;
         } else if (count != counts.end() && count->second) {
             dispatch_indexed_event(40);
-            flags_40c[3] = !flags_40c[3];
+            card_held = !card_held;
         }
     } else if (g_active_menu_input->hold.buttons[1] == 1 || is_menu_initial_press(1, 0, 0, 0)) {
         dispatch_indexed_event(41);
-        if (flags_40c[3])
-            flags_40c[3] = 0;
+        if (card_held)
+            card_held = 0;
         else {
             show_profile_message("\x8d\x5c\x92\x7a\x82\xf0\x8f\x49\x97\xb9\x82\xb5\x82\xdc\x82\xb7\x81\x42\x95\xd2\x8f\x57\x93\xe0\x97\x65\x82\xf0\x83\x5a\x81\x5b\x83\x75\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48", false);
-            flags_40c[2] = 1;
+            save_prompt_open = 1;
         }
     }
-    if (flags_40c[3]) {
+    if (card_held) {
         guides[1].visible = true;
         if (g_active_menu_input->hold.horizontal == 1 || g_active_menu_input->hold.vertical == -1) {
             dispatch_indexed_event(39);
             if (count == counts.end()) {
                 counts.insert(std::make_pair(
-                    static_cast<short>(SPELL_INDEX(cursor_3e4.selection)->first), static_cast<signed char>(0)));
-                count = counts.find(static_cast<short>(static_cast<unsigned short>(SPELL_INDEX(cursor_3e4.selection)->first)));
+                    static_cast<short>(filtered[cursor_3e4.selection]->first), static_cast<signed char>(0)));
+                count = counts.find(static_cast<short>(static_cast<unsigned short>(filtered[cursor_3e4.selection]->first)));
             }
             if (count->second < available_count_for_index(cursor_3e4.selection) && count->second < 4) {
                 ++count->second;
@@ -111,7 +94,7 @@ bool CProfileDeckEdit::update()
         guides[0].visible = true;
         if (cursor_3e4.update()) {
             if (available_count_for_index(cursor_3e4.selection))
-                MENU_VIEW->show_spell_record(&SPELL_INDEX(cursor_3e4.selection)->second);
+                show_record(&filtered[cursor_3e4.selection]->second);
             else {
                 objects[17]->enabled = false;
                 objects[5]->enabled = false;
@@ -125,8 +108,8 @@ bool CProfileDeckEdit::update()
             dispatch_indexed_event(39);
         }
         if (cursor_3f8.update()) {
-            MENU_VIEW->select_filter_449e90(static_cast<unsigned char>(cursor_3f8.selection));
-            cursor_3f8.selection = static_cast<signed char>(flags_40c[0]);
+            select_filter(static_cast<signed char>(cursor_3f8.selection));
+            cursor_3f8.selection = category;
             dispatch_indexed_event(39);
         }
     }

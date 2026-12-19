@@ -102,10 +102,10 @@ CProfileDeckEdit::CProfileDeckEdit(
     resources.load_spell_csv_via_32e20(character_08, 0, 1);
     local_tree = &resources.tree;
     common_tree = reinterpret_cast<SpellRecordMap *>(&g_common_spell_tree);
-    flags_40c[1] = 0;
-    flags_40c[2] = 0;
-    flags_40c[3] = 0;
-    flags_40c[0] = 0;
+    result_open = 0;
+    save_prompt_open = 0;
+    card_held = 0;
+    category = 0;
     select_filter(0);
     total = 0;
     import_deck_counts(*reinterpret_cast<std::deque<short> *>(

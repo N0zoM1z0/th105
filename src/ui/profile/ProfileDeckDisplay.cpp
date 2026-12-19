@@ -6,25 +6,15 @@
 #include "battle/spell/SpellData.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "assets/TextFontOwner.hpp"
+#include "ProfileDeckEdit.hpp"
 namespace th105 {
 extern TextFontOwner194 g_profile_deck_font;
 extern unsigned g_spell_texture_load_state;
 extern unsigned g_spell_texture_upload_state;
 
 
-// Only accessed member offsets are represented; no objects of this view are made.
-struct ProfileDeckDisplayView {
- unsigned char prefix_00[0x44];
- ::CDesignObjectBase *objects[20];
- DesignTextureHandle texture_94;
- CSprite sprite_98;
- unsigned field_12c;
- CSprite sprite_130, sprite_1c4;
- unsigned char gap_258[0x3e0-0x258];
- unsigned char color;
- void show_record(SpellCardRecord *record);
-};
-void ProfileDeckDisplayView::show_record(SpellCardRecord *record)
+// Shows a card's picture, text and category marks; a null card clears them.
+void CProfileDeckEdit::show_record(SpellCardRecord *record)
 {
     if (record == 0) {
         objects[17]->enabled = false;

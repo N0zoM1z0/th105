@@ -57,7 +57,11 @@ private:
     char total;
     MenuCursorState cursor_3e4;
     MenuCursorState cursor_3f8;
-    unsigned char flags_40c[4];
+    signed char category;
+    // The result box, the save prompt, and a card picked up to change its count.
+    unsigned char result_open;
+    unsigned char save_prompt_open;
+    unsigned char card_held;
     GuideOverlay guides[4];
 };
 

@@ -942,20 +942,7 @@ LINK_ALIASES = (
      '?update_join_state@ConnectJoinStateView@th105@@QAE_NXZ'),  # 0x00444490
     ('?update_state_six@CMenuConnect@th105@@AAE_NXZ',
      '?update_state_six@CMenuConnectStateRuntimeView@th105@@QAE_NXZ'),  # 0x004428E0
-    ('?select_filter@CProfileDeckEdit@th105@@AAEXC@Z',
-     '?select_filter@ProfileDeckFilterView@th105@@QAEXC@Z'),  # 0x00449E90
-    ('?select_filter_449e90@DeckUpdateMenuView@th105@@QAEXE@Z',
-     '?select_filter@ProfileDeckFilterView@th105@@QAEXC@Z'),  # 0x00449E90; category is a byte
-    *((view, '?show_record@ProfileDeckDisplayView@th105@@QAEXPAUSpellCardRecord@2@@Z') for view in (
-        '?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellCardRecord@2@@Z',
-        '?show_record@ProfileDeckFilterView@th105@@QAEXPAUSpellCardRecord@2@@Z',
-        '?show_spell_record@DeckUpdateMenuView@th105@@QAEXPAUSpellCardRecord@2@@Z',
-    )),  # 0x00448B40
-    ('?available_count@ProfileDeckFilterView@th105@@QAEHH@Z',
-     '?available_count_for_index@CProfileDeckEdit@th105@@QAEHH@Z'),  # 0x00448DF0
     ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
-    ('?save_to_profile@DeckUpdatePlayerView@th105@@QAEXPBD@Z',
-     '?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z'),  # 0x004317A0; AL ignored
     ('?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0
     *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z') for view in (
