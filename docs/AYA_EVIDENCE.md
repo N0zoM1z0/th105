@@ -40,9 +40,8 @@ unused `AyaActionState.hpp` were removed; Git history retains them.
 
 ## Object action state `0x0061A290` (exact)
 
-`AyaObjectActionView::update_action_state` (`gpt-web-aya-object-vslot28-full-root`,
-[AyaObjectActionState.cpp](../src/characters/aya/AyaObjectActionState.cpp),
-[AyaObjectActionView.hpp](../src/characters/aya/AyaObjectActionView.hpp)) now matches
+`AyaObject::update_slot_28` (`gpt-web-aya-object-vslot28-full-root`,
+[AyaObjectActionState.cpp](../src/characters/aya/AyaObjectActionState.cpp)) now matches
 all **19,522** callable code bytes and all **19,992** switch-payload bytes
 (7 switch tables, 67 table entries, 199 index bytes, zero byte differences)
 under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:

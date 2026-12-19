@@ -22,13 +22,6 @@ struct YoumuObjectRecord {
     unsigned char phase;
 };
 
-struct YoumuRecordOwner {
-    unsigned char unknown_000[0x7d0];
-    std::deque<YoumuObjectRecord> records;
-};
-
-
-
 typedef char CheckYoumuObjectRecordPhaseOffset[
     offsetof(YoumuObjectRecord, phase) == 0x29 ? 1 : -1];
 
@@ -36,5 +29,4 @@ typedef char CheckYoumuObjectRecordPhaseOffset[
 
 namespace th105 {
 typedef char CheckYoumuRecordSize[sizeof(YoumuObjectRecord) == 0x2c ? 1 : -1];
-typedef char CheckYoumuHistoryOffset[offsetof(YoumuRecordOwner, records) == 0x7d0 ? 1 : -1];
 }

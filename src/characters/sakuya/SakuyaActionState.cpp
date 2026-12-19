@@ -10,11 +10,7 @@ namespace th105 {
     float __cdecl sakuya_atan(float,float);
     unsigned __cdecl sakuya_random_u32();
     int __cdecl sakuya_random(int);
-    class SakuyaActionScratch {
-        public:
-        void reset();
-        void set_oriented_components(float,float);
-    };
+
     // Target-observed members for this root; opponent uses the same partial view.
 
 } // namespace th105

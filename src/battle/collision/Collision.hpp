@@ -111,14 +111,6 @@ typedef char CollisionObject_hitstop_offset[
 typedef char CollisionObject_prepared_frame_offset[
     offsetof(CollisionObject, prepared_frame) == 0x1a4 ? 1 : -1];
 
-struct ByteStrideRange {
-    unsigned char unknown_00[0x04];
-    unsigned char *begin;
-    unsigned char *end;
-
-    int count_0x88_byte_stride_entries();
-};
-
 struct FighterSequenceSlot;
 
 struct FighterSequenceController {
@@ -131,7 +123,6 @@ struct FighterSequenceController {
     void grow_storage(unsigned additional_slots);
     void enqueue_record(const FighterSequenceSlot *record);
 };
-
 
 typedef char Fighter_spell_owner_layout[
     sizeof(SpellDeck) == 0x68 &&

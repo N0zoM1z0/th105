@@ -4,12 +4,6 @@
 
 namespace th105 {
 
-struct InputStateTable {
-    unsigned entries[256];
-
-    void set_input_state_table_entry(unsigned char index, bool state);
-};
-
 struct InputBindings {
     signed char source_id;
     unsigned char reserved_01[3];

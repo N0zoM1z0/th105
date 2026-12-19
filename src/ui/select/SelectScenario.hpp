@@ -15,26 +15,6 @@
 
 namespace th105 {
 
-struct SelectString24 {
-    union {
-        char buffer[16];
-        char *allocation;
-    } storage;
-    unsigned int size;
-    unsigned int capacity;
-
-    SelectString24() : size(0), capacity(15) { storage.buffer[0] = 0; }
-
-    __declspec(nothrow) ~SelectString24()
-    {
-        if (capacity >= 16)
-            operator delete(storage.allocation);
-        capacity = 15;
-        size = 0;
-        storage.buffer[0] = 0;
-    }
-};
-
 struct SelectIntVector16;
 
 struct SelectIntVectorIterator {
@@ -128,7 +108,6 @@ private:
     float preview_alpha;
     GuideOverlay guide;
 };
-
 
 typedef char CSelectScenario_size_must_be_0x3ec[
     sizeof(CSelectScenario) == 0x3EC ? 1 : -1];

@@ -1729,3 +1729,20 @@ run removed 21: the per-fighter `*EntryMotionView` helpers left behind by
 the object folds, Iku's and Reimu's peer views, five unused battle
 controller dependency views and a few loader views. Game bodies unchanged;
 408 affected units replay exact.
+
+### Dead view clusters — 2026-12-19
+
+The object folds left each `<Fighter>Object{Update,ActionState}.hpp` with
+its old receiver, owner and base views (`*UpdateMotionView`,
+`*UpdateOwnerView`, `*AttackBase`, `*LifetimeBase`), which named only
+each other, so `drop_dead_views.py` kept them. It now computes the dead
+set as a greatest fixed point: a class is live only if some line outside
+the spans of dead classes names it. `--any-class` extends the scan from
+`*View*` classes to every class, keeping local `struct X {...} var;`
+types and `*Checks` structs, and counting only assertion lines (not every
+`sizeof`) as non-uses.
+
+Removed 87 classes, among them the stale `ProfileMenuBaseDataLifetime`
+(now `PlayerSlotRecord`), `ScoreDefaultRecord24`, `SelectString24` and
+three headers left empty. 35 bindings named the deleted views. Game
+bodies unchanged; 464 affected units replay exact.

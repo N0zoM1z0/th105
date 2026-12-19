@@ -51,15 +51,6 @@ typedef char FixedSlotEnvelopeVector_size_must_be_0x10[
 // names are neutral reconstruction views; no original class ownership is
 // claimed beyond the observed __thiscall receiver.
 
-struct BattleSetupOwner {
-    void save_battle_setup_slot(signed char slot, const void *setup);
-    void load_battle_setup_slot(signed char slot, void *setup);
-    void configure_session_input_slots(
-        signed char slot_count,
-        signed char game_mode);
-    bool load_battle_input_recording(const char *path);
-};
-
 unsigned int __thiscall update_fighter_scripted_input_state(Character *fighter);
 
 } // namespace th105

@@ -17,10 +17,6 @@ struct BattleRenderRequest {
     float value_04;
 };
 
-struct BattleOwnedObject {
-    virtual ~BattleOwnedObject();
-};
-
 struct BattleRenderVertex36 {
     float screen_x;
     float screen_y;

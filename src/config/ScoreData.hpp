@@ -20,13 +20,6 @@ struct ObservedRecord24 {
         : sequence_result_count(0), update_count(0), maximum_observed(0) {}
 };
 
-struct ObservedRecordRange16 {
-    unsigned char unknown_00[0x04];
-    ObservedRecord24 *begin;
-    ObservedRecord24 *end;
-    ObservedRecord24 *capacity;
-};
-
 struct ScoreData {
     ScoreData();
     bool contains_bgm_path(const char *path);

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Delete view classes nothing uses any more, with their checks and bindings.
 
-usage: scripts/repo-python scripts/semantic/drop_dead_views.py [--dry-run]
+usage: scripts/repo-python scripts/semantic/drop_dead_views.py [--dry-run] [--any-class]
 
 A view is dead when, outside its own declaration, offset/size checks and
-forward declarations, no source line names it. Deleting one can leave
-others dead, so the scan repeats until nothing changes. Bindings in
-probe-game-link.py whose view symbol names a deleted class go too.
+forward declarations, no source line names it except from inside other
+dead classes, so a cluster of views that only name each other (a
+folded root's leftover receiver, owner and base views) goes together.
+Bindings in probe-game-link.py whose view symbol names a deleted class go
+too. --any-class considers every class, not only `*View*` ones.
 """
 from pathlib import Path
 import re
@@ -18,43 +20,56 @@ sys.path.insert(0, str(ROOT / 'scripts/semantic'))
 from fold_view import class_span  # noqa: E402
 
 CHECK = re.compile(r'offsetof\(|sizeof\(|^\s*typedef char|^\s*\w+_CHECK\w*\(|^\s*(?:class|struct)\s+\w+\s*;')
+# Outside views a sizeof can size real storage: only assertion lines count.
+STRICT_CHECK = re.compile(r'^\s*typedef char|^\s*\w+_CHECK\w*\(|^\s*static_assert|^\s*(?:class|struct)\s+\w+\s*;')
 
 
-def scan(texts):
+def scan(texts, any_class=False):
+    name = r'\w+' if any_class else r'\w*View\w*'
     classes = {}
     for f, t in texts.items():
-        for m in re.finditer(r'^\s*(?:class|struct)\s+(\w*View\w*)\b[^;]*?\{', t, re.M):
-            classes.setdefault(m.group(1), f)
-    dead = []
-    for c, f in classes.items():
+        for m in re.finditer(r'^\s*(?:class|struct)\s+(%s)\b[^;(]*?\{' % name, t, re.M):
+            span = class_span(t, m.group(1))
+            # `struct X {...} variable;` declares its own use; a *Checks
+            # struct exists for its assertions.
+            if span and not t[t.rindex('}', 0, span[1]) + 1:span[1] - 1].strip() \
+                    and not m.group(1).endswith(('Check', 'Checks')):
+                classes.setdefault(m.group(1), f)
+    spans = {c: class_span(texts[f], c) for c, f in classes.items()}
+    uses = {}
+    for c in classes:
         pattern = re.compile(r'\b%s\b' % re.escape(c))
-        used = False
+        found = []
         for g, t in texts.items():
-            span = class_span(t, c) if g == f else None
+            if c not in t:
+                continue
             for line_match in re.finditer(r'[^\n]*', t):
                 line = line_match.group(0)
-                if not pattern.search(line):
-                    continue
-                if span and span[0] <= line_match.start() < span[1]:
-                    continue
-                if CHECK.search(line):
-                    continue
-                used = True
-                break
-            if used:
-                break
-        if not used:
-            dead.append((c, f))
-    return dead
+                if pattern.search(line) and not (STRICT_CHECK if any_class else CHECK).search(line):
+                    found.append((g, line_match.start()))
+        uses[c] = found
+    dead = set(classes)
+    changed = True
+    while changed:
+        changed = False
+        for c in sorted(dead):
+            for g, pos in uses[c]:
+                inside = [d for d in dead if classes[d] == g and spans[d][0] <= pos < spans[d][1]]
+                if not inside:
+                    dead.discard(c)
+                    changed = True
+                    break
+    return [(c, classes[c]) for c in sorted(dead)]
 
 
 def main():
     dry = '--dry-run' in sys.argv
+    any_class = '--any-class' in sys.argv
     files = subprocess.run(['git', 'ls-files', 'src'], capture_output=True, text=True, cwd=ROOT).stdout.split()
     texts = {f: (ROOT / f).read_text(errors='replace') for f in files if f.endswith(('.cpp', '.hpp', '.h'))}
     removed = []
     while True:
-        dead = [d for d in scan(texts) if d[0] not in {r[0] for r in removed}]
+        dead = [d for d in scan(texts, any_class) if d[0] not in {r[0] for r in removed}]
         if not dead:
             break
         for c, f in dead:
