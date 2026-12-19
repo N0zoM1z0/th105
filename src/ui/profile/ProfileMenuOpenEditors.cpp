@@ -1,7 +1,7 @@
 #include "ProfileMenu.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "ProfileSubmenus.hpp"
 
-extern "C" void __cdecl dispatch_indexed_event(unsigned index);
 
 namespace th105 {
 

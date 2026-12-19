@@ -1,11 +1,11 @@
 // JP1.06a 0x446860: replay browse policy.
 #include "ui/replay/ReplayMenu.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "ui/replay/ReplayHeaderService.hpp"
 #include "input/InputManager.hpp"
 extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 namespace th105 {
-void dispatch_indexed_event(unsigned);
 bool CMenuReplay::update_browse_state()
 {
     HoldCounters *input=&g_active_menu_input->hold;

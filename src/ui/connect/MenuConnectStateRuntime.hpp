@@ -1,4 +1,6 @@
 #pragma once
+#include "input/MenuInputRuntime.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 
 #include "ui/design/GuideOverlay.hpp"
 #include "ConnectConfigFile.hpp"
@@ -14,9 +16,6 @@ extern "C" CInputManager *g_active_menu_input;
 extern "C" int __cdecl update_profile_message();
 extern "C" int __cdecl update_profile_confirmation();
 extern "C" void __cdecl clear_network_session();
-extern "C" void __cdecl dispatch_indexed_event(unsigned int index);
-extern "C" bool __cdecl is_menu_initial_press(
-    int primary, int modifier_a, int modifier_b, int modifier_c);
 extern "C" void __cdecl close_config_menu();
 extern "C" int g_next_scene_mode;
 

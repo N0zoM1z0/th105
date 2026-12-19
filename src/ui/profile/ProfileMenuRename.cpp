@@ -1,4 +1,5 @@
 #include "ProfileMenu.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "ProfileMenuControllerRuntime.hpp"
 
 #include <string.h>
@@ -14,7 +15,6 @@ extern template bool std::operator==(const std::string &, const char *);
 th105::ProfileStringTemporary __cdecl concatenate_profile_string(
     const th105::MenuString &value,
     const char *suffix);
-extern "C" void __cdecl dispatch_indexed_event(unsigned index);
 
 namespace th105 {
 

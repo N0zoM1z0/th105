@@ -1,4 +1,6 @@
 #include "ProfileSubmenus.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "ProfileDeckEdit.hpp"
 #include "ui/design/GuideOverlay.hpp"
 #include "ui/menu/MenuCursor.hpp"
@@ -14,9 +16,6 @@ namespace th105 {
 
 struct PlayerSlotRecord;
 
-void __cdecl dispatch_indexed_event(unsigned index);
-bool __cdecl is_menu_initial_press(
-    unsigned char key, bool modifier0, bool modifier1, bool modifier2);
 void __cdecl install_menu_object(void *object);
 
 bool CProfileCharacterSelect::update()

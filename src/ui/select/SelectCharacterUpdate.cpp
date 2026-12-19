@@ -1,11 +1,11 @@
 // Complete native character-selection policy; canonical exact 619/619.
 #include "ui/select/SelectConstructor.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "battle/GameMode.hpp"
 #include <stddef.h>
 
 namespace th105 {
-void __cdecl dispatch_indexed_event(unsigned index);
 int __cdecl selector_random_roll(int count);
 void __cdecl prepare_scenario_match(int player);
 void __cdecl fade_bgm(int duration, int target);

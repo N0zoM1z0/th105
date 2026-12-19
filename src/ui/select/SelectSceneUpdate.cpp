@@ -1,4 +1,5 @@
 #include "ui/select/SelectConstructor.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/select/MenuSelect.hpp"
 #include "ui/select/UiSelectionState.hpp"
@@ -11,7 +12,6 @@ namespace th105 {
 CInputManager *get_selected_input(unsigned slot);
 signed char get_selected_input_source(unsigned slot);
 void __cdecl rebind_selected_input(int slot,signed char distinct);
-void dispatch_indexed_event(unsigned);
 extern "C" int g_scene_mode;
 int CSelect::update()
 {

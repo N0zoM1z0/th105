@@ -1,8 +1,8 @@
 #include "ReplayMenu.hpp"
+#include "input/MenuInputRuntime.hpp"
 
 namespace th105 {
 
-extern "C" bool __cdecl is_menu_initial_press(int, int, int, int);
 
 bool CMenuReplay::update()
 {

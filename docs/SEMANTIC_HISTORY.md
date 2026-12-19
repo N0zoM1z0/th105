@@ -1987,3 +1987,18 @@ included the calls are qualified with `::`; the two declarations of each
 are still to merge.
 
 Oracles: 13 affected units replay exact; the game's code is unchanged.
+
+### One declaration each for the menu press test and the sound event — 2026-12-19
+
+`is_menu_initial_press` (0x0043ABD0) had 21 local declarations: C and C++
+linkage, `int` or `unsigned char`/`bool` parameters, and one alias named
+`is_menu_control_pressed` returning `unsigned char`; three bindings tied
+them to the definition. `dispatch_indexed_event` (0x0043B1A0) had a dozen,
+half of them `extern "C"`. Each now has its one declaration
+(`input/MenuInputRuntime.hpp` with the definition's
+`(unsigned char, bool, bool, bool)`, and `audio/IndexedSoundEvents.hpp`),
+which the headers that used to declare them include.
+
+Oracles: 275 affected units replay exact. In the game LTCG now sees every
+caller of both functions: `dispatch_indexed_event`'s own body and 25
+menu, battle-input and dispatcher callers changed.

@@ -1,11 +1,11 @@
 #include "ui/select/SelectConstructor.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/design/UiPrimitives.hpp"
 #include <vector>
 #include <stddef.h>
 
 namespace th105 {
-void __cdecl dispatch_indexed_event(unsigned index);
 int __cdecl selector_random_roll(int count);
 void __cdecl fade_bgm(int duration, int target);
 

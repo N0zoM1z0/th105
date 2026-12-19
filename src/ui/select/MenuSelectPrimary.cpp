@@ -1,4 +1,6 @@
 #include "MenuSelect.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "ui/profile/ProfileSubmenus.hpp"
 
 #include "battle/GameMode.hpp"
@@ -8,8 +10,6 @@
 extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
-void __cdecl dispatch_indexed_event(unsigned index);
-bool __cdecl is_menu_initial_press(unsigned char, bool, bool, bool);
 void __cdecl install_menu_object(void *object);
 
 bool CMenuSelect::update_primary_selection()

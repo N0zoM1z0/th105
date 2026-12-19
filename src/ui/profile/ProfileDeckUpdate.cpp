@@ -1,11 +1,11 @@
 #include "PlayerSlotRecord.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "ProfileDeckEdit.hpp"
 #include "input/InputManager.hpp"
 #include <map>
 
 extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" void __cdecl dispatch_indexed_event(unsigned index);
-extern "C" bool __cdecl is_menu_initial_press(int, int, int, int);
 
 namespace th105 {
 typedef std::map<int, SpellRecordView> DeckUpdateSpellMap;

@@ -1,4 +1,6 @@
 #include <boost/regex.hpp>
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 // JP1.06a444830: complete connect main-state policy and owning regex lifetimes.
 // See docs/BOOST_REGEX_REFERENCE_2026_10_31.md.
 #include "ui/menu/Menu.hpp"
@@ -15,8 +17,6 @@ extern "C" const char connect_main_regex[]="(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})
 namespace th105 {
 // Current4449AC prepares the existing path/text service receiver for40D160.
 struct ClipboardModulePathView {void read_clipboard(char *,unsigned);};
-void dispatch_indexed_event(unsigned);
-bool is_menu_initial_press(unsigned char,bool,bool,bool);
 typedef boost::regex EndpointRegex;
 typedef boost::smatch EndpointMatches;
 typedef boost::sub_match<std::string::const_iterator> RegexSubMatch;

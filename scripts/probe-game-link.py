@@ -851,8 +851,6 @@ LINK_ALIASES = (
      '?dispatch_wave_handle@WaveServiceLifetime@th105@@QAEXI@Z'),  # 0x00401D50
     ('?get_network_session_for_control_collect@th105@@YAPAUCNetworkBase@1@XZ',
      '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
-    ('?is_menu_control_pressed@th105@@YAEEEEE@Z',
-     '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0; AL return
     ('?select_deck@PracticePlayerSlotView@th105@@QAEXE@Z',
      '?select_deck@PlayerSlotRecord@th105@@QAEXC@Z'),  # 0x004313B0; slot byte
     ('?reset_fighter_fields_6bc_728@th105@@YIXPAX@Z',
@@ -921,16 +919,12 @@ LINK_ALIASES = (
      '?serialize_fixed_slot_envelope@FixedSlotEnvelope@th105@@QAEXPAUFileWriter@2@@Z'),  # 0x00428B80
     ('?select_slot_4284c0@ReplayFilenameSlots@th105@@QAEPAUReplayFilenameSlot@2@H@Z',
      '?select_slot_4275e0@FixedSlotStoreView@th105@@QAEPAUFixedBattleSetupSlotView@2@H@Z'),  # 0x004284C0
-    ('_dispatch_indexed_event', '?dispatch_indexed_event@th105@@YAXI@Z'),  # 0x0043B1A0
     ('??0TitleDesignResource@th105@@QAE@XZ', '??0CDesignBase@@QAE@XZ'),  # 0x004217F0
     ('??1TitleDesignResource@th105@@QAE@XZ', '??1CDesignBase@@UAE@XZ'),  # 0x00421890
     ('?bind_object@TitleDesignResource@th105@@QAEXPAPAUUiDesignObject@2@H@Z',
      '?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z'),  # 0x0040CC50
     ('?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAUUiDesignObject@2@H@Z',
      '?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z'),  # 0x00420B90
-    ('?is_menu_initial_press@th105@@YA_NHHHH@Z',
-     '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0; one stack dword per argument
-    ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
     ('?select_sequence@AttackObject@@UAEXF@Z',

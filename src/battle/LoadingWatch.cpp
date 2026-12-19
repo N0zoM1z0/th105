@@ -1,4 +1,5 @@
 #include "ui/scene/LoadingWatch.hpp"
+#include "input/MenuInputRuntime.hpp"
 
 #include "GameMode.hpp"
 #include "input/Input.hpp"
@@ -7,8 +8,6 @@
 
 namespace th105 {
 
-extern "C" bool __cdecl is_menu_initial_press(
-    unsigned char, bool, bool, bool);
 unsigned char __cdecl start_async_engine_scene_load(int scene);
 
 struct LoadingPlayer2InputView {

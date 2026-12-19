@@ -1,8 +1,8 @@
 #include "ui/menu/MenuPractice.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "input/InputManager.hpp"
 extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" void __cdecl dispatch_indexed_event(unsigned int);
-extern "C" bool __cdecl is_menu_initial_press(int, int, int, int);
 namespace th105 {
 bool CMenuPractice::update()
 {

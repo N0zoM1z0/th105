@@ -1,8 +1,8 @@
 #include "ui/profile/ProfileSubmenus.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "input/InputManager.hpp"
 #include <stdlib.h>
 namespace th105 {
-void __cdecl dispatch_indexed_event(unsigned index);
 bool CProfileKeyConfig::capture_key_input()
 {
     if (count_324 >= 11)

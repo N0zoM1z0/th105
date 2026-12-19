@@ -1,4 +1,6 @@
 #pragma once
+#include "input/MenuInputRuntime.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 
 #include "ui/select/UiSelectionState.hpp"
 
@@ -20,14 +22,8 @@ struct SceneExitTransition {
     explicit SceneExitTransition(CBattleManagerBase *manager);
 };
 
-bool __cdecl is_menu_initial_press(
-    int index,
-    int unused_1,
-    int unused_2,
-    int unused_3);
 unsigned __cdecl get_session_setup_option();
 BattleInputGate *__cdecl get_player2_input();
-void __cdecl dispatch_indexed_event(unsigned index);
 void __cdecl install_menu_object(void *object);
 
 struct SynchronizedInputState {

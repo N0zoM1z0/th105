@@ -1,5 +1,7 @@
 // JP1.06a 0x4407E0: CMenuBattle update.
 #include "ui/menu/BattleMenu.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/profile/ProfileSubmenus.hpp"
 #include "input/InputManager.hpp"
@@ -9,8 +11,6 @@
 extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" const char battle_save_select_prompt[], battle_save_title_prompt[], battle_save_success[];
 namespace th105 {
-void __cdecl dispatch_indexed_event(unsigned);
-bool __cdecl is_menu_initial_press(unsigned char,bool,bool,bool);
 void __cdecl install_menu_object(void *);
 void refresh_continue_network_state();
 struct BattlePauseOwner {

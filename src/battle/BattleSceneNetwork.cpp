@@ -1,4 +1,5 @@
 #include "BattleScenes.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "battle/BattleManagerBase.hpp"
 
 #include "GameMode.hpp"
@@ -12,7 +13,6 @@ namespace th105 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
 extern "C" __declspec(dllimport) unsigned __stdcall WaitForSingleObject(void *, unsigned);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-extern "C" bool __cdecl is_menu_initial_press(unsigned char, bool, bool, bool);
 extern "C" void __cdecl clear_menu_objects();
 
 struct SceneEventWait {

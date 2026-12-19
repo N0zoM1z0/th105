@@ -1,4 +1,5 @@
 #include "ProfileMenu.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 extern "C" th105::ProfileNameList g_profile_name_list;
 extern "C" const char profile_name_empty[];
 extern "C" const char profile_file_extension[];
@@ -6,7 +7,6 @@ extern "C" const char profile_copy_suffix[] = " \x82\xc9\x8f\xe3\x8f\x91\x82\xab
 extern "C" int __cdecl update_profile_confirmation();
 extern "C" int __cdecl update_profile_message();
 extern template bool std::operator==(const std::string &, const char *);
-extern "C" void __cdecl dispatch_indexed_event(unsigned);
 th105::ProfileStringTemporary __cdecl concatenate_profile_string(
     const th105::MenuString &, const char *);
 namespace th105 {

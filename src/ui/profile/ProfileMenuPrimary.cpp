@@ -1,12 +1,11 @@
 #include "ProfileMenu.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "ProfileMenuControllerRuntime.hpp"
 
 #include "input/InputManager.hpp"
 
 extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" void __cdecl dispatch_indexed_event(unsigned index);
-extern "C" bool __cdecl is_menu_initial_press(
-    int primary, int modifier_a, int modifier_b, int modifier_c);
 
 namespace th105 {
 

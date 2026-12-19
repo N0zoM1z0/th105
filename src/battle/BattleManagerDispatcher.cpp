@@ -1,4 +1,5 @@
 #include "BattleManagerVirtuals.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"
 #include "ui/select/UiSelectionState.hpp"
@@ -21,7 +22,6 @@ struct CMenuPracticeDispatchView {
 };
 
 void __cdecl install_menu_object(void *object);
-void __cdecl dispatch_indexed_event(unsigned event_id);
 int CBattleManager::update_frame()
 {
     if (has_ui_selection_state_changed())

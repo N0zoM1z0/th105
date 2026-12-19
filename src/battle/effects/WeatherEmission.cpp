@@ -1,11 +1,11 @@
 #include "battle/effects/EventEffectStateData.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 class WeatherEffectObject;
 namespace th105 {
 extern unsigned char g_battle_stage;
 extern int g_event_runtime_state;
 extern int g_event_runtime_zero;
 int __cdecl selector_random_roll(int);
-void __cdecl dispatch_indexed_event(unsigned);
 WeatherEffectObject *__cdecl emit_weather_effect(int, float, float, int, int);
 #define T static_cast<unsigned>(g_event_runtime_zero)
 #define R(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))

@@ -1,4 +1,6 @@
 #include "ResultMenu.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "ui/profile/ProfileMenu.hpp"
 
 #include <deque>
@@ -7,9 +9,6 @@
 #include "input/InputManager.hpp"
 
 extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" void __cdecl dispatch_indexed_event(unsigned index);
-extern "C" bool __cdecl is_menu_initial_press(
-    int primary, int modifier_a, int modifier_b, int modifier_c);
 extern "C" void __cdecl prepare_result_match(int mode, int player);
 extern "C" void __cdecl prepare_scenario_match(int player);
 extern "C" int g_next_scene_mode;

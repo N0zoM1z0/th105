@@ -1,4 +1,5 @@
 #pragma once
+#include "audio/IndexedSoundEvents.hpp"
 
 #include "battle/effects/BattleEnvironment.hpp"
 
@@ -245,7 +246,6 @@ int __fastcall is_state_13c_in_96_c7(Character *fighter);
 int __fastcall is_positive_y_and_state_window(Character *fighter);
 float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
-void dispatch_indexed_event(unsigned index);
 void __fastcall prepare_collision_geometry_from_frame(void *object);
 
 struct ActorPosition {

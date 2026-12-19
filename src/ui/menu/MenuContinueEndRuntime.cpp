@@ -1,4 +1,6 @@
 #include "battle/BattleManagerStory.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "MenuContinueEnd.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
@@ -8,9 +10,6 @@
 
 extern "C" int __cdecl update_profile_message();
 extern "C" int __cdecl update_profile_confirmation();
-extern "C" void __cdecl dispatch_indexed_event(unsigned index);
-extern "C" bool __cdecl is_menu_initial_press(
-    int primary, int modifier_a, int modifier_b, int modifier_c);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
 extern "C" const char continue_save_prompt[];
@@ -106,9 +105,9 @@ bool CMenuEnd::update()
     case 0:
         if (reinterpret_cast<int *>(get_combined_menu_input_counters())[2] != 1 &&
             reinterpret_cast<int *>(get_combined_menu_input_counters())[3] != 1 &&
-            !::is_menu_initial_press(1, 0, 0, 0))
+            !is_menu_initial_press(1, 0, 0, 0))
             return true;
-        ::dispatch_indexed_event(0x28);
+        dispatch_indexed_event(0x28);
         if (get_session_setup_option() != 1)
             goto complete;
         if (get_game_config()->continue_flag != 0) {

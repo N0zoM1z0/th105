@@ -1,4 +1,5 @@
 #include "PairEmbeddedMode.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "battle/info/InfoManager.hpp"
@@ -7,7 +8,6 @@ namespace th105 {
 
 extern int g_weather_forecast;
 extern int g_weather;
-void __cdecl dispatch_indexed_event(unsigned index);
 int __cdecl lookup_event_effect_record(int event_id);
 int __cdecl selector_random_roll(int limit);
 

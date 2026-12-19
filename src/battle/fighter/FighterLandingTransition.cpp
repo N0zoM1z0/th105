@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "audio/IndexedSoundEvents.hpp"
 
 #include "battle/BattleCamera.hpp"
 #include "characters/Character.hpp"
@@ -8,7 +9,6 @@ namespace th105 {
 
 float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
-void dispatch_indexed_event(unsigned index);
 
 unsigned char Character::resolve_stage_surface_landing_transition()
 {

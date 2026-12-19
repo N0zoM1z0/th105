@@ -1,4 +1,6 @@
 #include "ui/profile/ProfileSubmenus.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "ui/select/MenuSelect.hpp"
 #include "ui/scene/Title.hpp"
 #include "input/InputManager.hpp"
@@ -11,9 +13,6 @@ namespace th105 {
 
 signed char __cdecl get_active_input_source();
 extern "C" CInputManager *g_active_menu_input;
-bool __cdecl is_menu_initial_press(
-    unsigned char key, bool modifier0, bool modifier1, bool modifier2);
-void __cdecl dispatch_indexed_event(unsigned index);
 
 void __cdecl rebind_selected_input(int slot, signed char prefer_other);
 

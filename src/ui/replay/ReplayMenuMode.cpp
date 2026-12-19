@@ -1,8 +1,8 @@
 #include "ReplayMenu.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "input/InputManager.hpp"
 
 extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" void __cdecl dispatch_indexed_event(unsigned index);
 
 namespace th105 {
 
