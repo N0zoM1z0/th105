@@ -20,19 +20,16 @@ void CBattleManagerStory::on_fighter_defeated(Character *fighter)
     fighter->terminal_pending = 2;
     if (fighter->fighter_category == 2) {
         if (fighter->hand_count > one) {
-            reinterpret_cast<CollisionContext *>(this)
-                ->emit_effect_at_collision_center(64, fighter->facing);
+            emit_effect_at_collision_center(64, fighter->facing);
             return;
         }
 
         g_round_counter += one;
-        reinterpret_cast<CollisionContext *>(this)
-            ->emit_effect_at_collision_center(66, fighter->facing);
+        emit_effect_at_collision_center(66, fighter->facing);
         return;
     }
 
-    reinterpret_cast<CollisionContext *>(this)
-        ->emit_effect_at_collision_center(67, fighter->facing);
+    emit_effect_at_collision_center(67, fighter->facing);
 }
 
 void CBattleManagerStory::advance_round_resolution()

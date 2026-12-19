@@ -13,7 +13,7 @@ unsigned frame_flags_50(const CollisionObject *object)
 
 } // namespace
 
-void CollisionContext::resolve_attacks_on_objects()
+void CBattleManagerBase::resolve_attacks_on_objects()
 {
     Character **fighter = fighters;
     struct CheckedEndIterator {

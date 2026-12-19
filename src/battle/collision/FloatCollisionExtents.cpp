@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void CollisionContext::accumulate_float_collision_extents(
+void CBattleManagerBase::accumulate_float_collision_extents(
     WorldAabb *first,
     WorldAabb *second)
 {

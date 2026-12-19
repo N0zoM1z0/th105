@@ -20,7 +20,7 @@ PreparedGroupBView *group_b(CollisionObject *object)
 { return reinterpret_cast<PreparedGroupBView *>(object); }
 }
 
-int CollisionContext::test_group_b_against_group_b(
+int CBattleManagerBase::test_group_b_against_group_b(
     CollisionObject *first,
     CollisionObject *second)
 {

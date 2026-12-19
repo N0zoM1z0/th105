@@ -4,7 +4,7 @@
 namespace th105 {
 
 
-void CollisionContext::reset_hit_exchange_scratch(
+void CBattleManagerBase::reset_hit_exchange_scratch(
     Character *owner,
     Character *target)
 {

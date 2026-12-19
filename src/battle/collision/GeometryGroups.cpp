@@ -27,7 +27,7 @@ CollisionAabb *primary_box(CollisionObject *object)
 
 } // namespace
 
-int CollisionContext::test_group_a_against_primary_box(
+int CBattleManagerBase::test_group_a_against_primary_box(
     CollisionObject *first,
     CollisionObject *second)
 {

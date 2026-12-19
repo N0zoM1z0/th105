@@ -27,7 +27,7 @@ PreparedPairView *prepared(CollisionObject *object)
 { return reinterpret_cast<PreparedPairView *>(object); }
 }
 
-int CollisionContext::test_group_a_against_group_b(
+int CBattleManagerBase::test_group_a_against_group_b(
     CollisionObject *first,
     CollisionObject *second)
 {

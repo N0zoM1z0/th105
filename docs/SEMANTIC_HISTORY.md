@@ -2002,3 +2002,28 @@ which the headers that used to declare them include.
 Oracles: 275 affected units replay exact. In the game LTCG now sees every
 caller of both functions: `dispatch_indexed_event`'s own body and 25
 menu, battle-input and dispatcher callers changed.
+
+### The battle manager base owns collision — 2026-12-19
+
+`CollisionContext` overlaid `CBattleManagerBase` exactly: the fighter pair
+at +0x0C, running overlap bounds at +0x1C..+0x28, the three
+`CollisionList[2]` families the base already constructs (+0x2C, +0x44,
++0x5C) and the deferred counters at +0x74/+0x7C. Its 33 methods (box and
+shape tests, outcome paths, hit resolution, body collision and the
+per-frame collision phase) are now members of `CBattleManagerBase`, whose
+lists are named `fighter_attackers`, `hittable_objects` and
+`object_attackers` after the view's evidence-backed names. Calls that
+cast the manager to the view lost the cast.
+
+The two fastcall helpers that take the manager clear both fighters'
+input: 0x0046B080 every direction, button and command flag
+(`clear_fighter_input`), 0x0046AFF0 only A, B, C and B+C
+(`clear_fighter_attack_input`). Local `void *` declarations and Story's
+thiscall `_view` wrappers of them are gone.
+
+`CollisionPhase` and `ClashContext` still view the same object with
+`std::list<void *>` lists and a `PhaseFighter` view of `Character`.
+
+Oracles: 236 affected units replay exact. In the game the helpers whose
+aliases went away (`clear_fighter_*`, body collision) and the 13 manager
+pipelines that call them changed under LTCG.

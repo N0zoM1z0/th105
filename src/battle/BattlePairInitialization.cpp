@@ -43,7 +43,7 @@ void CBattleManagerBase::initialize_fighter_pair()
         &fighters[1]->position_y);
 
     g_effect_sink->unknown_10();
-    reinterpret_cast<CollisionContext *>(this)->reset_collision_extents();
+    reset_collision_extents();
 
     scene_result = zero;
     g_pair_state = zero;

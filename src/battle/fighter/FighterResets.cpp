@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void __fastcall reset_fighter_fields_6bc_728(CollisionContext *context)
+void __fastcall clear_fighter_attack_input(CBattleManagerBase *context)
 {
     Character *volatile *fighter = context->fighters;
     int count = 2;
@@ -24,7 +24,7 @@ void __fastcall reset_fighter_fields_6bc_728(CollisionContext *context)
     } while (--count != 0);
 }
 
-void __fastcall reset_fighter_fields_6b4_728(CollisionContext *context)
+void __fastcall clear_fighter_input(CBattleManagerBase *context)
 {
     Character *volatile *fighter = context->fighters;
     int count = 2;

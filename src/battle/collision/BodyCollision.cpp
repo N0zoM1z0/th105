@@ -1,6 +1,6 @@
 #include "Collision.hpp"
 
-// TH105 1.06a body-collision phase at 0x0046CCA0. The CollisionContext
+// TH105 1.06a body-collision phase at 0x0046CCA0. The CBattleManagerBase
 // name is an ABI view; original class and TU spelling remain unknown.
 
 namespace th105 {
@@ -10,7 +10,7 @@ namespace th105 {
 signed char g_body_collision_edge_owner_a = -1;
 signed char g_body_collision_edge_owner_b = -1;
 
-void CollisionContext::resolve_fighter_body_collision()
+void CBattleManagerBase::resolve_fighter_body_collision()
 {
     fighters[0]->body_overlap_x = 0.0f;
     fighters[1]->body_overlap_x = 0.0f;

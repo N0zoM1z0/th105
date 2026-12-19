@@ -47,7 +47,7 @@ void CBattleManagerStory::update_presentation()
 
 int CBattleManagerStory::run_pipeline_and_transition()
 {
-    reset_fighter_fields_6b4_728_view();
+    clear_fighter_input(this);
     if (!g_battle_phase_block->run_scenario_step())
         enter_battle_phase(1);
     run_global_action_owned_phase_view();
@@ -61,7 +61,7 @@ int CBattleManagerStory::run_reset_pipeline()
     if (info_manager->slide_progress != 0)
         --info_manager->slide_progress;
     update_battle_input();
-    reset_fighter_fields_6bc_728_view();
+    clear_fighter_attack_input(this);
     run_global_action_owned_phase_view();
     resolve_fighter_body_collision();
     run_global_position_status_timer_phase_view();
@@ -90,14 +90,14 @@ int CBattleManagerStory::run_120_frame_pipeline()
     if (frame >= threshold || (static_cast<unsigned char>(frame) & 3) == 0) {
         update_battle_input();
         if (mode_90 == 2 && frame_counter > threshold)
-            reset_fighter_fields_6b4_728_view();
+            clear_fighter_input(this);
 
         unsigned char was_pending = fighters[0]->terminal_pending;
         run_global_action_owned_phase_view();
         if (was_pending != 0 && fighters[0]->terminal_pending == 0)
             fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
 
-        reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+        run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
@@ -114,9 +114,9 @@ int CBattleManagerStory::run_180_frame_pipeline()
     if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
         update_battle_input();
         if (frame_counter >= 180)
-            reset_fighter_fields_6b4_728_view();
+            clear_fighter_input(this);
         run_global_action_owned_phase_view();
-        reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+        run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
@@ -145,7 +145,7 @@ int CBattleManagerStory::run_180_frame_pipeline()
 
 int CBattleManagerStory::run_info_phase_pipeline()
 {
-    reset_fighter_fields_6b4_728_view();
+    clear_fighter_input(this);
 
     if (info_manager->slide_progress < 30)
         ++info_manager->slide_progress;

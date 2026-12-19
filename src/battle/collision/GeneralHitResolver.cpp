@@ -8,7 +8,7 @@ namespace th105 {
 struct BattleInputGate;
 extern BattleInputGate *g_battle_input_gate;
 
-void CollisionContext::resolve_general_attack_hit(
+void CBattleManagerBase::resolve_general_attack_hit(
     AttackCandidate *candidate,
     Character *fighter)
 {

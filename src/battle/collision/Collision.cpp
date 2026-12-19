@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-void CollisionContext::reset_collision_extents()
+void CBattleManagerBase::reset_collision_extents()
 {
     overlap_left = -10000;
     overlap_top = -10000;
@@ -12,7 +12,7 @@ void CollisionContext::reset_collision_extents()
     overlap_bottom = 10000;
 }
 
-void CollisionContext::accumulate_collision_extents(
+void CBattleManagerBase::accumulate_collision_extents(
     const CollisionAabb *first,
     const CollisionAabb *second)
 {
@@ -66,7 +66,7 @@ void CollisionContext::accumulate_collision_extents(
     }
 }
 
-int CollisionContext::test_and_accumulate_float_aabb_overlap(
+int CBattleManagerBase::test_and_accumulate_float_aabb_overlap(
     WorldAabb *first,
     WorldAabb *second)
 {
@@ -94,7 +94,7 @@ int CollisionContext::test_and_accumulate_float_aabb_overlap(
     return 0;
 }
 
-void CollisionContext::transform_local_aabb_to_world(
+void CBattleManagerBase::transform_local_aabb_to_world(
     const ActorPosition *actor,
     const LocalAabb *local,
     WorldAabb *world)

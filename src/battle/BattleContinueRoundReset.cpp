@@ -45,7 +45,7 @@ void CBattleManagerStory::continue_battle()
     g_battle_camera.snap_to_target();
     reinterpret_cast<BattlePhaseBlockRoundView *>(g_battle_phase_block)->restore_round_state();
     g_effect_sink->unknown_10();
-    reinterpret_cast<CollisionContext *>(this)->reset_collision_extents();
+    reset_collision_extents();
     scene_result = 0;
     g_pair_state = 0;
     frame_counter = 0;

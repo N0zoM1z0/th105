@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-bool CollisionContext::try_group_a_vs_group_b_interaction(
+bool CBattleManagerBase::try_group_a_vs_group_b_interaction(
     CollisionObject *source,
     CollisionObject *other)
 {
@@ -25,7 +25,7 @@ bool CollisionContext::try_group_a_vs_group_b_interaction(
     return true;
 }
 
-bool CollisionContext::try_group_b_pair_response(
+bool CBattleManagerBase::try_group_b_pair_response(
     CollisionObject *source,
     CollisionObject *other)
 {
@@ -51,7 +51,7 @@ bool CollisionContext::try_group_b_pair_response(
     return true;
 }
 
-void CollisionContext::resolve_group_b_object_clash(
+void CBattleManagerBase::resolve_group_b_object_clash(
     CollisionObject *left,
     CollisionObject *right)
 {

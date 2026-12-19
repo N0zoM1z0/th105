@@ -5,7 +5,7 @@ namespace th105 {
 
 static void add_fighter_health(Character *owner, short amount);
 
-void CollisionContext::apply_forwarded_quantity_to_pair(
+void CBattleManagerBase::apply_forwarded_quantity_to_pair(
     AttackCandidate *candidate,
     Character *fighter,
     int quantity,

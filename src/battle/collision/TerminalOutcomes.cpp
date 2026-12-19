@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void CollisionContext::apply_terminal_outcome(
+void CBattleManagerBase::apply_terminal_outcome(
     AttackCandidate *candidate,
     Character *fighter)
 {

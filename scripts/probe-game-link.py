@@ -821,20 +821,16 @@ LINK_ALIASES = (
      '?run_global_fighter_position_status_timer_phase@th105@@YAXXZ'),  # 0x0046AFA0
     ('?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ',
      '?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z'),  # 0x0046AFB0
-    ('?resolve_fighter_body_collision@CBattleManager@th105@@QAEXXZ',
-     '?resolve_fighter_body_collision@CollisionContext@th105@@QAEXXZ'),  # 0x0046CCA0
-    ('?resolve_fighter_body_collision@CBattleManagerStory@th105@@QAEXXZ',
-     '?resolve_fighter_body_collision@CollisionContext@th105@@QAEXXZ'),  # 0x0046CCA0
-    ('?run_attack_projectile_collision_phase@CollisionContext@th105@@QAEXXZ',
+    ('?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ',
      '?run_attack_projectile_collision_phase@CollisionPhase@th105@@QAEXXZ'),  # 0x0046DFF0
     ('?resolve_object_clashes@CollisionPhase@th105@@QAEXXZ',
      '?resolve_object_clashes@ClashContext@th105@@QAEXXZ'),  # 0x0046DD40
     ('?resolve_attacks_on_objects@CollisionPhase@th105@@QAEXXZ',
-     '?resolve_attacks_on_objects@CollisionContext@th105@@QAEXXZ'),  # 0x0046DB30
+     '?resolve_attacks_on_objects@CBattleManagerBase@th105@@QAEXXZ'),  # 0x0046DB30
     ('?resolve_attack_candidate_against_fighter@CollisionPhase@th105@@QAEXPAXPAUPhaseFighter@2@@Z',
-     '?resolve_attack_candidate_against_fighter@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z'),  # 0x0046DA10
+     '?resolve_attack_candidate_against_fighter@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z'),  # 0x0046DA10
     ('?resolve_group_b_object_clash@ClashContext@th105@@QAEXPAX0@Z',
-     '?resolve_group_b_object_clash@CollisionContext@th105@@QAEXPAUCollisionObject@2@0@Z'),  # 0x0046CA80
+     '?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAUCollisionObject@2@0@Z'),  # 0x0046CA80
     ('?reduce_card_gauge@PhaseFighter@th105@@QAEXF@Z',
      '?reduce_card_gauge@Character@th105@@QAEXF@Z'),  # 0x0045D510
     ('?process_fighter_transient_status@th105@@YIXPAX@Z',
@@ -853,14 +849,6 @@ LINK_ALIASES = (
      '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
     ('?select_deck@PracticePlayerSlotView@th105@@QAEXE@Z',
      '?select_deck@PlayerSlotRecord@th105@@QAEXC@Z'),  # 0x004313B0; slot byte
-    ('?reset_fighter_fields_6bc_728@th105@@YIXPAX@Z',
-     '?reset_fighter_fields_6bc_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046AFF0
-    ('?reset_fighter_fields_6bc_728_view@CBattleManagerStory@th105@@QAEXXZ',
-     '?reset_fighter_fields_6bc_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046AFF0
-    ('?reset_fighter_fields_6b4_728@th105@@YIXPAX@Z',
-     '?reset_fighter_fields_6b4_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046B080
-    ('?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ',
-     '?reset_fighter_fields_6b4_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046B080
     ('?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A',
      '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
     ('?g_battle_input_gate@th105@@3PAUPresentationInputView@1@A',

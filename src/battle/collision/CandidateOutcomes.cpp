@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-bool CollisionContext::try_candidate_flag_outcome(
+bool CBattleManagerBase::try_candidate_flag_outcome(
     AttackCandidate *candidate,
     Character *fighter)
 {

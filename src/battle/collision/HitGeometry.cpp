@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void CollisionContext::accumulate_descriptor_extents(
+void CBattleManagerBase::accumulate_descriptor_extents(
     const CollisionAabb *first,
     const ShapeWords *descriptor,
     const CollisionAabb *second)
@@ -15,7 +15,7 @@ void CollisionContext::accumulate_descriptor_extents(
     accumulate_collision_extents(&local, second);
 }
 
-void CollisionContext::accumulate_descriptor_pair_extents(
+void CBattleManagerBase::accumulate_descriptor_pair_extents(
     const CollisionAabb *first,
     const ShapeWords *first_descriptor,
     const CollisionAabb *second,
@@ -34,7 +34,7 @@ void CollisionContext::accumulate_descriptor_pair_extents(
     accumulate_collision_extents(&first_local, &second_local);
 }
 
-int CollisionContext::test_descriptor_point_inside(
+int CBattleManagerBase::test_descriptor_point_inside(
     const CollisionAabb *aabb,
     const ShapeWords *descriptor,
     int x,
@@ -53,7 +53,7 @@ int CollisionContext::test_descriptor_point_inside(
     return (q0 >> 31) & (q1 >> 31) & (q2 >> 31) & (q3 >> 31);
 }
 
-int CollisionContext::test_aabb_against_descriptor_shape(
+int CBattleManagerBase::test_aabb_against_descriptor_shape(
     const CollisionAabb *first,
     const ShapeWords *descriptor,
     const CollisionAabb *second)
@@ -90,7 +90,7 @@ int CollisionContext::test_aabb_against_descriptor_shape(
     return 1;
 }
 
-int CollisionContext::test_descriptor_shapes_overlap(
+int CBattleManagerBase::test_descriptor_shapes_overlap(
     const CollisionAabb *first,
     const ShapeWords *first_descriptor,
     const CollisionAabb *second,

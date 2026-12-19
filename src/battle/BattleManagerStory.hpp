@@ -38,13 +38,10 @@ struct CBattleManagerStory : CBattleManagerBase {
     // Set once the player has continued.
     unsigned char continued;
 
-    void reset_fighter_fields_6b4_728_view();
-    void reset_fighter_fields_6bc_728_view();
     void prepare_match_roster();
     // 0x00471180: restart the round after the player continues.
     void continue_battle();
     void run_global_action_owned_phase_view();
-    void resolve_fighter_body_collision();
     void run_global_position_status_timer_phase_view();
     void run_post_update_callbacks_view();
 };

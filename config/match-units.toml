@@ -109,13 +109,13 @@ notes = "TH105 1.06a body-collision phase. Target-pinned ordered/unordered cente
 
 [[units.cross-v106a-body-collision.functions]]
 address = "0x0046CCA0"
-symbol_base = "?resolve_fighter_body_collision@CollisionContext@th105@@QAEXXZ"
+symbol_base = "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910",
   "?test_proposed_x_against_stage_height@Character@th105@@QAEHM@Z=0x00435950",
-  "?transform_local_aabb_to_world@CollisionContext@th105@@QAEXPBUActorPosition@2@PBULocalAabb@2@PAUWorldAabb@2@@Z=0x0046B6E0",
-  "?test_and_accumulate_float_aabb_overlap@CollisionContext@th105@@QAEHPAUWorldAabb@2@0@Z=0x0046B740",
-  "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
+  "?transform_local_aabb_to_world@CBattleManagerBase@th105@@QAEXPBUActorPosition@2@PBULocalAabb@2@PAUWorldAabb@2@@Z=0x0046B6E0",
+  "?test_and_accumulate_float_aabb_overlap@CBattleManagerBase@th105@@QAEHPAUWorldAabb@2@0@Z=0x0046B740",
+  "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
 ]
 dir32_targets = [
   "?g_body_collision_edge_owner_a@th105@@3CA=?g_body_collision_edge_owner_a@th105@@3CA",
@@ -227,14 +227,14 @@ symbol_base = "test_descriptor_point_inside"
 [[units.cross-v106a-hit-geometry.functions]]
 address = "0x0046B7B0"
 symbol_base = "test_aabb_against_descriptor_shape"
-rel32_targets = ["?accumulate_descriptor_extents@CollisionContext@th105@@QAEXPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B590"]
+rel32_targets = ["?accumulate_descriptor_extents@CBattleManagerBase@th105@@QAEXPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B590"]
 
 [[units.cross-v106a-hit-geometry.functions]]
 address = "0x0046BA10"
 symbol_base = "test_descriptor_shapes_overlap"
 rel32_targets = [
- "?test_descriptor_point_inside@CollisionContext@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@HH@Z=0x0046B8B0",
- "?accumulate_descriptor_pair_extents@CollisionContext@th105@@QAEXPBUCollisionAabb@2@PBUShapeWords@2@01@Z=0x0046B5E0",
+ "?test_descriptor_point_inside@CBattleManagerBase@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@HH@Z=0x0046B8B0",
+ "?accumulate_descriptor_pair_extents@CBattleManagerBase@th105@@QAEXPBUCollisionAabb@2@PBUShapeWords@2@01@Z=0x0046B5E0",
 ]
 
 [units.cross-v106a-hit-quantities]
@@ -465,7 +465,7 @@ symbol_base = "MenuCursorState_move_page_forward"
 [[units.cross-v106a-collision.functions]]
 address = "0x0046B740"
 symbol_base = "test_and_accumulate_float_aabb_overlap"
-rel32_targets = ["CollisionContext_accumulate_float_collision_extents=0x0046B440"]
+rel32_targets = ["CBattleManagerBase_accumulate_float_collision_extents=0x0046B440"]
 
 [[units.cross-v106a-fighter-gates.functions]]
 address = "0x00435DC0"
@@ -475,12 +475,12 @@ rel32_targets = ["stage_surface_height_at_x=0x00435D60"]
 [[units.cross-v106a-hit-geometry.functions]]
 address = "0x0046B590"
 symbol_base = "accumulate_descriptor_extents"
-rel32_targets = ["CollisionContext_accumulate_collision_extents=0x0046B3B0"]
+rel32_targets = ["CBattleManagerBase_accumulate_collision_extents=0x0046B3B0"]
 
 [[units.cross-v106a-hit-geometry.functions]]
 address = "0x0046B5E0"
 symbol_base = "accumulate_descriptor_pair_extents"
-rel32_targets = ["CollisionContext_accumulate_collision_extents=0x0046B3B0"]
+rel32_targets = ["CBattleManagerBase_accumulate_collision_extents=0x0046B3B0"]
 
 [[units.cross-v106a-character-object-runtime.functions]]
 address = "0x0064CD00"
@@ -499,8 +499,8 @@ address = "0x0046C7F0"
 symbol_base = "try_candidate_flag_outcome"
 rel32_targets = [
   "Character_consume_spirit=0x0046BF30",
-  "CollisionContext_emit_effect_at_collision_center=0x0046B650",
-  "CollisionContext_reset_collision_extents=0x0046B6C0",
+  "CBattleManagerBase_emit_effect_at_collision_center=0x0046B650",
+  "CBattleManagerBase_reset_collision_extents=0x0046B6C0",
 ]
 
 [units.cross-v106a-hit-detection]
@@ -514,7 +514,7 @@ notes = "TH105 1.06a cross-version exact frame-flag outcome helper with current 
 [[units.cross-v106a-hit-detection.functions]]
 address = "0x0046C8A0"
 symbol_base = "try_frame_flag_pair_outcome"
-rel32_targets = ["CollisionContext_reset_collision_extents=0x0046B6C0"]
+rel32_targets = ["CBattleManagerBase_reset_collision_extents=0x0046B6C0"]
 
 [units.cross-v106a-object-responses]
 kind = "probe"
@@ -528,26 +528,26 @@ notes = "All three collision response functions match exactly. The effect-center
 address = "0x0046C9E0"
 symbol_base = "try_group_b_pair_response"
 rel32_targets = [
-  "CollisionContext_test_group_b_against_group_b=0x0046BCA0",
-  "CollisionContext_reset_collision_extents=0x0046B6C0",
+  "CBattleManagerBase_test_group_b_against_group_b=0x0046BCA0",
+  "CBattleManagerBase_reset_collision_extents=0x0046B6C0",
 ]
 
 [[units.cross-v106a-object-responses.functions]]
 address = "0x0046C930"
-symbol_base = "?try_group_a_vs_group_b_interaction@CollisionContext@th105@@QAE_NPAUCollisionObject@2@0@Z"
+symbol_base = "?try_group_a_vs_group_b_interaction@CBattleManagerBase@th105@@QAE_NPAUCollisionObject@2@0@Z"
 rel32_targets = [
-  "?test_group_a_against_group_b@CollisionContext@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BB10",
+  "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BB10",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
-  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
-  "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
+  "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
+  "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
 ]
 
 [[units.cross-v106a-object-responses.functions]]
 address = "0x0046CA80"
-symbol_base = "?resolve_group_b_object_clash@CollisionContext@th105@@QAEXPAUCollisionObject@2@0@Z"
+symbol_base = "?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAUCollisionObject@2@0@Z"
 rel32_targets = [
-  "?test_group_b_against_group_b@CollisionContext@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BCA0",
-  "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
+  "?test_group_b_against_group_b@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BCA0",
+  "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
 ]
 
 [units.cross-v106a-outcome-random]
@@ -807,7 +807,7 @@ notes = "TH105 1.06a structural-remap terminal round effect publisher; round cou
 [[units.cross-v106a-battle-round-resolution.functions]]
 address = "0x00470D00"
 symbol_base = "?on_fighter_defeated@CBattleManagerStory@th105@@UAEXPAVCharacter@2@@Z"
-rel32_targets = ["?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650"]
+rel32_targets = ["?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650"]
 dir32_targets = ["?g_round_counter@th105@@3EA=?g_round_counter@th105@@3EA"]
 
 [units.cross-v106a-battle-dispatcher]
@@ -893,8 +893,8 @@ rel32_targets = [
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?update_local_practice_battle_controls_427190@BattleInputGate@th105@@QAEXXZ=0x00428070",
   "?collect_battle_control_bits_42a560@BattleInputGate@th105@@QAEXXZ=0x0042B460",
-  "?reset_fighter_fields_6bc_728@th105@@YIXPAUCollisionContext@1@@Z=0x0046AFF0",
-  "?reset_fighter_fields_6b4_728@th105@@YIXPAUCollisionContext@1@@Z=0x0046B080",
+  "?clear_fighter_attack_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046AFF0",
+  "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
 ]
 
 [[units.cross-v106a-battle-round-resolution.functions]]
@@ -924,7 +924,7 @@ rel32_targets = [
   "?reset_for_roster@Character@th105@@QAEXPAV12@@Z=0x0045F640",
   "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
   "?reset_tracking@BattleCamera@th105@@QAEXPAM000@Z=0x00427320",
-  "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
+  "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
   "_memset=0x0068A440",
   "?reset_runtime_state_469f40@EventEffectStateData@th105@@QAEXXZ=0x00469F40",
   "?set_weather@Environment@@QAEXHE@Z=0x00435CE0",
@@ -2093,13 +2093,13 @@ address = "0x0046C6E0"
 symbol_base = "apply_terminal_outcome"
 rel32_targets = [
   "?crush_spirit_orbs@Character@th105@@QAEXD@Z=0x0045B260",
-  "?reset_hit_exchange_scratch@CollisionContext@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
+  "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
   "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
   "__ftol2_sse=0x0068A1A0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
-  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
-  "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
+  "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
+  "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
 ]
 
 [units.cross-v106a-candidate-fighter-resolver]
@@ -2115,12 +2115,12 @@ address = "0x0046DA10"
 symbol_base = "resolve_attack_candidate_against_fighter"
 rel32_targets = [
   "?is_positive_y_and_state_window@th105@@YIHPAVCharacter@1@@Z=0x0045E390",
-  "?test_group_a_against_primary_box@CollisionContext@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046B940",
-  "?test_group_a_against_group_b@CollisionContext@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BB10",
-  "?try_frame_flag_pair_outcome@CollisionContext@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046C8A0",
-  "?try_candidate_flag_outcome@CollisionContext@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046C7F0",
-  "?dispatch_outcome_path@CollisionContext@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046D830",
-  "?resolve_general_attack_hit@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046BF80",
+  "?test_group_a_against_primary_box@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046B940",
+  "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BB10",
+  "?try_frame_flag_pair_outcome@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046C8A0",
+  "?try_candidate_flag_outcome@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046C7F0",
+  "?dispatch_outcome_path@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046D830",
+  "?resolve_general_attack_hit@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046BF80",
 ]
 
 [units.cross-v106a-character-effect-repeat]
@@ -3335,11 +3335,11 @@ notes = "TH105 1.06a fighter reset boundary recovery. Both functions are relocat
 
 [[units.cross-v106a-fighter-reset-fields.functions]]
 address = "0x0046AFF0"
-symbol_base = "reset_fighter_fields_6bc_728"
+symbol_base = "clear_fighter_attack_input"
 
 [[units.cross-v106a-fighter-reset-fields.functions]]
 address = "0x0046B080"
-symbol_base = "reset_fighter_fields_6b4_728"
+symbol_base = "clear_fighter_input"
 
 [units.cross-v106a-hit-counter-consume]
 kind = "probe"
@@ -5296,8 +5296,8 @@ address = "0x00471630"
 symbol_base = "run_full_pipeline"
 rel32_targets = [
   "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
-  "?run_attack_projectile_collision_phase@CollisionContext@th105@@QAEXXZ=0x0046DFF0",
-  "?resolve_fighter_body_collision@CBattleManager@th105@@QAEXXZ=0x0046CCA0",
+  "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
 ]
@@ -5326,7 +5326,7 @@ address = "0x00472D80"
 symbol_base = "run_pipeline_and_transition"
 rel32_targets = [
   "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
-  "?resolve_fighter_body_collision@CBattleManager@th105@@QAEXXZ=0x0046CCA0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
   "_play_bgm=0x0043CF80",
@@ -5336,9 +5336,9 @@ rel32_targets = [
 address = "0x00472DC0"
 symbol_base = "run_reset_pipeline"
 rel32_targets = [
-  "?reset_fighter_fields_6bc_728@th105@@YIXPAX@Z=0x0046AFF0",
+  "?clear_fighter_attack_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046AFF0",
   "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
-  "?resolve_fighter_body_collision@CBattleManager@th105@@QAEXXZ=0x0046CCA0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
 ]
@@ -5347,10 +5347,10 @@ rel32_targets = [
 address = "0x00472E10"
 symbol_base = "run_120_frame_pipeline"
 rel32_targets = [
-  "?reset_fighter_fields_6bc_728@th105@@YIXPAX@Z=0x0046AFF0",
+  "?clear_fighter_attack_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046AFF0",
   "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
-  "?run_attack_projectile_collision_phase@CollisionContext@th105@@QAEXXZ=0x0046DFF0",
-  "?resolve_fighter_body_collision@CBattleManager@th105@@QAEXXZ=0x0046CCA0",
+  "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
 ]
@@ -5359,10 +5359,10 @@ rel32_targets = [
 address = "0x00472EA0"
 symbol_base = "run_180_frame_pipeline"
 rel32_targets = [
-  "?reset_fighter_fields_6b4_728@th105@@YIXPAX@Z=0x0046B080",
+  "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
-  "?run_attack_projectile_collision_phase@CollisionContext@th105@@QAEXXZ=0x0046DFF0",
-  "?resolve_fighter_body_collision@CBattleManager@th105@@QAEXXZ=0x0046CCA0",
+  "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
@@ -5372,9 +5372,9 @@ rel32_targets = [
 address = "0x00472F10"
 symbol_base = "run_info_phase_pipeline"
 rel32_targets = [
-  "?reset_fighter_fields_6b4_728@th105@@YIXPAX@Z=0x0046B080",
+  "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
-  "?resolve_fighter_body_collision@CBattleManager@th105@@QAEXXZ=0x0046CCA0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
 ]
@@ -5496,7 +5496,7 @@ rel32_targets = [
   "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
   "?prepare_arcade_transition@CBattleManagerArcade@th105@@QAEXXZ=0x00473050",
   "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
-  "?reset_fighter_fields_6b4_728@th105@@YIXPAX@Z=0x0046B080",
+  "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
   "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
@@ -9392,7 +9392,7 @@ source = "src/characters/AnimationSequenceDispatch.cpp"
 object = "build/match-units/CrossV106a_AnimationSequenceDispatch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Shared AttackObject helpers: bounded 64-entry character wave dispatch and forwarding through the current scene-renderer-owned CollisionContext contract. Historical names are only seeds; current globals/callees and canonical bytes close both functions."
+notes = "Shared AttackObject helpers: bounded 64-entry character wave dispatch and forwarding through the current scene-renderer-owned CBattleManagerBase contract. Historical names are only seeds; current globals/callees and canonical bytes close both functions."
 
 [[units.cross-v106a-animation-sequence-dispatch.functions]]
 address = "0x0045C030"
@@ -9403,7 +9403,7 @@ dir32_targets = ["?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A=?g
 [[units.cross-v106a-animation-sequence-dispatch.functions]]
 address = "0x0045C060"
 symbol_base = "forward_hit_quantity"
-rel32_targets = ["?apply_forwarded_quantity_to_pair@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@HHFC@Z=0x0046C5B0"]
+rel32_targets = ["?apply_forwarded_quantity_to_pair@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@HHFC@Z=0x0046C5B0"]
 dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 
 [units.cross-v106a-battle-render-helpers]
@@ -9813,10 +9813,10 @@ notes = "RTTI-owned CBattleManagerStory vtable 0x006C1374 core phase island. Nat
 address = "0x00471670"
 symbol_base = "?run_120_frame_pipeline@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
-  "?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046B080",
+  "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
-  "?run_attack_projectile_collision_phase@CollisionContext@th105@@QAEXXZ=0x0046DFF0",
-  "?resolve_fighter_body_collision@CBattleManagerStory@th105@@QAEXXZ=0x0046CCA0",
+  "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
 ]
@@ -9825,10 +9825,10 @@ rel32_targets = [
 address = "0x00471740"
 symbol_base = "?run_180_frame_pipeline@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
-  "?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046B080",
+  "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
-  "?run_attack_projectile_collision_phase@CollisionContext@th105@@QAEXXZ=0x0046DFF0",
-  "?resolve_fighter_body_collision@CBattleManagerStory@th105@@QAEXXZ=0x0046CCA0",
+  "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
@@ -9842,12 +9842,12 @@ dir32_targets = [
 address = "0x004717E0"
 symbol_base = "?run_info_phase_pipeline@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
-  "?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046B080",
+  "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
   "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
   "?prepare_match_roster@CBattleManagerStory@th105@@QAEXXZ=0x00470A60",
   "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
-  "?resolve_fighter_body_collision@CBattleManagerStory@th105@@QAEXXZ=0x0046CCA0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
 ]
@@ -9864,7 +9864,7 @@ dir32_targets = [
 address = "0x00471590"
 symbol_base = "?run_pipeline_and_transition@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
-  "?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046B080",
+  "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
   "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
   "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
@@ -9876,8 +9876,8 @@ dir32_targets = ["?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battl
 address = "0x004715D0"
 symbol_base = "?run_reset_pipeline@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
-  "?reset_fighter_fields_6bc_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFF0",
-  "?resolve_fighter_body_collision@CBattleManagerStory@th105@@QAEXXZ=0x0046CCA0",
+  "?clear_fighter_attack_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046AFF0",
+  "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
   "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
   "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
   "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
@@ -11102,25 +11102,25 @@ address = "0x0046D3F0"
 symbol_base = "try_outcome_path_a"
 rel32_targets = [
   "is_state_13c_in_32_95=0x0045E0E0",
-  "CollisionContext_reset_hit_exchange_scratch=0x0046B350",
+  "CBattleManagerBase_reset_hit_exchange_scratch=0x0046B350",
   "AttackCandidate_calculate_descriptor_scaled_quantity_20=0x0045C0E0",
   "__ftol2_sse=0x0068A1A0",
   "Character_select_outcome_path_from_frame_flags=0x0045E120",
-  "CollisionContext_apply_terminal_outcome=0x0046C6E0",
+  "CBattleManagerBase_apply_terminal_outcome=0x0046C6E0",
   "Character_add_card_gauge=0x0045CED0",
   "update_fighter_facing_from_other_x=0x0045E070",
   "dispatch_indexed_event=0x0043B1A0",
-  "CollisionContext_emit_effect_at_collision_center=0x0046B650",
-  "CollisionContext_reset_collision_extents=0x0046B6C0",
+  "CBattleManagerBase_emit_effect_at_collision_center=0x0046B650",
+  "CBattleManagerBase_reset_collision_extents=0x0046B6C0",
 ]
 
 [[units.cross-v106a-outcome-path-a.functions]]
 address = "0x0046D830"
-symbol_base = "?dispatch_outcome_path@CollisionContext@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z"
+symbol_base = "?dispatch_outcome_path@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z"
 rel32_targets = [
   "?select_outcome_path_from_frame_flags@Character@th105@@QAEHI@Z=0x0045E120",
-  "?try_outcome_path_a@CollisionContext@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046D3F0",
-  "?try_outcome_path_b@CollisionContext@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046D610",
+  "?try_outcome_path_a@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046D3F0",
+  "?try_outcome_path_b@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046D610",
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
 ]
@@ -11138,8 +11138,8 @@ address = "0x0046DB30"
 symbol_base = "resolve_attacks_on_objects"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?try_group_b_pair_response@CollisionContext@th105@@QAE_NPAUCollisionObject@2@0@Z=0x0046C9E0",
-  "?try_group_a_vs_group_b_interaction@CollisionContext@th105@@QAE_NPAUCollisionObject@2@0@Z=0x0046C930",
+  "?try_group_b_pair_response@CBattleManagerBase@th105@@QAE_NPAUCollisionObject@2@0@Z=0x0046C9E0",
+  "?try_group_a_vs_group_b_interaction@CBattleManagerBase@th105@@QAE_NPAUCollisionObject@2@0@Z=0x0046C930",
 ]
 
 [units.cross-v106a-player-slot-color]
@@ -15726,7 +15726,7 @@ notes = "Target-pinned 0x0046B440 float AABB extent accumulator. Ordinary compar
 
 [[units.gpt-web-float-collision-extents.functions]]
 address = "0x0046B440"
-symbol_base = "?accumulate_float_collision_extents@CollisionContext@th105@@QAEXPAUWorldAabb@2@0@Z"
+symbol_base = "?accumulate_float_collision_extents@CBattleManagerBase@th105@@QAEXPAUWorldAabb@2@0@Z"
 rel32_targets = ["__ftol2_sse=0x0068A1A0"]
 
 [units.gpt-web-input-selection-initialization]
@@ -27995,10 +27995,10 @@ enable_gs = false
 notes = "Exact Group-A collision against the primary box. Bind the count before the opposing-box guard and accumulate each branch's hit in that branch. Compares all 197 bytes including the internal alignment instruction and both REL32 calls."
 [[units.exact-first-group-a-primary-collision.functions]]
 address = "0x0046B940"
-symbol_base = "?test_group_a_against_primary_box@CollisionContext@th105@@QAEHPAUCollisionObject@2@0@Z"
+symbol_base = "?test_group_a_against_primary_box@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z"
 rel32_targets = [
- "?test_aabb_against_descriptor_shape@CollisionContext@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
- "?accumulate_collision_extents@CollisionContext@th105@@QAEXPBUCollisionAabb@2@0@Z=0x0046B3B0",
+ "?test_aabb_against_descriptor_shape@CBattleManagerBase@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
+ "?accumulate_collision_extents@CBattleManagerBase@th105@@QAEXPBUCollisionAabb@2@0@Z=0x0046B3B0",
 ]
 
 [units.exact-first-action-state-leaf-setters]
@@ -28147,19 +28147,19 @@ notes = "Exact 1579-byte general hit resolver. A float resource local restores F
 
 [[units.exact-first-general-hit-resolver.functions]]
 address = "0x0046BF80"
-symbol_base = "?resolve_general_attack_hit@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z"
+symbol_base = "?resolve_general_attack_hit@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z"
 rel32_targets = [
   "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
-  "?reset_hit_exchange_scratch@CollisionContext@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
+  "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
   "__ftol2_sse=0x0068A1A0",
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
-  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
+  "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
   "?calculate_descriptor_scaled_quantity_1c@AttackCandidate@th105@@QAEHXZ=0x0045C0B0",
   "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
-  "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
+  "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
 ]
 
@@ -28603,9 +28603,9 @@ notes = "Exact 398-byte group-B pair traversal. Bind the second count once for b
 address = "0x0046BCA0"
 symbol_base = "test_group_b_against_group_b"
 rel32_targets = [
- "?test_descriptor_shapes_overlap@CollisionContext@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@01@Z=0x0046BA10",
- "?test_aabb_against_descriptor_shape@CollisionContext@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
- "?accumulate_collision_extents@CollisionContext@th105@@QAEXPBUCollisionAabb@2@0@Z=0x0046B3B0",
+ "?test_descriptor_shapes_overlap@CBattleManagerBase@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@01@Z=0x0046BA10",
+ "?test_aabb_against_descriptor_shape@CBattleManagerBase@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
+ "?accumulate_collision_extents@CBattleManagerBase@th105@@QAEXPBUCollisionAabb@2@0@Z=0x0046B3B0",
 ]
 
 [units.exact-first-music-list-populate]
@@ -31168,11 +31168,11 @@ notes = "Exact 398-byte group-A/B traversal. The second count reference places t
 
 [[units.exact-first-group-a-pair-collision.functions]]
 address = "0x0046BB10"
-symbol_base = "?test_group_a_against_group_b@CollisionContext@th105@@QAEHPAUCollisionObject@2@0@Z"
+symbol_base = "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAUCollisionObject@2@0@Z"
 rel32_targets = [
- "?test_descriptor_shapes_overlap@CollisionContext@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@01@Z=0x0046BA10",
- "?test_aabb_against_descriptor_shape@CollisionContext@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
- "?accumulate_collision_extents@CollisionContext@th105@@QAEXPBUCollisionAabb@2@0@Z=0x0046B3B0",
+ "?test_descriptor_shapes_overlap@CBattleManagerBase@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@01@Z=0x0046BA10",
+ "?test_aabb_against_descriptor_shape@CBattleManagerBase@th105@@QAEHPBUCollisionAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
+ "?accumulate_collision_extents@CBattleManagerBase@th105@@QAEXPBUCollisionAabb@2@0@Z=0x0046B3B0",
 ]
 
 [units.exact-first-score-data-lifetime]
@@ -32794,10 +32794,10 @@ notes = "Complete 301-byte forwarded hit quantity policy 0x0046C5B0; 301/301 can
 
 [[units.exact-first-forwarded-hit-quantity.functions]]
 address = "0x0046C5B0"
-symbol_base = "?apply_forwarded_quantity_to_pair@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@HHFC@Z"
+symbol_base = "?apply_forwarded_quantity_to_pair@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@HHFC@Z"
 rel32_targets = [
  "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
- "?reset_hit_exchange_scratch@CollisionContext@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
+ "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
  "?calculate_forwarded_quantity@AttackCandidate@th105@@QAEMXZ=0x0045B4A0",
  "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
  "__ftol2_sse=0x0068A1A0",
@@ -32814,18 +32814,18 @@ notes = "Canonical exact 542/542 outcome path B. Using direct if/else fighter->c
 
 [[units.exact-first-outcome-path-b.functions]]
 address = "0x0046D610"
-symbol_base = "?try_outcome_path_b@CollisionContext@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z"
+symbol_base = "?try_outcome_path_b@CBattleManagerBase@th105@@QAE_NPAUAttackCandidate@2@PAVCharacter@2@@Z"
 rel32_targets = [
  "?is_state_13c_in_32_95@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
- "?reset_hit_exchange_scratch@CollisionContext@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
+ "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
  "?calculate_descriptor_scaled_quantity_20@AttackCandidate@th105@@QAEHXZ=0x0045C0E0",
  "__ftol2_sse=0x0068A1A0",
  "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
  "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
- "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
- "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
- "?apply_terminal_outcome@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046C6E0",
+ "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
+ "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
+ "?apply_terminal_outcome@CBattleManagerBase@th105@@QAEXPAUAttackCandidate@2@PAVCharacter@2@@Z=0x0046C6E0",
 ]
 
 [units.exact-first-outcome-selector]
@@ -33209,7 +33209,7 @@ rel32_targets = [
   "?follow_target@BattleCamera@th105@@QAEXXZ=0x00426DF0",
   "?snap_to_target@BattleCamera@th105@@QAEXXZ=0x004272F0",
   "?reset_runtime_state@CScenarioData@th105@@QAEXXZ=0x00457E40",
-  "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
+  "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
   "_memset=0x0068A440",
   "?dispatch_owned_string@ScenarioTransitionView@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0045A450",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",

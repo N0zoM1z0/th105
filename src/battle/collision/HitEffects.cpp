@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void CollisionContext::emit_effect_at_collision_center(
+void CBattleManagerBase::emit_effect_at_collision_center(
     short effect_code,
     unsigned char direction)
 {

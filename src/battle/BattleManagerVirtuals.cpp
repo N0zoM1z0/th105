@@ -4,8 +4,6 @@
 namespace th105 {
 
 extern "C" void __cdecl play_bgm(const char *path);
-void __fastcall reset_fighter_fields_6bc_728(void *context);
-void __fastcall reset_fighter_fields_6b4_728(void *context);
 void __fastcall run_post_update_callbacks_and_global_state(void *context);
 unsigned __cdecl get_session_setup_option();
 
@@ -99,7 +97,7 @@ int CBattleManager::run_pipeline_and_transition()
 int CBattleManager::run_reset_pipeline()
 {
     update_battle_input();
-    reset_fighter_fields_6bc_728(this);
+    clear_fighter_attack_input(this);
     run_global_action_owned_phase_view();
     resolve_fighter_body_collision();
     run_global_position_status_timer_phase_view();
@@ -113,7 +111,7 @@ int CBattleManager::run_full_pipeline()
 {
     update_battle_input();
     run_global_action_owned_phase_view();
-    reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+    run_attack_projectile_collision_phase();
     resolve_fighter_body_collision();
     run_global_position_status_timer_phase_view();
     run_post_update_callbacks_and_global_state(this);
@@ -127,10 +125,10 @@ int CBattleManager::run_120_frame_pipeline()
     if (frame > 120 || (static_cast<unsigned char>(frame) & 3) == 0) {
         update_battle_input();
         if (frame_counter > 120)
-            reset_fighter_fields_6bc_728(this);
+            clear_fighter_attack_input(this);
         run_global_action_owned_phase_view();
         if (fighters[0]->byte_4ec == 0 || fighters[1]->byte_4ec == 0)
-            reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+            run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
@@ -146,9 +144,9 @@ int CBattleManager::run_180_frame_pipeline()
     if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
         update_battle_input();
         if (frame_counter >= 180)
-            reset_fighter_fields_6b4_728(this);
+            clear_fighter_input(this);
         run_global_action_owned_phase_view();
-        reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+        run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
@@ -165,7 +163,7 @@ int CBattleManager::run_180_frame_pipeline()
 int CBattleManager::run_info_phase_pipeline()
 {
     update_battle_input();
-    reset_fighter_fields_6b4_728(this);
+    clear_fighter_input(this);
     if (g_info_manager->slide_progress < 30) {
         g_info_manager->slide_progress += 1;
     }

@@ -57,11 +57,11 @@ void CBattleManagerStory::update_battle_input()
         return;
     }
     if (battle_phase != 1) {
-        reset_fighter_fields_6bc_728(
-            reinterpret_cast<CollisionContext *>(this));
+        clear_fighter_attack_input(
+            this);
         return;
     }
-    reset_fighter_fields_6b4_728(reinterpret_cast<CollisionContext *>(this));
+    clear_fighter_input(this);
 }
 
 } // namespace th105

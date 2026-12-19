@@ -26,7 +26,7 @@ __forceinline void reset_fighter_action_scratch_after_outcome(Character *fighter
 
 } // namespace
 
-bool CollisionContext::try_outcome_path_a(
+bool CBattleManagerBase::try_outcome_path_a(
     AttackCandidate *candidate,
     Character *fighter)
 {
@@ -88,7 +88,7 @@ bool CollisionContext::try_outcome_path_a(
     return false;
 }
 
-bool CollisionContext::try_outcome_path_b(
+bool CBattleManagerBase::try_outcome_path_b(
     AttackCandidate *candidate,
     Character *fighter)
 {
@@ -152,7 +152,7 @@ bool CollisionContext::try_outcome_path_b(
     return false;
 }
 
-bool CollisionContext::dispatch_outcome_path(
+bool CBattleManagerBase::dispatch_outcome_path(
     AttackCandidate *candidate,
     Character *fighter)
 {

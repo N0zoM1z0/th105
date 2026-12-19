@@ -27,7 +27,7 @@ void AttackObject::forward_hit_quantity(
     short forwarded_counter_delta,
     signed char use_dynamic_scalar)
 {
-    reinterpret_cast<th105::CollisionContext *>(th105::g_scene_renderer)->
+    th105::g_scene_renderer->
         apply_forwarded_quantity_to_pair(
             reinterpret_cast<th105::AttackCandidate *>(this),
             attack_state.opponent,

@@ -12,7 +12,6 @@ template __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std
 
 namespace th105 {
 
-void __fastcall reset_fighter_fields_6b4_728(void *context);
 void __fastcall run_post_update_callbacks_and_global_state(void *context);
 
 
@@ -65,7 +64,7 @@ int CBattleManagerArcade::run_info_phase_pipeline()
     }
 
     update_battle_input();
-    reset_fighter_fields_6b4_728(this);
+    clear_fighter_input(this);
 
     if (g_info_manager->slide_progress < 30) {
         g_info_manager->slide_progress += 1;

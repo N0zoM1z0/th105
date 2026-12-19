@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void CollisionContext::resolve_attack_candidate_against_fighter(
+void CBattleManagerBase::resolve_attack_candidate_against_fighter(
     AttackCandidate *candidate,
     Character *fighter)
 {
