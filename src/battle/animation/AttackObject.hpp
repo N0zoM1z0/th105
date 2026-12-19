@@ -4,6 +4,7 @@
 #include "AnimationAuxiliarySprite.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "PatResourceContracts.hpp"
+#include "battle/fighter/CharacterWaveHandle.hpp"
 
 #include <stddef.h>
 #include <map>
@@ -189,7 +190,7 @@ public:
     th105::PatGroup *sequence_block;
     // The fighter's actions: action number to the first block of its chain.
     std::map<int, th105::PatGroup *> *action_tree;
-    unsigned *wave_handles;
+    th105::WaveHandle *wave_handles;
     th105::Character *owner_fighter;
     void *related_object;
     th105::Character *opponent;

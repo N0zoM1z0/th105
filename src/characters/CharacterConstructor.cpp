@@ -6,18 +6,12 @@ namespace th105 {
 Character::Character(const MatchSetup::Side *setup)
     : texture_338(0)
 {
-    // AttackObject exposes these slots through several typed runtime views.
     attack_state.related_object = this;
     attack_state.owner_fighter = this;
 
-    CharacterActionTree *tree = new CharacterActionTree;
-    *reinterpret_cast<CharacterActionTree **>(reinterpret_cast<unsigned char *>(this) + 0x160) = tree;
-
-    std::vector<DesignTextureHandle> *textures = new std::vector<DesignTextureHandle>;
-    *reinterpret_cast<std::vector<DesignTextureHandle> **>(reinterpret_cast<unsigned char *>(this) + 0x130) = textures;
-
-    CharacterWaveHandle4 *waves = new CharacterWaveHandle4[64];
-    *reinterpret_cast<CharacterWaveHandle4 **>(reinterpret_cast<unsigned char *>(this) + 0x164) = waves;
+    attack_state.action_tree = new CharacterActionTree;
+    texture_handles = new std::vector<DesignTextureHandle>;
+    attack_state.wave_handles = new WaveHandle[64];
 
     input_binding = 0;
 

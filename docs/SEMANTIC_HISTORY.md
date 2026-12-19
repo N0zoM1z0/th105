@@ -2470,3 +2470,19 @@ member that ICF folds.
 Oracles: 428 affected units replay exact. In the game the effect manager
 clears and the two loaders change under LTCG with the vector
 instantiation.
+
+### A character's resource pointers — 2026-12-19
+
+`Character`'s constructor and destructor reached `texture_handles`
+(+0x130), `attack_state.action_tree` (+0x160) and the 64 sound handles
+(+0x164) through an offset view. They use the members now;
+`attack_state.wave_handles` is a `WaveHandle *` (was `unsigned *`; the
+array is allocated as `WaveHandle[64]`), and `CharacterWaveHandle4` is
+`WaveHandle`. The destructor matches only when it reaches the attack state
+through a local `AttackObjectState *state = &attack_state`: with
+`attack_state.wave_handles[i]` VC8 swaps the base and index registers of
+the handle load (`[ecx+edi]` for `[edi+ecx]`). An index of type `int`, a
+`this->` qualifier and a conversion operator on `WaveHandle` do not.
+
+Oracles: 404 affected units replay exact and the game's code is identical
+to the previous build.

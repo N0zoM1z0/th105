@@ -18,7 +18,7 @@ extern OpaqueWaveHandleService g_wave_handle_service;
 void AttackObject::dispatch_character_wave_handle(unsigned index)
 {
     if (index <= 0x3f)
-        th105::g_wave_handle_service.dispatch_wave_handle(attack_state.wave_handles[index]);
+        th105::g_wave_handle_service.dispatch_wave_handle(attack_state.wave_handles[index].value);
 }
 
 void AttackObject::forward_hit_quantity(

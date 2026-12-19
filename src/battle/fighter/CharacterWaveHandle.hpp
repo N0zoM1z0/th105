@@ -1,9 +1,9 @@
 #pragma once
 
 namespace th105 {
-// One entry in Character's 64-element character wave handle array at +0x164.
-struct CharacterWaveHandle4 {
+// A sound effect handle; a character owns an array of 64 (its wave_handles).
+struct WaveHandle {
     unsigned value;
-    CharacterWaveHandle4() : value(0) {}
+    WaveHandle() : value(0) {}
 };
 }
