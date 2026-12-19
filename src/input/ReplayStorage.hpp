@@ -21,7 +21,7 @@ struct ReplayStorageSlot {
     unsigned char palettes[2];
     unsigned char categories[2];
     unsigned char player_indices[2];
-    std::deque<unsigned short> decks[2];
+    std::deque<short> decks[2];
     unsigned char combo_buttons[2];
     signed char difficulty;
     signed char stage;

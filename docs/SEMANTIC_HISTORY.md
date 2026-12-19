@@ -3045,3 +3045,25 @@ the save goes straight to `PlayerSlotRecord::save_to_profile`. The four
 bytes at 0x40c are the filter `category` (signed: the filter indexes
 its marks with it), `result_open`, `save_prompt_open` and `card_held`.
 Nine affected units replay exact; seven link bindings are gone.
+
+### Decks hold short card ids — 2026-12-19
+
+`MatchSetup::Side::deck`, the profile's twenty decks and their
+`copy_deck`/`load_default_deck`, the replay slots' and the ACK packet's
+decks are `std::deque<short>`. Three call sites read them as signed
+without a conversion temporary: the deck editor imports and exports the
+profile deck as `deque<short>`, `SpellDeck::initialize_side_payload`
+assigns the side's deck to its own `deque<short>` lists (it no longer
+takes the deck as a `ShortDeque8`), and the spell-card result menu
+pushes the chosen card, a `short` that is -1 for a card not yet seen,
+into the opponent's deck. The replay file reader keeps its card word
+unsigned: that conversion is the temporary in its 0xc frame.
+
+`ResultSelectionView` is gone: `CMenuResult` is a friend of `ResultList`,
+whose rows are now `characters`, `difficulties` and `spell_cards`, and
+writes the match setup's fields by name. A result match is the spell
+card's character on the card's difficulty, with that one card as the
+opponent's deck.
+
+Oracles: 504 affected units replay exact; 12 functions differ in the
+game under LTCG.

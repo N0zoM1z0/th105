@@ -19,7 +19,7 @@ Character::Character(const MatchSetup::Side *setup)
     palette = setup->palette;
     player_index = setup->player_index;
     spell_deck.initialize_side_payload(
-        reinterpret_cast<const ShortDeque8 *>(&setup->deck));
+        &setup->deck);
     input_binding = setup->transition_link;
     if (input_binding == 0)
         fighter_category = setup->fighter_category_06;

@@ -33,14 +33,14 @@ void ScoreData::initialize_defaults_42ed70()
         for (SpellMap::iterator it = resources.tree.begin(); it != resources.tree.end(); ++it)
             character_counts[character].insert(std::pair<int, int>(it->first, 0));
         resources.clear_spell_entries();
-        std::deque<unsigned short> deck;
+        std::deque<short> deck;
         defaults.load_default_deck(&deck, character);
         for (unsigned index = 0; index < deck.size(); ++index) {
-            std::map<int, int>::iterator count = character_counts[character].find(static_cast<short>(deck[index]));
+            std::map<int, int>::iterator count = character_counts[character].find(deck[index]);
             if (count != character_counts[character].end()) {
                 ++count->second;
             } else {
-                count = common_counts.find(static_cast<short>(deck[index]));
+                count = common_counts.find(deck[index]);
                 if (count != common_counts.end())
                     count->second = count->second > 4 ? count->second : 4;
             }

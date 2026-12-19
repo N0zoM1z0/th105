@@ -12,8 +12,8 @@ void ReplayStorageSlot::write(CFileWriter *writer)
         writer->write(&palettes[side], 1);
         payload_count = decks[side].size();
         writer->write(&payload_count, 4);
-        std::deque<unsigned short>::iterator value = decks[side].begin();
-        std::deque<unsigned short>::iterator end = decks[side].end();
+        std::deque<short>::iterator value = decks[side].begin();
+        std::deque<short>::iterator end = decks[side].end();
         for (; value != end; ++value) {
             writer->write(&*value, 2);
         }

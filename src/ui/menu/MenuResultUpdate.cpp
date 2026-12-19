@@ -19,16 +19,6 @@ void __cdecl install_menu_object(void *object);
 
 extern MatchSetup *get_match_setup();
 
-// Borrowed view of the result list's three parallel selection containers.
-// Never constructed; the preceding list and string storage are not accessed.
-struct ResultSelectionView {
-    unsigned char prefix_000[0xCC];
-    std::deque<int> labels;
-    std::deque<int> values;
-    std::deque<short> replays;
-};
-typedef char ResultSelectionView_size_must_be_0x108[
-    sizeof(ResultSelectionView) == sizeof(ResultList) ? 1 : -1];
 
 bool CMenuResult::update_active()
 {
@@ -46,32 +36,22 @@ bool CMenuResult::update_active()
     }
 
     if (input->buttons[0] == 1) {
-        short *replay = &reinterpret_cast<ResultSelectionView *>(results)[
-            selected_character].replays[
+        short *spell_card = &results[selected_character].spell_cards[
             result_cursor.selection];
-        if (*replay >= 0) {
+        if (*spell_card >= 0) {
             dispatch_indexed_event(0x28);
             prepare_title_match_mode(7, 0);
-            reinterpret_cast<int *>(get_match_setup())[2] =
-                selected_character;
-            reinterpret_cast<unsigned int *>(get_match_setup())[0] =
-                reinterpret_cast<ResultSelectionView *>(results)[
-                    selected_character].values[
-                    result_cursor.selection];
-            reinterpret_cast<unsigned int *>(get_match_setup())[10] =
-                reinterpret_cast<ResultSelectionView *>(results)[
-                    selected_character].labels[
-                    result_cursor.selection];
+            get_match_setup()->sides[0].character_key_00 = selected_character;
+            get_match_setup()->difficulty =
+                results[selected_character].difficulties[result_cursor.selection];
+            get_match_setup()->sides[1].character_key_00 =
+                results[selected_character].characters[result_cursor.selection];
 
-            reinterpret_cast<std::deque<short> *>(
-                reinterpret_cast<unsigned char *>(get_match_setup()) + 0x30)
-                ->clear();
-            replay = &reinterpret_cast<ResultSelectionView *>(results)[
-                selected_character].replays[
+            // The opponent's deck is the one spell card to face.
+            get_match_setup()->sides[1].deck.clear();
+            spell_card = &results[selected_character].spell_cards[
                 result_cursor.selection];
-            reinterpret_cast<std::deque<short> *>(
-                reinterpret_cast<unsigned char *>(get_match_setup()) + 0x30)
-                ->push_back(*replay);
+            get_match_setup()->sides[1].deck.push_back(*spell_card);
             prepare_scenario_match(0);
             g_scene_mode = 6;
             g_next_scene_mode = 7;

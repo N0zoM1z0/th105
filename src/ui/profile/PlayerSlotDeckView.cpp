@@ -3,8 +3,8 @@
 namespace th105 {
 
 
-std::deque<unsigned short> *PlayerSlotRecord::copy_deck(
-    std::deque<unsigned short> *output,
+std::deque<short> *PlayerSlotRecord::copy_deck(
+    std::deque<short> *output,
     int index)
 {
     if (output != 0)

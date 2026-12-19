@@ -15,7 +15,7 @@ public:
     // Each side's MatchSetup entries, then the stage, music and seed.
     unsigned char character_keys[2];
     unsigned char palettes[2];
-    std::deque<unsigned short> decks[2];
+    std::deque<short> decks[2];
     unsigned char combo_buttons[2];
     signed char stage;
     signed char bgm_id;

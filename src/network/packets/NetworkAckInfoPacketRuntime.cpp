@@ -23,7 +23,7 @@ unsigned int NetworkAckInfoPacket40::serialize(void *buffer)
         unsigned index = 0;
         if (decks[side].size() > 0) {
             do {
-                const unsigned short &value = decks[side].at(index);
+                const short &value = decks[side].at(index);
                 memcpy(output, &value, sizeof(value));
                 output += 2;
                 ++index;
@@ -55,7 +55,7 @@ void NetworkAckInfoPacket40::parse(const unsigned char *input)
         if (count > 0) {
             int remaining = count;
             do {
-                unsigned short value;
+                short value;
                 memcpy(&value, source, sizeof(value));
                 decks[side].push_back(value);
                 source += 2;

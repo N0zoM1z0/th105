@@ -25,7 +25,7 @@ struct MatchSetup {
         unsigned char palette;
         unsigned char fighter_category_06;
         unsigned char unknown_07;
-        std::deque<unsigned short> deck;
+        std::deque<short> deck;
         th105::PlayerInputLink *transition_link;
     };
 

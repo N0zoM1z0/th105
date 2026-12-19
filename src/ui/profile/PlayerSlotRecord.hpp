@@ -18,7 +18,7 @@ struct PlayerSlotRecord {
     InputBindings secondary;
     unsigned char flag_1a8;
     unsigned char reserved_1a9[3];
-    std::deque<unsigned short> decks_1ac[20];
+    std::deque<short> decks_1ac[20];
 
     PlayerSlotRecord();
     void cleanup();
@@ -28,8 +28,8 @@ struct PlayerSlotRecord {
     bool reload_profile();
     void set_profile_color(unsigned char red, unsigned char green, unsigned char blue);
     void select_deck(signed char source);
-    std::deque<unsigned short> *copy_deck(std::deque<unsigned short> *output, int index);
-    std::deque<unsigned short> *load_default_deck(std::deque<unsigned short> *deck, int character);
+    std::deque<short> *copy_deck(std::deque<short> *output, int index);
+    std::deque<short> *load_default_deck(std::deque<short> *deck, int character);
 
 private:
     void normalize_profile_name();

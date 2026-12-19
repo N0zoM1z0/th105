@@ -108,8 +108,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     category = 0;
     select_filter(0);
     total = 0;
-    import_deck_counts(*reinterpret_cast<std::deque<short> *>(
-        reinterpret_cast<PlayerSlotRecord *>(player_04)->copy_deck(0, character_08)));
+    import_deck_counts(*player_04->copy_deck(0, character_08));
     show_record(&filtered[0]->second);
     CInputManager *input = g_active_menu_input;
     if (input) {

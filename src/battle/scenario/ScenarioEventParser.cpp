@@ -2,8 +2,8 @@
 #include "battle/GameMode.hpp"
 
 // Keep the same checked-deque calls used by the target's Side payload.
-template __declspec(noinline) void std::deque<unsigned short>::clear();
-template __declspec(noinline) void std::deque<unsigned short>::push_back(const unsigned short &);
+template __declspec(noinline) void std::deque<short>::clear();
+template __declspec(noinline) void std::deque<short>::push_back(const short &);
 
 namespace th105 {
 
@@ -35,7 +35,7 @@ void BattlePhaseBlock::parse_scenario_event_row_4591d0(void *destination)
                     else
                         reader.next_int();
                 }
-                const unsigned short value = static_cast<unsigned short>(selected);
+                const short value = static_cast<short>(selected);
                 output.deck.push_back(value);
             }
             int source_value = reader.next_int();

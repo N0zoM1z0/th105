@@ -28,7 +28,7 @@ void PlayerSlotRecord::initialize_defaults()
     primary.buttons[6] = 16;
 
     memset(&secondary, 0, sizeof(secondary));
-    std::deque<unsigned short> *decks = decks_1ac;
+    std::deque<short> *decks = decks_1ac;
     secondary.source_id = 0;
     secondary.buttons[0] = 0;
     secondary.buttons[1] = 1;

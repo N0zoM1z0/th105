@@ -1,5 +1,5 @@
 // Complete JP1.06a ResultList population, with native containers and real
-// per-append string temporaries. This pointer-only view is never allocated.
+// per-append string temporaries.
 #include "ui/menu/ResultMenu.hpp"
 #include "ui/profile/ProfileDeckResourceLifetime.hpp"
 #include "config/ScoreData.hpp"
@@ -17,7 +17,7 @@ typedef char ResultRecordSize[sizeof(ObservedRecord24) == 24 ? 1 : -1];
 
 void ResultList::populate()
 {
- rows.clear();indices.clear();labels.clear();metadata.clear();
+ rows.clear();indices.clear();characters.clear();spell_cards.clear();
  unsigned short languages[4]={'E','N','H','L'};
  ProfileDeckResourceGroupNative20 names;
  int loaded_character=15;
@@ -34,15 +34,15 @@ void ResultList::populate()
     sprintf_s(row,sizeof(row),result_row_format,spell->name_00.c_str(),
      reinterpret_cast<char *>(languages+record.difficulty_04),record.update_count,record.sequence_result_count,
      record.maximum_observed/60,record.maximum_observed*100/60%100);
-    metadata.push_back(static_cast<unsigned short>(record.key_08));
+    spell_cards.push_back(static_cast<unsigned short>(record.key_08));
    } else {
     sprintf_s(row,sizeof(row),result_empty_row_format);
-    metadata.push_back(-1);
+    spell_cards.push_back(-1);
    }
    rows.push_back(std::string(row));
    indices.push_back(std::string(row));
-   labels.push_back(loaded_character);
-   values.push_back(record.difficulty_04);
+   characters.push_back(loaded_character);
+   difficulties.push_back(record.difficulty_04);
   }
  }
  names.clear_spell_entries();

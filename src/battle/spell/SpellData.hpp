@@ -215,7 +215,7 @@ struct SpellDeck : ProfileDeckResourceGroupNative20 {
     unsigned char selected_value_by_index[0x20];
 
     ~SpellDeck() { clear_resources(); }
-    void initialize_side_payload(const ShortDeque8 *payload);
+    void initialize_side_payload(const std::deque<short> *payload);
     void clear_resources();
 
     void parse_spell_csv_via_325b0(

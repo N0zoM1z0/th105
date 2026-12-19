@@ -9626,7 +9626,7 @@ notes = "Current SpellDeck side-payload copy plus sequence-mode selector. Natura
 
 [[units.cross-v106a-spell-data-input-setup.functions]]
 address = "0x004324F0"
-symbol_base = "?initialize_side_payload@SpellDeck@th105@@QAEXPBUShortDeque8@2@@Z"
+symbol_base = "?initialize_side_payload@SpellDeck@th105@@QAEXPBV?$deque@FV?$allocator@F@std@@@std@@@Z"
 rel32_targets = ["??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0"]
 
 [[units.cross-v106a-spell-data-input-setup.functions]]
@@ -11186,9 +11186,10 @@ notes = "Current PlayerSlotRecord indexed deck adapter. Nine callers prove optio
 
 [[units.cross-v106a-player-slot-deck-view.functions]]
 address = "0x00431E50"
-symbol_base = "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z"
+symbol_base = "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z"
 rel32_targets = [
   "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
+  "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
 ]
 
 [units.cross-v106a-spell-record-lookup]
@@ -11808,7 +11809,7 @@ rel32_targets = [
   "?erase@?$deque@HV?$allocator@H@std@@@std@@QAE?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@2@V32@0@Z=0x00473340",
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
-  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E80",
+  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E80",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?get_stage_for_character@th105@@YAEH@Z=0x0043C0B0",
   "?get_bgm_for_character@th105@@YAEH@Z=0x0043C100",
@@ -11834,7 +11835,7 @@ rel32_targets = [
   "?get_stage_for_character@th105@@YAEH@Z=0x0043C0B0",
   "?get_bgm_for_character@th105@@YAEH@Z=0x0043C100",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
-  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E80",
+  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E80",
   "?start_async_engine_scene_load@th105@@YAEH@Z=0x0043B840",
 ]
 
@@ -11936,7 +11937,7 @@ notes = "Current scenario-match runtime preparation. The contiguous 0x006FCA4C s
 address = "0x0043AE90"
 symbol_base = "?prepare_scenario_match@th105@@YAXH@Z"
 rel32_targets = [
-  "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E50",
+  "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
   "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
 ]
@@ -13233,8 +13234,8 @@ notes = "Current 521-byte match-runtime mode dispatcher. The contiguous 0x006FCA
 address = "0x0043AC60"
 symbol_base = "?prepare_match_runtime_by_mode@th105@@YAIH@Z"
 rel32_targets = [
-  "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E50",
-  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E80",
+  "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
+  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E80",
   "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
 ]
@@ -24639,6 +24640,7 @@ rel32_targets = [
   "?_Erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@2@@Z=0x0042CE20",
   "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@QAEXXZ=0x0042CC90",
   "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
   "?advance_row@CsvContext@th105@@QAE_NXZ=0x0040F680",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
@@ -24652,7 +24654,7 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@_N@2@ABI@Z=0x0042DB20",
   "?load@CsvContext@th105@@QAE_NPBD@Z=0x0040F150",
-  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E80",
+  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E80",
   "?load_spell_csv_via_32e20@ProfileDeckResourceGroupNative20@th105@@QAEEHCE@Z=0x00434A10",
   "?next_int@CsvContext@th105@@QAEHXZ=0x0040F480",
   "?next_string@CsvContext@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0040F580",
@@ -24674,6 +24676,7 @@ rel32_targets = [
 ]
 dir32_targets = [
   "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ",
+  "??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ=??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ",
   "??_7IColor@@6B@=??_7IColor@@6B@",
   "__ehhandler$??1PlayerSlotRecord@th105@@QAE@XZ=__ehhandler$??1ProfileMenuBaseDataLifetime@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
@@ -24857,7 +24860,7 @@ rel32_targets = [
   "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870",
   "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0",
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
-  "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E50",
+  "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
   "?export_deck_counts@CProfileDeckEdit@th105@@QAEXPAV?$deque@FV?$allocator@F@std@@@std@@@Z=0x00449DF0",
   "?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x004317A0",
   "??A?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@@3@@std@@QAEAAViterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@1@I@Z=0x004300B0",
@@ -28157,6 +28160,7 @@ rel32_targets = [
   "?normalize_profile_name@PlayerSlotRecord@th105@@AAEXXZ=0x00431690",
   "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z=0x00429970",
   "?_Xran@?$deque@GV?$allocator@G@std@@@std@@KAXXZ=0x00431610",
+  "?_Xran@?$deque@FV?$allocator@F@std@@@std@@KAXXZ=0x00431610",
   "??3@YAXPAX@Z=0x006898EA",
   "__invalid_parameter_noinfo=0x0068A143",
   "@__security_check_cookie@4=0x00689D25",
@@ -28224,7 +28228,7 @@ rel32_targets = [
   "?reload_common_resources@ProfileDeckRefreshFacade@th105@@QAEEEEE@Z=0x00434AC0",
   "?load_spell_csv_via_32e20@ProfileDeckResourceGroupNative20@th105@@QAEEHCE@Z=0x00434A10",
   "?select_filter@CProfileDeckEdit@th105@@AAEXC@Z=0x00449E90",
-  "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E50",
+  "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
   "?import_deck_counts@CProfileDeckEdit@th105@@QAEXABV?$deque@FV?$allocator@F@std@@@std@@@Z=0x00449BE0",
   "?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellCardRecord@2@@Z=0x00448B40",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
@@ -28380,7 +28384,7 @@ rel32_targets = [
  "?_Buynode@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@2@XZ=0x00420A40",
  "??_U@YAPAXI@Z=0x00665B8A",
  "??_H@YGXPAXIHP6EPAX0@Z@Z=0x00401220",
- "?initialize_side_payload@SpellDeck@th105@@QAEXPBUShortDeque8@2@@Z=0x004324F0",
+ "?initialize_side_payload@SpellDeck@th105@@QAEXPBV?$deque@FV?$allocator@F@std@@@std@@@Z=0x004324F0",
 ]
 
 [units.exact-first-character-ex-lifetime]
@@ -28486,8 +28490,9 @@ address = "0x00432050"
 symbol_base = "?initialize_defaults@PlayerSlotRecord@th105@@QAEXXZ"
 rel32_targets = [
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
- "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E80",
+ "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E80",
  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
+ "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
  "_memset=0x0068A440",
 ]
 
@@ -28572,7 +28577,7 @@ notes = "Complete463-byte character-specific default deck CSV loader. Real std::
 
 [[units.exact-first-default-deck-csv.functions]]
 address = "0x00431E80"
-symbol_base = "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z"
+symbol_base = "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z"
 rel32_targets = [
  "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
@@ -28581,13 +28586,15 @@ rel32_targets = [
  "??3@YAXPAX@Z=0x006898EA",
  "?load@CsvContext@th105@@QAE_NPBD@Z=0x0040F150",
  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
+ "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
  "?next_int@CsvContext@th105@@QAEHXZ=0x0040F480",
  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
+ "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
  "?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ=0x0040FDB0",
  "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
- "__ehhandler$?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=__ehhandler$?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z",
+ "__ehhandler$?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=__ehhandler$?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z",
  "??_C@_09JJDIOHNM@data?1csv?1?$AA@=_scenario_csv_prefix",
 ]
 
@@ -32966,8 +32973,10 @@ rel32_targets = [
  "?resolve_scenario_event_name@th105@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0043BFD0",
  "?advance_row@CsvContext@th105@@QAE_NXZ=0x0040F680",
  "?clear@?$deque@GV?$allocator@G@std@@@std@@QAEXXZ=0x00420A80",
+ "?clear@?$deque@FV?$allocator@F@std@@@std@@QAEXXZ=0x00420A80",
  "??3@YAXPAX@Z=0x006898EA",
  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
+ "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
  "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z=0x00421F30",
  "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370",
  "??$_Assign@V?$_Iterator@$00@?$list@HV?$allocator@H@std@@@std@@@?$list@HV?$allocator@H@std@@@std@@QAEXV?$_Iterator@$00@01@0Uinput_iterator_tag@1@@Z=0x0045A740",
@@ -33647,7 +33656,7 @@ rel32_targets = [
  "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
  "??4?$deque@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z=0x0042B6B0",
  "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
- "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E50",
+ "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
 ]
 dir32_targets = [
  "__ehhandler$?consume_ack_info@CNetworkClient@th105@@UAEXPBVNetworkAckInfoPacket40@2@@Z=__ehhandler$?import_snapshot@CNetworkClientSnapshotView@th105@@QAEXPBUNetworkClientWire40@2@@Z",
@@ -33741,7 +33750,9 @@ rel32_targets = [
  "??3@YAXPAX@Z=0x006898EA",
  "?normalize_profile_name@PlayerSlotRecord@th105@@AAEXXZ=0x00431690",
  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
+ "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
+ "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
  "__invalid_parameter_noinfo=0x0068A143",
  "@__security_check_cookie@4=0x00689D25",
 ]

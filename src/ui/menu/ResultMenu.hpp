@@ -18,11 +18,15 @@ public:
     void set_character_id(int character_id) { character_id_b4 = character_id; }
 
 private:
+    friend class CMenuResult;
+
     int character_id_b4;
     std::deque<std::string> indices;
-    std::deque<int> labels;
-    std::deque<int> values;
-    std::deque<short> metadata;
+    // Per row: the spell card's character, the difficulty it was met on and
+    // the card itself (-1 for a card not yet seen).
+    std::deque<int> characters;
+    std::deque<int> difficulties;
+    std::deque<short> spell_cards;
 };
 
 class CMenuResult : public Menu {

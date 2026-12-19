@@ -14,7 +14,7 @@ bool ReplayStorageSlot::read(CFileReader *reader)
         if (payload_count > 0x14)
             return false;
         for (unsigned index = 0; index < payload_count; ++index) {
-            short card;
+            unsigned short card;
             reader->read(&card, 2);
             decks[side].push_back(card);
         }
