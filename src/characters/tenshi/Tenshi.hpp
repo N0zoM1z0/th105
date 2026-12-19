@@ -3,7 +3,6 @@
 #include "characters/CharacterEx.hpp"
 
 namespace th105 {
-struct TenshiEvent130;
 }
 
 // The Tenshi fighter (RTTI .?AVTenshi@@); its own state follows CharacterEx at +0x7A4.
@@ -41,7 +40,6 @@ public:
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse,double height,bool ahead);
     __forceinline void effect127_pair();
-    __forceinline th105::TenshiEvent130 * event_owner();
     __forceinline void ground_face();
     __forceinline void idle_motion();
     __forceinline void pair_821();

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "battle/collision/CollisionList.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 #include <stddef.h>
 
 namespace th105 {
@@ -10,7 +11,8 @@ struct MatchSetup;
 
 // The 17-slot base vtable at 0x006C3624 owns these collision lists. Normal,
 // Arcade and Story keep the prefix and override different phase slots.
-struct CBattleManagerBase {
+// RTTI places the empty Environment base at +4.
+struct CBattleManagerBase : ::Environment {
     CBattleManagerBase();
     virtual ~CBattleManagerBase();
     virtual void prepare_battle_setup(MatchSetup *setup) = 0;

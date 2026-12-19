@@ -1,7 +1,7 @@
 #include "BattleManagerVirtuals.hpp"
 #include "BattleController.hpp"
 #include "BattleObjectManagerRuntime.hpp"
-#include "BattleStageMusic.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 #include "GameMode.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 
@@ -31,8 +31,7 @@ void CBattleManager::prepare_battle_setup(MatchSetup *setup)
     g_battle_difficulty = setup->difficulty;
     mt19937_seed_u32(setup->seed_48);
     g_battle_object_manager->reset_render_state();
-    reinterpret_cast<BattleAudioSetupView *>(&frame_counter)
-        ->set_stage_music_433860(setup->stage, 0);
+    set_stage_music(setup->stage, 0);
     wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
     load_bgm_source(path);
 

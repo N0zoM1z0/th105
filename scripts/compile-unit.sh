@@ -101,6 +101,9 @@ case "${TH105_INLINE_MODE:-default}" in
     ;;
 esac
 
+# Extra cl options for diagnostics only, such as a class layout report.
+read -r -a diagnostic_args <<< "${TH105_EXTRA_CL_ARGS:-}"
+
 "${compiler[@]}" \
   /nologo \
   /c \
@@ -115,6 +118,7 @@ esac
   "/I$crt_include_win" \
   "/I$sdk_include_win" \
   "${extra_include_args[@]}" \
+  "${diagnostic_args[@]}" \
   "/Fo$output_win" \
   "$source_win" \
   2> >(filter_preload_noise)

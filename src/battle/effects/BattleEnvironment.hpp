@@ -6,6 +6,9 @@
 // pair on the battle object manager.
 class Environment {
 public:
+    // 0x00434DE0: publish the stage and its music to the battle object
+    // manager and the event effects.
+    void set_stage_music(int stage, int value);
     void announce_weather(int value);
     void announce_weather_forecast(int event_id);
     void *set_global_pair(float first, float second);

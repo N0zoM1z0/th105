@@ -1,5 +1,7 @@
 #include <stddef.h>
 #include <deque>
+#include "characters/CharacterEx.hpp"
+
 namespace th105 {
 
 // The command alphabet uses ASCII '0' through 'X'. Only the horizontal
@@ -15,28 +17,15 @@ extern const unsigned char g_command_pattern_map_right[44] = {
     0, 0, 2, 0, 0, 0, 0, 0, 240, 0, 0, 0
 };
 
-struct FighterCommandFlagsView {
-    unsigned char reserved_000[0x104];
-    signed char facing;
-    unsigned char reserved_105[0x60b];
-    std::deque<short> input_history_710;
-    unsigned primary_command_flags;
-    unsigned secondary_command_flags;
-    unsigned char match_command(const char *pattern, int length, int window);
-    unsigned char build_command_flags_476b10();
-};
-typedef char FighterCommandFlagsView_history_off[offsetof(FighterCommandFlagsView, input_history_710)==0x710?1:-1];
-typedef char FighterCommandFlagsView_secondary_off[offsetof(FighterCommandFlagsView, secondary_command_flags)==0x728?1:-1];
-
-unsigned char FighterCommandFlagsView::match_command(
+unsigned char Character::match_command(
     const char *pattern,
     int length,
     int window)
 {
     typedef std::deque<short>::const_iterator InputIterator;
 
-    InputIterator cursor = input_history_710.end() - static_cast<signed char>(window);
-    const InputIterator finish = input_history_710.end();
+    InputIterator cursor = history_710.end() - static_cast<signed char>(window);
+    const InputIterator finish = history_710.end();
     char translated[20];
 
     if (facing > 0) {
@@ -111,7 +100,7 @@ unsigned char FighterCommandFlagsView::match_command(
     return 0;
 }
 
-unsigned char FighterCommandFlagsView::build_command_flags_476b10()
+unsigned char CharacterEx::build_command_flags()
 {
     primary_command_flags=0; secondary_command_flags=0;
     if(match_command("NRNR",4,15)) primary_command_flags|=1;

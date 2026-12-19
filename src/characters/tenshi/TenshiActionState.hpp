@@ -15,12 +15,6 @@ extern int g_battle_difficulty;
 extern int g_weather;
 extern short g_weather_timer;
 extern unsigned char g_battle_stage;
-struct TenshiEvent130 {
-    void trigger(int);
-    void *pair(float,float);
-    void music(int,int);
-    void pair_mode(int,unsigned char);
-};
 struct TenshiActionScratch { void reset(); };
 // Pointer-only receiver view, not a recovered complete Character allocation.
 // Declaration-only helpers describe this caller; no callee implementation credit.

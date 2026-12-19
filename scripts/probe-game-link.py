@@ -999,24 +999,6 @@ LINK_ALIASES = (
      '?unknown_menu_method@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60
     ('?on_scene_exit@Ending@th105@@UAEXH@Z',
      '?on_scene_exit@CSelectScenario@th105@@UAEXH@Z'),  # 0x0041FB70
-    ('?handle_system_command@CharacterEx@th105@@UAEEH@Z',
-     '?handle_system_command_4773a0@FighterSystemCommandView@th105@@QAEEH@Z'),  # 0x004773A0
-    ('?build_command_flags@CharacterEx@th105@@UAEEXZ',
-     '?build_command_flags_476b10@FighterCommandFlagsView@th105@@QAEEXZ'),  # 0x00476B10
-    ('?set_target_20_enabled_2c@SharedEventStateSystemView@th105@@QAEEEM@Z',
-     '?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z'),  # 0x00427290
-    ('?set_target_28_enabled_2e@SharedEventStateSystemView@th105@@QAEEEM@Z',
-     '?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z'),  # 0x004272D0
-    ('?set_shared_second_target_476ad0@FighterSystemCommandView@th105@@QAEEEM@Z',
-     '?set_shared_second_target@Character@th105@@QAEDDM@Z'),  # 0x00476AD0
-    ('?announce_weather@FighterEvent130SystemView@th105@@QAEXH@Z',
-     '?announce_weather@Environment@@QAEXH@Z'),  # 0x00434E90
-    ('?set_global_pair@FighterEvent130SystemView@th105@@QAEXMM@Z',
-     '?set_global_pair@Environment@@QAEPAXMM@Z'),  # 0x00434E10
-    ('?set_stage_music@FighterEvent130SystemView@th105@@QAEXHH@Z',
-     '?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z'),  # 0x00434DE0
-    ('?g_shared_event_state_system@th105@@3USharedEventStateSystemView@1@A',
-     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
     ('?release_all_tracked_objects@CharacterObjectManagerBaseRuntime@th105@@QAEXXZ',
      '?release_all_tracked_objects@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXXZ'),  # 0x0056DA90
     ('?release_handle@CharacterObjectPoolRuntime50@th105@@QAEXI@Z',
@@ -1447,7 +1429,6 @@ LINK_ALIASES = (
         '?selector_random_range@ReimuRandomReceiverView@th105@@QAEHHH@Z',
     )),
     *((view, '?set_global_pair@Environment@@QAEPAXMM@Z') for view in (  # 0x00434E10
-        '?pair@TenshiEvent130@th105@@QAEPAXMM@Z',
     )),
     *((view, '?set_sprite_uv_size@AnimationObject@@QAEXMM@Z') for view in (  # 0x00435520
     )),
@@ -1457,12 +1438,6 @@ LINK_ALIASES = (
      '?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z'),  # 0x00401180
     ('?has_crossed_stage_surface_while_descending@KomachiObject@@QAEEXZ',
      '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ'),  # 0x005F9310
-    ('?pair_mode@TenshiEvent130@th105@@QAEXHE@Z',
-     '?set_weather@Environment@@QAEXHE@Z'),  # 0x00435CE0
-    ('?music@TenshiEvent130@th105@@QAEXHH@Z',
-     '?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z'),  # 0x00434DE0
-    ('?trigger@TenshiEvent130@th105@@QAEXH@Z',
-     '?announce_weather@Environment@@QAEXH@Z'),  # 0x00434E90
     ('?render_main@AnimationRenderObjectView@th105@@UAEXXZ',
      '?render_main@AnimationObject@@UAEXXZ'),  # 0x00435280
     ('?render_secondary@SecondaryAnimationRenderView@th105@@QAEXXZ',

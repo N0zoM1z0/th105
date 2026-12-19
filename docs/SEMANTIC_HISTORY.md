@@ -1789,3 +1789,39 @@ helpers' callers directly: `absolute_scalar_float`,
 `lookup_orientation_tangent`, `set_bgm_volume` and `start_scene_fade_out`
 changed convention or were inlined, so the 18 roots that call them
 changed too; no other body changed.
+
+### Environment owns the stage music; fighter command and system virtuals — 2026-12-19
+
+Question: whose method is the stage/music publisher at 0x00434DE0?
+
+Observed: the target's RTTI lists `Environment` as an empty base at +4 in
+`CBattleManagerBase` (and Normal/Arcade/Story), `CInfoManagerBase`,
+`BackgroundBase` and `CScenarioData`, and at +0x130 in every
+`AnimationObject`. Every caller of 0x00434DE0 passes one of those
+subobjects: the battle managers `&frame_counter` (+4), the scenario
+interpreter `&system_effects` (+4), the fighters' system command and
+Tenshi's spell `this + 0x130`. Its neighbours 0x00434E10 and 0x00434E90 are
+already `Environment::set_global_pair` and `announce_weather`.
+
+Names: `Environment::set_stage_music(stage, value)`; `CBattleManagerBase`
+and its `BattleController` view now derive from `::Environment`, so the
+calls need no receiver cast. `BattleAudioSetupView`,
+`FighterEvent130SystemView` and `TenshiEvent130` are gone.
+
+The command builder 0x00476B10 and the system-command handler 0x004773A0
+were view methods bound to `CharacterEx::build_command_flags` and
+`CharacterEx::handle_system_command`; both are now those virtuals, and
+`Character::match_command` (0x00463500) is the matcher. The system command
+calls `g_shared_event_state` directly. That global and
+`g_global_battle_setup_state` are two declarations of the camera at
+0x006FBCC0, still to merge.
+
+`fold_view.py` reads layout reports through the tracked
+`scripts/semantic/class_layout.sh` (`compile-unit.sh` passes
+`TH105_EXTRA_CL_ARGS` through); the old runner under `build/` was gone.
+
+Oracles: 396 affected units replay exact. In the game, the three
+`Environment` helpers and `handle_system_command` changed convention under
+LTCG now that their callers name them, and the 26 callers (each fighter's
+`handle_character_event`, the battle-manager setup paths, the scenario
+update and the practice controls) changed with them.

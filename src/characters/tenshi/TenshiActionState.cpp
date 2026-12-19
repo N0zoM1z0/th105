@@ -160,11 +160,6 @@ __forceinline short Tenshi::card()
         return hand[0].record_id_00;
     }
 
-__forceinline TenshiEvent130 * Tenshi::event_owner()
-{
-        return reinterpret_cast<TenshiEvent130 *>(reinterpret_cast<unsigned char *>(this)+0x130);
-    }
-
 void Tenshi::update_slot_28()
 {
     default_center_x=0; default_center_y=95; word_830=0;
@@ -180,7 +175,7 @@ void Tenshi::update_slot_28()
     if(current_action>=600 && current_action<=689 &&
        (current_action!=606 || sequence_index<1)) field_838=0;
     if(attack_state.health<=0 && fighter_category==2 && current_action>=70 && current_action<=149) {
-        if(static_cast<signed char>(hand_count)>0 && (card()<=15 || card()>=248)) event_owner()->trigger(16);
+        if(static_cast<signed char>(hand_count)>0 && (card()<=15 || card()>=248)) announce_weather(16);
         byte_82c=0;
     }
     if(fighter_category==2 && hand_count==1 && word_840==0 && attack_state.health<=0) {
@@ -296,7 +291,7 @@ case 99:
         for(;i<8;++i,++position) {
             *position=static_cast<float>(*position+40.0);
             if(*position>=1000.0f) {
-                set_action(750);event_owner()->music(6,0);
+                set_action(750);set_stage_music(6,0);
                 attack_state.opponent->position_x=480.0f;
                 attack_state.opponent->position_y=stage_surface_height_at_x(attack_state.opponent);
                 attack_state.opponent->facing=1;
@@ -1812,7 +1807,7 @@ case 740:
         field_828+=work_float_1;work_float_1=static_cast<float>(work_float_1-1.0);
         if(work_float_1<0.0f)work_float_1=0.0f;
         if(field_828>=800.0f)field_828=800.0f;
-        event_owner()->pair(0.0f,field_828);
+        set_global_pair(0.0f,field_828);
     }
     return;
 case 741:
@@ -1860,11 +1855,11 @@ case 750:
             terrain_y[4]=static_cast<float>(terrain_y[4]-1.0);terrain_y[5]=static_cast<float>(terrain_y[5]-1.0);
             terrain_y[6]=static_cast<float>(terrain_y[6]-1.0);terrain_y[7]=static_cast<float>(terrain_y[7]-1.0);
             field_828=terrain_y[0];if(field_828<0.0f)field_828=0.0f;
-            event_owner()->pair(0.0f,-field_828);
+            set_global_pair(0.0f,-field_828);
             if(terrain_y[0]<=0.0f) {
                 terrain_y[0]=0.0f;terrain_y[1]=0.0f;terrain_y[2]=0.0f;terrain_y[3]=0.0f;
                 terrain_y[4]=0.0f;terrain_y[5]=0.0f;terrain_y[6]=0.0f;terrain_y[7]=0.0f;
-                next_sequence_block();field_828=0.0f;event_owner()->pair(0.0f,-0.0f);work_short_0=0;return;
+                next_sequence_block();field_828=0.0f;set_global_pair(0.0f,-0.0f);work_short_0=0;return;
             }
         }
         if(work_short_0==120){start_scene_fade_out(0xffffffffu,90);play_bgm("data/bgm/st06.ogg");reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)->publish_transition_effect_at(480.0f);}
@@ -1872,7 +1867,7 @@ case 750:
     if(sequence_index==1) {
         if(work_float_4>0.0f)work_float_4=static_cast<float>(work_float_4-1.0);
         if(!sequence_time) {
-            finalize_sequence_entry_45bb10(-1);statistic_enable_655=1;event_owner()->pair_mode(15,1);copy_action_word_176_to_174();
+            finalize_sequence_entry_45bb10(-1);statistic_enable_655=1;set_weather(15,1);copy_action_word_176_to_174();
             control_phase=1;control_step=0;control_count=0;terminal_pending=0;byte_4ec=1;
             control_word_1=0;control_delay=120;control_word_0=0;dispatch_indexed_event_member(23);work_short_3=1;
         }
@@ -1890,7 +1885,7 @@ case 770:
     if(advance_frame_and_dispatch())set_action(700);
     if(sequence_index || frame_timer || frame_index!=7)return;
     statistic_enable_655=1;finalize_sequence_entry_45bb10(-1);
-    if(g_battle_stage==5)event_owner()->trigger(14);else publish_texture_state(2,-1);
+    if(g_battle_stage==5)announce_weather(14);else publish_texture_state(2,-1);
     copy_action_word_176_to_174();control_step=0;control_phase=1;
     control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
     return;
@@ -1902,7 +1897,7 @@ case 771:
     if(advance_frame_and_dispatch())set_action(700);
     if(ENTRY(1)) {
         statistic_enable_655=1;finalize_sequence_entry_45bb10(-1);
-        if(g_battle_stage==5)event_owner()->trigger(14);
+        if(g_battle_stage==5)announce_weather(14);
         copy_action_word_176_to_174();control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
     }
     return;

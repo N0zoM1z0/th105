@@ -2,7 +2,7 @@
 #include "battle/BattlePhaseBlock.hpp"
 #include "input/InputSelection.hpp"
 
-#include "BattleStageMusic.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 #include "BattleObjectManagerRuntime.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "battle/collision/Collision.hpp"
@@ -130,8 +130,7 @@ void BattleController::initialize_or_transition(MatchSetup *setup)
         }
         setup->bgm_id = get_bgm_for_character(
             setup->sides[1].character_key_00);
-        reinterpret_cast<BattleAudioSetupView *>(&frame_counter)
-            ->set_stage_music_433860(setup->stage, 0);
+        set_stage_music(setup->stage, 0);
         wsprintfA(
             path,
             arcade_bgm_path_format,

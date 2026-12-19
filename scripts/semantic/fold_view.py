@@ -39,7 +39,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spawn_args import fix_spawn_args  # noqa: E402
+# Probe sources whose layout reports describe the owner classes.
 LAYOUT = ROOT / 'build/semantic/layout'
+LAYOUT.mkdir(parents=True, exist_ok=True)
 EXPAND = {'attack_state': 'AttackObjectState', 'previous_input': 'FighterInputSnapshotValues',
           'record': 'YoumuObjectRecord'}
 FIGHTERS = set('Reimu Marisa Sakuya Alice Patchouli Youmu Remilia Yuyuko Yukari Suika Udonge '
@@ -52,8 +54,8 @@ FILLER = re.compile(r'^(unknown|pad|reserved|opaque|gap|storage|raw)_?')
 
 
 def report(source: Path, cls: str) -> str:
-    LAYOUT.mkdir(parents=True, exist_ok=True)
-    out = subprocess.run([str(LAYOUT / 'run.sh'), str(source), cls], capture_output=True, text=True)
+    out = subprocess.run([str(ROOT / 'scripts/semantic/class_layout.sh'), str(source), cls],
+                         capture_output=True, text=True)
     return out.stdout
 
 

@@ -1,7 +1,7 @@
 #include "ScenarioFontView.hpp"
 #include "ScenarioData.hpp"
 #include "battle/BattleController.hpp"
-#include "battle/BattleStageMusic.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
@@ -491,8 +491,7 @@ signed char CScenarioData::update()
         }
         case 6: {
             TCommand2<int, int> *c = static_cast<TCommand2<int, int> *>(command);
-            reinterpret_cast<BattleAudioSetupView *>(&s.system_effects)
-                ->set_stage_music_433860(c->arg0, c->arg1);
+            s.set_stage_music(c->arg0, c->arg1);
             break;
         }
         case 9:

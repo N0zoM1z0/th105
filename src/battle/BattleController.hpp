@@ -4,6 +4,7 @@
 
 #include "engine/CriticalSectionWrapper.hpp"
 #include "battle/spell/SpellData.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 namespace th105 {
 
@@ -82,7 +83,7 @@ typedef char BattleInputGate_consumed_offset_must_be_0x141[
 typedef char FighterControlInput_size_must_be_0x64[
     sizeof(FighterControlInput) == 0x64 ? 1 : -1];
 
-struct BattleController {
+struct BattleController : ::Environment {
     virtual int unused_vslot_00();
     virtual int unused_vslot_04();
     virtual int unused_vslot_08();
