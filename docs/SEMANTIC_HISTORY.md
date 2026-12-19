@@ -1629,3 +1629,8 @@ non-virtual suffix when it retargets a binding to a virtual override;
 that one binding was fixed by hand.
 
 Oracles: 130 affected units replay exact.
+
+### Youmu object update — 2026-12-19
+
+`YoumuObject::update_slot_28` replaces its view, calling the
+`apply_owner_record` helper on the object itself. Affected units replay exact.
