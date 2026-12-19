@@ -54,8 +54,17 @@ compile log, and link log in `build/game-link/application/`. See
   `prepare_collision_geometry_from_frame`, still on its view (see its
   history entry); `TitleResourceManager::load_texture`,
   whose call sites spell the hidden result pointer while two views show the
-  by-value form; the per-mode battle input objects behind `BattleInputGate`;
-  and the network and connect-menu views.
+  by-value form; the replay storage behind `BattleInputGate` (it is
+  `ReplayStorageLifetime`: 0x00 the two link managers, 0x08 two injected
+  `CInputManagerEx`, 0xd8 two `PlayerInputLink`s, 0xf0 the link mask,
+  0xf4 the saved `ReplayStorageSlot`s (character, palette, category and
+  player index bytes per side, the decks, combo buttons, stage, music,
+  seed and the control words), 0x104 the selected slot, 0x124 the lock,
+  0x140/0x141 the last saved and the loaded slot; `SynchronizedInputState`
+  is the slot); the `CNetworkUDP` transport (0x3b4 in the session, still
+  a family of views whose thread-handle and critical-section twins model
+  LTCG inlining); and the connect-menu views. The network session itself
+  is folded (see its history entry).
 - **Runtime:** every mode has been played, including a story ending and
   spectating. Playing one replay in both executables, or a native-host vs
   original-client network match with patch data, is the strongest gameplay
