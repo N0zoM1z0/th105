@@ -14,14 +14,14 @@ namespace th105 {
 #define F(offset) FIELD(float, offset)
 #define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
-#define PERMITTED ((S(0x13C) > 299 && I(0x180) != 0 && I(0x180) != 3) || S(0x13C) < 300)
-#define OVERRIDE(flag) (S(0x13C) >= 500 && S(0x13C) <= 599 && B(flag) == 0)
+#define PERMITTED ((current_action > 299 && I(0x180) != 0 && I(0x180) != 3) || current_action < 300)
+#define OVERRIDE(flag) (current_action >= 500 && current_action <= 599 && B(flag) == 0)
 #define COMMAND_OK(key, flag) (window <= lookup_command_gate_value(key) || OVERRIDE(flag))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
-#define UP (I(0x6B8) > 0 || INPUT_SNAPSHOT.vertical > 0)
-#define FORWARD (I(0x6B4) * C(0x104) > 0 || INPUT_SNAPSHOT.horizontal * C(0x104) > 0)
-#define DISPATCH(key, flag) { B(flag) = 1; reset_input_history(this); if (window >= 10) B(0x491) |= 8; set_action(key); F(0x12C) = 0.0f; return; }
-#define DISPATCH_RESET(key, flag) { B(flag) = 1; reset_input_history(this); if (window >= 10) B(0x491) |= 8; S(0x730) = 0; set_action(key); F(0x12C) = 0.0f; return; }
+#define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
+#define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
+#define DISPATCH(key, flag) { B(flag) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; set_action(key); rotation_z = 0.0f; return; }
+#define DISPATCH_RESET(key, flag) { B(flag) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; work_short_0 = 0; set_action(key); rotation_z = 0.0f; return; }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
 
@@ -31,7 +31,7 @@ void Remilia::dispatch_input()
     unsigned const flags = *reinterpret_cast<unsigned *>(FIELD(unsigned char *, 0x158) + 0x4C);
     unsigned const primary = flags & 0x20;
     unsigned const secondary = flags & 0x200000;
-    if (I(0x6CC) == 1 && S(0x13C) <= 599) {
+    if (I(0x6CC) == 1 && current_action <= 599) {
         I(0x6CC) = 4;
         rotate_front_spell_sequence_entry_to_back();
         return;
@@ -51,16 +51,16 @@ void Remilia::dispatch_input()
             if (try_dispatch_mirrored_gate_actions_200_201(window, secondary)) return;
         } else {
             if (try_dispatch_flagged_gate_actions_225_226()) return;
-            int const count = (I(0x4B8) == 10) + 2;
+            int const count = (weather == 10) + 2;
             if (try_dispatch_action_202(window, secondary, count, 2)) return;
             if (try_dispatch_action_203(window, secondary, count, 2)) return;
             if (try_dispatch_action_214_with_direction_angle(window, secondary, count)) return;
         }
     }
     if (!primary) return;
-    if (S(0x4B0) == 0) {
+    if (gate_4b0 == 0) {
         if (SURFACE) {
-            if (((U(0x6D0) > 0 && U(0x6D0) < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)) {
+            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)) {
                 if (try_dispatch_front_word_actions_690_696(window)) return;
                 if (window <= 100 && FRONT >= 200 && FRONT <= 299 && PERMITTED) {
                     switch (FRONT) {
@@ -75,127 +75,127 @@ void Remilia::dispatch_input()
                     }
                 }
             }
-            if (S(0x482) >= 200 && PERMITTED) {
+            if (spirit >= 200 && PERMITTED) {
                 if (U(0x728) & 0x400) {
-                    if (C(0x60A) >= 1 && COMMAND_OK(546, 0x756)) DISPATCH(546, 0x756);
+                    if (skill_levels[6] >= 1 && COMMAND_OK(546, 0x756)) DISPATCH(546, 0x756);
                     if (COMMAND_OK(541, 0x756)) DISPATCH(541, 0x756);
                 }
                 if (U(0x728) & 0x200) {
-                    if (C(0x60A) >= 1 && COMMAND_OK(545, 0x756)) DISPATCH(545, 0x756);
+                    if (skill_levels[6] >= 1 && COMMAND_OK(545, 0x756)) DISPATCH(545, 0x756);
                     if (COMMAND_OK(540, 0x756)) DISPATCH(540, 0x756);
                 }
                 if (U(0x728) & 4) {
-                    if (C(0x60C) >= 1 && COMMAND_OK(511, 0x754)) DISPATCH_RESET(511, 0x754);
-                    if (C(0x608) >= 1 && COMMAND_OK(505, 0x754)) DISPATCH_RESET(505, 0x754);
+                    if (skill_levels[8] >= 1 && COMMAND_OK(511, 0x754)) DISPATCH_RESET(511, 0x754);
+                    if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH_RESET(505, 0x754);
                     if (COMMAND_OK(501, 0x754)) DISPATCH(501, 0x754);
                 }
                 if (U(0x728) & 2) {
-                    if (C(0x60C) >= 1 && COMMAND_OK(510, 0x754)) DISPATCH_RESET(510, 0x754);
-                    if (C(0x608) >= 1 && COMMAND_OK(505, 0x754)) DISPATCH_RESET(505, 0x754);
+                    if (skill_levels[8] >= 1 && COMMAND_OK(510, 0x754)) DISPATCH_RESET(510, 0x754);
+                    if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH_RESET(505, 0x754);
                     if (COMMAND_OK(500, 0x754)) DISPATCH(500, 0x754);
                 }
                 if (U(0x728) & 0x40) {
-                    if (C(0x60D) >= 1 && COMMAND_OK(531, 0x755)) DISPATCH(531, 0x755);
-                    if (C(0x609) >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(526, 0x755);
+                    if (skill_levels[9] >= 1 && COMMAND_OK(531, 0x755)) DISPATCH(531, 0x755);
+                    if (skill_levels[5] >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(526, 0x755);
                     if (COMMAND_OK(520, 0x755)) DISPATCH(521, 0x755);
                 }
                 if (U(0x728) & 0x20) {
-                    if (C(0x60D) >= 1 && COMMAND_OK(530, 0x755)) DISPATCH(530, 0x755);
-                    if (C(0x609) >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(525, 0x755);
+                    if (skill_levels[9] >= 1 && COMMAND_OK(530, 0x755)) DISPATCH(530, 0x755);
+                    if (skill_levels[5] >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(525, 0x755);
                     if (COMMAND_OK(520, 0x755)) DISPATCH(520, 0x755);
                 }
                 if (U(0x728) & 0x40000000) {
-                    if (C(0x60F) >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
-                    if (C(0x60B) >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
+                    if (skill_levels[11] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
+                    if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
                     if (COMMAND_OK(561, 0x757)) DISPATCH(561, 0x757);
                 }
                 if (U(0x728) & 0x20000000) {
-                    if (C(0x60F) >= 1 && COMMAND_OK(565, 0x757)) DISPATCH(565, 0x757);
-                    if (C(0x60B) >= 1 && COMMAND_OK(565, 0x757)) DISPATCH(565, 0x757);
+                    if (skill_levels[11] >= 1 && COMMAND_OK(565, 0x757)) DISPATCH(565, 0x757);
+                    if (skill_levels[7] >= 1 && COMMAND_OK(565, 0x757)) DISPATCH(565, 0x757);
                     if (COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
                 }
             }
         } else {
-            if (((U(0x6D0) > 0 && U(0x6D0) < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)
+            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)
                 && window <= 100 && FRONT >= 200 && FRONT <= 299 && PERMITTED && FRONT == 206) {
                 set_action_and_finalize_command(606, window);
                 return;
             }
-            if (S(0x482) >= 200 && PERMITTED) {
+            if (spirit >= 200 && PERMITTED) {
                 if (U(0x728) & 0x40000000) {
-                    if (C(0x60B) >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
+                    if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
                     if (COMMAND_OK(561, 0x757)) DISPATCH(561, 0x757);
                 }
                 if (U(0x728) & 0x20000000) {
-                    if (C(0x60B) >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(565, 0x757);
+                    if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(565, 0x757);
                     if (COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
                 }
             }
         }
     }
-    if (I(0x4B8) != 5 && ((U(0x6F4) > 0 && U(0x6F4) < 3) || I(0x6BC) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
+    if (weather != 5 && ((released_a > 0 && released_a < 3) || I(0x6BC) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
             if (PERMITTED) {
                 if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
                 if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
-                if (I(0x6B8) == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
             }
             if (I(0x180) != 0 && I(0x180) != 3) {
-                if (S(0x13C) == 321 && S(0x140) >= 8) ACTION(322);
-                if (S(0x13C) == 320) ACTION(321);
-                if (S(0x13C) == 300) ACTION(320);
+                if (current_action == 321 && frame_index >= 8) ACTION(322);
+                if (current_action == 320) ACTION(321);
+                if (current_action == 300) ACTION(320);
             }
-            float const delta = F(0xEC) - *reinterpret_cast<float *>(FIELD(unsigned char *, 0x170) + 0xEC);
+            float const delta = position_x - *reinterpret_cast<float *>(FIELD(unsigned char *, 0x170) + 0xEC);
             float const distance = static_cast<float>(std::fabs(delta));
             if (distance > 90.0f && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
             if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
         } else {
             if (PERMITTED) {
-                if ((I(0x6B8) < 0 || INPUT_SNAPSHOT.vertical < 0) && C(0x104) * I(0x6B4) == 0
+                if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && facing * input_horizontal == 0
                     && window <= lookup_command_gate_value(309)) ACTION(309);
                 if (UP && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (I(0x6B8) == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
-                if (S(0x13C) == 306) ACTION(325);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
+                if (current_action == 306) ACTION(325);
                 if (window <= lookup_command_gate_value(306) && PERMITTED) ACTION(306);
             }
         }
     }
-    if ((U(0x6F8) > 0 && U(0x6F8) < 3) || I(0x6C0) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
+    if ((released_b > 0 && released_b < 3) || I(0x6C0) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
             if (PERMITTED) {
-                if (UP && FORWARD && S(0x482) >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
-                if (UP && S(0x482) >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
-                if (I(0x6B8) == 0 && FORWARD && S(0x482) >= 200 && window <= lookup_command_gate_value(401)) ACTION(401);
-                if (S(0x482) >= 200 && window <= lookup_command_gate_value(400) && PERMITTED) ACTION(400);
+                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
+                if (UP && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
+                if (input_vertical == 0 && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(401)) ACTION(401);
+                if (spirit >= 200 && window <= lookup_command_gate_value(400) && PERMITTED) ACTION(400);
             }
         } else {
             if (PERMITTED) {
                 if (UP) {
-                    if (S(0x482) < 200) goto group6fc;
+                    if (spirit < 200) goto group6fc;
                     if (window <= lookup_command_gate_value(406)) ACTION(406);
                 }
-                if (S(0x482) >= 200 && window <= lookup_command_gate_value(404) && PERMITTED) ACTION(404);
+                if (spirit >= 200 && window <= lookup_command_gate_value(404) && PERMITTED) ACTION(404);
             }
         }
     }
     group6fc:
-    if ((U(0x6FC) > 0 && U(0x6FC) < 3) || I(0x6C4) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
+    if ((released_c > 0 && released_c < 3) || I(0x6C4) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
             if (!PERMITTED) return;
-            if (UP && FORWARD && S(0x482) >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (UP && S(0x482) >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (S(0x482) >= 200 && window <= lookup_command_gate_value(410) && PERMITTED) ACTION(410);
+            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
+            if (UP && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
+            if (spirit >= 200 && window <= lookup_command_gate_value(410) && PERMITTED) ACTION(410);
         } else {
             if (PERMITTED) {
-                if (I(0x6B8) <= 0) {
-                    if (FORWARD && S(0x482) >= 200 && window <= lookup_command_gate_value(415)) ACTION(415);
-                    if (I(0x6B8) <= 0) goto fallback414;
+                if (input_vertical <= 0) {
+                    if (FORWARD && spirit >= 200 && window <= lookup_command_gate_value(415)) ACTION(415);
+                    if (input_vertical <= 0) goto fallback414;
                 }
-                if (S(0x482) < 200) return;
+                if (spirit < 200) return;
                 if (window <= lookup_command_gate_value(416)) ACTION(416);
             }
             fallback414:
-            if (S(0x482) >= 200 && window <= lookup_command_gate_value(414) && PERMITTED) ACTION(414);
+            if (spirit >= 200 && window <= lookup_command_gate_value(414) && PERMITTED) ACTION(414);
         }
     }
 }

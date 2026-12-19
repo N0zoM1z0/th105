@@ -2121,3 +2121,20 @@ calls `dispatch_indexed_event_member` directly.
 
 Oracles: 4 affected units replay exact. In the game only
 `decrement_fighter_timers_and_cleanup`, which lost its alias call, changed.
+
+### Fighter fields behind offset macros — 2026-12-19
+
+The fighters' input policies, CPU policies, control modes and two action
+entries read their fields through local macros (`S(0x13C)`, `I(0x6B4)`,
+`C(0x104)`, `FIELD(type, offset)`): about 5,750 uses in 29 files.
+`scripts/semantic/name_field_macros.py` replaces a use with the owner
+class's member at that offset when the compiler's layout puts a member of
+exactly the macro's type there (or an array of it), so `S(0x13C)` becomes
+`current_action`, `I(0x6B4)` `input_horizontal`, `C(0x609)`
+`skill_levels[5]`. 4,170 uses were replaced. The rest disagree in
+signedness with the member (`U(0x728)` on the `int` secondary command
+flags, `I(0x180)` on the `unsigned` collision result), sit inside a member
+(`B(flag)` with a variable offset) or name pointers as bytes; changing
+their types decides comparison jumps, so each needs its own check.
+
+Oracles: 29 affected units replay exact; the game's code is unchanged.

@@ -96,8 +96,14 @@ functions) is not scanned; use IDA `get_xrefs_to` after
 - `scripts/semantic/old_new_diff.sh SOURCE OLD_SYMBOL NEW_SYMBOL` compiles
   HEAD's and the working copy of a source and diffs one function. HEAD's
   view version was exact, so the diff is the defect.
-- `scripts/semantic/drop_dead_views.py [--dry-run]` deletes view classes no
-  source line uses any more, with their checks and bindings.
+- `scripts/semantic/drop_dead_views.py [--dry-run] [--any-class]` deletes
+  view classes no source line uses any more (clusters that only name each
+  other included), with their checks and bindings.
+- `scripts/semantic/name_field_macros.py OWNER FILE...` replaces offset
+  macros on `this` (`S(0x13C)`, `FIELD(int, 0x6B4)`) with the owner's member
+  at that offset when its declared type matches the macro's exactly.
+- `scripts/semantic/class_layout.sh SOURCE CLASS` prints VC8's layout report
+  of a class as one source sees it.
 - `scripts/semantic/gate.sh [PIN_BASE]` is the pre-commit gate: tracking,
   binding audit with no warnings, vtable audit, basic CI.
 
