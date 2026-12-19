@@ -12,7 +12,6 @@ namespace th105 {
 #define C(o) FIELD(signed char,o)
 #define B(o) FIELD(unsigned char,o)
 #define F(o) FIELD(float,o)
-#define PEER(o) (*reinterpret_cast<float *>(FIELD(unsigned char *,0x170)+(o)))
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==700 || current_action==0)
 #define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
@@ -22,8 +21,8 @@ void Iku::update_control_mode()
 {
     --control_delay;
     primary_command_flags=0; secondary_command_flags=0;
-    input_horizontal=0; input_vertical=0; I(0x6BC)=0; I(0x6C0)=0;
-    I(0x6C4)=0; I(0x6C8)=0; I(0x6CC)=0; I(0x6D0)=0;
+    input_horizontal=0; input_vertical=0; input_a=0; input_b=0;
+    input_c=0; input_d=0; input_ab=0; input_bc=0;
     if (current_action>49 && current_action<150) {
         control_step=0; control_phase=0; control_word_1=0; control_delay=0; control_word_0=0;
     }
@@ -66,7 +65,7 @@ void Iku::update_control_mode()
                 float const vy=static_cast<float>(static_cast<float>(R(4))+8.0);
                 policy_y=vy;
                 policy_scale=0.25f;
-                float const delta=PEER(0xEC)-position_x;
+                float const delta=attack_state.opponent->position_x-position_x;
                 float const distance=static_cast<float>(fabs(static_cast<double>(delta)));
                 policy_x=distance/((vy*2)*4.0);
                 policy_x=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)-3))+policy_x;
@@ -120,14 +119,14 @@ void Iku::update_control_mode()
                 params[0]=static_cast<float>(n*(360.0/count)+phase);
                 params[1]=4.0f; params[2]=0.0f;
                 spawn_owned_object_via_manager(930,position_x,
-                    static_cast<float>(position_y+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
             }
             if (g_battle_difficulty==3) {
                 for (float n=0.0f;n<count;n+=1.0) {
                     params[0]=static_cast<float>(n*(360.0/count)+phase+180.0/count);
                     params[1]=6.0f; params[2]=0.0f;
                     spawn_owned_object_via_manager(930,position_x,
-                        static_cast<float>(position_y+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                        static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
                 }
             }
         }
@@ -135,7 +134,7 @@ void Iku::update_control_mode()
             params[0]=0.0f; params[1]=0.0f; params[2]=4.0f;
             field_7a8=1; field_7ac=0;
             spawn_owned_object_via_manager(930,position_x,
-                static_cast<float>(position_y+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
         }
         if (field_7a8>0) {
             float limit;
@@ -152,7 +151,7 @@ void Iku::update_control_mode()
                 spawn_owned_object_via_manager(930,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]*static_cast<float>(facing)+position_x),
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+position_y+100.0),
-                    B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
                 ++field_7a8;
             }
             if (static_cast<float>(field_7a8-1)>limit) field_7a8=0;
@@ -167,7 +166,6 @@ namespace th105 {
 #undef FRONT
 #undef READY
 #undef R
-#undef PEER
 #undef F
 #undef B
 #undef C

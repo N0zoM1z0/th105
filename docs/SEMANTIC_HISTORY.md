@@ -2138,3 +2138,19 @@ flags, `I(0x180)` on the `unsigned` collision result), sit inside a member
 their types decides comparison jumps, so each needs its own check.
 
 Oracles: 29 affected units replay exact; the game's code is unchanged.
+
+### Remaining fighter offset macros — 2026-12-19
+
+The command flags at +0x724/+0x728 are `unsigned`, as the folded command
+builder's view had them; every policy reads them as `U(...)`. For the
+other macro uses whose member has the other signedness,
+`name_field_macros.py --cast` writes the read as
+`static_cast<MACRO_TYPE>(member)` and the write as the plain member: the
+policies test `collision_result`, the input counters `input_a..input_ab`
+and `landing_slide` with signed jumps while other code compares them
+unsigned, so the cast states which comparison each reader compiles. 1,122
+uses in the fighter directories and the 535 of Komachi's shared CPU
+policy (`CpuActionPolicies.cpp`, bound to eleven classes) are named; the
+opponent reads `PEER(0xF0)` etc. are `attack_state.opponent->position_y`.
+
+Oracles: 339 affected units replay exact; the game's code is unchanged.

@@ -21,8 +21,8 @@ void Yuyuko::update_control_mode()
 {
     --control_delay;
     primary_command_flags=0; secondary_command_flags=0;
-    input_horizontal=0; input_vertical=0; I(0x6BC)=0; I(0x6C0)=0;
-    I(0x6C4)=0; I(0x6C8)=0; I(0x6CC)=0; I(0x6D0)=0;
+    input_horizontal=0; input_vertical=0; input_a=0; input_b=0;
+    input_c=0; input_d=0; input_ab=0; input_bc=0;
     if (current_action>49 && current_action<150) {
         control_step=0; control_phase=0; control_word_1=0; control_delay=0; control_word_0=0;
     }
@@ -100,7 +100,7 @@ void Yuyuko::update_control_mode()
                         for (float index=0.0f; index<12.0f; index+=1.0) {
                             params[0]=index*30.0;
                             params[2]=0.0f;
-                            spawn_owned_object_via_manager(920,x,y,B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                            spawn_owned_object_via_manager(920,x,y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
                         }
                         ++field_7ac; dispatch_character_wave_handle(13); return;
                     } else { field_7ac=0; field_7a4=180; return; }

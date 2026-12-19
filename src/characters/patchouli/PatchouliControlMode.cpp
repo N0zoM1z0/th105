@@ -21,8 +21,8 @@ void Patchouli::update_control_mode()
 {
     --control_delay;
     primary_command_flags=0; secondary_command_flags=0;
-    input_horizontal=0; input_vertical=0; I(0x6BC)=0; I(0x6C0)=0;
-    I(0x6C4)=0; I(0x6C8)=0; I(0x6CC)=0; I(0x6D0)=0;
+    input_horizontal=0; input_vertical=0; input_a=0; input_b=0;
+    input_c=0; input_d=0; input_ab=0; input_bc=0;
     if (current_action>49 && current_action<150) {
         control_step=0; control_phase=0; control_word_1=0; control_delay=0; control_word_0=0;
     }
@@ -51,7 +51,7 @@ void Patchouli::update_control_mode()
                 params[0]=0.0f; params[1]=0.0f; params[2]=0.0f;
                 word_7a6=-1;
                 spawn_owned_object_via_manager(910,position_x,
-                    static_cast<float>(position_y+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
                 dispatch_character_wave_handle(12);
             }
             --word_7a8;
@@ -65,7 +65,7 @@ void Patchouli::update_control_mode()
                         params[0]=static_cast<float>(n*30.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(910,position_x,
-                            static_cast<float>(position_y+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                            static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
                     }
                     break;
                 case 2:
@@ -74,7 +74,7 @@ void Patchouli::update_control_mode()
                         params[0]=static_cast<float>(n*40.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(910,position_x,
-                            static_cast<float>(position_y+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                            static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
                     }
                     break;
                 case 1:
@@ -83,7 +83,7 @@ void Patchouli::update_control_mode()
                         params[0]=static_cast<float>(n*45.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(910,position_x,
-                            static_cast<float>(position_y+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                            static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
                     }
                     break;
                 case 0:
@@ -92,7 +92,7 @@ void Patchouli::update_control_mode()
                         params[0]=static_cast<float>(n*60.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(910,position_x,
-                            static_cast<float>(position_y+100.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                            static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
                     }
                     break;
                 }
@@ -140,7 +140,7 @@ void Patchouli::update_control_mode()
                         if (n==selected) params[3]=1.0f;
                         float const x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+work_float_0);
                         float const y=static_cast<float>(lookup_orientation_sine_quantized_abs(-params[0])*params[1]+work_float_1);
-                        spawn_owned_object_via_manager(920,x,y,B(0x104),-1,reinterpret_cast<const unsigned *>(params),4);
+                        spawn_owned_object_via_manager(920,x,y,static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(params),4);
                         if (word_7ae>=1) {
                             for (float j=0.0f;j<static_cast<float>(word_7ae);j+=1.0) {
                                 float child[4];
@@ -150,7 +150,7 @@ void Patchouli::update_control_mode()
                                 spawn_owned_object_via_manager(920,
                                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-child[0])*child[1]+x),
                                     static_cast<float>(lookup_orientation_sine_quantized_abs(-child[0])*child[1]+y),
-                                    B(0x104),-1,reinterpret_cast<const unsigned *>(params),4);
+                                    static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(params),4);
                             }
                         }
                     }

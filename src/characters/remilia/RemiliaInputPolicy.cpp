@@ -14,7 +14,7 @@ namespace th105 {
 #define F(offset) FIELD(float, offset)
 #define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
-#define PERMITTED ((current_action > 299 && I(0x180) != 0 && I(0x180) != 3) || current_action < 300)
+#define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != 3) || current_action < 300)
 #define OVERRIDE(flag) (current_action >= 500 && current_action <= 599 && B(flag) == 0)
 #define COMMAND_OK(key, flag) (window <= lookup_command_gate_value(key) || OVERRIDE(flag))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
@@ -31,14 +31,14 @@ void Remilia::dispatch_input()
     unsigned const flags = *reinterpret_cast<unsigned *>(FIELD(unsigned char *, 0x158) + 0x4C);
     unsigned const primary = flags & 0x20;
     unsigned const secondary = flags & 0x200000;
-    if (I(0x6CC) == 1 && current_action <= 599) {
-        I(0x6CC) = 4;
+    if (static_cast<int>(input_ab) == 1 && current_action <= 599) {
+        input_ab = 4;
         rotate_front_spell_sequence_entry_to_back();
         return;
     }
     if (primary || secondary) {
-        if (U(0x728) >= 700 && U(0x728) < 800) {
-            set_action(static_cast<unsigned short>(U(0x728)));
+        if (secondary_command_flags >= 700 && secondary_command_flags < 800) {
+            set_action(static_cast<unsigned short>(secondary_command_flags));
             reset_input_history(this);
             return;
         }
@@ -76,40 +76,40 @@ void Remilia::dispatch_input()
                 }
             }
             if (spirit >= 200 && PERMITTED) {
-                if (U(0x728) & 0x400) {
+                if (secondary_command_flags & 0x400) {
                     if (skill_levels[6] >= 1 && COMMAND_OK(546, 0x756)) DISPATCH(546, 0x756);
                     if (COMMAND_OK(541, 0x756)) DISPATCH(541, 0x756);
                 }
-                if (U(0x728) & 0x200) {
+                if (secondary_command_flags & 0x200) {
                     if (skill_levels[6] >= 1 && COMMAND_OK(545, 0x756)) DISPATCH(545, 0x756);
                     if (COMMAND_OK(540, 0x756)) DISPATCH(540, 0x756);
                 }
-                if (U(0x728) & 4) {
+                if (secondary_command_flags & 4) {
                     if (skill_levels[8] >= 1 && COMMAND_OK(511, 0x754)) DISPATCH_RESET(511, 0x754);
                     if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH_RESET(505, 0x754);
                     if (COMMAND_OK(501, 0x754)) DISPATCH(501, 0x754);
                 }
-                if (U(0x728) & 2) {
+                if (secondary_command_flags & 2) {
                     if (skill_levels[8] >= 1 && COMMAND_OK(510, 0x754)) DISPATCH_RESET(510, 0x754);
                     if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH_RESET(505, 0x754);
                     if (COMMAND_OK(500, 0x754)) DISPATCH(500, 0x754);
                 }
-                if (U(0x728) & 0x40) {
+                if (secondary_command_flags & 0x40) {
                     if (skill_levels[9] >= 1 && COMMAND_OK(531, 0x755)) DISPATCH(531, 0x755);
                     if (skill_levels[5] >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(526, 0x755);
                     if (COMMAND_OK(520, 0x755)) DISPATCH(521, 0x755);
                 }
-                if (U(0x728) & 0x20) {
+                if (secondary_command_flags & 0x20) {
                     if (skill_levels[9] >= 1 && COMMAND_OK(530, 0x755)) DISPATCH(530, 0x755);
                     if (skill_levels[5] >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(525, 0x755);
                     if (COMMAND_OK(520, 0x755)) DISPATCH(520, 0x755);
                 }
-                if (U(0x728) & 0x40000000) {
+                if (secondary_command_flags & 0x40000000) {
                     if (skill_levels[11] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
                     if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
                     if (COMMAND_OK(561, 0x757)) DISPATCH(561, 0x757);
                 }
-                if (U(0x728) & 0x20000000) {
+                if (secondary_command_flags & 0x20000000) {
                     if (skill_levels[11] >= 1 && COMMAND_OK(565, 0x757)) DISPATCH(565, 0x757);
                     if (skill_levels[7] >= 1 && COMMAND_OK(565, 0x757)) DISPATCH(565, 0x757);
                     if (COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
@@ -122,25 +122,25 @@ void Remilia::dispatch_input()
                 return;
             }
             if (spirit >= 200 && PERMITTED) {
-                if (U(0x728) & 0x40000000) {
+                if (secondary_command_flags & 0x40000000) {
                     if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
                     if (COMMAND_OK(561, 0x757)) DISPATCH(561, 0x757);
                 }
-                if (U(0x728) & 0x20000000) {
+                if (secondary_command_flags & 0x20000000) {
                     if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(565, 0x757);
                     if (COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
                 }
             }
         }
     }
-    if (weather != 5 && ((released_a > 0 && released_a < 3) || I(0x6BC) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
+    if (weather != 5 && ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
             if (PERMITTED) {
                 if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
                 if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
             }
-            if (I(0x180) != 0 && I(0x180) != 3) {
+            if (static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != 3) {
                 if (current_action == 321 && frame_index >= 8) ACTION(322);
                 if (current_action == 320) ACTION(321);
                 if (current_action == 300) ACTION(320);
@@ -160,7 +160,7 @@ void Remilia::dispatch_input()
             }
         }
     }
-    if ((released_b > 0 && released_b < 3) || I(0x6C0) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
+    if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
             if (PERMITTED) {
                 if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
@@ -179,7 +179,7 @@ void Remilia::dispatch_input()
         }
     }
     group6fc:
-    if ((released_c > 0 && released_c < 3) || I(0x6C4) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
+    if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
             if (!PERMITTED) return;
             if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);

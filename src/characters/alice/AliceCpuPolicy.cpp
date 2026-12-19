@@ -16,44 +16,42 @@ namespace th105 {
 #define B(o) FIELD(unsigned char,o)
 #define C(o) FIELD(signed char,o)
 #define F(o) FIELD(float,o)
-#define PEER(o) (*reinterpret_cast<float *>(FIELD(unsigned char *,0x170)+(o)))
-#define PEER_S(o) (*reinterpret_cast<short *>(FIELD(unsigned char *,0x170)+(o)))
 #define FRONT (FIELD(std::deque<FighterSequenceSlot>,0x55C)[0].record_id_00)
 #define RNG(n) static_cast<unsigned>(selector_random_roll(n))
-#define PREPARE() if (I(0x180)==0) control_word_0=0; else if (I(0x180)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
+#define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
 #define RANGE(a,b) (control_word_0>=(a) && control_word_0<=(b))
 #define OUTPUT(button,x,y) { I(button)=2; input_horizontal=(x); input_vertical=(y); break; }
-#define AIM(limit) (-(int)(short)(int)atan2_degrees(PEER(0xF0)-position_y, (float)facing*(PEER(0xEC)-position_x)) >= (limit))
+#define AIM(limit) (-(int)(short)(int)atan2_degrees(attack_state.opponent->position_y-position_y, (float)facing*(attack_state.opponent->position_x-position_x)) >= (limit))
 } // namespace th105
 
 void Alice::update_cpu_action_policy()
 {
-    U(0x724)=0; U(0x728)=0;
-    float const h=static_cast<float>(abs(static_cast<int>(PEER(0xEC)-position_x)));
-    int const dy=static_cast<int>(PEER(0xF0)-position_y);
+    primary_command_flags=0; secondary_command_flags=0;
+    float const h=static_cast<float>(abs(static_cast<int>(attack_state.opponent->position_x-position_x)));
+    int const dy=static_cast<int>(attack_state.opponent->position_y-position_y);
     --control_delay;
     float const v=static_cast<float>(abs(dy));
-    I(0x6BC)=0; I(0x6C0)=0; I(0x6C4)=0;
-    I(0x6C8)=0; I(0x6CC)=0; I(0x6D0)=0;
+    input_a=0; input_b=0; input_c=0;
+    input_d=0; input_ab=0; input_bc=0;
     if (current_action>49 && current_action<150) {
         control_step=0; control_phase=0; control_word_1=0; control_delay=0; control_word_0=0;
-        if (mt19937_next_u32()%100<=10) { I(0x6BC)=1; input_horizontal=selector_random_roll(3)-1; }
+        if (mt19937_next_u32()%100<=10) { input_a=1; input_horizontal=selector_random_roll(3)-1; }
     }
     if (current_action<=199) { control_step=0; control_word_0=0; }
     control_count=static_cast<short>(selector_random_roll(1000));
-    if (PEER_S(0x174)<=0) return;
+    if (attack_state.opponent->attack_state.health<=0) return;
 // Action-stage windows and sequence choices are specific to this target root.
-#define PREPARE200() if (I(0x180)==0) control_word_0=0; else if (I(0x180)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(200))
-#define PREPARE_TIMER() if (I(0x180)==0) control_word_0=0; else if (I(0x180)!=3 && control_word_0==0) { control_word_0=static_cast<short>(selector_random_roll(100)); control_phase=static_cast<short>(selector_random_roll(30)); control_step=0; } if (I(0x180)==1) ++control_step; if (control_step<control_phase) break
-#define ALICE_SEQUENCE_SWITCH() switch (FRONT) { case 200: I(0x6D0)=2; break; case 201: I(0x6D0)=2; break; case 202: I(0x6D0)=2; break; case 203: I(0x6D0)=2; break; case 204: if (h<540.0f) I(0x6D0)=2; break; case 205: I(0x6D0)=2; break; case 206: if (h>320.0f) I(0x6D0)=2; break; }
+#define PREPARE200() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(200))
+#define PREPARE_TIMER() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) { control_word_0=static_cast<short>(selector_random_roll(100)); control_phase=static_cast<short>(selector_random_roll(30)); control_step=0; } if (static_cast<int>(attack_state.collision_result)==1) ++control_step; if (control_step<control_phase) break
+#define ALICE_SEQUENCE_SWITCH() switch (FRONT) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: if (h<540.0f) input_bc=2; break; case 205: input_bc=2; break; case 206: if (h>320.0f) input_bc=2; break; }
     switch (current_action) {
     case 200:
         if (control_word_0==0) { control_word_0=100; if (h>=700.0f) control_word_0=static_cast<short>(selector_random_roll(100)+1); }
-        if ((position_x>PEER(0xEC) && facing==-1) || (position_x<PEER(0xEC) && facing==1)) {
+        if ((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) {
             if (control_word_0<50) break;
-            if (h<220.0 && RNG(1000)<100 && v<50.0) { input_horizontal=facing; I(0x6BC)=2; }
-            else if (h>=400.0 && h<=600.0f && v<80.0f && RNG(1000)<50) { input_horizontal=facing; I(0x6C0)=2; }
-            else if (h>=500.0 && h<=650.0f && v==0.0f && RNG(1000)<30) { input_horizontal=facing; I(0x6C4)=2; }
+            if (h<220.0 && RNG(1000)<100 && v<50.0) { input_horizontal=facing; input_a=2; }
+            else if (h>=400.0 && h<=600.0f && v<80.0f && RNG(1000)<50) { input_horizontal=facing; input_b=2; }
+            else if (h>=500.0 && h<=650.0f && v==0.0f && RNG(1000)<30) { input_horizontal=facing; input_c=2; }
         }
         break;
     case 300:
@@ -65,7 +63,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(30,45)) OUTPUT(0x6BC,facing,0)
         if (RANGE(45,55) && spirit>=400) OUTPUT(0x6C0,0,0)
         if (RANGE(55,65) && spirit>=400) OUTPUT(0x6C0,facing,0)
-        if (RANGE(65,75) && spirit>=400 && PEER(0xF0)==0.0f) OUTPUT(0x6C0,0,1)
+        if (RANGE(65,75) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
         if (RANGE(75,80) && spirit>=600) OUTPUT(0x6C0,0,0)
         if (RANGE(80,85) && spirit>=600) OUTPUT(0x6C0,facing,0)
         if (RANGE(85,90) && spirit>=600) OUTPUT(0x6C0,0,1)
@@ -74,63 +72,63 @@ void Alice::update_cpu_action_policy()
         PREPARE();
         if (RANGE(45,55) && spirit>=400) OUTPUT(0x6C0,0,0)
         if (RANGE(55,65) && spirit>=400) OUTPUT(0x6C0,facing,0)
-        if (RANGE(65,75) && spirit>=400 && PEER(0xF0)==0.0f) OUTPUT(0x6C0,0,1)
+        if (RANGE(65,75) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
         if (RANGE(75,80) && spirit>=600) OUTPUT(0x6C4,0,0)
         if (RANGE(80,85) && spirit>=600) OUTPUT(0x6C0,facing,0)
         if (RANGE(85,90) && spirit>=600) OUTPUT(0x6C4,0,1)
-        if (RANGE(0,5) && spirit>=400) { U(0x728)=2; break; }
-        if (RANGE(5,10) && spirit>=400) { U(0x728)=4; break; }
-        if (RANGE(10,15) && spirit>=400) { U(0x728)=0x200; break; }
-        if (RANGE(15,20) && spirit>=400 && I(0x180)!=1) { U(0x728)=0x20; break; }
-        if (RANGE(20,25) && spirit>=400 && I(0x180)!=1) { U(0x728)=0x40; break; }
+        if (RANGE(0,5) && spirit>=400) { secondary_command_flags=2; break; }
+        if (RANGE(5,10) && spirit>=400) { secondary_command_flags=4; break; }
+        if (RANGE(10,15) && spirit>=400) { secondary_command_flags=0x200; break; }
+        if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=0x20; break; }
+        if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=0x40; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (FRONT) { case 200: if (I(0x180)!=1) I(0x6D0)=2; break; case 201: I(0x6D0)=2; break; case 202: I(0x6D0)=2; break; case 203: I(0x6D0)=2; break; case 204: I(0x6D0)=2; break; case 205: I(0x6D0)=2; break; }
+            switch (FRONT) { case 200: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: input_bc=2; break; case 205: input_bc=2; break; }
         }
         break;
     case 303:
         PREPARE();
         if (RANGE(40,50) && h>250.0) OUTPUT(0x6BC,facing,0)
-        if (RANGE(50,55) && h>100.0) { I(0x6BC)=2; input_horizontal=facing; input_vertical=1; break; }
+        if (RANGE(50,55) && h>100.0) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
         if (RANGE(55,65) && spirit>=400) OUTPUT(0x6C0,0,0)
         if (RANGE(65,75) && spirit>=400) OUTPUT(0x6BC,0,1)
         break;
     case 304:
         PREPARE200();
         if (RANGE(45,65) && spirit>=400) OUTPUT(0x6C0,0,0)
-        if (RANGE(65,70) && spirit>=400 && PEER(0xF0)==0.0f) OUTPUT(0x6C0,0,1)
+        if (RANGE(65,70) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
         if (RANGE(75,80) && spirit>=600) OUTPUT(0x6C0,0,0)
         if (RANGE(80,85) && spirit>=600) OUTPUT(0x6C0,facing,0)
         if (RANGE(85,90) && spirit>=600) OUTPUT(0x6C0,0,1)
-        if (RANGE(0,5) && spirit>=400) { U(0x728)=2; break; }
-        if (RANGE(5,10) && spirit>=400) { U(0x728)=4; break; }
-        if (RANGE(10,15) && spirit>=400) { U(0x728)=0x200; break; }
-        if (RANGE(15,20) && spirit>=400 && I(0x180)!=1) { U(0x728)=0x20; break; }
-        if (RANGE(20,25) && spirit>=400 && I(0x180)!=1) { U(0x728)=0x40; break; }
+        if (RANGE(0,5) && spirit>=400) { secondary_command_flags=2; break; }
+        if (RANGE(5,10) && spirit>=400) { secondary_command_flags=4; break; }
+        if (RANGE(10,15) && spirit>=400) { secondary_command_flags=0x200; break; }
+        if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=0x20; break; }
+        if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=0x40; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (FRONT) { case 200: if (I(0x180)!=1) I(0x6D0)=2; break; case 203: if (I(0x180)!=1) I(0x6D0)=2; break; case 201: I(0x6D0)=2; break; case 204: I(0x6D0)=2; break; }
+            switch (FRONT) { case 200: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 203: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 201: input_bc=2; break; case 204: input_bc=2; break; }
         }
         break;
     case 305:
         PREPARE();
-        if (RANGE(65,75) && spirit>=400) { U(0x728)=2; break; }
-        if (RANGE(75,80) && spirit>=400) { U(0x728)=0x200; break; }
-        if (RANGE(80,85) && spirit>=400) { U(0x728)=0x20; break; }
-        if (RANGE(85,90) && spirit>=400) { U(0x728)=0x40; break; }
+        if (RANGE(65,75) && spirit>=400) { secondary_command_flags=2; break; }
+        if (RANGE(75,80) && spirit>=400) { secondary_command_flags=0x200; break; }
+        if (RANGE(80,85) && spirit>=400) { secondary_command_flags=0x20; break; }
+        if (RANGE(85,90) && spirit>=400) { secondary_command_flags=0x40; break; }
         if (RANGE(90,100) && hand_count>0) {
-            switch (FRONT) { case 201: I(0x6D0)=2; break; case 204: I(0x6D0)=2; break; case 202: if (I(0x180)==1) I(0x6D0)=2; break; case 205: if (I(0x180)==1) I(0x6D0)=2; break; }
+            switch (FRONT) { case 201: input_bc=2; break; case 204: input_bc=2; break; case 202: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break; case 205: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break; }
         }
         break;
     case 306:
         PREPARE();
-        if (RANGE(0,5) && v<50.0) { I(0x6BC)=1; input_horizontal=facing; input_vertical=0; break; }
-        if (RANGE(5,10)) { I(0x6BC)=1; input_horizontal=0; input_vertical=1; break; }
+        if (RANGE(0,5) && v<50.0) { input_a=1; input_horizontal=facing; input_vertical=0; break; }
+        if (RANGE(5,10)) { input_a=1; input_horizontal=0; input_vertical=1; break; }
         if (RANGE(15,20) && spirit>=300) OUTPUT(0x6C0,0,AIM(30))
-        if (RANGE(20,22) && spirit>=400) { U(0x728)=2; break; }
-        if (RANGE(23,24) && spirit>=400) { U(0x728)=4; break; }
+        if (RANGE(20,22) && spirit>=400) { secondary_command_flags=2; break; }
+        if (RANGE(23,24) && spirit>=400) { secondary_command_flags=4; break; }
         if (RANGE(25,30) && spirit>=800) OUTPUT(0x6C4,0,0)
         if (RANGE(30,35) && spirit>=800) OUTPUT(0x6C4,facing,0)
         if (RANGE(35,40) && spirit>=800) OUTPUT(0x6C4,0,1)
-        if (RANGE(40,60) && spirit>=700) { U(0x728)=0x20; break; }
+        if (RANGE(40,60) && spirit>=700) { secondary_command_flags=0x20; break; }
         break;
     case 307:
         PREPARE();
@@ -138,9 +136,9 @@ void Alice::update_cpu_action_policy()
         if (RANGE(40,45) && spirit>=800) OUTPUT(0x6C4,0,0)
         if (RANGE(45,50) && spirit>=800) OUTPUT(0x6C4,facing,0)
         if (RANGE(50,55) && spirit>=800) OUTPUT(0x6C4,0,1)
-        if (RANGE(55,60) && spirit>=400) { U(0x728)=2; break; }
-        if (RANGE(60,65) && spirit>=400) { U(0x728)=4; break; }
-        if (RANGE(65,80) && spirit>=700) { U(0x728)=0x20; break; }
+        if (RANGE(55,60) && spirit>=400) { secondary_command_flags=2; break; }
+        if (RANGE(60,65) && spirit>=400) { secondary_command_flags=4; break; }
+        if (RANGE(65,80) && spirit>=700) { secondary_command_flags=0x20; break; }
         break;
     case 308:
         PREPARE200();
@@ -148,8 +146,8 @@ void Alice::update_cpu_action_policy()
         if (RANGE(70,75) && spirit>=800) OUTPUT(0x6C4,0,0)
         if (RANGE(75,80) && spirit>=800) OUTPUT(0x6C4,facing,0)
         if (RANGE(80,85) && spirit>=800) OUTPUT(0x6C4,0,1)
-        if (RANGE(85,90) && spirit>=400) { U(0x724)=2; break; }
-        if (RANGE(90,95) && spirit>=400) { U(0x724)=4; break; }
+        if (RANGE(85,90) && spirit>=400) { primary_command_flags=2; break; }
+        if (RANGE(90,95) && spirit>=400) { primary_command_flags=4; break; }
         break;
     case 320:
         PREPARE();
@@ -158,52 +156,52 @@ void Alice::update_cpu_action_policy()
     case 321:
         PREPARE();
         if (RANGE(0,50)) OUTPUT(0x6BC,0,0)
-        if (RANGE(50,60)) { I(0x6BC)=2; input_horizontal=facing; input_vertical=1; break; }
+        if (RANGE(50,60)) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
         if (RANGE(60,70) && spirit>=400) OUTPUT(0x6BC,0,0)
-        if (RANGE(70,80) && spirit>=400 && PEER(0xF0)==0.0f) OUTPUT(0x6BC,0,1)
+        if (RANGE(70,80) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6BC,0,1)
         break;
     case 400: case 401:
         PREPARE_TIMER();
         if (RANGE(0,10) && spirit>=400) OUTPUT(0x6C4,0,1)
-        if (RANGE(10,20) && spirit>=400) { U(0x728)=2; break; }
-        if (RANGE(20,25) && spirit>=400) { U(0x728)=0x200; break; }
-        if (RANGE(25,30) && spirit>=400) { U(0x728)=0x400; break; }
-        if (RANGE(30,35) && spirit>=400 && h<180.0f) { U(0x728)=0x20; break; }
-        if (RANGE(35,40) && spirit>=400 && h<280.0f) { U(0x728)=0x40; break; }
+        if (RANGE(10,20) && spirit>=400) { secondary_command_flags=2; break; }
+        if (RANGE(20,25) && spirit>=400) { secondary_command_flags=0x200; break; }
+        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=0x400; break; }
+        if (RANGE(30,35) && spirit>=400 && h<180.0f) { secondary_command_flags=0x20; break; }
+        if (RANGE(35,40) && spirit>=400 && h<280.0f) { secondary_command_flags=0x40; break; }
         if (RANGE(95,100) && hand_count>0) { ALICE_SEQUENCE_SWITCH(); }
         break;
     case 402:
         PREPARE();
         if (RANGE(0,10) && spirit>=400) OUTPUT(0x6C4,0,1)
-        if (RANGE(10,20) && spirit>=400) { U(0x728)=2; break; }
-        if (RANGE(20,25) && spirit>=400) { U(0x728)=0x200; break; }
-        if (RANGE(25,30) && spirit>=400) { U(0x728)=0x400; break; }
-        if (RANGE(30,35) && spirit>=400 && h<180.0f) { U(0x728)=0x20; break; }
-        if (RANGE(35,40) && spirit>=400 && h<280.0f) { U(0x728)=0x40; break; }
+        if (RANGE(10,20) && spirit>=400) { secondary_command_flags=2; break; }
+        if (RANGE(20,25) && spirit>=400) { secondary_command_flags=0x200; break; }
+        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=0x400; break; }
+        if (RANGE(30,35) && spirit>=400 && h<180.0f) { secondary_command_flags=0x20; break; }
+        if (RANGE(35,40) && spirit>=400 && h<280.0f) { secondary_command_flags=0x40; break; }
         if (RANGE(95,100) && hand_count>0) { ALICE_SEQUENCE_SWITCH(); }
         break;
     case 404: case 405: case 406:
         PREPARE_TIMER();
-        if (RANGE(0,10) && spirit>=600) { I(0x6C4)=2; input_horizontal=facing; input_vertical=1; break; }
+        if (RANGE(0,10) && spirit>=600) { input_c=2; input_horizontal=facing; input_vertical=1; break; }
         if (RANGE(10,20) && spirit>=600) OUTPUT(0x6C4,0,1)
-        if (RANGE(20,25) && spirit>=400) { U(0x728)=2; break; }
-        if (RANGE(25,30) && spirit>=400) { U(0x728)=0x200; break; }
-        if (RANGE(25,30) && spirit>=400) { U(0x728)=0x400; break; }
-        if (RANGE(30,35) && spirit>=400 && h<180.0f) { U(0x728)=0x20; break; }
-        if (RANGE(35,40) && spirit>=400 && h<280.0f) { U(0x728)=0x40; break; }
+        if (RANGE(20,25) && spirit>=400) { secondary_command_flags=2; break; }
+        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=0x200; break; }
+        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=0x400; break; }
+        if (RANGE(30,35) && spirit>=400 && h<180.0f) { secondary_command_flags=0x20; break; }
+        if (RANGE(35,40) && spirit>=400 && h<280.0f) { secondary_command_flags=0x40; break; }
         if (RANGE(95,100) && hand_count>0) { ALICE_SEQUENCE_SWITCH(); }
         break;
     case 410: case 411:
         PREPARE();
-        if (RANGE(0,10) && spirit>=400 && v<150.0f) { U(0x728)=2; break; }
-        if (RANGE(10,15) && spirit>=600) { U(0x728)=0x2000; break; }
-        if (RANGE(15,20) && spirit>=600) { U(0x728)=0x4000; break; }
+        if (RANGE(0,10) && spirit>=400 && v<150.0f) { secondary_command_flags=2; break; }
+        if (RANGE(10,15) && spirit>=600) { secondary_command_flags=0x2000; break; }
+        if (RANGE(15,20) && spirit>=600) { secondary_command_flags=0x4000; break; }
         if (RANGE(98,100) && hand_count>0) { ALICE_SEQUENCE_SWITCH(); }
         break;
     case 414: case 415: case 416:
         PREPARE();
-        if (RANGE(0,5) && spirit>=600 && v<150.0f) { U(0x728)=2; break; }
-        if (RANGE(5,10) && spirit>=600 && v<150.0f) { U(0x728)=4; break; }
+        if (RANGE(0,5) && spirit>=600 && v<150.0f) { secondary_command_flags=2; break; }
+        if (RANGE(5,10) && spirit>=600 && v<150.0f) { secondary_command_flags=4; break; }
         break;
     }
 #undef ALICE_SEQUENCE_SWITCH
@@ -213,12 +211,12 @@ void Alice::update_cpu_action_policy()
     // Common proposals, preserving independent RNG and sequence observations.
     if (control_word_1==0) {
         if (control_step==0) control_step=static_cast<short>(selector_random_roll(100));
-        if (((position_x>PEER(0xEC) && facing==-1) || (position_x<PEER(0xEC) && facing==1)) && (PEER_S(0x13C)<=95 || PEER_S(0x13C)>=140)) {
-#define INPUT_DONE { I(0x6D0)=2; goto policy_dispatch; }
+        if (((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) && (attack_state.opponent->current_action<=95 || attack_state.opponent->current_action>=140)) {
+#define INPUT_DONE { input_bc=2; goto policy_dispatch; }
 #define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && FRONT==(sequence)) INPUT_DONE
 #define CONTROL_DONE(button,x,y) { I(button)=2; input_vertical=(y); input_horizontal=(x); goto policy_dispatch; }
             if (position_y==0.0f) {
-                if (PEER(0xF0)==0.0f) {
+                if (attack_state.opponent->position_y==0.0f) {
                     if (hand_count>0) {
                         TRY(h>200.0,5,200)
                         TRY(h>300.0f && h<960.0,5,201)
@@ -229,43 +227,43 @@ void Alice::update_cpu_action_policy()
                         TRY(h>300.0f,3,206)
                     }
                     if (h<540.0f && h>120.0) {
-                        if (RNG(1000)<=10 && spirit>=800) { U(0x728)=0x20; goto policy_dispatch; }
-                        if (RNG(1000)<=10 && spirit>=800) { U(0x728)=0x40; goto policy_dispatch; }
+                        if (RNG(1000)<=10 && spirit>=800) { secondary_command_flags=0x20; goto policy_dispatch; }
+                        if (RNG(1000)<=10 && spirit>=800) { secondary_command_flags=0x40; goto policy_dispatch; }
                     }
                     if (h>400.0) {
-                        if (RNG(1000)<=10 && spirit>=600) { U(0x728)=2; goto policy_dispatch; }
-                        if (RNG(1000)<=10 && spirit>=600) { U(0x728)=4; goto policy_dispatch; }
+                        if (RNG(1000)<=10 && spirit>=600) { secondary_command_flags=2; goto policy_dispatch; }
+                        if (RNG(1000)<=10 && spirit>=600) { secondary_command_flags=4; goto policy_dispatch; }
                     }
-                    if (h<=800.0 && h>=400.0 && RNG(1000)<15 && spirit>=600) { U(0x728)=0x400; goto policy_dispatch; }
-                    if (doll_counters[1]>0 && RNG(1000)<15 && spirit>=400) { U(0x728)=0x40000000; goto policy_dispatch; }
+                    if (h<=800.0 && h>=400.0 && RNG(1000)<15 && spirit>=600) { secondary_command_flags=0x400; goto policy_dispatch; }
+                    if (doll_counters[1]>0 && RNG(1000)<15 && spirit>=400) { secondary_command_flags=0x40000000; goto policy_dispatch; }
                     if (h<=110.0) {
                         if (RNG(1000)<60) CONTROL_DONE(0x6BC,0,0)
                         if (h>80.0f && RNG(1000)<40) CONTROL_DONE(0x6BC,0,1)
                     }
                     if (RNG(1000)<75 && h<350.0f && h>80.0f) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
                     if (h<=300.0f && h>=60.0) {
-                        if (RNG(1000)<20 && spirit>=600) { U(0x728)=0x200; goto policy_dispatch; }
-                        if (h<210.0 && RNG(1000)<50) { I(0x6BC)=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
+                        if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=0x200; goto policy_dispatch; }
+                        if (h<210.0 && RNG(1000)<50) { input_a=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
                     }
                     if (h>=250.0 && h<=500.0 && RNG(1000)<70) CONTROL_DONE(0x6BC,0,0)
-                    if (h>=250.0 && h<=400.0 && RNG(1000)<30) { I(0x6BC)=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
+                    if (h>=250.0 && h<=400.0 && RNG(1000)<30) { input_a=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
                     if (control_count<=spirit) {
                         if (h>=120.0 && RNG(1000)<=5) CONTROL_DONE(0x6C0,0,0)
-                        if (h>=200.0 && RNG(1000)<=5) { I(0x6C0)=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
+                        if (h>=200.0 && RNG(1000)<=5) { input_b=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
                         if (h>=400.0) {
                             if (RNG(1000)<=5) CONTROL_DONE(0x6C0,0,0)
-                            if (RNG(1000)<=5) { I(0x6C0)=2; input_horizontal=facing; input_vertical=0; }
+                            if (RNG(1000)<=5) { input_b=2; input_horizontal=facing; input_vertical=0; }
                             else if (RNG(1000)<=5) CONTROL_DONE(0x6C0,0,1)
                         }
                     }
                 } else {
                     if (h<520.0f && h>240.0) {
-                        if (RNG(1000)<=5 && spirit>=900) { U(0x728)=0x20; goto policy_dispatch; }
-                        if (RNG(1000)<=5 && spirit>=900) { U(0x728)=0x40; goto policy_dispatch; }
+                        if (RNG(1000)<=5 && spirit>=900) { secondary_command_flags=0x20; goto policy_dispatch; }
+                        if (RNG(1000)<=5 && spirit>=900) { secondary_command_flags=0x40; goto policy_dispatch; }
                     }
                     if (h>500.0) {
-                        if (RNG(1000)<=10 && spirit>=600) { U(0x728)=2; goto policy_dispatch; }
-                        if (RNG(1000)<=10 && spirit>=600) { U(0x728)=4; goto policy_dispatch; }
+                        if (RNG(1000)<=10 && spirit>=600) { secondary_command_flags=2; goto policy_dispatch; }
+                        if (RNG(1000)<=10 && spirit>=600) { secondary_command_flags=4; goto policy_dispatch; }
                     }
                     if (hand_count>0) {
                         TRY(h>300.0f,10,203)
@@ -277,7 +275,7 @@ void Alice::update_cpu_action_policy()
                         }
                         if (h>300.0f && RNG(1000)<3 && FRONT==206 && v<400.0) INPUT_DONE
                     }
-                    if (h<=300.0f && h>=100.0 && v>50.0 && v<150.0f && RNG(1000)<10) { I(0x6BC)=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
+                    if (h<=300.0f && h>=100.0 && v>50.0 && v<150.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
                     if (RNG(1000)<75 && h<350.0f && h>80.0f && v<75.0f) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
                     if (control_count<=spirit) {
                         if (h>=400.0 && v<200.0 && RNG(1000)<=5) CONTROL_DONE(0x6C0,0,0)
@@ -288,55 +286,55 @@ void Alice::update_cpu_action_policy()
                     }
                 }
             } else {
-                if (PEER(0xF0)==0.0f) {
+                if (attack_state.opponent->position_y==0.0f) {
                     if (h<240.0 && h>120.0 && v<80.0f) {
-                        if (RNG(1000)<=5 && spirit>=600) { U(0x728)=0x20; goto policy_dispatch; }
-                        if (RNG(1000)<=5 && spirit>=600) { U(0x728)=0x40; goto policy_dispatch; }
+                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=0x20; goto policy_dispatch; }
+                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=0x40; goto policy_dispatch; }
                     }
                     if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
-                        int const rising=(position_y<PEER(0xF0) && velocity_y>0.0f);
+                        int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
                         if (v<static_cast<float>(rising*150+100) && RNG(1000)<20) CONTROL_DONE(0x6BC,0,0)
                     }
-                    if (h<=300.0f && h<=150.0f && v<80.0f && RNG(1000)<10) { I(0x6BC)=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
+                    if (h<=300.0f && h<=150.0f && v<80.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
                     if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
-                        int const falling=(velocity_y<0.0f && position_y>PEER(0xF0));
+                        int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
                         if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) CONTROL_DONE(0x6BC,0,1)
                     }
                     if (control_count<=spirit) {
                         if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
-                            I(0x6C0)=2;
-                            int const aim=static_cast<int>(atan2_degrees(PEER(0xF0)-position_y,static_cast<float>(facing)*(PEER(0xEC)-position_x)));
+                            input_b=2;
+                            int const aim=static_cast<int>(atan2_degrees(attack_state.opponent->position_y-position_y,static_cast<float>(facing)*(attack_state.opponent->position_x-position_x)));
                             input_horizontal=0; input_vertical=-static_cast<int>(static_cast<short>(aim))>=40;
                         }
                         if (h>250.0) {
-                            if (RNG(1000)<5) { I(0x6C4)=2; input_vertical=0; input_horizontal=0; }
-                            if (RNG(1000)<5 && h>480.0) { I(0x6C4)=2; input_vertical=0; input_horizontal=facing; }
+                            if (RNG(1000)<5) { input_c=2; input_vertical=0; input_horizontal=0; }
+                            if (RNG(1000)<5 && h>480.0) { input_c=2; input_vertical=0; input_horizontal=facing; }
                             if (RNG(1000)<25 && v>100.0 && h>300.0f) CONTROL_DONE(0x6C4,0,1)
                         }
                     }
                 } else {
                     if (h<240.0 && h>120.0 && v<80.0f) {
-                        if (RNG(1000)<=5 && spirit>=600) { U(0x728)=0x20; goto policy_dispatch; }
-                        if (RNG(1000)<=5 && spirit>=600) { U(0x728)=0x40; goto policy_dispatch; }
+                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=0x20; goto policy_dispatch; }
+                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=0x40; goto policy_dispatch; }
                     }
                     if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
-                        int const rising=(position_y<PEER(0xF0) && velocity_y>0.0f);
+                        int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
                         if (v<static_cast<float>(rising*150+100) && RNG(1000)<20) CONTROL_DONE(0x6BC,0,0)
                     }
-                    if (h<=300.0f && h<=150.0f && v<80.0f && RNG(1000)<10) { I(0x6BC)=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
+                    if (h<=300.0f && h<=150.0f && v<80.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
                     if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
-                        int const falling=(velocity_y<0.0f && position_y>PEER(0xF0));
+                        int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
                         if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) CONTROL_DONE(0x6BC,0,1)
                     }
                     if (control_count<=spirit) {
                         if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
-                            I(0x6C0)=2;
-                            int const aim=static_cast<int>(atan2_degrees(PEER(0xF0)-position_y,static_cast<float>(facing)*(PEER(0xEC)-position_x)));
+                            input_b=2;
+                            int const aim=static_cast<int>(atan2_degrees(attack_state.opponent->position_y-position_y,static_cast<float>(facing)*(attack_state.opponent->position_x-position_x)));
                             input_horizontal=0; input_vertical=-static_cast<int>(static_cast<short>(aim))>=40;
                         }
                         if (h>250.0) {
-                            if (RNG(1000)<5) { I(0x6C4)=2; input_vertical=0; input_horizontal=0; }
-                            if (RNG(1000)<5 && h>480.0) { I(0x6C4)=2; input_vertical=0; input_horizontal=facing; }
+                            if (RNG(1000)<5) { input_c=2; input_vertical=0; input_horizontal=0; }
+                            if (RNG(1000)<5 && h>480.0) { input_c=2; input_vertical=0; input_horizontal=facing; }
                             if (RNG(1000)<25 && v>100.0 && h>300.0f) CONTROL_DONE(0x6C4,0,1)
                         }
                     }
@@ -363,7 +361,7 @@ policy_dispatch:
 // Read the published WORD: a local range cache changes VC8 signed comparisons.
 #define P(a,b) (control_phase>=(a) && control_phase<=(b))
         if (position_y==0.0f) {
-            if (PEER(0xF0)==0.0f) {
+            if (attack_state.opponent->position_y==0.0f) {
                 if (h<=110.0) {
                     if (P(0,2)) CHOOSE(4)
                     if (P(3,5)) CHOOSE(7)
@@ -473,8 +471,8 @@ policy_dispatch:
             if (P(95,99)) control_word_1=static_cast<short>((facing==1)+9);
             WAIT(10)
         }
-        if (PEER(0xF0)==0.0f) {
-            if (PEER(0xF0)!=0.0f) return;
+        if (attack_state.opponent->position_y==0.0f) {
+            if (attack_state.opponent->position_y!=0.0f) return;
             if (h<=110.0) {
                 if (WALL) {
                     if (P(0,29) && v>200.0) DURATION((facing==-1)+9,30,15)
@@ -508,12 +506,12 @@ policy_dispatch:
         if (h<=110.0) {
             if (P(0,5)) DURATION((facing==1)+9,30,0)
             if (!(v>320.0f)) WAIT(60)
-            if (position_y<PEER(0xF0)) {
+            if (position_y<attack_state.opponent->position_y) {
                 if (P(5,9)) DURATION(12,30,15)
                 if (P(10,14)) DURATION(11,30,15)
                 if (P(15,24)) DURATION((facing==-1)+9,30,0)
             }
-            if (position_y>PEER(0xF0)) {
+            if (position_y>attack_state.opponent->position_y) {
                 if (P(25,27)) DURATION(17,20,5)
                 if (P(28,31)) DURATION(16,20,5)
                 if (P(32,35)) DURATION(18,20,5)
@@ -523,7 +521,7 @@ policy_dispatch:
         }
         if (h<=480.0) {
             if (WALL) {
-                if (P(0,14) && position_y>PEER(0xF0)) DURATION(11,30,15)
+                if (P(0,14) && position_y>attack_state.opponent->position_y) DURATION(11,30,15)
                 if (P(15,29) && v>150.0f) DURATION((facing==-1)+9,30,0)
             }
             if (P(30,34)) DURATION((facing==-1)+9,30,0)
@@ -562,40 +560,40 @@ policy_dispatch:
     case 3: input_horizontal=facing; input_vertical=-1; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
     case 4: input_horizontal=0; input_vertical=-1; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
     case 5: input_horizontal=1; input_vertical=-1; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case 6: U(0x724)=16; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case 7: U(0x724)=4; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case 8: U(0x724)=8; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case 6: primary_command_flags=16; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case 7: primary_command_flags=4; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case 8: primary_command_flags=8; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
     case 9:
-        input_horizontal=facing; input_vertical=0; U(0x724)=(facing!=1)+1;
+        input_horizontal=facing; input_vertical=0; primary_command_flags=(facing!=1)+1;
         if (current_action==200 || current_action==202) {
             if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
         }
         else control_word_1=0;
         break;
     case 10:
-        input_horizontal=-facing; input_vertical=0; U(0x724)=(facing==-1)?1:2;
+        input_horizontal=-facing; input_vertical=0; primary_command_flags=(facing==-1)?1:2;
         if (current_action==201 || current_action==203) {
             if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
         }
         else control_word_1=0;
         break;
-    case 11: input_horizontal=facing; input_vertical=-1; I(0x6C8)=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
-    case 12: input_horizontal=0; input_vertical=-1; I(0x6C8)=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
-    case 13: input_horizontal=-facing; input_vertical=-1; I(0x6C8)=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
-    case 14: input_horizontal=facing; input_vertical=0; I(0x6C8)=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
-    case 15: input_horizontal=-facing; input_vertical=0; I(0x6C8)=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
-    case 16: input_horizontal=facing; input_vertical=1; I(0x6C8)=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
-    case 17: input_horizontal=0; input_vertical=1; I(0x6C8)=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
-    case 18: input_horizontal=-facing; input_vertical=1; I(0x6C8)=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
+    case 11: input_horizontal=facing; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
+    case 12: input_horizontal=0; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
+    case 13: input_horizontal=-facing; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
+    case 14: input_horizontal=facing; input_vertical=0; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
+    case 15: input_horizontal=-facing; input_vertical=0; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
+    case 16: input_horizontal=facing; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
+    case 17: input_horizontal=0; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
+    case 18: input_horizontal=-facing; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
     case 100:
-        input_horizontal=facing; input_vertical=0; I(0x6BC)=0; U(0x724)=(facing!=1)+1;
-        I(0x6C0)=0; I(0x6C4)=0; I(0x6C8)=0;
+        input_horizontal=facing; input_vertical=0; input_a=0; primary_command_flags=(facing!=1)+1;
+        input_b=0; input_c=0; input_d=0;
         if (control_delay<=0) {
             control_word_1=0;
             if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60));
             break;
         }
-        if (current_action==200 && h<220.0) I(0x6BC)=2;
+        if (current_action==200 && h<220.0) input_a=2;
         break;
     default: break;
     }
@@ -614,8 +612,6 @@ namespace th105 {
 #undef PREPARE
 #undef RNG
 #undef FRONT
-#undef PEER_S
-#undef PEER
 #undef F
 #undef C
 #undef B

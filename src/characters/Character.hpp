@@ -153,8 +153,8 @@ public:
     signed char snapshot_timer_70c;
     unsigned char unknown_70d[3];
     std::deque<short> history_710;
-    int primary_command_flags;
-    int secondary_command_flags;
+    unsigned primary_command_flags;
+    unsigned secondary_command_flags;
     signed char fighter_category;
 
     void dispatch_indexed_sequence_window(

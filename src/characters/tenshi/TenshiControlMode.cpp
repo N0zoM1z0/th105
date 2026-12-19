@@ -21,8 +21,8 @@ void Tenshi::update_control_mode()
 {
     --control_delay;
     primary_command_flags=0; secondary_command_flags=0;
-    input_horizontal=0; input_vertical=0; I(0x6BC)=0; I(0x6C0)=0;
-    I(0x6C4)=0; I(0x6C8)=0; I(0x6CC)=0; I(0x6D0)=0;
+    input_horizontal=0; input_vertical=0; input_a=0; input_b=0;
+    input_c=0; input_d=0; input_ab=0; input_bc=0;
     if (current_action>49 && current_action<150) {
         control_step=0; control_phase=0; control_word_1=0; control_delay=0; control_word_0=0;
     }
@@ -79,7 +79,7 @@ void Tenshi::update_control_mode()
             params[1]=6.0f; params[2]=9.0f;
             spawn_owned_object_via_manager(920,
                 static_cast<float>(static_cast<float>(R(1000))+120.0),900.0f,
-                B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
         }
         if (current_action==0 || current_action==700) { set_action(731); return; }
         ++field_83c; return;
@@ -112,7 +112,7 @@ void Tenshi::update_control_mode()
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(940,
                     position_x+static_cast<float>(facing*30),
-                    static_cast<float>(position_y+120.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
             }
             if (work_short_3==2 && attack_state.health<=5000) {
                 work_float_4=2.0f;
@@ -121,7 +121,7 @@ void Tenshi::update_control_mode()
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(940,
                     position_x+static_cast<float>(facing*30),
-                    static_cast<float>(position_y+120.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
             }
             if (work_short_3==3 && attack_state.health<=2500) {
                 work_float_4=2.0f;
@@ -130,7 +130,7 @@ void Tenshi::update_control_mode()
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(940,
                     position_x+static_cast<float>(facing*30),
-                    static_cast<float>(position_y+120.0),B(0x104),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
             }
         }
         if (control_phase==0) { work_short_4=0; control_delay=240; }
