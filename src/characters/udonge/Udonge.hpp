@@ -41,6 +41,7 @@ public:
     __forceinline void spawn_at_peer(int object, float *p);
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1);
     __forceinline void spell_flash(int xoff, double height, int window);
+    int reset_action_visual_state();
 };
 
 typedef char UdongeAllocationSize[sizeof(Udonge) == 0x7bc ? 1 : -1];

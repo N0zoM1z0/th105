@@ -17431,7 +17431,7 @@ notes = "Current Udonge action-entry tail helper. Fourteen current callers conve
 
 [[units.gpt-web-udonge-action-visual-state.functions]]
 address = "0x005D06D0"
-symbol_base = "?reset_action_visual_state@UdongeActionVisualStateView@th105@@QAEHXZ"
+symbol_base = "Udonge_reset_action_visual_state"
 
 [units.gpt-web-fighter-directional-action-gate]
 kind = "probe"
@@ -21688,17 +21688,17 @@ notes = "Exact JP 1.06a Udonge Fighter slot 3C at 0x5D0E60. The 5070-byte compar
 
 [[units.exact-first-udonge-action-entry.functions]]
 address = "0x005D0E60"
-symbol_base = "?initialize_action_entry@UdongeActionEntryView@th105@@QAEXXZ"
+symbol_base = "Udonge_finalize_action"
 rel32_targets = [
-    "UdongeActionEntryView_reset_action_visual_state=0x005D06D0",
-    "UdongeActionEntryView_advance_secondary_event_effect_cycle=0x00473F90",
-    "UdongeActionEntryView_emit_effect=0x00435240",
-    "UdongeActionEntryView_publish_battle_layout_scalar=0x004359D0",
-    "UdongeActionEntryView_dispatch_indexed_event_member=0x004359F0",
-    "UdongeActionEntryView_zero_velocity_acceleration=0x0045AF40",
-    "UdongeActionEntryView_spawn_owned_object_via_manager=0x00465190",
-    "UdongeActionEntryView_dispatch_character_wave_handle=0x0045C030",
-    "UdongeActionEntryView_initialize_common_action_state=0x00477830",
+    "?reset_action_visual_state@Udonge@@QAEHXZ=0x005D06D0",
+    "?advance_secondary_event_effect_cycle@Character@th105@@QAEXXZ=0x00473F90",
+    "?emit_effect@AttackObject@@QAEXFMMEH@Z=0x00435240",
+    "?publish_battle_layout_scalar@AttackObject@@QAEXM@Z=0x004359D0",
+    "?dispatch_indexed_event_member@Character@th105@@QAEXI@Z=0x004359F0",
+    "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
+    "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
+    "?initialize_common_action_entry@CharacterEx@th105@@QAEXXZ=0x00477830",
 ]
 
 [units.exact-first-udonge-action-entry.functions.switch_payload]

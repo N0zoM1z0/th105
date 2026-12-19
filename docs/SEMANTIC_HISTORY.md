@@ -1712,3 +1712,10 @@ none of the differing field types moved it. Aya's local loop counter is now
 `shot`, freeing the name of the `counter` helper.
 
 Oracles: 331 affected units replay exact.
+
+### Udonge's action entry — 2026-12-19
+
+`Udonge::finalize_action` (0x005D0E60) and its helper
+`Udonge::reset_action_visual_state` (0x005D06D0) replace their views. All
+15 fighters' action entries are now `finalize_action` overrides on their
+own classes. 124 affected units replay exact.
