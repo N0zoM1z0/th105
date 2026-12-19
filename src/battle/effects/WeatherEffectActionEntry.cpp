@@ -1,18 +1,23 @@
-#include "WeatherEffectState.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
+
+using namespace th105;
+
 namespace th105 {
 int __cdecl selector_random_roll(int);
 float __cdecl lookup_orientation_cosine_quantized_abs(float);
 float __cdecl lookup_orientation_sine_quantized_abs(float);
 extern int g_event_runtime_state;
 // Pointer-only access view; not a complete allocatable owner.
-struct WeatherEffectEntryView : WeatherEffectState { void initialize_action_664e10(); };
+
 #define R(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-void WeatherEffectEntryView::initialize_action_664e10()
+} // namespace th105
+
+void WeatherEffectObject::initialize_effect_action()
 {
     drift = 0.0f;
     state_17c = 0.0f;
     retiring = 0;
-    event_174 = 0;
+    spawn_weather = 0;
     switch (current_action) {
     case 1: case 2: case 3: case 4: case 11:
     case 82: case 83: case 84: case 85:
@@ -75,7 +80,7 @@ void WeatherEffectEntryView::initialize_action_664e10()
         color_alpha = 0; break;
     case 151:
         color_alpha = 0; scale_y = 2.0f;
-        event_174 = g_event_runtime_state; break;
+        spawn_weather = g_event_runtime_state; break;
     case 152: case 153: case 154: case 155:
         rotation_z = static_cast<float>(R(50) - 25.0);
         color_alpha = 0;
@@ -83,4 +88,6 @@ void WeatherEffectEntryView::initialize_action_664e10()
     case 170: scale_x = 3.0f; scale_y = 1.5f; break;
     }
 }
+
+namespace th105 {
 }

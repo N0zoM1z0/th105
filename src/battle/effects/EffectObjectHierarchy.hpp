@@ -72,7 +72,12 @@ class WeatherEffectObject : public EffectObjectBase {
 public:
     virtual void update_slot_28();
     virtual void initialize_effect_action();
-    unsigned char unknown_170[0x10];
+    // Set once the weather has moved on; the effect then fades out.
+    int retiring;
+    // The weather (g_event_runtime_state, 16 for none) the effect belongs to.
+    int spawn_weather;
+    float drift;
+    float state_17c;
 };
 
 class EffectObject : public EffectObjectBase {
@@ -101,4 +106,6 @@ typedef char CSelectObject_size_must_be_0x170[
 typedef char InfoEffectObject_size_must_be_0x178[
     sizeof(InfoEffectObject) == 0x178 ? 1 : -1];
 typedef char WeatherEffectObjectSize[sizeof(WeatherEffectObject) == 0x180 ? 1 : -1];
+typedef char WeatherEffectObject_retiring[offsetof(WeatherEffectObject, retiring) == 0x170 ? 1 : -1];
+typedef char EffectObject_work_float_0[offsetof(EffectObject, work_float_0) == 0x170 ? 1 : -1];
 typedef char EffectObjectSize[sizeof(EffectObject) == 0x178 ? 1 : -1];

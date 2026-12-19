@@ -2243,3 +2243,17 @@ slots), `emit_effect`'s id width, a `signed char` group, a byte member at
 +0x732 instead of the cast, the operand spelling, and the owner field
 types that differ from the view (`landing_slide`, `pending_time_stop`,
 `graze_time`, `weather`, `fighter_category`). The fold is not committed.
+
+### Weather effects — 2026-12-19
+
+`WeatherEffectObject::initialize_effect_action` (0x00664E10) and
+`update_slot_28` (0x00663B70) replace their views. Its +0x170.. fields,
+bytes until now, are `retiring` (set once the current weather,
+`g_event_runtime_state`, differs from the effect's; the effect then fades
+out), `spawn_weather` (that weather at spawn, 16 for none), `drift` and
+`state_17c`. The two partial state structs (`WeatherEffectState`,
+`EffectObjectState`) are gone.
+
+Oracles: 12 affected units replay exact. In the game the folded update,
+`AnimationObject::set_sprite_uv_size` (no longer reached through an alias)
+and Iku's and Komachi's object updates, which call it, changed under LTCG.

@@ -24966,7 +24966,7 @@ notes = "Complete1383-byte WeatherEffectObject slot3C and full1630-byte payload.
 
 [[units.exact-first-weather-effect-entry.functions]]
 address = "0x00664E10"
-symbol_base = "?initialize_action_664e10@WeatherEffectEntryView@th105@@QAEXXZ"
+symbol_base = "WeatherEffectObject_initialize_effect_action"
 rel32_targets = [
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
@@ -24994,13 +24994,13 @@ notes = "Complete JP1.06a WeatherEffectObject slot 28 update 0x00663B70; 4381 ca
 
 [[units.exact-first-weather-effect-update.functions]]
 address = "0x00663B70"
-symbol_base = "?update_663b70@WeatherEffectUpdateView@th105@@QAEXXZ"
+symbol_base = "WeatherEffectObject_update_slot_28"
 rel32_targets = [
   "?lookup_orientation_sine@th105@@YAMH@Z=0x00406480",
-  "?advance_frame_and_dispatch@WeatherEffectUpdateView@th105@@QAEEXZ=0x004351C0",
+  "?advance_frame_and_dispatch@AnimationObject@@QAEEXZ=0x004351C0",
   "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-  "?set_sprite_uv_size@WeatherEffectUpdateView@th105@@QAEXMM@Z=0x00435520",
+  "?set_sprite_uv_size@AnimationObject@@QAEXMM@Z=0x00435520",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?set_components@WeatherMotionView@th105@@QAEXMM@Z=0x00435160",

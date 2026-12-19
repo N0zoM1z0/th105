@@ -1446,25 +1446,19 @@ LINK_ALIASES = (
     ('?update_slot_28@InfoEffectObject@@UAEXXZ', '?update_65cb40@InfoEffectUpdateView@th105@@QAEXXZ'),
     ('?prepare_render_transform@InfoEffectObject@@UAEXXZ', '?transform@InfoEffectVisualView@th105@@QAEXXZ'),
     ('?initialize_effect_action@InfoEffectObject@@UAEXXZ', '?initialize_action@InfoEffectVisualView@th105@@QAEXXZ'),
-    ('?update_slot_28@WeatherEffectObject@@UAEXXZ', '?update_663b70@WeatherEffectUpdateView@th105@@QAEXXZ'),
-    ('?initialize_effect_action@WeatherEffectObject@@UAEXXZ',
-     '?initialize_action_664e10@WeatherEffectEntryView@th105@@QAEXXZ'),
+    ('?update_slot_28@WeatherEffectObject@@UAEXXZ', '?update_slot_28@WeatherEffectObject@@QAEXXZ'),
     ('?emit_effect@EffectObjectBase@@QAEXHMMHH@Z',
      '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240
     ('?update_slot_28@EffectObject@@UAEXXZ', '?update_slot_28@EffectObject@@QAEXXZ'),
     ('?initialize_effect_action@EffectObject@@UAEXXZ', '?initialize_effect_action@EffectObject@@QAEXXZ'),
     ('?prepare_render_transform@InfoEffectVisualView@th105@@QAEXXZ',
      '?prepare_render_transform@AnimationObject@@UAEXXZ'),  # 0x00435360
-    ('?advance_frame_and_dispatch@WeatherEffectUpdateView@th105@@QAEEXZ',
-     '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
     ('?advance_frame_and_dispatch@InfoEffectUpdateView@th105@@QAEEXZ',
      '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ'),  # 0x004351C0
     ('?set_components@WeatherMotionView@th105@@QAEXMM@Z',
      '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z'),  # 0x00435160
     ('?set_components@EffectObjectMotionView@th105@@QAEXMM@Z',
      '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z'),  # 0x00435160
-    ('?set_sprite_uv_size@WeatherEffectUpdateView@th105@@QAEXMM@Z',
-     '?set_sprite_uv_size@AnimationObject@@QAEXMM@Z'),  # 0x00435520
     ('?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z',
      '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@InfoEffectUpdateView@th105@@QAEXI@Z',

@@ -1,4 +1,3 @@
-#include "battle/effects/EffectObjectState.hpp"
 #include "characters/Character.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 

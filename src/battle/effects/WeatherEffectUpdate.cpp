@@ -1,4 +1,7 @@
-#include "WeatherEffectState.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
+
+using namespace th105;
+
 namespace th105 {
 extern unsigned char g_battle_stage;
 extern int g_event_runtime_state;
@@ -8,12 +11,10 @@ float __cdecl lookup_orientation_cosine(int);
 float __cdecl lookup_orientation_cosine_quantized_abs(float);
 float __cdecl lookup_orientation_sine_quantized_abs(float);
 struct WeatherMotionView { void set_components(float, float); };
-struct WeatherEffectUpdateView : WeatherEffectState {
-    void update_663b70();
-    unsigned char advance_frame_and_dispatch();
-    void set_sprite_uv_size(float, float);
-};
-void WeatherEffectUpdateView::update_663b70()
+
+} // namespace th105
+
+void WeatherEffectObject::update_slot_28()
 {
     short category = 0;
     switch (static_cast<signed char>(g_battle_stage)) {
@@ -374,7 +375,7 @@ void WeatherEffectUpdateView::update_663b70()
         return;
     }
     case 151: {
-        if (event_174 != g_event_runtime_state ||
+        if (spawn_weather != g_event_runtime_state ||
             (g_event_runtime_state != 14 && g_battle_stage != 5) ||
             (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
@@ -453,4 +454,6 @@ void WeatherEffectUpdateView::update_663b70()
     }
     }
 }
+
+namespace th105 {
 }
