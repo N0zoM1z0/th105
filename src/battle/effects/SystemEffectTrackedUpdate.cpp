@@ -1,13 +1,11 @@
 #include "battle/effects/SystemEffectManager.hpp"
-#include "EffectManagerTrackedState.hpp"
 #include <list>
 template<>
 void TObjectManagerBase<SystemEffectObject,SystemEffectObjectBase>::update_and_prune(
     void (SystemEffectObjectBase::*method)())
 {
     typedef std::list<SystemEffectObjectBase *> ObjectList;
-    typedef EffectManagerTrackedState<SystemEffectObject, SystemEffectObjectBase> ManagerView;
-    ObjectList &objects = reinterpret_cast<ManagerView *>(this)->linked_objects;
+    ObjectList &objects = linked_objects;
     ObjectList::iterator it = objects.begin();
     while (it != objects.end()) {
         ((*it)->*method)();
@@ -27,10 +25,8 @@ template <>
 void SystemEffectManager< ::SystemEffectObject>::render_each(void (::SystemEffectObjectBase::*method)())
 {
     typedef std::list<SystemEffectObjectBase *> ObjectList;
-    typedef EffectManagerTrackedState<SystemEffectObject, SystemEffectObjectBase> ManagerView;
-    ManagerView *manager = reinterpret_cast<ManagerView *>(this);
-    for (ObjectList::iterator it = manager->linked_objects.begin();
-         it != manager->linked_objects.end(); ++it)
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
         ((*it)->*method)();
 }
 

@@ -2697,3 +2697,11 @@ member go in the following batches.
 
 Oracles: 157 affected units replay exact. In the game 60 functions
 change under LTCG, the object managers' lifetimes among them.
+
+### Tracked-list views gone — 2026-12-19
+
+With `linked_objects` a real `std::list`, the effect managers'
+`EffectManagerTrackedState`, the system effect manager's two copies of it,
+`TrackedObjectReleaseView` and the effect object's `pool_handle` prefix
+view are gone: the template bodies use `linked_objects`, `handle_pool`
+and `pool_handle` directly. 11 affected units replay exact.

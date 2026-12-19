@@ -1,25 +1,15 @@
 #include "battle/effects/EffectManager.hpp"
-#include "EffectManagerTrackedState.hpp"
+#include "EffectObjectHierarchy.hpp"
 
 namespace {
 
-struct EffectTrackedObjectPrefix160 {
-    unsigned char reserved_000[0x15c];
-    unsigned pool_handle;
-};
-
-typedef char CheckEffectTrackedObjectHandleOffset[
-    offsetof(EffectTrackedObjectPrefix160, pool_handle) == 0x15c ? 1 : -1];
-typedef char CheckEffectTrackedObjectPrefixSize[
-    sizeof(EffectTrackedObjectPrefix160) == 0x160 ? 1 : -1];
 template <typename ObjectType>
 static ObjectType *acquire_effect_for_tracked_object(
     CHandleManagerEx<ObjectType> *pool)
 {
     unsigned handle_token = 0;
     ObjectType *object = pool->acquire(&handle_token);
-    reinterpret_cast<EffectTrackedObjectPrefix160 *>(object)
-        ->pool_handle = handle_token;
+    object->pool_handle = handle_token;
     return object;
 }
 
@@ -27,8 +17,7 @@ template <typename ObjectType, typename BaseObjectType>
 static BaseObjectType *acquire_effect_for_tracked_list(
     CHandleManagerEx<ObjectType> *pool)
 {
-    return reinterpret_cast<BaseObjectType *>(
-        acquire_effect_for_tracked_object(pool));
+    return acquire_effect_for_tracked_object(pool);
 }
 
 } // namespace
@@ -36,11 +25,8 @@ static BaseObjectType *acquire_effect_for_tracked_list(
 template <typename ObjectType, typename BaseObjectType>
 ObjectType *TObjectManagerBase<ObjectType, BaseObjectType>::acquire_and_link_object()
 {
-    typedef EffectManagerTrackedState<ObjectType, BaseObjectType> ManagerView;
-    ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
     ObjectType *object = acquire_effect_for_tracked_object(&handle_pool);
-    manager->linked_objects.push_back(
-        reinterpret_cast<BaseObjectType *>(object));
+    linked_objects.push_back(object);
     return object;
 }
 
@@ -48,14 +34,12 @@ template <typename ObjectType, typename BaseObjectType>
 void TObjectManagerBase<ObjectType, BaseObjectType>::preallocate_object_pool(
     unsigned target_count)
 {
-    typedef EffectManagerTrackedState<ObjectType, BaseObjectType> ManagerView;
-    ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
-    if (manager->linked_objects.size() < target_count) {
+    if (linked_objects.size() < target_count) {
         do {
-            manager->linked_objects.push_back(
+            linked_objects.push_back(
                 acquire_effect_for_tracked_list<ObjectType, BaseObjectType>(
                     &handle_pool));
-        } while (manager->linked_objects.size() < target_count);
+        } while (linked_objects.size() < target_count);
     }
     release_all_tracked_objects();
 }

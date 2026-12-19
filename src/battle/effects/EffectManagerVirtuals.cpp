@@ -1,6 +1,5 @@
 #include "EffectManager.hpp"
 #include "EffectObjectHierarchy.hpp"
-#include "EffectManagerTrackedState.hpp"
 #include "ui/scene/Title.hpp"
 
 #include <list>
@@ -23,19 +22,17 @@ template <typename ObjectType, typename BaseObjectType>
 void TObjectManagerBase<ObjectType, BaseObjectType>::update_and_prune(
     void (BaseObjectType::*method)())
 {
-    typedef EffectManagerTrackedState<ObjectType, BaseObjectType> ManagerView;
     typedef std::list<BaseObjectType *> ObjectList;
 
-    ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
-    for (ObjectList::iterator it = manager->linked_objects.begin();
-         it != manager->linked_objects.end();) {
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end();) {
         ((*it)->*method)();
         if ((*it)->active != 0) {
             ++it;
         } else {
             const unsigned &token = (*it)->pool_handle;
             handle_pool.release_handle(token);
-            it = manager->linked_objects.erase(it);
+            it = linked_objects.erase(it);
         }
     }
 }
@@ -45,12 +42,10 @@ template <typename ObjectType, typename BaseObjectType>
 void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
     void (BaseObjectType::*method)(signed char), signed char value)
 {
-    typedef EffectManagerTrackedState<ObjectType, BaseObjectType> ManagerView;
     typedef std::list<BaseObjectType *> ObjectList;
 
-    ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
-    for (ObjectList::iterator it = manager->linked_objects.begin();
-         it != manager->linked_objects.end(); ++it)
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
         ((*it)->*method)(value);
 }
 
@@ -59,12 +54,10 @@ template <typename ObjectType, typename BaseObjectType>
 void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
     void (BaseObjectType::*method)(int), int value)
 {
-    typedef EffectManagerTrackedState<ObjectType, BaseObjectType> ManagerView;
     typedef std::list<BaseObjectType *> ObjectList;
 
-    ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
-    for (ObjectList::iterator it = manager->linked_objects.begin();
-         it != manager->linked_objects.end(); ++it)
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
         ((*it)->*method)(value);
 }
 
