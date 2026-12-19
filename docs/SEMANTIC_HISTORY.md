@@ -2486,3 +2486,24 @@ the handle load (`[ecx+edi]` for `[edi+ecx]`). An index of type `int`, a
 
 Oracles: 404 affected units replay exact and the game's code is identical
 to the previous build.
+
+### The fighter's input link — 2026-12-19
+
+`Character::input_binding` was a `void *`. It points at a
+`PlayerInputLink` — the input manager and the profile's
+`direct_combo_buttons` flag — which sits in the player slot record at
++0x138 (was `input_owner` and `flag_13c`) or, in network play, in the
+session at +0x1F0. With the type in place three views fold:
+`FighterInputRuntimeView::update_input` is `Character::update_input`
+(0x004631C0; it reads `hold.horizontal`, `vertical` and `buttons[0..5]`
+and, unless the profile has dedicated pair buttons, counts A and B
+pressed within two frames as A+B), `ScriptedInputView::update` is
+`Character::update_scripted_input_state` (0x00463E40, until now a link
+alias; its three "policy" slots are `build_command_flags`,
+`update_cpu_action_policy` and `update_control_mode`, slots 21-23), and
+the two pause checks read `link->manager->hold.buttons[6] == 1` instead
+of a +0x58 view.
+
+Oracles: 506 affected units replay exact. In the game
+`update_scripted_input_state` and the two `update_battle_input`s change
+under LTCG now that the function is defined directly.

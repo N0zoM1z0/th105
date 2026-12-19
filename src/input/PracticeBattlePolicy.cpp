@@ -3,6 +3,7 @@
 #include "battle/GameMode.hpp"
 #include "battle/PairEmbeddedMode.hpp"
 #include "input/InputSelection.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
 
 namespace th105 {
 bool __fastcall is_state_13c_below_32(void *);
@@ -71,7 +72,7 @@ void PracticeBattlePolicyView::update_428260()
                 if(get_selected_input(1)) {
                     reinterpret_cast<PracticePlayerSlotView *>(get_player_slot_record(1))
                         ->select_deck(static_cast<unsigned char>(get_selected_input_source(1)));
-                    fighters[1]->input_binding=reinterpret_cast<unsigned char *>(get_player_slot_record(1))+0x138;
+                    fighters[1]->input_binding=&get_player_slot_record(1)->input_link;
                 }
             }
         } else fighters[1]->input_binding=0;

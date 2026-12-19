@@ -47,7 +47,7 @@ bool PlayerSlotRecord::save_to_profile(const char *path)
 
     writer.write(&primary, sizeof(primary));
     writer.write(&secondary, sizeof(secondary));
-    writer.write(&flag_13c, 1);
+    writer.write(&input_link.direct_combo_buttons, 1);
     writer.write(&flag_1a8, 1);
 
     for (int deck_index = 0; deck_index < 20; ++deck_index) {

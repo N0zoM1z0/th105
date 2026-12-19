@@ -15506,7 +15506,7 @@ notes = "Current Fighter bound-input sampler. A real polymorphic input source at
 
 [[units.gpt-web-fighter-input-runtime.functions]]
 address = "0x004631C0"
-symbol_base = "?update_input@FighterInputRuntimeView@th105@@QAEXXZ"
+symbol_base = "?update_input@Character@th105@@QAEXXZ"
 
 [units.gpt-web-fighter-input-snapshot-reset]
 kind = "probe"
@@ -32957,9 +32957,9 @@ notes = "Fighter scripted-input/game policy463E40; complete body matches, and fo
 
 [[units.exact-first-fighter-scripted-input.functions]]
 address = "0x00463E40"
-symbol_base = "?update@ScriptedInputView@th105@@QAEXXZ"
+symbol_base = "?update_scripted_input_state@Character@th105@@QAEXXZ"
 rel32_targets = [
- "?update_input@FighterInputRuntimeView@th105@@QAEXXZ=0x004631C0",
+ "?update_input@Character@th105@@QAEXXZ=0x004631C0",
  "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
  "?update_cpu_input@Character@th105@@QAEXXZ=0x004633E0",
  "?selector_random_roll@th105@@YAHH@Z=0x004067D0",

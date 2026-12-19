@@ -134,7 +134,7 @@ public:
     float body_overlap_x;
     float body_overlap_y;
     float corner_pushback;
-    void *input_binding;
+    PlayerInputLink *input_binding;
     int input_horizontal;
     int input_vertical;
     unsigned input_a;
@@ -189,6 +189,7 @@ public:
     void copy_action_word_176_to_174();
     void advance_secondary_event_effect_cycle();
     void update_scripted_input_state();
+    void update_input();
     bool is_front_sequence_entry_ready_55a(signed char index);
     unsigned char consume_spell_sequence_entry();
     void prepare_next_spell_sequence_entry();

@@ -13,9 +13,7 @@ struct PlayerSlotRecord {
     std::string string_098;
     std::string string_0b4;
     CInputManagerEx input;
-    CInputManagerEx *input_owner;
-    unsigned char flag_13c;
-    unsigned char reserved_13d[3];
+    PlayerInputLink input_link;
     InputBindings primary;
     InputBindings secondary;
     unsigned char flag_1a8;
@@ -42,7 +40,7 @@ typedef PlayerSlotRecord ProfileMenuBaseData;
 extern PlayerSlotRecord g_player_slot_records[2];
 
 typedef char ProfileInputOffset[offsetof(PlayerSlotRecord, input) == 0xd0 ? 1 : -1];
-typedef char ProfileInputOwnerOffset[offsetof(PlayerSlotRecord, input_owner) == 0x138 ? 1 : -1];
+typedef char ProfileInputOwnerOffset[offsetof(PlayerSlotRecord, input_link) == 0x138 ? 1 : -1];
 typedef char ProfilePrimaryOffset[offsetof(PlayerSlotRecord, primary) == 0x140 ? 1 : -1];
 typedef char ProfileSecondaryOffset[offsetof(PlayerSlotRecord, secondary) == 0x174 ? 1 : -1];
 typedef char ProfileDeckOffset[offsetof(PlayerSlotRecord, decks_1ac) == 0x1ac ? 1 : -1];

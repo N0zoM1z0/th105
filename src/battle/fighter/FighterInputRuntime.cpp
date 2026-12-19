@@ -1,35 +1,35 @@
-#include "FighterInputRuntime.hpp"
-#include <stddef.h>
+#include "characters/Character.hpp"
+#include "input/InputManager.hpp"
 #include <stdlib.h>
+
 namespace th105 {
-typedef char fis_bind[offsetof(FighterInputRuntimeView,input_binding)==0x6b0?1:-1];
-typedef char fis_fields[offsetof(FighterInputRuntimeView,input_a)==0x6bc?1:-1];
-typedef char fis_edges[offsetof(FighterInputRuntimeView,released_a)==0x6f4?1:-1];
-typedef char source_count[offsetof(FighterInputStateView,counter_38)==0x38?1:-1];
-void FighterInputRuntimeView::update_input()
+
+// 0x004631C0: read the bound input device into the fighter's held and
+// released button counters.
+void Character::update_input()
 {
-    FighterInputBindingView *binding = input_binding;
+    PlayerInputLink *binding = input_binding;
     if (!binding)
         return;
 
-    FighterInputStateView *source = binding->source_00;
-    source->update_04();
+    CInputManagerEx *source = binding->manager;
+    source->update_player_input_counters_from_raw();
 
-    unsigned old_6bc = input_a;
-    unsigned old_6c0 = input_b;
-    unsigned old_6c4 = input_c;
-    unsigned old_6c8 = input_d;
-    unsigned old_6cc = input_ab;
-    unsigned old_6d0 = input_bc;
+    unsigned old_a = input_a;
+    unsigned old_b = input_b;
+    unsigned old_c = input_c;
+    unsigned old_d = input_d;
+    unsigned old_ab = input_ab;
+    unsigned old_bc = input_bc;
 
-    input_horizontal = source->counter_38;
-    input_vertical = source->counter_3c;
-    input_a = source->counter_40;
-    input_b = source->counter_44;
-    input_c = source->counter_48;
-    input_d = source->counter_4c;
+    input_horizontal = source->hold.horizontal;
+    input_vertical = source->hold.vertical;
+    input_a = source->hold.buttons[0];
+    input_b = source->hold.buttons[1];
+    input_c = source->hold.buttons[2];
+    input_d = source->hold.buttons[3];
 
-    if (!input_binding->direct) {
+    if (!input_binding->direct_combo_buttons) {
         unsigned first = input_a;
         unsigned second = input_b;
         if (abs(static_cast<int>(first - second)) < 2) {
@@ -46,42 +46,42 @@ void FighterInputRuntimeView::update_input()
         }
 
         unsigned next = input_ab;
-        if (next <= source->counter_50)
-            next = source->counter_50;
+        if (next <= source->hold.buttons[4])
+            next = source->hold.buttons[4];
         input_ab = next;
 
         next = input_bc;
-        if (next <= source->counter_54)
-            next = source->counter_54;
+        if (next <= source->hold.buttons[5])
+            next = source->hold.buttons[5];
         input_bc = next;
     } else {
-        input_ab = source->counter_50;
-        input_bc = source->counter_54;
+        input_ab = source->hold.buttons[4];
+        input_bc = source->hold.buttons[5];
     }
 
-    if (input_a != 0 || old_6bc == 0)
+    if (input_a != 0 || old_a == 0)
         released_a = 0;
     else
-        released_a = old_6bc;
-    if (input_b != 0 || old_6c0 == 0)
+        released_a = old_a;
+    if (input_b != 0 || old_b == 0)
         released_b = 0;
     else
-        released_b = old_6c0;
-    if (input_c != 0 || old_6c4 == 0)
+        released_b = old_b;
+    if (input_c != 0 || old_c == 0)
         released_c = 0;
     else
-        released_c = old_6c4;
-    if (input_d != 0 || old_6c8 == 0)
+        released_c = old_c;
+    if (input_d != 0 || old_d == 0)
         released_d = 0;
     else
-        released_d = old_6c8;
-    if (input_ab != 0 || old_6cc == 0)
+        released_d = old_d;
+    if (input_ab != 0 || old_ab == 0)
         released_ab = 0;
     else
-        released_ab = old_6cc;
-    if (input_bc != 0 || old_6d0 == 0)
+        released_ab = old_ab;
+    if (input_bc != 0 || old_bc == 0)
         released_bc = 0;
     else
-        released_bc = old_6d0;
+        released_bc = old_bc;
 }
 }

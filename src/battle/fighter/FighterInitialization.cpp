@@ -91,8 +91,7 @@ void __fastcall reset_input_history(Character *fighter)
 void Character::initialize_fighter_battle_state()
 {
     if (input_binding != 0) {
-        reinterpret_cast<CInputManager *>(
-            *reinterpret_cast<void **>(input_binding))->reset_counters();
+        input_binding->manager->reset_counters();
     }
     reinterpret_cast<OwnedManagerInitializationView *>(object_manager)
         ->reset_08();

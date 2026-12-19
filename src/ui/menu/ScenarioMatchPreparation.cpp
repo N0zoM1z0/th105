@@ -26,7 +26,7 @@ void __cdecl prepare_scenario_match(int player)
 
     record->select_deck(
         static_cast<unsigned char>(g_selected_input_sources[0]));
-    g_match_setup.sides[0].transition_link = &record->input_owner;
+    g_match_setup.sides[0].transition_link = &record->input_link;
     g_match_setup.sides[1].transition_link = 0;
     g_match_setup.seed_48 = mt19937_next_u32();
     g_match_setup.stage = static_cast<unsigned char>(zero);

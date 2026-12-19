@@ -3,21 +3,13 @@
 
 #include "battle/collision/Collision.hpp"
 
+#include "input/InputManager.hpp"
 #include <new>
 
 namespace th105 {
 
 struct CNetworkBase;
 CNetworkBase *__cdecl get_network_session();
-
-struct FighterRoundTransitionState {
-    unsigned char unknown_00[0x58];
-    int state_58;
-};
-
-struct FighterRoundTransitionLink {
-    FighterRoundTransitionState *state_00;
-};
 
 extern BattleInputGate *g_battle_input_gate;
 
@@ -34,10 +26,8 @@ void CBattleManagerStory::update_battle_input()
         Character **fighter = &fighters[0];
         int count = 2;
         do {
-            FighterRoundTransitionLink *link =
-                reinterpret_cast<FighterRoundTransitionLink *>(
-                    (*fighter)->input_binding);
-            if (link && link->state_00->state_58 == 1) {
+            PlayerInputLink *link = (*fighter)->input_binding;
+            if (link && link->manager->hold.buttons[6] == 1) {
                 dispatch_indexed_event(0x29);
                 SceneExitTransition *transition =
                     new SceneExitTransition(this);

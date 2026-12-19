@@ -38,7 +38,7 @@ void PlayerSlotRecord::initialize_defaults()
     secondary.buttons[5] = 5;
     secondary.buttons[6] = 6;
 
-    flag_13c = 0;
+    input_link.direct_combo_buttons = 0;
     flag_1a8 = 0xff;
 
     for (int i = 0; i < 20; ++i)

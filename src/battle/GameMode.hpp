@@ -5,6 +5,8 @@
 
 namespace th105 {
 
+struct PlayerInputLink;
+
 enum GameMode {
     GAME_MODE_VS_COM = 1,
     GAME_MODE_VS_PLAYER = 2,
@@ -24,7 +26,7 @@ struct MatchSetup {
         unsigned char fighter_category_06;
         unsigned char unknown_07;
         std::deque<unsigned short> deck;
-        void *transition_link;
+        th105::PlayerInputLink *transition_link;
     };
 
     int difficulty;

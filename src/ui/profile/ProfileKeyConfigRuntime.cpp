@@ -31,7 +31,7 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
         character = source;
     }
 
-    alternate = slot->flag_13c;
+    alternate = slot->input_link.direct_combo_buttons;
     state_328 = 1;
     count_324 = 0;
 
@@ -142,7 +142,7 @@ bool CProfileKeyConfig::update()
                 memcpy(&player_04->primary, &character, sizeof(player_04->primary));
             else
                 memcpy(&player_04->secondary, &character, sizeof(player_04->secondary));
-            player_04->flag_13c = alternate;
+            player_04->input_link.direct_combo_buttons = alternate;
 
             player_04->select_deck(character);
             player_04->save_to_profile(0);

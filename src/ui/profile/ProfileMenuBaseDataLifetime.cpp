@@ -7,7 +7,7 @@ PlayerSlotRecord::PlayerSlotRecord()
       decks_1ac()
 {
     texture.value = 0;
-    input_owner = &input;
+    input_link.manager = &input;
 }
 
 } // namespace th105

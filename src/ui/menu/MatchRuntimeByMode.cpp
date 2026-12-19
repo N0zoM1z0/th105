@@ -7,13 +7,14 @@
 
 namespace th105 {
 
+// The network session's input links (+0x1F0): one per side, then the
+// local player's link and the managers copied from it.
 struct MatchNetworkDeckView {
     unsigned char reserved_000[0x1f0];
-    unsigned char deck_1f0[8];
-    unsigned char deck_1f8[8];
-    int *selected_source;
-    unsigned char reserved_204[4];
-    int selected_value;
+    PlayerInputLink side_links[2];
+    PlayerInputLink *local_link;
+    CInputManager *input_204;
+    CInputManager *local_input;
 };
 
 struct CNetworkBase;
@@ -56,7 +57,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
         g_match_setup.sides[0].transition_link =
-            &g_player_slot_records[0].input_owner;
+            &g_player_slot_records[0].input_link;
         g_match_setup.sides[1].transition_link = 0;
         break;
 
@@ -66,7 +67,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
         g_match_setup.sides[0].transition_link =
-            &g_player_slot_records[0].input_owner;
+            &g_player_slot_records[0].input_link;
         g_match_setup.sides[1].transition_link = 0;
         break;
 
@@ -75,23 +76,23 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
             &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        match_network_decks()->selected_value =
-            *match_network_decks()->selected_source;
+        match_network_decks()->local_input =
+            match_network_decks()->local_link->manager;
         g_match_setup.sides[0].transition_link =
-            match_network_decks()->deck_1f0;
+            &match_network_decks()->side_links[0];
         g_match_setup.sides[1].transition_link =
-            match_network_decks()->deck_1f8;
+            &match_network_decks()->side_links[1];
         break;
 
     case GAME_MODE_NETWORK_WATCH:
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        match_network_decks()->selected_value =
-            *match_network_decks()->selected_source;
+        match_network_decks()->local_input =
+            match_network_decks()->local_link->manager;
         g_match_setup.sides[0].transition_link =
-            match_network_decks()->deck_1f0;
+            &match_network_decks()->side_links[0];
         g_match_setup.sides[1].transition_link =
-            match_network_decks()->deck_1f8;
+            &match_network_decks()->side_links[1];
         break;
 
     case GAME_MODE_NETWORK_SERVER:
@@ -103,7 +104,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
         g_match_setup.sides[0].transition_link =
-            &g_player_slot_records[0].input_owner;
+            &g_player_slot_records[0].input_link;
         if ((unsigned char)*reinterpret_cast<const unsigned short *>(g_selected_input_sources) == 0xff &&
             (unsigned char)(*reinterpret_cast<const unsigned short *>(g_selected_input_sources) >> 8) == 0xfe) {
             g_player_slot_records[1].select_deck(-1);
@@ -112,7 +113,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
                 static_cast<signed char>(*reinterpret_cast<const unsigned short *>(g_selected_input_sources) >> 8));
         }
         g_match_setup.sides[1].transition_link =
-            &g_player_slot_records[1].input_owner;
+            &g_player_slot_records[1].input_link;
         break;
 
     default:

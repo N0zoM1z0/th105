@@ -66,6 +66,15 @@ namespace th105 {
 using ::CInputManager;
 using ::CInputManagerEx;
 
+// A player's input as a fighter reads it: the device manager, and whether
+// the profile maps A+B and B+C to buttons of their own (otherwise two
+// presses within two frames of each other count as the pair).
+struct PlayerInputLink {
+    CInputManagerEx *manager;
+    unsigned char direct_combo_buttons;
+    unsigned char reserved_05[3];
+};
+
 struct RawGamepadState {
     int x;
     int y;

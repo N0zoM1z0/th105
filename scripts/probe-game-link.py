@@ -862,8 +862,6 @@ LINK_ALIASES = (
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
     ('?push_back@ShortDeque8@th105@@QAEPAFPBF@Z',
      '?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z'),  # 0x0042AA90; return unused
-    ('?update_scripted_input_state@Character@th105@@QAEXXZ',
-     '?update@ScriptedInputView@th105@@QAEXXZ'),  # 0x00463E40
     ('?reset_transition_counters@FighterTransitionView@th105@@QAEXXZ',
      '?reset_fighter_round_counters@th105@@YIXPAVCharacter@1@@Z'),  # 0x0045F610
     ('?add_clamped_counts@PhaseTallyView@th105@@QAEXHHH@Z',
