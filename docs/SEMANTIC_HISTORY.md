@@ -2532,3 +2532,18 @@ helpers take `Character *` (one link alias fewer).
 
 Oracles: 357 affected units replay exact. In the game three renamed
 helpers and one caller change.
+
+### Dead sources — 2026-12-19
+
+Six source files were compiled by no unit and no game build and named no
+function in the ledgers: `FighterBaseInitialization.cpp` (a hand-inlined
+copy of the `Character` constructor, which `CharacterConstructor.cpp`
+matches at 0x00462AB0), `FighterSequenceIterator.cpp`,
+`SpellTreeDestroy.cpp`, `ScenarioEffectConfigDefault.cpp`, an empty
+`SakuyaContracts.cpp` and the `TextFontMarkupNative.cpp` wrapper. They
+and their two declarations are gone. Unbuilt files that a config input or
+an open note still names (the Ogg decoder, the composite text and texture
+token sources, the Aya scaffold) stay.
+
+Oracles: 383 affected units replay exact and the game's code is identical
+to the previous build.

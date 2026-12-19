@@ -190,7 +190,6 @@ public:
     void set_pending_gate_48a(short value);
     void update_cpu_input();
     int reset_input_snapshot();
-    Character *initialize_fighter_base_from_setup(const MatchSetup::Side *setup);
     void initialize_fighter_battle_state();
     void load_pat_data_and_palette_resources();
     void load_indexed_character_wave_resources();

@@ -94,7 +94,6 @@ struct SpellTree {
         SpellTreeIterator *result,
         SpellTreeIterator begin,
         SpellTreeIterator end);
-    void destroy_subtree(SpellTreeNode *node);
 };
 
 typedef char SpellTreeNode_size_must_be_0x60[
