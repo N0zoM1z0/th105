@@ -12,7 +12,6 @@ template __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std
 
 namespace th105 {
 
-void __fastcall run_post_update_callbacks_and_global_state(void *context);
 
 
 extern "C" const char arcade_bgm_path_format[];
@@ -81,9 +80,9 @@ int CBattleManagerArcade::run_info_phase_pipeline()
         }
     }
 
-    run_global_action_owned_phase_view();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_and_global_state(this);
+    run_fighter_action_phase();
+    run_fighter_physics_phase();
+    finish_frame();
     return 0;
 }
 

@@ -41,9 +41,6 @@ struct CBattleManagerStory : CBattleManagerBase {
     void prepare_match_roster();
     // 0x00471180: restart the round after the player continues.
     void continue_battle();
-    void run_global_action_owned_phase_view();
-    void run_global_position_status_timer_phase_view();
-    void run_post_update_callbacks_view();
 };
 
 typedef char BattleManagerStorySize[sizeof(CBattleManagerStory) == 0xa8 ? 1 : -1];

@@ -32,8 +32,6 @@ struct CBattleManager : CBattleManagerBase {
     // Current call sites preserve ECX=this for these linked helpers even where
     // the helper body itself does not consume ECX. These are ABI views only;
     // they do not claim separate source ownership for the target callees.
-    void run_global_action_owned_phase_view();
-    void run_global_position_status_timer_phase_view();
     void begin_win_quote();
 
     __forceinline unsigned char &transition_state_5b0()

@@ -41,6 +41,12 @@ struct CBattleManagerBase : ::Environment {
 
     // 0x0046AE70: bind the two fighters, reset the round and enter phase 0.
     void initialize_fighter_pair();
+    // 0x0046AF90: the fighters' and their objects' action updates.
+    void run_fighter_action_phase();
+    // 0x0046AFA0: the fighters' movement, status and timers.
+    void run_fighter_physics_phase();
+    // 0x0046AFB0: presentation, HUD and camera at the end of a frame.
+    void finish_frame();
 
     // Collision resolution, run on the manager's lists each frame.
     void reset_collision_extents();

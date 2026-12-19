@@ -50,9 +50,9 @@ int CBattleManagerStory::run_pipeline_and_transition()
     clear_fighter_input(this);
     if (!g_battle_phase_block->run_scenario_step())
         enter_battle_phase(1);
-    run_global_action_owned_phase_view();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_view();
+    run_fighter_action_phase();
+    run_fighter_physics_phase();
+    finish_frame();
     return 0;
 }
 
@@ -62,10 +62,10 @@ int CBattleManagerStory::run_reset_pipeline()
         --info_manager->slide_progress;
     update_battle_input();
     clear_fighter_attack_input(this);
-    run_global_action_owned_phase_view();
+    run_fighter_action_phase();
     resolve_fighter_body_collision();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_view();
+    run_fighter_physics_phase();
+    finish_frame();
     if (pending != 0)
         enter_battle_phase(2);
     return 0;
@@ -93,16 +93,16 @@ int CBattleManagerStory::run_120_frame_pipeline()
             clear_fighter_input(this);
 
         unsigned char was_defeated = fighters[0]->defeated;
-        run_global_action_owned_phase_view();
+        run_fighter_action_phase();
         if (was_defeated != 0 && fighters[0]->defeated == 0)
             fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
 
         run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
-        run_global_position_status_timer_phase_view();
+        run_fighter_physics_phase();
     }
 
-    run_post_update_callbacks_view();
+    finish_frame();
     if ((fighters[1]->phase_ready & fighters[0]->phase_ready) != 0)
         enter_battle_phase(2);
     return 0;
@@ -115,13 +115,13 @@ int CBattleManagerStory::run_180_frame_pipeline()
         update_battle_input();
         if (frame_counter >= 180)
             clear_fighter_input(this);
-        run_global_action_owned_phase_view();
+        run_fighter_action_phase();
         run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
-        run_global_position_status_timer_phase_view();
+        run_fighter_physics_phase();
     }
 
-    run_post_update_callbacks_view();
+    finish_frame();
     if (frame_counter > 300) {
         if (get_session_setup_option() == 2) {
             if (fighters[0]->lost_match == 0) {
@@ -167,10 +167,10 @@ int CBattleManagerStory::run_info_phase_pipeline()
         prepare_match_roster();
     }
 
-    run_global_action_owned_phase_view();
+    run_fighter_action_phase();
     resolve_fighter_body_collision();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_view();
+    run_fighter_physics_phase();
+    finish_frame();
     return 0;
 }
 

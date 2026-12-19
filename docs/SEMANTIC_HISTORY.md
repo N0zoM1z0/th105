@@ -2620,3 +2620,19 @@ nine alias rows are gone; `next_string` takes a `std::string &`.
 Oracles: 18 affected units replay exact. In the game 25 functions change
 under LTCG, among them the block's constructor and destructor and the
 filtered parser.
+
+### The battle frame phases are manager methods — 2026-12-19
+
+The managers called their three per-frame phases through member stand-ins
+(`run_global_action_owned_phase_view`, `..._position_status_timer_...`,
+`run_post_update_callbacks_view`) that link aliases bound to free
+functions. Calling the free functions directly fails: the target loads
+`ECX` with the manager before each call, so they are
+`CBattleManagerBase::run_fighter_action_phase` (0x0046AF90),
+`run_fighter_physics_phase` (0x0046AFA0) and `finish_frame`
+(0x0046AFB0), which calls the virtual `update_presentation` (slot 15),
+clears `pending` and runs the HUD and camera; `PostUpdateContextView` and
+five alias rows are gone.
+
+Oracles: 243 affected units replay exact. In the game 14 functions change
+under LTCG.

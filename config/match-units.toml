@@ -3100,19 +3100,19 @@ notes = "TH105 1.06a battle phase wrapper cluster. Retained 1.06 magic globals a
 
 [[units.cross-v106a-battle-post-update-wrapper.functions]]
 address = "0x0046AF90"
-symbol_base = "run_global_fighter_action_owned_object_phase"
+symbol_base = "CBattleManagerBase_run_fighter_action_phase"
 rel32_targets = ["?run_active_character_and_owned_object_callbacks@th105@@YIXPAX@Z=0x00464630"]
 dir32_targets = ["?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A"]
 
 [[units.cross-v106a-battle-post-update-wrapper.functions]]
 address = "0x0046AFA0"
-symbol_base = "run_global_fighter_position_status_timer_phase"
+symbol_base = "CBattleManagerBase_run_fighter_physics_phase"
 rel32_targets = ["?commit_fighter_physics_status_timers@th105@@YIXPAX@Z=0x00464780"]
 dir32_targets = ["?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A"]
 
 [[units.cross-v106a-battle-post-update-wrapper.functions]]
 address = "0x0046AFB0"
-symbol_base = "run_post_update_callbacks_and_global_state"
+symbol_base = "CBattleManagerBase_finish_frame"
 rel32_targets = [
   "?compute_target@BattleCamera@th105@@QAEXXZ=0x00426BB0",
   "?follow_target@BattleCamera@th105@@QAEXXZ=0x00426DF0",
@@ -5295,11 +5295,11 @@ notes = "TH105 1.06a CBattleManager shared-vtable recovery. Current constructors
 address = "0x00471630"
 symbol_base = "run_full_pipeline"
 rel32_targets = [
-  "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
   "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
 ]
 
 [[units.cross-v106a-battle-manager-virtuals.functions]]
@@ -5325,10 +5325,10 @@ rel32_targets = [
 address = "0x00472D80"
 symbol_base = "run_pipeline_and_transition"
 rel32_targets = [
-  "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
   "_play_bgm=0x0043CF80",
 ]
 
@@ -5337,10 +5337,10 @@ address = "0x00472DC0"
 symbol_base = "run_reset_pipeline"
 rel32_targets = [
   "?clear_fighter_attack_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046AFF0",
-  "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
 ]
 
 [[units.cross-v106a-battle-manager-virtuals.functions]]
@@ -5348,11 +5348,11 @@ address = "0x00472E10"
 symbol_base = "run_120_frame_pipeline"
 rel32_targets = [
   "?clear_fighter_attack_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046AFF0",
-  "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
   "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
 ]
 
 [[units.cross-v106a-battle-manager-virtuals.functions]]
@@ -5360,11 +5360,11 @@ address = "0x00472EA0"
 symbol_base = "run_180_frame_pipeline"
 rel32_targets = [
   "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
-  "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
   "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
 ]
 
@@ -5373,10 +5373,10 @@ address = "0x00472F10"
 symbol_base = "run_info_phase_pipeline"
 rel32_targets = [
   "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
-  "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
 ]
 dir32_targets = [
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
@@ -5499,9 +5499,9 @@ rel32_targets = [
   "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
-  "?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AF90",
-  "?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z=0x0046AFB0",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
 ]
 dir32_targets = ["?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A"]
 
@@ -9814,11 +9814,11 @@ address = "0x00471670"
 symbol_base = "?run_120_frame_pipeline@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
-  "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
   "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
 ]
 
 [[units.cross-v106a-battle-manager-story-core.functions]]
@@ -9826,11 +9826,11 @@ address = "0x00471740"
 symbol_base = "?run_180_frame_pipeline@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
-  "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
   "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046DFF0",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
 ]
@@ -9846,10 +9846,10 @@ rel32_targets = [
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
   "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
   "?prepare_match_roster@CBattleManagerStory@th105@@QAEXXZ=0x00470A60",
-  "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
 ]
 dir32_targets = [
   "__ehhandler$?run_info_phase_pipeline@CBattleManagerStory@th105@@UAEHXZ=_cbattle_manager_story_pipeline_eh",
@@ -9866,9 +9866,9 @@ symbol_base = "?run_pipeline_and_transition@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
-  "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
-  "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
 ]
 dir32_targets = ["?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A"]
 
@@ -9878,9 +9878,9 @@ symbol_base = "?run_reset_pipeline@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "?clear_fighter_attack_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046AFF0",
   "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ=0x0046CCA0",
-  "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
-  "?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFA0",
-  "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
+  "?run_fighter_action_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AF90",
+  "?run_fighter_physics_phase@CBattleManagerBase@th105@@QAEXXZ=0x0046AFA0",
+  "?finish_frame@CBattleManagerBase@th105@@QAEXXZ=0x0046AFB0",
 ]
 
 [[units.cross-v106a-battle-manager-story-core.functions]]

@@ -810,16 +810,6 @@ LINK_ALIASES = (
      '?run_full_pipeline@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
     ('?constant_one@CBattleManagerStory@th105@@UAEHXZ',
      '?constant_one@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
-    ('?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ',
-     '?run_global_fighter_action_owned_object_phase@th105@@YAXXZ'),  # 0x0046AF90
-    ('?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ',
-     '?run_global_fighter_action_owned_object_phase@th105@@YAXXZ'),  # 0x0046AF90
-    ('?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ',
-     '?run_global_fighter_position_status_timer_phase@th105@@YAXXZ'),  # 0x0046AFA0
-    ('?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ',
-     '?run_global_fighter_position_status_timer_phase@th105@@YAXXZ'),  # 0x0046AFA0
-    ('?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ',
-     '?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z'),  # 0x0046AFB0
     ('?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@QAEXXZ',
      '?run_attack_projectile_collision_phase@CollisionPhase@th105@@QAEXXZ'),  # 0x0046DFF0
     ('?resolve_object_clashes@CollisionPhase@th105@@QAEXXZ',
