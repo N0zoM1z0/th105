@@ -2812,3 +2812,11 @@ the state's `flag_030` and `flag_031`. The four hit-quantity helpers are
 
 Oracles: 416 affected units replay exact and the game's code is identical
 to the previous build.
+
+### The collision lists hold AttackObjects — 2026-12-19
+
+The battle manager's six collision lists are `std::list<AttackObject *>`;
+the casts from `void *` at every use are gone, and the list's out-of-line
+constructor and destructor (0x0046B1D0, 0x0046B1F0) are that
+instantiation's. 244 affected units replay exact and the game's code is
+identical to the previous build.

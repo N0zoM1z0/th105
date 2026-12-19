@@ -50,11 +50,9 @@ compile log, and link log in `build/game-link/application/`. See
   `scripts/semantic/gate.sh` when an edit leaves anchored source pins
   stale. The translation-unit merge waits
   until the views are gone.
-  Open structural items, roughly in order of reach: folding
-  `AttackCandidate`, `CollisionObject` and the
-  `CharacterObjectManagerRuntime` lane into `AttackObject` (their fighter
-  links are now typed; this also types the battle manager's
-  `std::list<void *>` collision lists); `TitleResourceManager::load_texture`,
+  Open structural items, roughly in order of reach:
+  `prepare_collision_geometry_from_frame`, still on its view (see its
+  history entry); `TitleResourceManager::load_texture`,
   whose call sites spell the hidden result pointer while two views show the
   by-value form; the per-mode battle input objects behind `BattleInputGate`;
   and the network and connect-menu views.

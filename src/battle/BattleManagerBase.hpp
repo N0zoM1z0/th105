@@ -146,9 +146,9 @@ struct CBattleManagerBase : ::Environment {
     // Each side's collision candidates, rebuilt every frame: everything
     // that can attack a fighter, everything that can be hit, and the
     // objects that attack other objects.
-    std::list<void *> fighter_attackers[2];
-    std::list<void *> hittable_objects[2];
-    std::list<void *> object_attackers[2];
+    std::list< ::AttackObject *> fighter_attackers[2];
+    std::list< ::AttackObject *> hittable_objects[2];
+    std::list< ::AttackObject *> object_attackers[2];
     int deferred_74[2];
     int deferred_7c[2];
     // What update_frame returns while a menu is up: 0 keep playing, else

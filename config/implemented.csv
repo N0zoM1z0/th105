@@ -142,7 +142,7 @@ CFileReader_size
 calculate_descriptor_scaled_quantity_1c
 calculate_descriptor_scaled_quantity_20
 ComboCounter_reset_combo
-std_list_void_pointer_ctor
+std_list_attack_object_ctor
 CLoadingSV_update
 CTitle_on_scene_exit
 CSelectScenario_on_scene_exit

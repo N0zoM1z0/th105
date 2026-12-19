@@ -2710,8 +2710,8 @@ notes = "TH105 1.06a collision-list initializer; current IDA confirms sentinel f
 
 [[units.cross-v106a-collision-list-init.functions]]
 address = "0x0046B1D0"
-symbol_base = "??0?$list@PAXV?$allocator@PAX@std@@@std@@QAE@XZ"
-rel32_targets = ["?_Buynode@?$list@PAXV?$allocator@PAX@std@@@std@@IAEPAU_Node@?$_List_nod@PAXV?$allocator@PAX@std@@@2@XZ=0x00435E50"]
+symbol_base = "??0?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@QAE@XZ"
+rel32_targets = ["?_Buynode@?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@2@XZ=0x00435E50"]
 
 
 [units.cross-v106a-title-scene-exit]
@@ -11356,8 +11356,8 @@ rel32_targets = ["??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C"]
 dir32_targets = [
   "__ehhandler$??0CBattleManagerBase@th105@@QAE@XZ=__ehhandler$??0CBattleManagerBaseLifecycle@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
-  "??1?$list@PAXV?$allocator@PAX@std@@@std@@QAE@XZ=??1?$list@PAXV?$allocator@PAX@std@@@std@@QAE@XZ",
-  "??0?$list@PAXV?$allocator@PAX@std@@@std@@QAE@XZ=??0?$list@PAXV?$allocator@PAX@std@@@std@@QAE@XZ",
+  "??1?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@QAE@XZ=??1?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@QAE@XZ",
+  "??0?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@QAE@XZ=??0?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@QAE@XZ",
   "??_7CBattleManagerBase@th105@@6B@=??_7CBattleManagerBaseLifecycle@th105@@6B@",
 ]
 
@@ -11368,7 +11368,7 @@ rel32_targets = ["??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9"]
 dir32_targets = [
   "__ehhandler$??1CBattleManagerBase@th105@@UAE@XZ=__ehhandler$??1CBattleManagerBaseLifecycle@th105@@UAE@XZ",
   "___security_cookie=___security_cookie",
-  "??1?$list@PAXV?$allocator@PAX@std@@@std@@QAE@XZ=??1?$list@PAXV?$allocator@PAX@std@@@std@@QAE@XZ",
+  "??1?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@QAE@XZ=??1?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@QAE@XZ",
   "??_7CBattleManagerBase@th105@@6B@=??_7CBattleManagerBaseLifecycle@th105@@6B@",
 ]
 
@@ -19910,8 +19910,8 @@ symbol_base = "?run_attack_projectile_collision_phase@CBattleManagerBase@th105@@
 rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?_Buynode@?$list@PAXV?$allocator@PAX@std@@@std@@IAEPAU_Node@?$_List_nod@PAXV?$allocator@PAX@std@@@2@PAU342@0ABQAX@Z=0x00421F30",
-  "?_Incsize@?$list@PAXV?$allocator@PAX@std@@@std@@IAEXI@Z=0x00440370",
+  "?_Buynode@?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@2@PAU342@0ABQAVAttackObject@@@Z=0x00421F30",
+  "?_Incsize@?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@IAEXI@Z=0x00440370",
   "?prepare_collision_geometry_from_frame@th105@@YIXPAX@Z=0x0045C500",
   "?resolve_object_clashes@CBattleManagerBase@th105@@QAEXXZ=0x0046DD40",
   "?resolve_attacks_on_objects@CBattleManagerBase@th105@@QAEXXZ=0x0046DB30",
