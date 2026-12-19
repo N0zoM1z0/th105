@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/info/InfoManager.hpp"
 
 namespace th105 {
 
@@ -8,20 +9,6 @@ struct FighterEmbeddedState3d0 {
     void step();
 };
 
-struct BattleSceneRendererVtable {
-    void *unused_00;
-    void *unused_04;
-    void *unused_08;
-    void *unused_0c;
-    void *unused_10;
-    void *unused_14;
-    void (__thiscall *notify_counter_threshold)(
-        void *renderer, int mode, int player_index, int counter_steps);
-};
-
-struct BattleSceneRendererView {
-    BattleSceneRendererVtable *vtable;
-};
 
 struct FighterIndexedEventDispatchView {
     void dispatch_action_indexed_event(unsigned event_index);
@@ -125,11 +112,7 @@ void __fastcall update_fighter_counter_thresholds(Character *fighter)
             }
 
             if (fighter->accumulated_counter_488 >= 4800) {
-                BattleSceneRendererView *renderer =
-                    reinterpret_cast<BattleSceneRendererView *>(g_info_manager);
-                renderer->vtable->notify_counter_threshold(
-                    renderer,
-                    2,
+                g_info_manager->emit_record_effect(2,
                     fighter->player_index,
                     counter / 200);
                 fighter->max_spirit += 200;

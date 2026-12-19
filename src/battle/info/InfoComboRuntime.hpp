@@ -50,6 +50,8 @@ struct InfoShortRecord34Runtime {
     void bind_46a620(InfoComboResourceRuntimeView *combo, Character *fighter);
     void update_46ac30();
     void render_46a800();
+    // 0x0046A8A0: clear the combo display when a combo ends.
+    void reset_combo();
 };
 
 typedef char InfoComboEntry_size_must_be_0x0c[

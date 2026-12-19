@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "SharedBattlePhase.hpp"
 #include "BattleManagerBase.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
@@ -7,13 +8,6 @@
 
 namespace th105 {
 
-struct InfoManagerPhaseView;
-typedef void (__thiscall *InfoManagerPhaseCallback)(
-    InfoManagerPhaseView *manager);
-
-struct InfoManagerPhaseView {
-    InfoManagerPhaseCallback *vtable;
-};
 
 
 void SharedBattlePhaseController::run_shared_battle_phase_sequence()
@@ -41,9 +35,7 @@ void CBattleManagerBase::render_battle()
     g_render_mode_manager.prepare_frame();
     reinterpret_cast<SharedBattlePhaseController *>(this)->run_shared_battle_phase_sequence();
 
-    InfoManagerPhaseView *manager =
-        reinterpret_cast<InfoManagerPhaseView *>(g_info_manager);
-    manager->vtable[5](manager);
+    g_info_manager->render_info();
 }
 
 } // namespace th105

@@ -1,5 +1,6 @@
 #include "BattleManagerArcade.hpp"
-#include "battle/fighter/PostSequenceTransition.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "battle/info/InfoManager.hpp"
 
 #include <new>
 
@@ -19,8 +20,7 @@ void CBattleManagerArcade::transition_slot_34(int phase)
 
     switch (phase) {
     case 4:
-        reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-            ->publish_transition_effect(17);
+        g_info_manager->publish_transition_effect(17);
         if (fighter_10->terminal_finalize != 0) {
             finalize_arcade_round();
             if (fighter_10->terminal_delay != 0)

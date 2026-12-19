@@ -11,19 +11,19 @@ void __cdecl initialize_story_managers();
 void __cdecl initialize_normal_scene_managers()
 {
     g_scene_renderer = new CBattleManager;
-    g_info_manager = reinterpret_cast<InfoManager *>(new CInfoManagerNormal);
+    g_info_manager = new CInfoManagerNormal;
 }
 
 void __cdecl initialize_arcade_scene_managers()
 {
     g_scene_renderer = new CBattleManagerArcade;
-    g_info_manager = reinterpret_cast<InfoManager *>(new CInfoManagerNormal);
+    g_info_manager = new CInfoManagerNormal;
 }
 
 void __cdecl initialize_story_scene_managers()
 {
     g_scene_renderer = new CBattleManagerStory;
-    g_info_manager = reinterpret_cast<InfoManager *>(new CInfoManagerStory);
+    g_info_manager = new CInfoManagerStory;
     g_battle_phase_block = new BattlePhaseBlock;
 }
 

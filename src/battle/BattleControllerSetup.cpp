@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "input/InputSelection.hpp"
 
@@ -12,10 +13,6 @@
 namespace th105 {
 
 typedef void (__thiscall *FighterVslot44)(Character *fighter);
-
-struct BattleRendererSetupView {
-    void refresh_roster_state_471470();
-};
 
 void __cdecl mt19937_seed_u32(unsigned seed);
 void __cdecl set_session_setup_option(unsigned option);
@@ -73,8 +70,7 @@ void BattleController::prepare_match_roster()
     frame_counter = 0;
     *reinterpret_cast<int *>(unknown_08) = 0;
     fighter_0c->attack_state.health = fighter_0c->attack_state.max_health;
-    reinterpret_cast<BattleRendererSetupView *>(post_sequence_context)
-        ->refresh_roster_state_471470();
+    info_manager->refresh_roster_state_471ec0();
     g_battle_phase_block->advance_scenario_script_page_458d10();
     dispatch_round_phase_34(0);
 }
@@ -92,7 +88,7 @@ void BattleController::initialize_or_transition(MatchSetup *setup)
         get_player2_input()->load_battle_setup_slot(0, setup);
     }
 
-    post_sequence_context = reinterpret_cast<PostSequenceContextView *>(g_info_manager);
+    info_manager = static_cast<CInfoManagerStory *>(g_info_manager);
     if (g_battle_phase_block != 0) {
         g_battle_phase_block->initialize_character_story_script_458f10(
             setup->sides[0].character_key_00,

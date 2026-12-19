@@ -1,4 +1,5 @@
-#include "battle/effects/InfoEffectEmitter.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "battle/effects/EventEffectState.hpp"
 #include "battle/effects/EventEffectStateData.hpp"
 namespace th105 {
@@ -12,7 +13,7 @@ struct InfoEffectGlobalCalls {
 };
 InfoEffectObject *InfoEffectGlobalCalls::emit(int id,float x,float y,int a,int b)
 {
-    return g_info_effect_emitter->emit_effect(id,x,y,a,b);
+    return g_info_manager->emit_effect(id,x,y,a,b);
 }
 void InfoEffectGlobalCalls::set_scene_state(int state)
 {

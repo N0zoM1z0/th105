@@ -1,5 +1,6 @@
 #include "BattleManagerVirtuals.hpp"
-#include "battle/fighter/PostSequenceTransition.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "battle/info/InfoManager.hpp"
 
 #include <new>
 
@@ -20,12 +21,10 @@ void CBattleManager::transition_slot_34(int phase)
     case 1:
         reset_fighter_round_counters(fighter_0c);
         reset_fighter_round_counters(fighter_10);
-        reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-            ->publish_transition_effect(
+        g_info_manager->publish_transition_effect(
             static_cast<signed char>(transition_state_5b0()) + 10);
         if (transition_state_5b0() == 0)
-            reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-                ->publish_transition_effect_at(400.0f);
+            g_info_manager->publish_transition_effect_at(400.0f);
         fighter_0c->attack_state.health = fighter_0c->attack_state.max_health;
         fighter_10->attack_state.health = fighter_10->attack_state.max_health;
         break;
@@ -36,16 +35,14 @@ void CBattleManager::transition_slot_34(int phase)
     case 3:
         fighter_0c->byte_4ec = fighter_0c->terminal_pending == 0;
         fighter_10->byte_4ec = fighter_10->terminal_pending == 0;
-        reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-            ->publish_transition_effect(16);
+        g_info_manager->publish_transition_effect(16);
         break;
     case 4:
         if (fighter_0c->terminal_delay >= 2)
             fighter_0c->byte_4ec = fighter_0c->terminal_pending == 0;
         if (fighter_10->terminal_delay >= 2)
             fighter_10->byte_4ec = fighter_10->terminal_pending == 0;
-        reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-            ->publish_transition_effect(17);
+        g_info_manager->publish_transition_effect(17);
         break;
     case 5:
         begin_win_quote();

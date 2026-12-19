@@ -1,22 +1,8 @@
 #include "Collision.hpp"
+#include "battle/info/InfoManager.hpp"
 
 namespace th105 {
 
-namespace {
-
-struct InfoManagerCounterView;
-
-typedef void (__thiscall *CounterStepCallback)(
-    InfoManagerCounterView *manager,
-    int mode,
-    int player_index,
-    int counter_steps);
-
-struct InfoManagerCounterView {
-    CounterStepCallback *vtable;
-};
-
-} // namespace
 
 void CollisionContext::reset_hit_exchange_scratch(
     Character *owner,
@@ -29,9 +15,9 @@ void CollisionContext::reset_hit_exchange_scratch(
     owner->combo_damage = 0;
     owner->combo_limit = 0;
     owner->combo_modifiers = 0;
-    g_info_manager->indexed_entries[
+    g_info_manager->short_records[
         owner->player_index
-    ].reset_info_manager_indexed_entry();
+    ].reset_combo();
 }
 
 void Character::crush_spirit_orbs(char count)
@@ -53,11 +39,7 @@ void Character::crush_spirit_orbs(char count)
             spirit = max_spirit;
             spirit_regen_delay = 0;
 
-            InfoManagerCounterView *manager =
-                reinterpret_cast<InfoManagerCounterView *>(g_info_manager);
-            manager->vtable[6](
-                manager,
-                1,
+            g_info_manager->emit_record_effect(1,
                 player_index,
                 max_spirit / 200);
 

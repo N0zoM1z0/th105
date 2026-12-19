@@ -1,13 +1,10 @@
 #include "BattleController.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 
 #include "battle/collision/Collision.hpp"
 
 namespace th105 {
-
-struct PostSequenceContextView {
-    void update_after_sequence_consume();
-};
 
 struct PhaseTallyView {
     void add_clamped_counts(int first, int second, int third);
@@ -68,7 +65,7 @@ void BattleController::advance_round_resolution()
         transition_flag = 0;
 
         if (fighter_10->consume_spell_sequence_entry() != 0) {
-            post_sequence_context->update_after_sequence_consume();
+            info_manager->bind_story_values_471d00();
             dispatch_round_phase_34(3);
             return;
         }

@@ -1,4 +1,5 @@
 #include "BattleManagerVirtuals.hpp"
+#include "battle/info/InfoManager.hpp"
 
 namespace th105 {
 
@@ -7,14 +8,9 @@ void __fastcall reset_fighter_fields_6bc_728(void *context);
 void __fastcall reset_fighter_fields_6b4_728(void *context);
 void __fastcall run_post_update_callbacks_and_global_state(void *context);
 unsigned __cdecl get_session_setup_option();
-extern InfoManager *g_info_manager;
 
 namespace {
 
-struct InfoManagerPhaseCounter494View {
-    unsigned char reserved_000[0x494];
-    int counter_494;
-};
 
 } // namespace
 
@@ -170,10 +166,8 @@ int CBattleManager::run_info_phase_pipeline()
 {
     pre_reset_slot_40();
     reset_fighter_fields_6b4_728(this);
-    if (reinterpret_cast<InfoManagerPhaseCounter494View *>(g_info_manager)
-            ->counter_494 < 30) {
-        reinterpret_cast<InfoManagerPhaseCounter494View *>(g_info_manager)
-            ->counter_494 += 1;
+    if (g_info_manager->slide_progress < 30) {
+        g_info_manager->slide_progress += 1;
     }
     if (phase_object.update() <= 0)
         transition_slot_34(6);

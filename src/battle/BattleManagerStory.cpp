@@ -1,4 +1,5 @@
 #include "BattleManagerStory.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "BattleManagerBase.hpp"
 #include "BattleController.hpp"
@@ -57,8 +58,8 @@ int CBattleManagerStory::run_pipeline_and_transition()
 
 int CBattleManagerStory::run_reset_pipeline()
 {
-    if (info->counter_494 != 0)
-        --info->counter_494;
+    if (info_manager->slide_progress != 0)
+        --info_manager->slide_progress;
     pre_reset_slot_40();
     reset_fighter_fields_6bc_728_view();
     run_global_action_owned_phase_view();
@@ -146,8 +147,8 @@ int CBattleManagerStory::run_info_phase_pipeline()
 {
     reset_fighter_fields_6b4_728_view();
 
-    if (info->counter_494 < 30)
-        ++info->counter_494;
+    if (info_manager->slide_progress < 30)
+        ++info_manager->slide_progress;
 
     if (g_battle_phase_block->run_scenario_step() <= 0) {
         if (fighter_0c->terminal_finalize != 0) {

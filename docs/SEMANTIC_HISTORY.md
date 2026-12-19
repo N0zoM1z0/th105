@@ -1863,3 +1863,34 @@ the 0x6C size.
 Oracles: 336 affected units replay exact. In the game only the callers of
 `compute_target` and `follow_target` changed (they called a `__fastcall`
 alias before) and `snap_to_target`.
+
+### The battle HUD owns its effects and counters — 2026-12-19
+
+Question: what is `g_info_manager` (0x006FBCA8), which code reached
+through ten views and a 0x16C-byte stub?
+
+Observed: the scene bootstrap stores a `new CInfoManagerNormal` or
+`CInfoManagerStory` there, and RTTI gives `CInfoManagerBase` an empty
+`Environment` base at +4. Every view lined up with a member of the real
+class: the four vtable views call slots 3..6 (`bind_fighters`,
+`update_info`, `render_info`, `emit_record_effect`); the transition and
+emitter views call 0x0046E9D0/0x0046EA10/0x0046EB00 on the effect manager
+at +4 (vslot +0x0C is `spawn_effect`); the `+0x494` views read the HUD's
+slide-in counter, which the info phases count up to 30 and Story counts
+down, and the effect visual eases with `cos(3 * n)`; the stub's
+`indexed_entries` at +0x16C are `short_records`, and 0x0046A8A0 resets one
+(timer 10, progress and value 0, mask 0, entries cleared).
+
+Names: `CInfoManagerBase::emit_effect`, `publish_transition_effect`,
+`publish_transition_effect_at`, `slide_progress`;
+`InfoShortRecord34Runtime::reset_combo`. Story's battle manager (and its
+`BattleController` view) holds `CInfoManagerStory *info_manager` at +0x8C
+and calls `bind_story_values_471d00` and `refresh_roster_state_471ec0`
+directly. The views `PostSequenceTransitionView`,
+`PostSequenceContextView`, `InfoEffectEmitterView`,
+`InfoVisualManagerView`, `StoryInfoPhaseCounterView`,
+`InfoManagerPhaseCounter494View`, `HitExchangeIndexedEntry` and the four
+vtable views are gone.
+
+Oracles: 254 affected units replay exact on the first build. In the game
+only the three Story functions that call the Story HUD changed.

@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "battle/BattleCamera.hpp"
 
 namespace th105 {
@@ -29,12 +30,6 @@ struct PostUpdateContextView {
     unsigned clear;
 };
 
-struct InfoManagerVirtualView;
-typedef void (__thiscall *InfoManagerCallback)(InfoManagerVirtualView *manager);
-
-struct InfoManagerVirtualView {
-    InfoManagerCallback *vtable;
-};
 
 } // namespace
 
@@ -45,9 +40,7 @@ void __fastcall run_post_update_callbacks_and_global_state(void *raw_context)
     context->vtable[15](context);
     context->clear = 0;
 
-    InfoManagerVirtualView *manager =
-        reinterpret_cast<InfoManagerVirtualView *>(g_info_manager);
-    manager->vtable[4](manager);
+    g_info_manager->update_info();
 
     g_battle_camera.compute_target();
     g_battle_camera.follow_target();

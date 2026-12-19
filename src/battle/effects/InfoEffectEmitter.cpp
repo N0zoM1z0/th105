@@ -1,12 +1,12 @@
-#include "InfoEffectEmitter.hpp"
+#include "battle/info/InfoManager.hpp"
 
 namespace th105 {
 
-InfoEffectObject *InfoEffectEmitterView::emit_effect(
-    int effect_id, float x, float y, int flag_a, int flag_b)
+InfoEffectObject *CInfoManagerBase::emit_effect(
+    int effect_id, float x, float y, int facing, int flag)
 {
-    return emitter.spawn_effect(effect_id, x, y,
-        static_cast<unsigned char>(flag_a), static_cast<unsigned char>(flag_b), 0);
+    return effect_004.spawn_effect(effect_id, x, y,
+        static_cast<unsigned char>(facing), static_cast<unsigned char>(flag), 0);
 }
 
 } // namespace th105

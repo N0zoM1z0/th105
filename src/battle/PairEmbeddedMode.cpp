@@ -1,6 +1,7 @@
 #include "PairEmbeddedMode.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
-#include "battle/effects/InfoEffectEmitter.hpp"
+#include "battle/info/InfoManager.hpp"
 
 namespace th105 {
 
@@ -21,7 +22,7 @@ void Environment::set_weather(int mode, unsigned char publish)
 
     if (mode != 16) {
         dispatch_indexed_event(0x35);
-        g_info_effect_emitter->emit_effect(
+        g_info_manager->emit_effect(
             lookup_event_effect_record(mode) + 2,
             320.0f,
             32.0f,

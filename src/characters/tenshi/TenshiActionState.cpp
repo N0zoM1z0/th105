@@ -1,4 +1,5 @@
 #include <cmath>
+#include "battle/info/InfoManager.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "engine/BattleMath.hpp"
 #include "audio/BgmTransition.hpp"
@@ -1862,7 +1863,7 @@ case 750:
                 next_sequence_block();field_828=0.0f;set_global_pair(0.0f,-0.0f);work_short_0=0;return;
             }
         }
-        if(work_short_0==120){start_scene_fade_out(0xffffffffu,90);play_bgm("data/bgm/st06.ogg");reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)->publish_transition_effect_at(480.0f);}
+        if(work_short_0==120){start_scene_fade_out(0xffffffffu,90);play_bgm("data/bgm/st06.ogg");g_info_manager->publish_transition_effect_at(480.0f);}
     }
     if(sequence_index==1) {
         if(work_float_4>0.0f)work_float_4=static_cast<float>(work_float_4-1.0);

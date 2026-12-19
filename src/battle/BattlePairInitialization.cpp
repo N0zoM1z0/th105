@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "battle/collision/Collision.hpp"
 #include "BattleCamera.hpp"
 #include "PairEmbeddedMode.hpp"
@@ -14,12 +15,6 @@ namespace th105 {
 
 typedef void (__thiscall *FighterVslot44)(Character *fighter);
 
-struct PairRendererView;
-typedef void (__thiscall *PairRendererCallback)(PairRendererView *renderer);
-
-struct PairRendererView {
-    PairRendererCallback *vtable;
-};
 
 extern EventEffectStateData *g_event_effect_state;
 extern int g_pair_state;
@@ -61,8 +56,7 @@ void BattleController::initialize_battle_fighter_pair_46a490()
         zero,
         sizeof(stage_surface_heights));
 
-    PairRendererView *renderer = reinterpret_cast<PairRendererView *>(g_info_manager);
-    renderer->vtable[3](renderer);
+    g_info_manager->bind_fighters();
 
     g_event_effect_state->reset_runtime_state_469f40();
 

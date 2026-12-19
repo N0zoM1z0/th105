@@ -20,24 +20,9 @@ struct WorldAabb;
 
 void __fastcall release_owned_pointer_buffer(void *buffer);
 
-struct HitExchangeIndexedEntry {
-    unsigned char unknown_00[0x10];
-    int unknown_10;
-    int reset_state;
-    int unknown_18;
-    unsigned char reset_flag;
-    unsigned char unknown_1d[0x03];
-    unsigned char owned_tail[0x14];
+struct CInfoManagerBase;
+extern CInfoManagerBase *g_info_manager;
 
-    void reset_info_manager_indexed_entry();
-};
-
-struct InfoManager {
-    unsigned char unknown_000[0x16c];
-    HitExchangeIndexedEntry indexed_entries[2];
-};
-
-extern InfoManager *g_info_manager;
 
 typedef PatRecord88 AttackCandidateFrame;
 

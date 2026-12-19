@@ -887,10 +887,6 @@ LINK_ALIASES = (
      '?reset_fighter_fields_6b4_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046B080
     ('?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ',
      '?reset_fighter_fields_6b4_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046B080
-    ('?refresh_roster_state_471470@BattleRendererSetupView@th105@@QAEXXZ',
-     '?refresh_roster_state_471ec0@CInfoManagerStory@th105@@QAEXXZ'),  # 0x00471EC0
-    ('?update_after_sequence_consume@PostSequenceContextView@th105@@QAEXXZ',
-     '?bind_story_values_471d00@CInfoManagerStory@th105@@QAEXXZ'),  # 0x00471D00
     ('?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A',
      '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
     ('?g_battle_input_gate@th105@@3PAUPresentationInputView@1@A',
@@ -1437,7 +1433,7 @@ LINK_ALIASES = (
     ('?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ',
      '?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ'),  # 0x00434F30
     ('?g_battle_scene_renderer@th105@@3PAEA',
-     '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
+     '?g_info_manager@th105@@3PAUCInfoManagerBase@1@A'),  # 0x006FBCA8
     # Concrete fighter and pooled object slots, followed by each manager's
     # secondary-base preallocation and primary spawn slot. All use ECX
     # unadjusted relative to the corresponding vtable's subobject.
@@ -1574,10 +1570,6 @@ LINK_ALIASES = (
      '?emit@InfoEffectGlobalCalls@th105@@QAEPAVInfoEffectObject@@HMMHH@Z'),  # 0x006609C0
     ('?g_effect_scene_state@th105@@3PAUEffectSceneStateView@1@A',
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
-    ('?g_info_effect_emitter@th105@@3PAUInfoEffectEmitterView@1@A',
-     '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
-    ('?g_info_visual_manager@th105@@3PAUInfoVisualManagerView@1@A',
-     '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
     ('?g_effect_sink@th105@@3PAUEffectSink@1@A',
      '?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A'),  # 0x006FBCB0
     ('?emit_effect@EffectObjectEntryView@th105@@QAEXHMMHH@Z',

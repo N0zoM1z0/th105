@@ -9,7 +9,7 @@
 namespace th105 {
 
 class Character;
-struct PostSequenceContextView;
+struct CInfoManagerStory;
 struct MatchSetup;
 struct BattleInputGate;
 struct BattleController;
@@ -106,7 +106,7 @@ struct BattleController : ::Environment {
     unsigned char unknown_14[0x70];
     int result_84;
     int phase_88;
-    PostSequenceContextView *post_sequence_context;
+    CInfoManagerStory *info_manager;
     unsigned char field_90;
     unsigned char transition_flag;
     unsigned char unknown_92[0x02];

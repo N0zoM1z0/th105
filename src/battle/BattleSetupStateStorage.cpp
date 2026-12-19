@@ -1,4 +1,5 @@
 #include "BattleCamera.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "SharedBattleRuntime.hpp"
 
 namespace th105 {
@@ -15,7 +16,7 @@ CEffectManager<EffectObject> *g_battle_effect_pool;
 std::map<unsigned int, unsigned short> g_info_effect_lookup_map;
 BattleObjectManager *g_battle_object_manager;
 EventEffectStateData *g_event_effect_state;
-InfoManager *g_info_manager;
+CInfoManagerBase *g_info_manager;
 unsigned char g_battle_render_pass;
 signed char g_fighter_phase_order_flag;
 

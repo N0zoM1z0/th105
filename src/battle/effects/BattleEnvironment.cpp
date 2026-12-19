@@ -1,7 +1,8 @@
 #include "BattleEnvironment.hpp"
+#include "battle/info/InfoManager.hpp"
 #include "EventEffectState.hpp"
 #include "EventEffectStateData.hpp"
-#include "InfoEffectEmitter.hpp"
+#include "battle/info/InfoManager.hpp"
 
 namespace th105 {
 
@@ -24,7 +25,7 @@ using namespace th105;
 void Environment::announce_weather(int value)
 {
     g_announced_weather = value;
-    g_info_effect_emitter->emit_effect(
+    g_info_manager->emit_effect(
         lookup_event_effect_record(value), 320.0f, 42.0f, 1, 1);
     g_event_effect_state->set_event_id(value);
 }
@@ -35,7 +36,7 @@ void Environment::announce_weather_forecast(int event_id)
         return;
 
     g_weather_forecast = event_id;
-    g_info_effect_emitter->emit_effect(
+    g_info_manager->emit_effect(
         lookup_event_effect_record(event_id) + 4,
         320.0f,
         32.0f,

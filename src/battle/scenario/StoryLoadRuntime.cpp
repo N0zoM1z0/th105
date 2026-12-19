@@ -30,7 +30,7 @@ void __cdecl reset_story_loading_runtime()
 void __cdecl initialize_story_managers()
 {
     g_scene_renderer = new CBattleManagerStory;
-    g_info_manager = reinterpret_cast<InfoManager *>(new CInfoManagerStory);
+    g_info_manager = new CInfoManagerStory;
 }
 
 } // namespace th105

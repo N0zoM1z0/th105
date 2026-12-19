@@ -31,7 +31,7 @@ void CInfoManagerNormal::load_resources()
         reinterpret_cast<CNumber *>(reinterpret_cast<unsigned char *>(numbers[i]) + 0x18)
             ->bind_value(&counter_488);
     }
-    state_494 = 0;
+    slide_progress = 0;
 }
 
 } // namespace th105

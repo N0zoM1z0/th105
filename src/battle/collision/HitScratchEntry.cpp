@@ -5,13 +5,13 @@ template __declspec(noinline) void std::deque<th105::InfoComboEntry>::clear();
 
 namespace th105 {
 
-void HitExchangeIndexedEntry::reset_info_manager_indexed_entry()
+void InfoShortRecord34Runtime::reset_combo()
 {
-    reset_state = 10;
-    unknown_18 = 0;
-    unknown_10 = 0;
-    reset_flag = 0;
-    reinterpret_cast<std::deque<InfoComboEntry> *>(owned_tail)->clear();
+    timer_14 = 10;
+    progress = 0;
+    previous_value = 0;
+    active_mask = 0;
+    entries_20.clear();
 }
 
 } // namespace th105

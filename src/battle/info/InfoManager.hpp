@@ -3,10 +3,13 @@
 #include "InfoComboRuntime.hpp"
 #include "InfoLongRecordRuntime.hpp"
 #include "InfoManagerResources.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 namespace th105 {
 
-struct CInfoManagerBase {
+// The battle HUD (g_info_manager, 0x006FBCA8). RTTI places the empty
+// Environment base at +4, over the HUD's effect manager.
+struct CInfoManagerBase : ::Environment {
     CInfoManagerBase();
     virtual ~CInfoManagerBase();
     virtual void load_resources();
@@ -15,6 +18,13 @@ struct CInfoManagerBase {
     virtual void update_info() = 0;
     virtual void render_info() = 0;
     virtual void emit_record_effect(int effect_id, int side, int index) = 0;
+
+    // 0x0046E9D0: spawn a HUD effect.
+    InfoEffectObject *emit_effect(int effect_id, float x, float y, int facing, int flag);
+    // 0x0046EA10: a HUD effect at the screen centre.
+    InfoEffectObject *publish_transition_effect(int effect_id);
+    // 0x0046EB00: the current info effect, entering from the right at y.
+    void publish_transition_effect_at(float y);
 
     InfoEffectManager effect_004;
     CDesignBase upper;
@@ -26,8 +36,11 @@ struct CInfoManagerBase {
     int ticks;
     float counter_488;
     UiDesignObject *numbers[2];
-    int state_494;
+    // Frames of the HUD's slide-in, counted up to 30 and back down.
+    int slide_progress;
 };
+
+extern CInfoManagerBase *g_info_manager;
 
 struct CInfoManagerNormal : CInfoManagerBase {
     CInfoManagerNormal();
@@ -66,7 +79,7 @@ typedef char InfoManagerBaseOffsets[
     offsetof(CInfoManagerBase, combo) == 0x100 &&
     offsetof(CInfoManagerBase, short_records) == 0x16c &&
     offsetof(CInfoManagerBase, long_records) == 0x1d4 &&
-    offsetof(CInfoManagerBase, state_494) == 0x494 ? 1 : -1];
+    offsetof(CInfoManagerBase, slide_progress) == 0x494 ? 1 : -1];
 typedef char InfoManagerNormalSize[sizeof(CInfoManagerNormal) == 0x688 ? 1 : -1];
 typedef char InfoManagerNormalRecords[offsetof(CInfoManagerNormal, records) == 0x498 ? 1 : -1];
 
