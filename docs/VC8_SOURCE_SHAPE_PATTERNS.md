@@ -358,12 +358,12 @@ same-TU forwarding in `src/ui/select/SelectConstructor.cpp` closed `CSelect_ctor
 metadata (`fb54df86`, all 12 `CSpriteEx` consumer units verified exact).
 
 **Each background texture load has a separate result lifetime.** At
-`0x00467F90`, `0x00468570` and `0x00469100`, call the real
-`TitleResourceManager::load_texture` at `0x00404C90` with a result local scoped
-to the load and assignment. That emits the same code as the previous
-struct-return view without relying on a second nominal receiver type. Sharing
-one result across calls changes the frame. BG04 (335 bytes) and BG16 (868 bytes)
-remain exact, including their shared 55-byte EH code and 52-byte metadata.
+`0x00467F90`, `0x00468570` and `0x00469100`, assign the real
+`DesignTextureHandle` result from `TitleResourceManager::load_texture`
+(`0x00404C90`) straight into the checked slot. VC8 creates distinct hidden
+result temporaries; the explicit result locals used in the earlier source
+are unnecessary. BG04 (335 bytes) and BG16 (868 bytes) remain exact,
+including their shared 55-byte EH code and 52-byte metadata.
 
 **Copy the handle object after both checked lookups.** BG02 (`0x00467F90`)
 binds a reference to the checked handle slot, then a reference to the

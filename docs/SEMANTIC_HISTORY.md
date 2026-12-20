@@ -3553,3 +3553,18 @@ and position-independence audits passed. The rebuilt Komachi vs. Alice
 replay matched all 318,240 values in 6,120 common frames and exited
 normally. The tracer missed one interior frame, with both adjacent frames
 matching. Evidence is under `build/semantic/effect-pat-owner/`.
+
+### Backgrounds take the texture service's value return
+
+BG02 (`0x00467F90`), BG04 (`0x00468570`) and BG16 (`0x00469100`) now
+assign `load_texture`'s `DesignTextureHandle` result directly. The native
+x86 return slot still has a separate lifetime per call. BG02 retains the
+handle-then-sprite checked lookup order when it applies the dimensions.
+
+All three constructors and their 227 distinct cleanup and unwind bytes
+matched 1.06a. Both native links and audits passed; the body scan found
+only the three constructors and two BG02 EH routines changed. In the
+rebuilt game, Practice loaded BG02 with all 48 texture handles populated
+and BG04 with its cloud texture. BG16 was covered by exact comparison,
+not by that playthrough. Evidence is under
+`build/semantic/background-texture-result/`.

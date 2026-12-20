@@ -11,11 +11,8 @@ BG04::BG04() : BackgroundBase()
     handles_b.assign(1,0);
     sprites_b.assign(1,CEffectSprite());
     unsigned width,height;
-    {
-        unsigned result;
-        handles_b[0].value = *g_title_resource_manager.load_texture(
-            &result, bg04_cloud2_path, &width, &height);
-    }
+    handles_b[0] = g_title_resource_manager.load_texture(
+        bg04_cloud2_path, &width, &height);
     sprites_b[0].set_texture_options(handles_b[0].value,0,0,640,192,320,80);
     state_64=0;
 }
