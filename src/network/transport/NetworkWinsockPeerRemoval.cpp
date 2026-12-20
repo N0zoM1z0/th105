@@ -33,7 +33,7 @@ void NetworkWinsockPeerRemovalView::remove_peer(unsigned int slot)
         sendto(socket_028, reinterpret_cast<const char *>(storage.packet.payload_1c), 1, 0,
                &records[slot].endpoint_00, sizeof(NetworkPeerAddress16));
         peers_0fc.erase(find_peer(records[slot].endpoint_00));
-        records[slot].counter_14 = 10;
+        records[slot].missed_probes = 10;
         records[slot].slot_10 = -1;
 
         NetworkReceiveLock callback_lock(&callback_lock);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "NetworkUdpEvent.hpp"
+#include "NetworkWinsockTrees.hpp"
 #include "engine/CriticalSectionWrapper.hpp"
 #include "platform/BattleThreadHandle.hpp"
 
@@ -9,23 +10,7 @@
 
 namespace th105 {
 
-struct NetworkPeerAddress16 {
-    unsigned short family_00;
-    unsigned short port_02;
-    unsigned int address_04;
-    unsigned char reserved_08[8];
-};
-
-struct NetworkPeerRecord20 {
-    NetworkPeerAddress16 endpoint_00;
-    int slot_10;
-    unsigned int counter_14;
-    unsigned int unknown_18;
-    unsigned int unknown_1c;
-};
-
-typedef std::multimap<unsigned int, NetworkPeerRecord20 *> NetworkPeerMap;
-
+typedef NetworkPeerIndex0C NetworkPeerMap;
 
 // Socket prefix shared by endpoint lookup, peer removal and shutdown.
 struct NetworkWinsockPeerRemovalView {

@@ -1,28 +1,25 @@
-#include "NetworkSendState.hpp"
+#include "NetworkWinsockOwner.hpp"
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *critical);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *critical);
-
-void NetworkSendStateView::publish_callback(void *callback)
+void CNetworkUDP::publish_callback(INetworkUDPEventProc *listener)
 {
-    EnterCriticalSection(&critical_088);
-    callback_080 = callback;
-    LeaveCriticalSection(&critical_088);
+    EnterCriticalSection(&callback_lock.critical_section_04);
+    callback = listener;
+    LeaveCriticalSection(&callback_lock.critical_section_04);
 }
 
-bool NetworkSendStateView::check(int index)
+bool CNetworkUDP::peer_disconnected(int slot)
 {
-    EnterCriticalSection(&critical_124);
-    if (records[index].state_10 == -1) {
-        LeaveCriticalSection(&critical_124);
+    EnterCriticalSection(&peer_lock.critical_section_04);
+    if (records[slot].slot_10 == -1) {
+        LeaveCriticalSection(&peer_lock.critical_section_04);
         return true;
     }
 
-    bool result = records[index].age > 10;
-    LeaveCriticalSection(&critical_124);
-    return result;
+    bool disconnected = records[slot].missed_probes > 10;
+    LeaveCriticalSection(&peer_lock.critical_section_04);
+    return disconnected;
 }
 
 } // namespace th105

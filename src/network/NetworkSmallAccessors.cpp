@@ -1,13 +1,13 @@
-#include "network/transport/NetworkSendState.hpp"
+#include "network/transport/NetworkWinsockOwner.hpp"
 #include "input/ReplayStorage.hpp"
 
 template __declspec(noinline) void std::deque<unsigned short>::_Tidy();
 
 namespace th105 {
 
-int NetworkSendStateView::status()
+int CNetworkUDP::status()
 {
-    return status_144;
+    return connection_state;
 }
 
 void ReplayStorageSlot::clear_controls()

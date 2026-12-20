@@ -51,17 +51,19 @@ compile log, and link log in `build/game-link/application/`. See
   The [Connect menu fold](SEMANTIC_HISTORY.md#the-connect-menu-owns-its-state--2026-12-20)
   moved the menu views onto `CMenuConnect`. Its `host` is now a
   `std::string`; the profile menus still have the separate `MenuString`
-  twin (`src/ui/select/MenuSelect.hpp`). The transport calls still bind to
-  the old network views, not a recovered `CNetworkUDP` implementation.
+  twin (`src/ui/select/MenuSelect.hpp`). Connect calls `CNetworkUDP`
+  directly for status; its initialize/start methods still bind to the
+  corresponding transport views.
 
   Open, roughly in order of reach:
-  - **Transport** (`src/network/transport`, 12 view types): the 0x200-byte
-    `CNetworkUDP` (base `CNetworkWinsock`, 0x5c bytes) at session+0x3b4,
-    today `NetworkWinsockState314CtorView` plus per-function views. Its
-    thread-handle and critical-section twins (`NetworkThreadHandleCtorView`,
-    `NetworkUdpPacketCriticalSectionView`) and the `*Linked.cpp` files model
-    LTCG inlining of `BattleThreadHandle` and `CriticalSectionWrapper`;
-    decide per function whether the twin can go.
+  - **Transport** (`src/network/transport`): the 0x200-byte `CNetworkUDP`
+    (0x5C-byte `CNetworkWinsock` base) now owns the callback, peer query,
+    and connection state. Next fold the per-function views, starting with
+    peer removal/shutdown, which already share its `NetworkPeerRecord20`.
+    `NetworkThreadHandleCtorView`, `NetworkUdpPacketCriticalSectionView` and
+    the `*Linked.cpp` files preserve the observed LTCG cleanup and call
+    shapes; check each path before substituting `BattleThreadHandle` or
+    `CriticalSectionWrapper`.
   - **Character roots**: Alice's and Aya's action states, Aya's object
     update and Reimu's object update (see the index). For Alice,
     `fold_view.py Alice AliceFighterActionStateView` folds to four

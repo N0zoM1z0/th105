@@ -1,5 +1,4 @@
 #include "network/packets/NetworkSimplePackets.hpp"
-#include "network/transport/NetworkSendState.hpp"
 #include "network/transport/NetworkWinsockSendClient.hpp"
 #include "../engine/CriticalSectionWrapper.hpp"
 #include "network/packets/NetworkInputPacket.hpp"
@@ -13,7 +12,7 @@ namespace th105 {
 
 unsigned char CNetworkClient::disconnected()
 {
-    int state = reinterpret_cast<NetworkSendStateView *>(&socket_3b4)->status();
+    int state = socket_3b4.status();
     if (state == 0)
         return false;
     if (state == 2)

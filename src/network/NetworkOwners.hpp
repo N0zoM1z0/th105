@@ -90,7 +90,7 @@ public:
     unsigned char reserved_3a9[3];
     int option_bits;
     int score_flags;
-    NetworkWinsockState314CtorView socket_3b4;
+    CNetworkUDP socket_3b4;
     unsigned char packet_buffer[0x100];
     ReplayStorage *replay_storage;
     unsigned char ack_sequence;

@@ -3151,3 +3151,35 @@ under LTCG. The binding, vtable and position-independence audits passed.
 In Wine the rebuilt menu opened `address.txt`, reached the play-or-watch
 prompt from its loopback entry, cancelled, handled empty history, and returned
 to the title. Local logs and screenshots are under `build/semantic/connect/`.
+
+### UDP owner and peer queries — 2026-12-20
+
+The Complete Object Locators for the vtables at `0x006D6C5C` and
+`0x006D6EA4` name `CNetworkUDP` and `CNetworkWinsock`. The derived hierarchy
+places `CNetworkWinsock` at offset zero. The session embeds this 0x200-byte
+owner at +0x3B4.
+
+`CNetworkUDP::publish_callback` (`0x00413360`, 39 bytes) stores the typed
+`INetworkUDPEventProc *` at +0x80 under the callback lock. `status`
+(`0x00415D50`, 7 bytes) returns the connection state at +0x144.
+`peer_disconnected` (`0x00413390`, 143 bytes) checks the real peer vector
+at +0x108 under its lock. A slot of -1 means unused; otherwise the test reads
++0x14 of the 0x20-byte record. The probe worker increments that count at
+`0x00417114`, and the receive worker clears it when it hears from the peer.
+Peer removal and the owning vector now use the same `NetworkPeerRecord20`.
+Two link-only bindings and the entire `NetworkSendStateView` are gone.
+
+The affected replay passed 62 exact units (136 functions), including the UDP
+constructor/destructor and their unwind metadata. The session constructor's
+EH audit also passes: the `MatchSetup::Side` cleanup uses `deque<short>`,
+while `InputPacket24` still uses `deque<unsigned short>`. Both `_Tidy` calls
+reach `0x00420A80`; the audit now checks the actual distinct COFF symbols.
+
+Only seven bodies changed in the native relink. LTCG inlines callback
+registration into the client/server constructors and deleting wrappers;
+the factories call the revised constructors, and the Connect join branch
+now reads the state directly at session+0x4F8. The binding, vtable and
+position-independence audits pass. In Wine the rebuilt host bound UDP 10800,
+released the socket on cancel, and exited normally. A fresh playback of the
+Youmu/Marisa fixture agreed with the recorded original on all 5,813 common
+frames. Logs and comparison reports are in `build/semantic/udp-owner/`.

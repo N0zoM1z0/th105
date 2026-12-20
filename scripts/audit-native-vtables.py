@@ -46,8 +46,6 @@ RENAMED = {
     'CDPP_TERMINATE': 'NetworkTerminatePacket8', 'CInfoManager': 'CInfoManagerNormal',
     'CRenderer': 'RenderModeManager', 'CBaseEffect': 'BattleBaseEffect',
     'CCriticalSection': 'CriticalSectionWrapper', 'CharacterFrameData': 'PatRecord88',
-    'CNetworkUDP': 'NetworkWinsockState314CtorView',
-    'CNetworkWinsock': 'NetworkWinsockPolymorphicBase',
     '?$CHandleManager@UNET_PACKET_UDP_BUFFER@@': 'NetworkUdpPacketHandleManager64',
     '?$CHandleManagerEx@VBgmBuffer@@': 'BgmStreamManager',
     'ICommandFactory@CScript': 'CCommandFactoryBase@CScript',
