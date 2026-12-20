@@ -20,12 +20,12 @@ void CScenarioData::render()
     g_render_mode_manager.set_blend_mode(1);
 
     std::list<ScenarioRenderEntry9C>::iterator render_it;
-    render_it = render_entries_338.begin();
-    for (; render_it != render_entries_338.end(); ++render_it)
+    render_it = background_layers.begin();
+    for (; render_it != background_layers.end(); ++render_it)
         render_it->sprite_004.render(0.0f, 0.0f);
 
-    render_it = render_entries_344.begin();
-    for (; render_it != render_entries_344.end(); ++render_it)
+    render_it = cg_layers.begin();
+    for (; render_it != cg_layers.end(); ++render_it)
         render_it->sprite_004.render(0.0f, 0.0f);
 
     std::map<std::string, ScenarioTextEntryDC>::iterator it;
@@ -77,7 +77,7 @@ void CScenarioData::render()
         }
     }
 
-    result_resources.render();
+    story_result.render();
 }
 
 } // namespace th105

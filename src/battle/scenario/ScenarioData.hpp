@@ -25,43 +25,50 @@ using ::CInputManager;
 // secondary position objects, one tile, and three parallel value/color/scale
 // arrays.  Runtime methods below independently exercise every named tail field.
 struct ScenarioResultResource {
+    enum Phase { FadeIn = 0, RevealRanks = 1, AwaitAdvance = 2, FadeOut = 3 };
+    enum RankRow { DamageRank = 0, TimeRank = 1, SpellRank = 2, RankCount = 3 };
+    enum { InitialRankLevel = 3 };
+
     unsigned char active;
     signed char phase;
     unsigned char reserved_002[2];
-    int counter_004;
-    CDesignBase design_008;
-    ::CDesignObjectBase *primary_03c[4];
-    ::CDesignObjectBase *secondary_04c[3];
-    DesignTextureHandle texture;
-    CTile tile_05c;
-    int values[3];
-    unsigned int colors[3];
-    float scales[3];
-    unsigned char alpha_124;
+    int phase_frame;
+    CDesignBase result_design;
+    ::CDesignObjectBase *panels[1 + RankCount];
+    ::CDesignObjectBase *rank_anchors[RankCount];
+    DesignTextureHandle rank_font_texture;
+    CTile rank_icon;
+    int rank_levels[RankCount];
+    unsigned int rank_icon_argb[RankCount];
+    float rank_icon_scale[RankCount];
+    unsigned char presentation_alpha;
     unsigned char reserved_125[3];
 
     ScenarioResultResource();
     ~ScenarioResultResource();
     void start();
     void hide_and_reset();
-    void add_nonnegative(int first, int second, int third);
-    void enter_phase_three();
+    void apply_rank_deltas(int damage_delta, int time_delta, int spell_delta);
+    void begin_dismissal();
     void reset();
-    void set_entry_level(int index, int value);
+    void update_rank_icon(int index, int reveal_frame);
     void render();
     bool update();
 };
 
 typedef char ScenarioResultResource_size_must_be_0x128[
     sizeof(ScenarioResultResource) == 0x128 ? 1 : -1];
-typedef char ScenarioResultResource_design_offset_must_be_0x08[
-    offsetof(ScenarioResultResource, design_008) == 0x08 ? 1 : -1];
-typedef char ScenarioResultResource_tile_offset_must_be_0x5c[
-    offsetof(ScenarioResultResource, tile_05c) == 0x5c ? 1 : -1];
-typedef char ScenarioResultResource_values_offset_must_be_0x100[
-    offsetof(ScenarioResultResource, values) == 0x100 ? 1 : -1];
-typedef char ScenarioResultResource_alpha_offset_must_be_0x124[
-    offsetof(ScenarioResultResource, alpha_124) == 0x124 ? 1 : -1];
+typedef char ScenarioResultResource_offsets[
+    offsetof(ScenarioResultResource, phase) == 0x01 &&
+    offsetof(ScenarioResultResource, phase_frame) == 0x04 &&
+    offsetof(ScenarioResultResource, result_design) == 0x08 &&
+    offsetof(ScenarioResultResource, panels) == 0x3c &&
+    offsetof(ScenarioResultResource, rank_anchors) == 0x4c &&
+    offsetof(ScenarioResultResource, rank_icon) == 0x5c &&
+    offsetof(ScenarioResultResource, rank_levels) == 0x100 &&
+    offsetof(ScenarioResultResource, rank_icon_argb) == 0x10c &&
+    offsetof(ScenarioResultResource, rank_icon_scale) == 0x118 &&
+    offsetof(ScenarioResultResource, presentation_alpha) == 0x124 ? 1 : -1];
 
 struct ScenarioRenderEntry9C {
     DesignTextureHandle resource_handle;
@@ -137,11 +144,11 @@ public:
     int dialogue_window_half_height;
     int dialogue_window_argb;
     std::map<std::string, ScenarioTextEntryDC> actors;
-    std::list<ScenarioRenderEntry9C> render_entries_338;
-    std::list<ScenarioRenderEntry9C> render_entries_344;
+    std::list<ScenarioRenderEntry9C> background_layers;
+    std::list<ScenarioRenderEntry9C> cg_layers;
     std::list<ScenarioRenderEntry9C> dialogue_text_layers;
     CScript script;
-    ScenarioResultResource result_resources;
+    ScenarioResultResource story_result;
     std::string dialogue_markup;
     std::string dialogue_color_open_tag;
     std::string dialogue_speaker_key;
@@ -194,9 +201,12 @@ typedef char CScenarioData_script_control_offsets[
     offsetof(CScenarioData, advance_delay_frames) == 0x51c ? 1 : -1];
 typedef char CScenarioData_map_offset_must_be_0x32c[
     offsetof(CScenarioData, actors) == 0x32c ? 1 : -1];
+typedef char CScenarioData_background_offsets[
+    offsetof(CScenarioData, background_layers) == 0x338 &&
+    offsetof(CScenarioData, cg_layers) == 0x344 ? 1 : -1];
 typedef char CScenarioData_script_offset_must_be_0x35c[
     offsetof(CScenarioData, script) == 0x35c ? 1 : -1];
 typedef char CScenarioData_result_offset_must_be_0x390[
-    offsetof(CScenarioData, result_resources) == 0x390 ? 1 : -1];
+    offsetof(CScenarioData, story_result) == 0x390 ? 1 : -1];
 
 } // namespace th105

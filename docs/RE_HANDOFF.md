@@ -27,22 +27,14 @@ retired; both production and the exact unit use
 
 ## Where to pick up
 
-The deck editor now names its filter pages, card-image dimensions and
-card-name atlas. The old spell texture scaffold is retired; the three SDK
-string witnesses rebuild from `src/library/Vc8CStringCompareOrigin.cpp`.
-Match-end rewards now name the CSV tier and the shared number of draws.
-`ScoreData::grant_card_reward` (`0x0042E990`) increments the stock before
-formatting the reward name. Reimu's eight fighter range calls now use
-`AnimationObjectBase` directly, and obsolete battle-object-manager and
-Yukari/Yuyuko bindings are gone. The text renderer names the ruby state and
-uses `TextFontOwner194` directly. `CScenarioData` now owns the same
-`TextFontConfig128` at `+0x1FC` and passes it directly to its dialogue font at
-`+0x68`. The dialogue window ramp, markup pages, speaker key and texture
-layers are now named across update and render. The ending's `StaffRoll`
-request and timeline `Notify` now expose how the script waits and resumes.
-The scenario actor map now distinguishes portrait placement and focus from
-pending fighter commands. Next, trace the separate `Background`, `Cg`, and
-result resource layers before naming their remaining state.
+The scenario interpreter now names its background and CG layers, dialogue
+window, actor state, and story-result presentation. The three result rows
+carry damage, timeout, and spell-eligibility adjustments from round
+resolution. See the [result evidence](SEMANTIC_HISTORY.md#story-results-carry-three-ranks-from-battle-to-presentation).
+
+Next, trace `CBitmapData` and `BitmapSource` from BMP/PNG loaders to the
+texture upload. Distinguish visible dimensions, padded row width, and the
+explicit byte-count override before replacing the offset-named fields.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

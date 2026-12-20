@@ -906,7 +906,7 @@ rel32_targets = [
   "?finalize_sequence_entry_45bb10@Character@th105@@QAEXH@Z=0x0045D110",
   "?consume_spell_sequence_entry@Character@th105@@QAEEXZ=0x0045D230",
   "?bind_story_values_471d00@CInfoManagerStory@th105@@QAEXXZ=0x00471D00",
-  "?add_nonnegative@ScenarioResultResource@th105@@QAEXHHH@Z=0x004547E0",
+  "?apply_rank_deltas@ScenarioResultResource@th105@@QAEXHHH@Z=0x004547E0",
 ]
 dir32_targets = ["?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A"]
 
@@ -1037,6 +1037,14 @@ dir32_targets = [
   "??_C@_04IJKGBDBE@Lose?$AA@=??_C@_04IJKGBDBE@Lose?$AA@",
   "??_C@_03DEBJKBHO@Win?$AA@=??_C@_03DEBJKBHO@Win?$AA@",
 ]
+
+[units.cross-v106a-battle-round-transition.functions.switch_payload]
+size = 632
+sha256 = "288510aa80a82da0b49f811bce961cdf2eae9aa93f7f3f7932e50d4fbc421567"
+alignment_hex = "8bff"
+table_offset = 604
+table_entries = 7
+jump_offset = 57
 
 [units.cross-v106a-scenario-string-dispatch]
 kind = "probe"
@@ -10634,11 +10642,11 @@ symbol_base = "?hide_and_reset@ScenarioResultResource@th105@@QAEXXZ"
 
 [[units.cross-v106a-scenario-result-runtime.functions]]
 address = "0x004547E0"
-symbol_base = "?add_nonnegative@ScenarioResultResource@th105@@QAEXHHH@Z"
+symbol_base = "?apply_rank_deltas@ScenarioResultResource@th105@@QAEXHHH@Z"
 
 [[units.cross-v106a-scenario-result-runtime.functions]]
 address = "0x00454840"
-symbol_base = "?enter_phase_three@ScenarioResultResource@th105@@QAEXXZ"
+symbol_base = "?begin_dismissal@ScenarioResultResource@th105@@QAEXXZ"
 rel32_targets = ["?selector_random_roll@th105@@YAHH@Z=0x004067D0"]
 
 [[units.cross-v106a-scenario-result-runtime.functions]]
@@ -10651,7 +10659,7 @@ rel32_targets = [
 
 [[units.cross-v106a-scenario-result-runtime.functions]]
 address = "0x00454950"
-symbol_base = "?set_entry_level@ScenarioResultResource@th105@@QAEXHH@Z"
+symbol_base = "?update_rank_icon@ScenarioResultResource@th105@@QAEXHH@Z"
 
 [[units.cross-v106a-scenario-result-runtime.functions]]
 address = "0x004549E0"
@@ -24118,7 +24126,7 @@ rel32_targets = [
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
-  "?enter_phase_three@ScenarioResultResource@th105@@QAEXXZ=0x00454840",
+  "?begin_dismissal@ScenarioResultResource@th105@@QAEXXZ=0x00454840",
   "?find@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z=0x00455A00",
   "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
   "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
@@ -33364,7 +33372,7 @@ rel32_targets = [
  "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
  "?lookup_orientation_sine@th105@@YAMH@Z=0x00406480",
  "?reset@ScenarioResultResource@th105@@QAEXXZ=0x004549E0",
- "?set_entry_level@ScenarioResultResource@th105@@QAEXHH@Z=0x00454950",
+ "?update_rank_icon@ScenarioResultResource@th105@@QAEXHH@Z=0x00454950",
 ]
 
 [units.gpt-web-system-effect-tracked-update]

@@ -30,9 +30,9 @@ struct CBattleManagerStory : CBattleManagerBase {
     signed char mode_90;
     unsigned char transition_flag;
     unsigned char reserved_92[2];
-    int outcome_band;
-    int tally_second;
-    int tally_third;
+    int damage_rank_delta;
+    int time_rank_delta;
+    int spell_rank_delta;
     // Continues left in this story run; setup grants three.
     int remaining_continues;
     // Set once the player has continued.
@@ -48,6 +48,9 @@ typedef char BattleManagerStoryOffsets[
     offsetof(CBattleManagerStory, battle_phase) == 0x88 &&
     offsetof(CBattleManagerStory, info_manager) == 0x8c &&
     offsetof(CBattleManagerStory, mode_90) == 0x90 &&
+    offsetof(CBattleManagerStory, damage_rank_delta) == 0x94 &&
+    offsetof(CBattleManagerStory, time_rank_delta) == 0x98 &&
+    offsetof(CBattleManagerStory, spell_rank_delta) == 0x9c &&
     offsetof(CBattleManagerStory, continued) == 0xa4 ? 1 : -1];
 
 } // namespace th105

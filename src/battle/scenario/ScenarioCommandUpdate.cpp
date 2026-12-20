@@ -233,8 +233,8 @@ signed char CScenarioData::update()
     ScenarioTextMap::iterator it;
     s.staff_roll_requested = 0;
     s.system_effects.update_and_prune(&SystemEffectObjectBase::update_state);
-    s.update_list(&s.render_entries_338);
-    s.update_list(&s.render_entries_344);
+    s.update_list(&s.background_layers);
+    s.update_list(&s.cg_layers);
     {
         it = s.actors.begin();
         while (scenario_text_available(it, s.actors)) {
@@ -304,12 +304,12 @@ signed char CScenarioData::update()
         }
     }
 
-    if (s.result_resources.update()) {
+    if (s.story_result.update()) {
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
             if (static_cast<unsigned short>(g_pair_state) ==
                 scenario_peek_inline()) {
                 scenario_pop_inline();
-                s.result_resources.enter_phase_three();
+                s.story_result.begin_dismissal();
             }
         } else {
             CInputManager *input = s.input_064;
@@ -318,7 +318,7 @@ signed char CScenarioData::update()
                     const unsigned short word = static_cast<unsigned short>(g_pair_state);
                     get_player2_input()->queue_control_word(word);
                 }
-                s.result_resources.enter_phase_three();
+                s.story_result.begin_dismissal();
             }
         }
         return 1;
@@ -524,25 +524,25 @@ signed char CScenarioData::update()
             TCommand1<std::string> *c =
                 static_cast<TCommand1<std::string> *>(command);
             for (std::list<ScenarioRenderEntry9C>::iterator p =
-                     s.render_entries_338.begin();
-                 scenario_render_entry_available(p, s.render_entries_338);
+                     s.background_layers.begin();
+                 scenario_render_entry_available(p, s.background_layers);
                  scenario_next_render_entry(p))
                 scenario_begin_entry_fade(p);
             if (!c->arg0.empty()) {
-                scenario_append_render_entry(s.render_entries_338,
+                scenario_append_render_entry(s.background_layers,
                 ScenarioRenderEntry9C());
                 unsigned int width, height;
                 const char *filename = scenario_string_data(c->arg0);
                 ScenarioRenderEntry9C &destination =
-                    scenario_last_render_entry(s.render_entries_338);
+                    scenario_last_render_entry(s.background_layers);
                 destination.resource_handle =
                     g_title_resource_manager.load_texture(filename, &width, &height);
-                scenario_last_render_entry(s.render_entries_338)
+                scenario_last_render_entry(s.background_layers)
                     .sprite_004.set_texture(
-                        scenario_last_render_entry(s.render_entries_338)
+                        scenario_last_render_entry(s.background_layers)
                             .resource_handle,
                         0, 0, width, height);
-                scenario_last_render_entry(s.render_entries_338)
+                scenario_last_render_entry(s.background_layers)
                     .sprite_004.set_color(0x00ffffff);
             }
             break;
@@ -551,31 +551,31 @@ signed char CScenarioData::update()
             typedef TCommand3<std::string, int, int> Backdrop;
             Backdrop *c = static_cast<Backdrop *>(command);
             for (std::list<ScenarioRenderEntry9C>::iterator p =
-                     s.render_entries_344.begin();
-                 scenario_render_entry_available(p, s.render_entries_344);
+                     s.cg_layers.begin();
+                 scenario_render_entry_available(p, s.cg_layers);
                  scenario_next_render_entry(p))
                 scenario_begin_entry_fade(p);
-            scenario_append_render_entry(s.render_entries_344,
+            scenario_append_render_entry(s.cg_layers,
                 ScenarioRenderEntry9C());
             const std::string &name = c->arg0;
             if (name.compare("BLACK") == 0) {
-                scenario_last_render_entry(s.render_entries_344).resource_handle = 0;
-                scenario_last_render_entry(s.render_entries_344).sprite_004.set_texture(0, 0, 0, 640, 480);
-                scenario_last_render_entry(s.render_entries_344).sprite_004.set_color(0);
+                scenario_last_render_entry(s.cg_layers).resource_handle = 0;
+                scenario_last_render_entry(s.cg_layers).sprite_004.set_texture(0, 0, 0, 640, 480);
+                scenario_last_render_entry(s.cg_layers).sprite_004.set_color(0);
                 s.dialogue_text_fade_in_step = 4;
             } else if (!c->arg0.empty()) {
                 unsigned int width, height;
                 const char *filename = scenario_string_data(c->arg0);
                 ScenarioRenderEntry9C &destination =
-                    scenario_last_render_entry(s.render_entries_344);
+                    scenario_last_render_entry(s.cg_layers);
                 destination.resource_handle =
                     g_title_resource_manager.load_texture(filename, &width, &height);
-                scenario_last_render_entry(s.render_entries_344)
+                scenario_last_render_entry(s.cg_layers)
                     .sprite_004.set_texture_options(
-                        scenario_last_render_entry(s.render_entries_344)
+                        scenario_last_render_entry(s.cg_layers)
                             .resource_handle,
                         0, 0, width, height, -c->arg1, -c->arg2);
-                scenario_last_render_entry(s.render_entries_344)
+                scenario_last_render_entry(s.cg_layers)
                     .sprite_004.set_color(0x00ffffff);
             }
             break;
@@ -653,7 +653,7 @@ signed char CScenarioData::update()
             s.script_sleep_frames = static_cast<TCommand1<int> *>(command)->arg0;
             goto keep_running;
         case ScenarioResult:
-            s.result_resources.start();
+            s.story_result.start();
             goto keep_running;
         case ScenarioStaffRoll:
             s.staff_roll_requested = 1;

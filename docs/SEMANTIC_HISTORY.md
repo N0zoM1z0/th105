@@ -4350,3 +4350,30 @@ observed being cleared, so it keeps its provisional name.
 Ten affected units matched 15 functions, including the full command
 switch and the actor constructor, destructor, and story-page loader. The
 applicable scenario and actor cleanup and unwind data matched.
+
+### Story results carry three ranks from battle to presentation
+
+Round resolution (`0x00470D60`) passes three deltas to the story result:
+player damage taken, timeouts, and failed spell-result eligibility. The
+result starts each rank at 3 and clamps the sum at zero. Those integers
+are the columns of `rankFont.bmp`, not the reveal frame: the design owns
+three moving panels and three rank anchors. Each icon has its own color
+and scale. At dismissal, `0x00454840` gives each rank one roll in the range
+0–2; rolling below its level increments the number of card reward draws.
+
+The result update (`0x00454A50`) retains its signed phase byte and names
+phases 0–3: fade in, reveal ranks, wait for advance, fade out. Its frame
+counter resets on a phase change; the wait does not advance it. The
+scenario's `Background` and `Cg` commands use separate layer lists at
+`+0x338` and `+0x344`: the renderer draws background first, then CG, then
+actors. `Cg BLACK` uses a solid layer and changes the dialogue fade-in step.
+
+The 18 affected units matched 55 functions. The round transition now checks
+its full 632-byte envelope including seven jump destinations; the scenario
+interpreter still matches its 6,216-byte envelope. The round-transition,
+result, and scenario cleanup and unwind data also matched. Both native
+links passed; 6,801 normalized bodies and all seven result call/storage
+references agreed with the previous build. A bounded x86 replay compared
+the original, previous native link and new link through two complete result
+presentations: all 342 phase, panel position, icon and reward snapshots
+agreed with the same orientation table and controlled random words.

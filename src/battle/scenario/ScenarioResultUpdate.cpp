@@ -11,39 +11,39 @@ bool ScenarioResultResource::update()
 
     const signed char previous_phase = phase;
     switch (phase) {
-    case 0:
-        if (counter_004 <= 30) {
-            alpha_124 = static_cast<unsigned char>(counter_004 * 255 / 30);
-            if (counter_004 == 30)
-                phase = 1;
+    case FadeIn:
+        if (phase_frame <= 30) {
+            presentation_alpha = static_cast<unsigned char>(phase_frame * 255 / 30);
+            if (phase_frame == 30)
+                phase = RevealRanks;
         }
         break;
-    case 1:
-        for (int i = 0; i < 3; ++i) {
-            if (counter_004 >= 15 * i + 15 && counter_004 <= 15 * i + 45) {
-                ::CDesignObjectBase *object = primary_03c[i + 1];
+    case RevealRanks:
+        for (int i = 0; i < RankCount; ++i) {
+            if (phase_frame >= 15 * i + 15 && phase_frame <= 15 * i + 45) {
+                ::CDesignObjectBase *object = panels[i + 1];
                 object->origin_x =
-                    (1.0f - lookup_orientation_sine((counter_004 - 15 * i - 15) * 3)) * 640.0f;
+                    (1.0f - lookup_orientation_sine((phase_frame - 15 * i - 15) * 3)) * 640.0f;
                 object->origin_y = 0.0f;
             }
-            set_entry_level(i, counter_004 - 15 * i - 15);
+            update_rank_icon(i, phase_frame - 15 * i - 15);
         }
-        if (counter_004 == 75)
-            phase = 2;
+        if (phase_frame == 75)
+            phase = AwaitAdvance;
         break;
-    case 3:
-        if (counter_004 <= 60)
-            alpha_124 = static_cast<unsigned char>((60 - counter_004) * 255 / 60);
-        for (int i = 0; i < 3; ++i) {
-            int wave_input = (counter_004 - 10 * i - 10) * 3;
+    case FadeOut:
+        if (phase_frame <= 60)
+            presentation_alpha = static_cast<unsigned char>((60 - phase_frame) * 255 / 60);
+        for (int i = 0; i < RankCount; ++i) {
+            int wave_input = (phase_frame - 10 * i - 10) * 3;
             if (wave_input >= 1 && wave_input <= 89) {
-                ::CDesignObjectBase *object = primary_03c[i + 1];
+                ::CDesignObjectBase *object = panels[i + 1];
                 object->origin_x =
                     (1.0f - lookup_orientation_cosine(wave_input)) * -640.0f;
                 object->origin_y = 0.0f;
             }
         }
-        if (counter_004 == 60)
+        if (phase_frame == 60)
             reset();
         break;
     default:
@@ -51,9 +51,9 @@ bool ScenarioResultResource::update()
     }
 
     if (phase == previous_phase)
-        ++counter_004;
+        ++phase_frame;
     else
-        counter_004 = 0;
+        phase_frame = 0;
     return true;
 }
 }

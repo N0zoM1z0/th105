@@ -18,7 +18,7 @@ void CScenarioData::configure(CInputManager *input)
     config->colors[5] = 0xc8;
 
     dialogue_font.configure(config);
-    result_resources.reset();
+    story_result.reset();
 }
 
 void CScenarioData::set_effect_color_bytes(
@@ -76,8 +76,8 @@ void CScenarioData::reset_runtime_state()
     script_sleep_frames = 0;
     advance_delay_frames = 0;
     dialogue_text_fade_in_step = 20;
-    render_entries_338.clear();
-    render_entries_344.clear();
+    background_layers.clear();
+    cg_layers.clear();
     dialogue_text_layers.clear();
     system_effects.release_all_tracked_objects();
 }

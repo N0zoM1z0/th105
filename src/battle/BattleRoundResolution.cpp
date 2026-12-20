@@ -50,10 +50,10 @@ void CBattleManagerStory::advance_round_resolution()
             if (fighters[1]->story_spell_result_eligible == 0 ||
                 transition_flag != 0) {
                 fighters[1]->story_spell_result_eligible = 0;
-                --tally_third;
+                --spell_rank_delta;
             }
             if (fighters[1]->story_time_remaining_frames == 0) {
-                --tally_second;
+                --time_rank_delta;
             }
         }
         transition_flag = 0;
@@ -65,17 +65,17 @@ void CBattleManagerStory::advance_round_resolution()
         }
 
         if (fighters[0]->attack_state.round_damage > 5000) {
-            outcome_band = -3;
+            damage_rank_delta = -3;
         } else if (fighters[0]->attack_state.round_damage > 2500) {
-            outcome_band = -2;
+            damage_rank_delta = -2;
         } else if (fighters[0]->attack_state.round_damage > 0) {
-            outcome_band = -1;
+            damage_rank_delta = -1;
         }
 
         fighters[1]->lost_match = 1;
         if (g_battle_phase_block != 0) {
-            g_battle_phase_block->script.result_resources.add_nonnegative(
-                    outcome_band, tally_second, tally_third);
+            g_battle_phase_block->script.story_result.apply_rank_deltas(
+                    damage_rank_delta, time_rank_delta, spell_rank_delta);
         }
         fighters[0]->defeated = 0;
         fighters[0]->lost_match = 0;

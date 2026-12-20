@@ -22,9 +22,9 @@ void CBattleManagerStory::enter_battle_phase(int phase)
     battle_phase = phase;
     switch (phase) {
     case 0:
-        outcome_band = 0;
-        tally_second = 0;
-        tally_third = 0;
+        damage_rank_delta = 0;
+        time_rank_delta = 0;
+        spell_rank_delta = 0;
         transition_flag = 0;
         fighters[0]->attack_state.round_damage = 0;
         break;

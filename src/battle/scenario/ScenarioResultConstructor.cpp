@@ -5,25 +5,25 @@
 namespace th105 {
 
 ScenarioResultResource::ScenarioResultResource()
-    : texture(0)
+    : rank_font_texture(0)
 {
-    CDesignBase *design = &design_008;
+    CDesignBase *design = &result_design;
     design->load("data/infoeffect/result/result.dat");
-    design->bind_object_alt(&primary_03c[0], 6);
-    design->bind_object_alt(&primary_03c[1], 3);
-    design->bind_object_alt(&primary_03c[2], 4);
-    design->bind_object_alt(&primary_03c[3], 5);
-    primary_03c[0]->enabled = true;
-    primary_03c[1]->enabled = true;
-    primary_03c[2]->enabled = true;
-    primary_03c[3]->enabled = true;
+    design->bind_object_alt(&panels[0], 6);
+    design->bind_object_alt(&panels[1], 3);
+    design->bind_object_alt(&panels[2], 4);
+    design->bind_object_alt(&panels[3], 5);
+    panels[0]->enabled = true;
+    panels[1]->enabled = true;
+    panels[2]->enabled = true;
+    panels[3]->enabled = true;
 
-    texture = g_title_resource_manager.load_texture("data/infoeffect/result/rankFont.bmp", 0, 0);
-    tile_05c.set_texture_options(texture, 0, 0, 64, 64, 32, 32);
+    rank_font_texture = g_title_resource_manager.load_texture("data/infoeffect/result/rankFont.bmp", 0, 0);
+    rank_icon.set_texture_options(rank_font_texture, 0, 0, 64, 64, 32, 32);
 
-    for (int i = 0; i < 3; ++i) {
-        design->find_object(reinterpret_cast<::CDesignObjectBase **>(&secondary_04c[i]), (i + 1) * 10);
-        values[i] = 3;
+    for (int i = 0; i < RankCount; ++i) {
+        design->find_object(&rank_anchors[i], (i + 1) * 10);
+        rank_levels[i] = InitialRankLevel;
     }
     active = 0;
 }
