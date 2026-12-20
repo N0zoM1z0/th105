@@ -826,23 +826,12 @@ LINK_ALIASES = (
     # Shared helper calls reached from the exact fighter and object roots.
     # These groups keep the catalogued REL32 destination and call signature.
     # The no-stack-argument stage query receives the same +0xEC reader in ECX.
-    *((view, '?zero_velocity_acceleration@Character@th105@@QAEXXZ') for view in (  # 0x0045AF40
-        '?zero_motion@AyaActionStateView@th105@@QAEXXZ',
-    )),
     *((view, '?dispatch_character_wave_handle@AttackObject@@QAEXI@Z') for view in (  # 0x0045C030
-        '?dispatch_character_wave_handle@AyaActionStateView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@YukariUpdateOwnerView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@YuyukoUpdateOwnerView@th105@@QAEXI@Z',
     )),
     *((view, '?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z') for view in (  # 0x00435D60
-        '?aya_surface@th105@@YIMPAVAyaActionStateView@1@@Z',
         '?stage_surface_height@YukariUpdateOwnerView@th105@@QAEMXZ',
-    )),
-    *((view, '?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ') for view in (  # 0x00478E60
-        '?flip@AyaActionStateView@th105@@QAEXXZ',
-    )),
-    *((view, '?advance_frame_and_dispatch@AnimationObject@@QAEEXZ') for view in (  # 0x004351C0
-        '?advance@AyaActionStateView@th105@@QAEEXZ',
     )),
     *((view, '?emit_effect@AnimationObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
         '?emit_effect@CharacterObjectEffectEmitter@th105@@QAEXHMMHH@Z',
@@ -850,18 +839,12 @@ LINK_ALIASES = (
     *((view, '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z') for view in (  # 0x00435160
         '?oriented_components@RemiliaActionScratch@th105@@QAEXMM@Z',
         '?oriented_components@SuikaActionScratch@th105@@QAEXMM@Z',
-        '?set_oriented_components@AyaActionScratch@th105@@QAEXMM@Z',
-    )),
-    *((view, '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z') for view in (  # 0x004359F0
-        '?event@AyaActionStateView@th105@@QAEXI@Z',
     )),
     *((view, '?publish_battle_layout_scalar@AttackObject@@QAEXM@Z') for view in (  # 0x004359D0
-        '?layout@AyaActionStateView@th105@@QAEXM@Z',
         '?publish_layout_scalar@YukariUpdateOwnerView@th105@@QAEXM@Z',
     )),
     *((view, '?reset_transform@AnimationObjectBase@@QAEXXZ') for view in (  # 0x00435110
         '?reset@AliceFighterScratchView@th105@@QAEXXZ',
-        '?reset@AyaActionScratch@th105@@QAEXXZ',
         '?reset@KomachiActionScratch@th105@@QAEXXZ',
         '?reset@MarisaActionScratch@th105@@QAEXXZ',
         '?reset@PatchouliActionScratch@th105@@QAEXXZ',
@@ -872,18 +855,6 @@ LINK_ALIASES = (
         '?reset@YukariActionScratch@th105@@QAEXXZ',
         '?reset@YuyukoActionScratch@th105@@QAEXXZ',
         '?reset_transform@ReimuRecoverySpriteView@th105@@QAEXXZ',
-    )),
-    *((view, '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ') for view in (  # 0x005F9310
-        '?crossed@AyaActionStateView@th105@@QAEHXZ',
-    )),
-    *((view, '?copy_action_word_176_to_174@Character@th105@@QAEXXZ') for view in (  # 0x0045B250
-        '?copy_action_word@AyaActionStateView@th105@@QAEXXZ',
-    )),
-    *((view, '?finalize_sequence_entry_45bb10@Character@th105@@QAEXH@Z') for view in (  # 0x0045D110
-        '?finalize@AyaActionStateView@th105@@QAEXH@Z',
-    )),
-    *((view, '?publish_texture_state@Character@th105@@QAEXCF@Z') for view in (  # 0x0045F560
-        '?texture@AyaActionStateView@th105@@QAEXCF@Z',
     )),
     ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
     # Replay and result menus use the existing title options and replay input owners.
@@ -896,11 +867,9 @@ LINK_ALIASES = (
     # Spawn forwarding preserves all seven dword argument slots; the manager
     # consumes facing and layer as bytes.
     *((view, '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z') for view in (  # 0x00465190
-        '?spawn@AyaActionStateView@th105@@QAEHHMMCHPBXH@Z',
         '?spawn_owned_object_via_manager@ReimuObjectOwnerSpawnView@th105@@QAEHHMMHHHH@Z',
     )),
     *((view, '?emit_effect@AnimationObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
-        '?effect@AyaActionStateView@th105@@QAEXHMMEH@Z',
         '?emit_effect@AyaFighterEffectCallView@th105@@QAEXHMMEH@Z',
     )),
     *((view, object_helper('spawn_unparented_related_object', 'QAEPAXHMMCCPBIH@Z', view)) for view in (  # 0x0064CCB0
@@ -909,33 +878,11 @@ LINK_ALIASES = (
     )),
     *((view, object_helper('spawn_parented_related_object', 'QAEPAXHMMCCPBIH@Z', view)) for view in (  # 0x004FCA60
     )),
-    *((view, '?advance_secondary_event_effect_cycle@Character@th105@@QAEXXZ') for view in (  # 0x00473F90
-        '?secondary_cycle@AyaActionStateView@th105@@QAEXXZ',
-    )),
-    *((view, '?dispatch_indexed_sequence_window@Character@th105@@QAEXCHH@Z') for view in (  # 0x0045DEB0
-        '?sequence_window@AyaActionStateView@th105@@QAEXCHH@Z',
-    )),
     *((view, '?initialize_common_action_entry@CharacterEx@th105@@QAEXXZ') for view in (  # 0x00477830
     )),
     *((view, '?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z') for view in (  # 0x00435DC0
         '?is_at_stage_surface@Character@th105@@QAEEXZ',
-        '?aya_on_surface@th105@@YIHPAVAyaActionStateView@1@@Z',
         '?is_y_at_or_below_stage_surface@th105@@YIHPAX@Z',
-    )),
-    *((view, '?update_common_action_state@CharacterEx@th105@@QAEXXZ') for view in (  # 0x004740C0
-        '?common_update@AyaActionStateView@th105@@QAEXXZ',
-    )),
-    *((view, '?charge_card_gauge@Character@th105@@QAEHH@Z') for view in (  # 0x00478DF0
-        '?charge_card_gauge@AyaActionStateView@th105@@QAEHH@Z',
-    )),
-    *((view, '?consume_spirit@Character@th105@@QAEXFH@Z') for view in (  # 0x0046BF30
-        '?counter@AyaActionStateView@th105@@QAEXFH@Z',
-    )),
-    *((view, '?try_dispatch_directional_action_208_210@Character@th105@@QAEEH@Z') for view in (  # 0x00478EE0
-        '?directional@AyaActionStateView@th105@@QAEEH@Z',
-    )),
-    *((view, '?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ') for view in (  # 0x00473DD0
-        '?landing@AyaActionStateView@th105@@QAEEXZ',
     )),
     *((view, object_helper('continue_action_980', 'QAEXXZ', view)) for view in (  # 0x00596370
     )),
@@ -944,9 +891,6 @@ LINK_ALIASES = (
     *((view, '?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z') for view in (  # 0x004E0BF0
     )),
     *((view, object_helper('emit_repeated_effects_for_owner_state', 'QAEEHHH@Z', view)) for view in (  # 0x005575C0
-    )),
-    *((view, '?force_camera_center_y@Character@th105@@QAEDDM@Z') for view in (  # 0x00476AD0
-        '?shared_second@AyaActionStateView@th105@@QAECCM@Z',
     )),
     *((view, object_helper('advance_phase_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x0064CD00
     )),
@@ -966,9 +910,6 @@ LINK_ALIASES = (
     )),
     *((view, '?publish_bounds_descriptor@AttackObject@@QAEXHHHHFFF@Z') for view in (  # 0x004FC710
     )),
-    *((view, '?classify_fighter_x_boundary@Character@th105@@QAECXZ') for view in (  # 0x00435910
-        '?x_boundary@AyaActionStateView@th105@@QAECXZ',
-    )),
     *((view, '?set_secondary_animation_alpha@CharacterObject@@QAEXE@Z') for view in (  # 0x00496370
     )),
     *((view, '?replace_auxiliary_sprite@AttackObject@@QAEXF@Z') for view in (  # 0x0045CD70
@@ -976,9 +917,6 @@ LINK_ALIASES = (
     *((view, '?square_float_value@th105@@YAMM@Z') for view in (  # 0x00406580
     )),
     *((view, '?absolute_scalar_float@th105@@YAMM@Z') for view in (  # 0x00406330
-    )),
-    *((view, '?force_camera_center_x@Character@th105@@QAEDDM@Z') for view in (  # 0x00476AB0
-        '?shared_first@AyaActionStateView@th105@@QAECCM@Z',
     )),
     *((view, '?forward_hit_quantity@AttackObject@@QAEXHHFC@Z') for view in (  # 0x0045C060
     )),
@@ -1001,8 +939,6 @@ LINK_ALIASES = (
     # Concrete fighter and pooled object slots, followed by each manager's
     # secondary-base preallocation and primary spawn slot. All use ECX
     # unadjusted relative to the corresponding vtable's subobject.
-    ('?update_slot_28@Aya@@UAEXXZ',
-     '?dispatch_action_state_vslot28@AyaActionStateView@th105@@QAEXXZ'),  # 0x00602250
     ('?initialize_battle_state@Aya@@UAEXXZ',
      '?initialize_battle_state@Remilia@@UAEXXZ'),  # 0x00616FE0, linker-folded with Remilia's
     # Eleven identical +0x58 CPU policies were folded into Komachi's body.

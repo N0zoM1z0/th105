@@ -3791,3 +3791,30 @@ matched all 10,939 frames in the original trace, with eight additional
 samples in the rebuilt run. The live Reimu object vtable pointed to the
 new method; the samples covered ten object actions, including 801 but
 not 869. Evidence is under `build/semantic/reimu-object-owner/`.
+
+### Aya's action state belongs to Aya
+
+`Aya::update_slot_28` (`0x00602250`) now reads the real fighter and
+opponent and calls `Character::spawn_owned_object_via_manager`. This removes
+`AyaActionStateView`, `AyaPeerView`, `AyaActionScratch` and 27 linker bindings.
+Reading both coordinates for `AIM_SHORT` through one `Character *` preserves
+VC8's load of `packet[2]` before the add of `position_y` in action 529's
+object-816 spawn. Changing the spawn declaration or using a compound
+assignment did not correct the reversed x87 operands.
+
+The cold comparison passed all 65,601 callable bytes and the full 66,704-byte
+switch envelope, including three byte-index tables and four direct jump
+tables. All 107 owners agree. Both native links and the PI, vtable and binding
+audits passed. The native scan found 109 residuals among 6,803 bodies after
+LTCG could specialize formerly alias-bound helpers. For example, callers now
+pass the wave index in EAX, the stage-height receiver in EAX instead of ECX,
+and the spirit delay in EDX instead of a stack slot. The banner's zero-ID
+branch also moved from a caller into the private helper.
+
+Practice in Wine entered Aya's actual update slot and showed the same
+sequence of sampled actions and objects in both executables, including
+shots 400, 410 and 404 and objects 800 and 801. Both exited normally.
+Action 529 was checked by the exact comparison, not exercised in Practice.
+The Reimu vs. Marisa replay checked shared fighter helpers: 568,776 values
+matched across 10,938 frames, with one missed interior sample whose adjacent
+frames matched. Evidence is under `build/semantic/aya-fighter-owner/`.

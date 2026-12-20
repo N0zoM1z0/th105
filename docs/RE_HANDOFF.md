@@ -55,13 +55,9 @@ compile log, and link log in `build/game-link/application/`. See
   for initialization, status and connection start.
 
   Open, roughly in order of reach:
-  - **Character roots**: Aya's action state and the remaining object-spawn
-    call boundaries (see the index). For Aya's object-816 spawn,
-    `0x0060A7FB` loads `packet[2]` before `0x0060A806` adds `position_y`.
-    The fold preserves both extents but swaps those x87 operands. Compound
-    assignment, wider temporaries and a named payload did not fix it;
-    the exact view remains. This is a float addition, unlike Alice's
-    signed-facing multiplication.
+  - **Object spawn calls:** Aya's action-state receiver is now the real
+    `Aya`. Aya and Reimu still have narrow object-spawn call views that
+    preserve x87 scheduling in actions 817 and 869 (see the index).
   - **Texture handle containers**: callers of
     `TitleResourceManager::load_texture` that still spell its hidden result
     mostly store into containers that hold `DesignTextureHandle`, including

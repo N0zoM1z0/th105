@@ -25,13 +25,15 @@ call targets) under VC8 SP1 `/O2 /GS- /GR /EHsc /MT` in
 
 - **Callable SHA-256**: `04c7620574e00d6f05bb615a095188ee2c60e94cc9d94dbad2eed56b92ab7fd5`
 - **Envelope SHA-256**: `42401b4701e475fbaab7d19a542aec6edbe503082a2a0dc2a2e22407e71903a3`
-- **Key VC8 shapes proven**: standalone typed `AyaActionStateView`/`AyaPeerView`
-  with compile-time `offsetof` assertions; `unsigned int` button counters
-  (`0x6bc`/`0x6c0`/`0x6c4` `> 0`); inline `ORBIT_SPAWN` args in `740` (preventing
+- **Key VC8 shapes proven**: the real `Aya` and `Character` layouts;
+  `unsigned int` button counters (`0x6bc`/`0x6c0`/`0x6c4` `> 0`);
+  inline `ORBIT_SPAWN` args in `740` (preventing
   `mov al` CSE); hoisted `float base;` + per-loop `for (float counter = 0.0f; ...)`
   in `720`/`721` (matching VC8's LIFO weight-sorted `esp+0x20`/`esp+0x10` stack
-  packing across 14 cases); and `float dx` in `AIM_SHORT()` (preserving `529`'s
-  `fld [esp+0x70]; fadd [esi+0xf0]`). See
+  packing across 14 cases); and `float dx` in `AIM_SHORT()`, with both
+  coordinates read through one opponent pointer. This preserves action 529's
+  `fld [esp+0x70]; fadd [esi+0xf0]` after moving the root onto
+  `Aya::update_slot_28`. See
   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md) and
   [GIANT_ACTION_ROOT_PLAYBOOK.md](GIANT_ACTION_ROOT_PLAYBOOK.md).
 
