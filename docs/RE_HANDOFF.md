@@ -32,9 +32,10 @@ window, actor state, and story-result presentation. The three result rows
 carry damage, timeout, and spell-eligibility adjustments from round
 resolution. See the [result evidence](SEMANTIC_HISTORY.md#story-results-carry-three-ranks-from-battle-to-presentation).
 
-Next, trace `CBitmapData` and `BitmapSource` from BMP/PNG loaders to the
-texture upload. Distinguish visible dimensions, padded row width, and the
-explicit byte-count override before replacing the offset-named fields.
+`CBitmapData` and `BitmapSource` now distinguish visible dimensions, row
+stride in pixels, and the RLE byte count. Next, recover the D3D9 `TextureCaps`
+field used by bitmap, DDS, and text texture creation. Its square-only bit is
+`0x20`; preserve each caller's observed byte or dword load.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

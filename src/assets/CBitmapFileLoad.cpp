@@ -10,39 +10,39 @@ bool CBitmapData::load_from_file(const char *path)
         return false;
 
     CFileReader *reader = file.reader;
-    reader->read(&format_04, 1);
-    reader->read(&field_08, 4);
-    reader->read(&field_0c, 4);
-    reader->read(&field_10, 4);
-    reader->read(&explicit_size, 4);
+    reader->read(&pixel_format, 1);
+    reader->read(&width_pixels, 4);
+    reader->read(&height_pixels, 4);
+    reader->read(&row_stride_pixels, 4);
+    reader->read(&rle_byte_count, 4);
 
     // As in the destructor, old storage may hold any trivial pixel-array type.
-    unsigned char *old_buffer = buffer_1c;
+    unsigned char *old_buffer = pixel_bytes;
     int byte_count;
-    if (explicit_size > 0) {
+    if (rle_byte_count > 0) {
         if (old_buffer != 0) {
             ::operator delete[](old_buffer);
-            buffer_1c = 0;
+            pixel_bytes = 0;
         }
-        buffer_1c = new unsigned char[explicit_size];
-        byte_count = explicit_size;
-        reader->read(buffer_1c, byte_count);
-    } else if (format_04 >= 24) {
+        pixel_bytes = new unsigned char[rle_byte_count];
+        byte_count = rle_byte_count;
+        reader->read(pixel_bytes, byte_count);
+    } else if (pixel_format >= th105::BitmapRgb24) {
         if (old_buffer != 0) {
             ::operator delete[](old_buffer);
-            buffer_1c = 0;
+            pixel_bytes = 0;
         }
-        buffer_1c = new unsigned char[field_10 * field_0c * 4];
-        byte_count = field_10 * field_0c * 4;
-        reader->read(buffer_1c, byte_count);
+        pixel_bytes = new unsigned char[row_stride_pixels * height_pixels * 4];
+        byte_count = row_stride_pixels * height_pixels * 4;
+        reader->read(pixel_bytes, byte_count);
     } else {
         if (old_buffer != 0) {
             ::operator delete[](old_buffer);
-            buffer_1c = 0;
+            pixel_bytes = 0;
         }
-        buffer_1c = new unsigned char[format_04 * field_10 * field_0c / 8];
-        byte_count = format_04 * field_10 * field_0c / 8;
-        reader->read(buffer_1c, byte_count);
+        pixel_bytes = new unsigned char[pixel_format * row_stride_pixels * height_pixels / 8];
+        byte_count = pixel_format * row_stride_pixels * height_pixels / 8;
+        reader->read(pixel_bytes, byte_count);
     }
 
     return true;

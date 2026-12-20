@@ -4377,3 +4377,25 @@ references agreed with the previous build. A bounded x86 replay compared
 the original, previous native link and new link through two complete result
 presentations: all 342 phase, panel position, icon and reward snapshots
 agreed with the same orientation table and controlled random words.
+
+### Bitmap data distinguishes pixel stride from RLE byte count
+
+BMP loading (`0x00419FF0`) rounds the in-memory row stride up to a multiple
+of four pixels; PNG (`0x0041A910`) uses the visible width. The source descriptor copies both
+width and stride (`0x0041ABD0`). The uploader (`0x0041AE60`) advances raw
+rows by that stride scaled by pixel size, independently of the locked
+texture's byte pitch. The count at `CBitmapData+0x14` instead gives the
+number of bytes to copy or read for the RLE stream, and selects its run
+unpacker when nonzero. The bitmap owns the pixel bytes, not the borrowed
+1555 palette used for indexed pixels.
+
+The format byte keeps the native values: indexed 8, ARGB1555 16, RGB 24 and
+ARGB 32. Both 24 and 32 use four-byte pixels after decoding. The named
+file-header types still encode the fixed 14- and 40-byte BMP header layout.
+
+Four affected units matched 31 functions, including BMP's 2,277-byte
+switch envelope, the uploader's 1,041-byte two-switch envelope, and the
+configured loader cleanup regions. The separate compiler-generated deleting
+wrapper matched too. A bounded replay of the original and linked uploader
+matched all eight raw/RLE format cases, including output pixels, row
+padding and the private calling convention.

@@ -2,14 +2,22 @@
 
 namespace th105 {
 
+enum BitmapPixelFormat {
+    BitmapFormatAuto = 0,
+    BitmapIndexed8 = 8,
+    BitmapArgb1555 = 16,
+    BitmapRgb24 = 24,
+    BitmapArgb32 = 32
+};
+
 struct BitmapSource {
-    int field_00;
-    int field_04;
-    int field_08;
-    unsigned char format_0c;
+    int width_pixels;
+    int height_pixels;
+    int row_stride_pixels;
+    unsigned char pixel_format;
     unsigned char reserved_0d[3];
-    unsigned int explicit_size;
-    const unsigned char *data_14;
+    unsigned int rle_byte_count;
+    const unsigned char *pixel_bytes;
 };
 
 struct TextureFileLoading;
@@ -29,14 +37,14 @@ public:
 
 private:
     friend struct th105::TextureFileLoading;
-    unsigned char format_04;
+    unsigned char pixel_format;
     unsigned char reserved_05[3];
-    int field_08;
-    int field_0c;
-    int field_10;
-    unsigned int explicit_size;
-    const unsigned short *palette_18;
-    unsigned char *buffer_1c;
+    int width_pixels;
+    int height_pixels;
+    int row_stride_pixels;
+    unsigned int rle_byte_count;
+    const unsigned short *indexed_palette_1555;
+    unsigned char *pixel_bytes;
 };
 
 namespace th105 {

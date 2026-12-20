@@ -7,7 +7,7 @@ extern int g_bitmap_texture_levels;
 extern int g_bitmap_texture_base_level;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 struct TextureFileLoading {
-    static void __stdcall upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char format);
+    static void __stdcall upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char pixel_format);
     static long __stdcall load(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out);
 };
 // Both raw pixels and encoded runs can be backed by byte arrays.
@@ -19,8 +19,8 @@ static __forceinline Field bitmap_buffer_field(const unsigned char *source, int 
     return field;
 }
 
-// The private call from load lets VC8 pass pitch and format in registers.
-void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char format)
+// The private call from load lets VC8 pass the pitch and format in registers.
+void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char pixel_format)
 {
     struct RlePosition {
         int count;
@@ -29,23 +29,23 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
     void *destination = bits;
     unsigned word_stride;
     unsigned dword_stride;
-    if(bitmap->explicit_size) {
-        switch(format) {
-        case 8: {
+    if(bitmap->rle_byte_count) {
+        switch(pixel_format) {
+        case BitmapIndexed8: {
             word_stride = pitch / 2;
-            const unsigned char *source=bitmap->buffer_1c;
+            const unsigned char *source=bitmap->pixel_bytes;
             unsigned run = source[0];
             unsigned count = 0;
             int index=0;
-            unsigned short color=bitmap->palette_18[source[1]];
+            unsigned short color=bitmap->indexed_palette_1555[source[1]];
             int y = 0;
-            if (y >= bitmap->field_0c) break;
+            if (y >= bitmap->height_pixels) break;
             // Reload the locked base before reusing bits as the pixel cursor.
             unsigned short *const pixels =
                 static_cast<unsigned short *>(static_cast<void *const volatile &>(bits));
             do {
                 int x = 0;
-                if (x < bitmap->field_08) {
+                if (x < bitmap->width_pixels) {
                     bits = pixels + y * word_stride;
                     do {
                         ++count;
@@ -53,29 +53,29 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                         if (count >= run) {
                             index += 2;
                             count = run < count;
-                            if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
+                            if (x == bitmap->width_pixels - 1 && y == bitmap->height_pixels - 1) break;
                             run = source[index];
-                            color = bitmap->palette_18[source[index+1]];
+                            color = bitmap->indexed_palette_1555[source[index+1]];
                         }
                         ++x;
                         bits = static_cast<unsigned short *>(bits) + 1;
-                    } while (x < bitmap->field_08);
+                    } while (x < bitmap->width_pixels);
                 }
                 ++y;
-            } while (y < bitmap->field_0c);
+            } while (y < bitmap->height_pixels);
             break;
         }
-        case 16: {
-            const unsigned short *source=reinterpret_cast<const unsigned short *>(bitmap->buffer_1c);
+        case BitmapArgb1555: {
+            const unsigned short *source=reinterpret_cast<const unsigned short *>(bitmap->pixel_bytes);
             word_stride = pitch / 2;
             RlePosition position = {0, 0};
             int run = source[0];
             unsigned short color = source[1];
             int y = 0;
-            if (y >= bitmap->field_0c) break;
+            if (y >= bitmap->height_pixels) break;
             do {
                 int x = 0;
-                if (x < bitmap->field_08) {
+                if (x < bitmap->width_pixels) {
                     unsigned short *pixel = static_cast<unsigned short *>(destination) + y * word_stride;
                     do {
                         ++position.count;
@@ -83,29 +83,29 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                         if (position.count >= run) {
                             position.index += 2;
                             position.count = 0;
-                            if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
+                            if (x == bitmap->width_pixels - 1 && y == bitmap->height_pixels - 1) break;
                             run = source[position.index];
                             color = source[position.index + 1];
                         }
                         ++pixel;
-                    } while (++x < bitmap->field_08);
+                    } while (++x < bitmap->width_pixels);
                 }
                 ++y;
-            } while (y < bitmap->field_0c);
+            } while (y < bitmap->height_pixels);
             break;
         }
-        case 24: case 32: {
-            const unsigned *source = reinterpret_cast<const unsigned *>(bitmap->buffer_1c);
+        case BitmapRgb24: case BitmapArgb32: {
+            const unsigned *source = reinterpret_cast<const unsigned *>(bitmap->pixel_bytes);
             dword_stride = pitch / 4;
             int index = 0;
             int run = source[0];
             unsigned color = source[1];
             int y = 0;
-            if (y >= bitmap->field_0c) break;
+            if (y >= bitmap->height_pixels) break;
             int count = 0;
             do {
                 int x = 0;
-                if (x < bitmap->field_08) {
+                if (x < bitmap->width_pixels) {
                     unsigned *pixel = static_cast<unsigned *>(destination) + y * dword_stride;
                     do {
                         ++count;
@@ -113,41 +113,41 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                         if (count >= run) {
                             index += 2;
                             count = 0;
-                            if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
+                            if (x == bitmap->width_pixels - 1 && y == bitmap->height_pixels - 1) break;
                             run = source[index];
                             color = source[index + 1];
                         }
                         ++pixel;
-                    } while (++x < bitmap->field_08);
+                    } while (++x < bitmap->width_pixels);
                 }
                 ++y;
-            } while (y < bitmap->field_0c);
+            } while (y < bitmap->height_pixels);
             break;
         }
         }
     } else {
-        switch(format) {
-        case 8: {
+        switch(pixel_format) {
+        case BitmapIndexed8: {
             unsigned short *row = static_cast<unsigned short *>(destination);
             word_stride=pitch/2;
             int y = 0;
-            const unsigned char *source=bitmap->buffer_1c;
-            if (y >= bitmap->field_0c) break;
+            const unsigned char *source=bitmap->pixel_bytes;
+            if (y >= bitmap->height_pixels) break;
             do {
-                for(int x=0;x<bitmap->field_08;++x)
-                    row[x]=bitmap->palette_18[source[x]];
+                for(int x=0;x<bitmap->width_pixels;++x)
+                    row[x]=bitmap->indexed_palette_1555[source[x]];
                 row += word_stride;
-                source += bitmap->field_10;
-            } while (++y < bitmap->field_0c);
+                source += bitmap->row_stride_pixels;
+            } while (++y < bitmap->height_pixels);
             break;
         }
-        case 16: {
-            const unsigned char *source = bitmap->buffer_1c;
+        case BitmapArgb1555: {
+            const unsigned char *source = bitmap->pixel_bytes;
             dword_stride = pitch / 4;
-            int width = bitmap->field_08 >> 1;
-            int source_stride = bitmap->field_10 >> 1;
+            int width = bitmap->width_pixels >> 1;
+            int source_stride = bitmap->row_stride_pixels >> 1;
             unsigned *row = static_cast<unsigned *>(destination);
-            for (int y = 0; y < bitmap->field_0c; ++y) {
+            for (int y = 0; y < bitmap->height_pixels; ++y) {
                 for (int x = 0; x < width; ++x)
                     row[x] = bitmap_buffer_field<unsigned>(source, x);
                 row += dword_stride;
@@ -155,15 +155,15 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
             }
             break;
         }
-        case 24: case 32: {
-            const unsigned char *source = bitmap->buffer_1c;
+        case BitmapRgb24: case BitmapArgb32: {
+            const unsigned char *source = bitmap->pixel_bytes;
             dword_stride = pitch / 4;
             unsigned *row = static_cast<unsigned *>(destination);
-            for (int y = 0; y < bitmap->field_0c; ++y) {
-                for (int x = 0; x < bitmap->field_08; ++x)
+            for (int y = 0; y < bitmap->height_pixels; ++y) {
+                for (int x = 0; x < bitmap->width_pixels; ++x)
                     row[x] = bitmap_buffer_field<unsigned>(source, x);
                 row += dword_stride;
-                source += bitmap->field_10 * static_cast<int>(sizeof(unsigned));
+                source += bitmap->row_stride_pixels * static_cast<int>(sizeof(unsigned));
             }
             break;
         }
@@ -186,12 +186,12 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
         if (g_texture_palette.data()) {
             int index = 0;
             do {
-                bitmaps[index].palette_18 = static_cast<const unsigned short *>(g_texture_palette.data());
+                bitmaps[index].indexed_palette_1555 = static_cast<const unsigned short *>(g_texture_palette.data());
             } while (++index < 3);
         }
         CBitmapData *bitmap=bitmaps;
         int level=g_bitmap_texture_base_level;
-        bitmap->format_04=0;
+        bitmap->pixel_format = BitmapFormatAuto;
         for(;level>=0;--level) {
             if(level==0) strcpy_s(source,261,path);
             else wsprintfA(source,"%s_%d.bmp",base,level);
@@ -206,15 +206,15 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
             if(level==0) return invalid_call;
         }
         const bool load_mipmaps=level==g_bitmap_texture_base_level;
-        if(width_out) *width_out=bitmap->field_08;
-        if(height_out) *height_out=bitmap->field_0c;
+        if(width_out) *width_out=bitmap->width_pixels;
+        if(height_out) *height_out=bitmap->height_pixels;
         if (load_mipmaps && g_bitmap_texture_levels > 1) {
             int i = 1;
             CBitmapData *mip = bitmaps + 1;
             do {
                 if(i>=3) break;
                 wsprintfA(source,"%s_%d.bmp",base,i+g_bitmap_texture_base_level);
-                mip->format_04=0;
+                mip->pixel_format = BitmapFormatAuto;
                 bool loaded;
                 if(g_bootstrap_mode.encoded) {
                     unsigned length=strlen(source);
@@ -227,7 +227,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                 ++mip;
             } while (++i < g_bitmap_texture_levels);
         }
-        unsigned width=bitmap->field_08,height=bitmap->field_0c;
+        unsigned width=bitmap->width_pixels,height=bitmap->height_pixels;
         // Both creation paths reuse the same texture-capabilities DWORD.
         unsigned caps;
         memcpy(&caps, g_d3d_backend.caps_028.bytes_000 + 0x3c, sizeof(caps));
@@ -235,9 +235,9 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
             if(width<height) width=height;
             else height=width;
         }
-        if(bitmap->format_04==32 || bitmap->format_04==24)
+        if(bitmap->pixel_format == BitmapArgb32 || bitmap->pixel_format == BitmapRgb24)
             status=create_file_texture_with_caps(width,height,levels,21,output,caps);
-        else if (bitmap->format_04 == 8 || bitmap->format_04 == 16) {
+        else if (bitmap->pixel_format == BitmapIndexed8 || bitmap->pixel_format == BitmapArgb1555) {
             unsigned create_width = width, create_height = height;
             if (caps & 0x20) {
                 if (create_width < create_height) {
@@ -261,9 +261,9 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                     DdsLockedRect locked;
                     const long lock_status = (*output)->LockRect(level, &locked, 0, 0);
                     if (lock_status == 0) {
-                        if (mip->format_04 == 8 && g_texture_palette.data())
-                            mip->palette_18 = static_cast<const unsigned short *>(g_texture_palette.data());
-                        upload(mip, locked.bits, locked.pitch, mip->format_04);
+                        if (mip->pixel_format == BitmapIndexed8 && g_texture_palette.data())
+                            mip->indexed_palette_1555 = static_cast<const unsigned short *>(g_texture_palette.data());
+                        upload(mip, locked.bits, locked.pitch, mip->pixel_format);
                         (*output)->UnlockRect(0);
                     }
                     ++level;
