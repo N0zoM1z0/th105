@@ -57,9 +57,9 @@ private:
     NetworkPeerIndex0C::iterator find_peer(const NetworkReceiveAddress16 &address);
 
 public:
-    BattleThreadHandle worker_05c;
-    BattleThreadHandle worker_064;
-    BattleThreadHandle worker_06c;
+    BattleThreadHandle send_worker;
+    BattleThreadHandle receive_worker;
+    BattleThreadHandle probe_worker;
     unsigned char running_074;
     unsigned char reserved_075[3];
     unsigned char *request_data;
@@ -100,9 +100,9 @@ typedef char NetworkUdpTransportLayout[
     offsetof(CNetworkWinsock, local_endpoint) == 0x02c &&
     offsetof(CNetworkWinsock, published_endpoint) == 0x03c &&
     offsetof(CNetworkWinsock, previous_endpoint) == 0x04c &&
-    offsetof(CNetworkUDP, worker_05c) == 0x05c &&
-    offsetof(CNetworkUDP, worker_064) == 0x064 &&
-    offsetof(CNetworkUDP, worker_06c) == 0x06c &&
+    offsetof(CNetworkUDP, send_worker) == 0x05c &&
+    offsetof(CNetworkUDP, receive_worker) == 0x064 &&
+    offsetof(CNetworkUDP, probe_worker) == 0x06c &&
     offsetof(CNetworkUDP, running_074) == 0x074 &&
     offsetof(CNetworkUDP, request_data) == 0x078 &&
     offsetof(CNetworkUDP, request_size) == 0x07c &&

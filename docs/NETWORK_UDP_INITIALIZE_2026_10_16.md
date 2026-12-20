@@ -1,5 +1,9 @@
 # UDP initialization and native worker ownership
 
+The current source uses [`CNetworkUDP::initialize`](SEMANTIC_HISTORY.md#udp-socket-and-worker-initialization)
+with the shared peer records and real thread handles. The notes below
+record how the initializer and its SDK callees first matched.
+
 ## Preserve the shared deque cleanup's ECX entry
 
 `NetworkWinsock_initialize_udp` at `0x00412E10` now matches all **441 bytes**.

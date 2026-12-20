@@ -3319,3 +3319,32 @@ the stack rather than keeping the owner in EAX. The rebuilt host accepted
 the original client; all 53,092 values in 1,021 common battle frames agreed.
 Both peers exited and released UDP 10800. Evidence is under
 `build/semantic/udp-receive/`.
+
+### UDP socket and worker initialization
+
+`CNetworkUDP::initialize` (`0x00412E10`) assigns the shared peer records,
+opens the base socket, and starts the send, receive and probe workers at
+`+0x5C`, `+0x64` and `+0x6C`. The seed peer still sets only `slot_10 = -1`.
+The bind helper (`0x00413080`) fills the same 16-byte endpoint record used
+by the rest of the transport. Connect and the initializer's wait calls now
+link directly, removing the two aliases for the initializer and thread view.
+
+The exact initializer needs to inline the real `BattleThreadHandle::start`
+while keeping the call to `wait_for_exit`. Its existing body is now in
+`src/platform/BattleThreadStart.cpp`: the ordinary thread runtime includes
+it, and the two comparison DLLs can compile it as CIL without recompiling
+`wait_for_exit` in the same link. The 441-byte initializer, 68-byte bind
+helper and send unit replay exactly, with 76 affected units and 178
+functions checked in all. The real worker-graph proof still matches the
+allocator at `0x00413C60` and the checked peer-vector growth and cleanup.
+
+Both native links passed. The body scan found 26 changed bodies along the
+initializer and shared thread-handle call chains. For example, the native
+initializer now receives the owner in EDI and the key in ECX; the shared
+wait receives its handle in ESI instead of ECX. The position-independence
+audit originally decoded the end of Reimu's CPU switch index and the first
+two bytes of a relocated jump destination as a single memory operand.
+It now distinguishes that overlap from a real fixed operand. The rebuilt
+host and client agreed on all 52,416 values in 1,008 common battle frames,
+then both exited and released UDP 10800. Evidence is under
+`build/semantic/udp-initialize/`.

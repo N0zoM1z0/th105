@@ -2,16 +2,16 @@
 
 // VC8 checked-vector growth of the 32-byte UDP initialization records.
 // Reallocation copies from the old buffer; in-place moves keep the SDK entry.
-#include "network/transport/NetworkInitializePeer.hpp"
+#include "network/transport/NetworkWinsockTrees.hpp"
 #include <vector>
 
-typedef std::vector<th105::NetworkInitializePeer20> InitializePeers;
+typedef std::vector<th105::NetworkPeerRecord20> InitializePeers;
 
 template<>
 template<>
-__declspec(noinline) th105::NetworkInitializePeer20 *InitializePeers::_Umove<th105::NetworkInitializePeer20 *>(
-    th105::NetworkInitializePeer20 *first, th105::NetworkInitializePeer20 *last,
-    th105::NetworkInitializePeer20 *destination)
+__declspec(noinline) th105::NetworkPeerRecord20 *InitializePeers::_Umove<th105::NetworkPeerRecord20 *>(
+    th105::NetworkPeerRecord20 *first, th105::NetworkPeerRecord20 *last,
+    th105::NetworkPeerRecord20 *destination)
 {
     return stdext::_Unchecked_uninitialized_move(first, last, destination, this->_Alval);
 }

@@ -2,10 +2,6 @@
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) void *__stdcall CreateThread(
-    void *attributes, unsigned long stack_size,
-    unsigned long (__stdcall *start)(void *), void *parameter,
-    unsigned long creation_flags, unsigned long *thread_id);
 extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(
     void *thread, unsigned long *exit_code);
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(
@@ -22,15 +18,9 @@ BattleThreadHandle::~BattleThreadHandle()
     wait_for_exit();
 }
 
-bool BattleThreadHandle::start(
-    unsigned long (__stdcall *entry)(void *), void *parameter)
-{
-    wait_for_exit();
-    handle_ = CreateThread(0, 0, entry, parameter, 0, &thread_id_);
-    return handle_ != 0;
-}
-
 } // namespace th105
+
+#include "platform/BattleThreadStart.cpp"
 
 #ifndef TH105_SEPARATE_BATTLE_THREAD_WAIT
 #include "platform/BattleThreadWait.cpp"

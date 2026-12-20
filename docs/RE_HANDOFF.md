@@ -51,16 +51,16 @@ compile log, and link log in `build/game-link/application/`. See
   The [Connect menu fold](SEMANTIC_HISTORY.md#the-connect-menu-owns-its-state--2026-12-20)
   moved the menu views onto `CMenuConnect`. Its `host` is now a
   `std::string`; the profile menus still have the separate `MenuString`
-  twin (`src/ui/select/MenuSelect.hpp`). Connect calls the real `CNetworkUDP`
-  for status and connection start; initialization still binds to a view.
+  twin (`src/ui/select/MenuSelect.hpp`). Connect calls `CNetworkUDP` directly
+  for initialization, status and connection start.
 
   Open, roughly in order of reach:
-  - **Transport** (`src/network/transport`): `CNetworkUDP` owns peer lookup,
-    removal, shutdown, the send, probe and receive workers, and connection
-    setup after socket initialization. Fold `NetworkUdpInitializeView` next:
-    start with the exact initializer (`0x00412E10`) and bind helper
-    (`0x00413080`), then check the peer-vector specializations and worker
-    startup. The packet pool still has a separate critical-section view.
+  - **Transport** (`src/network/transport`): `CNetworkUDP` now initializes
+    its own socket, peer records and worker handles. Next recover the packet
+    pool's `CriticalSectionWrapper` ownership. The current
+    `NetworkUdpPacketCriticalSectionView` is also used by resource/texture
+    managers; start with the packet pool and check the constructor, send
+    paths and their linked unwind maps.
   - **Character roots**: Alice's and Aya's action states, Aya's object
     update and Reimu's object update (see the index). For Alice,
     `fold_view.py Alice AliceFighterActionStateView` folds to four

@@ -5039,7 +5039,7 @@ origin = "compiler_generated"
 subsystem = "network"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The original allocator<NetworkInitializePeer20> matches all 81 bytes, with its native ECX count, bad_alloc metadata/RTTI and noncontinuable throw, in the real UDP initialization and worker graph. The ordinary COFF receive entry keeps its exact 14 bytes. See docs/LINKED_PEER_ALLOCATOR_2026_11_01.md."
+evidence = "The original allocator<NetworkPeerRecord20> matches all 81 bytes, with its native ECX count, bad_alloc metadata/RTTI and noncontinuable throw, in the real UDP initialization and worker graph. The ordinary COFF receive entry keeps its exact 14 bytes. See docs/LINKED_PEER_ALLOCATOR_2026_11_01.md."
 
 [[rules]]
 id = "vc8-network-initialize-peer-vector-106a"

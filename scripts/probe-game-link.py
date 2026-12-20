@@ -897,8 +897,6 @@ LINK_ALIASES = (
         '?publish_texture_state@AliceFighterActionStateView@th105@@QAEXCF@Z',
         '?texture@AyaActionStateView@th105@@QAEXCF@Z',
     )),
-    ('?initialize@CNetworkUDP@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z',
-     '?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z'),  # 0x00412E10
     ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
     ('?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0
@@ -917,8 +915,6 @@ LINK_ALIASES = (
      '?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z'),  # 0x00404C90; hidden result spelled out
     ('?assign@StringAssignCallGate@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0; same storage, result unused
-    ('?wait_for_exit@NetworkInitializeThread8@th105@@QAEXXZ',
-     '?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ'),  # 0x00414640
     ('_compress_network_replay', '?encode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x004067F0; AL
     ('_decompress_network_replay', '?decode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x00406890; ignored result
     # Spawn forwarding preserves all seven dword argument slots; the manager

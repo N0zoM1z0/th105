@@ -28,14 +28,14 @@ void CNetworkUDP::shutdown()
     SetEvent(send_ready_event);
 
     connection_worker.wait_for_exit();
-    worker_06c.wait_for_exit();
+    probe_worker.wait_for_exit();
 
     ::shutdown(socket, 1);
     ::shutdown(socket, 0);
     closesocket(socket);
 
-    worker_05c.wait_for_exit();
-    worker_064.wait_for_exit();
+    send_worker.wait_for_exit();
+    receive_worker.wait_for_exit();
 
     EnterCriticalSection(&g_winsock_runtime_lock.critical_section_04);
     if (g_winsock_refcount > 0) {

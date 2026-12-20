@@ -1453,8 +1453,8 @@ CNetworkUDP_send_loop,0x00416DB0,function
 NetworkWinsock_acquire_runtime,0x0041DDC0,function
 NetworkWinsock_release_runtime,0x0041DEC0,function
 NetworkWinsock_show_error,0x0041DEF0,function
-NetworkWinsock_initialize_udp,0x00412E10,function
-NetworkWinsock_bind_udp_socket,0x00413080,function
+CNetworkUDP_initialize,0x00412E10,function
+bind_udp_socket,0x00413080,function
 prepare_udp_shutdown,0x004130D0,function
 network_udp_service_thread,0x00416F40,function
 network_udp_accept,0x00415AB0,function

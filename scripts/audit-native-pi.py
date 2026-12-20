@@ -109,8 +109,20 @@ def absolute_references(image: Image) -> list[str]:
         return ['the image has no base relocations; link it with --variant NAME --relocatable']
     lo, code = image.text()
     out, relocated = [], 0
-    for _, end, insn in image.instructions():
+    jump_words = set()
+    for start, end, insn in image.instructions():
         relative = insn.group(capstone.CS_GRP_JUMP) or insn.group(capstone.CS_GRP_CALL)
+        if insn.id == x86.X86_INS_JMP and insn.operands[0].type == x86.X86_OP_MEM:
+            mem = insn.operands[0].mem
+            if not mem.base and mem.index and mem.scale == 4 and insn.disp_size == 4 \
+                    and insn.address + insn.disp_offset in image.relocs:
+                word = mem.disp & 0xffffffff
+                while start <= word <= end - 4 and word in image.relocs:
+                    destination, = struct.unpack_from('<I', code, word - lo)
+                    if not start <= destination < end:
+                        break
+                    jump_words.add(word)
+                    word += 4
         for op in insn.operands:
             if op.type == x86.X86_OP_IMM and not relative and insn.imm_offset:
                 at, value = insn.address + insn.imm_offset, op.imm & 0xffffffff
@@ -123,6 +135,10 @@ def absolute_references(image: Image) -> list[str]:
             if at in image.relocs:
                 relocated += 1
             elif RETAIL_LO <= value < RETAIL_HI and value not in CONSTANT_OPERANDS:
+                # Linear decoding can make a fake operand straddle a verified
+                # jump-table word, including a byte map just before the table.
+                if any(at + delta in jump_words for delta in (-3, -2, -1, 1, 2, 3)):
+                    continue
                 out.append(f'code {insn.address:#x} {image.name(insn.address)}: {insn.mnemonic} {insn.op_str}')
     print(f'  code: {relocated} relocated operands, {len(out)} unexplained values in the target address range')
     data_findings = []

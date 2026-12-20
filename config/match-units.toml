@@ -19350,9 +19350,9 @@ object = "build/match-units/CrossV106a_NetworkWinsockSendClient.dll"
 profile = "vc8-sp1-ltcg-o2"
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }, { source = "src/network/transport/NetworkWinsockRuntime.cpp", inline_mode = "default" }]
-preserve_public_members = ["?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z", "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z", "??1NetworkUdpPacketPoolLock@th105@@QAE@XZ"]
-link_code_targets = ["?wait_for_exit@NetworkInitializeThread8@th105@@QAEXXZ=0x00414640", "_network_udp_service_thread@4=0x00416F40", "_network_winsock_receive_thread@4=0x0041D7B0"]
+linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }, { source = "src/network/transport/NetworkWinsockRuntime.cpp", inline_mode = "default" }, { source = "src/platform/BattleThreadStart.cpp", inline_mode = "default" }]
+preserve_public_members = ["?initialize@CNetworkUDP@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z", "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z", "??1NetworkUdpPacketPoolLock@th105@@QAE@XZ"]
+link_code_targets = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "_network_udp_service_thread@4=0x00416F40", "_network_winsock_receive_thread@4=0x0041D7B0"]
 enable_gs = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntDeque.cpp"]
 link_import_targets = ["_sendto@24=0x006898CC"]
@@ -19480,7 +19480,7 @@ rel32_targets = ["__security_check_cookie=0x00689D25"]
 
 [[units.cross-v106a-network-winsock-runtime.functions]]
 address = "0x00413080"
-symbol_base = "?bind_udp_socket@th105@@YG_NPAVNetworkUdpInitializeView@1@H@Z"
+symbol_base = "?bind_udp_socket@th105@@YG_NPAVCNetworkUDP@1@H@Z"
 rel32_targets = ["?show_winsock_error@th105@@YGXPBD@Z=0x0041DEF0"]
 
 [units.cross-v106a-network-udp-initialize-linked]
@@ -19491,11 +19491,11 @@ profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-linked_cil_sources = [{ source = "src/library/NetworkInitializePeerVector.cpp", inline_mode = "disabled" }]
+linked_cil_sources = [{ source = "src/library/NetworkInitializePeerVector.cpp", inline_mode = "disabled" }, { source = "src/platform/BattleThreadStart.cpp", inline_mode = "default" }]
 preserve_public_members = ["?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ"]
 notes = "Canonical 441-byte UDP initializer. Preserve the SDK deque cleanup's shared ECX entry so the owner stays in ESI and the initial state and release share EDI. The aligned GS frame, private _Assign_n transport and all three exact thread addresses replay."
 link_code_targets = [
-  "?wait_for_exit@NetworkInitializeThread8@th105@@QAEXXZ=0x00414640",
+  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
   "_network_winsock_send_thread@4=0x00416D90",
   "_network_winsock_receive_thread@4=0x0041D7B0",
   "_network_udp_service_thread@4=0x00416F40",
@@ -19528,12 +19528,12 @@ link_data_targets = [
 
 [[units.cross-v106a-network-udp-initialize-linked.functions]]
 address = "0x00412E10"
-symbol_base = "?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z"
+symbol_base = "?initialize@CNetworkUDP@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z"
 rel32_targets = [
-  "?_Assign_n@?$vector@UNetworkInitializePeer20@th105@@V?$allocator@UNetworkInitializePeer20@th105@@@std@@@std@@IAEXIABUNetworkInitializePeer20@th105@@@Z=0x004139D0",
+  "?_Assign_n@?$vector@UNetworkPeerRecord20@th105@@V?$allocator@UNetworkPeerRecord20@th105@@@std@@@std@@IAEXIABUNetworkPeerRecord20@th105@@@Z=0x004139D0",
   "_network_winsock_acquire=0x0041DDC0",
   "?show_winsock_error@th105@@YGXPBD@Z=0x0041DEF0",
-  "?bind_udp_socket@th105@@YG_NPAVNetworkUdpInitializeView@1@H@Z=0x00413080",
+  "?bind_udp_socket@th105@@YG_NPAVCNetworkUDP@1@H@Z=0x00413080",
   "_network_winsock_release=0x0041DEC0",
   "??_V@YAXPAX@Z=0x0068AA26",
   "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90",
