@@ -8,11 +8,11 @@ recovered source lifetime/type supporting that storage. These constructs imitate
 the native frame and stores; byte equality alone does not make them acceptable
 restoration. The old exact row is withdrawn, not renamed as a valid match.
 
-`src/audio/DirectSound.cpp` now expresses the actual log/round/scale/clamp
-algorithm using one ordinary float. The two observed read-only float addresses
-remain declaration-only data views with isolated address bindings and exact
-native bytes, without changing existing literal aliases. No volatile, alignment
-attribute, dummy storage or redundant self-assignment remains in this function.
+The interim `DirectSound.cpp` expressed the log/round/scale/clamp algorithm
+using one ordinary float. The current exact implementation is in
+`src/audio/BgmStreamRuntime.cpp` (see below). The interim source kept the two
+read-only float addresses as declaration-only views with isolated bindings.
+It did not use volatile, alignment attributes, dummy storage or self-assignment.
 Original translation-unit visibility and the unusual native frame/store lifetime
 remain unknown, as in the nearby quantized math island.
 

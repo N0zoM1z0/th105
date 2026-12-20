@@ -18379,11 +18379,11 @@ dir32_targets = [
 
 [units.gpt-web-ogg-data-source-callbacks]
 kind = "probe"
-source = "src/audio/DirectSound.cpp"
+source = "src/audio/BgmStreamRuntime.cpp"
 object = "build/match-units/GptWeb_OggDataSourceCallbacks.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Raw writable callback table 0x006FA194..0x006FA1A0 plus OggDataSource::open proves four IDA-missed game-side adapters passed to separately excluded Xiph ov_open_callbacks. Each entry is independently INT3-padded and natural CFileReader-compatible C++ is canonical exact: read 39/39, seek 81/81, close 25/25, tell 23/23."
+notes = "Actual OggStreamSource callbacks. The four writable table slots at 0x006FA194 are passed to separately excluded Xiph ov_open_callbacks. The production CFileReader callbacks match 39, 81, 25 and 23 bytes respectively."
 
 [[units.gpt-web-ogg-data-source-callbacks.functions]]
 address = "0x00418B40"

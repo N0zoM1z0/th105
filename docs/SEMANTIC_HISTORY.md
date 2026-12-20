@@ -3668,3 +3668,14 @@ unchanged after address normalization. The rebuilt Music Room played
 `ta00.ogg` and `st00.ogg`, reused both stream addresses with new token
 generations, returned to the title track and exited normally. Evidence
 is under `build/semantic/bgm-stream-owner/`.
+
+### Vorbis callback comparisons use the game's source
+
+The four callbacks in the target table at `0x006FA194` now compare from
+`BgmStreamRuntime.cpp` on `OggStreamSource` and `CFileReader`, matching
+39, 81, 25 and 23 bytes. The four slots in the verified native image already
+point to that implementation and each has a HIGHLOW relocation. The BGM
+open, PCM fill, loop metadata and gain bodies already have exact units on
+the live source, so their superseded drafts and the callback twin were
+removed. No production input changed. Evidence is under
+`build/semantic/ogg-callback-owner/`.

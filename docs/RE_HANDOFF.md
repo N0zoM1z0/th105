@@ -112,10 +112,9 @@ compile log, and link log in `build/game-link/application/`. See
     differences carry their reason in `REVIEWED`.
   - Some exact units compile the same source as the game through a different
     translation unit. BGM still has separate service and manager implementations
-    in `BgmServiceLifetime.cpp` and `BgmStreamAllocation.cpp`, and separate exact
-    and game implementations of the four Ogg callbacks in `DirectSound.cpp`
-    and `BgmStreamRuntime.cpp`. The stream lifetime itself is now shared in
-    `BgmStreamLifetime.cpp`.
+    in `BgmServiceLifetime.cpp` and `BgmStreamAllocation.cpp`. Comparisons now use
+    the game's stream lifetime in `BgmStreamLifetime.cpp` and Vorbis callbacks
+    in `BgmStreamRuntime.cpp`.
 - **Exactness:** the [package opener](PACKAGE_FILE_ENTRY_2026_10_19.md)
   `0x0041BFA0` remains non-exact at `0x0041C04C` and `0x0041C04E` in its
   356-byte body. The note has the replay command and compiler controls. The
