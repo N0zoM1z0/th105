@@ -14,7 +14,7 @@ from linked_logic_error_origins import require
 from workflow_manifest import ROOT, load_manifest
 
 UNIT = "exact-first-profile-deck-constructor"
-OWNER = "??0ProfileDeckConstructorView@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z"
+OWNER = "??0CProfileDeckEdit@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z"
 ENTRY, SIZE, ALIGNMENT = 0x44AAC0, 2136, 0x44AF2D
 CLEANUP, INFO = 0x6B9EF0, 0x6DFB14
 OFFSETS = (0, 11, 25, 42, 59, 76, 93, 110, 127, 144, 161, 191, 202, 248)

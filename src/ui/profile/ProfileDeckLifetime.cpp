@@ -4,9 +4,9 @@ namespace th105 {
 
 CProfileDeckEdit::~CProfileDeckEdit()
 {
-    g_title_resource_manager.release_title_resource_handle(texture_94);
-    g_title_resource_manager.release_title_resource_handle(texture_258);
-    g_title_resource_manager.release_title_resource_handle(texture_300);
+    g_title_resource_manager.release_title_resource_handle(description_texture);
+    g_title_resource_manager.release_title_resource_handle(digit_atlas_texture);
+    g_title_resource_manager.release_title_resource_handle(character_name_texture);
     design.virtual_cleanup();
     resources.clear_spell_entries();
 

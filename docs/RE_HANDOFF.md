@@ -27,12 +27,12 @@ retired; both production and the exact unit use
 
 ## Where to pick up
 
-The deck renderer (`0x00448F60`) still describes its list cursor's vertical
-origin through a byte offset and casts `filtered` back to its own deque
-instantiation. Compare the typed origin and the direct deque reads before
-renaming the selected-card presentation fields. `report-semantic-debt.py`
-helps find other candidates, but does not establish completion or identify
-all protocol omissions.
+The deck renderer (`0x00448F60`) now addresses the list anchor and its own
+filtered deque directly. The two cursor states are still offset-named: the
+constructor binds horizontal input to the filter tabs, while `select_filter`
+(`0x00449E90`) binds vertical input to the filtered card list. Recover the
+five filter IDs separately from the spell CSV selector values. The semantic
+debt report helps find other candidates but misses protocols like this one.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

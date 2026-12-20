@@ -39,15 +39,15 @@ private:
     CSprite *stand_0c;
     CDesignBase design;
     ::CDesignObjectBase *objects[20];
-    DesignTextureHandle texture_94;
-    CSprite sprite_98;
+    DesignTextureHandle description_texture;
+    CSprite description_sprite;
     unsigned field_12c;
     CSprite sprite_130;
-    CSprite sprite_1c4;
-    DesignTextureHandle texture_258;
-    CTile tile;
-    DesignTextureHandle texture_300;
-    CSprite sprite_304;
+    CSprite card_art_sprite;
+    DesignTextureHandle digit_atlas_texture;
+    CTile card_count_digits;
+    DesignTextureHandle character_name_texture;
+    CSprite character_name_sprite;
     ProfileDeckResourceGroupNative20 resources;
     SpellRecordMap *local_tree;
     SpellRecordMap *common_tree;
@@ -63,6 +63,19 @@ private:
     unsigned char save_prompt_open;
     unsigned char card_held;
     GuideOverlay guides[4];
+
+    struct Layout;
+};
+
+struct CProfileDeckEdit::Layout {
+    typedef char PresentationOffsets[
+        offsetof(CProfileDeckEdit, description_texture) == 0x094 &&
+        offsetof(CProfileDeckEdit, description_sprite) == 0x098 &&
+        offsetof(CProfileDeckEdit, card_art_sprite) == 0x1c4 &&
+        offsetof(CProfileDeckEdit, digit_atlas_texture) == 0x258 &&
+        offsetof(CProfileDeckEdit, card_count_digits) == 0x25c &&
+        offsetof(CProfileDeckEdit, character_name_texture) == 0x300 &&
+        offsetof(CProfileDeckEdit, character_name_sprite) == 0x304 ? 1 : -1];
 };
 
 typedef char CSprite_size_must_be_0x94[

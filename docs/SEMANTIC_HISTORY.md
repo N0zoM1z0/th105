@@ -4069,3 +4069,25 @@ The affected display unit matched all 439 bytes with relocations. Both
 native links passed, including byte comparison of the relocatable PE outside
 its timestamp. The link map resolves the display's font reference to the
 single `ProfileUiStorage.obj` definition.
+
+### Deck editor presentation uses its own fields
+
+The deck renderer (`0x00448F60`) writes the list anchor's `origin_y` at
+`0x00448FCF` and adds it to `position_y` at `0x0044902C` to place the cursor.
+The design object's layout already asserts both offsets. The renderer now
+uses those members and indexes the same `filtered` deque as the filter and
+update methods, without a duplicate iterator type or cast.
+
+The selected-card display renders its description into the texture at
+`+0x94` and binds it to the sprite at `+0x98`. The sprite at `+0x1C4` borrows
+the card art from the spell record. The constructor renders digits into the
+atlas used by the tile at `+0x25C` and loads the character name from
+`data/profile/deck2/name/%s.bmp`. The destructor releases the three owned
+textures, not the borrowed card art. Those roles name the members now; their
+offsets and the `0x6B0` class size are asserted.
+
+The constructor, display, renderer and lifetime units passed (six authored
+functions), as did the 30-byte deleting wrapper. The renderer's 88 EH bytes,
+the destructor's 309 and the constructor's 380 matched after relocation.
+The other five units found through the header use none of these fields;
+no declarations, layout or link bindings changed for their code.

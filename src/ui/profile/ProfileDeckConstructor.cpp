@@ -35,7 +35,7 @@ const char *__cdecl character_key_to_name(int);
 
 CProfileDeckEdit::CProfileDeckEdit(
     PlayerSlotRecord *player, int character, CSprite *stand)
-    : texture_94(0), field_12c(0), texture_258(0), texture_300(0)
+    : description_texture(0), field_12c(0), digit_atlas_texture(0), character_name_texture(0)
 {
     player_04 = player;
     character_08 = character;
@@ -46,10 +46,10 @@ CProfileDeckEdit::CProfileDeckEdit(
     unsigned width, height;
     {
         unsigned result;
-        texture_300 = DesignTextureHandle(
+        character_name_texture = DesignTextureHandle(
             *g_title_resource_manager.load_texture(&result, path, &width, &height));
     }
-    sprite_304.set_texture(texture_300, 0, 0, width, height);
+    character_name_sprite.set_texture(character_name_texture, 0, 0, width, height);
 
     TextFontConfig128 config;
     strcpy_s(config.face_000, 256, profile_ui_effect_label);
@@ -74,9 +74,9 @@ CProfileDeckEdit::CProfileDeckEdit(
         digits.append(text, strlen(text));
     }
     digits.append(deck_disabled_text, sizeof(deck_disabled_text)-1);
-    texture_258 = g_title_resource_manager.create_text_texture(
+    digit_atlas_texture = g_title_resource_manager.create_text_texture(
         digits.c_str(), &profile_editor_records, 256, 256, 0, 0).value;
-    tile.set_texture(texture_258, 0, 0, 21, 16);
+    card_count_digits.set_texture(digit_atlas_texture, 0, 0, 21, 16);
 
     design.load(deck_design_path);
     design.bind_object_alt(&objects[0], 100);

@@ -28,9 +28,9 @@ void CProfileDeckEdit::show_record(SpellCardRecord *record)
         return;
     }
 
-    g_title_resource_manager.release_title_resource_handle(texture_94);
+    g_title_resource_manager.release_title_resource_handle(description_texture);
     if (record->card_texture_handle != 0) {
-        sprite_1c4.set_texture_options(
+        card_art_sprite.set_texture_options(
             record->card_texture_handle,
             0,
             0,
@@ -40,10 +40,10 @@ void CProfileDeckEdit::show_record(SpellCardRecord *record)
             -5);
     }
 
-    texture_94 = g_title_resource_manager.create_text_texture(
+    description_texture = g_title_resource_manager.create_text_texture(
         record->description.c_str(), &profile_editor_records, 220, 256, 0, 0);
-    sprite_98.set_texture_options(
-        texture_94, 0, 0, 220, 256, -70, -26);
+    description_sprite.set_texture_options(
+        description_texture, 0, 0, 220, 256, -70, -26);
 
     color = static_cast<unsigned char>(record->value_1e.value);
     if (record->selector == 1) {
