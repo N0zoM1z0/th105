@@ -14,10 +14,12 @@ static __forceinline void set_enabled(::CDesignObjectBase *object)
     object->enabled = true;
 }
 
-static __forceinline float object_metric_90(::CDesignObjectBase *object)
+typedef char HandSlotGaugeWidthOffset[
+    offsetof(CDesignGage, gage_18) + offsetof(CSpriteBase, texture_width_78) == 0x90 ? 1 : -1];
+
+static __forceinline float hand_slot_texture_width(::CDesignObjectBase *object)
 {
-    return *reinterpret_cast<float *>(
-        reinterpret_cast<unsigned char *>(object) + 0x90);
+    return static_cast<CDesignGage *>(object)->gage_18.texture_width_78;
 }
 
 void PlayerInfoPanel::initialize(
@@ -50,7 +52,7 @@ void PlayerInfoPanel::initialize(
 
     for (int i = 0; i < 5; ++i) {
         lower_design->bind_object_alt(&card_fill[i], i + 10 * (side + 12));
-        lower_design->bind_object_alt(&group_9c[i], i + 10 * (side + 14));
+        lower_design->bind_object_alt(&hidden_hand_slots[i], i + 10 * (side + 14));
         lower_design->bind_object_alt(&card_cost[i], i + 10 * (side + 20));
         lower_design->bind_object_alt(&card_held[i], i + 10 * side + 205);
         set_enabled(card_cost[i]);
@@ -61,9 +63,9 @@ void PlayerInfoPanel::initialize(
     }
 
     first_card_width = static_cast<float>(
-        static_cast<int>(object_metric_90(card_fill[0])));
+        static_cast<int>(hand_slot_texture_width(card_fill[0])));
     card_scale = static_cast<float>(
-        static_cast<int>(object_metric_90(card_fill[1]))) / first_card_width;
+        static_cast<int>(hand_slot_texture_width(card_fill[1]))) / first_card_width;
 }
 
 // Object IDs in data/battle/battleUpperStory.dat.

@@ -4676,3 +4676,26 @@ the gauge binder, and the round-resolution call. The original and native
 build agreed on all six control IDs, all four adapters and four countdown
 transitions under emulation. Both native links passed; the relocatable PE
 changed only its COFF timestamp.
+
+### Mountain Vapor hides the hand without changing its cards
+
+`CharacterEx::update_shared_state` (`0x00476D10`) clears the byte at
+`Character+0x4E7` before the weather switch and sets it for unsealed
+Mountain Vapor. The normal HUD update (`0x0046FF30`) then shows the five
+hidden-hand controls at `PlayerInfoPanel+0x9C`, suppresses held-card
+controls, and retires ready glows. The hand renderer (`0x00470710`)
+skips drawing; the queued cards remain in the real deque.
+
+The card row initializer reads width at design gauge `+0x90`: the
+embedded gauge at `+0x18` owns the sprite's texture width at `+0x78`.
+It still converts both widths to integers before computing the scale.
+The update retains its checked const iterator and the renderer uses
+`Character::hand` directly.
+
+Six affected units matched eight functions. The weather comparison now
+includes all 17 jump-table entries in its 1,676-byte envelope without
+counting the table as authored code. The original and native rebuild
+agreed on the card widths and normal, hidden, and weather-sealed hand
+states under emulation. After recompiling the five consuming translation
+units, both native links passed and the relocatable PE changed only its
+COFF timestamp.

@@ -32,7 +32,7 @@ struct PlayerInfoPanel {
     ::CDesignObjectBase *spirit_slot[5];
     ::CDesignObjectBase *spirit_broken[5];
     ::CDesignObjectBase *card_fill[5];
-    ::CDesignObjectBase *group_9c[5];
+    ::CDesignObjectBase *hidden_hand_slots[5];
     ::CDesignObjectBase *card_cost[5];
     ::CDesignObjectBase *card_held[5];
     InfoEffectObject *ready_glow[5];
@@ -55,6 +55,8 @@ typedef char PlayerInfoPanel_size_must_be_0xf8[
     sizeof(PlayerInfoPanel) == 0xf8 ? 1 : -1];
 typedef char PlayerInfoPanel_group_24_offset_must_be_0x24[
     offsetof(PlayerInfoPanel, spirit_fill) == 0x24 ? 1 : -1];
+typedef char PlayerInfoPanel_hidden_hand_offset[
+    offsetof(PlayerInfoPanel, hidden_hand_slots) == 0x9c ? 1 : -1];
 typedef char PlayerInfoPanel_owned_effect_offset_must_be_0xd8[
     offsetof(PlayerInfoPanel, ready_glow) == 0xd8 ? 1 : -1];
 

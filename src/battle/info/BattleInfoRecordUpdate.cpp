@@ -17,7 +17,6 @@ static inline void release_effect(InfoEffectObject *&effect)
     }
 }
 
-typedef char NativeSequence_size[sizeof(std::deque<FighterSequenceSlot>) == sizeof(FighterSequenceController) ? 1 : -1];
 void PlayerInfoPanel::update_runtime()
 {
     Character *player = fighter;
@@ -75,9 +74,9 @@ void PlayerInfoPanel::update_runtime()
     const int total = state_index +
         static_cast<int>(status_fighter->spell_deck.selection_ids.size());
 
-    if (status_fighter->unknown_4e7 != 0) {
+    if (status_fighter->hide_card_hand != 0) {
 #define RESET_ACTIVE_ROW(I)                                                  \
-        group_9c[I]->enabled = true;                                         \
+        hidden_hand_slots[I]->enabled = true;                                         \
         card_cost[I]->enabled = true;                                         \
         card_held[I]->enabled = false;                                        \
         release_effect(ready_glow[I])
@@ -100,13 +99,10 @@ void PlayerInfoPanel::update_runtime()
 #undef UPDATE_CURRENT_ROW
 
     int visible_count = 0;
-    Character *const sequence_fighter = fighter;
+    const Character *const sequence_fighter = fighter;
     if (sequence_fighter->hand_count != 0) {
-        typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
-        const NativeSequenceDeque *sequence = reinterpret_cast<const NativeSequenceDeque *>(
-            &sequence_fighter->hand);
         // Indexed iterator access retains the native offset-range validation.
-        visible_count = (sequence->begin() + 0)->field_02;
+        visible_count = (sequence_fighter->hand.begin() + 0)->field_02;
         if (fighter->weather == WEATHER_CLOUDY && visible_count > 1)
             --visible_count;
     }
@@ -114,7 +110,7 @@ void PlayerInfoPanel::update_runtime()
         visible_count = 15;
 
 #define UPDATE_EFFECT_ROW(I)                                                 \
-    group_9c[I]->enabled = false;                                            \
+    hidden_hand_slots[I]->enabled = false;                                            \
     card_cost[I]->enabled = visible_count > (I) && total > (I);               \
     card_held[I]->enabled = visible_count <= (I) && total > (I);              \
     if (visible_count <= (I))                                                \

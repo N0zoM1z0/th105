@@ -17469,6 +17469,14 @@ dir32_targets = [
   "?g_weather_timer@th105@@3FA=?g_weather_timer@th105@@3FA",
 ]
 
+[units.gpt-web-fighter-shared-update-40.functions.switch_payload]
+size = 1676
+sha256 = "7d3c9121165d30a44dfbdaf13e0b5aee1146d4cc42bd49833625e3838c670d8c"
+alignment_hex = ""
+table_offset = 1608
+table_entries = 17
+jump_offset = 1144
+
 [units.gpt-web-udonge-control-mode]
 kind = "probe"
 source = "src/characters/udonge/UdongeControlMode.cpp"

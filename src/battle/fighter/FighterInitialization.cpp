@@ -167,7 +167,7 @@ void Character::initialize_fighter_battle_state()
     unknown_4e5 = 0;
     card_gain_multiplier = 1.0f;
     gate_4e6 = 0;
-    unknown_4e7 = 0;
+    hide_card_hand = 0;
     factor_4d4 = 0.0f;
     combo_limit = 0;
     scale_4d8 = 0.0f;

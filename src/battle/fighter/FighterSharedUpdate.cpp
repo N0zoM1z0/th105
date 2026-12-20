@@ -147,7 +147,7 @@ void CharacterEx::update_shared_state()
     damage_taken_multiplier = 1.0f;
     gate_4e6 = 0;
     source_modifier_4cc = 1.0f;
-    unknown_4e7 = 0;
+    hide_card_hand = 0;
     source_modifier_4c8 = 1.0f;
     guard_disabled_time = 0;
     threshold_scale_4c4 = 1.0f;
@@ -201,7 +201,7 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_MOUNTAIN_VAPOR:
-        unknown_4e7 = 1;
+        hide_card_hand = 1;
         return;
 
     case WEATHER_RIVER_MIST:

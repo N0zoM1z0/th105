@@ -19,7 +19,7 @@ static __forceinline void set_sprite_scale(
 
 void PlayerInfoPanel::render_hand(float shift)
 {
-    if (fighter->unknown_4e7 != 0)
+    if (fighter->hide_card_hand != 0)
         return;
 
     g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
@@ -49,10 +49,7 @@ void PlayerInfoPanel::render_hand(float shift)
                 1.0f);
         }
 
-        typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
-        NativeSequenceDeque *sequence = reinterpret_cast<NativeSequenceDeque *>(
-            &fighter->hand);
-        (*sequence)[static_cast<unsigned>(index)].sprite_04.render(
+        fighter->hand[static_cast<unsigned>(index)].sprite_04.render(
             x, card_fill[index]->position_y + shift);
 
         --index;

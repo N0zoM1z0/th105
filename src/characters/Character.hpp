@@ -90,7 +90,7 @@ public:
     unsigned char gate_4e4;
     unsigned char unknown_4e5;
     unsigned char gate_4e6;
-    unsigned char unknown_4e7;
+    unsigned char hide_card_hand;
     signed char round_marks;
     unsigned char defeated;
     unsigned char state_4ea;
@@ -247,6 +247,7 @@ TH105_CHARACTER_OFFSET(health_bar_target, 0x47c);
 TH105_CHARACTER_OFFSET(spirit, 0x482);
 TH105_CHARACTER_OFFSET(weather, 0x4b8);
 TH105_CHARACTER_OFFSET(gate_4ed, 0x4ed);
+TH105_CHARACTER_OFFSET(hide_card_hand, 0x4e7);
 TH105_CHARACTER_OFFSET(spell_deck, 0x4f0);
 TH105_CHARACTER_OFFSET(skill_card_levels, 0x624);
 TH105_CHARACTER_OFFSET(story_spell_result_eligible, 0x655);
