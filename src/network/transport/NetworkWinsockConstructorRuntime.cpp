@@ -13,15 +13,15 @@ CNetworkWinsock::~CNetworkWinsock()
 CNetworkUDP::CNetworkUDP()
 {
     callback = 0;
-    heap_buffer = 0;
-    port = 0;
+    request_data = 0;
+    request_size = 0;
 }
 
 CNetworkUDP::~CNetworkUDP()
 {
-    if (heap_buffer != 0) {
-        delete[] heap_buffer;
-        heap_buffer = 0;
+    if (request_data != 0) {
+        delete[] request_data;
+        request_data = 0;
     }
 }
 
@@ -33,7 +33,7 @@ typedef char NetworkPendingTreeSize[sizeof(NetworkPendingTree0C)==0x0c?1:-1];
 typedef char CNetworkUDP_size[
     sizeof(CNetworkUDP) == 0x200 ? 1 : -1];
 typedef char CNetworkUDP_heap_offset[
-    offsetof(CNetworkUDP, heap_buffer) == 0x78 ? 1 : -1];
+    offsetof(CNetworkUDP, request_data) == 0x78 ? 1 : -1];
 typedef char CNetworkUDP_records_offset[
     offsetof(CNetworkUDP, records) == 0x108 ? 1 : -1];
 typedef char CNetworkUDP_endpoint_offset[

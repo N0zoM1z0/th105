@@ -413,7 +413,7 @@ void NetworkWinsockReceiveView::receive_loop()
             NetworkReceiveLock endpoint_lock(&endpoint_lock);
             if (primary_endpoint.address_04 == sender.address_04
                 && primary_endpoint.port_02 == sender.port_02)
-                start_connection(0, 0, 0, 0xffff);
+                reinterpret_cast<CNetworkUDP *>(this)->start_connection(0, 0, 0, 0xffff);
             break;
         }
         case 13:

@@ -1,5 +1,5 @@
 #include "network/transport/NetworkUdpPacketPool.hpp"
-#include "network/transport/NetworkWinsockReceiveView.hpp"
+#include "network/transport/NetworkWinsockConnection.hpp"
 #include <string.h>
 
 namespace th105 {
@@ -38,8 +38,8 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
 {
     NetworkConnectionHandoff10 *handoff =
         static_cast<NetworkConnectionHandoff10 *>(parameter);
-    NetworkWinsockReceiveView *owner = handoff->owner_00;
-    void *pacing_handle = owner->connection_worker.handle_00;
+    CNetworkUDP *owner = handoff->owner;
+    void *pacing_handle = owner->connection_worker.native_handle();
     // Keep the packet owners separate; the linked starter provides stack alignment.
     NetworkUdpPacketBuffer41C probe_storage;
     NetworkConnectionProbe25 &probe =
@@ -50,14 +50,14 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     NetworkConnectionRequestHeader19 &request =
         *reinterpret_cast<NetworkConnectionRequestHeader19 *>(request_bytes);
     request.opcode_00 = 5;
-    memcpy(request.key, owner->key_004, 16);
+    memcpy(request.key, &owner->outbound_protocol, 16);
     request.word_11 = owner->word_024;
     request.peer_limit = static_cast<unsigned char>(owner->peer_limit);
-    const unsigned short &supplied_size = handoff->size_04;
+    const unsigned short &supplied_size = handoff->size;
     request.size_15 = supplied_size;
     unsigned short payload_size = request.size_15;
     if (supplied_size) {
-        memcpy(request_bytes + sizeof(request), handoff->data_08, payload_size);
+        memcpy(request_bytes + sizeof(request), handoff->data, payload_size);
         payload_size = request.size_15;
     }
     unsigned int request_size = payload_size + 25;
@@ -78,7 +78,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
             closesocket(auxiliary);
     }
 
-    owner->marker = 0;
+    owner->endpoint_index = 0;
     bool running = true;
     if (owner->endpoints_14c.size() != 0) {
         const NetworkReceiveAddress16 &first = owner->endpoints_14c[0];
@@ -86,49 +86,49 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
         published = first;
         do {
             EnterCriticalSection(&owner->endpoint_lock.critical_section_04);
-            if (owner->state_144 == 2) {
+            if (owner->connection_state == 2) {
                 probe.second = published;
                 probe.first_01 = published;
                 probe.port_21 = 0;
-                sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
+                sendto(owner->socket, reinterpret_cast<const char *>(&probe),
                     37, 0, &published, 16);
                 if (auxiliary_bound)
                     sendto(auxiliary, reinterpret_cast<const char *>(&probe),
                         37, 0, &published, 16);
                 probe.first_01 = owner->previous_endpoint;
                 probe.port_21 = static_cast<unsigned short>(probe_count);
-                sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
+                sendto(owner->socket, reinterpret_cast<const char *>(&probe),
                     37, 0, &owner->previous_endpoint, 16);
                 probe.port_21 = owner->word_024 + probe_count;
-                sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
+                sendto(owner->socket, reinterpret_cast<const char *>(&probe),
                     37, 0, &owner->previous_endpoint, 16);
                 if (auxiliary_bound) {
                     probe.port_21 = ntohs(local.port_02) + probe_count;
-                    sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
+                    sendto(owner->socket, reinterpret_cast<const char *>(&probe),
                         37, 0, &owner->previous_endpoint, 16);
                 }
                 if (probe_count++ > 32) {
-                    ++owner->marker;
-                    if (owner->marker >= owner->endpoints_14c.size())
-                        owner->state_144 = 6;
+                    ++owner->endpoint_index;
+                    if (owner->endpoint_index >= owner->endpoints_14c.size())
+                        owner->connection_state = 6;
                     else {
-                        const NetworkReceiveAddress16 &next = owner->endpoints_14c[owner->marker];
+                        const NetworkReceiveAddress16 &next = owner->endpoints_14c[owner->endpoint_index];
                         probe_count = 0;
                         published = next;
                     }
                 }
                 request_count = 0;
-            } else if (owner->state_144 == 3) {
-                sendto(owner->socket_028, reinterpret_cast<const char *>(request_bytes),
+            } else if (owner->connection_state == 3) {
+                sendto(owner->socket, reinterpret_cast<const char *>(request_bytes),
                     request_size, 0, &published, 16);
                 if (request_count++ > 100)
-                    owner->state_144 = 6;
+                    owner->connection_state = 6;
                 probe_count = 0;
             } else {
                 running = false;
             }
             if (!owner->running_074)
-                owner->state_144 = 6;
+                owner->connection_state = 6;
             LeaveCriticalSection(&owner->endpoint_lock.critical_section_04);
             WaitForSingleObject(pacing_handle, 128);
         } while (running);
@@ -138,8 +138,6 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     return 0;
 }
 
-typedef char ReceiveWorkerSize[sizeof(NetworkReceiveWorker8) == 8 ? 1 : -1];
-typedef char ConnectionHandoffSize[sizeof(NetworkConnectionHandoff10) == 16 ? 1 : -1];
 typedef char ConnectionProbeSize[sizeof(NetworkConnectionProbe25) == 37 ? 1 : -1];
 typedef char ConnectionRequestHeaderSize[sizeof(NetworkConnectionRequestHeader19) == 25 ? 1 : -1];
 

@@ -27,7 +27,7 @@ void CNetworkUDP::shutdown()
     running_074 = 0;
     SetEvent(send_ready_event);
 
-    worker_13c.wait_for_exit();
+    connection_worker.wait_for_exit();
     worker_06c.wait_for_exit();
 
     ::shutdown(socket, 1);
@@ -44,9 +44,9 @@ void CNetworkUDP::shutdown()
             WSACleanup();
     }
     LeaveCriticalSection(&g_winsock_runtime_lock.critical_section_04);
-    if (heap_buffer != 0) {
-        delete[] heap_buffer;
-        heap_buffer = 0;
+    if (request_data != 0) {
+        delete[] request_data;
+        request_data = 0;
     }
 }
 

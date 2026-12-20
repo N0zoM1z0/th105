@@ -51,15 +51,14 @@ compile log, and link log in `build/game-link/application/`. See
   The [Connect menu fold](SEMANTIC_HISTORY.md#the-connect-menu-owns-its-state--2026-12-20)
   moved the menu views onto `CMenuConnect`. Its `host` is now a
   `std::string`; the profile menus still have the separate `MenuString`
-  twin (`src/ui/select/MenuSelect.hpp`). Connect calls `CNetworkUDP`
-  directly for status; its initialize/start methods still bind to the
-  corresponding transport views.
+  twin (`src/ui/select/MenuSelect.hpp`). Connect calls the real `CNetworkUDP`
+  for status and connection start; initialization still binds to a view.
 
   Open, roughly in order of reach:
   - **Transport** (`src/network/transport`): `CNetworkUDP` owns peer lookup,
-    removal, shutdown, the send and probe workers, and acceptance. Next
-    fold `NetworkWinsockReceiveView`, including the receive-side resets of
-    the liveness counters and the connection starter it calls. Initialization
+    removal, shutdown, the send and probe workers, acceptance, and connection
+    startup. Next fold `NetworkWinsockReceiveView`, which remains for the
+    receive loop and request/rejection/endpoint-list handlers. Initialization
     still has its own view. The packet pool still uses
     `NetworkUdpPacketCriticalSectionView`; the linked probes verify its
     inlined lock lifetime separately.

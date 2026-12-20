@@ -3262,3 +3262,29 @@ localhost match through multiple probe intervals. The independently sampled
 battle traces agreed on all 1,015 common frames (52,780 values). Both games
 exited and released their sockets. Logs, traces, and screenshots are in
 `build/semantic/udp-liveness/`.
+
+### The UDP transport starts its own connection — 2026-12-20
+
+`CNetworkUDP::start_connection` (`0x00415340`) and its worker (`0x00415D60`)
+now use the real transport and thread handle. The WORD at +0x7C is the length
+of the request buffer at +0x78, not a port. The starter prepares the candidate
+endpoint list and waits for the worker to copy its 16-byte stack handoff
+before returning. The base's three socket-address records are the local,
+published, and previous endpoints; the worker advances the candidate index
+at +0x148. Connect no longer needs the start-connection link alias.
+
+The starter (542 bytes plus cleanup metadata), worker (1,009 bytes), and
+receive unit's complete callable, dispatch table, and unwind records remain
+exact. The starter still takes the thread-start member from COFF, and the
+worker's linked unit still includes the real starter to establish the stack
+alignment. The thread handle's only shared declaration change is an inline
+read-only accessor used by these two files. The focused replay passed 66
+exact units (150 functions), including the thread-handle unit but not
+unrelated header users.
+
+In the native link, LTCG passes the request length in ECX and the owner on
+the stack. Only the starter and its two callers changed. The binding,
+vtable and position-independence audits passed. The rebuilt client joined
+the original host over loopback; all 52,624 values in the 1,012 common
+battle frames agreed. Logs and traces are under
+`build/semantic/udp-connection/`.

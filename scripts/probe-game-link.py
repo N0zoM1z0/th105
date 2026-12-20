@@ -899,8 +899,6 @@ LINK_ALIASES = (
     )),
     ('?initialize@CNetworkUDP@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z',
      '?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z'),  # 0x00412E10
-    ('?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z',
-     '?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z'),  # 0x00415340
     ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
     ('?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0

@@ -12,6 +12,7 @@ public:
     void wait_for_exit();
     int set_priority(int priority);
     bool is_running();
+    void *native_handle() const { return handle_; }
 
 private:
     void *handle_;

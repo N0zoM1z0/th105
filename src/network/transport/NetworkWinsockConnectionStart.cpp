@@ -1,11 +1,12 @@
-#include "network/transport/NetworkWinsockReceiveView.hpp"
+#include "network/transport/NetworkWinsockConnection.hpp"
 #include "network/transport/NetworkReceiveLock.hpp"
-#include "platform/BattleThreadHandle.hpp"
 #include <string.h>
 #include <new>
 
 namespace th105 {
 
+extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(
+    void *thread, unsigned long *exit_code);
 extern "C" unsigned short __stdcall htons(unsigned short port);
 extern "C" unsigned long __stdcall inet_addr(const char *address);
 struct NetworkReceiveHostEntry {
@@ -25,13 +26,23 @@ static void __stdcall clear_connection_endpoints(
     endpoints.clear();
 }
 
-char NetworkWinsockReceiveView::start_connection(const char *endpoint,
+static __forceinline bool connection_worker_active(const BattleThreadHandle &worker)
+{
+    if (worker.native_handle() != 0) {
+        unsigned long exit_code;
+        GetExitCodeThread(worker.native_handle(), &exit_code);
+        return exit_code == 259;
+    }
+    return false;
+}
+
+char CNetworkUDP::start_connection(const char *endpoint,
     unsigned short port, const void *packet, unsigned short size)
 {
-    if (connection_worker.is_running())
+    if (connection_worker_active(connection_worker))
         return 0;
-    NetworkReceiveLock endpoint_lock(&endpoint_lock);
-    if (state_144 == 2 || state_144 == 3)
+    NetworkReceiveLock lock(&endpoint_lock);
+    if (connection_state == 2 || connection_state == 3)
         return 0;
     if (size < 0xffff) {
         if (request_data)
@@ -46,9 +57,9 @@ char NetworkWinsockReceiveView::start_connection(const char *endpoint,
     }
     __declspec(align(8)) NetworkConnectionHandoff10 handoff;
     handoff.copied = 0;
-    handoff.owner_00 = this;
-    handoff.data_08 = request_data;
-    handoff.size_04 = request_size;
+    handoff.owner = this;
+    handoff.data = request_data;
+    handoff.size = request_size;
     if (endpoint) {
         connection_endpoint.family_00 = 2;
         connection_endpoint.port_02 = htons(port);
@@ -68,11 +79,11 @@ char NetworkWinsockReceiveView::start_connection(const char *endpoint,
     previous_endpoint = connection_endpoint;
     clear_connection_endpoints(endpoints_14c);
     endpoints_14c.push_back(connection_endpoint);
-    state_144 = 2;
-    reinterpret_cast<BattleThreadHandle *>(&connection_worker)->start(
+    connection_state = 2;
+    connection_worker.start(
         network_winsock_connection_thread, &handoff);
     while (handoff.copied == 0)
-        WaitForSingleObject(connection_worker.handle_00, 16);
+        WaitForSingleObject(connection_worker.native_handle(), 16);
     return 1;
 }
 
