@@ -58,12 +58,13 @@ fighter's typed hand and names Mountain Vapor's hidden-card controls.
 Rotation, preparation, readiness, spending and the roster policies now
 use `Character::hand` directly. Its cost word is distinct from the
 CSV payload. The roster object-manager, pool and handle-manager signatures
-now name their template receivers. Input and file-reader signatures also
-name their actual classes. Next, review the remaining opaque and obsolete
-receivers in `config/functions.csv`, starting with shared battle and UI
-lifetimes. The local `build/semantic/receiver-symbol-audit.tsv`, when present,
-is a pre-edit snapshot of candidate symbols. Cross-check each against the
-source and the accepted comparison before updating the signature.
+now name their template receivers. The input, battle, UI and network
+signature pass also replaced opaque `void *this` and obsolete fighter/object
+receivers with the real classes. Continue the receiver audit for other
+stale declarations and nominal return types; the ledger now has no such
+opaque receiver spellings, but that is not proof of the full milestone.
+Next, fold the roster opponent-replacement call onto the real object
+manager's `replace_opponent_each` slot.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

@@ -4761,3 +4761,18 @@ size check followed by `_VEC_ITER_BASE(gamepad_states.begin())` adds a second
 invalid-parameter call from `begin()` and grows the function from 88 to 105
 bytes. Any replacement needs to preserve the single checked subscript and
 reload of the start pointer.
+
+### Battle, roster, menu and network signatures name their actual receivers
+
+The remaining `void *this` and obsolete fighter/object receiver spellings in
+implemented signatures were replaced from source declarations and the VC8
+symbols used by accepted comparisons. In particular, `0x00465190` returns a
+`CharacterObject *` and takes two signed bytes plus an unsigned-word array
+and count; `0x004776D0` is the void `CharacterEx::initialize_battle_state`
+override. Collision takes typed bounds, shape and attack objects. Effect
+manager list walkers take member-function pointers, not data pointers.
+The shared counter bodies at `0x004963A0` and `0x0064CD00` name the
+`CharacterObjectEx` template: exact roster callers bind several different
+specializations to each same address. The 123 edits change signature cells
+only; addresses, calling conventions, source selection and compiler inputs
+are unchanged.
