@@ -36,8 +36,9 @@ and a few single files.
 Use `scripts/repo-python scripts/report-semantic-debt.py` for current counts.
 
 - **Remaining character call boundaries**:
-  - Aya's object update keeps its direct spawns on an `int`-slot call view
-    (`AyaObjectSpawnWordCallView`).
+  - Aya's object update uses the shared spawn and effect methods. Only the
+    action 811 spawn keeps an `int`-slot view, to preserve action 817's x87
+    load order.
   - Reimu's object update is owned by `ReimuObject`, but the eight
     word-slot calls to the fighter's spawn method still preserve an x87
     load order in action 869.

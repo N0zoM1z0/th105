@@ -55,9 +55,13 @@ compile log, and link log in `build/game-link/application/`. See
   for initialization, status and connection start.
 
   Open, roughly in order of reach:
-  - **Object spawn calls:** Aya's action-state receiver is now the real
-    `Aya`. Aya and Reimu still have narrow object-spawn call views that
-    preserve x87 scheduling in actions 817 and 869 (see the index).
+  - **Object spawn calls:** Aya's object update now uses the shared spawn
+    helper everywhere except action 811, whose call form preserves the x87
+    load order in action 817. Reimu retains eight word-slot calls for action
+    869's x87 schedule (see the index).
+  - **Fighter commands:** `CharacterEx::build_command_flags` maps motions
+    and buttons to bits. Name the masks together with their interpreters;
+    CPU control can also put a direct action ID in the secondary word.
   - **Texture handle containers**: callers of
     `TitleResourceManager::load_texture` that still spell its hidden result
     mostly store into containers that hold `DesignTextureHandle`, including

@@ -52,7 +52,7 @@ under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 - **Payload SHA-256**: `a33b642dd03ba8a268fa5fd31aa6566d9de29b722201b679ecd5a02c0a55fa9f`
 
 Key source shapes that closed the root to 100% canonical equality:
-- **MI typed view (`AyaLifetimeBase::retire()` at `+0x330`)** and typed BGRA
+- **Typed retirement (`CObjectBase::retire()` at `+0x330`)** and typed BGRA
   fields (`color_b_10c..color_a_10f` in
   [AnimationSpriteState.hpp](../src/battle/animation/AnimationSpriteState.hpp)): removing
   raw `char *` aliasing barriers restored `sequence_index_13e` CSE, fixed
@@ -60,7 +60,12 @@ Key source shapes that closed the root to 100% canonical equality:
   196-byte tail merge.
 - **Byte-width direction ABI on `0x00435240`** (`unsigned char direction`) and
   direct float/double types closed `case 850`, `case 851`, `case 817`, `case 900`,
-  and `case 990` stack-slot packing.
+  and `case 990` stack-slot packing. The effect calls now use
+  `AnimationObject::emit_effect`, and all spawns except action 811 use
+  `CharacterObjectEx::spawn_unparented_related_object`. Using the shared
+  signature in 811 would reverse the x87 operands of action 817's rotation
+  update: `0x0061B2DD` loads `rotation_z`, and `0x0061B2EB` adds
+  `work_float_0`.
 - **Merged OOB + timer guard in `case 903 c9` + shared post-switch
   `advance_frame_and_dispatch()` tail for `case 903` and `case 980`**: merging
   `case 903 c9`'s `if (OOB || time_counter_144 >= 60) { retire(); return; }`

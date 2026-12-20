@@ -18078,16 +18078,13 @@ notes = "Exact JP1.06a AyaObject primary-vtable +0x28 update root 0x0061A290 (33
 
 [[units.gpt-web-aya-object-vslot28-full-root.functions]]
 address = "0x0061A290"
-symbol_base = "AyaObject_update_slot_28"
+symbol_base = "?update_slot_28@AyaObject@@UAEXXZ"
 rel32_targets = [
-  "AyaObjectSpawnCallView_spawn_unparented_related_object=0x0064CCB0",
   "?advance_frame_and_dispatch@AnimationObject@@QAEEXZ=0x004351C0",
   "?advance_phase_counter_conditional@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEEH@Z=0x0064CD00",
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
-  "?emit_effect@AyaFighterEffectCallView@th105@@QAEXHMMEH@Z=0x00435240",
   "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
-  "?emit_effect@CharacterObjectEffectEmitter@th105@@QAEXHMMHH@Z=0x00435240",
   "?emit_repeated_effects_for_owner_state@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEEHHH@Z=0x005575C0",
   "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
@@ -18097,6 +18094,7 @@ rel32_targets = [
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
   "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
+  "?spawn_unparented_related_object@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEPAXHMMCCPBIH@Z=0x0064CCB0",
   "AyaObjectSpawnWordCallView_spawn_unparented_related_object=0x0064CCB0",
   "?update_ping_pong_motion_and_periodic_spawn@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEXXZ=0x0053CBC0",
 ]

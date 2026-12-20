@@ -869,11 +869,7 @@ LINK_ALIASES = (
     *((view, '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z') for view in (  # 0x00465190
         '?spawn_owned_object_via_manager@ReimuObjectOwnerSpawnView@th105@@QAEHHMMHHHH@Z',
     )),
-    *((view, '?emit_effect@AnimationObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
-        '?emit_effect@AyaFighterEffectCallView@th105@@QAEXHMMEH@Z',
-    )),
     *((view, object_helper('spawn_unparented_related_object', 'QAEPAXHMMCCPBIH@Z', view)) for view in (  # 0x0064CCB0
-        '?spawn_unparented_related_object@AyaObjectSpawnCallView@th105@@QAEPAXHMMCEPBIH@Z',
         '?spawn_unparented_related_object@AyaObjectSpawnWordCallView@th105@@QAEPAXHMMHHPBIH@Z',
     )),
     *((view, object_helper('spawn_parented_related_object', 'QAEPAXHMMCCPBIH@Z', view)) for view in (  # 0x004FCA60

@@ -3818,3 +3818,21 @@ Action 529 was checked by the exact comparison, not exercised in Practice.
 The Reimu vs. Marisa replay checked shared fighter helpers: 568,776 values
 matched across 10,938 frames, with one missed interior sample whose adjacent
 frames matched. Evidence is under `build/semantic/aya-fighter-owner/`.
+
+### Aya's object spawns use the shared helpers
+
+`AyaObject::update_slot_28` (`0x0061A290`) now calls the shared spawn helper
+at 24 sites and uses `AnimationObject::emit_effect` directly. Two call views
+and their linker aliases are gone. Only the action 811 spawn keeps its
+word-slot form: using byte parameters there makes VC8 load `work_float_0`
+before `rotation_z` in the addition at `0x0061B2DD`–`0x0061B2EB` in action
+817. Changing the addition's spelling did not restore the order. The 817
+spawn itself uses the shared method.
+
+The cold replay matched 19,522 callable bytes and the 19,992-byte switch
+payload, including all seven tables. The case audit agreed on all 34 owners.
+Both native links and the PI, vtable and binding audits passed, and all
+6,803 normalized native bodies matched the previous link. Practice in Wine
+verified the live object update slot and matched the sampled transitions
+through 214B (action 520 and object 815). Case 811 and 817 coverage is exact
+only. Evidence is under `build/semantic/aya-object-calls/`.
