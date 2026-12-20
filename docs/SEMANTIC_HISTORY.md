@@ -4983,3 +4983,12 @@ helper. Both native links passed, with normalized bodies and all 16
 body-collision edges preserved. Nine original/native transforms agreed
 for normal and alternate facing, fractional position, and large integer
 bounds under the respective x86 entry conventions.
+
+### Object-manager tracking follows the opponent replacement protocol
+
+The three tracking names at `0x00493880`, `0x0053B130` and `0x0053B180`
+now say opponent, not parent. The manager walks its checked list and
+replaces the old fighter in each matching object's opponent field; it
+never touches the parent link. The other folded manager entries now use
+the real template receiver and `std::list<CharacterObject *> &` return
+where applicable. Source was unchanged, and the 14-body unit still matched.
