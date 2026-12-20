@@ -905,7 +905,7 @@ symbol_base = "?advance_round_resolution@CBattleManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?finalize_sequence_entry_45bb10@Character@th105@@QAEXH@Z=0x0045D110",
   "?consume_spell_sequence_entry@Character@th105@@QAEEXZ=0x0045D230",
-  "?bind_story_values_471d00@CInfoManagerStory@th105@@QAEXXZ=0x00471D00",
+  "?bind_opponent_gauge_values@CInfoManagerStory@th105@@QAEXXZ=0x00471D00",
   "?apply_rank_deltas@ScenarioResultResource@th105@@QAEXHHH@Z=0x004547E0",
 ]
 dir32_targets = ["?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A"]
@@ -5569,7 +5569,7 @@ symbol_base = "?load_resources@CInfoManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?load_resources@CInfoManagerBase@th105@@UAEXXZ=0x0046E960",
   "?initialize@PlayerInfoPanel@th105@@QAEXHPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x0046FD20",
-  "?initialize_story@StoryInfoRecord80@th105@@QAEXPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x00471C10",
+  "?initialize_story@StoryOpponentPanel@th105@@QAEXPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z=0x00471C10",
 ]
 dir32_targets = [
   "??_C@_0CB@ICILFCFK@data?1battle?1battleUpperStory?4dat@=??_C@_0CB@ICILFCFK@data?1battle?1battleUpperStory?4dat@",
@@ -9713,16 +9713,16 @@ rel32_targets = [
 
 [[units.cross-v106a-battle-info-record-core.functions]]
 address = "0x00471C10"
-symbol_base = "?initialize_story@StoryInfoRecord80@th105@@QAEXPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z"
+symbol_base = "?initialize_story@StoryOpponentPanel@th105@@QAEXPAVCDesignBase@@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z"
 rel32_targets = [
   "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
 ]
 
 [[units.cross-v106a-battle-info-record-core.functions]]
 address = "0x00471BE0"
-symbol_base = "?attach_story_fighter@StoryInfoRecord80@th105@@QAEXPAVCharacter@2@@Z"
+symbol_base = "?attach_story_fighter@StoryOpponentPanel@th105@@QAEXPAVCharacter@2@@Z"
 rel32_targets = [
-  "?bind_story_values_471a80@StoryInfoRecord80@th105@@QAEXXZ=0x00471A80",
+  "?bind_gauge_values@StoryOpponentPanel@th105@@QAEXXZ=0x00471A80",
 ]
 
 [units.cross-v106a-info-manager-runtime-core]
@@ -9747,16 +9747,16 @@ address = "0x00471C90"
 symbol_base = "?update_info@CInfoManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?update_runtime@PlayerInfoPanel@th105@@QAEXXZ=0x0046FF30",
-  "?update_story@StoryInfoRecord80@th105@@QAEXXZ=0x00471930",
+  "?update_story@StoryOpponentPanel@th105@@QAEXXZ=0x00471930",
   "?update@ComboCounter@th105@@QAEXXZ=0x0046AC30",
   "?update@SpellCardBanner@th105@@QAEXXZ=0x004327C0",
 ]
 
 [[units.cross-v106a-info-manager-runtime-core.functions]]
 address = "0x00471D00"
-symbol_base = "?bind_story_values_471d00@CInfoManagerStory@th105@@QAEXXZ"
+symbol_base = "?bind_opponent_gauge_values@CInfoManagerStory@th105@@QAEXXZ"
 rel32_targets = [
-  "?bind_story_values_471a80@StoryInfoRecord80@th105@@QAEXXZ=0x00471A80",
+  "?bind_gauge_values@StoryOpponentPanel@th105@@QAEXXZ=0x00471A80",
 ]
 
 [[units.cross-v106a-info-manager-runtime-core.functions]]
@@ -9768,7 +9768,7 @@ rel32_targets = [
   "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
   "?render@ComboCounter@th105@@QAEXXZ=0x0046A800",
   "?render_hand@PlayerInfoPanel@th105@@QAEXM@Z=0x00470710",
-  "?render@StoryInfoRecord80@th105@@QAEXM@Z=0x0044E8E0",
+  "?render@StoryOpponentPanel@th105@@QAEXM@Z=0x0044E8E0",
   "?render@SpellCardBanner@th105@@QAEXXZ=0x004325C0",
 ]
 dir32_targets = [
@@ -11566,7 +11566,7 @@ address = "0x00471EC0"
 symbol_base = "?bind_story_opponent@CInfoManagerStory@th105@@QAEXXZ"
 rel32_targets = [
   "?bind@ComboCounter@th105@@QAEXPAVComboDisplay@2@PAVCharacter@2@@Z=0x0046A620",
-  "?attach_story_fighter@StoryInfoRecord80@th105@@QAEXPAVCharacter@2@@Z=0x00471BE0",
+  "?attach_story_fighter@StoryOpponentPanel@th105@@QAEXPAVCharacter@2@@Z=0x00471BE0",
   "?bind@SpellCardBanner@th105@@QAEXPAUSpellDeck@2@E@Z=0x00432550",
 ]
 dir32_targets = [
@@ -11581,7 +11581,7 @@ rel32_targets = [
   "?bind@ComboCounter@th105@@QAEXPAVComboDisplay@2@PAVCharacter@2@@Z=0x0046A620",
   "?bind_fighter@PlayerInfoPanel@th105@@QAEXPAVCharacter@2@@Z=0x0046FA90",
   "?bind@SpellCardBanner@th105@@QAEXPAUSpellDeck@2@E@Z=0x00432550",
-  "?attach_story_fighter@StoryInfoRecord80@th105@@QAEXPAVCharacter@2@@Z=0x00471BE0",
+  "?attach_story_fighter@StoryOpponentPanel@th105@@QAEXPAVCharacter@2@@Z=0x00471BE0",
 ]
 dir32_targets = [
   "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",
@@ -18798,7 +18798,7 @@ dir32_targets = [
 
 [[units.gpt-web-battle-info-gauge-runtime.functions]]
 address = "0x00471A80"
-symbol_base = "?bind_story_values_471a80@StoryInfoRecord80@th105@@QAEXXZ"
+symbol_base = "?bind_gauge_values@StoryOpponentPanel@th105@@QAEXXZ"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
   "??3@YAXPAX@Z=0x006898EA",
@@ -25813,7 +25813,7 @@ notes = "Canonical exact 323/323 story health/gauge smoothing and timer/alpha up
 
 [[units.exact-first-story-info-update.functions]]
 address = "0x00471930"
-symbol_base = "?update_story@StoryInfoRecord80@th105@@QAEXXZ"
+symbol_base = "?update_story@StoryOpponentPanel@th105@@QAEXXZ"
 
 [units.exact-first-battle-presentation-phase]
 kind = "probe"

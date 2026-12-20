@@ -4660,3 +4660,19 @@ the deleting wrapper matched its complete 30 bytes. Both native links
 passed, with only the relocatable PE timestamp changing. Emulated normal
 binding and story-opponent replacement agreed on portraits, panel inputs,
 clock reset and the effect-manager receiver.
+
+### The story opponent panel separates countdown values from fade controls
+
+The initializer at `0x00471C10` binds upper-story design IDs 11 and 16 to
+health and trailing health. The gauge binder (`0x00471A80`) gives both
+number controls, IDs 110 and 111, a pointer to the countdown in seconds.
+The update at `0x00471930` tints and shows IDs 110 and 120 instead; it
+retains both virtual color calls and the subsequent pointer reloads.
+ID 121 is bound but has no established role in the panel. The `0x80`-byte
+`StoryOpponentPanel` is distinct from the normal player panel.
+
+Seven affected units matched 20 functions, including the 323-byte update,
+the gauge binder, and the round-resolution call. The original and native
+build agreed on all six control IDs, all four adapters and four countdown
+transitions under emulation. Both native links passed; the relocatable PE
+changed only its COFF timestamp.

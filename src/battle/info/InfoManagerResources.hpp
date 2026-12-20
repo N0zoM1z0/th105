@@ -58,35 +58,43 @@ typedef char PlayerInfoPanel_group_24_offset_must_be_0x24[
 typedef char PlayerInfoPanel_owned_effect_offset_must_be_0xd8[
     offsetof(PlayerInfoPanel, ready_glow) == 0xd8 ? 1 : -1];
 
-struct StoryInfoRecord80 {
+struct StoryOpponentPanel {
     unsigned char reserved_00[8];
-    int story_health;
-    int gauge;
-    float story_time_remaining_seconds;
-    unsigned char fade_alpha;
+    int shown_health;
+    int shown_trail;
+    float countdown_seconds;
+    unsigned char countdown_alpha;
     unsigned char reserved_15[3];
-    InfoEffectManager *story_context;
-    Character *story_fighter;
-    ::CDesignObjectBase *secondary_20;
-    ::CDesignObjectBase *group_24[1];
-    unsigned char reserved_28[0x38];
-    ::CDesignObjectBase *group_60[5];
-    ::CDesignObjectBase *group_74[3];
+    InfoEffectManager *effects;
+    Character *opponent;
+    ::CDesignObjectBase *health_bar;
+    ::CDesignObjectBase *trail_bar;
+    unsigned char unrecovered_28[0x48];
+    ::CDesignObjectBase *countdown_number;
+    ::CDesignObjectBase *secondary_countdown_number;
+    ::CDesignObjectBase *countdown_companion;
+    ::CDesignObjectBase *control_121;
 
-    void initialize_story(CDesignBase *upper,
-                                CDesignBase *lower,
-                                InfoEffectManager *context);
+    void initialize_story(CDesignBase *upper, CDesignBase *lower,
+                          InfoEffectManager *effect_manager);
     void attach_story_fighter(Character *fighter);
-    void bind_story_values_471a80();
+    void bind_gauge_values();
     void update_story();
     void render(float shift);
 };
 
-typedef char StoryInfoRecordSize[sizeof(StoryInfoRecord80) == 0x80 ? 1 : -1];
-typedef char StoryInfoRecordOffsets[
-    offsetof(StoryInfoRecord80, story_time_remaining_seconds) == 0x10 &&
-    offsetof(StoryInfoRecord80, story_fighter) == 0x1c &&
-    offsetof(StoryInfoRecord80, group_60) == 0x60 &&
-    offsetof(StoryInfoRecord80, group_74) == 0x74 ? 1 : -1];
+typedef char StoryOpponentPanelLayout[
+    sizeof(StoryOpponentPanel) == 0x80 &&
+    offsetof(StoryOpponentPanel, shown_health) == 0x08 &&
+    offsetof(StoryOpponentPanel, shown_trail) == 0x0c &&
+    offsetof(StoryOpponentPanel, countdown_seconds) == 0x10 &&
+    offsetof(StoryOpponentPanel, countdown_alpha) == 0x14 &&
+    offsetof(StoryOpponentPanel, opponent) == 0x1c &&
+    offsetof(StoryOpponentPanel, health_bar) == 0x20 &&
+    offsetof(StoryOpponentPanel, trail_bar) == 0x24 &&
+    offsetof(StoryOpponentPanel, countdown_number) == 0x70 &&
+    offsetof(StoryOpponentPanel, secondary_countdown_number) == 0x74 &&
+    offsetof(StoryOpponentPanel, countdown_companion) == 0x78 &&
+    offsetof(StoryOpponentPanel, control_121) == 0x7c ? 1 : -1];
 
 } // namespace th105

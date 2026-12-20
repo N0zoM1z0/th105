@@ -98,24 +98,24 @@ void PlayerInfoPanel::bind_fighter(Character *fighter)
         record->round_mark_3->enabled = false;
 }
 
-void StoryInfoRecord80::bind_story_values_471a80()
+void StoryOpponentPanel::bind_gauge_values()
 {
-    StoryInfoRecord80 *record = this;
-    Character *fighter = record->story_fighter;
-    record->story_health = fighter->attack_state.health;
-    record->gauge = fighter->health_bar_target;
-    CGage *primary = gauge_of(record->secondary_20);
-    float primary_span = static_cast<float>(fighter->attack_state.max_health);
-    release_value(primary);
-    primary->value_a0 = new TGageValue<int *>(&record->story_health, 0.0f, primary_span);
+    StoryOpponentPanel *panel = this;
+    Character *fighter = panel->opponent;
+    panel->shown_health = fighter->attack_state.health;
+    panel->shown_trail = fighter->health_bar_target;
+    CGage *health = gauge_of(panel->health_bar);
+    float health_span = static_cast<float>(fighter->attack_state.max_health);
+    release_value(health);
+    health->value_a0 = new TGageValue<int *>(&panel->shown_health, 0.0f, health_span);
 
-    CGage *secondary = gauge_of(record->group_24[0]);
-    float secondary_span = static_cast<float>(record->story_fighter->attack_state.max_health);
-    release_value(secondary);
-    secondary->value_a0 = new TGageValue<int *>(&record->gauge, 0.0f, secondary_span);
+    CGage *trail = gauge_of(panel->trail_bar);
+    float trail_span = static_cast<float>(panel->opponent->attack_state.max_health);
+    release_value(trail);
+    trail->value_a0 = new TGageValue<int *>(&panel->shown_trail, 0.0f, trail_span);
 
-    static_cast<CDesignNumber *>(record->group_60[4])->number_18.bind_value(&record->story_time_remaining_seconds);
-    static_cast<CDesignNumber *>(record->group_74[0])->number_18.bind_value(&record->story_time_remaining_seconds);
+    static_cast<CDesignNumber *>(panel->countdown_number)->number_18.bind_value(&panel->countdown_seconds);
+    static_cast<CDesignNumber *>(panel->secondary_countdown_number)->number_18.bind_value(&panel->countdown_seconds);
 }
 
 } // namespace th105

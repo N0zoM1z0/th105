@@ -66,30 +66,40 @@ void PlayerInfoPanel::initialize(
         static_cast<int>(object_metric_90(card_fill[1]))) / first_card_width;
 }
 
-void StoryInfoRecord80::initialize_story(
+// Object IDs in data/battle/battleUpperStory.dat.
+enum StoryUpperControlId {
+    StoryUpperHealth = 11,
+    StoryUpperTrailingHealth = 16,
+    StoryUpperCountdownNumber = 110,
+    StoryUpperSecondaryCountdownNumber = 111,
+    StoryUpperCountdownCompanion = 120,
+    StoryUpperControl121 = 121
+};
+
+void StoryOpponentPanel::initialize_story(
     CDesignBase *upper_design,
     CDesignBase *,
-    InfoEffectManager *context)
+    InfoEffectManager *effect_manager)
 {
-    story_context = context;
-    upper_design->bind_object_alt(&secondary_20, 11);
-    upper_design->bind_object_alt(&group_24[0], 16);
-    set_enabled(secondary_20);
-    set_enabled(group_24[0]);
-    upper_design->bind_object_alt(&group_60[4], 110);
-    upper_design->bind_object_alt(&group_74[0], 111);
-    upper_design->bind_object_alt(&group_74[1], 120);
-    upper_design->bind_object_alt(&group_74[2], 121);
+    effects = effect_manager;
+    upper_design->bind_object_alt(&health_bar, StoryUpperHealth);
+    upper_design->bind_object_alt(&trail_bar, StoryUpperTrailingHealth);
+    set_enabled(health_bar);
+    set_enabled(trail_bar);
+    upper_design->bind_object_alt(&countdown_number, StoryUpperCountdownNumber);
+    upper_design->bind_object_alt(&secondary_countdown_number, StoryUpperSecondaryCountdownNumber);
+    upper_design->bind_object_alt(&countdown_companion, StoryUpperCountdownCompanion);
+    upper_design->bind_object_alt(&control_121, StoryUpperControl121);
 }
 
-void StoryInfoRecord80::attach_story_fighter(Character *fighter)
+void StoryOpponentPanel::attach_story_fighter(Character *fighter)
 {
-    story_fighter = fighter;
-    bind_story_values_471a80();
-    story_time_remaining_seconds = 0.0f;
-    fade_alpha = 0;
-    group_60[4]->enabled = false;
-    group_74[1]->enabled = false;
+    opponent = fighter;
+    bind_gauge_values();
+    countdown_seconds = 0.0f;
+    countdown_alpha = 0;
+    countdown_number->enabled = false;
+    countdown_companion->enabled = false;
 }
 
 } // namespace th105

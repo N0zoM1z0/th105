@@ -59,7 +59,7 @@ void CBattleManagerStory::advance_round_resolution()
         transition_flag = 0;
 
         if (fighters[1]->consume_spell_sequence_entry() != 0) {
-            info_manager->bind_story_values_471d00();
+            info_manager->bind_opponent_gauge_values();
             enter_battle_phase(3);
             return;
         }

@@ -48,9 +48,9 @@ void CInfoManagerStory::update_info()
     ++update_ticks;
 }
 
-void CInfoManagerStory::bind_story_values_471d00()
+void CInfoManagerStory::bind_opponent_gauge_values()
 {
-    opponent_panel.bind_story_values_471a80();
+    opponent_panel.bind_gauge_values();
 }
 
 void CInfoManagerStory::render_info()

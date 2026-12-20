@@ -62,11 +62,11 @@ struct CInfoManagerStory : CInfoManagerBase {
     virtual void update_info();
     virtual void render_info();
     virtual void emit_record_effect(int effect_id, int side, int index);
-    void bind_story_values_471d00();
+    void bind_opponent_gauge_values();
     void bind_story_opponent();
 
     PlayerInfoPanel player_panel;
-    StoryInfoRecord80 opponent_panel;
+    StoryOpponentPanel opponent_panel;
 };
 
 typedef char InfoManagerStorySize[sizeof(CInfoManagerStory) == 0x610 ? 1 : -1];
