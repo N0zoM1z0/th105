@@ -24,20 +24,6 @@ struct CInfoManagerBase;
 extern CInfoManagerBase *g_info_manager;
 
 
-
-struct FighterSequenceSlot;
-
-struct FighterSequenceController {
-    unsigned unknown_00;
-    FighterSequenceSlot **slots_04;
-    unsigned slot_capacity;
-    unsigned head_0c;
-    unsigned live_count;
-
-    void grow_storage(unsigned additional_slots);
-    void enqueue_record(const FighterSequenceSlot *record);
-};
-
 typedef char Fighter_spell_owner_layout[
     sizeof(SpellDeck) == 0x68 &&
     offsetof(Character, spell_deck) == 0x4f0 &&

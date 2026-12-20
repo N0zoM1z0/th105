@@ -27,20 +27,17 @@ void Character::dispatch_indexed_sequence_window(
     if (hand_count == 0)
         return;
 
-    FighterSequenceDeque &sequence =
-        *reinterpret_cast<FighterSequenceDeque *>(&hand);
-    FighterSequenceDeque::iterator iterator =
-        sequence.begin() + relative_index;
+    FighterSequenceDeque::iterator iterator = hand.begin() + relative_index;
 
-    int category = static_cast<unsigned short>((*iterator).field_02);
-    category -= weather == WEATHER_CLOUDY ? 1 : 0;
+    int required_cards = static_cast<unsigned short>((*iterator).card_cost);
+    required_cards -= weather == WEATHER_CLOUDY ? 1 : 0;
 
     signed char erase_count;
-    if (category < 1) {
+    if (required_cards < 1) {
         erase_count = 1;
     } else {
         erase_count = static_cast<signed char>(
-            (*iterator).field_02 - (weather == WEATHER_CLOUDY ? 1 : 0));
+            (*iterator).card_cost - (weather == WEATHER_CLOUDY ? 1 : 0));
     }
 
     if ((*iterator).record_id_00 >= 200) {
@@ -51,9 +48,9 @@ void Character::dispatch_indexed_sequence_window(
         ->show_spell_card((*iterator).record_id_00, source_token);
 
     for (signed char erased = 0;
-         erased < erase_count && iterator != sequence.end();
+         erased < erase_count && iterator != hand.end();
          ++erased) {
-        iterator = sequence.erase(iterator);
+        iterator = hand.erase(iterator);
     }
 
     hand_count = static_cast<signed char>(hand.size());

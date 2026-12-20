@@ -55,8 +55,10 @@ update ticks, panels, and borrowed fighter portraits. The story opponent
 panel now names its two health gauges and distinguishes the countdown
 value bindings from the two controls that fade. The normal HUD uses the
 fighter's typed hand and names Mountain Vapor's hidden-card controls.
-Next, fold the remaining spell-hand deque views into `Character::hand`
-and trace the front slot's card-cost word separately from the CSV payload.
+Rotation, preparation, readiness and spending now use `Character::hand`.
+Its cost word is distinct from the overloaded CSV payload. Next, replace
+raw front-card reads in roster CPU, input and control policies with the
+same typed hand, keeping the original guards and checked subscript.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

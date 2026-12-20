@@ -16,4 +16,4 @@ symbol = "??4CSprite@@QAEAAV0@ABV0@@Z"
 [[anchors]]
 address = "0x0045D830"
 size = 515
-symbol = "?erase@?$deque@USequenceRotateCard@th105@@V?$allocator@USequenceRotateCard@th105@@@std@@@std@@QAE?AV?$_Deque_iterator@USequenceRotateCard@th105@@V?$allocator@USequenceRotateCard@th105@@@std@@$00@2@V32@0@Z"
+symbol = "?erase@?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAE?AV?$_Deque_iterator@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@$00@2@V32@0@Z"

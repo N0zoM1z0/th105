@@ -4,7 +4,7 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 
 [[sources]]
 path = "src/battle/fighter/FighterSequenceRotate.cpp"
-sha256 = "f6fcffe670515df447a4780d6f13aaa5f3cf6ffabed198719f21d10f9991e07a"
+sha256 = "e01cdcdd5daa4dc764f45049df1ed9365e47fc6179b2ed06f9b21bb22aa2999e"
 
 [[sources]]
 path = "src/battle/info/InfoManagerBaseLifetime.cpp"
@@ -39,8 +39,8 @@ address = "0x0045CF50"
 size = 8
 sha256 = "51d7355ce2c8a297ef113328b2d6405d45a652055a0453c724c6d930cf512109"
 unit = "exact-first-fighter-sequence-rotate"
-symbol_base = "??1SequenceRotateCard@th105@@QAE@XZ"
-emitted_symbol = "??1SequenceRotateCard@th105@@QAE@XZ"
+symbol_base = "??1FighterSequenceSlot@th105@@QAE@XZ"
+emitted_symbol = "??1FighterSequenceSlot@th105@@QAE@XZ"
 kind = "destructor"
 
 [[anchors]]

@@ -7,11 +7,14 @@ namespace th105 {
 
 struct FighterSequenceSlot {
     short record_id_00;
-    unsigned short field_02;
+    unsigned short card_cost;
     CSprite sprite_04;
 };
 
-typedef char FighterSequenceSlot_size_must_be_0x98[
-    sizeof(FighterSequenceSlot) == 0x98 ? 1 : -1];
+typedef char FighterSequenceSlotLayout[
+    sizeof(FighterSequenceSlot) == 0x98 &&
+    offsetof(FighterSequenceSlot, record_id_00) == 0 &&
+    offsetof(FighterSequenceSlot, card_cost) == 2 &&
+    offsetof(FighterSequenceSlot, sprite_04) == 4 ? 1 : -1];
 
 } // namespace th105

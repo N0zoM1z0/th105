@@ -24,7 +24,7 @@ namespace {
 
 typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;
 typedef char FighterSequenceDeque_size[
-    sizeof(FighterSequenceDeque) == sizeof(FighterSequenceController) ? 1 : -1];
+    sizeof(FighterSequenceDeque) == 0x14 ? 1 : -1];
 typedef char FighterSelectionCount_offset[
     offsetof(Character, spell_deck) + offsetof(SpellDeck, selection_ids) +
         offsetof(ShortDeque8, live_count) == 0x534 ? 1 : -1];

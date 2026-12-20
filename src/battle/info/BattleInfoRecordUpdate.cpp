@@ -102,7 +102,7 @@ void PlayerInfoPanel::update_runtime()
     const Character *const sequence_fighter = fighter;
     if (sequence_fighter->hand_count != 0) {
         // Indexed iterator access retains the native offset-range validation.
-        visible_count = (sequence_fighter->hand.begin() + 0)->field_02;
+        visible_count = (sequence_fighter->hand.begin() + 0)->card_cost;
         if (fighter->weather == WEATHER_CLOUDY && visible_count > 1)
             --visible_count;
     }

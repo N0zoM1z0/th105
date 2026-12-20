@@ -25793,7 +25793,7 @@ dir32_targets = ["??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@"]
 rel32_targets = [
     "__invalid_parameter_noinfo=0x0068A143",
     "??0CSprite@@QAE@ABV0@@Z=0x00455160",
-    "?push_back@?$deque@USequenceRotateCard@th105@@V?$allocator@USequenceRotateCard@th105@@@std@@@std@@QAEXABUSequenceRotateCard@th105@@@Z=0x0045DBA0",
+    "?push_back@?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEXABUFighterSequenceSlot@th105@@@Z=0x0045DBA0",
 ]
 
 [units.exact-first-info-long-record-binding]
@@ -31052,8 +31052,8 @@ symbol_base = "??4CSprite@@QAEAAV0@ABV0@@Z"
 
 [[units.vc8-sequence-card-library-origin.functions]]
 address = "0x0045D830"
-symbol_base = "?erase@?$deque@USequenceRotateCard@th105@@V?$allocator@USequenceRotateCard@th105@@@std@@@std@@QAE?AV?$_Deque_iterator@USequenceRotateCard@th105@@V?$allocator@USequenceRotateCard@th105@@@std@@$00@2@V32@0@Z"
-rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??$copy_backward@V?$_Deque_iterator@USequenceRotateCard@th105@@V?$allocator@USequenceRotateCard@th105@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@USequenceRotateCard@th105@@V?$allocator@USequenceRotateCard@th105@@@std@@$00@0@V10@00@Z=0x0045D730", "??$copy@V?$_Deque_iterator@USequenceRotateCard@th105@@V?$allocator@USequenceRotateCard@th105@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@USequenceRotateCard@th105@@V?$allocator@USequenceRotateCard@th105@@@std@@$00@0@V10@00@Z=0x0045D7B0"]
+symbol_base = "?erase@?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAE?AV?$_Deque_iterator@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@$00@2@V32@0@Z"
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??$copy_backward@V?$_Deque_iterator@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@$00@0@V10@00@Z=0x0045D730", "??$copy@V?$_Deque_iterator@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@$00@0@V10@00@Z=0x0045D7B0"]
 dir32_targets = ["??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@"]
 
 [units.vc8-string-library-origin]
@@ -32426,7 +32426,7 @@ symbol_base = "??1CSpriteEx@@UAE@XZ"
 
 [[units.exact-first-fighter-sequence-rotate.functions]]
 address = "0x0045CF50"
-symbol_base = "??1SequenceRotateCard@th105@@QAE@XZ"
+symbol_base = "??1FighterSequenceSlot@th105@@QAE@XZ"
 dir32_targets = ["??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@"]
 
 [[units.cross-v106a-info-manager-base-lifetime.functions]]

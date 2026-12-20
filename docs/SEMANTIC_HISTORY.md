@@ -4699,3 +4699,24 @@ agreed on the card widths and normal, hidden, and weather-sealed hand
 states under emulation. After recompiling the five consuming translation
 units, both native links passed and the relocatable PE changed only its
 COFF timestamp.
+
+### Spell-hand rotation and spending use the same card type
+
+The 0x98-byte hand element stores the record ID, an unsigned 16-bit
+`card_cost`, and the card sprite. Preparation (`0x0045DC90`) copies the
+CSV payload into the cost word and sets skill cards to one. Readiness
+(`0x0045D1B0`) and spending (`0x0045DEB0`) apply the Cloudy discount with
+a minimum of one; the HUD uses its own highlight rule. The CSV field also
+supplies story health and profile setup, so it is not a global cost field.
+
+Rotation (`0x0045DDA0`) copies the real `FighterSequenceSlot`, removes the
+front element, and appends the copy. The duplicate rotation type and the
+unused raw controller view are gone. Seven affected units matched nine
+functions. The 8-byte slot destructor, 116-byte sprite copy, both 44-byte
+unwind sections, and the generated sprite assignment and deque erase
+witnesses matched with the current types. Both native links passed. The
+only removed map symbols belonged to the duplicate rotation type; the
+rotation now calls the existing hand `push_back`. Every retained native
+body matched after relocation normalization, CRT initializer order was
+unchanged, and the original and native hand tests agreed on affordability
+and the full-card rotation.
