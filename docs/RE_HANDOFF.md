@@ -28,10 +28,8 @@ retired; both production and the exact unit use
 ## Where to pick up
 
 The deck editor now names its filter pages, card-image dimensions and
-card-name atlas. The real font makes the old `SpellTexturePool` /
-`CompositeTextureUploadState` scaffold a retirement candidate. It is not in
-the game link, but `CompositeTextGlyph.cpp` still emits three checked SDK
-string witnesses; preserve that instantiation and replay its origin rule.
+card-name atlas. The old spell texture scaffold is retired; the three SDK
+string witnesses rebuild from `src/library/Vc8CStringCompareOrigin.cpp`.
 For story cards, follow `SpellCardRecord+0x3C` through `Character+0x650`
 into the countdown at `+0x64C` and the HUD.
 

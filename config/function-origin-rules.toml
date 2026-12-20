@@ -937,7 +937,7 @@ origin = "compiler_generated"
 subsystem = "assets"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The pinned VC8 SP1 explicit string::compare instantiation in src/assets/CompositeTextGlyph.cpp reproduces three checked-string COMDATs."
+evidence = "The pinned VC8 SP1 explicit string::compare instantiation in src/library/Vc8CStringCompareOrigin.cpp reproduces three checked-string COMDATs."
 
 [[rules]]
 id = "vc8-c-string-equality-operator-106a"

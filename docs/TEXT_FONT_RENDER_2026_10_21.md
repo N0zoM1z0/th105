@@ -54,8 +54,8 @@ new origin or exact credit.
 
 ## Rejected retained assumptions and bounded layout
 
-The retained `CompositeTextureText.cpp` omits both output parameters and treats
-all 81..FE as double-byte leads. It is not selected as the new font provider.
+The old composite-text scaffold (now removed) omitted both output parameters
+and treated all 81..FE as double-byte leads. It was not the font provider.
 Raw begin 291 bytes/83 instructions and end 168/49 close independently, with
 native list front/pop cleanup. Their accesses establish a checked native color
 list at 15C, its sentinel at 160 and count 164. Glyph 411D3F and color/reset code

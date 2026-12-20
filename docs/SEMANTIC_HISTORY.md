@@ -4160,3 +4160,13 @@ the three renamed globals retained their code references and the font kept its
 CRT initializer slot. In Wine, the original and rebuilt Reimu deck editors
 matched the filter labels, selected art and description, and the interiors of
 the 20 deck cards on all five pages. Evidence: `build/semantic/spell-card-image-smoke/`.
+
+### The obsolete spell texture scaffold is retired
+
+The six old `SpellTexturePool` and composite-text files did not provide any
+accepted or production body. The game uses `TitleResourceManager` and
+`TextFontOwner194`. The scaffold's only live build input was an explicit VC8
+`std::string::compare(const char *)` instantiation. Moved that instantiation
+to `src/library/Vc8CStringCompareOrigin.cpp` and replayed the origin rule:
+the same three target fingerprints (`0x00405560`, `0x00405C00`, `0x00412950`)
+passed. No production or exact unit depended on the removed files.
