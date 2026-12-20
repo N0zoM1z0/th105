@@ -1,3 +1,5 @@
+#include "battle/animation/AttackObject.hpp"
+
 #include <math.h>
 #include <vector>
 #include <stddef.h>
@@ -8,37 +10,6 @@ float __cdecl lookup_orientation_sine(int angle);
 float __cdecl lookup_orientation_cosine(int angle);
 
 namespace {
-
-struct LocalAabb {
-    int left;
-    int top;
-    int right;
-    int bottom;
-};
-
-struct ShapeWords {
-    int x0;
-    int y0;
-    int x1;
-    int y1;
-};
-
-struct OrientedRecord {
-    LocalAabb box;
-    short angle_10;
-    short pivot_x_12;
-    short pivot_y_14;
-};
-
-struct FrameGeometry {
-    unsigned char unknown_00[0x4c];
-    unsigned flags_4c;
-    unsigned char unknown_50[4];
-    LocalAabb *primary;
-    std::vector<LocalAabb> group_b;
-    std::vector<LocalAabb> group_a;
-    std::vector<ShapeWords *> group_a_descriptors;
-};
 
 struct CollisionGeometryObject {
     unsigned char unknown_000[0xec];
@@ -54,7 +25,7 @@ struct CollisionGeometryObject {
     unsigned char unknown_130[0x0c];
     unsigned short current_action;
     unsigned char unknown_13e[0x1a];
-    FrameGeometry *collision_frame;
+    PatRecord88 *collision_frame;
     void *sequence_block;
     unsigned char unknown_160[0x14];
     unsigned short health;
@@ -62,12 +33,12 @@ struct CollisionGeometryObject {
     unsigned collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x0f];
-    OrientedRecord *extension_194;
+    AttackBounds *bounds;
     short prepared_health;
     unsigned prepared_collision_result;
     unsigned char prepared_remaining_hits;
     unsigned short prepared_1a2;
-    FrameGeometry *prepared_frame;
+    PatRecord88 *prepared_frame;
     void *prepared_sequence;
     short prepared_action;
     signed char prepared_facing;
@@ -85,17 +56,21 @@ struct CollisionGeometryObject {
     void transform_box_from_local_frame(LocalAabb *record, LocalAabb *out_box);
     void transform_box_from_local_frame_flipped_y(LocalAabb *record, LocalAabb *out_box);
     void build_oriented_box_and_descriptor(
-        int *record, short angle, short pivot_x, short pivot_y,
-        int *out_box, int *out_descriptor);
+        const LocalAabb *record, short angle, short pivot_x, short pivot_y,
+        LocalAabb *out_box, ShapeWords *out_descriptor);
 };
 
-typedef char FrameGeometry_size[sizeof(FrameGeometry) == 0x88 ? 1 : -1];
-typedef char FrameGeometry_group_b_offset[
-    offsetof(FrameGeometry, group_b) == 0x58 ? 1 : -1];
-typedef char FrameGeometry_group_a_offset[
-    offsetof(FrameGeometry, group_a) == 0x68 ? 1 : -1];
-typedef char FrameGeometry_descriptors_offset[
-    offsetof(FrameGeometry, group_a_descriptors) == 0x78 ? 1 : -1];
+typedef char CollisionFrameGeometryLayout[
+    offsetof(PatRecord88, flags_4c) == 0x4c &&
+    offsetof(PatRecord88, primary_collision_box) == 0x54 &&
+    offsetof(PatRecord88, group_b_collision_boxes) == 0x58 &&
+    offsetof(PatRecord88, group_a_collision_boxes) == 0x68 &&
+    offsetof(PatRecord88, group_a_descriptors) == 0x78 ? 1 : -1];
+typedef char CollisionBoundsGeometryLayout[
+    offsetof(AttackBounds, box) == 0 &&
+    offsetof(AttackBounds, angle) == 0x10 &&
+    offsetof(AttackBounds, pivot_x) == 0x12 &&
+    offsetof(AttackBounds, pivot_y) == 0x14 ? 1 : -1];
 typedef char CollisionGeometryObject_size[
     sizeof(CollisionGeometryObject) == 0x330 ? 1 : -1];
 typedef char CollisionGeometryObject_frame_offset[
@@ -161,103 +136,103 @@ void CollisionGeometryObject::transform_box_from_local_frame_flipped_y(
 }
 
 void CollisionGeometryObject::build_oriented_box_and_descriptor(
-    int *record,
+    const LocalAabb *record,
     short angle,
     short pivot_x,
     short pivot_y,
-    int *out_box,
-    int *out_descriptor)
+    LocalAabb *out_box,
+    ShapeWords *out_descriptor)
 {
     float cosine = lookup_orientation_cosine(angle);
     float sine = lookup_orientation_sine(angle);
 
     if (sine >= 0.0f) {
         if (cosine >= 0.0f) {
-            out_box[0] =
-                static_cast<int>((record[0] - pivot_x) * cosine) -
-                static_cast<int>((record[3] - pivot_y) * sine) + pivot_x;
-            out_box[1] =
-                static_cast<int>((record[0] - pivot_x) * sine) +
-                static_cast<int>((record[3] - pivot_y) * cosine) + pivot_y;
-            out_box[2] =
-                static_cast<int>((record[2] - pivot_x) * cosine) -
-                static_cast<int>((record[1] - pivot_y) * sine) + pivot_x;
-            out_box[3] =
-                static_cast<int>((record[2] - pivot_x) * sine) +
-                static_cast<int>((record[1] - pivot_y) * cosine) + pivot_y;
-            out_descriptor[0] =
-                static_cast<int>((record[3] - record[1]) * sine);
-            out_descriptor[1] =
-                -static_cast<int>((record[3] - record[1]) * cosine);
-            out_descriptor[2] =
-                static_cast<int>((record[2] - record[0]) * cosine);
-            out_descriptor[3] =
-                static_cast<int>((record[2] - record[0]) * sine);
+            out_box->left =
+                static_cast<int>((record->left - pivot_x) * cosine) -
+                static_cast<int>((record->bottom - pivot_y) * sine) + pivot_x;
+            out_box->top =
+                static_cast<int>((record->left - pivot_x) * sine) +
+                static_cast<int>((record->bottom - pivot_y) * cosine) + pivot_y;
+            out_box->right =
+                static_cast<int>((record->right - pivot_x) * cosine) -
+                static_cast<int>((record->top - pivot_y) * sine) + pivot_x;
+            out_box->bottom =
+                static_cast<int>((record->right - pivot_x) * sine) +
+                static_cast<int>((record->top - pivot_y) * cosine) + pivot_y;
+            out_descriptor->x0 =
+                static_cast<int>((record->bottom - record->top) * sine);
+            out_descriptor->y0 =
+                -static_cast<int>((record->bottom - record->top) * cosine);
+            out_descriptor->x1 =
+                static_cast<int>((record->right - record->left) * cosine);
+            out_descriptor->y1 =
+                static_cast<int>((record->right - record->left) * sine);
         } else {
-            out_box[0] =
-                static_cast<int>((record[2] - pivot_x) * cosine) -
-                static_cast<int>((record[3] - pivot_y) * sine) + pivot_x;
-            out_box[1] =
-                static_cast<int>((record[2] - pivot_x) * sine) +
-                static_cast<int>((record[3] - pivot_y) * cosine) + pivot_y;
-            out_box[2] =
-                static_cast<int>((record[0] - pivot_x) * cosine) -
-                static_cast<int>((record[1] - pivot_y) * sine) + pivot_x;
-            out_box[3] =
-                static_cast<int>((record[0] - pivot_x) * sine) +
-                static_cast<int>((record[1] - pivot_y) * cosine) + pivot_y;
-            out_descriptor[0] =
-                -static_cast<int>((record[2] - record[0]) * cosine);
-            out_descriptor[1] =
-                -static_cast<int>((record[2] - record[0]) * sine);
-            out_descriptor[2] =
-                static_cast<int>((record[3] - record[1]) * sine);
-            out_descriptor[3] =
-                -static_cast<int>((record[3] - record[1]) * cosine);
+            out_box->left =
+                static_cast<int>((record->right - pivot_x) * cosine) -
+                static_cast<int>((record->bottom - pivot_y) * sine) + pivot_x;
+            out_box->top =
+                static_cast<int>((record->right - pivot_x) * sine) +
+                static_cast<int>((record->bottom - pivot_y) * cosine) + pivot_y;
+            out_box->right =
+                static_cast<int>((record->left - pivot_x) * cosine) -
+                static_cast<int>((record->top - pivot_y) * sine) + pivot_x;
+            out_box->bottom =
+                static_cast<int>((record->left - pivot_x) * sine) +
+                static_cast<int>((record->top - pivot_y) * cosine) + pivot_y;
+            out_descriptor->x0 =
+                -static_cast<int>((record->right - record->left) * cosine);
+            out_descriptor->y0 =
+                -static_cast<int>((record->right - record->left) * sine);
+            out_descriptor->x1 =
+                static_cast<int>((record->bottom - record->top) * sine);
+            out_descriptor->y1 =
+                -static_cast<int>((record->bottom - record->top) * cosine);
         }
     } else {
         if (cosine >= 0.0f) {
-            out_box[0] =
-                static_cast<int>((record[0] - pivot_x) * cosine) -
-                static_cast<int>((record[1] - pivot_y) * sine) + pivot_x;
-            out_box[1] =
-                static_cast<int>((record[0] - pivot_x) * sine) +
-                static_cast<int>((record[1] - pivot_y) * cosine) + pivot_y;
-            out_box[2] =
-                static_cast<int>((record[2] - pivot_x) * cosine) -
-                static_cast<int>((record[3] - pivot_y) * sine) + pivot_x;
-            out_box[3] =
-                static_cast<int>((record[2] - pivot_x) * sine) +
-                static_cast<int>((record[3] - pivot_y) * cosine) + pivot_y;
-            out_descriptor[0] =
-                static_cast<int>((record[2] - record[0]) * cosine);
-            out_descriptor[1] =
-                static_cast<int>((record[2] - record[0]) * sine);
-            out_descriptor[2] =
-                -static_cast<int>((record[3] - record[1]) * sine);
-            out_descriptor[3] =
-                static_cast<int>((record[3] - record[1]) * cosine);
+            out_box->left =
+                static_cast<int>((record->left - pivot_x) * cosine) -
+                static_cast<int>((record->top - pivot_y) * sine) + pivot_x;
+            out_box->top =
+                static_cast<int>((record->left - pivot_x) * sine) +
+                static_cast<int>((record->top - pivot_y) * cosine) + pivot_y;
+            out_box->right =
+                static_cast<int>((record->right - pivot_x) * cosine) -
+                static_cast<int>((record->bottom - pivot_y) * sine) + pivot_x;
+            out_box->bottom =
+                static_cast<int>((record->right - pivot_x) * sine) +
+                static_cast<int>((record->bottom - pivot_y) * cosine) + pivot_y;
+            out_descriptor->x0 =
+                static_cast<int>((record->right - record->left) * cosine);
+            out_descriptor->y0 =
+                static_cast<int>((record->right - record->left) * sine);
+            out_descriptor->x1 =
+                -static_cast<int>((record->bottom - record->top) * sine);
+            out_descriptor->y1 =
+                static_cast<int>((record->bottom - record->top) * cosine);
         } else {
-            out_box[0] =
-                static_cast<int>((record[2] - pivot_x) * cosine) -
-                static_cast<int>((record[1] - pivot_y) * sine) + pivot_x;
-            out_box[1] =
-                static_cast<int>((record[2] - pivot_x) * sine) +
-                static_cast<int>((record[1] - pivot_y) * cosine) + pivot_y;
-            out_box[2] =
-                static_cast<int>((record[0] - pivot_x) * cosine) -
-                static_cast<int>((record[3] - pivot_y) * sine) + pivot_x;
-            out_box[3] =
-                static_cast<int>((record[0] - pivot_x) * sine) +
-                static_cast<int>((record[3] - pivot_y) * cosine) + pivot_y;
-            out_descriptor[0] =
-                -static_cast<int>((record[3] - record[1]) * sine);
-            out_descriptor[1] =
-                static_cast<int>((record[3] - record[1]) * cosine);
-            out_descriptor[2] =
-                -static_cast<int>((record[2] - record[0]) * cosine);
-            out_descriptor[3] =
-                -static_cast<int>((record[2] - record[0]) * sine);
+            out_box->left =
+                static_cast<int>((record->right - pivot_x) * cosine) -
+                static_cast<int>((record->top - pivot_y) * sine) + pivot_x;
+            out_box->top =
+                static_cast<int>((record->right - pivot_x) * sine) +
+                static_cast<int>((record->top - pivot_y) * cosine) + pivot_y;
+            out_box->right =
+                static_cast<int>((record->left - pivot_x) * cosine) -
+                static_cast<int>((record->bottom - pivot_y) * sine) + pivot_x;
+            out_box->bottom =
+                static_cast<int>((record->left - pivot_x) * sine) +
+                static_cast<int>((record->bottom - pivot_y) * cosine) + pivot_y;
+            out_descriptor->x0 =
+                -static_cast<int>((record->bottom - record->top) * sine);
+            out_descriptor->y0 =
+                static_cast<int>((record->bottom - record->top) * cosine);
+            out_descriptor->x1 =
+                -static_cast<int>((record->right - record->left) * cosine);
+            out_descriptor->y1 =
+                -static_cast<int>((record->right - record->left) * sine);
         }
     }
 }
@@ -284,9 +259,9 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
     if (self->prepared_frame != self->collision_frame) {
         self->prepared_frame = self->collision_frame;
         self->attack_box_count =
-            static_cast<signed char>(self->collision_frame->group_a.size());
+            static_cast<signed char>(self->collision_frame->group_a_collision_boxes.size());
         self->hurt_box_count =
-            static_cast<signed char>(self->collision_frame->group_b.size());
+            static_cast<signed char>(self->collision_frame->group_b_collision_boxes.size());
 
         for (int i = 0; i < self->attack_box_count; ++i) {
             if (self->collision_frame->group_a_descriptors[i] == 0 &&
@@ -311,11 +286,11 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
     ShapeWords local_shape;
     int index;
     for (index = 0;
-         index < static_cast<int>(self->collision_frame->group_a.size());
+         index < static_cast<int>(self->collision_frame->group_a_collision_boxes.size());
          ++index) {
         if (self->collision_frame->group_a_descriptors[index] != 0) {
             self->transform_box_from_local_frame_flipped_y(
-                &self->collision_frame->group_a.at(index),
+                &self->collision_frame->group_a_collision_boxes.at(index),
                 &self->attack_boxes[index]);
             if (self->facing > 0) {
                 *self->attack_box_shape_ptrs[index] =
@@ -332,13 +307,12 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
             }
         } else if ((self->collision_frame->flags_4c & 0x400000) != 0) {
             self->build_oriented_box_and_descriptor(
-                reinterpret_cast<int *>(
-                    &self->collision_frame->group_a.at(index)),
+                &self->collision_frame->group_a_collision_boxes.at(index),
                 static_cast<short>(self->rotation_z),
                 static_cast<short>(self->center_x),
                 -static_cast<short>(self->center_y),
-                reinterpret_cast<int *>(&local_box),
-                reinterpret_cast<int *>(&local_shape));
+                &local_box,
+                &local_shape);
             self->transform_box_from_local_frame_flipped_y(
                 &local_box,
                 &self->attack_boxes[index]);
@@ -352,23 +326,22 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
             }
         } else {
             self->transform_box_from_local_frame(
-                &self->collision_frame->group_a.at(index),
+                &self->collision_frame->group_a_collision_boxes.at(index),
                 &self->attack_boxes[index]);
         }
     }
 
     if ((self->collision_frame->flags_4c & 0x800000) != 0) {
         for (index = 0;
-             index < static_cast<int>(self->collision_frame->group_b.size());
+             index < static_cast<int>(self->collision_frame->group_b_collision_boxes.size());
              ++index) {
             self->build_oriented_box_and_descriptor(
-                reinterpret_cast<int *>(
-                    &self->collision_frame->group_b.at(index)),
+                &self->collision_frame->group_b_collision_boxes.at(index),
                 static_cast<short>(self->rotation_z),
                 static_cast<short>(self->center_x),
                 -static_cast<short>(self->center_y),
-                reinterpret_cast<int *>(&local_box),
-                reinterpret_cast<int *>(&local_shape));
+                &local_box,
+                &local_shape);
             self->transform_box_from_local_frame_flipped_y(
                 &local_box,
                 &self->hurt_boxes[index]);
@@ -387,28 +360,28 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
         }
     } else {
         for (index = 0;
-             index < static_cast<int>(self->collision_frame->group_b.size());
+             index < static_cast<int>(self->collision_frame->group_b_collision_boxes.size());
              ++index) {
             self->transform_box_from_local_frame(
-                &self->collision_frame->group_b.at(index),
+                &self->collision_frame->group_b_collision_boxes.at(index),
                 &self->hurt_boxes[index]);
         }
     }
 
-    if (self->extension_194 != 0) {
+    if (self->bounds != 0) {
         signed char a_count = static_cast<signed char>(
-            self->collision_frame->group_a.size());
+            self->collision_frame->group_a_collision_boxes.size());
         self->attack_box_count = static_cast<signed char>(a_count + 1);
-        if (self->extension_194->angle_10 != 0) {
+        if (self->bounds->angle != 0) {
             self->attack_box_shape_ptrs[a_count] =
                 &self->attack_box_shapes[a_count];
             self->build_oriented_box_and_descriptor(
-                reinterpret_cast<int *>(self->extension_194),
-                self->extension_194->angle_10,
-                self->extension_194->pivot_x_12,
-                self->extension_194->pivot_y_14,
-                reinterpret_cast<int *>(&local_box),
-                reinterpret_cast<int *>(&local_shape));
+                &self->bounds->box,
+                self->bounds->angle,
+                self->bounds->pivot_x,
+                self->bounds->pivot_y,
+                &local_box,
+                &local_shape);
             self->transform_box_from_local_frame_flipped_y(
                 &local_box,
                 &self->attack_boxes[a_count]);
@@ -423,11 +396,11 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
         } else {
             self->attack_box_shape_ptrs[a_count] = 0;
             self->transform_box_from_local_frame(
-                &self->extension_194->box,
+                &self->bounds->box,
                 &self->attack_boxes[a_count]);
         }
         if ((self->collision_frame->flags_4c & 0x1000000) != 0) {
-            int b_count = static_cast<int>(self->collision_frame->group_b.size());
+            int b_count = static_cast<int>(self->collision_frame->group_b_collision_boxes.size());
             self->hurt_box_count = static_cast<signed char>(a_count + 1);
             self->hurt_boxes[b_count] = self->attack_boxes[a_count];
             self->hurt_box_shape_ptrs[b_count] =
@@ -435,10 +408,10 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
         }
     }
 
-    if (self->collision_frame->primary != 0) {
+    if (self->collision_frame->primary_collision_box != 0) {
         self->collision_box_ptr = &self->collision_box;
         self->transform_box_from_local_frame(
-            self->collision_frame->primary,
+            self->collision_frame->primary_collision_box,
             self->collision_box_ptr);
     } else {
         self->collision_box_ptr = 0;

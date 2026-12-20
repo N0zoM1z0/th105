@@ -3605,3 +3605,23 @@ bodies matched the previous build after address normalization. The rebuilt
 Wine run traversed Logo, Opening, Title, scenario selection, Loading and
 Battle, then exited normally. Evidence is under
 `build/semantic/scene-factory-owner/`.
+
+### Collision preparation uses the actual frame and shape records
+
+The preparation at `0x0045C500` now follows `PatRecord88` to its checked
+box vectors and uses the `AttackBounds` extra box directly. Its rotation
+helper at `0x0045BA70` takes a `LocalAabb` and writes a box plus two
+edge vectors in `ShapeWords`, without casts to `int *`.
+
+The 2,156-byte body on `AttackObject` differed in one byte: at `0x0045C7C3`
+VC8 encodes the descriptor read with ECX
+as the SIB base and EBX as the index instead of EBX and ECX. Both are
+unscaled. Naming the source descriptor or destination slot did not
+change that instruction, and a local alias for `attack_state` grew the
+stack frame. Keep the receiver view while using the actual records.
+
+Both affected units matched all four bodies. Both native links and the
+audits passed, and all 6,806 native bodies matched after address
+normalization. The rebuilt Komachi vs. Alice replay matched the original
+on all 318,292 values across 6,121 frames. Evidence is under
+`build/semantic/collision-geometry-owner/`.

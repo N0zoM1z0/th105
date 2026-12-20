@@ -69,8 +69,10 @@ compile log, and link log in `build/game-link/application/`. See
     loaders and the background constructors now use the real value return.
     `PatGroupDequeReadView` remains local to its two checked reads after
     append; the stock `back()` reverses the two loads in VC8 COFF.
-  - `prepare_collision_geometry_from_frame` is still on its view (see its
-    history entry). The two BGM stream views are separate folds.
+  - Collision preparation uses the real frame, bounds and shape types.
+    Moving the receiver onto `AttackObject` still swaps the SIB operands
+    at `0x0045C7C3`; the receiver view stays for exact comparison.
+    The two BGM stream views are separate folds.
   - Then the translation-unit merge (see the index's file layout note).
 
 - **Runtime:** every mode has been played, including a story ending and
