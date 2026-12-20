@@ -197,8 +197,8 @@ void Character::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, reinterpret_cast<unsigned char *>(&frame) +
                              offsetof(PatRecord88, action_offset), 2);
             read_file_buffer(file.reader, &frame.owner_flag_bits, 1);
-            read_file_buffer(file.reader, &frame.flags_4c, 4);
-            read_file_buffer(file.reader, &frame.flags_50, 4);
+            read_file_buffer(file.reader, &frame.state_flags, 4);
+            read_file_buffer(file.reader, &frame.attack_flags, 4);
             signed char count;
             read_file_buffer(file.reader, &count, 1);
             if (count != 0) {
@@ -224,7 +224,7 @@ void Character::load_pat_data_and_palette_resources()
                     read_file_buffer(file.reader, frame.attack_box_descriptors[index], 16);
                 }
             }
-            if ((frame.flags_4c & PatCopyAttackBoxesToHurtBoxes) != 0)
+            if ((frame.state_flags & PatCopyAttackBoxesToHurtBoxes) != 0)
                 frame.local_hurt_boxes = frame.local_attack_boxes;
         }
     }

@@ -64,12 +64,36 @@ typedef char FrameData_last_word_offset[offsetof(FrameData, texture_height_bits)
 typedef char FrameData_tag_offset[offsetof(FrameData, tag) == 0x14 ? 1 : -1];
 typedef char FrameData_payload_offset[offsetof(FrameData, optional_mode_payload) == 0x18 ? 1 : -1];
 
-// Geometry controls in PatRecord88::flags_4c. A supplied attack descriptor
+// Geometry controls in PatRecord88::state_flags. A supplied attack descriptor
 // takes precedence over rotation from the object's angle and pivot.
 enum PatFrameGeometryFlags {
     PatRotateLocalAttackBoxes = 0x00400000,
     PatRotateLocalHurtBoxes = 0x00800000,
     PatCopyAttackBoxesToHurtBoxes = 0x01000000,
+};
+
+// State of the frame's actor, interpreted by the relevant collision pass.
+// Bit 0x40 makes a fighter eligible for a counter hit; on an object it
+// selects attack-box damage instead of an ordinary projectile clash.
+enum PatFrameStateFlags {
+    PatCounterHitWindow = 0x00000040,
+    PatObjectDamageTarget = 0x00000040,
+    PatGrazing = 0x00000400,
+    PatThrowImmuneMask = 0x00001800,
+    PatMeleeImmune = 0x00002000,
+    PatProjectileImmune = 0x00004000,
+    PatObjectReflector = 0x00080000,
+};
+
+enum PatAttackFlags {
+    PatThrowUsesBodyBox = 0x00000080,
+    PatUnreflectable = 0x00020000,
+    PatBypassProjectileImmunity = 0x00040000,
+    PatCanHitOwnSide = 0x00100000,
+    PatProjectileBit = 22,
+    PatProjectile = 1 << PatProjectileBit,
+    PatUngrazeable = 0x00800000,
+    PatGrazeCostsSpirit = 0x01000000,
 };
 
 class PatRecord88 : public FrameData {
@@ -102,8 +126,8 @@ public:
     signed char action_offset;
     unsigned char owner_flag_bits;
     // +0x4A..+0x4B are natural alignment padding and are not copy members.
-    unsigned flags_4c;
-    unsigned flags_50;
+    unsigned state_flags;
+    unsigned attack_flags;
     // Collision preparation interprets these raw records as boxes/descriptors.
     LocalAabb *primary_collision_box;
     std::vector<LocalAabb> local_hurt_boxes;

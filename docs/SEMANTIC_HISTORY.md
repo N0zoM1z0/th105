@@ -5041,3 +5041,26 @@ Both native links passed with identical normalized bodies and matching
 call/jump targets in the affected roots. Original/native emulation agreed
 on 24 preparations, including both facings, cached frames, explicit
 rotation descriptors and shared extra bounds.
+
+### PAT state and attack masks distinguish graze, reflection and damage
+
+The loader stores actor state at `PatRecord88+0x4C` and attack properties
+at `+0x50`. Projectile and melee attacks take different immunity gates;
+throws test the primary body box. `try_graze_attack` (`0x0046C7F0`) checks
+grazing state or timer, rejects ungrazable attacks, and conditionally
+spends four spirit before recording a graze.
+
+The prepared reflector bit takes the hurt-box overlap path in
+`try_reflect_object` (`0x0046C9E0`). A successful reflection reverses
+facing and copies attack attribution and opponent, not the object owner.
+`try_damage_object` (`0x0046C930`) instead tests attack boxes against hurt
+boxes when the target's state has bit `0x40`; that bit is a counter-hit
+window when read on a fighter. Damage targets and reflectors are excluded
+from ordinary projectile clashes. Attack bit `0x100000` allows same-side
+interactions.
+
+Eighteen units matched 26 authored functions, including the full 476-byte
+outcome dispatch with all seven destinations. The PAT loader EH matched.
+Both native links passed; 173 call/jump edges agreed across ten roots.
+Original/native emulation matched thirteen graze and reflection cases,
+including spirit limits, the weather-specific delay, and reflection gates.

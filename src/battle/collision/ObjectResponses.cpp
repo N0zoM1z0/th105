@@ -2,11 +2,11 @@
 
 namespace th105 {
 
-bool CBattleManagerBase::try_group_a_vs_group_b_interaction(
+bool CBattleManagerBase::try_damage_object(
     ::AttackObject *source,
     ::AttackObject *other)
 {
-    if ((other->attack_state.collision_frame->flags_4c & 0x40) == 0) {
+    if ((other->attack_state.collision_frame->state_flags & PatObjectDamageTarget) == 0) {
         return false;
     }
     if (!test_group_a_against_group_b(source, other)) {
@@ -25,14 +25,14 @@ bool CBattleManagerBase::try_group_a_vs_group_b_interaction(
     return true;
 }
 
-bool CBattleManagerBase::try_group_b_pair_response(
+bool CBattleManagerBase::try_reflect_object(
     ::AttackObject *source,
     ::AttackObject *other)
 {
-    if ((source->attack_state.prepared_frame->flags_4c & 0x80000) == 0) {
+    if ((source->attack_state.prepared_frame->state_flags & PatObjectReflector) == 0) {
         return false;
     }
-    if ((other->attack_state.collision_frame->flags_50 & 0x20000) != 0) {
+    if ((other->attack_state.collision_frame->attack_flags & PatUnreflectable) != 0) {
         return false;
     }
     if (other->attack_state.flag_031 != 0) {

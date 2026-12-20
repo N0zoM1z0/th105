@@ -23,10 +23,10 @@ void CBattleManagerBase::resolve_general_attack_hit(
     if (fighter->threshold_scale_4c4 != 0.0f) {
         double increment;
         unsigned current_flags;
-        if ((candidate->attack_state.prepared_frame->flags_50 & 0x20) != 0) {
+        if ((candidate->attack_state.prepared_frame->attack_flags & 0x20) != 0) {
             increment = static_cast<float>(frame->threshold_increment);
         } else {
-            current_flags = fighter->attack_state.collision_frame->flags_4c;
+            current_flags = fighter->attack_state.collision_frame->state_flags;
             if ((current_flags & 0x80) != 0) {
                 goto threshold_done;
             }
@@ -55,7 +55,7 @@ threshold_done:
         fighter->reset_transform();
 
         bool boost_gate =
-            (fighter->attack_state.collision_frame->flags_4c & 0x40) != 0 ||
+            (fighter->attack_state.collision_frame->state_flags & PatCounterHitWindow) != 0 ||
             (fighter->gate_4e6 != 0 &&
              candidate->attack_state.related_object->combo_hits == 0);
         if (get_game_mode() == GAME_MODE_PRACTICE &&
@@ -63,7 +63,7 @@ threshold_done:
             candidate->attack_state.related_object->combo_hits == 0) {
             boost_gate = true;
         }
-        if ((candidate->attack_state.prepared_frame->flags_50 & 0x400) != 0 && boost_gate) {
+        if ((candidate->attack_state.prepared_frame->attack_flags & 0x400) != 0 && boost_gate) {
             boosted_path = true;
             ++action_bias;
             if (action_bias > 3) {
@@ -75,7 +75,7 @@ threshold_done:
             unsigned short action = frame->action_code;
             selected_action = action == 0x46 ? 0x47 : action;
         } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
-                   (fighter->attack_state.collision_frame->flags_4c & 4) == 0) {
+                   (fighter->attack_state.collision_frame->state_flags & 4) == 0) {
             unsigned short action = frame->alternate_action_code;
             if (action != 0) {
                 if (boosted_path) {
@@ -86,12 +86,12 @@ threshold_done:
                     selected_action = action;
                     goto action_decided;
                 }
-            } else if ((fighter->attack_state.collision_frame->flags_4c & 1) != 0) {
-                if ((candidate->attack_state.prepared_frame->flags_50 & 1) != 0)
+            } else if ((fighter->attack_state.collision_frame->state_flags & 1) != 0) {
+                if ((candidate->attack_state.prepared_frame->attack_flags & 1) != 0)
                     selected_action = static_cast<unsigned short>(action_bias + 0x38);
                 else
                     selected_action = static_cast<unsigned short>(action_bias + 0x32);
-            } else if ((fighter->attack_state.collision_frame->flags_4c & 2) != 0) {
+            } else if ((fighter->attack_state.collision_frame->state_flags & 2) != 0) {
                 selected_action = static_cast<unsigned short>(action_bias + 0x3e);
             }
         } else {

@@ -4,9 +4,9 @@ namespace th105 {
 
 namespace {
 
-unsigned frame_flags_50(const ::AttackObject *object)
+unsigned prepared_attack_flags(const ::AttackObject *object)
 {
-    return object->attack_state.prepared_frame->flags_50;
+    return object->attack_state.prepared_frame->attack_flags;
 }
 
 } // namespace
@@ -33,24 +33,24 @@ void CBattleManagerBase::resolve_attacks_on_objects()
                 for (ObjectList::iterator other = hittable_objects[other_slot].begin(),
                          other_end = hittable_objects[other_slot].end();
                      other != other_end; ++other) {
-                    if (!try_group_b_pair_response(
+                    if (!try_reflect_object(
                             (*source),
                             (*other)))
-                        try_group_a_vs_group_b_interaction(
+                        try_damage_object(
                             (*source),
                             (*other));
                 }
 
-                if ((frame_flags_50((*source)) &
-                     0x100000) != 0) {
+                if ((prepared_attack_flags((*source)) &
+                     PatCanHitOwnSide) != 0) {
                     for (ObjectList::iterator same = hittable_objects[source_slot].begin(),
                              same_end = hittable_objects[source_slot].end();
                          same != same_end; ++same) {
                         if (*source != *same) {
-                            if (!try_group_b_pair_response(
+                            if (!try_reflect_object(
                                     (*source),
                                     (*same)))
-                                try_group_a_vs_group_b_interaction(
+                                try_damage_object(
                                     (*source),
                                     (*same));
                         }

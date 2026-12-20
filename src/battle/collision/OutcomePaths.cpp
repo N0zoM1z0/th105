@@ -43,11 +43,11 @@ bool CBattleManagerBase::try_outcome_path_a(
 
     if (frame->amount_22 != 0) {
         const short before = fighter->spirit;
-        if ((candidate->attack_state.prepared_frame->flags_50 & 0x00400000) != 0) {
+        if ((candidate->attack_state.prepared_frame->attack_flags & PatProjectile) != 0) {
             fighter->spirit -= frame->amount_22;
             fighter->spirit_regen_delay = 0x3c;
         } else if (fighter->select_outcome_path_from_frame_flags(
-                       candidate->attack_state.prepared_frame->flags_50) == 5) {
+                       candidate->attack_state.prepared_frame->attack_flags) == 5) {
             fighter->spirit -=
                 static_cast<short>(candidate->attack_state.prepared_frame->amount_22) / 2;
             fighter->spirit_regen_delay = 0x3c;
@@ -103,14 +103,14 @@ bool CBattleManagerBase::try_outcome_path_b(
         }
     }
 
-    if ((candidate->attack_state.prepared_frame->flags_50 & 0x00080000) != 0 ||
+    if ((candidate->attack_state.prepared_frame->attack_flags & 0x00080000) != 0 ||
         candidate->attack_state.owner_fighter->gate_4e4 != 0) {
         apply_terminal_outcome(candidate, fighter);
         return true;
     }
     if (frame->amount_22 != 0) {
         const short before = fighter->spirit;
-        if ((candidate->attack_state.prepared_frame->flags_50 & 0x00400000) != 0) {
+        if ((candidate->attack_state.prepared_frame->attack_flags & PatProjectile) != 0) {
             fighter->spirit -= static_cast<short>(frame->amount_22) * 2;
         } else {
             fighter->spirit -= frame->amount_22;
@@ -148,7 +148,7 @@ bool CBattleManagerBase::dispatch_outcome_path(
     Character *fighter)
 {
     switch (fighter->select_outcome_path_from_frame_flags(
-        candidate->attack_state.prepared_frame->flags_50)) {
+        candidate->attack_state.prepared_frame->attack_flags)) {
     case 0:
         return false;
     case 1:

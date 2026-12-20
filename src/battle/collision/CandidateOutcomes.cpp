@@ -2,22 +2,22 @@
 
 namespace th105 {
 
-bool CBattleManagerBase::try_candidate_flag_outcome(
+bool CBattleManagerBase::try_graze_attack(
     ::AttackObject *candidate,
     Character *fighter)
 {
-    const unsigned flags = candidate->attack_state.prepared_frame->flags_50;
-    if ((flags & 0x00400000) == 0) {
+    const unsigned flags = candidate->attack_state.prepared_frame->attack_flags;
+    if ((flags & PatProjectile) == 0) {
         return false;
     }
-    if ((flags & 0x00800000) != 0) {
+    if ((flags & PatUngrazeable) != 0) {
         return false;
     }
-    if ((fighter->attack_state.collision_frame->flags_4c & 0x400) == 0 &&
+    if ((fighter->attack_state.collision_frame->state_flags & PatGrazing) == 0 &&
         fighter->graze_time == 0) {
         return false;
     }
-    if ((flags & 0x01000000) != 0) {
+    if ((flags & PatGrazeCostsSpirit) != 0) {
         if (fighter->spirit < 4) {
             return false;
         }

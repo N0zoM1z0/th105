@@ -31,7 +31,7 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
             int hurt_box_count=(*it)->attack_state.collision_frame->local_hurt_boxes.size();
             if ((*it)->attack_state.bounds!=0) {
                 ++attack_box_count;
-                if (((*it)->attack_state.collision_frame->flags_4c & PatCopyAttackBoxesToHurtBoxes)!=0)
+                if (((*it)->attack_state.collision_frame->state_flags & PatCopyAttackBoxesToHurtBoxes)!=0)
                     ++hurt_box_count;
             }
             if (attack_box_count!=0 && (*it)->attack_state.collision_result==0 && (*it)->attack_state.remaining_hits>0) {
@@ -60,7 +60,7 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
         std::list< ::AttackObject *>::iterator end=fighter_attackers[slot].end();
         for (;it!=end;++it) {
             resolve_attack_candidate_against_fighter((*it),other);
-            if (((*it)->attack_state.prepared_frame->flags_50 & 0x100000)!=0)
+            if (((*it)->attack_state.prepared_frame->attack_flags & PatCanHitOwnSide)!=0)
                 resolve_attack_candidate_against_fighter((*it),fighters[slot]);
         }
     }

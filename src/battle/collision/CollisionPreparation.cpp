@@ -61,7 +61,7 @@ struct CollisionGeometryObject {
 };
 
 typedef char CollisionFrameGeometryLayout[
-    offsetof(PatRecord88, flags_4c) == 0x4c &&
+    offsetof(PatRecord88, state_flags) == 0x4c &&
     offsetof(PatRecord88, primary_collision_box) == 0x54 &&
     offsetof(PatRecord88, local_hurt_boxes) == 0x58 &&
     offsetof(PatRecord88, local_attack_boxes) == 0x68 &&
@@ -265,7 +265,7 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
 
         for (int i = 0; i < self->attack_box_count; ++i) {
             if (self->collision_frame->attack_box_descriptors[i] == 0 &&
-                (self->collision_frame->flags_4c & PatRotateLocalAttackBoxes) == 0) {
+                (self->collision_frame->state_flags & PatRotateLocalAttackBoxes) == 0) {
                 self->attack_box_shape_ptrs[i] = 0;
             } else {
                 self->attack_box_shape_ptrs[i] =
@@ -273,7 +273,7 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
             }
         }
         for (int i = 0; i < self->hurt_box_count; ++i) {
-            if ((self->collision_frame->flags_4c & PatRotateLocalHurtBoxes) != 0) {
+            if ((self->collision_frame->state_flags & PatRotateLocalHurtBoxes) != 0) {
                 self->hurt_box_shape_ptrs[i] =
                     &self->hurt_box_shapes[i];
             } else {
@@ -305,7 +305,7 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
                 self->attack_box_shape_ptrs[index]->y1 =
                     -self->collision_frame->attack_box_descriptors[index]->y0;
             }
-        } else if ((self->collision_frame->flags_4c & PatRotateLocalAttackBoxes) != 0) {
+        } else if ((self->collision_frame->state_flags & PatRotateLocalAttackBoxes) != 0) {
             self->build_oriented_box_and_descriptor(
                 &self->collision_frame->local_attack_boxes.at(index),
                 static_cast<short>(self->rotation_z),
@@ -331,7 +331,7 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
         }
     }
 
-    if ((self->collision_frame->flags_4c & PatRotateLocalHurtBoxes) != 0) {
+    if ((self->collision_frame->state_flags & PatRotateLocalHurtBoxes) != 0) {
         for (index = 0;
              index < static_cast<int>(self->collision_frame->local_hurt_boxes.size());
              ++index) {
@@ -399,7 +399,7 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
                 &self->bounds->box,
                 &self->attack_boxes[a_count]);
         }
-        if ((self->collision_frame->flags_4c & PatCopyAttackBoxesToHurtBoxes) != 0) {
+        if ((self->collision_frame->state_flags & PatCopyAttackBoxesToHurtBoxes) != 0) {
             int b_count = static_cast<int>(self->collision_frame->local_hurt_boxes.size());
             self->hurt_box_count = static_cast<signed char>(a_count + 1);
             self->hurt_boxes[b_count] = self->attack_boxes[a_count];

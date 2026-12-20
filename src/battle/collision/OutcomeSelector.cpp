@@ -16,7 +16,7 @@ int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
         return 0;
     }
 
-    const unsigned current_flags = attack_state.collision_frame->flags_4c;
+    const unsigned current_flags = attack_state.collision_frame->state_flags;
     if ((current_flags & 0x200) != 0) {
         return 6;
     }
@@ -99,7 +99,7 @@ int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
     }
 
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) == 0 ||
-        (attack_state.collision_frame->flags_4c & 4) != 0) {
+        (attack_state.collision_frame->state_flags & 4) != 0) {
         return (frame_flags & 8) != 0 ? 5 : 0;
     }
     if (input_vertical > 0) {

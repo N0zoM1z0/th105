@@ -496,7 +496,7 @@ notes = "TH105 1.06a cross-version exact candidate-outcome helper with current-t
 
 [[units.cross-v106a-candidate-outcomes.functions]]
 address = "0x0046C7F0"
-symbol_base = "try_candidate_flag_outcome"
+symbol_base = "try_graze_attack"
 rel32_targets = [
   "Character_consume_spirit=0x0046BF30",
   "CBattleManagerBase_emit_effect_at_collision_center=0x0046B650",
@@ -526,7 +526,7 @@ notes = "All three collision response functions match exactly. The effect-center
 
 [[units.cross-v106a-object-responses.functions]]
 address = "0x0046C9E0"
-symbol_base = "try_group_b_pair_response"
+symbol_base = "try_reflect_object"
 rel32_targets = [
   "CBattleManagerBase_test_group_b_against_group_b=0x0046BCA0",
   "CBattleManagerBase_reset_collision_extents=0x0046B6C0",
@@ -534,7 +534,7 @@ rel32_targets = [
 
 [[units.cross-v106a-object-responses.functions]]
 address = "0x0046C930"
-symbol_base = "?try_group_a_vs_group_b_interaction@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z"
+symbol_base = "?try_damage_object@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z"
 rel32_targets = [
   "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
@@ -2116,7 +2116,7 @@ rel32_targets = [
   "?test_group_a_against_primary_box@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046B940",
   "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
   "?try_frame_flag_pair_outcome@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C8A0",
-  "?try_candidate_flag_outcome@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C7F0",
+  "?try_graze_attack@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C7F0",
   "?dispatch_outcome_path@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D830",
   "?resolve_general_attack_hit@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z=0x0046BF80",
 ]
@@ -11135,6 +11135,14 @@ rel32_targets = [
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
 ]
 
+[units.cross-v106a-outcome-path-a.functions.switch_payload]
+size = 476
+sha256 = "2d83b858905dc79010ac2196d9dda8a31b19a6e991526692598d4c381cb7b18d"
+alignment_hex = "8bff"
+table_offset = 448
+table_entries = 7
+jump_offset = 35
+
 [units.cross-v106a-family2-dispatch]
 kind = "probe"
 source = "src/battle/collision/ObjectAttacks.cpp"
@@ -11148,8 +11156,8 @@ address = "0x0046DB30"
 symbol_base = "resolve_attacks_on_objects"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?try_group_b_pair_response@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z=0x0046C9E0",
-  "?try_group_a_vs_group_b_interaction@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z=0x0046C930",
+  "?try_reflect_object@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z=0x0046C9E0",
+  "?try_damage_object@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z=0x0046C930",
 ]
 
 [units.cross-v106a-player-slot-color]

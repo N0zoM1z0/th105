@@ -75,7 +75,7 @@ struct CBattleManagerBase : ::Environment {
     bool try_frame_flag_pair_outcome(
         ::AttackObject *candidate,
         Character *fighter);
-    bool try_candidate_flag_outcome(
+    bool try_graze_attack(
         ::AttackObject *candidate,
         Character *fighter);
     void emit_effect_at_collision_center(short effect_code, unsigned char direction);
@@ -102,10 +102,10 @@ struct CBattleManagerBase : ::Environment {
     int test_group_a_against_group_b(
         ::AttackObject *source,
         ::AttackObject *other);
-    bool try_group_a_vs_group_b_interaction(
+    bool try_damage_object(
         ::AttackObject *source,
         ::AttackObject *other);
-    bool try_group_b_pair_response(
+    bool try_reflect_object(
         ::AttackObject *source,
         ::AttackObject *other);
     void resolve_group_b_object_clash(

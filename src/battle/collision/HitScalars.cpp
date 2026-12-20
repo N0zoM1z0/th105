@@ -23,7 +23,7 @@ float AttackObject::calculate_forwarded_quantity()
                   attack_state.skill_index]) / 10.0f) + 1.0f) * result;
     }
 
-    const unsigned flags = attack_state.collision_frame->flags_50;
+    const unsigned flags = attack_state.collision_frame->attack_flags;
     if ((flags & 0x1000) != 0) {
         result = attack_state.owner_fighter->source_modifier_4c8 * result;
     }
@@ -71,7 +71,7 @@ float AttackObject::calculate_base_hit_quantity()
                   attack_state.skill_index]) / 10.0f) + 1.0f) * result;
     }
 
-    const unsigned flags = attack_state.prepared_frame->flags_50;
+    const unsigned flags = attack_state.prepared_frame->attack_flags;
     if ((flags & 0x1000) != 0) {
         result = attack_state.owner_fighter->source_modifier_4c8 * result;
     }
