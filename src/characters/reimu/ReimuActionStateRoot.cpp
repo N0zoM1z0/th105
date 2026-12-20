@@ -16,12 +16,6 @@ __forceinline void Reimu::emit_fighter_effect_byte_direction(
         emit_effect(code, x, y, static_cast<int>(direction), trailing);
     }
 
-inline ReimuRandomReceiverView * Reimu::random_receiver_004()
-{
-        return reinterpret_cast<ReimuRandomReceiverView *>(
-            reinterpret_cast<unsigned char *>(this) + 4);
-    }
-
 void Reimu::update_slot_28()
 {
 // Shared source fragment; include only within the matching staging context.
@@ -2779,9 +2773,9 @@ reimu_action_320_advance:
                         charge_card_gauge(10);
                     { int count = 0; do {
                         parameters[0] = static_cast<float>(
-                            random_receiver_004()->selector_random_range(0, 30) + work_short_2 - 15);
+                            AnimationObjectBase::selector_random_range(0, 30) + work_short_2 - 15);
                         parameters[1] = static_cast<float>(
-                            15 - random_receiver_004()->selector_random_range(0, 5));
+                            15 - AnimationObjectBase::selector_random_range(0, 5));
                         spawn_owned_object_via_manager(800,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
@@ -2920,9 +2914,9 @@ reimu_action_320_advance:
                         charge_card_gauge(10);
                     { int count = 0; do {
                         parameters[0] = static_cast<float>(
-                            random_receiver_004()->selector_random_range(0, 30) + work_short_2 - 15);
+                            AnimationObjectBase::selector_random_range(0, 30) + work_short_2 - 15);
                         parameters[1] = static_cast<float>(
-                            15 - random_receiver_004()->selector_random_range(0, 5));
+                            15 - AnimationObjectBase::selector_random_range(0, 5));
                         spawn_owned_object_via_manager(800,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
@@ -3093,9 +3087,9 @@ reimu_action_320_advance:
                         charge_card_gauge(10);
                     { int count = 0; do {
                         parameters[0] = static_cast<float>(
-                            random_receiver_004()->selector_random_range(0, 30) + work_short_2 - 15);
+                            AnimationObjectBase::selector_random_range(0, 30) + work_short_2 - 15);
                         parameters[1] = static_cast<float>(
-                            15 - random_receiver_004()->selector_random_range(0, 5));
+                            15 - AnimationObjectBase::selector_random_range(0, 5));
                         spawn_owned_object_via_manager(800,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
@@ -3234,9 +3228,9 @@ reimu_action_320_advance:
                         charge_card_gauge(10);
                     { int count = 0; do {
                         parameters[0] = static_cast<float>(
-                            random_receiver_004()->selector_random_range(0, 30) + work_short_2 - 15);
+                            AnimationObjectBase::selector_random_range(0, 30) + work_short_2 - 15);
                         parameters[1] = static_cast<float>(
-                            15 - random_receiver_004()->selector_random_range(0, 5));
+                            15 - AnimationObjectBase::selector_random_range(0, 5));
                         spawn_owned_object_via_manager(800,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),

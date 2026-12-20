@@ -4223,3 +4223,21 @@ transition, and both parsers passed their owned EH; the filtered parser's
 compiler-generated helpers still match. Both native links passed. All 6,801
 normalized bodies matched the prior link; the end menu still calls the grant
 function at the same site and all 13 references to the draw count agree.
+
+### Reimu's random-range calls use the animation base
+
+The two range calls in each of actions 400, 401, 404 and 406 pass the
+`AnimationObjectBase` at `this+4` to `0x004351A0`. Reimu now calls that
+member directly; the drawing bounds and evaluation order are unchanged.
+The receiver view and its link alias are gone. The complete 82,924-byte
+Reimu envelope and range provider replayed, as did the Patchouli object
+update and Yukari object initializer that call the same helper.
+
+Native LTCG now passes the bounds in EDI/EAX and emits a plain return. The
+four changed native bodies were the helper and its three callers. All 11
+call sites still use their original bounds; a bounded instruction check
+matched the previous and new provider at all four observed intervals, with
+one RNG read and the right stack cleanup. In Wine, a held B shot in Reimu
+Practice matched the original's 70 sampled charged-action states, including
+sequences 4–7. The two live runs did not share a seed, so their total RNG
+advance is not a parity result. Both link audits passed.

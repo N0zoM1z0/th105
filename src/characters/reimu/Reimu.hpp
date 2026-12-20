@@ -2,10 +2,6 @@
 
 #include "characters/CharacterEx.hpp"
 
-namespace th105 {
-class ReimuRandomReceiverView;
-}
-
 // The Reimu fighter (RTTI .?AVReimu@@); its own state follows CharacterEx at +0x7A4.
 class Reimu : public th105::CharacterEx {
 public:
@@ -33,7 +29,6 @@ public:
     short word_7cc;
     unsigned char unknown_7ce[2];
     __forceinline void emit_fighter_effect_byte_direction( int code, float x, float y, unsigned char direction, int trailing);
-    th105::ReimuRandomReceiverView * random_receiver_004();
 };
 
 typedef char ReimuAllocationSize[sizeof(Reimu) == 0x7d0 ? 1 : -1];

@@ -5,16 +5,6 @@
 
 namespace th105 {
 
-// Typed receiver/peer views and prelude helper shared by the exact Reimu
-// Character +0x28 action-state root (0x00478FA0) in ReimuActionStateRoot.cpp.
-// Numeric field labels preserve unresolved meanings; never instantiate as a
-
-// The range wrapper ignores ECX, but Reimu callers supply the subobject at +4.
-class ReimuRandomReceiverView {
-public:
-    int selector_random_range(int lower, int upper);
-};
-
 // The complete VC8 object comparisons establish the float-return ABI for
 // both quantized orientation table lookups.
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);

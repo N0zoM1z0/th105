@@ -23,6 +23,10 @@ separation of `214`/`404`, and `signed char` direction on
 [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md) and
 [GIANT_ACTION_ROOT_PLAYBOOK.md](GIANT_ACTION_ROOT_PLAYBOOK.md).
 
+The charged B shots in actions 400, 401, 404 and 406 use the real animation
+base for both random-range calls. See [the receiver fold](SEMANTIC_HISTORY.md#reimus-random-range-calls-use-the-animation-base) for
+all eight relocations and the separate native LTCG calling convention.
+
 ## CPU policy `0x0048D390` and Object initializer `0x004A1CE0` (exact)
 
 - `ReimuCpuActionPolicy.cpp` (`gpt-web-reimu-cpu-action-policy`, commit

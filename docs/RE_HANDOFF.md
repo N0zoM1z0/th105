@@ -32,10 +32,10 @@ card-name atlas. The old spell texture scaffold is retired; the three SDK
 string witnesses rebuild from `src/library/Vc8CStringCompareOrigin.cpp`.
 Match-end rewards now name the CSV tier and the shared number of draws.
 `ScoreData::grant_card_reward` (`0x0042E990`) increments the stock before
-formatting the reward name. For the next owner fold, Reimu's main action
-root still calls the random-range helper through a view of `this+4`.
-The existing `AnimationObjectBase::selector_random_range` has that receiver;
-verify all eight calls in the full `0x00478FA0` switch envelope.
+formatting the reward name. Reimu's eight fighter range calls now use
+`AnimationObjectBase` directly. Next, distinguish dead linker aliases
+(such as the old battle-object-manager pair and Yukari owner views) from
+the active bindings that still preserve a real call boundary.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 
