@@ -401,9 +401,12 @@ def virtual_tail_setup(ins, index):
         [('pop', 'edi'), ('pop', 'esi'), ('pop', 'ebx'), ('add', 'esp, 4')],
         [('pop', 'esi'), ('pop', 'ebp'), ('pop', 'ebx'), ('add', 'esp, 4')],
         [('pop', 'edi'), ('pop', 'esi'), ('add', 'esp, 0x10')],
+        [('pop', 'esi'), ('pop', 'ebp'), ('add', 'esp, 4')],
+        [('pop', 'edi'), ('pop', 'esi'), ('pop', 'ebp'), ('add', 'esp, 4')],
+        [('pop', 'edi'), ('pop', 'esi'), ('pop', 'ebp'), ('pop', 'ebx'), ('add', 'esp, 0x18')],
     )
     start = None
-    for span in (7, 6, 5):
+    for span in range(8, 4, -1):
         cand = index - span
         if cand < 0:
             continue

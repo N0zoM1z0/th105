@@ -5,13 +5,6 @@
 
 using namespace th105;
 namespace th105 {
-#define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
-#define I(o) FIELD(int,o)
-#define S(o) FIELD(short,o)
-#define C(o) FIELD(signed char,o)
-#define B(o) FIELD(unsigned char,o)
-#define F(o) FIELD(float,o)
-#define PEER_VALUE (*reinterpret_cast<short *>(FIELD(unsigned char *,0x170)+0x174))
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==700 || current_action==0)
 } // namespace th105
@@ -26,7 +19,7 @@ void Tenshi::update_control_mode()
         control_step=0; control_phase=0; control_word_1=0; control_delay=0; control_word_0=0;
     }
     if (current_action<=199) { control_step=0; control_word_0=0; }
-    if (PEER_VALUE<=0) return;
+    if (attack_state.opponent->attack_state.health<=0) return;
     if (current_action>=50 && current_action<=199) { control_phase=0; control_step=0; }
     if (hand_count<1) return;
     switch (hand[0].record_id_00) {
@@ -34,7 +27,7 @@ void Tenshi::update_control_mode()
         if (control_phase==0 && current_action==700) {
             set_action(770); control_phase=1; return;
         }
-        if (PEER_VALUE<=0) return;
+        if (attack_state.opponent->attack_state.health<=0) return;
         if (control_phase==1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             control_phase=2; set_action(710); return;
@@ -55,14 +48,14 @@ void Tenshi::update_control_mode()
         if (control_phase==0 && current_action==700) {
             set_action(770); control_phase=1; return;
         }
-        if (PEER_VALUE<=0) return;
+        if (attack_state.opponent->attack_state.health<=0) return;
         if (control_phase==1 && (current_action==0 || current_action==700)) set_action(720);
         return;
     case 8: case 9: case 10: case 11: {
         if (control_phase==0 && current_action==700) {
             set_action(770); control_phase=1; return;
         }
-        if (PEER_VALUE<=0) return;
+        if (attack_state.opponent->attack_state.health<=0) return;
         if (control_phase!=1) return;
         // The native switch leaves the period uninitialized outside 0..3.
         int period;
@@ -87,7 +80,7 @@ void Tenshi::update_control_mode()
         if (control_phase==0 && current_action==700) {
             set_action(770); control_phase=1; return;
         }
-        if (PEER_VALUE<=0) return;
+        if (attack_state.opponent->attack_state.health<=0) return;
         if (control_phase==1 && READY) { control_phase=2; set_action(740); return; }
         if (control_phase==2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
@@ -202,11 +195,4 @@ void Tenshi::update_control_mode()
 namespace th105 {
 #undef READY
 #undef R
-#undef PEER_VALUE
-#undef F
-#undef B
-#undef C
-#undef S
-#undef I
-#undef FIELD
 }

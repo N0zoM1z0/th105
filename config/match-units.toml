@@ -17575,10 +17575,29 @@ address = "0x004DD7E0"
 symbol_base = "Sakuya_update_control_mode"
 rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
+  "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 dir32_targets = ["?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA"]
+
+[units.gpt-web-sakuya-control-mode.functions.switch_payload]
+size = 2116
+sha256 = "7e064ea6ed9ee825d5e4bd7f2ae47810e9acf3446d8f44d12f43fa0ce865ce9f"
+alignment_hex = ""
+load_offset = 204
+jump_offset = 211
+table_offset = 1796
+table_entries = 2
+map_offset = 1804
+map_size = 8
+tail_jumps = [1017, 1169, 1412, 1639]
+virtual_tail_jumps = [1545]
+additional_tables = [
+    { table_offset = 1812, jump_offset = 1213, table_entries = 4, alignment_hex = "" },
+    { table_offset = 1828, jump_offset = 1463, table_entries = 4, alignment_hex = "" },
+    { table_offset = 1844, jump_offset = 1505, table_entries = 3, alignment_hex = "", map_offset = 1856, map_size = 244, load_offset = 1498 },
+    { table_offset = 2100, jump_offset = 1678, table_entries = 4, alignment_hex = "" },
+]
 
 [units.gpt-web-aya-control-mode]
 kind = "probe"
@@ -21567,6 +21586,21 @@ rel32_targets = [
     "Character_face_opponent_and_flip_horizontal_velocity=0x00478E60",
 ]
 
+[units.exact-first-alice-control-mode.functions.switch_payload]
+size = 2560
+sha256 = "717b6ef1923f65dfa21adeac6764c10c9d511c5dce656c4f47f19e97a5678625"
+alignment_hex = ""
+load_offset = 210
+jump_offset = 217
+table_offset = 2284
+table_entries = 3
+map_offset = 2296
+map_size = 12
+virtual_tail_jumps = [2257]
+additional_tables = [
+    { table_offset = 2308, jump_offset = 2216, table_entries = 3, alignment_hex = "", map_offset = 2320, map_size = 240, load_offset = 2209 },
+]
+
 [units.exact-first-patchouli-control-mode]
 kind = "probe"
 source = "src/characters/patchouli/PatchouliControlMode.cpp"
@@ -21682,6 +21716,21 @@ rel32_targets = [
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
     "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
+]
+
+[units.exact-first-yuyuko-control-mode.functions.switch_payload]
+size = 1688
+sha256 = "16a2e95625b1ac1f978f9615242d9e67472885c5e631a7254d0a4046a8f886bf"
+alignment_hex = "8d4900"
+load_offset = 206
+jump_offset = 213
+table_offset = 1656
+table_entries = 2
+map_offset = 1664
+map_size = 8
+virtual_tail_jumps = [1651]
+additional_tables = [
+    { table_offset = 1672, jump_offset = 1256, table_entries = 4, alignment_hex = "" },
 ]
 
 [units.exact-first-alice-cpu-policy]

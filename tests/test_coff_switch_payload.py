@@ -388,6 +388,20 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'virtual tail'):
             payload.inspect(bad3, bad3, address3, size3, bad3_contract, relocs3)
 
+        # Sakuya, Alice and Yuyuko use different saved registers at the same slot-58 tail.
+        for tail in ('8b168b42588bce5e5d83c404ffe0',
+                     '8b168b42585f8bce5e5d83c404ffe0',
+                     '8b168b42585f8bce5e5d5b83c418ffe0'):
+            code = bytes.fromhex(tail)
+            raw, addr, length, spec, reloc = fixture(default_code=b'\x90' * ((3 - len(code)) % 4) + code)
+            spec = dict(spec, virtual_tail_jumps=[length - 2])
+            with self.subTest(tail=tail):
+                self.assertEqual(payload.inspect(raw, raw, addr, length, spec, reloc)
+                                 ['reachable_code_bytes'], length)
+                wrong, rebound = changed(raw, spec, length - 3, b'\x08')
+                with self.assertRaisesRegex(ValueError, 'virtual tail'):
+                    payload.inspect(wrong, wrong, addr, length, rebound, reloc)
+
     def test_two_tables_and_an_explicit_external_tail(self):
         address, external = 0x401000, 0x402000
         first = dict(alignment_hex='', table_offset=48, table_entries=2,

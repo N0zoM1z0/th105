@@ -5,13 +5,6 @@
 
 using namespace th105;
 namespace th105 {
-#define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
-#define I(o) FIELD(int,o)
-#define S(o) FIELD(short,o)
-#define C(o) FIELD(signed char,o)
-#define B(o) FIELD(unsigned char,o)
-#define F(o) FIELD(float,o)
-#define PEER_VALUE (*reinterpret_cast<short *>(FIELD(unsigned char *,0x170)+0x174))
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==700 || current_action==0)
 } // namespace th105
@@ -31,11 +24,11 @@ void Patchouli::update_control_mode()
     case 0: case 1: case 2: case 3:
         if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
         if (control_phase==1) {
-            if (PEER_VALUE>0) {
+            if (attack_state.opponent->attack_state.health>0) {
                 if (READY) { face_opponent_and_flip_horizontal_velocity(); set_action(710); control_phase=1; return; }
             } else control_phase=1;
         }
-        if (control_phase==2 && PEER_VALUE>0 && READY) {
+        if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x=static_cast<float>(R(15));
             policy_y=static_cast<float>(R(4))+8.0;
@@ -166,11 +159,4 @@ void Patchouli::update_control_mode()
 namespace th105 {
 #undef READY
 #undef R
-#undef PEER_VALUE
-#undef F
-#undef B
-#undef C
-#undef S
-#undef I
-#undef FIELD
 }

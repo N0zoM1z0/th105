@@ -4954,3 +4954,18 @@ The affected unit matched all 197 bytes and both REL32 targets. Both
 native links passed; address placement moved, but normalized bodies and
 both call targets agreed. Eight original/native cases matched the null
 box, signed count, edge contact, descriptor and running-intersection paths.
+
+### Roster control modes check the real opponent health
+
+Alice, Patchouli, Sakuya, Tenshi and Yuyuko read the same borrowed
+opponent at `AttackObject+0x170` and signed health at `+0x174`. Their
+control modes now use `attack_state.opponent->attack_state.health`.
+The check stays at each original decision point: zero and negative health
+can skip an action, advance the local phase, or return immediately.
+
+All five functions matched with their switch envelopes. Added missing
+full-payload contracts for Sakuya (2,116 bytes), Alice (2,560) and Yuyuko
+(1,688), including their slot-58 tail epilogues. Both native links passed;
+normalized bodies and all five roots' call/jump edges agreed. Original
+and native emulation matched 25 health cases, with identical fighter
+state, action requests, and random-call bounds.
