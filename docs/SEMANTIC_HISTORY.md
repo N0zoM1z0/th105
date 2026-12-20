@@ -3531,3 +3531,25 @@ texture loading and calls the typed vector accessor; only the loader and
 its two list cleanup funclets changed in the body scan. The rebuilt
 Komachi vs. Alice replay matched all 318,292 values across 6,121 frames.
 Evidence is under `build/semantic/fighter-pat-owner/`.
+
+### Effect PAT loading belongs to the manager template
+
+All four `load_effect_resource_and_preallocate` wrappers pass the unchanged
+manager receiver to the target body at `0x00437EC0`. `CEffectManager<T>`
+now supplies this body directly: the vector at `+0x64` holds
+`DesignTextureHandle`, the deque at `+0x74` owns the groups, and the map at
+`+0x88` maps action keys to group roots. `IEffectManager` has no role in
+loading the resource. Texture results use the same value return and
+vector fill as the fighter PAT loader.
+
+The four emitted VC8 COFF specializations each replayed the same 2,528
+callable bytes and 196 bytes of cleanup and unwind data. The 89 affected
+accepted units reproduced 211 functions, the Design lifetime probe matched
+its 11 bodies, and both generated `vector<FrameData>` origin proofs passed.
+The native linker keeps four separate specializations; each wrapper calls
+its own loader in both links. All 12 changed bodies in the native scan
+were these loaders and their list cleanup funclets. The binding, vtable
+and position-independence audits passed. The rebuilt Komachi vs. Alice
+replay matched all 318,240 values in 6,120 common frames and exited
+normally. The tracer missed one interior frame, with both adjacent frames
+matching. Evidence is under `build/semantic/effect-pat-owner/`.

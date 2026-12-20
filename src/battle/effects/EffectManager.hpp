@@ -21,8 +21,6 @@ public:
     // Current CEffectManager<T> destructors inline this trivial primary-base
     // lifetime as a direct IEffectManager-vptr restore.
     virtual ~IEffectManager() {}
-
-    void load_effect_resource(const char *path);
 };
 
 
@@ -37,6 +35,7 @@ public:
     CEffectManager();
     virtual ~CEffectManager();
 
+    void load_effect_resource(const char *path);
     virtual void load_effect_resource_and_preallocate(
         const char *path, unsigned target_count);
     virtual void clear_effects_and_resources();

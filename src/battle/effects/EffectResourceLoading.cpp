@@ -18,13 +18,8 @@ typedef char effect_frame_size[sizeof(FrameData) == 0x1c ? 1 : -1];
 
 using namespace th105;
 
-// Each CEffectManager specialization places the same typed resource tail
-// after its object pool. The non-template primary base loads that tail.
-template<class T> static T &effect_member(void *object, unsigned offset)
-{
-    return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset);
-}
-void IEffectManager::load_effect_resource(const char *path)
+template <typename ObjectType>
+void CEffectManager<ObjectType>::load_effect_resource(const char *path)
 {
     PatFileReaderOwner file;
     if (!file.open(path))
@@ -35,15 +30,14 @@ void IEffectManager::load_effect_resource(const char *path)
     short texture_count;
     read_file_buffer(file.reader, &version, 1);
     read_file_buffer(file.reader, &texture_count, 2);
-    effect_member<std::vector<unsigned> >(this, 0x64).assign(texture_count, 0u);
+    resources_64.assign(texture_count, DesignTextureHandle());
     for (int index = 0; index < texture_count; ++index) {
         char filename[128];
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);
         wsprintfA(resource_path, "%s%s", directory, filename);
-        unsigned handle;
-        effect_member<std::vector<unsigned> >(this, 0x64).at(index) =
-            *g_title_resource_manager.load_texture(&handle, resource_path, 0, 0);
+        resources_64.at(index) =
+            g_title_resource_manager.load_texture(resource_path, 0, 0);
     }
     std::list<int> alias_keys;
     std::list<int> alias_targets;
@@ -56,9 +50,9 @@ void IEffectManager::load_effect_resource(const char *path)
         read_file_buffer(file.reader, &key, 4);
         switch (key) {
         case -2: {
-            EffectResourceGroup *previous = &effect_member<std::deque<EffectResourceGroup> >(this, 0x74).back();
-            effect_member<std::deque<EffectResourceGroup> >(this, 0x74).push_back(EffectResourceGroup());
-            current = &effect_member<std::deque<EffectResourceGroup> >(this, 0x74).back();
+            EffectResourceGroup *previous = &owned.back();
+            owned.push_back(EffectResourceGroup());
+            current = &owned.back();
             previous->next = current;
             current->next = chain_root;
             current->previous_18 = previous;
@@ -74,15 +68,15 @@ void IEffectManager::load_effect_resource(const char *path)
             continue;
         }
         default: {
-            std::map<int, EffectResourceGroup *>::iterator found = effect_member<std::map<int, EffectResourceGroup *> >(this, 0x88).find(key);
-            if (found != effect_member<std::map<int, EffectResourceGroup *> >(this, 0x88).end())
-                effect_member<std::map<int, EffectResourceGroup *> >(this, 0x88).erase(found);
-            effect_member<std::deque<EffectResourceGroup> >(this, 0x74).push_back(EffectResourceGroup());
-            current = &effect_member<std::deque<EffectResourceGroup> >(this, 0x74).back();
+            std::map<int, EffectResourceGroup *>::iterator found = lookup.find(key);
+            if (found != lookup.end())
+                lookup.erase(found);
+            owned.push_back(EffectResourceGroup());
+            current = &owned.back();
             current->previous_18 = 0;
             current->next = current;
             chain_root = current;
-            effect_member<std::map<int, EffectResourceGroup *> >(this, 0x88).insert(std::pair<int, EffectResourceGroup *>(key, current));
+            lookup.insert(std::pair<int, EffectResourceGroup *>(key, current));
             break;
         }
         }
@@ -132,10 +126,15 @@ void IEffectManager::load_effect_resource(const char *path)
         }
     }
     while (!alias_targets.empty()) {
-        std::map<int, EffectResourceGroup *>::iterator found = effect_member<std::map<int, EffectResourceGroup *> >(this, 0x88).find(alias_targets.back());
-        if (found != effect_member<std::map<int, EffectResourceGroup *> >(this, 0x88).end())
-            effect_member<std::map<int, EffectResourceGroup *> >(this, 0x88).insert(std::pair<int, EffectResourceGroup *>(alias_keys.back(), found->second));
+        std::map<int, EffectResourceGroup *>::iterator found = lookup.find(alias_targets.back());
+        if (found != lookup.end())
+            lookup.insert(std::pair<int, EffectResourceGroup *>(alias_keys.back(), found->second));
         alias_keys.pop_back();
         alias_targets.pop_back();
     }
 }
+
+template void CEffectManager<CSelectObject>::load_effect_resource(const char *);
+template void CEffectManager<WeatherEffectObject>::load_effect_resource(const char *);
+template void CEffectManager<EffectObject>::load_effect_resource(const char *);
+template void CEffectManager<InfoEffectObject>::load_effect_resource(const char *);
