@@ -1,6 +1,5 @@
-#include "ScenarioFontView.hpp"
-#include "battle/GameMode.hpp"
 #include "ScenarioData.hpp"
+#include "battle/GameMode.hpp"
 #include "ScenarioCommandIds.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
@@ -595,17 +594,16 @@ signed char CScenarioData::update()
             typedef TCommand4<std::string, int, int, int> Font;
             Font *c = static_cast<Font *>(command);
             const char *face = scenario_string_data(c->arg0);
-            ScenarioEffectConfig128 &config = s.effect_config;
-            strcpy_s(config.text_000, sizeof(config.text_000), face);
-            s.effect_config.count_108 = c->arg1;
+            TextFontConfig128 &config = s.dialogue_font_config;
+            strcpy_s(config.face_000, sizeof(config.face_000), face);
+            s.dialogue_font_config.height_108 = c->arg1;
             const int origin_y = c->arg2;
-            config.mode_118 = 0;
-            config.state_11c = origin_y;
+            config.origin_x = 0;
+            config.origin_y = origin_y;
             const int spacing_y = c->arg3;
-            config.option_120 = 0;
-            config.option_124 = spacing_y;
-            scenario_font_owner(s.effect_owner).configure(
-                scenario_font_config(&config));
+            config.spacing_x = 0;
+            config.spacing_y = spacing_y;
+            s.dialogue_font.configure(&config);
             break;
         }
         case ScenarioColor:

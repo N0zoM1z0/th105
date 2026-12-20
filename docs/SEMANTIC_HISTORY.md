@@ -4265,3 +4265,23 @@ use that type directly instead of the old typedef.
 The five font and texture units matched 17 functions, including the markup
 parser's cleanup, unwind map and tag literals. No type layout or link symbol
 changed.
+
+### Scenario dialogue uses the shared font configuration
+
+The scenario constructor (`0x00459C90`) initializes a font at `+0x68` and
+configures it from `+0x1FC`. The `Font` command writes face, height, vertical
+origin and spacing to that same configuration; `Face` and character install
+publish the speaker's RGB as the second endpoint of the text gradient.
+`rebuild_text` (`0x00456760`) sends the configured font to the text-texture
+manager. `CScenarioData` now embeds the real `TextFontConfig128` and
+`TextFontOwner194` at those checked offsets, without the duplicate type or
+cast in `ScenarioFontView.hpp`.
+
+Seven affected units matched 13 functions, including the complete 6,216-byte
+command envelope. The command audit and `build/semantic/audit-scenario-dialogue-eh.py`
+matched 1,205 bytes of cleanup and unwind data across seven functions.
+Both native links passed; all 6,801 normalized bodies and all eight scenario
+font call sites matched the previous native build. In Wine, original and
+rebuilt Marisa Story loaded the same 91 commands and reached the same first
+two fully open dialogue waits. A 230×55 text-region crop matched at both
+waits; the animated scene outside that crop was not frame-synchronized.

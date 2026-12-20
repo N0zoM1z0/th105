@@ -21,67 +21,6 @@ namespace th105 {
 
 using ::CInputManager;
 
-struct ScenarioEffectConfig128 {
-    char text_000[0x100];
-    unsigned char color_100[6];
-    unsigned char reserved_106[2];
-    int count_108;
-    int duration;
-    unsigned char flag_110;
-    unsigned char flag_111;
-    unsigned char flag_112;
-    unsigned char reserved_113;
-    int interval;
-    int mode_118;
-    int state_11c;
-    int option_120;
-    int option_124;
-
-    ScenarioEffectConfig128()
-    {
-        duration = 400;
-        flag_110 = 0;
-        flag_111 = 0;
-        flag_112 = 0;
-        option_120 = 0;
-        option_124 = 0;
-        mode_118 = 0;
-        state_11c = 0;
-        interval = 100000;
-    }
-
-    void set_face(const char *face)
-    {
-        strcpy_s(text_000, sizeof(text_000), face);
-    }
-
-    void set_colors(unsigned char r0, unsigned char g0, unsigned char b0,
-                    unsigned char r1, unsigned char g1, unsigned char b1)
-    {
-        color_100[0] = r0;
-        color_100[2] = g0;
-        color_100[4] = b0;
-        color_100[1] = r1;
-        color_100[3] = g1;
-        color_100[5] = b1;
-    }
-
-    void set_origin(int x, int y)
-    {
-        mode_118 = x;
-        state_11c = y;
-    }
-
-    void set_spacing(int x, int y)
-    {
-        option_120 = x;
-        option_124 = y;
-    }
-};
-
-typedef char ScenarioEffectConfig128_size_must_be_0x128[
-    sizeof(ScenarioEffectConfig128) == 0x128 ? 1 : -1];
-
 // The result resource owns one CDesignBase, four primary design objects, three
 // secondary position objects, one tile, and three parallel value/color/scale
 // arrays.  Runtime methods below independently exercise every named tail field.
@@ -165,15 +104,15 @@ public:
     CScenarioData();
     virtual void configure(CInputManager *input);
     void set_effect_color_bytes(
-        unsigned char c1, unsigned char c3, unsigned char c5);
+        unsigned char red, unsigned char green, unsigned char blue);
     virtual void clear_runtime();
     virtual signed char update();
     virtual void render();
 
     SystemEffectManager< ::SystemEffectObject> system_effects;
     CInputManager *input_064;
-    TextFontOwner194 effect_owner;
-    ScenarioEffectConfig128 effect_config;
+    TextFontOwner194 dialogue_font;
+    TextFontConfig128 dialogue_font_config;
     int field_324;
     int field_328;
     std::map<std::string, ScenarioTextEntryDC> text_entries;
@@ -211,6 +150,9 @@ public:
 
 typedef char CScenarioData_size_must_be_0x524[
     sizeof(CScenarioData) == 0x524 ? 1 : -1];
+typedef char CScenarioData_dialogue_font_offsets[
+    offsetof(CScenarioData, dialogue_font) == 0x68 &&
+    offsetof(CScenarioData, dialogue_font_config) == 0x1fc ? 1 : -1];
 typedef char CScenarioData_map_offset_must_be_0x32c[
     offsetof(CScenarioData, text_entries) == 0x32c ? 1 : -1];
 typedef char CScenarioData_script_offset_must_be_0x35c[

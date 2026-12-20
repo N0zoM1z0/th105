@@ -35,10 +35,10 @@ Match-end rewards now name the CSV tier and the shared number of draws.
 formatting the reward name. Reimu's eight fighter range calls now use
 `AnimationObjectBase` directly, and obsolete battle-object-manager and
 Yukari/Yuyuko bindings are gone. The text renderer names the ruby state and
-uses `TextFontOwner194` directly. Next, compare `ScenarioEffectConfig128`
-with `TextFontConfig128` across the scenario constructor and its font/color
-commands; the scenario currently casts its configuration before passing it
-to the same font owner.
+uses `TextFontOwner194` directly. `CScenarioData` now owns the same
+`TextFontConfig128` at `+0x1FC` and passes it directly to its dialogue font at
+`+0x68`. Next, trace the dialogue window's open/close ramp, text pages and
+speaker key across command update and rendering.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

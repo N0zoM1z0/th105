@@ -1,4 +1,3 @@
-#include "ScenarioFontView.hpp"
 #include "ScenarioData.hpp"
 
 template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
@@ -8,31 +7,31 @@ namespace th105 {
 void CScenarioData::configure(CInputManager *input)
 {
     input_064 = input;
-    ScenarioEffectConfig128 *config = &effect_config;
+    TextFontConfig128 *config = &dialogue_font_config;
     field_328 = static_cast<int>(0x80000000u);
 
-    config->color_100[0] = 0xff;
-    config->color_100[2] = 0xff;
-    config->color_100[4] = 0xff;
-    config->color_100[1] = 0xc8;
-    config->color_100[3] = 0xc8;
-    config->color_100[5] = 0xc8;
+    config->colors[0] = 0xff;
+    config->colors[2] = 0xff;
+    config->colors[4] = 0xff;
+    config->colors[1] = 0xc8;
+    config->colors[3] = 0xc8;
+    config->colors[5] = 0xc8;
 
-    scenario_font_owner(effect_owner).configure(scenario_font_config(config));
+    dialogue_font.configure(config);
     result_resources.reset();
 }
 
 void CScenarioData::set_effect_color_bytes(
-    unsigned char c1, unsigned char c3, unsigned char c5)
+    unsigned char red, unsigned char green, unsigned char blue)
 {
-    ScenarioEffectConfig128 *config = &effect_config;
-    config->color_100[0] = 0xff;
-    config->color_100[2] = 0xff;
-    config->color_100[4] = 0xff;
-    config->color_100[1] = c1;
-    config->color_100[3] = c3;
-    config->color_100[5] = c5;
-    scenario_font_owner(effect_owner).configure(scenario_font_config(config));
+    TextFontConfig128 *config = &dialogue_font_config;
+    config->colors[0] = 0xff;
+    config->colors[2] = 0xff;
+    config->colors[4] = 0xff;
+    config->colors[1] = red;
+    config->colors[3] = green;
+    config->colors[5] = blue;
+    dialogue_font.configure(config);
 }
 
 void CScenarioData::clear_runtime()

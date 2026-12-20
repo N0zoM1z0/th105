@@ -1,6 +1,6 @@
 // Canonical JP1.06a CScenarioData member destruction. The destructor is
 // implicit: no redundant vptr publication or hand-authored cleanup sequence.
-#include "battle/scenario/ScenarioFontView.hpp"
+#include "battle/scenario/ScenarioData.hpp"
 #include "ScenarioCommandIds.hpp"
 extern "C" const char profile_ui_effect_label[];
 namespace th105 {
@@ -35,12 +35,12 @@ CScenarioData::CScenarioData()
     script.register_command<CCommand0 >(ScenarioResult, "Result");
     script.register_command<CCommand0 >(ScenarioStaffRoll, "StaffRoll");
     script.register_command<CCommand0 >(ScenarioEnd, "End");
-    effect_config.set_face(profile_ui_effect_label);
-    effect_config.count_108 = 24;
-    effect_config.set_colors(255, 255, 255, 0, 0, 0);
-    effect_config.set_origin(0, 8);
-    effect_config.set_spacing(0, 8);
-    effect_config.flag_111 = 1;
-    effect_owner.configure(scenario_font_config(&effect_config));
+    dialogue_font_config.set_face(profile_ui_effect_label);
+    dialogue_font_config.height_108 = 24;
+    dialogue_font_config.set_colors(255, 255, 255, 0, 0, 0);
+    dialogue_font_config.set_origin(0, 8);
+    dialogue_font_config.set_spacing(0, 8);
+    dialogue_font_config.outline = 1;
+    dialogue_font.configure(&dialogue_font_config);
 }
 }
