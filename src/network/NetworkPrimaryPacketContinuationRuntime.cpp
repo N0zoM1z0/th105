@@ -1,4 +1,5 @@
 #include "NetworkOwners.hpp"
+#include "input/BattleControlWord.hpp"
 
 namespace th105 {
 
@@ -75,7 +76,7 @@ void CNetworkServer::publish_input()
             0x50,
             &packet->result_004.value);
     } else {
-        const unsigned short current = (server_input = input->resolved_mask & 0x3ff);
+        const unsigned short current = (server_input = input->resolved_mask & BATTLE_PLAYER_INPUT_MASK);
         input_packet.sequence_008 = window.sequence + 1u;
         const unsigned short previous_value = client_input;
         input_packet.values_010.push_front(previous_value);

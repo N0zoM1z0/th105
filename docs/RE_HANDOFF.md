@@ -54,6 +54,11 @@ compile log, and link log in `build/game-link/application/`. See
   now use the same VC8 string type. Connect calls `CNetworkUDP` directly
   for initialization, status and connection start.
 
+  The [replay control-word batch](SEMANTIC_HISTORY.md#replay-control-words-separate-fighter-input-from-menu-keys)
+  names the fighter-input mask and offline menu bits and uses the real session
+  and filename owners. The remaining fighter transform call views are another
+  bounded cleanup: callers use the `AnimationObjectBase` subobject at `+4`.
+
   Open, roughly in order of reach:
   - **Object spawn calls:** Aya's object update now uses the shared spawn
     helper everywhere except action 811, whose call form preserves the x87

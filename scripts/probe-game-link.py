@@ -811,10 +811,6 @@ LINK_ALIASES = (
      '?constant_one@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
     ('?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
-    ('?get_network_session_for_control_collect@th105@@YAPAUCNetworkBase@1@XZ',
-     '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
-    ('?g_network_session@th105@@3PAUNetworkReplayNamesView@1@A',
-     '?g_network_session@th105@@3PAUCNetworkBase@1@A'),  # 0x006FBD5C
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
     ('?initialize_battle_state@Character@th105@@UAEXXZ',
@@ -860,8 +856,6 @@ LINK_ALIASES = (
     # Replay and result menus use the existing title options and replay input owners.
     ('?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z',
      '?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z'),  # 0x00404C90; hidden result spelled out
-    ('?assign@StringAssignCallGate@th105@@QAEXPBDI@Z',
-     '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0; same storage, result unused
     ('_compress_network_replay', '?encode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x004067F0; AL
     ('_decompress_network_replay', '?decode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x00406890; ignored result
     # Spawn forwarding preserves all seven dword argument slots; the manager

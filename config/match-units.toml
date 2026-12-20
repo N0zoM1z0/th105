@@ -670,7 +670,7 @@ notes = "TH105 1.06a structural-remap exact battle-control collector with all cu
 address = "0x0042B460"
 symbol_base = "?collect_control_words@ReplayStorage@th105@@QAEXXZ"
 rel32_targets = [
-  "?get_network_session_for_control_collect@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
+  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?queue_control_word@ReplayStorage@th105@@QAEXG@Z=0x0042B270",
 ]
@@ -13119,7 +13119,6 @@ rel32_targets = [
 dir32_targets = [
   "___security_cookie=___security_cookie",
   "?g_session_setup_option@th105@@3IA=?g_session_setup_option@th105@@3IC",
-  "?g_network_session@th105@@3PAUNetworkReplayNamesView@1@A=?g_network_session@th105@@3PAUCNetworkBase@1@A",
   "?g_player_slot_records@th105@@3PAUPlayerSlotRecord@1@A=?g_player_slot_records@th105@@3PAEA",
   "?g_replay_storage@th105@@3UReplayStorage@1@A=?g_replay_storage@th105@@3UReplayStorage@1@A",
 ]
@@ -29842,7 +29841,6 @@ symbol_base = "?load@ReplayStorage@th105@@QAE_NPBD@Z"
 rel32_targets = [
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
- "?assign@StringAssignCallGate@th105@@QAEXPBDI@Z=0x004021C0",
  "?get_current_replay_header_code@th105@@YAHXZ=0x0043AA40",
  "?read@ReplayStorageSlot@th105@@QAE_NPAVCFileReader@@@Z=0x0042B2F0",
  "?clear@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@QAEXXZ=0x0042C020",

@@ -3960,3 +3960,29 @@ new parser symbol with the same unwind graph. In Wine, original and rebuilt
 loaded the same eight selected Youmu records and seven Marisa records,
 including their card tokens, composite textures and tile offsets. Evidence
 is under `build/semantic/spell-csv-owners/`.
+
+### Replay control words separate fighter input from menu keys
+
+`ReplayStorage::collect_control_words` (`0x0042B460`) uses the real
+`get_network_session()` accessor. It records bits 0–9 for both sides and adds
+F1, F2, F3, F5, F6 and F7 to the first side's high six bits offline. The
+publisher (`0x004289A0`) splits those fields again. Client and server input
+packets also use the low-ten-bit mask. The extra buttons in the input
+manager are a different domain; the replay word does not store them there.
+
+`ReplayStorage::load` (`0x0042C5C0`) now assigns its filename through
+VC8 `std::string::assign`, kept out of line rather than called through a
+receiver view. The Continue menu already uses the production network
+session for its replay filenames, so its old view binding is gone as well.
+
+All 12 bodies in the six affected exact units matched. The replay loader's
+73 cleanup bytes and 60 unwind bytes matched all 11 relocations against the
+target. Both native links and audits passed. LTCG inlines the session getter
+and drops its standalone body, moving the collector's private receiver
+from EDI to ESI at its Normal and Story callers. The native loader also
+inlines the empty-string assignment path. Those four bodies account for
+the native differences. In Wine, both builds recorded the same six
+individual menu-key edges in the first linked side's word. The rebuilt
+loader and publisher reproduced all 6,121 original Komachi–Alice replay
+samples (318,292 values). Evidence is under
+`build/semantic/replay-control-words/`.

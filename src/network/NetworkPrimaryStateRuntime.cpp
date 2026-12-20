@@ -1,4 +1,5 @@
 #include "NetworkOwners.hpp"
+#include "input/BattleControlWord.hpp"
 
 namespace th105 {
 
@@ -42,10 +43,10 @@ void CNetworkClient::publish_input()
     lock->enter();
     if (input_packet.values_010.size() != 0) {
         unsigned short value = input->resolved_mask;
-        input_packet.values_010[0] = static_cast<unsigned short>(value & 0x3ff);
+        input_packet.values_010[0] = static_cast<unsigned short>(value & BATTLE_PLAYER_INPUT_MASK);
     } else {
         unsigned short value = input->resolved_mask;
-        input_packet.values_010.push_back(static_cast<unsigned short>(value & 0x3ff));
+        input_packet.values_010.push_back(static_cast<unsigned short>(value & BATTLE_PLAYER_INPUT_MASK));
     }
 
     NetworkPacketBase8 *packet = &input_packet;

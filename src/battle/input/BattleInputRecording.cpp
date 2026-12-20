@@ -9,18 +9,9 @@
 #include <deque>
 #include <vector>
 
-namespace th105 {
+extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
-// The current target retains string assign 4021C0 out of line. The call
-// gate preserves that ordinary method boundary; std::string owns its real
-// storage.
-struct StringAssignCallGate {
-    void assign(const char *source, unsigned source_size);
-};
-static StringAssignCallGate *string_gate(std::string *value)
-{
-    return reinterpret_cast<StringAssignCallGate *>(value);
-}
+namespace th105 {
 
 // The recording-format marker comes from a constant-return helper at
 // 0x0043AA40, not an inlined literal.
@@ -37,14 +28,14 @@ bool ReplayStorage::load(const char *path)
     open_path.append(path, std::strlen(path));
     CFileReader reader(open_path.c_str());
     if (!reader.is_open()) {
-        string_gate(&filename)->assign("", 0u);
+        filename.assign("", 0u);
         return false;
     }
-    string_gate(&filename)->assign(path, std::strlen(path));
+    filename.assign(path, std::strlen(path));
     unsigned marker;
     reader.read(&marker, 4);
     if (marker != get_current_replay_header_code()) {
-        string_gate(&filename)->assign("", 0u);
+        filename.assign("", 0u);
         return false;
     }
     reader.read(&header, 10);
