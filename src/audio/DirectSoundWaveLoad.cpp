@@ -19,8 +19,8 @@ bool CDSBuffer::load_wave_file(const char *path)
     WaveData wave;
     if (!dispatch_wave_resource(&wave, path))
         return false;
-    state_08 = wave.data_size_18;
-    if (!initialize(&wave.format_00, wave.data_size_18))
+    state_08 = wave.pcm_byte_count;
+    if (!initialize(&wave.format_header.format, wave.pcm_byte_count))
         return false;
     void *audio1, *audio2;
     ULong bytes1, bytes2;
@@ -28,7 +28,7 @@ bool CDSBuffer::load_wave_file(const char *path)
         th105::MessageBoxA(0, wave_lock_error, wave_error_title, 0);
         return false;
     }
-    memcpy(audio1, wave.data_14, state_08);
+    memcpy(audio1, wave.pcm_bytes, state_08);
     resource_04->unlock(audio1, bytes1, audio2, bytes2);
     return true;
 }

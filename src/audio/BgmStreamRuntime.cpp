@@ -72,23 +72,6 @@ int __stdcall linear_gain_to_ds_volume(float gain)
 
 // Decoder callbacks and opening.
 namespace th105 {
-typedef unsigned long (__cdecl *OggReadCallback)(
-    void *buffer,
-    unsigned long item_size,
-    unsigned long item_count,
-    void *data_source);
-typedef int (__cdecl *OggSeekCallback)(
-    void *data_source,
-    OggOffset offset,
-    int origin);
-
-struct OggCallbacks {
-    OggReadCallback read;
-    OggSeekCallback seek;
-    int (__cdecl *close)(void *data_source);
-    long (__cdecl *tell)(void *data_source);
-};
-
 extern unsigned long __cdecl read_ogg_data_source(
     void *buffer,
     unsigned long item_size,
@@ -98,15 +81,6 @@ extern int __cdecl seek_ogg_data_source(
     void *data_source,
     OggOffset offset,
     int origin);
-extern "C" int __cdecl ov_clear(OggVorbisFile *file);
-extern "C" int __cdecl ov_open_callbacks(
-    void *data_source,
-    OggVorbisFile *file,
-    const char *initial_data,
-    long initial_data_size,
-    OggCallbacks callbacks);
-extern "C" VorbisInfo *__cdecl ov_info(OggVorbisFile *file, int link);
-
 int __cdecl close_ogg_data_source(void *);
 long __cdecl tell_ogg_data_source(void *);
 OggCallbacks ogg_callbacks = {
@@ -201,17 +175,17 @@ bool OggStreamSource::open(const char *path)
     }
 
     vorbis_info = ov_info(&vorbis_file, -1);
-    wave_format.format_tag = 1;
-    wave_format.channels = static_cast<unsigned short>(vorbis_info->channels);
-    wave_format.samples_per_second = vorbis_info->sample_rate;
+    pcm_format.format.format_tag = WaveFormatPcm;
+    pcm_format.format.channels = static_cast<unsigned short>(vorbis_info->channels);
+    pcm_format.format.samples_per_second = vorbis_info->sample_rate;
     loop_end = 0.0;
     loop_start = 0.0;
-    wave_format.block_align = static_cast<unsigned short>(
-        wave_format.channels * 16 / 8);
-    wave_format.bits_per_sample = 16;
-    wave_format.average_bytes_per_second =
-        wave_format.block_align * wave_format.samples_per_second;
-    wave_format.extra_size = 0;
+    pcm_format.format.block_align = static_cast<unsigned short>(
+        pcm_format.format.channels * 16 / 8);
+    pcm_format.format.bits_per_sample = 16;
+    pcm_format.format.average_bytes_per_second =
+        pcm_format.format.block_align * pcm_format.format.samples_per_second;
+    pcm_format.format.extra_size = 0;
     load_sfl_metadata(path);
     return true;
 }
@@ -266,7 +240,7 @@ void OggStreamSource::load_sfl_metadata(const char *audio_path)
     }
 
     if (cue_position > 0 && adtl_length > 0) {
-        unsigned long sample_rate = wave_format.samples_per_second;
+        unsigned long sample_rate = pcm_format.format.samples_per_second;
         loop_start =
             static_cast<double>(cue_position) / static_cast<double>(sample_rate);
         loop_end = static_cast<double>(cue_position + adtl_length) /
@@ -293,17 +267,6 @@ void OggStreamSource::load_sfl_metadata(const char *audio_path)
 #pragma float_control(except, off, push)
 
 namespace th105 {
-
-extern "C" long __cdecl ov_read(
-    OggVorbisFile *file,
-    char *buffer,
-    int length,
-    int big_endian,
-    int word_size,
-    int signed_samples,
-    int *bitstream);
-extern "C" double __cdecl ov_time_tell(OggVorbisFile *file);
-extern "C" int __cdecl ov_time_seek(OggVorbisFile *file, double position);
 
 unsigned int __stdcall fill_ogg_pcm_block(
     OggStreamSource *source,
@@ -371,8 +334,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 namespace th105 {
 extern const float bgm_minimum_gain;
 extern "C" const char wave_lock_error[], wave_error_title[];
-extern "C" double __cdecl ov_time_tell(OggVorbisFile *);
-extern "C" int __cdecl ov_time_seek(OggVorbisFile *, double);
 } // namespace th105
 
 using namespace th105;
@@ -452,7 +413,7 @@ const int BgmRefillBytes = 0x8000;
 bool BgmStreamRuntime::start()
 {
     if (!decoder.open(source_path.c_str())) return false;
-    playback_buffer.load_raw(0, BgmRingBytes, &decoder.wave_format);
+    playback_buffer.load_raw(0, BgmRingBytes, &decoder.pcm_format.format);
     float effective = master_gain_scale * stream_gain;
     long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
     BgmBufferRuntime &buffer = playback_buffer;
@@ -589,7 +550,7 @@ void BgmStreamRuntime::handoff(BgmStreamRuntime *source)
         write_offset_bytes -= BgmRefillBytes;
         ++blocks;
         time -= static_cast<double>(BgmRefillBytes) /
-            static_cast<double>(decoder.wave_format.average_bytes_per_second);
+            static_cast<double>(decoder.pcm_format.format.average_bytes_per_second);
         if (time <= 0.0) break;
     }
     if (previous_write_offset_bytes > BgmRingBytes) previous_write_offset_bytes += BgmRingBytes;

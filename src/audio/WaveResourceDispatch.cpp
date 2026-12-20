@@ -13,7 +13,7 @@ extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *
         return load_cv3_wave_data(output, filename);
     }
     const RiffFileName name = {path};
-    return load_wave_data(name, output->data_14, output->format_00,
-        output->data_size_18);
+    return load_wave_data(name, output->pcm_bytes, output->format_header,
+        output->pcm_byte_count);
 }
 }

@@ -44,9 +44,11 @@ the borrowed output pixels. The bitmap and palette loaders now share the
 on-disk BMP headers. Indexed textures borrow the 1555 palette requested by
 character selection and fighter PAT loading; the palette owner retains
 separate word and dword formats. The BGM stream now names its start deadline,
-ring refill offsets, gain transitions and deferred handoff. Next, retire the
-unused `OggDataSource` view and trace the live Vorbis/WAVE and DirectSound
-buffer boundaries without changing their LTCG layout.
+ring refill offsets, gain transitions and deferred handoff. The unused
+`OggDataSource` view is gone. Vorbis, CV3 and RIFF use the same WAVEFORMATEX
+fields while preserving their packed record and aligned storage sizes.
+Next, share the actual DirectSound buffer descriptor between startup and
+the buffer owners, and name its flags and interface lifetimes.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

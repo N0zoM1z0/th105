@@ -3,8 +3,6 @@
 
 namespace th105 {
 
-extern "C" int __cdecl ov_clear(OggVorbisFile *file);
-
 OggStreamSource::OggStreamSource() : stream_size(0)
 {
 }
@@ -44,7 +42,9 @@ BgmStreamRuntime::~BgmStreamRuntime()
 typedef char OggStreamLayout[
     sizeof(OggStreamSource) == 0x1310 &&
     offsetof(OggStreamSource, vorbis_file) == 0x10 &&
-    offsetof(OggStreamSource, loop_start) == 0x12e8 ? 1 : -1];
+    offsetof(OggStreamSource, vorbis_info) == 0x2e0 &&
+    offsetof(OggStreamSource, loop_start) == 0x12e8 &&
+    offsetof(OggStreamSource, pcm_format) == 0x12f8 ? 1 : -1];
 typedef char BgmStreamLayout[
     sizeof(BgmStreamRuntime) == 0x1378 &&
     offsetof(BgmStreamRuntime, start_mode) == 0x1c &&

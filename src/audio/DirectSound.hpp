@@ -19,7 +19,6 @@ struct UnknownInterface {
 };
 
 struct DirectSoundBufferDescription;
-struct OggDataSource;
 struct DirectSoundBuffer : UnknownInterface {};
 struct DirectSoundBuffer8 : UnknownInterface {
     virtual HResult __stdcall get_caps(void *caps) = 0;
@@ -66,10 +65,5 @@ HResult __stdcall create_secondary_buffer8(
     const DirectSoundBufferDescription *description,
     DirectSoundBuffer8 **buffer);
 int __stdcall linear_gain_to_ds_volume(float gain);
-int __cdecl close_ogg_data_source(void *data_source);
-long __cdecl tell_ogg_data_source(void *data_source);
-unsigned long __stdcall decode_ogg_pcm_block(
-    OggDataSource *source,
-    void *pcm_buffer);
 
 } // namespace th105

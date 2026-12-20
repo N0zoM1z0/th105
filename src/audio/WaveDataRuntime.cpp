@@ -8,16 +8,23 @@
 
 namespace th105 {
 
+namespace {
+const unsigned int RiffContainerTag = 0x46464952u;
+const unsigned int WaveTypeTag = 0x45564157u;
+const unsigned int WaveFormatTag = 0x20746D66u;
+const unsigned int WaveDataTag = 0x61746164u;
+}
+
 bool __stdcall load_cv3_wave_data(WaveData *output, const char *path)
 {
-    unsigned char **const data = &output->data_14;
+    unsigned char **const data = &output->pcm_bytes;
     FileReaderOwner file;
     if (!file.open(path))
         return false;
 
     CFileReader *reader = file.reader;
-    reader->read(&output->format_00, 18);
-    unsigned int *const data_size = &output->data_size_18;
+    reader->read(&output->format_header.format, sizeof(WaveFormatEx));
+    unsigned int *const data_size = &output->pcm_byte_count;
     reader->read(data_size, 4);
     if (*data_size != 0) {
         if (*data != 0) {
@@ -48,17 +55,17 @@ bool __cdecl load_wave_data(RiffFileName name, unsigned char *&payload,
     CFileReader *reader = file.reader;
     unsigned int riff_tag, wave_tag, format_tag, data_tag;
     reader->read(&riff_tag, 4);
-    if (riff_tag != 0x46464952u)
+    if (riff_tag != RiffContainerTag)
         return false;
 
     unsigned int riff_size;
     reader->read(&riff_size, 4);
     reader->read(&wave_tag, 4);
-    if (wave_tag != 0x45564157u)
+    if (wave_tag != WaveTypeTag)
         return false;
 
     reader->read(&format_tag, 4);
-    if (format_tag != 0x20746D66u)
+    if (format_tag != WaveFormatTag)
         return false;
 
     unsigned int format_size;
@@ -66,7 +73,7 @@ bool __cdecl load_wave_data(RiffFileName name, unsigned char *&payload,
     reader->read(&format, format_size);
 
     reader->read(&data_tag, 4);
-    if (data_tag != 0x61746164u)
+    if (data_tag != WaveDataTag)
         return false;
 
     reader->read(&payload_size, 4);
@@ -81,9 +88,9 @@ bool __cdecl load_wave_data(RiffFileName name, unsigned char *&payload,
     return true;
 }
 
-typedef char WaveFormatExStorage20Size[sizeof(WaveFormatExStorage20) == 0x14 ? 1 : -1];
-typedef char WaveDataSize[sizeof(WaveData) == 0x1c ? 1 : -1];
-typedef char WaveDataPayloadOffset[offsetof(WaveData, data_14) == 0x14 ? 1 : -1];
-typedef char WaveDataSizeOffset[offsetof(WaveData, data_size_18) == 0x18 ? 1 : -1];
+typedef char WaveDataLayout[
+    sizeof(WaveData) == 0x1c && offsetof(WaveData, format_header) == 0 &&
+    offsetof(WaveData, pcm_bytes) == 0x14 &&
+    offsetof(WaveData, pcm_byte_count) == 0x18 ? 1 : -1];
 
 } // namespace th105

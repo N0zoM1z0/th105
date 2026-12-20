@@ -4559,3 +4559,22 @@ cleanup. Nine emulated updates agreed on start deadlines, fade gains,
 ring wrap and EOF offsets, and retirement with and without a handoff.
 Both native links passed; the relocatable PE differed only in its COFF
 timestamp.
+
+### Vorbis and wave readers share the PCM format fields
+
+`OggStreamSource::open` (`0x00418A10`) populates 16-bit PCM format fields
+at `+0x12F8` from the library-owned `ov_info` result. `WaveData` owns the
+sample bytes at `+0x14`, with their byte count at `+0x18`. The CV3 reader
+(`0x00419590`) reads exactly 18 format bytes; the RIFF reader (`0x00419690`)
+uses the `fmt ` chunk length. Both objects keep their 20-byte aligned
+format slots, while the silent-buffer initializer still uses an 18-byte
+stack record. The unused `OggDataSource` and its reader interface are gone.
+
+The first Vorbis trial accessed the packed format through a local reference.
+VC8 reloaded the info pointer at `0x00418AC9` and changed the write order.
+Direct member accesses through the real aligned owner match all 291 bytes.
+The affected replay covered 15 units, including cleanup for the BGM and
+wave readers. Emulated CV3 and 16-/18-byte RIFF formats matched format
+bytes, payload and cleanup, and two mocked Vorbis info results matched the
+mono/stereo PCM fields and padding. Both native links passed; the relocatable
+PE differed only in its COFF timestamp.

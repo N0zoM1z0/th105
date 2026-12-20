@@ -1173,7 +1173,7 @@ read_ogg_data_source
 seek_ogg_data_source
 close_ogg_data_source
 tell_ogg_data_source
-OggDataSource_open
+OggStreamSource_open
 fill_ogg_pcm_block
 load_sfl_loop_metadata
 AudioSchedulerState_ctor

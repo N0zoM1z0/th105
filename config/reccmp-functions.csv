@@ -1355,7 +1355,7 @@ read_ogg_data_source,0x00418B40,function
 seek_ogg_data_source,0x00418C70,function
 close_ogg_data_source,0x00418CD0,function
 tell_ogg_data_source,0x00418CF0,function
-OggDataSource_open,0x00418A10,function
+OggStreamSource_open,0x00418A10,function
 fill_ogg_pcm_block,0x00418B70,function
 load_sfl_loop_metadata,0x00418D10,function
 AudioSchedulerState_ctor,0x00418F00,function

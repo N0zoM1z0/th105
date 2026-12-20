@@ -2,7 +2,8 @@
 
 #include "assets/FileReader.hpp"
 #include "audio/BgmBufferRuntime.hpp"
-#include "audio/OggDataSource.hpp"
+#include "audio/VorbisRuntime.hpp"
+#include "audio/WaveFormat.hpp"
 #include <string>
 
 namespace th105 {
@@ -16,7 +17,7 @@ struct OggStreamSource : FileReaderOwner {
     unsigned char unknown_2e4[0x1004];
     double loop_start;
     double loop_end;
-    WaveFormat wave_format;
+    WaveFormatExStorage20 pcm_format;
 
     OggStreamSource();
     ~OggStreamSource();
