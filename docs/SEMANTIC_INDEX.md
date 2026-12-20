@@ -46,7 +46,9 @@ Use `scripts/repo-python scripts/report-semantic-debt.py` for current counts.
   method with its owner's symbol, which tells the owner to fold into. A few
   bindings still express a known compiler boundary: some
   `TitleResourceManager::load_texture` callers keep a named result local,
-  and the BGM twins in the handoff preserve distinct LTCG bodies.
+  and the BGM service/manager comparison copies in the handoff preserve
+  distinct LTCG bodies. [BGM stream lifetime](SEMANTIC_HISTORY.md#bgm-uses-the-same-stream-lifetime-in-comparisons-and-in-the-game)
+  is shared with production.
 - Generic member stems (`color`, `cursor`, `config`, ...) keep offset
   suffixes where a base class or local makes the plain name unsafe.
 - File layout. The Rich header lists 42 objects compiled as C++ with LTCG

@@ -3649,3 +3649,22 @@ all 6,806 compared bodies matched after address normalization. In Wine,
 Opening loaded 29 render records and advanced its pending timeline events
 from 193 to 179 before the test entered a story battle and exited normally.
 Evidence is under `build/semantic/script-command-identity/`.
+
+### BGM uses the same stream lifetime in comparisons and in the game
+
+The allocation and release comparisons now use `BgmStreamRuntime` and
+its `OggStreamSource`, not copies of their layouts. `BgmStreamLifetime.cpp`
+holds the implementation shared with playback. The comparison TU sees
+the real `FileReaderOwner` destructor inline so the Ogg cleanup still
+has its own 15-byte private root at `0x00418A00`.
+
+At `0x00402820` both allocation and placement-new call sites still
+recover the private constructor entry, and the 220-byte destructor at
+`0x00402880` still replays its three cleanup states. The four affected
+BGM and wave SDK origin proofs passed using their current source
+closures. Across the 12 affected units, 39 accepted bodies matched.
+Both native links and audits passed, with all 6,806 compared bodies
+unchanged after address normalization. The rebuilt Music Room played
+`ta00.ogg` and `st00.ogg`, reused both stream addresses with new token
+generations, returned to the title track and exited normally. Evidence
+is under `build/semantic/bgm-stream-owner/`.

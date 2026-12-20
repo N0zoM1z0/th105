@@ -432,48 +432,9 @@ bool CDSBuffer::load_raw(const void *source,unsigned bytes,const void *format)
     return true;
 }
 
+#include "audio/BgmStreamLifetime.cpp"
+
 namespace th105 {
-
-OggStreamSource::OggStreamSource() : stream_size(0)
-{
-}
-
-BgmStreamRuntime::BgmStreamRuntime()
-{
-    gain_1358 = 1.0f;
-    scheduled = 0;
-    duration_1354 = 0;
-    transition_1350 = 0;
-    active = false;
-    flag_1368 = false;
-    state_1c = 3;
-    next = 0;
-    previous = 0;
-}
-
-OggStreamSource::~OggStreamSource() {}
-
-BgmStreamRuntime::~BgmStreamRuntime()
-{
-    if (next)
-        next->previous = 0;
-    if (buffer_24.resource_04) {
-        buffer_24.resource_04->release();
-        buffer_24.resource_04 = 0;
-    }
-    if (source_30.stream_size) {
-        if (source_30.reader)
-            delete source_30.reader;
-        source_30.reader = 0;
-        ov_clear(&source_30.vorbis_file);
-        source_30.stream_size = 0;
-    }
-}
-
-typedef char StreamSize[sizeof(BgmStreamRuntime)==0x1378?1:-1];
-typedef char StreamSource[offsetof(BgmStreamRuntime,source_30)==0x30?1:-1];
-typedef char StreamCursor[offsetof(BgmStreamRuntime,cursor)==0x1340?1:-1];
-typedef char StreamGain[offsetof(BgmStreamRuntime,gain_1358)==0x1358?1:-1];
 
 #ifdef TH105_BGM_START_LOCAL_OPTIMIZATION
 // In the playback link, start must not pass an alignment assumption to update.

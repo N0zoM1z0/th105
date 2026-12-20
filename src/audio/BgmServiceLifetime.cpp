@@ -1,14 +1,14 @@
-#include "platform/BattleThreadHandleRuntime.cpp"
 #include <list>
 #include <vector>
 
-namespace th105 { struct BgmStreamAllocationView; }
-extern template std::vector<th105::BgmStreamAllocationView *>::reference
-    std::vector<th105::BgmStreamAllocationView *>::at(std::size_t);
+namespace th105 { struct BgmStreamRuntime; }
+extern template std::vector<th105::BgmStreamRuntime *>::reference
+    std::vector<th105::BgmStreamRuntime *>::at(std::size_t);
 extern template std::list<unsigned>::iterator
     std::list<unsigned>::erase(std::list<unsigned>::iterator);
 
 #include "audio/BgmStreamAllocation.cpp"
+#include "platform/BattleThreadHandleRuntime.cpp"
 // Native4032F0/4033C0 own the service at7026E0. This models its natural
 // B4-byte member extent, not the following four-byte linker alignment gap.
 // Gains are initialized by the separate service initialization routine.

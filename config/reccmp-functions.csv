@@ -1747,7 +1747,7 @@ BgmStreamRuntime_handoff,0x00402FC0,function
 BgmStream_dtor,0x00402880,function
 BgmStreamHandleManager_release,0x00404270,function
 BgmStreamHandleManager_lookup,0x00404330,function
-BgmOggDataSource_dtor,0x00418A00,function
+OggStreamSource_dtor,0x00418A00,function
 run_bgm_loading_worker,0x00403CE0,function
 receive_rejection,0x00415B90,function
 receive_endpoint_list,0x00415C10,function

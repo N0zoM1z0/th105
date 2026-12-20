@@ -72,7 +72,9 @@ compile log, and link log in `build/game-link/application/`. See
   - Collision preparation uses the real frame, bounds and shape types.
     Moving the receiver onto `AttackObject` still swaps the SIB operands
     at `0x0045C7C3`; the receiver view stays for exact comparison.
-    The two BGM stream views are separate folds.
+    BGM stream construction and destruction are shared with the running
+    game. The service and stream manager still have separate comparison
+    implementations.
   - Then the translation-unit merge (see the index's file layout note).
 
 - **Runtime:** every mode has been played, including a story ending and
@@ -108,13 +110,12 @@ compile log, and link log in `build/game-link/application/`. See
     of its class's target vtable (directly or through a register-only
     adjustor). The vtable step reads the native build. Safe width and layout
     differences carry their reason in `REVIEWED`.
-  - 80 exact functions have no exact-unit source in the game link. The game
-    compiles the same text through another file for 67 of them. The rest are
-    hand-copied twins that match the exact logic: the BGM service lifetime and
-    stream allocator in `BgmService.cpp`, `BgmServiceLookup.cpp`,
-    `BgmLoadingWorker.cpp` and `BgmStreamRuntime.cpp` (`BgmServiceLifetime.cpp`
-    and `BgmStreamAllocation.cpp`), and the four Ogg callbacks in
-    `BgmStreamRuntime.cpp` (`DirectSound.cpp`). Change both copies together.
+  - Some exact units compile the same source as the game through a different
+    translation unit. BGM still has separate service and manager implementations
+    in `BgmServiceLifetime.cpp` and `BgmStreamAllocation.cpp`, and separate exact
+    and game implementations of the four Ogg callbacks in `DirectSound.cpp`
+    and `BgmStreamRuntime.cpp`. The stream lifetime itself is now shared in
+    `BgmStreamLifetime.cpp`.
 - **Exactness:** the [package opener](PACKAGE_FILE_ENTRY_2026_10_19.md)
   `0x0041BFA0` remains non-exact at `0x0041C04C` and `0x0041C04E` in its
   356-byte body. The note has the replay command and compiler controls. The

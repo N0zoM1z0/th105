@@ -1546,7 +1546,7 @@ BgmStreamRuntime_handoff
 BgmStream_dtor
 BgmStreamHandleManager_release
 BgmStreamHandleManager_lookup
-BgmOggDataSource_dtor
+OggStreamSource_dtor
 run_bgm_loading_worker
 receive_rejection
 receive_endpoint_list
