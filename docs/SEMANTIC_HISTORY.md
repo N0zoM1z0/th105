@@ -4091,3 +4091,19 @@ functions), as did the 30-byte deleting wrapper. The renderer's 88 EH bytes,
 the destructor's 309 and the constructor's 380 matched after relocation.
 The other five units found through the header use none of these fields;
 no declarations, layout or link bindings changed for their code.
+
+### Deck filter pages are not card-record categories
+
+The five entries at `0x0044A3F0` select All (common cards then local), System
+(common only), Skill (local selector 1), Spell (local selector 2) and Deck
+(IDs present in the working counts). An empty deck skips the Deck page:
+from All it goes to Spell, and otherwise it goes to All. These pages have
+their own constants; the selected page stays a signed byte at `+0x40C`.
+The constructor attaches `+0x3F8` to horizontal input, and `select_filter`
+binds `+0x3E4` to the vertical card list. `update` copies the accepted page
+back to the horizontal cursor after the fallback.
+
+The constructor, filter, renderer and update units passed (six authored
+functions). The filter's full 1,396-byte extent includes the one alignment
+byte and all five relocated entries. The constructor and renderer's owned
+EH also matched. Other deck-editor includes use none of the changed fields.

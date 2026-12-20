@@ -12,7 +12,7 @@ void CProfileDeckEdit::render()
 {
     CSprite sprite;
     objects[0]->origin_y = static_cast<float>(
-        (cursor_3e4.selection - cursor_3e4.window_start) * 16.0);
+        (card_list_cursor.selection - card_list_cursor.window_start) * 16.0);
     objects[18]->enabled = total != 20;
     objects[19]->enabled = !objects[18]->enabled;
     stand_0c->render(-64.0f, 0.0f);
@@ -56,16 +56,16 @@ void CProfileDeckEdit::render()
     design.render();
     if (common_tree == 0)
         _invalid_parameter_noinfo();
-    for (int row = 0; row < 15 && row + cursor_3e4.window_start < static_cast<int>(filtered.size()); ++row) {
+    for (int row = 0; row < 15 && row + card_list_cursor.window_start < static_cast<int>(filtered.size()); ++row) {
         float x = static_cast<float>(objects[0]->position_x + 16.0);
         float y = static_cast<float>(16.0f * row + objects[0]->position_y);
-        int available = available_count_for_index(cursor_3e4.window_start + row);
+        int available = available_count_for_index(card_list_cursor.window_start + row);
         if (available != 0) {
-            int width = static_cast<int>(filtered[cursor_3e4.window_start + row]->second.name_00.size()) * 8 < 200
-                ? static_cast<int>(filtered[cursor_3e4.window_start + row]->second.name_00.size()) * 8 : 200;
+            int width = static_cast<int>(filtered[card_list_cursor.window_start + row]->second.name_00.size()) * 8 < 200
+                ? static_cast<int>(filtered[card_list_cursor.window_start + row]->second.name_00.size()) * 8 : 200;
             sprite.set_texture(
-                filtered[cursor_3e4.window_start + row]->second.batch_texture_handle,
-                0, filtered[cursor_3e4.window_start + row]->second.value_48, width, 16);
+                filtered[card_list_cursor.window_start + row]->second.batch_texture_handle,
+                0, filtered[card_list_cursor.window_start + row]->second.value_48, width, 16);
         } else {
             sprite.set_texture(digit_atlas_texture, 0, 160, 160, 16);
         }
@@ -73,31 +73,31 @@ void CProfileDeckEdit::render()
         // The native clear is at ESP+0x20 while an index argument is pushed.
         int owned = 0;
         count = counts.find(
-            static_cast<short>(static_cast<unsigned short>(filtered[cursor_3e4.window_start + row]->first)));
+            static_cast<short>(static_cast<unsigned short>(filtered[card_list_cursor.window_start + row]->first)));
         if (count != counts.end())
             owned = count->second;
-        const int highlight = cursor_3e4.window_start + row == cursor_3e4.selection && card_held != 0;
+        const int highlight = card_list_cursor.window_start + row == card_list_cursor.selection && card_held != 0;
         card_count_digits.render(
             static_cast<float>(objects[1]->position_x + 40.0 + 21.0), y,
             highlight,
             available % 10);
         card_count_digits.render(
             static_cast<float>(objects[1]->position_x + 40.0 + 7.0), y,
-            (cursor_3e4.window_start + row == cursor_3e4.selection && card_held != 0) + 2,
+            (card_list_cursor.window_start + row == card_list_cursor.selection && card_held != 0) + 2,
             available / 10);
         card_count_digits.render(
             static_cast<float>(objects[1]->position_x + 40.0), y,
-            cursor_3e4.window_start + row == cursor_3e4.selection && card_held != 0,
+            card_list_cursor.window_start + row == card_list_cursor.selection && card_held != 0,
             owned);
     }
-    if (available_count_for_index(cursor_3e4.selection) != 0) {
-        int width = static_cast<int>(filtered[cursor_3e4.selection]->second.name_00.size()) * 8 < 272
-            ? static_cast<int>(filtered[cursor_3e4.selection]->second.name_00.size()) * 8 : 272;
+    if (available_count_for_index(card_list_cursor.selection) != 0) {
+        int width = static_cast<int>(filtered[card_list_cursor.selection]->second.name_00.size()) * 8 < 272
+            ? static_cast<int>(filtered[card_list_cursor.selection]->second.name_00.size()) * 8 : 272;
         sprite.set_texture(
-            filtered[cursor_3e4.selection]->second.batch_texture_handle,
-            0, filtered[cursor_3e4.selection]->second.value_48, width, 16);
+            filtered[card_list_cursor.selection]->second.batch_texture_handle,
+            0, filtered[card_list_cursor.selection]->second.value_48, width, 16);
         sprite.render(static_cast<float>(grid_x + 56.0), static_cast<float>(grid_y + 4.0));
-        if (filtered[cursor_3e4.selection]->second.card_texture_handle != 0)
+        if (filtered[card_list_cursor.selection]->second.card_texture_handle != 0)
             card_art_sprite.render(grid_x, grid_y);
         description_sprite.render(grid_x, grid_y);
     }

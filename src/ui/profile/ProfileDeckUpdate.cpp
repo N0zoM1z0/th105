@@ -45,9 +45,9 @@ bool CProfileDeckEdit::update()
         }
     }
     ProfileDeckCountMap::iterator count = counts.find(
-        static_cast<short>(static_cast<unsigned short>(filtered[cursor_3e4.selection]->first)));
+        static_cast<short>(static_cast<unsigned short>(filtered[card_list_cursor.selection]->first)));
     if (g_active_menu_input->hold.buttons[0] == 1) {
-        if (available_count_for_index(cursor_3e4.selection)) {
+        if (available_count_for_index(card_list_cursor.selection)) {
             dispatch_indexed_event(40);
             card_held = !card_held;
         } else if (count != counts.end() && count->second) {
@@ -69,10 +69,10 @@ bool CProfileDeckEdit::update()
             dispatch_indexed_event(39);
             if (count == counts.end()) {
                 counts.insert(std::make_pair(
-                    static_cast<short>(filtered[cursor_3e4.selection]->first), static_cast<signed char>(0)));
-                count = counts.find(static_cast<short>(static_cast<unsigned short>(filtered[cursor_3e4.selection]->first)));
+                    static_cast<short>(filtered[card_list_cursor.selection]->first), static_cast<signed char>(0)));
+                count = counts.find(static_cast<short>(static_cast<unsigned short>(filtered[card_list_cursor.selection]->first)));
             }
-            if (count->second < available_count_for_index(cursor_3e4.selection) && count->second < 4) {
+            if (count->second < available_count_for_index(card_list_cursor.selection) && count->second < 4) {
                 ++count->second;
                 ++total;
             }
@@ -91,9 +91,9 @@ bool CProfileDeckEdit::update()
             dispatch_indexed_event(41);
         }
         guides[0].visible = true;
-        if (cursor_3e4.update()) {
-            if (available_count_for_index(cursor_3e4.selection))
-                show_record(&filtered[cursor_3e4.selection]->second);
+        if (card_list_cursor.update()) {
+            if (available_count_for_index(card_list_cursor.selection))
+                show_record(&filtered[card_list_cursor.selection]->second);
             else {
                 objects[17]->enabled = false;
                 objects[5]->enabled = false;
@@ -106,9 +106,9 @@ bool CProfileDeckEdit::update()
             }
             dispatch_indexed_event(39);
         }
-        if (cursor_3f8.update()) {
-            select_filter(static_cast<signed char>(cursor_3f8.selection));
-            cursor_3f8.selection = category;
+        if (filter_cursor.update()) {
+            select_filter(static_cast<signed char>(filter_cursor.selection));
+            filter_cursor.selection = filter_page;
             dispatch_indexed_event(39);
         }
     }

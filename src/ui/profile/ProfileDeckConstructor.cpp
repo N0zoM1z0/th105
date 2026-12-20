@@ -89,8 +89,8 @@ CProfileDeckEdit::CProfileDeckEdit(
     FIND_DECK_DESIGN(6, 123);
     for (int i = 0; i < 5; ++i)
         design.bind_object_alt(&objects[12+i], 200+i);
-    for (int i = 0; i < 5; ++i)
-        design.bind_object_alt(&objects[7+i], 101+i);
+    for (int i = 0; i < FILTER_PAGE_COUNT; ++i)
+        design.bind_object_alt(&objects[FIRST_FILTER_MARK_SLOT + i], 101+i);
     FIND_DECK_DESIGN(17, 130);
     reinterpret_cast<CDesignNumber *>(objects[17])->number_18.bind_value(&color);
     objects[17]->enabled = true;
@@ -109,21 +109,21 @@ CProfileDeckEdit::CProfileDeckEdit(
     result_open = 0;
     save_prompt_open = 0;
     card_held = 0;
-    category = 0;
-    select_filter(0);
+    filter_page = FILTER_ALL_CARDS;
+    select_filter(FILTER_ALL_CARDS);
     total = 0;
     import_deck_counts(*player_04->copy_deck(0, character_08));
     show_record(&filtered[0]->second);
     CInputManager *input = g_active_menu_input;
     if (input) {
-        cursor_3f8.input_counter = &input->hold.horizontal;
+        filter_cursor.input_counter = &input->hold.horizontal;
     } else {
-        cursor_3f8.input_counter = 0;
+        filter_cursor.input_counter = 0;
     }
-    cursor_3f8.selection = 0;
-    cursor_3f8.window_start = 0;
-    cursor_3f8.item_count = 5;
-    cursor_3f8.page_size = 0;
+    filter_cursor.selection = FILTER_ALL_CARDS;
+    filter_cursor.window_start = 0;
+    filter_cursor.item_count = FILTER_PAGE_COUNT;
+    filter_cursor.page_size = 0;
     guides[0].load(13);
     guides[1].load(14);
     guides[2].load(2);

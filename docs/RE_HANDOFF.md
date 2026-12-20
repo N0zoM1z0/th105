@@ -27,12 +27,12 @@ retired; both production and the exact unit use
 
 ## Where to pick up
 
-The deck renderer (`0x00448F60`) now addresses the list anchor and its own
-filtered deque directly. The two cursor states are still offset-named: the
-constructor binds horizontal input to the filter tabs, while `select_filter`
-(`0x00449E90`) binds vertical input to the filtered card list. Recover the
-five filter IDs separately from the spell CSV selector values. The semantic
-debt report helps find other candidates but misses protocols like this one.
+The deck editor now names its five filter pages and its two cursor states.
+Next, trace the signed card selector loaded by both spell CSV parsers:
+`select_filter` uses 1 for skill cards and 2 for spell cards, while
+`advance_fighter_sequence_55c` also tests the byte value `0xff` before
+changing story HP. Keep this CSV field separate from the filter pages.
+The semantic debt report helps find candidates but misses protocols like this one.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

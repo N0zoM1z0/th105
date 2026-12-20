@@ -31,7 +31,17 @@ public:
     int available_count_for_index(int index);
 
 private:
-    void select_filter(signed char category);
+    enum FilterPage {
+        FILTER_ALL_CARDS = 0,
+        FILTER_SYSTEM_CARDS = 1,
+        FILTER_SKILL_CARDS = 2,
+        FILTER_SPELL_CARDS = 3,
+        FILTER_DECK_CONTENTS = 4,
+        FILTER_PAGE_COUNT = 5
+    };
+    enum { FIRST_FILTER_MARK_SLOT = 7 };
+
+    void select_filter(signed char page);
     void show_record(SpellCardRecord *record);
 
     PlayerSlotRecord *player_04;
@@ -55,9 +65,9 @@ private:
     ProfileDeckIteratorDeque filtered;
     char color;
     char total;
-    MenuCursorState cursor_3e4;
-    MenuCursorState cursor_3f8;
-    signed char category;
+    MenuCursorState card_list_cursor;
+    MenuCursorState filter_cursor;
+    signed char filter_page;
     // The result box, the save prompt, and a card picked up to change its count.
     unsigned char result_open;
     unsigned char save_prompt_open;
@@ -76,6 +86,10 @@ struct CProfileDeckEdit::Layout {
         offsetof(CProfileDeckEdit, card_count_digits) == 0x25c &&
         offsetof(CProfileDeckEdit, character_name_texture) == 0x300 &&
         offsetof(CProfileDeckEdit, character_name_sprite) == 0x304 ? 1 : -1];
+    typedef char FilterOffsets[
+        offsetof(CProfileDeckEdit, card_list_cursor) == 0x3e4 &&
+        offsetof(CProfileDeckEdit, filter_cursor) == 0x3f8 &&
+        offsetof(CProfileDeckEdit, filter_page) == 0x40c ? 1 : -1];
 };
 
 typedef char CSprite_size_must_be_0x94[

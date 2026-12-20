@@ -13,65 +13,75 @@
 #endif
 extern "C" th105::CInputManager *g_active_menu_input;
 namespace th105 {
-// Lists the cards of a category: 0 all, 1 the common system cards, 2 and 3
-// the character's cards of either kind, 4 the cards in the deck.
-void CProfileDeckEdit::select_filter(signed char new_category)
+void CProfileDeckEdit::select_filter(signed char page)
 {
- for (ProfileDeckCountMap::iterator it=counts.begin(); it!=counts.end();) {
-  if (it->second==0) it=counts.erase(it);
-  else ++it;
- }
- if (objects[7+category])
-  objects[7+category]->enabled=false;
- switch(new_category) {
- case 0:
-  filtered.clear();
-  for(SpellRecordMap::iterator it=common_tree->begin();it!=common_tree->end();++it)
-   filtered.push_back(it);
-  for(SpellRecordMap::iterator it=local_tree->begin();it!=local_tree->end();++it)
-   filtered.push_back(it);
-  break;
- case 1:
-  filtered.clear();
-  for(SpellRecordMap::iterator it=common_tree->begin();it!=common_tree->end();++it)
-   filtered.push_back(it);
-  break;
- case 2:
-  filtered.clear();
-  for(SpellRecordMap::iterator it=local_tree->begin();it!=local_tree->end();++it)
-   if(it->second.selector==1) filtered.push_back(it);
-  break;
- case 3:
-  filtered.clear();
-  for(SpellRecordMap::iterator it=local_tree->begin();it!=local_tree->end();++it)
-   if(it->second.selector==2) filtered.push_back(it);
-  break;
- case 4:
-  if(counts.empty()) {
-   if(category==0) select_filter(3);
-   else select_filter(0);
-   return;
-  }
-  filtered.clear();
-  for(SpellRecordMap::iterator it=common_tree->begin();it!=common_tree->end();++it)
-   if(counts.find(static_cast<short>(it->first))!=counts.end()) filtered.push_back(it);
-  for(SpellRecordMap::iterator it=local_tree->begin();it!=local_tree->end();++it)
-   if(counts.find(static_cast<short>(it->first))!=counts.end()) filtered.push_back(it);
-  break;
- }
- category=new_category;
- if(objects[7+category]) objects[7+category]->enabled=true;
- cursor_3e4.bind_vertical(g_active_menu_input, filtered.size(), 15);
- if(available_count_for_index(cursor_3e4.selection)) show_record(&filtered[cursor_3e4.selection]->second);
- else {
-  objects[17]->enabled=false;
-  objects[5]->enabled=false;
-  objects[6]->enabled=false;
-  objects[12]->enabled=false;
-  objects[13]->enabled=false;
-  objects[14]->enabled=false;
-  objects[15]->enabled=false;
-  objects[16]->enabled=false;
- }
+    for (ProfileDeckCountMap::iterator it = counts.begin(); it != counts.end();) {
+        if (it->second == 0)
+            it = counts.erase(it);
+        else
+            ++it;
+    }
+    if (objects[FIRST_FILTER_MARK_SLOT + filter_page])
+        objects[FIRST_FILTER_MARK_SLOT + filter_page]->enabled = false;
+
+    switch (page) {
+    case FILTER_ALL_CARDS:
+        filtered.clear();
+        for (SpellRecordMap::iterator it = common_tree->begin(); it != common_tree->end(); ++it)
+            filtered.push_back(it);
+        for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
+            filtered.push_back(it);
+        break;
+    case FILTER_SYSTEM_CARDS:
+        filtered.clear();
+        for (SpellRecordMap::iterator it = common_tree->begin(); it != common_tree->end(); ++it)
+            filtered.push_back(it);
+        break;
+    case FILTER_SKILL_CARDS:
+        filtered.clear();
+        for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
+            if (it->second.selector == 1)
+                filtered.push_back(it);
+        break;
+    case FILTER_SPELL_CARDS:
+        filtered.clear();
+        for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
+            if (it->second.selector == 2)
+                filtered.push_back(it);
+        break;
+    case FILTER_DECK_CONTENTS:
+        if (counts.empty()) {
+            if (filter_page == FILTER_ALL_CARDS)
+                select_filter(FILTER_SPELL_CARDS);
+            else
+                select_filter(FILTER_ALL_CARDS);
+            return;
+        }
+        filtered.clear();
+        for (SpellRecordMap::iterator it = common_tree->begin(); it != common_tree->end(); ++it)
+            if (counts.find(static_cast<short>(it->first)) != counts.end())
+                filtered.push_back(it);
+        for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
+            if (counts.find(static_cast<short>(it->first)) != counts.end())
+                filtered.push_back(it);
+        break;
+    }
+
+    filter_page = page;
+    if (objects[FIRST_FILTER_MARK_SLOT + filter_page])
+        objects[FIRST_FILTER_MARK_SLOT + filter_page]->enabled = true;
+    card_list_cursor.bind_vertical(g_active_menu_input, filtered.size(), 15);
+    if (available_count_for_index(card_list_cursor.selection)) {
+        show_record(&filtered[card_list_cursor.selection]->second);
+    } else {
+        objects[17]->enabled = false;
+        objects[5]->enabled = false;
+        objects[6]->enabled = false;
+        objects[12]->enabled = false;
+        objects[13]->enabled = false;
+        objects[14]->enabled = false;
+        objects[15]->enabled = false;
+        objects[16]->enabled = false;
+    }
 }
 }
