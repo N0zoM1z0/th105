@@ -1,5 +1,9 @@
 # Winsock receive thread and UDP dispatch boundary
 
+The current implementation uses [`CNetworkUDP`](SEMANTIC_HISTORY.md#udp-receive-and-admission)
+and matches the endpoint-list handler. The experiments below describe the
+older receive view and its compiler constraints.
+
 ## Observed target and native entry
 
 Only the original Japanese TH10.5 v1.06a executable was inspected, SHA-256

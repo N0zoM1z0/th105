@@ -6,8 +6,8 @@
 #include "NetworkWinsockAccept.cpp"
 
 // All three receive cases call the checked SDK accessor in the native image.
-template __declspec(noinline) th105::NetworkReceivePeerMap::iterator::pointer
-    th105::NetworkReceivePeerMap::iterator::operator->() const;
+template __declspec(noinline) th105::NetworkPeerIndex0C::iterator::pointer
+    th105::NetworkPeerIndex0C::iterator::operator->() const;
 
 // The endpoint-list handler calls the checked range erase after validating the
 // iterators, and push_back out of line.

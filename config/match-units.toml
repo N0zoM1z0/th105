@@ -19157,14 +19157,14 @@ link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_coff_sources = [
   "src/network/transport/NetworkReceiveLock.cpp",
-  "src/network/transport/NetworkWinsockPeerRemoval.cpp",
   "src/network/transport/NetworkWinsockConnectionWorker.cpp",
 ]
 linked_cil_sources = [
+  { source = "src/network/transport/NetworkWinsockPeerRemoval.cpp", inline_mode = "default" },
   { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
   { source = "src/network/transport/NetworkWinsockConnectionStartLinked.cpp", inline_mode = "default" },
 ]
-preserve_public_members = ["?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z"]
+preserve_public_members = ["?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z", "?remove_peer@CNetworkUDP@th105@@QAEXI@Z"]
 link_import_targets = [
   "_recvfrom@24=0x006898BA",
   "_sendto@24=0x006898CC",
@@ -19185,17 +19185,17 @@ notes = "Exact Winsock receive loop with all fourteen switch destinations and co
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x0041D7C0"
-symbol_base = "?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ"
+symbol_base = "?receive_loop@CNetworkUDP@th105@@QAEXXZ"
 rel32_targets = [
   "??0NetworkReceiveLock@th105@@QAE@AAUCriticalSectionWrapper@1@@Z=0x00401850",
   "?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z=0x00415340",
   "?network_udp_accept@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveAddress16@1@PBUNetworkAcceptPacketHeader0C@1@@Z=0x00415AB0",
-  "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z=0x00415B90",
-  "?network_udp_receive_request@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveAddress16@1@PBUNetworkReceiveRequest18@1@@Z=0x00415560",
-  "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveEndpointList44@1@@Z=0x00415C10",
+  "?receive_rejection@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveReject4@1@@Z=0x00415B90",
+  "?network_udp_receive_request@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveAddress16@1@PBUNetworkReceiveRequest18@1@@Z=0x00415560",
+  "?receive_endpoint_list@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveEndpointList44@1@@Z=0x00415C10",
   "?remove_peer@CNetworkUDP@th105@@QAEXI@Z=0x00413170",
-  "?find_receive_peer@th105@@YG?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@PAVNetworkWinsockReceiveView@1@ABUNetworkReceiveAddress16@1@@Z=0x00412A60",
-  "??Citerator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@QBEPAU?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@2@XZ=0x00413890",
+  "?find_receive_peer@th105@@YG?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@PAVCNetworkUDP@1@ABUNetworkReceiveAddress16@1@@Z=0x00412A60",
+  "??Citerator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QBEPAU?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@2@XZ=0x00413890",
   "??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
@@ -19211,16 +19211,16 @@ switch_payload = { size = 1480, sha256 = "02210eed5a0dd95eb01f1ec29486e561442657
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x00415560"
-symbol_base = "?network_udp_receive_request@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveAddress16@1@PBUNetworkReceiveRequest18@1@@Z"
+symbol_base = "?network_udp_receive_request@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveAddress16@1@PBUNetworkReceiveRequest18@1@@Z"
 private_from = { caller = "0x0041D7C0", site = "0x0041DA9E", through_exact_caller = true }
 eh_cleanup = { handler = "0x006BDDD6", info = "0x006E441C" }
 rel32_targets = [
   "?request_key_matches@th105@@YGHPBX0@Z=0x004152A0",
-  "?find_receive_peer@th105@@YG?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@PAVNetworkWinsockReceiveView@1@ABUNetworkReceiveAddress16@1@@Z=0x00412A60",
+  "?find_receive_peer@th105@@YG?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@PAVCNetworkUDP@1@ABUNetworkReceiveAddress16@1@@Z=0x00412A60",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?request_peer@th105@@YGAAUNetworkReceivePeer20@1@AAV?$vector@UNetworkReceivePeer20@th105@@V?$allocator@UNetworkReceivePeer20@th105@@@std@@@std@@I@Z=0x00413740",
+  "?request_peer@th105@@YGAAUNetworkPeerRecord20@1@AAV?$vector@UNetworkPeerRecord20@th105@@V?$allocator@UNetworkPeerRecord20@th105@@@std@@@std@@I@Z=0x00413740",
   "_sendto@24=0x006898CC",
-  "?insert@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@_N@2@ABU?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@2@@Z=0x00416220",
+  "?insert@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@_N@2@ABU?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@2@@Z=0x00416220",
   "_memcpy=0x0068AA30",
   "??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870",
   "@__security_check_cookie@4=0x00689D25",
@@ -19236,14 +19236,14 @@ rel32_targets = ["??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x00415B90"
-symbol_base = "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z"
+symbol_base = "?receive_rejection@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveReject4@1@@Z"
 private_from = { caller = "0x0041D7C0", site = "0x0041DAEA", source_only_caller = true }
 eh_cleanup = { handler = "0x006BD688", info = "0x006E3C5C" }
 rel32_targets = ["??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x00415C10"
-symbol_base = "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveEndpointList44@1@@Z"
+symbol_base = "?receive_endpoint_list@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveEndpointList44@1@@Z"
 private_from = { caller = "0x0041D7C0", site = "0x0041DB02", source_only_caller = true }
 eh_cleanup = { handler = "0x006BE128", info = "0x006E4860" }
 alignment_sites = ["0x00415C6D"]
@@ -19264,7 +19264,7 @@ notes = "COFF controls for the UDP receive/request TU. The thread entry is exact
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x0041D7B0"
 symbol_base = "_network_winsock_receive_thread@4"
-rel32_targets = ["?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ=0x0041D7C0"]
+rel32_targets = ["?receive_loop@CNetworkUDP@th105@@QAEXXZ=0x0041D7C0"]
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x004152A0"
@@ -19273,7 +19273,7 @@ rel32_targets = []
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x00413740"
-symbol_base = "?request_peer@th105@@YGAAUNetworkReceivePeer20@1@AAV?$vector@UNetworkReceivePeer20@th105@@V?$allocator@UNetworkReceivePeer20@th105@@@std@@@std@@I@Z"
+symbol_base = "?request_peer@th105@@YGAAUNetworkPeerRecord20@1@AAV?$vector@UNetworkPeerRecord20@th105@@V?$allocator@UNetworkPeerRecord20@th105@@@std@@@std@@I@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.cross-v106a-network-winsock-connection-worker]

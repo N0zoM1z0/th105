@@ -56,12 +56,11 @@ compile log, and link log in `build/game-link/application/`. See
 
   Open, roughly in order of reach:
   - **Transport** (`src/network/transport`): `CNetworkUDP` owns peer lookup,
-    removal, shutdown, the send and probe workers, acceptance, and connection
-    startup. Next fold `NetworkWinsockReceiveView`, which remains for the
-    receive loop and request/rejection/endpoint-list handlers. Initialization
-    still has its own view. The packet pool still uses
-    `NetworkUdpPacketCriticalSectionView`; the linked probes verify its
-    inlined lock lifetime separately.
+    removal, shutdown, the send, probe and receive workers, and connection
+    setup after socket initialization. Fold `NetworkUdpInitializeView` next:
+    start with the exact initializer (`0x00412E10`) and bind helper
+    (`0x00413080`), then check the peer-vector specializations and worker
+    startup. The packet pool still has a separate critical-section view.
   - **Character roots**: Alice's and Aya's action states, Aya's object
     update and Reimu's object update (see the index). For Alice,
     `fold_view.py Alice AliceFighterActionStateView` folds to four

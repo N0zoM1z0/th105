@@ -260,12 +260,13 @@ def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
             'peer whole native initialization identity changed')
     core.decode_closed_body(parent_raw,parent);core.decode_closed_body(native_parent,0x412e10)
     entry=named(symbols,'_network_winsock_receive_thread@4','main.obj')
-    loop=named(symbols,'?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ','main.obj')
+    loop_symbol='?receive_loop@CNetworkUDP@th105@@QAEXXZ'
+    loop=named(symbols,loop_symbol,'main.obj')
     entry_raw=core.linked_body(pe,functions,entry)
     require(len(entry_raw)==14,'network actual receive entry extent differs')
     def entry_call(at):
         require(at==loop,'network actual receive entry callee differs')
-        return '?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ',0x41d7c0
+        return loop_symbol,0x41d7c0
     entry_bytes,entry_calls,entry_refs=core.canonicalize(entry_raw,entry,0x41d7b0,[],entry_call,
         (core.IMAGE_BASE,core.IMAGE_BASE+pe.OPTIONAL_HEADER.SizeOfImage),(0x400000,0x706000))
     require(entry_bytes==read(0x41d7b0,14),'network existing receive entry is not whole canonical')

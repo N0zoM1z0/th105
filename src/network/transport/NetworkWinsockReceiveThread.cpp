@@ -3,7 +3,6 @@
 #include "network/transport/NetworkUdpPacketPool.hpp"
 #include "network/transport/NetworkWinsockAccept.hpp"
 #include "network/transport/NetworkWinsockOwner.hpp"
-#include "network/transport/NetworkWinsockReceiveView.hpp"
 #include <map>
 #include <vector>
 #include <string.h>
@@ -43,24 +42,19 @@ struct NetworkReceiveRequest18 {
 };
 #pragma pack(pop)
 
-typedef char ReceiveOwnerSize[sizeof(NetworkWinsockReceiveView) == 0x15c ? 1 : -1];
-typedef char ReceiveRequestOffset[offsetof(NetworkWinsockReceiveView, request_data) == 0x78 ? 1 : -1];
-typedef char ReceiveConnectionOffset[offsetof(NetworkWinsockReceiveView, connection_endpoint) == 0xa0 ? 1 : -1];
-typedef char ReceiveWorkerOffset[offsetof(NetworkWinsockReceiveView, connection_worker) == 0x13c ? 1 : -1];
-
-static NetworkReceivePeerMap::iterator __stdcall find_receive_peer(
-    NetworkWinsockReceiveView *owner, const NetworkReceiveAddress16 &sender)
+static NetworkPeerIndex0C::iterator __stdcall find_receive_peer(
+    CNetworkUDP *owner, const NetworkReceiveAddress16 &sender)
 {
-    std::pair<NetworkReceivePeerMap::iterator, NetworkReceivePeerMap::iterator> range =
-        owner->peers_0fc.equal_range(sender.address_04);
-    for (NetworkReceivePeerMap::iterator it = range.first; it != range.second; ++it)
+    std::pair<NetworkPeerIndex0C::iterator, NetworkPeerIndex0C::iterator> range =
+        owner->peer_index.equal_range(sender.address_04);
+    for (NetworkPeerIndex0C::iterator it = range.first; it != range.second; ++it)
         if ((*it).second->endpoint_00.port_02 == sender.port_02)
             return it;
-    return owner->peers_0fc.end();
+    return owner->peer_index.end();
 }
 
-static NetworkReceivePeer20 &__stdcall request_peer(
-    std::vector<NetworkReceivePeer20> &peers, unsigned int slot)
+static NetworkPeerRecord20 &__stdcall request_peer(
+    std::vector<NetworkPeerRecord20> &peers, unsigned int slot)
 {
     return peers[slot];
 }
@@ -68,13 +62,13 @@ static NetworkReceivePeer20 &__stdcall request_peer(
 } // namespace th105
 
 // Leave the checked insertion's iterator/bool return inside the SDK entry.
-typedef th105::NetworkReceivePeerMap::_Mybase ReceivePeerTree;
+typedef th105::NetworkPeerIndex0C::_Mybase ReceivePeerTree;
 template __declspec(noinline) std::pair<ReceivePeerTree::iterator, bool>
     ReceivePeerTree::insert(const ReceivePeerTree::value_type &);
 
 // The request scans expand checked vector subscripting at the read sites.
-template __forceinline th105::NetworkReceivePeer20 &
-    std::vector<th105::NetworkReceivePeer20>::operator[](size_t);
+template __forceinline th105::NetworkPeerRecord20 &
+    std::vector<th105::NetworkPeerRecord20>::operator[](size_t);
 
 namespace th105 {
 
@@ -116,15 +110,15 @@ static int __stdcall request_key_matches(const void *expected, const void *incom
     return memcmp(expected, incoming, 16) == 0;
 }
 
-typedef std::vector<NetworkReceivePeer20> RequestPeerVector;
+typedef std::vector<NetworkPeerRecord20> RequestPeerVector;
 
 #if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
 struct RequestPeerVectorAccess : RequestPeerVector {
-    static __forceinline NetworkReceivePeer20 *first(const RequestPeerVector &peers)
+    static __forceinline NetworkPeerRecord20 *first(const RequestPeerVector &peers)
     {
         typedef char Layout[sizeof(RequestPeerVector) == 0x10 &&
             offsetof(RequestPeerVectorAccess, _Myfirst) == 4 ? 1 : -1];
-        NetworkReceivePeer20 *RequestPeerVector::*const member = &RequestPeerVectorAccess::_Myfirst;
+        NetworkPeerRecord20 *RequestPeerVector::*const member = &RequestPeerVectorAccess::_Myfirst;
         return peers.*member;
     }
 };
@@ -135,7 +129,7 @@ static __forceinline bool request_slot_is_occupied(const RequestPeerVector &peer
 #if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
     // The admission loop checks the index before loading the backing pointer.
     _SCL_SECURE_VALIDATE_RANGE(index < peers.size());
-    NetworkReceivePeer20 *const first = RequestPeerVectorAccess::first(peers);
+    NetworkPeerRecord20 *const first = RequestPeerVectorAccess::first(peers);
     return first[index].slot_10 != -1;
 #else
     return peers[index].slot_10 != -1;
@@ -143,14 +137,14 @@ static __forceinline bool request_slot_is_occupied(const RequestPeerVector &peer
 }
 
 static __forceinline const NetworkReceiveAddress16 &request_redirect_endpoint(
-    std::vector<NetworkReceivePeer20> &peers, unsigned index)
+    std::vector<NetworkPeerRecord20> &peers, unsigned index)
 {
     // The redirect copy checks the index before the checked subscript.
     _SCL_SECURE_VALIDATE_RANGE(index < peers.size());
     return peers[index].endpoint_00;
 }
 
-typedef NetworkReceivePeerMap::value_type ReceiveAdmissionValue;
+typedef NetworkPeerIndex0C::value_type ReceiveAdmissionValue;
 
 // The insertion value is no longer live when the reply length is computed.
 union ReceiveAdmissionStorage {
@@ -163,34 +157,34 @@ typedef char ReceiveAdmissionValueSize[sizeof(ReceiveAdmissionValue) == 8 ? 1 : 
 // The private LTCG entry passes sender in ECX and packet in EDX, and
 // pops the owner argument. The owner-first declaration keeps the native GS
 // parameter-copy order without prescribing the private register convention.
-void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
+void __stdcall network_udp_receive_request(CNetworkUDP *owner,
     const NetworkReceiveAddress16 *sender, const NetworkReceiveRequest18 *packet)
 {
-    NetworkWinsockReceiveView &state = *owner;
+    CNetworkUDP &state = *owner;
     if (!state.running_074 || state.peer_limit == 0)
         return;
-    if (!request_key_matches(state.key_004, packet->key_00)
-        && !request_key_matches(state.key_014, packet->key_00))
+    if (!request_key_matches(&state.outbound_protocol, packet->key_00)
+        && !request_key_matches(&state.alternate_protocol, packet->key_00))
         return;
 
     void *reply_data = 0;
     unsigned short reply_size = 0;
     NetworkReceiveLock peer_lock(&state.peer_lock);
-    NetworkReceivePeerMap::iterator it = find_receive_peer(owner, *sender);
-    NetworkReceivePeer20 *peer = 0;
+    NetworkPeerIndex0C::iterator it = find_receive_peer(owner, *sender);
+    NetworkPeerRecord20 *peer = 0;
     ReceiveAdmissionStorage admission;
     NetworkUdpPacketBuffer41C outgoing;
     NetworkRequestReply51 &reply =
         *reinterpret_cast<NetworkRequestReply51 *>(outgoing.payload_1c);
-    if (it == state.peers_0fc.end()) {
+    if (it == state.peer_index.end()) {
         if (state.active_count >= state.peer_limit) {
             unsigned int best = 0xffffffffU;
             unsigned int selected;
-            for (unsigned int index = 0; index < state.peer_records.size(); ++index) {
-                if (state.peer_records[index].slot_10 != -1
-                    && state.peer_records[index].reported_value < best
-                    && request_peer(state.peer_records, index).reported_value > 0) {
-                    best = request_peer(state.peer_records, index).reported_value;
+            for (unsigned int index = 0; index < state.records.size(); ++index) {
+                if (state.records[index].slot_10 != -1
+                    && state.records[index].reported_capacity < best
+                    && request_peer(state.records, index).reported_capacity > 0) {
+                    best = request_peer(state.records, index).reported_capacity;
                     selected = index;
                 }
             }
@@ -200,49 +194,49 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
             unsigned int count = 0;
             unsigned int offset = 0;
             NetworkReceiveAddress16 *next = reply.redirect.endpoints;
-            for (; offset < state.peer_records.size() && offset < 4; ++offset) {
-                unsigned int index = (selected + offset) % state.peer_records.size();
-                if (state.peer_records[index].slot_10 != -1
-                    && state.peer_records[index].reported_value > 0) {
+            for (; offset < state.records.size() && offset < 4; ++offset) {
+                unsigned int index = (selected + offset) % state.records.size();
+                if (state.records[index].slot_10 != -1
+                    && state.records[index].reported_capacity > 0) {
                     const NetworkReceiveAddress16 &address =
-                        request_redirect_endpoint(state.peer_records, index);
+                        request_redirect_endpoint(state.records, index);
                     ++count;
                     *next++ = address;
                 }
             }
             reply.redirect.count_01 = count;
-            sendto(state.socket_028, reinterpret_cast<const char *>(&reply), 69, 0, sender, 16);
+            sendto(state.socket, reinterpret_cast<const char *>(&reply), 69, 0, sender, 16);
             return;
         }
-        for (unsigned int slot = 0; slot < state.peer_records.size(); ++slot) {
-            if (request_slot_is_occupied(state.peer_records, slot))
+        for (unsigned int slot = 0; slot < state.records.size(); ++slot) {
+            if (request_slot_is_occupied(state.records, slot))
                 continue;
             NetworkReceiveLock callback_lock(&state.callback_lock);
-            if (state.callback_080) {
+            if (state.callback) {
                 int response_code;
                 const int payload_size = packet->size_14;
-                int result = state.callback_080->route_payload(slot, &response_code,
+                int result = state.callback->route_payload(slot, &response_code,
                     reinterpret_cast<const unsigned char *>(packet + 1), payload_size,
                     &reply_data, &reply_size);
                 if (result == 0) {
-                    request_peer(state.peer_records, slot).endpoint_00 = *sender;
-                    request_peer(state.peer_records, slot).slot_10 = slot;
-                    request_peer(state.peer_records, slot).probe_count = 0;
-                    request_peer(state.peer_records, slot).response_code_18 = response_code;
+                    request_peer(state.records, slot).endpoint_00 = *sender;
+                    request_peer(state.records, slot).slot_10 = slot;
+                    request_peer(state.records, slot).missed_probes = 0;
+                    request_peer(state.records, slot).admission_code = response_code;
                     // The target consumes .first from the native tree
                     // insertion result (iterator plus success byte).
                     ReceiveAdmissionValue *const value = new (admission.value_words)
-                        ReceiveAdmissionValue(sender->address_04, &request_peer(state.peer_records, slot));
-                    it = state.peers_0fc.insert(*value);
+                        ReceiveAdmissionValue(sender->address_04, &request_peer(state.records, slot));
+                    it = state.peer_index.insert(*value);
                     value->~ReceiveAdmissionValue();
-                    peer = &request_peer(state.peer_records, slot);
+                    peer = &request_peer(state.records, slot);
                     ++state.active_count;
                     break;
                 }
                 if (result == 9) {
                     reply.rejected.opcode_00 = 7;
                     reply.rejected.code = response_code;
-                    sendto(state.socket_028, reinterpret_cast<const char *>(&reply), 5, 0, sender, 16);
+                    sendto(state.socket, reinterpret_cast<const char *>(&reply), 5, 0, sender, 16);
                     return;
                 }
             }
@@ -258,12 +252,12 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
     admission.packet_size = reply_size + sizeof(NetworkRequestAcceptHeader0D);
     reply.accepted.header_00.slot_01 = static_cast<unsigned char>((*it).second->slot_10);
     reply.accepted.header_00.word_03 = state.word_024;
-    reply.accepted.header_00.code = (*it).second->response_code_18;
+    reply.accepted.header_00.code = (*it).second->admission_code;
     reply.accepted.header_00.size_09 = reply_size;
     if (reply_data != 0)
         memcpy(reply.accepted.payload_0d, reply_data, reply_size);
-    sendto(state.socket_028, reinterpret_cast<const char *>(&reply),
-           admission.packet_size, 0, peer, 16);
+    sendto(state.socket, reinterpret_cast<const char *>(&reply),
+           admission.packet_size, 0, &peer->endpoint_00, 16);
 }
 
 typedef char RequestHeaderSize[sizeof(NetworkReceiveRequest18) == 24 ? 1 : -1];
@@ -271,18 +265,18 @@ typedef char RequestAcceptSize[sizeof(NetworkRequestAcceptHeader0D) == 13 ? 1 : 
 typedef char RequestRedirectSize[sizeof(NetworkRequestRedirect45) == 69 ? 1 : -1];
 typedef char RequestReplySize[sizeof(NetworkRequestReply51) == 81 ? 1 : -1];
 
-void __stdcall receive_rejection(NetworkWinsockReceiveView *owner,
+void __stdcall receive_rejection(CNetworkUDP *owner,
                                  const NetworkReceiveReject4 *packet)
 {
     NetworkReceiveLock lock(&owner->callback_lock);
-    if (owner->callback_080)
-        owner->callback_080->on_rejected(packet->code);
-    owner->state_144 = 9;
+    if (owner->callback)
+        owner->callback->on_rejected(packet->code);
+    owner->connection_state = 9;
 }
 
 // LTCG keeps the owner in EDI and pushes the packet, which the callee loads
 // into EBX at entry because it is an ordinary pointer parameter.
-void __stdcall receive_endpoint_list(NetworkWinsockReceiveView *owner,
+void __stdcall receive_endpoint_list(CNetworkUDP *owner,
     const NetworkReceiveEndpointList44 *packet)
 {
     NetworkReceiveLock lock(&owner->endpoint_lock);
@@ -294,15 +288,15 @@ void __stdcall receive_endpoint_list(NetworkWinsockReceiveView *owner,
     }
     owner->previous_endpoint = owner->published_endpoint;
     owner->published_endpoint = packet->endpoints[0];
-    owner->marker = 0xffffffffU;
+    owner->endpoint_index = 0xffffffffU;
     // Native 415D06 uses the iterator-range erase, including iterator checks.
     owner->endpoints_14c.erase(owner->endpoints_14c.begin(), owner->endpoints_14c.end());
     for (int index = 0; index < count; ++index)
         owner->endpoints_14c.push_back(packet->endpoints[index]);
-    owner->state_144 = 2;
+    owner->connection_state = 2;
 }
 
-void NetworkWinsockReceiveView::receive_loop()
+void CNetworkUDP::receive_loop()
 {
     NetworkUdpPacketBuffer41C incoming;
     unsigned char (&packet)[1024] = incoming.payload_1c;
@@ -312,7 +306,7 @@ void NetworkWinsockReceiveView::receive_loop()
     NetworkUdpPacketBuffer41C outgoing;
     unsigned char (&reply)[1024] = outgoing.payload_1c;
     while (running_074) {
-        int received = recvfrom(socket_028, reinterpret_cast<char *>(packet),
+        int received = recvfrom(socket, reinterpret_cast<char *>(packet),
                                 sizeof(packet), 0, &sender, &sender_size);
         if (static_cast<unsigned int>(received) > 1023)
             continue;
@@ -324,18 +318,18 @@ void NetworkWinsockReceiveView::receive_loop()
             if (size == 4) {
                 const NetworkReceiveProbe4 *probe = reinterpret_cast<const NetworkReceiveProbe4 *>(payload);
                 EnterCriticalSection(&peer_lock.critical_section_04);
-                NetworkReceivePeerMap::iterator it = find_receive_peer(this, sender);
-                if (it != peers_0fc.end()) {
-                    it->second->reported_value = probe->reported_value;
-                    it->second->probe_count = 0;
+                NetworkPeerIndex0C::iterator it = find_receive_peer(this, sender);
+                if (it != peer_index.end()) {
+                    it->second->reported_capacity = probe->reported_value;
+                    it->second->missed_probes = 0;
                     LeaveCriticalSection(&peer_lock.critical_section_04);
                 } else {
                     LeaveCriticalSection(&peer_lock.critical_section_04);
-                    NetworkReceiveLock endpoint_lock(endpoint_lock);
+                    NetworkReceiveLock endpoint_scope(endpoint_lock);
                     if (primary_endpoint.address_04 == sender.address_04
                         && primary_endpoint.port_02 == sender.port_02) {
-                        reported_value = probe->reported_value;
-                        probe_count = 0;
+                        primary_reported_capacity = probe->reported_value;
+                        primary_missed_probes = 0;
                     }
                 }
             }
@@ -347,7 +341,7 @@ void NetworkWinsockReceiveView::receive_loop()
                 if (route->second.address_04 == route->first_00.address_04
                     && route->second.port_02 == route->first_00.port_02) {
                     reply[0] = 3;
-                    sendto(socket_028, reinterpret_cast<const char *>(reply), 1, 0, &sender, 16);
+                    sendto(socket, reinterpret_cast<const char *>(reply), 1, 0, &sender, 16);
                 } else {
                     NetworkReceiveForwardReply17 &forward =
                         *reinterpret_cast<NetworkReceiveForwardReply17 *>(reply);
@@ -360,7 +354,7 @@ void NetworkWinsockReceiveView::receive_loop()
                     } else {
                         forward.sender_01.port_02 = htons(static_cast<unsigned short>(port));
                     }
-                    sendto(socket_028, reinterpret_cast<const char *>(reply), 21, 0,
+                    sendto(socket, reinterpret_cast<const char *>(reply), 21, 0,
                            &route->second, 16);
                 }
             }
@@ -368,14 +362,14 @@ void NetworkWinsockReceiveView::receive_loop()
         case 2:
             if (size == 20) {
                 reply[0] = 3;
-                sendto(socket_028, reinterpret_cast<const char *>(reply), 1, 0, payload, 16);
+                sendto(socket, reinterpret_cast<const char *>(reply), 1, 0, payload, 16);
             }
             break;
         case 3:
             EnterCriticalSection(&endpoint_lock.critical_section_04);
             published_endpoint = sender;
-            if (state_144 == 2)
-                state_144 = 3;
+            if (connection_state == 2)
+                connection_state = 3;
             LeaveCriticalSection(&endpoint_lock.critical_section_04);
             break;
         case 5: {
@@ -388,11 +382,11 @@ void NetworkWinsockReceiveView::receive_loop()
             const NetworkAcceptPacketHeader0C *accepted =
                 reinterpret_cast<const NetworkAcceptPacketHeader0C *>(payload);
             if (size == accepted->payload_size + 12)
-                network_udp_accept(reinterpret_cast<CNetworkUDP *>(this), &sender, accepted);
+                network_udp_accept(this, &sender, accepted);
             break;
         }
         case 7:
-            if (size == 4 && state_144 == 3)
+            if (size == 4 && connection_state == 3)
                 receive_rejection(this, reinterpret_cast<const NetworkReceiveReject4 *>(payload));
             break;
         case 8:
@@ -402,18 +396,17 @@ void NetworkWinsockReceiveView::receive_loop()
             break;
         case 11: {
             {
-                NetworkReceiveLock peer_lock(&peer_lock);
-                NetworkReceivePeerMap::iterator it = find_receive_peer(this, sender);
-                if (it != peers_0fc.end()) {
-                    reinterpret_cast<CNetworkUDP *>(this)
-                        ->remove_peer(it->second->slot_10);
+                NetworkReceiveLock peer_scope(&peer_lock);
+                NetworkPeerIndex0C::iterator it = find_receive_peer(this, sender);
+                if (it != peer_index.end()) {
+                    remove_peer(it->second->slot_10);
                     break;
                 }
             }
-            NetworkReceiveLock endpoint_lock(&endpoint_lock);
+            NetworkReceiveLock endpoint_scope(&endpoint_lock);
             if (primary_endpoint.address_04 == sender.address_04
                 && primary_endpoint.port_02 == sender.port_02)
-                reinterpret_cast<CNetworkUDP *>(this)->start_connection(0, 0, 0, 0xffff);
+                start_connection(0, 0, 0, 0xffff);
             break;
         }
         case 13:
@@ -423,28 +416,28 @@ void NetworkWinsockReceiveView::receive_loop()
                 LeaveCriticalSection(&endpoint_lock.critical_section_04);
                 break;
             }
-            probe_count = 0;
+            primary_missed_probes = 0;
             LeaveCriticalSection(&endpoint_lock.critical_section_04);
             {
-                NetworkReceiveLock callback_lock(&callback_lock);
-                if (callback_080)
-                    callback_080->on_primary_data(payload,
+                NetworkReceiveLock callback_scope(&callback_lock);
+                if (callback)
+                    callback->on_primary_data(payload,
                         static_cast<int>((packet + received) - payload));
             }
             break;
         case 14: {
             EnterCriticalSection(&peer_lock.critical_section_04);
-            NetworkReceivePeerMap::iterator it = find_receive_peer(this, sender);
-            if (it == peers_0fc.end()) {
+            NetworkPeerIndex0C::iterator it = find_receive_peer(this, sender);
+            if (it == peer_index.end()) {
                 LeaveCriticalSection(&peer_lock.critical_section_04);
                 break;
             }
-            it->second->probe_count = 0;
+            it->second->missed_probes = 0;
             unsigned int slot = it->second->slot_10;
             LeaveCriticalSection(&peer_lock.critical_section_04);
-            NetworkReceiveLock callback_lock(&callback_lock);
-            if (callback_080)
-                callback_080->on_peer_data(slot, payload,
+            NetworkReceiveLock callback_scope(&callback_lock);
+            if (callback)
+                callback->on_peer_data(slot, payload,
                     static_cast<int>((packet + received) - payload));
             break;
         }
@@ -454,24 +447,14 @@ void NetworkWinsockReceiveView::receive_loop()
 
 extern "C" unsigned long __stdcall network_winsock_receive_thread(void *owner)
 {
-    static_cast<NetworkWinsockReceiveView *>(owner)->receive_loop();
+    static_cast<CNetworkUDP *>(owner)->receive_loop();
     return 0;
 }
 
 typedef char ReceiveForwardReplySize[sizeof(NetworkReceiveForwardReply17) == 17 ? 1 : -1];
 typedef char ReceiveForwardReplySenderOffset[offsetof(NetworkReceiveForwardReply17, sender_01) == 1 ? 1 : -1];
-typedef char ReceivePeerSize[sizeof(NetworkReceivePeer20) == 32 ? 1 : -1];
+typedef char ReceivePeerSize[sizeof(NetworkPeerRecord20) == 32 ? 1 : -1];
 typedef char ReceiveRouteSize[sizeof(NetworkReceiveRoute24) == 36 ? 1 : -1];
 typedef char ReceiveListSize[sizeof(NetworkReceiveEndpointList44) == 68 ? 1 : -1];
-typedef char ReceiveMapSize[sizeof(NetworkReceivePeerMap) == 12 ? 1 : -1];
-typedef char ReceiveSocketOffset[offsetof(NetworkWinsockReceiveView, socket_028) == 0x28 ? 1 : -1];
-typedef char ReceivePublishedOffset[offsetof(NetworkWinsockReceiveView, published_endpoint) == 0x3c ? 1 : -1];
-typedef char ReceiveRunningOffset[offsetof(NetworkWinsockReceiveView, running_074) == 0x74 ? 1 : -1];
-typedef char ReceiveCallbackOffset[offsetof(NetworkWinsockReceiveView, callback_080) == 0x80 ? 1 : -1];
-typedef char ReceiveEndpointOffset[offsetof(NetworkWinsockReceiveView, primary_endpoint) == 0xc0 ? 1 : -1];
-typedef char ReceiveMapOffset[offsetof(NetworkWinsockReceiveView, peers_0fc) == 0xfc ? 1 : -1];
-typedef char ReceiveVectorOffset[offsetof(NetworkWinsockReceiveView, peer_records) == 0x108 ? 1 : -1];
-typedef char ReceivePeerLockOffset[offsetof(NetworkWinsockReceiveView, peer_lock) == 0x120 ? 1 : -1];
-typedef char ReceiveStateOffset[offsetof(NetworkWinsockReceiveView, state_144) == 0x144 ? 1 : -1];
-typedef char ReceiveListOffset[offsetof(NetworkWinsockReceiveView, endpoints_14c) == 0x14c ? 1 : -1];
+typedef char ReceiveMapSize[sizeof(NetworkPeerIndex0C) == 12 ? 1 : -1];
 } // namespace th105

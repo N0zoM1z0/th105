@@ -3288,3 +3288,34 @@ vtable and position-independence audits passed. The rebuilt client joined
 the original host over loopback; all 52,624 values in the 1,012 common
 battle frames agreed. Logs and traces are under
 `build/semantic/udp-connection/`.
+
+### UDP receive and admission
+
+`CNetworkUDP::receive_loop` (`0x0041D7C0`) and the request, rejection and
+endpoint-list handlers now use the transport and its `NetworkPeerRecord20`
+directly. The receive thread (`0x0041D7B0`) no longer casts to an overlay.
+Opcode 4 writes the peer's advertised relay capacity at `+0x1C` (or the
+primary endpoint's capacity at owner `+0xDC`) and clears missed probes.
+The service worker sums the active peers' capacity and the request handler
+uses it to select a redirect. Admission stores the callback's response
+code at peer `+0x18` and sends it back in the acceptance packet.
+
+The focused link needs the existing peer-removal source as CIL while
+retaining its public `thiscall` entry. With a COFF provider, VC8 holds
+`this` in ESI rather than EDI in the receive loop. Calling the removal-side
+`find_peer` directly also changes register transport and does not replay;
+the local receive lookup remains, but it uses the same typed index and
+records. `exact-first-network-rejection` matches the full 1,480-byte switch
+envelope (14 destinations), the loop's 158 cleanup EH bytes and each
+handler's complete body and cleanup. Focused replay passed 65 units and
+144 functions. The initializer's separate peer-vector allocator proof
+also passed with the new receive-thread symbol.
+
+Both game links and the binding, vtable and position-independence audits
+passed. The native body scan matched 6,780 bodies to the prior rebuild.
+The only changes are `find_peer` and its caller `remove_peer`: after the
+STL specializations are shared, LTCG passes all three lookup arguments on
+the stack rather than keeping the owner in EAX. The rebuilt host accepted
+the original client; all 53,092 values in 1,021 common battle frames agreed.
+Both peers exited and released UDP 10800. Evidence is under
+`build/semantic/udp-receive/`.

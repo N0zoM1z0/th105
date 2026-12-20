@@ -2,6 +2,7 @@
 """Replay the receive request's checked multimap fixup and allocation paths."""
 import argparse
 import json
+from pathlib import Path
 import struct
 
 import pefile
@@ -32,8 +33,8 @@ def build_node_control(unit):
     logic.require(source.count(marker) == 1, 'peer-node provider declaration site moved')
     main.write_text(source.replace(marker, PEER_NODE +
         'extern template PeerTreeNode *std::_Allocate(unsigned int, PeerTreeNode *);\n' + marker))
-    provider.write_text('''#include "network/transport/NetworkWinsockReceiveView.hpp"
-typedef th105::NetworkReceivePeerMap::_Mybase ReceiveAdmissionTree;
+    provider.write_text('''#include "network/transport/NetworkWinsockTrees.hpp"
+typedef th105::NetworkPeerIndex0C::_Mybase ReceiveAdmissionTree;
 ''' + PEER_NODE + '''
 // Both native internal calls pass a positive count, without a zero path.
 template<>
@@ -56,7 +57,7 @@ __declspec(dllexport) PeerTreeNode *std::allocator<PeerTreeNode>::allocate(unsig
 ''')
     relative = lambda p: str(p.relative_to(core.ROOT))
     control = dict(unit, source=relative(main), object=relative(work / 'PeerNodeAllocation.dll'),
-                   include_dirs=[*unit.get('include_dirs', []), 'src/network'],
+                   include_dirs=[*unit.get('include_dirs', []), str(Path(unit['source']).parent)],
                    linked_cil_sources=[*unit['linked_cil_sources'], dict(source=relative(provider), inline_mode='default')])
     core.build_linked(UNIT, control)
     return control
@@ -70,7 +71,7 @@ def qualify(pe, game, maps, owner, read, *, node_owner=None):
         return logic.named(names, symbol, file)
 
     def member(prefix, target):
-        name, = (s for s in names if s.startswith(prefix) and 'IPAUNetworkReceivePeer20@th105@@' in s)
+        name, = (s for s in names if s.startswith(prefix) and 'IPAUNetworkPeerRecord20@th105@@' in s)
         a = loc(name)
         logic.require(functions[a] == [(name, 'i ' + owner)] and
                       all(core.IMAGE_BASE + e.address != a for e in pe.DIRECTORY_ENTRY_EXPORT.symbols),
@@ -178,7 +179,7 @@ def qualify(pe, game, maps, owner, read, *, node_owner=None):
                                 for src, dst, _, callee in edges])
     if node_owner is not None:
         allocator_name, = (s for s in names if s.startswith('??$_Allocate@U_Node@') and
-                           'IPAUNetworkReceivePeer20@th105@@' in s)
+                           'IPAUNetworkPeerRecord20@th105@@' in s)
         allocator = loc(allocator_name, node_owner)
         logic.require(functions[allocator] == [(allocator_name, node_owner)] and
                       all(core.IMAGE_BASE + e.address != allocator for e in pe.DIRECTORY_ENTRY_EXPORT.symbols),
@@ -191,7 +192,7 @@ def qualify(pe, game, maps, owner, read, *, node_owner=None):
             roles[loc(sym, file)] = sym, at
         info, result['bad_alloc_metadata'] = bad.throw_metadata(pe, game, names, read, source_owner=owner)
         result['bad_alloc_throw'] = bad.throw_witness(pe, game, functions, names, read)
-        vptr = loc(bad.VTABLE, owner.replace('.ltcg.obj', '.coff1.obj'))
+        vptr = loc(bad.VTABLE, 'libcmt:new.obj')
         key = '.?AVbad_alloc@std@@'
         logic.require(core.primary_type_name(pe, vptr) == core.primary_type_name(game, 0x6c05a0) == key,
                       'peer node allocator bad_alloc vptr differs')

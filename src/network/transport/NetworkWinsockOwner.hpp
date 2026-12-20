@@ -44,6 +44,7 @@ public:
     void send_server(unsigned int slot, const void *payload, unsigned int size,
         unsigned int timeout_ms, unsigned int *result);
     void send_loop();
+    void receive_loop();
     // 0x00412E10: open the socket on the port and start the workers.
     bool initialize(const NetworkProtocolKey *key, int port);
     // 0x00415340: send the join request to a host.
@@ -71,7 +72,8 @@ public:
     NetworkReceiveAddress16 primary_endpoint;
     unsigned char reserved_0d0[4];
     unsigned int primary_missed_probes;
-    unsigned char reserved_0d8[8];
+    unsigned char reserved_0d8[4];
+    unsigned int primary_reported_capacity;
     CriticalSectionWrapper endpoint_lock;
     NetworkPeerIndex0C peer_index;
     std::vector<NetworkPeerRecord20> records;
@@ -109,6 +111,7 @@ typedef char NetworkUdpTransportLayout[
     offsetof(CNetworkUDP, connection_endpoint) == 0x0a0 &&
     offsetof(CNetworkUDP, primary_endpoint) == 0x0c0 &&
     offsetof(CNetworkUDP, primary_missed_probes) == 0x0d4 &&
+    offsetof(CNetworkUDP, primary_reported_capacity) == 0x0dc &&
     offsetof(CNetworkUDP, endpoint_lock) == 0x0e0 &&
     offsetof(CNetworkUDP, peer_index) == 0x0fc &&
     offsetof(CNetworkUDP, records) == 0x108 &&
