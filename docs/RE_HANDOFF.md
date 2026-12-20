@@ -62,13 +62,14 @@ compile log, and link log in `build/game-link/application/`. See
     assignment, wider temporaries and a named payload did not fix it;
     the exact view remains. This is a float addition, unlike Alice's
     signed-facing multiplication.
-  - **Texture handle containers**: the callers of
+  - **Texture handle containers**: callers of
     `TitleResourceManager::load_texture` that still spell its hidden result
-    (21) mostly store into `unsigned` containers that are really
-    `DesignTextureHandle`: the effect and fighter PAT loaders through
-    `effect_member`/`pat_member` offsets, the spell parsers, the background
-    constructors. `PatGroupDequeView`/`PatGroupDequeReadView` belong to the
-    same PAT loader work.
+    mostly store into containers that hold `DesignTextureHandle`: the
+    effect PAT loader through `effect_member`, the spell parsers and the
+    background constructors. The fighter PAT loader now uses its real
+    handle vector, action map and owned deque.
+    `PatGroupDequeReadView` remains local to its two checked reads after
+    append; the stock `back()` reverses the two loads in VC8 COFF.
   - `prepare_collision_geometry_from_frame` is still on its view (see its
     history entry). The two BGM stream views are separate folds.
   - Then the translation-unit merge (see the index's file layout note).

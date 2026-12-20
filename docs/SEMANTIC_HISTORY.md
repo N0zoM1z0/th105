@@ -3504,3 +3504,30 @@ profile name, copied it, renamed the original and deleted the copy. The
 remaining 726-byte profile was identical, and both processes exited
 normally. The Komachi vs. Alice recording also matched the original
 across 6,121 frames. Evidence is under `build/semantic/profile-editor-string/`.
+
+### Fighter PAT loading uses the character's resources
+
+`Character::load_pat_data_and_palette_resources` (`0x00461B70`) loads
+textures into the `DesignTextureHandle` vector at `+0x130`, gets the
+palette byte from `+0x335` with sign extension, and inserts sequence roots
+and aliases in `attack_state.action_tree` at `+0x160`. The texture loop
+assigns the return value of `TitleResourceManager::load_texture` directly;
+it no longer spells the hidden result pointer. The vector's typed fill
+calls the same `_Assign_n` at `0x0040C2E0` as the Design loader. At frame
+`+0x48` the file supplies a word, then the next byte replaces its upper
+byte at `owner_flag_bits`; the loader keeps both reads.
+
+The `+0x65C` deque is used directly for insertion and the read before
+insertion. The two post-insertion reads still need the checked head reads
+in `checked_last_pat_group`. Stock VC8 COFF `back()` starts the addition
+with the count rather than the head, differing at `0x00461ED2`. The view
+is now confined to that helper and no longer takes a raw character offset.
+
+The single affected exact unit reproduced the 3,885-byte loader and all
+15 helper bodies. The loader and three vector helpers reproduced 659
+additional EH bytes. The `vector<PatRecord88>::size` origin proof passed.
+Both native links and audits passed. In the native link, LTCG inlines
+texture loading and calls the typed vector accessor; only the loader and
+its two list cleanup funclets changed in the body scan. The rebuilt
+Komachi vs. Alice replay matched all 318,292 values across 6,121 frames.
+Evidence is under `build/semantic/fighter-pat-owner/`.

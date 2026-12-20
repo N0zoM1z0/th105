@@ -16,10 +16,9 @@ namespace th105 {
 
 const char *__cdecl character_key_to_name(int character_key);
 
-template<class T> static T &pat_member(void *object, unsigned offset)
-{
-    return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset);
-}
+typedef char PatActionOffsetAndOwnerFlags[
+    offsetof(PatRecord88, action_offset) == 0x48 &&
+    offsetof(PatRecord88, owner_flag_bits) == 0x49 ? 1 : -1];
 
 // PatGroup occupies a full deque block; these are the checked iterator's
 // reads from the 0x65c deque after an append.
@@ -39,8 +38,10 @@ typedef char PatGroupDequeReadView_layout[
     offsetof(PatGroupDequeReadView, offset_0c) == 0x0c &&
     offsetof(PatGroupDequeReadView, count_10) == 0x10 ? 1 : -1];
 
-static __forceinline PatGroup &checked_last_pat_group(const PatGroupDequeReadView &q)
+static __forceinline PatGroup &checked_last_pat_group(const std::deque<PatGroup> &groups)
 {
+    const PatGroupDequeReadView &q =
+        reinterpret_cast<const PatGroupDequeReadView &>(groups);
     unsigned offset = q.offset_0c;
     const unsigned end = offset + q.count_10;
     if (offset > end)
@@ -71,17 +72,16 @@ void Character::load_pat_data_and_palette_resources()
     short texture_count;
     read_file_buffer(file.reader, &version, 1);
     read_file_buffer(file.reader, &texture_count, 2);
-    pat_member<std::vector<unsigned> *>(this, 0x130)->assign(texture_count, 0u);
+    texture_handles->assign(texture_count, DesignTextureHandle());
     wsprintfA(filename, "data/character/%s/palette%03d.bmp", character,
-              static_cast<int>(pat_member<signed char>(this, 0x335)));
+              static_cast<int>(static_cast<signed char>(palette)));
     g_bootstrap_mode.load_palette(filename, &g_texture_palette, 16);
     for (int index = 0; index < texture_count; ++index) {
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);
         wsprintfA(resource_path, "data/character/%s/%s", character, filename);
-        unsigned handle;
-        pat_member<std::vector<unsigned> *>(this, 0x130)->at(index) = *g_title_resource_manager.load_texture(
-            &handle, resource_path, 0, 0);
+        texture_handles->at(index) =
+            g_title_resource_manager.load_texture(resource_path, 0, 0);
     }
 
     std::list<int> alias_keys;
@@ -95,9 +95,9 @@ void Character::load_pat_data_and_palette_resources()
         read_file_buffer(file.reader, &key, 4);
         switch (key) {
         case -2: {
-            PatGroup *previous = &pat_member<std::deque<PatGroup> >(this, 0x65C).back();
-            pat_member<std::deque<PatGroup> >(this, 0x65C).push_back(PatGroup());
-            current = &checked_last_pat_group(pat_member<PatGroupDequeReadView>(this, 0x65C));
+            PatGroup *previous = &groups_65c.back();
+            groups_65c.push_back(PatGroup());
+            current = &checked_last_pat_group(groups_65c);
             previous->next = current;
             current->next = chain_root;
             current->previous_18 = previous;
@@ -113,15 +113,15 @@ void Character::load_pat_data_and_palette_resources()
             continue;
         }
         default: {
-            std::map<int, PatGroup *>::iterator found = pat_member<std::map<int, PatGroup *> *>(this, 0x160)->find(key);
-            if (found != pat_member<std::map<int, PatGroup *> *>(this, 0x160)->end())
-                pat_member<std::map<int, PatGroup *> *>(this, 0x160)->erase(found);
-            pat_member<std::deque<PatGroup> >(this, 0x65C).push_back(PatGroup());
-            current = &checked_last_pat_group(pat_member<PatGroupDequeReadView>(this, 0x65C));
+            std::map<int, PatGroup *>::iterator found = attack_state.action_tree->find(key);
+            if (found != attack_state.action_tree->end())
+                attack_state.action_tree->erase(found);
+            groups_65c.push_back(PatGroup());
+            current = &checked_last_pat_group(groups_65c);
             current->previous_18 = 0;
             current->next = current;
             chain_root = current;
-            pat_member<std::map<int, PatGroup *> *>(this, 0x160)->insert(std::pair<int, PatGroup *>(key, current));
+            attack_state.action_tree->insert(std::pair<int, PatGroup *>(key, current));
             break;
         }
         }
@@ -192,7 +192,9 @@ void Character::load_pat_data_and_palette_resources()
             frame.response_40 = static_cast<float>(static_cast<double>(value) / 100.0);
             read_file_buffer(file.reader, &frame.indexed_event, 2);
             read_file_buffer(file.reader, &frame.effect, 2);
-            read_file_buffer(file.reader, &pat_member<unsigned short>(&frame, 0x48), 2);
+            // The file stores a word here, then a separate owner-flags byte.
+            read_file_buffer(file.reader, reinterpret_cast<unsigned char *>(&frame) +
+                             offsetof(PatRecord88, action_offset), 2);
             read_file_buffer(file.reader, &frame.owner_flag_bits, 1);
             read_file_buffer(file.reader, &frame.flags_4c, 4);
             read_file_buffer(file.reader, &frame.flags_50, 4);
@@ -226,9 +228,9 @@ void Character::load_pat_data_and_palette_resources()
         }
     }
     while (!alias_targets.empty()) {
-        std::map<int, PatGroup *>::iterator found = pat_member<std::map<int, PatGroup *> *>(this, 0x160)->find(alias_targets.back());
-        if (found != pat_member<std::map<int, PatGroup *> *>(this, 0x160)->end())
-            pat_member<std::map<int, PatGroup *> *>(this, 0x160)->insert(std::pair<int, PatGroup *>(alias_keys.back(), found->second));
+        std::map<int, PatGroup *>::iterator found = attack_state.action_tree->find(alias_targets.back());
+        if (found != attack_state.action_tree->end())
+            attack_state.action_tree->insert(std::pair<int, PatGroup *>(alias_keys.back(), found->second));
         alias_keys.pop_back();
         alias_targets.pop_back();
     }
