@@ -128,7 +128,7 @@ source contracts, so their negative conclusions must not be generalized.
 
 ## Follow-up: retained alignment discrimination fixture
 
-`tests/fixtures/vc8/angle_alignment.cpp` preserves three ordinary C++ probes
+`tests/fixtures/vc8/angle_alignment.cpp` (removed in `fa59fe05`; `git show fa59fe05^:tests/fixtures/vc8/angle_alignment.cpp` recovers it) preserves three ordinary C++ probes
 outside production reconstruction source. It uses the existing strict profile
 and local exception control; no new compiler flags or ledgers are introduced.
 

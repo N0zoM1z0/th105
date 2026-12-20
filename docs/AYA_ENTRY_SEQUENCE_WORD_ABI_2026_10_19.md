@@ -78,7 +78,7 @@ retained. Vtable order, receiver, four-byte argument slot, fields and root
 void-return convention are unchanged.
 
 The manual probe
-`scripts/probes/animation-sequence-word-abi.cpp` uses a real short parameter
+`scripts/probes/animation-sequence-word-abi.cpp` (removed in `fa59fe05`; `git show fa59fe05^:scripts/probes/animation-sequence-word-abi.cpp` recovers it) uses a real short parameter
 and ordinary `while (sequence != 0) { --sequence; ... }`. It inherits the
 existing data prefix and calls the real tree lookup and virtual frame setter.
 It needs no repeated cast in its loop and reproduces the complete 202-byte

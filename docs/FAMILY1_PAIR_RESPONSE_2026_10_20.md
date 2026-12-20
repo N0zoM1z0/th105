@@ -594,7 +594,7 @@ PE timestamp 2008-09-22 11:41:47 UTC. Although the old target manifest
 mislabels it 1.06a, the [developer's release log](https://tasofro.net/log2008.html)
 dates 1.06 to 2008-09-23 and the [2011 log](https://tasofro.net/log2011.html)
 dates 1.06a to 2011-10-27. The old `config/functions.csv` row at
-0x0046BF20 and `docs/BATTLE.md` lines 578–589 explicitly report 162/164
+0x0046BF20 and `docs/BATTLE.md` (removed in `0c6976a3`; `git show 0c6976a3^:docs/BATTLE.md` recovers it) lines 578–589 explicitly report 162/164
 bytes and the same MOVZX/MOV residual at offset 0x52. This is historical
 record evidence, not a new comparison against the missing old executable.
 

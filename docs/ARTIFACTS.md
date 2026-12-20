@@ -46,6 +46,10 @@ separate source tree or image when an open question depends on inputs that
 are difficult to recreate. For the remaining opener, the useful contexts are
 listed in the [package note](PACKAGE_FILE_ENTRY_2026_10_19.md).
 
+Dated notes from the exact phase cite many `build/` trial directories. Those
+not used by a configured script, a ledger receipt or the notes above were
+deleted on 2026-12-20; the functions they explored are exact, and their units
+in `config/match-units.toml` rebuild what a comparison needs.
 Rebuild the named context if a historical note only has a report or a recipe.
 Do not substitute an unrelated image. For the matched Scenario interpreter,
 use the configured unit and checked-in EH audit.

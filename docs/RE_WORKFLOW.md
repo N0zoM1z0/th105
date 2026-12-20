@@ -98,74 +98,32 @@ when relevant to the change. Broader tests remain available through
 fixed progress totals, checkpoint status or source-string snapshots.
 Generate progress explicitly when its inputs change.
 
-## Exact-first priority from the TH075 review
+## Exact-first trials
 
-The 2026-10-24 user direction renews this priority with an explicit throughput
-rule: choose a complete medium/large representative, compare the first complete
-body early, and make each subsequent trial answer one target-backed question.
-After repeated byte-neutral controls, retain a concise receipt and switch to
-another bounded candidate unless new independent evidence changes the question.
-After a representative succeeds, review and accept its family peers separately.
-Large execution matrices must resolve concrete ambiguities; naming, readability
-cleanup and abstraction follow stable exactness. Use serial CPU 0/nice10 jobs,
-monitor available memory and swap, and commit/push stable locally gated work.
-The first new bounded checkpoint is
-[RemiliaObject 0x55BE70](REMILIA_OBJECT_ENTRY_2026_10_24.md), still nonexact.
-The subsequent Remilia input-policy representative
-accepts 5415 callable bytes and all 5448 emitted bytes after independent cold
-builds. Its first whole comparison exposed two query/action-number errors;
-the corrected body plus direct queued-field reads matched without changing
-compiler settings. Continue with independently reviewed Fighter slot+0x50 peers.
+The exact phase is finished: every confirmed authored function but the
+package opener (`0x0041BFA0`, see the handoff) has a zero-difference unit.
+The current phase is [semantic readability](SEMANTIC_RECONSTRUCTION.md),
+which keeps every unit exact while it replaces views with real owners. The
+trial discipline that got here still applies when a fold breaks a unit:
 
-The 2026-10-23 user instruction prioritizes full-function exactness before
-high-level semantic reconstruction. Keep provisional address/offset names,
-numeric states and declaration-only callees where they express established
-instruction and ABI facts. Defer gameplay naming, speculative class hierarchies
-and broad source cleanup. They are not prerequisites for a canonical comparison.
+- Compile and compare the complete affected function early; make each trial
+  answer one target-backed question (one source-shape or compiler-context
+  hypothesis), then inspect the canonical mismatch, relocations,
+  frame/branch structure and size.
+- Reuse a proven family body only after checking the new target's complete
+  extent and its distinguishing branches.
+- Local windows and execution matrices diagnose a specific uncertainty
+  (lifetime, floating point, side effect); they do not replace the full
+  comparison. After repeated byte-neutral controls, record a short receipt
+  and move on until new evidence changes the question.
+- No assembly, copied target arrays, ABI lies, inert locals, fake returns or
+  padding.
 
-Read-only peer evidence is refreshed at TH075 commit
-`4aeea7acc76b1a7db67722aff88ce9d8f8293f5b` in
-`/home/pentester/coding/codex_ida/th075-reconstruction/th075`.
-Its ledgers record 153 exact functions /515551 code bytes; 45 functions of at
-least 4096 bytes account for 481646 bytes. This supersedes the earlier 140/350848
-snapshot at `c7bcad7`; neither corpus is rebuilt in this session.
-
-F060 `0x005FAE30` accepts 31352 callable bytes and the complete 31777-byte payload
-with 913 individually bound relocations. `src/CharacterAuxAction.cpp` retains
-numeric states, typed offset accesses, independent repeated calls, ordinary
-casts and the observed unusual conditions. Its 19-line declaration-only header
-leaves original identity and full layout unknown. F059 `0x005F3D60` reuses a
-reviewed sequence family, independently checks every changed path and accepts
-the complete 12792-byte payload/451 relocations. Its first preview exposed an
-incorrect fade threshold and missing exit; the corrected complete build then
-matched. These examples support early full-function comparison and checked
-family reuse. Declaration-only callees receive no implementation credit.
-Neither result is a masked structural score or proof of original source names.
-
-These peer units use VC7.1 build 3077 with `/Od /Ob0 /Gy /GR- /GX- /Zi`.
-TH105 uses VC8 and has 42 C++ LTCG Rich records; the current Aya root uses `/O2`.
-Copy the compile/compare discipline and independently verified family reuse,
-not addresses, fields, ABI declarations or compiler settings. The shared product
-genre alone does not establish identical internals.
-
-A fresh TH105 control applies the pointer-only approach to Youmu 0x543670: remove
-the local complete-owner storage declaration and replace 309 references to 23
-used fields with typed offset accesses, keeping virtual order, operations and
-all callees unchanged. Both complete 5492-byte objects normalize to the current
-`d00f4fc4` payload and retain the same 21 callable differences. The control does
-not justify replacing public source or solving original class identity first.
-See [the bounded result](YOUMU_ENTRY_PHYSICAL_TAIL_2026_10_23.md#th075-offset-view-control).
-
-For each trial, make one source-shape or compiler-context hypothesis, compile
-the complete affected function serially, then inspect canonical mismatch,
-relocations, frame/branch structure and size. Reuse a proven family body only
-after checking the new target's complete extent and distinguishing branches.
-Local matching windows and execution matrices diagnose specific uncertainties;
-they do not replace the full comparison or require every gameplay meaning to
-be settled first. Run a large matrix only when it resolves a concrete lifetime,
-floating-point or side-effect question. Reject misleading improvements early;
-retain a concise receipt and resume whole-function work. No assembly, copied
-target arrays, ABI lies, inert locals, fake returns or padding are permitted.
+The TH075 peer (`/home/pentester/coding/codex_ida/th075-reconstruction/th075`)
+uses VC7.1 build 3077 with `/Od /Ob0 /Gy /GR- /GX- /Zi`; TH105 uses VC8 with
+42 C++ LTCG Rich records and mostly `/O2`. Copy its compile/compare
+discipline, not its addresses, fields, ABI declarations or compiler
+settings.
 
 ## Giant-root owner diagnostics
 

@@ -73,7 +73,7 @@ primary vptr `6C1490`; slot `+0C @6C149C` contains `437C00`. That accepted
 115-byte provider reads direction with `MOV AL,BYTE[ESP+18] @437C3F` and copies
 the byte into the spawned object. The corresponding flag read is `437C49`.
 
-The ordinary C++ witness `scripts/native/reimu_effect_byte_forwarder.cpp`
+The ordinary C++ witness `scripts/native/reimu_effect_byte_forwarder.cpp` (removed in `fa59fe05`; `git show fa59fe05^:scripts/native/reimu_effect_byte_forwarder.cpp` recovers it)
 uses the byte direction consistently in both wrapper and virtual declaration.
 It freshly reproduces **all 52/52 bytes** of `435240`, SHA256
 `766e73525d2dfc9742f5e6e054a58e61f65b5def458e9c42a3aff78b2c075fd8`,

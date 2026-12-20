@@ -50,18 +50,22 @@ UI/script/network, battle, character families, and third-party/runtime code.
 Move or split source only after 1.06a xrefs, RTTI/vtables, static initialization,
 and comparison evidence establish ownership.
 
-The original `src/` tree was a retained hypothesis corpus from the old target.
-Selected 1.06a-reviewed symbols are now recorded in `config/implemented.csv`;
-the rest of the retained tree still does not establish target semantics. Use
-the current status report and ledgers for counts, not this baseline document.
+The `src/` tree began as a retained hypothesis corpus from the old 1.06
+target. Every confirmed authored 1.06a function now has source in
+`config/implemented.csv`, all but one compare exact (`config/matches.csv`),
+and the same sources link a playable native game. Use the status report and
+ledgers for counts, not this baseline document. The sources are grouped by
+subsystem; the original's ~42 LTCG translation units are not recovered yet
+(see the [semantic index](SEMANTIC_INDEX.md#open-structure)).
 
 ## Current gates
 
-1. Reconcile high-confidence IDA candidate boundaries against exact control
-   flow and record exceptions without inferring adjacency-based sizes.
-2. Separate authored code from compiler/runtime/third-party islands.
-3. Keep each accepted unit reproducible, comparing only the changed bodies,
-   owned extents and affected consumers during routine reconstruction.
+1. Keep every accepted unit reproducible and exact, comparing only the
+   changed bodies, owned extents and affected consumers.
+2. Replace the remaining `*View` overlays and link bindings with the real
+   owners and names ([semantic reconstruction](SEMANTIC_RECONSTRUCTION.md)),
+   with the game's code identical to the previous build after each batch.
+3. Then merge the sources towards class-sized translation units.
 4. Derive authored and excluded totals from the tracking ledgers. Authored
    function coverage does not include final PE placement or global data.
 5. Treat standalone-object failure under LTCG as a classification result, not
