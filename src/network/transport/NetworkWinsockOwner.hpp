@@ -4,6 +4,7 @@
 #include "NetworkUdpEvent.hpp"
 #include "NetworkUdpPacketPool.hpp"
 #include "NetworkWinsockTrees.hpp"
+#include "platform/BattleThreadHandle.hpp"
 
 #include <deque>
 #include <vector>
@@ -15,20 +16,10 @@ public:
     __forceinline CNetworkWinsock() {}
     virtual ~CNetworkWinsock();
 
-    unsigned char reserved_004[0x58];
+    unsigned char reserved_004[0x24];
+    unsigned int socket;
+    unsigned char reserved_02c[0x30];
 };
-
-struct NetworkThreadHandleCtorView {
-    NetworkThreadHandleCtorView() : handle_00(0) {}
-    ~NetworkThreadHandleCtorView();
-
-    void wait_for_exit();
-
-    void *handle_00;
-    unsigned long thread_id;
-};
-
-typedef NetworkUdpPacketCriticalSectionView NetworkCriticalSectionCtorView;
 
 // The 16-byte protocol identifier both peers must present.
 struct NetworkProtocolKey {
@@ -41,7 +32,8 @@ public:
     virtual ~CNetworkUDP();
     void publish_callback(INetworkUDPEventProc *callback);
     bool peer_disconnected(int slot);
-    void shutdown_412fd0();
+    void remove_peer(unsigned int slot);
+    void shutdown();
     // 0x00412E10: open the socket on the port and start the workers.
     bool initialize(const NetworkProtocolKey *key, int port);
     // 0x00415340: send the join request to a host.
@@ -50,26 +42,31 @@ public:
     // 0x00415D50: the connection state (0 joined, 6 and 9 failures).
     int status();
 
+private:
+    NetworkPeerIndex0C::iterator find_peer(const NetworkPeerAddress16 &address);
+
 public:
-    NetworkThreadHandleCtorView worker_05c;
-    NetworkThreadHandleCtorView worker_064;
-    NetworkThreadHandleCtorView worker_06c;
+    BattleThreadHandle worker_05c;
+    BattleThreadHandle worker_064;
+    BattleThreadHandle worker_06c;
     unsigned char running_074;
     unsigned char reserved_075[3];
     unsigned char *heap_buffer;
     unsigned short port;
     unsigned char reserved_07e[2];
     INetworkUDPEventProc *callback;
-    NetworkCriticalSectionCtorView callback_lock;
-    unsigned char reserved_0a0[0x40];
-    NetworkCriticalSectionCtorView critical_0e0;
+    CriticalSectionWrapper callback_lock;
+    unsigned char reserved_0a0[0x20];
+    NetworkPeerAddress16 primary_endpoint;
+    unsigned char reserved_0d0[0x10];
+    CriticalSectionWrapper endpoint_lock;
     NetworkPeerIndex0C peer_index;
     std::vector<NetworkPeerRecord20> records;
     unsigned int active_count;
     // A watcher relays to at most this many peers.
     int peer_limit;
-    NetworkCriticalSectionCtorView peer_lock;
-    NetworkThreadHandleCtorView worker_13c;
+    CriticalSectionWrapper peer_lock;
+    BattleThreadHandle worker_13c;
     int connection_state;
     unsigned char reserved_148[4];
     std::vector<NetworkReceiveAddress16> endpoints_14c;
@@ -77,14 +74,25 @@ public:
     std::deque<unsigned int> pending_tokens;
     NetworkUdpPacketHandleManager64 send_pool;
     void *event_1e0;
-    NetworkCriticalSectionCtorView critical_1e4;
+    CriticalSectionWrapper critical_1e4;
 };
 
-typedef char NetworkUdpQueryLayout[
+typedef char NetworkUdpTransportLayout[
+    offsetof(CNetworkWinsock, socket) == 0x028 &&
+    offsetof(CNetworkUDP, worker_05c) == 0x05c &&
+    offsetof(CNetworkUDP, worker_064) == 0x064 &&
+    offsetof(CNetworkUDP, worker_06c) == 0x06c &&
+    offsetof(CNetworkUDP, running_074) == 0x074 &&
     offsetof(CNetworkUDP, callback) == 0x080 &&
     offsetof(CNetworkUDP, callback_lock) == 0x084 &&
+    offsetof(CNetworkUDP, primary_endpoint) == 0x0c0 &&
+    offsetof(CNetworkUDP, endpoint_lock) == 0x0e0 &&
+    offsetof(CNetworkUDP, peer_index) == 0x0fc &&
     offsetof(CNetworkUDP, records) == 0x108 &&
+    offsetof(CNetworkUDP, active_count) == 0x118 &&
     offsetof(CNetworkUDP, peer_lock) == 0x120 &&
-    offsetof(CNetworkUDP, connection_state) == 0x144 ? 1 : -1];
+    offsetof(CNetworkUDP, worker_13c) == 0x13c &&
+    offsetof(CNetworkUDP, connection_state) == 0x144 &&
+    offsetof(CNetworkUDP, event_1e0) == 0x1e0 ? 1 : -1];
 
 } // namespace th105

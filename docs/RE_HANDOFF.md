@@ -56,14 +56,12 @@ compile log, and link log in `build/game-link/application/`. See
   corresponding transport views.
 
   Open, roughly in order of reach:
-  - **Transport** (`src/network/transport`): the 0x200-byte `CNetworkUDP`
-    (0x5C-byte `CNetworkWinsock` base) now owns the callback, peer query,
-    and connection state. Next fold the per-function views, starting with
-    peer removal/shutdown, which already share its `NetworkPeerRecord20`.
-    `NetworkThreadHandleCtorView`, `NetworkUdpPacketCriticalSectionView` and
-    the `*Linked.cpp` files preserve the observed LTCG cleanup and call
-    shapes; check each path before substituting `BattleThreadHandle` or
-    `CriticalSectionWrapper`.
+  - **Transport** (`src/network/transport`): `CNetworkUDP` owns peer lookup,
+    removal and shutdown, and uses the real thread handles and locks. Next
+    fold the send-side view (`NetworkWinsockSendClientView`), then the probe,
+    receive and setup views. The packet pool and some sender paths still use
+    `NetworkUdpPacketCriticalSectionView`; the exact linked probes preserve
+    their inlined lock lifetime separately.
   - **Character roots**: Alice's and Aya's action states, Aya's object
     update and Reimu's object update (see the index). For Alice,
     `fold_view.py Alice AliceFighterActionStateView` folds to four

@@ -1,7 +1,7 @@
 #include "network/transport/NetworkReceiveAddress.hpp"
 #include "network/transport/NetworkReceiveLock.hpp"
 #include "network/transport/NetworkUdpPacketPool.hpp"
-#include "network/transport/NetworkWinsockPeerRemoval.hpp"
+#include "network/transport/NetworkWinsockOwner.hpp"
 #include "network/transport/NetworkWinsockReceiveView.hpp"
 #include <map>
 #include <vector>
@@ -415,7 +415,7 @@ void NetworkWinsockReceiveView::receive_loop()
                 NetworkReceiveLock peer_lock(&peer_lock);
                 NetworkReceivePeerMap::iterator it = find_receive_peer(this, sender);
                 if (it != peers_0fc.end()) {
-                    reinterpret_cast<NetworkWinsockPeerRemovalView *>(this)
+                    reinterpret_cast<CNetworkUDP *>(this)
                         ->remove_peer(it->second->slot_10);
                     break;
                 }

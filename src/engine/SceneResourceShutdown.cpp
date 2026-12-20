@@ -26,7 +26,7 @@ void __cdecl shutdown_scene_resources()
     if (g_network_session) {
         CNetworkUDP *socket = &g_network_session->socket_3b4;
         CNetworkBase *session = g_network_session;
-        socket->shutdown_412fd0();
+        socket->shutdown();
         g_title_resource_manager.release_title_resource_handle(session->texture);
         if (g_network_session) {
             delete g_network_session;

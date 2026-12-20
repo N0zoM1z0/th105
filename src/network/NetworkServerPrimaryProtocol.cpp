@@ -1,6 +1,5 @@
 #include "NetworkOwners.hpp"
 #include "network/packets/NetworkSimplePackets.hpp"
-#include "network/transport/NetworkWinsockPeerRemoval.hpp"
 #include "network/transport/NetworkWinsockSendClient.hpp"
 
 namespace th105 {
@@ -8,7 +7,7 @@ namespace th105 {
 unsigned char CNetworkServer::disconnected()
 {
     if (socket_3b4.peer_disconnected(0)) {
-        reinterpret_cast<NetworkWinsockPeerRemovalView *>(&socket_3b4)->remove_peer(0);
+        socket_3b4.remove_peer(0);
         return true;
     }
     return false;

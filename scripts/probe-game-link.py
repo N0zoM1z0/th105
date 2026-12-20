@@ -919,8 +919,6 @@ LINK_ALIASES = (
      '?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z'),  # 0x00404C90; hidden result spelled out
     ('?assign@StringAssignCallGate@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0; same storage, result unused
-    ('?shutdown_412fd0@CNetworkUDP@th105@@QAEXXZ',
-     '?shutdown_412fd0@NetworkWinsockPeerRemovalView@th105@@QAEXXZ'),  # 0x00412FD0
     ('?wait_for_exit@NetworkInitializeThread8@th105@@QAEXXZ',
      '?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ'),  # 0x00414640
     ('_compress_network_replay', '?encode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x004067F0; AL

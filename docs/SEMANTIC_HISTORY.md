@@ -3183,3 +3183,30 @@ position-independence audits pass. In Wine the rebuilt host bound UDP 10800,
 released the socket on cancel, and exited normally. A fresh playback of the
 Youmu/Marisa fixture agreed with the recorded original on all 5,813 common
 frames. Logs and comparison reports are in `build/semantic/udp-owner/`.
+
+### UDP peer removal and shutdown — 2026-12-20
+
+The socket at +0x28 belongs to `CNetworkWinsock`. `CNetworkUDP` owns the
+primary endpoint at +0xC0 and its lock. `find_peer` (`0x00412A60`) searches
+by address and filters by port. `remove_peer` (`0x00413170`) updates the
+owner's tree and slot under the peer lock before calling the listener.
+Shutdown (`0x00412FD0`) prepares the notification in `0x004130D0`, stops
+and wakes the workers, joins them in target order, then releases Winsock
+and the pending request buffer. The peer-removal view and shutdown alias
+are gone.
+
+`CNetworkUDP` now owns `BattleThreadHandle` and `CriticalSectionWrapper`
+objects. The linked lifetime probe includes the actual lock implementation
+in its main CIL input so the vtable, constructor seed, and unwind references
+all resolve to their real providers. The compiler still gives the same-TU
+shutdown helper its private ESI receiver. Both teardown units and the owner
+lifetime unit compare complete, including the emitted unwind metadata.
+
+The affected replay passed 62 exact units (136 functions). The native
+link comparison confined changes to teardown and its callers, plus four
+UDP constructor/destructor unwind thunks. For example, the title's scene
+entry now inlines session cleanup and directly calls `CNetworkUDP::shutdown`
+on the embedded owner. The binding, vtable and position-independence audits
+passed. The host opened and closed UDP 10800 in Wine, and a fresh Youmu/Marisa
+replay matched the original on all 5,812 common frames. Evidence is under
+`build/semantic/udp-shutdown/`.

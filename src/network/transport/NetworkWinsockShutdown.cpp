@@ -1,25 +1,25 @@
 #include "NetworkUdpPacketPool.hpp"
-#include "NetworkWinsockPeerRemoval.hpp"
+#include "NetworkWinsockOwner.hpp"
 #include "NetworkWinsockStorage.hpp"
 #include <winsock2.h>
 #include <windows.h>
 
 namespace th105 {
 
-void __stdcall prepare_udp_shutdown(NetworkWinsockPeerRemovalView *owner)
+void __stdcall prepare_udp_shutdown(CNetworkUDP *owner)
 {
     NetworkUdpPacketStorage storage;
     storage.packet.payload_1c[0] = 0x0b;
     EnterCriticalSection(&owner->endpoint_lock.critical_section_04);
-    sendto(owner->socket_028, reinterpret_cast<const char *>(storage.packet.payload_1c), 1, 0,
-           reinterpret_cast<const sockaddr *>(&owner->endpoint_0c0), 16);
+    sendto(owner->socket, reinterpret_cast<const char *>(storage.packet.payload_1c), 1, 0,
+           reinterpret_cast<const sockaddr *>(&owner->primary_endpoint), sizeof(owner->primary_endpoint));
     LeaveCriticalSection(&owner->endpoint_lock.critical_section_04);
     for (unsigned int slot = 0; slot < owner->records.size(); ++slot)
         owner->remove_peer(slot);
-    owner->state_144 = 1;
+    owner->connection_state = 1;
 }
 
-void NetworkWinsockPeerRemovalView::shutdown_412fd0()
+void CNetworkUDP::shutdown()
 {
     if (!running_074)
         return;
@@ -30,9 +30,9 @@ void NetworkWinsockPeerRemovalView::shutdown_412fd0()
     worker_13c.wait_for_exit();
     worker_06c.wait_for_exit();
 
-    shutdown(socket_028, 1);
-    shutdown(socket_028, 0);
-    closesocket(socket_028);
+    ::shutdown(socket, 1);
+    ::shutdown(socket, 0);
+    closesocket(socket);
 
     worker_05c.wait_for_exit();
     worker_064.wait_for_exit();

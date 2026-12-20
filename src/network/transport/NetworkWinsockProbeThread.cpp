@@ -1,6 +1,6 @@
 #include "engine/CriticalSectionWrapper.hpp"
 #include "network/transport/NetworkUdpPacketPool.hpp"
-#include "network/transport/NetworkWinsockPeerRemoval.hpp"
+#include "network/transport/NetworkWinsockOwner.hpp"
 #include <vector>
 #include <string.h>
 
@@ -57,7 +57,7 @@ static __forceinline void probe_peer(NetworkUdpProbeWorkerView &state, unsigned 
         sendto(owner->socket_028, reinterpret_cast<const char *>(&report), 5, 0,
                owner->peers[slot].endpoint_00, 16);
         if (owner->peers[slot].probe_count++ >= 10)
-            reinterpret_cast<NetworkWinsockPeerRemovalView *>(owner)->remove_peer(slot);
+            reinterpret_cast<CNetworkUDP *>(owner)->remove_peer(slot);
         LeaveCriticalSection(&owner->peer_lock.critical_section_04);
         WaitForSingleObject(timer_event, wait_ms);
     } else {
