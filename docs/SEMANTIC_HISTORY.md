@@ -4124,3 +4124,17 @@ also matched both parsers' and the hand builder's EH, the filter's full 1,396
 bytes, and the filtered parser's generated tree helpers. Keep the unsigned
 comparison in hand advance: testing the signed value directly changed the
 branch displacement at `0x0045D04C` and no longer matched.
+
+### Spell records carry a row in the card-name atlas
+
+Both CSV parsers append the card name followed by `<br>`, set the row's Y
+coordinate to `16 * names_in_batch`, and render a 512×256 texture every
+sixteen rows or at EOF. Each record in the batch borrows that texture from
+the owner's texture deque. The HUD (`0x00432DE0`) and deck renderer
+(`0x00448F60`) pass the handle at `+0x40` and the Y coordinate at `+0x48`
+to the sprite setter; the score and result screens use the name itself.
+The record now names those three fields without changing its layout.
+
+All six reader/writer units matched. The two parsers, deck renderer, story
+name selector and result list also matched their complete cleanup and unwind
+regions. The filtered parser's generated tree helpers stayed exact.

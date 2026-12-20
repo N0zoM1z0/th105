@@ -31,7 +31,7 @@ void ResultList::populate()
   if(spell) {
    char row[1024];
    if(record.sequence_result_count!=0) {
-    sprintf_s(row,sizeof(row),result_row_format,spell->name_00.c_str(),
+    sprintf_s(row,sizeof(row),result_row_format,spell->name.c_str(),
      reinterpret_cast<char *>(languages+record.difficulty_04),record.update_count,record.sequence_result_count,
      record.maximum_observed/60,record.maximum_observed*100/60%100);
     spell_cards.push_back(static_cast<unsigned short>(record.key_08));

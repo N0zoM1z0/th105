@@ -27,12 +27,12 @@ retired; both production and the exact unit use
 
 ## Where to pick up
 
-The deck editor's five filter pages are now separate from the CSV record
-kinds. Next, trace the spell record name atlas: both CSV parsers build it
-from card names in batches of sixteen, and the deck renderer and battle HUD
-read the row's texture, vertical offset and name length. The signed word at
-`SpellCardRecord+0x1E` has different meanings for skills, spells and health
-entries; don't rename it from a single consumer.
+The deck editor's filter pages are separate from the CSV record kinds.
+The deck renderer and HUD now name the card-name atlas, but the two global
+card-image dimensions still say `load_state` and `upload_state`. Check the
+loader's out arguments and all downstream sprite consumers before naming
+them. The signed word at `SpellCardRecord+0x1E` means different things for
+skills, spells and health entries; don't name it from a single consumer.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

@@ -34,21 +34,31 @@ enum SpellRecordKind {
     SPELL_RECORD_SPELL_CARD = 2
 };
 
+enum SpellNameAtlasGeometry {
+    SPELL_NAME_ROW_HEIGHT = 16,
+    SPELL_NAMES_PER_ATLAS = 16
+};
+
 struct SpellCardRecord {
-    std::string name_00;
+    std::string name;
     signed char kind;
     SpellRecordCopyShort value_1e;
     std::string description;
     SpellRecordCopyShort value_3c;
     short value_3e;
-    th105::DesignTextureHandle batch_texture_handle;
-    th105::DesignTextureHandle card_texture_handle;
-    int value_48;
+    // The owner's texture deque keeps the atlas alive; this row borrows it.
+    DesignTextureHandle name_atlas_texture;
+    DesignTextureHandle card_texture_handle;
+    int name_atlas_y;
 
     SpellCardRecord() {}
 };
 
-typedef char SpellCardRecordKindOffset[offsetof(SpellCardRecord, kind) == 0x1c ? 1 : -1];
+typedef char SpellCardRecordOffsets[
+    offsetof(SpellCardRecord, name) == 0x00 &&
+    offsetof(SpellCardRecord, kind) == 0x1c &&
+    offsetof(SpellCardRecord, name_atlas_texture) == 0x40 &&
+    offsetof(SpellCardRecord, name_atlas_y) == 0x48 ? 1 : -1];
 typedef char SpellCardRecord_size_must_be_0x4c[
     sizeof(SpellCardRecord) == 0x4c ? 1 : -1];
 

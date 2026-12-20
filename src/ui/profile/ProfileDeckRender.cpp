@@ -61,11 +61,11 @@ void CProfileDeckEdit::render()
         float y = static_cast<float>(16.0f * row + objects[0]->position_y);
         int available = available_count_for_index(card_list_cursor.window_start + row);
         if (available != 0) {
-            int width = static_cast<int>(filtered[card_list_cursor.window_start + row]->second.name_00.size()) * 8 < 200
-                ? static_cast<int>(filtered[card_list_cursor.window_start + row]->second.name_00.size()) * 8 : 200;
+            int width = static_cast<int>(filtered[card_list_cursor.window_start + row]->second.name.size()) * 8 < 200
+                ? static_cast<int>(filtered[card_list_cursor.window_start + row]->second.name.size()) * 8 : 200;
             sprite.set_texture(
-                filtered[card_list_cursor.window_start + row]->second.batch_texture_handle,
-                0, filtered[card_list_cursor.window_start + row]->second.value_48, width, 16);
+                filtered[card_list_cursor.window_start + row]->second.name_atlas_texture,
+                0, filtered[card_list_cursor.window_start + row]->second.name_atlas_y, width, SPELL_NAME_ROW_HEIGHT);
         } else {
             sprite.set_texture(digit_atlas_texture, 0, 160, 160, 16);
         }
@@ -91,11 +91,11 @@ void CProfileDeckEdit::render()
             owned);
     }
     if (available_count_for_index(card_list_cursor.selection) != 0) {
-        int width = static_cast<int>(filtered[card_list_cursor.selection]->second.name_00.size()) * 8 < 272
-            ? static_cast<int>(filtered[card_list_cursor.selection]->second.name_00.size()) * 8 : 272;
+        int width = static_cast<int>(filtered[card_list_cursor.selection]->second.name.size()) * 8 < 272
+            ? static_cast<int>(filtered[card_list_cursor.selection]->second.name.size()) * 8 : 272;
         sprite.set_texture(
-            filtered[card_list_cursor.selection]->second.batch_texture_handle,
-            0, filtered[card_list_cursor.selection]->second.value_48, width, 16);
+            filtered[card_list_cursor.selection]->second.name_atlas_texture,
+            0, filtered[card_list_cursor.selection]->second.name_atlas_y, width, SPELL_NAME_ROW_HEIGHT);
         sprite.render(static_cast<float>(grid_x + 56.0), static_cast<float>(grid_y + 4.0));
         if (filtered[card_list_cursor.selection]->second.card_texture_handle != 0)
             card_art_sprite.render(grid_x, grid_y);

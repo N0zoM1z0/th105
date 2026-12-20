@@ -35,7 +35,7 @@ bool ScoreData::select_story_display_name(int character_key, std::string *output
         if (choices.empty())
             return false;
         unsigned key = choices[selector_random_roll(choices.size())];
-        *output = resources.find_local_then_common_spell_record(key)->name_00;
+        *output = resources.find_local_then_common_spell_record(key)->name;
         count = common_counts.find(key);
         if (count == common_counts.end())
             common_counts.insert(std::pair<int, int>(key, 0));
@@ -49,7 +49,7 @@ bool ScoreData::select_story_display_name(int character_key, std::string *output
         if (choices.empty())
             return false;
         unsigned key = choices[selector_random_roll(choices.size())];
-        *output = resources.find_local_then_common_spell_record(key)->name_00;
+        *output = resources.find_local_then_common_spell_record(key)->name;
         count = character_counts[selected].find(key);
         if (count == character_counts[selected].end())
             character_counts[selected].insert(std::pair<int, int>(key, 0));

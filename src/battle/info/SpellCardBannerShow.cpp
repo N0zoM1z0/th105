@@ -23,26 +23,26 @@ void SpellCardBanner::show_spell_card(
 
     SpellCardRecord *record =
         spell_deck->find_local_then_common_spell_record(record_id);
-    int name_length = record->name_00.size();
+    int name_length = record->name.size();
     int unclamped_width = name_length * 8;
     int width = unclamped_width >= 272 ? 272 : unclamped_width;
 
     if (!mirrored) {
         name_sprite.set_texture_options(
-            record->batch_texture_handle,
+            record->name_atlas_texture,
             0,
-            record->value_48,
+            record->name_atlas_y,
             width,
-            16,
+            SPELL_NAME_ROW_HEIGHT,
             10,
             9);
     } else {
         name_sprite.set_texture_options(
-            record->batch_texture_handle,
+            record->name_atlas_texture,
             0,
-            record->value_48,
+            record->name_atlas_y,
             width,
-            16,
+            SPELL_NAME_ROW_HEIGHT,
             name_length * 7 - 10,
             9);
     }

@@ -21,14 +21,14 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
     CsvContext reader;
     reader.load(path);
 
-    std::string composite_paths;
-    int batch_count = 0;
+    std::string atlas_text;
+    int names_in_batch = 0;
     bool has_next_row;
 
     do {
         SpellCardRecord parsed;
         const int key = reader.next_int();
-        reader.next_string(parsed.name_00);
+        reader.next_string(parsed.name);
         parsed.kind = static_cast<signed char>(reader.next_int());
         parsed.value_1e = static_cast<short>(reader.next_int());
         reader.next_string(parsed.description);
@@ -45,24 +45,24 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
                 &card_handle, card_path, &g_spell_texture_load_state,
                 &g_spell_texture_upload_state));
             parsed.card_texture_handle = handles->back();
-            composite_paths.append(parsed.name_00 + "<br>");
-            parsed.value_48 = 16 * batch_count++;
+            atlas_text.append(parsed.name + "<br>");
+            parsed.name_atlas_y = SPELL_NAME_ROW_HEIGHT * names_in_batch++;
 
             records->insert(std::pair<int, SpellCardRecord>(key, parsed));
             has_next_row = reader.advance_row();
-            if (batch_count == 16 || !has_next_row) {
-                TextureHandleResult composite_handle =
+            if (names_in_batch == SPELL_NAMES_PER_ATLAS || !has_next_row) {
+                TextureHandleResult atlas_texture =
                     g_title_resource_manager.create_text_texture(
-                        composite_paths.c_str(), &g_spell_composite_upload_state,
+                        atlas_text.c_str(), &g_spell_composite_upload_state,
                         0x200, 0x100, 0, 0);
-                handles->push_back(composite_handle.value);
+                handles->push_back(atlas_texture.value);
 
                 SpellRecordMap::reverse_iterator current = records->rbegin();
-                for (int index = 0; index < batch_count; ++index)
-                    (current++)->second.batch_texture_handle = composite_handle;
+                for (int index = 0; index < names_in_batch; ++index)
+                    (current++)->second.name_atlas_texture = atlas_texture;
 
-                composite_paths.assign("", 0u);
-                batch_count = 0;
+                atlas_text.assign("", 0u);
+                names_in_batch = 0;
             }
         } else {
             records->insert(std::pair<int, SpellCardRecord>(key, parsed));
