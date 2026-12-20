@@ -226,6 +226,16 @@ original with `--original` the same way. `pactl list clients short` should
 list no Wine client during the run. The reloc build's replay of a
 5813-frame battle matched the original on every frame.
 
+## Milestone audit
+
+Follow TH08's completion audit, not the exact-match percentage. Review
+production weak names, overlays, and raw layouts by owner; keep serialized
+or unobserved storage opaque only where the evidence warrants it. Join all
+implemented names through `config/reccmp-functions.csv` to `config/functions.csv`:
+check the calling convention, actual member receiver and lifecycle types, then
+review suspicious remaining signatures against the source and target. Finish
+with the exact evidence for affected units and a verified playable native build.
+
 ## Batch record
 
 Append to [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md):

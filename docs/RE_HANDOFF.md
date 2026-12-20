@@ -43,8 +43,10 @@ and scenario paths. The font now distinguishes its glyph drawing pixels from
 the borrowed output pixels. The bitmap and palette loaders now share the
 on-disk BMP headers. Indexed textures borrow the 1555 palette requested by
 character selection and fighter PAT loading; the palette owner retains
-separate word and dword formats. Next, trace BGM stream start scheduling,
-ring cursors and gain transitions through the service workers.
+separate word and dword formats. The BGM stream now names its start deadline,
+ring refill offsets, gain transitions and deferred handoff. Next, retire the
+unused `OggDataSource` view and trace the live Vorbis/WAVE and DirectSound
+buffer boundaries without changing their LTCG layout.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

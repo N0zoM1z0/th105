@@ -24,25 +24,37 @@ struct OggStreamSource : FileReaderOwner {
     void load_sfl_metadata(const char *path);
 };
 
+enum BgmStartMode {
+    BgmStartWhenReady = 0,
+    BgmWaitForStart = 3
+};
+
 struct BgmStreamRuntime {
-    std::string name_00;
-    int state_1c;
-    bool active;
-    BgmBufferRuntime buffer_24;
-    OggStreamSource source_30;
-    unsigned cursor, previous_cursor, eof_cursor;
-    unsigned scheduled, transition_1350;
-    int duration_1354;
-    float gain_1358,start_135c,target,master_1364;
-    unsigned char flag_1368;
-    BgmStreamRuntime *next,*previous;
+    std::string source_path;
+    BgmStartMode start_mode;
+    bool initialized;
+    BgmBufferRuntime playback_buffer;
+    OggStreamSource decoder;
+    unsigned write_offset_bytes;
+    unsigned previous_write_offset_bytes;
+    unsigned eof_offset_bytes;
+    unsigned start_deadline_ms;
+    unsigned fade_start_ms;
+    int fade_duration_ms;
+    float stream_gain;
+    float fade_initial_gain;
+    float fade_target_gain;
+    float master_gain_scale;
+    unsigned char retire_requested;
+    BgmStreamRuntime *handoff_source;
+    BgmStreamRuntime *handoff_destination;
     unsigned unknown_1374;
     BgmStreamRuntime();
     ~BgmStreamRuntime();
     bool start();
     bool update();
-    void handoff(BgmStreamRuntime *other);
-    void transition(int delay, float level, int retire, int duration);
+    void handoff(BgmStreamRuntime *source);
+    void transition(int delay_ms, float level, int retire, int duration_ms);
     void prepare(std::string path, float master, float gain);
 };
 

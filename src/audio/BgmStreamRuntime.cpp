@@ -436,6 +436,14 @@ bool CDSBuffer::load_raw(const void *source,unsigned bytes,const void *format)
 
 namespace th105 {
 
+namespace {
+const unsigned BgmNoEof = ~0u;
+const int BgmRingSizeShift = 20;
+const int BgmRingBytes = 1 << BgmRingSizeShift;
+const int BgmRingOffsetMask = BgmRingBytes - 1;
+const int BgmRefillBytes = 0x8000;
+}
+
 #ifdef TH105_BGM_START_LOCAL_OPTIMIZATION
 // In the playback link, start must not pass an alignment assumption to update.
 // Keep this scope local so VC8 can still infer update's private receiver.
@@ -443,26 +451,29 @@ namespace th105 {
 #endif
 bool BgmStreamRuntime::start()
 {
-    if (!source_30.open(name_00.c_str())) return false;
-    buffer_24.load_raw(0,0x100000,&source_30.wave_format);
-    float effective=master_1364*gain_1358;
-    long volume=effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective);
-    BgmBufferRuntime &buffer = buffer_24;
+    if (!decoder.open(source_path.c_str())) return false;
+    playback_buffer.load_raw(0, BgmRingBytes, &decoder.wave_format);
+    float effective = master_gain_scale * stream_gain;
+    long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
+    BgmBufferRuntime &buffer = playback_buffer;
     if (buffer.resource_04) {
         buffer.resource_04->set_volume(volume);
         buffer.set_current_position(0);
     }
-    previous_cursor=0;
-    cursor=0;
-    eof_cursor=~0u;
-    if(duration_1354) transition_1350=timeGetTime();
-    active=true;
-    if(state_1c==0) {
-        if(scheduled==0 || timeGetTime()>scheduled) {
-            scheduled=0;
-            if(next) {handoff(next);return true;}
+    previous_write_offset_bytes = 0;
+    write_offset_bytes = 0;
+    eof_offset_bytes = BgmNoEof;
+    if (fade_duration_ms) fade_start_ms = timeGetTime();
+    initialized = true;
+    if (start_mode == BgmStartWhenReady) {
+        if (start_deadline_ms == 0 || timeGetTime() > start_deadline_ms) {
+            start_deadline_ms = 0;
+            if (handoff_source) {
+                handoff(handoff_source);
+                return true;
+            }
             update();
-            buffer_24.play(true);
+            playback_buffer.play(true);
         }
     } else update();
     return true;
@@ -476,68 +487,73 @@ bool BgmStreamRuntime::start()
 #pragma float_control(except, off)
 bool BgmStreamRuntime::update()
 {
-    unsigned char samples[0x8000];
-    if(!active) return false;
-    ULong play,write;
-    buffer_24.resource_04->get_current_position(&play,&write);
-    if(eof_cursor!=~0u) {
-        if(play>eof_cursor &&
-           play<cursor+(static_cast<unsigned>(cursor<previous_cursor)<<20)) {
-            buffer_24.stop_if_playing();
-            if (previous != 0)
+    unsigned char samples[BgmRefillBytes];
+    if (!initialized) return false;
+    // DirectSound reports its own cursors, separate from our refill offsets.
+    ULong play_offset, device_write_offset;
+    playback_buffer.resource_04->get_current_position(&play_offset, &device_write_offset);
+    if (eof_offset_bytes != BgmNoEof) {
+        if (play_offset > eof_offset_bytes &&
+            play_offset < write_offset_bytes +
+                (static_cast<unsigned>(write_offset_bytes < previous_write_offset_bytes) << BgmRingSizeShift)) {
+            playback_buffer.stop_if_playing();
+            if (handoff_destination != 0)
                 return false;
             return true;
         }
     } else {
-        if(write>=previous_cursor &&
-           write<cursor+(static_cast<unsigned>(previous_cursor>=cursor)<<20)) {
-            unsigned bytes=fill_ogg_pcm_block(&source_30,samples);
-            if(bytes<0x8000) eof_cursor=(bytes+previous_cursor)&0xfffff;
-            void *first,*second;
-            ULong first_size,second_size;
-            buffer_24.resource_04->lock(cursor,0x8000,&first,&first_size,&second,&second_size,0);
-            memcpy(first,samples,first_size);
-            if(second) memcpy(second,samples+first_size,second_size);
-            buffer_24.resource_04->unlock(first,first_size,second,second_size);
-            previous_cursor=cursor;
-            cursor=(cursor+0x8000)&0xfffff;
+        if (device_write_offset >= previous_write_offset_bytes &&
+            device_write_offset < write_offset_bytes +
+                (static_cast<unsigned>(previous_write_offset_bytes >= write_offset_bytes) << BgmRingSizeShift)) {
+            unsigned bytes = fill_ogg_pcm_block(&decoder, samples);
+            if (bytes < BgmRefillBytes)
+                eof_offset_bytes = (bytes + previous_write_offset_bytes) & BgmRingOffsetMask;
+            void *first, *second;
+            ULong first_size, second_size;
+            playback_buffer.resource_04->lock(write_offset_bytes, BgmRefillBytes,
+                &first, &first_size, &second, &second_size, 0);
+            memcpy(first, samples, first_size);
+            if (second) memcpy(second, samples + first_size, second_size);
+            playback_buffer.resource_04->unlock(first, first_size, second, second_size);
+            previous_write_offset_bytes = write_offset_bytes;
+            write_offset_bytes = (write_offset_bytes + BgmRefillBytes) & BgmRingOffsetMask;
         }
     }
-    if(scheduled) {
-        unsigned now=timeGetTime();
-        if(now>scheduled) {
+    if (start_deadline_ms) {
+        unsigned now = timeGetTime();
+        if (now > start_deadline_ms) {
             ULong status;
-            buffer_24.resource_04->get_status(&status);
-            if(!(status&1)) {
-                buffer_24.play(true);
+            playback_buffer.resource_04->get_status(&status);
+            if (!(status & 1)) {
+                playback_buffer.play(true);
             }
-            scheduled=0;
-            if(transition_1350<now) transition_1350=now;
-        } else if(flag_1368 && previous==0) {
+            start_deadline_ms = 0;
+            if (fade_start_ms < now) fade_start_ms = now;
+        } else if (retire_requested && handoff_destination == 0) {
             return true;
         }
         return false;
     }
-    if(!duration_1354) return false;
-    unsigned now=timeGetTime();
-    if(now<=transition_1350) return false;
-    float t=static_cast<float>(now-transition_1350)/duration_1354;
-    if(t>=1.0f) {
-        float level=target;
-        gain_1358=level;
-        float effective=level*master_1364;
-        buffer_24.set_volume(effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective));
-        if (flag_1368) {
-            if (previous != 0)
+    if (!fade_duration_ms) return false;
+    unsigned now = timeGetTime();
+    if (now <= fade_start_ms) return false;
+    float progress = static_cast<float>(now - fade_start_ms) / fade_duration_ms;
+    if (progress >= 1.0f) {
+        float level = fade_target_gain;
+        stream_gain = level;
+        float effective = level * master_gain_scale;
+        playback_buffer.set_volume(effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective));
+        if (retire_requested) {
+            if (handoff_destination != 0)
                 return false;
             return true;
         }
-        duration_1354=0;
-    } else if(t>0.0f) {
-        float level=t*(target-start_135c)+start_135c;
-        gain_1358=level;
-        float effective=level*master_1364;
-        buffer_24.set_volume(effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective));
+        fade_duration_ms = 0;
+    } else if (progress > 0.0f) {
+        float level = progress * (fade_target_gain - fade_initial_gain) + fade_initial_gain;
+        stream_gain = level;
+        float effective = level * master_gain_scale;
+        playback_buffer.set_volume(effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective));
     }
     return false;
 }
@@ -547,51 +563,56 @@ bool BgmStreamRuntime::update()
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)
 #pragma float_control(except, off)
-void BgmStreamRuntime::handoff(BgmStreamRuntime *other)
+void BgmStreamRuntime::handoff(BgmStreamRuntime *source)
 {
-    unsigned char samples[0x8000];
-    state_1c=0;
-    if(!active) {
-        next=other;
-        other->previous=this;
+    unsigned char samples[BgmRefillBytes];
+    start_mode = BgmStartWhenReady;
+    if (!initialized) {
+        // Keep the old stream alive while the replacement is still loading.
+        handoff_source = source;
+        source->handoff_destination = this;
         return;
     }
-    buffer_24.stop_if_playing();
-    buffer_24.clear();
-    if(!other->active) return;
-    ULong play=other->buffer_24.get_play_position();
-    double time=ov_time_tell(&other->source_30.vorbis_file);
-    previous_cursor=other->previous_cursor;
-    cursor=other->cursor;
-    eof_cursor=other->eof_cursor;
-    int blocks=0;
-    if(previous_cursor<play) previous_cursor+=0x100000;
-    if(cursor<play) cursor+=0x100000;
-    while(cursor>play) {
-        previous_cursor-=0x8000;
-        cursor-=0x8000;
+    playback_buffer.stop_if_playing();
+    playback_buffer.clear();
+    if (!source->initialized) return;
+    ULong play_offset = source->playback_buffer.get_play_position();
+    double time = ov_time_tell(&source->decoder.vorbis_file);
+    previous_write_offset_bytes = source->previous_write_offset_bytes;
+    write_offset_bytes = source->write_offset_bytes;
+    eof_offset_bytes = source->eof_offset_bytes;
+    int blocks = 0;
+    if (previous_write_offset_bytes < play_offset) previous_write_offset_bytes += BgmRingBytes;
+    if (write_offset_bytes < play_offset) write_offset_bytes += BgmRingBytes;
+    while (write_offset_bytes > play_offset) {
+        previous_write_offset_bytes -= BgmRefillBytes;
+        write_offset_bytes -= BgmRefillBytes;
         ++blocks;
-        time-=32768.0/static_cast<double>(source_30.wave_format.average_bytes_per_second);
-        if(time<=0.0) break;
+        time -= static_cast<double>(BgmRefillBytes) /
+            static_cast<double>(decoder.wave_format.average_bytes_per_second);
+        if (time <= 0.0) break;
     }
-    if(previous_cursor>0x100000) previous_cursor+=0x100000;
-    if(cursor>0x100000) cursor+=0x100000;
-    ov_time_seek(&source_30.vorbis_file,time);
-    while(blocks) {
-        unsigned bytes=fill_ogg_pcm_block(&source_30,samples);
-        if(bytes<0x8000) eof_cursor=(bytes+previous_cursor)&0xfffff;
-        void *first,*second; ULong first_size,second_size;
-        buffer_24.resource_04->lock(cursor,0x8000,&first,&first_size,&second,&second_size,0);
-        memcpy(first,samples,first_size);
-        if(second) memcpy(second,samples+first_size,second_size);
-        buffer_24.resource_04->unlock(first,first_size,second,second_size);
-        previous_cursor=cursor;
-        cursor=(cursor+0x8000)&0xfffff;
+    if (previous_write_offset_bytes > BgmRingBytes) previous_write_offset_bytes += BgmRingBytes;
+    if (write_offset_bytes > BgmRingBytes) write_offset_bytes += BgmRingBytes;
+    ov_time_seek(&decoder.vorbis_file, time);
+    while (blocks) {
+        unsigned bytes = fill_ogg_pcm_block(&decoder, samples);
+        if (bytes < BgmRefillBytes)
+            eof_offset_bytes = (bytes + previous_write_offset_bytes) & BgmRingOffsetMask;
+        void *first, *second;
+        ULong first_size, second_size;
+        playback_buffer.resource_04->lock(write_offset_bytes, BgmRefillBytes,
+            &first, &first_size, &second, &second_size, 0);
+        memcpy(first, samples, first_size);
+        if (second) memcpy(second, samples + first_size, second_size);
+        playback_buffer.resource_04->unlock(first, first_size, second, second_size);
+        previous_write_offset_bytes = write_offset_bytes;
+        write_offset_bytes = (write_offset_bytes + BgmRefillBytes) & BgmRingOffsetMask;
         --blocks;
     }
-    buffer_24.play(true);
-    buffer_24.set_current_position(other->buffer_24.get_play_position());
-    other->previous=0;
+    playback_buffer.play(true);
+    playback_buffer.set_current_position(source->playback_buffer.get_play_position());
+    source->handoff_destination = 0;
 }
 #pragma fenv_access(off)
 #pragma float_control(pop)

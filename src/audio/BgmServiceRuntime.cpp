@@ -44,24 +44,24 @@ static void stop_buffer(BgmBufferRuntime &buffer)
     buffer.resource_04->stop();
 }
 
-void BgmStreamRuntime::transition(int delay, float level, int retire, int duration)
+void BgmStreamRuntime::transition(int delay_ms, float level, int retire, int duration_ms)
 {
-    if (duration <= 0) {
+    if (duration_ms <= 0) {
         __declspec(align(8)) const float requested_gain = level;
-        gain_1358 = requested_gain;
-        float effective = requested_gain * master_1364;
+        stream_gain = requested_gain;
+        float effective = requested_gain * master_gain_scale;
         int volume;
         if (effective <= bgm_minimum_gain)
             volume = -10000;
         else
             volume = linear_gain_to_ds_volume(effective);
-        buffer_24.set_volume(volume);
+        playback_buffer.set_volume(volume);
     } else {
-        transition_1350 = timeGetTime() + delay;
-        start_135c = gain_1358;
-        duration_1354 = duration;
-        target = level;
-        flag_1368 = static_cast<unsigned char>(retire);
+        fade_start_ms = timeGetTime() + delay_ms;
+        fade_initial_gain = stream_gain;
+        fade_duration_ms = duration_ms;
+        fade_target_gain = level;
+        retire_requested = static_cast<unsigned char>(retire);
     }
 }
 
@@ -70,14 +70,14 @@ void BgmService::schedule_or_start(unsigned handle, int delay)
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0) {
-        stream->state_1c = 0;
+        stream->start_mode = BgmStartWhenReady;
         if (delay != 0) {
-            stream->scheduled = timeGetTime() + delay;
-        } else if (stream->active != 0) {
-            stream->scheduled = 0;
-            play_looping(stream->buffer_24);
+            stream->start_deadline_ms = timeGetTime() + delay;
+        } else if (stream->initialized != 0) {
+            stream->start_deadline_ms = 0;
+            play_looping(stream->playback_buffer);
         } else {
-            stream->scheduled = timeGetTime();
+            stream->start_deadline_ms = timeGetTime();
         }
     }
     LeaveCriticalSection(&lock.critical_section_04);
@@ -88,10 +88,10 @@ void BgmService::stop(unsigned handle)
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0) {
-        stream->state_1c = 3;
-        if (stream->active != 0 && stream->buffer_24.resource_04 != 0 &&
-            is_playing(stream->buffer_24))
-            stop_buffer(stream->buffer_24);
+        stream->start_mode = BgmWaitForStart;
+        if (stream->initialized != 0 && stream->playback_buffer.resource_04 != 0 &&
+            is_playing(stream->playback_buffer))
+            stop_buffer(stream->playback_buffer);
     }
     LeaveCriticalSection(&lock.critical_section_04);
 }

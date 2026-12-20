@@ -10,17 +10,17 @@ namespace th105 {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 void BgmStreamRuntime::prepare(std::string path, float master, float gain)
 {
-    active = false;
-    name_00 = path;
-    gain_1358 = gain;
-    state_1c = 3;
-    master_1364 = master;
-    flag_1368 = false;
-    transition_1350 = 0;
-    target = gain;
-    duration_1354 = 0;
-    start_135c = gain;
-    next = 0;
+    initialized = false;
+    source_path = path;
+    stream_gain = gain;
+    start_mode = BgmWaitForStart;
+    master_gain_scale = master;
+    retire_requested = false;
+    fade_start_ms = 0;
+    fade_target_gain = gain;
+    fade_duration_ms = 0;
+    fade_initial_gain = gain;
+    handoff_source = 0;
 }
 #ifdef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 // Keep the immediate-start caller visible without making start inherit its alignment.
@@ -67,11 +67,11 @@ void BgmService::set_master_gain(float requested_gain)
         BgmStreamRuntime *stream = manager.lookup(it->value);
         if (stream) {
             float master = gain_ac * gain_b0;
-            stream->master_1364 = master;
-            if (stream->active) {
-                float effective = master * stream->gain_1358;
+            stream->master_gain_scale = master;
+            if (stream->initialized) {
+                float effective = master * stream->stream_gain;
                 long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
-                stream->buffer_24.set_volume(volume);
+                stream->playback_buffer.set_volume(volume);
             }
         }
     }

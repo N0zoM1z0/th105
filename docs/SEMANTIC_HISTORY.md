@@ -4535,3 +4535,27 @@ emulated BMP/PAL cases agreed on the file names, entries, release order,
 and reader cleanup; eight raw/RLE upload cases still agreed on the
 pixels, pitch, and private ABI. Both native links passed; the
 relocatable PE differed only in its COFF timestamp.
+
+### BGM separates start scheduling, ring refill and fades
+
+`BgmStreamRuntime::start` (`0x00402A00`) opens the decoder and sets up the
+1 MiB DirectSound ring. The mode at `+0x1C` is 3 after preparation or
+stop, and 0 after a start request or handoff. It controls starting the
+buffer, not whether decoder setup finished (`+0x20`). The update at
+`0x00402C10` compares the device's play/write cursors with the stream's
+own byte offsets, refills in 32 KiB blocks, and records EOF separately.
+
+`+0x134C` is a start deadline; `+0x1350/+0x1354` are the fade start time
+and signed duration in milliseconds. The transition at `0x00402B70`
+either sets the gain immediately or captures the initial and target
+gains for interpolation. The service's master scale is applied after
+interpolation. Handoff (`0x00402FC0`) saves a source when the destination
+isn't initialized yet; the backlink prevents retirement until the
+destination resumes from the source's position.
+
+Fourteen affected units matched 48 functions, including the private
+start/update entries, both workers, and stream preparation/destruction
+cleanup. Nine emulated updates agreed on start deadlines, fade gains,
+ring wrap and EOF offsets, and retirement with and without a handoff.
+Both native links passed; the relocatable PE differed only in its COFF
+timestamp.

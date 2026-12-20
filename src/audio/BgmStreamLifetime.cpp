@@ -11,33 +11,33 @@ OggStreamSource::OggStreamSource() : stream_size(0)
 
 BgmStreamRuntime::BgmStreamRuntime()
 {
-    gain_1358 = 1.0f;
-    scheduled = 0;
-    duration_1354 = 0;
-    transition_1350 = 0;
-    active = false;
-    flag_1368 = false;
-    state_1c = 3;
-    next = 0;
-    previous = 0;
+    stream_gain = 1.0f;
+    start_deadline_ms = 0;
+    fade_duration_ms = 0;
+    fade_start_ms = 0;
+    initialized = false;
+    retire_requested = false;
+    start_mode = BgmWaitForStart;
+    handoff_source = 0;
+    handoff_destination = 0;
 }
 
 OggStreamSource::~OggStreamSource() {}
 
 BgmStreamRuntime::~BgmStreamRuntime()
 {
-    if (next)
-        next->previous = 0;
-    if (buffer_24.resource_04) {
-        buffer_24.resource_04->release();
-        buffer_24.resource_04 = 0;
+    if (handoff_source)
+        handoff_source->handoff_destination = 0;
+    if (playback_buffer.resource_04) {
+        playback_buffer.resource_04->release();
+        playback_buffer.resource_04 = 0;
     }
-    if (source_30.stream_size) {
-        if (source_30.reader)
-            delete source_30.reader;
-        source_30.reader = 0;
-        ov_clear(&source_30.vorbis_file);
-        source_30.stream_size = 0;
+    if (decoder.stream_size) {
+        if (decoder.reader)
+            delete decoder.reader;
+        decoder.reader = 0;
+        ov_clear(&decoder.vorbis_file);
+        decoder.stream_size = 0;
     }
 }
 
@@ -47,9 +47,22 @@ typedef char OggStreamLayout[
     offsetof(OggStreamSource, loop_start) == 0x12e8 ? 1 : -1];
 typedef char BgmStreamLayout[
     sizeof(BgmStreamRuntime) == 0x1378 &&
-    offsetof(BgmStreamRuntime, source_30) == 0x30 &&
-    offsetof(BgmStreamRuntime, cursor) == 0x1340 &&
-    offsetof(BgmStreamRuntime, scheduled) == 0x134c &&
-    offsetof(BgmStreamRuntime, gain_1358) == 0x1358 ? 1 : -1];
+    offsetof(BgmStreamRuntime, start_mode) == 0x1c &&
+    offsetof(BgmStreamRuntime, initialized) == 0x20 &&
+    offsetof(BgmStreamRuntime, playback_buffer) == 0x24 &&
+    offsetof(BgmStreamRuntime, decoder) == 0x30 &&
+    offsetof(BgmStreamRuntime, write_offset_bytes) == 0x1340 &&
+    offsetof(BgmStreamRuntime, previous_write_offset_bytes) == 0x1344 &&
+    offsetof(BgmStreamRuntime, eof_offset_bytes) == 0x1348 &&
+    offsetof(BgmStreamRuntime, start_deadline_ms) == 0x134c &&
+    offsetof(BgmStreamRuntime, fade_start_ms) == 0x1350 &&
+    offsetof(BgmStreamRuntime, fade_duration_ms) == 0x1354 &&
+    offsetof(BgmStreamRuntime, stream_gain) == 0x1358 &&
+    offsetof(BgmStreamRuntime, fade_initial_gain) == 0x135c &&
+    offsetof(BgmStreamRuntime, fade_target_gain) == 0x1360 &&
+    offsetof(BgmStreamRuntime, master_gain_scale) == 0x1364 &&
+    offsetof(BgmStreamRuntime, retire_requested) == 0x1368 &&
+    offsetof(BgmStreamRuntime, handoff_source) == 0x136c &&
+    offsetof(BgmStreamRuntime, handoff_destination) == 0x1370 ? 1 : -1];
 
 } // namespace th105
