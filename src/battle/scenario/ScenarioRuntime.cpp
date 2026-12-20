@@ -10,12 +10,12 @@ void CScenarioData::configure(CInputManager *input)
     TextFontConfig128 *config = &dialogue_font_config;
     dialogue_window_argb = static_cast<int>(0x80000000u);
 
-    config->colors[0] = 0xff;
-    config->colors[2] = 0xff;
-    config->colors[4] = 0xff;
-    config->colors[1] = 0xc8;
-    config->colors[3] = 0xc8;
-    config->colors[5] = 0xc8;
+    config->gradient.top_red = 0xff;
+    config->gradient.top_green = 0xff;
+    config->gradient.top_blue = 0xff;
+    config->gradient.bottom_red = 0xc8;
+    config->gradient.bottom_green = 0xc8;
+    config->gradient.bottom_blue = 0xc8;
 
     dialogue_font.configure(config);
     story_result.reset();
@@ -25,12 +25,12 @@ void CScenarioData::set_effect_color_bytes(
     unsigned char red, unsigned char green, unsigned char blue)
 {
     TextFontConfig128 *config = &dialogue_font_config;
-    config->colors[0] = 0xff;
-    config->colors[2] = 0xff;
-    config->colors[4] = 0xff;
-    config->colors[1] = red;
-    config->colors[3] = green;
-    config->colors[5] = blue;
+    config->gradient.top_red = 0xff;
+    config->gradient.top_green = 0xff;
+    config->gradient.top_blue = 0xff;
+    config->gradient.bottom_red = red;
+    config->gradient.bottom_green = green;
+    config->gradient.bottom_blue = blue;
     dialogue_font.configure(config);
 }
 

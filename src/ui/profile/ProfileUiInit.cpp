@@ -27,14 +27,14 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
 
     TextFontConfig128 config;
     config.set_face(profile_ui_effect_label);
-    config.height_108 = 14;
+    config.height = 14;
     config.weight = 300;
-    config.colors[0] = 0xff;
-    config.colors[1] = 0xa0;
-    config.colors[2] = 0xff;
-    config.colors[3] = 0xa0;
-    config.colors[4] = 0xff;
-    config.colors[5] = 0xff;
+    config.gradient.top_red = 0xff;
+    config.gradient.bottom_red = 0xa0;
+    config.gradient.top_green = 0xff;
+    config.gradient.bottom_green = 0xa0;
+    config.gradient.top_blue = 0xff;
+    config.gradient.bottom_blue = 0xff;
     config.spacing_x = 0;
     config.spacing_y = 2;
     config.outline = 1;

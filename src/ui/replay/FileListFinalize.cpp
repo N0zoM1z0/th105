@@ -14,15 +14,15 @@ void CFileList::finalize()
 {
  TextFontOwner194 owner;
  TextFontConfig128 config;
- strcpy_s(config.face_000,256,profile_ui_effect_label);
- config.height_108=14;
+ strcpy_s(config.face_name,256,profile_ui_effect_label);
+ config.height=14;
  config.weight=300;
- config.colors[0]=255;
- config.colors[1]=160;
- config.colors[2]=255;
- config.colors[3]=160;
- config.colors[4]=255;
- config.colors[5]=255;
+ config.gradient.top_red=255;
+ config.gradient.bottom_red=160;
+ config.gradient.top_green=255;
+ config.gradient.bottom_green=160;
+ config.gradient.top_blue=255;
+ config.gradient.bottom_blue=255;
  config.spacing_x=0;
  config.spacing_y=2;
  config.outline=1;

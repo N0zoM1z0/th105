@@ -36,8 +36,8 @@ CScenarioData::CScenarioData()
     script.register_command<CCommand0 >(ScenarioStaffRoll, "StaffRoll");
     script.register_command<CCommand0 >(ScenarioEnd, "End");
     dialogue_font_config.set_face(profile_ui_effect_label);
-    dialogue_font_config.height_108 = 24;
-    dialogue_font_config.set_colors(255, 255, 255, 0, 0, 0);
+    dialogue_font_config.height = 24;
+    dialogue_font_config.set_gradient(255, 255, 255, 0, 0, 0);
     dialogue_font_config.set_origin(0, 8);
     dialogue_font_config.set_spacing(0, 8);
     dialogue_font_config.outline = 1;

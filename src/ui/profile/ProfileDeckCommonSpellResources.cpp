@@ -28,14 +28,14 @@ unsigned char ProfileDeckRefreshFacade::reload_common_resources(
 
     TextFontConfig128 config;
     config.set_face(profile_ui_effect_label);
-    config.colors[0] = 255;
-    config.colors[2] = 255;
-    config.colors[4] = 255;
-    config.colors[1] = red;
-    config.colors[3] = green;
-    config.height_108 = 14;
+    config.gradient.top_red = 255;
+    config.gradient.top_green = 255;
+    config.gradient.top_blue = 255;
+    config.gradient.bottom_red = red;
+    config.gradient.bottom_green = green;
+    config.height = 14;
     config.weight = 300;
-    config.colors[5] = blue;
+    config.gradient.bottom_blue = blue;
     config.set_spacing(0, 2);
     config.outline = 1;
 

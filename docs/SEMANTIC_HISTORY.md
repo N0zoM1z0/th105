@@ -4472,3 +4472,24 @@ quality, and the modern fixed-pitch family.
 
 Five affected units matched 17 functions, including the linked ESI start/end
 helpers, both glyph routines, markup cleanup, and texture population.
+
+### Font settings name both ends of the gradient
+
+`TextFontOwner194::configure` (`0x004115A0`) copies the full 0x128-byte
+configuration. Its six color bytes are interleaved by channel: top and
+bottom red, top and bottom green, top and bottom blue. The configured ramp
+interpolates between those endpoints over the font height. With a base
+ramp, a markup override keeps the configured top color and uses the supplied
+bottom color. Ruby text copies the top color to both ends. The active row
+pointer borrows either the owned base ramp or a temporary markup ramp;
+without an active ramp, glyphs instead use the packed solid RGB value.
+
+The six named fields keep their byte order. Scenario, profile, replay,
+and network result code use the same layout. Sixteen affected units matched
+36 functions, including the scenario interpreter with its complete switch
+payload and the renderer's markup unwind. The scenario, deck, profile color,
+replay list, and network name texture cleanup also matched. Both native
+links passed with the typed GDI handles and gradient fields; the relocatable
+PE differed from the previous build only in its COFF timestamp. In Wine, the
+original and rebuilt game agreed on the configured color bytes, all 24 ramp
+rows, and the sampled rendered text at both checked Marisa Story waits.

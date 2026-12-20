@@ -37,9 +37,10 @@ member and its square-only bit. The three loads retain their original
 widths. The render cache now names its depth, cull, alpha, and stencil
 state through the D3D9 setters and the auxiliary sprite pass. UI and battle
 callers now name their point/linear filter and blend modes. The font renderer
-now distinguishes its window DC, render font, and previous selection. Next,
-name the shared font settings and interleaved gradient endpoints from the
-configure, markup, profile, and scenario paths.
+now distinguishes its window DC, render font, and previous selection. Font
+settings and interleaved gradient endpoints are named across markup, profile,
+and scenario paths. Next, distinguish the glyph drawing surface (which can
+be temporary outline storage) from the borrowed final texture pixels.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

@@ -14,9 +14,9 @@ void CNetworkBase::create_name_texture()
     TextFontOwner194 text_owner;
     TextFontConfig128 config;
     config.set_face(profile_ui_effect_label);
-    config.height_108 = 14;
+    config.height = 14;
     config.weight = 300;
-    config.set_colors(0xff, 0xff, 0xff, 0xa0, 0xa0, 0xff);
+    config.set_gradient(0xff, 0xff, 0xff, 0xa0, 0xa0, 0xff);
     config.set_spacing(0, 2);
     config.outline = 1;
     text_owner.configure(&config);

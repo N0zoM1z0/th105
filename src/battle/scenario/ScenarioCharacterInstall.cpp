@@ -26,12 +26,12 @@ void CScenarioData::install_character(
     entry.dialogue_blue = blue;
     s.actors.insert(std::pair<std::string, ScenarioTextEntryDC>(actor_key, entry));
     TextFontConfig128 *config = &s.dialogue_font_config;
-    config->colors[0] = 0xff;
-    config->colors[2] = 0xff;
-    config->colors[4] = 0xff;
-    config->colors[1] = entry.dialogue_red;
-    config->colors[3] = entry.dialogue_green;
-    config->colors[5] = entry.dialogue_blue;
+    config->gradient.top_red = 0xff;
+    config->gradient.top_green = 0xff;
+    config->gradient.top_blue = 0xff;
+    config->gradient.bottom_red = entry.dialogue_red;
+    config->gradient.bottom_green = entry.dialogue_green;
+    config->gradient.bottom_blue = entry.dialogue_blue;
     s.dialogue_font.configure(config);
 }
 } // namespace th105

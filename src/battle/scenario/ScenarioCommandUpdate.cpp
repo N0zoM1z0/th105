@@ -597,8 +597,8 @@ signed char CScenarioData::update()
             Font *c = static_cast<Font *>(command);
             const char *face = scenario_string_data(c->arg0);
             TextFontConfig128 &config = s.dialogue_font_config;
-            strcpy_s(config.face_000, sizeof(config.face_000), face);
-            s.dialogue_font_config.height_108 = c->arg1;
+            strcpy_s(config.face_name, sizeof(config.face_name), face);
+            s.dialogue_font_config.height = c->arg1;
             const int origin_y = c->arg2;
             config.origin_x = 0;
             config.origin_y = origin_y;

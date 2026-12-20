@@ -8,47 +8,47 @@ TextFontOwner194::TextFontOwner194()
     render_font = 0;
     previous_font = 0;
     surface_cursor = 0;
-    active_color = 0;
-    base_color = 0;
+    active_color_rows = 0;
+    base_color_rows = 0;
 }
 TextFontOwner194::~TextFontOwner194()
 {
-    while (!temporary_colors.empty()) {
-        delete[] temporary_colors.front();
-        temporary_colors.pop_front();
+    while (!markup_color_rows.empty()) {
+        delete[] markup_color_rows.front();
+        markup_color_rows.pop_front();
     }
-    if (base_color) {
-        delete[] base_color;
-        base_color = 0;
+    if (base_color_rows) {
+        delete[] base_color_rows;
+        base_color_rows = 0;
     }
 }
-void TextFontOwner194::configure(const TextFontConfig128 *config)
+void TextFontOwner194::configure(const TextFontConfig128 *settings)
 {
-    config_00c = *config;
-    if (config_00c.colors[0] == config_00c.colors[1] &&
-        config_00c.colors[2] == config_00c.colors[3] &&
-        config_00c.colors[4] == config_00c.colors[5]) {
-        fallback_color = (config_00c.colors[0] << 16) |
-            (config_00c.colors[2] << 8) | config_00c.colors[4];
+    config = *settings;
+    if (config.gradient.top_red == config.gradient.bottom_red &&
+        config.gradient.top_green == config.gradient.bottom_green &&
+        config.gradient.top_blue == config.gradient.bottom_blue) {
+        solid_rgb = (config.gradient.top_red << 16) |
+            (config.gradient.top_green << 8) | config.gradient.top_blue;
     } else {
-        if (base_color)
-            delete[] base_color;
-        base_color = new unsigned[config_00c.height_108];
-        int last = config_00c.height_108 - 1;
+        if (base_color_rows)
+            delete[] base_color_rows;
+        base_color_rows = new unsigned[config.height];
+        int last = config.height - 1;
         for (int y = 0; y <= last; ++y) {
-            base_color[y] =
-                (((config_00c.colors[1] - config_00c.colors[0]) * y / last +
-                  config_00c.colors[0]) << 16) |
-                (((config_00c.colors[3] - config_00c.colors[2]) * y / last +
-                  config_00c.colors[2]) << 8) |
-                ((config_00c.colors[5] - config_00c.colors[4]) * y / last +
-                  config_00c.colors[4]);
+            base_color_rows[y] =
+                (((config.gradient.bottom_red - config.gradient.top_red) * y / last +
+                  config.gradient.top_red) << 16) |
+                (((config.gradient.bottom_green - config.gradient.top_green) * y / last +
+                  config.gradient.top_green) << 8) |
+                ((config.gradient.bottom_blue - config.gradient.top_blue) * y / last +
+                  config.gradient.top_blue);
         }
-        active_color = base_color;
+        active_color_rows = base_color_rows;
     }
-    while (!temporary_colors.empty()) {
-        delete[] temporary_colors.front();
-        temporary_colors.pop_front();
+    while (!markup_color_rows.empty()) {
+        delete[] markup_color_rows.front();
+        markup_color_rows.pop_front();
     }
 }
 
