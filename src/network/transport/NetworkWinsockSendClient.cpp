@@ -145,11 +145,11 @@ void NetworkUdpPacketHandleManager64::release(unsigned int packed_token)
 namespace th105 {
 class NetworkUdpPacketPoolLock {
 public:
-    explicit NetworkUdpPacketPoolLock(NetworkUdpPacketCriticalSectionView *lock)
+    explicit NetworkUdpPacketPoolLock(CriticalSectionWrapper *lock)
         : lock_(lock) { EnterCriticalSection(&lock_->critical_section_04); }
     ~NetworkUdpPacketPoolLock() { LeaveCriticalSection(&lock_->critical_section_04); }
 private:
-    NetworkUdpPacketCriticalSectionView *lock_;
+    CriticalSectionWrapper *lock_;
 };
 
 NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::acquire(ResourceHandleToken &token)

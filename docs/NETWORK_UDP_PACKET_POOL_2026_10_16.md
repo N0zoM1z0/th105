@@ -29,7 +29,8 @@ In the original Japanese 1.06a executable, UDP owner vtable `0x006D6C5C`
 identifies `CNetworkUDP` and pool vtable `0x006D6C64` identifies
 `CHandleManager<NET_PACKET_UDP_BUFFER>`. The packet pool begins at owner
 `+0x17C`, ends before the separate event field at `+0x1E0`, and is destroyed
-at native site `0x00412D2E`. The owner ends at `+0x314`.
+at native site `0x00412D2E`. The owner is `0x200` bytes: in `CNetworkBase`
+its storage spans `+0x3B4..+0x5B3`, before the packet buffer.
 
 | Pool offset | Member | Size |
 | --- | --- | ---: |
@@ -39,7 +40,7 @@ at native site `0x00412D2E`. The owner ends at `+0x314`.
 | `28` | `vector<unsigned int>` generations | 16 |
 | `38` | `list<unsigned int>` free indices | 12 |
 | `44` | Current generation | 4 |
-| `48` | Virtual critical-section wrapper | 28 |
+| `48` | `CriticalSectionWrapper` (`CCriticalSection` in the target RTTI) | 28 |
 
 Pool acquisition zeroes `0x41C` bytes and the native deque growth uses the
 same stride. The send paths establish the payload at `+0x1C`; an independently

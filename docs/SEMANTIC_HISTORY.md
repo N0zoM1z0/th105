@@ -3348,3 +3348,23 @@ It now distinguishes that overlap from a real fixed operand. The rebuilt
 host and client agreed on all 52,416 values in 1,008 common battle frames,
 then both exited and released UDP 10800. Evidence is under
 `build/semantic/udp-initialize/`.
+
+### The UDP packet pool uses the real critical section
+
+The packet pool constructor (`0x00413780`) stores the `CCriticalSection`
+vtable at pool `+0x48` and passes `+0x4C` to `InitializeCriticalSection`.
+`NetworkUdpPacketHandleManager64` now holds the existing
+`CriticalSectionWrapper` there. The send-side guards use that same member;
+its offsets and the pool's `0x64` extent are unchanged.
+
+The UDP lifetime comparison passes the 145-byte constructor, its 120 EH
+bytes, the 98-byte destructor and the outer owner cleanup. The six send
+entries and the private packet deque `back()` also replay exactly. The
+embedded `CNetworkBase` lifetime and the pointer-resource manager checks
+passed; those managers still use the old view. The two native links passed,
+and all 6,782 named native bodies matched the previous rebuild after address
+normalization. In the new PE, the pool constructor's `+0x48` store targets
+`CriticalSectionWrapper`'s vtable rather than the overlay's. The rebuilt
+host and original client agreed on all 51,792 values in 996 common battle
+frames and released UDP 10800 on exit. Evidence is under
+`build/semantic/udp-pool-lock/`.

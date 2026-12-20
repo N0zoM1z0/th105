@@ -55,12 +55,11 @@ compile log, and link log in `build/game-link/application/`. See
   for initialization, status and connection start.
 
   Open, roughly in order of reach:
-  - **Transport** (`src/network/transport`): `CNetworkUDP` now initializes
-    its own socket, peer records and worker handles. Next recover the packet
-    pool's `CriticalSectionWrapper` ownership. The current
-    `NetworkUdpPacketCriticalSectionView` is also used by resource/texture
-    managers; start with the packet pool and check the constructor, send
-    paths and their linked unwind maps.
+  - **Resource pools:** the UDP packet pool now uses `CriticalSectionWrapper`
+    at `+0x48`. The old `NetworkUdpPacketCriticalSectionView` remains only
+    in the pointer-resource `CHandleManager` and its texture guard. Next
+    compare the texture, sound and wave manager lifetimes with the real lock,
+    including the static texture initializer and its linked unwind map.
   - **Character roots**: Alice's and Aya's action states, Aya's object
     update and Reimu's object update (see the index). For Alice,
     `fold_view.py Alice AliceFighterActionStateView` folds to four

@@ -57,7 +57,7 @@ public:
     std::vector<unsigned int> generations;
     std::list<unsigned int> free_slots;
     unsigned int generation_44;
-    NetworkUdpPacketCriticalSectionView critical;
+    CriticalSectionWrapper critical;
 };
 
 typedef char NetworkUdpPacketSize[
