@@ -1,4 +1,4 @@
-#include "battle/ScenarioData.hpp"
+#include "battle/scenario/ScenarioData.hpp"
 
 template std::list<th105::ScenarioRenderEntry9C>::_Nodeptr
 std::list<th105::ScenarioRenderEntry9C>::_Buynode(

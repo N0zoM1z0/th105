@@ -1,4 +1,5 @@
 #include "SceneRenderClusterRuntime.hpp"
+#include "ui/scene/SceneTimelineCommands.hpp"
 #include "audio/BgmPlayback.hpp"
 #include <list>
 #include <map>
@@ -11,7 +12,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 namespace th105 {
 
 typedef char SceneInterpolationEntry24_size[
-    sizeof(SceneInterpolationEntry24) == 0x18 ? 1 : -1];
+    sizeof(SceneInterpolationEntry24) == 0x18 &&
+    offsetof(SceneInterpolationEntry24, command_id) == 0x14 ? 1 : -1];
 bool SceneRenderCluster::update_451400()
 {
     field_8c = 0;
@@ -33,73 +35,73 @@ bool SceneRenderCluster::update_451400()
         if (elapsed_08 < it->start)
             break;
 
-        if (it->type_14 == 16) {
+        if (it->command_id == TimelineNotify) {
             field_8c = 1;
         } else {
             RenderTimelineEntry *object = objects.find(it->object_id)->second;
 
-            switch (it->type_14) {
-            case 3:
+            switch (it->command_id) {
+            case TimelineTranslateX:
                 interpolate_scene_float(
                     &object->translate_x, &object->translate_secondary_x,
                     &*it,
                     elapsed_08);
                 break;
-            case 4:
+            case TimelineTranslateY:
                 interpolate_scene_float(
                     &object->translate_y, &object->translate_secondary_y,
                     &*it,
                     elapsed_08);
                 break;
-            case 7:
+            case TimelineRed:
                 interpolate_scene_byte(
                     &object->red, &object->color_57,
                     &*it,
                     elapsed_08);
                 break;
-            case 8:
+            case TimelineGreen:
                 interpolate_scene_byte(
                     &object->green, &object->color_59,
                     &*it,
                     elapsed_08);
                 break;
-            case 9:
+            case TimelineBlue:
                 interpolate_scene_byte(
                     &object->blue, &object->color_5b,
                     &*it,
                     elapsed_08);
                 break;
-            case 5:
+            case TimelineUvWidth:
                 interpolate_scene_float(
                     &object->uv_width, &object->uv_secondary_width,
                     &*it,
                     elapsed_08);
                 break;
-            case 6:
+            case TimelineUvHeight:
                 interpolate_scene_float(
                     &object->uv_height, &object->uv_secondary_height,
                     &*it,
                     elapsed_08);
                 break;
-            case 10:
+            case TimelineAlpha:
                 interpolate_scene_byte(
                     &object->alpha, &object->flag_55,
                     &*it,
                     elapsed_08);
                 break;
-            case 11:
+            case TimelineScaleX:
                 interpolate_scene_float(
                     &object->scale_x, &object->scale_secondary_x,
                     &*it,
                     elapsed_08);
                 break;
-            case 12:
+            case TimelineScaleY:
                 interpolate_scene_float(
                     &object->scale_y, &object->scale_secondary_y,
                     &*it,
                     elapsed_08);
                 break;
-            case 13:
+            case TimelineRotate:
                 interpolate_scene_float(
                     &object->rotation_z, &object->rotation_secondary_z,
                     &*it,

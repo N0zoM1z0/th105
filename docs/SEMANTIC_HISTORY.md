@@ -3625,3 +3625,27 @@ audits passed, and all 6,806 native bodies matched after address
 normalization. The rebuilt Komachi vs. Alice replay matched the original
 on all 318,292 values across 6,121 frames. Evidence is under
 `build/semantic/collision-geometry-owner/`.
+
+### Commands own their dispatch ID
+
+Every command factory sets the parsed object's ID at `+0x04` regardless
+of specialization. This is now `CCommandBase::command_id`; payloads
+still start at `+0x08`. Battle scenario dispatch and label lookup read the
+ID without a `CCommand0` downcast. The Opening/Ending timeline loader no
+longer reads it through a header overlay.
+
+`SceneTimelineCommands.hpp` names the 18 IDs registered at `0x00453BC0`.
+Loader `0x004540F0` and playback update `0x00451400` share those names.
+The script names `u` and `v` interpolate UV width and height respectively;
+`play` is registered but has no dedicated loader case. The battle
+scenario uses a separate registry and does not use these IDs.
+
+The 69 affected accepted units matched 196 bodies. The timeline loader's
+full 1,676-byte envelope and the construction/cleanup chain replayed.
+The affected origin proofs also passed after correcting stale probe
+includes for `ScenarioData.hpp` and two template anchors that still used
+names predating `RenderTimelineEntry`. Both native links and audits passed;
+all 6,806 compared bodies matched after address normalization. In Wine,
+Opening loaded 29 render records and advanced its pending timeline events
+from 193 to 179 before the test entered a story battle and exited normally.
+Evidence is under `build/semantic/script-command-identity/`.

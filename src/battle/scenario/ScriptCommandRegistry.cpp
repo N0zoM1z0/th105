@@ -1,4 +1,5 @@
 #include "ui/scene/SceneRenderClusterRuntime.hpp"
+#include "ui/scene/SceneTimelineCommands.hpp"
 
 #include <utility>
 
@@ -53,29 +54,29 @@ namespace th105 {
 
 void SceneRenderCluster::register_builtin_commands()
 {
-    script_18.register_command<TCommand2<int, int> >(0, "bpm");
-    script_18.register_command<TCommand1<std::string> >(2, "bgm");
+    script_18.register_command<TCommand2<int, int> >(TimelineTempo, "bpm");
+    script_18.register_command<TCommand1<std::string> >(TimelineMusic, "bgm");
     script_18.register_command<TCommand5<int, std::string, int, int, int> >(
-        1, "pic");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(3, "x");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(4, "y");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(5, "u");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(6, "v");
-    script_18.register_command<TCommand5<int, float, float, int, int> >(7, "r");
-    script_18.register_command<TCommand5<int, float, float, int, int> >(8, "g");
-    script_18.register_command<TCommand5<int, float, float, int, int> >(9, "b");
+        TimelinePicture, "pic");
+    script_18.register_command<TCommand5<int, float, float, float, int> >(TimelineTranslateX, "x");
+    script_18.register_command<TCommand5<int, float, float, float, int> >(TimelineTranslateY, "y");
+    script_18.register_command<TCommand5<int, float, float, float, int> >(TimelineUvWidth, "u");
+    script_18.register_command<TCommand5<int, float, float, float, int> >(TimelineUvHeight, "v");
+    script_18.register_command<TCommand5<int, float, float, int, int> >(TimelineRed, "r");
+    script_18.register_command<TCommand5<int, float, float, int, int> >(TimelineGreen, "g");
+    script_18.register_command<TCommand5<int, float, float, int, int> >(TimelineBlue, "b");
     script_18.register_command<TCommand5<int, float, float, int, int> >(
-        10, "alpha");
+        TimelineAlpha, "alpha");
     script_18.register_command<TCommand5<int, float, float, float, int> >(
-        11, "sx");
+        TimelineScaleX, "sx");
     script_18.register_command<TCommand5<int, float, float, float, int> >(
-        12, "sy");
+        TimelineScaleY, "sy");
     script_18.register_command<TCommand5<int, float, float, float, int> >(
-        13, "angle");
-    script_18.register_command<CCommand0>(15, "play");
-    script_18.register_command<TCommand2<int, int> >(14, "interval");
-    script_18.register_command<TCommand1<int> >(16, "notify");
-    script_18.register_command<TCommand1<int> >(17, "end");
+        TimelineRotate, "angle");
+    script_18.register_command<CCommand0>(TimelinePlay, "play");
+    script_18.register_command<TCommand2<int, int> >(TimelineFrameInterval, "interval");
+    script_18.register_command<TCommand1<int> >(TimelineNotify, "notify");
+    script_18.register_command<TCommand1<int> >(TimelineEnd, "end");
 }
 
 } // namespace th105

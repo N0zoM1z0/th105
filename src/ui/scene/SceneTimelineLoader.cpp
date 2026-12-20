@@ -1,9 +1,9 @@
 // JP1.06a 0x004540F0. Complete timeline command loader; full code and switch payload replay.
 #include "ui/scene/SceneRenderClusterRuntime.hpp"
+#include "ui/scene/SceneTimelineCommands.hpp"
 #include "ui/scene/Title.hpp"
 
 namespace th105 {
-struct TimelineCommandHeader { void *vtable; int id_04; };
 bool SceneRenderCluster::load_script(const char *path)
 {
     CScript *script = &script_18;
@@ -16,18 +16,18 @@ bool SceneRenderCluster::load_script(const char *path)
     SceneInterpolationEntry24 event;
     CCommandBase *command=script->next_command();
     while(command!=0) {
-        switch(reinterpret_cast<TimelineCommandHeader *>(command)->id_04) {
-        case 0: {
+        switch(command->command_id) {
+        case TimelineTempo: {
             TCommand2<int,int> *c=static_cast<TCommand2<int,int> *>(command);
             accumulated_time+=(static_cast<unsigned>(c->arg0)-previous_tick)*60000u/static_cast<unsigned>(bpm);
             previous_tick=c->arg0;
             bpm=c->arg1;
             break;
         }
-        case 2:
+        case TimelineMusic:
             path_70=static_cast<TCommand1<std::string> *>(command)->arg0;
             break;
-        case 1: {
+        case TimelinePicture: {
             typedef TCommand5<int,std::string,int,int,int> Picture;
             Picture *c=static_cast<Picture *>(command);
             if(c->arg1.empty()) break;
@@ -62,11 +62,13 @@ bool SceneRenderCluster::load_script(const char *path)
             record->blend_mode=c->arg4;
             break;
         }
-        case 3:case 4:case 5:case 6:case 11:case 12:case 13: {
+        case TimelineTranslateX: case TimelineTranslateY:
+        case TimelineUvWidth: case TimelineUvHeight:
+        case TimelineScaleX: case TimelineScaleY: case TimelineRotate: {
             typedef TCommand5<int,float,float,float,int> Float;
             Float *c=static_cast<Float *>(command);
             if(objects.find(c->arg0)==objects.end()) break;
-            event.type_14=reinterpret_cast<TimelineCommandHeader *>(command)->id_04;
+            event.command_id=command->command_id;
             event.object_id=c->arg0;
             event.start=static_cast<unsigned>(
                 (c->arg1-static_cast<float>(previous_tick))*60000.0/
@@ -79,11 +81,11 @@ bool SceneRenderCluster::load_script(const char *path)
             values.insert(event);
             break;
         }
-        case 7:case 8:case 9:case 10: {
+        case TimelineRed: case TimelineGreen: case TimelineBlue: case TimelineAlpha: {
             typedef TCommand5<int,float,float,int,int> Color;
             Color *c=static_cast<Color *>(command);
             if(objects.find(c->arg0)==objects.end()) break;
-            event.type_14=reinterpret_cast<TimelineCommandHeader *>(command)->id_04;
+            event.command_id=command->command_id;
             event.object_id=c->arg0;
             event.start=static_cast<unsigned>(
                 (c->arg1-static_cast<float>(previous_tick))*60000.0/
@@ -96,21 +98,21 @@ bool SceneRenderCluster::load_script(const char *path)
             values.insert(event);
             break;
         }
-        case 14: {
+        case TimelineFrameInterval: {
             TCommand2<int,int> *c=static_cast<TCommand2<int,int> *>(command);
             std::map<int,RenderTimelineEntry *>::iterator found=objects.find(c->arg0);
             if(found!=objects.end()) found->second->duration=c->arg1;
             break;
         }
-        case 16: {
+        case TimelineNotify: {
             unsigned time=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-previous_tick)*60000u/static_cast<unsigned>(bpm)+accumulated_time;
-            event.type_14=16;
+            event.command_id=TimelineNotify;
             event.start=time;
             event.end=time;
             values.insert(event);
             break;
         }
-        case 17:
+        case TimelineEnd:
             end_time=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-previous_tick)*60000u/static_cast<unsigned>(bpm)+accumulated_time;
             break;
         }

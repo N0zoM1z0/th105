@@ -15,7 +15,7 @@ struct SceneInterpolationEntry24 {
         unsigned char byte_0c;
     } target;
     int easing;
-    int type_14;
+    int command_id;
 };
 
 struct SceneTimelineStartLess {

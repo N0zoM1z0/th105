@@ -11,7 +11,7 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x0041F080"
 size = 62
-symbol = "?clear@?$list@USceneListRecord124Cleanup@th105@@V?$allocator@USceneListRecord124Cleanup@th105@@@std@@@std@@QAEXXZ"
+symbol = "?clear@?$list@URenderTimelineEntry@th105@@V?$allocator@URenderTimelineEntry@th105@@@std@@@std@@QAEXXZ"
 
 [[anchors]]
 address = "0x0041EBD0"

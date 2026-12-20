@@ -372,7 +372,7 @@ signed char CScenarioData::update()
         CCommandBase *command = s.script.next_command();
         if (!command)
             return 0;
-        int command_id = static_cast<CCommand0 *>(command)->command_id_04;
+        int command_id = command->command_id;
         switch (command_id) {
         case 1: {
             if (s.state_510) {
