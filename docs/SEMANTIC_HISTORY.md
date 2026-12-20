@@ -4633,3 +4633,13 @@ the pooled constant, so that trial did not preserve the relocation.
 Both native links passed; the relocatable PE changed only its timestamp.
 Six emulated mixer cases agreed on clamping, stream/buffer multipliers,
 volume writes and the inactive stream's cached gain.
+
+### The implemented ledger records every signature
+
+Filled the remaining empty signatures from the accepted COFF symbols or
+link maps and the corresponding definitions. In particular, network scene
+getters return `int` but their delay getters return `signed char`; effect
+sequence steps that report wrapping return `unsigned char`, not `bool`.
+The DirectInput constructor and destructor retain their private target ABI.
+The HUD rows now point to their actual normal/story and combo owners. No
+source or comparison input changed.
