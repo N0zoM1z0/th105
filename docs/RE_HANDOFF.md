@@ -90,9 +90,10 @@ PAT, Patchouli, and design view declarations are gone; only the live
 checked PAT deque access remains in the loader. The PAT frame now names
 its local attack/hurt boxes and distinguishes state flags from attack
 flags. Graze, reflection, object damage and same-side interactions now
-name their own gates. Next, name the per-object reflection count and
-inhibit byte, then trace the guard and hit-reaction action ranges. The
-preparation view still has the SIB constraint below.
+name their own gates. Youmu action 899 disables reflection after sequence
+selection; both participants count a successful reflection. Next, trace
+the guard and hit-reaction action ranges through practice controls and
+collision resolution. The preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

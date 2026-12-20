@@ -174,8 +174,8 @@ public:
         collision_result = 0;
         remaining_hits = 0;
         hit_stop = 0;
-        flag_030 = 0;
-        flag_031 = 0;
+        reflection_count = 0;
+        reflection_disabled = 0;
         round_damage = 0;
         owner_fighter = 0;
         related_object = 0;
@@ -204,8 +204,9 @@ public:
     signed char remaining_hits;
     unsigned char unknown_02d;
     short hit_stop;
-    unsigned char flag_030;
-    unsigned char flag_031;
+    // A reflection increments this on both the reflector and its target.
+    unsigned char reflection_count;
+    unsigned char reflection_disabled;
     unsigned char unknown_032[0x02];
     float hit_velocity_x;
     float hit_velocity_y;
@@ -301,6 +302,9 @@ typedef char AttackObjectState_size_must_be_0x1d8[
     sizeof(AttackObjectState) == 0x1d8 ? 1 : -1];
 typedef char AttackObjectState_owner_field_offset_must_be_0x08[
     offsetof(AttackObjectState, action_tree) == 0x08 ? 1 : -1];
+typedef char AttackObjectState_reflection_layout[
+    offsetof(AttackObjectState, reflection_count) == 0x30 &&
+    offsetof(AttackObjectState, reflection_disabled) == 0x31 ? 1 : -1];
 typedef char AttackObject_state_offset_must_be_0x158[
     offsetof(AttackObject, attack_state) == 0x158 ? 1 : -1];
 typedef char AttackObject_size_must_be_0x330[

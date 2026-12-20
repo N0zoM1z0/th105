@@ -318,7 +318,7 @@ void YoumuObject::finalize_action()
     case 899:
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
-        attack_state.flag_031 = 1;
+        attack_state.reflection_disabled = 1;
         if (sequence_index == 1)
             velocity_y = 4.0f;
         if (sequence_index == 4) {

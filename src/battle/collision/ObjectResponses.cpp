@@ -35,7 +35,7 @@ bool CBattleManagerBase::try_reflect_object(
     if ((other->attack_state.collision_frame->attack_flags & PatUnreflectable) != 0) {
         return false;
     }
-    if (other->attack_state.flag_031 != 0) {
+    if (other->attack_state.reflection_disabled != 0) {
         return false;
     }
     if (!test_group_b_against_group_b(source, other)) {
@@ -45,8 +45,8 @@ bool CBattleManagerBase::try_reflect_object(
     other->facing = -other->facing;
     other->attack_state.related_object = source->attack_state.related_object;
     other->attack_state.opponent = source->attack_state.opponent;
-    ++source->attack_state.flag_030;
-    ++other->attack_state.flag_030;
+    ++source->attack_state.reflection_count;
+    ++other->attack_state.reflection_count;
     reset_collision_extents();
     return true;
 }

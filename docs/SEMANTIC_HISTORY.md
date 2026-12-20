@@ -5064,3 +5064,17 @@ outcome dispatch with all seven destinations. The PAT loader EH matched.
 Both native links passed; 173 call/jump edges agreed across ten roots.
 Original/native emulation matched thirteen graze and reflection cases,
 including spirit limits, the weather-specific delay, and reflection gates.
+
+### Reflection has an object-local count and inhibit byte
+
+`AttackObject` initialization (`0x0045FA30`) clears both bytes. The
+reflection response increments `+0x188` on both participants when
+reflection succeeds. Youmu object action 899 sets the inhibit byte at
+`+0x189` after sequence selection; reflection reads it on the target
+object, separately from the PAT frame's unreflectable bit.
+
+Four units matched seven functions, including Youmu's full 5,492-byte
+switch envelope. Both native links passed, and the relocatable image
+changed only its COFF timestamp. Emulation ran action 899 and the action
+900 control before testing reflection: action 899 inhibited it, while the
+control reflected and wrapped both counters from 255 to zero.
