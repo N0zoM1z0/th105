@@ -31,15 +31,15 @@ void BgmService::shutdown()
         CloseHandle(loading_event);
         loading_event = 0;
     }
-    for (std::list<BgmHandleResult>::iterator it = active_88.begin(); it != active_88.end(); ++it)
+    for (std::list<BgmHandleResult>::iterator it = active_handles.begin(); it != active_handles.end(); ++it)
         manager.release(it->value);
-    for (std::list<BgmHandleResult>::iterator it = pending_94.begin(); it != pending_94.end(); ++it)
+    for (std::list<BgmHandleResult>::iterator it = pending_load_handles.begin(); it != pending_load_handles.end(); ++it)
         manager.release(it->value);
-    for (std::list<BgmHandleResult>::iterator it = retired_a0.begin(); it != retired_a0.end(); ++it)
+    for (std::list<BgmHandleResult>::iterator it = retired_handles.begin(); it != retired_handles.end(); ++it)
         manager.release(it->value);
-    active_88.clear();
-    pending_94.clear();
-    retired_a0.clear();
+    active_handles.clear();
+    pending_load_handles.clear();
+    retired_handles.clear();
 }
 
 } // namespace th105

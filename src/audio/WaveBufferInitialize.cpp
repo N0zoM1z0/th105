@@ -24,7 +24,7 @@ bool WaveServiceLifetime::initialize()
         ++buffer;
         ++spatial;
     } while(--remaining);
-    gain_450=gain_454=1.0f;
+    master_gain=default_buffer_gain=1.0f;
     next_448=0;
     next_44c=0;
     return true;

@@ -30,6 +30,6 @@ void BgmService::initialize()
     playback_thread.start(bgm_thread_one,0);
     playback_thread.set_priority(15);
     loading_thread.start(bgm_thread_two,0);
-    gain_ac = gain_b0 = 1.0f;
+    master_gain = master_gain_scale = 1.0f;
 }
 }

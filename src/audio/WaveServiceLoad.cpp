@@ -50,8 +50,8 @@ WaveLoadResult WaveServiceLifetime::load_wave(const char *path)
         sound_handles.release(result.value);
         return WaveLoadResult();
     }
-    __declspec(align(8)) const float default_gain = gain_454;
-    float effective = default_gain * gain_450;
+    __declspec(align(8)) const float default_gain = default_buffer_gain;
+    float effective = default_gain * master_gain;
     long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
     (*slot)->set_volume(volume);
     return result;

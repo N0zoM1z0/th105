@@ -24,7 +24,8 @@ struct WaveServiceLifetime {
     CDSBuffer buffers[32];
     CDS3DBuffer spatial_buffers[32];
     unsigned next_448, next_44c;
-    float gain_450, gain_454;
+    float master_gain;
+    float default_buffer_gain;
 
     WaveServiceLifetime();
     ~WaveServiceLifetime();
@@ -44,6 +45,8 @@ typedef char WaveServiceHandlesOffset[offsetof(WaveServiceLifetime, sound_handle
 typedef char WaveServiceBuffersOffset[offsetof(WaveServiceLifetime, buffers) == 0xc8 ? 1 : -1];
 typedef char WaveServiceSpatialOffset[offsetof(WaveServiceLifetime, spatial_buffers) == 0x248 ? 1 : -1];
 typedef char WaveServiceCountersOffset[offsetof(WaveServiceLifetime, next_448) == 0x448 ? 1 : -1];
-typedef char WaveServiceGainOffset[offsetof(WaveServiceLifetime, gain_450) == 0x450 ? 1 : -1];
+typedef char WaveServiceGainOffsets[
+    offsetof(WaveServiceLifetime, master_gain) == 0x450 &&
+    offsetof(WaveServiceLifetime, default_buffer_gain) == 0x454 ? 1 : -1];
 
 } // namespace th105

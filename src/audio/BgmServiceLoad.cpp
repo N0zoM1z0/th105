@@ -30,19 +30,19 @@ bool BgmService::play(BgmHandleResult handle, const char *path, bool queued, flo
 {
     BgmStreamRuntime *stream = manager.lookup(handle.value);
     if (stream) {
-        stream->prepare(path, gain_ac * gain_b0, gain);
+        stream->prepare(path, master_gain * master_gain_scale, gain);
         if (queued) {
-            pending_94.push_front(handle);
+            pending_load_handles.push_front(handle);
             SetEvent(loading_event);
             return true;
         }
         if (stream->start()) {
             EnterCriticalSection(&lock.critical_section_04);
-            active_88.push_back(handle);
+            active_handles.push_back(handle);
             LeaveCriticalSection(&lock.critical_section_04);
             return true;
         }
-        retired_a0.push_back(handle);
+        retired_handles.push_back(handle);
         SetEvent(loading_event);
     }
     return true;
@@ -59,14 +59,14 @@ namespace th105 {
 void BgmService::set_master_gain(float requested_gain)
 {
     __declspec(align(8)) const float gain = requested_gain;
-    if (gain < 0.0f) gain_ac = 0.0f;
-    else if (gain > 1.0f) gain_ac = 1.0f;
-    else gain_ac = gain;
+    if (gain < 0.0f) master_gain = 0.0f;
+    else if (gain > 1.0f) master_gain = 1.0f;
+    else master_gain = gain;
     EnterCriticalSection(&lock.critical_section_04);
-    for (std::list<BgmHandleResult>::iterator it = active_88.begin(); it != active_88.end(); ++it) {
+    for (std::list<BgmHandleResult>::iterator it = active_handles.begin(); it != active_handles.end(); ++it) {
         BgmStreamRuntime *stream = manager.lookup(it->value);
         if (stream) {
-            float master = gain_ac * gain_b0;
+            float master = master_gain * master_gain_scale;
             stream->master_gain_scale = master;
             if (stream->initialized) {
                 float effective = master * stream->stream_gain;

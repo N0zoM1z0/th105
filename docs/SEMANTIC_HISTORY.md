@@ -4610,3 +4610,26 @@ receiver. Parsers take a writable argument string; factories return
 string-pair destructor names its specialization too. The signatures come
 from the accepted `cross-v106a-script-command-runtime` symbols and their
 source declarations; no executable input changed.
+
+### Audio services separate master gain from stream and buffer gain
+
+BGM's setter (`0x00403A30`) clamps `BgmService+0xAC`, multiplies it by
+`+0xB0`, and stores the product on each active stream. Initialized streams
+then multiply by their own current gain before applying DirectSound volume.
+Wave's setter (`0x00401C20`) clamps `+0x450` and combines it with the
+`+0x454` default when updating pool buffers. Newly loaded buffers use that
+same default, but the handle-specific setter multiplies the requested
+per-handle gain directly by the master. The menu supplies 0.75 at 100%.
+
+BGM's play entry (`0x004036E0`) pushes queued tokens to the front of the
+pending load list. Successful starts move to the active list; failed
+starts and streams retired by the playback worker go to the release list.
+The loading worker drains that list through the token manager. The three
+lists hold handles, not stream pointers.
+
+The 11 affected units matched after the menu helpers kept their original
+literal expression. A named `double` emitted `_MenuMaxGain` instead of
+the pooled constant, so that trial did not preserve the relocation.
+Both native links passed; the relocatable PE changed only its timestamp.
+Six emulated mixer cases agreed on clamping, stream/buffer multipliers,
+volume writes and the inactive stream's cached gain.

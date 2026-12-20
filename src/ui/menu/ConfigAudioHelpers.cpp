@@ -5,6 +5,7 @@
 
 namespace th105 {
 
+// The menu's 100% setting supplies 0.75 to either master gain setter.
 void apply_bgm_percent(int value)
 {
     const float scaled = static_cast<float>(

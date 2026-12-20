@@ -17,9 +17,9 @@ namespace th105 {
 
 void run_bgm_loading_worker()
 {
-    std::list<BgmHandleResult> &retired = g_bgm_service.retired_a0;
-    std::list<BgmHandleResult> &active = g_bgm_service.active_88;
-    std::list<BgmHandleResult> &pending = g_bgm_service.pending_94;
+    std::list<BgmHandleResult> &retired = g_bgm_service.retired_handles;
+    std::list<BgmHandleResult> &active = g_bgm_service.active_handles;
+    std::list<BgmHandleResult> &pending = g_bgm_service.pending_load_handles;
     while (g_bgm_service.running) {
         WaitForSingleObject(g_bgm_service.loading_event, 0xffffffffUL);
         while (!pending.empty()) {
@@ -52,7 +52,7 @@ typedef char LoadingWorkerRunning[offsetof(BgmService, running)==0x18?1:-1];
 typedef char LoadingWorkerLock[offsetof(BgmService, lock) +
     offsetof(CriticalSectionWrapper, critical_section_04)==0x20?1:-1];
 typedef char LoadingWorkerManager[offsetof(BgmService, manager)==0x38?1:-1];
-typedef char LoadingWorkerPending[offsetof(BgmService, pending_94)==0x94?1:-1];
-typedef char LoadingWorkerRetired[offsetof(BgmService, retired_a0)==0xa0?1:-1];
+typedef char LoadingWorkerPending[offsetof(BgmService, pending_load_handles)==0x94?1:-1];
+typedef char LoadingWorkerRetired[offsetof(BgmService, retired_handles)==0xa0?1:-1];
 
 } // namespace th105
