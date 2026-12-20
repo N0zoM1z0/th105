@@ -4285,3 +4285,25 @@ font call sites matched the previous native build. In Wine, original and
 rebuilt Marisa Story loaded the same 91 commands and reached the same first
 two fully open dialogue waits. A 230×55 text-region crop matched at both
 waits; the animated scene outside that crop was not frame-synchronized.
+
+### Scenario dialogue window and page state
+
+`CScenarioData::update` (`0x00458440`) raises the window half-height at
+`+0x324` by four to 40 while the request byte at `+0x50D` is set. When the
+request clears, update fades the text layers at `+0x350` before shrinking the
+window. The renderer (`0x00457F90`) doubles the half-height for the colored
+rectangle and divides it by 40 for the text's vertical scale. `Window` packs
+ARGB at `+0x328`; a zero alpha clears the packed value.
+
+`Face` saves a map key, not a character resource name, at `+0x4F0`. Text
+accumulates as markup at `+0x4B8`. A trailing `@` waits and keeps that markup;
+a trailing backslash waits and queues a page reset at `+0x510`. The next
+text line starts with the saved `<color …>` opening tag at `+0x4D4` and
+fades the previous raster layer. The layer builder (`0x00456760`) reads the
+low byte of `+0x520` as the fade-in step; reset writes 20 and `Cg BLACK`
+writes 4. The storage widths and write order are unchanged.
+
+Nine related units matched 15 functions, including the complete command
+switch envelope, renderer and alpha updater. The command, page builders,
+and scenario lifetime cleanup and unwind data matched. The two dialogue
+waits checked in Wine in the font batch above both reached half-height 40.

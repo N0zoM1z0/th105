@@ -8,7 +8,7 @@ void CScenarioData::configure(CInputManager *input)
 {
     input_064 = input;
     TextFontConfig128 *config = &dialogue_font_config;
-    field_328 = static_cast<int>(0x80000000u);
+    dialogue_window_argb = static_cast<int>(0x80000000u);
 
     config->colors[0] = 0xff;
     config->colors[2] = 0xff;
@@ -63,22 +63,22 @@ void CScenarioData::reset_runtime_state()
     }
 
     state_50c = 0;
-    state_50d = 0;
+    dialogue_window_requested = 0;
     state_50f = 0;
     state_50e = 0;
-    state_510 = 0;
+    dialogue_page_reset_pending = 0;
     state_511 = 0;
     field_514 = 0;
-    string_4b8.assign("", 0u);
-    string_4d4.assign("", 0u);
-    string_4f0.assign("", 0u);
-    field_324 = 0;
+    dialogue_markup.assign("", 0u);
+    dialogue_color_open_tag.assign("", 0u);
+    dialogue_speaker_key.assign("", 0u);
+    dialogue_window_half_height = 0;
     field_518 = 0;
     field_51c = 0;
-    field_520 = 20;
+    dialogue_text_fade_in_step = 20;
     render_entries_338.clear();
     render_entries_344.clear();
-    render_entries_350.clear();
+    dialogue_text_layers.clear();
     system_effects.release_all_tracked_objects();
 }
 

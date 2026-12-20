@@ -15,28 +15,26 @@ void CScenarioData::trim_render_entries_and_begin_fade()
     if (state_511)
         fade_step = 4;
 
-    while (render_entries_350.size() > 1)
-        render_entries_350.pop_front();
+    while (dialogue_text_layers.size() > 1)
+        dialogue_text_layers.pop_front();
 
-    if (!render_entries_350.empty())
-        render_entries_350.front().delta = -fade_step;
+    if (!dialogue_text_layers.empty())
+        dialogue_text_layers.front().delta = -fade_step;
 }
 
 void CScenarioData::rebuild_text(std::string *text)
 {
-    while (render_entries_350.size() > 1)
-        render_entries_350.pop_front();
-    render_entries_350.push_back(ScenarioRenderEntry9C());
-    render_entries_350.back().resource_handle = g_title_resource_manager.create_text_texture(
-        text->c_str(), &dialogue_font, 1024, 128, 0, 0);
-    render_entries_350.back().sprite_004.set_texture_options(
-        render_entries_350.back().resource_handle, 0, 0, 640, 80, -32, 0);
-    render_entries_350.back().sprite_004.set_color(0x00ffffffu);
-    render_entries_350.back().delta = static_cast<signed char>(field_520);
+    while (dialogue_text_layers.size() > 1)
+        dialogue_text_layers.pop_front();
+    dialogue_text_layers.push_back(ScenarioRenderEntry9C());
+    dialogue_text_layers.back().resource_handle =
+        g_title_resource_manager.create_text_texture(
+            text->c_str(), &dialogue_font, 1024, 128, 0, 0);
+    dialogue_text_layers.back().sprite_004.set_texture_options(
+        dialogue_text_layers.back().resource_handle, 0, 0, 640, 80, -32, 0);
+    dialogue_text_layers.back().sprite_004.set_color(0x00ffffffu);
+    dialogue_text_layers.back().delta =
+        static_cast<signed char>(dialogue_text_fade_in_step);
 }
-
-typedef char RebuildFontOffset[offsetof(CScenarioData, dialogue_font) == 0x68 ? 1 : -1];
-typedef char RebuildEntriesOffset[offsetof(CScenarioData, render_entries_350) == 0x350 ? 1 : -1];
-typedef char RebuildFadeOffset[offsetof(CScenarioData, field_520) == 0x520 ? 1 : -1];
 
 } // namespace th105

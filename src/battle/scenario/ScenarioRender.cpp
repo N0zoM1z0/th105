@@ -46,28 +46,29 @@ void CScenarioData::render()
     system_effects.render_each(&SystemEffectObjectBase::render_effect);
     g_render_mode_manager.set_blend_mode(1);
 
-    if (field_324 != 0) {
-        if (field_328 != 0) {
-            const float right = static_cast<float>(
-                static_cast<double>(field_324) * 2.0 + 392.0);
+    if (dialogue_window_half_height != 0) {
+        if (dialogue_window_argb != 0) {
+            const float bottom = static_cast<float>(
+                static_cast<double>(dialogue_window_half_height) * 2.0 + 392.0);
             g_render_mode_manager.draw_rect(
-                8.0f, 392.0f, 632.0f, right,
-                static_cast<unsigned>(field_328), 1);
+                8.0f, 392.0f, 632.0f, bottom,
+                static_cast<unsigned>(dialogue_window_argb), 1);
 
-            if (state_50d != 0) {
-                render_it = render_entries_350.begin();
-                for (; render_it != render_entries_350.end(); ++render_it) {
+            if (dialogue_window_requested != 0) {
+                render_it = dialogue_text_layers.begin();
+                for (; render_it != dialogue_text_layers.end(); ++render_it) {
                     CSprite *sprite = &render_it->sprite_004;
                     float scale = static_cast<float>(
-                        static_cast<double>(field_324) / 40.0);
+                        static_cast<double>(dialogue_window_half_height) /
+                            DialogueWindowOpenHalfHeight);
                     sprite->scale_x = 1.0f;
                     sprite->scale_y = scale;
                     render_it->sprite_004.render(0.0f, 394.0f);
                 }
             }
-        } else if (state_50d != 0) {
-            render_it = render_entries_350.begin();
-            for (; render_it != render_entries_350.end(); ++render_it) {
+        } else if (dialogue_window_requested != 0) {
+            render_it = dialogue_text_layers.begin();
+            for (; render_it != dialogue_text_layers.end(); ++render_it) {
                 CSprite *sprite = &render_it->sprite_004;
                 sprite->scale_x = 1.0f;
                 sprite->scale_y = 1.0f;

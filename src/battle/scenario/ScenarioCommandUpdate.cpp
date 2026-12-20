@@ -243,21 +243,21 @@ signed char CScenarioData::update()
         }
     }
 
-    if (s.state_50d) {
-        if (s.field_324 < 40)
-            s.field_324 += 4;
+    if (s.dialogue_window_requested) {
+        if (s.dialogue_window_half_height < DialogueWindowOpenHalfHeight)
+            s.dialogue_window_half_height += 4;
         else
-            s.update_list(&s.render_entries_350);
-    } else if (s.render_entries_350.empty()) {
-        if (s.field_324 > 0)
-            s.field_324 -= 4;
+            s.update_list(&s.dialogue_text_layers);
+    } else if (s.dialogue_text_layers.empty()) {
+        if (s.dialogue_window_half_height > 0)
+            s.dialogue_window_half_height -= 4;
     } else {
         for (std::list<ScenarioRenderEntry9C>::iterator p =
-                 s.render_entries_350.begin();
-             scenario_render_entry_available(p, s.render_entries_350);
+                 s.dialogue_text_layers.begin();
+             scenario_render_entry_available(p, s.dialogue_text_layers);
              scenario_next_render_entry(p))
             p->delta = -20;
-        s.update_list(&s.render_entries_350);
+        s.update_list(&s.dialogue_text_layers);
     }
 
     {
@@ -376,8 +376,8 @@ signed char CScenarioData::update()
         int command_id = command->command_id;
         switch (command_id) {
         case ScenarioDialogue: {
-            if (s.state_510) {
-                s.string_4b8 = s.string_4d4;
+            if (s.dialogue_page_reset_pending) {
+                s.dialogue_markup = s.dialogue_color_open_tag;
                 {
                     it = s.text_entries.begin();
                     while (scenario_text_available(it, s.text_entries)) {
@@ -386,15 +386,15 @@ signed char CScenarioData::update()
                     }
                 }
                 s.trim_render_entries_and_begin_fade();
-                s.state_510 = 0;
+                s.dialogue_page_reset_pending = 0;
             }
-            it = s.text_entries.find(s.string_4f0);
+            it = s.text_entries.find(s.dialogue_speaker_key);
             if (scenario_text_available(it, s.text_entries))
                 scenario_text_entry(it).flag_0d7 = 1;
             TCommand1<std::string> *text =
                 static_cast<TCommand1<std::string> *>(command);
-            s.state_50d = 1;
-            scenario_append_text(s.string_4b8, text->arg0);
+            s.dialogue_window_requested = 1;
+            scenario_append_text(s.dialogue_markup, text->arg0);
             const char *at = reinterpret_cast<const char *>(_mbsrchr(
                 reinterpret_cast<const unsigned char *>(scenario_string_data(text->arg0)), '@'));
             const char *slash = reinterpret_cast<const char *>(_mbsrchr(
@@ -406,19 +406,21 @@ signed char CScenarioData::update()
             if (slash)
                 continuation = slash - scenario_string_data(text->arg0) + 1 == text->arg0.size();
             if (wait) {
-                const std::string::iterator end = s.string_4b8.end();
-                s.string_4b8.erase(scenario_checked_suffix_end(s.string_4b8) - 1, end);
-                s.rebuild_text(&s.string_4b8);
-                s.string_4b8.append("<br>", 4);
+                const std::string::iterator end = s.dialogue_markup.end();
+                s.dialogue_markup.erase(
+                    scenario_checked_suffix_end(s.dialogue_markup) - 1, end);
+                s.rebuild_text(&s.dialogue_markup);
+                s.dialogue_markup.append("<br>", 4);
                 s.state_50c = 1;
             } else if (continuation) {
-                s.string_4b8.erase(scenario_checked_continuation_end(s.string_4b8) - 1,
-                    scenario_checked_continuation_end(s.string_4b8));
-                s.rebuild_text(&s.string_4b8);
-                s.state_510 = 1;
+                s.dialogue_markup.erase(
+                    scenario_checked_continuation_end(s.dialogue_markup) - 1,
+                    scenario_checked_continuation_end(s.dialogue_markup));
+                s.rebuild_text(&s.dialogue_markup);
+                s.dialogue_page_reset_pending = 1;
                 s.state_50c = 1;
             } else {
-                s.string_4b8.append("<br>", 4);
+                s.dialogue_markup.append("<br>", 4);
             }
             break;
         }
@@ -452,7 +454,7 @@ signed char CScenarioData::update()
                 }
                 s.set_effect_color_bytes(entry.flag_0b5,
                     entry.flag_0b6, entry.flag_0b7);
-                s.string_4f0 = scenario_text_key(it);
+                s.dialogue_speaker_key = scenario_text_key(it);
             }
             break;
         }
@@ -560,7 +562,7 @@ signed char CScenarioData::update()
                 scenario_last_render_entry(s.render_entries_344).resource_handle = 0;
                 scenario_last_render_entry(s.render_entries_344).sprite_004.set_texture(0, 0, 0, 640, 480);
                 scenario_last_render_entry(s.render_entries_344).sprite_004.set_color(0);
-                s.field_520 = 4;
+                s.dialogue_text_fade_in_step = 4;
             } else if (!c->arg0.empty()) {
                 unsigned int width, height;
                 const char *filename = scenario_string_data(c->arg0);
@@ -607,23 +609,24 @@ signed char CScenarioData::update()
             break;
         }
         case ScenarioColor:
-            if (!s.string_4d4.empty())
-                s.string_4b8.append("</color>");
-            s.string_4d4.assign("<color ", 7);
-            scenario_append_text(s.string_4d4, static_cast<TCommand1<std::string> *>(command)->arg0);
-            s.string_4d4.append(">", 1);
-            scenario_append_text(s.string_4b8, s.string_4d4);
+            if (!s.dialogue_color_open_tag.empty())
+                s.dialogue_markup.append("</color>");
+            s.dialogue_color_open_tag.assign("<color ", 7);
+            scenario_append_text(s.dialogue_color_open_tag,
+                static_cast<TCommand1<std::string> *>(command)->arg0);
+            s.dialogue_color_open_tag.append(">", 1);
+            scenario_append_text(s.dialogue_markup, s.dialogue_color_open_tag);
             break;
         case ScenarioWindow: {
             typedef TCommand4<unsigned char, unsigned char, unsigned char,
                               unsigned char> Color;
             Color *c = static_cast<Color *>(command);
             if (c->arg0)
-                s.field_328 = (static_cast<unsigned>(c->arg0) << 24) |
+                s.dialogue_window_argb = (static_cast<unsigned>(c->arg0) << 24) |
                     (static_cast<unsigned>(c->arg1) << 16) |
                     (static_cast<unsigned>(c->arg2) << 8) | c->arg3;
             else
-                s.field_328 = 0;
+                s.dialogue_window_argb = 0;
             break;
         }
         case ScenarioHide:
@@ -635,7 +638,7 @@ signed char CScenarioData::update()
                         scenario_next_text_entry(it);
                     }
                 }
-                s.state_50d = 0;
+                s.dialogue_window_requested = 0;
             } else {
                 {
                     it = s.text_entries.begin();
@@ -664,7 +667,7 @@ signed char CScenarioData::update()
                     scenario_next_text_entry(it);
                 }
             }
-            s.state_50d = 0;
+            s.dialogue_window_requested = 0;
             s.state_50f = 1;
             return -1;
         }

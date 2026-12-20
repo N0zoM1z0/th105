@@ -37,8 +37,9 @@ formatting the reward name. Reimu's eight fighter range calls now use
 Yukari/Yuyuko bindings are gone. The text renderer names the ruby state and
 uses `TextFontOwner194` directly. `CScenarioData` now owns the same
 `TextFontConfig128` at `+0x1FC` and passes it directly to its dialogue font at
-`+0x68`. Next, trace the dialogue window's open/close ramp, text pages and
-speaker key across command update and rendering.
+`+0x68`. The dialogue window ramp, markup pages, speaker key and texture
+layers are now named across update and render. Next, trace the interpreter's
+wait state, timed advance and staff-roll signal across scenario and ending.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

@@ -109,32 +109,34 @@ public:
     virtual signed char update();
     virtual void render();
 
+    enum { DialogueWindowOpenHalfHeight = 40 };
+
     SystemEffectManager< ::SystemEffectObject> system_effects;
     CInputManager *input_064;
     TextFontOwner194 dialogue_font;
     TextFontConfig128 dialogue_font_config;
-    int field_324;
-    int field_328;
+    int dialogue_window_half_height;
+    int dialogue_window_argb;
     std::map<std::string, ScenarioTextEntryDC> text_entries;
     std::list<ScenarioRenderEntry9C> render_entries_338;
     std::list<ScenarioRenderEntry9C> render_entries_344;
-    std::list<ScenarioRenderEntry9C> render_entries_350;
+    std::list<ScenarioRenderEntry9C> dialogue_text_layers;
     CScript script;
     ScenarioResultResource result_resources;
-    std::string string_4b8;
-    std::string string_4d4;
-    std::string string_4f0;
+    std::string dialogue_markup;
+    std::string dialogue_color_open_tag;
+    std::string dialogue_speaker_key;
     unsigned char state_50c;
-    unsigned char state_50d;
+    unsigned char dialogue_window_requested;
     unsigned char state_50e;
     unsigned char state_50f;
-    unsigned char state_510;
+    unsigned char dialogue_page_reset_pending;
     unsigned char state_511;
     unsigned char reserved_512[2];
     int field_514;
     int field_518;
     int field_51c;
-    int field_520;
+    int dialogue_text_fade_in_step;
 
     bool load_story_page(const char *path);
     signed char advance_until_ready();
@@ -153,6 +155,17 @@ typedef char CScenarioData_size_must_be_0x524[
 typedef char CScenarioData_dialogue_font_offsets[
     offsetof(CScenarioData, dialogue_font) == 0x68 &&
     offsetof(CScenarioData, dialogue_font_config) == 0x1fc ? 1 : -1];
+typedef char CScenarioData_dialogue_window_offsets[
+    offsetof(CScenarioData, dialogue_window_half_height) == 0x324 &&
+    offsetof(CScenarioData, dialogue_window_argb) == 0x328 &&
+    offsetof(CScenarioData, dialogue_text_layers) == 0x350 &&
+    offsetof(CScenarioData, dialogue_window_requested) == 0x50d &&
+    offsetof(CScenarioData, dialogue_text_fade_in_step) == 0x520 ? 1 : -1];
+typedef char CScenarioData_dialogue_page_offsets[
+    offsetof(CScenarioData, dialogue_markup) == 0x4b8 &&
+    offsetof(CScenarioData, dialogue_color_open_tag) == 0x4d4 &&
+    offsetof(CScenarioData, dialogue_speaker_key) == 0x4f0 &&
+    offsetof(CScenarioData, dialogue_page_reset_pending) == 0x510 ? 1 : -1];
 typedef char CScenarioData_map_offset_must_be_0x32c[
     offsetof(CScenarioData, text_entries) == 0x32c ? 1 : -1];
 typedef char CScenarioData_script_offset_must_be_0x35c[
