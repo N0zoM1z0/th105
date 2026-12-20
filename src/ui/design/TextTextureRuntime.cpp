@@ -23,7 +23,7 @@ extern template std::list<unsigned>::iterator
 namespace th105 {
 
 struct TextTextureLockedRect {
-    int pitch;
+    int pitch_bytes;
     void *bits;
 };
 
@@ -65,8 +65,8 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
         status = (*texture)->LockRect(0, &locked, 0, 0);
         if (status == 0) {
             memset(locked.bits, 0, 4 * height * width);
-            font->surface_base = font->surface_cursor = locked.bits;
-            font->surface_pitch_dwords = locked.pitch / 4;
+            font->draw_pixels = font->output_pixels = static_cast<unsigned *>(locked.bits);
+            font->surface_pitch_dwords = locked.pitch_bytes / 4;
             font->surface_width = width;
             font->surface_height = height;
             font->render_text(text, width_out, height_out);

@@ -39,8 +39,10 @@ state through the D3D9 setters and the auxiliary sprite pass. UI and battle
 callers now name their point/linear filter and blend modes. The font renderer
 now distinguishes its window DC, render font, and previous selection. Font
 settings and interleaved gradient endpoints are named across markup, profile,
-and scenario paths. Next, distinguish the glyph drawing surface (which can
-be temporary outline storage) from the borrowed final texture pixels.
+and scenario paths. The font now distinguishes its glyph drawing pixels from
+the borrowed output pixels. Next, reconcile the bitmap and palette loaders'
+duplicate BMP headers, then name the palette storage and format without
+assuming the 16-bit and 32-bit representations are interchangeable.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

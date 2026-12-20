@@ -140,7 +140,7 @@ static void __stdcall draw_text_accent_dot(TextFontOwner194 *font, int center_x,
         font->surface_pitch_dwords;
     vertical -= static_cast<int>(metrics.gmBlackBoxX >> 1);
     vertical += center_x;
-    unsigned *destination = static_cast<unsigned *>(font->surface_base) + vertical;
+    unsigned *destination = font->draw_pixels + vertical;
     if (font->active_color_rows) {
         for (int y = 0; y < height; ++y) {
             for (int x = 0; x < width; ++x) {
@@ -191,7 +191,7 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
         unsigned char *coverage = glyph;
         GetGlyphOutlineA(font->render_dc, character, GdiGray4Bitmap, &metrics, bytes, coverage,
             &g_text_glyph_transform);
-        unsigned *destination = static_cast<unsigned *>(font->surface_base) +
+        unsigned *destination = font->draw_pixels +
             (font->font_ascent - metrics.gmptGlyphOrigin.y + font->pen_position.y) * font->surface_pitch_dwords +
             font->pen_position.x + metrics.gmptGlyphOrigin.x;
         unsigned *color = font->active_color_rows;
@@ -282,10 +282,10 @@ static void __stdcall reset_markup_color(TextFontOwner194 *font)
 #endif
 
 struct TextSurfaceRows {
-    unsigned height;
-    int pitch;
+    unsigned height_pixels;
+    int pitch_dwords;
 };
-static void __stdcall set_font_surface(TextFontOwner194 *, void *, unsigned, TextSurfaceRows);
+static void __stdcall set_font_surface(TextFontOwner194 *, unsigned *, unsigned, TextSurfaceRows);
 static unsigned char __cdecl decode_markup_hex(unsigned char);
 #if !defined(TH105_TEXT_FONT_LINKED) || defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
 // In a native object the SDK member itself keeps the public thiscall ABI.
@@ -365,8 +365,8 @@ static int __stdcall parse_text_markup(
                 config.gradient.top_green = config.gradient.bottom_green = color.green;
                 if (saved_y >= ruby_height) {
                     const TextSurfaceRows rows = {font->surface_height, font->surface_pitch_dwords};
-                    set_font_surface(&ruby, static_cast<unsigned *>(font->surface_base) +
-                        (saved_y - ruby_height) * rows.pitch + font->ruby_start.x,
+                    set_font_surface(&ruby, font->draw_pixels +
+                        (saved_y - ruby_height) * rows.pitch_dwords + font->ruby_start.x,
                         font->surface_width, rows);
                     const int span = font->pen_position.x - font->config.spacing_x - font->ruby_start.x;
                     if (span > 0) {
@@ -429,13 +429,13 @@ void TextFontOwner194::render_text(const char *text, unsigned *width_out, unsign
     int offset = 0;
     struct __declspec(align(8)) RenderState {
         int length;
-        unsigned *intermediate;
+        unsigned *outline_scratch;
     };
     RenderState state = {static_cast<int>(strlen(text)), 0};
     if (config.outline != 0) {
-        state.intermediate = new unsigned[surface_height * surface_pitch_dwords];
-        memset(state.intermediate, 0, 4 * surface_height * surface_pitch_dwords);
-        surface_base = state.intermediate;
+        state.outline_scratch = new unsigned[surface_height * surface_pitch_dwords];
+        memset(state.outline_scratch, 0, 4 * surface_height * surface_pitch_dwords);
+        draw_pixels = state.outline_scratch;
     }
     if (width_out)
         *width_out = 0;
@@ -482,8 +482,8 @@ void TextFontOwner194::render_text(const char *text, unsigned *width_out, unsign
 
     finish_text_render(this);
     if (config.outline != 0) {
-        blend_font_surface(this, state.intermediate, static_cast<unsigned *>(surface_cursor));
-        delete[] state.intermediate;
+        blend_font_surface(this, state.outline_scratch, output_pixels);
+        delete[] state.outline_scratch;
     }
 }
 #endif
@@ -504,12 +504,12 @@ static unsigned char __cdecl decode_markup_hex(unsigned char value)
 #pragma auto_inline(off)
 #endif
 static void __stdcall set_font_surface(TextFontOwner194 *font,
-    void *surface, unsigned width, TextSurfaceRows rows)
+    unsigned *pixels, unsigned width, TextSurfaceRows rows)
 {
-    font->surface_base = font->surface_cursor = surface;
+    font->draw_pixels = font->output_pixels = pixels;
     font->surface_width = width;
-    font->surface_height = rows.height;
-    font->surface_pitch_dwords = rows.pitch;
+    font->surface_height = rows.height_pixels;
+    font->surface_pitch_dwords = rows.pitch_dwords;
 }
 #if defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
 #pragma auto_inline(on)

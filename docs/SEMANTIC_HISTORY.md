@@ -4493,3 +4493,21 @@ links passed with the typed GDI handles and gradient fields; the relocatable
 PE differed from the previous build only in its COFF timestamp. In Wine, the
 original and rebuilt game agreed on the configured color bytes, all 24 ramp
 rows, and the sampled rendered text at both checked Marisa Story waits.
+
+### The font draws into typed pixels
+
+The text texture backend (`0x004097A0`) binds the locked texture to both
+pixel pointers and converts pitch from bytes to dwords. With outlining
+active, `render_text` (`0x00412670`) instead draws glyphs into a local
+scratch allocation at `+0x140`, composites it into the borrowed output at
+`+0x144`, and frees the scratch. Ruby rendering binds a subregion of the
+parent drawing surface. The surface setter (`0x00411760`) still receives
+its font in EAX, pixels in ECX, and width plus row geometry on the stack.
+
+Five affected units matched 17 functions, including the typed setter,
+ruby and outline calls, glyph drawing, the texture population wrapper,
+and markup unwind data. Both native links passed, and the relocatable PE
+again differed only in its COFF timestamp. At two Marisa Story waits, the
+original and rebuild both used a 1024×128 surface with a 1024-dword pitch,
+distinct drawing and output pointers, and released GDI handles. The ramp
+and sampled text pixels matched as well.

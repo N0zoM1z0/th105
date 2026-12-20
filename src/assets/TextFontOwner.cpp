@@ -7,7 +7,7 @@ TextFontOwner194::TextFontOwner194()
     render_dc = 0;
     render_font = 0;
     previous_font = 0;
-    surface_cursor = 0;
+    output_pixels = 0;
     active_color_rows = 0;
     base_color_rows = 0;
 }

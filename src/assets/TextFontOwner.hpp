@@ -77,8 +77,8 @@ struct TextFontOwner194 {
     TextFontConfig128 config;
     TextFontPosition pen_position;
     int font_ascent;
-    void *surface_base;
-    void *surface_cursor;
+    unsigned *draw_pixels;
+    unsigned *output_pixels;
     unsigned surface_height;
     unsigned surface_width;
     int surface_pitch_dwords;
@@ -133,8 +133,10 @@ typedef char RubyAnnotationOffset[offsetof(TextFontOwner194, ruby_annotation) ==
 typedef char RubyOpenOffset[offsetof(TextFontOwner194, ruby_open) == 0x16d ? 1 : -1];
 typedef char TextFontAccentOffset[
     offsetof(TextFontOwner194, accent) == 0x16c ? 1 : -1];
-typedef char TextFontSurfaceOffset[
-    offsetof(TextFontOwner194, surface_base) == 0x140 ? 1 : -1];
-typedef char TextFontPitchOffset[
+typedef char TextFontSurfaceOffsets[
+    offsetof(TextFontOwner194, draw_pixels) == 0x140 &&
+    offsetof(TextFontOwner194, output_pixels) == 0x144 &&
+    offsetof(TextFontOwner194, surface_height) == 0x148 &&
+    offsetof(TextFontOwner194, surface_width) == 0x14c &&
     offsetof(TextFontOwner194, surface_pitch_dwords) == 0x150 ? 1 : -1];
 }
