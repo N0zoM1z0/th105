@@ -35,9 +35,9 @@ void CSceneManager::initialize()
 {
     using namespace th105;
     g_render_mode_manager.set_mode(1);
-    g_render_mode_manager.set_state_22(1);
-    g_render_mode_manager.set_gate_states(0, 0);
-    g_render_mode_manager.set_pair_state(1, 1);
+    g_render_mode_manager.set_cull_mode(D3DCullNone);
+    g_render_mode_manager.set_depth_state(0, 0);
+    g_render_mode_manager.set_alpha_state(1, 1);
     g_render_mode_manager.set_blend_mode(1);
     g_render_mode_manager.set_sampler_state(0, 1, 1);
     g_render_mode_manager.set_sampler_state(0, 2, 1);

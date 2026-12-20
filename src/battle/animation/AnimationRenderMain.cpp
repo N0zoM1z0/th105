@@ -33,7 +33,7 @@ void AnimationObject::render_main()
     render_color_mode();
 
     if (aux_sprite) {
-        g_render_mode_manager.apply_render_mode(1, 0);
+        g_render_mode_manager.apply_stencil_pass(StencilToggle, 0);
         g_battle_render_pass += 2;
     }
 }

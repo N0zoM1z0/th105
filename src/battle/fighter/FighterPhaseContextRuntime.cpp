@@ -18,13 +18,13 @@ void FighterPhaseContext::phase_463820()
             g_fighter_phase_order_flag = 0;
     }
 
-    g_render_mode_manager.set_gate_states(1, 1);
-    g_render_mode_manager.set_state_23(8);
+    g_render_mode_manager.set_depth_state(1, 1);
+    g_render_mode_manager.set_depth_compare(D3DCompareAlways);
 
     fighters[1 - g_fighter_phase_order_flag]->render_main();
     fighters[g_fighter_phase_order_flag]->render_main();
 
-    g_render_mode_manager.set_gate_states(0, 0);
+    g_render_mode_manager.set_depth_state(0, 0);
     for (unsigned i = 2; i < fighters.size(); ++i)
         fighters[i]->render_main();
 }

@@ -53,7 +53,7 @@ D3DHResult RenderModeManager::set_sampler_state(
 
 void RenderModeManager::set_mode(int mode)
 {
-    if (state_0c.sampler_mode == mode)
+    if (render_state.sampler_mode == mode)
         return;
 
     switch (mode) {
@@ -69,7 +69,7 @@ void RenderModeManager::set_mode(int mode)
         break;
     }
 
-    state_0c.sampler_mode = mode;
+    render_state.sampler_mode = mode;
 }
 
 } // namespace th105

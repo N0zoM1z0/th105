@@ -34,8 +34,10 @@ resolution. See the [result evidence](SEMANTIC_HISTORY.md#story-results-carry-th
 
 Bitmap, DDS, and text texture creation use the typed D3D9 `TextureCaps`
 member and its square-only bit. The three loads retain their original
-widths. Next, recover the render-state cache's depth, cull, alpha, and
-stencil protocols from the D3D9 setters and the auxiliary sprite pass.
+widths. The render cache now names its depth, cull, alpha, and stencil
+state through the D3D9 setters and the auxiliary sprite pass. Next, trace
+the point/linear sampler presets and the four game blend modes, then name
+their stable values at the callers.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

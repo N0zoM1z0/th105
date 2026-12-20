@@ -4,87 +4,87 @@ namespace th105 {
 
 void RenderModeManager::set_blend_mode(int mode)
 {
-    int old_mode = state_0c.blend_mode;
+    int old_mode = render_state.blend_mode;
     if (old_mode == mode)
         return;
 
     switch (mode + 8 * old_mode - 1) {
     case 0:
-        device->SetRenderState(171, 1);
+        device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
         // fall through
     case 32:
-        device->SetRenderState(19, 5);
+        device->SetRenderState(D3DStateSourceBlend, D3DBlendSourceAlpha);
         // fall through
     case 16:
-        device->SetRenderState(20, 6);
+        device->SetRenderState(D3DStateDestinationBlend, D3DBlendInverseSourceAlpha);
         break;
 
     case 24:
-        device->SetRenderState(171, 1);
-        device->SetRenderState(20, 6);
+        device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
+        device->SetRenderState(D3DStateDestinationBlend, D3DBlendInverseSourceAlpha);
         break;
 
     case 1:
-        device->SetRenderState(171, 1);
+        device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
         // fall through
     case 33:
-        device->SetRenderState(19, 5);
+        device->SetRenderState(D3DStateSourceBlend, D3DBlendSourceAlpha);
         // fall through
     case 9:
-        device->SetRenderState(20, 2);
+        device->SetRenderState(D3DStateDestinationBlend, D3DBlendOne);
         break;
 
     case 25:
-        device->SetRenderState(171, 1);
+        device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
         break;
 
     case 2:
     case 34:
-        device->SetRenderState(171, 3);
-        device->SetRenderState(19, 5);
-        device->SetRenderState(20, 2);
+        device->SetRenderState(D3DStateBlendOperation, D3DBlendReverseSubtract);
+        device->SetRenderState(D3DStateSourceBlend, D3DBlendSourceAlpha);
+        device->SetRenderState(D3DStateDestinationBlend, D3DBlendOne);
         break;
 
     case 10:
-        device->SetRenderState(171, 3);
-        device->SetRenderState(20, 2);
+        device->SetRenderState(D3DStateBlendOperation, D3DBlendReverseSubtract);
+        device->SetRenderState(D3DStateDestinationBlend, D3DBlendOne);
         break;
 
     case 18:
-        device->SetRenderState(171, 3);
+        device->SetRenderState(D3DStateBlendOperation, D3DBlendReverseSubtract);
         break;
 
     case 3:
     case 27:
-        device->SetRenderState(171, 1);
+        device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
         // fall through
     case 11:
     case 19:
-        device->SetRenderState(19, 1);
-        device->SetRenderState(20, 3);
+        device->SetRenderState(D3DStateSourceBlend, D3DBlendZero);
+        device->SetRenderState(D3DStateDestinationBlend, D3DBlendSourceColor);
         break;
 
     default:
         break;
     }
 
-    state_0c.blend_mode = mode;
+    render_state.blend_mode = mode;
 }
 
-int RenderModeManager::set_gate_states(
-    unsigned char gate7, unsigned char gate14)
+int RenderModeManager::set_depth_state(
+    unsigned char test_enable, unsigned char write_enable)
 {
-    device->SetRenderState(7, gate7);
-    int result = device->SetRenderState(14, gate14);
-    state_0c.gate_7_10 = gate7;
-    state_0c.gate_14_11 = gate14;
+    device->SetRenderState(D3DStateDepthEnable, test_enable);
+    int result = device->SetRenderState(D3DStateDepthWriteEnable, write_enable);
+    render_state.depth_test = test_enable;
+    render_state.depth_write = write_enable;
     return result;
 }
 
-int RenderModeManager::set_state_23(int value)
+int RenderModeManager::set_depth_compare(int compare)
 {
-    int result = device->SetRenderState(23, value);
-    state_0c.state_23 = value;
+    int result = device->SetRenderState(D3DStateDepthCompare, compare);
+    render_state.depth_compare = compare;
     return result;
 }
 

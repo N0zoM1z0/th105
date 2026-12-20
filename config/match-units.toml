@@ -6844,19 +6844,27 @@ dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3
 
 [[units.cross-v106a-render-mode-manager.functions]]
 address = "0x00404A40"
-symbol_base = "?set_state_22@RenderModeManager@th105@@QAEXH@Z"
+symbol_base = "?set_cull_mode@RenderModeManager@th105@@QAEXH@Z"
 dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A"]
 
 [[units.cross-v106a-render-mode-manager.functions]]
 address = "0x00404A90"
-symbol_base = "?apply_render_mode@RenderModeManager@th105@@QAEHHE@Z"
+symbol_base = "?apply_stencil_pass@RenderModeManager@th105@@QAEHHE@Z"
 dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A"]
+
+[units.cross-v106a-render-mode-manager.functions.switch_payload]
+size = 500
+sha256 = "1173c84c041fbe4a6c4159034a9295bc649c9b6b1ae21f7faf8715fe5cc4051d"
+alignment_hex = "8bff"
+table_offset = 484
+table_entries = 4
+jump_offset = 25
 
 [[units.cross-v106a-render-mode-manager.functions]]
 address = "0x004014C0"
 symbol_base = "?on_device_reset@RenderModeManager@th105@@UAEXXZ"
 rel32_targets = [
-  "?set_pair_state@RenderModeManager@th105@@QAEXEE@Z=0x00404940",
+  "?set_alpha_state@RenderModeManager@th105@@QAEXEE@Z=0x00404940",
   "?set_mode@RenderModeManager@th105@@QAEXH@Z=0x00404750",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
 ]
@@ -9479,7 +9487,7 @@ symbol_base = "?render_main@AnimationObject@@UAEXXZ"
 rel32_targets = [
   "?render_auxiliary@AuxiliarySprite@th105@@QAEXXZ=0x00434F30",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
-  "?apply_render_mode@RenderModeManager@th105@@QAEHHE@Z=0x00404A90",
+  "?apply_stencil_pass@RenderModeManager@th105@@QAEHHE@Z=0x00404A90",
 ]
 dir32_targets = [
   "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
@@ -9755,7 +9763,7 @@ rel32_targets = [
 address = "0x00471D10"
 symbol_base = "?render_info@CInfoManagerStory@th105@@UAEXXZ"
 rel32_targets = [
-  "?set_state_22@RenderModeManager@th105@@QAEXH@Z=0x00404A40",
+  "?set_cull_mode@RenderModeManager@th105@@QAEXH@Z=0x00404A40",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
   "?render@ComboCounter@th105@@QAEXXZ=0x0046A800",
@@ -11027,7 +11035,7 @@ notes = "Current render callback loads aux_renderer_154 into ECX before this hel
 [[units.cross-v106a-animation-render-pass-finalizer.functions]]
 address = "0x004350F0"
 symbol_base = "?finish_render_pass@AuxiliarySprite@th105@@QAEXXZ"
-rel32_targets = ["?apply_render_mode@RenderModeManager@th105@@QAEHHE@Z=0x00404A90"]
+rel32_targets = ["?apply_stencil_pass@RenderModeManager@th105@@QAEHHE@Z=0x00404A90"]
 dir32_targets = [
   "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
   "?g_battle_render_pass@th105@@3EA=?g_battle_render_pass@th105@@3EA",
@@ -11696,7 +11704,7 @@ notes = "Current RTTI-owned normal CInfoManager render root. Exact-backed profil
 address = "0x0046E650"
 symbol_base = "?render_info@CInfoManagerNormal@th105@@UAEXXZ"
 rel32_targets = [
-  "?set_state_22@RenderModeManager@th105@@QAEXH@Z=0x00404A40",
+  "?set_cull_mode@RenderModeManager@th105@@QAEXH@Z=0x00404A40",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
@@ -12023,13 +12031,24 @@ notes = "Current RenderModeManager D3D9 state-policy island. Exact render/reset 
 address = "0x004047E0"
 symbol_base = "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z"
 
+[units.cross-v106a-render-state-policy.functions.switch_payload]
+size = 347
+sha256 = "0add7ec122405be96679b4071d8f43b2c43e8ae2a2d4aa5f75d6dc4d0e05f88c"
+alignment_hex = ""
+table_offset = 256
+table_entries = 14
+map_offset = 312
+map_size = 35
+load_offset = 32
+jump_offset = 39
+
 [[units.cross-v106a-render-state-policy.functions]]
 address = "0x004049C0"
-symbol_base = "?set_gate_states@RenderModeManager@th105@@QAEHEE@Z"
+symbol_base = "?set_depth_state@RenderModeManager@th105@@QAEHEE@Z"
 
 [[units.cross-v106a-render-state-policy.functions]]
 address = "0x00404A10"
-symbol_base = "?set_state_23@RenderModeManager@th105@@QAEHH@Z"
+symbol_base = "?set_depth_compare@RenderModeManager@th105@@QAEHH@Z"
 
 [units.cross-v106a-bgm-playback]
 kind = "probe"
@@ -12229,8 +12248,8 @@ address = "0x00464840"
 symbol_base = "?phase_463820@FighterPhaseContext@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?set_gate_states@RenderModeManager@th105@@QAEHEE@Z=0x004049C0",
-  "?set_state_23@RenderModeManager@th105@@QAEHH@Z=0x00404A10",
+  "?set_depth_state@RenderModeManager@th105@@QAEHEE@Z=0x004049C0",
+  "?set_depth_compare@RenderModeManager@th105@@QAEHH@Z=0x00404A10",
 ]
 dir32_targets = [
   "?g_fighter_phase_order_flag@th105@@3CA=?g_fighter_phase_order_flag@th105@@3CA",
@@ -12807,8 +12826,8 @@ notes = "Current BG16 vslot +0x08 mirrored render phase. Natural checked vector 
 address = "0x00468D80"
 symbol_base = "?render_front@BG16@th105@@UAEXXZ"
 rel32_targets = [
-  "?set_gate_states@RenderModeManager@th105@@QAEHEE@Z=0x004049C0",
-  "?set_state_23@RenderModeManager@th105@@QAEHH@Z=0x00404A10",
+  "?set_depth_state@RenderModeManager@th105@@QAEHEE@Z=0x004049C0",
+  "?set_depth_compare@RenderModeManager@th105@@QAEHH@Z=0x00404A10",
   "?set_sampler_state@RenderModeManager@th105@@QAEJIII@Z=0x00404730",
   "?set_mode@RenderModeManager@th105@@QAEXH@Z=0x00404750",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
@@ -18358,9 +18377,9 @@ address = "0x0041E070"
 symbol_base = "?initialize@CSceneManager@@UAEXXZ"
 rel32_targets = [
   "?set_mode@RenderModeManager@th105@@QAEXH@Z=0x00404750",
-  "?set_state_22@RenderModeManager@th105@@QAEXH@Z=0x00404A40",
-  "?set_gate_states@RenderModeManager@th105@@QAEHEE@Z=0x004049C0",
-  "?set_pair_state@RenderModeManager@th105@@QAEXEE@Z=0x00404940",
+  "?set_cull_mode@RenderModeManager@th105@@QAEXH@Z=0x00404A40",
+  "?set_depth_state@RenderModeManager@th105@@QAEHEE@Z=0x004049C0",
+  "?set_alpha_state@RenderModeManager@th105@@QAEXEE@Z=0x00404940",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?set_sampler_state@RenderModeManager@th105@@QAEJIII@Z=0x00404730",
   "?initialize@BgmService@th105@@QAEXXZ=0x00403460",
@@ -20872,7 +20891,7 @@ notes = "Complete441-byte auxiliary sprite render434F30. Actual stencil/render-p
 address = "0x00434F30"
 symbol_base = "?render_auxiliary@AuxiliarySprite@th105@@QAEXXZ"
 rel32_targets = [
-  "?apply_render_mode@RenderModeManager@th105@@QAEHHE@Z=0x00404A90",
+  "?apply_stencil_pass@RenderModeManager@th105@@QAEHHE@Z=0x00404A90",
   "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
   "?scale_x@CSpriteEx@@QAEXM@Z=0x004074A0",
   "?scale_x@CSpriteEx@@QAEXMM@Z=0x004074E0",
@@ -31064,7 +31083,7 @@ notes = "Complete121-byte renderer pair-state publication canonical exact throug
 
 [[units.exact-first-render-pair-state.functions]]
 address = "0x00404940"
-symbol_base = "?set_pair_state@RenderModeManager@th105@@QAEXEE@Z"
+symbol_base = "?set_alpha_state@RenderModeManager@th105@@QAEXEE@Z"
 
 [units.exact-first-texture-service-lifetime]
 kind = "linked_candidate"

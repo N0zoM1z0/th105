@@ -31,7 +31,7 @@ static __forceinline const char *network_profile_name(CNetworkBase *session)
 
 void CInfoManagerNormal::render_info()
 {
-    g_render_mode_manager.set_state_22(1);
+    g_render_mode_manager.set_cull_mode(D3DCullNone);
     g_render_mode_manager.set_blend_mode(1);
 
     const float shift = static_cast<float>(

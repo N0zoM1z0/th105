@@ -4413,3 +4413,31 @@ that dword on the typed capability record; the unchecked portions of the
 record remain opaque. Nine affected units matched 40 functions, including
 the complete graphics initializer, bitmap/DDS loader cleanup, and text
 texture wrapper and backend.
+
+### The render cache names its D3D9 states and stencil passes
+
+`RenderModeManager` caches cull mode, depth test/write and comparison, and
+alpha blend/test so `on_device_reset` (`0x004014C0`) can republish them.
+The setters at `0x00404940`–`0x00404A40` identify each byte or dword by its
+`SetRenderState` ID. The cache is still 0x1C bytes at manager `+0x0C`;
+ordinary members replace the two unused packed aliases. The blend path
+still dispatches on the old/new transition key, with named D3D operations
+and factors at its leaves.
+
+The auxiliary sprite path prepares stencil writes by enabling stencil with
+depth comparison `Never`, then sets the reference and selects `Replace` on
+depth failure. The test pass restores depth settings and compares against
+the requested reference. The pass finalizer disables stencil and restores
+the cached depth settings. Resetting the pass counter clears the stencil
+buffer. These four operations remain separate from the SDK state IDs.
+
+Thirteen affected units matched 35 functions. The blend leaf's full 347-byte
+envelope includes 14 jump destinations and a 35-byte index map; the stencil
+leaf's full 500-byte envelope includes four destinations. Both native links
+passed. The relocatable executable, including the bitmap and capability
+changes above, differed from its previous build only in the COFF timestamp.
+A D3D9 call recorder replayed seven stencil and three alpha cases against
+the original and both native links; calls, cached bytes and calling
+conventions agreed. In Wine, the original and rebuilt game reached the same
+first two Marisa Story dialogue waits, matched the sampled text crops, and
+exited normally.

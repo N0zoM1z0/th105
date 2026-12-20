@@ -6,9 +6,9 @@
 
 namespace th105 {
 
-RenderModeManager::RenderModeManager() : state_0c()
+RenderModeManager::RenderModeManager() : render_state()
 {
-    state_0c.state_23 = 4; // D3DCMP_LESSEQUAL
+    render_state.depth_compare = D3DCompareLessEqual;
 }
 
 RenderModeManager g_render_mode_manager;
@@ -35,76 +35,76 @@ void RenderModeManager::finish_frame()
 void RenderModeManager::prepare_frame()
 {
     g_d3d_backend.device_020->Clear(
-        0, 0, 3, clear_color, 1.0f, 0);
+        0, 0, D3DClearTarget | D3DClearDepth, clear_color, 1.0f, 0);
 }
 
-void RenderModeManager::set_state_22(int mode)
+void RenderModeManager::set_cull_mode(int mode)
 {
-    if (state_0c.state_22 == mode)
+    if (render_state.cull_mode == mode)
         return;
     switch (mode) {
-    case 1:
-        g_d3d_backend.device_020->SetRenderState(22, 1);
+    case D3DCullNone:
+        g_d3d_backend.device_020->SetRenderState(D3DStateCullMode, D3DCullNone);
         break;
-    case 2:
-        g_d3d_backend.device_020->SetRenderState(22, 2);
+    case D3DCullClockwise:
+        g_d3d_backend.device_020->SetRenderState(D3DStateCullMode, D3DCullClockwise);
         break;
-    case 3:
-        g_d3d_backend.device_020->SetRenderState(22, 3);
+    case D3DCullCounterclockwise:
+        g_d3d_backend.device_020->SetRenderState(D3DStateCullMode, D3DCullCounterclockwise);
         break;
     }
-    state_0c.state_22 = mode;
+    render_state.cull_mode = mode;
 }
 
-int RenderModeManager::apply_render_mode(int mode, unsigned char flag)
+int RenderModeManager::apply_stencil_pass(int pass, unsigned char argument)
 {
-    int result = mode - 1;
-    switch (mode) {
-    case 4:
+    int result = pass - 1;
+    switch (pass) {
+    case StencilClear:
         result = g_d3d_backend.device_020->Clear(
-            0, 0, 4, 0, 1.0f, flag);
+            0, 0, D3DClearStencil, 0, 1.0f, argument);
         break;
 
-    case 1:
-        if (flag) {
-            g_d3d_backend.device_020->SetRenderState(52, 1);
-            g_d3d_backend.device_020->SetRenderState(7, 1);
-            g_d3d_backend.device_020->SetRenderState(14, 0);
-            result = g_d3d_backend.device_020->SetRenderState(23, 1);
+    case StencilToggle:
+        if (argument) {
+            g_d3d_backend.device_020->SetRenderState(D3DStateStencilEnable, 1);
+            g_d3d_backend.device_020->SetRenderState(D3DStateDepthEnable, 1);
+            g_d3d_backend.device_020->SetRenderState(D3DStateDepthWriteEnable, 0);
+            result = g_d3d_backend.device_020->SetRenderState(D3DStateDepthCompare, D3DCompareNever);
         } else {
-            if (!state_0c.gate_7_10)
-                g_d3d_backend.device_020->SetRenderState(7, 0);
-            if (state_0c.gate_14_11)
-                g_d3d_backend.device_020->SetRenderState(14, 1);
+            if (!render_state.depth_test)
+                g_d3d_backend.device_020->SetRenderState(D3DStateDepthEnable, 0);
+            if (render_state.depth_write)
+                g_d3d_backend.device_020->SetRenderState(D3DStateDepthWriteEnable, 1);
             g_d3d_backend.device_020->SetRenderState(
-                23, state_0c.state_23);
-            result = g_d3d_backend.device_020->SetRenderState(52, 0);
+                D3DStateDepthCompare, render_state.depth_compare);
+            result = g_d3d_backend.device_020->SetRenderState(D3DStateStencilEnable, 0);
         }
         break;
 
-    case 2:
-        g_d3d_backend.device_020->SetRenderState(56, 8);
-        g_d3d_backend.device_020->SetRenderState(57, flag);
-        result = g_d3d_backend.device_020->SetRenderState(54, 3);
+    case StencilWriteReference:
+        g_d3d_backend.device_020->SetRenderState(D3DStateStencilCompare, D3DCompareAlways);
+        g_d3d_backend.device_020->SetRenderState(D3DStateStencilReference, argument);
+        result = g_d3d_backend.device_020->SetRenderState(D3DStateStencilDepthFail, D3DStencilReplace);
         break;
 
-    case 3:
-        if (!state_0c.gate_7_10)
-            g_d3d_backend.device_020->SetRenderState(7, 0);
-        if (state_0c.gate_14_11)
-            g_d3d_backend.device_020->SetRenderState(14, 1);
+    case StencilTestReference:
+        if (!render_state.depth_test)
+            g_d3d_backend.device_020->SetRenderState(D3DStateDepthEnable, 0);
+        if (render_state.depth_write)
+            g_d3d_backend.device_020->SetRenderState(D3DStateDepthWriteEnable, 1);
         g_d3d_backend.device_020->SetRenderState(
-            23, state_0c.state_23);
-        g_d3d_backend.device_020->SetRenderState(56, 5);
-        result = g_d3d_backend.device_020->SetRenderState(57, flag);
+            D3DStateDepthCompare, render_state.depth_compare);
+        g_d3d_backend.device_020->SetRenderState(D3DStateStencilCompare, D3DCompareGreater);
+        result = g_d3d_backend.device_020->SetRenderState(D3DStateStencilReference, argument);
         break;
 
     default:
         break;
     }
 
-    state_0c.current_mode = mode;
-    state_0c.mode_flag_1a = flag;
+    render_state.stencil_pass = pass;
+    render_state.stencil_argument = argument;
     return result;
 }
 
@@ -115,38 +115,38 @@ void RenderModeManager::on_device_reset()
         g_title_resource_manager.cached_handles[i] = 0;
     }
 
-    RenderModeState28 saved = state_0c;
-    memset(&state_0c, 0, sizeof(state_0c));
+    RenderStateCache saved = render_state;
+    memset(&render_state, 0, sizeof(render_state));
     reset_flag = 0;
 
-    set_pair_state(saved.pair_first_18, saved.pair_second_19);
-    device->SetRenderState(7, saved.gate_7_10);
-    device->SetRenderState(14, saved.gate_14_11);
-    state_0c.gate_7_10 = saved.gate_7_10;
-    state_0c.gate_14_11 = saved.gate_14_11;
-    device->SetRenderState(23, saved.state_23);
-    state_0c.state_23 = saved.state_23;
+    set_alpha_state(saved.alpha_blend, saved.alpha_test);
+    device->SetRenderState(D3DStateDepthEnable, saved.depth_test);
+    device->SetRenderState(D3DStateDepthWriteEnable, saved.depth_write);
+    render_state.depth_test = saved.depth_test;
+    render_state.depth_write = saved.depth_write;
+    device->SetRenderState(D3DStateDepthCompare, saved.depth_compare);
+    render_state.depth_compare = saved.depth_compare;
 
     set_mode(saved.sampler_mode);
     set_blend_mode(saved.blend_mode);
 
-    if (state_0c.state_22 != saved.state_22) {
-        switch (saved.state_22) {
-        case 1:
-            g_d3d_backend.device_020->SetRenderState(22, 1);
+    if (render_state.cull_mode != saved.cull_mode) {
+        switch (saved.cull_mode) {
+        case D3DCullNone:
+            g_d3d_backend.device_020->SetRenderState(D3DStateCullMode, D3DCullNone);
             break;
-        case 2:
-            g_d3d_backend.device_020->SetRenderState(22, 2);
+        case D3DCullClockwise:
+            g_d3d_backend.device_020->SetRenderState(D3DStateCullMode, D3DCullClockwise);
             break;
-        case 3:
-            g_d3d_backend.device_020->SetRenderState(22, 3);
+        case D3DCullCounterclockwise:
+            g_d3d_backend.device_020->SetRenderState(D3DStateCullMode, D3DCullCounterclockwise);
             break;
         }
-        state_0c.state_22 = saved.state_22;
+        render_state.cull_mode = saved.cull_mode;
     }
 
-    device->SetRenderState(58, 255);
-    device->Clear(0, 0, 4, 0, 1.0f, 0);
+    device->SetRenderState(D3DStateStencilMask, 255);
+    device->Clear(0, 0, D3DClearStencil, 0, 1.0f, 0);
 }
 
 } // namespace th105

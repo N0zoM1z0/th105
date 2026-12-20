@@ -7,8 +7,8 @@ extern float __cdecl lookup_orientation_sine(int angle);
 
 void BG16::render_front()
 {
-    g_render_mode_manager.set_gate_states(1, 0);
-    g_render_mode_manager.set_state_23(5);
+    g_render_mode_manager.set_depth_state(1, 0);
+    g_render_mode_manager.set_depth_compare(D3DCompareGreater);
     g_render_mode_manager.set_sampler_state(0, 1, 3);
     g_render_mode_manager.set_mode(2);
     g_render_mode_manager.set_blend_mode(2);
@@ -42,7 +42,7 @@ void BG16::render_front()
     g_render_mode_manager.set_sampler_state(0, 1, 1);
     g_render_mode_manager.set_mode(1);
     g_render_mode_manager.set_blend_mode(1);
-    g_render_mode_manager.set_state_23(8);
-    g_render_mode_manager.set_gate_states(0, 0);
+    g_render_mode_manager.set_depth_compare(D3DCompareAlways);
+    g_render_mode_manager.set_depth_state(0, 0);
 }
 }

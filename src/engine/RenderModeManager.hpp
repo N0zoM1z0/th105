@@ -1,6 +1,7 @@
 #pragma once
 
 #include "D3DBackend.hpp"
+#include "D3DRenderStates.hpp"
 #include "TextureHandleValue.hpp"
 
 #include <stddef.h>
@@ -12,30 +13,27 @@ struct DeviceResetListener {
     virtual void on_device_reset() = 0;
 };
 
-struct RenderModeState28 {
+enum StencilPass {
+    StencilToggle = 1,
+    StencilWriteReference = 2,
+    StencilTestReference = 3,
+    StencilClear = 4
+};
+
+struct RenderStateCache {
     int blend_mode;
     int sampler_mode;
-    int state_22;
-    int current_mode;
-    union {
-        unsigned packed_10;
-        struct {
-            unsigned char gate_7_10;
-            unsigned char gate_14_11;
-            unsigned char unknown_12;
-            unsigned char unknown_13;
-        };
-    };
-    unsigned state_23;
-    union {
-        unsigned packed_18;
-        struct {
-            unsigned char pair_first_18;
-            unsigned char pair_second_19;
-            unsigned char mode_flag_1a;
-            unsigned char unknown_1b;
-        };
-    };
+    int cull_mode;
+    int stencil_pass;
+    unsigned char depth_test;
+    unsigned char depth_write;
+    unsigned char unknown_12;
+    unsigned char unknown_13;
+    unsigned depth_compare;
+    unsigned char alpha_blend;
+    unsigned char alpha_test;
+    unsigned char stencil_argument;
+    unsigned char unknown_1b;
 };
 
 struct RenderModeManager : DeviceResetListener {
@@ -43,7 +41,7 @@ struct RenderModeManager : DeviceResetListener {
 
     D3DDevice9 *device;
     unsigned unknown_08;
-    RenderModeState28 state_0c;
+    RenderStateCache render_state;
     unsigned char unknown_28[2];
     unsigned char reset_flag;
     unsigned char unknown_2b;
@@ -82,12 +80,11 @@ struct RenderModeManager : DeviceResetListener {
         unsigned color,
         unsigned char filled);
     void set_blend_mode(int mode);
-    void set_pair_state(
-        unsigned char first, unsigned char second);
-    int set_gate_states(unsigned char gate7, unsigned char gate14);
-    int set_state_23(int value);
-    void set_state_22(int mode);
-    int apply_render_mode(int mode, unsigned char flag);
+    void set_alpha_state(unsigned char blend_enable, unsigned char test_enable);
+    int set_depth_state(unsigned char test_enable, unsigned char write_enable);
+    int set_depth_compare(int compare);
+    void set_cull_mode(int mode);
+    int apply_stencil_pass(int pass, unsigned char argument);
 
     virtual void on_device_lost();
     virtual void on_device_reset();
@@ -97,14 +94,22 @@ extern RenderModeManager g_render_mode_manager;
 
 bool present_d3d_frame();
 
-typedef char RenderModeState_size_must_be_0x1c[
-    sizeof(RenderModeState28) == 0x1c ? 1 : -1];
+typedef char RenderStateCache_layout[
+    sizeof(RenderStateCache) == 0x1c &&
+    offsetof(RenderStateCache, cull_mode) == 0x08 &&
+    offsetof(RenderStateCache, stencil_pass) == 0x0c &&
+    offsetof(RenderStateCache, depth_test) == 0x10 &&
+    offsetof(RenderStateCache, depth_write) == 0x11 &&
+    offsetof(RenderStateCache, depth_compare) == 0x14 &&
+    offsetof(RenderStateCache, alpha_blend) == 0x18 &&
+    offsetof(RenderStateCache, alpha_test) == 0x19 &&
+    offsetof(RenderStateCache, stencil_argument) == 0x1a ? 1 : -1];
 typedef char RenderModeManager_size_must_be_0x34[
     sizeof(RenderModeManager) == 0x34 ? 1 : -1];
 typedef char RenderModeManager_device_offset_must_be_0x04[
     offsetof(RenderModeManager, device) == 0x04 ? 1 : -1];
 typedef char RenderModeManager_state_offset_must_be_0x0c[
-    offsetof(RenderModeManager, state_0c) == 0x0c ? 1 : -1];
+    offsetof(RenderModeManager, render_state) == 0x0c ? 1 : -1];
 typedef char RenderModeManager_reset_flag_offset_must_be_0x2a[
     offsetof(RenderModeManager, reset_flag) == 0x2a ? 1 : -1];
 typedef char RenderModeManager_clear_color_offset_must_be_0x30[
