@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void CBattleManagerBase::apply_terminal_outcome(
+void CBattleManagerBase::apply_guard_crush(
     ::AttackObject *candidate,
     Character *fighter)
 {
@@ -12,20 +12,20 @@ void CBattleManagerBase::apply_terminal_outcome(
 
     candidate->attack_state.collision_result = 2;
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
-    candidate->attack_state.hit_stop = frame->result_2e;
+    candidate->attack_state.hit_stop = frame->source_guard_hitstop;
     candidate->attack_state.related_object->combo_modifiers |= 4;
 
-    fighter->attack_state.hit_stop = frame->result_30;
+    fighter->attack_state.hit_stop = frame->target_guard_hitstop;
     fighter->attack_state.hit_velocity_x = frame->response_3c;
     fighter->attack_state.hit_velocity_y = frame->response_40;
     fighter->untech_time = 0x4000;
 
-    candidate->attack_state.related_object->add_card_gauge(frame->amount_34);
+    candidate->attack_state.related_object->add_card_gauge(frame->guard_card_gain);
 
     if (candidate->attack_state.related_object->scale_4d8 > 0.0f) {
         deferred_7c[fighter->player_index] +=
             static_cast<short>(
-                (static_cast<short>(frame->amount_34) / 2) *
+                (static_cast<short>(frame->guard_card_gain) / 2) *
                 candidate->attack_state.related_object->scale_4d8);
     }
 

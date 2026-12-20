@@ -94,8 +94,10 @@ name their own gates. Youmu action 899 disables reflection after sequence
 selection; both participants count a successful reflection. Practice and
 collision now share named movement, hit-reaction and guard/recovery
 ranges. Air recovery uses typed fighter input and named action IDs.
-Next, trace the standing, crouching, air, and wrong-stance guard outcomes.
-The preparation view still has the SIB constraint below.
+The guard selector now distinguishes standing, crouching, air, and
+wrong-stance guards and the forced path that leaves the action unchanged.
+Next, trace the hit-reaction accumulator and the short exchange hold timer,
+including Typhoon's effect. The preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

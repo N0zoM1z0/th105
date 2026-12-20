@@ -2088,7 +2088,7 @@ notes = "TH105 1.06a terminal outcome recovered by whole-corpus ranking; all non
 
 [[units.cross-v106a-terminal-outcome.functions]]
 address = "0x0046C6E0"
-symbol_base = "apply_terminal_outcome"
+symbol_base = "apply_guard_crush"
 rel32_targets = [
   "?crush_spirit_orbs@Character@th105@@QAEXD@Z=0x0045B260",
   "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
@@ -2117,7 +2117,7 @@ rel32_targets = [
   "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
   "?try_frame_flag_pair_outcome@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C8A0",
   "?try_graze_attack@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C7F0",
-  "?dispatch_outcome_path@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D830",
+  "?resolve_guard@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D830",
   "?resolve_general_attack_hit@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z=0x0046BF80",
 ]
 
@@ -11109,14 +11109,14 @@ notes = "Current TH105 1.06a outcome path A. Direct frame reload lifetime, count
 
 [[units.cross-v106a-outcome-path-a.functions]]
 address = "0x0046D3F0"
-symbol_base = "try_outcome_path_a"
+symbol_base = "apply_matched_guard"
 rel32_targets = [
   "is_in_hit_reaction=0x0045E0E0",
   "CBattleManagerBase_reset_hit_exchange_scratch=0x0046B350",
   "AttackObject_calculate_descriptor_scaled_quantity_20=0x0045C0E0",
   "__ftol2_sse=0x0068A1A0",
-  "Character_select_outcome_path_from_frame_flags=0x0045E120",
-  "CBattleManagerBase_apply_terminal_outcome=0x0046C6E0",
+  "Character_select_guard_outcome=0x0045E120",
+  "CBattleManagerBase_apply_guard_crush=0x0046C6E0",
   "Character_add_card_gauge=0x0045CED0",
   "update_fighter_facing_from_other_x=0x0045E070",
   "dispatch_indexed_event=0x0043B1A0",
@@ -11126,11 +11126,11 @@ rel32_targets = [
 
 [[units.cross-v106a-outcome-path-a.functions]]
 address = "0x0046D830"
-symbol_base = "?dispatch_outcome_path@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z"
+symbol_base = "?resolve_guard@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z"
 rel32_targets = [
-  "?select_outcome_path_from_frame_flags@Character@th105@@QAEHI@Z=0x0045E120",
-  "?try_outcome_path_a@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D3F0",
-  "?try_outcome_path_b@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D610",
+  "?select_guard_outcome@Character@th105@@QAEHI@Z=0x0045E120",
+  "?apply_matched_guard@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D3F0",
+  "?apply_wrong_stance_guard@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D610",
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
 ]
@@ -32955,11 +32955,11 @@ source = "src/battle/collision/OutcomePaths.cpp"
 object = "build/match-units/ExactFirst_OutcomePathB.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Canonical exact 542/542 outcome path B. Using direct if/else fighter->counter_482 -= ... subtraction (matching sibling try_outcome_path_a) resolves both store/normalization scheduling and suffix register rotation cleanly. Sibling try_outcome_path_a (530/530) and dispatch_outcome_path (446/446) remain exact."
+notes = "Canonical exact 542/542 outcome path B. Using direct if/else fighter->counter_482 -= ... subtraction (matching sibling apply_matched_guard) resolves both store/normalization scheduling and suffix register rotation cleanly. Sibling apply_matched_guard (530/530) and resolve_guard (446/446) remain exact."
 
 [[units.exact-first-outcome-path-b.functions]]
 address = "0x0046D610"
-symbol_base = "?try_outcome_path_b@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z"
+symbol_base = "?apply_wrong_stance_guard@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z"
 rel32_targets = [
  "?is_in_hit_reaction@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
  "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
@@ -32970,7 +32970,7 @@ rel32_targets = [
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
  "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
  "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
- "?apply_terminal_outcome@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z=0x0046C6E0",
+ "?apply_guard_crush@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z=0x0046C6E0",
 ]
 
 [units.exact-first-outcome-selector]
@@ -32983,7 +32983,7 @@ notes = "Complete 620-byte fighter outcome selector; exact 620/620 canonical byt
 
 [[units.exact-first-outcome-selector.functions]]
 address = "0x0045E120"
-symbol_base = "?select_outcome_path_from_frame_flags@Character@th105@@QAEHI@Z"
+symbol_base = "?select_guard_outcome@Character@th105@@QAEHI@Z"
 rel32_targets = [
  "?is_in_guard_or_recovery_range@th105@@YIHPAVCharacter@1@@Z=0x0045E100",
  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",

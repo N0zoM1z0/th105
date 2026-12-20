@@ -59,7 +59,7 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
     if (try_graze_attack(candidate, fighter)) {
         return;
     }
-    if (dispatch_outcome_path(candidate, fighter)) {
+    if (resolve_guard(candidate, fighter)) {
         return;
     }
     resolve_general_attack_hit(candidate, fighter);

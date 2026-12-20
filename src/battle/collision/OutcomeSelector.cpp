@@ -7,21 +7,21 @@ extern int g_battle_difficulty;
 
 int __cdecl selector_random_roll(int limit);
 
-int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
+int Character::select_guard_outcome(unsigned incoming_attack_flags)
 {
-    if ((frame_flags & 0x10) != 0) {
-        return 0;
+    if ((incoming_attack_flags & PatUnguardable) != 0) {
+        return GuardNone;
     }
     if (guard_disabled_time != 0) {
-        return 0;
+        return GuardNone;
     }
 
     const unsigned current_flags = attack_state.collision_frame->state_flags;
-    if ((current_flags & 0x200) != 0) {
-        return 6;
+    if ((current_flags & PatForceGuardWithoutReaction) != 0) {
+        return GuardWithoutActionChange;
     }
-    if ((current_flags & 0x10) == 0) {
-        return 0;
+    if ((current_flags & PatCanGuard) == 0) {
+        return GuardNone;
     }
 
     if (static_cast<unsigned char>(is_in_guard_or_recovery_range(this)) != 0) {
@@ -31,12 +31,12 @@ int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
                     input_vertical = 0;
                 } else if (g_practice_settings->guard_policy == 3) {
                     input_vertical = 1;
-                } else if ((frame_flags & 2) == 0) {
+                } else if ((incoming_attack_flags & PatAllowsStandingGuard) == 0) {
                     input_vertical = 1;
                 } else {
                     input_vertical = 0;
                 }
-            } else if ((frame_flags & 2) == 0) {
+            } else if ((incoming_attack_flags & PatAllowsStandingGuard) == 0) {
                 input_vertical = 1;
             } else {
                 input_vertical = 0;
@@ -78,12 +78,12 @@ int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
                         input_vertical = 0;
                     } else if (g_practice_settings->guard_policy == 3) {
                         input_vertical = 1;
-                    } else if ((frame_flags & 2) == 0) {
+                    } else if ((incoming_attack_flags & PatAllowsStandingGuard) == 0) {
                         input_vertical = 1;
                     } else {
                         input_vertical = 0;
                     }
-                } else if ((frame_flags & 2) == 0) {
+                } else if ((incoming_attack_flags & PatAllowsStandingGuard) == 0) {
                     input_vertical = 1;
                 } else {
                     input_vertical = 0;
@@ -94,30 +94,30 @@ int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
         if (gate_4ed == 0 &&
             ((attack_state.opponent->position_x - position_x) * input_horizontal > 0.0f ||
              input_horizontal == 0)) {
-            return 0;
+            return GuardNone;
         }
     }
 
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) == 0 ||
-        (attack_state.collision_frame->state_flags & 4) != 0) {
-        return (frame_flags & 8) != 0 ? 5 : 0;
+        (attack_state.collision_frame->state_flags & PatUseAirborneReaction) != 0) {
+        return (incoming_attack_flags & PatAllowsAirGuard) != 0 ? GuardAirborne : GuardNone;
     }
     if (input_vertical > 0) {
-        if ((frame_flags & 4) != 0) {
-            return 3;
+        if ((incoming_attack_flags & PatAllowsCrouchingGuard) != 0) {
+            return GuardCrouching;
         }
-        if ((frame_flags & 0x40) == 0) {
-            return 4;
+        if ((incoming_attack_flags & PatDisallowWrongStanceGuard) == 0) {
+            return GuardCrouchingWrongStance;
         }
-        return 0;
+        return GuardNone;
     }
-    if ((frame_flags & 2) != 0) {
-        return 1;
+    if ((incoming_attack_flags & PatAllowsStandingGuard) != 0) {
+        return GuardStanding;
     }
-    if ((frame_flags & 0x40) == 0) {
-        return 2;
+    if ((incoming_attack_flags & PatDisallowWrongStanceGuard) == 0) {
+        return GuardStandingWrongStance;
     }
-    return 0;
+    return GuardNone;
 }
 
 } // namespace th105

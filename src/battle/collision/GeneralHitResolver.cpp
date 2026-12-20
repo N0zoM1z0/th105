@@ -74,7 +74,7 @@ threshold_done:
             unsigned short action = frame->action_code;
             selected_action = action == 0x46 ? 0x47 : action;
         } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
-                   (fighter->attack_state.collision_frame->state_flags & 4) == 0) {
+                   (fighter->attack_state.collision_frame->state_flags & PatUseAirborneReaction) == 0) {
             unsigned short action = frame->alternate_action_code;
             if (action != 0) {
                 if (boosted_path) {

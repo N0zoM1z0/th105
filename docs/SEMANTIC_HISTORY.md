@@ -5099,3 +5099,24 @@ Sixteen units matched 22 functions, including all four switch envelopes.
 Both native links passed; 1,620 call/jump edges and the affected switch
 entries agreed. Original/native emulation matched 24 cases across action
 boundaries, dummy guard policy, timer expiry and forward/back air recovery.
+
+### Guard selection names the matched stance and the crush path
+
+`Character::select_guard_outcome` (`0x0045E120`) dispatches standing,
+crouching and air guards from separate attack bits. The raw input update
+adds to the vertical counter on Down and subtracts on Up, so the positive
+branch is crouching. A mismatched ground stance still guards unless the
+attack disallows it. An unguardable attack or disabled-guard timer takes
+precedence over the defender's forced guard-without-action-change flag.
+
+`resolve_guard` (`0x0046D830`) now names each of the seven results. The
+matched and wrong-stance routines retain different spirit costs; the
+latter can request an immediate crush. `apply_guard_crush` (`0x0046C6E0`)
+crushes one spirit orb. The PAT loader and these routines now name the
+guard spirit damage, source/target guard hitstop, and guard card gain fields.
+
+Seven units matched eight functions, including the 476-byte dispatch and
+the PAT loader's EH. Both native links passed; 267 call/jump edges and the
+seven dispatch destinations agreed. Original/native emulation matched
+18 selector inputs and 28 dispatches, recording the selected damage path
+and action while supplying both normal-guard and crush results at that call boundary.

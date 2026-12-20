@@ -112,12 +112,14 @@ struct CBattleManagerBase : ::Environment {
         ::AttackObject *left,
         ::AttackObject *right);
     void reset_hit_exchange_scratch(Character *owner, Character *fighter);
-    void apply_terminal_outcome(
+    void apply_guard_crush(
         ::AttackObject *candidate,
         Character *fighter);
-    bool try_outcome_path_a(::AttackObject *candidate, Character *fighter);
-    bool try_outcome_path_b(::AttackObject *candidate, Character *fighter);
-    bool dispatch_outcome_path(::AttackObject *candidate, Character *fighter);
+    // These two apply chip and guard costs; return true if the guard broke.
+    bool apply_matched_guard(::AttackObject *candidate, Character *fighter);
+    bool apply_wrong_stance_guard(::AttackObject *candidate, Character *fighter);
+    // Returns true when a guard outcome handled the incoming attack.
+    bool resolve_guard(::AttackObject *candidate, Character *fighter);
     void resolve_general_attack_hit(
         ::AttackObject *candidate,
         Character *fighter);

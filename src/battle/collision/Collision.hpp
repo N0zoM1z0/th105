@@ -37,6 +37,17 @@ float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 void __fastcall prepare_collision_geometry_from_frame(void *object);
 
+// The selector's integer result drives the battle manager's guard dispatch.
+enum GuardOutcome {
+    GuardNone = 0,
+    GuardStanding = 1,
+    GuardStandingWrongStance = 2,
+    GuardCrouching = 3,
+    GuardCrouchingWrongStance = 4,
+    GuardAirborne = 5,
+    GuardWithoutActionChange = 6,
+};
+
 struct WorldAabb {
     float left;
     float top;

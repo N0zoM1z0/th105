@@ -217,7 +217,7 @@ public:
         int same_action_minimum);
     unsigned char try_dispatch_front_word_actions_690_696(
         int window_value);
-    int select_outcome_path_from_frame_flags(unsigned frame_flags);
+    int select_guard_outcome(unsigned incoming_attack_flags);
     signed char classify_fighter_x_boundary();
     int test_proposed_x_against_stage_height(float delta_x);
     unsigned char match_command(const char *pattern, int length, int window);

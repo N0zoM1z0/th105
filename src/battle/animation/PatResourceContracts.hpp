@@ -76,8 +76,11 @@ enum PatFrameGeometryFlags {
 // Bit 0x40 makes a fighter eligible for a counter hit; on an object it
 // selects attack-box damage instead of an ordinary projectile clash.
 enum PatFrameStateFlags {
+    PatUseAirborneReaction = 0x00000004,
+    PatCanGuard = 0x00000010,
     PatCounterHitWindow = 0x00000040,
     PatObjectDamageTarget = 0x00000040,
+    PatForceGuardWithoutReaction = 0x00000200,
     PatGrazing = 0x00000400,
     PatRefreshThrowImmunity = 0x00001000,
     PatThrowImmuneMask = 0x00000800 | PatRefreshThrowImmunity,
@@ -88,9 +91,15 @@ enum PatFrameStateFlags {
 };
 
 enum PatAttackFlags {
+    PatAllowsStandingGuard = 0x00000002,
+    PatAllowsCrouchingGuard = 0x00000004,
+    PatAllowsAirGuard = 0x00000008,
+    PatUnguardable = 0x00000010,
+    PatDisallowWrongStanceGuard = 0x00000040,
     PatThrowUsesBodyBox = 0x00000080,
     PatUnreflectable = 0x00020000,
     PatBypassProjectileImmunity = 0x00040000,
+    PatCrushWrongStanceGuard = 0x00080000,
     PatCanHitOwnSide = 0x00100000,
     PatProjectileBit = 22,
     PatProjectile = 1 << PatProjectileBit,
@@ -108,16 +117,16 @@ public:
     short quantity_1c;
     short owner_multiplier_per;
     short quantity_20;
-    short amount_22;
+    short guard_spirit_damage;
     short boosted_response_quantity;
     short threshold_increment;
     short result_accumulator_increment;
     unsigned short source_hitstop;
     unsigned short target_hitstop;
-    unsigned short result_2e;
-    unsigned short result_30;
+    unsigned short source_guard_hitstop;
+    unsigned short target_guard_hitstop;
     short owner_capped_counter_quantity;
-    unsigned short amount_34;
+    unsigned short guard_card_gain;
     unsigned short action_code;
     unsigned short alternate_action_code;
     // +0x3A..+0x3B are natural alignment padding and are not copy members.

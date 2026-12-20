@@ -17,7 +17,7 @@ __forceinline void reset_fighter_action_scratch_after_outcome(Character *fighter
 
 } // namespace
 
-bool CBattleManagerBase::try_outcome_path_a(
+bool CBattleManagerBase::apply_matched_guard(
     ::AttackObject *candidate,
     Character *fighter)
 {
@@ -41,31 +41,31 @@ bool CBattleManagerBase::try_outcome_path_a(
         }
     }
 
-    if (frame->amount_22 != 0) {
+    if (frame->guard_spirit_damage != 0) {
         const short before = fighter->spirit;
         if ((candidate->attack_state.prepared_frame->attack_flags & PatProjectile) != 0) {
-            fighter->spirit -= frame->amount_22;
+            fighter->spirit -= frame->guard_spirit_damage;
             fighter->spirit_regen_delay = 0x3c;
-        } else if (fighter->select_outcome_path_from_frame_flags(
-                       candidate->attack_state.prepared_frame->attack_flags) == 5) {
+        } else if (fighter->select_guard_outcome(
+                       candidate->attack_state.prepared_frame->attack_flags) == GuardAirborne) {
             fighter->spirit -=
-                static_cast<short>(candidate->attack_state.prepared_frame->amount_22) / 2;
+                static_cast<short>(candidate->attack_state.prepared_frame->guard_spirit_damage) / 2;
             fighter->spirit_regen_delay = 0x3c;
         }
         if (fighter->spirit <= 0 && fighter->spirit < before) {
-            apply_terminal_outcome(candidate, fighter);
+            apply_guard_crush(candidate, fighter);
             return true;
         }
     }
 
     candidate->attack_state.collision_result = 2;
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
-    candidate->attack_state.hit_stop = frame->result_2e;
-    fighter->attack_state.hit_stop = frame->result_30;
+    candidate->attack_state.hit_stop = frame->source_guard_hitstop;
+    fighter->attack_state.hit_stop = frame->target_guard_hitstop;
     fighter->attack_state.hit_velocity_x = frame->response_3c;
     fighter->attack_state.hit_velocity_y = frame->response_40;
     const short adjusted_amount = static_cast<short>(
-        static_cast<short>(frame->amount_34) *
+        static_cast<short>(frame->guard_card_gain) *
         candidate->attack_state.related_object->card_gain_multiplier);
     candidate->attack_state.related_object->add_card_gauge(adjusted_amount);
     if (candidate->attack_state.related_object->scale_4d8 > 0.0f) {
@@ -79,7 +79,7 @@ bool CBattleManagerBase::try_outcome_path_a(
     return false;
 }
 
-bool CBattleManagerBase::try_outcome_path_b(
+bool CBattleManagerBase::apply_wrong_stance_guard(
     ::AttackObject *candidate,
     Character *fighter)
 {
@@ -103,37 +103,37 @@ bool CBattleManagerBase::try_outcome_path_b(
         }
     }
 
-    if ((candidate->attack_state.prepared_frame->attack_flags & 0x00080000) != 0 ||
+    if ((candidate->attack_state.prepared_frame->attack_flags & PatCrushWrongStanceGuard) != 0 ||
         candidate->attack_state.owner_fighter->gate_4e4 != 0) {
-        apply_terminal_outcome(candidate, fighter);
+        apply_guard_crush(candidate, fighter);
         return true;
     }
-    if (frame->amount_22 != 0) {
+    if (frame->guard_spirit_damage != 0) {
         const short before = fighter->spirit;
         if ((candidate->attack_state.prepared_frame->attack_flags & PatProjectile) != 0) {
-            fighter->spirit -= static_cast<short>(frame->amount_22) * 2;
+            fighter->spirit -= static_cast<short>(frame->guard_spirit_damage) * 2;
         } else {
-            fighter->spirit -= frame->amount_22;
+            fighter->spirit -= frame->guard_spirit_damage;
         }
         fighter->spirit_regen_delay = 0x3c;
         if (fighter->spirit <= 0 && fighter->spirit < before) {
-            apply_terminal_outcome(candidate, fighter);
+            apply_guard_crush(candidate, fighter);
             return true;
         }
     }
 
     candidate->attack_state.collision_result = 2;
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
-    candidate->attack_state.hit_stop = frame->result_2e;
-    fighter->attack_state.hit_stop = frame->result_30;
+    candidate->attack_state.hit_stop = frame->source_guard_hitstop;
+    fighter->attack_state.hit_stop = frame->target_guard_hitstop;
     fighter->attack_state.hit_velocity_x = frame->response_3c;
     fighter->attack_state.hit_velocity_y = frame->response_40;
     candidate->attack_state.related_object->add_card_gauge(static_cast<short>(
-        static_cast<short>(frame->amount_34) *
+        static_cast<short>(frame->guard_card_gain) *
         candidate->attack_state.related_object->card_gain_multiplier));
     if (candidate->attack_state.related_object->scale_4d8 > 0.0f) {
         deferred_7c[fighter->player_index] += static_cast<short>(
-            (static_cast<short>(frame->amount_34) / 2) *
+            (static_cast<short>(frame->guard_card_gain) / 2) *
             candidate->attack_state.related_object->scale_4d8);
     }
     update_fighter_facing_from_other_x(fighter);
@@ -143,16 +143,16 @@ bool CBattleManagerBase::try_outcome_path_b(
     return false;
 }
 
-bool CBattleManagerBase::dispatch_outcome_path(
+bool CBattleManagerBase::resolve_guard(
     ::AttackObject *candidate,
     Character *fighter)
 {
-    switch (fighter->select_outcome_path_from_frame_flags(
+    switch (fighter->select_guard_outcome(
         candidate->attack_state.prepared_frame->attack_flags)) {
-    case 0:
+    case GuardNone:
         return false;
-    case 1:
-        if (try_outcome_path_a(candidate, fighter)) {
+    case GuardStanding:
+        if (apply_matched_guard(candidate, fighter)) {
             set_fighter_action(fighter, 0x8f);
             reset_fighter_action_scratch_after_outcome(fighter);
             return true;
@@ -164,8 +164,8 @@ bool CBattleManagerBase::dispatch_outcome_path(
     default:
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
-    case 3:
-        if (try_outcome_path_a(candidate, fighter))
+    case GuardCrouching:
+        if (apply_matched_guard(candidate, fighter))
             set_fighter_action(fighter, 0x8f);
         else
             set_fighter_action(
@@ -173,15 +173,15 @@ bool CBattleManagerBase::dispatch_outcome_path(
                 static_cast<short>(candidate->attack_state.prepared_frame->action_offset + 0x9a));
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
-    case 5:
-        if (try_outcome_path_a(candidate, fighter))
+    case GuardAirborne:
+        if (apply_matched_guard(candidate, fighter))
             set_fighter_action(fighter, 0x91);
         else
             set_fighter_action(fighter, 0x9e);
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
-    case 2:
-        if (try_outcome_path_b(candidate, fighter))
+    case GuardStandingWrongStance:
+        if (apply_wrong_stance_guard(candidate, fighter))
             set_fighter_action(fighter, 0x8f);
         else
             set_fighter_action(
@@ -189,8 +189,8 @@ bool CBattleManagerBase::dispatch_outcome_path(
                 static_cast<short>(candidate->attack_state.prepared_frame->action_offset + 0x9f));
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
-    case 4:
-        if (try_outcome_path_b(candidate, fighter))
+    case GuardCrouchingWrongStance:
+        if (apply_wrong_stance_guard(candidate, fighter))
             set_fighter_action(fighter, 0x8f);
         else
             set_fighter_action(
@@ -198,8 +198,8 @@ bool CBattleManagerBase::dispatch_outcome_path(
                 static_cast<short>(candidate->attack_state.prepared_frame->action_offset + 0xa3));
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
-    case 6:
-        if (!try_outcome_path_a(candidate, fighter))
+    case GuardWithoutActionChange:
+        if (!apply_matched_guard(candidate, fighter))
             return true;
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
             set_fighter_action(fighter, 0x8f);
