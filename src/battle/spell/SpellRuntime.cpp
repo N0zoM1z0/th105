@@ -52,7 +52,8 @@ void Character::advance_fighter_sequence_55c()
         SpellDeck *lookup = &spell_deck;
         const SpellCardRecord *record =
             lookup->find_local_then_common_spell_record(record_id);
-        if (static_cast<unsigned char>(record->selector) == 0xff) {
+        if (static_cast<unsigned char>(record->kind) ==
+            static_cast<unsigned char>(SPELL_RECORD_MAX_HEALTH)) {
             record_id = controller[0].record_id_00;
             attack_state.max_health = lookup->find_local_then_common_spell_record(record_id)
                 ->value_1e.value;
@@ -126,7 +127,8 @@ void Character::prepare_next_spell_sequence_entry()
     SpellCardRecord *record=lookup->find_local_then_common_spell_record(sequence_record.record_id_00);
     if (!record)return;
     sequence_record.field_02=record->value_1e.value;
-    if(record->selector==1)sequence_record.field_02=1;
+    if (record->kind == SPELL_RECORD_SKILL_CARD)
+        sequence_record.field_02 = 1;
     if(record->card_texture_handle)
         sequence_record.sprite_04.set_texture(
             record->card_texture_handle,0,0,

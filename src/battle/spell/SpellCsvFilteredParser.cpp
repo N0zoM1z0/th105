@@ -40,7 +40,7 @@ void SpellDeck::parse_spell_csv_via_325b0(
         SpellCardRecord parsed;
         const int key = reader.next_int();
         reader.next_string(parsed.name_00);
-        parsed.selector = static_cast<signed char>(reader.next_int());
+        parsed.kind = static_cast<signed char>(reader.next_int());
         parsed.value_1e = static_cast<short>(reader.next_int());
         reader.next_string(parsed.description);
         parsed.value_3c = static_cast<short>(reader.next_int());

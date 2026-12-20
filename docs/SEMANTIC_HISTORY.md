@@ -4107,3 +4107,20 @@ The constructor, filter, renderer and update units passed (six authored
 functions). The filter's full 1,396-byte extent includes the one alignment
 byte and all five relocated entries. The constructor and renderer's owned
 EH also matched. Other deck-editor includes use none of the changed fields.
+
+### Spell CSV rows distinguish skill cards, spell cards and health entries
+
+Both parsers (`0x00433B30`, `0x004343A0`) store the third CSV column in the
+signed byte at `SpellCardRecord+0x1C`. The deck editor matches 1 to the Skill
+page and 2 to Spell. Skill cards also populate the per-skill lookup in
+`0x00432200` and set a one-card cost in `0x0045DC90`. The hand advance at
+`0x0045D040` treats `0xFF` as a health entry: it reads the next record's
+word at `+0x1E` and writes max HP. The default display path doesn't test a
+specific System kind, so no numeric value is assigned to it here.
+
+The seven units that write or inspect `kind` passed (nine authored
+functions); the other includes see the same layout and ABI. The replay
+also matched both parsers' and the hand builder's EH, the filter's full 1,396
+bytes, and the filtered parser's generated tree helpers. Keep the unsigned
+comparison in hand advance: testing the signed value directly changed the
+branch displacement at `0x0045D04C` and no longer matched.

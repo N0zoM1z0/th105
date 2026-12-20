@@ -46,7 +46,7 @@ void CProfileDeckEdit::show_record(SpellCardRecord *record)
         description_texture, 0, 0, 220, 256, -70, -26);
 
     color = static_cast<unsigned char>(record->value_1e.value);
-    if (record->selector == 1) {
+    if (record->kind == SPELL_RECORD_SKILL_CARD) {
         objects[12]->enabled = color == 0;
         objects[13]->enabled = color == 1;
         objects[14]->enabled = color == 2;
@@ -58,7 +58,7 @@ void CProfileDeckEdit::show_record(SpellCardRecord *record)
         objects[17]->enabled = false;
     } else {
         objects[17]->enabled = true;
-        if (record->selector == 2) {
+        if (record->kind == SPELL_RECORD_SPELL_CARD) {
             objects[5]->enabled = false;
             objects[6]->enabled = true;
         } else {

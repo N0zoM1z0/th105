@@ -27,12 +27,12 @@ retired; both production and the exact unit use
 
 ## Where to pick up
 
-The deck editor now names its five filter pages and its two cursor states.
-Next, trace the signed card selector loaded by both spell CSV parsers:
-`select_filter` uses 1 for skill cards and 2 for spell cards, while
-`advance_fighter_sequence_55c` also tests the byte value `0xff` before
-changing story HP. Keep this CSV field separate from the filter pages.
-The semantic debt report helps find candidates but misses protocols like this one.
+The deck editor's five filter pages are now separate from the CSV record
+kinds. Next, trace the spell record name atlas: both CSV parsers build it
+from card names in batches of sixteen, and the deck renderer and battle HUD
+read the row's texture, vertical offset and name length. The signed word at
+`SpellCardRecord+0x1E` has different meanings for skills, spells and health
+entries; don't rename it from a single consumer.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

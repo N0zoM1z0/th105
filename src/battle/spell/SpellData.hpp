@@ -27,9 +27,16 @@ struct SpellRecordCopyShort {
     operator short() const { return value; }
 };
 
+// Discriminants used by the spell CSV consumers, not deck filter page IDs.
+enum SpellRecordKind {
+    SPELL_RECORD_MAX_HEALTH = -1,
+    SPELL_RECORD_SKILL_CARD = 1,
+    SPELL_RECORD_SPELL_CARD = 2
+};
+
 struct SpellCardRecord {
     std::string name_00;
-    signed char selector;
+    signed char kind;
     SpellRecordCopyShort value_1e;
     std::string description;
     SpellRecordCopyShort value_3c;
@@ -41,6 +48,7 @@ struct SpellCardRecord {
     SpellCardRecord() {}
 };
 
+typedef char SpellCardRecordKindOffset[offsetof(SpellCardRecord, kind) == 0x1c ? 1 : -1];
 typedef char SpellCardRecord_size_must_be_0x4c[
     sizeof(SpellCardRecord) == 0x4c ? 1 : -1];
 

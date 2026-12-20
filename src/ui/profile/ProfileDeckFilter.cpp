@@ -40,13 +40,13 @@ void CProfileDeckEdit::select_filter(signed char page)
     case FILTER_SKILL_CARDS:
         filtered.clear();
         for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
-            if (it->second.selector == 1)
+            if (it->second.kind == SPELL_RECORD_SKILL_CARD)
                 filtered.push_back(it);
         break;
     case FILTER_SPELL_CARDS:
         filtered.clear();
         for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
-            if (it->second.selector == 2)
+            if (it->second.kind == SPELL_RECORD_SPELL_CARD)
                 filtered.push_back(it);
         break;
     case FILTER_DECK_CONTENTS:
