@@ -10,7 +10,6 @@ const char *__cdecl character_key_to_name(int character);
 void CSelectScenario::apply_scenario(int scenario_id)
 {
     char path[260];
-    unsigned int handle;
     unsigned int width;
     unsigned int height;
 
@@ -20,11 +19,10 @@ void CSelectScenario::apply_scenario(int scenario_id)
 
     wsprintfA(
         path, scenario_stand_path_format, character_key_to_name(scenario_id));
-    DesignTextureHandle loaded = *g_title_resource_manager.load_texture(
-        &handle, path, &width, &height);
-    texture_218 = loaded;
+    texture_218 = g_title_resource_manager.load_texture(
+        path, &width, &height);
     color_21c.set_texture_options(
-        loaded, 0, 0, width, height, 64, 0);
+        texture_218, 0, 0, width, height, 64, 0);
 }
 
 } // namespace th105

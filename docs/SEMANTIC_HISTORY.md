@@ -3568,3 +3568,24 @@ rebuilt game, Practice loaded BG02 with all 48 texture handles populated
 and BG04 with its cloud texture. BG16 was covered by exact comparison,
 not by that playthrough. Evidence is under
 `build/semantic/background-texture-result/`.
+
+### Scenario selection uses the texture service's value return
+
+The scenario menu constructor at `0x00425350` assigns the background,
+clear marker and character-name textures directly. The portrait update at
+`0x004245D0` also stores the handle before passing that member to the
+sprite. Initializing a separate `DesignTextureHandle` local instead made
+VC8 load from its stack slot rather than through the result pointer in
+EAX, growing the preview body from 186 to 188 bytes.
+
+Both affected functions and the constructor's 246 cleanup/unwind bytes
+matched 1.06a. The native body scan found only the constructor changed;
+LTCG uses four fewer stack bytes. Both links and audits passed. In Wine,
+the three fixed textures remained live while moving the story selection
+replaced the stand texture in the same slot with a new generation.
+
+The deck editor and timeline keep the pointer spelling for now. A direct
+value return in the deck editor reverses the checked deque head/count
+loads at `0x0044B20B`; in the timeline it grows the loader, changing the
+exit branch at `0x0045416A`. Evidence is in
+`build/semantic/ui-texture-return/`.

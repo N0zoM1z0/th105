@@ -20,21 +20,17 @@ CSelectScenario::CSelectScenario()
     unsigned int width;
     unsigned int height;
 
-    {
-        unsigned int handle;
+    texture_40 = g_title_resource_manager.load_texture(
+        select_background_path, &width, &height);
+    color_44.set_texture(texture_40, 0, 0, width, height);
 
-        texture_40 = *g_title_resource_manager.load_texture(
-            &handle, select_background_path, &width, &height);
-        color_44.set_texture(texture_40, 0, 0, width, height);
+    texture_d8 = g_title_resource_manager.load_texture(
+        select_clear_path, &width, &height);
+    color_dc.set_texture(texture_d8, 0, 0, width, height);
 
-        texture_d8 = *g_title_resource_manager.load_texture(
-            &handle, select_clear_path, &width, &height);
-        color_dc.set_texture(texture_d8, 0, 0, width, height);
-
-        texture_170 = *g_title_resource_manager.load_texture(
-            &handle, select_character_name_path, &width, &height);
-        color_174.set_texture(texture_170, 0, 0, width, 64);
-    }
+    texture_170 = g_title_resource_manager.load_texture(
+        select_character_name_path, &width, &height);
+    color_174.set_texture(texture_170, 0, 0, width, 64);
 
     preview_data = &get_player_slot_record(0)->sprite_004;
 

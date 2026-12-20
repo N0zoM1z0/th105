@@ -2887,7 +2887,7 @@ symbol_base = "CSelectScenario_apply_scenario"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
-  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
+  "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
@@ -16087,7 +16087,7 @@ symbol_base = "??0CSelectScenario@th105@@QAE@XZ"
 rel32_targets = [
   "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??0GuideOverlay@th105@@QAE@XZ=0x0043F540",
-  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
+  "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
