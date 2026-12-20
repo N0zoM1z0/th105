@@ -55,14 +55,11 @@ compile log, and link log in `build/game-link/application/`. See
   for initialization, status and connection start.
 
   Open, roughly in order of reach:
-  - **Character roots**: Alice's and Aya's action states, Aya's object
-    update and Reimu's object update (see the index). For Alice,
-    `fold_view.py Alice AliceFighterActionStateView` folds to four
-    mismatching sites: 0x7a4 needs a union (`doll_counter_pair`: one dword
-    store clears two counters), and the four `SPAWN(821, facing *
-    packet[0] + position_x, ...)` calls load `packet[0]` before `facing`.
-    The spawn signature is not the cause (tested); bisect the fold's other
-    changes in that function.
+  - **Character roots**: Aya's action state, Aya's object update and
+    Reimu's object update (see the index). For Aya's object-816 spawn,
+    `0x0060A7FB` loads `packet[2]` before `0x0060A806` adds `position_y`.
+    Isolate that height expression before changing the spawn ABI: this
+    is a float addition, unlike Alice's signed-facing multiplication.
   - **Texture handle containers**: the callers of
     `TitleResourceManager::load_texture` that still spell its hidden result
     (21) mostly store into `unsigned` containers that are really

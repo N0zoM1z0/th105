@@ -2242,7 +2242,8 @@ the view's virtual signatures (`select_sequence(int)`, `int`-returning
 slots), `emit_effect`'s id width, a `signed char` group, a byte member at
 +0x732 instead of the cast, the operand spelling, and the owner field
 types that differ from the view (`landing_slide`, `pending_time_stop`,
-`graze_time`, `weather`, `fighter_category`). The fold is not committed.
+`graze_time`, `weather`, `fighter_category`). The later
+[Alice fold](#alices-action-state-belongs-to-alice) resolves the four spawns.
 
 ### Weather effects — 2026-12-19
 
@@ -3416,3 +3417,26 @@ calls its lookup. The other 6,773 named bodies matched the previous build
 under address normalization. The rebuilt host and original client agreed
 on all 51,948 values in 999 common battle frames and released UDP 10800.
 Evidence is under `build/semantic/resource-lookup/`.
+
+### Alice's action state belongs to Alice
+
+`Alice::update_slot_28` (`0x004E9F50`) now uses the actual fighter, its
+inherited methods and its doll records. On defeat the target clears the
+first two doll counters with one dword store at `+0x7A4`; the union keeps
+that store and the individual halfword accesses on the same storage.
+
+The four object-821 spawns share a 32-bit unsigned copy of the facing byte
+between the spawn argument and the signed-byte horizontal multiplier.
+A byte local made VC8 spill and reload the argument. The unsigned `int`
+local restores the target's `movzx` argument and signed `fild` followed by
+the memory `fmul`. No alternate spawn signature is needed. The complete
+44,072-byte envelope matches, including 16 switch tables, 165 destinations
+and 685 index bytes. The affected replay checked 53 authored functions,
+including Alice's factory, round reset, and object consumers.
+
+Both native links and the audits passed. The only changed named body was
+Alice's action root; the fold removed 20 bindings. Komachi vs. Alice replayed
+on both the original and rebuilt executables with all 318,292 values equal
+across 6,121 frames. That fixture does not exercise Alice's actions 545–548;
+the full byte comparison covers those spawns. Evidence is under
+`build/semantic/alice-action-owner/`.

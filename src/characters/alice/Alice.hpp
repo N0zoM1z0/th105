@@ -14,7 +14,10 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    short doll_counters[4];
+    union {
+        short doll_counters[4];
+        unsigned int doll_counter_pair; // Defeat clears the first two counters together.
+    };
     short word_7ac;
     unsigned char unknown_7ae[2];
     float doll_x[4];
@@ -22,6 +25,9 @@ public:
     unsigned char byte_7d0;
     unsigned char doll_flags[4];
     unsigned char unknown_7d5[3];
+    __forceinline void dash_dust(bool reverse);
+    __forceinline void idle_motion();
 };
 
 typedef char AliceAllocationSize[sizeof(Alice) == 0x7d8 ? 1 : -1];
+typedef char AliceDollCounterLayout[offsetof(Alice, doll_counter_pair) == 0x7a4 ? 1 : -1];
