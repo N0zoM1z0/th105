@@ -3934,3 +3934,29 @@ Original and rebuilt Wine sessions loaded the same face and cut-in tokens,
 mirrored the right-side sprites, and stopped after seven backgrounds for
 both Youmu and Marisa. The cut-ins were loaded but no spell was declared.
 Evidence is under `build/semantic/fighter-texture-results/`.
+
+### Filtered spell CSV uses the deck's real containers
+
+The wrapper at `0x00434300` now passes `SpellDeck`'s texture deque and spell
+map directly to the filtered parser at `0x00433B30`. The parser indexes the
+selected-ID deque directly: keeping a separate pointer for that deque reversed
+the head/count loads in its first checked read. `DwordDeque4`, `SpellTree`,
+and their unused node and iterator declarations are gone.
+
+The parser still passes the texture loader's returned token address to
+`push_back` and reads the inserted value with `back()`. Returning the handle
+by value changed the filtered parser's stack frame. In the unfiltered parser,
+a typed token accessor reproduced the 1,646-byte extent but still reversed
+the head/count reads in `back()`. Both exact call forms stay in place.
+
+The five direct and adjacent exact units passed all eight bodies. Filtered
+parser cleanup at `0x006B8260` and unwind records at `0x006DE4A4` matched all
+253 bytes and 23 relocations. Both generated set helpers passed their origin
+proof. The native rebuild covers the translation units that include
+`SpellData.hpp`; the cold comparisons cover the callers and implementations
+of the changed nonvirtual declaration. Both links and audits passed, and
+all 6,803 normalized native bodies matched. The linked wrapper calls the
+new parser symbol with the same unwind graph. In Wine, original and rebuilt
+loaded the same eight selected Youmu records and seven Marisa records,
+including their card tokens, composite textures and tile offsets. Evidence
+is under `build/semantic/spell-csv-owners/`.

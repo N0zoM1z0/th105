@@ -8,8 +8,6 @@
 
 namespace th105 {
 
-struct SpellTree;
-
 struct SpellRecordCopyShort {
     short value;
 
@@ -45,78 +43,6 @@ struct SpellCardRecord {
 
 typedef char SpellCardRecord_size_must_be_0x4c[
     sizeof(SpellCardRecord) == 0x4c ? 1 : -1];
-
-struct SpellTreeNode {
-    SpellTreeNode *left;
-    SpellTreeNode *parent;
-    SpellTreeNode *right;
-    int key_0c;
-    SpellCardRecord value_10;
-    unsigned char color;
-    unsigned char is_nil;
-    unsigned char padding_5e[2];
-};
-
-struct SpellTreeIterator {
-    SpellTree *owner;
-    SpellTreeNode *node;
-
-    void decrement_checked();
-};
-
-struct SpellTreeValue {
-    int key;
-    SpellCardRecord record;
-
-    SpellTreeValue(int key_value, const SpellCardRecord &record_value)
-        : key(key_value), record(record_value) {}
-};
-
-struct SpellTreeInsertResult {
-    SpellTree *owner;
-    SpellTreeNode *node;
-    unsigned char inserted;
-    unsigned char padding[3];
-};
-
-struct SpellTree {
-    unsigned allocator_state;
-    SpellTreeNode *end_node;
-    unsigned node_count;
-
-    SpellTreeIterator *find_checked(
-        SpellTreeIterator *result,
-        const int *key);
-    SpellTreeInsertResult *insert_unique_value(
-        SpellTreeInsertResult *result,
-        const SpellTreeValue *value);
-    SpellTreeIterator *erase_range_checked(
-        SpellTreeIterator *result,
-        SpellTreeIterator begin,
-        SpellTreeIterator end);
-};
-
-typedef char SpellTreeNode_size_must_be_0x60[
-    sizeof(SpellTreeNode) == 0x60 ? 1 : -1];
-typedef char SpellTreeValue_size_must_be_0x50[
-    sizeof(SpellTreeValue) == 0x50 ? 1 : -1];
-typedef char SpellTreeInsertResult_size_must_be_0x0c[
-    sizeof(SpellTreeInsertResult) == 0x0c ? 1 : -1];
-typedef char SpellTree_size_must_be_0x0c[
-    sizeof(SpellTree) == 0x0c ? 1 : -1];
-
-struct DwordDeque4 {
-    unsigned allocator_state;
-    unsigned **blocks;
-    unsigned block_capacity;
-    unsigned head_0c;
-    unsigned live_count;
-
-    void push_back(const unsigned *value);
-    int *entry_at_checked(int index);
-    unsigned &back_checked();
-    void clear_storage();
-};
 
 struct ShortTree;
 
@@ -221,8 +147,8 @@ struct SpellDeck : ProfileDeckResourceGroupNative20 {
     void parse_spell_csv_via_325b0(
         const char *character_name,
         const char *path,
-        DwordDeque4 *image_owner,
-        SpellTree *destination,
+        SpellTextureHandles *image_owner,
+        SpellRecordMap *records,
         std::deque<short> *selected_spell_ids);
     void finalize_loaded_spell_data();
     void shuffle_selection();

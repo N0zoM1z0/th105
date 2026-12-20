@@ -64,10 +64,12 @@ compile log, and link log in `build/game-link/application/`. See
     first-hit boost gate, but no observed gameplay producer.
   - **Texture handle containers**: callers of
     `TitleResourceManager::load_texture` that still spell its hidden result
-    mostly store into containers that hold `DesignTextureHandle`, including
-    the spell parsers and scene timeline loader. Fighter portraits, cut-ins
-    and spell backgrounds now use the real value return, as do the PAT
-    loaders and background constructors.
+    include the spell parsers and scene timeline loader. The filtered spell
+    parser now uses the real containers, but still passes the returned token
+    address directly to the deque. In the unfiltered parser, a typed token
+    accessor left only two reversed `back()` displacement bytes at
+    `0x0043458F` and `0x00434592`. Fighter portraits, cut-ins, spell backgrounds,
+    the PAT loaders and background constructors already use the value return.
     `PatGroupDequeReadView` remains local to its two checked reads after
     append; the stock `back()` reverses the two loads in VC8 COFF.
   - Collision preparation uses the real frame, bounds and shape types.

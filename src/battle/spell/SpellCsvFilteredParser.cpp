@@ -22,23 +22,16 @@ extern TextFontOwner194 g_spell_composite_upload_state;
 void SpellDeck::parse_spell_csv_via_325b0(
     const char *character_name,
     const char *path,
-    DwordDeque4 *image_owner,
-    SpellTree *destination,
+    SpellTextureHandles *image_owner,
+    SpellRecordMap *records,
     std::deque<short> *selected_spell_ids)
 {
-    typedef std::map<int, SpellCardRecord> RecordMap;
-    RecordMap *const records = reinterpret_cast<RecordMap *>(destination);
-    typedef char map_layout[sizeof(RecordMap) == sizeof(SpellTree) ? 1 : -1];
-    typedef char deque_layout[
-        sizeof(std::deque<unsigned>) == sizeof(DwordDeque4) ? 1 : -1];
     CsvContext reader;
     reader.load(path);
 
     std::set<short> selected_ids;
-    std::deque<short> *const queued_ids =
-        selected_spell_ids;
-    for (unsigned index = 0; index < queued_ids->size(); ++index)
-        selected_ids.insert((*queued_ids)[index]);
+    for (unsigned index = 0; index < selected_spell_ids->size(); ++index)
+        selected_ids.insert((*selected_spell_ids)[index]);
 
     std::string composite_paths;
     int batch_count = 0;
@@ -53,8 +46,7 @@ void SpellDeck::parse_spell_csv_via_325b0(
         parsed.value_3c = static_cast<short>(reader.next_int());
         parsed.value_3e = static_cast<short>(reader.next_int());
 
-        std::deque<unsigned> *const handles =
-            reinterpret_cast<std::deque<unsigned> *>(image_owner);
+        SpellTextureHandles *const handles = image_owner;
         if (handles != 0) {
             const short selected_key = static_cast<short>(key);
             if (selected_ids.find(selected_key) != selected_ids.end()) {
@@ -89,7 +81,7 @@ void SpellDeck::parse_spell_csv_via_325b0(
                         0);
                 handles->push_back(composite_handle.value);
 
-                RecordMap::reverse_iterator current = records->rbegin();
+                SpellRecordMap::reverse_iterator current = records->rbegin();
                 for (int index = 0; index < batch_count; ++index)
                     (current++)->second.batch_texture_handle =
                         composite_handle;

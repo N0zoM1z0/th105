@@ -4639,7 +4639,7 @@ symbol_base = "load_spell_csv_via_325b0"
 rel32_targets = [
   "?clear_spell_entries@ProfileDeckResourceGroupNative20@th105@@QAEXXZ=0x00433A80",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
-  "?parse_spell_csv_via_325b0@SpellDeck@th105@@QAEXPBD0PAUDwordDeque4@2@PAUSpellTree@2@PAV?$deque@FV?$allocator@F@std@@@std@@@Z=0x00433B30",
+  "?parse_spell_csv_via_325b0@SpellDeck@th105@@QAEXPBD0PAV?$deque@IV?$allocator@I@std@@@std@@PAV?$map@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@@4@PAV?$deque@FV?$allocator@F@std@@@4@@Z=0x00433B30",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
@@ -24191,13 +24191,13 @@ source = "src/battle/spell/SpellCsvFilteredParser.cpp"
 object = "build/match-units/ExactFirst_SpellCsvFilteredParser.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete 1987-byte filtered spell CSV parser @ 0x00433B30; exact canonical match using real std::deque<unsigned>::back() through a local std::deque<unsigned>* pointer (removing hand-written back_checked)."
+notes = "Complete 1987-byte filtered spell CSV parser @ 0x00433B30. The wrapper passes the real texture deque and spell map; the parser indexes the selected-ID deque directly and keeps the checked back() reads."
 
 [[units.exact-first-spell-filtered-csv.functions]]
 address = "0x00433B30"
-symbol_base = "?parse_spell_csv_via_325b0@SpellDeck@th105@@QAEXPBD0PAUDwordDeque4@2@PAUSpellTree@2@PAV?$deque@FV?$allocator@F@std@@@std@@@Z"
+symbol_base = "?parse_spell_csv_via_325b0@SpellDeck@th105@@QAEXPBD0PAV?$deque@IV?$allocator@I@std@@@std@@PAV?$map@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@@4@PAV?$deque@FV?$allocator@F@std@@@4@@Z"
 dir32_targets = [
-  "__ehhandler$?parse_spell_csv_via_325b0@SpellDeck@th105@@QAEXPBD0PAUDwordDeque4@2@PAUSpellTree@2@PAV?$deque@FV?$allocator@F@std@@@std@@@Z=_filtered_spell_csv_eh",
+  "__ehhandler$?parse_spell_csv_via_325b0@SpellDeck@th105@@QAEXPBD0PAV?$deque@IV?$allocator@I@std@@@std@@PAV?$map@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@@4@PAV?$deque@FV?$allocator@F@std@@@4@@Z=_filtered_spell_csv_eh",
 ]
 rel32_targets = [
   "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",

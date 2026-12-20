@@ -1,6 +1,9 @@
-# Filtered spell CSV parser: complete source, two bytes pending
+# Filtered spell CSV parser: historical two-byte residual
 
-Source registration was updated on 2026-11-04; see `LARGE_SOURCE_REGISTRATION_2026_11_04.md`. Earlier references to unselected status are historical.
+The current parser is exact and takes the production texture deque and spell
+map directly. See [the accepted owner fold](SEMANTIC_HISTORY.md#filtered-spell-csv-uses-the-decks-real-containers)
+for the current wrapper and unwind evidence. The mismatches and expected
+exits below describe historical trials.
 
 ## 2026-10-26: independent exact-peer follow-up
 
