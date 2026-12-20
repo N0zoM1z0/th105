@@ -38,8 +38,10 @@ Yukari/Yuyuko bindings are gone. The text renderer names the ruby state and
 uses `TextFontOwner194` directly. `CScenarioData` now owns the same
 `TextFontConfig128` at `+0x1FC` and passes it directly to its dialogue font at
 `+0x68`. The dialogue window ramp, markup pages, speaker key and texture
-layers are now named across update and render. Next, trace the interpreter's
-wait state, timed advance and staff-roll signal across scenario and ending.
+layers are now named across update and render. The ending's `StaffRoll`
+request and timeline `Notify` now expose how the script waits and resumes.
+Next, name the portrait entry's placement, focus, and pending fighter action
+from `Face`, `Action`, and the two dynamic portrait methods.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

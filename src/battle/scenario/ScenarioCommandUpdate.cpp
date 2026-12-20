@@ -231,7 +231,7 @@ signed char CScenarioData::update()
 {
     CScenarioData &s = *this;
     ScenarioTextMap::iterator it;
-    s.field_514 = 0;
+    s.staff_roll_requested = 0;
     s.system_effects.update_and_prune(&SystemEffectObjectBase::update_state);
     s.update_list(&s.render_entries_338);
     s.update_list(&s.render_entries_344);
@@ -297,7 +297,7 @@ signed char CScenarioData::update()
                 scenario_text_entry(it).flag_0d8 = scenario_character(command_slot)
                     ->handle_system_command(scenario_text_entry(it).value_0d0);
                 if (!scenario_text_entry(it).flag_0d8)
-                    s.state_50c = 0;
+                    s.command_dispatch_paused = 0;
                 goto keep_running;
             }
             scenario_next_text_entry(it);
@@ -323,11 +323,11 @@ signed char CScenarioData::update()
         }
         return 1;
     }
-    if (s.field_518 != 0) {
-        --s.field_518;
+    if (s.script_sleep_frames != 0) {
+        --s.script_sleep_frames;
         goto keep_running;
     }
-    if (s.state_50f) {
+    if (s.scenario_end_pending) {
         {
             it = s.text_entries.begin();
             while (scenario_text_available(it, s.text_entries)) {
@@ -339,13 +339,13 @@ signed char CScenarioData::update()
         s.reset_runtime_state();
         return 0;
     }
-    if (s.state_511) {
-        if (s.field_51c != 0 && --s.field_51c == 0)
-            s.state_50c = 0;
-    } else if (s.state_50c) {
-        if (s.field_51c != 0) {
-            if (--s.field_51c == 0)
-                s.state_50c = 0;
+    if (s.advance_without_input) {
+        if (s.advance_delay_frames != 0 && --s.advance_delay_frames == 0)
+            s.command_dispatch_paused = 0;
+    } else if (s.command_dispatch_paused) {
+        if (s.advance_delay_frames != 0) {
+            if (--s.advance_delay_frames == 0)
+                s.command_dispatch_paused = 0;
             goto keep_running;
         }
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
@@ -366,10 +366,10 @@ signed char CScenarioData::update()
                 get_player2_input()->queue_control_word(word);
             }
         }
-        s.field_51c = 0;
-        s.state_50c = 0;
+        s.advance_delay_frames = 0;
+        s.command_dispatch_paused = 0;
     }
-    while (!s.state_50c) {
+    while (!s.command_dispatch_paused) {
         CCommandBase *command = s.script.next_command();
         if (!command)
             return 0;
@@ -411,14 +411,14 @@ signed char CScenarioData::update()
                     scenario_checked_suffix_end(s.dialogue_markup) - 1, end);
                 s.rebuild_text(&s.dialogue_markup);
                 s.dialogue_markup.append("<br>", 4);
-                s.state_50c = 1;
+                s.command_dispatch_paused = 1;
             } else if (continuation) {
                 s.dialogue_markup.erase(
                     scenario_checked_continuation_end(s.dialogue_markup) - 1,
                     scenario_checked_continuation_end(s.dialogue_markup));
                 s.rebuild_text(&s.dialogue_markup);
                 s.dialogue_page_reset_pending = 1;
-                s.state_50c = 1;
+                s.command_dispatch_paused = 1;
             } else {
                 s.dialogue_markup.append("<br>", 4);
             }
@@ -465,7 +465,7 @@ signed char CScenarioData::update()
             if (scenario_text_available(it, s.text_entries)) {
                 scenario_text_entry(it).flag_0d8 = 1;
                 scenario_text_entry(it).value_0d0 = c->arg1;
-                s.state_50c = 1;
+                s.command_dispatch_paused = 1;
                 if (scenario_text_entry(it).flag_0d4 != 0 &&
                     it->second.flag_0d4 != 1)
                     goto keep_running;
@@ -475,7 +475,7 @@ signed char CScenarioData::update()
                     scenario_text_entry(it).value_0d0);
                 if (scenario_text_entry(it).flag_0d8)
                     goto keep_running;
-                s.state_50c = 0;
+                s.command_dispatch_paused = 0;
             }
             break;
         }
@@ -581,8 +581,8 @@ signed char CScenarioData::update()
             break;
         }
         case ScenarioNext:
-            s.field_51c = static_cast<TCommand1<int> *>(command)->arg0;
-            s.state_511 = 1;
+            s.advance_delay_frames = static_cast<TCommand1<int> *>(command)->arg0;
+            s.advance_without_input = 1;
             break;
         case ScenarioLabel: {
             // Bind the C-string overload here to keep the native outlined call.
@@ -650,14 +650,14 @@ signed char CScenarioData::update()
             }
             break;
         case ScenarioSleep:
-            s.field_518 = static_cast<TCommand1<int> *>(command)->arg0;
+            s.script_sleep_frames = static_cast<TCommand1<int> *>(command)->arg0;
             goto keep_running;
         case ScenarioResult:
             s.result_resources.start();
             goto keep_running;
         case ScenarioStaffRoll:
-            s.field_514 = 1;
-            s.state_511 = 1;
+            s.staff_roll_requested = 1;
+            s.advance_without_input = 1;
             goto keep_running;
         case ScenarioEnd:
             {
@@ -668,7 +668,7 @@ signed char CScenarioData::update()
                 }
             }
             s.dialogue_window_requested = 0;
-            s.state_50f = 1;
+            s.scenario_end_pending = 1;
             return -1;
         }
     }

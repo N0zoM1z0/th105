@@ -11,31 +11,31 @@ extern "C" int g_scene_mode;
 
 int Ending::update()
 {
-    if (cluster.flag_92 && cluster.ending_alpha < 0xff)
+    if (cluster.ending_fade_out_requested && cluster.ending_alpha < 0xff)
         cluster.ending_alpha += 15;
 
     if (has_ui_selection_state_changed())
         return g_scene_mode == 22 ? 20 : 2;
 
-    if (cluster.flag_91) {
+    if (cluster.ending_script_active) {
         if (!g_battle_phase_block->run_scenario_step())
-            cluster.flag_91 = 0;
-        if (g_battle_phase_block->script.field_514)
-            cluster.flag_90 = 1;
+            cluster.ending_script_active = 0;
+        if (g_battle_phase_block->script.staff_roll_requested)
+            cluster.staff_roll_active = 1;
     }
 
-    if (cluster.flag_90) {
+    if (cluster.staff_roll_active) {
         if (!cluster.update_451400())
-            cluster.flag_90 = 0;
-        if (cluster.field_8c && cluster.flag_91)
-            g_battle_phase_block->script.state_50c = 0;
+            cluster.staff_roll_active = 0;
+        if (cluster.notify_fired && cluster.ending_script_active)
+            g_battle_phase_block->script.command_dispatch_paused = 0;
     }
 
-    if (!cluster.flag_91) {
+    if (!cluster.ending_script_active) {
         if (get_combined_menu_hold_counters()->buttons[2] == 1 ||
             is_menu_initial_press(1, false, false, false)) {
-            cluster.flag_92 = 1;
-            if (cluster.flag_90)
+            cluster.ending_fade_out_requested = 1;
+            if (cluster.staff_roll_active)
                 fade_bgm(1000, 0);
             install_menu_object(new CMenuEnd(0));
         }

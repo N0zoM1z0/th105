@@ -28,9 +28,9 @@ CNetworkBase *get_network_session();
 
 Ending::Ending()
 {
-    cluster.flag_91 = 1;
-    cluster.flag_90 = 0;
-    cluster.flag_92 = 0;
+    cluster.ending_script_active = 1;
+    cluster.staff_roll_active = 0;
+    cluster.ending_fade_out_requested = 0;
     cluster.ending_alpha = 0;
 }
 

@@ -119,7 +119,7 @@ bool SceneRenderCluster::load_script(const char *path)
         command=script->next_command();
     }
     start_tick=0;
-    field_8c=0;
+    notify_fired=0;
     return true;
 }
 }

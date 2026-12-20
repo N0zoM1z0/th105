@@ -38,10 +38,10 @@ public:
     std::list<RenderTimelineEntry> records;
     SceneTimelineEntries values;
     std::string path_70;
-    unsigned int field_8c;
-    unsigned char flag_90;
-    unsigned char flag_91;
-    unsigned char flag_92;
+    unsigned int notify_fired;
+    unsigned char staff_roll_active;
+    unsigned char ending_script_active;
+    unsigned char ending_fade_out_requested;
     unsigned char ending_alpha;
 };
 
@@ -51,6 +51,10 @@ typedef char SceneRenderCluster_objects[offsetof(SceneRenderCluster, objects) ==
 typedef char SceneRenderCluster_records[offsetof(SceneRenderCluster, records) == 0x58 ? 1 : -1];
 typedef char SceneRenderCluster_values[offsetof(SceneRenderCluster, values) == 0x64 ? 1 : -1];
 typedef char SceneRenderCluster_path[offsetof(SceneRenderCluster, path_70) == 0x70 ? 1 : -1];
-typedef char SceneRenderCluster_flag[offsetof(SceneRenderCluster, flag_92) == 0x92 ? 1 : -1];
+typedef char SceneRenderCluster_ending_state_offsets[
+    offsetof(SceneRenderCluster, notify_fired) == 0x8c &&
+    offsetof(SceneRenderCluster, staff_roll_active) == 0x90 &&
+    offsetof(SceneRenderCluster, ending_script_active) == 0x91 &&
+    offsetof(SceneRenderCluster, ending_fade_out_requested) == 0x92 ? 1 : -1];
 
 } // namespace th105

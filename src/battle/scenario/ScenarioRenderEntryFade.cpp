@@ -12,7 +12,7 @@ ScenarioRenderEntry9C::~ScenarioRenderEntry9C()
 void CScenarioData::trim_render_entries_and_begin_fade()
 {
     int fade_step = 20;
-    if (state_511)
+    if (advance_without_input)
         fade_step = 4;
 
     while (dialogue_text_layers.size() > 1)

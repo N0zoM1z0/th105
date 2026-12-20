@@ -126,16 +126,16 @@ public:
     std::string dialogue_markup;
     std::string dialogue_color_open_tag;
     std::string dialogue_speaker_key;
-    unsigned char state_50c;
+    unsigned char command_dispatch_paused;
     unsigned char dialogue_window_requested;
     unsigned char state_50e;
-    unsigned char state_50f;
+    unsigned char scenario_end_pending;
     unsigned char dialogue_page_reset_pending;
-    unsigned char state_511;
+    unsigned char advance_without_input;
     unsigned char reserved_512[2];
-    int field_514;
-    int field_518;
-    int field_51c;
+    int staff_roll_requested;
+    int script_sleep_frames;
+    int advance_delay_frames;
     int dialogue_text_fade_in_step;
 
     bool load_story_page(const char *path);
@@ -166,6 +166,13 @@ typedef char CScenarioData_dialogue_page_offsets[
     offsetof(CScenarioData, dialogue_color_open_tag) == 0x4d4 &&
     offsetof(CScenarioData, dialogue_speaker_key) == 0x4f0 &&
     offsetof(CScenarioData, dialogue_page_reset_pending) == 0x510 ? 1 : -1];
+typedef char CScenarioData_script_control_offsets[
+    offsetof(CScenarioData, command_dispatch_paused) == 0x50c &&
+    offsetof(CScenarioData, scenario_end_pending) == 0x50f &&
+    offsetof(CScenarioData, advance_without_input) == 0x511 &&
+    offsetof(CScenarioData, staff_roll_requested) == 0x514 &&
+    offsetof(CScenarioData, script_sleep_frames) == 0x518 &&
+    offsetof(CScenarioData, advance_delay_frames) == 0x51c ? 1 : -1];
 typedef char CScenarioData_map_offset_must_be_0x32c[
     offsetof(CScenarioData, text_entries) == 0x32c ? 1 : -1];
 typedef char CScenarioData_script_offset_must_be_0x35c[

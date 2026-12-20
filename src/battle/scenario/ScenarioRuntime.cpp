@@ -62,19 +62,19 @@ void CScenarioData::reset_runtime_state()
         ++it;
     }
 
-    state_50c = 0;
+    command_dispatch_paused = 0;
     dialogue_window_requested = 0;
-    state_50f = 0;
+    scenario_end_pending = 0;
     state_50e = 0;
     dialogue_page_reset_pending = 0;
-    state_511 = 0;
-    field_514 = 0;
+    advance_without_input = 0;
+    staff_roll_requested = 0;
     dialogue_markup.assign("", 0u);
     dialogue_color_open_tag.assign("", 0u);
     dialogue_speaker_key.assign("", 0u);
     dialogue_window_half_height = 0;
-    field_518 = 0;
-    field_51c = 0;
+    script_sleep_frames = 0;
+    advance_delay_frames = 0;
     dialogue_text_fade_in_step = 20;
     render_entries_338.clear();
     render_entries_344.clear();

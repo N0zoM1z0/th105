@@ -15395,6 +15395,14 @@ rel32_targets = [
 ]
 dir32_targets = ["__imp__timeGetTime@0=__imp__timeGetTime@0"]
 
+[units.gpt-web-scene-render-cluster-runtime.functions.switch_payload]
+size = 848
+sha256 = "1ebe917d1e0e45c77316d1c647f0a37ee203d62af71fc09d895e5b45b5f201c4"
+alignment_hex = "8d4900"
+table_offset = 804
+table_entries = 11
+jump_offset = 318
+
 [units.gpt-web-scene-render-cluster-cleanup]
 kind = "probe"
 source = "src/ui/scene/SceneRenderClusterCleanup.cpp"

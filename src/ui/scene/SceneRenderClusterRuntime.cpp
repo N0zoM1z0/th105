@@ -16,7 +16,7 @@ typedef char SceneInterpolationEntry24_size[
     offsetof(SceneInterpolationEntry24, command_id) == 0x14 ? 1 : -1];
 bool SceneRenderCluster::update_451400()
 {
-    field_8c = 0;
+    notify_fired = 0;
     if (start_tick == 0) {
         elapsed_08 = 0;
         load_bgm_source(path_70.c_str());
@@ -36,7 +36,7 @@ bool SceneRenderCluster::update_451400()
             break;
 
         if (it->command_id == TimelineNotify) {
-            field_8c = 1;
+            notify_fired = 1;
         } else {
             RenderTimelineEntry *object = objects.find(it->object_id)->second;
 

@@ -4307,3 +4307,26 @@ Nine related units matched 15 functions, including the complete command
 switch envelope, renderer and alpha updater. The command, page builders,
 and scenario lifetime cleanup and unwind data matched. The two dialogue
 waits checked in Wine in the font batch above both reached half-height 40.
+
+### Ending resumes its scenario on a staff-roll timeline notification
+
+The pause byte at `CScenarioData+0x50C` gates command dispatch after a text
+wait or a pending fighter action. Normal advance uses confirm or the replay
+control word. `Next` sets the delay at `+0x51C` and selects advance without
+input (`+0x511`); the delay can release the pause, but the mode alone does
+not. `Sleep` uses the separate countdown at `+0x518` and yields before input
+processing. `End` sets `+0x50F` so teardown waits for the portrait visibility
+flags to clear.
+
+`StaffRoll` sets the same no-input mode and pulses `+0x514` for one scenario
+update. `Ending::update` (`0x0041E7C0`) uses that pulse to start the shared
+timeline. `SceneRenderCluster` clears its notification each update and sets
+it when a scheduled `Notify` fires (`0x00451400`). While the ending script
+is still active, this releases its command pause. The two signals belong
+to different interpreters; neither is an input button.
+
+Nine affected units matched 18 functions. The scenario command, timeline
+loader, and timeline update matched their complete 6,216-, 1,676-, and
+848-byte envelopes. The timeline update's 11-entry table is now in its
+unit's comparison contract. Timeline entry construction and the applicable
+scenario, ending, constructor and loader cleanup also matched.
