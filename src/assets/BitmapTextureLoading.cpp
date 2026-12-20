@@ -228,10 +228,9 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
             } while (++i < g_bitmap_texture_levels);
         }
         unsigned width=bitmap->width_pixels,height=bitmap->height_pixels;
-        // Both creation paths reuse the same texture-capabilities DWORD.
-        unsigned caps;
-        memcpy(&caps, g_d3d_backend.caps_028.bytes_000 + 0x3c, sizeof(caps));
-        if (caps & 0x20) {
+        // Both creation paths reuse the same TextureCaps dword.
+        const unsigned caps = g_d3d_backend.caps.texture_caps;
+        if (caps & D3DTextureCapsSquareOnly) {
             if(width<height) width=height;
             else height=width;
         }
@@ -239,7 +238,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
             status=create_file_texture_with_caps(width,height,levels,21,output,caps);
         else if (bitmap->pixel_format == BitmapIndexed8 || bitmap->pixel_format == BitmapArgb1555) {
             unsigned create_width = width, create_height = height;
-            if (caps & 0x20) {
+            if (caps & D3DTextureCapsSquareOnly) {
                 if (create_width < create_height) {
                     create_width = height;
                 } else {

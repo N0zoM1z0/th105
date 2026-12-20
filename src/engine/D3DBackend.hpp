@@ -28,12 +28,14 @@ struct D3DSwapChain9 : D3DUnknown {
         unsigned flags) = 0; // 3
 };
 
+struct D3DDeviceCaps;
+
 struct D3DDevice9 : D3DUnknown {
     virtual D3DHResult __stdcall TestCooperativeLevel() = 0;        // 3
     virtual unsigned __stdcall GetAvailableTextureMem() = 0;       // 4
     virtual D3DHResult __stdcall EvictManagedResources() = 0;      // 5
     virtual D3DHResult __stdcall GetDirect3D(void **) = 0;         // 6
-    virtual D3DHResult __stdcall GetDeviceCaps(void *) = 0;        // 7
+    virtual D3DHResult __stdcall GetDeviceCaps(D3DDeviceCaps *) = 0; // 7
     virtual D3DHResult __stdcall GetDisplayMode(unsigned, void *) = 0; // 8
     virtual D3DHResult __stdcall GetCreationParameters(void *) = 0; // 9
     virtual D3DHResult __stdcall SetCursorProperties(unsigned, unsigned, void *) = 0; // 10
@@ -161,9 +163,14 @@ struct D3DPresentParameters38 {
     unsigned presentation_interval;
 };
 
-struct D3DCaps130 {
-    unsigned char bytes_000[0x130];
+// GetDeviceCaps writes the whole D3DCAPS9; only TextureCaps is read here.
+struct D3DDeviceCaps {
+    unsigned char caps_prefix[0x3c];
+    unsigned texture_caps;
+    unsigned char caps_suffix[0xf0];
 };
+
+enum { D3DTextureCapsSquareOnly = 0x20 };
 
 struct DeviceResetListener;
 
@@ -175,7 +182,7 @@ struct D3DBackend {
     D3DUnknown *direct3d;
     D3DDevice9 *device_020;
     D3DSwapChain9 *swap_chain;
-    D3DCaps130 caps_028;
+    D3DDeviceCaps caps;
     D3DPresentParameters38 presentation;
     D3DDisplayMode16 display_mode;
     long saved_window_style;
@@ -197,8 +204,9 @@ typedef char D3DPresentParameters_size_must_be_0x38[
     sizeof(D3DPresentParameters38) == 0x38 ? 1 : -1];
 typedef char D3DDisplayMode_size_must_be_0x10[
     sizeof(D3DDisplayMode16) == 0x10 ? 1 : -1];
-typedef char D3DCaps_size_must_be_0x130[
-    sizeof(D3DCaps130) == 0x130 ? 1 : -1];
+typedef char D3DDeviceCaps_layout[
+    sizeof(D3DDeviceCaps) == 0x130 &&
+    offsetof(D3DDeviceCaps, texture_caps) == 0x3c ? 1 : -1];
 typedef char D3DBackend_direct3d_offset_must_be_0x1c[
     offsetof(D3DBackend, direct3d) == 0x1c ? 1 : -1];
 typedef char D3DBackend_device_offset_must_be_0x20[
@@ -206,7 +214,7 @@ typedef char D3DBackend_device_offset_must_be_0x20[
 typedef char D3DBackend_swap_chain_offset_must_be_0x24[
     offsetof(D3DBackend, swap_chain) == 0x24 ? 1 : -1];
 typedef char D3DBackend_caps_offset_must_be_0x28[
-    offsetof(D3DBackend, caps_028) == 0x28 ? 1 : -1];
+    offsetof(D3DBackend, caps) == 0x28 ? 1 : -1];
 typedef char D3DBackend_presentation_offset_must_be_0x158[
     offsetof(D3DBackend, presentation) == 0x158 ? 1 : -1];
 typedef char D3DBackend_display_mode_offset_must_be_0x190[

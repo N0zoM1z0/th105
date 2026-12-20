@@ -32,10 +32,10 @@ window, actor state, and story-result presentation. The three result rows
 carry damage, timeout, and spell-eligibility adjustments from round
 resolution. See the [result evidence](SEMANTIC_HISTORY.md#story-results-carry-three-ranks-from-battle-to-presentation).
 
-`CBitmapData` and `BitmapSource` now distinguish visible dimensions, row
-stride in pixels, and the RLE byte count. Next, recover the D3D9 `TextureCaps`
-field used by bitmap, DDS, and text texture creation. Its square-only bit is
-`0x20`; preserve each caller's observed byte or dword load.
+Bitmap, DDS, and text texture creation use the typed D3D9 `TextureCaps`
+member and its square-only bit. The three loads retain their original
+widths. Next, recover the render-state cache's depth, cull, alpha, and
+stencil protocols from the D3D9 setters and the auxiliary sprite pass.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

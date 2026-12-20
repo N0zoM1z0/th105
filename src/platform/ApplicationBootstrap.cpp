@@ -207,8 +207,8 @@ static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
         MessageBoxA(0, graphics_device_error, graphics_error_title, 0);
         return false;
     }
-    memset(&g_d3d_backend.caps_028, 0, sizeof(g_d3d_backend.caps_028));
-    g_d3d_backend.device_020->GetDeviceCaps(&g_d3d_backend.caps_028);
+    memset(&g_d3d_backend.caps, 0, sizeof(g_d3d_backend.caps));
+    g_d3d_backend.device_020->GetDeviceCaps(&g_d3d_backend.caps);
     g_d3d_backend.device_020->GetSwapChain(0, reinterpret_cast<void **>(&g_d3d_backend.swap_chain));
     g_d3d_backend.device_020->Clear(0, 0, 3, 0, 1.0f, 0);
     return true;

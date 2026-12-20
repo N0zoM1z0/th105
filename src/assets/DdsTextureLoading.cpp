@@ -22,7 +22,7 @@ static inline long create_file_texture_with_caps(
     unsigned levels, unsigned format, DdsTexture9 **texture, unsigned caps)
 {
     unsigned width = input_width, height = input_height;
-    if (caps & 0x20) {
+    if (caps & D3DTextureCapsSquareOnly) {
         if (width<height) width=height;
         else height=width;
     }
@@ -35,7 +35,7 @@ static inline long create_file_texture_with_caps(
 static long __stdcall create_file_texture(unsigned width,unsigned height,unsigned levels,unsigned format,DdsTexture9 **texture)
 {
     return create_file_texture_with_caps(width,height,levels,format,texture,
-        g_d3d_backend.caps_028.bytes_000[0x3c]);
+        static_cast<unsigned char>(g_d3d_backend.caps.texture_caps));
 }
 
 long __stdcall load_dds_texture(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out)

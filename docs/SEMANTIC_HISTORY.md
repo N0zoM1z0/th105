@@ -4399,3 +4399,17 @@ configured loader cleanup regions. The separate compiler-generated deleting
 wrapper matched too. A bounded replay of the original and linked uploader
 matched all eight raw/RLE format cases, including output pixels, row
 padding and the private calling convention.
+
+### Texture creation uses D3D9 TextureCaps
+
+Graphics bootstrap (`0x0041499F`) clears the 304-byte record at backend
+`+0x28` and passes it to `IDirect3DDevice9::GetDeviceCaps`. The SDK
+`D3DCAPS9` layout identifies its dword at `+0x3C` as `TextureCaps` and bit
+`0x20` as `D3DPTEXTURECAPS_SQUAREONLY`. The original tests the low byte in
+DDS (`0x00409020`) and text (`0x004097A9`) creation; bitmap creation loads
+and masks the full dword (`0x00409377`). All three make a square allocation
+from the larger dimension when that bit is set. The backend now exposes
+that dword on the typed capability record; the unchecked portions of the
+record remain opaque. Nine affected units matched 40 functions, including
+the complete graphics initializer, bitmap/DDS loader cleanup, and text
+texture wrapper and backend.

@@ -49,8 +49,7 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
     unsigned *width_out, unsigned *height_out)
 {
     __declspec(align(8)) unsigned height = requested_height;
-    // Target tests the backend caps byte at +0x64 before either lock.
-    if (g_d3d_backend.caps_028.bytes_000[0x3c] & 0x20) {
+    if (static_cast<unsigned char>(g_d3d_backend.caps.texture_caps) & D3DTextureCapsSquareOnly) {
         if (width < height)
             width = height;
         else
