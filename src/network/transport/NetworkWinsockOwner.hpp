@@ -48,7 +48,7 @@ public:
     int status();
 
 private:
-    NetworkPeerIndex0C::iterator find_peer(const NetworkPeerAddress16 &address);
+    NetworkPeerIndex0C::iterator find_peer(const NetworkReceiveAddress16 &address);
 
 public:
     BattleThreadHandle worker_05c;
@@ -62,14 +62,16 @@ public:
     INetworkUDPEventProc *callback;
     CriticalSectionWrapper callback_lock;
     unsigned char reserved_0a0[0x20];
-    NetworkPeerAddress16 primary_endpoint;
-    unsigned char reserved_0d0[0x10];
+    NetworkReceiveAddress16 primary_endpoint;
+    unsigned char reserved_0d0[4];
+    unsigned int primary_missed_probes;
+    unsigned char reserved_0d8[8];
     CriticalSectionWrapper endpoint_lock;
     NetworkPeerIndex0C peer_index;
     std::vector<NetworkPeerRecord20> records;
     unsigned int active_count;
     // A watcher relays to at most this many peers.
-    int peer_limit;
+    unsigned int peer_limit;
     CriticalSectionWrapper peer_lock;
     BattleThreadHandle worker_13c;
     int connection_state;
@@ -91,10 +93,12 @@ typedef char NetworkUdpTransportLayout[
     offsetof(CNetworkUDP, callback) == 0x080 &&
     offsetof(CNetworkUDP, callback_lock) == 0x084 &&
     offsetof(CNetworkUDP, primary_endpoint) == 0x0c0 &&
+    offsetof(CNetworkUDP, primary_missed_probes) == 0x0d4 &&
     offsetof(CNetworkUDP, endpoint_lock) == 0x0e0 &&
     offsetof(CNetworkUDP, peer_index) == 0x0fc &&
     offsetof(CNetworkUDP, records) == 0x108 &&
     offsetof(CNetworkUDP, active_count) == 0x118 &&
+    offsetof(CNetworkUDP, peer_limit) == 0x11c &&
     offsetof(CNetworkUDP, peer_lock) == 0x120 &&
     offsetof(CNetworkUDP, worker_13c) == 0x13c &&
     offsetof(CNetworkUDP, connection_state) == 0x144 &&

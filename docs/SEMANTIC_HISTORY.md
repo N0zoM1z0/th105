@@ -3234,3 +3234,31 @@ vtable audits pass. The rebuilt host and hash-verified original client
 joined and played a localhost match in separate Wine prefixes. Both showed
 the same five-hit, 1,426-damage combo and exited normally. Comparison logs
 and match screenshots are under `build/semantic/udp-sender/`.
+
+### UDP probe and acceptance — 2026-12-20
+
+The service worker (`0x00416F40`) now reads the owner's real peer vector and
+primary endpoint. Its report adds the advertised capacities at peer+0x1C
+to the available direct slots. These capacities come from the receive
+loop's probe report path. The worker increments each peer's missed-probe
+counter under the peer lock; the primary endpoint has a separate counter
+at owner+0xD4 under the endpoint lock.
+
+Acceptance (`0x00415AB0`) sets the primary endpoint, resets that counter,
+and calls the listener before publishing the connected state. The receive
+loop and accept handler now use the same packed 12-byte header, with the
+payload length at +8. Peer lookup and acceptance share the transport's
+16-byte socket address type. This removes the probe and accept receiver
+views without changing the linked caller's private register convention.
+
+The 692-byte probe worker and the complete receive unit replay exact,
+including the 1,480-byte receive dispatch envelope and the acceptance
+cleanup code and metadata. The affected replay passed 63 exact units (142
+functions); all 6,781 compared native bodies remained identical, and the
+binding, vtable and position-independence audits passed.
+
+The rebuilt host and original client accepted the connection and played a
+localhost match through multiple probe intervals. The independently sampled
+battle traces agreed on all 1,015 common frames (52,780 values). Both games
+exited and released their sockets. Logs, traces, and screenshots are in
+`build/semantic/udp-liveness/`.

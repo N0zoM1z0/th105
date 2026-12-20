@@ -1,6 +1,7 @@
 #include "network/transport/NetworkReceiveAddress.hpp"
 #include "network/transport/NetworkReceiveLock.hpp"
 #include "network/transport/NetworkUdpPacketPool.hpp"
+#include "network/transport/NetworkWinsockAccept.hpp"
 #include "network/transport/NetworkWinsockOwner.hpp"
 #include "network/transport/NetworkWinsockReceiveView.hpp"
 #include <map>
@@ -40,11 +41,6 @@ struct NetworkReceiveRequest18 {
     unsigned short size_14;
     unsigned char unreviewed_16[2];
 };
-struct NetworkReceiveAccept0C {
-    unsigned char unreviewed_00[8];
-    unsigned short size_08;
-    unsigned char unreviewed_0a[2];
-};
 #pragma pack(pop)
 
 typedef char ReceiveOwnerSize[sizeof(NetworkWinsockReceiveView) == 0x15c ? 1 : -1];
@@ -52,11 +48,6 @@ typedef char ReceiveRequestOffset[offsetof(NetworkWinsockReceiveView, request_da
 typedef char ReceiveConnectionOffset[offsetof(NetworkWinsockReceiveView, connection_endpoint) == 0xa0 ? 1 : -1];
 typedef char ReceiveWorkerOffset[offsetof(NetworkWinsockReceiveView, connection_worker) == 0x13c ? 1 : -1];
 
-struct NetworkAcceptAddress16;
-struct NetworkUdpAcceptView;
-struct NetworkAcceptPacketHeader0C;
-void __stdcall network_udp_accept(NetworkUdpAcceptView *owner,
-    const NetworkAcceptAddress16 *sender, const NetworkAcceptPacketHeader0C *packet);
 static NetworkReceivePeerMap::iterator __stdcall find_receive_peer(
     NetworkWinsockReceiveView *owner, const NetworkReceiveAddress16 &sender)
 {
@@ -394,11 +385,10 @@ void NetworkWinsockReceiveView::receive_loop()
             break;
         }
         case 6: {
-            const NetworkReceiveAccept0C *accepted = reinterpret_cast<const NetworkReceiveAccept0C *>(payload);
-            if (size == accepted->size_08 + 12)
-                network_udp_accept(reinterpret_cast<NetworkUdpAcceptView *>(this),
-                    reinterpret_cast<const NetworkAcceptAddress16 *>(&sender),
-                    reinterpret_cast<const NetworkAcceptPacketHeader0C *>(payload));
+            const NetworkAcceptPacketHeader0C *accepted =
+                reinterpret_cast<const NetworkAcceptPacketHeader0C *>(payload);
+            if (size == accepted->payload_size + 12)
+                network_udp_accept(reinterpret_cast<CNetworkUDP *>(this), &sender, accepted);
             break;
         }
         case 7:
