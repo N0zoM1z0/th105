@@ -4,14 +4,14 @@ namespace th105 {
 
 ScenarioTextEntryDC::ScenarioTextEntryDC() throw()
 {
-    value_0cc = 30;
-    value_0c0 = 400;
+    slide_out_frames = 30;
+    slide_distance = 400;
     value_0c4 = 0;
-    value_0c8 = 0;
-    flag_0d9 = 0;
-    flag_0d6 = 0;
-    flag_0d7 = 0;
-    flag_0d8 = 0;
+    unfocused_offset = 0;
+    visible = 0;
+    show_requested = 0;
+    focused = 0;
+    system_command_pending = 0;
     resource_handle = 0;
 }
 

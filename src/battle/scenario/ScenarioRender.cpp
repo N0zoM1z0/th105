@@ -29,16 +29,16 @@ void CScenarioData::render()
         render_it->sprite_004.render(0.0f, 0.0f);
 
     std::map<std::string, ScenarioTextEntryDC>::iterator it;
-    for (it = text_entries.begin(); it != text_entries.end(); ++it) {
+    for (it = actors.begin(); it != actors.end(); ++it) {
         if (it->second.resource_handle != 0) {
-            if (it->second.flag_0d7 == 0)
+            if (it->second.focused == 0)
                 it->second.render_dynamic();
         }
     }
 
-    for (it = text_entries.begin(); it != text_entries.end(); ++it) {
+    for (it = actors.begin(); it != actors.end(); ++it) {
         if (it->second.resource_handle != 0) {
-            if (it->second.flag_0d7 != 0)
+            if (it->second.focused != 0)
                 it->second.render_dynamic();
         }
     }

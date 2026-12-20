@@ -36,7 +36,7 @@ void CScenarioData::set_effect_color_bytes(
 
 void CScenarioData::clear_runtime()
 {
-    text_entries.clear();
+    actors.clear();
     system_effects.release_all_tracked_objects();
     script.clear_commands();
 }
@@ -48,17 +48,17 @@ namespace th105 {
 void CScenarioData::reset_runtime_state()
 {
     std::map<std::string, ScenarioTextEntryDC>::iterator it =
-        text_entries.begin();
-    while (it != text_entries.end()) {
+        actors.begin();
+    while (it != actors.end()) {
         ScenarioTextEntryDC &entry = it->second;
-        entry.value_0cc = 30;
-        entry.value_0c0 = 400;
+        entry.slide_out_frames = 30;
+        entry.slide_distance = 400;
         entry.value_0c4 = 0;
-        entry.value_0c8 = 0;
-        entry.flag_0d9 = 0;
-        entry.flag_0d6 = 0;
-        entry.flag_0d7 = 0;
-        entry.flag_0d8 = 0;
+        entry.unfocused_offset = 0;
+        entry.visible = 0;
+        entry.show_requested = 0;
+        entry.focused = 0;
+        entry.system_command_pending = 0;
         ++it;
     }
 
@@ -90,20 +90,20 @@ float __cdecl lookup_orientation_cosine(int angle);
 
 void ScenarioTextEntryDC::render_dynamic()
 {
-    if (flag_0d9 == 0)
+    if (visible == 0)
         return;
 
-    if (flag_0d7)
+    if (focused)
         sprite_004.set_color(0xffffffffu);
     else
         sprite_004.set_color(0x80ffffffu);
 
     sprite_004.render(
         static_cast<float>(
-            static_cast<double>(value_0b8) -
-            ((1.0 - lookup_orientation_cosine(3 * value_0cc)) *
-                 value_0c0 + value_0c8) * flag_0d5),
-        static_cast<float>(value_0c4 + value_0bc + value_0c8));
+            static_cast<double>(base_x) -
+            ((1.0 - lookup_orientation_cosine(3 * slide_out_frames)) *
+                 slide_distance + unfocused_offset) * facing),
+        static_cast<float>(value_0c4 + base_y + unfocused_offset));
 }
 
 } // namespace th105
@@ -113,23 +113,23 @@ namespace th105 {
 
 int ScenarioTextEntryDC::update_dynamic_state()
 {
-    if (flag_0d6) {
-        if (value_0cc > 0)
-            --value_0cc;
-        flag_0d9 = 1;
-    } else if (value_0cc < 30) {
-        ++value_0cc;
-        if (value_0cc >= 30)
-            flag_0d9 = 0;
+    if (show_requested) {
+        if (slide_out_frames > 0)
+            --slide_out_frames;
+        visible = 1;
+    } else if (slide_out_frames < 30) {
+        ++slide_out_frames;
+        if (slide_out_frames >= 30)
+            visible = 0;
     }
 
-    if (flag_0d7) {
-        if (value_0c8 > 0)
-            value_0c8 -= 2;
-    } else if (value_0c8 < 20) {
-        value_0c8 += 2;
+    if (focused) {
+        if (unfocused_offset > 0)
+            unfocused_offset -= 2;
+    } else if (unfocused_offset < 20) {
+        unfocused_offset += 2;
     }
-    return value_0c8;
+    return unfocused_offset;
 }
 
 } // namespace th105

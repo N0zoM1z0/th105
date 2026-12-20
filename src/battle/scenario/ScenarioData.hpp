@@ -85,10 +85,17 @@ typedef char ScenarioRenderEntry9C_size_must_be_0x9c[
 struct ScenarioTextEntryDC {
     DesignTextureHandle resource_handle;
     CSprite sprite_004;
-    std::string text_098;
-    unsigned char flag_0b4, flag_0b5, flag_0b6, flag_0b7;
-    int value_0b8, value_0bc, value_0c0, value_0c4, value_0c8, value_0cc, value_0d0;
-    signed char flag_0d4, flag_0d5, flag_0d6, flag_0d7, flag_0d8, flag_0d9;
+    std::string character_directory;
+    unsigned char flag_0b4;
+    unsigned char dialogue_red, dialogue_green, dialogue_blue;
+    int base_x, base_y;
+    int slide_distance;
+    int value_0c4;
+    int unfocused_offset;
+    int slide_out_frames;
+    int pending_system_command;
+    signed char fighter_slot, facing;
+    signed char show_requested, focused, system_command_pending, visible;
 
     ScenarioTextEntryDC() throw();
     ~ScenarioTextEntryDC();
@@ -98,6 +105,18 @@ struct ScenarioTextEntryDC {
 
 typedef char ScenarioTextEntryDC_size_must_be_0xdc[
     sizeof(ScenarioTextEntryDC) == 0xdc ? 1 : -1];
+typedef char ScenarioTextEntryDC_portrait_offsets[
+    offsetof(ScenarioTextEntryDC, character_directory) == 0x98 &&
+    offsetof(ScenarioTextEntryDC, dialogue_red) == 0xb5 &&
+    offsetof(ScenarioTextEntryDC, base_x) == 0xb8 &&
+    offsetof(ScenarioTextEntryDC, slide_distance) == 0xc0 &&
+    offsetof(ScenarioTextEntryDC, unfocused_offset) == 0xc8 &&
+    offsetof(ScenarioTextEntryDC, slide_out_frames) == 0xcc &&
+    offsetof(ScenarioTextEntryDC, visible) == 0xd9 ? 1 : -1];
+typedef char ScenarioTextEntryDC_command_offsets[
+    offsetof(ScenarioTextEntryDC, pending_system_command) == 0xd0 &&
+    offsetof(ScenarioTextEntryDC, fighter_slot) == 0xd4 &&
+    offsetof(ScenarioTextEntryDC, system_command_pending) == 0xd8 ? 1 : -1];
 
 class CScenarioData : public ::Environment {
 public:
@@ -117,7 +136,7 @@ public:
     TextFontConfig128 dialogue_font_config;
     int dialogue_window_half_height;
     int dialogue_window_argb;
-    std::map<std::string, ScenarioTextEntryDC> text_entries;
+    std::map<std::string, ScenarioTextEntryDC> actors;
     std::list<ScenarioRenderEntry9C> render_entries_338;
     std::list<ScenarioRenderEntry9C> render_entries_344;
     std::list<ScenarioRenderEntry9C> dialogue_text_layers;
@@ -145,8 +164,8 @@ public:
     void trim_render_entries_and_begin_fade();
     void rebuild_text(std::string *text);
     void update_list(std::list<ScenarioRenderEntry9C> *entries);
-    void install_character(std::string name, std::string text, int slot,
-                           int x, int y, unsigned char red,
+    void install_character(std::string actor_key, std::string character_directory,
+                           int slot, int x, int y, unsigned char red,
                            unsigned char green, unsigned char blue);
 };
 
@@ -174,7 +193,7 @@ typedef char CScenarioData_script_control_offsets[
     offsetof(CScenarioData, script_sleep_frames) == 0x518 &&
     offsetof(CScenarioData, advance_delay_frames) == 0x51c ? 1 : -1];
 typedef char CScenarioData_map_offset_must_be_0x32c[
-    offsetof(CScenarioData, text_entries) == 0x32c ? 1 : -1];
+    offsetof(CScenarioData, actors) == 0x32c ? 1 : -1];
 typedef char CScenarioData_script_offset_must_be_0x35c[
     offsetof(CScenarioData, script) == 0x35c ? 1 : -1];
 typedef char CScenarioData_result_offset_must_be_0x390[

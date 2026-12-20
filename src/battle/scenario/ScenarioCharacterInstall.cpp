@@ -3,35 +3,35 @@
 
 namespace th105 {
 void CScenarioData::install_character(
-    std::string name, std::string text, int slot, int x, int y,
-    unsigned char red, unsigned char green, unsigned char blue)
+    std::string actor_key, std::string character_directory,
+    int slot, int x, int y, unsigned char red, unsigned char green, unsigned char blue)
 {
     CScenarioData &s = *this;
-    const signed char side = static_cast<signed char>(slot);
+    const signed char fighter_slot = static_cast<signed char>(slot);
     ScenarioTextEntryDC entry;
-    entry.text_098 = text;
-    entry.flag_0d4 = side;
-    if (side > 0) {
+    entry.character_directory = character_directory;
+    entry.fighter_slot = fighter_slot;
+    if (fighter_slot > 0) {
         entry.sprite_004.scale_x = -1.0f;
         entry.sprite_004.scale_y = 1.0f;
-        entry.flag_0d5 = -1;
-        entry.value_0b8 = 640 - x;
+        entry.facing = -1;
+        entry.base_x = 640 - x;
     } else {
-        entry.value_0b8 = x;
-        entry.flag_0d5 = 1;
+        entry.base_x = x;
+        entry.facing = 1;
     }
-    entry.value_0bc = 480 + y;
-    entry.flag_0b5 = red;
-    entry.flag_0b6 = green;
-    entry.flag_0b7 = blue;
-    s.text_entries.insert(std::pair<std::string, ScenarioTextEntryDC>(name, entry));
+    entry.base_y = 480 + y;
+    entry.dialogue_red = red;
+    entry.dialogue_green = green;
+    entry.dialogue_blue = blue;
+    s.actors.insert(std::pair<std::string, ScenarioTextEntryDC>(actor_key, entry));
     TextFontConfig128 *config = &s.dialogue_font_config;
     config->colors[0] = 0xff;
     config->colors[2] = 0xff;
     config->colors[4] = 0xff;
-    config->colors[1] = entry.flag_0b5;
-    config->colors[3] = entry.flag_0b6;
-    config->colors[5] = entry.flag_0b7;
+    config->colors[1] = entry.dialogue_red;
+    config->colors[3] = entry.dialogue_green;
+    config->colors[5] = entry.dialogue_blue;
     s.dialogue_font.configure(config);
 }
 } // namespace th105

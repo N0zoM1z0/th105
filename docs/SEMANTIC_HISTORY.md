@@ -4330,3 +4330,23 @@ loader, and timeline update matched their complete 6,216-, 1,676-, and
 848-byte envelopes. The timeline update's 11-entry table is now in its
 unit's comparison contract. Timeline entry construction and the applicable
 scenario, ending, constructor and loader cleanup also matched.
+
+### Scenario actors carry portrait state and fighter commands
+
+Character install (`0x00456EB0`) indexes the actor by its script key and
+keeps the character directory separately at `+0x98`. `Face` uses the latter
+for the `stand/` texture and publishes the RGB bytes at `+0xB5`. The signed
+fighter slot at `+0xD4` supplies the battle-side lookup; the adjacent facing
+sign mirrors the portrait. `Action` stores the command at `+0xD0` and keeps
+retrying while the fighter returns a nonzero pending result.
+
+`render_dynamic` (`0x00454DA0`) slides the portrait horizontally by the
+facing-signed cosine offset from its base position. The request at `+0xD6`
+controls the 0–30 slide count, and `+0xD9` stays visible until the slide-out
+finishes. Focus at `+0xD7` selects full alpha and brings the horizontal and
+vertical focus offset down to zero. `+0xC4` contributes to Y but is only
+observed being cleared, so it keeps its provisional name.
+
+Ten affected units matched 15 functions, including the full command
+switch and the actor constructor, destructor, and story-page loader. The
+applicable scenario and actor cleanup and unwind data matched.

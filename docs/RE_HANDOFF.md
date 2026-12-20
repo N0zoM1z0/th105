@@ -40,8 +40,9 @@ uses `TextFontOwner194` directly. `CScenarioData` now owns the same
 `+0x68`. The dialogue window ramp, markup pages, speaker key and texture
 layers are now named across update and render. The ending's `StaffRoll`
 request and timeline `Notify` now expose how the script waits and resumes.
-Next, name the portrait entry's placement, focus, and pending fighter action
-from `Face`, `Action`, and the two dynamic portrait methods.
+The scenario actor map now distinguishes portrait placement and focus from
+pending fighter commands. Next, trace the separate `Background`, `Cg`, and
+result resource layers before naming their remaining state.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 
