@@ -14,12 +14,12 @@ unsigned char __cdecl get_stage_for_character(int character_key);
 unsigned char __cdecl get_bgm_for_character(int character_key);
 unsigned char __cdecl start_async_engine_scene_load(int scene);
 
-void CBattleManagerArcade::finalize_arcade_round()
+void CBattleManagerArcade::preload_next_opponent()
 {
-    if (opponent_progress_5b4().opponents_00.empty())
+    if (arcade_progress.pending_opponents.empty())
         return;
 
-    const int character = opponent_progress_5b4().opponents_00.front();
+    const int character = arcade_progress.pending_opponents.front();
     MatchSetup *setup = get_match_setup();
     setup->sides[1].character_key_00 = character;
     if (setup->sides[0].character_key_00 == character)
@@ -35,7 +35,7 @@ void CBattleManagerArcade::finalize_arcade_round()
             setup->stage = get_stage_for_character(character);
         setup->bgm_id = get_bgm_for_character(character);
     } else {
-        switch (opponent_progress_5b4().round) {
+        switch (arcade_progress.match_number) {
         case 0:
         case 1:
             setup->stage = 0;
@@ -89,8 +89,7 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
         }
     }
 
-    std::list<int> &opponents = *reinterpret_cast<std::list<int> *>(
-        reinterpret_cast<unsigned char *>(this) + 0x5b4);
+    std::list<int> &opponents = arcade_progress.pending_opponents;
     opponents.clear();
 
     for (int count = 0; count < 7; ++count) {
@@ -129,9 +128,8 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
         }
     }
 
-    *reinterpret_cast<unsigned *>(
-        reinterpret_cast<unsigned char *>(this) + 0x5c0) = 1;
-    fade_transition_pending_5c4() = 0;
+    arcade_progress.match_number = 1;
+    arcade_progress.opponent_swap_pending = 0;
     g_card_reward_rolls = 0;
     CBattleManager::prepare_battle_setup(setup);
 }

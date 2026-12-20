@@ -22,8 +22,7 @@ void CBattleManager::begin_win_quote()
             int winner_key = fighters[i]->attack_state.opponent->character_key_330;
             loser_key = fighters[i]->character_key_330;
             wsprintfA(path, "data/scenario/%s/win.txt", character_key_to_name(winner_key));
-            CScenarioData *scenario = reinterpret_cast<CScenarioData *>(
-                reinterpret_cast<unsigned char *>(this) + 0x8c);
+            CScenarioData *scenario = &win_quote_scenario;
             scenario->configure(get_combined_menu_input());
             scenario->load_story_page(path);
             scenario->install_character("win", character_key_to_name(winner_key),
@@ -48,12 +47,10 @@ void CBattleManager::begin_win_quote()
         }
         for (int count = 0; count < 128; ++count) {
             wsprintfA(label, formats[group], count);
-            if (!reinterpret_cast<CScenarioData *>(
-                    reinterpret_cast<unsigned char *>(this)+0x8c)->select_label(label)) {
+            if (!win_quote_scenario.select_label(label)) {
                 if (count != 0) {
                     wsprintfA(label, formats[group], selector_random_roll(count));
-                    reinterpret_cast<CScenarioData *>(
-                        reinterpret_cast<unsigned char *>(this)+0x8c)->select_label(label);
+                    win_quote_scenario.select_label(label);
                     return;
                 }
                 break;

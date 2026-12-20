@@ -19,13 +19,7 @@ extern "C" void __cdecl load_bgm_source(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
 
-namespace {
-
-
-} // namespace
-
-
-void CBattleManagerArcade::prepare_arcade_transition()
+void CBattleManagerArcade::start_next_opponent()
 {
     char path[260];
     MatchSetup *setup = get_match_setup();
@@ -37,28 +31,26 @@ void CBattleManagerArcade::prepare_arcade_transition()
 
     g_fighter_phase_context->begin_slot(1);
     g_fighter_phase_context->swap_slots(1, 2);
-    *reinterpret_cast<unsigned char *>(
-        reinterpret_cast<unsigned char *>(this) + 0x5b0) = 0;
+    round_intro_index = 0;
     initialize_fighter_pair();
-    ++*reinterpret_cast<unsigned *>(
-        reinterpret_cast<unsigned char *>(this) + 0x5c0);
+    ++arcade_progress.match_number;
 
-    std::list<int> &list = progress_5b4.opponents_00;
+    std::list<int> &list = arcade_progress.pending_opponents;
     list.erase(list.begin());
 }
 
 int CBattleManagerArcade::run_info_phase_pipeline()
 {
-    ArcadeOpponentProgress &progress = opponent_progress_5b4();
-    if (progress.fade_pending != 0) {
+    ArcadeOpponentProgress &progress = arcade_progress;
+    if (progress.opponent_swap_pending != 0) {
         if (static_cast<unsigned char>(is_scene_fade_in_progress()) != 0)
             return 0;
         if (get_async_scene_load_request() != 0)
             return 0;
 
-        prepare_arcade_transition();
+        start_next_opponent();
         start_scene_fade_out(0xff000000u, 60);
-        progress.fade_pending = 0;
+        progress.opponent_swap_pending = 0;
         return 0;
     }
 
@@ -69,12 +61,12 @@ int CBattleManagerArcade::run_info_phase_pipeline()
         g_info_manager->slide_progress += 1;
     }
 
-    if (phase_object.update() <= 0) {
-        if (!progress.opponents_00.empty() &&
+    if (win_quote_scenario.update() <= 0) {
+        if (!progress.pending_opponents.empty() &&
             fighters[0]->lost_match == 0) {
             fade_bgm(1000, 0);
             start_scene_fade_in(0xff000000u, 60);
-            progress.fade_pending = 1;
+            progress.opponent_swap_pending = 1;
         } else {
             enter_battle_phase(6);
         }

@@ -7,18 +7,18 @@ void CBattleManagerArcade::advance_round_resolution()
         if (fighters[1]->defeated != 0) {
             fighters[1]->round_marks = 1;
             fighters[0]->round_marks = 1;
-            transition = 2;
+            round_intro_index = 2;
             enter_battle_phase(3);
             return;
         }
         ++fighters[1]->round_marks;
         if (fighters[1]->round_marks == 2) {
             fighters[0]->lost_match = 1;
-            transition = 2;
+            round_intro_index = 2;
             enter_battle_phase(4);
             return;
         }
-        ++transition;
+        ++round_intro_index;
         enter_battle_phase(3);
         return;
     }
@@ -26,11 +26,11 @@ void CBattleManagerArcade::advance_round_resolution()
         ++fighters[0]->round_marks;
         if (fighters[0]->round_marks == 2) {
             fighters[1]->lost_match = 1;
-            transition = 2;
+            round_intro_index = 2;
             enter_battle_phase(4);
             return;
         }
-        ++transition;
+        ++round_intro_index;
         enter_battle_phase(3);
     }
 }

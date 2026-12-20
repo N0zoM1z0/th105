@@ -17,7 +17,7 @@ void CBattleManagerArcade::enter_battle_phase(int phase)
     case 4:
         g_info_manager->publish_transition_effect(17);
         if (fighters[1]->lost_match != 0) {
-            finalize_arcade_round();
+            preload_next_opponent();
             if (fighters[1]->round_marks != 0)
                 g_card_reward_rolls += 1;
             else

@@ -5464,7 +5464,7 @@ notes = "TH105 1.06a CBattleManagerArcade transition TU. Natural /GS source repr
 
 [[units.cross-v106a-battle-manager-arcade-info.functions]]
 address = "0x00473050"
-symbol_base = "prepare_arcade_transition"
+symbol_base = "start_next_opponent"
 rel32_targets = [
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
   "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
@@ -5490,7 +5490,7 @@ symbol_base = "run_info_phase_pipeline"
 rel32_targets = [
   "?is_scene_fade_in_progress@th105@@YAHXZ=0x0043B2C0",
   "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
-  "?prepare_arcade_transition@CBattleManagerArcade@th105@@QAEXXZ=0x00473050",
+  "?start_next_opponent@CBattleManagerArcade@th105@@QAEXXZ=0x00473050",
   "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
   "?clear_fighter_input@th105@@YIXPAUCBattleManagerBase@1@@Z=0x0046B080",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
@@ -9011,6 +9011,14 @@ dir32_targets = [
   "__real@43c80000=_cbattle_manager_transition_position",
 ]
 
+[units.cross-v106a-battle-manager-transition.functions.switch_payload]
+size = 424
+sha256 = "145266597330279d33b592ae83b0d9c3f8ca193de5cb05cb6133c6d8394b5d6b"
+alignment_hex = "8d4900"
+table_offset = 400
+table_entries = 6
+jump_offset = 60
+
 [units.cross-v106a-character-object-ex-lifetimes]
 kind = "probe"
 source = "src/characters/CharacterObjectExDestructors.cpp"
@@ -11812,7 +11820,7 @@ source = "src/battle/BattleManagerArcadeSetup.cpp"
 object = "build/match-units/CrossV106a_BattleManagerArcadeSetup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CBattleManagerArcade vtable slot +0x04 owns the 842-byte prepare_battle_setup override. Natural checked deque<int>/list<int> source recovers the seven-opponent roster, ScoreData-gated extra characters, PlayerSlot payload setup, stage/BGM selection, round reset and exact base-setup tail. The same TU reproduces finalize_arcade_round exactly, including its nine-entry switch payload."
+notes = "Current CBattleManagerArcade vtable slot +0x04 owns the 842-byte prepare_battle_setup override. Natural checked deque<int>/list<int> source recovers the seven-opponent roster, ScoreData-gated extra characters, PlayerSlot payload setup, stage/BGM selection, round reset and exact base-setup tail. The same TU reproduces preload_next_opponent exactly, including its nine-entry switch payload."
 
 [[units.cross-v106a-battle-manager-arcade-setup-override.functions]]
 address = "0x00473520"
@@ -11841,7 +11849,7 @@ dir32_targets = [
 
 [[units.cross-v106a-battle-manager-arcade-setup-override.functions]]
 address = "0x00473110"
-symbol_base = "?finalize_arcade_round@CBattleManagerArcade@th105@@QAEXXZ"
+symbol_base = "?preload_next_opponent@CBattleManagerArcade@th105@@QAEXXZ"
 switch_payload = { size = 308, sha256 = "542109dc6344a7a76c4feb44ae352e3001af5ccd867f7d5c7256eeda81ce2b46", alignment_hex = "8bff", table_offset = 272, table_entries = 9, jump_offset = 162 }
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
@@ -11872,7 +11880,7 @@ rel32_targets = [
   "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?publish_transition_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H@Z=0x0046EA10",
-  "?finalize_arcade_round@CBattleManagerArcade@th105@@QAEXXZ=0x00473110",
+  "?preload_next_opponent@CBattleManagerArcade@th105@@QAEXXZ=0x00473110",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [

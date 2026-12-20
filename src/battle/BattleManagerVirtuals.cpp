@@ -20,7 +20,7 @@ void CBattleManager::advance_round_resolution()
         if (second->defeated != 0) {
             ++first->round_marks;
             ++fighters[1]->round_marks;
-            transition_state_5b0() = 2;
+            round_intro_index = 2;
 
             second = fighters[1];
             first = fighters[0];
@@ -41,11 +41,11 @@ void CBattleManager::advance_round_resolution()
         ++second->round_marks;
         if (fighters[1]->round_marks == 2) {
             fighters[0]->lost_match = 1;
-            transition_state_5b0() = 2;
+            round_intro_index = 2;
             enter_battle_phase(4);
             return;
         }
-        ++transition_state_5b0();
+        ++round_intro_index;
         enter_battle_phase(3);
         return;
     }
@@ -54,11 +54,11 @@ void CBattleManager::advance_round_resolution()
         ++first->round_marks;
         if (fighters[0]->round_marks == 2) {
             fighters[1]->lost_match = 1;
-            transition_state_5b0() = 2;
+            round_intro_index = 2;
             enter_battle_phase(4);
             return;
         }
-        ++transition_state_5b0();
+        ++round_intro_index;
         enter_battle_phase(3);
     }
 }
@@ -78,7 +78,7 @@ void CBattleManager::render_battle()
 {
     CBattleManagerBase::render_battle();
     if (battle_phase == 5 || battle_phase == 6)
-        phase_object.render();
+        win_quote_scenario.render();
 }
 
 int CBattleManager::run_pipeline_and_transition()
@@ -167,7 +167,7 @@ int CBattleManager::run_info_phase_pipeline()
     if (g_info_manager->slide_progress < 30) {
         g_info_manager->slide_progress += 1;
     }
-    if (phase_object.update() <= 0)
+    if (win_quote_scenario.update() <= 0)
         enter_battle_phase(6);
     run_fighter_action_phase();
     resolve_fighter_body_collision();

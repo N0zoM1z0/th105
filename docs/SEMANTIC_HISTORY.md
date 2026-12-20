@@ -4900,3 +4900,24 @@ All eleven functions in the three affected units matched, including the
 78-byte lookup. Both native links passed; the relocatable PE changed only
 its timestamp. The target and native checked-tree lookups agreed on both
 negative and positive keys and signed threshold values.
+
+### Arcade progress tracks pending opponents, not rounds within a match
+
+Arcade setup (`0x00473520`) fills the pending-opponent list at `+0x5B4`,
+takes the first opponent and sets `match_number` at `+0x5C0` to one.
+`preload_next_opponent` (`0x00473110`) reads the next entry without removing
+it and uses the match number for the default stage/BGM schedule. Once the
+fade and load finish, `start_next_opponent` (`0x00473050`) swaps the fighter
+slots, resets the base manager's `round_intro_index`, initializes the pair,
+then increments the match number and removes the consumed entry. The intro
+index at `+0x5B0` instead advances within a match and selects a HUD effect.
+The win-quote loader now also uses the real scenario member at `+0x8C`.
+
+Eight affected units matched nineteen functions. The opponent preload and
+normal phase checks cover their full 308-byte and 424-byte switch extents;
+setup, phase-transition and win-quote unwind regions matched another 363
+bytes. Both native links passed. Address placement moved, but normalized
+bodies, affected call/jump targets and both native switch tables agreed.
+Original and native emulation matched six preload cases, including the
+empty queue, mirror palette, stage and BGM selection, and the deck and
+scene requests.

@@ -7,7 +7,7 @@
 namespace th105 {
 
 // The Normal manager owns a scenario at +0x8C. Arcade extends this class
-// after its +0x5B0 transition byte, without changing the common vtable slots.
+// after its +0x5B0 round-intro byte, without changing the common vtable slots.
 struct CBattleManager : CBattleManagerBase {
     CBattleManager();
     virtual void prepare_battle_setup(MatchSetup *setup);
@@ -26,25 +26,17 @@ struct CBattleManager : CBattleManagerBase {
     virtual void update_presentation();
     virtual void update_battle_input();
 
-    CScenarioData phase_object;
-    unsigned char transition;
+    CScenarioData win_quote_scenario;
+    unsigned char round_intro_index;
 
-    // Current call sites preserve ECX=this for these linked helpers even where
-    // the helper body itself does not consume ECX. These are ABI views only;
-    // they do not claim separate source ownership for the target callees.
     void begin_win_quote();
-
-    __forceinline unsigned char &transition_state_5b0()
-    {
-        return transition;
-    }
 };
 
 typedef char BattleManagerSize[sizeof(CBattleManager) == 0x5b4 ? 1 : -1];
-typedef char BattleManagerTransition[offsetof(CBattleManager, transition) == 0x5b0 ? 1 : -1];
+typedef char BattleManagerRoundIntro[offsetof(CBattleManager, round_intro_index) == 0x5b0 ? 1 : -1];
 typedef char CBattleManager_phase_offset_must_be_0x88[
     offsetof(CBattleManager, battle_phase) == 0x88 ? 1 : -1];
 typedef char CBattleManager_phase_object_offset_must_be_0x8c[
-    offsetof(CBattleManager, phase_object) == 0x8c ? 1 : -1];
+    offsetof(CBattleManager, win_quote_scenario) == 0x8c ? 1 : -1];
 
 } // namespace th105

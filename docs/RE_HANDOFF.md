@@ -76,8 +76,11 @@ now refer to real source receivers rather than retired `*View` types.
 Continue checking other legacy signatures against the source and accepted
 symbols. Command gates now use the existing typed PAT action tree; the
 signed word at `PatGroup+0x10` also participates in projectile clashes.
-Next, use `ArcadeOpponentProgress` and the base manager's transition byte
-in arcade setup and round transition instead of raw offset accesses.
+Arcade setup and opponent swaps now use the typed progress fields, and
+round resolution names the base manager's separate intro index. The win
+quote uses the actual scenario member. Next, replace Alice, Aya and Udonge
+object-entry reads of raw owner skill offsets with `Character::skill_levels`.
+Udonge's owner float at `+0x7B4` is a separate producer/consumer trace.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

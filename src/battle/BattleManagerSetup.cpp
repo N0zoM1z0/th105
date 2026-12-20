@@ -39,7 +39,7 @@ void CBattleManager::prepare_battle_setup(MatchSetup *setup)
     g_fighter_phase_context->initialize_slot(0, &setup->sides[0], false);
     g_fighter_phase_context->initialize_slot(1, &setup->sides[1], false);
     initialize_fighter_pair();
-    transition_state_5b0() = 0;
+    round_intro_index = 0;
     g_card_reward_rolls = static_cast<unsigned char>(selector_random_roll(4) + 3);
 }
 
