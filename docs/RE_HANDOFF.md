@@ -47,8 +47,10 @@ separate word and dword formats. The BGM stream now names its start deadline,
 ring refill offsets, gain transitions and deferred handoff. The unused
 `OggDataSource` view is gone. Vorbis, CV3 and RIFF use the same WAVEFORMATEX
 fields while preserving their packed record and aligned storage sizes.
-Next, share the actual DirectSound buffer descriptor between startup and
-the buffer owners, and name its flags and interface lifetimes.
+Startup, normal buffers and spatial buffers now share a typed DirectSound
+descriptor; the secondary COM interface references have separate names.
+Next, trace the BGM and sound-effect master gains and the tokens moving
+between the BGM service's pending, active and retired lists.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

@@ -4578,3 +4578,25 @@ wave readers. Emulated CV3 and 16-/18-byte RIFF formats matched format
 bytes, payload and cleanup, and two mocked Vorbis info results matched the
 mono/stereo PCM fields and padding. Both native links passed; the relocatable
 PE differed only in its COFF timestamp.
+
+### DirectSound buffer owners share one descriptor
+
+`CDSBuffer::initialize` (`0x00418310`), `CDS3DBuffer::initialize`
+(`0x00418180`) and primary startup (`0x00418670`) use the same 36-byte
+SDK descriptor, with the borrowed PCM format pointer at `+0x10` and the
+algorithm GUID at `+0x14`. The normal secondary buffer requests software
+placement; the spatial one requests deferred placement and 3D control.
+Both request volume, global focus and the more accurate play cursor.
+
+The base buffer owns its `IDirectSoundBuffer8` reference at `+4`; its
+stored byte count at `+8` is supplied by raw or wave loading. The spatial
+buffer additionally owns the queried `IDirectSound3DBuffer` at `+0x0C`
+and releases it before the base reference. Whole-buffer locks, looping
+play, and playing status now use separate constants.
+
+The affected replay matched 67 functions in 23 units, including the
+583-byte primary startup path and the wave/stream cleanup regions.
+A recording DirectSound device saw the same descriptors, interface
+queries and temporary release, and deferred 3D distance in the original
+and native build. Both native links passed; the relocatable PE differed
+only in its COFF timestamp.

@@ -26,9 +26,9 @@ BgmStreamRuntime::~BgmStreamRuntime()
 {
     if (handoff_source)
         handoff_source->handoff_destination = 0;
-    if (playback_buffer.resource_04) {
-        playback_buffer.resource_04->release();
-        playback_buffer.resource_04 = 0;
+    if (playback_buffer.sound_buffer) {
+        playback_buffer.sound_buffer->release();
+        playback_buffer.sound_buffer = 0;
     }
     if (decoder.stream_size) {
         if (decoder.reader)

@@ -25,14 +25,14 @@ struct DirectSound3DBuffer : UnknownInterface {
 class CDSBuffer {
 public:
     CDSBuffer();
-    virtual bool initialize(const void *source, unsigned size);
+    virtual bool initialize(const void *format, unsigned buffer_bytes);
     virtual ~CDSBuffer();
 
     void release_buffer()
     {
-        if (resource_04) {
-            resource_04->release();
-            resource_04 = 0;
+        if (sound_buffer) {
+            sound_buffer->release();
+            sound_buffer = 0;
         }
     }
 
@@ -44,22 +44,25 @@ public:
     void set_current_position(th105::ULong position);
     th105::ULong get_play_position();
     bool load_raw(const void *source, unsigned bytes, const void *format);
-    th105::DirectSoundBuffer8 *resource_04;
-    unsigned state_08;
+    th105::DirectSoundBuffer8 *sound_buffer;
+    unsigned buffer_byte_count;
 };
 
 class CDS3DBuffer : public CDSBuffer {
 public:
     CDS3DBuffer();
-    virtual bool initialize(const void *source, unsigned size);
+    virtual bool initialize(const void *format, unsigned buffer_bytes);
     virtual ~CDS3DBuffer();
 
-    th105::DirectSound3DBuffer *resource_0c;
+    th105::DirectSound3DBuffer *spatial_buffer;
 };
 
 namespace th105 {
 typedef CDSBuffer BgmBufferRuntime;
 }
 
-typedef char CDSBufferSize[sizeof(CDSBuffer) == 0x0c ? 1 : -1];
-typedef char CDS3DBufferSize[sizeof(CDS3DBuffer) == 0x10 ? 1 : -1];
+typedef char CDSBufferLayout[
+    sizeof(CDSBuffer) == 0x0c && offsetof(CDSBuffer, sound_buffer) == 4 &&
+    offsetof(CDSBuffer, buffer_byte_count) == 8 ? 1 : -1];
+typedef char CDS3DBufferLayout[
+    sizeof(CDS3DBuffer) == 0x10 && offsetof(CDS3DBuffer, spatial_buffer) == 0x0c ? 1 : -1];

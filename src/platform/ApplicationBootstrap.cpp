@@ -69,11 +69,6 @@ struct BootstrapDirect3D9 : D3DUnknown {
 };
 extern "C" BootstrapDirect3D9 *__stdcall Direct3DCreate9(unsigned);
 
-struct DirectSoundBufferDescription {
-    unsigned size, flags, bytes, reserved;
-    void *format;
-    Guid algorithm;
-};
 struct BootstrapSoundCaps96 { unsigned size; unsigned fields[23]; };
 struct BootstrapDirectSound8 : DirectSound8 {
     virtual HResult __stdcall get_caps(BootstrapSoundCaps96 *) = 0;
@@ -236,7 +231,8 @@ static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions fla
     unsigned listener = flags.value & 1;
     DirectSoundBufferDescription description = {};
     description.size = sizeof(description);
-    description.flags = 9 + (listener ? 16 : 0);
+    description.flags = (DsCapsPrimaryBuffer | DsCapsSoftware) +
+        (listener ? DsCapsControl3D : 0);
     if (static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)->create_sound_buffer(&description,
             reinterpret_cast<DirectSoundBuffer **>(&g_direct_sound_globals.primary_sound_buffer), 0) < 0) {
         MessageBoxA(0, sound_buffer_error, sound_error_title, 0);
@@ -250,13 +246,12 @@ static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions fla
         }
         g_direct_sound_globals.primary_sound_buffer->release();
     }
-    g_direct_sound_globals.primary_sound_buffer->play(0, 0, 1);
+    g_direct_sound_globals.primary_sound_buffer->play(0, 0, DsPlayLooping);
     return true;
 }
 
 typedef char BootstrapWindowInfoSize[sizeof(BootstrapWindowInfo60) == 60 ? 1 : -1];
 typedef char BootstrapSoundCapsSize[sizeof(BootstrapSoundCaps96) == 96 ? 1 : -1];
-typedef char BootstrapSoundDescriptionSize[sizeof(DirectSoundBufferDescription) == 36 ? 1 : -1];
 typedef char BootstrapRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
 typedef char BootstrapManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
 typedef char BootstrapRequestedStateOffset[offsetof(ApplicationState, requested_state) == 0xb0 ? 1 : -1];

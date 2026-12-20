@@ -1,5 +1,7 @@
 #pragma once
 
+#include <stddef.h>
+
 namespace th105 {
 
 typedef long HResult;
@@ -18,7 +20,36 @@ struct UnknownInterface {
     virtual ULong __stdcall release() = 0;
 };
 
-struct DirectSoundBufferDescription;
+struct WaveFormatEx;
+
+struct DirectSoundBufferDescription {
+    ULong size;
+    ULong flags;
+    ULong buffer_bytes;
+    ULong reserved;
+    const WaveFormatEx *format;
+    Guid algorithm;
+};
+
+typedef char DirectSoundBufferDescriptionLayout[
+    sizeof(DirectSoundBufferDescription) == 36 &&
+    offsetof(DirectSoundBufferDescription, format) == 16 &&
+    offsetof(DirectSoundBufferDescription, algorithm) == 20 ? 1 : -1];
+
+enum DirectSoundBufferCaps {
+    DsCapsPrimaryBuffer = 0x00001,
+    DsCapsSoftware = 0x00008,
+    DsCapsControl3D = 0x00010,
+    DsCapsControlVolume = 0x00080,
+    DsCapsGlobalFocus = 0x08000,
+    DsCapsAccurateCursor = 0x10000,
+    DsCapsDeferredLocation = 0x40000
+};
+
+const ULong DsPlayLooping = 1;
+const ULong DsStatusPlaying = 1;
+const ULong DsLockEntireBuffer = 2;
+
 struct DirectSoundBuffer : UnknownInterface {};
 struct DirectSoundBuffer8 : UnknownInterface {
     virtual HResult __stdcall get_caps(void *caps) = 0;

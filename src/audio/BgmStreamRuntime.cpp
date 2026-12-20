@@ -340,20 +340,20 @@ using namespace th105;
 
 void CDSBuffer::clear()
 {
-    if (resource_04) {
+    if (sound_buffer) {
         void *data;
         ULong bytes;
-        resource_04->lock(0,0,&data,&bytes,0,0,2);
+        sound_buffer->lock(0,0,&data,&bytes,0,0,DsLockEntireBuffer);
         memset(data,0,0);
-        resource_04->unlock(data,bytes,0,0);
+        sound_buffer->unlock(data,bytes,0,0);
     }
 }
 th105::HResult CDSBuffer::stop_if_playing()
 {
-    if (resource_04) {
+    if (sound_buffer) {
         ULong status;
-        resource_04->get_status(&status);
-        if (status & 1) return resource_04->stop();
+        sound_buffer->get_status(&status);
+        if (status & DsStatusPlaying) return sound_buffer->stop();
     }
     return 0;
 }
@@ -364,32 +364,32 @@ th105::HResult CDSBuffer::stop_if_playing()
 
 void CDSBuffer::play(bool loop)
 {
-    if (resource_04) resource_04->play(0, 0, loop ? 1 : 0);
+    if (sound_buffer) sound_buffer->play(0, 0, loop ? DsPlayLooping : 0);
 }
 void CDSBuffer::set_current_position(th105::ULong position)
 {
-    if (resource_04) resource_04->set_current_position(position);
+    if (sound_buffer) sound_buffer->set_current_position(position);
 }
 th105::ULong CDSBuffer::get_play_position()
 {
     ULong play = ~0u, write = ~0u;
-    if (resource_04) resource_04->get_current_position(&play, &write);
+    if (sound_buffer) sound_buffer->get_current_position(&play, &write);
     return play;
 }
 bool CDSBuffer::load_raw(const void *source,unsigned bytes,const void *format)
 {
-    if(resource_04){resource_04->release();resource_04=0;}
-    if(!initialize(format,bytes)){resource_04=0;return false;}
+    if(sound_buffer){sound_buffer->release();sound_buffer=0;}
+    if(!initialize(format,bytes)){sound_buffer=0;return false;}
     if(source){
         void *first,*second; ULong first_size,second_size;
-        if(resource_04->lock(0,bytes,&first,&first_size,&second,&second_size,2)<0) {
+        if(sound_buffer->lock(0,bytes,&first,&first_size,&second,&second_size,DsLockEntireBuffer)<0) {
             th105::MessageBoxA(0,wave_lock_error,wave_error_title,0);return false;
         }
         memcpy(first,source,first_size);
         memcpy(second,static_cast<const unsigned char *>(source)+first_size,second_size);
-        resource_04->unlock(first,first_size,second,second_size);
+        sound_buffer->unlock(first,first_size,second,second_size);
     } else clear();
-    state_08=bytes;
+    buffer_byte_count=bytes;
     return true;
 }
 
@@ -417,8 +417,8 @@ bool BgmStreamRuntime::start()
     float effective = master_gain_scale * stream_gain;
     long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
     BgmBufferRuntime &buffer = playback_buffer;
-    if (buffer.resource_04) {
-        buffer.resource_04->set_volume(volume);
+    if (buffer.sound_buffer) {
+        buffer.sound_buffer->set_volume(volume);
         buffer.set_current_position(0);
     }
     previous_write_offset_bytes = 0;
@@ -452,7 +452,7 @@ bool BgmStreamRuntime::update()
     if (!initialized) return false;
     // DirectSound reports its own cursors, separate from our refill offsets.
     ULong play_offset, device_write_offset;
-    playback_buffer.resource_04->get_current_position(&play_offset, &device_write_offset);
+    playback_buffer.sound_buffer->get_current_position(&play_offset, &device_write_offset);
     if (eof_offset_bytes != BgmNoEof) {
         if (play_offset > eof_offset_bytes &&
             play_offset < write_offset_bytes +
@@ -471,11 +471,11 @@ bool BgmStreamRuntime::update()
                 eof_offset_bytes = (bytes + previous_write_offset_bytes) & BgmRingOffsetMask;
             void *first, *second;
             ULong first_size, second_size;
-            playback_buffer.resource_04->lock(write_offset_bytes, BgmRefillBytes,
+            playback_buffer.sound_buffer->lock(write_offset_bytes, BgmRefillBytes,
                 &first, &first_size, &second, &second_size, 0);
             memcpy(first, samples, first_size);
             if (second) memcpy(second, samples + first_size, second_size);
-            playback_buffer.resource_04->unlock(first, first_size, second, second_size);
+            playback_buffer.sound_buffer->unlock(first, first_size, second, second_size);
             previous_write_offset_bytes = write_offset_bytes;
             write_offset_bytes = (write_offset_bytes + BgmRefillBytes) & BgmRingOffsetMask;
         }
@@ -484,8 +484,8 @@ bool BgmStreamRuntime::update()
         unsigned now = timeGetTime();
         if (now > start_deadline_ms) {
             ULong status;
-            playback_buffer.resource_04->get_status(&status);
-            if (!(status & 1)) {
+            playback_buffer.sound_buffer->get_status(&status);
+            if (!(status & DsStatusPlaying)) {
                 playback_buffer.play(true);
             }
             start_deadline_ms = 0;
@@ -562,11 +562,11 @@ void BgmStreamRuntime::handoff(BgmStreamRuntime *source)
             eof_offset_bytes = (bytes + previous_write_offset_bytes) & BgmRingOffsetMask;
         void *first, *second;
         ULong first_size, second_size;
-        playback_buffer.resource_04->lock(write_offset_bytes, BgmRefillBytes,
+        playback_buffer.sound_buffer->lock(write_offset_bytes, BgmRefillBytes,
             &first, &first_size, &second, &second_size, 0);
         memcpy(first, samples, first_size);
         if (second) memcpy(second, samples + first_size, second_size);
-        playback_buffer.resource_04->unlock(first, first_size, second, second_size);
+        playback_buffer.sound_buffer->unlock(first, first_size, second, second_size);
         previous_write_offset_bytes = write_offset_bytes;
         write_offset_bytes = (write_offset_bytes + BgmRefillBytes) & BgmRingOffsetMask;
         --blocks;

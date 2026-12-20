@@ -20,8 +20,8 @@ void WaveServiceLifetime::set_master_gain(float requested_gain)
     float effective = gain_454 * gain_450;
     long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
     for (int i = 0; i < 32; ++i) {
-        if (buffers[i].resource_04) buffers[i].resource_04->set_volume(volume);
-        if (spatial_buffers[i].resource_04) spatial_buffers[i].resource_04->set_volume(volume);
+        if (buffers[i].sound_buffer) buffers[i].sound_buffer->set_volume(volume);
+        if (spatial_buffers[i].sound_buffer) spatial_buffers[i].sound_buffer->set_volume(volume);
     }
 }
 #pragma fenv_access(off)

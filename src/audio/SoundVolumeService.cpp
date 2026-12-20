@@ -8,19 +8,19 @@ void WaveServiceLifetime::dispatch_wave_handle(unsigned handle)
         return;
 
     CDSBuffer *record = *sound_handles.lookup_token(handle);
-    if (record->resource_04 == 0)
+    if (record->sound_buffer == 0)
         return;
 
     ULong status;
-    record->resource_04->get_status(&status);
-    if ((status & 1) != 0)
-        record->resource_04->stop();
-    if (record->resource_04 == 0)
+    record->sound_buffer->get_status(&status);
+    if ((status & DsStatusPlaying) != 0)
+        record->sound_buffer->stop();
+    if (record->sound_buffer == 0)
         return;
-    record->resource_04->set_current_position(0);
-    if (record->resource_04 == 0)
+    record->sound_buffer->set_current_position(0);
+    if (record->sound_buffer == 0)
         return;
-    record->resource_04->play(0, 0, 0);
+    record->sound_buffer->play(0, 0, 0);
 }
 
 } // namespace th105

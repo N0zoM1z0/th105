@@ -28,20 +28,20 @@ namespace th105 {
 
 static void play_looping(BgmBufferRuntime &buffer)
 {
-    if (buffer.resource_04)
-        buffer.resource_04->play(0, 0, 1);
+    if (buffer.sound_buffer)
+        buffer.sound_buffer->play(0, 0, DsPlayLooping);
 }
 
 static bool is_playing(BgmBufferRuntime &buffer)
 {
     ULong status;
-    buffer.resource_04->get_status(&status);
-    return (status & 1) != 0;
+    buffer.sound_buffer->get_status(&status);
+    return (status & DsStatusPlaying) != 0;
 }
 
 static void stop_buffer(BgmBufferRuntime &buffer)
 {
-    buffer.resource_04->stop();
+    buffer.sound_buffer->stop();
 }
 
 void BgmStreamRuntime::transition(int delay_ms, float level, int retire, int duration_ms)
@@ -89,7 +89,7 @@ void BgmService::stop(unsigned handle)
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0) {
         stream->start_mode = BgmWaitForStart;
-        if (stream->initialized != 0 && stream->playback_buffer.resource_04 != 0 &&
+        if (stream->initialized != 0 && stream->playback_buffer.sound_buffer != 0 &&
             is_playing(stream->playback_buffer))
             stop_buffer(stream->playback_buffer);
     }
