@@ -13,7 +13,7 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
         return;
     }
     if (static_cast<signed char>(
-            is_positive_y_and_state_window(fighter)) != 0) {
+            has_expired_air_hitstun(fighter)) != 0) {
         return;
     }
     if (fighter->limit >= 100) {

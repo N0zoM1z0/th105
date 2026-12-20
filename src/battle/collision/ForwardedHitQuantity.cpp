@@ -14,7 +14,7 @@ void CBattleManagerBase::apply_forwarded_quantity_to_pair(
     signed char use_dynamic_scalar)
 {
     if (static_cast<signed char>(
-            is_state_13c_in_32_95(fighter)) == 0 &&
+            is_in_hit_reaction(fighter)) == 0 &&
         fighter->field_4a4 == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }

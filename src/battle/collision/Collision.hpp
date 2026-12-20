@@ -33,9 +33,6 @@ bool __fastcall update_fighter_facing_from_other_x(Character *fighter);
 
 void __fastcall clear_fighter_attack_input(CBattleManagerBase *context);
 void __fastcall clear_fighter_input(CBattleManagerBase *context);
-bool __fastcall is_state_13c_in_32_95(Character *fighter);
-int __fastcall is_state_13c_in_96_c7(Character *fighter);
-int __fastcall is_positive_y_and_state_window(Character *fighter);
 float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 void __fastcall prepare_collision_geometry_from_frame(void *object);

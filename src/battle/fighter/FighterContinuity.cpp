@@ -29,7 +29,7 @@ void __fastcall process_fighter_transient_status(Character *fighter)
     if (fighter->attack_state.health > fighter->attack_state.max_health) {
         fighter->attack_state.health = fighter->attack_state.max_health;
     }
-    if (!is_state_13c_in_32_95(fighter)) {
+    if (!is_in_hit_reaction(fighter)) {
         fighter->health_bar_target = fighter->attack_state.health;
     }
 
@@ -137,13 +137,13 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
             fighter->field_4a4 = 0;
             fighter->limit = 0;
         } else if (fighter->field_4a4 == 0 &&
-                   !is_state_13c_in_32_95(fighter)) {
+                   !is_in_hit_reaction(fighter)) {
             fighter->field_4a4 = 0;
             fighter->limit = 0;
         }
     }
     if (fighter->field_4a4 != 0) {
-        if (is_state_13c_in_32_95(fighter)) {
+        if (is_in_hit_reaction(fighter)) {
             fighter->field_4a4 = 0;
         } else {
             --fighter->field_4a4;
@@ -156,7 +156,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
     if (fighter->grab_invulnerable_time != 0) {
         --fighter->grab_invulnerable_time;
     }
-    if ((fighter->attack_state.collision_frame->state_flags & 0x1000) != 0) {
+    if ((fighter->attack_state.collision_frame->state_flags & PatRefreshThrowImmunity) != 0) {
         fighter->grab_invulnerable_time = 10;
     }
     if (fighter->bullet_invulnerable_time != 0) {

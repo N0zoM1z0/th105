@@ -42,7 +42,7 @@ void CharacterEx::update_shared_state()
     }
 
     if (gate_4b4 > 0) {
-        if (is_state_13c_in_32_95(this))
+        if (is_in_hit_reaction(this))
             gate_4b4 = 0;
 
         attack_state.health += 4;

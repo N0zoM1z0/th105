@@ -24,7 +24,7 @@ int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
         return 0;
     }
 
-    if (static_cast<unsigned char>(is_state_13c_in_96_c7(this)) != 0) {
+    if (static_cast<unsigned char>(is_in_guard_or_recovery_range(this)) != 0) {
         if (input_binding == 0) {
             if (fighter_category == 3) {
                 if (g_practice_settings->guard_policy == 2) {

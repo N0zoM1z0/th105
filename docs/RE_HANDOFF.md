@@ -91,9 +91,11 @@ checked PAT deque access remains in the loader. The PAT frame now names
 its local attack/hurt boxes and distinguishes state flags from attack
 flags. Graze, reflection, object damage and same-side interactions now
 name their own gates. Youmu action 899 disables reflection after sequence
-selection; both participants count a successful reflection. Next, trace
-the guard and hit-reaction action ranges through practice controls and
-collision resolution. The preparation view still has the SIB constraint below.
+selection; both participants count a successful reflection. Practice and
+collision now share named movement, hit-reaction and guard/recovery
+ranges. Air recovery uses typed fighter input and named action IDs.
+Next, trace the standing, crouching, air, and wrong-stance guard outcomes.
+The preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

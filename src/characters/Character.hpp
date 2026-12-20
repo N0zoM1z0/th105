@@ -231,8 +231,20 @@ float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 // A battle random number in [0, limit).
 int __cdecl selector_random_roll(int limit);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
-// True while the fighter is in an ordinary action (32..95).
-bool __fastcall is_state_13c_in_32_95(Character *fighter);
+enum FighterReactionActionRange {
+    FighterHitReactionFirst = 50,
+    FighterGuardOrRecoveryFirst = 150,
+    FighterGuardOrRecoveryEnd = 200,
+    FighterAirRecoverForward = 180,
+    FighterAirRecoverBackward = 181,
+};
+
+bool __fastcall is_in_basic_movement_range(Character *fighter);
+bool __fastcall is_in_hit_reaction(Character *fighter);
+int __fastcall is_in_guard_or_recovery_range(Character *fighter);
+// Absolute Y above zero and no remaining untech time, in a hit reaction.
+int __fastcall has_expired_air_hitstun(Character *fighter);
+void __fastcall update_air_recovery(Character *fighter);
 
 typedef char CharacterPhaseSize[sizeof(FighterPhaseRenderState) == 0x14 ? 1 : -1];
 typedef char CharacterSpellSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];

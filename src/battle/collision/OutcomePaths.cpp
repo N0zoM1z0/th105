@@ -22,7 +22,7 @@ bool CBattleManagerBase::try_outcome_path_a(
     Character *fighter)
 {
     PatRecord88 *frame = candidate->attack_state.prepared_frame;
-    if (is_state_13c_in_32_95(fighter) == 0 && fighter->field_4a4 == 0) {
+    if (is_in_hit_reaction(fighter) == 0 && fighter->field_4a4 == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
 
@@ -84,7 +84,7 @@ bool CBattleManagerBase::try_outcome_path_b(
     Character *fighter)
 {
     PatRecord88 *frame = candidate->attack_state.prepared_frame;
-    if (is_state_13c_in_32_95(fighter) == 0 && fighter->field_4a4 == 0) {
+    if (is_in_hit_reaction(fighter) == 0 && fighter->field_4a4 == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
 

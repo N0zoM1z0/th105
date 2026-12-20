@@ -2,20 +2,23 @@
 
 namespace th105 {
 
-bool __fastcall is_state_13c_in_32_95(Character *fighter)
+bool __fastcall is_in_hit_reaction(Character *fighter)
 {
-    return fighter->current_action >= 0x32 && fighter->current_action < 0x96;
+    return fighter->current_action >= FighterHitReactionFirst &&
+        fighter->current_action < FighterGuardOrRecoveryFirst;
 }
 
-int __fastcall is_state_13c_in_96_c7(Character *fighter)
+int __fastcall is_in_guard_or_recovery_range(Character *fighter)
 {
-    return fighter->current_action >= 0x96 && fighter->current_action < 0xc8;
+    return fighter->current_action >= FighterGuardOrRecoveryFirst &&
+        fighter->current_action < FighterGuardOrRecoveryEnd;
 }
 
-int __fastcall is_positive_y_and_state_window(Character *fighter)
+int __fastcall has_expired_air_hitstun(Character *fighter)
 {
     return fighter->position_y > 0.0f && fighter->untech_time == 0 &&
-        fighter->current_action >= 0x32 && fighter->current_action < 0x96;
+        fighter->current_action >= FighterHitReactionFirst &&
+        fighter->current_action < FighterGuardOrRecoveryFirst;
 }
 
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object)

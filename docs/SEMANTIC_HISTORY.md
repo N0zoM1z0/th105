@@ -5078,3 +5078,24 @@ switch envelope. Both native links passed, and the relocatable image
 changed only its COFF timestamp. Emulation ran action 899 and the action
 900 control before testing reflection: action 899 inhibited it, while the
 control reflected and wrapped both counters from 255 to zero.
+
+### Practice and collision share the fighter reaction ranges
+
+The signed action gates at `0x0045E0D0`–`0x0045E11B` distinguish basic
+movement below 50, hit reactions in 50–149, and guard/recovery in
+150–199. The last range also includes air-recovery actions 180 and 181;
+it is not a guard-only predicate. The practice dummy's reactive guard
+policy enables guard during hit reaction, clears it during guard/recovery
+or when both fighters return to basic movement, and otherwise leaves it
+unchanged. Restores use the movement range separately.
+
+At `0x0045E390`, the incoming-hit filter checks positive absolute Y,
+zero untech time, and the hit-reaction range. The actual recovery update
+(`0x0045B0F0`) still checks health, limit, the PAT inhibit bit and the stage
+surface before counting down or requesting a direction. The defeat path
+now calls the battle manager's real virtual directly.
+
+Sixteen units matched 22 functions, including all four switch envelopes.
+Both native links passed; 1,620 call/jump edges and the affected switch
+entries agreed. Original/native emulation matched 24 cases across action
+boundaries, dummy guard policy, timer expiry and forward/back air recovery.

@@ -36,8 +36,8 @@ void PracticeSettings::handle_function_keys()
     if(get_game_mode()==GAME_MODE_VS_COM ||
        get_game_mode()==GAME_MODE_VS_PLAYER ||
        get_game_mode()==GAME_MODE_PRACTICE) {
-        if(is_state_13c_in_32_95(g_scene_renderer->fighters[0]) ||
-           is_state_13c_in_32_95(g_scene_renderer->fighters[1]))
+        if(is_in_hit_reaction(g_scene_renderer->fighters[0]) ||
+           is_in_hit_reaction(g_scene_renderer->fighters[1]))
             return;
         if(is_menu_initial_press(61,0,0,0)) {
             int count=5;

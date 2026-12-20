@@ -23,7 +23,7 @@ void Character::prepare_render_transform()
         static_cast<float>((frame_x+center_x)*facing),
         static_cast<float>(frame_y-center_y),0.0f);
     sprite.translate(static_cast<float>(-facing*frame_x),-frame_y,0.0f);
-    if(attack_state.hit_stop>0 && is_state_13c_in_32_95(reinterpret_cast<Character *>(this)))
+    if(attack_state.hit_stop>0 && is_in_hit_reaction(this))
         sprite.translate(static_cast<float>(position_x+(2-4*(attack_state.hit_stop%2))),
             -position_y,0.0f);
     else

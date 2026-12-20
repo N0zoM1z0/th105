@@ -79,10 +79,12 @@ enum PatFrameStateFlags {
     PatCounterHitWindow = 0x00000040,
     PatObjectDamageTarget = 0x00000040,
     PatGrazing = 0x00000400,
-    PatThrowImmuneMask = 0x00001800,
+    PatRefreshThrowImmunity = 0x00001000,
+    PatThrowImmuneMask = 0x00000800 | PatRefreshThrowImmunity,
     PatMeleeImmune = 0x00002000,
     PatProjectileImmune = 0x00004000,
     PatObjectReflector = 0x00080000,
+    PatSuppressAirRecovery = 0x00100000,
 };
 
 enum PatAttackFlags {

@@ -1,7 +1,6 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/SharedBattleRuntime.hpp"
 #include "battle/GameMode.hpp"
-#include "battle/BattleManagerVirtuals.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 
 namespace th105 {
@@ -15,7 +14,7 @@ void CBattleManagerBase::resolve_general_attack_hit(
     bool boosted_path = false;
 
     if (static_cast<signed char>(
-            is_state_13c_in_32_95(fighter)) == 0 &&
+            is_in_hit_reaction(fighter)) == 0 &&
         fighter->field_4a4 == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
@@ -113,7 +112,7 @@ threshold_done:
 
 action_decided:
     if (static_cast<signed char>(
-            is_state_13c_in_32_95(fighter)) == 0) {
+            is_in_hit_reaction(fighter)) == 0) {
         for (int i = 0; i <= action_bias && i < 3; ++i) {
             emit_effect_at_collision_center(0xc9, fighter->facing);
         }
@@ -176,8 +175,7 @@ action_decided:
         fighter->attack_state.health -= hit_quantity;
         if (fighter->attack_state.health <= 0) {
             fighter->attack_state.health = 0;
-            reinterpret_cast<CBattleManager *>(this)
-                ->on_fighter_defeated(fighter);
+            on_fighter_defeated(fighter);
             selected_action = frame->action_code == 0x46 ? 0x47 :
                 frame->action_code;
         }

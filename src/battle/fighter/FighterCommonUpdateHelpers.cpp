@@ -10,16 +10,14 @@ int __cdecl selector_random_roll(int limit);
 // plain virtual call (arguments first) does not do.
 typedef void (__thiscall *SetFighterAction)(Character *fighter, int action);
 
-bool __fastcall is_state_13c_below_32(void *raw_fighter)
+bool __fastcall is_in_basic_movement_range(Character *fighter)
 {
-    Character *fighter = static_cast<Character *>(raw_fighter);
-    return fighter->current_action < 0x32;
+    return fighter->current_action < FighterHitReactionFirst;
 }
 
-void __fastcall update_common_fighter_state_window(void *raw_fighter)
+void __fastcall update_air_recovery(Character *fighter)
 {
-    Character *fighter = static_cast<Character *>(raw_fighter);
-    if ((fighter->attack_state.collision_frame->state_flags & 0x100000) != 0 ||
+    if ((fighter->attack_state.collision_frame->state_flags & PatSuppressAirRecovery) != 0 ||
         fighter->limit >= 100 ||
         fighter->attack_state.health <= 0 ||
         static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
@@ -34,18 +32,18 @@ void __fastcall update_common_fighter_state_window(void *raw_fighter)
         case 0:
             fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
-            fighter->set_action(0xb4);
+            fighter->set_action(FighterAirRecoverForward);
             return;
         case 1:
             fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
-            fighter->set_action(0xb5);
+            fighter->set_action(FighterAirRecoverBackward);
             return;
         case 2: {
             fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
             void **vtable = *reinterpret_cast<void ***>(fighter);
-            const int next_action = selector_random_roll(2) + 0xb4;
+            const int next_action = selector_random_roll(2) + FighterAirRecoverForward;
             reinterpret_cast<SetFighterAction>(vtable[2])(
                 fighter, next_action);
             return;
@@ -62,10 +60,10 @@ void __fastcall update_common_fighter_state_window(void *raw_fighter)
         update_fighter_facing_from_other_x(fighter);
         if (static_cast<signed char>(fighter->facing) *
                 fighter->input_horizontal > 0) {
-            fighter->set_action(0xb4);
+            fighter->set_action(FighterAirRecoverForward);
             return;
         }
-        fighter->set_action(0xb5);
+        fighter->set_action(FighterAirRecoverBackward);
     }
 }
 

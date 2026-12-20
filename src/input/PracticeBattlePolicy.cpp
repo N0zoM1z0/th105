@@ -8,8 +8,6 @@
 #include "ui/profile/PlayerSlotRecord.hpp"
 
 namespace th105 {
-bool __fastcall is_state_13c_below_32(void *);
-
 extern short g_weather_timer;
 extern int g_weather;
 
@@ -26,22 +24,22 @@ void PracticeSettings::apply_to_fighters()
         case 2: guard=1; break;
         case 3: guard=1; break;
         case 4:
-            if(static_cast<unsigned char>(is_state_13c_in_96_c7(fighters[1])))
+            if(static_cast<unsigned char>(is_in_guard_or_recovery_range(fighters[1])))
                 guard=0;
-            else if(is_state_13c_in_32_95(fighters[1]))
+            else if(is_in_hit_reaction(fighters[1]))
                 guard=1;
-            else if(is_state_13c_below_32(fighters[0]) && is_state_13c_below_32(fighters[1]))
+            else if(is_in_basic_movement_range(fighters[0]) && is_in_basic_movement_range(fighters[1]))
                 guard=0;
             break;
         }
-        if(is_state_13c_below_32(fighters[0])) {
+        if(is_in_basic_movement_range(fighters[0])) {
             fighters[0]->attack_state.health=fighters[0]->attack_state.max_health;
             fighters[0]->max_spirit=1000;
             fighters[0]->spirit=1000;
             fighters[0]->spirit_regen_delay=0;
             fighters[0]->orb_repair=0;
         }
-        if(is_state_13c_below_32(fighters[1])) {
+        if(is_in_basic_movement_range(fighters[1])) {
             fighters[1]->attack_state.health=fighters[1]->attack_state.max_health;
             int spirit=g_practice_settings->dummy_spirit*1000/5;
             if(fighters[1]->spirit<spirit)spirit=fighters[1]->spirit;
@@ -75,9 +73,9 @@ void PracticeSettings::apply_to_fighters()
     if(restore==1) {
         for(int i=0;i<2;++i) {
             Character *fighter=fighters[i];
-            if(!is_state_13c_in_32_95(fighter))
+            if(!is_in_hit_reaction(fighter))
                 fighter->attack_state.health=fighter->attack_state.max_health;
-            if(is_state_13c_below_32(fighter)) {
+            if(is_in_basic_movement_range(fighter)) {
                 fighter->max_spirit=1000;
                 fighter->spirit=1000;
                 fighter->spirit_regen_delay=0;

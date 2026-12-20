@@ -63,7 +63,7 @@ namespace th105 {
             if(current_action==158)spawn_owned_object_via_manager(998,57*facing+position_x,position_y+100.0,static_cast<unsigned char>(facing),1,0,0);
         }
         if(word_7a6>0) {
-            if(attack_state.opponent->attack_state.health<=0||attack_state.health<=0||is_state_13c_in_32_95(this))word_7a6=0;
+            if(attack_state.opponent->attack_state.health<=0||attack_state.health<=0||is_in_hit_reaction(this))word_7a6=0;
             if(current_action>=600&&current_action<=689&&(current_action!=601||sequence_index<4))word_7a6=0;
             if(!(word_7a6%2))pending_time_stop=1;
             --word_7a6;
