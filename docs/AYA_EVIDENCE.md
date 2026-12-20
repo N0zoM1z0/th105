@@ -53,9 +53,9 @@ under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
 Key source shapes that closed the root to 100% canonical equality:
 - **Typed retirement (`CObjectBase::retire()` at `+0x330`)** and typed BGRA
-  fields (`color_b_10c..color_a_10f` in
-  [AnimationSpriteState.hpp](../src/battle/animation/AnimationSpriteState.hpp)): removing
-  raw `char *` aliasing barriers restored `sequence_index_13e` CSE, fixed
+  fields (`color_blue` through `color_alpha` in
+  [AnimationObjectBase](../src/battle/animation/AttackObject.hpp)): removing
+  raw `char *` aliasing barriers restored `sequence_index` CSE, fixed
   `case 903 c2/c3/c8` fade scheduling, and snapped the `case 861 -> 826`
   196-byte tail merge.
 - **Byte-width direction ABI on `0x00435240`** (`unsigned char direction`) and
@@ -68,13 +68,17 @@ Key source shapes that closed the root to 100% canonical equality:
   `work_float_0`.
 - **Merged OOB + timer guard in `case 903 c9` + shared post-switch
   `advance_frame_and_dispatch()` tail for `case 903` and `case 980`**: merging
-  `case 903 c9`'s `if (OOB || time_counter_144 >= 60) { retire(); return; }`
+  `case 903 c9`'s `if (OOB || sequence_time >= 60) { retire(); return; }`
   and routing `case 903` and `case 980` via `break;` to a post-switch
   `if (advance_frame_and_dispatch()) retire();` (while keeping `case 807`/`815`/`862`
   early `select_sequence(2); return;` paths returning directly and inverting
   `case 815`'s `< 520 || > 524` range guard) kept `case 815`/`816` exact and
   aligned all 4 `case 903 c9` exit branches to `0x0061a42c` (`109` jumps to
   `0x61a359` and `13` jumps to `0x61a42c`).
+
+The partial object-action scaffold and its last receiver overlay were
+removed after the complete root took over both the native and comparison
+builds. The action 811 call shape remains in the real root.
 
 ## CPU policy `0x006126E0` and Object initializer `0x0061F0B0` (exact)
 

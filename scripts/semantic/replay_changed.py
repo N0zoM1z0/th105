@@ -6,9 +6,8 @@ contains a changed source, when its manifest block changed, or when it
 references a symbol whose reccmp-relocations.csv row changed. The list goes
 to verify-exact-units.py --units with parallel jobs. After a rename batch has
 passed compare_game_code.py, --outside-game leaves out the units whose sources
-the game link compiles. Use this after each
-semantic batch; run `verify-exact-units.py --all --jobs 12`, the game link
-and its audits at checkpoints.
+the game link compiles. Use `--list` to inspect the proposed scope before a
+focused replay. Ordinary checkpoints do not require a cold corpus replay.
 
 usage: scripts/repo-python scripts/semantic/replay_changed.py [--base REV] [--jobs N] [--list]
 """

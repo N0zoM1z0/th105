@@ -4,7 +4,6 @@
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
-#include "characters/CharacterObjectEffects.hpp"
 #include "characters/CharacterObjectRuntime.hpp"
 
 #include <stddef.h>

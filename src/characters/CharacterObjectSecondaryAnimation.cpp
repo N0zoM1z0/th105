@@ -1,4 +1,4 @@
-#include "CharacterObjectEffects.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
 #include "characters/CharacterObject.hpp"
 #include "AnimationSequenceVirtuals.hpp"
 

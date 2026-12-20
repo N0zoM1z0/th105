@@ -18,16 +18,23 @@ comparison. Keep SDK and third-party import libraries used as link inputs.
 The native launcher uses `build/game-link/application/th105-game.exe` without
 reading the `application/obj/` cache. Regenerate that cache with
 `scripts/repo-python scripts/probe-game-link.py` if a fixture needs the objects.
-Keep the production map and logs with the EXE. `build/semantic/base.exe`
-is the relocatable relink that `scripts/semantic/check_same_code.sh`
-compares against; `build/semantic/tmp/` and `build/semantic/layout/` are
-scratch for the folding tools and can be deleted. For runtime evidence, keep the
-launch hash, input log and captures rather than duplicate staged EXEs. Preserve
-original DATs and saves; the Linux-local DATs under `build/game-link/local-data/`
-avoid the WSL archive slowdown described in [Native runtime](NATIVE_RUNTIME.md).
-`.analysis/game-link-smoke-wine-peer` and `.analysis/game-link-smoke-wine-watch`
-are the Wine prefixes for a local network client and spectator; the shared
-runtime recreates them on first use.
+Keep the production map and logs with the EXE. The accepted comparison
+baseline is `build/semantic/base.exe` and `build/semantic/base.map`, copied
+from the same audited relocatable link. `build/semantic/tmp/` and
+`build/semantic/layout/` are disposable folding-tool scratch.
+
+A Wine stage under `build/semantic/` or `build/game-link/run/` may have logs,
+traces and saves but no `th105.exe`. Restage the executable before rerunning:
+copy `resources/th105.exe` for the original role, or the current verified
+native EXE for the rebuilt role. For a native trace, use the map from the same
+link as the copied EXE. Don't read a historical trace with the new map or
+symlink a writable stage executable to the pinned target.
+
+Keep originals, DATs and saves. The Linux-local DATs under
+`build/game-link/local-data/` avoid the WSL archive slowdown described in
+[Native runtime](NATIVE_RUNTIME.md). Use separate game-specific Wine prefixes
+for the local host, client and, when needed, spectator. Keep initialized
+prefixes rather than recreating them for every check.
 
 Build the shared CSV image and its range proof with:
 
@@ -46,13 +53,11 @@ separate source tree or image when an open question depends on inputs that
 are difficult to recreate. For the remaining opener, the useful contexts are
 listed in the [package note](PACKAGE_FILE_ENTRY_2026_10_19.md).
 
-Dated notes from the exact phase cite many `build/` trial directories. Those
-not used by a configured script, a ledger receipt or the notes above were
-deleted on 2026-12-20; the functions they explored are exact, and their units
-in `config/match-units.toml` rebuild what a comparison needs.
-Rebuild the named context if a historical note only has a report or a recipe.
-Do not substitute an unrelated image. For the matched Scenario interpreter,
-use the configured unit and checked-in EH audit.
+Dated notes from the exact phase may cite scratch images no longer present.
+Use `config/match-units.toml` to rebuild the affected comparison or the
+specific recipe for a special compiler context. Do not substitute an unrelated
+image. For the matched Scenario interpreter, use the configured unit and
+checked-in EH audit.
 
 The retained Design controls are in `build/design-current/cont20-trace/` and
 `build/design-current/cont20-schedule-dag/`. After rebuilding the CSV unit,

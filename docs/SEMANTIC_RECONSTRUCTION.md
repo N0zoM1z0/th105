@@ -172,17 +172,19 @@ functions) is not scanned; use IDA `get_xrefs_to` after
 
 It selects units whose source closure contains a changed file, whose
 manifest block changed, or whose sources name a changed relocation symbol.
-Pass `--list` to inspect the scope first. Include the changed functions'
-owned bodies, relocations, and switch data. Keep jobs low and finish replay
-before starting the native build; neither should run while sources change.
-A normal checkpoint does not need a cold corpus replay.
+Inspect `--list` first. For a shared header change, the list can include
+files that don't use the changed declaration. Verify the real consumers and
+use `verify-exact-units.py --units FILE --jobs 2` for justified narrower
+scope. Include the changed functions' owned extents, relocations, switch data
+and unwind regions. Finish replay before the native build; neither should
+run while sources change. An ordinary batch does not need a cold corpus replay.
 
 **Ownership, layout, or binding changes:** also link the production image
 and compare its machine code against the previous relocatable build. This
 covers code that exact units do not compile.
 
-    scripts/repo-python scripts/probe-game-link.py --jobs 2
-    scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable
+    nice -n 8 scripts/repo-python scripts/probe-game-link.py --jobs 2
+    nice -n 8 scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable --jobs 2
     scripts/repo-python scripts/semantic/compare_game_code.py \
         build/semantic/base.exe build/game-link/variants/reloc/th105-game.{exe,map}
     scripts/semantic/gate.sh
@@ -190,14 +192,17 @@ covers code that exact units do not compile.
 Investigate changed native bodies. A folded root and the helpers it now
 calls directly may change through LTCG (custom conventions, inlining), but
 replaying the exact unit does not explain changes elsewhere. After accepting
-and committing a batch, copy the new relocatable image to
-`build/semantic/base.exe`. Rerun `scripts/audit-native-pi.py reloc` when
-shared data declarations or relocations change.
+and committing a batch, refresh `build/semantic/base.exe` and `base.map`
+from the same relocatable link. Rerun `scripts/audit-native-pi.py reloc`
+when shared data declarations or relocations change.
 
-**Runtime trace:** only when a batch can change code that no exact unit
-covers, such as a layout, view or storage-owner change in non-exact source.
-Then replay the five recorded battles with `trace-battle-frames.py` and
-compare with `compare-battle-frames.py`.
+**Runtime trace:** choose a bounded check for the changed path, especially
+when layout, lifetime or native LTCG changes reach beyond the exact unit.
+For a battle change, trace a relevant replay or network match and compare
+common frames with `compare-battle-frames.py`. Check which frames one run
+missed; success on the common frames is not a full-coverage result. An
+unchanged native image outside the PE timestamp does not need a fresh gameplay
+matrix.
 
 A run that worked on 2026-12-19: stage a directory with the rebuilt EXE as
 `th105.exe`, symlinks to the three local DATs, a copy of the install's

@@ -1,6 +1,5 @@
 #include "characters/RosterObjectPools.hpp"
 #include "SakuyaObjectActionEntry.hpp"
-#include "characters/CharacterObjectEffects.hpp"
 #include "characters/CharacterObjectRuntime.hpp"
 #include "characters/RosterFighters.hpp"
 

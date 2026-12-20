@@ -4041,3 +4041,18 @@ matched 1,058 sampled frames, and released UDP 10800. A file recorded in
 mode 2 entered battle with mode 3 and option 2; all 445 sampled playback
 frames matched the original trace. Evidence is under
 `build/semantic/match-mode-protocol/`.
+
+### The full Aya object update replaces its partial scaffold
+
+`AyaObjectActionState.cpp` is both the production owner and the exact source
+for `AyaObject::update_slot_28` (`0x0061A290`). The uncompiled partial scaffold
+was the last user of `CharacterObjectEffectEmitter`; the six live files that
+included its header now use their own declarations and the actual secondary
+animation header. The obsolete effect-call alias and scaffold manifest entry
+are gone. Action 811 still uses its documented word-slot call.
+
+All 17 functions in nine focused units matched, including Aya's 19,992-byte
+envelope and all 34 owners. Both native links and audits passed; function
+placement changed but all 6,801 normalized bodies matched. Wine played a
+short Komachi–Alice replay sample with all 443 common frames matching the
+original trace. Evidence is under `build/semantic/aya-scaffold-retirement/`.

@@ -1,4 +1,3 @@
-#include "CharacterObjectEffects.hpp"
 #include "characters/CharacterObject.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/RosterObjectPools.hpp"

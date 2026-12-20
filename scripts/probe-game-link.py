@@ -829,9 +829,6 @@ LINK_ALIASES = (
     *((view, '?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z') for view in (  # 0x00435D60
         '?stage_surface_height@YukariUpdateOwnerView@th105@@QAEMXZ',
     )),
-    *((view, '?emit_effect@AnimationObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
-        '?emit_effect@CharacterObjectEffectEmitter@th105@@QAEXHMMHH@Z',
-    )),
     *((view, '?publish_battle_layout_scalar@AttackObject@@QAEXM@Z') for view in (  # 0x004359D0
         '?publish_layout_scalar@YukariUpdateOwnerView@th105@@QAEXM@Z',
     )),

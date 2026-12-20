@@ -9,7 +9,7 @@ are current. For method and acceptance rules see
 | --- | --- | --- | --- |
 | Animated objects | [AttackObject.hpp](../src/battle/animation/AttackObject.hpp) (`AnimationObjectBase`, `AnimationObject`, `AttackObjectState`, `AttackObject`), [AnimationSpriteState.hpp](../src/battle/animation/AnimationSpriteState.hpp) | [Animation and attack object state](SEMANTIC_HISTORY.md#animation-and-attack-object-state--2026-12-17); [flat animation state](SEMANTIC_HISTORY.md#flat-animation-state-named-attack-state--2026-12-18) | Animation fields are plain members; fighter [transform and polar-velocity calls](SEMANTIC_HISTORY.md#fighter-actions-call-their-real-animation-base) use the same base. Attack fields stay in `attack_state` because its inlined constructor orders the vptr store first. |
 | Collision | [Collision.hpp](../src/battle/collision/Collision.hpp), [CollisionPreparation.cpp](../src/battle/collision/CollisionPreparation.cpp), [CandidateFighterResolver.cpp](../src/battle/collision/CandidateFighterResolver.cpp) | [Collision boxes](SEMANTIC_HISTORY.md#collision-boxes-hand-and-object-manager--2026-12-18); [invulnerability timers](SEMANTIC_HISTORY.md#fighter-invulnerability-and-guard-timers--2026-12-18) | Attack boxes carry rotation descriptors; hurt boxes do not. Collision result 6 is a graze. |
-| Fighter | [Character.hpp](../src/characters/Character.hpp), [CharacterEx.hpp](../src/characters/CharacterEx.hpp), [RosterFighters.hpp](../src/characters/RosterFighters.hpp) | [Gauges and combo](SEMANTIC_HISTORY.md#fighter-gauges-combo-and-weather-copy--2026-12-18); [cards](SEMANTIC_HISTORY.md#card-gauge-hand-and-spirit-orbs--2026-12-18); [input](SEMANTIC_HISTORY.md#fighter-input-landing-slide-and-category--2026-12-18); [work slots](SEMANTIC_HISTORY.md#fighter-work-slots-and-the-weather-seal--2026-12-18); [skills](SEMANTIC_HISTORY.md#skill-levels-and-skill-card-levels--2026-12-18) | `Character` is the one declaration of the fighter (the RTTI name). Every fighter's control mode, input, events, round reset, action entry and action state are methods of its own class, including [Aya's action state](SEMANTIC_HISTORY.md#ayas-action-state-belongs-to-aya). The work slots are per-action scratch kept as scalars. |
+| Fighter | [Character.hpp](../src/characters/Character.hpp), [CharacterEx.hpp](../src/characters/CharacterEx.hpp), [RosterFighters.hpp](../src/characters/RosterFighters.hpp) | [Gauges and combo](SEMANTIC_HISTORY.md#fighter-gauges-combo-and-weather-copy--2026-12-18); [cards](SEMANTIC_HISTORY.md#card-gauge-hand-and-spirit-orbs--2026-12-18); [input](SEMANTIC_HISTORY.md#fighter-input-landing-slide-and-category--2026-12-18); [work slots](SEMANTIC_HISTORY.md#fighter-work-slots-and-the-weather-seal--2026-12-18); [skills](SEMANTIC_HISTORY.md#skill-levels-and-skill-card-levels--2026-12-18) | `Character` is the one declaration of the fighter (the RTTI name). Concrete fighters own their specialized policies and action states, including [Aya's action state](SEMANTIC_HISTORY.md#ayas-action-state-belongs-to-aya); several slots still share or fold identical bodies. The work slots are per-action scratch kept as scalars. |
 | Character objects | [CharacterObject.hpp](../src/characters/CharacterObject.hpp), [RosterObjectBase.hpp](../src/characters/RosterObjectBase.hpp) (`CharacterObjectEx<FighterType, ObjectType>`), `characters/<fighter>/<Fighter>Object.hpp` | [Object links](SEMANTIC_HISTORY.md#character-object-links--2026-12-18); [owner typing](SEMANTIC_HISTORY.md#objects-know-their-fighters-class--2026-12-18); [spawn facing](SEMANTIC_HISTORY.md#spawn-facing-is-a-signed-char-patchouli-object-update--2026-12-18) | `CObjectBase` sits at +0x330 behind the polymorphic `AttackObject`. `owner_character` is a `FighterType *`. Object entry and update run on their own classes, including [Reimu's update](SEMANTIC_HISTORY.md#reimus-object-update-uses-the-real-object-and-fighter). |
 | Effect objects | [EffectObjectHierarchy.hpp](../src/battle/effects/EffectObjectHierarchy.hpp), [EffectManager.hpp](../src/battle/effects/EffectManager.hpp) | [Effect object state](SEMANTIC_HISTORY.md#effect-object-state--2026-12-18); [effect PAT loader](SEMANTIC_HISTORY.md#effect-pat-loading-belongs-to-the-manager-template) | Effects derive from `AnimationObject` only; their `CObjectBase` sits at +0x158. The manager template owns the texture handles, effect groups and action map. |
 | Weather | [WeatherIds.hpp](../src/battle/WeatherIds.hpp), [PairEmbeddedMode.cpp](../src/battle/PairEmbeddedMode.cpp), [BattleManagerEventTimer.cpp](../src/battle/BattleManagerEventTimer.cpp), [FighterSharedUpdate.cpp](../src/battle/fighter/FighterSharedUpdate.cpp) | [Weather state](SEMANTIC_HISTORY.md#weather-state--2026-12-18); [weather IDs and their consumers](SEMANTIC_HISTORY.md#weather-ids-connect-practice-the-hud-and-fighter-rules) | Sunny (0) is active weather, not None (16). The timer forecasts 0–14; Random (14) keeps its display ID but resolves to active weather 0–13. Practice uses a separate row number. |
@@ -50,21 +50,13 @@ Use `scripts/repo-python scripts/report-semantic-debt.py` for current counts.
   to preserve the target's instruction order.
 - Generic member stems (`color`, `cursor`, `config`, ...) keep offset
   suffixes where a base class or local makes the plain name unsafe.
-- File layout. The Rich header lists 42 objects compiled as C++ with LTCG
-  (prodid 0x72, VC8 build 50727); the other C/C++ records (0x6D, 0x6E) are
-  the static CRT and STL. The game was about 42 translation units; `src` has
-  935 `.cpp` files with a median of 48 lines, as the per-function exact work
-  left them. The sources are grouped by subsystem (`characters/<fighter>`,
-  `battle/{animation,background,collision,effects,fighter,info,input,
-  scenario,spell}`, `ui/{connect,design,menu,profile,replay,scene,select}`,
-  `network/{transport,packets}`), which changes no code. Of the 107 sources
-  only exact units compile, 24 are included by game sources and 17 hold the
-  only implementation of a function the game takes from elsewhere
-  (`TH105_*_ELSEWHERE`), so they stay beside their subsystem. About 20
-  `.cpp` files are compiled by nothing; most still hold the only source of
-  some function. Merging files towards class-sized translation units waits
-  for the remaining folds: per-file views would clash, and the exact units
-  compile one file without LTCG, where a merge can change inlining.
+- **File layout:** the target's Rich header records 42 VC8 C++ LTCG objects
+  (prodid 0x72, build 50727); it does not tell us which functions originally
+  shared a translation unit. Many current files are small because the exact
+  units isolate a function or family. Before merging or deleting one, check
+  the production source list, exact-unit providers, and `.cpp` includes and
+  `TH105_*_ELSEWHERE` guards. The [retired Aya scaffold](AYA_EVIDENCE.md#object-action-state-0x0061a290-exact)
+  was neither a production source nor an exact-unit provider.
 
 ## Former names
 
