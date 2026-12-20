@@ -100,8 +100,6 @@ original shows the same boxes in the same places.
   Spell declaration is B+C, the D key by default; C alone is a strong shot.
 - **Menus** (`rebuilt-youmu-spell/screens/e*.png`): Config, Profile, deck
   construction with a save, and key config.
-- Earlier evidence: the first VS Com smoke (`rebuilt-tea0gyy7/`) and a battle
-  trace against its own link map (`play-diagnostic-gv_hz0pi/`).
 
 The executable, original data, screenshots and traces are local artifacts,
 not repository inputs or exact-match receipts.
