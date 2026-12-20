@@ -82,7 +82,7 @@ unsigned char Character::consume_spell_sequence_entry()
             character_key_330,
             static_cast<short>(
                 sequence_queue(this)[0].record_id_00),
-            statistic_candidate);
+            story_time_remaining_frames);
     }
 
     advance_fighter_sequence_55c();
@@ -96,18 +96,18 @@ unsigned char Character::consume_spell_sequence_entry()
         attack_state.max_health = record_health;
         if (sequence_queue(this)[0].record_id_00 < 200) {
             const int id = sequence_queue(this)[0].record_id_00;
-            post_advance_value =
-                spell_deck.find_local_then_common_spell_record(id)->value_3c.value;
+            story_time_limit_frames =
+                spell_deck.find_local_then_common_spell_record(id)->story_time_limit_frames.value;
         } else {
-            post_advance_value = -1;
+            story_time_limit_frames = -1;
         }
-        statistic_candidate = -1;
+        story_time_remaining_frames = -1;
         statistic_enable_655 = 0;
         return 1;
     }
 
-    post_advance_value = -1;
-    statistic_candidate = -1;
+    story_time_limit_frames = -1;
+    story_time_remaining_frames = -1;
     statistic_enable_655 = 0;
     return 0;
 }

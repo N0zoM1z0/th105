@@ -86,7 +86,7 @@ void StoryInfoRecord80::attach_story_fighter(Character *fighter)
 {
     story_fighter = fighter;
     bind_story_values_471a80();
-    story_progress = 0.0f;
+    story_time_remaining_seconds = 0.0f;
     fade_alpha = 0;
     group_60[4]->enabled = false;
     group_74[1]->enabled = false;

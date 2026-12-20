@@ -168,8 +168,8 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
     if (fighter->graze_time != 0) {
         --fighter->graze_time;
     }
-    if (fighter->statistic_candidate > 0) {
-        --fighter->statistic_candidate;
+    if (fighter->story_time_remaining_frames > 0) {
+        --fighter->story_time_remaining_frames;
     }
 
     short &gate_4b0 = fighter->gate_4b0;

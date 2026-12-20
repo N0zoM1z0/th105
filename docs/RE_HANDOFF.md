@@ -30,8 +30,10 @@ retired; both production and the exact unit use
 The deck editor now names its filter pages, card-image dimensions and
 card-name atlas. The old spell texture scaffold is retired; the three SDK
 string witnesses rebuild from `src/library/Vc8CStringCompareOrigin.cpp`.
-For story cards, follow `SpellCardRecord+0x3C` through `Character+0x650`
-into the countdown at `+0x64C` and the HUD.
+The story card limit and countdown now have names through the CSV,
+fighter and HUD. The separate `Character+0x655` flag still needs a name:
+trace the character-specific declaration actions and the round-result and
+score consumers before deciding what it signifies.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

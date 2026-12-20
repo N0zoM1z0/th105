@@ -4170,3 +4170,19 @@ accepted or production body. The game uses `TitleResourceManager` and
 to `src/library/Vc8CStringCompareOrigin.cpp` and replayed the origin rule:
 the same three target fingerprints (`0x00405560`, `0x00405C00`, `0x00412950`)
 passed. No production or exact unit depended on the removed files.
+
+### Story card timing follows one countdown
+
+Fighter reset (`0x00460200`) and hand advance (`0x0045D230`) sign-extend
+`SpellCardRecord+0x3C` to `Character+0x650` for story entries below ID 200. Sequence
+finalization (`0x0045D110`) starts the countdown at `+0x64C` from that limit;
+`0x0045E500` decrements it while positive. A negative value means no active
+timer, while zero is the timeout consumed by round resolution. The HUD at
+`0x00471930` divides the remaining frames by 60 and stores the displayed
+seconds at `StoryInfoRecord80+0x10`. Its one-second delay before the fade
+uses the time limit minus the remaining time.
+
+The CSV word, fighter timer pair and HUD seconds now use those names.
+Twelve affected units matched 24 functions. The two parsers and hand builder
+also matched their owned EH, and the filtered parser's generated tree helpers
+replayed. No layouts, flags or call targets changed.

@@ -8,8 +8,8 @@ namespace th105 {
 typedef char story_health_offset[offsetof(Character, attack_state.health) == 0x174 ? 1 : -1];
 typedef char story_maximum_offset[offsetof(Character, attack_state.max_health) == 0x176 ? 1 : -1];
 typedef char story_secondary_offset[offsetof(Character, health_bar_target) == 0x47c ? 1 : -1];
-typedef char story_timer_offset[offsetof(Character, statistic_candidate) == 0x64c ? 1 : -1];
-typedef char story_duration_offset[offsetof(Character, post_advance_value) == 0x650 ? 1 : -1];
+typedef char story_timer_offset[offsetof(Character, story_time_remaining_frames) == 0x64c ? 1 : -1];
+typedef char story_duration_offset[offsetof(Character, story_time_limit_frames) == 0x650 ? 1 : -1];
 // The Story HUD has no extra spell-card render pass (0x0044E8E0).
 void StoryInfoRecord80::render(float) {}
 
@@ -22,9 +22,10 @@ void StoryInfoRecord80::update_story()
     if(gauge>fighter->health_bar_target){
         gauge=(gauge-fighter->attack_state.max_health/120>fighter->health_bar_target)?(gauge-fighter->attack_state.max_health/120):fighter->health_bar_target;
     }else gauge=fighter->health_bar_target;
-    if(fighter->statistic_candidate>=0){
-        story_progress=static_cast<float>(fighter->statistic_candidate/60.0);
-        if(fighter->post_advance_value-fighter->statistic_candidate>60 && fade_alpha<255)fade_alpha+=15;
+    if (fighter->story_time_remaining_frames >= 0) {
+        story_time_remaining_seconds = static_cast<float>(fighter->story_time_remaining_frames / 60.0);
+        if (fighter->story_time_limit_frames - fighter->story_time_remaining_frames > 60 && fade_alpha < 255)
+            fade_alpha += 15;
         group_60[4]->set_color((static_cast<unsigned>(fade_alpha)<<24)|0x00ffffff);
         group_74[1]->set_color((static_cast<unsigned>(fade_alpha)<<24)|0x00ffffff);
         group_60[4]->enabled=true;

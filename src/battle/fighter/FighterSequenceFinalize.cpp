@@ -13,8 +13,8 @@ void Character::finalize_sequence_entry_45bb10(int outcome)
     }
 
     if (outcome != 0) {
-        if (post_advance_value >= 0) {
-            statistic_candidate = post_advance_value;
+        if (story_time_limit_frames >= 0) {
+            story_time_remaining_frames = story_time_limit_frames;
         }
 
         get_score_data()->record_sequence_result(

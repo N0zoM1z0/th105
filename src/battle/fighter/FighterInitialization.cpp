@@ -196,7 +196,7 @@ void Character::initialize_fighter_battle_state()
     field_644 = 0;
     byte_654 = 0;
     statistic_enable_655 = 0;
-    statistic_candidate = -1;
+    story_time_remaining_frames = -1;
 
     if (fighter_category == 2) {
         SpellDeck *lookup = &spell_deck;
@@ -223,11 +223,11 @@ void Character::initialize_fighter_battle_state()
                 hand[0];
             const int selected_id = selected.record_id_00;
             record = lookup->find_local_then_common_spell_record(selected_id);
-            post_advance_value = record->value_3c;
+            story_time_limit_frames = record->story_time_limit_frames;
             set_action(700);
             return;
         }
-        post_advance_value = -1;
+        story_time_limit_frames = -1;
         set_action(700);
         return;
     }
@@ -237,8 +237,8 @@ void Character::initialize_fighter_battle_state()
     hand_count = 0;
     hand.clear();
     texture_index = 0;
-    statistic_candidate = -1;
-    post_advance_value = -1;
+    story_time_remaining_frames = -1;
+    story_time_limit_frames = -1;
 }
 
 } // namespace th105

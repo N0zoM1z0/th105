@@ -114,8 +114,8 @@ void StoryInfoRecord80::bind_story_values_471a80()
     release_value(secondary);
     secondary->value_a0 = new TGageValue<int *>(&record->gauge, 0.0f, secondary_span);
 
-    static_cast<CDesignNumber *>(record->group_60[4])->number_18.bind_value(&record->story_progress);
-    static_cast<CDesignNumber *>(record->group_74[0])->number_18.bind_value(&record->story_progress);
+    static_cast<CDesignNumber *>(record->group_60[4])->number_18.bind_value(&record->story_time_remaining_seconds);
+    static_cast<CDesignNumber *>(record->group_74[0])->number_18.bind_value(&record->story_time_remaining_seconds);
 }
 
 } // namespace th105

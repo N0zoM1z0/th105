@@ -62,7 +62,7 @@ struct StoryInfoRecord80 {
     unsigned char reserved_00[8];
     int story_health;
     int gauge;
-    float story_progress;
+    float story_time_remaining_seconds;
     unsigned char fade_alpha;
     unsigned char reserved_15[3];
     InfoEffectManager *story_context;
@@ -84,6 +84,7 @@ struct StoryInfoRecord80 {
 
 typedef char StoryInfoRecordSize[sizeof(StoryInfoRecord80) == 0x80 ? 1 : -1];
 typedef char StoryInfoRecordOffsets[
+    offsetof(StoryInfoRecord80, story_time_remaining_seconds) == 0x10 &&
     offsetof(StoryInfoRecord80, story_fighter) == 0x1c &&
     offsetof(StoryInfoRecord80, group_60) == 0x60 &&
     offsetof(StoryInfoRecord80, group_74) == 0x74 ? 1 : -1];

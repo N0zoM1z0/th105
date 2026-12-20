@@ -37,7 +37,7 @@ void CBattleManagerStory::advance_round_resolution()
         if (fighters[0]->round_marks <= 0) {
             fighters[0]->lost_match = 1;
             fighters[1]->finalize_sequence_entry_45bb10(0);
-            fighters[1]->statistic_candidate = -1;
+            fighters[1]->story_time_remaining_frames = -1;
             enter_battle_phase(4);
             return;
         }
@@ -46,13 +46,13 @@ void CBattleManagerStory::advance_round_resolution()
     }
 
     if (fighters[1]->defeated != 0) {
-        if (fighters[1]->post_advance_value > 0) {
+        if (fighters[1]->story_time_limit_frames > 0) {
             if (fighters[1]->statistic_enable_655 == 0 ||
                 transition_flag != 0) {
                 fighters[1]->statistic_enable_655 = 0;
                 --tally_third;
             }
-            if (fighters[1]->statistic_candidate == 0) {
+            if (fighters[1]->story_time_remaining_frames == 0) {
                 --tally_second;
             }
         }

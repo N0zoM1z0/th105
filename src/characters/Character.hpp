@@ -109,8 +109,8 @@ public:
     unsigned char unknown_634[0x10];
     int field_644;
     int field_648;
-    int statistic_candidate;
-    int post_advance_value;
+    int story_time_remaining_frames;
+    int story_time_limit_frames;
     unsigned char byte_654;
     unsigned char statistic_enable_655;
     unsigned char reserved_656[2];
