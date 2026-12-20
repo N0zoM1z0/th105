@@ -1262,7 +1262,7 @@ CNetworkUDP_ctor,0x00412B10,function
 CNetworkUDP_dtor,0x00412CC0,function
 CNetworkWinsock_dtor,0x0041DDB0,function
 CNumber_initialize,0x00414E40,function
-CHandleManagerLookupView_lookup_token,0x00417800,function
+CHandleManager_lookup_token,0x00417800,function
 PlayerSlotRecord_load_profile,0x00431AC0,function
 CSpriteEx_set_texture,0x0041F640,function
 Reimu_dispatch_action_state_vslot28,0x00478FA0,function

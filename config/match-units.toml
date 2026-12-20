@@ -20607,14 +20607,14 @@ link_data_targets = [
   "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
 ]
 preserve_public_members = [
-  "?lookup_token_417800@CHandleManagerLookupView@th105@@QAEPAPAXI@Z",
+  "?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z",
 ]
 
 [[units.gpt-web-texture-size-query.functions]]
 address = "0x00404E60"
 symbol_base = "?get_texture_size@TitleResourceManager@th105@@QAEXIPAI0@Z"
 rel32_targets = [
-  "?lookup_token_417800@CHandleManagerLookupView@th105@@QAEPAPAXI@Z=0x00417800",
+  "?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z=0x00417800",
 ]
 
 [units.gpt-web-text-font-color-linked]
@@ -30119,7 +30119,7 @@ link_data_targets = [
 ]
 preserve_public_members = [
  "?get_texture_size@TitleResourceManager@th105@@QAEXIPAI0@Z",
- "?lookup_token_417800@CHandleManagerLookupView@th105@@QAEPAPAXI@Z",
+ "?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z",
 ]
 link_numeric_literals = [
  {symbol="__real@3f000000",target="__real@3f000000"},

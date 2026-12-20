@@ -30,7 +30,6 @@ extern template th105::DesignTextureHandle *std::_Allocate(
 #include "battle/animation/SpriteTextureSetup.cpp"
 #include "SpriteTextureOptions.cpp"
 #include "assets/TextureSizeQuery.cpp"
-#include "assets/ResourceHandleLookupRuntime.cpp"
 #include "assets/TextureStageBinding.cpp"
 #include "CNumberLifetime.cpp"
 

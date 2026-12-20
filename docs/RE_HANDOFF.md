@@ -55,11 +55,6 @@ compile log, and link log in `build/game-link/application/`. See
   for initialization, status and connection start.
 
   Open, roughly in order of reach:
-  - **Resource pools:** UDP, texture, sound and wave pools now use
-    `CriticalSectionWrapper` at `+0x48`. Next fold the duplicate
-    `CHandleManagerLookupView` at `0x00417800`: reconcile the lookup on
-    `CHandleManager4`, the typed `CHandleManager` specializations and the
-    texture-size caller before removing the overlay.
   - **Character roots**: Alice's and Aya's action states, Aya's object
     update and Reimu's object update (see the index). For Alice,
     `fold_view.py Alice AliceFighterActionStateView` folds to four

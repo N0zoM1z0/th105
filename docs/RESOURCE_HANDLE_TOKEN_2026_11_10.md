@@ -1,9 +1,9 @@
 # Resource-handle token lookup
 
-`CHandleManagerLookupView::lookup_token_417800` matches 196/196 plus the
-full 79-byte cleanup handler, funclet, FuncInfo and unwind map. The
-existing wave-handle-gain graph already generates the native state store
-and EAX receiver for checked `vector::at`. The cleanup destructor must
+`CHandleManager<CDSBuffer *>::lookup_token` matches 196/196 at
+`0x00417800`, including the full 79-byte cleanup handler, funclet, FuncInfo
+and unwind map. The wave-handle-gain graph generates the native state
+store and EAX receiver for checked `vector::at`. The cleanup destructor must
 keep its observed ordinary ECX entry. Its emitted 13-byte body also
 matches the shared lock destructor at `0x00401870`.
 
@@ -28,9 +28,9 @@ the same target. Reports are in `build/text-texture-match/`.
 
 ## Use the same unwind ABI in the Design link
 
-The sprite renderers call the real `CHandleManager4::lookup_token` in the
-CSV/Design link. Its 196-byte main body already matched, but LTCG put the
-receiver of `ScopedTextureTokenLock::~ScopedTextureTokenLock` in EAX, so the
+The sprite renderers and texture-size query call
+`CHandleManager4::lookup_token`, which also matches in the CSV/Design
+link. An earlier link put the cleanup receiver in EAX, so the
 unwind action began with `lea eax,[ebp-0x10]` instead of the native ECX form.
 Preserving the ordinary member entry restores the 8-byte action and the
 complete 13-byte release body at `0x00401870`. The Design vtable comparison

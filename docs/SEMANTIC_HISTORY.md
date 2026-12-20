@@ -3391,3 +3391,28 @@ matched the previous rebuild after address normalization. The rebuilt host
 and original client agreed on all 52,572 values in 1,011 common battle
 frames and released UDP 10800. Evidence is under
 `build/semantic/resource-pool-lock/`.
+
+### Texture-size queries use the service lookup
+
+`TitleResourceManager::get_texture_size` (`0x00404E60`) calls the existing
+`CHandleManager4::lookup_token` on its base instead of casting to a view.
+The lookup still checks the token's slot and generation under the pool lock
+before reading the stable slot. `ResourceHandleLookupRuntime.cpp` now emits
+that service method for both the native texture runtime and the exact size
+query. The duplicate `CHandleManagerLookupView` declaration and definition
+are gone.
+
+The size query and tile texture-options root remain exact. The shared
+native lookup at `0x00417800` is tracked under the real `CHandleManager`
+name. Both the texture method in the Design link and the `CDSBuffer *`
+specialization in wave gain reproduce the 196-byte body and 79-byte unwind
+map. The Design proof also replays the checked pointer-vector range path.
+All 38 accepted functions in the affected comparisons passed; the full CSV
+candidate report still shows the known `0x0041BFA0` residual.
+
+The two native links and the audits passed. The native body scan found
+one change: the texture-size query now loads the real service in ECX and
+calls its lookup. The other 6,773 named bodies matched the previous build
+under address normalization. The rebuilt host and original client agreed
+on all 51,948 values in 999 common battle frames and released UDP 10800.
+Evidence is under `build/semantic/resource-lookup/`.

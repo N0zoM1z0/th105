@@ -1096,7 +1096,7 @@ CNetworkUDP_ctor
 CNetworkUDP_dtor
 CNetworkWinsock_dtor
 CNumber_initialize
-CHandleManagerLookupView_lookup_token
+CHandleManager_lookup_token
 PlayerSlotRecord_load_profile
 CSpriteEx_set_texture
 Youmu_reset_character_state

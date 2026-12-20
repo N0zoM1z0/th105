@@ -32,14 +32,6 @@ unsigned char TitleResourceManager::release_title_resource_handle(unsigned int h
     return release_title_resource_handle(DesignTextureHandle(handle));
 }
 
-void **CHandleManager4::lookup_token(unsigned int packed_token)
-{
-    ScopedTextureManagerLock scope(&tokens.critical);
-    ResourceHandleToken token;
-    memcpy(&token, &packed_token, sizeof token);
-    if (tokens.generations.size() <= token.slot_00
-        || tokens.generations[token.slot_00] != token.generation_02)
-        return 0;
-    return reinterpret_cast<void **>(tokens.slots.at(token.slot_00));
-}
 } // namespace th105
+
+#include "assets/ResourceHandleLookupRuntime.cpp"
