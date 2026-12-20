@@ -7,8 +7,8 @@ namespace th105 {
 
 void BG04::render_front()
 {
-    g_render_mode_manager.set_blend_mode(1);
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
     g_render_mode_manager.set_sampler_state(0, 2, 3);
     sprites_b[0].reset_transform();
 
@@ -30,7 +30,7 @@ void BG04::render_front()
     sprites_b[0].render_rgb(value_50, value_54, value_58);
 
     g_render_mode_manager.set_sampler_state(0, 2, 1);
-    g_render_mode_manager.set_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
 }
 
 } // namespace th105

@@ -378,7 +378,7 @@ present_d3d_frame
 RenderModeManager_submit_primitive
 RenderModeManager_submit_textured_primitive
 RenderModeManager_draw_rect_int
-RenderModeManager_set_mode
+RenderModeManager_set_sampler_filter
 SharedSceneRenderDelegate_render
 CFade_render
 Ending_render

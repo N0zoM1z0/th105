@@ -12,7 +12,7 @@ bool CSelectScenario::render()
     if (!g_render_mode_manager.begin_frame())
         return false;
 
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
     g_render_mode_manager.prepare_frame();
     color_44.render(0.0f, 0.0f);
     color_21c.render(0.0f, 0.0f);
@@ -58,7 +58,7 @@ bool CSelectScenario::render()
     preview_data->render(
         scenario->position_x + 88.0, scenario->position_y + 10.0);
 
-    g_render_mode_manager.set_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
     guide.render();
     g_render_mode_manager.finish_frame();
     return true;

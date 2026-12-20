@@ -8,58 +8,59 @@ void RenderModeManager::set_blend_mode(int mode)
     if (old_mode == mode)
         return;
 
-    switch (mode + 8 * old_mode - 1) {
-    case 0:
+    const int transition_stride = 8;
+    switch (mode + transition_stride * old_mode - 1) {
+    case RenderBlendAlpha + transition_stride * RenderBlendUncached - 1:
         device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
         // fall through
-    case 32:
+    case RenderBlendAlpha + transition_stride * RenderBlendMultiply - 1:
         device->SetRenderState(D3DStateSourceBlend, D3DBlendSourceAlpha);
         // fall through
-    case 16:
+    case RenderBlendAlpha + transition_stride * RenderBlendAdditive - 1:
         device->SetRenderState(D3DStateDestinationBlend, D3DBlendInverseSourceAlpha);
         break;
 
-    case 24:
+    case RenderBlendAlpha + transition_stride * RenderBlendReverseSubtract - 1:
         device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
         device->SetRenderState(D3DStateDestinationBlend, D3DBlendInverseSourceAlpha);
         break;
 
-    case 1:
+    case RenderBlendAdditive + transition_stride * RenderBlendUncached - 1:
         device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
         // fall through
-    case 33:
+    case RenderBlendAdditive + transition_stride * RenderBlendMultiply - 1:
         device->SetRenderState(D3DStateSourceBlend, D3DBlendSourceAlpha);
         // fall through
-    case 9:
+    case RenderBlendAdditive + transition_stride * RenderBlendAlpha - 1:
         device->SetRenderState(D3DStateDestinationBlend, D3DBlendOne);
         break;
 
-    case 25:
+    case RenderBlendAdditive + transition_stride * RenderBlendReverseSubtract - 1:
         device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
         break;
 
-    case 2:
-    case 34:
+    case RenderBlendReverseSubtract + transition_stride * RenderBlendUncached - 1:
+    case RenderBlendReverseSubtract + transition_stride * RenderBlendMultiply - 1:
         device->SetRenderState(D3DStateBlendOperation, D3DBlendReverseSubtract);
         device->SetRenderState(D3DStateSourceBlend, D3DBlendSourceAlpha);
         device->SetRenderState(D3DStateDestinationBlend, D3DBlendOne);
         break;
 
-    case 10:
+    case RenderBlendReverseSubtract + transition_stride * RenderBlendAlpha - 1:
         device->SetRenderState(D3DStateBlendOperation, D3DBlendReverseSubtract);
         device->SetRenderState(D3DStateDestinationBlend, D3DBlendOne);
         break;
 
-    case 18:
+    case RenderBlendReverseSubtract + transition_stride * RenderBlendAdditive - 1:
         device->SetRenderState(D3DStateBlendOperation, D3DBlendReverseSubtract);
         break;
 
-    case 3:
-    case 27:
+    case RenderBlendMultiply + transition_stride * RenderBlendUncached - 1:
+    case RenderBlendMultiply + transition_stride * RenderBlendReverseSubtract - 1:
         device->SetRenderState(D3DStateBlendOperation, D3DBlendAdd);
         // fall through
-    case 11:
-    case 19:
+    case RenderBlendMultiply + transition_stride * RenderBlendAlpha - 1:
+    case RenderBlendMultiply + transition_stride * RenderBlendAdditive - 1:
         device->SetRenderState(D3DStateSourceBlend, D3DBlendZero);
         device->SetRenderState(D3DStateDestinationBlend, D3DBlendSourceColor);
         break;

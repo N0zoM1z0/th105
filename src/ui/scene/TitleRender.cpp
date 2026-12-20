@@ -10,7 +10,7 @@ bool CTitle::render()
     if (!g_render_mode_manager.begin_frame())
         return false;
     design.render();
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
     lookup_orientation_cosine(2 * menu_item_wave_counter);
     unsigned char green = static_cast<unsigned char>(
         static_cast<int>(lookup_orientation_cosine(2 * menu_item_wave_counter) * 70.0 + 185.0));
@@ -25,7 +25,7 @@ bool CTitle::render()
     for (int i = 0; i < 12; ++i) {
         color_138.render(menu_item_wave_offsets[i] + menu_items[i]->position_x, menu_items[i]->position_y, 0, i);
     }
-    g_render_mode_manager.set_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
     g_render_mode_manager.finish_frame();
     return true;
 }

@@ -316,7 +316,7 @@ void SecondaryAnimation::render_secondary()
     }
 
     g_render_mode_manager.set_blend_mode(blend_mode_14);
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
     g_render_mode_manager.submit_textured_primitive(
         texture_handle,
         5,
@@ -324,7 +324,7 @@ void SecondaryAnimation::render_secondary()
         vertices,
         sizeof(SpriteVertex28),
         0x144);
-    g_render_mode_manager.set_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
 }
 
 typedef char SecondaryAnimationPoint_size[

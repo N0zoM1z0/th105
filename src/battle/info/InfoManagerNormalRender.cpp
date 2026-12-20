@@ -32,7 +32,7 @@ static __forceinline const char *network_profile_name(CNetworkBase *session)
 void CInfoManagerNormal::render_info()
 {
     g_render_mode_manager.set_cull_mode(D3DCullNone);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
 
     const float shift = static_cast<float>(
         (1.0f - lookup_orientation_cosine(
@@ -71,7 +71,7 @@ void CInfoManagerNormal::render_info()
 
     InfoEffectManager *effect = &effect_004;
     effect->render_effects_for_layer(2);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
     combo_counters[0].render();
     combo_counters[1].render();
     records[0].render_hand(shift);
@@ -79,7 +79,7 @@ void CInfoManagerNormal::render_info()
     spell_banners[0].render();
     spell_banners[1].render();
     effect->render_effects_for_layer(1);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
     upper.render_offset(0.0f, negative_shift);
     effect->render_effects_for_layer(0);
 }

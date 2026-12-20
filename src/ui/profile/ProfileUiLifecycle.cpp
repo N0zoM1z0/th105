@@ -42,7 +42,7 @@ bool __cdecl render_profile_ui_frame()
         if (!result)
             return result;
 
-        g_render_mode_manager.set_blend_mode(1);
+        g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
         unsigned int color =
             (static_cast<unsigned int>(g_ui_selection_fade) << 24) |
             0x00ffffffu;

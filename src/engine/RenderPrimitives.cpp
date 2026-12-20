@@ -51,25 +51,25 @@ D3DHResult RenderModeManager::set_sampler_state(
     return device->SetSamplerState(sampler, state, value);
 }
 
-void RenderModeManager::set_mode(int mode)
+void RenderModeManager::set_sampler_filter(int filter)
 {
-    if (render_state.sampler_mode == mode)
+    if (render_state.sampler_filter == filter)
         return;
 
-    switch (mode) {
-    case 1:
-        device->SetSamplerState(0, 5, 1);
-        device->SetSamplerState(0, 6, 1);
-        device->SetSamplerState(0, 7, 1);
+    switch (filter) {
+    case D3DFilterPoint:
+        device->SetSamplerState(0, D3DSamplerMagFilter, D3DFilterPoint);
+        device->SetSamplerState(0, D3DSamplerMinFilter, D3DFilterPoint);
+        device->SetSamplerState(0, D3DSamplerMipFilter, D3DFilterPoint);
         break;
-    case 2:
-        device->SetSamplerState(0, 5, 2);
-        device->SetSamplerState(0, 6, 2);
-        device->SetSamplerState(0, 7, 2);
+    case D3DFilterLinear:
+        device->SetSamplerState(0, D3DSamplerMagFilter, D3DFilterLinear);
+        device->SetSamplerState(0, D3DSamplerMinFilter, D3DFilterLinear);
+        device->SetSamplerState(0, D3DSamplerMipFilter, D3DFilterLinear);
         break;
     }
 
-    render_state.sampler_mode = mode;
+    render_state.sampler_filter = filter;
 }
 
 } // namespace th105

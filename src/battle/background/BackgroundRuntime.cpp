@@ -4,7 +4,7 @@
 #include "engine/RenderModeManager.hpp"
 namespace th105 {
 void BackgroundBase::render_base_sprites() {
- g_render_mode_manager.set_blend_mode(1); g_render_mode_manager.set_mode(1);
+ g_render_mode_manager.set_blend_mode(RenderBlendAlpha); g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
  g_render_mode_manager.set_sampler_state(0,1,3); g_render_mode_manager.set_sampler_state(0,2,3);
  int i=0; do {
   if(handles_a[i]!=0) {

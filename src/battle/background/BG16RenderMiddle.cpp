@@ -6,7 +6,7 @@ extern float __cdecl lookup_orientation_sine(int angle);
 
 void BG16::render_middle()
 {
-    g_render_mode_manager.set_blend_mode(2);
+    g_render_mode_manager.set_blend_mode(RenderBlendAdditive);
 
     sprites_b[0].reset_transform();
     sprites_b[0].rotate_xyz(
@@ -38,7 +38,7 @@ void BG16::render_middle()
     g_battle_camera.place_background_sprite(&sprites_b[1], 1.0f, 1.0f);
     sprites_b[1].finalize_render();
 
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
 
     float x_positions[4];
     float y_positions[4];
@@ -68,7 +68,7 @@ void BG16::render_middle()
         sprites_b[3].finalize_render();
     }
 
-    g_render_mode_manager.set_mode(1);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
 }
 }

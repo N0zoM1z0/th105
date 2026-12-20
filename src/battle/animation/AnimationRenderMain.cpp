@@ -14,11 +14,11 @@ void AnimationObject::render_main()
     th105::FrameData *const frame = render_frame;
     switch (static_cast<signed char>(frame->tag)) {
     case 0:
-        g_render_mode_manager.set_blend_mode(1);
+        g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
         sprite.set_color(color);
         break;
     case 1:
-        g_render_mode_manager.set_blend_mode(1);
+        g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
         sprite.set_color(color);
         break;
     case 2:

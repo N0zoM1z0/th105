@@ -10,8 +10,8 @@ void BG02::render_back()
     render_base_sprites();
 
     const int base = 3 * (state_64 / 6 % 16);
-    g_render_mode_manager.set_blend_mode(2);
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_blend_mode(RenderBlendAdditive);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
 
     sprites_b[base].reset_transform();
     {
@@ -51,8 +51,8 @@ void BG02::render_back()
         &sprites_b[base + 2], 1.0f, 1.0f);
     sprites_b[base + 2].render_rgb(value_50, value_54, value_58);
 
-    g_render_mode_manager.set_mode(1);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
 }
 
 } // namespace th105

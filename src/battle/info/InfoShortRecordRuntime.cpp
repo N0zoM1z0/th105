@@ -20,7 +20,7 @@ void ComboCounter::render()
     if (visible_frames < 30)
         alpha = static_cast<unsigned char>(visible_frames * 255 / 30);
 
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
     display->design.set_color(
         (static_cast<unsigned>(alpha) << 24) | 0x00ffffff);
     display->render_combo(render_x, y, fighter, &labels);

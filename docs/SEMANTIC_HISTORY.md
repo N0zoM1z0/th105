@@ -4441,3 +4441,20 @@ the original and both native links; calls, cached bytes and calling
 conventions agreed. In Wine, the original and rebuilt game reached the same
 first two Marisa Story dialogue waits, matched the sampled text crops, and
 exited normally.
+
+### Rendering selects named sampler and blend modes
+
+`RenderModeManager::set_sampler_filter` (`0x00404750`) assigns point (1) or
+linear (2) to sampler 0's mag, min, and mip filters together. It skips an
+unchanged filter. The game blend selector (`0x004047E0`) uses normal alpha
+(1), additive (2), reverse subtract (3), and multiply (4). Each blend
+transition updates only the D3D state that differs; its dispatch key remains
+`new + 8 * old - 1`. The zeroed cache is not itself a blend preset.
+
+Twenty-nine affected units matched 71 functions. This includes the blend
+switch envelope, the 2,452-byte secondary animation update with four jump
+destinations, and the affected guide and phase-render cleanup paths. Both
+native links passed; the relocatable PE again differed only in the COFF
+timestamp. A D3D9 call recorder verified five sampler selections and all
+20 transitions from an empty or known blend cache to a named blend mode
+against the original and both native links.

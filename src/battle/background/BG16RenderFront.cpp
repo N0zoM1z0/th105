@@ -10,8 +10,8 @@ void BG16::render_front()
     g_render_mode_manager.set_depth_state(1, 0);
     g_render_mode_manager.set_depth_compare(D3DCompareGreater);
     g_render_mode_manager.set_sampler_state(0, 1, 3);
-    g_render_mode_manager.set_mode(2);
-    g_render_mode_manager.set_blend_mode(2);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
+    g_render_mode_manager.set_blend_mode(RenderBlendAdditive);
 
     float vertical_scale = static_cast<float>(
         (static_cast<double>(lookup_orientation_sine(2 * state_64)) + 6.0) *
@@ -40,8 +40,8 @@ void BG16::render_front()
     sprites_b[2].finalize_render();
 
     g_render_mode_manager.set_sampler_state(0, 1, 1);
-    g_render_mode_manager.set_mode(1);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
     g_render_mode_manager.set_depth_compare(D3DCompareAlways);
     g_render_mode_manager.set_depth_state(0, 0);
 }

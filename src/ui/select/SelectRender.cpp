@@ -11,7 +11,7 @@ bool CSelect::render()
 {
     if (!g_render_mode_manager.begin_frame())
         return false;
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
     background_2b8.render(0.0f, 0.0f);
     for (int i = 0; i < 16; ++i) {
         if (slots_5bc[i]->enabled) {
@@ -89,7 +89,7 @@ bool CSelect::render()
             slots_2cb8[i]->set_color((static_cast<unsigned>(static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF);
         background_design.render();
     }
-    g_render_mode_manager.set_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
     guides[0].render();
     guides[1].render();
     g_render_mode_manager.finish_frame();

@@ -49,6 +49,17 @@ enum D3DBlendOperation {
     D3DBlendReverseSubtract = 3
 };
 
+enum D3DSamplerStateId {
+    D3DSamplerMagFilter = 5,
+    D3DSamplerMinFilter = 6,
+    D3DSamplerMipFilter = 7
+};
+
+enum D3DTextureFilter {
+    D3DFilterPoint = 1,
+    D3DFilterLinear = 2
+};
+
 enum D3DClearMask {
     D3DClearTarget = 1,
     D3DClearDepth = 2,

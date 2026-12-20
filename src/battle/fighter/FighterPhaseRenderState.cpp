@@ -51,13 +51,13 @@ void FighterPhaseRenderState::render_45aa00()
 
         switch (it->blend_mode) {
         case 0:
-            g_render_mode_manager.set_blend_mode(1);
+            g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
             break;
         case 1:
-            g_render_mode_manager.set_blend_mode(2);
+            g_render_mode_manager.set_blend_mode(RenderBlendAdditive);
             break;
         case 2:
-            g_render_mode_manager.set_blend_mode(3);
+            g_render_mode_manager.set_blend_mode(RenderBlendReverseSubtract);
             break;
         }
 

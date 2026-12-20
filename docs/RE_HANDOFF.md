@@ -35,9 +35,10 @@ resolution. See the [result evidence](SEMANTIC_HISTORY.md#story-results-carry-th
 Bitmap, DDS, and text texture creation use the typed D3D9 `TextureCaps`
 member and its square-only bit. The three loads retain their original
 widths. The render cache now names its depth, cull, alpha, and stencil
-state through the D3D9 setters and the auxiliary sprite pass. Next, trace
-the point/linear sampler presets and the four game blend modes, then name
-their stable values at the callers.
+state through the D3D9 setters and the auxiliary sprite pass. UI and battle
+callers now name their point/linear filter and blend modes. Next, trace the
+font renderer's GDI handles from acquisition through selection, glyph lookup,
+and release; keep its private VC8 calls and surface pitch intact.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

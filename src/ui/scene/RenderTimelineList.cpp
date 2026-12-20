@@ -5,18 +5,18 @@ namespace th105 {
 
 void SceneRenderCluster::render()
 {
-    g_render_mode_manager.set_mode(2);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
 
     for (std::list<RenderTimelineEntry>::iterator it = records.begin();
          it != records.end(); ++it) {
         it->render();
     }
 
-    g_render_mode_manager.set_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
     g_render_mode_manager.set_sampler_state(0, 1, 1);
     g_render_mode_manager.set_sampler_state(0, 2, 1);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
 }
 
 } // namespace th105

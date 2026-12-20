@@ -13,6 +13,14 @@ struct DeviceResetListener {
     virtual void on_device_reset() = 0;
 };
 
+enum RenderBlendMode {
+    RenderBlendUncached = 0,
+    RenderBlendAlpha = 1,
+    RenderBlendAdditive = 2,
+    RenderBlendReverseSubtract = 3,
+    RenderBlendMultiply = 4
+};
+
 enum StencilPass {
     StencilToggle = 1,
     StencilWriteReference = 2,
@@ -22,7 +30,7 @@ enum StencilPass {
 
 struct RenderStateCache {
     int blend_mode;
-    int sampler_mode;
+    int sampler_filter;
     int cull_mode;
     int stencil_pass;
     unsigned char depth_test;
@@ -51,7 +59,7 @@ struct RenderModeManager : DeviceResetListener {
     bool begin_frame();
     void finish_frame();
     void prepare_frame();
-    void set_mode(int mode);
+    void set_sampler_filter(int filter);
     D3DHResult set_sampler_state(
         unsigned sampler, unsigned state, unsigned value);
     D3DHResult submit_primitive(
@@ -96,6 +104,7 @@ bool present_d3d_frame();
 
 typedef char RenderStateCache_layout[
     sizeof(RenderStateCache) == 0x1c &&
+    offsetof(RenderStateCache, sampler_filter) == 0x04 &&
     offsetof(RenderStateCache, cull_mode) == 0x08 &&
     offsetof(RenderStateCache, stencil_pass) == 0x0c &&
     offsetof(RenderStateCache, depth_test) == 0x10 &&

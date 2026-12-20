@@ -39,10 +39,10 @@ void GuideOverlay::render()
     if (alpha == 0)
         return;
 
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
     sprite_08.render(-scroll, 456.0f);
     sprite_08.render(wrap_width - scroll, 456.0f);
-    g_render_mode_manager.set_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
 }
 
 } // namespace th105

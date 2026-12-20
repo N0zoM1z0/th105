@@ -29,8 +29,8 @@ void EventEffectStateData::dispatch_emitter_state(signed char layer)
 
 void EventEffectStateData::render_background_effects()
 {
-    g_render_mode_manager.set_blend_mode(1);
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
     g_render_mode_manager.set_sampler_state(0, 2, 3);
 
     for (std::deque<BackgroundRenderEntry>::iterator it =
@@ -55,7 +55,7 @@ void EventEffectStateData::render_background_effects()
     }
 
     g_render_mode_manager.set_sampler_state(0, 2, 1);
-    g_render_mode_manager.set_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
 }
 
 } // namespace th105

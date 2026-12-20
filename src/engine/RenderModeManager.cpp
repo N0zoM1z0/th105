@@ -127,7 +127,7 @@ void RenderModeManager::on_device_reset()
     device->SetRenderState(D3DStateDepthCompare, saved.depth_compare);
     render_state.depth_compare = saved.depth_compare;
 
-    set_mode(saved.sampler_mode);
+    set_sampler_filter(saved.sampler_filter);
     set_blend_mode(saved.blend_mode);
 
     if (render_state.cull_mode != saved.cull_mode) {

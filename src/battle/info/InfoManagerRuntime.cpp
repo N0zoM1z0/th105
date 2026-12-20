@@ -56,7 +56,7 @@ void CInfoManagerStory::bind_story_values_471d00()
 void CInfoManagerStory::render_info()
 {
     g_render_mode_manager.set_cull_mode(D3DCullNone);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
 
     const float shift = static_cast<float>(
         (1.0f - lookup_orientation_cosine(

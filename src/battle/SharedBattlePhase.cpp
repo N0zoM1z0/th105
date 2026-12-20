@@ -14,10 +14,10 @@ namespace th105 {
 void SharedBattlePhaseController::run_shared_battle_phase_sequence()
 {
     g_battle_object_manager->render_back_layer();
-    g_render_mode_manager.set_blend_mode(1);
-    g_render_mode_manager.set_mode(2);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
     g_fighter_phase_context->phase_463970();
-    g_render_mode_manager.set_mode(1);
+    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
     g_battle_object_manager->render_middle_layer();
     g_fighter_phase_context->phase_463a00(-2);
     g_fighter_phase_context->phase_463ab0();

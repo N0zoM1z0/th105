@@ -22,7 +22,7 @@ void PlayerInfoPanel::render_hand(float shift)
     if (fighter->unknown_4e7 != 0)
         return;
 
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
     int index = fighter->hand_count - 1;
     if (index < 0)
         return;

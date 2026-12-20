@@ -97,7 +97,7 @@ void SystemEffectObject::update_state()
 
 void SystemEffectObjectBase::render_effect()
 {
-    th105::g_render_mode_manager.set_mode(2);
+    th105::g_render_mode_manager.set_sampler_filter(th105::D3DFilterLinear);
     sprite.reset_transform();
     sprite.scale_x(scale_x, center_x);
     sprite.scale_y(scale_y, center_y);
@@ -113,5 +113,5 @@ void SystemEffectObjectBase::render_effect()
     IColor *color_target = &sprite;
     color_target->set_color(color);
     sprite.finalize_render();
-    th105::g_render_mode_manager.set_mode(1);
+    th105::g_render_mode_manager.set_sampler_filter(th105::D3DFilterPoint);
 }

@@ -17,7 +17,7 @@ namespace th105 {
 
 void CScenarioData::render()
 {
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
 
     std::list<ScenarioRenderEntry9C>::iterator render_it;
     render_it = background_layers.begin();
@@ -44,7 +44,7 @@ void CScenarioData::render()
     }
 
     system_effects.render_each(&SystemEffectObjectBase::render_effect);
-    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
 
     if (dialogue_window_half_height != 0) {
         if (dialogue_window_argb != 0) {
