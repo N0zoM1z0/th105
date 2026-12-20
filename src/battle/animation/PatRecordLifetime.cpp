@@ -25,22 +25,22 @@ PatRecord88::PatRecord88()
     // observed constructor body after base/member construction.
     std::memset(this, 0, sizeof(*this));
     primary_collision_box = 0;
-    group_b_collision_boxes.clear();
-    group_a_collision_boxes.clear();
-    group_a_descriptors.clear();
+    local_hurt_boxes.clear();
+    local_attack_boxes.clear();
+    attack_box_descriptors.clear();
 }
 
 PatRecord88::~PatRecord88()
 {
-    for (unsigned int index = 0; index < group_a_descriptors.size(); ++index) {
-        if (group_a_descriptors[index] != 0)
-            delete group_a_descriptors[index];
+    for (unsigned int index = 0; index < attack_box_descriptors.size(); ++index) {
+        if (attack_box_descriptors[index] != 0)
+            delete attack_box_descriptors[index];
     }
     if (primary_collision_box != 0)
         delete primary_collision_box;
-    group_b_collision_boxes.clear();
-    group_a_collision_boxes.clear();
-    group_a_descriptors.clear();
+    local_hurt_boxes.clear();
+    local_attack_boxes.clear();
+    attack_box_descriptors.clear();
 }
 
 } // namespace th105

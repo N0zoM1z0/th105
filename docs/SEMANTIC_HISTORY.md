@@ -5023,3 +5023,21 @@ The PAT loader and 15 helpers matched, including 659 EH bytes. The
 Patchouli root matched its complete 55,610-byte switch envelope; the
 Design base and Select constructor matched their bodies and audited EH.
 The removed declarations have no remaining consumers.
+
+### PAT frames distinguish local attack and hurt geometry
+
+The loader (`0x00461B70`) fills the frame's local hurt boxes at `+0x58`
+and local attack boxes and optional descriptors at `+0x68` and `+0x78`.
+Preparation (`0x0045C500`) uses a supplied attack descriptor before the
+`0x00400000` rotation fallback; `0x00800000` rotates hurt boxes. When
+`0x01000000` is set, the loader copies attack rectangles into the local
+hurt vector. Preparation also shares any appended attack bounds and its
+shape with the hurt group; candidate collection (`0x0046DFF0`) counts
+that extra hurt box. The field at `+0x4C` still carries other flags.
+
+Seven affected units replayed 11 accepted functions. The PAT loader
+and effect specializations also matched their helpers and EH regions.
+Both native links passed with identical normalized bodies and matching
+call/jump targets in the affected roots. Original/native emulation agreed
+on 24 preparations, including both facings, cached frames, explicit
+rotation descriptors and shared extra bounds.

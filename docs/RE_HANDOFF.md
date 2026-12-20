@@ -87,9 +87,10 @@ roster control modes now read the real opponent's signed health. The
 object-manager ledger now distinguishes opponent replacement from parent
 links and spawn attribution from the manager's borrowed fighter. Unused
 PAT, Patchouli, and design view declarations are gone; only the live
-checked PAT deque access remains in the loader. Next, trace the PAT frame
-bits used to select attack/hurt box geometry and the appended bounds.
-The collision preparation view still has the SIB constraint below.
+checked PAT deque access remains in the loader. The PAT frame now names
+its local attack/hurt boxes and the rotation and copy flags. Next, trace
+which collision flags gate fighter hits versus object clashes before
+naming the lower bits. The preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

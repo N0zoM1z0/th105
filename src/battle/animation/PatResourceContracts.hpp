@@ -64,6 +64,14 @@ typedef char FrameData_last_word_offset[offsetof(FrameData, texture_height_bits)
 typedef char FrameData_tag_offset[offsetof(FrameData, tag) == 0x14 ? 1 : -1];
 typedef char FrameData_payload_offset[offsetof(FrameData, optional_mode_payload) == 0x18 ? 1 : -1];
 
+// Geometry controls in PatRecord88::flags_4c. A supplied attack descriptor
+// takes precedence over rotation from the object's angle and pivot.
+enum PatFrameGeometryFlags {
+    PatRotateLocalAttackBoxes = 0x00400000,
+    PatRotateLocalHurtBoxes = 0x00800000,
+    PatCopyAttackBoxesToHurtBoxes = 0x01000000,
+};
+
 class PatRecord88 : public FrameData {
 public:
     PatRecord88();
@@ -98,9 +106,9 @@ public:
     unsigned flags_50;
     // Collision preparation interprets these raw records as boxes/descriptors.
     LocalAabb *primary_collision_box;
-    std::vector<LocalAabb> group_b_collision_boxes;
-    std::vector<LocalAabb> group_a_collision_boxes;
-    std::vector<ShapeWords *> group_a_descriptors;
+    std::vector<LocalAabb> local_hurt_boxes;
+    std::vector<LocalAabb> local_attack_boxes;
+    std::vector<ShapeWords *> attack_box_descriptors;
 };
 
 struct PatGroup {
@@ -146,7 +154,7 @@ typedef char PatRecord88_hitstop_word_offsets[
     offsetof(PatRecord88, source_hitstop) == 0x2a &&
     offsetof(PatRecord88, target_hitstop) == 0x2c ? 1 : -1];
 typedef char PatRecord88_nested_vectors_must_begin_at_0x58[
-    offsetof(PatRecord88, group_b_collision_boxes) == 0x58 ? 1 : -1];
+    offsetof(PatRecord88, local_hurt_boxes) == 0x58 ? 1 : -1];
 typedef char PatTransientPairNode_size_must_be_0x0c[
     sizeof(PatTransientPairNode) == 0x0c ? 1 : -1];
 

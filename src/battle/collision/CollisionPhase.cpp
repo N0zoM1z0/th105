@@ -27,19 +27,19 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
             int player=(*it)->attack_state.related_object->player_index;
             // Group A can produce fighter-hit candidates; Group B also
             // participates in the object collision passes.
-            int group_a_count=(*it)->attack_state.collision_frame->group_a_collision_boxes.size();
-            int group_b_count=(*it)->attack_state.collision_frame->group_b_collision_boxes.size();
+            int attack_box_count=(*it)->attack_state.collision_frame->local_attack_boxes.size();
+            int hurt_box_count=(*it)->attack_state.collision_frame->local_hurt_boxes.size();
             if ((*it)->attack_state.bounds!=0) {
-                ++group_a_count;
-                if (((*it)->attack_state.collision_frame->flags_4c & 0x1000000)!=0)
-                    ++group_b_count;
+                ++attack_box_count;
+                if (((*it)->attack_state.collision_frame->flags_4c & PatCopyAttackBoxesToHurtBoxes)!=0)
+                    ++hurt_box_count;
             }
-            if (group_a_count!=0 && (*it)->attack_state.collision_result==0 && (*it)->attack_state.remaining_hits>0) {
+            if (attack_box_count!=0 && (*it)->attack_state.collision_result==0 && (*it)->attack_state.remaining_hits>0) {
                 prepare_collision_geometry_from_frame(*it);
                 fighter_attackers[player].push_back(*it);
-                if (group_b_count!=0)hittable_objects[player].push_back(*it);
+                if (hurt_box_count!=0)hittable_objects[player].push_back(*it);
                 object_attackers[player].push_back(*it);
-            } else if (group_b_count!=0) {
+            } else if (hurt_box_count!=0) {
                 prepare_collision_geometry_from_frame(*it);
                 hittable_objects[player].push_back(*it);
                 object_attackers[player].push_back(*it);

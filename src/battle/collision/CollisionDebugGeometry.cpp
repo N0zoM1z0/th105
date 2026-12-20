@@ -23,7 +23,7 @@ void AttackObject::render_debug_geometry()
         LINE(box->right, box->bottom, box->left, box->bottom, 0xFF00FFFFu);
         LINE(box->left, box->bottom, box->left, box->top, 0xFF00FFFFu);
     }
-    if (attack_state.collision_frame->group_b_collision_boxes.size() != 0) {
+    if (attack_state.collision_frame->local_hurt_boxes.size() != 0) {
         for (int index = 0; index < attack_state.hurt_box_count; ++index) {
             const LocalAabb *box = &attack_state.hurt_boxes[index];
             if (box != 0) {
@@ -46,7 +46,7 @@ void AttackObject::render_debug_geometry()
             }
         }
     }
-    if (attack_state.collision_frame->group_a_collision_boxes.size() +
+    if (attack_state.collision_frame->local_attack_boxes.size() +
             static_cast<unsigned>(attack_state.bounds != 0) != 0 &&
         attack_state.collision_result == 0 &&
         attack_state.remaining_hits > 0) {
