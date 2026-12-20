@@ -1,4 +1,5 @@
 #include "characters/suika/SuikaActionState.hpp"
+#include "battle/WeatherIds.hpp"
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -417,18 +418,18 @@ case 214: {
         if(work_short_2<-180)work_short_2=static_cast<short>(work_short_2+360);
         // Native flight rates are 1.5 / 0.5, with distinct arithmetic branches.
         if(work_short_2>0){
-            if(!weather)work_float_1=static_cast<float>(work_float_1+1.5);
+            if(weather == WEATHER_SUNNY)work_float_1=static_cast<float>(work_float_1+1.5);
             else work_float_1=static_cast<float>(work_float_1+0.5);
         }
         if(work_short_2<0){
-            if(!weather)work_float_1=static_cast<float>(work_float_1-1.5);
+            if(weather == WEATHER_SUNNY)work_float_1=static_cast<float>(work_float_1-1.5);
             else work_float_1=static_cast<float>(work_float_1-0.5);
         }
         velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0);
         velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.3f));if(work_float_0>12.0f)work_float_0=12.0f;
-        if(!weather)consume_spirit(5,1);else consume_spirit(10,1);
+        if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
         rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-work_float_1);
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
         if(velocity_x>=0.0f && sequence_index==3)select_sequence(1);
@@ -1288,7 +1289,7 @@ case 608:
         case 1:moving_grab_pose(-45.0f,55.0,117.0);attack_state.opponent->set_action(109);break;
         case 2:
             moving_grab_pose(0.0f,83.0,0.0);attack_state.opponent->attack_state.hit_stop=20;attack_state.opponent->set_action(97);attack_state.opponent->select_sequence(3);attack_state.opponent->zero_velocity_acceleration();
-            if(!frame_timer){if(!weather_seal_time&&weather==1)forward_hit_quantity(625,980,1,1);else forward_hit_quantity(500,980,1,1);grab_impact_effect(3,95);dispatch_character_wave_handle(5);}break;
+            if(!frame_timer){if(!weather_seal_time&&weather==WEATHER_DRIZZLE)forward_hit_quantity(625,980,1,1);else forward_hit_quantity(500,980,1,1);grab_impact_effect(3,95);dispatch_character_wave_handle(5);}break;
         case 4:moving_grab_pose(0.0f,60.0,55.0);attack_state.opponent->set_action(103);break;
         case 5:moving_grab_pose(0.0f,48.0,120.0);attack_state.opponent->set_action(103);break;
         }
@@ -1307,7 +1308,7 @@ case 608:
         case 2:
             moving_grab_pose(0.0f,83.0,0.0);attack_state.opponent->attack_state.hit_stop=20;attack_state.opponent->set_action(97);attack_state.opponent->select_sequence(3);attack_state.opponent->zero_velocity_acceleration();
             if(!frame_timer){
-                if(!weather_seal_time&&weather==1)forward_hit_quantity(1250,980,1,1);else forward_hit_quantity(1000,980,1,1);grab_impact_effect(3,95);dispatch_character_wave_handle(5);
+                if(!weather_seal_time&&weather==WEATHER_DRIZZLE)forward_hit_quantity(1250,980,1,1);else forward_hit_quantity(1000,980,1,1);grab_impact_effect(3,95);dispatch_character_wave_handle(5);
                 float p[3];p[2]=1.0f;float n=0.0f;
                 do{p[0]=static_cast<float>(n*36.0+static_cast<float>(static_cast<unsigned>(selector_random_roll(20))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+30.0);if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(811,95,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<10.0f);
             }break;
@@ -1334,7 +1335,7 @@ case 608:
         if(!frame_timer && frame_index==2){
             attack_state.opponent->facing=-facing;attack_state.opponent->velocity_x=0.0f;attack_state.opponent->velocity_y=0.0f;attack_state.opponent->set_action(89);
             dispatch_character_wave_handle(51);publish_battle_layout_scalar(20.0f);dispatch_character_wave_handle(12);attack_state.opponent->position_x=static_cast<float>(60*facing+position_x);attack_state.opponent->position_y=stage_surface_height_at_x(attack_state.opponent);
-            if(!weather_seal_time&&weather==1)forward_hit_quantity(6875,980,1,1);else forward_hit_quantity(5500,980,1,1);grab_impact_effect(4,37);attack_state.opponent->rotation_z=0.0f;attack_state.opponent->attack_state.hit_stop=44;
+            if(!weather_seal_time&&weather==WEATHER_DRIZZLE)forward_hit_quantity(6875,980,1,1);else forward_hit_quantity(5500,980,1,1);grab_impact_effect(4,37);attack_state.opponent->rotation_z=0.0f;attack_state.opponent->attack_state.hit_stop=44;
             float p[3];p[2]=0.0f;float n=0.0f;
             do{p[0]=static_cast<float>(n*36.0+static_cast<float>(static_cast<unsigned>(selector_random_roll(20))));p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+45.0);if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(858,37,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<10.0f);
             p[2]=3.0f;n=0.0f;

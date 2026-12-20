@@ -1,4 +1,5 @@
 #include "characters/tenshi/TenshiObjectActionEntry.hpp"
+#include "battle/WeatherIds.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -595,7 +596,7 @@ void TenshiObject::finalize_action() {
     case 961:
         SELECT();
         if (sequence_index <= 7) {
-            if (g_announced_weather == 14) {
+            if (g_announced_weather == WEATHER_RANDOM) {
                 color_green = 128;
                 color_red = 128;
             }
@@ -611,7 +612,7 @@ void TenshiObject::finalize_action() {
         float payload[3];
         SELECT();
         if (sequence_index <= 7) {
-            if (g_announced_weather == 14) {
+            if (g_announced_weather == WEATHER_RANDOM) {
                 color_green = 128;
                 color_red = 128;
             }

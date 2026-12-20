@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
@@ -99,14 +100,14 @@ unsigned char Patchouli::handle_character_event(int event_code)
         return current_action != 700;
 
     case 103:
-        announce_weather(5);
+        announce_weather(WEATHER_SPRING_HAZE);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
         return 0;
 
     case 104:
-        announce_weather(1);
+        announce_weather(WEATHER_DRIZZLE);
         return 0;
 
     case 105: {
@@ -124,7 +125,7 @@ unsigned char Patchouli::handle_character_event(int event_code)
         return 0;
 
     case 113:
-        announce_weather(5);
+        announce_weather(WEATHER_SPRING_HAZE);
         return 0;
     }
     return 1;

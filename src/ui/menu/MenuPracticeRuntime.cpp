@@ -1,4 +1,5 @@
 #include "MenuPractice.hpp"
+#include "battle/WeatherIds.hpp"
 
 #include "input/InputManager.hpp"
 
@@ -35,7 +36,7 @@ void CMenuPractice::configure_subcursor(int category)
         }
         break;
     case 1:
-        bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 15);
+        bind_practice_horizontal_cursor(&cursor, g_active_menu_input, FIXED_WEATHER_COUNT + 1);
         cursor.selection = settings->options[1];
         break;
     }

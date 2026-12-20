@@ -1,4 +1,5 @@
 #include "CommandGates.hpp"
+#include "battle/WeatherIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/CharacterEx.hpp"
 
@@ -40,7 +41,7 @@ unsigned char CharacterEx::try_dispatch_flagged_gate_actions_220_224()
     if ((primary_command_flags & COMMAND_DOUBLE_D) == 0 ||
         opponent_in_spell != 0 ||
         current_action < 150 || current_action > 157 ||
-        (max_spirit < 200 && weather != 0)) {
+        (max_spirit < 200 && weather != WEATHER_SUNNY)) {
         return 0;
     }
 
@@ -52,7 +53,7 @@ unsigned char CharacterEx::try_dispatch_flagged_gate_actions_220_224()
             if (product < 0) {
                 reset_input_history(this);
                 set_action(222);
-                if (weather != 0) {
+                if (weather != WEATHER_SUNNY) {
                     crush_spirit_orbs(1);
                     return 1;
                 }
@@ -64,7 +65,7 @@ unsigned char CharacterEx::try_dispatch_flagged_gate_actions_220_224()
         }
         reset_input_history(this);
         set_action(220);
-        if (weather != 0) {
+        if (weather != WEATHER_SUNNY) {
             crush_spirit_orbs(1);
         }
 positive_success:
@@ -79,7 +80,7 @@ positive_success:
         set_action(224);
     }
 
-    if (weather != 0) {
+    if (weather != WEATHER_SUNNY) {
         crush_spirit_orbs(1);
     }
     return 1;
@@ -90,13 +91,13 @@ unsigned char CharacterEx::try_dispatch_flagged_gate_actions_225_226()
     if ((primary_command_flags & COMMAND_DOUBLE_D) != 0 &&
         opponent_in_spell == 0 &&
         current_action == 158 &&
-        (max_spirit >= 200 || weather == 0)) {
+        (max_spirit >= 200 || weather == WEATHER_SUNNY)) {
         int const product =
             facing * input_horizontal;
         if (product > 0) {
             reset_input_history(this);
             set_action(226);
-            if (weather != 0) {
+            if (weather != WEATHER_SUNNY) {
                 crush_spirit_orbs(1);
             }
             return 1;
@@ -104,7 +105,7 @@ unsigned char CharacterEx::try_dispatch_flagged_gate_actions_225_226()
 
         reset_input_history(this);
         set_action(225);
-        if (weather != 0) {
+        if (weather != WEATHER_SUNNY) {
             crush_spirit_orbs(1);
         }
         return 1;

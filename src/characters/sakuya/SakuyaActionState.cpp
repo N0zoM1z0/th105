@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -542,11 +543,11 @@ namespace th105 {
                     if (work_short_2 > 180) work_short_2 -= 360;
                     if (work_short_2 < -180) work_short_2 += 360;
                     if (work_short_2 > 0) {
-                        if (weather == 0) work_float_1 = static_cast<float>(work_float_1 + 1.0);
+                        if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 + 1.0);
                         else work_float_1 = static_cast<float>(work_float_1 + 0.5);
                     }
                     if (work_short_2 < 0) {
-                        if (weather == 0) work_float_1 = static_cast<float>(work_float_1 - 1.0);
+                        if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 - 1.0);
                         else work_float_1 = static_cast<float>(work_float_1 - 0.5);
                     }
                     velocity_x = lookup_orientation_cosine_quantized_abs(work_float_1) * work_float_0;
@@ -554,7 +555,7 @@ namespace th105 {
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                     work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
                     if (work_float_0 > 12.0f) work_float_0 = 12.0f;
-                    if (weather == 0) consume_spirit(5, 1);
+                    if (weather == WEATHER_SUNNY) consume_spirit(5, 1);
                     else consume_spirit(10, 1);
                     rotation_z = -work_float_1;
                     if (velocity_x < 0.0) rotation_z = 180.0 - work_float_1;

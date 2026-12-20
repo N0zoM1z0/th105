@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/WeatherIds.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/info/InfoManagerResources.hpp"
@@ -106,7 +107,7 @@ void PlayerInfoPanel::update_runtime()
             &sequence_fighter->hand);
         // Indexed iterator access retains the native offset-range validation.
         visible_count = (sequence->begin() + 0)->field_02;
-        if (fighter->weather == 2 && visible_count > 1)
+        if (fighter->weather == WEATHER_CLOUDY && visible_count > 1)
             --visible_count;
     }
     if (visible_count > total)

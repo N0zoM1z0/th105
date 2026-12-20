@@ -3888,3 +3888,27 @@ relocatable PE differs only in its COFF timestamp. Wine reproduced the five
 command checkpoints from the previous run and read a live 90-entry deque;
 the B+C key wrote `0x0200` and the next sample cleared it. Evidence is under
 `build/semantic/fighter-input-history/`.
+
+### Weather IDs connect Practice, the HUD, and fighter rules
+
+The original executable's Practice menu renders `Weather_list.bmp` at the
+row stored in `PracticeSettings +0x10` (`0x00445BA0`). The screenshots use
+local Chinese assets. Row 0 shows 无; rows 1–14 run from 快晴 through 台風.
+At `0x00428260`, row 0 becomes None (16) and other rows become `row - 1`.
+The last row was observed applying active, forecast and announced ID 13.
+
+`WeatherIds.hpp` names those IDs at the consumers without changing the
+integers used for storage. Sunny (0) is an active weather, not None (16).
+The fixed-weather cycle uses 0–13. Normal forecasts include Random (14),
+which `set_weather` at `0x00435CE0` resolves only for the active word; when
+published, the HUD and forecast retain 14. ID 15 is set by Tenshi's action
+750 finale at `0x006482B7`. ID 17 maps to HUD group 200 and enables the
+first-hit boost gate; no gameplay producer was found. The weather IDs
+remain separate from the HUD effect IDs, background sprite slots and
+Practice rows.
+
+All 97 functions in the 77 affected exact units and the four source-dependent
+origin rules passed. Both native links and audits passed; the relocatable PE
+matched the previous one except for its COFF timestamp. Wine reproduced all
+15 Practice labels and the same row-14 transition to Typhoon. Evidence is
+under `build/semantic/weather-ids/`.

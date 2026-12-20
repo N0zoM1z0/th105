@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include <deque>
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
@@ -1001,10 +1002,10 @@ LABEL_357:
         if ( sequence_time == 20 )
         {
           emit_effect(70, position_x, position_y, static_cast<unsigned char>(facing), 1);
-          if ( g_weather == 16 )
+          if ( g_weather == WEATHER_NONE )
           {
             g_weather_timer = 999;
-            if ( g_weather_forecast != 16 )
+            if ( g_weather_forecast != WEATHER_NONE )
               set_weather(g_weather_forecast, 1);
           }
           else

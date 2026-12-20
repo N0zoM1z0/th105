@@ -1,4 +1,5 @@
 #include "audio/BgmPlayback.hpp"
+#include "battle/WeatherIds.hpp"
 #include <stddef.h>
 #include "characters/CharacterEx.hpp"
 #include "battle/BattleCamera.hpp"
@@ -30,7 +31,7 @@ unsigned char CharacterEx::handle_system_command(int command)
         flag_776 = 1;
         return 0;
     case 153:
-        announce_weather(16);
+        announce_weather(WEATHER_NONE);
         return 0;
     case 160:
         start_scene_fade_in(0xff000000u, 60);

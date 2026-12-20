@@ -1,4 +1,5 @@
 #include "Aya.hpp"
+#include "battle/WeatherIds.hpp"
 #include "engine/BattleMath.hpp"
 
 using namespace th105;
@@ -205,13 +206,13 @@ case 214:{
   ++work_short_3;work_short_2=static_cast<short>(work_short_1-static_cast<int>(work_float_1));
   if(work_short_2>180)work_short_2-=360;
   if(work_short_2<-180)work_short_2+=360;
-  if(work_short_2>0){if(!weather)work_float_1+=2.0;else work_float_1+=1.0;}
-  if(work_short_2<0){if(!weather)work_float_1-=2.0;else work_float_1-=1.0;}
+  if(work_short_2>0){if(weather == WEATHER_SUNNY)work_float_1+=2.0;else work_float_1+=1.0;}
+  if(work_short_2<0){if(weather == WEATHER_SUNNY)work_float_1-=2.0;else work_float_1-=1.0;}
   velocity_x=lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0;
   velocity_y=lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0;
   if(position_y>680.0&&velocity_y>0.0)velocity_y=0.0;
   work_float_0+=static_cast<double>(0.3f);if(work_float_0>12.0)work_float_0=12.0;
-  if(!weather)consume_spirit(5,1);else consume_spirit(10,1);
+  if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
   rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=180.0-work_float_1;
   if(velocity_x<0.0f&&sequence_index==1)select_sequence(3);
   if(velocity_x>=0.0f&&sequence_index==3)select_sequence(1);

@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
@@ -113,7 +114,7 @@ unsigned char Suika::handle_character_event(int event_code)
         return current_action != 798 || sequence_index != 3;
 
     case 103:
-        announce_weather(9);
+        announce_weather(WEATHER_SPRINKLE);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -145,7 +146,7 @@ unsigned char Suika::handle_character_event(int event_code)
         return current_action != 700;
 
     case 113:
-        announce_weather(9);
+        announce_weather(WEATHER_SPRINKLE);
         return false;
 
     }

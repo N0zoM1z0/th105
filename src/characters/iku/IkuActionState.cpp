@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -917,17 +918,17 @@ void Iku::update_slot_28()
             if (work_float_1 > 180.0f) work_float_1 = static_cast<float>(work_float_1 - 360.0);
             if (work_float_1 < -180.0f) work_float_1 = static_cast<float>(work_float_1 + 360.0);
             if (work_short_2 > 0) {
-                if (weather == 0) work_float_1 = static_cast<float>(work_float_1 + 3.0);
+                if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 + 3.0);
                 else work_float_1 = static_cast<float>(work_float_1 + 2.5);
             }
             if (work_short_2 < 0) {
-                if (weather == 0) work_float_1 = static_cast<float>(work_float_1 - 3.0);
+                if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 - 3.0);
                 else work_float_1 = static_cast<float>(work_float_1 - 2.5);
             }
             velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1) * work_float_0);
             velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1) * work_float_0);
             if (position_y > 680.0f && velocity_y > 0.0f) velocity_y = 0.0f;
-            if (weather == 0) consume_spirit(4, 1);
+            if (weather == WEATHER_SUNNY) consume_spirit(4, 1);
             else consume_spirit(8, 1);
             if ((sequence_index == 1 || sequence_index == 2) && (work_float_1 > 60.0 || work_float_1 < -60.0)) { select_sequence(3); return; }
             if (sequence_index == 4 || sequence_index == 5) {

@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
@@ -109,7 +110,7 @@ unsigned char Alice::handle_character_event(int event_code)
         return current_action != 700;
 
     case 103:
-        announce_weather(4);
+        announce_weather(WEATHER_HAIL);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -129,7 +130,7 @@ unsigned char Alice::handle_character_event(int event_code)
         goto action_796;
 
     case 113:
-        announce_weather(4);
+        announce_weather(WEATHER_HAIL);
         return false;
 
     case 120:

@@ -1,4 +1,5 @@
 #include "characters/Character.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 
 using namespace th105;
@@ -494,7 +495,7 @@ void EffectObject::update_slot_28()
         if (sequence_time>60) {
             if (color_alpha>=15) color_alpha-=15;
             else {
-                if (g_weather==16) {
+                if (g_weather==WEATHER_NONE) {
                     g_weather_timer+=40;
                     if (g_weather_timer>999) g_weather_timer=999;
                 } else if (g_weather_timer>=41) g_weather_timer-=40;
@@ -519,7 +520,7 @@ void EffectObject::update_slot_28()
         if (sequence_time>60) {
             if (color_alpha>=15) color_alpha-=15;
             else {
-                if (g_weather==16) {
+                if (g_weather==WEATHER_NONE) {
                     g_weather_timer+=5;
                     if (g_weather_timer>999) g_weather_timer=999;
                 } else if (g_weather_timer>=6) g_weather_timer-=5;

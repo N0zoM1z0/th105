@@ -1,4 +1,5 @@
 #include "characters/aya/AyaInputPolicy.hpp"
+#include "battle/WeatherIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/Collision.hpp"
 #include <cmath>
@@ -51,7 +52,7 @@ void Aya::dispatch_input()
             if (try_dispatch_mirrored_gate_actions_200_201(window, secondary)) return;
         } else {
             if (try_dispatch_flagged_gate_actions_225_226()) return;
-            int const count = (weather == 10) + 2;
+            int const count = (weather == WEATHER_WIND_AND_RAIN) + 2;
             if (try_dispatch_action_202(window, secondary, count, 2)) return;
             if (try_dispatch_action_203(window, secondary, count, 2)) return;
             if (try_dispatch_action_214_with_direction_angle(window, secondary, count)) return;
@@ -158,7 +159,7 @@ void Aya::dispatch_input()
         }
     }
 
-    if (weather != 5 && ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
+    if (weather != WEATHER_SPRING_HAZE && ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
             if (current_action == 200 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION(305);
             if (PERMITTED) {
@@ -187,7 +188,7 @@ void Aya::dispatch_input()
     }
     if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != 5 && input_vertical == 0 && FORWARD) ACTION(408);
+            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD) ACTION(408);
             if (PERMITTED) {
                 if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
                 if (UP && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
@@ -210,7 +211,7 @@ void Aya::dispatch_input()
     group6fc:
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != 5 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(418)) ACTION(418);
+            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(418)) ACTION(418);
             if (!PERMITTED) return;
             if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
             if (UP && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);

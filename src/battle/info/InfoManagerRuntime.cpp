@@ -1,4 +1,5 @@
 #include "InfoManager.hpp"
+#include "battle/WeatherIds.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "ui/design/DesignObjects.hpp"
 
@@ -23,8 +24,8 @@ void CInfoManagerNormal::update_info()
     }
 
     weather_seconds = static_cast<float>(g_weather_timer) / 10.0f;
-    weather_numbers[0]->enabled = g_weather == 16;
-    weather_numbers[1]->enabled = g_weather != 16;
+    weather_numbers[0]->enabled = g_weather == WEATHER_NONE;
+    weather_numbers[1]->enabled = g_weather != WEATHER_NONE;
     effect_004.update_effects();
     ++ticks;
 }

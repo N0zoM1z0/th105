@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
@@ -98,13 +99,13 @@ unsigned char Yukari::handle_character_event(int event_code)
     case 121:
         return current_action != 700;
     case 103:
-        announce_weather(8);
+        announce_weather(WEATHER_SUNSHOWER);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
         return false;
     case 104:
-        announce_weather(0);
+        announce_weather(WEATHER_SUNNY);
         return false;
     case 105: {
         Character *const other = attack_state.opponent;
@@ -118,7 +119,7 @@ unsigned char Yukari::handle_character_event(int event_code)
         set_action(796);
         return false;
     case 113:
-        announce_weather(8);
+        announce_weather(WEATHER_SUNSHOWER);
         return false;
     case 120:
         set_action(796);

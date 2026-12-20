@@ -1,4 +1,5 @@
 #include "battle/BattleController.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/GameMode.hpp"
@@ -19,15 +20,15 @@ void PracticeSettings::handle_function_keys()
         if(is_menu_initial_press(65,0,0,0)) {
             weather_locked=0;
             g_weather_timer=0;
-            set_weather(16,1);
+            set_weather(WEATHER_NONE,1);
         }
         if(is_menu_initial_press(64,0,0,0)) {
             weather_locked=1;
-            set_weather((g_weather+13)%14,1);
+            set_weather((g_weather + (FIXED_WEATHER_COUNT - 1)) % FIXED_WEATHER_COUNT,1);
         }
         if(is_menu_initial_press(63,0,0,0)) {
             weather_locked=1;
-            set_weather((g_weather+1)%14,1);
+            set_weather((g_weather + 1) % FIXED_WEATHER_COUNT,1);
         }
         if(is_menu_initial_press(59,0,0,0))
             restore=(restore+1)%2;

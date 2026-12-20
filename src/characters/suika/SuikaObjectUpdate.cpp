@@ -1,5 +1,6 @@
 // Complete JP1.06a SuikaObject update candidate, 005b0460.
 #include "characters/suika/SuikaObjectUpdate.hpp"
+#include "battle/WeatherIds.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -2093,7 +2094,7 @@ void SuikaObject::update_slot_28()
                         position_x = attack_state.opponent->position_x;
                         position_y = static_cast<float>(attack_state.opponent->position_y+100.0);
                         if (attack_state.opponent->current_action != 88) {
-                            if (ownerMode == 1 && owner_character->weather_seal_time == 0)
+                            if (ownerMode == WEATHER_DRIZZLE && owner_character->weather_seal_time == 0)
                                 forward_hit_quantity(6250, 700, 1, 1);
                             else
                                 forward_hit_quantity(5000, 700, 1, 1);

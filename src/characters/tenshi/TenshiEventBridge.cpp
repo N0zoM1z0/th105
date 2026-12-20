@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
@@ -99,7 +100,7 @@ unsigned char Tenshi::handle_character_event(int event_code)
     case 138:
         return current_action != 700;
     case 103:
-        announce_weather(14);
+        announce_weather(WEATHER_RANDOM);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -116,7 +117,7 @@ unsigned char Tenshi::handle_character_event(int event_code)
         set_action(796);
         return false;
     case 113:
-        announce_weather(14);
+        announce_weather(WEATHER_RANDOM);
         return false;
     case 130:
         work_short_0 = 180;

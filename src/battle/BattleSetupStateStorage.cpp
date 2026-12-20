@@ -1,4 +1,5 @@
 #include "BattleCamera.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "SharedBattleRuntime.hpp"
 
@@ -28,7 +29,7 @@ int g_weather_forecast;
 short g_weather_timer;
 unsigned char g_battle_stage;
 int g_announced_weather;
-int g_event_runtime_state = 16;
+int g_event_runtime_state = WEATHER_NONE;
 int g_event_runtime_zero;
 
 } // namespace th105

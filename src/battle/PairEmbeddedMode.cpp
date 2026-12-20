@@ -1,4 +1,5 @@
 #include "PairEmbeddedMode.hpp"
+#include "battle/WeatherIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
@@ -20,7 +21,7 @@ void Environment::set_weather(int mode, unsigned char publish)
     if (publish)
         announce_weather(mode);
 
-    if (mode != 16) {
+    if (mode != WEATHER_NONE) {
         dispatch_indexed_event(0x35);
         g_info_manager->emit_effect(
             lookup_event_effect_record(mode) + 2,
@@ -32,6 +33,6 @@ void Environment::set_weather(int mode, unsigned char publish)
 
     g_weather_forecast = mode;
     g_weather = mode;
-    if (mode == 14)
-        g_weather = selector_random_roll(14);
+    if (mode == WEATHER_RANDOM)
+        g_weather = selector_random_roll(FIXED_WEATHER_COUNT);
 }

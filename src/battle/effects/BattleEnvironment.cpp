@@ -1,4 +1,5 @@
 #include "BattleEnvironment.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattleObjectManagerRuntime.hpp"
 #include "EventEffectState.hpp"
@@ -26,7 +27,7 @@ void Environment::announce_weather(int value)
 
 void Environment::announce_weather_forecast(int event_id)
 {
-    if (event_id == 16)
+    if (event_id == WEATHER_NONE)
         return;
 
     g_weather_forecast = event_id;

@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "characters/CharacterEx.hpp"
 
 namespace th105 {
@@ -6,7 +7,7 @@ namespace th105 {
 unsigned char Character::try_dispatch_directional_action_208_210(
     int option)
 {
-    if (weather != 10 || weather_seal_time != 0)
+    if (weather != WEATHER_WIND_AND_RAIN || weather_seal_time != 0)
         return 0;
 
     const int action_mode = attack_state.collision_result;

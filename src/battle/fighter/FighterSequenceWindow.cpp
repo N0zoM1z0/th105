@@ -1,4 +1,5 @@
 #include "battle/info/InfoManager.hpp"
+#include "battle/WeatherIds.hpp"
 #include <deque>
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/collision/Collision.hpp"
@@ -32,14 +33,14 @@ void Character::dispatch_indexed_sequence_window(
         sequence.begin() + relative_index;
 
     int category = static_cast<unsigned short>((*iterator).field_02);
-    category -= weather == 2 ? 1 : 0;
+    category -= weather == WEATHER_CLOUDY ? 1 : 0;
 
     signed char erase_count;
     if (category < 1) {
         erase_count = 1;
     } else {
         erase_count = static_cast<signed char>(
-            (*iterator).field_02 - (weather == 2 ? 1 : 0));
+            (*iterator).field_02 - (weather == WEATHER_CLOUDY ? 1 : 0));
     }
 
     if ((*iterator).record_id_00 >= 200) {

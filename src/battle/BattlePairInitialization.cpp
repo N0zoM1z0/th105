@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/SharedBattleRuntime.hpp"
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
@@ -60,7 +61,7 @@ void CBattleManagerBase::initialize_fighter_pair()
     g_event_effect_state->reset_runtime_state_469f40();
 
     g_weather_timer = static_cast<short>(zero);
-    set_weather(16, 1);
+    set_weather(WEATHER_NONE, 1);
 
     g_practice_settings->reset();
 

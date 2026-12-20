@@ -1,4 +1,5 @@
 #include "battle/effects/EventEffectStateData.hpp"
+#include "battle/WeatherIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 class WeatherEffectObject;
 namespace th105 {
@@ -9,11 +10,11 @@ int __cdecl selector_random_roll(int);
 WeatherEffectObject *__cdecl emit_weather_effect(int, float, float, int, int);
 #define T static_cast<unsigned>(g_event_runtime_zero)
 #define R(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-void __cdecl update_weather_emission(int event)
+void __cdecl update_weather_emission(int weather_id)
 {
     ++g_event_runtime_zero;
-    if (g_event_runtime_state != event) {
-        g_event_runtime_state = event;
+    if (g_event_runtime_state != weather_id) {
+        g_event_runtime_state = weather_id;
         g_event_runtime_zero = 0;
     }
     short category = 0;
@@ -32,11 +33,11 @@ void __cdecl update_weather_emission(int event)
     case 17: category = 0; break;
     case 18: category = 0; break;
     }
-    switch (event) {
-    case 16:
+    switch (weather_id) {
+    case WEATHER_NONE:
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         break;
-    case 0:
+    case WEATHER_SUNNY:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -55,7 +56,7 @@ void __cdecl update_weather_emission(int event)
             }
         }
         break;
-    case 1:
+    case WEATHER_DRIZZLE:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -69,7 +70,7 @@ void __cdecl update_weather_emission(int event)
             if (T % 90u == 0) emit_weather_effect(11,-R(480),1560.0f,1,1);
         }
         break;
-    case 2:
+    case WEATHER_CLOUDY:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -83,7 +84,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 3:
+    case WEATHER_BLUE_SKY:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -95,7 +96,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 4:
+    case WEATHER_HAIL:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -116,7 +117,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 5:
+    case WEATHER_SPRING_HAZE:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -128,7 +129,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 6:
+    case WEATHER_HEAVY_FOG:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -149,7 +150,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 7:
+    case WEATHER_SNOW:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -173,7 +174,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 8:
+    case WEATHER_SUNSHOWER:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -194,7 +195,7 @@ void __cdecl update_weather_emission(int event)
             if (T % 240u == 180) emit_weather_effect(85,R(1280),900.0f,1,1);
         }
         break;
-    case 9:
+    case WEATHER_SPRINKLE:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -213,7 +214,7 @@ void __cdecl update_weather_emission(int event)
             }
         }
         break;
-    case 17:
+    case WEATHER_FIRST_HIT_BOOST:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -231,7 +232,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 10:
+    case WEATHER_WIND_AND_RAIN:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -247,7 +248,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 11:
+    case WEATHER_MOUNTAIN_VAPOR:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -265,7 +266,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 12:
+    case WEATHER_RIVER_MIST:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -286,7 +287,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 13:
+    case WEATHER_TYPHOON:
         if (category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -302,7 +303,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 14:
+    case WEATHER_RANDOM:
         if (category == 0 || category == 2) {
             g_event_effect_state->runtime_x = -0.5f; g_event_effect_state->runtime_y = -0.5f; g_event_effect_state->runtime_z = -0.0f;
             if (T == 0) emit_weather_effect(151,0.0f,900.0f,1,-2);
@@ -314,7 +315,7 @@ void __cdecl update_weather_emission(int event)
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         }
         break;
-    case 15:
+    case WEATHER_TENSHI_FINALE:
             g_event_effect_state->runtime_x = 0.0f; g_event_effect_state->runtime_y = 0.0f; g_event_effect_state->runtime_z = 0.0f;
         break;
     }

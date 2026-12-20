@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
 
 namespace th105 {
@@ -39,7 +40,7 @@ void __fastcall process_fighter_transient_status(Character *fighter)
     }
 
     if (fighter->weather_seal_time != 0) {
-        fighter->weather = 16;
+        fighter->weather = WEATHER_NONE;
     } else {
         fighter->weather = g_weather;
     }
@@ -68,7 +69,7 @@ void __fastcall update_fighter_counter_thresholds(Character *fighter)
     if (counter < 1000) {
         short const accumulated = fighter->orb_repair;
         if (accumulated < 4800) {
-            if (fighter->weather == 8) {
+            if (fighter->weather == WEATHER_SUNSHOWER) {
                 fighter->orb_repair = accumulated + 50;
             } else {
                 if (counter <= 800) {
@@ -103,7 +104,7 @@ void __fastcall update_fighter_counter_thresholds(Character *fighter)
         return;
     }
 
-    if (fighter->weather == 4) {
+    if (fighter->weather == WEATHER_HAIL) {
         fighter->spirit += 12;
     } else {
         fighter->spirit += 6;

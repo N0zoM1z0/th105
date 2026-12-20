@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
@@ -111,7 +112,7 @@ unsigned char Remilia::handle_character_event(int event_code)
         return current_action != 700;
 
     case 103:
-        announce_weather(6);
+        announce_weather(WEATHER_HEAVY_FOG);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -132,7 +133,7 @@ unsigned char Remilia::handle_character_event(int event_code)
         return false;
 
     case 113:
-        announce_weather(6);
+        announce_weather(WEATHER_HEAVY_FOG);
         return false;
 
     }

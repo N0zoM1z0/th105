@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/PairEmbeddedMode.hpp"
@@ -53,7 +54,7 @@ void PracticeSettings::apply_to_fighters()
             mode=weather-1;
             g_weather_timer=999;
         } else {
-            mode=16;
+            mode=WEATHER_NONE;
             g_weather_timer=0;
         }
         if(mode!=g_weather)

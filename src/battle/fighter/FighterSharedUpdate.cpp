@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/WeatherIds.hpp"
 #include <math.h>
 #include <stddef.h>
 #include "characters/CharacterEx.hpp"
@@ -63,7 +64,7 @@ void CharacterEx::update_shared_state()
     }
 
     if (trigger_4b6 == 1) {
-        if (g_weather != 16) {
+        if (g_weather != WEATHER_NONE) {
             if (g_weather_timer >= 3) {
                 g_weather_timer -= 3;
             } else {
@@ -128,10 +129,10 @@ void CharacterEx::update_shared_state()
                 }
     }
 
-    const int mode = weather;
+    const int weather_id = weather;
     attack_state.skill_index = -1;
 
-    if (mode != 3 || weather_seal_time > 0) {
+    if (weather_id != WEATHER_BLUE_SKY || weather_seal_time > 0) {
         skill_cancel_0 = 1;
         skill_cancel_1 = 1;
         skill_cancel_2 = 1;
@@ -156,16 +157,16 @@ void CharacterEx::update_shared_state()
     if (weather_seal_time != 0)
         return;
 
-    switch (mode) {
-    case 1:
+    switch (weather_id) {
+    case WEATHER_DRIZZLE:
         source_modifier_4c8 = 1.25f;
         return;
 
-    case 2:
+    case WEATHER_CLOUDY:
         card_gain_multiplier = 2.0f;
         return;
 
-    case 3:
+    case WEATHER_BLUE_SKY:
         if (current_action <= 499 || current_action >= 600) {
             skill_cancel_0 = 0;
             skill_cancel_1 = 0;
@@ -175,35 +176,35 @@ void CharacterEx::update_shared_state()
         }
         return;
 
-    case 4:
+    case WEATHER_HAIL:
         source_modifier_4cc = 1.25f;
         return;
 
-    case 6:
+    case WEATHER_HEAVY_FOG:
         factor_4d4 = 0.5f;
         return;
 
-    case 7:
+    case WEATHER_SNOW:
         scale_4d8 = 0.5f;
         return;
 
-    case 8:
+    case WEATHER_SUNSHOWER:
         gate_4e4 = 1;
         return;
 
-    case 9:
+    case WEATHER_SPRINKLE:
         unknown_4e5 = 1;
         return;
 
-    case 17:
+    case WEATHER_FIRST_HIT_BOOST:
         gate_4e6 = 1;
         return;
 
-    case 11:
+    case WEATHER_MOUNTAIN_VAPOR:
         unknown_4e7 = 1;
         return;
 
-    case 12:
+    case WEATHER_RIVER_MIST:
         if (current_action <= 599 &&
             (current_action <= 99 || current_action >= 112)) {
             th105::Character *const peer = attack_state.opponent;
@@ -224,7 +225,7 @@ void CharacterEx::update_shared_state()
         }
         return;
 
-    case 13:
+    case WEATHER_TYPHOON:
         threshold_scale_4c4 = zero;
         guard_disabled_time = 1;
         return;

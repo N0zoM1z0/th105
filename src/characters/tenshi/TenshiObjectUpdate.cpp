@@ -2,6 +2,7 @@
 // Evidence: docs/TENSHI_OBJECT_UPDATE_2026_10_25.md.
 
 #include "TenshiObjectUpdate.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
 
 #include <math.h>
@@ -2367,7 +2368,7 @@ void TenshiObject::update_slot_28()
         case 5:
         case 6:
         case 7:
-            if (g_announced_weather != 14) {
+            if (g_announced_weather != WEATHER_RANDOM) {
                 if (color_red <= 250) {
                     color_red += 5;
                     color_green += 5;
@@ -2486,7 +2487,7 @@ void TenshiObject::update_slot_28()
         case 5:
         case 6:
         case 7:
-            if (g_announced_weather != 14) {
+            if (g_announced_weather != WEATHER_RANDOM) {
                 if (color_red <= 250) {
                     color_red += 5;
                     color_green += 5;
@@ -2591,7 +2592,7 @@ void TenshiObject::update_slot_28()
         case 5:
         case 6:
         case 7:
-            if (g_announced_weather == 14 && g_battle_stage != 6) {
+            if (g_announced_weather == WEATHER_RANDOM && g_battle_stage != 6) {
                 if (color_red >= 133) {
                     color_red -= 5;
                     color_green -= 5;

@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
@@ -100,7 +101,7 @@ unsigned char Iku::handle_character_event(int event_code)
     case 111:
         return current_action != 700;
     case 103:
-        announce_weather(13);
+        announce_weather(WEATHER_TYPHOON);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -117,7 +118,7 @@ unsigned char Iku::handle_character_event(int event_code)
         set_action(796);
         return false;
     case 113:
-        announce_weather(13);
+        announce_weather(WEATHER_TYPHOON);
         return false;
     case 130:
         position_x = 800.0f;
@@ -136,7 +137,7 @@ unsigned char Iku::handle_character_event(int event_code)
         work_short_0 = 3;
         return false;
     case 133:
-        announce_weather(16);
+        announce_weather(WEATHER_NONE);
         return false;
     case 134:
         set_action(781);
@@ -164,7 +165,7 @@ unsigned char Iku::handle_character_event(int event_code)
         work_short_0 = 0;
         work_short_4 = 700;
         control_word_2 = 255;
-        announce_weather(13);
+        announce_weather(WEATHER_TYPHOON);
         float_7b4 = 300.0f;
         set_background_offset(0.0f, 300.0f);
         return false;
@@ -180,7 +181,7 @@ unsigned char Iku::handle_character_event(int event_code)
         work_short_0 = 0;
         work_short_4 = 700;
         control_word_2 = 255;
-        announce_weather(13);
+        announce_weather(WEATHER_TYPHOON);
         float_7b4 = 300.0f;
         set_background_offset(0.0f, 300.0f);
         return false;

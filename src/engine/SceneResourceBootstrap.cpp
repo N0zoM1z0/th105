@@ -1,6 +1,7 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
+#include "battle/WeatherIds.hpp"
 #include <cstring>
 #include <deque>
 #include <map>
@@ -96,24 +97,24 @@ void __cdecl initialize_scene_resources()
     g_bootstrap_bgms.insert(std::pair<int, unsigned char>(13, 4));
     g_bootstrap_bgms.insert(std::pair<int, unsigned char>(14, 5));
 
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(0, 100));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(1, 110));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(2, 120));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(3, 130));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(4, 140));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(5, 150));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(6, 160));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(7, 170));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(8, 180));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(9, 190));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(17, 200));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(10, 210));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(11, 220));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(12, 230));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(13, 240));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(14, 250));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(15, 260));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(16, 270));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SUNNY, 100));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_DRIZZLE, 110));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_CLOUDY, 120));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_BLUE_SKY, 130));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_HAIL, 140));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SPRING_HAZE, 150));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_HEAVY_FOG, 160));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SNOW, 170));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SUNSHOWER, 180));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SPRINKLE, 190));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_FIRST_HIT_BOOST, 200));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_WIND_AND_RAIN, 210));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_MOUNTAIN_VAPOR, 220));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_RIVER_MIST, 230));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_TYPHOON, 240));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_RANDOM, 250));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_TENSHI_FINALE, 260));
+    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_NONE, 270));
 
     g_frame_input_state.reset_input_state_table();
     g_frame_input_state.add_tracked_key(1);

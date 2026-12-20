@@ -1,4 +1,5 @@
 #include "battle/effects/EventEffectStateData.hpp"
+#include "battle/WeatherIds.hpp"
 #include "EffectManager.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "EventEffectState.hpp"
@@ -41,8 +42,8 @@ void EventEffectStateData::reset_runtime_state_469f40()
 {
     emitter.release_all_tracked_objects();
     current_stage = -2;
-    current_event_id = 16;
-    g_event_runtime_state = 16;
+    current_event_id = WEATHER_NONE;
+    g_event_runtime_state = WEATHER_NONE;
     g_event_runtime_zero = 0;
     background_entries.clear();
     publish_stage_state(g_battle_stage);

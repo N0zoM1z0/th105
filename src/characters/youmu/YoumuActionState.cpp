@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -898,17 +899,17 @@ void Youmu::update_slot_28()
                 if (work_short_2 > 180) work_short_2 -= 360;
                 if (work_short_2 < -180) work_short_2 += 360;
                 if (work_short_2 > 0) {
-                    if (weather == 0) work_float_1 = static_cast<float>(work_float_1 + 1.0);
+                    if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 + 1.0);
                     else work_float_1 = static_cast<float>(work_float_1 + 0.25);
                 }
                 if (work_short_2 < 0) {
-                    if (weather == 0) work_float_1 = static_cast<float>(work_float_1 - 1.0);
+                    if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 - 1.0);
                     else work_float_1 = static_cast<float>(work_float_1 - 0.25);
                 }
                 velocity_x = lookup_orientation_cosine_quantized_abs(work_float_1) * work_float_0;
                 velocity_y = lookup_orientation_sine_quantized_abs(work_float_1) * work_float_0;
                 if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
-                if (weather == 0) consume_spirit(6, 1);
+                if (weather == WEATHER_SUNNY) consume_spirit(6, 1);
                 else consume_spirit(12, 1);
                 rotation_z = -work_float_1;
                 if (velocity_x < 0.0) rotation_z = 180.0 - work_float_1;

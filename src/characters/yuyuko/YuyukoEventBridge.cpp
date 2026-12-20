@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
@@ -89,7 +90,7 @@ unsigned char Yuyuko::handle_character_event(int event_code)
         result = current_action != 700;
         break;
     case 103:
-        announce_weather(7);
+        announce_weather(WEATHER_SNOW);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -109,7 +110,7 @@ unsigned char Yuyuko::handle_character_event(int event_code)
         result = 0;
         break;
     case 113:
-        announce_weather(7);
+        announce_weather(WEATHER_SNOW);
         result = 0;
         break;
     case 120:

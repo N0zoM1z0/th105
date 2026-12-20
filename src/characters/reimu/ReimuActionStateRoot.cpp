@@ -1,4 +1,5 @@
 #include "ReimuActionStateStaging.hpp"
+#include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -1853,13 +1854,13 @@ void Reimu::update_slot_28()
             if (work_short_2 < -180)
                 work_short_2 = static_cast<short>(work_short_2 + 360);
             if (work_short_2 > 0) {
-                if (weather == 0)
+                if (weather == WEATHER_SUNNY)
                     work_float_1 = static_cast<float>(work_float_1 + 3.0);
                 else
                     work_float_1 = static_cast<float>(work_float_1 + 1.0);
             }
             if (work_short_2 < 0) {
-                if (weather == 0)
+                if (weather == WEATHER_SUNNY)
                     work_float_1 = static_cast<float>(work_float_1 - 3.0);
                 else
                     work_float_1 = static_cast<float>(work_float_1 - 1.0);
@@ -1871,7 +1872,7 @@ void Reimu::update_slot_28()
             work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
             if (work_float_0 > 10.0f)
                 work_float_0 = 10.0f;
-            if (weather == 0)
+            if (weather == WEATHER_SUNNY)
                 consume_spirit(5, 1);
             else
                 consume_spirit(10, 1);

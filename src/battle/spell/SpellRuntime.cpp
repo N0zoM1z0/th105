@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
 #include <deque>
 #include "battle/animation/EffectSprite.hpp"
@@ -28,11 +29,11 @@ bool Character::is_front_sequence_entry_ready_55a(signed char index)
 
     int required =
         sequence_queue(this)[index].field_02 -
-        (weather == 2);
+        (weather == WEATHER_CLOUDY);
     required = required < 1
         ? 1
         : sequence_queue(this)[index].field_02 -
-              (weather == 2);
+              (weather == WEATHER_CLOUDY);
     return hand_count >= required;
 }
 

@@ -1,4 +1,5 @@
 #include <cmath>
+#include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "engine/BattleMath.hpp"
@@ -176,7 +177,7 @@ void Tenshi::update_slot_28()
     if(current_action>=600 && current_action<=689 &&
        (current_action!=606 || sequence_index<1)) field_838=0;
     if(attack_state.health<=0 && fighter_category==2 && current_action>=70 && current_action<=149) {
-        if(static_cast<signed char>(hand_count)>0 && (card()<=15 || card()>=248)) announce_weather(16);
+        if(static_cast<signed char>(hand_count)>0 && (card()<=15 || card()>=248)) announce_weather(WEATHER_NONE);
         byte_82c=0;
     }
     if(fighter_category==2 && hand_count==1 && word_840==0 && attack_state.health<=0) {
@@ -525,11 +526,11 @@ case 212: {
                     if (work_short_2 > 180) work_short_2 -= 360;
                     if (work_short_2 < -180) work_short_2 += 360;
                     if (work_short_2 > 0) {
-                        if (weather == 0) work_float_1 = static_cast<float>(work_float_1 + 1.5);
+                        if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 + 1.5);
                         else work_float_1 = static_cast<float>(work_float_1 + 0.5);
                     }
                     if (work_short_2 < 0) {
-                        if (weather == 0) work_float_1 = static_cast<float>(work_float_1 - 1.5);
+                        if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 - 1.5);
                         else work_float_1 = static_cast<float>(work_float_1 - 0.5);
                     }
                     velocity_x = lookup_orientation_cosine_quantized_abs(work_float_1) * work_float_0;
@@ -537,7 +538,7 @@ case 212: {
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                     work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
                     if (work_float_0 > 12.0f) work_float_0 = 12.0f;
-                    if (weather == 0) consume_spirit(5, 1);
+                    if (weather == WEATHER_SUNNY) consume_spirit(5, 1);
                     else consume_spirit(10, 1);
                     rotation_z = -work_float_1;
                     if (velocity_x < 0.0) rotation_z = 180.0 - work_float_1;
@@ -1528,7 +1529,7 @@ case 604:
         if(!frame_timer) {
             if(frame_index==4)work_short_0=0;
             if(!frame_timer && frame_index==6) {
-                if(g_weather==16) {
+                if(g_weather==WEATHER_NONE) {
                     float p[3]={0.0f,40.0f,0.0f};
                     int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+90.0);
                     float x=static_cast<float>(120*static_cast<signed char>(direction)+static_cast<double>(position_x));
@@ -1868,7 +1869,7 @@ case 750:
     if(sequence_index==1) {
         if(work_float_4>0.0f)work_float_4=static_cast<float>(work_float_4-1.0);
         if(!sequence_time) {
-            finalize_sequence_entry_45bb10(-1);statistic_enable_655=1;set_weather(15,1);copy_action_word_176_to_174();
+            finalize_sequence_entry_45bb10(-1);statistic_enable_655=1;set_weather(WEATHER_TENSHI_FINALE,1);copy_action_word_176_to_174();
             control_phase=1;control_step=0;control_count=0;defeated=0;phase_ready=1;
             control_word_1=0;control_delay=120;control_word_0=0;dispatch_indexed_event_member(23);work_short_3=1;
         }
@@ -1886,7 +1887,7 @@ case 770:
     if(advance_frame_and_dispatch())set_action(700);
     if(sequence_index || frame_timer || frame_index!=7)return;
     statistic_enable_655=1;finalize_sequence_entry_45bb10(-1);
-    if(g_battle_stage==5)announce_weather(14);else publish_texture_state(2,-1);
+    if(g_battle_stage==5)announce_weather(WEATHER_RANDOM);else publish_texture_state(2,-1);
     copy_action_word_176_to_174();control_step=0;control_phase=1;
     control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
     return;
@@ -1898,7 +1899,7 @@ case 771:
     if(advance_frame_and_dispatch())set_action(700);
     if(ENTRY(1)) {
         statistic_enable_655=1;finalize_sequence_entry_45bb10(-1);
-        if(g_battle_stage==5)announce_weather(14);
+        if(g_battle_stage==5)announce_weather(WEATHER_RANDOM);
         copy_action_word_176_to_174();control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
     }
     return;

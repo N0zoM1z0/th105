@@ -1,4 +1,5 @@
 #include "characters/remilia/RemiliaActionState.hpp"
+#include "battle/WeatherIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
@@ -486,7 +487,7 @@ case 214:
     if(sequence_index==3 || sequence_index==4)velocity_y-=acceleration_y;
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){position_y=stage_surface_height_at_x(this);velocity_y=0.0f;if(sequence_index==1 || sequence_index==2){reset_action_scratch();set_action(215);}else{set_action(10);zero_velocity_acceleration();}return;}
     if(advance_frame_and_dispatch()){set_action(9);return;}if(entry(4)){set_action(9);return;}
-    if(entry(1)){if(!weather)consume_spirit(100,45);else consume_spirit(200,45);dispatch_indexed_event_member(31);work_short_2=static_cast<short>(work_short_1-static_cast<int>(work_float_1));velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0);velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0);rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-work_float_1);if(velocity_x<0.0f && sequence_index==1)select_sequence(2);return;}
+    if(entry(1)){if(weather == WEATHER_SUNNY)consume_spirit(100,45);else consume_spirit(200,45);dispatch_indexed_event_member(31);work_short_2=static_cast<short>(work_short_1-static_cast<int>(work_float_1));velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0);velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0);rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-work_float_1);if(velocity_x<0.0f && sequence_index==1)select_sequence(2);return;}
     if((sequence_index==1 || sequence_index==2) && !frame_timer && frame_index==7){reset_action_scratch();velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*4.0);velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*4.0);face_opponent_and_flip_horizontal_velocity();}
     if(entry(2)){reset_action_scratch();select_sequence(3);}else if(entry(3))reset_action_scratch();return;
 

@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/WeatherIds.hpp"
 
 namespace th105 {
 
@@ -7,25 +8,25 @@ extern int g_weather_forecast;
 
 void Character::advance_secondary_event_effect_cycle()
 {
-    if (g_weather != 16)
+    if (g_weather != WEATHER_NONE)
         return;
 
     switch (g_weather_forecast) {
-    case 0: announce_weather_forecast(1); return;
-    case 1: announce_weather_forecast(2); return;
-    case 2: announce_weather_forecast(3); return;
-    case 3: announce_weather_forecast(4); return;
-    case 4: announce_weather_forecast(5); return;
-    case 5: announce_weather_forecast(6); return;
-    case 6: announce_weather_forecast(7); return;
-    case 7: announce_weather_forecast(8); return;
-    case 8: announce_weather_forecast(9); return;
-    case 9: announce_weather_forecast(10); return;
-    case 10: announce_weather_forecast(11); return;
-    case 11: announce_weather_forecast(12); return;
-    case 12: announce_weather_forecast(13); return;
-    case 13: announce_weather_forecast(14); return;
-    case 14: announce_weather_forecast(0); return;
+    case WEATHER_SUNNY: announce_weather_forecast(WEATHER_DRIZZLE); return;
+    case WEATHER_DRIZZLE: announce_weather_forecast(WEATHER_CLOUDY); return;
+    case WEATHER_CLOUDY: announce_weather_forecast(WEATHER_BLUE_SKY); return;
+    case WEATHER_BLUE_SKY: announce_weather_forecast(WEATHER_HAIL); return;
+    case WEATHER_HAIL: announce_weather_forecast(WEATHER_SPRING_HAZE); return;
+    case WEATHER_SPRING_HAZE: announce_weather_forecast(WEATHER_HEAVY_FOG); return;
+    case WEATHER_HEAVY_FOG: announce_weather_forecast(WEATHER_SNOW); return;
+    case WEATHER_SNOW: announce_weather_forecast(WEATHER_SUNSHOWER); return;
+    case WEATHER_SUNSHOWER: announce_weather_forecast(WEATHER_SPRINKLE); return;
+    case WEATHER_SPRINKLE: announce_weather_forecast(WEATHER_WIND_AND_RAIN); return;
+    case WEATHER_WIND_AND_RAIN: announce_weather_forecast(WEATHER_MOUNTAIN_VAPOR); return;
+    case WEATHER_MOUNTAIN_VAPOR: announce_weather_forecast(WEATHER_RIVER_MIST); return;
+    case WEATHER_RIVER_MIST: announce_weather_forecast(WEATHER_TYPHOON); return;
+    case WEATHER_TYPHOON: announce_weather_forecast(WEATHER_RANDOM); return;
+    case WEATHER_RANDOM: announce_weather_forecast(WEATHER_SUNNY); return;
     default: return;
     }
 }

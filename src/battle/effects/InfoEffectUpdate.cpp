@@ -1,4 +1,5 @@
 #include "battle/GameMode.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 namespace th105 {
 extern int g_announced_weather;
@@ -138,7 +139,7 @@ void InfoEffectObject::update_slot_28()
     case 100:
         if (sequence_time == 0) {
             emit_info_effect(103,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_announced_weather == 0 && g_weather != 16 &&
+            if (g_announced_weather == WEATHER_SUNNY && g_weather != WEATHER_NONE &&
                 get_game_mode() != 0) {
                 emit_info_effect(105, 320.0f, 120.0f, 1, 1);
             }
@@ -155,7 +156,7 @@ void InfoEffectObject::update_slot_28()
                 return;
             }
         }
-        if (g_announced_weather != 0) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SUNNY) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active;
         return;
 
@@ -187,7 +188,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 0) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SUNNY) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 104:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -200,7 +201,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 0) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_SUNNY) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 105:
         if (fade_timer == 0.0) {
@@ -220,7 +221,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 0) {
+        if (g_announced_weather == WEATHER_SUNNY) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -231,7 +232,7 @@ void InfoEffectObject::update_slot_28()
     case 110:
         if (sequence_time == 0) {
             emit_info_effect(113,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 1) emit_info_effect(115,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_DRIZZLE) emit_info_effect(115,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -241,7 +242,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 1) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_DRIZZLE) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 113:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -254,7 +255,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 1) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_DRIZZLE) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 114:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -267,7 +268,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 1) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_DRIZZLE) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 115:
         if (fade_timer == 0.0) {
@@ -287,7 +288,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 1) {
+        if (g_announced_weather == WEATHER_DRIZZLE) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -298,7 +299,7 @@ void InfoEffectObject::update_slot_28()
     case 120:
         if (sequence_time == 0) {
             emit_info_effect(123,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 2) emit_info_effect(125,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_CLOUDY) emit_info_effect(125,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -308,7 +309,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 2) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_CLOUDY) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 123:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -321,7 +322,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 2) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_CLOUDY) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 124:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -334,7 +335,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 2) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_CLOUDY) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 125:
         if (fade_timer == 0.0) {
@@ -354,7 +355,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 2) {
+        if (g_announced_weather == WEATHER_CLOUDY) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -365,7 +366,7 @@ void InfoEffectObject::update_slot_28()
     case 130:
         if (sequence_time == 0) {
             emit_info_effect(133,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 3) emit_info_effect(135,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_BLUE_SKY) emit_info_effect(135,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -375,7 +376,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 3) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_BLUE_SKY) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 133:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -388,7 +389,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 3) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_BLUE_SKY) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 134:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -401,7 +402,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 3) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_BLUE_SKY) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 135:
         if (fade_timer == 0.0) {
@@ -421,7 +422,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 3) {
+        if (g_announced_weather == WEATHER_BLUE_SKY) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -432,7 +433,7 @@ void InfoEffectObject::update_slot_28()
     case 140:
         if (sequence_time == 0) {
             emit_info_effect(143,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 4) emit_info_effect(145,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_HAIL) emit_info_effect(145,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -442,7 +443,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 4) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_HAIL) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 143:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -455,7 +456,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 4) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_HAIL) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 144:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -468,7 +469,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 4) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_HAIL) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 145:
         if (fade_timer == 0.0) {
@@ -488,7 +489,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 4) {
+        if (g_announced_weather == WEATHER_HAIL) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -499,7 +500,7 @@ void InfoEffectObject::update_slot_28()
     case 150:
         if (sequence_time == 0) {
             emit_info_effect(153,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 5) emit_info_effect(155,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_SPRING_HAZE) emit_info_effect(155,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -509,7 +510,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 5) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SPRING_HAZE) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 153:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -522,7 +523,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 5) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SPRING_HAZE) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 154:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -535,7 +536,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 5) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_SPRING_HAZE) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 155:
         if (fade_timer == 0.0) {
@@ -555,7 +556,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 5) {
+        if (g_announced_weather == WEATHER_SPRING_HAZE) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -566,7 +567,7 @@ void InfoEffectObject::update_slot_28()
     case 160:
         if (sequence_time == 0) {
             emit_info_effect(163,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 6) emit_info_effect(165,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_HEAVY_FOG) emit_info_effect(165,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -576,7 +577,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 6) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_HEAVY_FOG) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 163:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -589,7 +590,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 6) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_HEAVY_FOG) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 164:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -602,7 +603,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 6) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_HEAVY_FOG) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 165:
         if (fade_timer == 0.0) {
@@ -622,7 +623,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 6) {
+        if (g_announced_weather == WEATHER_HEAVY_FOG) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -633,7 +634,7 @@ void InfoEffectObject::update_slot_28()
     case 170:
         if (sequence_time == 0) {
             emit_info_effect(173,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 7) emit_info_effect(175,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_SNOW) emit_info_effect(175,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -643,7 +644,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 7) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SNOW) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 173:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -656,7 +657,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 7) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SNOW) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 174:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -669,7 +670,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 7) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_SNOW) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 175:
         if (fade_timer == 0.0) {
@@ -689,7 +690,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 7) {
+        if (g_announced_weather == WEATHER_SNOW) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -700,7 +701,7 @@ void InfoEffectObject::update_slot_28()
     case 180:
         if (sequence_time == 0) {
             emit_info_effect(183,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 8) emit_info_effect(185,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_SUNSHOWER) emit_info_effect(185,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -710,7 +711,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 8) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SUNSHOWER) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 183:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -723,7 +724,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 8) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SUNSHOWER) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 184:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -736,7 +737,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 8) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_SUNSHOWER) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 185:
         if (fade_timer == 0.0) {
@@ -756,7 +757,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 8) {
+        if (g_announced_weather == WEATHER_SUNSHOWER) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -767,7 +768,7 @@ void InfoEffectObject::update_slot_28()
     case 190:
         if (sequence_time == 0) {
             emit_info_effect(193,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 9) emit_info_effect(195,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_SPRINKLE) emit_info_effect(195,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -777,7 +778,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 9) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SPRINKLE) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 193:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -790,7 +791,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 9) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_SPRINKLE) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 194:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -803,7 +804,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 9) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_SPRINKLE) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 195:
         if (fade_timer == 0.0) {
@@ -823,7 +824,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 9) {
+        if (g_announced_weather == WEATHER_SPRINKLE) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -834,7 +835,7 @@ void InfoEffectObject::update_slot_28()
     case 200:
         if (sequence_time == 0) {
             emit_info_effect(203,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 17) emit_info_effect(205,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_FIRST_HIT_BOOST) emit_info_effect(205,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -844,7 +845,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 17) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_FIRST_HIT_BOOST) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 203:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -857,7 +858,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 17) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_FIRST_HIT_BOOST) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 204:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -870,7 +871,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 17) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_FIRST_HIT_BOOST) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 205:
         if (fade_timer == 0.0) {
@@ -890,7 +891,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 17) {
+        if (g_announced_weather == WEATHER_FIRST_HIT_BOOST) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -901,7 +902,7 @@ void InfoEffectObject::update_slot_28()
     case 210:
         if (sequence_time == 0) {
             emit_info_effect(213,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_announced_weather == 10 && g_weather != 16 && get_game_mode() != 0) emit_info_effect(215,320.0f,120.0f,1,1);
+            if (g_announced_weather == WEATHER_WIND_AND_RAIN && g_weather != WEATHER_NONE && get_game_mode() != 0) emit_info_effect(215,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -911,7 +912,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 10) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_WIND_AND_RAIN) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 213:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -924,7 +925,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 10) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_WIND_AND_RAIN) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 214:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -937,7 +938,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 10) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_WIND_AND_RAIN) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 215:
         if (fade_timer == 0.0) {
@@ -957,7 +958,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 10) {
+        if (g_announced_weather == WEATHER_WIND_AND_RAIN) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -968,7 +969,7 @@ void InfoEffectObject::update_slot_28()
     case 220:
         if (sequence_time == 0) {
             emit_info_effect(223,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 11) emit_info_effect(225,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_MOUNTAIN_VAPOR) emit_info_effect(225,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -978,7 +979,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 11) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_MOUNTAIN_VAPOR) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 223:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -991,7 +992,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 11) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_MOUNTAIN_VAPOR) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 224:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -1004,7 +1005,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 11) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_MOUNTAIN_VAPOR) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 225:
         if (fade_timer == 0.0) {
@@ -1024,7 +1025,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 11) {
+        if (g_announced_weather == WEATHER_MOUNTAIN_VAPOR) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -1035,7 +1036,7 @@ void InfoEffectObject::update_slot_28()
     case 230:
         if (sequence_time == 0) {
             emit_info_effect(233,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 12) emit_info_effect(235,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_RIVER_MIST) emit_info_effect(235,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -1045,7 +1046,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 12) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_RIVER_MIST) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 233:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -1058,7 +1059,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 12) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_RIVER_MIST) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 234:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -1071,7 +1072,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 12) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_RIVER_MIST) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 235:
         if (fade_timer == 0.0) {
@@ -1091,7 +1092,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 12) {
+        if (g_announced_weather == WEATHER_RIVER_MIST) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -1102,7 +1103,7 @@ void InfoEffectObject::update_slot_28()
     case 240:
         if (sequence_time == 0) {
             emit_info_effect(243,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_weather == 13) emit_info_effect(245,320.0f,120.0f,1,1);
+            if (g_weather == WEATHER_TYPHOON) emit_info_effect(245,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -1112,7 +1113,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 13) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_TYPHOON) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 243:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -1125,7 +1126,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 13) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_TYPHOON) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 244:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -1138,7 +1139,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 13) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_TYPHOON) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 245:
         if (fade_timer == 0.0) {
@@ -1158,7 +1159,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 13) {
+        if (g_announced_weather == WEATHER_TYPHOON) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -1169,7 +1170,7 @@ void InfoEffectObject::update_slot_28()
     case 250:
         if (sequence_time == 0) {
             emit_info_effect(253,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_announced_weather == 14 && g_weather != 16 && get_game_mode() != 0) emit_info_effect(255,320.0f,120.0f,1,1);
+            if (g_announced_weather == WEATHER_RANDOM && g_weather != WEATHER_NONE && get_game_mode() != 0) emit_info_effect(255,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -1179,7 +1180,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha <= 10) { --active; return; }
             color_alpha -= 10;
         }
-        if (g_announced_weather != 14) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_RANDOM) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 253:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -1192,7 +1193,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_announced_weather != 14) fade_timer = 1.0f;
+        if (g_announced_weather != WEATHER_RANDOM) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 254:
         scale_x = static_cast<float>(scale_x - 0.1f);
@@ -1205,7 +1206,7 @@ void InfoEffectObject::update_slot_28()
             if (color_alpha > 20) color_alpha -= 20;
             else { --active; return; }
         }
-        if (g_weather_forecast != 14) fade_timer = 1.0f;
+        if (g_weather_forecast != WEATHER_RANDOM) fade_timer = 1.0f;
         if (advance_frame_and_dispatch()) --active; return;
     case 255:
         if (fade_timer == 0.0) {
@@ -1225,7 +1226,7 @@ void InfoEffectObject::update_slot_28()
             color_alpha -= 15;
             }
         }
-        if (g_announced_weather == 14) {
+        if (g_announced_weather == WEATHER_RANDOM) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -1235,7 +1236,7 @@ void InfoEffectObject::update_slot_28()
         if (advance_frame_and_dispatch()) --active; return;
     case 260:
         if (sequence_time == 0) emit_info_effect(263,position_x,static_cast<float>(position_y-10.0),1,1);
-        if (g_announced_weather == 15) {
+        if (g_announced_weather == WEATHER_TENSHI_FINALE) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
             if (sequence_time % 60 == 0) emit_info_effect(261,position_x,position_y,1,2);
@@ -1248,7 +1249,7 @@ void InfoEffectObject::update_slot_28()
         scale_x = static_cast<float>(scale_x - 0.1f);
         if (scale_x < 1.0) scale_x = 1.0f;
         scale_y = scale_x;
-        if (g_announced_weather == 15) {
+        if (g_announced_weather == WEATHER_TENSHI_FINALE) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -1260,7 +1261,7 @@ void InfoEffectObject::update_slot_28()
         scale_x = static_cast<float>(scale_x - 0.1f);
         if (scale_x < 1.0) scale_x = 1.0f;
         scale_y = scale_x;
-        if (g_weather_forecast == 15) {
+        if (g_weather_forecast == WEATHER_TENSHI_FINALE) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
@@ -1276,7 +1277,7 @@ void InfoEffectObject::update_slot_28()
         }
         if (advance_frame_and_dispatch()) --active; return;
     case 273:
-        if (g_announced_weather == 16 && g_weather_forecast == 16) {
+        if (g_announced_weather == WEATHER_NONE && g_weather_forecast == WEATHER_NONE) {
             if (color_alpha < 240) color_alpha += 15;
             else color_alpha = 255;
         } else {
@@ -1288,7 +1289,7 @@ void InfoEffectObject::update_slot_28()
         scale_x = static_cast<float>(scale_x - 0.1f);
         if (scale_x < 1.0) scale_x = 1.0f;
         scale_y = scale_x;
-        if (g_weather_forecast == 16) {
+        if (g_weather_forecast == WEATHER_NONE) {
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
         } else {
