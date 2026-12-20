@@ -3863,3 +3863,28 @@ previous one only in the COFF timestamp. In Wine, Aya's 236B, 214B, right
 and left double taps, and neutral high jump produced the same five command
 words and action transitions in both executables. Evidence is under
 `build/semantic/fighter-command-protocol/`.
+
+### Fighter input history and command tokens use separate bits
+
+The 90 entries at `Character +0x710` are shorts, not command flags. The
+sampler (`0x00463E40`) writes directions in bits 0–3, A/B/C/D press edges in
+bits 4–7, and AB/BC edges in bits 8–9. `reset_input_history` (`0x00464200`)
+refills all 90 entries from held A/B/C/D and absolute horizontal input.
+Live samples use horizontal input relative to facing. The refill now passes
+an ordinary `short` to the deque without changing this distinction.
+
+`Character::match_command` reads only the low byte of each sample. `0` in
+a pattern means any down direction, including diagonals. `X` accepts any
+of A/B/C/D and returns its ordinal, with A taking precedence over B, C and
+D. The matcher can consume the last direction and button on the same
+sample. `FighterInputHistory.hpp` names the sample bits; pattern wildcards
+stay local to the translator. This keeps the two encodings distinct even
+where a wildcard and mask have the same numeric value.
+
+All five functions in four affected exact units passed. Both generated deque
+helpers kept their target fingerprints, and both linked translation tables
+matched the original 88 bytes. The native links and audits passed; the
+relocatable PE differs only in its COFF timestamp. Wine reproduced the five
+command checkpoints from the previous run and read a live 90-entry deque;
+the B+C key wrote `0x0200` and the next sample cleared it. Evidence is under
+`build/semantic/fighter-input-history/`.

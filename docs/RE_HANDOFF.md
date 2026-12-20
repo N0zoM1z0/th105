@@ -59,9 +59,9 @@ compile log, and link log in `build/game-link/application/`. See
     helper everywhere except action 811, whose call form preserves the x87
     load order in action 817. Reimu retains eight word-slot calls for action
     869's x87 schedule (see the index).
-  - **Fighter input history:** movement and motion masks are named at their
-    producers and consumers. The preceding packed input samples consumed by
-    the command matcher still use numeric direction and button tokens.
+  - **Weather IDs:** the active, forecast and announced values are recovered,
+    but most IDs still appear as literals. Check the game's HUD labels against
+    the selected IDs before naming them in the timer, effects and fighters.
   - **Texture handle containers**: callers of
     `TitleResourceManager::load_texture` that still spell its hidden result
     mostly store into containers that hold `DesignTextureHandle`, including

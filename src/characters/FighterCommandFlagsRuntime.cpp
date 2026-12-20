@@ -2,6 +2,7 @@
 #include <deque>
 #include "characters/CharacterEx.hpp"
 #include "characters/FighterCommandBits.hpp"
+#include "characters/FighterInputHistory.hpp"
 
 namespace th105 {
 
@@ -10,17 +11,33 @@ typedef char FighterPrimaryCommandsOffset[
 typedef char FighterSecondaryCommandsOffset[
     offsetof(Character, secondary_command_flags) == 0x728 ? 1 : -1];
 
-// L and R are absolute; their packed input bits swap with facing. Numeric
-// directions are relative and translate the same way in both tables.
+// These values are matcher tokens, not extra sample bits.
+enum CommandWildcardToken {
+    COMMAND_TOKEN_ANY_DOWN = 0x0b,    // '0': down, including diagonals
+    COMMAND_TOKEN_ANY_BUTTON = 0xf0  // 'X': report which of A/B/C/D matched
+};
+
+// The arrays are indexed by ASCII character minus '0'. L/R refer to absolute
+// directions; only their translation changes with the fighter's facing.
 extern const unsigned char g_command_pattern_map_left[44] = {
-    11, 9, 8, 10, 1, 0, 2, 5, 4, 6, 0, 0, 0, 0, 0, 0,
-    0, 16, 32, 64, 128, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
-    0, 0, 1, 0, 0, 0, 0, 0, 240, 0, 0, 0
+    COMMAND_TOKEN_ANY_DOWN, INPUT_SAMPLE_DOWN | INPUT_SAMPLE_BACK, INPUT_SAMPLE_DOWN,
+    INPUT_SAMPLE_DOWN | INPUT_SAMPLE_FORWARD, INPUT_SAMPLE_BACK, INPUT_SAMPLE_NEUTRAL, INPUT_SAMPLE_FORWARD,
+    INPUT_SAMPLE_UP | INPUT_SAMPLE_BACK, INPUT_SAMPLE_UP, INPUT_SAMPLE_UP | INPUT_SAMPLE_FORWARD,
+    0, 0, 0, 0, 0, 0, 0, // ':' through '@'
+    INPUT_SAMPLE_A, INPUT_SAMPLE_B, INPUT_SAMPLE_C, INPUT_SAMPLE_D,
+    0, 0, 0, 0, 0, 0, 0, // 'E' through 'K'
+    INPUT_SAMPLE_FORWARD, 0, INPUT_SAMPLE_NEUTRAL, 0, 0, 0, INPUT_SAMPLE_BACK, // 'L' through 'R'
+    0, 0, 0, 0, 0, COMMAND_TOKEN_ANY_BUTTON, 0, 0, 0
 };
 extern const unsigned char g_command_pattern_map_right[44] = {
-    11, 9, 8, 10, 1, 0, 2, 5, 4, 6, 0, 0, 0, 0, 0, 0,
-    0, 16, 32, 64, 128, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
-    0, 0, 2, 0, 0, 0, 0, 0, 240, 0, 0, 0
+    COMMAND_TOKEN_ANY_DOWN, INPUT_SAMPLE_DOWN | INPUT_SAMPLE_BACK, INPUT_SAMPLE_DOWN,
+    INPUT_SAMPLE_DOWN | INPUT_SAMPLE_FORWARD, INPUT_SAMPLE_BACK, INPUT_SAMPLE_NEUTRAL, INPUT_SAMPLE_FORWARD,
+    INPUT_SAMPLE_UP | INPUT_SAMPLE_BACK, INPUT_SAMPLE_UP, INPUT_SAMPLE_UP | INPUT_SAMPLE_FORWARD,
+    0, 0, 0, 0, 0, 0, 0, // ':' through '@'
+    INPUT_SAMPLE_A, INPUT_SAMPLE_B, INPUT_SAMPLE_C, INPUT_SAMPLE_D,
+    0, 0, 0, 0, 0, 0, 0, // 'E' through 'K'
+    INPUT_SAMPLE_BACK, 0, INPUT_SAMPLE_NEUTRAL, 0, 0, 0, INPUT_SAMPLE_FORWARD, // 'L' through 'R'
+    0, 0, 0, 0, 0, COMMAND_TOKEN_ANY_BUTTON, 0, 0, 0
 };
 
 unsigned char Character::match_command(
@@ -48,57 +65,57 @@ unsigned char Character::match_command(
     for (; cursor != finish; ++cursor) {
         unsigned char token = translated[pattern_index];
 
-        if (token == 0x0b) {
-            if ((static_cast<unsigned char>(*cursor) & 0x08) != 0) {
+        if (token == COMMAND_TOKEN_ANY_DOWN) {
+            if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_DOWN) != 0) {
                 ++pattern_index;
                 if (pattern_index == static_cast<signed char>(length))
                     return 1;
             }
-        } else if (token < 0x10) {
-            if ((static_cast<unsigned char>(*cursor) & 0x0f) == token) {
+        } else if (token < INPUT_SAMPLE_A) {
+            if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_DIRECTION_MASK) == token) {
                 ++pattern_index;
                 if (pattern_index == static_cast<signed char>(length))
                     return 1;
 
                 token = translated[pattern_index];
-                if (token >= 0x10 &&
+                if (token >= INPUT_SAMPLE_A &&
                     pattern_index + 1 == static_cast<signed char>(length)) {
-                    if (token != 0xf0) {
-                        if ((static_cast<unsigned char>(*cursor) & 0xf0) == token) {
+                    if (token != COMMAND_TOKEN_ANY_BUTTON) {
+                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) == token) {
                             ++pattern_index;
                             if (pattern_index == static_cast<signed char>(length))
                                 return 1;
                         }
-                    } else if ((static_cast<unsigned char>(*cursor) & 0xf0) != 0) {
-                        if ((static_cast<unsigned char>(*cursor) & 0x10) != 0)
+                    } else if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) != 0) {
+                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_A) != 0)
                             return 1;
-                        if ((static_cast<unsigned char>(*cursor) & 0x20) != 0)
+                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_B) != 0)
                             return 2;
-                        if ((static_cast<unsigned char>(*cursor) & 0x40) != 0)
+                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_C) != 0)
                             return 3;
-                        if ((static_cast<unsigned char>(*cursor) & 0x80) != 0)
+                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_D) != 0)
                             return 4;
                     }
                 }
-            } else if ((static_cast<unsigned char>(*cursor) & 0xf0) != 0) {
+            } else if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) != 0) {
                 pattern_index = 0;
             }
-        } else if (token != 0xf0) {
-            if ((static_cast<unsigned char>(*cursor) & 0xf0) == token) {
+        } else if (token != COMMAND_TOKEN_ANY_BUTTON) {
+            if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) == token) {
                 ++pattern_index;
                 if (pattern_index == static_cast<signed char>(length))
                     return 1;
             }
-        } else if ((static_cast<unsigned char>(*cursor) & 0xf0) != 0) {
+        } else if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) != 0) {
             ++pattern_index;
             if (pattern_index == static_cast<signed char>(length)) {
-                if ((static_cast<unsigned char>(*cursor) & 0x10) != 0)
+                if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_A) != 0)
                     return 1;
-                if ((static_cast<unsigned char>(*cursor) & 0x20) != 0)
+                if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_B) != 0)
                     return 2;
-                if ((static_cast<unsigned char>(*cursor) & 0x40) != 0)
+                if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_C) != 0)
                     return 3;
-                if ((static_cast<unsigned char>(*cursor) & 0x80) != 0)
+                if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_D) != 0)
                     return 4;
             }
         }

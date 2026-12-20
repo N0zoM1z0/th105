@@ -5,6 +5,7 @@
 #include "input/InputManager.hpp"
 #include "characters/CharacterObjectManager.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
+#include "characters/FighterInputHistory.hpp"
 
 #include <cstring>
 #include <deque>
@@ -61,8 +62,9 @@ __forceinline void store_int(Character *fighter, unsigned offset, int value)
 // return types do not participate in the x86 decorated symbol.
 void __fastcall reset_input_history(Character *fighter)
 {
-    unsigned char packed =
-        fighter->input_d > 0;
+    // A refill seeds held buttons and absolute directions. Live samples
+    // instead record button edges and use directions relative to facing.
+    unsigned char packed = fighter->input_d > 0;
     packed += packed;
     packed |= fighter->input_c > 0;
     packed += packed;
@@ -78,9 +80,8 @@ void __fastcall reset_input_history(Character *fighter)
     packed += packed;
     packed |= fighter->input_horizontal < 0;
 
-    unsigned short packed_input = packed;
-    fighter->history_710.assign(
-        0x5a, reinterpret_cast<short const &>(packed_input));
+    const short sample = packed;
+    fighter->history_710.assign(FIGHTER_INPUT_HISTORY_SAMPLES, sample);
 }
 
 void Character::initialize_fighter_battle_state()

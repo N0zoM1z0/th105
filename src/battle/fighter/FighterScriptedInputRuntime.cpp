@@ -11,16 +11,18 @@ void Character::update_scripted_input_state()
 {
     if(input_binding) {
         update_input();
-        short packed=input_bc==1;
-        packed=(packed<<1)|(input_ab==1);
-        packed=(packed<<1)|(input_d==1);
-        packed=(packed<<1)|(input_c==1);
-        packed=(packed<<1)|(input_b==1);
-        packed=(packed<<1)|(input_a==1);
-        packed=(packed<<1)|(input_vertical>0);
-        packed=(packed<<1)|(input_vertical<0);
-        packed=(packed<<1)|(input_horizontal*facing>0);
-        packed=(packed<<1)|(input_horizontal*facing<0);
+        // From high to low: BC, AB, D, C, B, A edges, then the direction
+        // nibble with horizontal input relative to facing.
+        short sample = input_bc == 1;
+        sample = (sample << 1) | (input_ab == 1);
+        sample = (sample << 1) | (input_d == 1);
+        sample = (sample << 1) | (input_c == 1);
+        sample = (sample << 1) | (input_b == 1);
+        sample = (sample << 1) | (input_a == 1);
+        sample = (sample << 1) | (input_vertical > 0);
+        sample = (sample << 1) | (input_vertical < 0);
+        sample = (sample << 1) | (input_horizontal * facing > 0);
+        sample = (sample << 1) | (input_horizontal * facing < 0);
         if(current_action>=300 &&
             (input_a==1 || input_b==1 || input_c==1 ||
              input_d==1 || input_ab==1 || input_bc==1)) {
@@ -45,7 +47,7 @@ void Character::update_scripted_input_state()
             snapshot_timer_70c=0;
         }
         if(snapshot_timer_70c!=0)--snapshot_timer_70c;
-        history_710.push_back(packed);
+        history_710.push_back(sample);
         history_710.pop_front();
         build_command_flags();
         return;
