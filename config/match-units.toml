@@ -19987,7 +19987,7 @@ rel32_targets = [
 
 [units.gpt-web-reimu-object-action-state]
 kind = "probe"
-source = "src/characters/reimu/ReimuObjectActionStateStaging.cpp"
+source = "src/characters/reimu/ReimuObjectActionState.cpp"
 object = "build/match-units/GptWeb_ReimuObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19995,28 +19995,24 @@ notes = "JP 1.06a ReimuObject slot28 update 0x00496540 (46,138 callable bytes, 4
 
 [[units.gpt-web-reimu-object-action-state.functions]]
 address = "0x00496540"
-symbol_base = "?dispatch_action_state@ReimuObject@reimu_object_model@th105@@UAEXXZ"
+symbol_base = "?update_slot_28@ReimuObject@@UAEXXZ"
 owned_extent = true
 rel32_targets = [
   "?advance_frame_and_dispatch@AnimationObject@@QAEEXZ=0x004351C0",
   "?advance_phase_counter_conditional@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z=0x0064CD00",
   "?advance_state_six_counter_conditional@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z=0x004963A0",
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
-  "?dispatch_character_wave_handle@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z=0x0045C030",
-  "?dispatch_indexed_event_member@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z=0x004359F0",
+  "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
+  "?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z=0x004359F0",
   "?emit_repeated_effects_for_owner_state@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEHHH@Z=0x005575C0",
-  "?has_crossed_stage_surface_while_descending@ReimuObjectActionStateStagingView@th105@@QAEHXZ=0x005F9310",
-  "?has_crossed_stage_surface_while_descending@ReimuObject@reimu_object_model@th105@@QAEHXZ=0x005F9310",
+  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?position_relative_to_owner_offsets@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAVCharacter@th105@@HH@Z=0x005B0400",
-  "?publish_battle_layout_scalar@ReimuObjectActionStateStagingView@th105@@QAEXM@Z=0x004359D0",
-  "?publish_battle_layout_scalar@ReimuObject@reimu_object_model@th105@@QAEXM@Z=0x004359D0",
+  "?publish_battle_layout_scalar@AttackObject@@QAEXM@Z=0x004359D0",
   "?release_secondary_animation_renderer@CharacterObject@@QAEXXZ=0x004963F0",
   "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=0x00496420",
-  "?replace_secondary_animation@ReimuObjectActionStateStagingView@th105@@QAEXFMHHH@Z=0x00496420",
-  "?spawn_unparented_related_object@ReimuObjectActionStateStagingView@th105@@QAEPAXHMMDDPBXH@Z=0x0064CCB0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
   "?set_secondary_animation_alpha@CharacterObject@@QAEXE@Z=0x00496370",

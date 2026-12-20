@@ -1,0 +1,4380 @@
+#include "characters/RosterObjectPools.hpp"
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
+#include "characters/CharacterObject.hpp"
+#include "ReimuObject.hpp"
+#include "Reimu.hpp"
+// ReimuObject update root at 0x00496540 in the original Japanese v1.06a.
+#include "characters/CharacterObjectRuntime.hpp"
+#include <math.h>
+
+typedef char ReimuTimedObjectSkillOffset[offsetof(Reimu, skill_levels) + 9 == 0x60d ? 1 : -1];
+
+namespace th105 {
+
+// Match-mode switches retain target-observed 3,2,1,0 physical block order.
+
+// Action 902 publishes the fighter's two interleaved rectangles.
+typedef char ReimuBoundaryOffsets[
+    offsetof(Reimu, x_lower_0) == 0x7a8 &&
+    offsetof(Reimu, x_lower_1) == 0x7ac &&
+    offsetof(Reimu, x_upper_0) == 0x7b0 &&
+    offsetof(Reimu, x_upper_1) == 0x7b4 &&
+    offsetof(Reimu, y_upper_0) == 0x7b8 &&
+    offsetof(Reimu, y_upper_1) == 0x7bc &&
+    offsetof(Reimu, y_lower_0) == 0x7c0 &&
+    offsetof(Reimu, y_lower_1) == 0x7c4 ? 1 : -1];
+
+// This caller-side float view follows869/901 consumers; the original lookup
+// C++ return types remain unproved.
+float __cdecl lookup_orientation_sine_quantized_abs(float angle);
+float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
+int __cdecl selector_random_roll(int limit);
+unsigned int __cdecl mt19937_next_u32();
+float __fastcall stage_surface_height_at_x(::AnimationObject *object);
+float __cdecl atan2_degrees(float y, float x);
+extern int g_battle_difficulty;
+
+// Eight calls retain the observed full-width slots of 0x00465190. The
+// shared typed Character call reschedules action 869's x87 heading update.
+class ReimuObjectOwnerSpawnView {
+public:
+    int spawn_owned_object_via_manager(
+        int action, float x, float y, int facing, int variant,
+        int copied_words, int copied_word_count);
+};
+
+
+static __forceinline void retire_sequence_effect(ReimuObject &object)
+{
+    // TRANSITIONAL: keep the 801/811 retire pair distinct from action 800's tail.
+    _ReadWriteBarrier();
+    --object.active;
+}
+
+// Ordinary local exits preserve observed state330 write-before-x87-pop paths.
+
+} // namespace th105
+using namespace th105;
+void ReimuObject::update_slot_28()
+{
+    switch (current_action) {
+    case 800:
+        if (attack_state.collision_result == 5) {
+            --active;
+            return;
+        }
+        if (sequence_index == 0 &&
+                emit_repeated_effects_for_owner_state(0, 0, 3)) {
+            --active;
+            return;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+            replace_secondary_animation(993, 10.0f, 10, 1, 2);
+            attack_state.remaining_hits = 1;
+            work_short_0 = 0;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            scale_x = 2.0f;
+            scale_y = scale_x;
+        }
+        if (sequence_index == 0) {
+            ++work_short_0;
+            rotation_z = spawn_params[0];
+            set_velocity_polar(spawn_params[0], static_cast<float>(
+                    spawn_params[1] + work_short_0 * static_cast<double>(0.1f)));
+        }
+        if (sequence_index < 2) {
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+        }
+        if (sequence_index == 1) {
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_y = static_cast<float>(scale_y * static_cast<double>(0.65f));
+            if (color_alpha >= 5) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 5);
+            } else {
+                color_alpha = 0;
+                --active;
+                return;
+            }
+        }
+        if (sequence_index == 2) {
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.4f));
+            scale_y = static_cast<float>(scale_y + static_cast<double>(0.4f));
+            if (color_alpha >= 25) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 25);
+            } else {
+                color_alpha = 0;
+                --active;
+                return;
+            }
+        }
+        if (attack_state.collision_result != 0 && sequence_index == 0) {
+            release_secondary_animation_renderer();
+            next_sequence_block();
+            float copied[3] = {-rotation_z, 0.0f, 2.0f};
+            reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->
+                spawn_owned_object_via_manager(800, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<int>(copied), 3);
+            return;
+        }
+        if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -120.0) {
+            --active;
+            return;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+
+
+    case 801:
+        if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
+                attack_state.collision_result == 5 || (sequence_index < 2 &&
+                    emit_repeated_effects_for_owner_state(0, 3, 8)))
+            {
+            --active;
+            return;
+        }
+        rotation_z = static_cast<float>(rotation_z + 18.0);
+        switch (sequence_index) {
+        case 0:
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            if (scale_x < 1.0) {
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            } else {
+                scale_x = 1.0f;
+                scale_y = scale_x;
+                next_sequence_block();
+            }
+            break;
+        case 1:
+            spawn_params[1] = static_cast<float>(spawn_params[1] + static_cast<double>(0.35f));
+            if (spawn_params[3] == 0.0f)
+                work_short_4 = 1;
+            if (work_short_4 == 0) {
+                turn_heading_toward_related(0.0f, 2.5f, 100.0f);
+                if (sequence_time % 5 == 0) {
+                    float copied[3] = {rotation_z, 0.0f, 3.0f};
+                    spawn_unparented_related_object(801, position_x, position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                }
+            } else {
+                turn_heading_toward_related(0.0f, 0.5f, 100.0f);
+            }
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            if (attack_state.collision_result != 0) {
+                spawn_params[1] = 2.0f;
+                ++work_short_2;
+                if (advance_state_six_counter_conditional(10)) {
+                    select_sequence(2);
+                    return;
+                }
+                if (attack_state.collision_result == 0)
+                    work_short_2 = 0;
+                if (attack_state.remaining_hits == 0) {
+                    select_sequence(2);
+                    return;
+                }
+                if (work_short_2 > 5) {
+                    work_short_2 = 0;
+                    attack_state.collision_result = 0;
+                }
+            }
+            if (sequence_time > 60)
+                next_sequence_block();
+            break;
+        case 2:
+            velocity_x = 0.0f;
+            velocity_y = velocity_x;
+            if (color_alpha >= 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
+                scale_y = static_cast<float>(scale_y + static_cast<double>(0.15f));
+            } else {
+                color_alpha = 0;
+                --active;
+            }
+            break;
+        case 3:
+            velocity_x = 0.0f;
+            velocity_y = velocity_x;
+            if (color_alpha >= 15) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 15);
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            } else {
+                color_alpha = 0;
+                --active;
+            }
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+            retire_sequence_effect(*this);
+            return;
+        }
+        return;
+
+
+    case 804:
+        if (attack_state.collision_result == 5 || (sequence_index < 2 &&
+                emit_repeated_effects_for_owner_state(0, 0, 5)))
+            {
+            --active;
+            return;
+        }
+        if (sequence_index == 0) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
+                replace_secondary_animation(993, 4.0f, 30, 1, 2);
+                work_short_0 = 0;
+            }
+            rotation_z = spawn_params[0];
+            set_velocity_polar(spawn_params[0], 35.0f);
+            advance_state_six_counter_conditional(10);
+            if (attack_state.collision_result == 1 || attack_state.collision_result == 9) {
+                set_velocity_polar(spawn_params[0], 2.0f);
+                ++work_short_0;
+                if (work_short_0 > 3) {
+                    work_short_0 = 0;
+                    attack_state.collision_result = 0;
+                }
+            }
+            if (attack_state.collision_result == 2 || attack_state.collision_result == 4) {
+                select_sequence(2);
+                attack_state.remaining_hits = 0;
+                release_secondary_animation_renderer();
+                velocity_x = static_cast<float>(8.0 -
+                    static_cast<float>(mt19937_next_u32() % 20u) * static_cast<double>(0.1f));
+                velocity_y = static_cast<float>(
+                    static_cast<float>(mt19937_next_u32() % 25u) * static_cast<double>(0.1f) + 5.0);
+            }
+        }
+        if (sequence_index == 1) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
+                replace_secondary_animation(993, 4.0f, 30, 1, 2);
+                work_short_0 = 0;
+            }
+            rotation_z = spawn_params[0];
+            set_velocity_polar(spawn_params[0], 35.0f);
+            advance_state_six_counter_conditional(10);
+            if (attack_state.collision_result == 2 || attack_state.collision_result == 1 || attack_state.collision_result == 9) {
+                set_velocity_polar(spawn_params[0], 2.0f);
+                ++work_short_0;
+                if (work_short_0 > 3) {
+                    work_short_0 = 0;
+                    attack_state.collision_result = 0;
+                }
+            }
+            if ((attack_state.collision_result == 2 || attack_state.collision_result == 4) &&
+                    static_cast<signed char>(attack_state.remaining_hits) <= 0) {
+                select_sequence(2);
+                attack_state.remaining_hits = 0;
+                release_secondary_animation_renderer();
+                velocity_x = static_cast<float>(8.0 -
+                    static_cast<float>(mt19937_next_u32() % 20u) * static_cast<double>(0.1f));
+                velocity_y = static_cast<float>(
+                    static_cast<float>(mt19937_next_u32() % 25u) * static_cast<double>(0.1f) + 5.0);
+            }
+        }
+        if (sequence_index == 2) {
+            velocity_y = static_cast<float>(velocity_y - 0.25);
+            if (position_y + velocity_y < 0.0)
+                velocity_y = -velocity_y;
+            rotation_z = static_cast<float>(rotation_z + 40.0);
+            if (color_alpha >= 5) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 5);
+            } else {
+                color_alpha = 0;
+                --active;
+                return;
+            }
+        }
+        if (sequence_index < 2) {
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+        }
+        if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -120.0)
+            {
+            --active;
+            return;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+
+    case 807:
+        if ((sequence_index == 0 && emit_repeated_effects_for_owner_state(0, 3, 10)) ||
+                (sequence_index == 1 && emit_repeated_effects_for_owner_state(0, 0, 0)))
+            {
+            --active;
+            return;
+        }
+        if (sequence_index == 0 || sequence_index == 1) {
+            rotation_z = static_cast<float>(rotation_z + 10.0);
+            if (advance_state_six_counter_conditional(20))
+                attack_state.remaining_hits = 0;
+            if (sequence_time < 10 || static_cast<signed char>(attack_state.remaining_hits) > 0) {
+                velocity_x = 20.0f;
+            } else {
+                velocity_x = static_cast<float>(velocity_x - 1.5);
+                if (velocity_x < 1.5f) {
+                    velocity_x = 1.5f;
+                    if (color_alpha <= 15)
+                        {
+            --active;
+            return;
+        }
+                    color_alpha = static_cast<unsigned char>(color_alpha - 15);
+                    attack_state.remaining_hits = 0;
+                }
+            }
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+
+advance_and_retire_on_completion:
+        if (!advance_frame_and_dispatch())
+            return;
+        {
+            --active;
+            return;
+        }
+
+    case 808:
+        if (sequence_index == 0) {
+            if (emit_repeated_effects_for_owner_state(1, 2, 5))
+                {
+            --active;
+            return;
+        }
+            velocity_y = 5.0f;
+            rotation_z = static_cast<float>(rotation_z + 5.0);
+            advance_state_six_counter_conditional(0);
+            if (sequence_time == 5 && position_y < 960.0) {
+                float copied[3] = {0.0f, 0.0f, 0.0f};
+                spawn_unparented_related_object(808, position_x, static_cast<float>(position_y + 80.0),
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                copied[2] = 1.0f;
+                spawn_unparented_related_object(808, position_x, static_cast<float>(position_y + 80.0),
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+            }
+            if (sequence_time > 10) {
+                if (color_alpha > 15) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 15);
+                    attack_state.remaining_hits = 0;
+                } else {
+                    --active;
+                    return;
+                }
+            }
+        }
+        if (sequence_index == 1) {
+            velocity_y = 3.0f;
+            rotation_z = static_cast<float>(rotation_z + 5.0);
+            if (sequence_time > 10) {
+                if (color_alpha > 15) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 15);
+                    attack_state.remaining_hits = 0;
+                } else {
+                    --active;
+                    return;
+                }
+            }
+        }
+        position_y += velocity_y;
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 810:
+        if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
+                attack_state.collision_result == 5 || (sequence_index < 3 &&
+                    emit_repeated_effects_for_owner_state(0, 2, 8)))
+            {
+            --active;
+            return;
+        }
+        rotation_z = static_cast<float>(rotation_z + 18.0);
+        if (sequence_index == 0) {
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            if (scale_x < 1.0) {
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            } else {
+                scale_x = 1.0f;
+                scale_y = scale_x;
+                next_sequence_block();
+            }
+        }
+        if (sequence_index == 1) {
+            spawn_params[1] = static_cast<float>(spawn_params[1] - 1.5);
+            if (spawn_params[1] <= 0.0) {
+                spawn_params[1] = 0.0f;
+                ++work_short_0;
+                if (work_short_0 > 15) {
+                    next_sequence_block();
+                    return;
+                }
+            }
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            if (attack_state.collision_result != 0) {
+                spawn_params[1] = 2.0f;
+                ++work_short_2;
+                if (advance_state_six_counter_conditional(20))
+                    attack_state.remaining_hits = 0;
+                if (attack_state.remaining_hits == 0 || attack_state.collision_result == 4)
+                    {
+            select_sequence(3);
+            return;
+        }
+                if (work_short_2 > 5) {
+                    work_short_2 = 0;
+                    attack_state.collision_result = 0;
+                }
+            }
+        }
+        if (sequence_index == 2) {
+            spawn_params[1] = static_cast<float>(spawn_params[1] + 0.75);
+            turn_heading_toward_related(0.0f, 2.0f, 100.0f);
+            if (sequence_time % 5 == 0) {
+                float copied[3] = {rotation_z, 0.0f, 4.0f};
+                spawn_unparented_related_object(810, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+            }
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            if (attack_state.collision_result != 0) {
+                spawn_params[1] = 2.0f;
+                ++work_short_2;
+                if (advance_state_six_counter_conditional(20))
+                    attack_state.remaining_hits = 0;
+                if (attack_state.remaining_hits == 0 || attack_state.collision_result == 4)
+                    {
+            select_sequence(3);
+            return;
+        }
+                if (work_short_2 > 5) {
+                    work_short_2 = 0;
+                    attack_state.collision_result = 0;
+                }
+            }
+            if (sequence_time > 60 || static_cast<signed char>(attack_state.remaining_hits) <= 0)
+                next_sequence_block();
+        }
+        if (sequence_index == 3) {
+            velocity_x = 0.0f;
+            velocity_y = velocity_x;
+            if (color_alpha >= 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
+                scale_y = static_cast<float>(scale_y + static_cast<double>(0.15f));
+            } else {
+                color_alpha = 0;
+                --active;
+            }
+        }
+        if (sequence_index == 4) {
+            velocity_x = 0.0f;
+            velocity_y = velocity_x;
+            if (color_alpha >= 15) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 15);
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            } else {
+                color_alpha = 0;
+                --active;
+            }
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+
+    case 811:
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        if (sequence_index == 0) {
+            if (emit_repeated_effects_for_owner_state(0, 1, 4))
+                {
+            --active;
+            return;
+        }
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+                replace_secondary_animation(990, 20.0f, 10, 1, 2);
+                attack_state.remaining_hits = 1;
+                work_short_0 = 0;
+            }
+            rotation_z = spawn_params[0];
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            if (advance_state_six_counter_conditional(15))
+                attack_state.remaining_hits = 0;
+            if (sequence_time % 4 == 0) {
+                float copied[3] = {rotation_z, 5.0f, 5.0f};
+                // Prepare facing and outgoing fields before the coordinate RNG calls.
+                spawn_unparented_related_object(811,
+                        static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + position_x - 16.0),
+                        static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + position_y - 16.0),
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+            }
+            if (attack_state.remaining_hits == 0) {
+                release_secondary_animation_renderer();
+                select_sequence(2);
+                scale_y = 2.0f;
+                float copied[3] = {0.0f, 0.0f, 3.0f};
+                spawn_unparented_related_object(811, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                copied[2] = 4.0f;
+                spawn_unparented_related_object(811, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                copied[2] = 4.0f;
+                spawn_unparented_related_object(811, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                return;
+            }
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+        }
+        if (sequence_index == 1) {
+            if (!parent_object)
+                {
+            --active;
+            return;
+        }
+            rotation_z = parent_object->spawn_params[0];
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            if (parent_object->sequence_index == 2) {
+                retire_sequence_effect(*this);
+                return;
+            }
+        }
+        if (sequence_index == 2) {
+            spawn_params[1] = static_cast<float>(spawn_params[1] - 1.5);
+            if (spawn_params[1] < 2.0f)
+                spawn_params[1] = 2.0f;
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.01f));
+            scale_y = static_cast<float>(scale_y * static_cast<double>(0.85f));
+            if (scale_y < 0.02f)
+                {
+            --active;
+            return;
+        }
+        }
+        if (sequence_index == 3) {
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.02f));
+            scale_y = scale_x;
+            if (color_green >= 40) {
+                color_green = static_cast<unsigned char>(color_green - 40);
+            } else {
+                color_green = 0;
+                if (color_alpha >= 40) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 40);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+        }
+        if (sequence_index == 4) {
+            if (color_green >= 40) {
+                color_green = static_cast<unsigned char>(color_green - 40);
+            } else {
+                color_green = 0;
+                if (color_alpha >= 40) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 40);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+        }
+        if (sequence_index == 5) {
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.02f));
+            scale_y = static_cast<float>(scale_y * static_cast<double>(0.95f));
+            if (color_alpha > 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            } else {
+                --active;
+                return;
+            }
+        }
+        if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -120.0)
+            {
+            --active;
+            return;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+
+    case 812: {
+        if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
+                attack_state.collision_result == 5 || (sequence_index <= 1 &&
+                    emit_repeated_effects_for_owner_state(0, 2, 8)) ||
+                (sequence_index == 2 && emit_repeated_effects_for_owner_state(0, 0, 4)))
+            {
+            --active;
+            return;
+        }
+        rotation_z = static_cast<float>(rotation_z + 18.0);
+        switch (sequence_index) {
+        case 0:
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            if (scale_x < 1.0) {
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            } else {
+                scale_x = 1.0f;
+                scale_y = scale_x;
+                next_sequence_block();
+            }
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+            break;
+        case 1:
+            spawn_params[1] = static_cast<float>(spawn_params[1] - 1.5);
+            if (spawn_params[1] <= 0.0) {
+                spawn_params[1] = 0.0f;
+                work_short_0 = static_cast<short>(work_short_0 + 1);
+                if (sequence_time % 3 == 0) {
+                    float copied[3] = {rotation_z, 0.0f, 3.0f};
+                    spawn_unparented_related_object(812, position_x, position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                if (work_short_0 > 3) {
+                    float copied[4];
+                    copied[0] = spawn_params[0];
+                    copied[1] = 0.0f;
+                    copied[2] = 3.0f;
+                    spawn_unparented_related_object(812, position_x, position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                    for (float sector = 0.0f; sector < 8.0f; sector = static_cast<float>(sector + 1.0)) {
+                        copied[0] = spawn_params[0];
+                        copied[1] = 0.0f;
+                        copied[2] = 2.0f;
+                        copied[3] = static_cast<float>(sector * 45.0 + copied[0]);
+                        spawn_unparented_related_object(812, position_x, position_y,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(copied), 4);
+                    }
+                    --active;
+                    return;
+                }
+            }
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            advance_state_six_counter_conditional(30);
+            if (attack_state.collision_result != 0)
+                {
+            select_sequence(3);
+            return;
+        }
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+            break;
+        case 2:
+            spawn_params[1] = static_cast<float>(spawn_params[1] + 0.5);
+            if (sequence_time % 5 == 0) {
+                float copied[3] = {rotation_z, 0.0f, 4.0f};
+                spawn_unparented_related_object(812, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+            }
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[3]) *
+                this->work_float_0 + velocity_x);
+            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[3]) *
+                this->work_float_0 + velocity_y);
+            this->work_float_0 = static_cast<float>(this->work_float_0 - 0.25);
+            if (this->work_float_0 < 0.0f)
+                this->work_float_0 = 0.0f;
+            advance_state_six_counter_conditional(3);
+            if (attack_state.collision_result != 0) {
+                select_sequence(3);
+                return;
+            }
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+            break;
+        case 3: case 4:
+            if (color_alpha >= 15) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 15);
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            } else {
+                color_alpha = 0;
+                --active;
+            }
+            break;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+    }
+
+    case 815:
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        if (sequence_index == 0 && sequence_time == 15) {
+            float copied[3] = {0.0f, 0.0f, 4.0f};
+            reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->
+                spawn_owned_object_via_manager(815, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
+            owner_character->dispatch_character_wave_handle(5);
+            {
+            --active;
+            return;
+        }
+        }
+        if (sequence_index == 1) {
+            scale_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.1f) + scale_x);
+            scale_y = static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.1f) + scale_y);
+            if (color_alpha < 15)
+                {
+            color_alpha = 0;
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 15);
+        }
+        if (sequence_index == 2 && sequence_time == 15) {
+            select_sequence(1);
+            return;
+        }
+        if (sequence_index == 0 || sequence_index == 2) {
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y -= velocity_y;
+        }
+        if ((sequence_index == 3 && (sequence_time > 120 || attack_state.remaining_hits == 0)) || sequence_index == 4) {
+            attack_state.remaining_hits = 0;
+            if (color_alpha >= 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            } else {
+                color_alpha = 0;
+                --active;
+                return;
+            }
+            color_green = static_cast<unsigned char>(color_green - 10);
+            color_red = static_cast<unsigned char>(color_red - 10);
+        }
+        if (sequence_index == 3) {
+            if (emit_repeated_effects_for_owner_state(1, 5, 10))
+                {
+            --active;
+            return;
+        }
+            advance_state_six_counter_conditional(0);
+            if (static_cast<signed char>(attack_state.remaining_hits) > 0) {
+                if (attack_state.collision_result == 4 || attack_state.collision_result == 8)
+                    attack_state.collision_result = 0;
+                if (attack_state.collision_result != 0) {
+                    ++work_short_0;
+                    if (work_short_0 >= 6) {
+                        work_short_0 = 0;
+                        attack_state.collision_result = 0;
+                    }
+                }
+            }
+        }
+        if (sequence_index == 4 && sequence_time == 5) {
+            float copied[3] = {0.0f, 0.0f, 3.0f};
+            reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->
+                spawn_owned_object_via_manager(815, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
+        }
+        if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -120.0)
+            {
+            --active;
+            return;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+
+    case 816:
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        switch (sequence_index) {
+        case 0:
+            if (emit_repeated_effects_for_owner_state(0, 1, 5))
+                {
+            --active;
+            return;
+        }
+            if (work_short_0 == 0) {
+                velocity_x = static_cast<float>(velocity_x + 2.5);
+                if (sequence_time % 3 == 0) {
+                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    spawn_unparented_related_object(
+                        816, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                if (velocity_x > -1.0f)
+                    velocity_x = -1.0f;
+                if (color_alpha <= 235) color_alpha = static_cast<unsigned char>(color_alpha + 20); else color_alpha = 255;
+                if (color_alpha == 255) {
+                    attack_state.remaining_hits = 1;
+                    work_short_0 = 1;
+                }
+            }
+            if (work_short_0 == 1) {
+                velocity_x = static_cast<float>(velocity_x + 2.5);
+                if (velocity_x > -0.5f)
+                    velocity_x = -0.5f;
+                advance_state_six_counter_conditional(0);
+                if (attack_state.collision_result == 1 ||
+                        (owner_character->current_action != 525 &&
+                         owner_character->current_action != 526) ||
+                        ((owner_character->current_action == 525 ||
+                          owner_character->current_action == 526) &&
+                         owner_character->sequence_index >= 3))
+                    attack_state.remaining_hits = 0;
+                advance_phase_counter_conditional(0);
+            }
+            if (attack_state.remaining_hits == 0 && work_short_0 > 0) {
+                if (work_short_0 == 1) {
+                    velocity_x = 0.0f;
+                    ++work_short_0;
+                    float copied[3] = {0.0f, 0.0f, 2.0f};
+                    spawn_unparented_related_object(
+                        816, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                if (color_alpha < 40)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - 40);
+            }
+            position_x += static_cast<float>(facing) * velocity_x;
+            break;
+        case 4:
+            if (emit_repeated_effects_for_owner_state(0, 1, 5))
+                {
+            --active;
+            return;
+        }
+            if (work_short_0 == 0) {
+                if (velocity_y < 0.0f) {
+                    velocity_y = static_cast<float>(velocity_y + 2.5);
+                    if (velocity_y > -0.5f)
+                        velocity_y = -0.5f;
+                }
+                if (velocity_y > 0.0f) {
+                    velocity_y = static_cast<float>(velocity_y - 2.5);
+                    if (velocity_y < 0.5f)
+                        velocity_y = 0.5f;
+                }
+                if (sequence_time % 3 == 0) {
+                    float copied[3] = {-rotation_z, 0.0f, 7.0f};
+                    spawn_unparented_related_object(
+                        816, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                if (color_alpha <= 235) color_alpha = static_cast<unsigned char>(color_alpha + 20); else color_alpha = 255;
+                if (color_alpha == 255) {
+                    attack_state.remaining_hits = 1;
+                    work_short_0 = 1;
+                }
+            }
+            if (work_short_0 == 1) {
+                if (velocity_y < 0.0f) {
+                    velocity_y = static_cast<float>(velocity_y + 2.5);
+                    if (velocity_y > -1.0f)
+                        velocity_y = -1.0f;
+                }
+                if (velocity_y > 0.0f) {
+                    velocity_y = static_cast<float>(velocity_y - 2.5);
+                    if (velocity_y < 1.0f)
+                        velocity_y = 1.0f;
+                }
+                advance_state_six_counter_conditional(0);
+                if (attack_state.collision_result == 1 ||
+                        (owner_character->current_action != 525 &&
+                         owner_character->current_action != 526) ||
+                        ((owner_character->current_action == 525 ||
+                          owner_character->current_action == 526) &&
+                         owner_character->sequence_index >= 3))
+                    attack_state.remaining_hits = 0;
+                advance_phase_counter_conditional(0);
+            }
+            if (attack_state.remaining_hits == 0 && work_short_0 > 0) {
+                if (work_short_0 == 1) {
+                    velocity_x = 0.0f;
+                    ++work_short_0;
+                    float copied[3] = {-rotation_z, 0.0f, 6.0f};
+                    spawn_unparented_related_object(
+                        816, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                if (color_alpha < 40)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - 40);
+            }
+            position_y += velocity_y;
+            break;
+        case 2: case 6:
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.02f));
+            scale_y = static_cast<float>(scale_y + static_cast<double>(0.02f));
+            if (color_alpha >= 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            } else {
+                color_alpha = 0;
+                --active;
+                return;
+            }
+            break;
+        case 3: case 7:
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.01f));
+            scale_y = static_cast<float>(scale_y + static_cast<double>(0.01f));
+            if (color_alpha >= 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            } else {
+                color_alpha = 0;
+                --active;
+                return;
+            }
+            color_green = static_cast<unsigned char>(color_green - 10);
+            color_red = static_cast<unsigned char>(color_red - 10);
+            break;
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+                --active;
+            return;
+        }
+
+    case 817: {
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        bool color_fade = false;
+        switch (sequence_index) {
+        case 0: {
+            if (sequence_time >= 30) {
+                const Character *target = attack_state.opponent;
+                const float dx = target->position_x - position_x;
+                if (fabs(dx) <= 120.0 && fabs(static_cast<float>(target->position_y - position_y)) <= 10.0) {
+                    select_sequence(6);
+                    float copied[3] = {0.0f, 0.0f, 4.0f};
+                    spawn_parented_related_object(
+                        817, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    int remaining = 14;
+                    do {
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0);
+                        copied[2] = 8.0f;
+                        spawn_parented_related_object(
+                            817, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                    } while (--remaining != 0);
+                    return;
+                }
+                const int remainder = sequence_time % 30;
+                if (remainder == 0 || remainder == 2 || remainder == 4) {
+                    float copied[3];
+                    copied[0] = static_cast<float>(45.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(270))));
+                    copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(40)));
+                    copied[2] = 3.0f;
+                    const double origin_y = position_y + 50.0;
+                    const double origin_x = position_x + 100.0;
+                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
+                        817,
+                        static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
+                        static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
+                        static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
+                }
+            }
+
+            if (sequence_time >= (static_cast<int>(owner_character->skill_levels[9]) + 3) * 60)
+                goto reimu_817_case0_retire; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): shared retire block gives case 0 the target tail-merge host
+            {
+            const short owner_action = owner_character->current_action; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
+            if ((owner_action == 530 ||
+                    owner_action == 531) &&
+                    owner_character->sequence_index == 0)
+                {
+            reimu_817_case0_retire:
+            --active;
+            return;
+        }
+            }
+            break;
+        }
+        case 1:
+            scale_x = static_cast<float>(scale_x + 0.5);
+            scale_y = static_cast<float>(scale_y + 0.5);
+            if (color_red < 20) {
+                if (color_alpha < 20) {
+                    --active;
+                    return;
+                }
+                color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                color_green = color_red = static_cast<unsigned char>(0);
+                break;
+            } else {
+                color_fade = true;
+            }
+            break;
+        case 2: {
+            const float jitter = static_cast<float>(
+                static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) * static_cast<double>(0.01f));
+            scale_x = static_cast<float>(jitter + 1.0);
+            scale_y = scale_x;
+            if (!parent_object)
+                {
+            --active;
+            return;
+        }
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            if (parent_object->sequence_index != 0 && parent_object->sequence_index != 9)
+                {
+            --active;
+            return;
+        }
+            break;
+        }
+        case 3: {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+                replace_secondary_animation(992, 4.0f, 60, 1, 2);
+            spawn_params[0] += static_cast<float>(
+                static_cast<unsigned int>(selector_random_roll(360)) - 180u);
+            spawn_params[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60)) + 40u);
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_secondary_animation_alpha(static_cast<unsigned char>(this->work_float_0));
+            if (!(this->work_float_0 >= 5.0f))
+                {
+            --active;
+            return;
+        }
+            this->work_float_0 = static_cast<float>(this->work_float_0 - 5.0);
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+            break;
+        }
+        case 4:
+            if (!parent_object)
+                {
+            --active;
+            return;
+        }
+            advance_state_six_counter_conditional(0);
+            if (attack_state.collision_result != 0) {
+                ++work_short_0;
+                if (work_short_0 >= 6) {
+                    work_short_0 = static_cast<short>(0);
+                    attack_state.collision_result = 0;
+                }
+            }
+            if (static_cast<signed char>(attack_state.remaining_hits) > 0 && parent_object->work_short_0 != 1) {
+                const float jitter = static_cast<float>(
+                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.01f));
+                scale_x = static_cast<float>(jitter + 1.0);
+                scale_y = scale_x;
+            } else {
+                attack_state.remaining_hits = static_cast<unsigned char>(0);
+                scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+                scale_y += this->work_float_0;
+                this->work_float_0 = static_cast<float>(this->work_float_0 - static_cast<double>(0.1f));
+                if (this->work_float_0 < 0.0f)
+                    this->work_float_0 = 0.0f;
+                if (color_alpha >= 10) color_alpha = static_cast<unsigned char>(color_alpha - 10); else color_alpha = 0;
+            }
+            break;
+        case 6: case 7: {
+            const float jitter = static_cast<float>(
+                static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.01f));
+            scale_x = static_cast<float>(jitter + 1.0);
+            scale_y = scale_x;
+            if (sequence_time >= 40) {
+                work_short_0 = 1;
+                if (sequence_time >= 55) {
+                    if (color_alpha < 20) {
+                        --active;
+                        return;
+                    }
+                    color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                    color_fade = true;
+                }
+            } else {
+                if (sequence_time % 10 == 0) {
+                    owner_character->dispatch_character_wave_handle(16);
+                    float copied[3] = {0.0f, 0.0f, 1.0f};
+                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
+                        817, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<int>(copied), 3);
+                }
+            }
+            break;
+        }
+        case 8: {
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.9f));
+            rotation_z = this->work_float_1 + rotation_z;
+            this->work_float_1 = static_cast<float>(this->work_float_1 * static_cast<double>(0.98f));
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            const signed char decrement = static_cast<signed char>(this->work_float_0);
+            if (color_red >= decrement) {
+                color_green = static_cast<unsigned char>(color_green - decrement);
+                color_red = static_cast<unsigned char>(color_red - static_cast<unsigned char>(this->work_float_0));
+            } else {
+                if (color_alpha < decrement)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - decrement);
+                color_green = color_red = static_cast<unsigned char>(0);
+            }
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+            break;
+        }
+        case 9: {
+            if (velocity_x > 0.0f) {
+                velocity_x = static_cast<float>(velocity_x - 0.5);
+                if (velocity_x < 0.0f)
+                    velocity_x = 0.0f;
+            } else {
+                const Character *target = attack_state.opponent;
+                const float dx = target->position_x - position_x;
+                if (fabs(dx) <= 120.0 && fabs(static_cast<float>(target->position_y - position_y)) <= 10.0) {
+                    select_sequence(6);
+                    float copied[3] = {0.0f, 0.0f, 4.0f};
+                    spawn_parented_related_object(
+                        817, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    int remaining = 14;
+                    do {
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0);
+                        copied[2] = 8.0f;
+                        spawn_parented_related_object(
+                            817, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                    } while (--remaining != 0);
+                    return;
+                }
+                const int remainder = sequence_time % 30;
+                if (remainder == 0 || remainder == 2 || remainder == 4) {
+                    float copied[3];
+                    copied[0] = static_cast<float>(45.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(270))));
+                    copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(40)));
+                    copied[2] = 3.0f;
+                    const double origin_y = position_y + 50.0;
+                    const double origin_x = position_x + 100.0;
+                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
+                        817,
+                        static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
+                        static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
+                        static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
+                }
+            }
+
+            if (sequence_time >= (static_cast<int>(owner_character->skill_levels[9]) + 3) * 60)
+                {
+            --active;
+            return;
+        }
+            if ((owner_character->current_action == 530 ||
+                    owner_character->current_action == 531) &&
+                    owner_character->sequence_index == 0)
+                {
+            --active;
+            return;
+        }
+            position_x += static_cast<float>(facing) * velocity_x;
+            break;
+        }
+        default:
+            color_fade = false;
+            break;
+        }
+        if (color_fade) {
+            color_green = static_cast<unsigned char>(color_green - 20);
+            color_red = static_cast<unsigned char>(color_red - 20);
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+
+    }
+
+    case 821:
+        if (attack_state.collision_result == 5 || (sequence_index == 0 &&
+                emit_repeated_effects_for_owner_state(0, 0, 3)))
+            {
+            --active;
+            return;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+            replace_secondary_animation(993, 4.0f, 5, 1, 2);
+            attack_state.remaining_hits = 1;
+            work_short_0 = 0;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            scale_x = 2.0f;
+            scale_y = scale_x;
+        }
+        if (sequence_index == 0) {
+            rotation_z = spawn_params[0];
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            advance_state_six_counter_conditional(3);
+            if (static_cast<signed char>(attack_state.remaining_hits) <= 0 && attack_state.collision_result != 1) {
+                float copied[3] = {-rotation_z, 0.0f, 2.0f};
+                spawn_unparented_related_object(
+                    821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                release_secondary_animation_renderer();
+                next_sequence_block();
+                velocity_x = static_cast<float>(-velocity_x * 0.5);
+                const float launch = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) * static_cast<double>(0.1f));
+                velocity_y = static_cast<float>(launch + 7.0);
+                return;
+            }
+            if (position_y <= 0.0f) {
+                float copied[3] = {-rotation_z, 0.0f, 2.0f};
+                spawn_unparented_related_object(
+                    821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                release_secondary_animation_renderer();
+                next_sequence_block();
+                velocity_x = static_cast<float>(velocity_x * 0.25);
+                const float launch = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) * static_cast<double>(0.1f));
+                velocity_y = static_cast<float>(launch + 7.0);
+                return;
+            }
+        }
+        if (sequence_index <= 1) {
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+        }
+        if (sequence_index == 1) {
+            velocity_y = static_cast<float>(velocity_y - 0.25);
+            rotation_z = static_cast<float>(rotation_z + 35.0);
+            if (color_alpha >= 5) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 5);
+            } else {
+                color_alpha = 0;
+                --active;
+                return;
+            }
+        }
+        if (sequence_index == 2) {
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.02f));
+            scale_y = static_cast<float>(scale_y + static_cast<double>(0.02f));
+            if (color_alpha >= 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            } else {
+                color_alpha = 0;
+                --active;
+                return;
+            }
+        }
+        if (sequence_index == 3) {
+            rotation_z = static_cast<float>(rotation_z - 35.0);
+            position_x = owner_character->position_x;
+            position_y = static_cast<float>(owner_character->position_y + 100.0);
+            // Target821 keeps these owner exits separate. The first two
+            // retire through the shared812/821/822 tail; the last is private.
+            if (owner_character->current_action != 530 &&
+                    owner_character->current_action != 531) {
+                --active;
+                return;
+            }
+            if (owner_character->sequence_index == 3 &&
+                    owner_character->frame_index >= 4) {
+                --active;
+                return;
+            }
+            if (owner_character->sequence_index >= 4) {
+                --active;
+                return;
+            }
+        }
+        if (sequence_index == 4) {
+            position_x = owner_character->position_x;
+            position_y = static_cast<float>(owner_character->position_y + 100.0);
+            rotation_z = static_cast<float>(rotation_z + 10.0);
+        }
+        if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -120.0)
+            {
+            --active;
+            return;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+
+    case 822: {
+        float packet_822_health[4];
+        float packet_822_phase[4];
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        switch (sequence_index) {
+        case 0:
+            if (owner_character->attack_state.health <= 0) {
+                packet_822_health[0] = 0.0f;
+                packet_822_health[1] = 0.0f;
+                packet_822_health[2] = 2.0f;
+                packet_822_health[3] = 0.0f;
+                spawn_unparented_related_object(
+                    822, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(packet_822_health), 4);
+                packet_822_health[2] = 3.0f;
+                spawn_unparented_related_object(
+                    822, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(packet_822_health), 4);
+                --active;
+                return;
+            }
+            if (frame_index == 0) {
+                spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.85f));
+                if (spawn_params[1] < 0.5f)
+                    spawn_params[1] = 0.5f;
+                if (sequence_time >= 15)
+                    attack_state.remaining_hits = 0;
+                if (sequence_time >= spawn_params[3]) {
+                    owner_character->dispatch_character_wave_handle(19);
+                    next_sequence_frame();
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
+                    spawn_params[1] = 5.0f;
+                    turn_heading_toward_related(0.0f, 360.0f, 100.0f);
+                    const float heading = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) - 15.0 + spawn_params[0]);
+                    spawn_params[0] = heading;
+                    rotation_z = heading;
+                    float copied[4] = {heading, 0.0f, 1.0f, 0.0f};
+                    spawn_parented_related_object(
+                        822, position_x, position_y, static_cast<unsigned char>(facing), -1,
+                        reinterpret_cast<const unsigned *>(copied), 4);
+                    return;
+                }
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
+            }
+            if (frame_index == 1) {
+                if (frame_timer == 0)
+                    replace_secondary_animation(992, 10.0f, 10, 1, 2);
+                if (attack_state.collision_result != 0) {
+                    packet_822_phase[0] = 0.0f;
+                    packet_822_phase[1] = 0.0f;
+                    packet_822_phase[2] = 2.0f;
+                    packet_822_phase[3] = 0.0f;
+                    spawn_unparented_related_object(
+                        822, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(packet_822_phase), 4);
+                    packet_822_phase[2] = 3.0f;
+                    spawn_unparented_related_object(
+                        822, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(packet_822_phase), 4);
+                    --active;
+                    return;
+                }
+                turn_heading_toward_related(0.0f, 0.1f, 100.0f);
+                rotation_z = spawn_params[0];
+                spawn_params[1] = static_cast<float>(spawn_params[1] + 1.5);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                if (position_x > 1380.0 || position_x < -100.0 || position_y < -400.0 || position_y > 1080.0)
+                    {
+            --active;
+            return;
+        }
+            }
+            break;
+        case 1:
+            if (!parent_object)
+                {
+            --active;
+            return;
+        }
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                static_cast<float>(sequence_time * 10.0)) * static_cast<double>(0.1f) + 1.0);
+            scale_y = scale_x;
+            if (color_alpha <= 205)
+                color_alpha = static_cast<unsigned char>(color_alpha + 50);
+            else
+                color_alpha = 255;
+            break;
+        case 2:
+            scale_x = static_cast<float>(scale_x - static_cast<double>(0.05f));
+            scale_y = scale_x;
+            if (color_alpha >= 20) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                color_red = static_cast<unsigned char>(color_red - 20);
+                color_green = static_cast<unsigned char>(color_green - 20);
+            } else {
+                --active;
+                return;
+            }
+            break;
+        case 3:
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            scale_y = scale_x;
+            if (color_alpha >= 20) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                color_red = static_cast<unsigned char>(color_red - 20);
+                color_green = static_cast<unsigned char>(color_green - 20);
+            } else {
+                --active;
+                return;
+            }
+            break;
+        case 4:
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_y = scale_x;
+            rotation_z += this->work_float_0;
+            if (frame_timer == 0) {
+                // Target publishes the last packet word after the first RNG call.
+                float copied[4];
+                copied[0] = 0.0f;
+                copied[1] = 0.0f;
+                copied[2] = static_cast<unsigned int>(selector_random_roll(100)) < 50u ? 5.0f : 6.0f;
+                copied[3] = 0.0f;
+                const double origin_y = position_y + 100.0;
+                const double origin_x = position_x + 100.0;
+                // Actual arguments retain VC8's metadata/direction/Y/X preparation order.
+                spawn_unparented_related_object(
+                    822,
+                    static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
+                    static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
+                    static_cast<char>(1 - 2 * (static_cast<unsigned int>(selector_random_roll(100)) > 50u)),
+                    1, reinterpret_cast<const unsigned *>(copied), 4);
+            }
+            if (this->work_float_0 > 0.0f) {
+                this->work_float_0 = static_cast<float>(this->work_float_0 - static_cast<double>(0.1f));
+                if (this->work_float_0 < static_cast<double>(0.1f))
+                    this->work_float_0 = 0.1f;
+            }
+            if (this->work_float_0 < 0.0f) {
+                this->work_float_0 = static_cast<float>(this->work_float_0 + static_cast<double>(0.1f));
+                if (this->work_float_0 > static_cast<double>(-0.1f))
+                    this->work_float_0 = -0.1f;
+            }
+            if (color_red < 15) {
+                --active;
+                return;
+            }
+            color_red = static_cast<unsigned char>(color_red - 15);
+            color_green = static_cast<unsigned char>(color_green - 15);
+            color_alpha = static_cast<unsigned char>(color_alpha - 15);
+            velocity_y = static_cast<float>(velocity_y + static_cast<double>(0.1f));
+            break;
+        case 5: case 6:
+            scale_x = static_cast<float>(scale_x * static_cast<double>(0.99f));
+            scale_y = static_cast<float>(scale_y + static_cast<double>(0.005f));
+            if (color_alpha < 4)
+                {
+            --active;
+            return;
+        }
+            color_red = static_cast<unsigned char>(color_red - 4);
+            color_green = static_cast<unsigned char>(color_green - 4);
+            color_alpha = static_cast<unsigned char>(color_alpha - 4);
+            velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.1f));
+            if (velocity_x < 1.0f)
+                velocity_y = 1.0f;
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+    }
+
+    case 825: {
+        if (sequence_index == 0) {
+            if (owner_character->current_action != 560 &&
+                    owner_character->current_action != 561 &&
+                    owner_character->current_action != 565 &&
+                    owner_character->current_action != 566 &&
+                    owner_character->current_action != 614) {
+                --active;
+                return;
+            }
+            position_x = owner_character->position_x;
+            position_y = owner_character->position_y;
+        }
+        if (sequence_index == 1 &&
+                owner_character->current_action != 614 &&
+                owner_character->current_action != 565 &&
+                owner_character->current_action != 566) {
+            --active;
+            return;
+        }
+        if (owner_character->current_action != 560 &&
+                owner_character->current_action != 561 &&
+                owner_character->current_action != 565 &&
+                owner_character->current_action != 566 &&
+                owner_character->current_action != 614)
+            return;
+        if (owner_character->attack_state.hit_stop != 0)
+            return;
+        if (sequence_index == 1) {
+            rotation_z = spawn_params[0];
+            set_velocity_polar(spawn_params[0], 35.0f);
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_y = static_cast<float>(scale_y * static_cast<double>(0.85f));
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+                --active;
+            return;
+        }
+    }
+
+    case 848:
+        switch (sequence_index) {
+        case 1:
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.025f));
+            scale_y = scale_x;
+            if (owner_character->current_action != 302) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
+                {
+            --active;
+            return;
+        }
+            if (owner_character->frame_index == 0)
+                {
+            --active;
+            return;
+        }
+            break;
+        case 3:
+            rotation_z = static_cast<float>(rotation_z + 6.0);
+            if (work_short_0 == 0) {
+                position_relative_to_owner_offsets(150, 65);
+                if (sequence_time % 3 == 0) {
+                    float copied[3] = {rotation_z, 0.0f, 4.0f};
+                    spawn_unparented_related_object(
+                        848, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                if (owner_character->current_action != 306) {
+                    work_short_0 = 1;
+                    return;
+                }
+                if (owner_character->sequence_index == 0 &&
+                        owner_character->frame_index == 0) {
+                    work_short_0 = 1;
+                    return;
+                }
+                if (owner_character->sequence_index == 2) {
+                    work_short_0 = 1;
+                    return;
+                }
+            } else {
+                if (color_alpha >= 20) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            break;
+        case 4:
+            rotation_z = static_cast<float>(rotation_z - 5.0);
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+            scale_y = scale_x;
+            if (color_alpha >= 20) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 20);
+            } else {
+                --active;
+                return;
+            }
+            break;
+        case 5:
+            if (owner_character->current_action != 308)
+                {
+            --active;
+            return;
+        }
+            position_relative_to_owner_offsets(0, 0);
+            break;
+        }
+        if (owner_character->attack_state.hit_stop != 0)
+            return;
+        if (advance_frame_and_dispatch())
+            {
+            --active;
+            return;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+            --active;
+            return;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
+            --active;
+            return;
+        }
+        return;
+
+    case 850:
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        if (attack_state.collision_result == 6) {
+            attack_state.collision_result = 0;
+            attack_state.remaining_hits = 1;
+        }
+        if (attack_state.collision_result != 0 && frame_index < 2) {
+            publish_battle_layout_scalar(2.0f);
+            frame_timer = 0;
+            frame_index = 2;
+            rotation_x = 0.0f;
+            rotation_y = 0.0f;
+            rotation_z = 0.0f;
+            scale_x = 4.0f;
+            scale_y = 4.0f;
+            float copied[3] = {0.0f, 0.0f, static_cast<float>(sequence_index)};
+            spawn_unparented_related_object(
+                860, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                reinterpret_cast<const unsigned *>(copied), 3);
+            for (int remaining = 4; remaining != 0; --remaining) {
+                copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
+                spawn_unparented_related_object(
+                    861, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+            }
+            return;
+        }
+        if (frame_index == 0) {
+            turn_heading_toward_related(
+                0.0f, static_cast<float>(this->work_float_0 + 1.0), 100.0f);
+            this->work_float_0 = static_cast<float>(this->work_float_0 + static_cast<double>(0.05f));
+            if (this->work_float_0 >= 2.5f)
+                this->work_float_0 = 2.5f;
+            work_short_1 = static_cast<short>(work_short_1 + 15);
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            if (scale_x > 1.0f) {
+                scale_x = 1.0f;
+                scale_y = 1.0f;
+                replace_secondary_animation(
+                    993 - sequence_index, 40.0f, 15, 1, 2);
+            }
+            set_velocity_polar(spawn_params[0], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        }
+        if (frame_index == 1) {
+            work_short_1 = static_cast<short>(work_short_1 + 75);
+            turn_heading_toward_related(0.0f, 2.0f, 100.0f);
+            set_velocity_polar(spawn_params[0], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        }
+        if (frame_index == 2) {
+            velocity_x = 0.0f;
+            velocity_y = 0.0f;
+            work_short_1 = 0;
+            scale_x = static_cast<float>(scale_x - static_cast<double>(0.2f));
+            scale_y = static_cast<float>(scale_y - static_cast<double>(0.2f));
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            if (scale_x < 0.0f) {
+                --active;
+                return;
+            }
+        }
+        set_velocity_polar(spawn_params[0], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        rotation_z = static_cast<float>(rotation_z + 10.0);
+        if (position_x > 1480.0 || position_x < -200.0 || position_y > 1580.0 || position_y < -640.0)
+            {
+            --active;
+            return;
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 851:
+        if (owner_character->current_action == 604) {
+            position_x = owner_character->position_x;
+            position_y = owner_character->position_y;
+        }
+        if (attack_state.collision_result != 0) {
+            work_short_0 = static_cast<short>(work_short_0 + 1);
+            if (work_short_0 > 2) {
+                work_short_0 = 0;
+                attack_state.collision_result = 0;
+            }
+        }
+        if (sequence_index == 1) {
+            if (sequence_time == 60) {
+                float copied = 2.0f;
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
+                    851, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<int>(&copied), 1);
+            }
+            if (sequence_time > 60) {
+                attack_state.remaining_hits = 0;
+                work_short_2 = static_cast<short>(work_short_2 + 4);
+                if (work_short_2 > 90)
+                    {
+            --active;
+            return;
+        }
+                scale_x = static_cast<float>(scale_x * 0.75);
+            }
+        }
+        if (sequence_index == 2) {
+            scale_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.05f) + scale_x);
+            scale_y = static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.05f) + scale_y);
+            if (color_alpha > 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            } else {
+                --active;
+                return;
+            }
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 852:
+        if (owner_character->current_action == 609) {
+            position_x = static_cast<float>(facing * 228 + owner_character->position_x);
+            position_y = static_cast<float>(owner_character->position_y + 93.0);
+        }
+        if (sequence_index < 2) {
+            if ((owner_character->current_action == 609 &&
+                    owner_character->sequence_index > 1) ||
+                    owner_character->current_action != 609 ||
+                    attack_state.remaining_hits == 0) {
+                owner_character->work_short_4 = 1;
+                scale_x = 3.0f;
+                scale_y = 3.0f;
+                select_sequence(2);
+                return;
+            }
+            if (sequence_time % 10 == 0) {
+                float copied[3] = {0.0f, 0.0f, 3.0f};
+                spawn_unparented_related_object(
+                    852, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+            }
+        }
+        rotation_z = static_cast<float>(rotation_z - 2.0);
+        if (attack_state.collision_result == 6) {
+            attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
+            attack_state.collision_result = 0;
+        }
+        if (attack_state.collision_result != 0) {
+            work_short_0 = static_cast<short>(work_short_0 + 1);
+            if (work_short_0 > 5) {
+                work_short_0 = 0;
+                attack_state.collision_result = 0;
+            }
+        }
+        if (sequence_index == 2) {
+            scale_x = static_cast<float>(scale_x * static_cast<double>(0.8f));
+            scale_y = static_cast<float>(scale_y * static_cast<double>(0.8f));
+            if (color_alpha < 15)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 15);
+        }
+        if (sequence_index == 3) {
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            if (color_alpha >= 20) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 20);
+            } else {
+                --active;
+                return;
+            }
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+            {
+            --active;
+            return;
+        }
+        return;
+
+    case 853:
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        advance_state_six_counter_conditional(0);
+        if (frame_timer == 0 && frame_index == 1) {
+            attack_state.collision_result = 0;
+            replace_secondary_animation(
+                993 - sequence_index, 40.0f, 15, 1, 2);
+        }
+        if (attack_state.collision_result != 0 && frame_index < 2) {
+            publish_battle_layout_scalar(2.0f);
+            frame_timer = 0;
+            frame_index = 2;
+            rotation_x = 0.0f;
+            rotation_y = 0.0f;
+            rotation_z = 0.0f;
+            scale_x = 4.0f;
+            scale_y = 4.0f;
+            float copied[3] = {0.0f, 0.0f, static_cast<float>(sequence_index)};
+            spawn_unparented_related_object(
+                860, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                reinterpret_cast<const unsigned *>(copied), 3);
+            for (int remaining = 4; remaining != 0; --remaining) {
+                copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
+                spawn_unparented_related_object(
+                    861, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+            }
+            return;
+        }
+        if (frame_index == 0) {
+            turn_heading_toward_related(0.0f, 2.0f, 100.0f);
+            work_short_1 = static_cast<short>(work_short_1 - 50);
+            if (work_short_1 < 0) {
+                work_short_1 = 0;
+                frame_index = 1;
+                frame_timer = 0;
+                scale_x = 1.5f;
+                scale_y = 1.5f;
+                return;
+            }
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            if (scale_x > 1.5f) {
+                scale_x = 1.5f;
+                scale_y = 1.5f;
+            }
+            set_velocity_polar(spawn_params[0], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        }
+        if (frame_index == 1) {
+            turn_heading_toward_related(0.0f, 4.5f, 100.0f);
+            work_short_1 = static_cast<short>(work_short_1 + 75);
+            set_velocity_polar(spawn_params[0], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        }
+        if (frame_index == 2) {
+            velocity_x = 0.0f;
+            velocity_y = 0.0f;
+            work_short_1 = 0;
+            scale_x = static_cast<float>(scale_x - static_cast<double>(0.2f));
+            scale_y = static_cast<float>(scale_y - static_cast<double>(0.2f));
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            if (scale_x < 0.0f) {
+                --active;
+                return;
+            }
+        }
+        set_velocity_polar(spawn_params[0], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        rotation_z = static_cast<float>(rotation_z + 10.0);
+        if (position_x > 1680.0 || position_x < -400.0 || position_y > 1480.0 || position_y < -520.0)
+            {
+            --active;
+            return;
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 854:
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        if (attack_state.collision_result == 6) {
+            attack_state.collision_result = 0;
+            attack_state.remaining_hits = 1;
+        }
+        if (attack_state.collision_result != 0 && frame_index < 2) {
+            publish_battle_layout_scalar(2.0f);
+            frame_timer = 0;
+            frame_index = 2;
+            rotation_x = 0.0f;
+            rotation_y = 0.0f;
+            rotation_z = 0.0f;
+            scale_x = 4.0f;
+            scale_y = 4.0f;
+            return;
+        }
+        if (frame_index == 0) {
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            if (scale_x > 1.0f) {
+                scale_x = 1.0f;
+                scale_y = 1.0f;
+                frame_timer = 0;
+                frame_index = 1;
+                replace_secondary_animation(
+                    993 - sequence_index, 40.0f, 15, 1, 2);
+            }
+        }
+        if (frame_index < 2) {
+            turn_heading_toward_related(0.0f, 0.25f, 50.0f);
+            work_short_1 = static_cast<short>(work_short_1 + 50);
+            set_velocity_polar(spawn_params[0], static_cast<float>(work_short_1 * static_cast<double>(0.01f) + 10.0));
+        }
+        if (frame_index == 2) {
+            velocity_x = 0.0f;
+            velocity_y = 0.0f;
+            work_short_1 = 0;
+            scale_x = static_cast<float>(scale_x - static_cast<double>(0.2f));
+            scale_y = static_cast<float>(scale_y - static_cast<double>(0.2f));
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            if (scale_x < 0.0f) {
+                --active;
+                return;
+            }
+        }
+        set_velocity_polar(spawn_params[0], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        rotation_z = static_cast<float>(rotation_z + 10.0);
+        if (position_x > 1480.0 || position_x < -200.0 || position_y > 1280.0 || position_y < -320.0)
+            {
+            --active;
+            return;
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 855:
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        if (attack_state.collision_result == 6)
+            attack_state.collision_result = 0;
+        work_short_3 = static_cast<short>(work_short_3 + 5);
+        if (work_short_3 > 90)
+            work_short_3 = 90;
+        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_3)));
+        scale_x = static_cast<float>(4.0 - lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_3)) * 3.0);
+        if (work_short_0 == 0) {
+            velocity_x = 1.5f;
+            velocity_y = 0.0f;
+            if (sequence_time > 10) {
+                scale_x = 1.0f;
+                scale_y = scale_x;
+                work_short_2 = 0;
+                work_short_1 = 0;
+                work_short_0 = 1;
+            }
+        }
+        if (work_short_0 == 1) {
+            attack_state.remaining_hits = 1;
+            if (attack_state.collision_result == 6)
+                attack_state.collision_result = 0;
+            if (attack_state.collision_result != 0) {
+                work_short_2 = static_cast<short>(work_short_2 + 1);
+                if (work_short_2 > 10) {
+                    work_short_2 = 0;
+                    attack_state.collision_result = 0;
+                }
+            }
+            work_short_1 = static_cast<short>(work_short_1 + 1);
+            if (work_short_1 > 300)
+                work_short_0 = 2;
+        }
+        if (work_short_0 == 2) {
+            attack_state.remaining_hits = 0;
+            if (color_alpha < 8)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 8);
+            color_red = static_cast<unsigned char>(color_red - 8);
+            color_green = static_cast<unsigned char>(color_green - 8);
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (position_x > 1480.0 || position_x < -200.0 || position_y > 1280.0 || position_y < -320.0) {
+            --active;
+            return;
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 856:
+        if (owner_character->current_action == 606) {
+            position_x = owner_character->position_x;
+            position_y = owner_character->position_y;
+        }
+        if (attack_state.collision_result != 0) {
+            work_short_0 = static_cast<short>(work_short_0 + 1);
+            if (work_short_0 > 2) {
+                work_short_0 = 0;
+                attack_state.collision_result = 0;
+            }
+        }
+        if (sequence_index == 1) {
+            if (sequence_time == 120 || (owner_character->current_action != 606 && sequence_time <= 119)) {
+                sequence_time = 121;
+                float copied = 2.0f;
+                reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
+                    856, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<int>(&copied), 1);
+            }
+            if (sequence_time > 120) {
+                attack_state.remaining_hits = 0;
+                work_short_2 = static_cast<short>(work_short_2 + 4);
+                if (work_short_2 > 90)
+                    {
+            --active;
+            return;
+        }
+                scale_x = static_cast<float>(scale_x * 0.75);
+            }
+        }
+        if (sequence_index == 2) {
+            scale_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.05f) + scale_x);
+            scale_y = static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.05f) + scale_y);
+            if (color_alpha > 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            } else {
+                --active;
+                return;
+            }
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 858:
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        if (attack_state.collision_result == 6) {
+            attack_state.collision_result = 0;
+            attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
+        }
+        if (attack_state.collision_result == 4 && static_cast<signed char>(attack_state.remaining_hits) > 0)
+            attack_state.collision_result = 0;
+        if (sequence_index == 0) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
+                set_velocity_polar(spawn_params[0], 15.0f);
+            velocity_y = static_cast<float>(velocity_y - 0.5);
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                work_short_0 = static_cast<short>(work_short_0 + 1);
+                release_secondary_animation_renderer();
+                velocity_y = -velocity_y;
+                if (velocity_y > 17.5f)
+                    velocity_y = 17.5f;
+                attack_state.collision_result = 0;
+                if (work_short_0 >= 2 && frame_index == 0) {
+                    set_sequence_frame(1);
+                    attack_state.remaining_hits = 0;
+                    sequence_time = 0;
+                    return;
+                }
+                replace_secondary_animation(992, 60.0f, 20, 1, 2);
+            }
+            if ((position_x > 1260.0f && facing == 1) || (position_x < 20.0f && facing == -1)) {
+                facing = static_cast<signed char>(-facing);
+                attack_state.collision_result = 0;
+            }
+            if (frame_index == 0 && attack_state.remaining_hits == 0) {
+                next_sequence_frame();
+                sequence_time = 0;
+                release_secondary_animation_renderer();
+            }
+            if (frame_index == 1 && sequence_time >= 30) {
+                scale_x = static_cast<float>(scale_x - static_cast<double>(0.1f));
+                scale_y = static_cast<float>(scale_y - static_cast<double>(0.1f));
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                if (scale_x < 0.0f)
+                    {
+            --active;
+            return;
+        }
+            }
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+            rotation_z = static_cast<float>(rotation_z + 10.0);
+        }
+        if (sequence_index == 1) {
+            if (color_alpha < 12)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 12);
+            color_red = static_cast<unsigned char>(color_red - 12);
+            color_green = static_cast<unsigned char>(color_green - 12);
+        }
+        if (sequence_index == 2) {
+            scale_x = static_cast<float>(scale_x + 0.25);
+            scale_y = static_cast<float>(scale_y + 0.25);
+            if (color_alpha >= 20) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 20);
+            } else {
+                --active;
+                return;
+            }
+            color_red = static_cast<unsigned char>(color_red - 20);
+            color_green = static_cast<unsigned char>(color_green - 20);
+        }
+        if (position_x > 1480.0 || position_x < -200.0 || position_y > 1280.0 || position_y < -320.0)
+            {
+            --active;
+            return;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_index == 0 && frame_timer == 0 && frame_index == 1)
+            release_secondary_animation_renderer();
+        return;
+
+    case 859:
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
+                sequence_index == 0) {
+            attack_state.remaining_hits = 99;
+            work_short_0 = 0;
+        }
+        if (sequence_index == 0) {
+            velocity_x = 0.0f;
+            velocity_y = 0.0f;
+        }
+        if (sequence_index == 1)
+            velocity_x = static_cast<float>(velocity_x + static_cast<double>(0.05f));
+        if (attack_state.collision_result == 6) {
+            ++attack_state.remaining_hits;
+            attack_state.collision_result = 0;
+        }
+        if (attack_state.collision_result != 0) {
+            ++work_short_0;
+            if (work_short_0 > 5) {
+                work_short_0 = 0;
+                attack_state.collision_result = 0;
+            }
+        }
+        rotation_z = static_cast<float>(rotation_z - 1.0);
+        position_x = static_cast<float>(static_cast<float>(facing) * velocity_x + position_x);
+        position_y += velocity_y;
+        if (position_x > 1680.0 || position_x < -400.0)
+            {
+            --active;
+            return;
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 860: {
+        const double pulse = lookup_orientation_sine_quantized_abs(
+            static_cast<float>(sequence_time * 6));
+        scale_x = static_cast<float>(pulse * 2.0 + 1.0);
+        scale_y = scale_x;
+        if (color_alpha < 25)
+            {
+            --active;
+            return;
+        }
+        color_alpha = static_cast<unsigned char>(color_alpha - 25);
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+                --active;
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+                --active;
+            return;
+        }
+    }
+    case 861: {
+        const float *const parameters = spawn_params;
+        rotation_z = parameters[0];
+        set_velocity_polar(parameters[0], parameters[1]);
+        scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+        scale_y = static_cast<float>(scale_y * static_cast<double>(0.8f));
+        if (color_alpha < 10)
+            {
+            --active;
+            return;
+        }
+        color_alpha = static_cast<unsigned char>(color_alpha - 10);
+        position_x = static_cast<float>(static_cast<float>(facing) * velocity_x + position_x);
+        position_y += velocity_y;
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+                --active;
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+                --active;
+            return;
+        }
+    }
+    case 866:
+        if (attack_state.collision_result != 0) {
+            work_short_1 = static_cast<short>(work_short_1 + 1);
+            if (work_short_1 > 15) {
+                work_short_1 = 0;
+                attack_state.collision_result = 0;
+            }
+        }
+        if (sequence_index <= 1) {
+            switch (work_short_0) {
+            case 0: {
+                const Reimu *const owner = owner_character;
+                if (owner->current_action == 616) {
+                    if (owner->sequence_index <= 2) {
+                        position_x = owner->position_x;
+                    } else if (owner->sequence_index >= 3 && owner->sequence_index <= 5) {
+                        if (owner->sequence_index == 3 && owner->frame_index == 1 &&
+                                owner->frame_timer == 0) {
+                            scale_x = 1.05f;
+                            scale_y = 0.95f;
+                        }
+                        if (scale_x > 1.0f)
+                            scale_x = static_cast<float>(scale_x - static_cast<double>(0.005f));
+                        if (scale_y < 1.0f)
+                            scale_y = static_cast<float>(scale_y + static_cast<double>(0.005f));
+                        if (owner->sequence_index == 5) {
+                            if (work_short_2 % 30 == 0) {
+                                float copied[3];
+                                copied[2] = 2.0f;
+                                for (float beam = 0.0f; beam < 8.0f; beam += 1.0f) {
+                                    copied[0] = static_cast<float>(beam * 45.0);
+                                    copied[1] = 30.0f;
+                                    spawn_unparented_related_object(
+                                        866, position_x, stage_surface_height_at_x(this),
+                                        static_cast<unsigned char>(facing), 1,
+                                        reinterpret_cast<const unsigned *>(copied), 3);
+                                }
+                            }
+                            attack_state.remaining_hits = 99;
+                            rotation_z = static_cast<float>(rotation_z + 2.0);
+                        }
+                        position_x = owner_character->position_x;
+                        position_y = static_cast<float>(owner_character->position_y - 150.0);
+                        work_short_2 = static_cast<short>(work_short_2 + 1);
+                    } else {
+                        work_short_0 = 1;
+                        attack_state.remaining_hits = 0;
+                    }
+                } else {
+                    work_short_0 = 1;
+                    attack_state.remaining_hits = 0;
+                }
+                break;
+            }
+            case 1:
+                if (color_alpha < 10)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_red = static_cast<unsigned char>(color_red - 10);
+                color_green = static_cast<unsigned char>(color_green - 10);
+                break;
+            }
+        }
+        if (sequence_index == 2) {
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.01f));
+            scale_y = scale_x;
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            spawn_params[1] = static_cast<float>(spawn_params[1] - 1.5);
+            if (spawn_params[1] < 0.5f)
+                spawn_params[1] = 0.5f;
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y = static_cast<float>(velocity_y * static_cast<double>(0.2f) + position_y);
+            if (color_alpha < 5)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 5);
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 869: {
+        float packet_869_sequence[3];
+        float packet_869_owner[3];
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        switch (sequence_index) {
+        case 0:
+            if (owner_character->current_action == 669) {
+                this->work_float_3 = static_cast<float>(this->work_float_3 - 0.5);
+                if (this->work_float_3 <= -15.0)
+                    this->work_float_3 = -15.0f;
+                spawn_params[0] =
+                    spawn_params[0] + this->work_float_3;
+                this->work_float_0 = static_cast<float>(this->work_float_0 + static_cast<double>(0.05f));
+                if (this->work_float_0 >= 1.0f)
+                    this->work_float_0 = 1.0f;
+                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                    static_cast<float>(sequence_time * 4.0)) * this->work_float_1);
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                    owner_character->position_x);
+                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] * this->work_float_0 +
+                    (owner_character->position_y + 100.0));
+                if (owner_character->sequence_index >= 2) {
+                    packet_869_sequence[0] = 0.0f;
+                    packet_869_sequence[1] = 0.0f;
+                    packet_869_sequence[2] = 2.0f;
+                    spawn_unparented_related_object(
+                        869, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(packet_869_sequence), 3);
+                    --active;
+                    return;
+                }
+            } else {
+                this->work_float_3 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time)) * 10.0);
+                spawn_params[0] =
+                    spawn_params[0] + this->work_float_3;
+                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                    static_cast<float>(sequence_time * 4.0)) * this->work_float_1);
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                    owner_character->position_x);
+                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] * this->work_float_0 +
+                    (owner_character->position_y + 100.0));
+                if (lookup_orientation_sine_quantized_abs(spawn_params[0]) < 0.0)
+                    draw_layer = -1;
+                else
+                    draw_layer = 1;
+                spawn_params[1] += this->work_float_2;
+                this->work_float_2 = static_cast<float>(this->work_float_2 - static_cast<double>(0.4f));
+                if (this->work_float_2 < 0.0f)
+                    this->work_float_2 = 0.0f;
+            }
+            if (work_short_0 == 0 && owner_character->word_7ca > spawn_params[3]) {
+                work_short_0 = 1;
+                float copied[3] = {0.0f, 0.0f, 1.0f};
+                spawn_parented_related_object(
+                    869, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                copied[2] = 2.0f;
+                spawn_unparented_related_object(
+                    869, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                owner_character->dispatch_character_wave_handle(23);
+            }
+            if (owner_character->word_7c8 <= 0 &&
+                    owner_character->current_action != 669) {
+                packet_869_owner[0] = 0.0f;
+                packet_869_owner[1] = 0.0f;
+                packet_869_owner[2] = 2.0f;
+                spawn_unparented_related_object(
+                    869, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(packet_869_owner), 3);
+                --active;
+                return;
+            }
+            break;
+        case 1:
+            if (!parent_object)
+                {
+            --active;
+            return;
+        }
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            color_alpha = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
+                static_cast<float>(parent_object->sequence_time * 3.0)) * 127.0 + 127.0);
+            color_red = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
+                static_cast<float>(parent_object->sequence_time * 3.0)) * 127.0 + 127.0);
+            color_green = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
+                static_cast<float>(parent_object->sequence_time * 3.0)) * 127.0 + 127.0);
+            break;
+        case 2:
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
+            scale_y = scale_x;
+            if (color_alpha < 15)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 15);
+            color_green = static_cast<unsigned char>(color_green - 15);
+            color_red = static_cast<unsigned char>(color_red - 15);
+            break;
+        case 3:
+            advance_state_six_counter_conditional(0);
+            position_x += static_cast<float>(facing) * velocity_x;
+            position_y += velocity_y;
+            if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -200.0) {
+                --active;
+                return;
+            }
+            break;
+        case 4:
+            scale_x = static_cast<float>(scale_x + 0.5);
+            scale_y = scale_x;
+            if (color_alpha >= 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            } else {
+                --active;
+                return;
+            }
+            break;
+        case 5:
+            rotation_z += this->work_float_0;
+            this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
+            scale_y = static_cast<float>(scale_y * static_cast<double>(0.97f));
+            if (sequence_time < 15 || color_alpha < 15)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 15);
+            break;
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    }
+
+    case 900: {
+        float dead_sequence_zero[3];
+        float completed_sequence_zero[4];
+        float dead_sequence_one[3];
+        switch (sequence_index) {
+        case 0:
+            if (owner_character->attack_state.health <= 0) {
+                dead_sequence_zero[0] = 0.0f;
+                dead_sequence_zero[1] = 0.0f;
+                dead_sequence_zero[2] = 2.0f;
+                spawn_unparented_related_object(
+                    900, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(dead_sequence_zero), 3);
+                --active;
+                return;
+            }
+            advance_state_six_counter_conditional(0);
+            advance_phase_counter_conditional(0);
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            if (sequence_time >= 40) {
+                completed_sequence_zero[0] = spawn_params[0];
+                completed_sequence_zero[1] = 0.0f;
+                completed_sequence_zero[2] = 3.0f;
+                const int match_identifier = g_battle_difficulty;
+                if (match_identifier == 3)
+                    completed_sequence_zero[3] = 50.0f;
+                else if (match_identifier == 2)
+                    completed_sequence_zero[3] = 25.0f;
+                else if (match_identifier == 1)
+                    completed_sequence_zero[3] = 15.0f;
+                else if (match_identifier == 0)
+                    completed_sequence_zero[3] = 8.0f;
+                spawn_unparented_related_object(
+                    900, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(completed_sequence_zero), 4);
+                --active;
+                return;
+            }
+            break;
+        case 1:
+            if (attack_state.collision_result != 0 || owner_character->attack_state.health <= 0) {
+                dead_sequence_one[0] = 0.0f;
+                dead_sequence_one[1] = 0.0f;
+                dead_sequence_one[2] = 2.0f;
+                spawn_unparented_related_object(
+                    900, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(dead_sequence_one), 3);
+                --active;
+                return;
+            }
+            spawn_params[1] = static_cast<float>(spawn_params[1] + static_cast<double>(0.4f));
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            if (position_x > 1380.0 || position_x < -100.0 || position_y < -200.0 || position_y > 900.0)
+                {
+            --active;
+            return;
+        }
+            break;
+        case 2:
+            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            scale_y = scale_x;
+            if (sequence_time >= 5) {
+                if (color_alpha < 10)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_green = static_cast<unsigned char>(color_green - 10);
+                color_blue = static_cast<unsigned char>(color_blue - 10);
+            }
+            break;
+        case 3:
+            if (owner_character->attack_state.health <= 0)
+                {
+            --active;
+            return;
+        }
+            if (sequence_time % 6 == 0) {
+                float copied[3] = {spawn_params[0], 0.0f, 1.0f};
+                const float radius = static_cast<float>(this->work_float_0 * 40.0);
+                if (this->work_float_0 == 0.0f) {
+                    spawn_unparented_related_object(
+                        900, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                } else {
+                    spawn_unparented_related_object(
+                        900, static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                            static_cast<float>(90.0 - copied[0])) * radius * static_cast<float>(facing) + position_x),
+                        static_cast<float>(lookup_orientation_sine_quantized_abs(
+                            static_cast<float>(90.0 - copied[0])) * radius + position_y),
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    spawn_unparented_related_object(
+                        900, static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                            static_cast<float>(-copied[0] - 90.0)) * radius * static_cast<float>(facing) + position_x),
+                        static_cast<float>(lookup_orientation_sine_quantized_abs(
+                            static_cast<float>(-copied[0] - 90.0)) * radius + position_y),
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                this->work_float_0 = static_cast<float>(this->work_float_0 + 1.0);
+                owner_character->dispatch_character_wave_handle(0);
+            }
+            if (this->work_float_0 >= spawn_params[3])
+                {
+            --active;
+            return;
+        }
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    }
+
+    case 901: {
+        switch (sequence_index) {
+        case 0: {
+            float *params = spawn_params;
+            params[0] = static_cast<float>(params[0] + 3.0);
+            params[1] += this->work_float_0;
+            this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.9f));
+            if (lookup_orientation_sine_quantized_abs(-params[0]) > 0.0)
+                draw_layer = -1;
+            else
+                draw_layer = 1;
+            if (owner_character->attack_state.health <= 0 || attack_state.health <= -1500) {
+                float copied[3] = {0.0f, 0.0f, 4.0f};
+                spawn_unparented_related_object(
+                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                copied[1] = 0.75f;
+                copied[2] = 3.0f;
+                spawn_unparented_related_object(
+                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                for (int particle = 0; particle < 8; ++particle) {
+                    copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                    copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
+                    copied[2] = 5.0f;
+                    spawn_unparented_related_object(
+                        901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                --active;
+                return;
+            }
+            rotation_z = static_cast<float>(rotation_z + 2.0);
+            position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                spawn_params[1] * static_cast<float>(facing) + owner_character->position_x);
+            position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) *
+                spawn_params[1] * static_cast<double>(0.2f) + (owner_character->position_y + 100.0));
+            if (owner_character->work_short_0 == 1) {
+                float copied[4];
+                copied[0] = 0.0f;
+                copied[1] = 0.75f;
+                copied[2] = 3.0f;
+                copied[3] = 0.0f;
+                spawn_unparented_related_object(
+                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                copied[0] = spawn_params[0];
+                copied[1] = static_cast<float>(attack_state.health * 0.25);
+                copied[2] = 1.0f;
+                copied[3] = spawn_params[3];
+                spawn_unparented_related_object(
+                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 4);
+                --active;
+                return;
+            }
+            break;
+        }
+        case 1: {
+            if (attack_state.collision_result == 6) {
+                attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
+                attack_state.collision_result = 0;
+                attack_state.health = static_cast<short>(attack_state.health - 20);
+            }
+            const float intensity = static_cast<float>((attack_state.health + 1000) / 1000.0);
+            const unsigned char color = static_cast<unsigned char>(static_cast<int>(intensity * 255.0));
+            color_green = color;
+            color_blue = color;
+            if (attack_state.collision_result != 0 && work_short_1 == 0) {
+                work_short_1 = 1;
+                attack_state.health = static_cast<short>(attack_state.health - 500);
+            }
+            if (owner_character->attack_state.health <= 0 || attack_state.health <= -1000) {
+                float health_packet[3];
+                health_packet[0] = 0.0f;
+                health_packet[1] = 0.0f;
+                health_packet[2] = 4.0f;
+                spawn_unparented_related_object(
+                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(health_packet), 3);
+                for (int particle = 0; particle < 8; ++particle) {
+                    health_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                    health_packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
+                    health_packet[2] = 5.0f;
+                    spawn_unparented_related_object(
+                        901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(health_packet), 3);
+                }
+                health_packet[1] = 0.75f;
+                health_packet[2] = 3.0f;
+                spawn_unparented_related_object(
+                    901, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(health_packet), 3);
+                --active;
+                return;
+            }
+            rotation_z += this->work_float_0;
+            if ((static_cast<float>(facing) * velocity_x > 0.0 && position_x > 1240.0f) ||
+                    (static_cast<float>(facing) * velocity_x < 0.0 && position_x < 40.0f))
+                facing = static_cast<signed char>(-facing);
+            velocity_y = static_cast<float>(velocity_y - 0.5);
+            if (position_y <= 80.0f && velocity_y < 0.0f) {
+                if (work_short_0 < spawn_params[3]) {
+                    work_short_0 = static_cast<short>(work_short_0 + 1);
+                    work_short_1 = 0;
+                    attack_state.health = static_cast<short>(attack_state.health - 250);
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
+                    velocity_y = static_cast<float>(-velocity_y * static_cast<double>(0.95f));
+                    float copied[3] = {0.0f, 0.0f, 6.0f};
+                    spawn_unparented_related_object(
+                        901, position_x, stage_surface_height_at_x(this),
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                } else {
+                    float exhausted_packet[3];
+                    exhausted_packet[0] = 0.0f;
+                    exhausted_packet[1] = 0.0f;
+                    exhausted_packet[2] = 4.0f;
+                    spawn_unparented_related_object(
+                        901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(exhausted_packet), 3);
+                    for (int particle = 0; particle < 8; ++particle) {
+                        exhausted_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        exhausted_packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
+                        exhausted_packet[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(exhausted_packet), 3);
+                    }
+                    exhausted_packet[2] = 3.0f;
+                    exhausted_packet[1] = 0.75f;
+                    spawn_unparented_related_object(
+                        901, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(exhausted_packet), 3);
+                    --active;
+                    return;
+                }
+            }
+            break;
+        }
+        case 3:
+            scale_x += spawn_params[1];
+            scale_y = scale_x;
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.95f));
+            if (sequence_time >= 5) {
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_green = static_cast<unsigned char>(color_green - 10);
+                    color_red = static_cast<unsigned char>(color_red - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            break;
+        case 4:
+            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            scale_y = scale_x;
+            if (sequence_time >= 5) {
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_green = static_cast<unsigned char>(color_green - 10);
+                    color_red = static_cast<unsigned char>(color_red - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            break;
+        case 5:
+            scale_x = static_cast<float>(scale_x * static_cast<double>(0.99f));
+            scale_y = scale_x;
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.95f));
+            if (sequence_time >= 5) {
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_green = static_cast<unsigned char>(color_green - 10);
+                    color_red = static_cast<unsigned char>(color_red - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            break;
+        case 6:
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+            scale_y = scale_x;
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.95f));
+            if (sequence_time >= 0) {
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_green = static_cast<unsigned char>(color_green - 10);
+                    color_red = static_cast<unsigned char>(color_red - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (advance_frame_and_dispatch())
+            --active;
+        return;
+    }
+
+    case 902: {
+        float packet_902_retirement[3];
+        switch (sequence_index) {
+        case 0:
+            if (owner_character->attack_state.health <= 0)
+                work_short_0 = 2;
+            if (work_short_0 == 0) {
+                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 5.0);
+                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_y = scale_x;
+                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                owner_character->x_lower_0 = static_cast<float>(position_x - scale_x * 45.0);
+                owner_character->x_upper_0 = static_cast<float>(scale_x * 45.0 + position_x);
+                owner_character->y_upper_0 = static_cast<float>(scale_x * 45.0 + position_y);
+                owner_character->y_lower_0 = static_cast<float>(position_y - scale_x * 45.0);
+            }
+            if (work_short_0 == 2) {
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_green = static_cast<unsigned char>(color_green - 10);
+                    color_blue = static_cast<unsigned char>(color_blue - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            break;
+        case 1:
+            if (owner_character->attack_state.health <= 0)
+                work_short_0 = 2;
+            if (work_short_0 == 0) {
+                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                    static_cast<float>(sequence_time * 2.0)) * 0.5 + 10.0);
+                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_y = scale_x;
+                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                owner_character->x_lower_1 = static_cast<float>(position_x - scale_x * 45.0);
+                owner_character->x_upper_1 = static_cast<float>(scale_x * 45.0 + position_x);
+                owner_character->y_upper_1 = static_cast<float>(scale_x * 45.0 + position_y);
+                owner_character->y_lower_1 = static_cast<float>(position_y - scale_x * 45.0);
+            }
+            if (work_short_0 == 2) {
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_green = static_cast<unsigned char>(color_green - 10);
+                    color_blue = static_cast<unsigned char>(color_blue - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            break;
+        case 2: {
+            if (attack_state.collision_result != 0 || owner_character->attack_state.health <= 0) {
+                packet_902_retirement[0] = 0.0f;
+                packet_902_retirement[1] = 0.0f;
+                packet_902_retirement[2] = 3.0f;
+                spawn_unparented_related_object(
+                    902, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(packet_902_retirement), 3);
+                --active;
+                return;
+            }
+            double directed_x_heading = facing;
+            directed_x_heading *= velocity_x;
+            rotation_z = atan2_degrees(velocity_y, static_cast<float>(directed_x_heading));
+            if (work_short_0 == 0) {
+                if (velocity_y > 0.0 && position_y > owner_character->y_upper_0) {
+                    velocity_y = -velocity_y;
+                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    position_y = owner_character->y_lower_0;
+                    work_short_0 = 1;
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                if (velocity_y < 0.0 && position_y < owner_character->y_lower_0) {
+                    velocity_y = -velocity_y;
+                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    position_y = owner_character->y_upper_0;
+                    work_short_0 = 1;
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                double directed_x_primary_right = facing;
+                directed_x_primary_right *= velocity_x;
+                if (directed_x_primary_right > 0.0 && position_x > owner_character->x_upper_0) {
+                    velocity_x = -velocity_x;
+                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    position_x = owner_character->x_lower_0;
+                    work_short_0 = 1;
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                double directed_x_primary_left = facing;
+                directed_x_primary_left *= velocity_x;
+                if (directed_x_primary_left < 0.0 && position_x < owner_character->x_lower_0) {
+                    velocity_x = -velocity_x;
+                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    position_x = owner_character->x_upper_0;
+                    work_short_0 = 1;
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+            }
+            if ((g_battle_difficulty == 3 || g_battle_difficulty == 2) && work_short_0 == 1) {
+                if (velocity_y > 0.0 && position_y > owner_character->y_upper_1) {
+                    velocity_y = -velocity_y;
+                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    position_y = owner_character->y_lower_1;
+                    work_short_0 = 2;
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                if (velocity_y < 0.0 && position_y < owner_character->y_lower_1) {
+                    velocity_y = -velocity_y;
+                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    position_y = owner_character->y_upper_1;
+                    work_short_0 = 2;
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                double directed_x_secondary_right = facing;
+                directed_x_secondary_right *= velocity_x;
+                if (directed_x_secondary_right > 0.0 && position_x > owner_character->x_upper_1) {
+                    velocity_x = -velocity_x;
+                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    position_x = owner_character->x_lower_1;
+                    work_short_0 = 2;
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                double directed_x_secondary_left = facing;
+                directed_x_secondary_left *= velocity_x;
+                if (directed_x_secondary_left < 0.0 && position_x < owner_character->x_lower_1) {
+                    velocity_x = -velocity_x;
+                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                    position_x = owner_character->x_upper_1;
+                    work_short_0 = 2;
+                    spawn_unparented_related_object(
+                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+            }
+            if (position_x > 1380.0 || position_x < -100.0 || position_y < -200.0 || position_y > 900.0)
+                {
+            --active;
+            return;
+        }
+            break;
+        }
+        case 3:
+            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            scale_y = scale_x;
+            if (sequence_time >= 5) {
+                if (color_alpha < 10)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            }
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+    }
+
+    case 903: {
+        float packet_903_health[3];
+        float packet_903_burst[3];
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        switch (sequence_index) {
+        case 0: case 1: case 2:
+            advance_state_six_counter_conditional(0);
+            rotation_z = static_cast<float>(rotation_z + 10.0);
+            if (owner_character->attack_state.health <= 0) {
+                packet_903_health[0] = 0.0f;
+                packet_903_health[1] = 0.0f;
+                packet_903_health[2] = static_cast<float>(sequence_index + 6.0);
+                spawn_unparented_related_object(
+                    903, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(packet_903_health), 3);
+                --active;
+                return;
+            }
+            if (work_short_0 == 0) {
+                spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.95f));
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                if (sequence_time >= 40) {
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
+                    velocity_x = 0.0f;
+                    velocity_y = 0.0f;
+                    work_short_0 = 1;
+                    sequence_time = 0;
+                }
+                if (sequence_time % 10 == 0) {
+                    float copied[3];
+                    copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                    copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) * static_cast<double>(0.1f) + 2.0);
+                    copied[2] = static_cast<float>(sequence_index + 3.0);
+                    spawn_unparented_related_object(
+                        903, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+            }
+            if (work_short_0 == 1 && owner_character->current_action == 740 &&
+                    owner_character->sequence_index == 6) {
+                const int axis = selector_random_roll(2);
+                const float width = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(120))) * static_cast<double>(0.1f));
+                switch (g_battle_difficulty) {
+                case 1:
+                    for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
+                        if (axis == 0)
+                            packet_903_burst[0] = static_cast<float>(sector * 180.0 + 90.0);
+                        else
+                            packet_903_burst[0] = static_cast<float>(sector * 180.0);
+                        packet_903_burst[1] = width;
+                        packet_903_burst[2] = static_cast<float>(sequence_index);
+                        spawn_unparented_related_object(
+                            904, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(packet_903_burst), 3);
+                    }
+                    break;
+                case 2:
+                    for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
+                        packet_903_burst[0] = static_cast<float>(sector * 90.0);
+                        packet_903_burst[1] = width;
+                        packet_903_burst[2] = static_cast<float>(sequence_index);
+                        spawn_unparented_related_object(
+                            904, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(packet_903_burst), 3);
+                    }
+                    break;
+                case 3:
+                    for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
+                        packet_903_burst[0] = static_cast<float>(sector * 90.0);
+                        packet_903_burst[1] = width;
+                        packet_903_burst[2] = static_cast<float>(sequence_index);
+                        spawn_unparented_related_object(
+                            904, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(packet_903_burst), 3);
+                    }
+                    break;
+                }
+                packet_903_burst[0] = 0.0f;
+                packet_903_burst[1] = 0.5f;
+                packet_903_burst[2] = static_cast<float>(sequence_index + 6.0);
+                spawn_unparented_related_object(
+                    903, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(packet_903_burst), 3);
+                --active;
+                return;
+            }
+            break;
+        case 3: case 4: case 5:
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.99f));
+            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            scale_y = scale_x;
+            if (color_alpha < 10)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            break;
+        case 6: case 7: case 8:
+            scale_x += spawn_params[1];
+            scale_y = scale_x;
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.92f));
+            if (color_alpha < 10)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (position_x > 1680.0 || position_x < -400.0 || position_y > 1480.0 || position_y < -520.0) {
+            --active;
+            return;
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    }
+
+    case 904:
+        if (attack_state.collision_result == 5)
+            {
+            --active;
+            return;
+        }
+        switch (sequence_index) {
+        case 0: case 1: case 2:
+            advance_state_six_counter_conditional(0);
+            rotation_z = static_cast<float>(rotation_z + 10.0);
+            if (owner_character->attack_state.health <= 0 ||
+                    static_cast<signed char>(attack_state.remaining_hits) <= 0) {
+                float copied[3];
+                for (int particle = 0; particle < 4; ++particle) {
+                    copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                    copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) * static_cast<double>(0.1f) + 5.0);
+                    copied[2] = static_cast<float>(sequence_index + 3.0);
+                    spawn_unparented_related_object(
+                        904, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(copied), 3);
+                }
+                {
+            --active;
+            return;
+        }
+            }
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            spawn_params[1] = static_cast<float>(spawn_params[1] + static_cast<double>(0.15f));
+            if (sequence_time % 10 == 0) {
+                float copied[3];
+                copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) * static_cast<double>(0.1f) + 2.0);
+                copied[2] = static_cast<float>(sequence_index + 3.0);
+                spawn_unparented_related_object(
+                    903, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+            }
+            break;
+        case 3: case 4: case 5:
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.98f));
+            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            scale_y = scale_x;
+            if (color_alpha < 10)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (position_x > 1680.0 || position_x < -400.0 || position_y > 1480.0 || position_y < -520.0) {
+            --active;
+            return;
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 905:
+        switch (sequence_index) {
+        case 0:
+            rotation_z += spawn_params[1];
+            if (owner_character->attack_state.health <= 7500 && work_short_0 != 2) {
+                work_short_0 = 2;
+                float copied[3] = {rotation_z, 0.0f, 2.0f};
+                spawn_unparented_related_object(
+                    905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                copied[2] = 3.0f;
+                spawn_unparented_related_object(
+                    905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                owner_character->dispatch_indexed_event_member(38);
+            }
+            if (work_short_0 == 0) {
+                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
+                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_y = scale_x;
+                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                if (owner_character->work_short_3 == 0) {
+                    sequence_time = 0;
+                    work_short_0 = 1;
+                }
+            }
+            if (work_short_0 == 1 && owner_character->work_short_4 == 0) {
+                // Four packets remain alive through the shared second spawn/wave.
+                float mode0_packet[3], mode1_packet[3];
+                float mode2_packet[3], mode3_packet[3];
+                switch (g_battle_difficulty) {
+                case 3:
+                    if (sequence_time % 150 == 0) {
+                        mode3_packet[0] = rotation_z;
+                        mode3_packet[1] = 2.0f;
+                        mode3_packet[2] = 4.0f;
+                        spawn_unparented_related_object(
+                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(mode3_packet), 3);
+                        mode3_packet[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(mode3_packet), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                case 2:
+                    if (sequence_time % 210 == 0) {
+                        mode2_packet[0] = rotation_z;
+                        mode2_packet[1] = 2.0f;
+                        mode2_packet[2] = 4.0f;
+                        spawn_unparented_related_object(
+                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(mode2_packet), 3);
+                        mode2_packet[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(mode2_packet), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                case 1:
+                    if (sequence_time % 240 == 0) {
+                        mode1_packet[0] = rotation_z;
+                        mode1_packet[1] = 2.0f;
+                        mode1_packet[2] = 4.0f;
+                        spawn_unparented_related_object(
+                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(mode1_packet), 3);
+                        mode1_packet[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(mode1_packet), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                case 0:
+                    if (sequence_time % 270 == 0) {
+                        mode0_packet[0] = rotation_z;
+                        mode0_packet[1] = 2.0f;
+                        mode0_packet[2] = 4.0f;
+                        spawn_unparented_related_object(
+                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(mode0_packet), 3);
+                        mode0_packet[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(mode0_packet), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                }
+            }
+            if (work_short_0 == 2) {
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = scale_x;
+                if (color_alpha < 10)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_green = static_cast<unsigned char>(color_green - 10);
+                color_blue = static_cast<unsigned char>(color_blue - 10);
+            }
+            break;
+        case 2:
+            if (color_green >= 5) {
+                color_green = static_cast<unsigned char>(color_green - 5);
+                color_red = static_cast<unsigned char>(color_red - 5);
+            } else {
+                color_green = 0;
+                color_red = 0;
+            }
+            break;
+        case 3:
+            rotation_z = static_cast<float>(rotation_z + 8.0);
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            scale_y = scale_x;
+            if (color_alpha < 10)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            break;
+        case 4:
+            if (owner_character->attack_state.health <= 7500)
+                work_short_0 = 1;
+            spawn_params[1] = static_cast<float>(spawn_params[1] + static_cast<double>(0.1f));
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            rotation_z = static_cast<float>(rotation_z + 2.0);
+            advance_state_six_counter_conditional(0);
+            advance_phase_counter_conditional(0);
+            if (attack_state.collision_result != 0) {
+                if (work_short_1 >= 10) {
+                    work_short_1 = 0;
+                    attack_state.collision_result = 0;
+                    attack_state.remaining_hits = 1;
+                }
+                work_short_1 = static_cast<short>(work_short_1 + 1);
+            }
+            if (work_short_0 == 1) {
+                attack_state.remaining_hits = 0;
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+                scale_y = scale_x;
+                if (color_alpha < 10)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            }
+            if (position_x >= 1800.0 || position_x < -520.0f || position_y > 1400.0f || position_y < -800.0)
+                {
+            --active;
+            return;
+        }
+            break;
+        case 5:
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_y = scale_x;
+            if (color_alpha < 10)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+                --active;
+            return;
+        }
+
+    case 906:
+        switch (sequence_index) {
+        case 0:
+            rotation_z += spawn_params[1];
+            if (owner_character->attack_state.health <= 5000 && work_short_0 != 2) {
+                work_short_0 = 2;
+                float copied[3] = {rotation_z, 0.0f, 2.0f};
+                spawn_unparented_related_object(
+                    906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                copied[2] = 3.0f;
+                spawn_unparented_related_object(
+                    906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                owner_character->dispatch_indexed_event_member(38);
+            }
+            if (work_short_0 == 0) {
+                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
+                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_y = scale_x;
+                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                if (owner_character->work_short_3 == 0) {
+                    sequence_time = 0;
+                    work_short_0 = 1;
+                }
+            }
+            if (work_short_0 == 1 && owner_character->work_short_4 == 1) {
+                switch (g_battle_difficulty) {
+                case 3:
+                    if (sequence_time % 135 == 0) {
+                        float copied[3];
+                        for (float sector = 0.0f; sector < 8.0f; sector += 1.0f) {
+                            copied[0] = static_cast<float>(sector * 45.0 + rotation_z);
+                            copied[1] = 10.0f;
+                            copied[2] = 4.0f;
+                            spawn_unparented_related_object(
+                                906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(copied), 3);
+                        }
+                        copied[0] = rotation_z;
+                        copied[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                case 2:
+                    if (sequence_time % 165 == 0) {
+                        float copied[3];
+                        for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
+                            copied[0] = static_cast<float>(sector * 90.0 + rotation_z);
+                            copied[1] = 10.0f;
+                            copied[2] = 4.0f;
+                            spawn_unparented_related_object(
+                                906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(copied), 3);
+                        }
+                        copied[0] = rotation_z;
+                        copied[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                case 1:
+                    if (sequence_time % 195 == 0) {
+                        float copied[3];
+                        for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
+                            copied[0] = static_cast<float>(sector * 90.0 + rotation_z);
+                            copied[1] = 10.0f;
+                            copied[2] = 4.0f;
+                            spawn_unparented_related_object(
+                                906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(copied), 3);
+                        }
+                        copied[0] = rotation_z;
+                        copied[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                case 0:
+                    if (sequence_time % 225 == 0) {
+                        float copied[3];
+                        for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
+                            copied[0] = static_cast<float>(sector * 180.0 + rotation_z);
+                            copied[1] = 10.0f;
+                            copied[2] = 4.0f;
+                            spawn_unparented_related_object(
+                                906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(copied), 3);
+                        }
+                        copied[0] = rotation_z;
+                        copied[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                }
+            }
+            if (work_short_0 == 2) {
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = scale_x;
+                if (color_alpha < 10)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_green = static_cast<unsigned char>(color_green - 10);
+                color_blue = static_cast<unsigned char>(color_blue - 10);
+            }
+            break;
+        case 2:
+            if (color_green >= 5) {
+                color_green = static_cast<unsigned char>(color_green - 5);
+                color_red = static_cast<unsigned char>(color_red - 5);
+            } else {
+                color_green = 0;
+                color_red = 0;
+            }
+            break;
+        case 3:
+            rotation_z = static_cast<float>(rotation_z + 8.0);
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            scale_y = scale_x;
+            if (color_alpha < 10)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            break;
+        case 4:
+            if (owner_character->attack_state.health <= 5000)
+                work_short_0 = 2;
+            if (work_short_0 == 0) {
+                if (color_alpha < 250)
+                    color_alpha = static_cast<unsigned char>(color_alpha + 5);
+                else {
+                    color_alpha = 255;
+                    attack_state.remaining_hits = 1;
+                    work_short_0 = 1;
+                }
+            }
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+            if (scale_x > 1.0f)
+                scale_x = 1.0f;
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.95f));
+            if (spawn_params[1] <= 4.0f)
+                spawn_params[1] = 4.0f;
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            advance_state_six_counter_conditional(0);
+            advance_phase_counter_conditional(0);
+            if (attack_state.collision_result != 0) {
+                if (work_short_1 >= 10) {
+                    work_short_1 = 0;
+                    attack_state.collision_result = 0;
+                    attack_state.remaining_hits = 1;
+                }
+                work_short_1 = static_cast<short>(work_short_1 + 1);
+            }
+            if (work_short_0 == 2) {
+                attack_state.remaining_hits = 0;
+                if (color_alpha < 10)
+                    {
+            --active;
+            return;
+        }
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_green = static_cast<unsigned char>(color_green - 10);
+                color_red = static_cast<unsigned char>(color_red - 10);
+            }
+            if (position_x >= 1800.0 || position_x < -520.0f || position_y > 1400.0f || position_y < -800.0)
+                work_short_0 = 2;
+            break;
+        case 5:
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_y = scale_x;
+            if (color_alpha < 10)
+                {
+            --active;
+            return;
+        }
+            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+            {
+            --active;
+            return;
+        }
+        return;
+
+    case 907:
+        switch (sequence_index) {
+        case 0:
+            rotation_z += spawn_params[1];
+            if (owner_character->attack_state.health <= 2500 && work_short_0 != 2) {
+                work_short_0 = 2;
+                float copied[3] = {rotation_z, 0.0f, 2.0f};
+                spawn_unparented_related_object(
+                    907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                copied[2] = 3.0f;
+                spawn_unparented_related_object(
+                    907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                owner_character->dispatch_indexed_event_member(38);
+            }
+            if (work_short_0 == 0) {
+                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
+                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_y = scale_x;
+                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                if (owner_character->work_short_3 == 0) {
+                    sequence_time = 0;
+                    work_short_0 = 1;
+                }
+            }
+            if (work_short_0 == 1 && owner_character->work_short_4 == 2) {
+                switch (g_battle_difficulty) {
+                case 3:
+                    if (sequence_time % 170 == 0) {
+                        const Character *const followed = attack_state.opponent;
+                        const float base_angle = -atan2_degrees(
+                            static_cast<float>(followed->position_y + 100.0 - position_y),
+                            static_cast<float>((followed->position_x - static_cast<double>(position_x)) * facing));
+                        float copied[3];
+                        for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
+                            copied[0] = static_cast<float>(sector * 90.0 + base_angle);
+                            copied[1] = 6.0f;
+                            copied[2] = 4.0f;
+                            spawn_unparented_related_object(
+                                907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(copied), 3);
+                        }
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                case 2:
+                    if (sequence_time % 200 == 0) {
+                        const Character *const followed = attack_state.opponent;
+                        const float base_angle = -atan2_degrees(
+                            static_cast<float>(followed->position_y + 100.0 - position_y),
+                            static_cast<float>((followed->position_x - static_cast<double>(position_x)) * facing));
+                        float copied[3];
+                        for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
+                            copied[0] = static_cast<float>(sector * 90.0 + base_angle - 90.0);
+                            copied[1] = 6.0f;
+                            copied[2] = 4.0f;
+                            spawn_unparented_related_object(
+                                907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(copied), 3);
+                        }
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                case 1:
+                    if (sequence_time % 210 == 0) {
+                        const Character *const followed = attack_state.opponent;
+                        atan2_degrees(
+                            static_cast<float>(followed->position_y + 100.0 - position_y),
+                            static_cast<float>((followed->position_x - static_cast<double>(position_x)) * facing));
+                        float copied[3];
+                        for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
+                            copied[0] = static_cast<float>(sector * 180.0 + rotation_z);
+                            copied[1] = 6.0f;
+                            copied[2] = 4.0f;
+                            spawn_unparented_related_object(
+                                907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(copied), 3);
+                        }
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                case 0:
+                    if (sequence_time % 225 == 0) {
+                        const Character *const followed = attack_state.opponent;
+                        const float base_angle = -atan2_degrees(
+                            static_cast<float>(followed->position_y + 100.0 - position_y),
+                            static_cast<float>((followed->position_x - static_cast<double>(position_x)) * facing));
+                        float copied[3];
+                        for (float sector = 0.0f; sector < 1.0f; sector += 1.0f) {
+                            copied[0] = base_angle;
+                            copied[1] = 6.0f;
+                            copied[2] = 4.0f;
+                            spawn_unparented_related_object(
+                                907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(copied), 3);
+                        }
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                }
+            }
+            if (work_short_0 == 2) {
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+                color_green = static_cast<unsigned char>(color_green - 10);
+                color_blue = static_cast<unsigned char>(color_blue - 10);
+            }
+            break;
+        case 2:
+            if (color_green >= 5) {
+                color_green = static_cast<unsigned char>(color_green - 5);
+                color_red = static_cast<unsigned char>(color_red - 5);
+            } else {
+                color_green = 0;
+                color_red = 0;
+            }
+            break;
+        case 3:
+            rotation_z = static_cast<float>(rotation_z + 8.0);
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            scale_y = scale_x;
+            if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            break;
+        case 4:
+            rotation_z = static_cast<float>(rotation_z + 8.0);
+            if (work_short_0 <= 1 && owner_character->attack_state.health <= 2500) {
+                work_short_0 = 2;
+                attack_state.remaining_hits = 0;
+            }
+            if (work_short_0 == 0) {
+                if (color_alpha <= 245)
+                    color_alpha = static_cast<unsigned char>(color_alpha + 10);
+                else {
+                    color_alpha = 255;
+                    attack_state.remaining_hits = 1;
+                    work_short_0 = 1;
+                }
+            }
+            if (work_short_0 == 1) {
+                advance_state_six_counter_conditional(0);
+                if (static_cast<float>(facing) * velocity_x < 0.0 && position_x < 0.0) {
+                    velocity_x = -velocity_x;
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
+                    next_sequence_block();
+                    return;
+                }
+                if (static_cast<float>(facing) * velocity_x > 0.0 && position_x > 1280.0f) {
+                    velocity_x = -velocity_x;
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
+                    next_sequence_block();
+                    return;
+                }
+                if (velocity_y < 0.0 && position_y < 0.0) {
+                    velocity_y = -velocity_y;
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
+                    next_sequence_block();
+                    return;
+                }
+                if (velocity_y > 0.0 && position_y > 900.0) {
+                    velocity_y = -velocity_y;
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
+                    next_sequence_block();
+                    return;
+                }
+            }
+            if (work_short_0 == 2) {
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            break;
+        case 5:
+            rotation_z = static_cast<float>(rotation_z - 8.0);
+            if (work_short_0 <= 1 && owner_character->attack_state.health <= 2500) {
+                work_short_0 = 2;
+                attack_state.remaining_hits = 0;
+            }
+            if (work_short_0 == 0) {
+                if (color_alpha <= 245)
+                    color_alpha = static_cast<unsigned char>(color_alpha + 10);
+                else {
+                    color_alpha = 255;
+                    attack_state.remaining_hits = 1;
+                    work_short_0 = 1;
+                }
+            }
+            if (work_short_0 == 1)
+                advance_state_six_counter_conditional(0);
+            if (work_short_0 == 2) {
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            if (position_x > 1680.0 || position_x < -400.0 || position_y > 1300.0f || position_y < -300.0f)
+                {
+            --active;
+            return;
+        }
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+                --active;
+            return;
+        }
+
+    case 908: {
+        float packet_908_sequence_6[3];
+        float packet_908_sequence_7[3];
+        switch (sequence_index) {
+        case 0:
+            rotation_z += spawn_params[1];
+            if (owner_character->attack_state.health <= 0 && work_short_0 != 2) {
+                work_short_0 = 2;
+                float copied[3] = {rotation_z, 0.0f, 2.0f};
+                spawn_unparented_related_object(
+                    908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                copied[2] = 3.0f;
+                spawn_unparented_related_object(
+                    908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(copied), 3);
+                owner_character->dispatch_indexed_event_member(38);
+            }
+            if (work_short_0 == 0) {
+                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
+                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_y = scale_x;
+                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                if (owner_character->work_short_3 == 0) {
+                    sequence_time = 0;
+                    work_short_0 = 1;
+                }
+            }
+            if (work_short_0 == 1 && owner_character->work_short_4 == 3) {
+                if (work_short_1 > 0) {
+                    if (work_short_1 % 2 == 0) {
+                        float copied[3] = {this->work_float_1, 4.0f, 6.0f};
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(1);
+                        this->work_float_1 += work_short_1;
+                    }
+                    work_short_1 = static_cast<short>(work_short_1 - 1);
+                }
+                if (work_short_2 > 0) {
+                    if (work_short_2 % 2 == 1) {
+                        float copied[3] = {this->work_float_2, 4.0f, 7.0f};
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        this->work_float_2 -= work_short_2;
+                    }
+                    work_short_2 = static_cast<short>(work_short_2 - 1);
+                }
+                switch (g_battle_difficulty) {
+                case 3:
+                    if (sequence_time % 240 == 60 || sequence_time % 240 == 80 || sequence_time % 240 == 100 || sequence_time % 240 == 120) {
+                        float copied[3];
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
+                        copied[2] = 4.0f;
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    if (sequence_time % 240 == 70 || sequence_time % 240 == 90 || sequence_time % 240 == 110 || sequence_time % 240 == 130) {
+                        float copied[3];
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
+                        copied[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    if (sequence_time % 150 == 0) {
+                        work_short_1 = 60;
+                        work_short_2 = 60;
+                        this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        this->work_float_2 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                    }
+                    break;
+                case 2:
+                    if (sequence_time % 240 == 60 || sequence_time % 240 == 80 || sequence_time % 240 == 100) {
+                        float copied[3];
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
+                        copied[2] = 4.0f;
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    if (sequence_time % 240 == 70 || sequence_time % 240 == 90 || sequence_time % 240 == 110) {
+                        float copied[3];
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
+                        copied[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    if (sequence_time % 150 == 0) {
+                        work_short_1 = 60;
+                        this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                    }
+                    break;
+                case 1:
+                    if (sequence_time % 240 == 60 || sequence_time % 240 == 80 || sequence_time % 240 == 100) {
+                        float copied[3];
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
+                        copied[2] = 4.0f;
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
+                        float copied[3];
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
+                        copied[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    if (sequence_time % 240 == 0) {
+                        work_short_1 = 60;
+                        this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                    }
+                    break;
+                case 0:
+                    if (sequence_time % 240 == 60 || sequence_time % 240 == 80) {
+                        float copied[3];
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
+                        copied[2] = 4.0f;
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
+                        float copied[3];
+                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
+                        copied[2] = 5.0f;
+                        spawn_unparented_related_object(
+                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(copied), 3);
+                        owner_character->dispatch_character_wave_handle(19);
+                    }
+                    break;
+                }
+            }
+            if (work_short_0 == 2) {
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+                color_green = static_cast<unsigned char>(color_green - 10);
+                color_blue = static_cast<unsigned char>(color_blue - 10);
+            }
+            break;
+        case 2:
+            if (color_green >= 5) {
+                color_green = static_cast<unsigned char>(color_green - 5);
+                color_red = static_cast<unsigned char>(color_red - 5);
+            } else {
+                color_green = 0;
+                color_red = 0;
+            }
+            break;
+        case 3:
+            rotation_z = static_cast<float>(rotation_z + 8.0);
+            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            scale_y = scale_x;
+            if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            break;
+        case 4:
+            if (owner_character->attack_state.health <= 0 || attack_state.health <= -800)
+                work_short_0 = 1;
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            rotation_z = static_cast<float>(rotation_z + 2.0);
+            advance_state_six_counter_conditional(10);
+            if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
+                work_short_0 = 1;
+            if (work_short_0 == 1) {
+                attack_state.remaining_hits = 0;
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            if (position_x >= 1500.0f || position_x < -220.0 || position_y > 1100.0f || position_y < -500.0) {
+                --active;
+                return;
+            }
+            break;
+        case 5:
+            if (owner_character->attack_state.health <= 0 || attack_state.health <= -1200)
+                work_short_0 = 1;
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            rotation_z = static_cast<float>(rotation_z - 2.0);
+            advance_state_six_counter_conditional(10);
+            if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
+                work_short_0 = 1;
+            if (work_short_0 == 1) {
+                attack_state.remaining_hits = 0;
+                scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+                scale_y = scale_x;
+                if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            }
+            if (position_x >= 1500.0f || position_x < -220.0 || position_y > 1100.0f || position_y < -500.0) {
+                --active;
+                return;
+            }
+            break;
+        case 6:
+            if (owner_character->attack_state.health <= 0)
+                work_short_0 = 1;
+            spawn_params[1] = static_cast<float>(spawn_params[1] + 0.25);
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            rotation_z = static_cast<float>(rotation_z + 2.0);
+            advance_state_six_counter_conditional(3);
+            if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
+                work_short_0 = 1;
+            if (work_short_0 == 1) {
+                packet_908_sequence_6[0] = rotation_z;
+                packet_908_sequence_6[1] = 0.5f;
+                packet_908_sequence_6[2] = 8.0f;
+                spawn_unparented_related_object(
+                    908, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(packet_908_sequence_6), 3);
+                --active;
+                return;
+            }
+            if (position_x >= 1500.0f || position_x < -220.0 || position_y > 1100.0f || position_y < -500.0) {
+                --active;
+                return;
+            }
+            break;
+        case 7:
+            if (owner_character->attack_state.health <= 0)
+                work_short_0 = 1;
+            spawn_params[1] = static_cast<float>(spawn_params[1] + 0.25);
+            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            rotation_z = static_cast<float>(rotation_z - 2.0);
+            advance_state_six_counter_conditional(3);
+            if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
+                work_short_0 = 1;
+            if (work_short_0 == 1) {
+                packet_908_sequence_7[0] = rotation_z;
+                packet_908_sequence_7[1] = 0.5f;
+                packet_908_sequence_7[2] = 9.0f;
+                spawn_unparented_related_object(
+                    908, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(packet_908_sequence_7), 3);
+                --active;
+                return;
+            }
+            if (position_x >= 1500.0f || position_x < -220.0 || position_y > 1100.0f || position_y < -500.0) {
+                --active;
+                return;
+            }
+            break;
+        case 8:
+            rotation_z = static_cast<float>(rotation_z + 10.0);
+            scale_x += spawn_params[1];
+            scale_y = scale_x;
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.9f));
+            if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            break;
+        case 9:
+            rotation_z = static_cast<float>(rotation_z - 10.0);
+            scale_x += spawn_params[1];
+            scale_y = scale_x;
+            spawn_params[1] = static_cast<float>(spawn_params[1] * static_cast<double>(0.9f));
+            if (color_alpha >= 10) {
+                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                } else {
+                    --active;
+                    return;
+                }
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+            --active;
+        return;
+    }
+
+    case 951: {
+        color_alpha = owner_character->color_alpha;
+        if (sequence_index == 0 || sequence_index == 3)
+            position_y = owner_character->position_y;
+        else
+            position_y = stage_surface_height_at_x(owner_character);
+        position_x = owner_character->position_x;
+        owner_character->word_7a4 = 1;
+        const Reimu *const owner = owner_character;
+        if (owner->sequence_index == 0 && owner->frame_index == 0 &&
+                ((owner->current_action >= 70 && owner->current_action <= 88) ||
+                owner->current_action == 181 || owner->current_action == 180 ||
+                owner->current_action == 145)) {
+            --active;
+            owner_character->word_7a4 = 0;
+            return;
+        }
+        if (owner->sequence_index == 0 && owner->frame_index == 0 &&
+                owner->current_action >= 100 && owner->current_action <= 111) {
+            --active;
+            owner_character->word_7a4 = 0;
+            return;
+        }
+        if (sequence_index == 0 && (owner->current_action == 96 || owner->current_action == 97) && owner->sequence_index == 3) {
+            next_sequence_block();
+            rotation_z = 0.0f;
+            return;
+        }
+        if (sequence_index == 1 && (owner->current_action == 199 || owner->current_action == 198 || owner->current_action == 197 ||
+                owner->current_action == 796 || owner->current_action == 771) && owner->sequence_index == 0 && owner->frame_index == 3) {
+            next_sequence_block();
+            return;
+        }
+        if (sequence_index == 3 && (owner->current_action == 199 || owner->current_action == 198 || owner->current_action == 197 ||
+                owner->current_action == 796) && owner->sequence_index == 2) {
+            --active;
+            owner_character->word_7a4 = 0;
+            return;
+        }
+        if (sequence_index == 0 || sequence_index == 3)
+            rotation_z = static_cast<float>(rotation_z - 35.0);
+        if (sequence_index == 1 && frame_index == 4)
+            return;
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+    }
+    case 980:
+        update_ping_pong_motion_and_periodic_spawn();
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 998:
+        rotation_z = static_cast<float>(rotation_z + 5.0);
+        if (sequence_index == 0) {
+            // The owner is reread after the virtual sequence operation below.
+            const Reimu *const owner = owner_character;
+            if (owner->current_action > 153 &&
+                    owner->current_action < 158) {
+                position_x = static_cast<float>(facing * 57 +
+                    owner->position_x);
+                position_y = static_cast<float>(owner->position_y + 60.0);
+            }
+            if (owner->current_action > 149 &&
+                    owner->current_action < 154) {
+                position_x = static_cast<float>(facing * 57 +
+                    owner->position_x);
+                position_y = static_cast<float>(owner->position_y + 94.0);
+            }
+            if (owner->current_action == 158) {
+                position_x = static_cast<float>(facing * 57 +
+                    owner->position_x);
+                position_y = static_cast<float>(owner->position_y + 100.0);
+            }
+            if (owner->current_action < 150 ||
+                    owner->current_action > 158) {
+                next_sequence_block();
+                owner_character->work_flag_1 = 0;
+            }
+        }
+        if (sequence_index == 1) {
+            if (color_alpha >= 10) {
+                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            } else {
+                --active;
+                return;
+            }
+        }
+        {
+            if (advance_frame_and_dispatch())
+                --active;
+            return;
+        }
+
+    case 999:
+        switch (sequence_index) {
+        case 0: case 1: case 2: case 3:
+            owner_character->position_x = position_x;
+            if (position_x > 1480.0f || position_x < -200.0)
+                {
+            --active;
+            return;
+        }
+            if (sequence_index >= 1)
+                velocity_y -= acceleration_y;
+            break;
+        case 4: {
+            velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.35f));
+            const double projected_y = static_cast<double>(velocity_y) + position_y;
+            if (stage_surface_height_at_x(this) >= projected_y) {
+                owner_character->word_78c = 1;
+                position_y = stage_surface_height_at_x(this);
+                velocity_x = 0.0f;
+                velocity_y = 0.0f;
+                acceleration_y = 0.0f;
+                select_sequence(5);
+                return;
+            }
+            break;
+        }
+        case 6:
+            if (owner_character->word_78e == 1) {
+                next_sequence_block();
+                facing = 1;
+                return;
+            }
+            break;
+        case 7: case 8:
+            if (sequence_index >= 8)
+                velocity_y -= acceleration_y;
+            break;
+        }
+        position_x += static_cast<float>(facing) * velocity_x;
+        position_y += velocity_y;
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
+                sequence_index == 1) {
+            velocity_x = 15.0f;
+            velocity_y = 15.0f;
+            acceleration_y = 0.2f;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
+                sequence_index == 8) {
+            velocity_x = 15.0f;
+            velocity_y = 15.0f;
+            acceleration_y = 0.2f;
+        }
+        return;
+
+    default:
+        advance_frame_and_dispatch();
+        return;
+    }
+
+}

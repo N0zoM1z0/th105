@@ -690,7 +690,7 @@ characters/reimu/ReimuCpuActionPolicy.cpp
 characters/reimu/ReimuEventBridge.cpp
 characters/reimu/ReimuInputPolicy.cpp
 characters/reimu/ReimuObjectActionEntry.cpp
-characters/reimu/ReimuObjectActionStateStaging.cpp
+characters/reimu/ReimuObjectActionState.cpp
 characters/remilia/RemiliaActionInitialization.cpp
 characters/remilia/RemiliaActionState.cpp
 characters/remilia/RemiliaControlMode.cpp
@@ -831,7 +831,6 @@ LINK_ALIASES = (
     )),
     *((view, '?dispatch_character_wave_handle@AttackObject@@QAEXI@Z') for view in (  # 0x0045C030
         '?dispatch_character_wave_handle@AyaActionStateView@th105@@QAEXI@Z',
-        '?dispatch_character_wave_handle@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@YukariUpdateOwnerView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@YuyukoUpdateOwnerView@th105@@QAEXI@Z',
     )),
@@ -854,12 +853,10 @@ LINK_ALIASES = (
         '?set_oriented_components@AyaActionScratch@th105@@QAEXMM@Z',
     )),
     *((view, '?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z') for view in (  # 0x004359F0
-        '?dispatch_indexed_event_member@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z',
         '?event@AyaActionStateView@th105@@QAEXI@Z',
     )),
     *((view, '?publish_battle_layout_scalar@AttackObject@@QAEXM@Z') for view in (  # 0x004359D0
         '?layout@AyaActionStateView@th105@@QAEXM@Z',
-        '?publish_battle_layout_scalar@ReimuObject@reimu_object_model@th105@@QAEXM@Z',
         '?publish_layout_scalar@YukariUpdateOwnerView@th105@@QAEXM@Z',
     )),
     *((view, '?reset_transform@AnimationObjectBase@@QAEXXZ') for view in (  # 0x00435110
@@ -878,7 +875,6 @@ LINK_ALIASES = (
     )),
     *((view, '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ') for view in (  # 0x005F9310
         '?crossed@AyaActionStateView@th105@@QAEHXZ',
-        '?has_crossed_stage_surface_while_descending@ReimuObject@reimu_object_model@th105@@QAEHXZ',
     )),
     *((view, '?copy_action_word_176_to_174@Character@th105@@QAEXXZ') for view in (  # 0x0045B250
         '?copy_action_word@AyaActionStateView@th105@@QAEXXZ',
@@ -910,7 +906,6 @@ LINK_ALIASES = (
     *((view, object_helper('spawn_unparented_related_object', 'QAEPAXHMMCCPBIH@Z', view)) for view in (  # 0x0064CCB0
         '?spawn_unparented_related_object@AyaObjectSpawnCallView@th105@@QAEPAXHMMCEPBIH@Z',
         '?spawn_unparented_related_object@AyaObjectSpawnWordCallView@th105@@QAEPAXHMMHHPBIH@Z',
-        '?spawn_unparented_related_object@ReimuObjectActionStateStagingView@th105@@QAEPAXHMMDDPBXH@Z',
     )),
     *((view, object_helper('spawn_parented_related_object', 'QAEPAXHMMCCPBIH@Z', view)) for view in (  # 0x004FCA60
     )),
@@ -919,9 +914,6 @@ LINK_ALIASES = (
     )),
     *((view, '?dispatch_indexed_sequence_window@Character@th105@@QAEXCHH@Z') for view in (  # 0x0045DEB0
         '?sequence_window@AyaActionStateView@th105@@QAEXCHH@Z',
-    )),
-    *((view, '?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z') for view in (  # 0x00496420
-        '?replace_secondary_animation@ReimuObjectActionStateStagingView@th105@@QAEXFMHHH@Z',
     )),
     *((view, '?initialize_common_action_entry@CharacterEx@th105@@QAEXXZ') for view in (  # 0x00477830
     )),
@@ -1017,8 +1009,6 @@ LINK_ALIASES = (
     *((f'?update_cpu_action_policy@{fighter}@@UAEXXZ', '?update_cpu_action_policy@Komachi@@UAEXXZ')
       for fighter in ('Sakuya', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko', 'Yukari', 'Suika',
                       'Udonge', 'Iku', 'Tenshi')),  # 0x005F1F80
-    ('?update_slot_28@ReimuObject@@UAEXXZ',
-     '?dispatch_action_state@ReimuObject@reimu_object_model@th105@@UAEXXZ'),  # 0x00496540
     ('?update_slot_28@WeatherEffectObject@@UAEXXZ', '?update_slot_28@WeatherEffectObject@@QAEXXZ'),
     ('?emit_effect@EffectObjectBase@@QAEXHMMHH@Z',
      '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240

@@ -55,8 +55,8 @@ compile log, and link log in `build/game-link/application/`. See
   for initialization, status and connection start.
 
   Open, roughly in order of reach:
-  - **Character roots**: Aya's action state, Aya's object update and
-    Reimu's object update (see the index). For Aya's object-816 spawn,
+  - **Character roots**: Aya's action state and the remaining object-spawn
+    call boundaries (see the index). For Aya's object-816 spawn,
     `0x0060A7FB` loads `packet[2]` before `0x0060A806` adds `position_y`.
     The fold preserves both extents but swaps those x87 operands. Compound
     assignment, wider temporaries and a named payload did not fix it;

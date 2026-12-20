@@ -1,8 +1,7 @@
 # Reimu root functions
 
-Four of the five large Reimu roots are now 100% canonically exact under
-standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`; only Object action state
-(`0x00496540`) remains nonexact (at 42/43 cases exact, 6 hunks left).
+All five large Reimu roots match under standalone VC8 SP1, including
+object action state `0x00496540` on `ReimuObject::update_slot_28`.
 
 | Function | Address, bytes | Status | Source | Unit / note |
 | --- | --- | --- | --- | --- |
@@ -10,7 +9,7 @@ standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`; only Object action state
 | Action initializer (vslot 0x3C) | `0x00491C40`, 3,785 (4,738 envelope) | **exact** | `ReimuActionInitialization.cpp` | `exact-first-reimu-action-initialization` ([note](REIMU_ACTION_INITIALIZATION_2026_10_25.md)) |
 | CPU policy (vslot 0x58) | `0x0048D390`, 15,999 (16,573 envelope) | **exact** | `ReimuCpuActionPolicy.cpp` | `gpt-web-reimu-cpu-action-policy` (`0b71cd91`) |
 | Object initializer (vslot 0x3C) | `0x004A1CE0`, 4,892 (5,440 envelope) | **exact** | `ReimuObjectActionEntry.cpp` | `gpt-web-reimu-object-action-entry` (`7e1d1c14`) |
-| Object action state (vslot 0x28) | `0x00496540`, 46,138 (47,008 envelope) | nonexact (6 hunks) | `ReimuObjectActionStateStaging.cpp` | `gpt-web-reimu-object-action-state` (`23b34e8b`) |
+| Object action state (vslot 0x28) | `0x00496540`, 46,138 (47,008 envelope) | **exact** | `ReimuObjectActionState.cpp` | `gpt-web-reimu-object-action-state` ([ownership and switch evidence](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md)) |
 
 ## Action state `0x00478FA0` (exact)
 
@@ -34,7 +33,12 @@ separation of `214`/`404`, and `signed char` direction on
   `7e1d1c14`) matches all 4,892 callable bytes and the 5,440-byte switch
   envelope (8 tables; the 548 bytes of switch metadata belong to `0x004A1CE0`).
 
-## Object action state `0x00496540` (nonexact, 42/43 cases exact)
+## Object action state `0x00496540`
+
+The current source uses the genuine `ReimuObject` and `Reimu` fields.
+[The complete match](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md#complete-match-801-and-811-share-a-retire-tail)
+resolved the earlier tail placement. The notes below describe intermediate
+nonexact comparisons before that fix.
 
 - Complete target ownership covers the 46,138-byte callable (`0x00496540`
   through its 6,282-byte remote chunk) and 47,008-byte switch payload (22
@@ -66,8 +70,8 @@ separation of `214`/`404`, and `signed char` direction on
 
 ## Complete-root controls and immediate shortening (2026-12-02)
 
-Fresh `gpt-web-reimu-object-action-state` comparison remains nonexact. Its
-COFF payload is 47,012 bytes against the 47,008-byte target. The normalized
+At this intermediate checkpoint, the `gpt-web-reimu-object-action-state`
+COFF payload was 47,012 bytes against the 47,008-byte target. The normalized
 case diagnostic retains the six-hunk result above; the owner audit also shows
 branch/table displacement and alignment differences caused by code movement.
 The complete receipt is `build/reimu-tail-work/baseline.json`.

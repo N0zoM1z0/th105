@@ -3765,3 +3765,29 @@ exercised vector copy and assignment, keyboard fallback, and rebinding a
 separate pad input without double assignment. The rebuilt Komachi vs. Alice
 replay agreed with the original on all 6,121 frames (318,292 values).
 Evidence is under `build/semantic/input-table-owner/`.
+
+### Reimu's object update uses the real object and fighter
+
+`ReimuObject::update_slot_28` (`0x00496540`) now uses the concrete object,
+its parent, and `Reimu *owner_character`. The object and staging views are
+removed, as are seven link bindings. Action 902 writes the two rectangles
+through Reimu's checked members at `+0x7A8..+0x7C4`. The duration check in
+action 817 reads `skill_levels[9]`: the target loads a signed byte at
+`+0x60D`, with the skill table starting at `+0x604`.
+
+The comparison still verifies the whole 47,008-byte envelope, including
+6,282 remote bytes, 22 tables with 164 destinations, and 209 index bytes.
+All 43 owners in the case audit agree. The eight calls to the fighter's
+spawn helper at `0x00465190` keep their word-slot view: the typed calls
+swap the x87 loads at `0x0049C3A7` in action 869. A plain shared retire label
+also moved the 801/811 tail, so the existing barrier remains there.
+
+Only the Reimu production object was recompiled. Of 6,804 native bodies,
+18 changed: `replace_secondary_animation`, its initializer, Reimu's update,
+and 15 other direct callers. Removing the call alias let VC8 specialize the
+private argument transport and propagate the callers' constant blend mode
+`2`. The native links, PI and vtable audits passed. Reimu vs. Marisa
+matched all 10,939 frames in the original trace, with eight additional
+samples in the rebuilt run. The live Reimu object vtable pointed to the
+new method; the samples covered ten object actions, including 801 but
+not 869. Evidence is under `build/semantic/reimu-object-owner/`.
