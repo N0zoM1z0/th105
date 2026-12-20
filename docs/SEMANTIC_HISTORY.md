@@ -4871,3 +4871,16 @@ previous public map. All 73 projection slots still reach the same methods
 and all normalized bodies matched. Original and native replay agreed on
 five cases, including the disabled gate, empty renderer list, topmost
 selection and both tints; the projected vertices matched before final draw.
+
+### Function signatures no longer name the retired layout views
+
+The remaining 212 implemented signatures that named a `*View` receiver
+now follow the real source declarations and the VC8 symbols selected by
+accepted comparisons. This also corrects nominal returns and parameter
+types: `AttackObject::select_sequence` takes a `short` and returns `void`,
+round reset is a void virtual, and the shared object-list walkers take
+member-function pointers. The latter name the source templates rather
+than claiming the code-folded body is exclusive to Reimu. For the encoded
+file loader, the ledger still records the private target calling convention
+separately from its ordinary `FileBufferContext` source signature.
+Only signature cells changed; address mappings and exact evidence are unchanged.

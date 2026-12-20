@@ -71,9 +71,11 @@ and signed page fields. The CSV parser writes the real opponent `MatchSetup::Sid
 replay setup uses the page count as its slot count. The real battle manager
 now owns the named world render sequence. The stage-projection gate,
 vertical offset and background transform now have separate names; their
-virtual slots were checked in the native image. Next, review the
-implemented signatures that still name retired `*View` receivers against
-the exact-unit COFF symbols and actual source declarations.
+virtual slots were checked in the native image. Implemented signatures
+now refer to real source receivers rather than retired `*View` types.
+Continue checking other legacy signatures against the source and accepted
+symbols. Next, fold the command-gate lookups at `Character+0x160` onto the
+real action tree without changing their checked iterator access.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 
