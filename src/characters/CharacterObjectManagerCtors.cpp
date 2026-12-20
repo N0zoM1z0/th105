@@ -22,13 +22,15 @@ class Tenshi;
 template <typename FighterType, typename ObjectType>
 CharacterObjectManager<FighterType, ObjectType>::CharacterObjectManager(
     FighterType *owner)
-    : TObjectManagerBase<ObjectType, CharacterObject>(), owner_64(owner)
+    : TObjectManagerBase<ObjectType, CharacterObject>(), owner_fighter(owner)
 {
     this->preallocate_object_pool(256);
 }
 
-typedef char CharacterObjectManagerAlice_size_must_be_0x68[
-    sizeof(CharacterObjectManager<Alice, AliceObject>) == 0x68 ? 1 : -1];
+typedef CharacterObjectManager<Alice, AliceObject> AliceObjectManagerLayout;
+typedef char AliceObjectManagerLayout_check[
+    sizeof(AliceObjectManagerLayout) == 0x68 &&
+    offsetof(AliceObjectManagerLayout, owner_fighter) == 0x64 ? 1 : -1];
 
 #define TH105_INSTANTIATE_CHARACTER_OBJECT_MANAGER_CTOR(FighterName) \
     template CharacterObjectManager<FighterName, FighterName##Object>:: \

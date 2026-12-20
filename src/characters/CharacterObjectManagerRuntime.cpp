@@ -42,7 +42,7 @@ void CharacterObjectManager<FighterType, ObjectType>::invoke_slot_40_each()
 template <typename FighterType, typename ObjectType>
 void CharacterObjectManager<FighterType, ObjectType>::update_objects()
 {
-    if (owner_64->attack_state.opponent->time_stop == 0)
+    if (owner_fighter->attack_state.opponent->time_stop == 0)
         this->update_and_prune(&CharacterObject::update_for_manager);
 }
 

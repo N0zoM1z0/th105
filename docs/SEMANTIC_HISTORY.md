@@ -4992,3 +4992,20 @@ replaces the old fighter in each matching object's opponent field; it
 never touches the parent link. The other folded manager entries now use
 the real template receiver and `std::list<CharacterObject *> &` return
 where applicable. Source was unchanged, and the 14-body unit still matched.
+
+### A character object manager borrows its owning fighter
+
+The manager constructor (`0x00493750` for Reimu) stores its fighter at
+`+0x64`. Spawn (`0x004938D0`) copies this fighter, its texture handles,
+and its action tree into the pooled object. The separate `related`
+argument supplies the object’s attack attribution and opponent. The
+manager-wide update (`0x0058BF30`) checks time stop on the owning
+fighter’s opponent, not the spawned object’s related fighter. The spawn
+signatures now name these real types for all fifteen specializations.
+
+Four units replayed 45 accepted bodies. The constructor object also
+matched its implicit lifetimes, fifteen constructor unwind regions (690
+code and 780 metadata bytes), and the shared destructor cleanup and
+adjustor thunks. Both native links passed. All 165 manager vtable slots
+and the affected call/jump edges agreed. Original and native emulation
+matched four spawn bindings and four manager update gates.

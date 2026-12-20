@@ -14,7 +14,7 @@ CharacterObject *CharacterObjectManager<FighterType, ObjectType>::spawn_object(
 {
     ObjectType *object = this->acquire_and_link_object();
 
-    FighterType *owner = owner_64;
+    FighterType *owner = owner_fighter;
     object->owner_character = owner;
     object->attack_state.owner_fighter = owner;
     object->texture_handles = owner->texture_handles;

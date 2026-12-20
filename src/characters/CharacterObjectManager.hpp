@@ -44,5 +44,7 @@ public:
     virtual void replace_opponent_each(th105::Character *old_opponent, th105::Character *new_opponent);
     virtual std::list<CharacterObject *> &objects();
 
-    FighterType *owner_64;
+    // Borrowed from the fighter that owns this manager. Spawn attribution
+    // can use a different fighter passed as related.
+    FighterType *owner_fighter;
 };
