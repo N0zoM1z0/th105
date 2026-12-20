@@ -5,8 +5,6 @@
 #include "ui/profile/ProfileMenu.hpp"
 
 namespace th105 {
-extern unsigned g_spell_texture_upload_state;
-extern unsigned g_spell_texture_load_state;
 
 void CProfileDeckEdit::render()
 {
@@ -31,7 +29,7 @@ void CProfileDeckEdit::render()
             if (pending != 0) {
                 sprite.set_texture(
                     resources.find_local_then_common_spell_record(count->first)->card_texture_handle,
-                    0, 0, g_spell_texture_load_state, g_spell_texture_upload_state);
+                    0, 0, g_spell_card_image_width, g_spell_card_image_height);
                 sprite.scale_x = 0.5f;
                 sprite.scale_y = 0.5f;
             }
@@ -40,8 +38,8 @@ void CProfileDeckEdit::render()
                 continue;
         }
         float x = static_cast<float>(static_cast<float>(drawn % 10) *
-            static_cast<float>((g_spell_texture_load_state >> 1) + 4) + grid_x);
-        float y = static_cast<float>(static_cast<float>((g_spell_texture_upload_state >> 1) + 6) *
+            static_cast<float>((g_spell_card_image_width >> 1) + 4) + grid_x);
+        float y = static_cast<float>(static_cast<float>((g_spell_card_image_height >> 1) + 6) *
             (drawn / 10) + grid_y + 128.0 + 2.0);
         if (drawn >= 33) {
             unsigned color = (static_cast<unsigned>(39 - drawn) * 0x28000000u) | 0x00FFFFFFu;

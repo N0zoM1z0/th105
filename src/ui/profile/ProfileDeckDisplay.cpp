@@ -9,9 +9,6 @@
 #include "ProfileUiFont.hpp"
 
 namespace th105 {
-extern unsigned g_spell_texture_load_state;
-extern unsigned g_spell_texture_upload_state;
-
 
 // Shows a card's picture, text and category marks; a null card clears them.
 void CProfileDeckEdit::show_record(SpellCardRecord *record)
@@ -34,8 +31,8 @@ void CProfileDeckEdit::show_record(SpellCardRecord *record)
             record->card_texture_handle,
             0,
             0,
-            g_spell_texture_load_state,
-            g_spell_texture_upload_state,
+            g_spell_card_image_width,
+            g_spell_card_image_height,
             -5,
             -5);
     }

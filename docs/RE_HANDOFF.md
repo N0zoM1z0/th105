@@ -27,12 +27,13 @@ retired; both production and the exact unit use
 
 ## Where to pick up
 
-The deck editor's filter pages are separate from the CSV record kinds.
-The deck renderer and HUD now name the card-name atlas, but the two global
-card-image dimensions still say `load_state` and `upload_state`. Check the
-loader's out arguments and all downstream sprite consumers before naming
-them. The signed word at `SpellCardRecord+0x1E` means different things for
-skills, spells and health entries; don't name it from a single consumer.
+The deck editor now names its filter pages, card-image dimensions and
+card-name atlas. The real font makes the old `SpellTexturePool` /
+`CompositeTextureUploadState` scaffold a retirement candidate. It is not in
+the game link, but `CompositeTextGlyph.cpp` still emits three checked SDK
+string witnesses; preserve that instantiation and replay its origin rule.
+For story cards, follow `SpellCardRecord+0x3C` through `Character+0x650`
+into the countdown at `+0x64C` and the HUD.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

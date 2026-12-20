@@ -4138,3 +4138,25 @@ The record now names those three fields without changing its layout.
 All six reader/writer units matched. The two parsers, deck renderer, story
 name selector and result list also matched their complete cleanup and unwind
 regions. The filtered parser's generated tree helpers stayed exact.
+
+### Spell card images share dimensions, not loader state
+
+Both spell CSV parsers pass `0x006FA6C4` for the width output of `load_texture`
+and `0x006FA6C0` for height. The deck editor uses them both as sprite extents
+and, halved, as the X/Y strides of its card grid. The hand builder uses them
+for the card sprite too. All three now use the shared dimension declarations.
+
+The atlas does not use another upload-state object. The reload at `0x00434AC0`
+configures the same `TextFontOwner194` at `0x006FA6E0` that the parsers pass
+to text texture creation. Startup `0x006BE930` constructs it and registers
+cleanup at `0x006BEF00`. The real font has one declaration and one relocation
+entry; the obsolete upload-state spelling is gone.
+
+Seven affected exact units passed (ten authored functions), including parser,
+renderer and hand-builder cleanup regions and the filtered parser's generated
+helpers. Other include-only units do not reference the replaced declarations.
+Both native links passed. All 6,801 normalized bodies matched the prior link;
+the three renamed globals retained their code references and the font kept its
+CRT initializer slot. In Wine, the original and rebuilt Reimu deck editors
+matched the filter labels, selected art and description, and the interiors of
+the 20 deck cards on all five pages. Evidence: `build/semantic/spell-card-image-smoke/`.

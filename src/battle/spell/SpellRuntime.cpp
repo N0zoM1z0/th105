@@ -112,9 +112,6 @@ unsigned char Character::consume_spell_sequence_entry()
     return 0;
 }
 
-extern unsigned g_spell_texture_load_state;
-extern unsigned g_spell_texture_upload_state;
-
 void Character::prepare_next_spell_sequence_entry()
 {
     if (static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&hand)->size()) >= hand_size ||
@@ -132,7 +129,7 @@ void Character::prepare_next_spell_sequence_entry()
     if(record->card_texture_handle)
         sequence_record.sprite_04.set_texture(
             record->card_texture_handle,0,0,
-            g_spell_texture_load_state,g_spell_texture_upload_state);
+            g_spell_card_image_width,g_spell_card_image_height);
     reinterpret_cast<std::deque<FighterSequenceSlot> *>(
         &hand)->push_back(sequence_record);
     hand_count=static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&hand)->size());

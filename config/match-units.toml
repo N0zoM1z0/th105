@@ -11272,7 +11272,6 @@ dir32_targets = [
   "_profile_ui_effect_label=_profile_ui_effect_label",
   "?g_common_spell_extra_handle@th105@@3UDesignTextureHandle@1@A=?g_common_spell_extra_handle@th105@@3UDesignTextureHandle@1@A",
   "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
-  "?g_spell_composite_upload_state@th105@@3UTextFontOwner194@1@A=?g_spell_composite_upload_state@th105@@3UCompositeTextureUploadState@1@A",
   "?g_common_spell_tree@th105@@3V?$map@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@@std@@A=?g_common_spell_tree@th105@@3USpellTree@1@A",
   "?g_common_spell_image_handles@th105@@3V?$deque@IV?$allocator@I@std@@@std@@A=?g_common_spell_image_handles@th105@@3V?$deque@IV?$allocator@I@std@@@std@@A",
   "_common_spell_csv_path=_common_spell_csv_path",
@@ -25859,8 +25858,6 @@ dir32_targets = [
  "__ehhandler$?prepare_next_spell_sequence_entry@Character@th105@@QAEXXZ=_sequence_prepare_eh",
  "___security_cookie=___security_cookie",
  "??_7CSprite@@6B@=_select_sprite_vtable_anchor",
- "?g_spell_texture_load_state@th105@@3IA=?g_spell_texture_load_state@th105@@3IA",
- "?g_spell_texture_upload_state@th105@@3IA=?g_spell_texture_upload_state@th105@@3IA",
 ]
 
 [units.exact-first-battle-manager-pre-reset]

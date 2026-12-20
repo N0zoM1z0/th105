@@ -8,9 +8,6 @@ extern template __declspec(noinline) std::string &std::string::assign(const char
 namespace th105 {
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
-extern unsigned g_spell_texture_load_state;
-extern unsigned g_spell_texture_upload_state;
-extern TextFontOwner194 g_spell_composite_upload_state;
 
 void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
     const char *character_name,
@@ -42,8 +39,8 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
 
             unsigned card_handle;
             handles->push_back(*g_title_resource_manager.load_texture(
-                &card_handle, card_path, &g_spell_texture_load_state,
-                &g_spell_texture_upload_state));
+                &card_handle, card_path, &g_spell_card_image_width,
+                &g_spell_card_image_height));
             parsed.card_texture_handle = handles->back();
             atlas_text.append(parsed.name + "<br>");
             parsed.name_atlas_y = SPELL_NAME_ROW_HEIGHT * names_in_batch++;
@@ -53,7 +50,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
             if (names_in_batch == SPELL_NAMES_PER_ATLAS || !has_next_row) {
                 TextureHandleResult atlas_texture =
                     g_title_resource_manager.create_text_texture(
-                        atlas_text.c_str(), &g_spell_composite_upload_state,
+                        atlas_text.c_str(), &g_spell_name_atlas_font,
                         0x200, 0x100, 0, 0);
                 handles->push_back(atlas_texture.value);
 

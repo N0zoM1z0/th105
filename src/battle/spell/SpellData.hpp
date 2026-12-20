@@ -189,4 +189,10 @@ extern SpellRecordMap g_common_spell_tree;
 extern SpellTextureHandles g_common_spell_image_handles;
 extern DesignTextureHandle g_common_spell_extra_handle;
 
+// Both CSV loaders write these dimensions when they load a card image.
+extern unsigned g_spell_card_image_width;
+extern unsigned g_spell_card_image_height;
+struct TextFontOwner194;
+extern TextFontOwner194 g_spell_name_atlas_font;
+
 } // namespace th105

@@ -6,7 +6,6 @@ namespace th105 {
 
 ProfileDeckRefreshFacade g_bootstrap_deck_refresh;
 
-extern TextFontOwner194 g_spell_composite_upload_state;
 extern "C" const char profile_ui_effect_label[];
 extern "C" const char common_spell_bar_path[];
 extern "C" const char common_spell_name[];
@@ -40,7 +39,7 @@ unsigned char ProfileDeckRefreshFacade::reload_common_resources(
     config.set_spacing(0, 2);
     config.outline = 1;
 
-    g_spell_composite_upload_state.configure(&config);
+    g_spell_name_atlas_font.configure(&config);
     parse_spell_csv_and_build_card_resources(common_spell_name, common_spell_csv_path,
         &g_common_spell_image_handles, &g_common_spell_tree);
     return 1;
