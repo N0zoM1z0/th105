@@ -15,7 +15,7 @@ extern "C" const char scenario_story_suffix[] = "/story.csv";
 
 
 
-void BattlePhaseBlock::advance_scenario_script_page_458d10()
+void BattlePhaseBlock::load_next_story_page()
 {
     char path[260];
     wsprintfA(path, scenario_page_path_format, character_name.c_str(), page_index);
@@ -24,19 +24,19 @@ void BattlePhaseBlock::advance_scenario_script_page_458d10()
     ++page_index;
 }
 
-void BattlePhaseBlock::initialize_character_story_script_458f10(
-    int character_key, void *selected_input, int selected_column)
+void BattlePhaseBlock::initialize_story(
+    int character_key, CInputManager *selected_input, int selected_difficulty)
 {
     const char *name = character_key_to_name(character_key);
     character_name.assign(name, strlen(name));
-    selected_input_58c = selected_input;
-    selected_column_590 = selected_column;
+    input_manager = selected_input;
+    difficulty = selected_difficulty;
     page_index = 0;
 
     std::string full_path = scenario_csv_prefix + character_name + scenario_story_suffix;
     reader.load(full_path.c_str());
     page_count = static_cast<signed char>(reader.next_int());
     reader.advance_row();
-    script.configure(static_cast<CInputManager *>(selected_input_58c));
+    script.configure(input_manager);
 }
 }

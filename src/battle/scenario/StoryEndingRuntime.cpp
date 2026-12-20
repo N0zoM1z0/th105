@@ -14,7 +14,7 @@ void BattlePhaseBlock::load_story_ending_page()
     get_score_data()->record_story_event(
         resolve_scenario_event_name(
             std::string(character_name, 0, static_cast<unsigned int>(-1))),
-        selected_column_590);
+        difficulty);
 
     char path[260];
     wsprintfA(path, scenario_ending_path_format, character_name.c_str());

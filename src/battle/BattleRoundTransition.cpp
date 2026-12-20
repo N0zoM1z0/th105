@@ -62,8 +62,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
     case 4:
         if (fighters[0]->lost_match == 0 &&
             g_battle_phase_block != 0 &&
-            *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x594) <
-                *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x595)) {
+            g_battle_phase_block->page_index < g_battle_phase_block->page_count) {
             start_async_engine_scene_load(4);
         }
         info_manager->publish_transition_effect(17);

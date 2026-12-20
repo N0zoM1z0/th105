@@ -32,7 +32,7 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
 
 inline signed char current_phase_setup_slot()
 {
-    return *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x594);
+    return g_battle_phase_block->page_index;
 }
 
 void CBattleManagerStory::prepare_match_roster()
@@ -67,7 +67,7 @@ void CBattleManagerStory::prepare_match_roster()
     pending = 0;
     fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
     info_manager->bind_story_opponent();
-    g_battle_phase_block->advance_scenario_script_page_458d10();
+    g_battle_phase_block->load_next_story_page();
     enter_battle_phase(0);
 }
 
@@ -86,19 +86,18 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 
     info_manager = static_cast<CInfoManagerStory *>(g_info_manager);
     if (g_battle_phase_block != 0) {
-        g_battle_phase_block->initialize_character_story_script_458f10(
+        g_battle_phase_block->initialize_story(
             setup->sides[0].character_key_00,
             get_selected_input(0),
             setup->difficulty);
-        g_battle_phase_block->parse_scenario_event_row_4591d0(
+        g_battle_phase_block->read_opponent_row(
             &setup->sides[1]);
     }
 
     if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-        signed char character_key = *(
-            reinterpret_cast<signed char *>(g_battle_phase_block) + 0x595);
+        signed char slot_count = g_battle_phase_block->page_count;
         get_player2_input()->reset_slots(
-            character_key, static_cast<int>(get_game_mode()));
+            slot_count, static_cast<int>(get_game_mode()));
         get_player2_input()->save_setup_slot(0, setup);
     }
 
@@ -112,7 +111,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     initialize_fighter_pair();
 
     if (g_battle_phase_block != 0) {
-        g_battle_phase_block->advance_scenario_script_page_458d10();
+        g_battle_phase_block->load_next_story_page();
     } else {
         if (setup->sides[0].character_key_00 == 6) {
             setup->stage = 16;

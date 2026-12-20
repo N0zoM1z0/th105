@@ -4811,3 +4811,23 @@ thunks resolve to the same entries; the normalized bodies matched. In Wine,
 the pinned original and rebuilt game loaded the same 91-command Marisa
 story page and agreed on player and opponent position, action, health,
 spirit, weather and hand count at both dialogue checkpoints.
+
+### Story setup uses the typed phase block and match side
+
+`BattlePhaseBlock::initialize_story` (`0x0045A4E0`) borrows the selected
+`CInputManager` at `+0x58C`, configures the interpreter with it and keeps
+match difficulty at `+0x590`. `read_opponent_row` (`0x0045A7A0`) writes a
+`MatchSetup::Side`: the row identifies the opponent, difficulty selects one
+of four deck columns, and the final column supplies the round transition
+code. `load_next_story_page` (`0x0045A2E0`) consumes the signed page index
+then increments it. The signed page count is also the replay slot count.
+Roster setup and round transition now read those members directly.
+
+Keep the typed `current_phase_setup_slot()` helper in the two replay
+branches of `0x00470A60`. Passing the field directly let VC8 move the load
+past `get_match_setup()` and eliminate the target's temporary stack slot.
+Six affected units matched eleven functions, including the full 632-byte
+round transition and 309 remote EH bytes. Both native links passed; the
+relocatable PE changed only its timestamp. Wine confirmed the same story
+page, input-manager identity, difficulty, opponent deck and six replay slots
+in the original and rebuilt game at two Marisa dialogue waits.

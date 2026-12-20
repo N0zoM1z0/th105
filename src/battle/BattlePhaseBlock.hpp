@@ -1,5 +1,6 @@
 #pragma once
 
+#include "battle/GameMode.hpp"
 #include "battle/scenario/ScenarioData.hpp"
 #include "assets/CsvContext.hpp"
 #include <string>
@@ -12,10 +13,10 @@ struct BattlePhaseBlock {
 
     signed char run_scenario_step();
     void render_scenario();
-    void advance_scenario_script_page_458d10();
-    void initialize_character_story_script_458f10(
-        int character_key, void *selected_input, int match_identifier);
-    void parse_scenario_event_row_4591d0(void *destination);
+    void load_next_story_page();
+    void initialize_story(
+        int character_key, CInputManager *selected_input, int selected_difficulty);
+    void read_opponent_row(MatchSetup::Side *destination);
     void load_story_ending_page();
     // 0x0045A360: the next outcome code of the story's current stage.
     int consume_transition_code();
@@ -32,8 +33,8 @@ struct BattlePhaseBlock {
     std::string secondary_name;
     CsvContext reader;
     CScenarioData script;
-    void *selected_input_58c;
-    int selected_column_590;
+    CInputManager *input_manager; // Borrowed from the active input selection.
+    int difficulty;
     signed char page_index;
     // The number of stages, the first value of the character's story.csv.
     signed char page_count;
@@ -46,7 +47,10 @@ typedef char BattlePhaseBlockSize[sizeof(BattlePhaseBlock) == 0x5b0 ? 1 : -1];
 typedef char BattlePhaseBlockOffsets[
     offsetof(BattlePhaseBlock, reader) == 0x38 &&
     offsetof(BattlePhaseBlock, script) == 0x68 &&
-    offsetof(BattlePhaseBlock, selected_column_590) == 0x590 &&
+    offsetof(BattlePhaseBlock, input_manager) == 0x58c &&
+    offsetof(BattlePhaseBlock, difficulty) == 0x590 &&
+    offsetof(BattlePhaseBlock, page_index) == 0x594 &&
+    offsetof(BattlePhaseBlock, page_count) == 0x595 &&
     offsetof(BattlePhaseBlock, saved_transition_codes) == 0x598 &&
     offsetof(BattlePhaseBlock, transition_codes) == 0x5a4 ? 1 : -1];
 

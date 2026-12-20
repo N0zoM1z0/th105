@@ -1,5 +1,4 @@
 #include "battle/BattlePhaseBlock.hpp"
-#include "battle/GameMode.hpp"
 
 // Keep the same checked-deque calls used by the target's Side payload.
 template __declspec(noinline) void std::deque<short>::clear();
@@ -9,9 +8,9 @@ namespace th105 {
 
 int __cdecl resolve_scenario_event_name(std::string value);
 
-void BattlePhaseBlock::parse_scenario_event_row_4591d0(void *destination)
+void BattlePhaseBlock::read_opponent_row(MatchSetup::Side *destination)
 {
-    MatchSetup::Side &output = *static_cast<MatchSetup::Side *>(destination);
+    MatchSetup::Side &output = *destination;
     reader.next_int();
     std::string event_name;
     reader.next_string(event_name);
@@ -30,7 +29,7 @@ void BattlePhaseBlock::parse_scenario_event_row_4591d0(void *destination)
             {
                 int selected = 0;
                 for (int column = 0; column < 4; ++column) {
-                    if (column == selected_column_590)
+                    if (column == difficulty)
                         selected = reader.next_int();
                     else
                         reader.next_int();

@@ -1113,15 +1113,15 @@ rel32_targets = [
   "get_player2_input=0x0043B060",
   "ReplayStorage_load_setup_slot=0x0042BAF0",
   "get_selected_input=0x0043B010",
-  "BattlePhaseBlock_initialize_character_story_script_458f10=0x0045A4E0",
-  "BattlePhaseBlock_parse_scenario_event_row_4591d0=0x0045A7A0",
+  "BattlePhaseBlock_initialize_story=0x0045A4E0",
+  "BattlePhaseBlock_read_opponent_row=0x0045A7A0",
   "ReplayStorage_reset_slots=0x0042C4D0",
   "ReplayStorage_save_setup_slot=0x0042B9B0",
   "mt19937_seed_u32=0x00406670",
   "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
   "?initialize_slot@FighterPhaseContext@th105@@QAEXIPAUSide@MatchSetup@2@_N@Z=0x00465130",
   "CBattleManagerBase_initialize_fighter_pair=0x0046AE70",
-  "BattlePhaseBlock_advance_scenario_script_page_458d10=0x0045A2E0",
+  "BattlePhaseBlock_load_next_story_page=0x0045A2E0",
   "get_stage_for_character=0x0043C0B0",
   "get_bgm_for_character=0x0043C100",
   "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
@@ -1158,7 +1158,7 @@ rel32_targets = [
   "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
   "?track_positions@BattleCamera@th105@@QAEXPAM000@Z=0x00426B90",
   "?bind_story_opponent@CInfoManagerStory@th105@@QAEXXZ=0x00471EC0",
-  "BattlePhaseBlock_advance_scenario_script_page_458d10=0x0045A2E0",
+  "BattlePhaseBlock_load_next_story_page=0x0045A2E0",
 ]
 dir32_targets = [
   "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
@@ -11326,7 +11326,7 @@ address = "0x00434CE0"
 symbol_base = "?initialize_story_slot_two@th105@@YAXXZ"
 rel32_targets = [
   "get_match_setup=0x0043AC50",
-  "BattlePhaseBlock_parse_scenario_event_row_4591d0=0x0045A7A0",
+  "BattlePhaseBlock_read_opponent_row=0x0045A7A0",
   "?initialize_slot@FighterPhaseContext@th105@@QAEXIPAUSide@MatchSetup@2@_N@Z=0x00465130",
 ]
 dir32_targets = [
@@ -12202,7 +12202,7 @@ notes = "Current BattlePhaseBlock Story-script runtime. Exact setup callers own 
 
 [[units.cross-v106a-story-script-runtime.functions]]
 address = "0x0045A2E0"
-symbol_base = "?advance_scenario_script_page_458d10@BattlePhaseBlock@th105@@QAEXXZ"
+symbol_base = "?load_next_story_page@BattlePhaseBlock@th105@@QAEXXZ"
 rel32_targets = [
   "?load_story_page@CScenarioData@th105@@QAE_NPBD@Z=0x004583E0",
   "?advance_until_ready@CScenarioData@th105@@QAECXZ=0x00454F10",
@@ -12216,7 +12216,7 @@ dir32_targets = [
 
 [[units.cross-v106a-story-script-runtime.functions]]
 address = "0x0045A4E0"
-symbol_base = "?initialize_character_story_script_458f10@BattlePhaseBlock@th105@@QAEXHPAXH@Z"
+symbol_base = "?initialize_story@BattlePhaseBlock@th105@@QAEXHPAVCInputManager@@H@Z"
 rel32_targets = [
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
@@ -12229,7 +12229,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?initialize_character_story_script_458f10@BattlePhaseBlock@th105@@QAEXHPAXH@Z=__ehhandler$?initialize_character_story_script_458f10@BattlePhaseBlock@th105@@QAEXHPAXH@Z",
+  "__ehhandler$?initialize_story@BattlePhaseBlock@th105@@QAEXHPAVCInputManager@@H@Z=__ehhandler$?initialize_story@BattlePhaseBlock@th105@@QAEXHPAVCInputManager@@H@Z",
   "___security_cookie=___security_cookie",
   "_scenario_csv_prefix=_scenario_csv_prefix",
   "_scenario_story_suffix=_scenario_story_suffix",
@@ -33007,7 +33007,7 @@ notes = "Exact 543-byte scenario event parser callable at 0x0045A7A0. The select
 
 [[units.exact-first-scenario-event-parser.functions]]
 address = "0x0045A7A0"
-symbol_base = "?parse_scenario_event_row_4591d0@BattlePhaseBlock@th105@@QAEXPAX@Z"
+symbol_base = "?read_opponent_row@BattlePhaseBlock@th105@@QAEXPAUSide@MatchSetup@2@@Z"
 rel32_targets = [
  "?next_int@CsvContext@th105@@QAEHXZ=0x0040F480",
  "?next_string@CsvContext@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0040F580",
@@ -33025,7 +33025,7 @@ rel32_targets = [
  "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
- "__ehhandler$?parse_scenario_event_row_4591d0@BattlePhaseBlock@th105@@QAEXPAX@Z=_scenario_event_parser_eh",
+ "__ehhandler$?read_opponent_row@BattlePhaseBlock@th105@@QAEXPAUSide@MatchSetup@2@@Z=_scenario_event_parser_eh",
  "___security_cookie=___security_cookie",
 ]
 

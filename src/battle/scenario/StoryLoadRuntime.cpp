@@ -16,7 +16,7 @@ void __cdecl initialize_story_slot_two()
 {
     MatchSetup::Side *side = &get_match_setup()->sides[1];
     if (g_battle_phase_block != 0)
-        g_battle_phase_block->parse_scenario_event_row_4591d0(side);
+        g_battle_phase_block->read_opponent_row(side);
     g_fighter_phase_context->initialize_slot(2, side, false);
 }
 

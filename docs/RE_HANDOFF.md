@@ -66,10 +66,11 @@ opaque receiver spellings, but that is not proof of the full milestone.
 Opponent replacement now calls the real object-manager slot before it
 publishes the new fighter pointer. The base fighter reset now implements
 its real virtual directly; the extended reset calls it by qualification.
-Next, type the story phase block's borrowed input manager and the CSV
-parser's destination, then use its existing `page_index` and `page_count`
-in roster setup and round transition. `page_count` supplies the replay slot
-count, not a character key.
+Story setup now uses the phase block's borrowed input manager, difficulty,
+and signed page fields. The CSV parser writes the real opponent `MatchSetup::Side`;
+replay setup uses the page count as its slot count. Next, replace
+`SharedBattlePhaseController` with the real battle manager receiver and name
+the fighter render passes from the ordered calls in that function.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 
