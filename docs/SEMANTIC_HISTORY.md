@@ -4600,3 +4600,13 @@ A recording DirectSound device saw the same descriptors, interface
 queries and temporary release, and deferred 3D distance in the original
 and native build. Both native links passed; the relocatable PE differed
 only in its COFF timestamp.
+
+### Script command signatures record the actual specializations
+
+The scenario command runtime's mapping now distinguishes each parser's
+concrete `TCommand` receiver from the corresponding `CScript::CCommandFactory`
+receiver. Parsers take a writable argument string; factories return
+`CCommandBase *` even though they allocate a specific command class. The
+string-pair destructor names its specialization too. The signatures come
+from the accepted `cross-v106a-script-command-runtime` symbols and their
+source declarations; no executable input changed.
