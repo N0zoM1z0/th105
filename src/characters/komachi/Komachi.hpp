@@ -47,7 +47,6 @@ public:
     __forceinline void primary825();
     __forceinline void publish822();
     __forceinline void recovery_jump(float vx);
-    __forceinline void reset_action_scratch();
     __forceinline void ring817();
     __forceinline void ring817_at(float *p,int xoff);
     __forceinline void shot811(float mode,float extra);

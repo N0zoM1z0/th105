@@ -229,11 +229,6 @@ __forceinline bool Patchouli::entry(short seq)
         return !sequence_time && !frame_timer && !frame_index && sequence_index==seq;
     }
 
-__forceinline void Patchouli::reset_action_scratch()
-{
-        reinterpret_cast<PatchouliActionScratch *>(reinterpret_cast<unsigned char *>(this)+4)->reset();
-    }
-
 __forceinline void Patchouli::orbit900(float *p,float &angle)
 {
         spawn_owned_object_via_manager(900,lookup_orientation_cosine_quantized_abs(-angle)*150.0*facing+position_x,
@@ -630,7 +625,7 @@ case 214: {
     }
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         position_y=stage_surface_height_at_x(this);velocity_y=0.0f;acceleration_y=0.0f;
-        if(sequence_index<9){reset_action_scratch();set_action(215);}
+        if(sequence_index<9){reset_transform();set_action(215);}
         else {set_action(10);zero_velocity_acceleration();}
     }
     return;

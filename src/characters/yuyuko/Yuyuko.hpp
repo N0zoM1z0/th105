@@ -39,7 +39,6 @@ public:
     __forceinline th105::Character * peer();
     __forceinline void petal826(int xoff,double height);
     __forceinline void release_flight(int sequence);
-    __forceinline void reset_action_scratch();
     __forceinline void ring820(float mode);
     __forceinline void ring_spell(int object,bool growing);
     __forceinline void shot811(float angle);

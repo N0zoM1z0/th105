@@ -44,7 +44,6 @@ public:
     __forceinline void idle_motion();
     __forceinline void pair_821();
     __forceinline void recover_air_sequence();
-    __forceinline void reset_action_scratch();
     __forceinline void ring_801(double height);
     __forceinline void spell_flash(int xoff,double yoff,int outcome);
 };

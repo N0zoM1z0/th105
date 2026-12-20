@@ -56,8 +56,10 @@ compile log, and link log in `build/game-link/application/`. See
 
   The [replay control-word batch](SEMANTIC_HISTORY.md#replay-control-words-separate-fighter-input-from-menu-keys)
   names the fighter-input mask and offline menu bits and uses the real session
-  and filename owners. The remaining fighter transform call views are another
-  bounded cleanup: callers use the `AnimationObjectBase` subobject at `+4`.
+  and filename owners. The [fighter transform calls](SEMANTIC_HISTORY.md#fighter-actions-call-their-real-animation-base)
+  now use `AnimationObjectBase` at `+4`. Next, reconcile `GameMode` names
+  with the title callers and match setup: modes 4, 5 and 6 enter the host,
+  client and spectator paths; they are distinct from session options 0–2.
 
   Open, roughly in order of reach:
   - **Object spawn calls:** Aya's object update now uses the shared spawn

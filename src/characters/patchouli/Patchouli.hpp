@@ -43,7 +43,6 @@ public:
     __forceinline void pair801_emit(int bound,double center,int xoff,double height);
     __forceinline void pair801_tick(int xoff,double height);
     __forceinline void release_flight(int sequence);
-    __forceinline void reset_action_scratch();
     __forceinline void ring820_ground(float *p,int xoff);
     __forceinline void ring820_surface(float *p);
     __forceinline void spawn_offset(int object,int xoff,double yoff,float *p,int count);

@@ -25,9 +25,4 @@ float __cdecl sqrt_float_value(float value);
 int __cdecl selector_random_roll(int limit);
 extern int g_battle_difficulty;
 
-// The original reset receiver is the sprite subobject at fighter+4.
-struct ReimuRecoverySpriteView {
-    void reset_transform();
-};
-
 } // namespace th105

@@ -37,7 +37,6 @@ public:
     __forceinline void orbit852(float *p);
     __forceinline void orbit900(float *p);
     __forceinline bool peer_in_cone();
-    __forceinline void reset_action_scratch();
     __forceinline void spawn_at_peer(int object, float *p);
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1);
     __forceinline void spell_flash(int xoff, double height, int window);

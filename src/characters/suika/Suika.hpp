@@ -37,7 +37,6 @@ public:
     __forceinline void orbit_particle930();
     __forceinline void pose_grab_peer(float rotation, int xoff, double height);
     __forceinline void release_fragments811();
-    __forceinline void reset_action_scratch();
     __forceinline void shot808_burst(bool air, bool phase);
     __forceinline void shot_particle930();
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1);

@@ -79,11 +79,6 @@ __forceinline Character * Yuyuko::owner()
 __forceinline int Yuyuko::signed_facing()
 { return facing; }
 
-__forceinline void Yuyuko::reset_action_scratch()
-{
-        reinterpret_cast<YuyukoActionScratch *>(reinterpret_cast<unsigned char *>(this)+4)->reset();
-    }
-
 __forceinline void Yuyuko::decelerate(double amount,bool clear)
 {
         velocity_x=static_cast<float>(velocity_x-amount);
@@ -598,7 +593,7 @@ case 214: {
     }
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         position_y=stage_surface_height_at_x(this);velocity_y=0.0f;acceleration_y=0.0f;
-        if(sequence_index<9){reset_action_scratch();set_action(215);}
+        if(sequence_index<9){reset_transform();set_action(215);}
         else {set_action(10);zero_velocity_acceleration();}
     }
     return;

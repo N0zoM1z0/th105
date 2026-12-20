@@ -13,11 +13,6 @@ __forceinline bool Suika::entry(short seq)
         return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
     }
 
-__forceinline void Suika::reset_action_scratch()
-{
-        reinterpret_cast<SuikaActionScratch *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
-    }
-
 __forceinline void Suika::dash_dust(bool reverse)
 {
         emit_effect(124,
@@ -280,7 +275,7 @@ __forceinline void Suika::giant_ring920(int object, float *p, float count, doubl
 
 __forceinline void Suika::update_oriented_velocity()
 {
-        reinterpret_cast<SuikaActionScratch *>(reinterpret_cast<unsigned char *>(this) + 4)->oriented_components(work_float_2, work_float_1);
+        set_velocity_polar(work_float_2, work_float_1);
     }
 
 void Suika::update_slot_28() {
@@ -444,7 +439,7 @@ case 214: {
         // Native duplicates this gate without an intervening write/call.
         if((!input_d && work_short_3>10) || spirit<=0){
             if((!input_d && work_short_3>10) || spirit<=0){
-                reset_action_scratch();
+                reset_transform();
                 if(sequence_index==1 || sequence_index==2){
                     if(facing==1){
                         if(position_x>attack_state.opponent->position_x){facing=-1;velocity_x=-velocity_x;select_sequence(6);}
@@ -468,7 +463,7 @@ case 214: {
     }
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){
         position_y=stage_surface_height_at_x(this);velocity_y=0.0f;
-        if(sequence_index<5){reset_action_scratch();set_action(215);return;}
+        if(sequence_index<5){reset_transform();set_action(215);return;}
         set_action(10);zero_velocity_acceleration();return;
     }
     return;

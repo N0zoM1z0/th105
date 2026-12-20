@@ -7,9 +7,6 @@ using namespace th105;
 
 namespace th105 {
     extern int g_battle_difficulty;
-    struct MarisaActionScratch {
-        void reset();
-    };
     // Target-observed member widths and sequence vslots for this action root.
     // Every accessed offset is checked below; the opponent uses the same view.
 
@@ -28,11 +25,6 @@ __forceinline int Marisa::signed_facing()
 __forceinline bool Marisa::entry(short seq)
 {
             return !sequence_time && !frame_timer && !frame_index && sequence_index==seq;
-        }
-
-__forceinline void Marisa::reset_action_scratch()
-{
-            reinterpret_cast<MarisaActionScratch *>(reinterpret_cast<unsigned char *>(this)+4)->reset();
         }
 
 __forceinline void Marisa::dash_dust(bool reverse)
@@ -744,7 +736,7 @@ namespace th105 {
                     }
                     if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                         if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
-                            reset_action_scratch();
+                            reset_transform();
                             if (sequence_index == 1 || sequence_index == 2) {
                                 if (facing == 1) {
                                     if (position_x > attack_state.opponent->position_x) {
@@ -789,7 +781,7 @@ namespace th105 {
                     acceleration_y = 0.0f;
                     velocity_y = 0.0f;
                     if (sequence_index < 5) {
-                        reset_action_scratch();
+                        reset_transform();
                         set_action(215);
                     }
                     else {

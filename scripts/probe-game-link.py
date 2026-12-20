@@ -832,25 +832,8 @@ LINK_ALIASES = (
     *((view, '?emit_effect@AnimationObject@@QAEXFMMEH@Z') for view in (  # 0x00435240
         '?emit_effect@CharacterObjectEffectEmitter@th105@@QAEXHMMHH@Z',
     )),
-    *((view, '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z') for view in (  # 0x00435160
-        '?oriented_components@RemiliaActionScratch@th105@@QAEXMM@Z',
-        '?oriented_components@SuikaActionScratch@th105@@QAEXMM@Z',
-    )),
     *((view, '?publish_battle_layout_scalar@AttackObject@@QAEXM@Z') for view in (  # 0x004359D0
         '?publish_layout_scalar@YukariUpdateOwnerView@th105@@QAEXM@Z',
-    )),
-    *((view, '?reset_transform@AnimationObjectBase@@QAEXXZ') for view in (  # 0x00435110
-        '?reset@AliceFighterScratchView@th105@@QAEXXZ',
-        '?reset@KomachiActionScratch@th105@@QAEXXZ',
-        '?reset@MarisaActionScratch@th105@@QAEXXZ',
-        '?reset@PatchouliActionScratch@th105@@QAEXXZ',
-        '?reset@RemiliaActionScratch@th105@@QAEXXZ',
-        '?reset@SuikaActionScratch@th105@@QAEXXZ',
-        '?reset@TenshiActionScratch@th105@@QAEXXZ',
-        '?reset@UdongeActionScratch@th105@@QAEXXZ',
-        '?reset@YukariActionScratch@th105@@QAEXXZ',
-        '?reset@YuyukoActionScratch@th105@@QAEXXZ',
-        '?reset_transform@ReimuRecoverySpriteView@th105@@QAEXXZ',
     )),
     ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
     # Replay and result menus use the existing title options and replay input owners.

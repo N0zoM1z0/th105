@@ -8,7 +8,6 @@ extern int g_battle_difficulty;
 
 float __cdecl sqrt_float_value(float);
 float __cdecl absolute_scalar_float(float);
-struct KomachiActionScratch { void reset(); };
 // Partial receiver; never instantiate as a recovered complete Character.
 
 

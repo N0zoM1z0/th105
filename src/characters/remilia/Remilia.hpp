@@ -41,12 +41,10 @@ public:
     __forceinline void packet848(float mode);
     __forceinline void random902(int range);
     __forceinline void recovery_jump(float vx, float vy);
-    __forceinline void reset_action_scratch();
     __forceinline void ring810();
     __forceinline void ring815(float speed, bool charged);
     __forceinline void ring902(float *p, int count);
     __forceinline void ring903(float *p, int count, double step);
-    __forceinline void set_velocity_polar(float angle, float speed);
     __forceinline void shot800(float low, float high, int count, int range, double bias, double speed, int x, double y, bool air);
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count);
     __forceinline void spell_finish();

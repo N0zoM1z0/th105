@@ -56,11 +56,6 @@ __forceinline void Tenshi::recover_air_sequence()
         position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();select_sequence(2);
     }
 
-__forceinline void Tenshi::reset_action_scratch()
-{
-        reinterpret_cast<TenshiActionScratch *>(reinterpret_cast<unsigned char *>(this)+4)->reset();
-    }
-
 __forceinline void Tenshi::aim(float low,float high)
 {
         float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*static_cast<double>(facing));
@@ -551,7 +546,7 @@ case 212: {
                     }
                     if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                         if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
-                            reset_action_scratch();
+                            reset_transform();
                             if (sequence_index == 1 || sequence_index == 2) {
                                 if (facing == 1) {
                                     if (position_x > attack_state.opponent->position_x) {
@@ -595,7 +590,7 @@ case 212: {
                     position_y = stage_surface_height_at_x(this);
                     velocity_y = 0.0f;
                     if (sequence_index < 5) {
-                        reset_action_scratch();
+                        reset_transform();
                         set_action(215);
                     }
                     else {

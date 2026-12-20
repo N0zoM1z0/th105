@@ -27,7 +27,6 @@ __forceinline void Alice::dash_dust(bool reverse)
 
 namespace th105 {
 
-struct AliceFighterScratchView { void reset(); };
 int __fastcall is_y_at_or_below_stage_surface(void *);
 extern int g_battle_difficulty;
 unsigned __cdecl mt19937_next_u32();
@@ -588,7 +587,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                     }
                     if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                         if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
-                            reinterpret_cast<AliceFighterScratchView *>(reinterpret_cast<unsigned char *>(this)+4)->reset();
+                            reset_transform();
                             if (sequence_index == 1 || sequence_index == 2) {
                                 if (facing == 1) {
                                     if (position_x > attack_state.opponent->position_x) {
@@ -633,7 +632,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                     velocity_y = 0.0f;
                     acceleration_y = 0.0f;
                     if (sequence_index < 5) {
-                        reinterpret_cast<AliceFighterScratchView *>(reinterpret_cast<unsigned char *>(this)+4)->reset();
+                        reset_transform();
                         set_action(215);
                     }
                     else {

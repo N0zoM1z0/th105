@@ -319,8 +319,7 @@ void Reimu::update_slot_28()
         publish_battle_layout_scalar(71 == 73 || 71 == 75
             ? 5.0f : 71 == 76 ? 4.0f : 2.0f);
         if (71 == 76 || 71 == 77)
-            reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+            reset_transform();
         if (71 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -451,8 +450,7 @@ void Reimu::update_slot_28()
         publish_battle_layout_scalar(72 == 73 || 72 == 75
             ? 5.0f : 72 == 76 ? 4.0f : 2.0f);
         if (72 == 76 || 72 == 77)
-            reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+            reset_transform();
         if (72 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -583,8 +581,7 @@ void Reimu::update_slot_28()
         publish_battle_layout_scalar(73 == 73 || 73 == 75
             ? 5.0f : 73 == 76 ? 4.0f : 2.0f);
         if (73 == 76 || 73 == 77)
-            reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+            reset_transform();
         if (73 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -715,8 +712,7 @@ void Reimu::update_slot_28()
         publish_battle_layout_scalar(74 == 73 || 74 == 75
             ? 5.0f : 74 == 76 ? 4.0f : 2.0f);
         if (74 == 76 || 74 == 77)
-            reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+            reset_transform();
         if (74 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -847,8 +843,7 @@ void Reimu::update_slot_28()
         publish_battle_layout_scalar(75 == 73 || 75 == 75
             ? 5.0f : 75 == 76 ? 4.0f : 2.0f);
         if (75 == 76 || 75 == 77)
-            reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+            reset_transform();
         if (75 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -979,8 +974,7 @@ void Reimu::update_slot_28()
         publish_battle_layout_scalar(76 == 73 || 76 == 75
             ? 5.0f : 76 == 76 ? 4.0f : 2.0f);
         if (76 == 76 || 76 == 77)
-            reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+            reset_transform();
         if (76 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -1076,8 +1070,7 @@ void Reimu::update_slot_28()
             set_action(97);
             rotation_z = 0.0f;
             publish_battle_layout_scalar(2.0f);
-            reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+            reset_transform();
             return;
         }
         if (sequence_time == 0 && frame_timer == 0
@@ -1138,8 +1131,7 @@ void Reimu::update_slot_28()
         publish_battle_layout_scalar(78 == 73 || 78 == 75
             ? 5.0f : 78 == 76 ? 4.0f : 2.0f);
         if (78 == 76 || 78 == 77)
-            reinterpret_cast<ReimuRecoverySpriteView *>(
-                reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+            reset_transform();
         if (78 < 76)
             dispatch_indexed_event_member(22);
         return;
@@ -1273,8 +1265,7 @@ void Reimu::update_slot_28()
                 set_action(97);
                 rotation_z = 0.0f;
                 publish_battle_layout_scalar(2.0f);
-                reinterpret_cast<ReimuRecoverySpriteView *>(
-                    reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+                reset_transform();
                 dispatch_indexed_event_member(22);
                 return;
             }
@@ -1895,8 +1886,7 @@ void Reimu::update_slot_28()
             }
             if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                 if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
-                reinterpret_cast<ReimuRecoverySpriteView *>(
-                    reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+                reset_transform();
                 if (sequence_index == 1 || sequence_index == 2) {
                     if (facing == 1) {
                         if (position_x > attack_state.opponent->position_x) {
@@ -1943,8 +1933,7 @@ void Reimu::update_slot_28()
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             if (sequence_index < 5) {
-                reinterpret_cast<ReimuRecoverySpriteView *>(
-                    reinterpret_cast<unsigned char *>(this) + 4)->reset_transform();
+                reset_transform();
                 set_action(215);
             } else {
                 set_action(10);

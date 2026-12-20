@@ -29,7 +29,6 @@ public:
     __forceinline void ground_face();
     __forceinline void idle_motion();
     __forceinline th105::Character * peer();
-    __forceinline void reset_action_scratch();
     __forceinline void rising_trail();
     __forceinline void shot800_fan(int xoff,double height,int angle_step=-10);
     __forceinline void shot825_burst(bool air,bool phase);

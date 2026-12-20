@@ -13,11 +13,6 @@ __forceinline bool Udonge::entry(short seq)
         return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
     }
 
-__forceinline void Udonge::reset_action_scratch()
-{
-        reinterpret_cast<UdongeActionScratch *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
-    }
-
 __forceinline void Udonge::spawn_offset(int object, int xoff, double height, float *p, int count, int layer)
 {
         spawn_owned_object_via_manager(
@@ -555,7 +550,7 @@ void Udonge::update_slot_28() {
                     1);
             }
             if ((!input_d && work_short_3 > 10) || spirit <= 0) {
-                reset_action_scratch();
+                reset_transform();
                 if (sequence_index == 1 || sequence_index == 2) {
                     if (facing == 1) {
                         if (position_x > attack_state.opponent->position_x) { facing = -1; velocity_x = -velocity_x; select_sequence(6); }
@@ -578,7 +573,7 @@ void Udonge::update_slot_28() {
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             position_y = stage_surface_height_at_x(this); velocity_y = 0.0f; acceleration_y = 0.0f;
-            if (sequence_index < 5) { reset_action_scratch(); set_action(215); return; }
+            if (sequence_index < 5) { reset_transform(); set_action(215); return; }
             set_action(10); zero_velocity_acceleration(); return;
         }
         return;

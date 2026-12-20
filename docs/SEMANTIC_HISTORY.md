@@ -3986,3 +3986,26 @@ individual menu-key edges in the first linked side's word. The rebuilt
 loader and publisher reproduced all 6,121 original Komachi–Alice replay
 samples (318,292 values). Evidence is under
 `build/semantic/replay-control-words/`.
+
+### Fighter actions call their real animation base
+
+The +4 receiver of `0x00435110` is `AnimationObjectBase`, not a sprite view
+or fighter scratch object. The helper resets the center, color, scale and
+rotation. Eleven fighter action roots now call `reset_transform()` there.
+Remilia and Suika also use `set_velocity_polar()` (`0x00435160`) on the same
+base; it converts a degree angle and magnitude to the velocity components.
+This removes 13 link aliases without changing any class layout or vslot.
+
+All 11 affected roots replayed exactly: 617,047 callable bytes and
+629,834 bytes including switch tables and alignment. The deleted helper
+declarations were nonvirtual and used only by those roots. The
+native build recompiled the full affected include closure (123 TUs).
+Both links, the vtable and binding audits, and Tenshi's emitted sine origin
+passed. LTCG now passes the transform receiver in EAX instead of ECX and
+passes the polar-velocity receiver directly in ESI. The two helpers and
+57 direct callers account for all 59 native body differences. Youmu's
+native update now has an eighth reset call; the added call has the existing
+spell-recovery gate (`frame_timer == 0`, `frame_index == 10`). In Wine,
+the Reimu–Marisa replay matched all 10,939 reference frames (568,828
+values); the rebuild sampled eight additional frames. Evidence is under
+`build/semantic/animation-transform-owners/`.
