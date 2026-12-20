@@ -22,14 +22,14 @@ are current. For method and acceptance rules see
 | Resource pools | [ResourceHandleManagerLifetime.hpp](../src/assets/ResourceHandleManagerLifetime.hpp), [NetworkUdpPacketPool.hpp](../src/network/transport/NetworkUdpPacketPool.hpp) | [UDP lock](SEMANTIC_HISTORY.md#the-udp-packet-pool-uses-the-real-critical-section); [pointer-resource locks](SEMANTIC_HISTORY.md#pointer-resource-pools-use-the-same-critical-section); [texture token lookup](SEMANTIC_HISTORY.md#texture-size-queries-use-the-service-lookup) | Packet, texture, sound and wave managers hold `CriticalSectionWrapper` at `+0x48`. Texture-size queries use the service's own token lookup. |
 | Replay storage | [ReplayStorage.hpp](../src/input/ReplayStorage.hpp) (`ReplayStorage`, `ReplayStorageSlot`) | [Replay storage](SEMANTIC_HISTORY.md#the-replay-storage--2026-12-19) | `get_player2_input()` returns it; it records and plays back both sides' control words. Slots fill from temporaries (a named slot local is a /GS buffer). |
 | Decks | [GameMode.hpp](../src/battle/GameMode.hpp), [PlayerSlotRecord.hpp](../src/ui/profile/PlayerSlotRecord.hpp) | [Short decks](SEMANTIC_HISTORY.md#decks-hold-short-card-ids--2026-12-19) | Every deck is `std::deque<short>`. |
-| Menus | [Menu.hpp](../src/ui/menu/Menu.hpp), [ProfileDeckEdit.hpp](../src/ui/profile/ProfileDeckEdit.hpp) | [Message box helpers](SEMANTIC_HISTORY.md#spell-card-records-the-message-box-helpers-are-menu-members--2026-12-19); [deck editor](SEMANTIC_HISTORY.md#the-deck-editors-own-members--2026-12-19) | The shared message box helpers are non-static `Menu` members whose bodies ignore `this`. |
+| Menus | [Menu.hpp](../src/ui/menu/Menu.hpp), [ProfileMenu.hpp](../src/ui/profile/ProfileMenu.hpp), [ProfileDeckEdit.hpp](../src/ui/profile/ProfileDeckEdit.hpp) | [Message box helpers](SEMANTIC_HISTORY.md#spell-card-records-the-message-box-helpers-are-menu-members--2026-12-19); [deck editor](SEMANTIC_HISTORY.md#the-deck-editors-own-members--2026-12-19); [profile file workflows](SEMANTIC_HISTORY.md#profile-file-workflows-use-vc8-strings) | The shared message box helpers are non-static `Menu` members whose bodies ignore `this`. Profile names, paths and prompts use the VC8 `std::string`. |
 | Connect menu | [MenuConnect.hpp](../src/ui/connect/MenuConnect.hpp), [ConnectConfigFile.hpp](../src/ui/connect/ConnectConfigFile.hpp) | [Connect menu owner](SEMANTIC_HISTORY.md#the-connect-menu-owns-its-state--2026-12-20) | The menu owns the cursor array, endpoint and profile prompts. The network session owns the transport; `GameConfig` owns persistent connection history. |
 
 ## Open structure
 
 [RE_HANDOFF.md](RE_HANDOFF.md#where-to-pick-up) lists the open groups:
 the character roots below, the PAT loaders' texture-handle containers,
-the profile menus' `MenuString` twin, and a few single files.
+and a few single files.
 Use `scripts/repo-python scripts/report-semantic-debt.py` for current counts.
 
 - **Open character folds** (see SEMANTIC_HISTORY and the handoff):

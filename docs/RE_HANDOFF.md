@@ -49,9 +49,9 @@ compile log, and link log in `build/game-link/application/`. See
   Commit with the `gpt-6.2-sol:` prefix.
 
   The [Connect menu fold](SEMANTIC_HISTORY.md#the-connect-menu-owns-its-state--2026-12-20)
-  moved the menu views onto `CMenuConnect`. Its `host` is now a
-  `std::string`; the profile menus still have the separate `MenuString`
-  twin (`src/ui/select/MenuSelect.hpp`). Connect calls `CNetworkUDP` directly
+  moved the menu views onto `CMenuConnect`. Its `host` is a `std::string`,
+  and the [profile file workflows](SEMANTIC_HISTORY.md#profile-file-workflows-use-vc8-strings)
+  now use the same VC8 string type. Connect calls `CNetworkUDP` directly
   for initialization, status and connection start.
 
   Open, roughly in order of reach:

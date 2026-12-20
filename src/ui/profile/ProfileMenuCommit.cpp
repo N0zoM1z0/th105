@@ -23,32 +23,22 @@ extern "C" const char profile_commit_success_suffix[] = " \x82\xf0\x8d\xec\x90\x
 extern template __declspec(noinline) std::string &std::string::append(const char *, std::size_t);
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
+extern template __declspec(noinline) std::string std::operator+(const std::string &, const char *);
+extern template __declspec(noinline) std::string std::operator+(const char *, const std::string &);
+extern template __declspec(noinline) std::string &std::string::assign(const std::string &, std::size_t, std::size_t);
+
 namespace th105 {
-
-// Current 0x00429970 initializes its hidden return slot as a 0x1c-byte
-// MenuString (capacity 15, size zero, inline buffer) before appending the
-// supplied value.  Keep that concrete return contract here instead of the
-// different temporary-dtor view used by other translation units.
-MenuString __cdecl concatenate_profile_prefix(
-    const char *prefix, const MenuString &value);
-
-// Current 0x00408C40 has the same hidden-return MenuString layout.  This
-// ProfileMenu commit TU inlines that temporary's SSO destructor; the accepted
-// state-six TU deliberately retains its out-of-line temporary-dtor view because
-// that caller has a different visibility/codegen boundary.
-MenuString __cdecl concatenate_profile_commit_string(
-    const MenuString &value, const char *suffix);
 
 bool CProfileMenu::commit_create()
 {
-    MenuString message;
+    std::string message;
 
     if (_mbschr(
             reinterpret_cast<const unsigned char *>(string_56c.c_str()), '/') ||
         _mbschr(
             reinterpret_cast<const unsigned char *>(string_56c.c_str()), '\\')) {
-        message.assign(concatenate_profile_commit_string(
-            *reinterpret_cast<MenuString *>(&string_56c), profile_commit_failure_suffix));
+        message.assign(std::operator+(
+            string_56c, profile_commit_failure_suffix));
         show_profile_result(message.c_str());
         return false;
     }
@@ -57,44 +47,44 @@ bool CProfileMenu::commit_create()
     data.initialize_defaults();
 
     if (data.save_to_profile(string_550.c_str())) {
-        message.assign(concatenate_profile_commit_string(
-            *reinterpret_cast<MenuString *>(&string_56c), profile_commit_success_suffix));
+        message.assign(std::operator+(
+            string_56c, profile_commit_success_suffix));
         show_profile_result(message.c_str());
         initialize_profile_menu();
         return true;
     }
 
-    message.assign(concatenate_profile_commit_string(
-        *reinterpret_cast<MenuString *>(&string_56c), profile_commit_failure_suffix));
+    message.assign(std::operator+(
+        string_56c, profile_commit_failure_suffix));
     show_profile_result(message.c_str());
     return false;
 }
 
 bool CProfileMenu::commit_copy()
 {
-    MenuString source_path;
-    MenuString destination_path;
-    MenuString destination_stem;
+    std::string source_path;
+    std::string destination_path;
+    std::string destination_stem;
 
-    source_path.assign(concatenate_profile_prefix(
-        profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_518)));
+    source_path.assign(std::operator+(
+        profile_directory_prefix, string_518));
 
-    destination_stem.assign(concatenate_profile_commit_string(
-        concatenate_profile_prefix(profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_534)),
+    destination_stem.assign(std::operator+(
+        std::operator+(profile_directory_prefix, string_534),
         profile_copy_stem_suffix));
 
-    destination_path.assign(concatenate_profile_commit_string(
+    destination_path.assign(std::operator+(
         destination_stem, profile_file_extension));
 
     while (!CopyFileA(source_path.c_str(), destination_path.c_str(), 1)) {
-        if (destination_path.size >= 0x104) {
+        if (destination_path.size() >= 0x104) {
             string_588.assign(profile_copy_failure_text, 20);
             show_profile_result(string_588.c_str());
             return false;
         }
 
-        reinterpret_cast<std::string &>(destination_stem).append(profile_copy_stem_suffix, 1);
-        destination_path.assign(concatenate_profile_commit_string(
+        destination_stem.append(profile_copy_stem_suffix, 1);
+        destination_path.assign(std::operator+(
             destination_stem, profile_file_extension));
     }
 
@@ -106,9 +96,9 @@ bool CProfileMenu::commit_copy()
 
 bool CProfileMenu::commit_delete()
 {
-    MenuString path;
-    path.assign(concatenate_profile_prefix(
-        profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_518)));
+    std::string path;
+    path.assign(std::operator+(
+        profile_directory_prefix, string_518));
 
     if (DeleteFileA(path.c_str())) {
         string_588.assign(profile_delete_success_text, 12);
@@ -133,10 +123,10 @@ signed char CProfileMenu::commit_profile_change()
         return 0;
     }
 
-    MenuString new_path = concatenate_profile_prefix(
-        profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_550));
-    MenuString old_path = concatenate_profile_prefix(
-        profile_directory_prefix, *reinterpret_cast<MenuString *>(&string_518));
+    std::string new_path = std::operator+(
+        profile_directory_prefix, string_550);
+    std::string old_path = std::operator+(
+        profile_directory_prefix, string_518);
 
     DeleteFileA(string_518.c_str());
     if (MoveFileA(old_path.c_str(), new_path.c_str())) {

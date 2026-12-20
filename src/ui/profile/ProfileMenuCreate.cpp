@@ -7,8 +7,9 @@ extern "C" const char profile_name_empty[];
 extern "C" const char profile_file_extension[];
 extern "C" const char profile_copy_suffix[] = " \x82\xc9\x8f\xe3\x8f\x91\x82\xab\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
 extern template bool std::operator==(const std::string &, const char *);
-th105::ProfileStringTemporary __cdecl concatenate_profile_string(
-    const th105::MenuString &, const char *);
+extern template __declspec(noinline) std::string std::operator+(const std::string &, const char *);
+extern template __declspec(noinline) std::string &std::string::assign(const std::string &, std::size_t, std::size_t);
+extern template __declspec(noinline) std::string::~basic_string();
 namespace th105 {
 bool CProfileMenu::update_create()
 {
@@ -19,13 +20,13 @@ bool CProfileMenu::update_create()
         if (result > 0) {
             dispatch_indexed_event(0x28);
             label->enabled = false;
-            editor.read_profile_name(reinterpret_cast<MenuString *>(&string_56c));
+            editor.read_profile_name(&string_56c);
             if (!(string_56c == profile_name_empty)) {
-                reinterpret_cast<MenuString *>(&string_550)->assign(
-                    concatenate_profile_string(*reinterpret_cast<MenuString *>(&string_56c), profile_file_extension));
+                string_550.assign(
+                    std::operator+(string_56c, profile_file_extension));
                 if (g_profile_ui_files.contains(&string_550)) {
-                    reinterpret_cast<MenuString *>(&string_588)->assign(
-                        concatenate_profile_string(*reinterpret_cast<MenuString *>(&string_56c), profile_copy_suffix));
+                    string_588.assign(
+                        std::operator+(string_56c, profile_copy_suffix));
                     show_profile_message(string_588.c_str(), 0);
                     substate = 3;
                 } else {

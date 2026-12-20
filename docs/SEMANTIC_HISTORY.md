@@ -3477,3 +3477,30 @@ address normalization; the three reader constructors now store the real
 `CFileReader` vtable. The Komachi vs. Alice replay matched the original
 on all 318,292 values across 6,121 frames. Evidence is under
 `build/semantic/reader-users/`.
+
+### Profile file workflows use VC8 strings
+
+The profile editor writes directly to `std::string` at `0x0044C0E0`.
+Create, copy, delete and rename use the stock VC8 string operators
+(string + suffix at `0x00408C40`, prefix + string at `0x00429970`).
+The update TUs still call the string destructor out of line, while the
+file commits inline local destruction. That visibility difference, not
+an alternate layout, explains why the old source needed a second
+`ProfileStringTemporary` type. Both types and six link aliases are gone.
+
+The 44 affected units replayed all 76 authored bodies. The four update
+switch envelopes include 17 destinations; the update and commit roots
+also reproduced 881 distinct bytes of EH code and unwind data (copy
+and delete share the same update handler). Both native links and the
+binding, vtable and PI audits passed. The native scan found 6,726 of
+6,770 bodies unchanged. The residuals include the changed profile
+workflows and other callers of the shared string/file helpers; making
+those calls direct lets LTCG change object/argument transport and stack
+slots in the native image. The affected exact comparison still uses the
+original calling sequences.
+
+A rebuilt Wine run and a separate original control each created a long
+profile name, copied it, renamed the original and deleted the copy. The
+remaining 726-byte profile was identical, and both processes exited
+normally. The Komachi vs. Alice recording also matched the original
+across 6,121 frames. Evidence is under `build/semantic/profile-editor-string/`.

@@ -888,18 +888,6 @@ LINK_ALIASES = (
         '?texture@AyaActionStateView@th105@@QAEXCF@Z',
     )),
     ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
-    ('?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z',
-     '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0
-    *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z') for view in (
-        '?assign@MenuString@th105@@QAEAAU12@ABU12@II@Z',
-        '?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z',
-    )),  # 0x004020D0
-    *((view, '??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z') for view in (
-        '?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z',
-        '?concatenate_profile_commit_string@th105@@YA?AUMenuString@1@ABU21@PBD@Z',
-    )),  # 0x00408C40; all three return a checked 0x1C string via sret
-    ('?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z',
-     '??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z'),  # 0x00429970
     # Replay and result menus use the existing title options and replay input owners.
     ('?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z',
      '?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z'),  # 0x00404C90; hidden result spelled out

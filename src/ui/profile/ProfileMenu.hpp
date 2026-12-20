@@ -7,23 +7,10 @@
 #include "ui/design/Tile.hpp"
 #include "ui/menu/Menu.hpp"
 #include "ui/menu/MenuCursor.hpp"
-#include "ui/select/MenuSelect.hpp"
 #include "PlayerSlotRecord.hpp"
 #include "ui/scene/Title.hpp"
 
 namespace th105 {
-
-struct ProfileStringTemporary {
-    unsigned int allocator_state;
-    union {
-        char buffer[16];
-        char *allocation;
-    } storage;
-    unsigned int size;
-    unsigned int capacity;
-
-    ~ProfileStringTemporary();
-};
 
 struct ProfileEditor168 {
     DesignTextureHandle texture_primary;
@@ -42,7 +29,7 @@ struct ProfileEditor168 {
     void initialize(void *records, int record_size);
     void shutdown();
     signed char update_selection();
-    void read_profile_name(MenuString *output);
+    void read_profile_name(std::string *output);
     void render(float x, float y);
 };
 
@@ -50,9 +37,9 @@ struct ProfileNameList {
     void reset();
     int item_count();
     void render_item(float x, float y, unsigned int index);
-    bool contains(const MenuString *profile) const;
-    MenuString *row_at(unsigned int index);
-    void trim_item_text(MenuString *value);
+    bool contains(const std::string *profile) const;
+    std::string *row_at(unsigned int index);
+    void trim_item_text(std::string *value);
 };
 
 class CProfileMenu : public Menu {
@@ -102,8 +89,6 @@ typedef char ProfileEditor168_width_offset_must_be_0x154[
     offsetof(ProfileEditor168, width) == 0x154 ? 1 : -1];
 typedef char ProfileEditor168_limit_offset_must_be_0x164[
     offsetof(ProfileEditor168, record_limit_164) == 0x164 ? 1 : -1];
-typedef char ProfileStringTemporary_size_must_be_0x1c[
-    sizeof(ProfileStringTemporary) == 0x1C ? 1 : -1];
 typedef char ProfileMenu_std_string_size_must_be_0x1c[
     sizeof(std::string) == 0x1C ? 1 : -1];
 typedef char CProfileMenu_size_must_be_0x8ec[

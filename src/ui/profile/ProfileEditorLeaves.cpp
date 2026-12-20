@@ -4,26 +4,14 @@
 
 #include <cstring>
 
+extern template std::string &std::string::assign(const char *, std::size_t);
+
 namespace th105 {
 
-ProfileStringTemporary::~ProfileStringTemporary()
-{
-    if (capacity >= 16)
-        operator delete(storage.allocation);
-    capacity = 15;
-    size = 0;
-    storage.buffer[0] = 0;
-}
-
-struct ProfileReadStringAssignView {
-    void assign_bytes(const char *source, unsigned int size);
-};
-
-void ProfileEditor168::read_profile_name(MenuString *output)
+void ProfileEditor168::read_profile_name(std::string *output)
 {
     char *text = g_profile_menu_controller.take_primary_text();
-    reinterpret_cast<ProfileReadStringAssignView *>(output)->assign_bytes(
-        text, static_cast<unsigned int>(std::strlen(text)));
+    output->assign(text, std::strlen(text));
 }
 
 void ProfileEditor168::shutdown()

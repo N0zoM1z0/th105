@@ -2317,17 +2317,18 @@ notes = "Whole-corpus retained-source recovery of ProfileMenu state-six workflow
 [[units.cross-v106a-profile-state-six.functions]]
 address = "0x0044CF70"
 symbol_base = "CProfileMenu_update_rename"
+switch_payload = { size = 716, sha256 = "63f8e99924756cf45349dfd3eaf4a3a3cdd7c9888ce7444857464819db05460e", alignment_hex = "", table_offset = 696, table_entries = 5, jump_offset = 56 }
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?set_mode@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
   "?select_profile@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z=0x0040EB90",
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
-  "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString@2@@Z=0x0044C0E0",
+  "?read_profile_name@ProfileEditor168@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0044C0E0",
   "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z=0x00412A20",
-  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z=0x00408C40",
-  "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
-  "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
   "__stricmp=0x0068B038",
   "?contains@CFileList@th105@@QBE_NPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00439810",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
@@ -3402,7 +3403,7 @@ source = "src/ui/profile/ProfileMenu.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuScalarDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "TH105 1.06a CProfileMenu lifetime completion. Current vtable 0x006C2484 owns the 422-byte normal destructor and 30-byte scalar wrapper. Recovering the five +0x518..+0x588 members as real VC8 std::string storage makes the normal reverse lifetime canonical exact while existing ctor/render/state/commit TUs remain exact through ABI-compatible MenuString call views."
+notes = "TH105 1.06a CProfileMenu lifetime completion. Current vtable 0x006C2484 owns the 422-byte normal destructor and 30-byte scalar wrapper. Recovering the five +0x518..+0x588 members as real VC8 std::string storage makes the normal reverse lifetime canonical exact while the profile callers use the same string type."
 
 [[units.cross-v106a-profile-menu-scalar-dtor.functions]]
 address = "0x0044D340"
@@ -7248,11 +7249,12 @@ notes = "TH105 1.06a CProfileMenu state-four/state-five pair. Both natural switc
 [[units.cross-v106a-profile-menu-state-four-five.functions]]
 address = "0x0044CC50"
 symbol_base = "?update_copy@CProfileMenu@th105@@AAE_NXZ"
+switch_payload = { size = 388, sha256 = "c10c3c0c3c6e5a1e917bc5083bd4f9facea707883dae0842ed34d8b7a465ac6f", alignment_hex = "90", table_offset = 372, table_entries = 4, jump_offset = 55 }
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
-  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z=0x00408C40",
-  "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
-  "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870",
   "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0",
@@ -7267,11 +7269,12 @@ dir32_targets = [
 [[units.cross-v106a-profile-menu-state-four-five.functions]]
 address = "0x0044CDE0"
 symbol_base = "?update_delete@CProfileMenu@th105@@AAE_NXZ"
+switch_payload = { size = 388, sha256 = "e7a9c05b0e731f1dc84988eed665f87b1c6b0726e5c3bdaa113a76c91b6e0643", alignment_hex = "90", table_offset = 372, table_entries = 4, jump_offset = 55 }
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
-  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z=0x00408C40",
-  "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
-  "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870",
   "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0",
@@ -7331,15 +7334,15 @@ source = "src/ui/profile/ProfileMenuCommit.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuCommit.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CProfileMenu copy/delete/rename commit helpers. File/string workflows use the exact-backed ProfileMenu layout, target-backed Win32 IATs/text literals, MenuString prefix/concatenation contracts, and caller-specific inline temporary destructor visibility proven by current 0x00429970/0x00408C40 bodies."
+notes = "Current CProfileMenu copy/delete/rename commit helpers. File/string workflows use the exact-backed ProfileMenu layout, target-backed Win32 IATs/text literals, VC8 string prefix/concatenation calls, and caller-specific inline temporary destructor visibility proven by current 0x00429970/0x00408C40 bodies."
 
 [[units.cross-v106a-profile-menu-file-commits.functions]]
 address = "0x0044C380"
 symbol_base = "commit_copy"
 rel32_targets = [
-  "?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z=0x00429970",
-  "?concatenate_profile_commit_string@th105@@YA?AUMenuString@1@ABU21@PBD@Z=0x00408C40",
-  "?assign@MenuString@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z=0x00429970",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "??3@YAXPAX@Z=0x006898EA",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
@@ -7362,8 +7365,8 @@ dir32_targets = [
 address = "0x0044C710"
 symbol_base = "commit_delete"
 rel32_targets = [
-  "?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z=0x00429970",
-  "?assign@MenuString@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z=0x00429970",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "??3@YAXPAX@Z=0x006898EA",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
@@ -7384,7 +7387,7 @@ address = "0x0044C860"
 symbol_base = "commit_profile_change"
 rel32_targets = [
   "__mbschr=0x0068A6A9",
-  "?concatenate_profile_prefix@th105@@YA?AUMenuString@1@PBDABU21@@Z=0x00429970",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z=0x00429970",
   "??3@YAXPAX@Z=0x006898EA",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
@@ -7409,8 +7412,8 @@ rel32_targets = [
   "??0PlayerSlotRecord@th105@@QAE@XZ=0x0042D260",
   "?initialize_defaults@PlayerSlotRecord@th105@@QAEXXZ=0x00432050",
   "?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x004317A0",
-  "?concatenate_profile_commit_string@th105@@YA?AUMenuString@1@ABU21@PBD@Z=0x00408C40",
-  "?assign@MenuString@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "??3@YAXPAX@Z=0x006898EA",
   "operator_delete=0x006898EA",
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
@@ -14544,7 +14547,7 @@ source = "src/ui/connect/MenuConnectStateSix.cpp"
 object = "build/match-units/GptWeb_MenuConnectStateSix.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CMenuConnect private state-six profile selection runtime at 0x004428E0. Exact CMenuConnect::update dispatches this state. Two real MenuString locals, profile load/color publication, config-close handling and natural /GS EH cleanup reproduce all 284 bytes."
+notes = "Current CMenuConnect private state-six profile selection runtime at 0x004428E0. Exact CMenuConnect::update dispatches this state. Two real std::string locals, profile load/color publication, config-close handling and natural /GS EH cleanup reproduce all 284 bytes."
 
 [[units.gpt-web-menu-connect-state-six.functions]]
 address = "0x004428E0"
@@ -16557,14 +16560,14 @@ source = "src/ui/profile/ProfileEditorLeaves.cpp"
 object = "build/match-units/GptWeb_ProfileEditorLeaves.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Two exact ProfileEditor168 leaves on the exact-backed 0x168 layout: read_profile_name consumes current controller primary text into a caller-supplied MenuString, while shutdown releases the two texture handles at +0/+4."
+notes = "Two exact ProfileEditor168 leaves on the exact-backed 0x168 layout: read_profile_name consumes current controller primary text into a caller-supplied std::string, while shutdown releases the two texture handles at +0/+4."
 
 [[units.gpt-web-profile-editor-leaves.functions]]
 address = "0x0044C0E0"
-symbol_base = "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString@2@@Z"
+symbol_base = "?read_profile_name@ProfileEditor168@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
   "?take_primary_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
-  "?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z=0x004021C0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
 ]
 dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
 
@@ -33202,14 +33205,15 @@ notes = "Profile menu state-one selection and confirmation paths; exact 446/446 
 [[units.exact-first-profile-menu-state-one.functions]]
 address = "0x0044CA80"
 symbol_base = "?update_create@CProfileMenu@th105@@AAE_NXZ"
+switch_payload = { size = 464, sha256 = "ada98c9db0e3ac72506b7b805eb87e29d64c8c1c7b3f1f53f7c94159719f7dcd", alignment_hex = "8bff", table_offset = 448, table_entries = 4, jump_offset = 57 }
 rel32_targets = [
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
-  "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString@2@@Z=0x0044C0E0",
+  "?read_profile_name@ProfileEditor168@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0044C0E0",
   "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z=0x00412A20",
-  "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString@2@PBD@Z=0x00408C40",
-  "?assign@MenuString@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
-  "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
   "?contains@CFileList@th105@@QBE_NPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00439810",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870",
