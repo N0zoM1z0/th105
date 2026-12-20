@@ -2,7 +2,6 @@
 #include "network/packets/NetworkAckInfoPacket.hpp"
 #include "network/packets/NetworkReplayPacket.hpp"
 #include "network/packets/NetworkReplayRequestPacket.hpp"
-#include "network/transport/NetworkWinsockSendClient.hpp"
 
 namespace th105 {
 
@@ -25,7 +24,7 @@ void CNetworkBase::dispatch_replay_request(unsigned channel, const NetworkReques
         packet.seed=setup.seed_48;
         packet.sequence=ack_sequence;
         NetworkPacketBase8 *view=&packet;
-        sender().send_server(channel,packet_buffer,view->serialize(packet_buffer),0,0);
+        transport.send_server(channel,packet_buffer,view->serialize(packet_buffer),0,0);
         setup_lock.leave();
     } else {
         ReplayPacket28 packet;
@@ -39,7 +38,7 @@ void CNetworkBase::dispatch_replay_request(unsigned channel, const NetworkReques
         }
         input_lock.leave();
         NetworkPacketBase8 *view=&packet;
-        sender().send_server(channel,packet_buffer,view->serialize(packet_buffer),0xa0,0);
+        transport.send_server(channel,packet_buffer,view->serialize(packet_buffer),0xa0,0);
     }
 }
 

@@ -1,5 +1,4 @@
 #include "network/packets/NetworkSimplePackets.hpp"
-#include "network/transport/NetworkWinsockSendClient.hpp"
 #include "../engine/CriticalSectionWrapper.hpp"
 #include "network/packets/NetworkInputPacket.hpp"
 #include "NetworkOwners.hpp"
@@ -12,7 +11,7 @@ namespace th105 {
 
 unsigned char CNetworkClient::disconnected()
 {
-    int state = socket_3b4.status();
+    int state = transport.status();
     if (state == 0)
         return false;
     if (state == 2)
@@ -33,7 +32,7 @@ unsigned char CNetworkClient::finish_session()
     critical->enter();
     NetworkPacketBase8 *packet = &input_packet;
     unsigned char *buffer = packet_buffer;
-    sender().send_client(
+    transport.send_client(
         buffer, packet->serialize(buffer), 0x50, &packet->result_004.value);
     critical->leave();
     return false;
@@ -45,7 +44,7 @@ int CNetworkClient::send_delay(unsigned char value)
     NetworkDelayPacket12 packet;
     NetworkDelayPacket12 *request = &packet;
     request->delay = value;
-    return sender().send_client(
+    return transport.send_client(
         packet_buffer, request->serialize(packet_buffer), 0, 0);
 }
 

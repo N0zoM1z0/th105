@@ -19,7 +19,7 @@ void CNetworkClient::on_accepted(unsigned code, const void *payload, unsigned)
     option_bits = code;
     if ((code & 1) != 0) {
         watching = 1;
-        socket_3b4.peer_limit = 4;
+        transport.peer_limit = 4;
     } else {
         watching = 0;
     }

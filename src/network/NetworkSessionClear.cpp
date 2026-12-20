@@ -8,7 +8,7 @@ extern "C" void __cdecl clear_network_session()
     if (g_network_session == 0)
         return;
 
-    CNetworkUDP *shutdown_state = &g_network_session->socket_3b4;
+    CNetworkUDP *shutdown_state = &g_network_session->transport;
     CNetworkBase *session = g_network_session;
     shutdown_state->shutdown();
     g_title_resource_manager.release_title_resource_handle(

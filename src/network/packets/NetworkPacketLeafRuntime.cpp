@@ -1,6 +1,5 @@
 #include "network/NetworkOwners.hpp"
 #include "input/ReplayStorage.hpp"
-#include "network/transport/NetworkWinsockSendClient.hpp"
 #include "ui/connect/ConnectConfigFile.hpp"
 #include "NetworkInputPacket.hpp"
 #include "NetworkReplayRequestPacket.hpp"
@@ -180,7 +179,7 @@ void ReplayPacket28::parse(const unsigned char *input)
 int CNetworkClient::send_simple_packet(
     NetworkPacketBase8 *packet, int option)
 {
-    return sender().send_client(
+    return transport.send_client(
         packet_buffer,
         packet->serialize(packet_buffer),
         option,
@@ -205,7 +204,7 @@ void CNetworkClient::pump_replay_request()
         packet.tag_00c = ack_sequence;
         packet.value_008 = replay_sequence;
         NetworkPacketBase8 *request = &packet;
-        sender().send_client(
+        transport.send_client(
             packet_buffer,
             request->serialize(packet_buffer),
             0x20,

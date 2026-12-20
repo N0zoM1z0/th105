@@ -14,7 +14,6 @@ namespace th105 {
 class NetworkAckInfoPacket40;
 class NetworkRequestReplay10;
 class ReplayPacket28;
-class NetworkWinsockSendClientView;
 struct PlayerSlotRecord;
 struct ReplayStorage;
 
@@ -90,7 +89,7 @@ public:
     unsigned char reserved_3a9[3];
     int option_bits;
     int score_flags;
-    CNetworkUDP socket_3b4;
+    CNetworkUDP transport;
     unsigned char packet_buffer[0x100];
     ReplayStorage *replay_storage;
     unsigned char ack_sequence;
@@ -108,10 +107,6 @@ public:
     void flush_replay_values();
     void mark_replay_end();
     void save_replay_if_enabled();
-    NetworkWinsockSendClientView &sender()
-    {
-        return *reinterpret_cast<NetworkWinsockSendClientView *>(&socket_3b4);
-    }
 };
 
 class CNetworkServer : public CNetworkBase, public INetworkUDPEventProc {
@@ -200,7 +195,7 @@ typedef char NetworkBaseLayout[
     offsetof(CNetworkBase, texture) == 0x278 &&
     offsetof(CNetworkBase, peer_joined) == 0x3a4 &&
     offsetof(CNetworkBase, option_bits) == 0x3ac &&
-    offsetof(CNetworkBase, socket_3b4) == 0x3b4 &&
+    offsetof(CNetworkBase, transport) == 0x3b4 &&
     offsetof(CNetworkBase, packet_buffer) == 0x5b4 &&
     offsetof(CNetworkBase, replay_storage) == 0x6b4 &&
     offsetof(CNetworkBase, replay_end) == 0x6c0 &&

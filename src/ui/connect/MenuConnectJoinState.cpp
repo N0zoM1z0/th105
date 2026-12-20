@@ -33,7 +33,7 @@ bool CMenuConnect::update_join()
   break;
  case 3: {
   guides[4].visible=true;
-  CNetworkUDP &transport = network->socket_3b4;
+  CNetworkUDP &transport = network->transport;
   const int status = transport.status();
   switch(status) {
   case 9:
@@ -68,7 +68,7 @@ bool CMenuConnect::update_join()
   break;
  case 6: {
   guides[4].visible=true;
-  CNetworkUDP &transport = network->socket_3b4;
+  CNetworkUDP &transport = network->transport;
   const int status = transport.status();
   switch(status) {
   case 9:

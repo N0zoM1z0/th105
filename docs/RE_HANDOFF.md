@@ -57,11 +57,10 @@ compile log, and link log in `build/game-link/application/`. See
 
   Open, roughly in order of reach:
   - **Transport** (`src/network/transport`): `CNetworkUDP` owns peer lookup,
-    removal and shutdown, and uses the real thread handles and locks. Next
-    fold the send-side view (`NetworkWinsockSendClientView`), then the probe,
-    receive and setup views. The packet pool and some sender paths still use
-    `NetworkUdpPacketCriticalSectionView`; the exact linked probes preserve
-    their inlined lock lifetime separately.
+    removal, shutdown and the send worker. Session senders call its typed
+    `transport` member directly. Next fold the probe, receive and setup
+    views. The packet pool still uses `NetworkUdpPacketCriticalSectionView`;
+    the linked probes verify its inlined lock lifetime separately.
   - **Character roots**: Alice's and Aya's action states, Aya's object
     update and Reimu's object update (see the index). For Alice,
     `fold_view.py Alice AliceFighterActionStateView` folds to four

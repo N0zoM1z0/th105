@@ -1,6 +1,5 @@
 #include "network/NetworkOwners.hpp"
 #include "NetworkAckInfoPacket.hpp"
-#include "network/transport/NetworkWinsockSendClient.hpp"
 
 namespace th105 {
 
@@ -20,7 +19,7 @@ void CNetworkClient::send_ack_info_if_ready()
     packet.decks[1] = setup.sides[1].deck;
     packet.combo_buttons[1] = setup.sides[1].transition_link->direct_combo_buttons;
     NetworkPacketBase8 *request = &packet;
-    sender().send_client(
+    transport.send_client(
         packet_buffer,
         request->serialize(packet_buffer),
         0,
@@ -49,7 +48,7 @@ void CNetworkServer::send_ack_info_if_ready()
     packet.bgm_id = setup.bgm_id;
     packet.seed = setup.seed_48;
     NetworkPacketBase8 *request = &packet;
-    sender().send_server(
+    transport.send_server(
         0,
         packet_buffer,
         request->serialize(packet_buffer),

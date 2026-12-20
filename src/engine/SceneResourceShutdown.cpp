@@ -24,7 +24,7 @@ void __cdecl shutdown_scene_resources()
     g_async_scene_thread.wait_for_exit();
     g_score_data.persist_42d3f0();
     if (g_network_session) {
-        CNetworkUDP *socket = &g_network_session->socket_3b4;
+        CNetworkUDP *socket = &g_network_session->transport;
         CNetworkBase *session = g_network_session;
         socket->shutdown();
         g_title_resource_manager.release_title_resource_handle(session->texture);

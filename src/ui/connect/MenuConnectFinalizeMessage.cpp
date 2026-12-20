@@ -16,8 +16,8 @@ char CMenuConnect::start_joining()
                 connect_config_section, connect_config_key_port));
 
     NetworkProtocolKey key = get_connect_key();
-    network->socket_3b4.initialize(&key, local_port);
-    network->socket_3b4.peer_limit = 1;
+    network->transport.initialize(&key, local_port);
+    network->transport.peer_limit = 1;
 
     ConnectJoinRequest request;
     if (join_as_player) {
@@ -31,7 +31,7 @@ char CMenuConnect::start_joining()
         request.name_length = 0;
     }
 
-    return network->socket_3b4.start_connection(
+    return network->transport.start_connection(
         host.c_str(),
         static_cast<unsigned short>(port),
         &request,

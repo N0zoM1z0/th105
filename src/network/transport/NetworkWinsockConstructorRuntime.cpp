@@ -41,9 +41,9 @@ typedef char CNetworkUDP_endpoint_offset[
 typedef char CNetworkUDP_pending_tokens_offset[
     offsetof(CNetworkUDP, pending_tokens) == 0x168 ? 1 : -1];
 typedef char CNetworkUDP_event_offset[
-    offsetof(CNetworkUDP, event_1e0) == 0x1e0 ? 1 : -1];
+    offsetof(CNetworkUDP, send_ready_event) == 0x1e0 ? 1 : -1];
 typedef char CNetworkUDP_final_critical_offset[
-    offsetof(CNetworkUDP, critical_1e4) == 0x1e4 ? 1 : -1];
+    offsetof(CNetworkUDP, send_queue_lock) == 0x1e4 ? 1 : -1];
 
 } // namespace th105
 

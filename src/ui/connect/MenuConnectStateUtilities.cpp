@@ -41,9 +41,9 @@ bool CMenuConnect::start_hosting()
         get_player_slot_record(0)->string_0b4.c_str(), allow_watchers);
 
     NetworkProtocolKey key = get_connect_key();
-    bool result = network->socket_3b4.initialize(
+    bool result = network->transport.initialize(
         &key, static_cast<unsigned short>(port));
-    network->socket_3b4.peer_limit = 1;
+    network->transport.peer_limit = 1;
     return result;
 }
 

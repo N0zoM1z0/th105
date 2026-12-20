@@ -3210,3 +3210,27 @@ on the embedded owner. The binding, vtable and position-independence audits
 passed. The host opened and closed UDP 10800 in Wine, and a fresh Youmu/Marisa
 replay matched the original on all 5,812 common frames. Evidence is under
 `build/semantic/udp-shutdown/`.
+
+### UDP send queue and worker — 2026-12-20
+
+Client send `0x00416990` snapshots the primary endpoint; server send
+`0x00416B60` uses the selected peer's endpoint. Both queue a pool token and
+signal the event at +0x1E0. The thread entry `0x00416D90` passes the live
+transport to `0x00416DB0`, which drains the deque at +0x168 under the +0x1E4
+queue lock, checks the packet lifetime, and returns each valid token to the
+pool at +0x17C. The thread owns the event's creation and close. Shutdown
+signals that same event to let the sender exit.
+
+These are now methods of `CNetworkUDP`; the session calls them through its
+embedded `transport` at +0x3B4 rather than casting through `sender()`.
+The two senders, worker entry, worker, release and acquire compare exact.
+The linked probe still verifies the worker's private ESI receiver, the
+SDK send thunk, and the acquire cleanup graph.
+
+Only the affected 63 exact units (142 functions) were replayed. The token
+erase and deque allocator diagnostics pass with the new owner header. All
+6,781 compared native bodies match the previous link, and the binding and
+vtable audits pass. The rebuilt host and hash-verified original client
+joined and played a localhost match in separate Wine prefixes. Both showed
+the same five-hit, 1,426-damage combo and exited normally. Comparison logs
+and match screenshots are under `build/semantic/udp-sender/`.

@@ -1,13 +1,12 @@
 #include "NetworkOwners.hpp"
 #include "network/packets/NetworkSimplePackets.hpp"
-#include "network/transport/NetworkWinsockSendClient.hpp"
 
 namespace th105 {
 
 unsigned char CNetworkServer::disconnected()
 {
-    if (socket_3b4.peer_disconnected(0)) {
-        socket_3b4.remove_peer(0);
+    if (transport.peer_disconnected(0)) {
+        transport.remove_peer(0);
         return true;
     }
     return false;
@@ -18,7 +17,7 @@ void CNetworkServer::send_packet(
     NetworkPacketBase8 *packet,
     int option)
 {
-    sender().send_server(
+    transport.send_server(
         channel,
         packet_buffer,
         packet->serialize(packet_buffer),
@@ -35,7 +34,7 @@ unsigned char CNetworkServer::finish_session()
     unsigned char *buffer = packet_buffer;
     if (input_packet.sequence_008 != acked_sequence) {
         NetworkPacketBase8 *packet = &input_packet;
-        sender().send_server(
+        transport.send_server(
             0,
             buffer,
             packet->serialize(buffer),
@@ -47,7 +46,7 @@ unsigned char CNetworkServer::finish_session()
 
     NetworkTerminatePacket8 packet;
     NetworkTerminatePacket8 *request = &packet;
-    sender().send_server(
+    transport.send_server(
         0,
         buffer,
         request->serialize(buffer),

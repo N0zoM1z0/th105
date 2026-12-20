@@ -34,6 +34,11 @@ public:
     bool peer_disconnected(int slot);
     void remove_peer(unsigned int slot);
     void shutdown();
+    int send_client(const void *payload, unsigned int size,
+        unsigned int timeout_ms, unsigned int *result);
+    void send_server(unsigned int slot, const void *payload, unsigned int size,
+        unsigned int timeout_ms, unsigned int *result);
+    void send_loop();
     // 0x00412E10: open the socket on the port and start the workers.
     bool initialize(const NetworkProtocolKey *key, int port);
     // 0x00415340: send the join request to a host.
@@ -73,8 +78,8 @@ public:
     NetworkPendingTree0C pending;
     std::deque<unsigned int> pending_tokens;
     NetworkUdpPacketHandleManager64 send_pool;
-    void *event_1e0;
-    CriticalSectionWrapper critical_1e4;
+    void *send_ready_event;
+    CriticalSectionWrapper send_queue_lock;
 };
 
 typedef char NetworkUdpTransportLayout[
@@ -93,6 +98,9 @@ typedef char NetworkUdpTransportLayout[
     offsetof(CNetworkUDP, peer_lock) == 0x120 &&
     offsetof(CNetworkUDP, worker_13c) == 0x13c &&
     offsetof(CNetworkUDP, connection_state) == 0x144 &&
-    offsetof(CNetworkUDP, event_1e0) == 0x1e0 ? 1 : -1];
+    offsetof(CNetworkUDP, pending_tokens) == 0x168 &&
+    offsetof(CNetworkUDP, send_pool) == 0x17c &&
+    offsetof(CNetworkUDP, send_ready_event) == 0x1e0 &&
+    offsetof(CNetworkUDP, send_queue_lock) == 0x1e4 ? 1 : -1];
 
 } // namespace th105

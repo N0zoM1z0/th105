@@ -25,7 +25,7 @@ void CNetworkUDP::shutdown()
         return;
     prepare_udp_shutdown(this);
     running_074 = 0;
-    SetEvent(event_1e0);
+    SetEvent(send_ready_event);
 
     worker_13c.wait_for_exit();
     worker_06c.wait_for_exit();

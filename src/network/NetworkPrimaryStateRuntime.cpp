@@ -1,5 +1,4 @@
 #include "NetworkOwners.hpp"
-#include "network/transport/NetworkWinsockSendClient.hpp"
 
 namespace th105 {
 
@@ -12,7 +11,7 @@ unsigned char CNetworkClient::enter_scene(signed char scene)
     if (!same) {
         ScenePacket0C *packet = &scene_packets[1];
         unsigned char *buffer = packet_buffer;
-        sender().send_client(
+        transport.send_client(
             buffer,
             packet->serialize(buffer),
             0x50,
@@ -51,7 +50,7 @@ void CNetworkClient::publish_input()
 
     NetworkPacketBase8 *packet = &input_packet;
     unsigned char *buffer = packet_buffer;
-    sender().send_client(
+    transport.send_client(
         buffer,
         packet->serialize(buffer),
         0x50,
@@ -68,7 +67,7 @@ unsigned char CNetworkServer::enter_scene(signed char scene)
     if (!same) {
         ScenePacket0C *packet = &scene_packets[0];
         unsigned char *buffer = packet_buffer;
-        sender().send_server(
+        transport.send_server(
             0,
             buffer,
             packet->serialize(buffer),

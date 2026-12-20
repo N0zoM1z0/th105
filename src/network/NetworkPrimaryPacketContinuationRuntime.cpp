@@ -1,11 +1,10 @@
 #include "NetworkOwners.hpp"
-#include "network/transport/NetworkWinsockSendClient.hpp"
 
 namespace th105 {
 
 int CNetworkClient::send_packet(NetworkPacketBase8 *packet, int option)
 {
-    return sender().send_client(
+    return transport.send_client(
         packet_buffer,
         packet->serialize(packet_buffer),
         option,
@@ -69,7 +68,7 @@ void CNetworkServer::publish_input()
     if (window.sequence - acked_sequence > window.limit) {
         unsigned char *buffer = packet_buffer;
         NetworkPacketBase8 *packet = &input_packet;
-        sender().send_server(
+        transport.send_server(
             0,
             buffer,
             packet->serialize(buffer),
@@ -89,7 +88,7 @@ void CNetworkServer::publish_input()
 
         unsigned char *buffer = packet_buffer;
         NetworkPacketBase8 *packet = &input_packet;
-        sender().send_server(
+        transport.send_server(
             0,
             buffer,
             packet->serialize(buffer),

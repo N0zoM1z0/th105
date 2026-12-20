@@ -1,4 +1,4 @@
-#include "NetworkWinsockSendClient.hpp"
+#include "NetworkWinsockOwner.hpp"
 #include "assets/ResourceHandleManager.hpp"
 #include <string.h>
 
@@ -16,27 +16,27 @@ extern "C" int __stdcall sendto(unsigned int socket, const char *buffer,
     int size, int flags, const void *endpoint, int endpoint_size);
 
 
-int NetworkWinsockSendClientView::send_client(
+int CNetworkUDP::send_client(
     const void *payload, unsigned int size,
     unsigned int timeout_ms, unsigned int *result)
 {
     unsigned int token = 0;
-    NetworkUdpPacketBuffer41C *packet = packet_pool.acquire(
+    NetworkUdpPacketBuffer41C *packet = send_pool.acquire(
         *reinterpret_cast<ResourceHandleToken *>(&token));
     packet->payload_1c[0] = 0x0e;
     packet->timeout_ms_14 = timeout_ms;
     packet->timestamp = timeGetTime();
     EnterCriticalSection(&endpoint_lock.critical_section_04);
-    memcpy(packet->endpoint_00, endpoint_0c0, sizeof(endpoint_0c0));
+    memcpy(packet->endpoint_00, &primary_endpoint, sizeof(primary_endpoint));
     LeaveCriticalSection(&endpoint_lock.critical_section_04);
     memcpy(packet->payload_1c + 1, payload, size);
     packet->size_18 = size + 1;
-    EnterCriticalSection(&queue_lock.critical_section_04);
+    EnterCriticalSection(&send_queue_lock.critical_section_04);
     if (result != 0) {
         for (std::deque<unsigned int>::iterator it = pending_tokens.begin();
              it != pending_tokens.end(); ++it) {
             if (*it == *result) {
-                packet_pool.release(*it);
+                send_pool.release(*it);
                 pending_tokens.erase(it);
                 break;
             }
@@ -46,33 +46,33 @@ int NetworkWinsockSendClientView::send_client(
         *result = token;
     }
     pending_tokens.push_back(token);
-    LeaveCriticalSection(&queue_lock.critical_section_04);
-    return SetEvent(event_1e0);
+    LeaveCriticalSection(&send_queue_lock.critical_section_04);
+    return SetEvent(send_ready_event);
 }
 
-void NetworkWinsockSendClientView::send_server(
-    unsigned int index, const void *payload, unsigned int size,
+void CNetworkUDP::send_server(
+    unsigned int slot, const void *payload, unsigned int size,
     unsigned int timeout_ms, unsigned int *result)
 {
-    if (records[index].slot_10 == -1)
+    if (records[slot].slot_10 == -1)
         return;
     unsigned int token = 0;
-    NetworkUdpPacketBuffer41C *packet = packet_pool.acquire(
+    NetworkUdpPacketBuffer41C *packet = send_pool.acquire(
         *reinterpret_cast<ResourceHandleToken *>(&token));
     packet->payload_1c[0] = 0x0d;
     packet->timeout_ms_14 = timeout_ms;
     packet->timestamp = timeGetTime();
     EnterCriticalSection(&peer_lock.critical_section_04);
-    memcpy(packet->endpoint_00, records[index].endpoint_00, sizeof(packet->endpoint_00));
+    memcpy(packet->endpoint_00, &records[slot].endpoint_00, sizeof(packet->endpoint_00));
     LeaveCriticalSection(&peer_lock.critical_section_04);
     memcpy(packet->payload_1c + 1, payload, size);
     packet->size_18 = size + 1;
-    EnterCriticalSection(&queue_lock.critical_section_04);
+    EnterCriticalSection(&send_queue_lock.critical_section_04);
     if (result != 0) {
         for (std::deque<unsigned int>::iterator it = pending_tokens.begin();
              it != pending_tokens.end(); ++it) {
             if (*it == *result) {
-                packet_pool.release(*it);
+                send_pool.release(*it);
                 pending_tokens.erase(it);
                 break;
             }
@@ -82,62 +82,51 @@ void NetworkWinsockSendClientView::send_server(
         *result = token;
     }
     pending_tokens.push_back(token);
-    LeaveCriticalSection(&queue_lock.critical_section_04);
-    SetEvent(event_1e0);
+    LeaveCriticalSection(&send_queue_lock.critical_section_04);
+    SetEvent(send_ready_event);
 }
 
-void NetworkWinsockSendClientView::send_loop()
+void CNetworkUDP::send_loop()
 {
-    event_1e0 = CreateEventA(0, 0, 0, 0);
+    send_ready_event = CreateEventA(0, 0, 0, 0);
     while (running_074) {
-        WaitForSingleObject(event_1e0, 0xffffffffUL);
+        WaitForSingleObject(send_ready_event, 0xffffffffUL);
         while (running_074) {
             unsigned int token;
-            EnterCriticalSection(&queue_lock.critical_section_04);
+            EnterCriticalSection(&send_queue_lock.critical_section_04);
             if (!pending_tokens.empty()) {
                 token = pending_tokens.front();
                 pending_tokens.pop_front();
             } else {
                 token = 0;
             }
-            LeaveCriticalSection(&queue_lock.critical_section_04);
+            LeaveCriticalSection(&send_queue_lock.critical_section_04);
             if (token == 0)
                 break;
-            NetworkUdpPacketHandleManager64 *pool = &packet_pool;
+            NetworkUdpPacketHandleManager64 *pool = &send_pool;
             NetworkUdpPacketBuffer41C *packet = pool->lookup(token);
             if (packet != 0) {
                 if (packet->timeout_ms_14 != 0) {
                     if (timeGetTime() - packet->timestamp < packet->timeout_ms_14)
-                        sendto(socket_028, reinterpret_cast<const char *>(packet->payload_1c),
+                        sendto(socket, reinterpret_cast<const char *>(packet->payload_1c),
                             packet->size_18, 0, packet->endpoint_00, 16);
                 } else {
-                    sendto(socket_028, reinterpret_cast<const char *>(packet->payload_1c),
+                    sendto(socket, reinterpret_cast<const char *>(packet->payload_1c),
                         packet->size_18, 0, packet->endpoint_00, 16);
                 }
                 pool->release(token);
             }
         }
     }
-    CloseHandle(event_1e0);
-    event_1e0 = 0;
+    CloseHandle(send_ready_event);
+    send_ready_event = 0;
 }
 
 extern "C" unsigned long __stdcall network_winsock_send_thread(void *parameter)
 {
-    static_cast<NetworkWinsockSendClientView *>(parameter)->send_loop();
+    static_cast<CNetworkUDP *>(parameter)->send_loop();
     return 0;
 }
-
-typedef char SendWorkerSocketOffset[offsetof(NetworkWinsockSendClientView, socket_028)==0x28?1:-1];
-typedef char SendClientEndpointOffset[offsetof(NetworkWinsockSendClientView, endpoint_0c0)==0xc0?1:-1];
-typedef char SendClientQueueOffset[offsetof(NetworkWinsockSendClientView, pending_tokens)==0x168?1:-1];
-typedef char SendClientPoolOffset[offsetof(NetworkWinsockSendClientView, packet_pool)==0x17c?1:-1];
-typedef char SendClientEventOffset[offsetof(NetworkWinsockSendClientView, event_1e0)==0x1e0?1:-1];
-typedef char SendClientQueueLockOffset[offsetof(NetworkWinsockSendClientView, queue_lock)==0x1e4?1:-1];
-
-typedef char SendPeerRecordSize[sizeof(NetworkSendPeerRecord20)==0x20?1:-1];
-typedef char SendServerRecordsOffset[offsetof(NetworkWinsockSendClientView, records)==0x108?1:-1];
-typedef char SendServerPeerLockOffset[offsetof(NetworkWinsockSendClientView, peer_lock)==0x120?1:-1];
 
 // Token recycling is shared by the manager's payload specializations.
 void NetworkUdpPacketHandleManager64::release(unsigned int packed_token)
