@@ -17,7 +17,7 @@ struct BackgroundBase {
     virtual void render_front() = 0;
     virtual void render_middle() = 0;
     virtual void render_back() = 0;
-    virtual void render_sprite(CSpriteEx *sprite) = 0;
+    virtual void apply_stage_projection(CSpriteEx *sprite) = 0;
 
     std::vector<DesignTextureHandle> handles_a;
     std::vector<CEffectSprite> sprites_a;

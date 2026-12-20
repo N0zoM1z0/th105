@@ -9,7 +9,7 @@ namespace th105 {
     virtual void render_front(); \
     virtual void render_middle(); \
     virtual void render_back(); \
-    virtual void render_sprite(CSpriteEx *sprite)
+    virtual void apply_stage_projection(CSpriteEx *sprite)
 
 struct BGCommon : BackgroundBase {
     BGCommon(int background_id, int variant);

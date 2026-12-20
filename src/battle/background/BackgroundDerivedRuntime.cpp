@@ -28,7 +28,7 @@ void BG04::render_back() { render_base_sprites(); }
 void BG16::render_back() { render_base_sprites(); }
 void BGCommon::render_back() { render_base_sprites(); }
 
-void BG02::render_sprite(CSpriteEx *sprite)
+void BG02::apply_stage_projection(CSpriteEx *sprite)
 {
     sprite->scale_x(1.0f);
     sprite->scale_y(0.30000001f);
@@ -37,7 +37,7 @@ void BG02::render_sprite(CSpriteEx *sprite)
     sprite->set_color(0x80000000u);
 }
 
-void BG04::render_sprite(CSpriteEx *sprite)
+void BG04::apply_stage_projection(CSpriteEx *sprite)
 {
     sprite->scale_x(1.0f);
     sprite->scale_y(0.30000001f);
@@ -46,7 +46,7 @@ void BG04::render_sprite(CSpriteEx *sprite)
     sprite->set_color(0x80000000u);
 }
 
-void BGCommon::render_sprite(CSpriteEx *sprite)
+void BGCommon::apply_stage_projection(CSpriteEx *sprite)
 {
     sprite->scale_x(1.0f);
     sprite->scale_y(0.30000001f);
@@ -55,7 +55,7 @@ void BGCommon::render_sprite(CSpriteEx *sprite)
     sprite->set_color(0x80000000u);
 }
 
-void BG16::render_sprite(CSpriteEx *sprite)
+void BG16::apply_stage_projection(CSpriteEx *sprite)
 {
     sprite->scale_x(1.0f);
     sprite->scale_y(0.30000001f);

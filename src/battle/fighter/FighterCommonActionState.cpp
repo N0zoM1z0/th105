@@ -611,7 +611,7 @@ finish_common_action:
         if ( sequence_index == 3 )
         {
           v37 = color_alpha;
-          flag_005 = 0;
+          stage_projection_enabled = 0;
           if ( v37 > 3u )
             color_alpha = v37 - 3;
           else

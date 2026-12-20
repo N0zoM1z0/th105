@@ -4,7 +4,7 @@ using namespace th105;
 
 void Reimu::initialize_battle_state()
 {
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     word_7a4 = 0;
     word_7c8 = 0;
     x_lower_0 = 0.0f;
@@ -27,14 +27,14 @@ void Marisa::initialize_battle_state()
     value_7b0 = 0.0f;
     word_7a6 = 0;
     word_7a8 = 0;
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     CharacterEx::initialize_battle_state();
 }
 
 void Sakuya::initialize_battle_state()
 {
     CharacterEx::initialize_battle_state();
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     word_7a6 = 0;
     word_7a4 = 0;
 }
@@ -54,7 +54,7 @@ void Alice::initialize_battle_state()
 
 void Patchouli::initialize_battle_state()
 {
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     word_7a4 = 0;
     value_7b4 = 0.0f;
     word_7a6 = 0;
@@ -69,7 +69,7 @@ void Patchouli::initialize_battle_state()
 
 void Youmu::initialize_battle_state()
 {
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     record.frame = 0;
     record.phase = 0;
     field_7f0 = 0.0f;
@@ -87,7 +87,7 @@ void Youmu::initialize_battle_state()
 
 void Yuyuko::initialize_battle_state()
 {
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     field_7a4 = 0;
     field_7a8 = 0;
     field_7ac = 0;
@@ -97,7 +97,7 @@ void Yuyuko::initialize_battle_state()
 
 void Suika::initialize_battle_state()
 {
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     CharacterEx::initialize_battle_state();
     word_7a4 = 0;
     word_7a6 = 0;
@@ -105,7 +105,7 @@ void Suika::initialize_battle_state()
 
 void Udonge::initialize_battle_state()
 {
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     word_7a4 = 0;
     opacity = 255;
     scale = 1.0f;
@@ -120,7 +120,7 @@ void Udonge::initialize_battle_state()
 void Komachi::initialize_battle_state()
 {
     CharacterEx::initialize_battle_state();
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     word_7a4 = 0;
     field_7a8 = 0;
 }
@@ -134,7 +134,7 @@ namespace th105 {
 
 void Remilia::initialize_battle_state()
 {
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     CharacterEx::initialize_battle_state();
 }
 
@@ -152,7 +152,7 @@ void Iku::initialize_battle_state()
 void Tenshi::initialize_battle_state()
 {
     CharacterEx::initialize_battle_state();
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     terrain_y[0] = 0.0f;
     terrain_y[1] = 0.0f;
     terrain_y[2] = 0.0f;
@@ -187,7 +187,7 @@ namespace th105 {
 void Yukari::initialize_battle_state()
 {
     CharacterEx::initialize_battle_state();
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     for (int portal = 0; portal < 2; ++portal) {
         portal_x[portal] = 0.0f;
         portal_y[portal] = 0.0f;

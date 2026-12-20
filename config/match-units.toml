@@ -9427,7 +9427,7 @@ rel32_targets = [
 
 [[units.cross-v106a-battle-render-helpers.functions]]
 address = "0x00466AB0"
-symbol_base = "?render_sprite@BattleObjectManager@th105@@QAEXPAVCSpriteEx@@@Z"
+symbol_base = "?apply_stage_projection@BattleObjectManager@th105@@QAEXPAVCSpriteEx@@@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-animation-render-transforms]
@@ -9456,7 +9456,7 @@ dir32_targets = [
 
 [[units.gpt-web-animation-render-transforms.functions]]
 address = "0x00435740"
-symbol_base = "?render_to_battle_scene@AnimationObject@@UAEXXZ"
+symbol_base = "?render_stage_projection@AnimationObject@@UAEXXZ"
 rel32_targets = [
   "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
   "?scale_x@CSpriteEx@@QAEXM@Z=0x004074A0",
@@ -9464,7 +9464,7 @@ rel32_targets = [
   "?scale_y@CSpriteEx@@QAEXMM@Z=0x00407580",
   "?rotate_xyz@CSpriteEx@@QAEXMMMMMM@Z=0x00407680",
   "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0",
-  "?render_sprite@BattleObjectManager@th105@@QAEXPAVCSpriteEx@@@Z=0x00466AB0",
+  "?apply_stage_projection@BattleObjectManager@th105@@QAEXPAVCSpriteEx@@@Z=0x00466AB0",
   "?apply_to_sprite@BattleCamera@th105@@QAEXPAVCSpriteEx@@@Z=0x004271B0",
   "?finalize_render@CSpriteEx@@QAEXXZ=0x00407AD0",
 ]
@@ -12672,7 +12672,7 @@ rel32_targets = ["?render_base_sprites@BackgroundBase@th105@@QAEXXZ=0x004659E0"]
 
 [[units.cross-v106a-background-derived-runtime.functions]]
 address = "0x00469540"
-symbol_base = "?render_sprite@BGCommon@th105@@UAEXPAVCSpriteEx@@@Z"
+symbol_base = "?apply_stage_projection@BGCommon@th105@@UAEXPAVCSpriteEx@@@Z"
 rel32_targets = [
   "?scale_x@CSpriteEx@@QAEXM@Z=0x004074A0",
   "?scale_y@CSpriteEx@@QAEXM@Z=0x00407540",
@@ -12682,7 +12682,7 @@ rel32_targets = [
 
 [[units.cross-v106a-background-derived-runtime.functions]]
 address = "0x00468710"
-symbol_base = "?render_sprite@BG16@th105@@UAEXPAVCSpriteEx@@@Z"
+symbol_base = "?apply_stage_projection@BG16@th105@@UAEXPAVCSpriteEx@@@Z"
 rel32_targets = [
   "?scale_x@CSpriteEx@@QAEXM@Z=0x004074A0",
   "?scale_y@CSpriteEx@@QAEXM@Z=0x00407540",
@@ -17021,7 +17021,7 @@ dir32_targets = ["?render_group_callback@CharacterObject@@QAEXC@Z=?render_group_
 
 [[units.gpt-web-character-object-manager-runtime.functions]]
 address = "0x0058BF60"
-symbol_base = "?invoke_slot_30_each@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEXXZ"
+symbol_base = "?render_stage_projections_each@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEXXZ"
 rel32_targets = ["?invoke_each@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXP8CharacterObject@@AEXXZ@Z=0x0058BEE0"]
 dir32_targets = ["??_9AnimationObject@@$BDA@AE=??_9AnimationObject@@$BDA@AE"]
 

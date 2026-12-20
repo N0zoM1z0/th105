@@ -43,9 +43,9 @@ void AnimationObject::prepare_render_transform()
     }
 }
 
-void AnimationObject::render_to_battle_scene()
+void AnimationObject::render_stage_projection()
 {
-    if (!flag_005)
+    if (!stage_projection_enabled)
         return;
 
     const float &pivot_x = static_cast<short>(render_frame->pivot_x_bits);
@@ -78,10 +78,10 @@ void AnimationObject::render_to_battle_scene()
         0.0f);
     sprite.translate(
         position_x,
-        -position_y - battle_y_offset,
+        -position_y - stage_projection_y_offset,
         0.0f);
 
-    g_battle_object_manager->render_sprite(&sprite);
+    g_battle_object_manager->apply_stage_projection(&sprite);
     g_battle_camera.apply_to_sprite(&sprite);
     sprite.finalize_render();
 }

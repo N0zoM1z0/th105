@@ -24,6 +24,6 @@ TH105_DEFINE_ROSTER_CTOR(Tenshi)
 
 Iku::Iku(const th105::MatchSetup::Side *setup) : CharacterEx(setup)
 {
-    battle_y_offset = -6.0f;
+    stage_projection_y_offset = -6.0f;
     object_manager = new CharacterObjectManager<Iku, IkuObject>(this);
 }

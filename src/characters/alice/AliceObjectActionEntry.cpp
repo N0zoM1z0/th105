@@ -244,7 +244,7 @@ void AliceObject::finalize_action()
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0 || sequence_index == 9) {
-            flag_005 = 1;
+            stage_projection_enabled = 1;
             velocity_x = spawn_params[0];
             velocity_y = spawn_params[1];
         }

@@ -396,7 +396,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 0)
             work_float_0 = 0.3f;
         if (sequence_index == 1) {
-            flag_005 = 1;
+            stage_projection_enabled = 1;
             replace_auxiliary_sprite(993);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = position_y;

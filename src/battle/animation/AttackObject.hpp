@@ -89,7 +89,7 @@ public:
     {
         aux_sprite = 0;
         screen_space = 0;
-        flag_005 = 0;
+        stage_projection_enabled = 0;
     }
     virtual ~AnimationObject() throw()
     {
@@ -109,7 +109,7 @@ public:
     virtual void previous_sequence_frame() = 0;
     virtual void update_slot_28() = 0;
     virtual void render_main();
-    virtual void render_to_battle_scene();
+    virtual void render_stage_projection();
     virtual void prepare_render_transform();
     virtual void render_color_mode();
     void apply_current_frame();
@@ -130,9 +130,9 @@ public:
     // The owning fighter's texture handles; objects copy the pointer.
     std::vector<th105::DesignTextureHandle> *texture_handles;
     unsigned char screen_space;
-    unsigned char flag_005;
+    unsigned char stage_projection_enabled;
     unsigned char unknown_006[2];
-    float battle_y_offset;
+    float stage_projection_y_offset;
     short current_action;
     short sequence_index;
     short frame_index;
@@ -288,6 +288,9 @@ typedef char AnimationObject_position_offset_must_be_0xec[
     offsetof(AnimationObject, position_x) == 0xec ? 1 : -1];
 typedef char AnimationObject_environment_flag_offset_must_be_0x134[
     offsetof(AnimationObject, screen_space) == 0x134 ? 1 : -1];
+typedef char AnimationObject_stage_projection_layout[
+    offsetof(AnimationObject, stage_projection_enabled) == 0x135 &&
+    offsetof(AnimationObject, stage_projection_y_offset) == 0x138 ? 1 : -1];
 typedef char AnimationObject_action_offset[offsetof(AnimationObject, current_action) == 0x13c ? 1 : -1];
 typedef char AnimationObject_frame_offset[offsetof(AnimationObject, render_frame) == 0x150 ? 1 : -1];
 typedef char AnimationObject_pointer_offset_must_be_0x154[

@@ -32,9 +32,9 @@ void FighterPhaseContext::render_fighters_with_priority()
 void FighterPhaseContext::render_stage_projections()
 {
     for (unsigned i = 0; i < fighters.size(); ++i)
-        fighters[i]->object_manager->invoke_slot_30_each();
+        fighters[i]->object_manager->render_stage_projections_each();
     for (unsigned i = 0; i < fighters.size(); ++i)
-        fighters[i]->render_to_battle_scene();
+        fighters[i]->render_stage_projection();
 }
 
 void FighterPhaseContext::render_objects_for_layer(int layer)

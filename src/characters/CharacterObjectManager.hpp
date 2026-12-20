@@ -17,7 +17,7 @@ public:
     virtual void invoke_slot_40_each() = 0;
     virtual void update_objects() = 0;
     virtual void render_group_each(signed char group) = 0;
-    virtual void invoke_slot_30_each() = 0;
+    virtual void render_stage_projections_each() = 0;
     virtual void render_each() = 0;
     // When a fighter is replaced, retarget the objects aimed at it.
     virtual void replace_opponent_each(th105::Character *old_opponent, th105::Character *new_opponent) = 0;
@@ -39,7 +39,7 @@ public:
     virtual void invoke_slot_40_each();
     virtual void update_objects();
     virtual void render_group_each(signed char group);
-    virtual void invoke_slot_30_each();
+    virtual void render_stage_projections_each();
     virtual void render_each();
     virtual void replace_opponent_each(th105::Character *old_opponent, th105::Character *new_opponent);
     virtual std::list<CharacterObject *> &objects();

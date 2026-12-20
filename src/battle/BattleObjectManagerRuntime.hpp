@@ -71,7 +71,7 @@ struct BattleObjectManager {
     void render_worker_loop();
 
     void render_tail();
-    void render_sprite(CSpriteEx *sprite);
+    void apply_stage_projection(CSpriteEx *sprite);
     void dispatch_request(unsigned kind, float value);
     void publish_stage(int stage, int count, bool notify);
 };

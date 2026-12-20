@@ -4850,3 +4850,24 @@ Six units matched 26 functions, including the 333-byte afterimage body
 and 88 separate EH bytes. Both native links passed and the relocatable PE
 changed only its timestamp. Original and rebuilt priority passes produced
 the same draw and D3D depth calls in four action-pair cases.
+
+### Stage projections have their own gate and background transform
+
+`AnimationObject::render_stage_projection` (`0x00435740`) tests the byte at
+`+0x135` and subtracts the float at `+0x138` from the sprite's translated Y.
+Battle reset enables the projection; the common fade action disables it.
+Alice's action 817 and Yukari's action 865 also enable it in particular
+sequences. The object manager's projection slot calls the same animation
+virtual on owned objects. The background manager applies the topmost
+stage's transform: the shared path tints black, while BG16 tints white.
+This is a separate draw of the same sprite through the battle camera,
+before the main sprite pass.
+
+The producer and renderer units plus vtable emitters matched 127 functions
+in 29 units. This includes the full Alice, Yukari and common-action switch
+regions and 1,372 bytes of constructor unwind evidence. Both native links
+passed. LTCG needed four additional vtable emitters not visible in the
+previous public map. All 73 projection slots still reach the same methods
+and all normalized bodies matched. Original and native replay agreed on
+five cases, including the disabled gate, empty renderer list, topmost
+selection and both tints; the projected vertices matched before final draw.

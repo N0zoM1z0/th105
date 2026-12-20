@@ -327,7 +327,7 @@ case 817: {
             work_short_0=1;select_sequence(7);velocity_x=4.0f;velocity_y=static_cast<float>((static_cast<double>(owner_character->skill_levels[9])-2.0)*4.0+7.0);return;
         }}
         if((square_float_value(position_x-attack_state.opponent->position_x)<=2500.0 && square_float_value(position_y-attack_state.opponent->position_y)<=10000.0) || position_y<stage_surface_height_at_x(this) || attack_state.health<0) {
-            publish_battle_layout_scalar(10.0f);select_sequence(6);flag_005=0;float packet[3]={0.0f,0.0f,2.0f};spawn_unparented_related_object(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(6);position_y=stage_surface_height_at_x(this);velocity_y=12.0f;velocity_x=-10.0f;return;
+            publish_battle_layout_scalar(10.0f);select_sequence(6);stage_projection_enabled=0;float packet[3]={0.0f,0.0f,2.0f};spawn_unparented_related_object(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(6);position_y=stage_surface_height_at_x(this);velocity_y=12.0f;velocity_x=-10.0f;return;
         }
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-160.0) RETIRE();position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;break;
     }
@@ -339,11 +339,11 @@ case 817: {
     case 7: {
         if((owner_character->current_action==530 || owner_character->current_action==531) && owner_character->sequence_index==0 && owner_character->frame_index==0) {select_sequence(6);velocity_x=0.0f;velocity_y=7.5f;return;}
         if(emit_repeated_effects_for_owner_state(0,3,5)) RETIRE();velocity_y-=0.5;if(static_cast<double>(velocity_y)+position_y<=stage_surface_height_at_x(this)) {select_sequence(1);position_y=stage_surface_height_at_x(this);velocity_y=0.0f;return;}
-        if((square_float_value(position_x-attack_state.opponent->position_x)<=10000.0 && square_float_value(position_y-attack_state.opponent->position_y)<=10000.0) || attack_state.health<0) {publish_battle_layout_scalar(10.0f);select_sequence(6);flag_005=0;float packet[3]={0.0f,0.0f,2.0f};spawn_unparented_related_object(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(6);velocity_y=12.0f;velocity_x=-10.0f;return;}
+        if((square_float_value(position_x-attack_state.opponent->position_x)<=10000.0 && square_float_value(position_y-attack_state.opponent->position_y)<=10000.0) || attack_state.health<0) {publish_battle_layout_scalar(10.0f);select_sequence(6);stage_projection_enabled=0;float packet[3]={0.0f,0.0f,2.0f};spawn_unparented_related_object(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(6);velocity_y=12.0f;velocity_x=-10.0f;return;}
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-160.0) RETIRE();position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;break;
     }
     case 8: {
-        if(emit_repeated_effects_for_owner_state(0,3,5)) RETIRE();velocity_y-=0.5;if(static_cast<double>(velocity_y)+position_y<=stage_surface_height_at_x(this) || (square_float_value(position_x-attack_state.opponent->position_x)<=2500.0 && square_float_value(position_y-attack_state.opponent->position_y)<=10000.0) || position_y<stage_surface_height_at_x(this) || attack_state.health<0) {publish_battle_layout_scalar(10.0f);select_sequence(6);flag_005=0;float packet[3]={0.0f,0.0f,2.0f};spawn_unparented_related_object(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(6);velocity_y=12.0f;velocity_x=-10.0f;return;}
+        if(emit_repeated_effects_for_owner_state(0,3,5)) RETIRE();velocity_y-=0.5;if(static_cast<double>(velocity_y)+position_y<=stage_surface_height_at_x(this) || (square_float_value(position_x-attack_state.opponent->position_x)<=2500.0 && square_float_value(position_y-attack_state.opponent->position_y)<=10000.0) || position_y<stage_surface_height_at_x(this) || attack_state.health<0) {publish_battle_layout_scalar(10.0f);select_sequence(6);stage_projection_enabled=0;float packet[3]={0.0f,0.0f,2.0f};spawn_unparented_related_object(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(6);velocity_y=12.0f;velocity_x=-10.0f;return;}
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-160.0) RETIRE();position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;break;
     }
     case 9: {
@@ -358,7 +358,7 @@ case 817: {
             select_sequence(8);emit_effect(1,position_x,position_y,facing,1);owner_character->dispatch_indexed_event_member(1);velocity_x+=3.0;velocity_y=4.0f;return;
         }}
         if((square_float_value(position_x-attack_state.opponent->position_x)<=2500.0 && square_float_value(position_y-attack_state.opponent->position_y)<=10000.0) || position_y<stage_surface_height_at_x(this) || attack_state.health<0) {
-            publish_battle_layout_scalar(10.0f);select_sequence(6);flag_005=0;float packet[3]={0.0f,0.0f,2.0f};spawn_unparented_related_object(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(6);position_y=stage_surface_height_at_x(this);velocity_y=12.0f;velocity_x=-10.0f;return;
+            publish_battle_layout_scalar(10.0f);select_sequence(6);stage_projection_enabled=0;float packet[3]={0.0f,0.0f,2.0f};spawn_unparented_related_object(817,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(6);position_y=stage_surface_height_at_x(this);velocity_y=12.0f;velocity_x=-10.0f;return;
         }
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-160.0) RETIRE();position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;break;
     }

@@ -41,14 +41,6 @@ __forceinline void store_word(Character *fighter, unsigned offset, short value)
         reinterpret_cast<unsigned char *>(fighter) + offset) = value;
 }
 
-__forceinline void store_byte(
-    Character *fighter,
-    unsigned offset,
-    unsigned char value)
-{
-    *(reinterpret_cast<unsigned char *>(fighter) + offset) = value;
-}
-
 __forceinline void store_int(Character *fighter, unsigned offset, int value)
 {
     *reinterpret_cast<int *>(
@@ -189,7 +181,7 @@ void Character::initialize_battle_state()
     gate_4ed = 0;
     primary_command_flags = 0;
     secondary_command_flags = 0;
-    store_byte(this, 0x135, 1);
+    stage_projection_enabled = 1;
     field_688 = 0;
     render_countdown = 0;
     field_648 = 0;
