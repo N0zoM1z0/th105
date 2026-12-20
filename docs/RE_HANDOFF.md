@@ -120,7 +120,8 @@ compile log, and link log in `build/game-link/application/`. See
 
 ## Integration details worth retaining
 
-- `src/engine/SceneFactoryRuntime.cpp` owns scene allocation;
+- `src/engine/SceneFactoryRuntime.cpp` allocates the concrete scene classes and
+  returns `IScene *` to the scene-creation worker.
   `src/ui/scene/AsyncSceneLoad.cpp` drives match loading. Request 3 calls the live
   battle manager's setup path for the chosen mode. Normal and Arcade use the
   real battle and Info managers, and Story has a separate phase block. The

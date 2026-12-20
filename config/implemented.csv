@@ -884,7 +884,7 @@ CLogo_ctor
 Opening_update
 Opening_ctor
 CLoadingWatch_ctor
-create_scene_for_id_41e320
+CSceneManager_create_scene
 Ending_update
 CLoadingWatch_render
 CSelectSV_ctor

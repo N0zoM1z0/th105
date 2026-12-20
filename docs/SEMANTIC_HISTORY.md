@@ -3589,3 +3589,19 @@ value return in the deck editor reverses the checked deque head/count
 loads at `0x0044B20B`; in the timeline it grows the loader, changing the
 exit branch at `0x0045416A`. Evidence is in
 `build/semantic/ui-texture-return/`.
+
+### The scene factory returns the scene interface
+
+`CSceneManager::create_scene` (`0x0041E320`) allocates the concrete
+`CSelectScenario` instead of a size-only declaration. Its result is
+`IScene *`, the type both application callers store and later delete
+through the scene vtable. No constructor needs an adjusted return pointer.
+
+The 980-byte factory matched with its 21 jump destinations (1,064 bytes
+including the table). Its 16 allocation cleanup states reproduced all
+366 handler and unwind bytes. The 11 affected exact units reproduced
+23 bodies. Both native links and audits passed; all 6,806 compared native
+bodies matched the previous build after address normalization. The rebuilt
+Wine run traversed Logo, Opening, Title, scenario selection, Loading and
+Battle, then exited normally. Evidence is under
+`build/semantic/scene-factory-owner/`.

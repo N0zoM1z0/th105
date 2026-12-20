@@ -7,14 +7,9 @@
 #include "ui/scene/LoadingScene.hpp"
 #include "ui/scene/LoadingWatch.hpp"
 #include "ui/select/SelectNetworkScenes.hpp"
+#include "ui/select/SelectScenario.hpp"
 
-namespace th105 {
-
-struct CSelectScenario { unsigned char bytes[0x3EC]; CSelectScenario(); };
-
-} // namespace th105
-
-void *CSceneManager::create_scene(int scene)
+IScene *CSceneManager::create_scene(int scene)
 {
     using namespace th105;
     switch (scene) {

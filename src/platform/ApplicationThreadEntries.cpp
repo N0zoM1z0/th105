@@ -31,8 +31,7 @@ extern "C" unsigned long __stdcall bootstrap_scene_creation_thread(void *)
 {
     if (CoInitialize(0) >= 0) {
         ApplicationState &self = g_application_state;
-        self.pending_scene = static_cast<IScene *>(
-            self.manager->create_scene(self.requested_state));
+        self.pending_scene = self.manager->create_scene(self.requested_state);
         CoUninitialize();
     }
     return 0;

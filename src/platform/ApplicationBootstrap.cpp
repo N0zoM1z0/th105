@@ -139,7 +139,7 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
     requested_state = options_08.initial_state;
     previous_scene = pending_scene = 0;
     active_state = -1;
-    pending_scene = static_cast<IScene *>(manager->create_scene(requested_state));
+    pending_scene = manager->create_scene(requested_state);
     scene_disposal.start(bootstrap_scene_thread, 0);
     scene_disposal.set_priority(-15);
     control.start(bootstrap_control_thread, 0);
