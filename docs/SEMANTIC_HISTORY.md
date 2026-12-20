@@ -3440,3 +3440,23 @@ on both the original and rebuilt executables with all 318,292 values equal
 across 6,121 frames. That fixture does not exercise Alice's actions 545–548;
 the full byte comparison covers those spawns. Evidence is under
 `build/semantic/alice-action-owner/`.
+
+### Game configuration uses the concrete file reader
+
+`GameConfig::load_config` (`0x00427800`) constructs `CFileReader` and uses
+its open check and read method. VC8 inlines the same direct `ReadFile`
+calls when the reader definition is visible. The comparison TU supplies
+that definition without introducing a second reader type or vtable alias.
+
+All 953 callable bytes match against v1.06a. The three cleanup actions and
+GS handler at `0x006B7AB0` match all 91 bytes, and the unwind map and
+FuncInfo at `0x006DDBF0` match all 60 bytes. The first cleanup calls the
+ordinary `CFileReader` destructor at `0x0040CEB0`. Profile startup, Connect
+configuration and the reader destructor also replayed exactly.
+
+The two native links and audits passed. All 6,772 named bodies matched the
+previous build under address normalization; the config loader's vptr stores
+now point at `CFileReader`. The rebuilt host read non-default port 10801
+from `config.dat`. It and the original client agreed on all 52,312 values
+across 1,006 common battle frames, then released the port. Evidence is under
+`build/semantic/config-reader/`.

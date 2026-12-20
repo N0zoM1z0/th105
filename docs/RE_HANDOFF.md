@@ -58,8 +58,10 @@ compile log, and link log in `build/game-link/application/`. See
   - **Character roots**: Aya's action state, Aya's object update and
     Reimu's object update (see the index). For Aya's object-816 spawn,
     `0x0060A7FB` loads `packet[2]` before `0x0060A806` adds `position_y`.
-    Isolate that height expression before changing the spawn ABI: this
-    is a float addition, unlike Alice's signed-facing multiplication.
+    The fold preserves both extents but swaps those x87 operands. Compound
+    assignment, wider temporaries and a named payload did not fix it;
+    the exact view remains. This is a float addition, unlike Alice's
+    signed-facing multiplication.
   - **Texture handle containers**: the callers of
     `TitleResourceManager::load_texture` that still spell its hidden result
     (21) mostly store into `unsigned` containers that are really
@@ -67,9 +69,12 @@ compile log, and link log in `build/game-link/application/`. See
     `effect_member`/`pat_member` offsets, the spell parsers, the background
     constructors. `PatGroupDequeView`/`PatGroupDequeReadView` belong to the
     same PAT loader work.
+  - **File readers:** score load, replay header reading and replay filename
+    checks still use the `PlainFileReader` twin. Replay loading uses
+    `CFileReader` but casts to test whether it opened. The config-load fold
+    shows how to retain the real reader lifetime in a focused COFF unit.
   - `prepare_collision_geometry_from_frame` is still on its view (see its
-    history entry). The two BGM stream views and `GameConfigFileReaderView`
-    (an inline twin of `CFileReader`) are separate folds.
+    history entry). The two BGM stream views are separate folds.
   - Then the translation-unit merge (see the index's file layout note).
 
 - **Runtime:** every mode has been played, including a story ending and

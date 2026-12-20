@@ -13756,11 +13756,11 @@ dir32_targets = ["__imp__SetEvent@4=__imp__SetEvent@4"]
 
 [units.gpt-web-game-config-load]
 kind = "probe"
-source = "src/config/GameConfigLoad.cpp"
+source = "src/config/GameConfigLoadWithReader.cpp"
 object = "build/match-units/GptWeb_GameConfigLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current 953-byte GameConfig config.dat load. The physical 0x74 owner uses two real VC8 std::string values, checked deque<string> +0x48, and a CFileReader call-site lifetime view mapped to the exact CFileReader vtable. The recent-entry string must remain an unnamed std::string temporary inside push_back; naming it only swaps two stack-color slots by four bytes."
+notes = "Current 953-byte GameConfig config.dat load. The physical 0x74 owner uses two real VC8 std::string values, checked deque<string> +0x48, and a concrete CFileReader with its real lifetime visible. The recent-entry string must remain an unnamed std::string temporary inside push_back; naming it only swaps two stack-color slots by four bytes."
 
 [[units.gpt-web-game-config-load.functions]]
 address = "0x00427800"
@@ -13778,7 +13778,7 @@ dir32_targets = [
   "__ehhandler$?load_config@GameConfig@th105@@QAEEXZ=__ehhandler$?load_config@GameConfig@th105@@QAEEXZ",
   "___security_cookie=___security_cookie",
   "??_C@_0L@DMKLMINN@config?4dat?$AA@=??_C@_0L@DMKLMINN@config?4dat?$AA@",
-  "??_7GameConfigFileReaderView@th105@@6B@=??_7CFileReader@@6B@",
+  "??_7CFileReader@@6B@=??_7CFileReader@@6B@",
   "__imp__CreateFileA@28=__imp__CreateFileA@28",
   "__imp__ReadFile@20=__imp__ReadFile@20",
   "__imp__CloseHandle@4=__imp__CloseHandle@4",
