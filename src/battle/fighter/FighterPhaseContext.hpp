@@ -38,11 +38,11 @@ struct FighterPhaseContext {
     unsigned char is_slot_active(unsigned slot) const;
     unsigned char finish_fighter_slot_setup(int slot);
     void reset_slot_state();
-    void phase_463820();
-    void phase_463970();
-    void phase_463a00(int value);
-    void phase_463a60();
-    void phase_463ab0();
+    void render_fighters_with_priority();
+    void render_stage_projections();
+    void render_objects_for_layer(int layer);
+    void render_fighter_afterimages();
+    void render_spell_cut_ins();
 };
 
 typedef char FighterPhaseContext_size[sizeof(FighterPhaseContext) == 0x54 ? 1 : -1];

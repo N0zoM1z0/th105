@@ -20,7 +20,7 @@ BattleObjectManager *g_battle_object_manager;
 EventEffectStateData *g_event_effect_state;
 CInfoManagerBase *g_info_manager;
 unsigned char g_battle_render_pass;
-signed char g_fighter_phase_order_flag;
+signed char g_foreground_fighter_slot;
 
 int g_battle_difficulty;
 int g_pair_state;

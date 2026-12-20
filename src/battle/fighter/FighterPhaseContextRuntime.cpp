@@ -6,30 +6,30 @@
 
 namespace th105 {
 
-extern signed char g_fighter_phase_order_flag;
+extern signed char g_foreground_fighter_slot;
 
-void FighterPhaseContext::phase_463820()
+void FighterPhaseContext::render_fighters_with_priority()
 {
     if (fighters[1]->current_action >= 300) {
         if (fighters[0]->current_action < 300)
-            g_fighter_phase_order_flag = 1;
+            g_foreground_fighter_slot = 1;
     } else {
         if (fighters[0]->current_action >= 300)
-            g_fighter_phase_order_flag = 0;
+            g_foreground_fighter_slot = 0;
     }
 
     g_render_mode_manager.set_depth_state(1, 1);
     g_render_mode_manager.set_depth_compare(D3DCompareAlways);
 
-    fighters[1 - g_fighter_phase_order_flag]->render_main();
-    fighters[g_fighter_phase_order_flag]->render_main();
+    fighters[1 - g_foreground_fighter_slot]->render_main();
+    fighters[g_foreground_fighter_slot]->render_main();
 
     g_render_mode_manager.set_depth_state(0, 0);
     for (unsigned i = 2; i < fighters.size(); ++i)
         fighters[i]->render_main();
 }
 
-void FighterPhaseContext::phase_463970()
+void FighterPhaseContext::render_stage_projections()
 {
     for (unsigned i = 0; i < fighters.size(); ++i)
         fighters[i]->object_manager->invoke_slot_30_each();
@@ -37,19 +37,19 @@ void FighterPhaseContext::phase_463970()
         fighters[i]->render_to_battle_scene();
 }
 
-void FighterPhaseContext::phase_463a00(int value)
+void FighterPhaseContext::render_objects_for_layer(int layer)
 {
     for (unsigned i = 0; i < fighters.size(); ++i)
-        fighters[i]->object_manager->render_group_each(value);
+        fighters[i]->object_manager->render_group_each(layer);
 }
 
-void FighterPhaseContext::phase_463a60()
+void FighterPhaseContext::render_fighter_afterimages()
 {
     for (unsigned i = 0; i < fighters.size(); ++i)
-        fighters[i]->phase_674.render_45aa00();
+        fighters[i]->render_history.render_afterimages();
 }
 
-void FighterPhaseContext::phase_463ab0()
+void FighterPhaseContext::render_spell_cut_ins()
 {
     for (unsigned i = 0; i < fighters.size(); ++i)
         fighters[i]->cut_in.render();

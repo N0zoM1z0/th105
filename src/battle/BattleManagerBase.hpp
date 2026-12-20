@@ -38,6 +38,9 @@ struct CBattleManagerBase : ::Environment {
     virtual void update_presentation();
     virtual void update_battle_input() = 0;
 
+    // 0x0046BE30: draw the stage, fighters and effects before the HUD.
+    void render_world_layers();
+
     // 0x0046AE70: bind the two fighters, reset the round and enter phase 0.
     void initialize_fighter_pair();
     // 0x0046AF90: the fighters' and their objects' action updates.

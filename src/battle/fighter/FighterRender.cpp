@@ -29,10 +29,10 @@ void Character::prepare_render_transform()
     else
         sprite.translate(position_x,-position_y,0.0f);
     if(attack_state.hit_stop==0 && attack_state.opponent->time_stop==0) {
-        phase_674.enqueue(&sprite,2);
+        render_history.enqueue(&sprite,2);
         if(render_countdown<=0) {
-            phase_674.pop_front_if_any();
-            phase_674.pop_front_if_any();
+            render_history.pop_front_if_any();
+            render_history.pop_front_if_any();
         }
     }
     g_battle_camera.apply_to_sprite(&sprite);

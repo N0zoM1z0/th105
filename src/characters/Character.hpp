@@ -119,7 +119,7 @@ public:
     std::deque<PatGroup> groups_65c;
     // Frames the render history keeps recording; at or below zero it drains.
     int render_countdown;
-    FighterPhaseRenderState phase_674;
+    FighterPhaseRenderState render_history;
     unsigned char field_688;
     unsigned char unknown_689[3];
     std::deque<unsigned> textures_68c;
@@ -258,7 +258,7 @@ TH105_CHARACTER_OFFSET(hand, 0x55c);
 TH105_CHARACTER_OFFSET(sprite_570, 0x570);
 TH105_CHARACTER_OFFSET(object_manager, 0x658);
 TH105_CHARACTER_OFFSET(groups_65c, 0x65c);
-TH105_CHARACTER_OFFSET(phase_674, 0x674);
+TH105_CHARACTER_OFFSET(render_history, 0x674);
 TH105_CHARACTER_OFFSET(textures_68c, 0x68c);
 TH105_CHARACTER_OFFSET(history_710, 0x710);
 TH105_CHARACTER_OFFSET(fighter_category, 0x72c);

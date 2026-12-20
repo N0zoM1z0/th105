@@ -4831,3 +4831,22 @@ round transition and 309 remote EH bytes. Both native links passed; the
 relocatable PE changed only its timestamp. Wine confirmed the same story
 page, input-manager identity, difficulty, opponent deck and six replay slots
 in the original and rebuilt game at two Marisa dialogue waits.
+
+### The battle manager owns the world render order
+
+The battle manager's render slot (`0x0046BF00`) calls its world pass
+(`0x0046BE30`) before drawing the HUD. The call passes the same receiver;
+`SharedBattlePhaseController` is no longer needed. The fighter context now
+names its stage projections, object layers, spell cut-ins, afterimages
+and priority draw. The sprite list at `Character+0x674` is `render_history`:
+the transform pass samples sprites from live animation and the afterimage
+pass renders them with the stored blend and ramped alpha.
+
+When only one of the first two fighters has action `>= 300`, the priority
+pass records that fighter in the signed foreground slot at `0x006FD38C`.
+Otherwise it retains the previous slot. It draws that fighter second while
+depth compare is `Always`, then disables depth before drawing extra slots.
+Six units matched 26 functions, including the 333-byte afterimage body
+and 88 separate EH bytes. Both native links passed and the relocatable PE
+changed only its timestamp. Original and rebuilt priority passes produced
+the same draw and D3D depth calls in four action-pair cases.

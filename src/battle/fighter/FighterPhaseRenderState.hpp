@@ -24,7 +24,7 @@ struct FighterPhaseRenderState {
     signed char set_period(signed char value);
     int set_color_mask(int value);
     void pop_front_if_any();
-    void render_45aa00();
+    void render_afterimages();
     void enqueue(const CSpriteEx *source, signed char blend);
 };
 

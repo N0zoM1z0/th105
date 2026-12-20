@@ -68,9 +68,11 @@ publishes the new fighter pointer. The base fighter reset now implements
 its real virtual directly; the extended reset calls it by qualification.
 Story setup now uses the phase block's borrowed input manager, difficulty,
 and signed page fields. The CSV parser writes the real opponent `MatchSetup::Side`;
-replay setup uses the page count as its slot count. Next, replace
-`SharedBattlePhaseController` with the real battle manager receiver and name
-the fighter render passes from the ordered calls in that function.
+replay setup uses the page count as its slot count. The real battle manager
+now owns the named world render sequence. Next, carry the stage-projection
+name down through the object manager and `AnimationObject`. Check the
+producers of its `flag_005` byte and the background transforms before
+renaming the gate.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

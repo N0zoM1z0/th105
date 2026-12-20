@@ -36,7 +36,7 @@ void FighterPhaseRenderState::pop_front_if_any()
         entries.erase(entries.begin());
 }
 
-void FighterPhaseRenderState::render_45aa00()
+void FighterPhaseRenderState::render_afterimages()
 {
     if (entries.size() == 0 || period <= 0)
         return;

@@ -8,8 +8,8 @@ int Character::configure_render_history(
     int color_mask)
 {
     render_countdown = countdown;
-    phase_674.set_period(period);
-    return phase_674.set_color_mask(color_mask);
+    render_history.set_period(period);
+    return render_history.set_color_mask(color_mask);
 }
 
 } // namespace th105
