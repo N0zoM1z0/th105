@@ -81,9 +81,10 @@ round resolution names the base manager's separate intro index. The win
 quote uses the actual scenario member. Alice, Aya and Udonge object entry
 now read the typed owner skill array, and Udonge's self-buff level and tick
 counter connect action 609 to its periodic effects. Group-A collision now
-reads prepared geometry through `AttackObject::attack_state`. The five
-roster control modes now read the real opponent's signed health. Next, use
-`AnimationObject` in place of the body-collision `ActorPosition` view.
+reads prepared geometry through `AttackObject::attack_state`; body collision
+transforms the local box using the actual `AnimationObject`. The five
+roster control modes now read the real opponent's signed health. Next,
+check the object-manager ownership names and remaining stale signatures.
 The separate collision preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:

@@ -4969,3 +4969,17 @@ full-payload contracts for Sakuya (2,116 bytes), Alice (2,560) and Yuyuko
 normalized bodies and all five roots' call/jump edges agreed. Original
 and native emulation matched 25 health cases, with identical fighter
 state, action requests, and random-call bounds.
+
+### Body collision uses the live animation transform
+
+`CBattleManagerBase::transform_local_aabb_to_world` (`0x0046B6E0`)
+borrows the `AnimationObject` passed by both sides of body collision
+(`0x0046CCA0`). It reads the live position and signed facing. Only
+facing `1` translates the original X endpoints; all other values reflect
+and exchange them. Both paths subtract the same position from Y.
+
+The two units matched all five functions and the two calls to the typed
+helper. Both native links passed, with normalized bodies and all 16
+body-collision edges preserved. Nine original/native transforms agreed
+for normal and alternate facing, fractional position, and large integer
+bounds under the respective x86 entry conventions.

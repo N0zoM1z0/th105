@@ -15,7 +15,6 @@
 namespace th105 {
 
 class Character;
-struct ActorPosition;
 struct WorldAabb;
 
 void __fastcall release_owned_pointer_buffer(void *buffer);
@@ -40,15 +39,6 @@ int __fastcall is_positive_y_and_state_window(Character *fighter);
 float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 void __fastcall prepare_collision_geometry_from_frame(void *object);
-
-struct ActorPosition {
-    unsigned char unknown_00[0xec];
-    float x;
-    float y;
-    unsigned char unknown_f4[0x10];
-    signed char facing;
-};
-
 
 struct WorldAabb {
     float left;

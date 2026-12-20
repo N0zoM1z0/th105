@@ -74,11 +74,11 @@ void CBattleManagerBase::resolve_fighter_body_collision()
     }
 
     transform_local_aabb_to_world(
-        reinterpret_cast<const ActorPosition *>(fighters[0]),
+        fighters[0],
         fighters[0]->attack_state.collision_frame->primary_collision_box,
         &first_box);
     transform_local_aabb_to_world(
-        reinterpret_cast<const ActorPosition *>(fighters[1]),
+        fighters[1],
         fighters[1]->attack_state.collision_frame->primary_collision_box,
         &second_box);
     if (test_and_accumulate_float_aabb_overlap(&first_box, &second_box) == 0) {

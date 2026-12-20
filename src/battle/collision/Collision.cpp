@@ -95,19 +95,19 @@ int CBattleManagerBase::test_and_accumulate_float_aabb_overlap(
 }
 
 void CBattleManagerBase::transform_local_aabb_to_world(
-    const ActorPosition *actor,
+    const ::AnimationObject *actor,
     const LocalAabb *local,
     WorldAabb *world)
 {
     if (actor->facing == 1) {
-        world->left = static_cast<float>(local->left) + actor->x;
-        world->right = static_cast<float>(local->right) + actor->x;
+        world->left = static_cast<float>(local->left) + actor->position_x;
+        world->right = static_cast<float>(local->right) + actor->position_x;
     } else {
-        world->left = actor->x - static_cast<float>(local->right);
-        world->right = actor->x - static_cast<float>(local->left);
+        world->left = actor->position_x - static_cast<float>(local->right);
+        world->right = actor->position_x - static_cast<float>(local->left);
     }
-    world->top = static_cast<float>(local->top) - actor->y;
-    world->bottom = static_cast<float>(local->bottom) - actor->y;
+    world->top = static_cast<float>(local->top) - actor->position_y;
+    world->bottom = static_cast<float>(local->bottom) - actor->position_y;
 }
 
 } // namespace th105

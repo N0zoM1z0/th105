@@ -4,13 +4,13 @@
 #include "battle/effects/BattleEnvironment.hpp"
 #include <stddef.h>
 
+class AnimationObject;
 class AttackObject;
 
 namespace th105 {
 
 class Character;
 struct MatchSetup;
-struct ActorPosition;
 struct LocalAabb;
 struct ShapeWords;
 struct WorldAabb;
@@ -60,7 +60,7 @@ struct CBattleManagerBase : ::Environment {
         WorldAabb *first,
         WorldAabb *second);
     void transform_local_aabb_to_world(
-        const ActorPosition *actor,
+        const ::AnimationObject *actor,
         const LocalAabb *local,
         WorldAabb *world);
     void accumulate_descriptor_extents(

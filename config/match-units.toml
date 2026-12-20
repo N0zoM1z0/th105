@@ -113,7 +113,7 @@ symbol_base = "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910",
   "?test_proposed_x_against_stage_height@Character@th105@@QAEHM@Z=0x00435950",
-  "?transform_local_aabb_to_world@CBattleManagerBase@th105@@QAEXPBUActorPosition@2@PBULocalAabb@2@PAUWorldAabb@2@@Z=0x0046B6E0",
+  "?transform_local_aabb_to_world@CBattleManagerBase@th105@@QAEXPBVAnimationObject@@PBULocalAabb@2@PAUWorldAabb@2@@Z=0x0046B6E0",
   "?test_and_accumulate_float_aabb_overlap@CBattleManagerBase@th105@@QAEHPAUWorldAabb@2@0@Z=0x0046B740",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
 ]
