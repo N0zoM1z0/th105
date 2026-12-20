@@ -7,17 +7,21 @@ public:
     ~PaletteData();
     bool load_bmp_palette(const char *path, unsigned char output_format);
     bool load_raw_palette(const char *path);
-    const void *data() const { return data_04; }
+    // Indexed texture callers request the 1555 palette format.
+    const unsigned short *entries_1555() const
+    {
+        return static_cast<const unsigned short *>(owned_entries);
+    }
 
 private:
-    unsigned char format_00;
+    unsigned char pixel_format;
     unsigned char reserved_01[3];
-    void *data_04;
+    void *owned_entries;
 };
 
 struct PaletteDecodeMode {
     bool encoded;
-    bool load_palette(const char *path, PaletteData *palette, unsigned char format);
+    bool load_palette(const char *path, PaletteData *palette, unsigned char output_format);
 };
 
 typedef char PaletteDecodeModeSize[sizeof(PaletteDecodeMode) == 1 ? 1 : -1];

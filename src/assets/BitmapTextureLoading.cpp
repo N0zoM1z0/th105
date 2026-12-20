@@ -183,10 +183,10 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
         strcpy_s(base,260,path);
         base[strlen(path)-4]=0;
         int levels=1;
-        if (g_texture_palette.data()) {
+        if (g_texture_palette.entries_1555()) {
             int index = 0;
             do {
-                bitmaps[index].indexed_palette_1555 = static_cast<const unsigned short *>(g_texture_palette.data());
+                bitmaps[index].indexed_palette_1555 = g_texture_palette.entries_1555();
             } while (++index < 3);
         }
         CBitmapData *bitmap=bitmaps;
@@ -260,8 +260,8 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                     DdsLockedRect locked;
                     const long lock_status = (*output)->LockRect(level, &locked, 0, 0);
                     if (lock_status == 0) {
-                        if (mip->pixel_format == BitmapIndexed8 && g_texture_palette.data())
-                            mip->indexed_palette_1555 = static_cast<const unsigned short *>(g_texture_palette.data());
+                        if (mip->pixel_format == BitmapIndexed8 && g_texture_palette.entries_1555())
+                            mip->indexed_palette_1555 = g_texture_palette.entries_1555();
                         upload(mip, locked.bits, locked.pitch, mip->pixel_format);
                         (*output)->UnlockRect(0);
                     }

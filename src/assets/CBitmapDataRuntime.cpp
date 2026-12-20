@@ -1,5 +1,6 @@
 #include "FileReader.hpp"
 #include "CBitmapData.hpp"
+#include "BmpFileFormat.hpp"
 #include "PngRuntime.hpp"
 
 #include <new>
@@ -48,45 +49,10 @@ CBitmapData::~CBitmapData()
 
 namespace th105 {
 
-#pragma pack(push, 2)
-struct BitmapFileHeader {
-    unsigned short type_00;
-    unsigned int file_size_02;
-    unsigned short reserved_06;
-    unsigned short reserved_08;
-    unsigned int bits_offset;
-};
-#pragma pack(pop)
-
-struct BitmapInfoHeader {
-    unsigned int size_00;
-    int width;
-    int height;
-    unsigned short planes;
-    unsigned short bit_count;
-    unsigned int compression;
-    unsigned int image_size;
-    int x_pixels_per_meter;
-    int y_pixels_per_meter;
-    unsigned int colors_used;
-    unsigned int colors_important;
-};
-
-typedef char BitmapHeaderLayout[
-    sizeof(BitmapFileHeader) == 14 && offsetof(BitmapFileHeader, bits_offset) == 10 &&
-    sizeof(BitmapInfoHeader) == 40 ? 1 : -1];
-
 struct BitmapPaletteColor {
     unsigned char red;
     unsigned char green;
     unsigned char blue;
-    unsigned char alpha;
-};
-
-struct BitmapSourcePaletteColor {
-    unsigned char blue;
-    unsigned char green;
-    unsigned char red;
     unsigned char alpha;
 };
 
@@ -103,12 +69,11 @@ bool CBitmapData::load_bitmap(const char *path)
 
     unsigned short *palette16;
     unsigned int *palette32;
-    unsigned short type;
+    unsigned short signature;
     palette16 = 0;
     palette32 = 0;
-    reader->read(&type, 2);
-    const unsigned short bitmap_signature = 0x4D42;
-    if (type != bitmap_signature)
+    reader->read(&signature, sizeof(signature));
+    if (signature != BmpSignature)
         return load_png(path);
 
     reader->seek(0, 0);
@@ -116,10 +81,9 @@ bool CBitmapData::load_bitmap(const char *path)
     unsigned char *file_data = new unsigned char[file_size];
     reader->read(file_data, file_size);
 
-    BitmapFileHeader *file_header =
-        reinterpret_cast<BitmapFileHeader *>(file_data);
-    BitmapInfoHeader *info = reinterpret_cast<BitmapInfoHeader *>(
-        file_data + sizeof(BitmapFileHeader));
+    BmpFileHeader *file_header = reinterpret_cast<BmpFileHeader *>(file_data);
+    BmpInfoHeader *info = reinterpret_cast<BmpInfoHeader *>(
+        file_data + sizeof(BmpFileHeader));
     unsigned char *source = file_data + file_header->bits_offset;
     unsigned char source_bpp = static_cast<unsigned char>(info->bit_count);
 
@@ -140,16 +104,15 @@ bool CBitmapData::load_bitmap(const char *path)
 
     BitmapPaletteColor palette[256];
     if (source_bpp <= 8 && pixel_format >= BitmapArgb1555) {
-        BitmapSourcePaletteColor *source_palette =
-            reinterpret_cast<BitmapSourcePaletteColor *>(
-                file_data + sizeof(BitmapFileHeader) + sizeof(BitmapInfoHeader));
+        BmpPaletteEntry *source_palette = reinterpret_cast<BmpPaletteEntry *>(
+            file_data + sizeof(BmpFileHeader) + sizeof(BmpInfoHeader));
         for (int index = 0; index < (1 << source_bpp); ++index) {
-            const BitmapSourcePaletteColor &input = source_palette[index];
+            const BmpPaletteEntry &input = source_palette[index];
             BitmapPaletteColor &out = palette[index];
             out.red = input.red;
             out.green = input.green;
             out.blue = input.blue;
-            out.alpha = input.alpha;
+            out.alpha = input.alpha_or_reserved;
         }
 
         if (pixel_format == BitmapArgb1555) {

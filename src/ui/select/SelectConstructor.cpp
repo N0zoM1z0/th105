@@ -3,6 +3,7 @@
 #include "battle/GameMode.hpp"
 #include "network/NetworkOwners.hpp"
 #include "ui/design/DesignObjects.hpp"
+#include "assets/CBitmapData.hpp"
 #include "assets/PaletteData.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "battle/fighter/CharacterPolicyMaps.hpp"
@@ -87,7 +88,7 @@ CSelect::CSelect()
  else { guides[0].load(90);guides[1].load(91); }
  for(int i=0;i<15;++i) {
   wsprintfA(name,select_ctor_palette_format,character_key_to_name(i),0);
-  g_bootstrap_mode.load_palette(name,&g_texture_palette,16);
+  g_bootstrap_mode.load_palette(name, &g_texture_palette, BitmapArgb1555);
   wsprintfA(name,select_ctor_stand_format,character_key_to_name(i));
   SelectEffectCall *manager=reinterpret_cast<SelectEffectCall *>(&effects[i][0]);
   manager->load_04(name,0);

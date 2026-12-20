@@ -4511,3 +4511,27 @@ again differed only in its COFF timestamp. At two Marisa Story waits, the
 original and rebuild both used a 1024×128 surface with a 1024-dword pitch,
 distinct drawing and output pointers, and released GDI handles. The ramp
 and sampled text pixels matched as well.
+
+### BMP and PAL share palette formats, not file layout
+
+The image loader and `PaletteData::load_bmp_palette` (`0x00419A60`) read
+14-byte file and 40-byte information headers. Both consume the on-disk
+BGR entries; the image loader copies the fourth byte and the palette
+loader ignores it, synthesizing opacity except for entry zero. The
+palette owner stores the format byte at `+0` and the allocated entries
+at `+4`. Format 16 stores 256 ARGB1555 words; 24 and 32 both store 256
+RGBA dwords after BMP conversion.
+
+The dispatcher (`0x00408F70`) instead passes a `.pal` path to the raw
+reader (`0x00419E80`) in encoded mode. That reader uses the file's own
+format byte and copies the entries unchanged. Character selection and
+fighter PAT loading both request format 16 for BMPs; bitmap upload
+borrows those entries without adding a tag check.
+
+Six affected units matched all 33 functions, including the 2,277-byte
+BMP and 1,041-byte upload envelopes. The palette loaders' cleanup and
+the remote cleanup for selection and fighter PAT loading matched. Six
+emulated BMP/PAL cases agreed on the file names, entries, release order,
+and reader cleanup; eight raw/RLE upload cases still agreed on the
+pixels, pitch, and private ABI. Both native links passed; the
+relocatable PE differed only in its COFF timestamp.

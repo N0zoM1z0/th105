@@ -1,4 +1,6 @@
 // Reconstructed in the real reader/package CIL graph.
+#include "BmpFileFormat.hpp"
+#include "CBitmapData.hpp"
 #include "FileReader.hpp"
 #include "PaletteData.hpp"
 
@@ -7,48 +9,25 @@
 
 namespace th105 {
 
-#pragma pack(push, 2)
-struct BitmapFileHeader14 {
-    unsigned short type_00;
-    unsigned int size_02;
-    unsigned short reserved1_06;
-    unsigned short reserved2_08;
-    unsigned int bits_offset;
-};
-#pragma pack(pop)
-
-struct BitmapInfoHeader40 {
-    unsigned int header_size;
-    int width;
-    int height;
-    unsigned short planes;
-    unsigned short bit_count;
-    unsigned int compression;
-    unsigned int image_size;
-    int x_pels;
-    int y_pels;
-    unsigned int colors_used;
-    unsigned int colors_important;
-};
-
-struct PaletteSourceColor {
-    unsigned char blue;
-    unsigned char green;
-    unsigned char red;
-    unsigned char reserved;
-};
+namespace {
+const int PaletteEntryCount = 256;
+}
 
 PaletteData::~PaletteData()
 {
-    if (data_04)
-        ::operator delete(data_04);
+    typedef char PaletteDataLayout[
+        sizeof(PaletteData) == 8 && offsetof(PaletteData, pixel_format) == 0 &&
+        offsetof(PaletteData, owned_entries) == 4 ? 1 : -1];
+    if (owned_entries)
+        ::operator delete(owned_entries);
 }
 
 bool PaletteData::load_bmp_palette(
     const char *path,
     unsigned char output_format)
 {
-    if (output_format != 16 && output_format != 24 && output_format != 32)
+    if (output_format != BitmapArgb1555 && output_format != BitmapRgb24 &&
+        output_format != BitmapArgb32)
         return false;
 
     FileReaderOwner file;
@@ -56,43 +35,44 @@ bool PaletteData::load_bmp_palette(
         return false;
 
     CFileReader *reader = file.reader;
-    BitmapFileHeader14 file_header;
+    BmpFileHeader file_header;
     reader->read(&file_header, sizeof(file_header));
-    if (file_header.type_00 != 0x4D42)
+    if (file_header.signature != BmpSignature)
         return false;
 
-    BitmapInfoHeader40 info;
+    BmpInfoHeader info;
     reader->read(&info, sizeof(info));
-    if (info.bit_count != 8)
+    if (info.bit_count != BitmapIndexed8)
         return false;
 
-    PaletteSourceColor source[256];
+    BmpPaletteEntry source[PaletteEntryCount];
     reader->read(source, sizeof(source));
 
-    if (data_04 != 0) {
-        ::operator delete(data_04);
-        data_04 = 0;
+    if (owned_entries != 0) {
+        ::operator delete(owned_entries);
+        owned_entries = 0;
     }
-    format_00 = output_format;
+    pixel_format = output_format;
 
-    if (output_format == 16) {
-        data_04 = new unsigned short[256];
-        for (int index = 0; index < 256; ++index) {
-            reinterpret_cast<unsigned short *>(data_04)[index] = static_cast<unsigned short>((source[index].red & ~7) << 7);
-            reinterpret_cast<unsigned short *>(data_04)[index] |= static_cast<unsigned short>((source[index].green & ~7) << 2);
-            reinterpret_cast<unsigned short *>(data_04)[index] |= static_cast<unsigned short>(source[index].blue >> 3);
-            reinterpret_cast<unsigned short *>(data_04)[index] |= 0x8000;
+    if (output_format == BitmapArgb1555) {
+        owned_entries = new unsigned short[PaletteEntryCount];
+        for (int index = 0; index < PaletteEntryCount; ++index) {
+            static_cast<unsigned short *>(owned_entries)[index] = static_cast<unsigned short>((source[index].red & ~7) << 7);
+            static_cast<unsigned short *>(owned_entries)[index] |= static_cast<unsigned short>((source[index].green & ~7) << 2);
+            static_cast<unsigned short *>(owned_entries)[index] |= static_cast<unsigned short>(source[index].blue >> 3);
+            static_cast<unsigned short *>(owned_entries)[index] |= 0x8000;
         }
-        reinterpret_cast<unsigned short *>(data_04)[0] &= 0x7FFF;
-    } else if (output_format == 24 || output_format == 32) {
-        data_04 = new unsigned int[256];
-        for (int index = 0; index < 256; ++index) {
-            reinterpret_cast<unsigned int *>(data_04)[index] = source[index].red;
-            reinterpret_cast<unsigned int *>(data_04)[index] |= static_cast<unsigned int>(source[index].green) << 8;
-            reinterpret_cast<unsigned int *>(data_04)[index] |= static_cast<unsigned int>(source[index].blue) << 16;
-            reinterpret_cast<unsigned int *>(data_04)[index] |= 0xFF000000u;
+        static_cast<unsigned short *>(owned_entries)[0] &= 0x7FFF;
+    } else if (output_format == BitmapRgb24 || output_format == BitmapArgb32) {
+        // Both format tags use four bytes per palette entry, in RGBA order.
+        owned_entries = new unsigned int[PaletteEntryCount];
+        for (int index = 0; index < PaletteEntryCount; ++index) {
+            static_cast<unsigned int *>(owned_entries)[index] = source[index].red;
+            static_cast<unsigned int *>(owned_entries)[index] |= static_cast<unsigned int>(source[index].green) << 8;
+            static_cast<unsigned int *>(owned_entries)[index] |= static_cast<unsigned int>(source[index].blue) << 16;
+            static_cast<unsigned int *>(owned_entries)[index] |= 0xFF000000u;
         }
-        reinterpret_cast<unsigned char *>(data_04)[3] = 0;
+        static_cast<unsigned char *>(owned_entries)[3] = 0;
     }
     return true;
 }
@@ -103,24 +83,20 @@ bool PaletteData::load_raw_palette(const char *path)
     if (!file.open(path))
         return false;
 
-    if (data_04 != 0)
-        ::operator delete(data_04);
+    if (owned_entries != 0)
+        ::operator delete(owned_entries);
 
     CFileReader *reader = file.reader;
-    reader->read(&format_00, 1);
+    reader->read(&pixel_format, sizeof(pixel_format));
 
-    if (format_00 == 16) {
-        data_04 = new unsigned short[256];
-        reader->read(data_04, 0x200);
-    } else if (format_00 == 24 || format_00 == 32) {
-        data_04 = new unsigned int[256];
-        reader->read(data_04, 0x400);
+    if (pixel_format == BitmapArgb1555) {
+        owned_entries = new unsigned short[PaletteEntryCount];
+        reader->read(owned_entries, PaletteEntryCount * sizeof(unsigned short));
+    } else if (pixel_format == BitmapRgb24 || pixel_format == BitmapArgb32) {
+        owned_entries = new unsigned int[PaletteEntryCount];
+        reader->read(owned_entries, PaletteEntryCount * sizeof(unsigned int));
     }
     return true;
 }
-
-typedef char PaletteDataViewSize[sizeof(PaletteData) == 8 ? 1 : -1];
-typedef char BitmapFileHeader14Size[sizeof(BitmapFileHeader14) == 14 ? 1 : -1];
-typedef char BitmapInfoHeader40Size[sizeof(BitmapInfoHeader40) == 40 ? 1 : -1];
 
 } // namespace th105

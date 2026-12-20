@@ -40,9 +40,11 @@ callers now name their point/linear filter and blend modes. The font renderer
 now distinguishes its window DC, render font, and previous selection. Font
 settings and interleaved gradient endpoints are named across markup, profile,
 and scenario paths. The font now distinguishes its glyph drawing pixels from
-the borrowed output pixels. Next, reconcile the bitmap and palette loaders'
-duplicate BMP headers, then name the palette storage and format without
-assuming the 16-bit and 32-bit representations are interchangeable.
+the borrowed output pixels. The bitmap and palette loaders now share the
+on-disk BMP headers. Indexed textures borrow the 1555 palette requested by
+character selection and fighter PAT loading; the palette owner retains
+separate word and dword formats. Next, trace BGM stream start scheduling,
+ring cursors and gain transitions through the service workers.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

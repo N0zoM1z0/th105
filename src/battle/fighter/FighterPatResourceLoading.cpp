@@ -2,6 +2,7 @@
 #include "battle/animation/PatResourceContracts.hpp"
 #include "assets/FileReaderOperations.hpp"
 #include "assets/PatFileReaderOwner.hpp"
+#include "assets/CBitmapData.hpp"
 #include "assets/PaletteData.hpp"
 #include "ui/scene/Title.hpp"
 #include <deque>
@@ -75,7 +76,7 @@ void Character::load_pat_data_and_palette_resources()
     texture_handles->assign(texture_count, DesignTextureHandle());
     wsprintfA(filename, "data/character/%s/palette%03d.bmp", character,
               static_cast<int>(static_cast<signed char>(palette)));
-    g_bootstrap_mode.load_palette(filename, &g_texture_palette, 16);
+    g_bootstrap_mode.load_palette(filename, &g_texture_palette, BitmapArgb1555);
     for (int index = 0; index < texture_count; ++index) {
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);
