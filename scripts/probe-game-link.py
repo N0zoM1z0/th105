@@ -809,10 +809,7 @@ LINK_ALIASES = (
      '?run_full_pipeline@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
     ('?constant_one@CBattleManagerStory@th105@@UAEHXZ',
      '?constant_one@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
-    # The Character and AttackObject vtables reuse these unadjusted entries.
-    # The void virtual declarations discard the providers' incidental EAX.
-    ('?initialize_battle_state@Character@th105@@UAEXXZ',
-     '?initialize_fighter_battle_state@Character@th105@@QAEXXZ'),  # 0x00460200
+    # The menu and scene vtables reuse these unadjusted entries.
     ('?unknown_menu_method@CMenuResult@th105@@UAEXXZ',
      '?unknown_menu_method@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60
     ('?on_scene_exit@Ending@th105@@UAEXH@Z',

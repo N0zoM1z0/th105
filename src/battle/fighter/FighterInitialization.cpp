@@ -84,7 +84,7 @@ void __fastcall reset_input_history(Character *fighter)
     fighter->history_710.assign(FIGHTER_INPUT_HISTORY_SAMPLES, sample);
 }
 
-void Character::initialize_fighter_battle_state()
+void Character::initialize_battle_state()
 {
     if (input_binding != 0) {
         input_binding->manager->reset_counters();

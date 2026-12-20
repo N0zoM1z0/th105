@@ -4,7 +4,7 @@ namespace th105 {
 
 void CharacterEx::initialize_battle_state()
 {
-    initialize_fighter_battle_state();
+    Character::initialize_battle_state();
     work_float_0 = 0.0f;
     work_float_1 = 0.0f;
     work_short_0 = 0;

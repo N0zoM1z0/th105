@@ -64,10 +64,11 @@ receivers with the real classes. Continue the receiver audit for other
 stale declarations and nominal return types; the ledger now has no such
 opaque receiver spellings, but that is not proof of the full milestone.
 Opponent replacement now calls the real object-manager slot before it
-publishes the new fighter pointer. Next, fold the base
-`Character::initialize_battle_state` link alias onto its real virtual
-implementation. Story roster setup still has raw reads of the phase
-block's known `page_index` and `page_count`; the latter is the replay slot
+publishes the new fighter pointer. The base fighter reset now implements
+its real virtual directly; the extended reset calls it by qualification.
+Next, type the story phase block's borrowed input manager and the CSV
+parser's destination, then use its existing `page_index` and `page_count`
+in roster setup and round transition. `page_count` supplies the replay slot
 count, not a character key.
 
 Keep these exact boundaries unless new evidence changes the source shape:

@@ -4794,3 +4794,20 @@ changing normalized bodies, call/jump edges in the four tested native
 functions, or the scenario jump destinations. Original and native emulation ran the actual
 manager and two object callbacks: first binding skipped them, and replacing
 or clearing an opponent updated only the object aimed at the old opponent.
+
+### The fighter base reset owns its virtual slot
+
+The original `Character` vtable at `0x006C2BE4` points from slot `+0x44` to
+`0x00460200`. That function is now implemented as
+`Character::initialize_battle_state` itself. `CharacterEx` uses a qualified
+call to run the base before its extra resets, so there is no need for the
+separate nonvirtual declaration or the linker alias.
+
+Three affected units matched, including the 1,247-byte base and 346-byte
+extended reset. Both native links preserve the two virtual slots and the
+qualified call. The old alias provider was the only removed map symbol.
+The PE's import order changed, but all moved Winsock imports and their
+thunks resolve to the same entries; the normalized bodies matched. In Wine,
+the pinned original and rebuilt game loaded the same 91-command Marisa
+story page and agreed on player and opponent position, action, health,
+spirit, weather and hand count at both dialogue checkpoints.
