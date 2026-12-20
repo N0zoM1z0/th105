@@ -63,10 +63,9 @@ list at 15C, its sentinel at 160 and count 164. Glyph 411D3F and color/reset cod
 writes 16C/16D. Thus the old facade's `fallback_color_164` label and any inference
 that 168 is the full font size are wrong.
 
-`TextFontRuntime.hpp` models only the fields used by the two selected source
-functions: flag 11D and surface 140/144/148/14C/150. It neither inherits the old
-labels nor claims a complete font size. Its member declarations retain normal
-source ABIs. The target's private lowering is separately observed:
+At this checkpoint the source modeled only flag 11D and surface fields
+140/144/148/14C/150. The real font owner now provides these fields and their
+layout assertions. The target's private lowering was observed separately:
 
 | Provider | Target receiver / arguments |
 | --- | --- |

@@ -4251,3 +4251,17 @@ attack helpers, so their five old owner-view bindings were also removed.
 The three bodies in `cross-v106a-event-subobject130` matched. Both native
 links reused the verified production objects; the relocatable PE changed
 only in its timestamp.
+
+### The font owner holds the ruby annotation state
+
+Text-render startup (`0x004119A0`) sets the pen position and clears the ruby
+flag. The `<ruby>` arm at `0x00412214` saves the current pen at `+0x18C`,
+assigns the annotation string at `+0x170`, and opens the flag at `+0x16D`.
+`</ruby>` at `0x00412263` uses the saved start and current pen to place the
+small text, then clears the flag. Those fields are named and have offset
+checks on the real `TextFontOwner194`. The renderer and text-texture backend
+use that type directly instead of the old typedef.
+
+The five font and texture units matched 17 functions, including the markup
+parser's cleanup, unwind map and tag literals. No type layout or link symbol
+changed.

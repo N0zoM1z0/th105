@@ -66,7 +66,7 @@ struct TextFontOwner194 {
     void *font_004;
     void *old_font;
     TextFontConfig128 config_00c;
-    TextFontPosition cursor_134;
+    TextFontPosition pen_position;
     int font_ascent;
     void *surface_base;
     void *surface_cursor;
@@ -78,9 +78,9 @@ struct TextFontOwner194 {
     std::list<unsigned *> temporary_colors;
     unsigned fallback_color;
     unsigned char accent;
-    unsigned char unknown_flag;
-    std::string text_170;
-    TextFontPosition saved;
+    unsigned char ruby_open;
+    std::string ruby_annotation;
+    TextFontPosition ruby_start;
 
     TextFontOwner194();
 #if defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
@@ -97,8 +97,17 @@ typedef char PositionYOffset[offsetof(TextFontPosition, y) == 4 ? 1 : -1];
 typedef char ConfigSize[sizeof(TextFontConfig128) == 0x128 ? 1 : -1];
 typedef char OwnerSize[sizeof(TextFontOwner194) == 0x194 ? 1 : -1];
 typedef char ConfigOffset[offsetof(TextFontOwner194, config_00c) == 0x00c ? 1 : -1];
-typedef char CursorOffset[offsetof(TextFontOwner194, cursor_134) == 0x134 ? 1 : -1];
-typedef char SavedPositionOffset[offsetof(TextFontOwner194, saved) == 0x18c ? 1 : -1];
+typedef char PenPositionOffset[offsetof(TextFontOwner194, pen_position) == 0x134 ? 1 : -1];
+typedef char RubyStartOffset[offsetof(TextFontOwner194, ruby_start) == 0x18c ? 1 : -1];
 typedef char ListOffset[offsetof(TextFontOwner194, temporary_colors) == 0x15c ? 1 : -1];
-typedef char TextOffset[offsetof(TextFontOwner194, text_170) == 0x170 ? 1 : -1];
+typedef char RubyAnnotationOffset[offsetof(TextFontOwner194, ruby_annotation) == 0x170 ? 1 : -1];
+typedef char RubyOpenOffset[offsetof(TextFontOwner194, ruby_open) == 0x16d ? 1 : -1];
+typedef char TextFontHeightOffset[
+    offsetof(TextFontOwner194, config_00c) + offsetof(TextFontConfig128, height_108) == 0x114 ? 1 : -1];
+typedef char TextFontAccentOffset[
+    offsetof(TextFontOwner194, accent) == 0x16c ? 1 : -1];
+typedef char TextFontSurfaceOffset[
+    offsetof(TextFontOwner194, surface_base) == 0x140 ? 1 : -1];
+typedef char TextFontPitchOffset[
+    offsetof(TextFontOwner194, surface_pitch_dwords) == 0x150 ? 1 : -1];
 }

@@ -1,6 +1,6 @@
 // JP1.06a native font rendering and actual file-local providers.
 // Hex, blend and surface helpers are exact; other complete comparisons remain open.
-#include "TextFontRuntime.hpp"
+#include "TextFontOwner.hpp"
 #include "GlyphTransform.hpp"
 
 #include <new>
@@ -45,7 +45,7 @@ extern "C" __declspec(dllimport) void *__stdcall CreateFontA(
 extern "C" __declspec(dllimport) void *__stdcall GetDC(HWND__ *);
 extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(void *, TextMetricsA *);
 
-static void __stdcall start_text_render(TextTextureFontView *font)
+static void __stdcall start_text_render(TextFontOwner194 *font)
 {
     font->font_004 = CreateFontA(font->config_00c.height_108, 0, 0, 0,
         font->config_00c.weight, font->config_00c.italic_110, 0, 0, 0x80, 4, 0, 2, 0x31,
@@ -56,10 +56,10 @@ static void __stdcall start_text_render(TextTextureFontView *font)
     TextMetricsA metrics;
     GetTextMetricsA(font->dc_000, &metrics);
     font->font_ascent = metrics.ascent;
-    font->cursor_134.x = font->config_00c.origin_x + font->config_00c.outline;
-    font->cursor_134.y = font->config_00c.origin_y + font->config_00c.outline;
+    font->pen_position.x = font->config_00c.origin_x + font->config_00c.outline;
+    font->pen_position.y = font->config_00c.origin_y + font->config_00c.outline;
     font->accent = 0;
-    font->unknown_flag = 0;
+    font->ruby_open = 0;
     font->active_color = font->base_color;
     while (!font->temporary_colors.empty()) {
         delete[] font->temporary_colors.front();
@@ -69,7 +69,7 @@ static void __stdcall start_text_render(TextTextureFontView *font)
 
 // Real end cleanup in its actual text-render caller TU. VC8 naturally passes
 // font in ESI; conditional EDI saving still differs from the target function.
-static void __stdcall finish_text_render(TextTextureFontView *font)
+static void __stdcall finish_text_render(TextFontOwner194 *font)
 {
     while (!font->temporary_colors.empty()) {
         delete[] font->temporary_colors.front();
@@ -100,7 +100,7 @@ typedef char GlyphAdvanceOffset[offsetof(GlyphMetrics, gmCellIncX) == 16 ? 1 : -
 extern "C" __declspec(dllimport) unsigned long __stdcall GetGlyphOutlineA(
     void *, unsigned, unsigned, GlyphMetrics *, unsigned, void *, const GlyphTransform *);
 
-static void __stdcall draw_text_accent_dot(TextTextureFontView *font, int center_x, int top_y)
+static void __stdcall draw_text_accent_dot(TextFontOwner194 *font, int center_x, int top_y)
 {
     // Read the measurement DC on entry; the fetch reads it again below.
     void *query_dc = static_cast<void *const volatile &>(font->dc_000);
@@ -165,15 +165,15 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
     const unsigned stride = (bytes / metrics.gmBlackBoxY) & ~3u;
     const int width = static_cast<int>(metrics.gmBlackBoxX);
     const int height = static_cast<int>(metrics.gmBlackBoxY);
-    const int right = font->cursor_134.x + metrics.gmptGlyphOrigin.x + width;
-    const int bottom = font->font_ascent - metrics.gmptGlyphOrigin.y + font->cursor_134.y + height;
+    const int right = font->pen_position.x + metrics.gmptGlyphOrigin.x + width;
+    const int bottom = font->font_ascent - metrics.gmptGlyphOrigin.y + font->pen_position.y + height;
     if (bottom >= static_cast<int>(font->surface_height))
         return;
     if (right > static_cast<int>(font->surface_width)) {
         if (!font->config_00c.wrap)
             return;
-        font->cursor_134.x = font->config_00c.origin_x + font->config_00c.outline;
-        font->cursor_134.y += font->config_00c.height_108 + font->config_00c.spacing_y;
+        font->pen_position.x = font->config_00c.origin_x + font->config_00c.outline;
+        font->pen_position.y += font->config_00c.height_108 + font->config_00c.spacing_y;
     }
     if (bytes != 0) {
         unsigned char *glyph = new unsigned char[bytes];
@@ -181,8 +181,8 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
         GetGlyphOutlineA(font->dc_000, character, 5, &metrics, bytes, coverage,
             &g_text_glyph_transform);
         unsigned *destination = static_cast<unsigned *>(font->surface_base) +
-            (font->font_ascent - metrics.gmptGlyphOrigin.y + font->cursor_134.y) * font->surface_pitch_dwords +
-            font->cursor_134.x + metrics.gmptGlyphOrigin.x;
+            (font->font_ascent - metrics.gmptGlyphOrigin.y + font->pen_position.y) * font->surface_pitch_dwords +
+            font->pen_position.x + metrics.gmptGlyphOrigin.x;
         unsigned *color = font->active_color;
         if (color) {
             color += font->font_ascent - metrics.gmptGlyphOrigin.y;
@@ -208,9 +208,9 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
         delete[] glyph;
     }
     if (font->accent)
-        th105::draw_text_accent_dot(font, font->cursor_134.x + metrics.gmCellIncX / 2,
-            font->cursor_134.y - font->config_00c.height_108);
-    font->cursor_134.x += metrics.gmCellIncX + font->config_00c.spacing_x;
+        th105::draw_text_accent_dot(font, font->pen_position.x + metrics.gmCellIncX / 2,
+            font->pen_position.y - font->config_00c.height_108);
+    font->pen_position.x += metrics.gmCellIncX + font->config_00c.spacing_x;
     if (width_out) {
         const unsigned extent = static_cast<unsigned>(right);
         *width_out = *width_out > extent ? *width_out : extent;
@@ -328,16 +328,16 @@ static int __stdcall parse_text_markup(
         }
         delete[] buffer;
         if (words[0].compare("br") == 0) {
-            font->cursor_134.x = font->config_00c.origin_x + font->config_00c.outline;
-            font->cursor_134.y += font->config_00c.height_108 + font->config_00c.spacing_y;
+            font->pen_position.x = font->config_00c.origin_x + font->config_00c.outline;
+            font->pen_position.y += font->config_00c.height_108 + font->config_00c.spacing_y;
         } else if (words[0].compare("ruby") == 0) {
             if (words.size() > 1) {
-                font->saved = font->cursor_134;
-                font->text_170 = words[1];
-                font->unknown_flag = 1;
+                font->ruby_start = font->pen_position;
+                font->ruby_annotation = words[1];
+                font->ruby_open = 1;
             }
         } else if (words[0] == "/ruby") {
-            if (font->unknown_flag) {
+            if (font->ruby_open) {
                 TextFontOwner194 ruby;
                 TextFontConfig128 config;
                 const int ruby_height = font->config_00c.height_108 / 3;
@@ -348,19 +348,19 @@ static int __stdcall parse_text_markup(
                     font->config_00c.colors[0]
                 };
                 config.colors[4] = config.colors[5] = color.blue;
-                const int saved_y = font->saved.y;
+                const int saved_y = font->ruby_start.y;
                 config.height_108 = ruby_height;
                 config.colors[0] = config.colors[1] = color.red;
                 config.colors[2] = config.colors[3] = color.green;
                 if (saved_y >= ruby_height) {
                     const TextSurfaceRows rows = {font->surface_height, font->surface_pitch_dwords};
                     set_font_surface(&ruby, static_cast<unsigned *>(font->surface_base) +
-                        (saved_y - ruby_height) * rows.pitch + font->saved.x,
+                        (saved_y - ruby_height) * rows.pitch + font->ruby_start.x,
                         font->surface_width, rows);
-                    const int span = font->cursor_134.x - font->config_00c.spacing_x - font->saved.x;
+                    const int span = font->pen_position.x - font->config_00c.spacing_x - font->ruby_start.x;
                     if (span > 0) {
-                        const int length = static_cast<int>(font->text_170.size());
-                        const char *const text = font->text_170.c_str();
+                        const int length = static_cast<int>(font->ruby_annotation.size());
+                        const char *const text = font->ruby_annotation.c_str();
                         int offset = 0;
                         int characters = 0;
                         while (offset < length) {
@@ -380,9 +380,9 @@ static int __stdcall parse_text_markup(
                         config.set_spacing(gap, 0);
                     }
                     ruby.configure(&config);
-                    ruby.render_text(font->text_170.c_str(), width_out, height_out);
+                    ruby.render_text(font->ruby_annotation.c_str(), width_out, height_out);
                 }
-                font->unknown_flag = 0;
+                font->ruby_open = 0;
             }
         } else if (words[0] == "accent") {
             font->accent = 1;
@@ -413,7 +413,7 @@ static int __stdcall parse_text_markup(
 
 static unsigned char *__stdcall blend_font_surface(TextFontOwner194 *, const unsigned *, unsigned *);
 #ifndef TH105_FONT_MARKUP_PROVIDER
-void TextTextureFontView::render_text(const char *text, unsigned *width_out, unsigned *height_out)
+void TextFontOwner194::render_text(const char *text, unsigned *width_out, unsigned *height_out)
 {
     int offset = 0;
     struct __declspec(align(8)) RenderState {

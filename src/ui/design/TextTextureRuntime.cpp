@@ -3,7 +3,7 @@
 #include "assets/TextFontLinked.cpp"
 #endif
 #include "ui/scene/Title.hpp"
-#include "assets/TextFontRuntime.hpp"
+#include "assets/TextFontOwner.hpp"
 #include "engine/D3DBackend.hpp"
 #include <deque>
 #include <list>
@@ -45,7 +45,7 @@ extern "C" long __stdcall D3DXCreateTexture(
     TextTexture9 **);
 
 long __stdcall populate_text_texture(TextTexture9 **texture,
-    const char *text, TextTextureFontView *font, unsigned width, unsigned requested_height,
+    const char *text, TextFontOwner194 *font, unsigned width, unsigned requested_height,
     unsigned *width_out, unsigned *height_out)
 {
     __declspec(align(8)) unsigned height = requested_height;
@@ -87,7 +87,7 @@ TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
     IDirect3DTexture9 **cell = tokens.acquire(token);
     *cell = 0;
     if (populate_text_texture(reinterpret_cast<TextTexture9 **>(cell), text,
-            static_cast<TextTextureFontView *>(const_cast<void *>(config)), width, height,
+            static_cast<TextFontOwner194 *>(const_cast<void *>(config)), width, height,
             width_out, height_out) < 0) {
         unsigned packed;
         memcpy(&packed, &token, sizeof packed);
