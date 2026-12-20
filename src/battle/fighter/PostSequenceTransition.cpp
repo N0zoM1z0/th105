@@ -11,7 +11,7 @@ unsigned int __cdecl current_info_effect_key();
 
 InfoEffectObject *CInfoManagerBase::publish_transition_effect(int effect_id)
 {
-    return effect_004.spawn_effect(effect_id, 320.0f, 240.0f, 1, 0, 0);
+    return hud_effects.spawn_effect(effect_id, 320.0f, 240.0f, 1, 0, 0);
 }
 
 void CInfoManagerBase::publish_transition_effect_at(float y)
@@ -19,7 +19,7 @@ void CInfoManagerBase::publish_transition_effect_at(float y)
     unsigned int key = current_info_effect_key();
     InfoEffectLookupMap::iterator it = g_info_effect_lookup_map.find(key);
     if (it != g_info_effect_lookup_map.end()) {
-        effect_004.spawn_effect(
+        hud_effects.spawn_effect(
             it->second,
             2000.0f, y, 1, 0, 0);
     }

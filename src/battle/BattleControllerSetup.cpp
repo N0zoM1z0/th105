@@ -70,7 +70,7 @@ void CBattleManagerStory::prepare_match_roster()
     frame_counter = 0;
     pending = 0;
     fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
-    info_manager->refresh_roster_state_471ec0();
+    info_manager->bind_story_opponent();
     g_battle_phase_block->advance_scenario_script_page_458d10();
     enter_battle_phase(0);
 }

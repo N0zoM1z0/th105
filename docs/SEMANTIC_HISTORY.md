@@ -4643,3 +4643,20 @@ sequence steps that report wrapping return `unsigned char`, not `bool`.
 The DirectInput constructor and destructor retain their private target ABI.
 The HUD rows now point to their actual normal/story and combo owners. No
 source or comparison input changed.
+
+### The HUD borrows portraits from the active fighters
+
+Normal and story HUD binding (`0x0046EF40` and `0x00471F10`) store
+`&Character::face_sprite` in the two portrait slots at `+0x47C`. Both
+reset update ticks and clear the HUD's tracked effects through the
+`CEffectManager`'s secondary base at HUD `+8`. The story HUD names its
+player and opponent panels separately. When the roster swaps the second
+fighter, `bind_story_opponent` (`0x00471EC0`) rebinds just that side's combo
+counter, portrait, opponent panel and spell banner.
+
+Ten affected units matched 21 functions. The normal HUD constructor and
+destructor still share the same 62-byte unwind code and 52-byte metadata;
+the deleting wrapper matched its complete 30 bytes. Both native links
+passed, with only the relocatable PE timestamp changing. Emulated normal
+binding and story-opponent replacement agreed on portraits, panel inputs,
+clock reset and the effect-manager receiver.

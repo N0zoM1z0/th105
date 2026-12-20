@@ -26,14 +26,14 @@ void CInfoManagerNormal::update_info()
     weather_seconds = static_cast<float>(g_weather_timer) / 10.0f;
     weather_numbers[0]->enabled = g_weather == WEATHER_NONE;
     weather_numbers[1]->enabled = g_weather != WEATHER_NONE;
-    effect_004.update_effects();
-    ++ticks;
+    hud_effects.update_effects();
+    ++update_ticks;
 }
 
 void CInfoManagerStory::update_info()
 {
-    record_498.update_runtime();
-    record_590.update_story();
+    player_panel.update_runtime();
+    opponent_panel.update_story();
 
     SpellCardBanner *long_record = spell_banners;
     ComboCounter *short_record = combo_counters;
@@ -44,13 +44,13 @@ void CInfoManagerStory::update_info()
         ++long_record;
     }
 
-    effect_004.update_effects();
-    ++ticks;
+    hud_effects.update_effects();
+    ++update_ticks;
 }
 
 void CInfoManagerStory::bind_story_values_471d00()
 {
-    record_590.bind_story_values_471a80();
+    opponent_panel.bind_story_values_471a80();
 }
 
 void CInfoManagerStory::render_info()
@@ -63,17 +63,17 @@ void CInfoManagerStory::render_info()
             slide_progress * 3)) * 200.0);
     const float negative_shift = -shift;
 
-    fighter_sprites[0]->render(0.0f, negative_shift);
-    fighter_sprites[1]->render(640.0f, negative_shift);
+    fighter_portraits[0]->render(0.0f, negative_shift);
+    fighter_portraits[1]->render(640.0f, negative_shift);
     upper.render_offset(0.0f, negative_shift);
     lower.render_offset(0.0f, shift);
 
-    InfoEffectManager *effect = &effect_004;
+    InfoEffectManager *effect = &hud_effects;
     effect->render_effects_for_layer(2);
     combo_counters[0].render();
     combo_counters[1].render();
-    record_498.render_hand(shift);
-    record_590.render(shift);
+    player_panel.render_hand(shift);
+    opponent_panel.render(shift);
     spell_banners[0].render();
     spell_banners[1].render();
     effect->render_effects_for_layer(1);

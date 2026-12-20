@@ -26,14 +26,14 @@ struct CInfoManagerBase : ::Environment {
     // 0x0046EB00: the current info effect, entering from the right at y.
     void publish_transition_effect_at(float y);
 
-    InfoEffectManager effect_004;
+    InfoEffectManager hud_effects;
     CDesignBase upper;
     CDesignBase lower;
     ComboDisplay combo_display;
     ComboCounter combo_counters[2];
     SpellCardBanner spell_banners[2];
-    CSprite *fighter_sprites[2];
-    int ticks;
+    CSprite *fighter_portraits[2];
+    int update_ticks;
     float weather_seconds;
     ::CDesignObjectBase *weather_numbers[2];
     // Frames of the HUD's slide-in, counted up to 30 and back down.
@@ -63,22 +63,26 @@ struct CInfoManagerStory : CInfoManagerBase {
     virtual void render_info();
     virtual void emit_record_effect(int effect_id, int side, int index);
     void bind_story_values_471d00();
-    void refresh_roster_state_471ec0();
+    void bind_story_opponent();
 
-    PlayerInfoPanel record_498;
-    StoryInfoRecord80 record_590;
+    PlayerInfoPanel player_panel;
+    StoryInfoRecord80 opponent_panel;
 };
 
 typedef char InfoManagerStorySize[sizeof(CInfoManagerStory) == 0x610 ? 1 : -1];
-typedef char InfoManagerStoryRecords[offsetof(CInfoManagerStory, record_590) == 0x590 ? 1 : -1];
+typedef char InfoManagerStoryPanels[
+    offsetof(CInfoManagerStory, player_panel) == 0x498 &&
+    offsetof(CInfoManagerStory, opponent_panel) == 0x590 ? 1 : -1];
 typedef char InfoManagerBaseSize[sizeof(CInfoManagerBase) == 0x498 ? 1 : -1];
 typedef char InfoManagerBaseOffsets[
-    offsetof(CInfoManagerBase, effect_004) == 0x004 &&
+    offsetof(CInfoManagerBase, hud_effects) == 0x004 &&
     offsetof(CInfoManagerBase, upper) == 0x098 &&
     offsetof(CInfoManagerBase, lower) == 0x0cc &&
     offsetof(CInfoManagerBase, combo_display) == 0x100 &&
     offsetof(CInfoManagerBase, combo_counters) == 0x16c &&
     offsetof(CInfoManagerBase, spell_banners) == 0x1d4 &&
+    offsetof(CInfoManagerBase, fighter_portraits) == 0x47c &&
+    offsetof(CInfoManagerBase, update_ticks) == 0x484 &&
     offsetof(CInfoManagerBase, slide_progress) == 0x494 ? 1 : -1];
 typedef char InfoManagerNormalSize[sizeof(CInfoManagerNormal) == 0x688 ? 1 : -1];
 typedef char InfoManagerNormalRecords[offsetof(CInfoManagerNormal, records) == 0x498 ? 1 : -1];

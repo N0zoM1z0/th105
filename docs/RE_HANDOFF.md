@@ -50,8 +50,10 @@ fields while preserving their packed record and aligned storage sizes.
 Startup, normal buffers and spatial buffers now share a typed DirectSound
 descriptor; the secondary COM interface references have separate names.
 The audio services now name their master gains and the BGM worker's three
-handle lists. Next, replace the normal/story HUD binding code's raw offsets
-with its real effect manager, tick state, and borrowed fighter portraits.
+handle lists. Normal and story HUD binding now uses the real effect manager,
+update ticks, panels, and borrowed fighter portraits. Next, trace the story
+HUD's gauge bindings and `battleUpperStory.dat` control IDs before naming
+the remaining opaque panel slots.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

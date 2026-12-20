@@ -1157,7 +1157,7 @@ rel32_targets = [
   "Character_reset_for_roster=0x0045F640",
   "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
   "?track_positions@BattleCamera@th105@@QAEXPAM000@Z=0x00426B90",
-  "?refresh_roster_state_471ec0@CInfoManagerStory@th105@@QAEXXZ=0x00471EC0",
+  "?bind_story_opponent@CInfoManagerStory@th105@@QAEXXZ=0x00471EC0",
   "BattlePhaseBlock_advance_scenario_script_page_458d10=0x0045A2E0",
 ]
 dir32_targets = [
@@ -11563,7 +11563,7 @@ notes = "Current CInfoManagerStory roster refresh, pair bind and side-zero effec
 
 [[units.cross-v106a-info-manager-story-binding.functions]]
 address = "0x00471EC0"
-symbol_base = "?refresh_roster_state_471ec0@CInfoManagerStory@th105@@QAEXXZ"
+symbol_base = "?bind_story_opponent@CInfoManagerStory@th105@@QAEXXZ"
 rel32_targets = [
   "?bind@ComboCounter@th105@@QAEXPAVComboDisplay@2@PAVCharacter@2@@Z=0x0046A620",
   "?attach_story_fighter@StoryInfoRecord80@th105@@QAEXPAVCharacter@2@@Z=0x00471BE0",

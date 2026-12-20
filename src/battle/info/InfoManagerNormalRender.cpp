@@ -39,8 +39,8 @@ void CInfoManagerNormal::render_info()
             slide_progress * 3)) * 200.0);
     const float negative_shift = -shift;
 
-    fighter_sprites[0]->render(0.0f, negative_shift);
-    fighter_sprites[1]->render(640.0f, negative_shift);
+    fighter_portraits[0]->render(0.0f, negative_shift);
+    fighter_portraits[1]->render(640.0f, negative_shift);
 
     if (g_scene_renderer->fighters[0]->fighter_category == 0) {
         if (get_network_session() != 0) {
@@ -69,7 +69,7 @@ void CInfoManagerNormal::render_info()
     upper.render_offset_through(0.0f, negative_shift, 26);
     lower.render_offset(0.0f, shift);
 
-    InfoEffectManager *effect = &effect_004;
+    InfoEffectManager *effect = &hud_effects;
     effect->render_effects_for_layer(2);
     g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
     combo_counters[0].render();
