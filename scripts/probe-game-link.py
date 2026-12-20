@@ -809,8 +809,6 @@ LINK_ALIASES = (
      '?run_full_pipeline@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
     ('?constant_one@CBattleManagerStory@th105@@UAEHXZ',
      '?constant_one@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
-    ('?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A',
-     '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
     ('?initialize_battle_state@Character@th105@@UAEXXZ',
@@ -820,18 +818,6 @@ LINK_ALIASES = (
     ('?on_scene_exit@Ending@th105@@UAEXH@Z',
      '?on_scene_exit@CSelectScenario@th105@@UAEXH@Z'),  # 0x0041FB70
     # Shared helper calls reached from the exact fighter and object roots.
-    # These groups keep the catalogued REL32 destination and call signature.
-    # The no-stack-argument stage query receives the same +0xEC reader in ECX.
-    *((view, '?dispatch_character_wave_handle@AttackObject@@QAEXI@Z') for view in (  # 0x0045C030
-        '?dispatch_character_wave_handle@YukariUpdateOwnerView@th105@@QAEXI@Z',
-        '?dispatch_character_wave_handle@YuyukoUpdateOwnerView@th105@@QAEXI@Z',
-    )),
-    *((view, '?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z') for view in (  # 0x00435D60
-        '?stage_surface_height@YukariUpdateOwnerView@th105@@QAEMXZ',
-    )),
-    *((view, '?publish_battle_layout_scalar@AttackObject@@QAEXM@Z') for view in (  # 0x004359D0
-        '?publish_layout_scalar@YukariUpdateOwnerView@th105@@QAEXM@Z',
-    )),
     # Replay and result menus use the existing title options and replay input owners.
     ('?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z',
      '?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z'),  # 0x00404C90; hidden result spelled out
@@ -888,9 +874,6 @@ LINK_ALIASES = (
     *((view, '?absolute_scalar_float@th105@@YAMM@Z') for view in (  # 0x00406330
     )),
     *((view, '?forward_hit_quantity@AttackObject@@QAEXHHFC@Z') for view in (  # 0x0045C060
-    )),
-    *((view, '?release_auxiliary_renderer@AnimationObject@@QAEXXZ') for view in (  # 0x00520860
-        '?release_auxiliary@YukariUpdateOwnerView@th105@@QAEXXZ',
     )),
     *((view, '?release_secondary_animation_renderer@CharacterObject@@QAEXXZ') for view in (  # 0x004963F0
     )),

@@ -4999,9 +4999,6 @@ notes = "TH105 1.06a BattleEnvironment helper family. Fourteen exact roster brid
 [[units.cross-v106a-event-subobject130.functions]]
 address = "0x00434E10"
 symbol_base = "set_background_offset"
-dir32_targets = [
-  "?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
-]
 
 [[units.cross-v106a-event-subobject130.functions]]
 address = "0x00434E90"

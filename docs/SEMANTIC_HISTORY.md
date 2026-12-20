@@ -4241,3 +4241,13 @@ one RNG read and the right stack cleanup. In Wine, a held B shot in Reimu
 Practice matched the original's 70 sampled charged-action states, including
 sequences 4–7. The two live runs did not share a seed, so their total RNG
 advance is not a parity result. Both link audits passed.
+
+### Retired battle owner views no longer have link aliases
+
+`Environment::set_background_offset` (`0x00434E10`) already addresses the
+production battle object manager; its comparison no longer lists the old
+pair-view relocation. Yukari and Yuyuko already call the real animation and
+attack helpers, so their five old owner-view bindings were also removed.
+The three bodies in `cross-v106a-event-subobject130` matched. Both native
+links reused the verified production objects; the relocatable PE changed
+only in its timestamp.

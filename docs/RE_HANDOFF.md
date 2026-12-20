@@ -33,9 +33,10 @@ string witnesses rebuild from `src/library/Vc8CStringCompareOrigin.cpp`.
 Match-end rewards now name the CSV tier and the shared number of draws.
 `ScoreData::grant_card_reward` (`0x0042E990`) increments the stock before
 formatting the reward name. Reimu's eight fighter range calls now use
-`AnimationObjectBase` directly. Next, distinguish dead linker aliases
-(such as the old battle-object-manager pair and Yukari owner views) from
-the active bindings that still preserve a real call boundary.
+`AnimationObjectBase` directly, and obsolete battle-object-manager and
+Yukari/Yuyuko bindings are gone. In the text renderer, follow `<ruby>` and
+`</ruby>` through `TextFontOwner194+0x16D`, `+0x170` and `+0x18C` to name
+the annotation state and remove the remaining typedef-only font view.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 
