@@ -73,7 +73,7 @@ int CSelect::update_characters()
             }
         }
     }
-    if (static_cast<int>(get_game_mode()) == 0) {
+    if (static_cast<int>(get_game_mode()) == GAME_MODE_STORY) {
         if (fields_7f8[0] == 1) {
             prepare_scenario_match(0);
             fade_bgm(1000, 0);
@@ -81,7 +81,7 @@ int CSelect::update_characters()
         }
         if (cancelled[0])
             return 2;
-    } else if (get_game_mode() == GAME_MODE_VS_COM) {
+    } else if (get_game_mode() == GAME_MODE_ARCADE) {
         if (fields_7f8[0] == 1) {
             if (setup->sides[0].character_key_00 == 15) {
                 if (locked)

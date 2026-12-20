@@ -21,9 +21,9 @@ void CBattleManager::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 
-    if (get_session_setup_option() == 2) {
+    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         get_player2_input()->load_setup_slot(0, setup);
-    } else if (get_session_setup_option() == 1) {
+    } else if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
         get_player2_input()->reset_slots(
             1, static_cast<int>(get_game_mode()));
         get_player2_input()->save_setup_slot(0, setup);

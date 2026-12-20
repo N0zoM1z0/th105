@@ -13,8 +13,8 @@ void CBattleManagerBase::update_presentation()
     if (fighters[0]->texture_state_duration != 0 ||
         fighters[1]->texture_state_duration != 0)
         g_battle_object_manager->effect_level_delta = -10;
-    if (get_game_mode() != GAME_MODE_NETWORK_CLIENT &&
-        get_game_mode() != GAME_MODE_NETWORK_WATCH)
+    if (get_game_mode() != GAME_MODE_NETWORK_SERVER &&
+        get_game_mode() != GAME_MODE_NETWORK_CLIENT)
         g_practice_settings->apply_to_fighters();
     g_battle_effect_pool->update_effects();
     g_battle_object_manager->update_background_runtime();

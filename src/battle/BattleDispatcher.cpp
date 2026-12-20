@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "battle/GameMode.hpp"
 #include "ui/menu/BattleMenu.hpp"
 #include "BattleManagerStory.hpp"
 
@@ -14,7 +15,7 @@ int CBattleManagerStory::update_frame()
     }
 
     if (is_menu_initial_press(1, 0, 0, 0)) {
-        if (get_session_setup_option() != 2) {
+        if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
             dispatch_indexed_event(0x29);
             CMenuBattle *transition = new CMenuBattle(this);
             install_menu_object(transition);
@@ -23,7 +24,7 @@ int CBattleManagerStory::update_frame()
         return 2;
     }
 
-    if (get_session_setup_option() == 2) {
+    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         ReplayStorage *input = get_player2_input();
         if (!input->playback_finished()) {
             do {

@@ -33,7 +33,7 @@ void CSelect::on_scene_enter(int previous_scene)
     setup=get_match_setup();
     if(previous_scene!=2)play_bgm(title_bgm_path);
     fields_090[0]=1;
-    fields_090[1]=(get_game_mode()!=0 && get_game_mode()!=GAME_MODE_VS_COM) ? 1 : 0;
+    fields_090[1]=(get_game_mode()!=GAME_MODE_STORY && get_game_mode()!=GAME_MODE_ARCADE) ? 1 : 0;
     MenuCursorState (*cursors)[2]=character_cursors;
     for(int side=0;side<2;++side) {
         inputs[side]=get_selected_input(side);
@@ -49,7 +49,7 @@ void CSelect::on_scene_enter(int previous_scene)
     fields_090[2]=1;
     primary->enabled=fields_090[0];
     slots_604[1]->enabled=fields_090[1] &
-        (get_game_mode()!=GAME_MODE_VS_PLAYER && get_game_mode()!=GAME_MODE_PRACTICE);
+        (get_game_mode()!=GAME_MODE_VS_COM && get_game_mode()!=GAME_MODE_PRACTICE);
     bind_cursor(&stage_cursor,&input_018,choice_count,true);
     bind_cursor(&variant_cursor,&input_018,2,false);
     fields_7f8[0]=0;

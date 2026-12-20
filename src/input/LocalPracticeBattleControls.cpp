@@ -16,7 +16,7 @@ extern int g_weather;
 void PracticeSettings::handle_function_keys()
 {
     if(get_network_session())return;
-    if(get_game_mode()==GAME_MODE_VS_PLAYER || get_game_mode()==GAME_MODE_NETWORK_SERVER) {
+    if(get_game_mode()==GAME_MODE_VS_COM || get_game_mode()==GAME_MODE_VS_PLAYER) {
         if(is_menu_initial_press(65,0,0,0)) {
             weather_locked=0;
             g_weather_timer=0;
@@ -33,8 +33,8 @@ void PracticeSettings::handle_function_keys()
         if(is_menu_initial_press(59,0,0,0))
             restore=(restore+1)%2;
     }
-    if(get_game_mode()==GAME_MODE_VS_PLAYER ||
-       get_game_mode()==GAME_MODE_NETWORK_SERVER ||
+    if(get_game_mode()==GAME_MODE_VS_COM ||
+       get_game_mode()==GAME_MODE_VS_PLAYER ||
        get_game_mode()==GAME_MODE_PRACTICE) {
         if(is_state_13c_in_32_95(g_scene_renderer->fighters[0]) ||
            is_state_13c_in_32_95(g_scene_renderer->fighters[1]))

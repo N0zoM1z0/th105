@@ -47,13 +47,13 @@ void __cdecl prepare_scene_resources_by_mode()
 {
     destroy_scene_managers();
     switch (g_game_mode) {
-    case static_cast<GameMode>(0):
+    case GAME_MODE_STORY:
         initialize_story_scene_managers();
         break;
-    case GAME_MODE_VS_COM:
+    case GAME_MODE_ARCADE:
         initialize_arcade_scene_managers();
         break;
-    case static_cast<GameMode>(7):
+    case GAME_MODE_SPELL_PRACTICE:
         initialize_story_managers();
         break;
     default:

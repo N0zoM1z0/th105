@@ -24,7 +24,7 @@ int CSelect::update()
         }
     }
     if(is_menu_initial_press(1,false,false,false))return 2;
-    if(get_game_mode()!=GAME_MODE_NETWORK_SERVER) {
+    if(get_game_mode()!=GAME_MODE_VS_PLAYER) {
         if(fields_7f8[1]==0)inputs[0]=get_selected_input(0);
         else inputs[0]=0;
         if(static_cast<signed char>(fields_7f8[0])>0)inputs[1]=get_selected_input(0);

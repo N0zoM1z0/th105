@@ -40,9 +40,9 @@ int CBattle::update()
 {
     switch (g_scene_renderer->update_frame()) {
     case 1:
-        if (get_session_setup_option() == 2)
+        if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
             return 2;
-        return get_game_mode() != 0 ? 3 : 16;
+        return get_game_mode() != GAME_MODE_STORY ? 3 : 16;
     case 2:
         return 2;
     case 3:

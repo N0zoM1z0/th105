@@ -1,5 +1,6 @@
 // Complete JP1.06a4231A0 hypothesis, including natural member unwinding.
 #include "SelectConstructor.hpp"
+#include "battle/GameMode.hpp"
 #include "network/NetworkOwners.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "assets/PaletteData.hpp"
@@ -82,7 +83,7 @@ CSelect::CSelect()
  for(int i=0;i<3;++i) background_design.bind_object_alt(&slots_2cb8[i],i+500);
  slots_2cb8[0]->enabled=true;slots_2cb8[1]->enabled=true;
  field_2d84=0;field_2d80=0;field_2d7c=0;guide_mix=0;field_7f4=0;
- if(static_cast<int>(get_game_mode())==4 || static_cast<int>(get_game_mode())==5) { guides[0].load(3);guides[1].load(4); }
+ if(static_cast<int>(get_game_mode())==GAME_MODE_NETWORK_SERVER || static_cast<int>(get_game_mode())==GAME_MODE_NETWORK_CLIENT) { guides[0].load(3);guides[1].load(4); }
  else { guides[0].load(90);guides[1].load(91); }
  for(int i=0;i<15;++i) {
   wsprintfA(name,select_ctor_palette_format,character_key_to_name(i),0);

@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "battle/GameMode.hpp"
 #include "input/ReplayStorage.hpp"
 #include "ui/connect/ConnectConfigFile.hpp"
 #include "assets/FileReader.hpp"
@@ -19,7 +20,7 @@ int ReplayStorage::build_filename(char *out, const char *first, const char *seco
     bool use_default = true;
     char buffer[260];
     if (g_configex_ini.has_file("configex.ini")) {
-        if (!header.game_mode)
+        if (header.game_mode == GAME_MODE_STORY)
             expand_pattern(&name, "file_story", first, second);
         else
             expand_pattern(&name, "file_vs", first, second);
@@ -37,7 +38,7 @@ int ReplayStorage::build_filename(char *out, const char *first, const char *seco
         struct tm local;
         _time64(&now);
         _localtime64_s(&local, &now);
-        if (!header.game_mode) {
+        if (header.game_mode == GAME_MODE_STORY) {
             wsprintfA(buffer, "replay/%02d%02d%02d_%02d%02d_%s_story", local.tm_year % 100,
                 local.tm_mon + 1, local.tm_mday, local.tm_hour, local.tm_min,
                 character_key_to_name(slots[0].character_keys[0]));
@@ -103,19 +104,19 @@ void ReplayStorage::expand_pattern(
         while ((pos = out->find("%p1", 0, 3)) != std::string::npos)
             out->replace(pos, 3, first);
     }
-    if (second && header.game_mode) {
+    if (second && header.game_mode != GAME_MODE_STORY) {
         while ((pos = out->find("%p2", 0, 3)) != std::string::npos)
             out->replace(pos, 3, second);
     }
     while ((pos = out->find("%c1", 0, 3)) != std::string::npos) {
-        if (!header.game_mode) {
+        if (header.game_mode == GAME_MODE_STORY) {
             wsprintfA(buffer, "%s_story", character_key_to_name(slots[0].character_keys[0]));
             out->replace(pos, 3, buffer);
         } else {
             out->replace(pos, 3, character_key_to_name(slots[0].character_keys[0]));
         }
     }
-    if (header.game_mode) {
+    if (header.game_mode != GAME_MODE_STORY) {
         while ((pos = out->find("%c2", 0, 3)) != std::string::npos)
             out->replace(pos, 3, character_key_to_name(slots[0].character_keys[1]));
     }

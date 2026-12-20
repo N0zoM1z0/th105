@@ -8,12 +8,23 @@ namespace th105 {
 struct PlayerInputLink;
 
 enum GameMode {
-    GAME_MODE_VS_COM = 1,
-    GAME_MODE_VS_PLAYER = 2,
-    GAME_MODE_NETWORK_SERVER = 3,
-    GAME_MODE_NETWORK_CLIENT = 4,
-    GAME_MODE_NETWORK_WATCH = 5,
+    GAME_MODE_STORY = 0,
+    GAME_MODE_ARCADE = 1,
+    GAME_MODE_VS_COM = 2,
+    GAME_MODE_VS_PLAYER = 3,
+    GAME_MODE_NETWORK_SERVER = 4,
+    GAME_MODE_NETWORK_CLIENT = 5,
+    GAME_MODE_NETWORK_WATCH = 6,
+    GAME_MODE_SPELL_PRACTICE = 7,
     GAME_MODE_PRACTICE = 8,
+};
+
+// Independent of GameMode: match setup and input use these replay paths.
+// Spectating uses playback too, but its control words arrive over the network.
+enum SessionReplayOption {
+    SESSION_REPLAY_NONE = 0,
+    SESSION_REPLAY_RECORD = 1,
+    SESSION_REPLAY_PLAYBACK = 2,
 };
 
 // Live session setup shared by Select and the battle loader. The native CRT

@@ -47,19 +47,19 @@ CTitle::CTitle()
     reserved_0284 = 0;
     menu_item_wave_counter = 0;
 
-    if (get_session_setup_option() == 2 && get_game_mode() != 6) {
+    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK && get_game_mode() != GAME_MODE_NETWORK_WATCH) {
         cursor.selection = 6;
     } else {
         switch (get_game_mode()) {
-        case 0: cursor.selection = 0; break;
-        case 1: cursor.selection = 1; break;
-        case 2: cursor.selection = 2; break;
-        case 3: cursor.selection = 3; break;
-        case 4:
-        case 5:
-        case 6: cursor.selection = 4; break;
-        case 8: cursor.selection = 5; break;
-        case 7: cursor.selection = 8; break;
+        case GAME_MODE_STORY: cursor.selection = 0; break;
+        case GAME_MODE_ARCADE: cursor.selection = 1; break;
+        case GAME_MODE_VS_COM: cursor.selection = 2; break;
+        case GAME_MODE_VS_PLAYER: cursor.selection = 3; break;
+        case GAME_MODE_NETWORK_SERVER:
+        case GAME_MODE_NETWORK_CLIENT:
+        case GAME_MODE_NETWORK_WATCH: cursor.selection = 4; break;
+        case GAME_MODE_PRACTICE: cursor.selection = 5; break;
+        case GAME_MODE_SPELL_PRACTICE: cursor.selection = 8; break;
         default: break;
         }
     }

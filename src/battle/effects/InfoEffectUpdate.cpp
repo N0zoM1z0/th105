@@ -140,7 +140,7 @@ void InfoEffectObject::update_slot_28()
         if (sequence_time == 0) {
             emit_info_effect(103,position_x,static_cast<float>(position_y-10.0),1,1);
             if (g_announced_weather == WEATHER_SUNNY && g_weather != WEATHER_NONE &&
-                get_game_mode() != 0) {
+                get_game_mode() != GAME_MODE_STORY) {
                 emit_info_effect(105, 320.0f, 120.0f, 1, 1);
             }
         }
@@ -902,7 +902,7 @@ void InfoEffectObject::update_slot_28()
     case 210:
         if (sequence_time == 0) {
             emit_info_effect(213,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_announced_weather == WEATHER_WIND_AND_RAIN && g_weather != WEATHER_NONE && get_game_mode() != 0) emit_info_effect(215,320.0f,120.0f,1,1);
+            if (g_announced_weather == WEATHER_WIND_AND_RAIN && g_weather != WEATHER_NONE && get_game_mode() != GAME_MODE_STORY) emit_info_effect(215,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -1170,7 +1170,7 @@ void InfoEffectObject::update_slot_28()
     case 250:
         if (sequence_time == 0) {
             emit_info_effect(253,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_announced_weather == WEATHER_RANDOM && g_weather != WEATHER_NONE && get_game_mode() != 0) emit_info_effect(255,320.0f,120.0f,1,1);
+            if (g_announced_weather == WEATHER_RANDOM && g_weather != WEATHER_NONE && get_game_mode() != GAME_MODE_STORY) emit_info_effect(255,320.0f,120.0f,1,1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;

@@ -1,4 +1,5 @@
 #include "config/ScoreData.hpp"
+#include "battle/GameMode.hpp"
 #include "input/InputSelection.hpp"
 #include <cstring>
 #ifndef TH105_ARCHIVE_READER_ELSEWHERE
@@ -23,7 +24,7 @@ bool ScoreData::contains_bgm_path(const char *path)
 
 void ScoreData::publish_bgm_path(const char *path)
 {
-    if (get_session_setup_option() != 2 && get_network_session() == 0) {
+    if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK && get_network_session() == 0) {
         unsigned key = case_insensitive_crc32(
             reinterpret_cast<const unsigned char *>(path),
             static_cast<int>(std::strlen(path)));

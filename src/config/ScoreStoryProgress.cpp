@@ -1,4 +1,5 @@
 #include "config/ScoreData.hpp"
+#include "battle/GameMode.hpp"
 #include "input/InputSelection.hpp"
 
 namespace th105 {
@@ -68,7 +69,7 @@ void ScoreData::refresh_story_progress()
 void ScoreData::record_story_event(
     int event_id, int selected_column)
 {
-    if (get_session_setup_option() == 2)
+    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
         return;
     if (get_network_session() != 0)
         return;

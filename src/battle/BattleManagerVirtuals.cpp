@@ -1,4 +1,5 @@
 #include "BattleManagerVirtuals.hpp"
+#include "battle/GameMode.hpp"
 #include "battle/info/InfoManager.hpp"
 
 namespace th105 {
@@ -152,7 +153,7 @@ int CBattleManager::run_180_frame_pipeline()
     finish_frame();
     if (frame_counter > 300) {
         unsigned option = get_session_setup_option();
-        if (option == 2)
+        if (option == SESSION_REPLAY_PLAYBACK)
             return option;
         enter_battle_phase(5);
     }

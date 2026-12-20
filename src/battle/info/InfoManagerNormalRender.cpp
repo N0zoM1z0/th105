@@ -1,4 +1,5 @@
 #include "engine/Sprite.hpp"
+#include "battle/GameMode.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/info/InfoManager.hpp"
@@ -48,7 +49,7 @@ void CInfoManagerNormal::render_info()
                     static_cast<float>(
                         212.0 - static_cast<float>(static_cast<float>(name_length) * 7.0)),
                     8.0f - shift);
-        } else if (get_session_setup_option() != 2) {
+        } else if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
             unsigned name_length = player_slot(0)->string_0b4.size();
             player_slot(0)->sprite_004.render(
                 static_cast<float>(
@@ -60,7 +61,7 @@ void CInfoManagerNormal::render_info()
     if (g_scene_renderer->fighters[1]->fighter_category == 0) {
         if (get_network_session() != 0) {
             get_network_session()->sprites[1].render(428.0f, 8.0f - shift);
-        } else if (get_session_setup_option() != 2) {
+        } else if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
             player_slot(1)->sprite_004.render(428.0f, 8.0f - shift);
         }
     }

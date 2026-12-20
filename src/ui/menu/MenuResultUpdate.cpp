@@ -1,4 +1,5 @@
 #include "ResultMenu.hpp"
+#include "battle/GameMode.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "ui/profile/ProfileMenu.hpp"
@@ -40,7 +41,7 @@ bool CMenuResult::update_active()
             result_cursor.selection];
         if (*spell_card >= 0) {
             dispatch_indexed_event(0x28);
-            prepare_title_match_mode(7, 0);
+            prepare_title_match_mode(GAME_MODE_SPELL_PRACTICE, SESSION_REPLAY_NONE);
             get_match_setup()->sides[0].character_key_00 = selected_character;
             get_match_setup()->difficulty =
                 results[selected_character].difficulties[result_cursor.selection];

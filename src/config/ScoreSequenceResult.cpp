@@ -17,7 +17,7 @@ typedef char ScoreSequenceCount_offset[
 void ScoreData::record_sequence_result(
     int range_selector, int key_00, int key_08)
 {
-    if (get_game_mode() != 0 || get_session_setup_option() == 2)
+    if (get_game_mode() != GAME_MODE_STORY || get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
         return;
 
     for (std::vector<ObservedRecord24>::iterator record =

@@ -1,4 +1,5 @@
 #include "battle/BattleManagerStory.hpp"
+#include "battle/GameMode.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "MenuContinueEnd.hpp"
@@ -63,7 +64,7 @@ bool CMenuContinue::update()
         switch (update_profile_message()) {
         case 2:
         case 4:
-            set_session_setup_option(0);
+            set_session_setup_option(SESSION_REPLAY_NONE);
             install_menu_object(new CMenuEnd(owner));
             break;
         case 3:
@@ -106,7 +107,7 @@ bool CMenuEnd::update()
             !is_menu_initial_press(1, 0, 0, 0))
             return true;
         dispatch_indexed_event(0x28);
-        if (get_session_setup_option() != 1)
+        if (get_session_setup_option() != SESSION_REPLAY_RECORD)
             goto complete;
         if (get_game_config()->continue_flag != 0) {
             refresh_continue_network_state();

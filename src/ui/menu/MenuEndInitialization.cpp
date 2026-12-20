@@ -21,18 +21,18 @@ void CMenuEnd::initialize_runtime()
 
     int character_keys[2];
     switch (get_game_mode()) {
-    case 0:
-    case 1:
-    case 2:
-    case 4:
+    case GAME_MODE_STORY:
+    case GAME_MODE_ARCADE:
+    case GAME_MODE_VS_COM:
+    case GAME_MODE_NETWORK_SERVER:
         character_keys[0] = character_keys[1] =
             get_match_setup()->sides[0].character_key_00;
         break;
-    case 3:
+    case GAME_MODE_VS_PLAYER:
         character_keys[0] = get_match_setup()->sides[0].character_key_00;
         character_keys[1] = get_match_setup()->sides[1].character_key_00;
         break;
-    case 5:
+    case GAME_MODE_NETWORK_CLIENT:
         character_keys[0] = character_keys[1] =
             get_match_setup()->sides[1].character_key_00;
         break;

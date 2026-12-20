@@ -27,7 +27,7 @@ int CBattleManager::update_frame()
         }
     } else if (is_menu_initial_press(1, false, false, false)) {
         dispatch_indexed_event(0x29);
-        if (get_session_setup_option() == 2)
+        if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
             return 2;
 
         void *menu;
@@ -39,7 +39,7 @@ int CBattleManager::update_frame()
         return 0;
     }
 
-    if (get_session_setup_option() == 2) {
+    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         ReplayStorage *input = get_player2_input();
         if (input->playback_finished())
             return 2;

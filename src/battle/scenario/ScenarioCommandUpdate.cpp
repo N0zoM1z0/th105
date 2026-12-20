@@ -1,4 +1,5 @@
 #include "ScenarioFontView.hpp"
+#include "battle/GameMode.hpp"
 #include "ScenarioData.hpp"
 #include "ScenarioCommandIds.hpp"
 #include "battle/BattleController.hpp"
@@ -264,7 +265,7 @@ signed char CScenarioData::update()
         it = s.text_entries.begin();
         while (scenario_text_available(it, s.text_entries)) {
             if (scenario_text_entry(it).flag_0d8) {
-                if (get_session_setup_option() == 2) {
+                if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
                     if (static_cast<unsigned short>(g_pair_state) !=
                         scenario_peek_inline())
                         goto keep_running;
@@ -289,7 +290,7 @@ signed char CScenarioData::update()
                     scenario_prepare_fighter(scenario_character(active_slot));
                 }
             character_slot_ready:
-                if (get_session_setup_option() == 1) {
+                if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                     const unsigned short word = static_cast<unsigned short>(g_pair_state);
                     get_player2_input()->queue_control_word(word);
                 }
@@ -305,7 +306,7 @@ signed char CScenarioData::update()
     }
 
     if (s.result_resources.update()) {
-        if (get_session_setup_option() == 2) {
+        if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
             if (static_cast<unsigned short>(g_pair_state) ==
                 scenario_peek_inline()) {
                 scenario_pop_inline();
@@ -314,7 +315,7 @@ signed char CScenarioData::update()
         } else {
             CInputManager *input = s.input_064;
             if (input->hold.buttons[0] == 1 || input->hold.buttons[2] != 0) {
-                if (get_session_setup_option() == 1) {
+                if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                     const unsigned short word = static_cast<unsigned short>(g_pair_state);
                     get_player2_input()->queue_control_word(word);
                 }
@@ -348,7 +349,7 @@ signed char CScenarioData::update()
                 s.state_50c = 0;
             goto keep_running;
         }
-        if (get_session_setup_option() == 2) {
+        if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
             unsigned short word;
             if (static_cast<unsigned short>(g_pair_state) !=
                 get_player2_input()->peek_control_word(&word))
@@ -361,7 +362,7 @@ signed char CScenarioData::update()
             CInputManager *input = s.input_064;
             if (input->hold.buttons[0] != 1 && input->hold.buttons[2] == 0)
                 goto keep_running;
-            if (get_session_setup_option() == 1) {
+            if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                 const unsigned short word = static_cast<unsigned short>(g_pair_state);
                 get_player2_input()->queue_control_word(word);
             }

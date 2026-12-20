@@ -67,7 +67,7 @@ int CSelectSV::update()
 int CSelectCL::update()
 {
     CNetworkBase *session=get_network_session();
-    if(get_game_mode()!=GAME_MODE_NETWORK_WATCH ||
+    if(get_game_mode()!=GAME_MODE_NETWORK_CLIENT ||
        is_menu_initial_press(1,false,false,false) || session->disconnected())
         return 2;
     if(g_direct_input_backend.is_raw_key_down(0x2a) ||

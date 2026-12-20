@@ -4009,3 +4009,35 @@ spell-recovery gate (`frame_timer == 0`, `frame_index == 10`). In Wine,
 the Reimu–Marisa replay matched all 10,939 reference frames (568,828
 values); the rebuild sampled eight additional frames. Evidence is under
 `build/semantic/animation-transform-owners/`.
+
+### Match modes and replay options are separate
+
+`CTitle::update` (`0x00425990`) passes two numbers to match setup
+(`0x0043B8F0`). The first selects Story (0), Arcade (1), VS Com (2), local
+VS Player (3), network host/client/watch (4–6), or Practice (8). Mode 7
+comes from the Result menu at `0x004472A0`: it starts a single spell-card
+rematch, not the normal Practice mode. The battle manager factory at
+`0x0043AC10` assigns separate paths to 0, 1 and 7. The mode-3 branch of
+`prepare_match_runtime_by_mode` (`0x0043AC60`) copies two local decks and
+binds two profile inputs; the mode-4/5 branches bind the network links.
+
+The second number controls replay setup and input: 0 does not record or
+play back, 1 saves setup and collects controls, and 2 restores setup and
+publishes recorded controls. A spectator uses 6/2, with controls supplied
+by the network. The replay header keeps the recorded mode byte; the title
+starts non-Story replay files with live mode 3 and option 2 regardless of
+which versus mode recorded them. `GameMode.hpp` names the two domains;
+callers still pass the same values and the serialized layout is unchanged.
+
+The 38 directly affected comparison units and accessor checks matched
+all 75 accepted functions. The title's two switch tables and the scenario
+interpreter's switch envelope were included. The Select constructor,
+scenario interpreter, title update and replay filename builder matched
+all 1,291 remote cleanup and unwind bytes in their four audits. Both native
+links and the position-independence, vtable and binding audits passed. The
+relocatable executable is identical to the previous build outside the COFF
+timestamp. In Wine, the host and client entered battle with 4/1 and 5/1,
+matched 1,058 sampled frames, and released UDP 10800. A file recorded in
+mode 2 entered battle with mode 3 and option 2; all 445 sampled playback
+frames matched the original trace. Evidence is under
+`build/semantic/match-mode-protocol/`.

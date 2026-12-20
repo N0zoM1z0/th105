@@ -109,7 +109,7 @@ int CBattleManagerStory::run_180_frame_pipeline()
 
     finish_frame();
     if (frame_counter > 300) {
-        if (get_session_setup_option() == 2) {
+        if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
             if (fighters[0]->lost_match == 0) {
                 BattlePhaseBlock *phase = g_battle_phase_block;
                 if (phase->page_index < phase->page_count) {
@@ -121,7 +121,7 @@ int CBattleManagerStory::run_180_frame_pipeline()
                 return 2;
             }
         }
-        if (static_cast<int>(get_game_mode()) == 7)
+        if (static_cast<int>(get_game_mode()) == GAME_MODE_SPELL_PRACTICE)
             return 2;
         enter_battle_phase(5);
     }

@@ -68,7 +68,7 @@ bool CMenuSelect::update_primary_selection()
         case 5:
         {
             Menu *menu;
-            if (get_game_mode() == GAME_MODE_NETWORK_SERVER)
+            if (get_game_mode() == GAME_MODE_VS_PLAYER)
                 menu = new CProfileKeyConfig(get_player_slot_record(1), 1);
             else
                 menu = new CProfileKeyConfig(get_player_slot_record(1), -1);

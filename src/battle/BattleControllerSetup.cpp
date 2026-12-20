@@ -39,10 +39,10 @@ inline signed char current_phase_setup_slot()
 
 void CBattleManagerStory::prepare_match_roster()
 {
-    if (get_session_setup_option() == 2) {
+    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         get_player2_input()->load_setup_slot(
             current_phase_setup_slot(), get_match_setup());
-    } else if (get_session_setup_option() == 1) {
+    } else if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
         get_player2_input()->save_setup_slot(
             current_phase_setup_slot(), get_match_setup());
     }
@@ -79,12 +79,12 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 
-    if (static_cast<int>(get_game_mode()) == 0 &&
-        get_session_setup_option() == 0) {
-        set_session_setup_option(1);
+    if (static_cast<int>(get_game_mode()) == GAME_MODE_STORY &&
+        get_session_setup_option() == SESSION_REPLAY_NONE) {
+        set_session_setup_option(SESSION_REPLAY_RECORD);
     }
 
-    if (get_session_setup_option() == 2) {
+    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         get_player2_input()->load_setup_slot(0, setup);
     }
 
@@ -98,7 +98,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
             &setup->sides[1]);
     }
 
-    if (get_session_setup_option() == 1) {
+    if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
         signed char character_key = *(
             reinterpret_cast<signed char *>(g_battle_phase_block) + 0x595);
         get_player2_input()->reset_slots(

@@ -13,7 +13,7 @@ void ScoreData::update_observed_record_statistics(
     int key_08,
     int observed_value)
 {
-    if (get_game_mode() != 0 || get_session_setup_option() == 2) {
+    if (get_game_mode() != GAME_MODE_STORY || get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         return;
     }
 

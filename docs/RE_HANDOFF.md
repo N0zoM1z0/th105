@@ -57,9 +57,10 @@ compile log, and link log in `build/game-link/application/`. See
   The [replay control-word batch](SEMANTIC_HISTORY.md#replay-control-words-separate-fighter-input-from-menu-keys)
   names the fighter-input mask and offline menu bits and uses the real session
   and filename owners. The [fighter transform calls](SEMANTIC_HISTORY.md#fighter-actions-call-their-real-animation-base)
-  now use `AnimationObjectBase` at `+4`. Next, reconcile `GameMode` names
-  with the title callers and match setup: modes 4, 5 and 6 enter the host,
-  client and spectator paths; they are distinct from session options 0–2.
+  now use `AnimationObjectBase` at `+4`. The [match mode names](SEMANTIC_HISTORY.md#match-modes-and-replay-options-are-separate)
+  now distinguish local VS Player (3) from host, client and watch (4–6),
+  and keep those modes separate from replay options 0–2. Next, retire the
+  old Aya object action scaffold now that the exact root is in production.
 
   Open, roughly in order of reach:
   - **Object spawn calls:** Aya's object update now uses the shared spawn

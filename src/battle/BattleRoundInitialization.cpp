@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "battle/GameMode.hpp"
 #include "ui/menu/BattleMenu.hpp"
 #include "battle/SharedBattleRuntime.hpp"
 #include "BattleManagerStory.hpp"
@@ -16,14 +17,14 @@ CNetworkBase *__cdecl get_network_session();
 
 void CBattleManagerStory::update_battle_input()
 {
-    if (get_session_setup_option() == 2) {
+    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         get_player2_input()->publish_control_words();
     }
 
     fighters[0]->update_scripted_input_state();
     fighters[1]->update_scripted_input_state();
 
-    if (!get_network_session() && get_session_setup_option() != 2) {
+    if (!get_network_session() && get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
         Character **fighter = &fighters[0];
         int count = 2;
         do {
@@ -39,7 +40,7 @@ void CBattleManagerStory::update_battle_input()
 
     g_practice_settings->handle_function_keys();
 
-    if (get_session_setup_option() == 1) {
+    if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
         get_player2_input()->collect_control_words();
     }
 

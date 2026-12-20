@@ -1,4 +1,5 @@
 #include "battle/BattleManagerStory.hpp"
+#include "battle/GameMode.hpp"
 #include "battle/SharedBattleRuntime.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "characters/Character.hpp"
@@ -19,7 +20,7 @@ extern unsigned char g_round_counter;
 void __cdecl set_session_setup_option(unsigned);
 void CBattleManagerStory::continue_battle()
 {
-    set_session_setup_option(0);
+    set_session_setup_option(SESSION_REPLAY_NONE);
     fighters[0]->initialize_battle_state();
     fighters[1]->initialize_battle_state();
     g_battle_camera.follow_target();

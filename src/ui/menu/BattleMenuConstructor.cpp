@@ -16,7 +16,7 @@ CMenuBattle::CMenuBattle(CBattleManagerBase *owner)
  : owner_74(owner)
 {
  menu_entries.clear();
- if(get_game_mode()==0 || get_game_mode()==1 || get_game_mode()==2) {
+ if(get_game_mode()==GAME_MODE_STORY || get_game_mode()==GAME_MODE_ARCADE || get_game_mode()==GAME_MODE_VS_COM) {
   design.load(battle_menu_story_path);
   menu_entries.push_back(0);
   menu_entries.push_back(1);
@@ -26,7 +26,7 @@ CMenuBattle::CMenuBattle(CBattleManagerBase *owner)
    design.bind_object_alt(&items[i],100+10*i);
    items[i]->enabled=true;
   }
- } else if(get_game_mode()==7) {
+ } else if(get_game_mode()==GAME_MODE_SPELL_PRACTICE) {
   design.load(battle_menu_practice_path);
   menu_entries.push_back(0);
   menu_entries.push_back(1);

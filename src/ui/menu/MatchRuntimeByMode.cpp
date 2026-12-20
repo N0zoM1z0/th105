@@ -30,7 +30,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
     }
 
     switch (mode) {
-    case GAME_MODE_VS_PLAYER:
+    case GAME_MODE_VS_COM:
     case GAME_MODE_PRACTICE:
         g_player_slot_records[0].copy_deck(
             &g_match_setup.sides[0].deck, deck_index);
@@ -44,7 +44,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
         g_match_setup.sides[1].transition_link = 0;
         break;
 
-    case GAME_MODE_VS_COM:
+    case GAME_MODE_ARCADE:
         g_player_slot_records[0].copy_deck(
             &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[0].select_deck(
@@ -54,7 +54,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
         g_match_setup.sides[1].transition_link = 0;
         break;
 
-    case GAME_MODE_NETWORK_CLIENT:
+    case GAME_MODE_NETWORK_SERVER:
         g_player_slot_records[0].copy_deck(
             &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[0].select_deck(
@@ -66,7 +66,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
             &g_network_session->links[1];
         break;
 
-    case GAME_MODE_NETWORK_WATCH:
+    case GAME_MODE_NETWORK_CLIENT:
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
         g_network_session->input = g_network_session->local_link->manager;
@@ -76,7 +76,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
             &g_network_session->links[1];
         break;
 
-    case GAME_MODE_NETWORK_SERVER:
+    case GAME_MODE_VS_PLAYER:
         g_player_slot_records[0].copy_deck(
             &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[1].copy_deck(

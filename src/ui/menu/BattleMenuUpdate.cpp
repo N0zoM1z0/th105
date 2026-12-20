@@ -1,5 +1,6 @@
 // JP1.06a 0x4407E0: CMenuBattle update.
 #include "ui/menu/BattleMenu.hpp"
+#include "battle/GameMode.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "ui/menu/MenuCursor.hpp"
@@ -41,7 +42,7 @@ bool CMenuBattle::update()
     return true;
    case 3:
    case 4:
-    if(get_session_setup_option()==1) {
+    if(get_session_setup_option()==SESSION_REPLAY_RECORD) {
      if(reinterpret_cast<BattlePauseConfig *>(get_game_config())->auto_save) {
       refresh_continue_network_state();
       if(ENTRY==3) reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending=1;
