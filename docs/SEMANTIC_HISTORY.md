@@ -4776,3 +4776,21 @@ The shared counter bodies at `0x004963A0` and `0x0064CD00` name the
 specializations to each same address. The 123 edits change signature cells
 only; addresses, calling conventions, source selection and compiler inputs
 are unchanged.
+
+### Fighters retarget their objects before replacing an opponent
+
+At `0x0045F640`, `Character::set_opponent` reads the old opponent at `+0x170`.
+If it is non-null, it calls `ICharacterObjectManager::replace_opponent_each`
+(slot `+0x20`) before publishing the new pointer. The manager walks its
+objects and changes only references to the old opponent. Pair setup, story
+roster setup and the scenario interpreter now call the typed setter. Story
+roster setup also calls the real `initialize_battle_state` virtual instead
+of a raw slot `+0x44` cast.
+
+The setter's 58 bytes and all six functions in four affected units matched,
+including the scenario interpreter's 6,216-byte switch envelope and 250
+remote EH bytes. Both native links passed. The link moved addresses without
+changing normalized bodies, call/jump edges in the four tested native
+functions, or the scenario jump destinations. Original and native emulation ran the actual
+manager and two object callbacks: first binding skipped them, and replacing
+or clearing an opponent updated only the object aimed at the old opponent.

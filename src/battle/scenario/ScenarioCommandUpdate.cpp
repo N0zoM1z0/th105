@@ -54,14 +54,13 @@ struct ScenarioEventHandle {
 
 static __forceinline Character *scenario_character(int slot)
 {
-    return reinterpret_cast<Character *>(
-        g_fighter_phase_context->get_slot_character(slot));
+    return g_fighter_phase_context->get_slot_character(slot);
 }
 
 static __forceinline void scenario_prepare_fighter(Character *fighter)
 {
     fighter->initialize_battle_state();
-    fighter->reset_for_roster(scenario_character(0));
+    fighter->set_opponent(scenario_character(0));
 }
 
 typedef std::deque<unsigned short> ScenarioControlDeque;

@@ -992,7 +992,7 @@ PracticeSettings_reset
 BattlePhaseBlock_run_scenario_step
 BattlePhaseBlock_run_458cd0
 Character_copy_action_word_176_to_174
-Character_reset_for_roster
+Character_set_opponent
 FighterPhaseContext_finish_fighter_slot_setup
 CSelectScenario_ctor
 mt19937_seed_u32

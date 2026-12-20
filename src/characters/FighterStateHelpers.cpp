@@ -1,26 +1,14 @@
-#include "../battle/collision/Collision.hpp"
+#include "Character.hpp"
+#include "CharacterObjectManager.hpp"
 
 namespace th105 {
 
-struct FighterRosterOwner {
-    virtual void unknown_00();
-    virtual void unknown_04();
-    virtual void unknown_08();
-    virtual void unknown_0c();
-    virtual void unknown_10();
-    virtual void unknown_14();
-    virtual void unknown_18();
-    virtual void unknown_1c();
-    virtual void bind_fighters(Character *previous, Character *current);
-};
-
-void Character::reset_for_roster(Character *other)
+void Character::set_opponent(Character *opponent)
 {
     if (attack_state.opponent) {
-        reinterpret_cast<FighterRosterOwner *>(object_manager)
-            ->bind_fighters(attack_state.opponent, other);
+        object_manager->replace_opponent_each(attack_state.opponent, opponent);
     }
-    attack_state.opponent = other;
+    attack_state.opponent = opponent;
 }
 
 void Character::copy_action_word_176_to_174()

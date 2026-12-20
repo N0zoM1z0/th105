@@ -923,7 +923,7 @@ address = "0x0046AE70"
 symbol_base = "?initialize_fighter_pair@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "?get_slot_character@FighterPhaseContext@th105@@QBEPAVCharacter@2@I@Z=0x00464290",
-  "?reset_for_roster@Character@th105@@QAEXPAV12@@Z=0x0045F640",
+  "?set_opponent@Character@th105@@QAEXPAV12@@Z=0x0045F640",
   "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
   "?reset_tracking@BattleCamera@th105@@QAEXPAM000@Z=0x00427320",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
@@ -1154,7 +1154,7 @@ rel32_targets = [
   "?swap_slots@FighterPhaseContext@th105@@QAEXII@Z=0x004642B0",
   "?get_slot_character@FighterPhaseContext@th105@@QBEPAVCharacter@2@I@Z=0x00464290",
   "?is_slot_active@FighterPhaseContext@th105@@QBEEI@Z=0x004642A0",
-  "Character_reset_for_roster=0x0045F640",
+  "Character_set_opponent=0x0045F640",
   "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
   "?track_positions@BattleCamera@th105@@QAEXPAM000@Z=0x00426B90",
   "?bind_story_opponent@CInfoManagerStory@th105@@QAEXXZ=0x00471EC0",
@@ -16088,7 +16088,7 @@ symbol_base = "?copy_action_word_176_to_174@Character@th105@@QAEXXZ"
 
 [[units.gpt-web-fighter-state-helpers.functions]]
 address = "0x0045F640"
-symbol_base = "?reset_for_roster@Character@th105@@QAEXPAV12@@Z"
+symbol_base = "?set_opponent@Character@th105@@QAEXPAV12@@Z"
 
 [units.gpt-web-ui-tile-texture]
 kind = "probe"
@@ -24179,7 +24179,7 @@ rel32_targets = [
   "?queue_control_word@ReplayStorage@th105@@QAEXG@Z=0x0042B270",
   "?rebuild_text@CScenarioData@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00456760",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "?reset_for_roster@Character@th105@@QAEXPAV12@@Z=0x0045F640",
+  "?set_opponent@Character@th105@@QAEXPAV12@@Z=0x0045F640",
   "?reset_runtime_state@CScenarioData@th105@@QAEXXZ=0x00457E40",
   "?transition_bgm@th105@@YAXPBDH_N@Z=0x0043D030",
   "?set_bgm_volume@th105@@YAXHH@Z=0x0043B170",

@@ -16,8 +16,6 @@
 
 namespace th105 {
 
-typedef void (__thiscall *FighterVslot44)(Character *fighter);
-
 void __cdecl mt19937_seed_u32(unsigned seed);
 void __cdecl set_session_setup_option(unsigned option);
 CInputManager *__cdecl get_selected_input(unsigned side);
@@ -51,17 +49,15 @@ void CBattleManagerStory::prepare_match_roster()
     g_battle_effect_pool->clear_effect_context(reinterpret_cast<int>(fighters[1]));
     g_fighter_phase_context->begin_slot(1);
     g_fighter_phase_context->swap_slots(1, 2);
-    fighters[1] =
-        reinterpret_cast<Character *>(g_fighter_phase_context->get_slot_character(1));
+    fighters[1] = g_fighter_phase_context->get_slot_character(1);
 
     if (!g_fighter_phase_context->is_slot_active(1)) {
-        fighters[1]->reset_for_roster(fighters[0]);
-        reinterpret_cast<FighterVslot44>(
-            (*reinterpret_cast<void ***>(fighters[1]))[17])(fighters[1]);
+        fighters[1]->set_opponent(fighters[0]);
+        fighters[1]->initialize_battle_state();
         g_fighter_phase_context->finish_fighter_slot_setup(1);
     }
 
-    fighters[0]->reset_for_roster(fighters[1]);
+    fighters[0]->set_opponent(fighters[1]);
     g_battle_camera.track_positions(
         &fighters[0]->position_x,
         &fighters[0]->position_y,

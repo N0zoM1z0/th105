@@ -26,11 +26,11 @@ void CBattleManagerBase::initialize_fighter_pair()
 {
     int zero = 0;
 
-    fighters[0] = reinterpret_cast<Character *>(g_fighter_phase_context->get_slot_character(zero));
-    fighters[1] = reinterpret_cast<Character *>(g_fighter_phase_context->get_slot_character(1));
+    fighters[0] = g_fighter_phase_context->get_slot_character(zero);
+    fighters[1] = g_fighter_phase_context->get_slot_character(1);
 
-    fighters[0]->reset_for_roster(fighters[1]);
-    fighters[1]->reset_for_roster(fighters[0]);
+    fighters[0]->set_opponent(fighters[1]);
+    fighters[1]->set_opponent(fighters[0]);
 
     fighters[0]->initialize_battle_state();
     fighters[1]->initialize_battle_state();

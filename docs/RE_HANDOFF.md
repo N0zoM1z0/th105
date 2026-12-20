@@ -63,8 +63,12 @@ signature pass also replaced opaque `void *this` and obsolete fighter/object
 receivers with the real classes. Continue the receiver audit for other
 stale declarations and nominal return types; the ledger now has no such
 opaque receiver spellings, but that is not proof of the full milestone.
-Next, fold the roster opponent-replacement call onto the real object
-manager's `replace_opponent_each` slot.
+Opponent replacement now calls the real object-manager slot before it
+publishes the new fighter pointer. Next, fold the base
+`Character::initialize_battle_state` link alias onto its real virtual
+implementation. Story roster setup still has raw reads of the phase
+block's known `page_index` and `page_count`; the latter is the replay slot
+count, not a character key.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

@@ -181,7 +181,7 @@ public:
     void add_health(short amount);
     void advance_fighter_sequence_55c();
     void finalize_sequence_entry_45bb10(int index);
-    void reset_for_roster(Character *other);
+    void set_opponent(Character *opponent);
     void copy_action_word_176_to_174();
     void advance_secondary_event_effect_cycle();
     void update_scripted_input_state();
