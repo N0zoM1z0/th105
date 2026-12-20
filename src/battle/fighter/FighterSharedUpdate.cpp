@@ -141,25 +141,25 @@ void CharacterEx::update_shared_state()
     }
 
     card_gain_multiplier = 1.0f;
-    gate_4e4 = 0;
+    wrong_stance_guard_crush = 0;
     attack_multiplier = 1.0f;
     unknown_4e5 = 0;
     damage_taken_multiplier = 1.0f;
-    gate_4e6 = 0;
-    source_modifier_4cc = 1.0f;
+    first_hit_counter_window = 0;
+    hail_damage_multiplier = 1.0f;
     hide_card_hand = 0;
-    source_modifier_4c8 = 1.0f;
+    drizzle_damage_multiplier = 1.0f;
     guard_disabled_time = 0;
     hit_reaction_gain_scale = 1.0f;
-    factor_4d4 = zero;
-    scale_4d8 = zero;
+    damage_heal_fraction = zero;
+    card_gauge_drain_fraction = zero;
 
     if (weather_seal_time != 0)
         return;
 
     switch (weather_id) {
     case WEATHER_DRIZZLE:
-        source_modifier_4c8 = 1.25f;
+        drizzle_damage_multiplier = 1.25f;
         return;
 
     case WEATHER_CLOUDY:
@@ -177,19 +177,19 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_HAIL:
-        source_modifier_4cc = 1.25f;
+        hail_damage_multiplier = 1.25f;
         return;
 
     case WEATHER_HEAVY_FOG:
-        factor_4d4 = 0.5f;
+        damage_heal_fraction = 0.5f;
         return;
 
     case WEATHER_SNOW:
-        scale_4d8 = 0.5f;
+        card_gauge_drain_fraction = 0.5f;
         return;
 
     case WEATHER_SUNSHOWER:
-        gate_4e4 = 1;
+        wrong_stance_guard_crush = 1;
         return;
 
     case WEATHER_SPRINKLE:
@@ -197,7 +197,7 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_FIRST_HIT_BOOST:
-        gate_4e6 = 1;
+        first_hit_counter_window = 1;
         return;
 
     case WEATHER_MOUNTAIN_VAPOR:

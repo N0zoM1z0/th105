@@ -101,6 +101,8 @@ enum PatAttackFlags {
     PatDisallowWrongStanceGuard = 0x00000040,
     PatThrowUsesBodyBox = 0x00000080,
     PatCounterHitEligible = 0x00000400,
+    PatUseHailDamageScale = 0x00000800,
+    PatUseDrizzleDamageScale = 0x00001000,
     PatUnreflectable = 0x00020000,
     PatBypassProjectileImmunity = 0x00040000,
     PatCrushWrongStanceGuard = 0x00080000,

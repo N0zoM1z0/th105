@@ -153,8 +153,9 @@ struct CBattleManagerBase : ::Environment {
     std::list< ::AttackObject *> fighter_attackers[2];
     std::list< ::AttackObject *> hittable_objects[2];
     std::list< ::AttackObject *> object_attackers[2];
-    int deferred_74[2];
-    int deferred_7c[2];
+    // Applied per fighter after candidate resolution, not after each hit.
+    int pending_hit_healing[2];
+    int pending_card_gauge_drain[2];
     // What update_frame returns while a menu is up: 0 keep playing, else
     // the scene's exit code.
     int scene_result;
@@ -170,7 +171,8 @@ typedef char BattleManagerBaseCollisionOffsets[
     offsetof(CBattleManagerBase, fighter_attackers) == 0x2c &&
     offsetof(CBattleManagerBase, hittable_objects) == 0x44 &&
     offsetof(CBattleManagerBase, object_attackers) == 0x5c &&
-    offsetof(CBattleManagerBase, deferred_74) == 0x74 &&
+    offsetof(CBattleManagerBase, pending_hit_healing) == 0x74 &&
+    offsetof(CBattleManagerBase, pending_card_gauge_drain) == 0x7c &&
     offsetof(CBattleManagerBase, battle_phase) == 0x88 ? 1 : -1];
 
 } // namespace th105

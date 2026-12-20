@@ -97,9 +97,11 @@ ranges. Air recovery uses typed fighter input and named action IDs.
 The guard selector distinguishes standing, crouching, air, and wrong-stance
 guards and the forced path that leaves the action unchanged. Hit reaction
 points, the short exchange hold timer, and Tenshi's armor timer now have
-separate names. Next, trace the weather damage modifiers and deferred
-heal/card-gauge quantities through hits and guard outcomes. The collision
-preparation view still has the SIB constraint below.
+separate names. Weather damage multipliers now belong to the casting
+fighter; heal and card-gauge transfer use the credited fighter. Next,
+recover the learned-skill storage at `Character+0x624` as a real owner
+before changing the 32-byte level refresh and Sprinkle override. The
+collision preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

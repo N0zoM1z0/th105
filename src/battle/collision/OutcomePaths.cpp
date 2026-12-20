@@ -33,11 +33,11 @@ bool CBattleManagerBase::apply_matched_guard(
         if (fighter->attack_state.health < 1) {
             fighter->attack_state.health = 1;
         }
-        if (candidate->attack_state.related_object->factor_4d4 > 0.0f) {
-            deferred_74[candidate->attack_state.related_object->player_index] +=
+        if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
+            pending_hit_healing[candidate->attack_state.related_object->player_index] +=
                 static_cast<short>(
                     static_cast<short>(quantity) *
-                    candidate->attack_state.related_object->factor_4d4);
+                    candidate->attack_state.related_object->damage_heal_fraction);
         }
     }
 
@@ -68,9 +68,9 @@ bool CBattleManagerBase::apply_matched_guard(
         static_cast<short>(frame->guard_card_gain) *
         candidate->attack_state.related_object->card_gain_multiplier);
     candidate->attack_state.related_object->add_card_gauge(adjusted_amount);
-    if (candidate->attack_state.related_object->scale_4d8 > 0.0f) {
-        deferred_7c[fighter->player_index] += static_cast<short>(
-            (adjusted_amount / 2) * candidate->attack_state.related_object->scale_4d8);
+    if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
+        pending_card_gauge_drain[fighter->player_index] += static_cast<short>(
+            (adjusted_amount / 2) * candidate->attack_state.related_object->card_gauge_drain_fraction);
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(0x14);
@@ -95,16 +95,16 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
         if (fighter->attack_state.health < 1) {
             fighter->attack_state.health = 1;
         }
-        if (candidate->attack_state.related_object->factor_4d4 > 0.0f) {
-            deferred_74[candidate->attack_state.related_object->player_index] +=
+        if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
+            pending_hit_healing[candidate->attack_state.related_object->player_index] +=
                 static_cast<short>(
                     static_cast<short>(quantity) *
-                    candidate->attack_state.related_object->factor_4d4);
+                    candidate->attack_state.related_object->damage_heal_fraction);
         }
     }
 
     if ((candidate->attack_state.prepared_frame->attack_flags & PatCrushWrongStanceGuard) != 0 ||
-        candidate->attack_state.owner_fighter->gate_4e4 != 0) {
+        candidate->attack_state.owner_fighter->wrong_stance_guard_crush != 0) {
         apply_guard_crush(candidate, fighter);
         return true;
     }
@@ -131,10 +131,10 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
     candidate->attack_state.related_object->add_card_gauge(static_cast<short>(
         static_cast<short>(frame->guard_card_gain) *
         candidate->attack_state.related_object->card_gain_multiplier));
-    if (candidate->attack_state.related_object->scale_4d8 > 0.0f) {
-        deferred_7c[fighter->player_index] += static_cast<short>(
+    if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
+        pending_card_gauge_drain[fighter->player_index] += static_cast<short>(
             (static_cast<short>(frame->guard_card_gain) / 2) *
-            candidate->attack_state.related_object->scale_4d8);
+            candidate->attack_state.related_object->card_gauge_drain_fraction);
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(0x15);

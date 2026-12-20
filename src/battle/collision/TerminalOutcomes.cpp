@@ -22,11 +22,11 @@ void CBattleManagerBase::apply_guard_crush(
 
     candidate->attack_state.related_object->add_card_gauge(frame->guard_card_gain);
 
-    if (candidate->attack_state.related_object->scale_4d8 > 0.0f) {
-        deferred_7c[fighter->player_index] +=
+    if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
+        pending_card_gauge_drain[fighter->player_index] +=
             static_cast<short>(
                 (static_cast<short>(frame->guard_card_gain) / 2) *
-                candidate->attack_state.related_object->scale_4d8);
+                candidate->attack_state.related_object->card_gauge_drain_fraction);
     }
 
     update_fighter_facing_from_other_x(fighter);

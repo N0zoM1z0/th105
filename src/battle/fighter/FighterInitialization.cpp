@@ -153,16 +153,16 @@ void Character::initialize_battle_state()
     combo_damage = 0;
     hit_reaction_gain_scale = 1.0f;
     combo_modifiers = 0;
-    source_modifier_4c8 = 1.0f;
-    gate_4e4 = 0;
-    source_modifier_4cc = 1.0f;
+    drizzle_damage_multiplier = 1.0f;
+    wrong_stance_guard_crush = 0;
+    hail_damage_multiplier = 1.0f;
     unknown_4e5 = 0;
     card_gain_multiplier = 1.0f;
-    gate_4e6 = 0;
+    first_hit_counter_window = 0;
     hide_card_hand = 0;
-    factor_4d4 = 0.0f;
+    damage_heal_fraction = 0.0f;
     combo_limit = 0;
-    scale_4d8 = 0.0f;
+    card_gauge_drain_fraction = 0.0f;
     x_scale_4dc = 1.0f;
     y_scale_4e0 = 1.0f;
 

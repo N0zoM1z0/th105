@@ -5143,3 +5143,21 @@ switch extents and the PAT loader/helper EH. Both native links passed;
 2,059 call/jump edges and 331 switch destinations agreed. Original/native
 emulation matched eleven reaction decisions, eight timer transitions, and
 three Tenshi armor updates.
+
+### Weather separates damage scaling from credited resource transfer
+
+Drizzle and Hail set 1.25 damage multipliers on the casting fighter at
+`+0x4C8` and `+0x4CC`. The hit scalars (`0x0045B4A0`, `0x0045B600`)
+apply them only for attack bits `0x1000` and `0x0800` respectively.
+Heavy Fog heals the credited fighter from damage; Snow drains the
+defender's card gauge from a share of the guard or hit's gauge reward,
+not from the damage value. The collision phase (`0x0046DFF0`) applies
+queued healing and gauge drain after processing the candidates. The
+forwarded-hit path heals immediately. Sunshower forces a wrong-stance
+guard crush; weather 17 sets the defender's first-hit counter window.
+
+Ten units matched twelve authored functions, including the weather and
+guard switch extents. Both native links passed; the relocatable image
+changed only its COFF timestamp. Seven weather refreshes and eight
+original/native damage/resource cases distinguished caster and credited
+fighters, both PAT gates, and the separate healing and gauge quantities.

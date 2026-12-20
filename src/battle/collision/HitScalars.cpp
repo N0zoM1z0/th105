@@ -24,11 +24,11 @@ float AttackObject::calculate_forwarded_quantity()
     }
 
     const unsigned flags = attack_state.collision_frame->attack_flags;
-    if ((flags & 0x1000) != 0) {
-        result = attack_state.owner_fighter->source_modifier_4c8 * result;
+    if ((flags & PatUseDrizzleDamageScale) != 0) {
+        result = attack_state.owner_fighter->drizzle_damage_multiplier * result;
     }
-    if ((flags & 0x800) != 0) {
-        result = attack_state.owner_fighter->source_modifier_4cc * result;
+    if ((flags & PatUseHailDamageScale) != 0) {
+        result = attack_state.owner_fighter->hail_damage_multiplier * result;
     }
 
     const unsigned char modifiers = attack_state.related_object->combo_modifiers;
@@ -72,11 +72,11 @@ float AttackObject::calculate_base_hit_quantity()
     }
 
     const unsigned flags = attack_state.prepared_frame->attack_flags;
-    if ((flags & 0x1000) != 0) {
-        result = attack_state.owner_fighter->source_modifier_4c8 * result;
+    if ((flags & PatUseDrizzleDamageScale) != 0) {
+        result = attack_state.owner_fighter->drizzle_damage_multiplier * result;
     }
-    if ((flags & 0x800) != 0) {
-        result = attack_state.owner_fighter->source_modifier_4cc * result;
+    if ((flags & PatUseHailDamageScale) != 0) {
+        result = attack_state.owner_fighter->hail_damage_multiplier * result;
     }
 
     const unsigned char modifiers = attack_state.related_object->combo_modifiers;

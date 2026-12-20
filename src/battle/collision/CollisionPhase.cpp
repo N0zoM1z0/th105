@@ -15,8 +15,8 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
         fighter_attackers[slot].clear();
         hittable_objects[slot].clear();
         object_attackers[slot].clear();
-        deferred_74[slot]=0;
-        deferred_7c[slot]=0;
+        pending_hit_healing[slot]=0;
+        pending_card_gauge_drain[slot]=0;
     }
     for (slot=0;slot<2;++slot) {
         prepare_collision_geometry_from_frame(fighters[slot]);
@@ -65,10 +65,10 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
         }
     }
     for (slot=0;slot<2;++slot) {
-        if (deferred_74[slot]!=0 && fighters[slot]->attack_state.health>0)
-            fighters[slot]->add_health(static_cast<short>(deferred_74[slot]));
-        if (deferred_7c[slot]!=0)
-            fighters[slot]->reduce_card_gauge(static_cast<short>(deferred_7c[slot]));
+        if (pending_hit_healing[slot]!=0 && fighters[slot]->attack_state.health>0)
+            fighters[slot]->add_health(static_cast<short>(pending_hit_healing[slot]));
+        if (pending_card_gauge_drain[slot]!=0)
+            fighters[slot]->reduce_card_gauge(static_cast<short>(pending_card_gauge_drain[slot]));
     }
 
 }

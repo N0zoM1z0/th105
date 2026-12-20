@@ -33,11 +33,11 @@ void CBattleManagerBase::apply_forwarded_quantity_to_pair(
     candidate->attack_state.related_object->combo_damage +=
         static_cast<short>(applied_quantity);
 
-    if (candidate->attack_state.related_object->factor_4d4 > 0.0f) {
+    if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
         Character *owner = candidate->attack_state.related_object;
         add_fighter_health(
             owner,
-            static_cast<short>(owner->factor_4d4 * applied_quantity));
+            static_cast<short>(owner->damage_heal_fraction * applied_quantity));
     }
 
     fighter->attack_state.health -= static_cast<short>(applied_quantity);

@@ -60,7 +60,7 @@ threshold_done:
 
         bool boost_gate =
             (fighter->attack_state.collision_frame->state_flags & PatCounterHitWindow) != 0 ||
-            (fighter->gate_4e6 != 0 &&
+            (fighter->first_hit_counter_window != 0 &&
              candidate->attack_state.related_object->combo_hits == 0);
         if (get_game_mode() == GAME_MODE_PRACTICE &&
             g_practice_settings->counter_hit == 0 &&
@@ -156,10 +156,10 @@ action_decided:
         candidate->attack_state.related_object->card_gain_multiplier *
             frame->owner_capped_counter_quantity);
     candidate->attack_state.related_object->add_card_gauge(static_cast<unsigned short>(resource_amount));
-    if (candidate->attack_state.related_object->scale_4d8 > 0.0f) {
+    if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
         float resource_quantity = static_cast<float>(resource_amount);
-        deferred_7c[fighter->player_index] += static_cast<short>(
-            resource_quantity * candidate->attack_state.related_object->scale_4d8);
+        pending_card_gauge_drain[fighter->player_index] += static_cast<short>(
+            resource_quantity * candidate->attack_state.related_object->card_gauge_drain_fraction);
     } else {
         fighter->add_card_gauge(hit_quantity / 20);
     }
@@ -169,10 +169,10 @@ action_decided:
         static_cast<float>(frame->owner_multiplier_per) / 1000.0;
     candidate->attack_state.related_object->combo_modifiers |= frame->owner_flag_bits;
     candidate->attack_state.related_object->combo_damage += hit_quantity;
-    if (candidate->attack_state.related_object->factor_4d4 > 0.0f) {
-        deferred_74[candidate->attack_state.related_object->player_index] +=
+    if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
+        pending_hit_healing[candidate->attack_state.related_object->player_index] +=
             static_cast<short>(
-                hit_quantity * candidate->attack_state.related_object->factor_4d4);
+                hit_quantity * candidate->attack_state.related_object->damage_heal_fraction);
     }
 
     fighter->attack_state.round_damage += hit_quantity;
