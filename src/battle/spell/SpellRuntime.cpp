@@ -75,7 +75,7 @@ unsigned char Character::consume_spell_sequence_entry()
                 sequence_queue(this)[0].record_id_00),
             0);
 
-    if (statistic_enable_655 != 0 &&
+    if (story_spell_result_eligible != 0 &&
         sequence_queue(this)[0].record_id_00 < 200) {
         get_score_data()->update_observed_record_statistics(
             attack_state.opponent->character_key_330,
@@ -102,13 +102,13 @@ unsigned char Character::consume_spell_sequence_entry()
             story_time_limit_frames = -1;
         }
         story_time_remaining_frames = -1;
-        statistic_enable_655 = 0;
+        story_spell_result_eligible = 0;
         return 1;
     }
 
     story_time_limit_frames = -1;
     story_time_remaining_frames = -1;
-    statistic_enable_655 = 0;
+    story_spell_result_eligible = 0;
     return 0;
 }
 

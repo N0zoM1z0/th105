@@ -195,7 +195,7 @@ void Character::initialize_fighter_battle_state()
     field_648 = 0;
     field_644 = 0;
     byte_654 = 0;
-    statistic_enable_655 = 0;
+    story_spell_result_eligible = 0;
     story_time_remaining_frames = -1;
 
     if (fighter_category == 2) {

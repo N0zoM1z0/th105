@@ -112,7 +112,8 @@ public:
     int story_time_remaining_frames;
     int story_time_limit_frames;
     unsigned char byte_654;
-    unsigned char statistic_enable_655;
+    // The declaration arms the result; round resolution can invalidate it.
+    unsigned char story_spell_result_eligible;
     unsigned char reserved_656[2];
     ICharacterObjectManager *object_manager;
     std::deque<PatGroup> groups_65c;
@@ -248,6 +249,7 @@ TH105_CHARACTER_OFFSET(weather, 0x4b8);
 TH105_CHARACTER_OFFSET(gate_4ed, 0x4ed);
 TH105_CHARACTER_OFFSET(spell_deck, 0x4f0);
 TH105_CHARACTER_OFFSET(skill_card_levels, 0x624);
+TH105_CHARACTER_OFFSET(story_spell_result_eligible, 0x655);
 TH105_CHARACTER_OFFSET(corner_pushback, 0x6ac);
 TH105_CHARACTER_OFFSET(input_horizontal, 0x6b4);
 TH105_CHARACTER_OFFSET(previous_input, 0x6d4);

@@ -47,9 +47,9 @@ void CBattleManagerStory::advance_round_resolution()
 
     if (fighters[1]->defeated != 0) {
         if (fighters[1]->story_time_limit_frames > 0) {
-            if (fighters[1]->statistic_enable_655 == 0 ||
+            if (fighters[1]->story_spell_result_eligible == 0 ||
                 transition_flag != 0) {
-                fighters[1]->statistic_enable_655 = 0;
+                fighters[1]->story_spell_result_eligible = 0;
                 --tally_third;
             }
             if (fighters[1]->story_time_remaining_frames == 0) {

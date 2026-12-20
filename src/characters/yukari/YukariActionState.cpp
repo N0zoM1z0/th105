@@ -430,7 +430,7 @@ __forceinline void Yukari::burst910(float *p, int count, double angle, int range
 
 __forceinline void Yukari::finish_story_state()
 {
-        statistic_enable_655 = 1; finalize_sequence_entry_45bb10(-1); publish_texture_state(2, -1); copy_action_word_176_to_174();
+        story_spell_result_eligible = 1; finalize_sequence_entry_45bb10(-1); publish_texture_state(2, -1); copy_action_word_176_to_174();
         control_step = 0; control_phase = 1; control_word_1 = 0; control_delay = 0; control_word_0 = 0; dispatch_indexed_event_member(23);
     }
 

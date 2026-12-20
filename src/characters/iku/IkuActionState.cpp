@@ -3106,7 +3106,7 @@ void Iku::update_slot_28()
             ++work_short_0;
             if (work_short_0 >= 60) {
                 select_sequence(4);
-                statistic_enable_655 = 1;
+                story_spell_result_eligible = 1;
                 finalize_sequence_entry_45bb10(-1);
                 publish_texture_state(2, -1);
                 copy_action_word_176_to_174();
@@ -3143,7 +3143,7 @@ void Iku::update_slot_28()
     case 770: {
         advance_or_action(700);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 10) {
-            statistic_enable_655 = 1;
+            story_spell_result_eligible = 1;
             finalize_sequence_entry_45bb10(-1);
             publish_texture_state(2, -1);
             copy_action_word_176_to_174();

@@ -4186,3 +4186,17 @@ The CSV word, fighter timer pair and HUD seconds now use those names.
 Twelve affected units matched 24 functions. The two parsers and hand builder
 also matched their owned EH, and the filtered parser's generated tree helpers
 replayed. No layouts, flags or call targets changed.
+
+### Story spell declarations arm the result tally
+
+The character-specific declaration actions set the byte at `Character+0x655`
+when they start a spell. On the opponent's defeat, `0x00470D60` clears it if
+the phase has a positive limit and the player lost a round during it.
+`0x0045D230` records the remaining time for a qualifying ID below 200 only
+while the flag is set, then clears it for the next entry. Timeout is checked
+separately. The byte is now `story_spell_result_eligible`, without naming it
+as a timer or equating it with a successful capture.
+
+Twenty-two affected units matched 25 functions, including all configured
+switch envelopes for the declaration writers and the hand builder's EH.
+The flag keeps its original byte offset and type.

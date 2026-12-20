@@ -626,7 +626,7 @@ void Patchouli::finalize_action()
 
     case 730:
         zero_velocity_acceleration();
-        statistic_enable_655 = 1;
+        story_spell_result_eligible = 1;
         finalize_sequence_entry_45bb10(-1);
         publish_texture_state(2, -1);
         copy_action_word_176_to_174();
