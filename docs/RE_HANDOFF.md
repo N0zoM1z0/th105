@@ -55,10 +55,12 @@ update ticks, panels, and borrowed fighter portraits. The story opponent
 panel now names its two health gauges and distinguishes the countdown
 value bindings from the two controls that fade. The normal HUD uses the
 fighter's typed hand and names Mountain Vapor's hidden-card controls.
-Rotation, preparation, readiness and spending now use `Character::hand`.
-Its cost word is distinct from the overloaded CSV payload. Next, replace
-raw front-card reads in roster CPU, input and control policies with the
-same typed hand, keeping the original guards and checked subscript.
+Rotation, preparation, readiness, spending and the roster policies now
+use `Character::hand` directly. Its cost word is distinct from the
+CSV payload. Next, review the remaining opaque and obsolete receivers in
+`config/functions.csv` against the actual source and accepted COFF symbols.
+`build/semantic/receiver-symbol-audit.tsv`, when present, lists candidate
+symbols; a manifest or symbol hit is a lead to check, not a signature update.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

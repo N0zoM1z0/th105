@@ -395,7 +395,7 @@ void Patchouli::finalize_action()
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         work_short_0 = 0;
         work_short_1 = 0;
-        work_short_4 = (*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55c))[0].record_id_00;
+        work_short_4 = hand[0].record_id_00;
         attack_state.collision_result = 1;
         zero_velocity_acceleration();
         const int card = work_short_4;

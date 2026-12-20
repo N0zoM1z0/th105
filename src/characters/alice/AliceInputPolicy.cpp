@@ -14,7 +14,6 @@ namespace th105 {
 #define C(offset) FIELD(signed char, offset)
 #define B(offset) FIELD(unsigned char, offset)
 #define F(offset) FIELD(float, offset)
-#define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
 #define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != 3) || current_action < 300)
 #define OVERRIDE(flag) (current_action >= 500 && current_action <= 599 && B(flag) == 0)
@@ -63,8 +62,8 @@ void Alice::dispatch_input()
         if (SURFACE) {
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)) {
                 if (try_dispatch_front_word_actions_690_696(window)) return;
-                if (window <= 100 && FRONT >= 200 && FRONT <= 299 && PERMITTED) {
-                    switch (FRONT) {
+                if (window <= 100 && hand[0].record_id_00 >= 200 && hand[0].record_id_00 <= 299 && PERMITTED) {
+                    switch (hand[0].record_id_00) {
                     case 200: set_action_and_finalize_command(600, window); return;
                     case 201: set_action_and_finalize_command(601, window); return;
                     case 202: set_action_and_finalize_command(602, window); return;
@@ -221,7 +220,6 @@ namespace th105 {
 #undef OVERRIDE
 #undef PERMITTED
 #undef SURFACE
-#undef FRONT
 #undef F
 #undef B
 #undef C

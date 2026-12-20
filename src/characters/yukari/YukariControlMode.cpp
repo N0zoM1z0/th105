@@ -9,7 +9,6 @@ namespace th105 {
 
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action == 700 || current_action == 0)
-#define FRONT (hand[0].record_id_00)
 
 } // namespace th105
 
@@ -42,7 +41,7 @@ void Yukari::update_control_mode()
     if (hand_count < 1)
         return;
 
-    switch (FRONT) {
+    switch (hand[0].record_id_00) {
     case 0:
     case 1:
     case 2:
@@ -434,7 +433,6 @@ void Yukari::update_control_mode()
 
 namespace th105 {
 
-#undef FRONT
 #undef READY
 #undef R
 

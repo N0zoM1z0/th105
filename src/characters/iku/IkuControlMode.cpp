@@ -14,7 +14,6 @@ namespace th105 {
 #define F(o) FIELD(float,o)
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==700 || current_action==0)
-#define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
 } // namespace th105
 
 void Iku::update_control_mode()
@@ -28,7 +27,7 @@ void Iku::update_control_mode()
     }
     if (current_action<=199) { control_step=0; control_word_0=0; }
     if (hand_count<1) return;
-    switch (FRONT) {
+    switch (hand[0].record_id_00) {
     case 0: case 1: case 2: case 3:
         if (control_phase==0 && READY) {
             set_action(770); control_phase=1; return;
@@ -163,7 +162,6 @@ void Iku::update_control_mode()
 }
 
 namespace th105 {
-#undef FRONT
 #undef READY
 #undef R
 #undef F

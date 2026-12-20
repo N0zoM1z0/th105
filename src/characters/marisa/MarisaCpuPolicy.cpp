@@ -17,7 +17,6 @@ namespace th105 {
 #define B(o) FIELD(unsigned char,o)
 #define C(o) FIELD(signed char,o)
 #define F(o) FIELD(float,o)
-#define FRONT (FIELD(std::deque<FighterSequenceSlot>,0x55C)[0].record_id_00)
 #define RNG(n) static_cast<unsigned>(selector_random_roll(n))
 #define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
 #define RANGE(a,b) (control_word_0>=(a) && control_word_0<=(b))
@@ -70,7 +69,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(50,75) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(75,85) && spirit>=400) { secondary_command_flags=COMMAND_2N2_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (FRONT) { case 205: input_bc=2; break; case 206: input_bc=2; break; case 207: input_bc=2; break; case 211: input_bc=2; break; }
+            switch (hand[0].record_id_00) { case 205: input_bc=2; break; case 206: input_bc=2; break; case 207: input_bc=2; break; case 211: input_bc=2; break; }
         }
         break;
     case 303:
@@ -79,7 +78,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(35,60)) { input_horizontal=facing; input_a=2; input_vertical=1; break; }
         if (RANGE(65,75) && spirit>=400) OUTPUT(0x6C0,0,0)
         if (RANGE(75,95) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
-        if (RANGE(95,100) && hand_count>0 && FRONT==205 && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id_00==205 && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
         break;
     case 304:
         PREPARE();
@@ -89,7 +88,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_2N2_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (FRONT) { case 205: input_bc=2; break; case 206: input_bc=2; break; case 208: input_bc=2; break; case 211: input_bc=2; break; }
+            switch (hand[0].record_id_00) { case 205: input_bc=2; break; case 206: input_bc=2; break; case 208: input_bc=2; break; case 211: input_bc=2; break; }
         }
         break;
     case 305:
@@ -98,7 +97,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(85,100) && hand_count>0) {
-            switch (FRONT) { case 205: input_bc=2; break; case 206: input_bc=2; break; case 208: input_bc=2; break; case 211: input_bc=2; break; }
+            switch (hand[0].record_id_00) { case 205: input_bc=2; break; case 206: input_bc=2; break; case 208: input_bc=2; break; case 211: input_bc=2; break; }
         }
         break;
     case 306:
@@ -108,7 +107,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(30,40) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(40,45) && spirit>=300) OUTPUT(0x6C4,0,AIM(50))
-        if (RANGE(95,100) && hand_count>0 && FRONT==205 && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id_00==205 && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
         break;
     case 307:
         PREPARE();
@@ -116,7 +115,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(15,40) && spirit>=400) OUTPUT(0x6C4,facing,0)
         if (RANGE(40,50) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(50,65) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
-        if (RANGE(95,100) && hand_count>0 && FRONT==205 && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id_00==205 && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
         break;
     case 308:
         PREPARE();
@@ -141,7 +140,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(50,75) && spirit>=600) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (FRONT) { case 200: input_bc=2; break; case 202: input_bc=2; break; case 205: input_bc=2; break; case 206: input_bc=2; break; case 208: input_bc=2; break; case 211: input_bc=2; break; }
+            switch (hand[0].record_id_00) { case 200: input_bc=2; break; case 202: input_bc=2; break; case 205: input_bc=2; break; case 206: input_bc=2; break; case 208: input_bc=2; break; case 211: input_bc=2; break; }
         }
         break;
     case 400: case 401:
@@ -151,7 +150,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(15,20) && spirit>=600) OUTPUT(0x6C4,facing,0)
         if (RANGE(25,35) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (FRONT) {
+            switch (hand[0].record_id_00) {
             case 205: if (h<500.0 && v<100.0) { input_bc=2; break; }
             case 200: case 208: case 211: input_bc=2; break;
             }
@@ -179,7 +178,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(30,35) && spirit>=600 && v<100.0) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(35,50) && spirit>=800 && v>100.0 && attack_state.opponent->position_y<50.0) { secondary_command_flags=COMMAND_2N2_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (FRONT) {
+            switch (hand[0].record_id_00) {
             case 205: if (h<500.0 && v<100.0) { input_bc=2; break; }
             case 200: case 208: case 211: input_bc=2; break;
             }
@@ -189,12 +188,12 @@ void Marisa::update_cpu_action_policy()
         PREPARE();
         if (RANGE(15,25) && spirit>=400 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(30,35) && spirit>=600 && v<100.0) { secondary_command_flags=COMMAND_214_B; break; }
-        if (RANGE(95,100) && hand_count>0 && FRONT==207) { input_bc=2; break; }
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id_00==207) { input_bc=2; break; }
         break;
     case 416:
         PREPARE();
         if (RANGE(20,25) && spirit>=600 && attack_state.opponent->position_y<50.0) { secondary_command_flags=COMMAND_2N2_B; break; }
-        if (RANGE(95,100) && hand_count>0 && FRONT==207) { input_bc=2; break; }
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id_00==207) { input_bc=2; break; }
         break;
     }
     // Common attack proposals; each RNG/deque evaluation remains independent.
@@ -203,14 +202,14 @@ void Marisa::update_cpu_action_policy()
         if (control_step==0) control_step=static_cast<short>(selector_random_roll(100));
         if (((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) && (attack_state.opponent->current_action<=95 || attack_state.opponent->current_action>=140)) {
 #define INPUT_DONE { input_bc=2; break; }
-#define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && FRONT==(sequence)) INPUT_DONE
+#define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && hand[0].record_id_00==(sequence)) INPUT_DONE
 #define CONTROL_DONE(button,x,y) { I(button)=2; input_vertical=(y); input_horizontal=(x); break; }
             if (position_y==0.0f) {
                 if (attack_state.opponent->position_y==0.0f) {
                     if (h<=90.0f) {
                         if (RNG(1000)<75) CONTROL_DONE(0x6BC,0,0)
                         if (RNG(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
-                        if (hand_count>0 && RNG(1000)<10 && FRONT==206) INPUT_DONE
+                        if (hand_count>0 && RNG(1000)<10 && hand[0].record_id_00==206) INPUT_DONE
                     }
                     if (RNG(1000)<50 && h<250.0 && h>120.0) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); break; }
                     if (RNG(1000)<50 && h<400.0 && h>250.0) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); break; }
@@ -243,8 +242,8 @@ void Marisa::update_cpu_action_policy()
                     }
                 } else {
                     if (hand_count>0) {
-                        if (h>200.0 && RNG(1000)<5 && FRONT==200 && v<200.0) INPUT_DONE
-                        if (h>100.0 && RNG(1000)<10 && FRONT==201 && v>50.0) INPUT_DONE
+                        if (h>200.0 && RNG(1000)<5 && hand[0].record_id_00==200 && v<200.0) INPUT_DONE
+                        if (h>100.0 && RNG(1000)<10 && hand[0].record_id_00==201 && v>50.0) INPUT_DONE
                         if (h<150.0f) {
                             TRY(v<600.0f,5,206)
                             TRY(true,2,207)
@@ -595,7 +594,6 @@ namespace th105 {
 #undef RANGE
 #undef PREPARE
 #undef RNG
-#undef FRONT
 #undef F
 #undef C
 #undef B

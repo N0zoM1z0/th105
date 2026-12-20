@@ -4720,3 +4720,15 @@ rotation now calls the existing hand `push_back`. Every retained native
 body matched after relocation normalization, CRT initializer order was
 unchanged, and the original and native hand tests agreed on affordability
 and the full-card rotation.
+
+### Roster policies read the fighter's typed hand
+
+The signed card ID at slot `+0x00` feeds player dispatch, CPU spell choice,
+and scripted control modes. These readers, along with the common action
+initializer (`0x00477830`) and Patchouli's initializer (`0x0051D650`), now use
+`hand[0]` rather than a raw deque cast. This retains the original guards,
+checked indexing, and read order. The only remaining literal `0x55C` hand
+offsets in the source are layout assertions. All 32 affected units matched,
+including the full CPU, control-mode and action-initializer switch envelopes.
+Both native links passed. The relocatable image differed only in the COFF
+timestamp and its symbol/address rows were unchanged.
