@@ -153,9 +153,9 @@ void AliceObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 4;
-            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x604)) >= 2)
+            if (owner_character->skill_levels[0] >= 2)
                 attack_state.remaining_hits = 5;
-            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x604)) >= 4)
+            if (owner_character->skill_levels[0] >= 4)
                 ++attack_state.remaining_hits;
             payload[0] = 0;
             payload[1] = 0;
@@ -223,7 +223,7 @@ void AliceObject::finalize_action()
         if (sequence_index == 0) {
             velocity_x = spawn_params[0];
             velocity_y = spawn_params[1];
-            attack_state.remaining_hits = (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x609)) >= 4;
+            attack_state.remaining_hits = owner_character->skill_levels[5] >= 4;
         }
         if (sequence_index == 2) {
             payload[0] = 0;
@@ -304,9 +304,9 @@ void AliceObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 4;
-            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607)) >= 2)
+            if (owner_character->skill_levels[3] >= 2)
                 attack_state.remaining_hits = 5;
-            if ((*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607)) >= 4)
+            if (owner_character->skill_levels[3] >= 4)
                 ++attack_state.remaining_hits;
             payload[0] = 0;
             payload[1] = 0;

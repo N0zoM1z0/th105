@@ -109,11 +109,11 @@ void Udonge::initialize_battle_state()
     word_7a4 = 0;
     opacity = 255;
     scale = 1.0f;
-    field_7b8 = 0;
+    self_buff_ticks = 0;
     word_7ac = 0;
     value_7b0 = 0.0f;
     word_7ae = 0;
-    value_7b4 = 0.0f;
+    self_buff_level = 0.0f;
     CharacterEx::initialize_battle_state();
 }
 

@@ -249,31 +249,31 @@ void Udonge::update_slot_28() {
             p[1] = 1.0f; spawn_offset(998, 70, 150.0, p, 3);
         }
     }
-    if (value_7b4 != 0.0f) {
-        if (value_7b4 > 4.0f) value_7b4 = 4.0f;
-        attack_multiplier = static_cast<float>((value_7b4 * static_cast<double>(0.05f) + static_cast<double>(1.05f)) * attack_multiplier);
-        damage_taken_multiplier = static_cast<float>((static_cast<double>(0.975f) - value_7b4 * static_cast<double>(0.025f)) * damage_taken_multiplier);
-        if (field_7b8 % 30 == 0) {
+    if (self_buff_level != 0.0f) {
+        if (self_buff_level > 4.0f) self_buff_level = 4.0f;
+        attack_multiplier = static_cast<float>((self_buff_level * static_cast<double>(0.05f) + static_cast<double>(1.05f)) * attack_multiplier);
+        damage_taken_multiplier = static_cast<float>((static_cast<double>(0.975f) - self_buff_level * static_cast<double>(0.025f)) * damage_taken_multiplier);
+        if (self_buff_ticks % 30 == 0) {
             float p[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(859, 0, 100.0, p, 3);
         }
-        if (value_7b4 > 1.0f && field_7b8 % 45 == 0) {
+        if (self_buff_level > 1.0f && self_buff_ticks % 45 == 0) {
             float p[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(859,
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
                   facing, 1, reinterpret_cast<const unsigned *>(p), 3);
         }
-        if (value_7b4 > 2.0f && field_7b8 % 40 == 0) {
+        if (self_buff_level > 2.0f && self_buff_ticks % 40 == 0) {
             float p[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(859,
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
                   facing, 1, reinterpret_cast<const unsigned *>(p), 3);
         }
-        ++field_7b8;
+        ++self_buff_ticks;
     } else {
-        field_7b8 = 0;
+        self_buff_ticks = 0;
     }
     if (attack_state.health > 0) {
         float current_scale = scale;
@@ -1385,7 +1385,7 @@ void Udonge::update_slot_28() {
         if (sequence_index > 0 || (!sequence_index && frame_index >= 7)) publish_texture_state(0, 2);
         if (sequence_index == 1 && sequence_time >= 45) {
             if (work_short_0 == 1) {
-                value_7b4 = 0.0f; publish_battle_layout_scalar(10.0f); float p[3] = {0.0f, 0.0f, 6.0f}; spawn_offset(859, 0, 100.0, p, 3);
+                self_buff_level = 0.0f; publish_battle_layout_scalar(10.0f); float p[3] = {0.0f, 0.0f, 6.0f}; spawn_offset(859, 0, 100.0, p, 3);
                 select_sequence(3); dispatch_character_wave_handle(56); velocity_x = -30.0f; velocity_y = 15.0f; acceleration_y = 0.5f; return;
             }
             next_sequence_block(); return;
@@ -1394,7 +1394,7 @@ void Udonge::update_slot_28() {
         if (!sequence_index && !frame_timer && frame_index == 3) spell_flash(35, 160.0, 3);
         if (!sequence_time) {
             if (!frame_timer && !frame_index && sequence_index == 1) {
-                if (value_7b4 <= 2.0f) value_7b4 = static_cast<float>(value_7b4 + 1.0);
+                if (self_buff_level <= 2.0f) self_buff_level = static_cast<float>(self_buff_level + 1.0);
                 else work_short_0 = 1;
                 dispatch_character_wave_handle(54); float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(859, 0, 100.0, p, 3);
             }

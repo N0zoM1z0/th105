@@ -20,8 +20,8 @@ public:
     short word_7ac;
     short word_7ae;
     float value_7b0;
-    float value_7b4;
-    int field_7b8;
+    float self_buff_level;
+    int self_buff_ticks;
     __forceinline void aim_short(short lo, short hi);
     __forceinline void aim_to_peer();
     __forceinline void beam_pair826(float *p);
@@ -44,3 +44,6 @@ public:
 };
 
 typedef char UdongeAllocationSize[sizeof(Udonge) == 0x7bc ? 1 : -1];
+typedef char UdongeSelfBuffStateLayout[
+    offsetof(Udonge, self_buff_level) == 0x7b4 &&
+    offsetof(Udonge, self_buff_ticks) == 0x7b8 ? 1 : -1];

@@ -4921,3 +4921,22 @@ bodies, affected call/jump targets and both native switch tables agreed.
 Original and native emulation matched six preload cases, including the
 empty queue, mirror palette, stage and BGM selection, and the deck and
 scene requests.
+
+### Object entry reads the owner's skill levels and Udonge buff
+
+Alice, Aya and Udonge object entry now use the existing typed owner and
+signed `Character::skill_levels` array at `+0x604`. Alice reads indices
+0, 3 and 5 for hit counts; Aya reads index 7 for the same purpose. Udonge
+sign-extends index 3 into a per-object work slot.
+
+Udonge's action 609 raises `self_buff_level` at `+0x7B4` or clears it
+on the overload path. The update uses the level for attack and incoming
+damage multipliers; `self_buff_ticks` at `+0x7B8` schedules the periodic
+object 859 effects. Its sequence 4 reads the same level for alpha, with
+truncation before multiplication. Round initialization clears both fields.
+
+Five exact units matched eighteen functions, including four full switch
+extents. Both native links passed; the relocatable image differed only in
+its COFF timestamp. Emulation matched 46 original/native object-entry
+cases, including negative skill values, hit thresholds, and fractional
+buff levels.

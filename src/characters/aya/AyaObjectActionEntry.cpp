@@ -265,9 +265,9 @@ void AyaObject::finalize_action()
     case 826: {
         attack_state.skill_index = 7;
         attack_state.remaining_hits = 1;
-        if (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x60b) == 3)
+        if (owner_character->skill_levels[7] == 3)
             attack_state.remaining_hits = 2;
-        if (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x60b) >= 4)
+        if (owner_character->skill_levels[7] >= 4)
             attack_state.remaining_hits = 3;
         goto action826_861_shared;
     }

@@ -275,7 +275,7 @@ void UdongeObject::finalize_action()
         attack_state.skill_index = 3;
         rotation_z = spawn_params[0];
         acceleration_y = 0;
-        work_short_4 = (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607));
+        work_short_4 = owner_character->skill_levels[3];
         SELECT();
         if (sequence_index == 2) {
             velocity_x = -4;
@@ -529,7 +529,7 @@ void UdongeObject::finalize_action()
             return;
 
         case 4:
-            color_alpha = static_cast<signed char>((*reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(owner_character) + 0x7b4))) * 60;
+            color_alpha = static_cast<signed char>(owner_character->self_buff_level) * 60;
             return;
 
         case 5:
