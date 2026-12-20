@@ -13,7 +13,7 @@ import struct
 import linked_pe as core
 
 FLAG = "link_texture_manager_lifetime"
-SOURCE = "src/assets/TextureServiceLifetime.cpp"
+SOURCE = "src/assets/TextureServiceLifetimeLinked.cpp"
 GLOBAL = "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"
 KEY = "texture_service_lifetime_object"
 CLASS = "?$CHandleManager@PAUIDirect3DTexture9@@"
@@ -69,9 +69,9 @@ def validate(unit: dict, data_keys: set[str]) -> None:
     tables = unit.get("link_vtables", [])
     required = {
         VTABLE: (VTABLE, SCALAR + "=0x00405040", ".?AV?$CHandleManager@PAUIDirect3DTexture9@@@@"),
-        "??_7NetworkUdpPacketCriticalSectionView@th105@@6B@": (
+        "??_7CriticalSectionWrapper@th105@@6B@": (
             "??_7CriticalSectionWrapper@th105@@6B@",
-            "??_GNetworkUdpPacketCriticalSectionView@th105@@UAEPAXI@Z=0x0040ABE0", ".?AVCCriticalSection@@"),
+            "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", ".?AVCCriticalSection@@"),
     }
     if (len(tables) != 2 or {t.get("symbol"): (t.get("target"), t.get("entry"), t.get("target_type_name")) for t in tables} != required):
         raise ValueError("texture lifecycle needs both concrete RTTI-owned member vtables")

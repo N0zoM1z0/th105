@@ -55,11 +55,11 @@ compile log, and link log in `build/game-link/application/`. See
   for initialization, status and connection start.
 
   Open, roughly in order of reach:
-  - **Resource pools:** the UDP packet pool now uses `CriticalSectionWrapper`
-    at `+0x48`. The old `NetworkUdpPacketCriticalSectionView` remains only
-    in the pointer-resource `CHandleManager` and its texture guard. Next
-    compare the texture, sound and wave manager lifetimes with the real lock,
-    including the static texture initializer and its linked unwind map.
+  - **Resource pools:** UDP, texture, sound and wave pools now use
+    `CriticalSectionWrapper` at `+0x48`. Next fold the duplicate
+    `CHandleManagerLookupView` at `0x00417800`: reconcile the lookup on
+    `CHandleManager4`, the typed `CHandleManager` specializations and the
+    texture-size caller before removing the overlay.
   - **Character roots**: Alice's and Aya's action states, Aya's object
     update and Reimu's object update (see the index). For Alice,
     `fold_view.py Alice AliceFighterActionStateView` folds to four
@@ -76,9 +76,8 @@ compile log, and link log in `build/game-link/application/`. See
     constructors. `PatGroupDequeView`/`PatGroupDequeReadView` belong to the
     same PAT loader work.
   - `prepare_collision_geometry_from_frame` is still on its view (see its
-    history entry); `CHandleManagerLookupView`, the two BGM stream views and
-    `GameConfigFileReaderView` (an inline twin of `CFileReader`) are single
-    files.
+    history entry). The two BGM stream views and `GameConfigFileReaderView`
+    (an inline twin of `CFileReader`) are separate folds.
   - Then the translation-unit merge (see the index's file layout note).
 
 - **Runtime:** every mode has been played, including a story ending and

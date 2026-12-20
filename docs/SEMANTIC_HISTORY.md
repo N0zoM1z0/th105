@@ -3368,3 +3368,26 @@ normalization. In the new PE, the pool constructor's `+0x48` store targets
 host and original client agreed on all 51,792 values in 996 common battle
 frames and released UDP 10800 on exit. Evidence is under
 `build/semantic/udp-pool-lock/`.
+
+### Pointer-resource pools use the same critical section
+
+`CHandleManager<T>` now owns `CriticalSectionWrapper` at `+0x48` for texture,
+wave and DirectSound pointer resources. This removes the final users of
+`NetworkUdpPacketCriticalSectionView` and the asset header's dependency on
+network packet declarations. The stock wrapper is part of the exact texture
+and pointer-manager comparison TUs, so their vtable checks still prove
+ownership in the actual initializer's CIL object. A separate CIL provider
+linked but did not satisfy that ownership check.
+
+The texture constructor and destructor at `0x00404F00` and `0x00404FD0`
+remain exact, including the initializer table, callback and constructor
+unwind map. The wave service constructor/destructor and its two member
+constructors also replay with their cleanup, as do both pointer-manager
+destructors. In all, 59 affected authored functions passed, along with the
+checked scalar wrappers and deque helpers.
+
+Both native links and the audits passed. All 6,781 named native bodies
+matched the previous rebuild after address normalization. The rebuilt host
+and original client agreed on all 52,572 values in 1,011 common battle
+frames and released UDP 10800. Evidence is under
+`build/semantic/resource-pool-lock/`.

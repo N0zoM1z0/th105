@@ -2,7 +2,12 @@
 
 // Concrete pointer-resource CHandleManager lifetimes.
 // Shared genuine critical-section member and original VC8 containers.
-#include "network/transport/NetworkUdpPacketPool.hpp"
+#include "assets/ResourceHandleManager.hpp"
+#include "engine/CriticalSectionWrapper.hpp"
+#include <deque>
+#include <list>
+#include <vector>
+
 class CWaveBuffer;
 class CDSBuffer;
 struct IDirect3DTexture9;
@@ -19,7 +24,7 @@ public:
     std::vector<unsigned> generations;
     std::list<unsigned> free_slots;
     unsigned generation_44;
-    th105::NetworkUdpPacketCriticalSectionView critical;
+    th105::CriticalSectionWrapper critical;
 };
 template<class T>
 CHandleManager<T>::CHandleManager() { generation_44 = 0; }

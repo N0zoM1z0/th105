@@ -60,12 +60,12 @@ private:
 // The concrete texture manager owns the same Win32 lock as the token view.
 class ScopedTextureManagerLock {
 public:
-    explicit ScopedTextureManagerLock(NetworkUdpPacketCriticalSectionView *lock) : lock_(lock)
+    explicit ScopedTextureManagerLock(CriticalSectionWrapper *lock) : lock_(lock)
     { EnterCriticalSection(&lock_->critical_section_04); }
     ~ScopedTextureManagerLock() { LeaveCriticalSection(&lock_->critical_section_04); }
 
 private:
-    NetworkUdpPacketCriticalSectionView *lock_;
+    CriticalSectionWrapper *lock_;
 };
 
 } // namespace th105

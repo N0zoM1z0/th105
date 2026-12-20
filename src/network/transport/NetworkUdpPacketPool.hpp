@@ -27,21 +27,6 @@ struct __declspec(align(8)) NetworkUdpPacketStorage {
     NetworkUdpPacketBuffer41C packet;
 };
 
-class NetworkUdpPacketCriticalSectionView {
-public:
-    NetworkUdpPacketCriticalSectionView()
-    {
-        InitializeCriticalSection(&critical_section_04);
-    }
-
-    virtual ~NetworkUdpPacketCriticalSectionView()
-    {
-        DeleteCriticalSection(&critical_section_04);
-    }
-
-    Win32CriticalSection24 critical_section_04;
-};
-
 // Method-focused view of CHandleManager<NET_PACKET_UDP_BUFFER>.
 // The owner's event at+1E0 follows this0x64-byte member at+17C.
 class NetworkUdpPacketHandleManager64 {
