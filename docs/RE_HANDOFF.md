@@ -80,8 +80,10 @@ Arcade setup and opponent swaps now use the typed progress fields, and
 round resolution names the base manager's separate intro index. The win
 quote uses the actual scenario member. Alice, Aya and Udonge object entry
 now read the typed owner skill array, and Udonge's self-buff level and tick
-counter connect action 609 to its periodic effects. Next, trace the raw
-collision geometry accesses in `GeometryGroups.cpp` against `AttackObject`.
+counter connect action 609 to its periodic effects. Group-A collision now
+reads prepared geometry through `AttackObject::attack_state`. Next, replace
+the five roster control modes' raw opponent-health macro with the existing
+typed opponent and health fields, then trace the collision preparation overlay.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

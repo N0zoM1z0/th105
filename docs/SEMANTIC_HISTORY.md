@@ -4940,3 +4940,17 @@ extents. Both native links passed; the relocatable image differed only in
 its COFF timestamp. Emulation matched 46 original/native object-entry
 cases, including negative skill values, hit thresholds, and fractional
 buff levels.
+
+### Group-A collision reads the prepared attack geometry
+
+`CBattleManagerBase::test_group_a_against_primary_box` (`0x0046B940`)
+now reads the signed attack count at `+0x1AF`, attack boxes at `+0x204`,
+and shape pointers at `+0x304` through `AttackObject::attack_state`. The
+opposing box pointer at `+0x32C` selects the other actor's prepared body
+box. A shape pointer takes the descriptor path; otherwise the overlap
+test accumulates the strict AABB intersection.
+
+The affected unit matched all 197 bytes and both REL32 targets. Both
+native links passed; address placement moved, but normalized bodies and
+both call targets agreed. Eight original/native cases matched the null
+box, signed count, edge contact, descriptor and running-intersection paths.
