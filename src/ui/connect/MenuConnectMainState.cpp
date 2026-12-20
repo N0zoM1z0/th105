@@ -3,6 +3,7 @@
 #include "input/MenuInputRuntime.hpp"
 // JP1.06a444830: complete connect main-state policy and owning regex lifetimes.
 // See docs/BOOST_REGEX_REFERENCE_2026_10_31.md.
+#include "MenuConnect.hpp"
 #include "ui/menu/Menu.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "input/InputManager.hpp"
@@ -22,52 +23,36 @@ typedef boost::sub_match<std::string::const_iterator> RegexSubMatch;
 typedef char CheckRegexSize[sizeof(EndpointRegex)==8?1:-1];
 typedef char CheckSubMatchSize[sizeof(RegexSubMatch)==20?1:-1];
 typedef char CheckMatchesSize[sizeof(EndpointMatches)==56?1:-1];
-struct ConnectMainConfig {
-    unsigned char unknown_00[0x38];
-    unsigned server_port;
-    unsigned short address[4];
-    unsigned remote_port;
-};
-class ConnectMainStateView : public Menu {
-public:
-    template<class T> T &field(unsigned n) {return *reinterpret_cast<T *>(reinterpret_cast<unsigned char *>(this)+n);}
-    bool update_main_state();
-    unsigned reset_host_editor();
-    void begin_endpoint_edit();
-    bool load_address_list();
-    bool load_history_list();
-    void parse_endpoint(const std::string &);
-};
-bool ConnectMainStateView::update_main_state()
+bool CMenuConnect::update_main_menu()
 {
     HoldCounters *input=&g_active_menu_input->hold;
-    if(field<MenuCursorState>(0x3bc).update()) dispatch_indexed_event(39);
+    if(main_cursor.update()) dispatch_indexed_event(39);
     if(input->buttons[0]==1) {
         dispatch_indexed_event(40);
-        field<signed char>(9)=0;
-        switch(field<MenuCursorState>(0x3bc).selection) {
+        substate=0;
+        switch(main_cursor.selection) {
         case 0:
-            field<unsigned>(0x428)=field<ConnectMainConfig *>(0xc48)->server_port;
-            field<signed char>(8)=1;
-            reset_host_editor();
+            port=config->server_port;
+            state=1;
+            begin_port_edit();
             break;
         case 1:
             for(int i=0;i<4;++i)
-                field<unsigned short>(0x420+2*i)=field<ConnectMainConfig *>(0xc48)->address[i];
-            field<unsigned>(0x428)=field<ConnectMainConfig *>(0xc48)->remote_port;
-            field<signed char>(8)=2;
-            begin_endpoint_edit();
+                address[i]=config->remote_address[i];
+            port=config->remote_port;
+            state=2;
+            begin_address_edit();
             break;
         case 2:
             if(load_address_list()) {
                 show_profile_result(connect_main_select_prompt);
-                field<signed char>(8)=3;
+                state=3;
             }
             break;
         case 3:
             if(load_history_list()) {
                 show_profile_result(connect_main_select_prompt);
-                field<signed char>(8)=4;
+                state=4;
             }
             break;
         case 4: {
@@ -77,7 +62,7 @@ bool ConnectMainStateView::update_main_state()
             EndpointRegex pattern(connect_main_regex,boost::regex::normal);
             EndpointMatches matches((std::allocator<RegexSubMatch>()));
             if(boost::regex_search(text,matches,pattern,boost::match_default)) {
-                field<signed char>(8)=5;
+                state=5;
                 std::string message;
                 message=matches.str(0)+connect_main_join_suffix;
                 parse_endpoint(matches.str(0));
@@ -85,7 +70,7 @@ bool ConnectMainStateView::update_main_state()
             }
             break;
         }
-        case 5:field<signed char>(8)=6;break;
+        case 5:state=6;break;
         case 6:return false;
         }
     } else if(input->buttons[1]==1) {

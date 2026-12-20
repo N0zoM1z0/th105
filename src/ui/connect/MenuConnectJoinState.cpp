@@ -1,109 +1,99 @@
 // JP1.06a connect-menu middle states, exact.
-// Partial receiver views are never instantiated. Message names identify raw addresses.
 #include "ui/connect/MenuConnectStateRuntime.hpp"
 namespace th105 {
 extern "C" const char connect_join_text_6c1d34[],connect_join_text_6c1d2c[],connect_join_text_6c1d0c[],
  connect_join_text_6c1ce4[],connect_join_text_6c1cf8[],connect_join_text_6c1ccc[],connect_join_text_6c1cb0[];
-struct JoinStatusView { int status(); };
-class ConnectJoinStateView : public CMenuConnectStateRuntimeView {
-public:
- bool update_join_state();
- void update_endpoint_digits();
- void update_endpoint_history();
- void update_endpoint_clipboard();
- void finish_transition();
-};
-bool ConnectJoinStateView::update_join_state()
+bool CMenuConnect::update_join()
 {
- switch(field<signed char>(9)) {
+ switch(substate) {
  case 0:
-  switch(field<signed char>(8)) {
-  case 2:update_endpoint_digits();break;
-  case 3:case 4:update_endpoint_history();break;
-  case 5:update_endpoint_clipboard();break;
+  switch(state) {
+  case 2:update_join_address();break;
+  case 3:case 4:update_join_list();break;
+  case 5:update_join_clipboard();break;
   default:break;
   }
   break;
  case 1:
   show_profile_message(connect_join_text_6c1d34,true);
-  field<signed char>(9)=2;
+  substate=2;
   break;
  case 2:
-  field<GuideOverlay>(0xe44).visible=true;
+  guides[3].visible=true;
   switch(update_profile_message()) {
-  case 2:field<signed char>(8)=0;break;
+  case 2:state=0;break;
   case 3:
-   field<signed char>(9)=3;field<unsigned char>(0x3b8)=1;
-   show_profile_result(connect_join_text_6c1d2c);finalize_message();break;
+   substate=3;join_as_player=1;
+   show_profile_result(connect_join_text_6c1d2c);start_joining();break;
   case 4:
-   field<signed char>(9)=6;field<unsigned char>(0x3b8)=0;
-   show_profile_result(connect_join_text_6c1d2c);finalize_message();break;
+   substate=6;join_as_player=0;
+   show_profile_result(connect_join_text_6c1d2c);start_joining();break;
   default:break;
   }
   break;
  case 3: {
-  field<GuideOverlay>(0xeec).visible=true;
-  JoinStatusView *status=reinterpret_cast<JoinStatusView *>(field<unsigned char *>(4)+0x3b4);
-  int state=status->status();
-  switch(state) {
+  guides[4].visible=true;
+  NetworkWinsockState314CtorView &transport = network->socket_3b4;
+  const int status = transport.status();
+  switch(status) {
   case 9:
-   switch(*reinterpret_cast<int *>(field<unsigned char *>(4)+0x3ac)) {
-   case 0:field<signed char>(9)=10;show_profile_result(connect_join_text_6c1cf8);break;
-   case 1:field<signed char>(9)=5;show_profile_message(connect_join_text_6c1d0c,true);break;
-   default:field<signed char>(9)=10;show_profile_result(connect_join_text_6c1ce4);break;
+   switch(network->option_bits) {
+   case 0:substate=10;show_profile_result(connect_join_text_6c1cf8);break;
+   case 1:substate=5;show_profile_message(connect_join_text_6c1d0c,true);break;
+   default:substate=10;show_profile_result(connect_join_text_6c1ce4);break;
    }
    break;
-  case 6:field<signed char>(9)=10;show_profile_result(connect_join_text_6c1ce4);break;
+  case 6:substate=10;show_profile_result(connect_join_text_6c1ce4);break;
   case 0:
    dispatch_indexed_event(0x28);g_scene_mode=9;g_next_scene_mode=5;
-   finish_transition();field<signed char>(9)=-1;return true;
+   remember_endpoint();substate=-1;return true;
   default:break;
   }
   if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(1,0,0,0)) {
-   dispatch_indexed_event(0x29);field<signed char>(8)=0;hide_profile_message();
-   clear_network_session();field<void *>(4)=0;
+   dispatch_indexed_event(0x29);state=0;hide_profile_message();
+   clear_network_session();network=0;
   }
   break;
  }
  case 5:
-  field<GuideOverlay>(0xe44).visible=true;
+  guides[3].visible=true;
   switch(update_profile_message()) {
   case 2:case 4:
-   field<signed char>(8)=0;clear_network_session();field<void *>(4)=0;break;
+   state=0;clear_network_session();network=0;break;
   case 3:
-   field<signed char>(9)=6;field<unsigned char>(0x3b8)=0;
-   show_profile_result(connect_join_text_6c1d2c);finalize_message();break;
+   substate=6;join_as_player=0;
+   show_profile_result(connect_join_text_6c1d2c);start_joining();break;
   default:break;
   }
   break;
  case 6: {
-  field<GuideOverlay>(0xeec).visible=true;
-  JoinStatusView *status=reinterpret_cast<JoinStatusView *>(field<unsigned char *>(4)+0x3b4);
-  int state=status->status();
-  switch(state) {
+  guides[4].visible=true;
+  NetworkWinsockState314CtorView &transport = network->socket_3b4;
+  const int status = transport.status();
+  switch(status) {
   case 9:
-   switch(*reinterpret_cast<int *>(field<unsigned char *>(4)+0x3ac)) {
-   default:show_profile_result(connect_join_text_6c1ce4);field<signed char>(9)=10;break;
-   case 1:show_profile_result(connect_join_text_6c1ccc);field<signed char>(9)=10;break;
-   case 0:show_profile_result(connect_join_text_6c1cb0);field<signed char>(9)=10;break;
+   switch(network->option_bits) {
+   default:show_profile_result(connect_join_text_6c1ce4);substate=10;break;
+   case 1:show_profile_result(connect_join_text_6c1ccc);substate=10;break;
+   case 0:show_profile_result(connect_join_text_6c1cb0);substate=10;break;
    }
    break;
-  case 6:field<signed char>(9)=10;show_profile_result(connect_join_text_6c1ce4);break;
+  case 6:substate=10;show_profile_result(connect_join_text_6c1ce4);break;
   case 0:
    dispatch_indexed_event(0x28);g_scene_mode=12;g_next_scene_mode=6;
-   finish_transition();field<signed char>(9)=-1;return true;
+   remember_endpoint();substate=-1;return true;
   default:break;
   }
   if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(1,0,0,0)) {
-   dispatch_indexed_event(0x29);field<signed char>(8)=0;hide_profile_message();
-   clear_network_session();field<void *>(4)=0;
+   dispatch_indexed_event(0x29);state=0;hide_profile_message();
+   clear_network_session();network=0;
   }
   break;
  }
  case 10:
-  field<GuideOverlay>(0x10e4).visible=true;
+  guides[7].visible=true;
   if(update_profile_confirmation()) {
-   field<signed char>(8)=0;clear_network_session();field<void *>(4)=0;
+   state=0;clear_network_session();network=0;
   }
   break;
  default:break;

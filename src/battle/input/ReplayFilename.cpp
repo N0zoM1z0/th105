@@ -18,7 +18,7 @@ int ReplayStorage::build_filename(char *out, const char *first, const char *seco
     std::string suffix(".rep");
     bool use_default = true;
     char buffer[260];
-    if (g_connect_config_ini.has_file("configex.ini")) {
+    if (g_configex_ini.has_file("configex.ini")) {
         if (!header.game_mode)
             expand_pattern(&name, "file_story", first, second);
         else
@@ -80,7 +80,7 @@ void ReplayStorage::expand_pattern(
     char buffer[260];
     _time64(&now);
     _localtime64_s(&local, &now);
-    g_connect_config_ini.read_string("replay", key, buffer, 260);
+    g_configex_ini.read_string("replay", key, buffer, 260);
     *out = buffer;
     std::string::size_type pos;
     while ((pos = out->find("%d1", 0, 3)) != std::string::npos) {

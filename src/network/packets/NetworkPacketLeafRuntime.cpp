@@ -216,8 +216,8 @@ void CNetworkClient::pump_replay_request()
 void CNetworkBase::save_replay_if_enabled()
 {
     char path[260];
-    if (g_connect_config_ini.has_file(connect_config_file) &&
-        g_connect_config_ini.read_uint(
+    if (g_configex_ini.has_file(connect_config_file) &&
+        g_configex_ini.read_uint(
             connect_config_section, network_save_replay_key)) {
         ScopedNetworkCriticalSection scope(&input_lock);
         replay_storage->reset_locked();

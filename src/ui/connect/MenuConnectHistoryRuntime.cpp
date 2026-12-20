@@ -9,60 +9,27 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
 extern "C" const char connect_endpoint_port_format[];
 
-// Narrow target-backed owner view for the history finalizer.  CMenuConnect's
-// exact constructor owns the outer pointer at +0xC48; the nested owner's
-// checked deque<string> begins at +0x48.
-class CMenuConnectHistoryView : public Menu {
-public:
-    template <typename T>
-    T &field(unsigned int offset)
-    {
-        return *reinterpret_cast<T *>(
-            reinterpret_cast<unsigned char *>(this) + offset);
-    }
-
-    void finish_transition_443d70();
-};
-
-void CMenuConnectHistoryView::finish_transition_443d70()
+// Moves "host:port" to the front of the connection history, which keeps
+// the last five.
+void CMenuConnect::remember_endpoint()
 {
     char source[260];
-    wsprintfA(
-        source,
-        connect_endpoint_port_format,
-        field<MenuString>(0x42C).c_str(),
-        field<unsigned int>(0x428));
+    wsprintfA(source, connect_endpoint_port_format, host.c_str(), port);
 
     std::string key(source);
     for (std::deque<std::string>::iterator it =
-             (*reinterpret_cast<std::deque<std::string> *>(
-                 reinterpret_cast<unsigned char *>(field<void *>(0xC48)) +
-                 0x48))
-                 .begin();
-         it != (*reinterpret_cast<std::deque<std::string> *>(
-                    reinterpret_cast<unsigned char *>(field<void *>(0xC48)) +
-                    0x48))
-                   .end();
+             config->connect_history.begin();
+         it != config->connect_history.end();
          ++it) {
         if (*it == key) {
-            (*reinterpret_cast<std::deque<std::string> *>(
-                reinterpret_cast<unsigned char *>(field<void *>(0xC48)) +
-                0x48))
-                .erase(it);
+            config->connect_history.erase(it);
             break;
         }
     }
 
-    (*reinterpret_cast<std::deque<std::string> *>(
-        reinterpret_cast<unsigned char *>(field<void *>(0xC48)) + 0x48))
-        .push_front(std::string(source));
-    if ((*reinterpret_cast<std::deque<std::string> *>(
-             reinterpret_cast<unsigned char *>(field<void *>(0xC48)) + 0x48))
-            .size() > 5) {
-        (*reinterpret_cast<std::deque<std::string> *>(
-            reinterpret_cast<unsigned char *>(field<void *>(0xC48)) + 0x48))
-            .pop_back();
-    }
+    config->connect_history.push_front(std::string(source));
+    if (config->connect_history.size() > 5)
+        config->connect_history.pop_back();
 }
 
 } // namespace th105

@@ -2,22 +2,23 @@
 #include "input/MenuInputRuntime.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 
-#include "ui/design/GuideOverlay.hpp"
+#include "MenuConnect.hpp"
 #include "ConnectConfigFile.hpp"
+#include "ui/design/GuideOverlay.hpp"
 #include "ui/menu/Menu.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/select/MenuSelect.hpp"
 #include "input/InputManager.hpp"
 #include "input/InputSelection.hpp"
+#include "network/NetworkOwners.hpp"
 
 namespace th105 {
-
-struct CNetworkBase;
 
 extern "C" CInputManager *g_active_menu_input;
 extern "C" void __cdecl clear_network_session();
 void close_config_menu();
 extern "C" int g_next_scene_mode;
+extern ::CDesignObjectBase *g_profile_message_main;
 
 extern "C" const char connect_enable_prompt[];
 extern "C" const char connect_waiting_message[];
@@ -26,62 +27,19 @@ extern "C" const char connect_config_file[];
 extern "C" const char connect_config_section[];
 extern "C" const char connect_config_key_port[];
 
-struct ConnectKey16 {
-    int values[4];
+// What a joining peer sends with its request: whether it plays, and its
+// profile name when it does.
+struct ConnectJoinRequest {
+    unsigned char as_player;
+    unsigned char name_length;
+    char name[38];
 };
 
-typedef char ConnectKey16_size_must_be_0x10[
-    sizeof(ConnectKey16) == 0x10 ? 1 : -1];
-
-struct ConnectPacket40 {
-    unsigned char include_profile;
-    unsigned char profile_length;
-    char profile[38];
-};
-
-typedef char ConnectPacket40_size_must_be_0x28[
-    sizeof(ConnectPacket40) == 0x28 ? 1 : -1];
-
-
-
-struct ConnectStatusRuntimeView {
-    bool configure_412e10(const ConnectKey16 *key, int value);
-    char send_415340(
-        const char *endpoint,
-        unsigned short port,
-        const ConnectPacket40 *packet,
-        unsigned short size);
-};
-
-struct ConnectSessionRuntimeView {
-    unsigned char reserved_00[0x3B4];
-    ConnectStatusRuntimeView status_3b4;
-};
-
-typedef char ConnectSessionRuntimeView_status_offset_must_be_0x3b4[
-    offsetof(ConnectSessionRuntimeView, status_3b4) == 0x3B4 ? 1 : -1];
+typedef char ConnectJoinRequest_size_must_be_0x28[
+    sizeof(ConnectJoinRequest) == 0x28 ? 1 : -1];
 
 CNetworkBase *__cdecl create_connect_session();
 CNetworkBase *__cdecl create_connect_client();
-ConnectKey16 __cdecl get_connect_key();
-
-class CMenuConnectStateRuntimeView : public Menu {
-public:
-    template <typename T>
-    T &field(unsigned int offset)
-    {
-        return *reinterpret_cast<T *>(
-            reinterpret_cast<unsigned char *>(this) + offset);
-    }
-
-    bool update_state_one();
-    unsigned int reset_state_4422f0();
-    bool finalize_state();
-    char finalize_message();
-    bool update_state_six();
-
-private:
-    int update_address();
-};
+NetworkProtocolKey __cdecl get_connect_key();
 
 } // namespace th105

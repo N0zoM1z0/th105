@@ -1,59 +1,49 @@
 #include "MenuConnectStateRuntime.hpp"
-#include "network/NetworkOwners.hpp"
 #include "input/Input.hpp"
 #include "input/InputCluster.hpp"
 
 namespace th105 {
 
-unsigned int CMenuConnectStateRuntimeView::reset_state_4422f0()
+unsigned int CMenuConnect::begin_port_edit()
 {
     show_profile_result(connect_address_result);
     CInputManagerCluster *input = get_combined_menu_input();
 
-    MenuCursorState &first = field<MenuCursorState>(0x3F8);
+    MenuCursorState &column = editor_cursors[0];
     if (input != 0)
-        first.input_counter = &input->hold.horizontal;
+        column.input_counter = &input->hold.horizontal;
     else
-        first.input_counter = 0;
-    first.selection = 0;
-    first.window_start = 0;
-    first.item_count = 5;
-    first.page_size = 0;
+        column.input_counter = 0;
+    column.selection = 0;
+    column.window_start = 0;
+    column.item_count = 5;
+    column.page_size = 0;
 
-    MenuCursorState &second = field<MenuCursorState>(0x40C);
+    MenuCursorState &digit = editor_cursors[1];
     if (input != 0)
-        second.input_counter = &input->hold.vertical;
+        digit.input_counter = &input->hold.vertical;
     else
-        second.input_counter = 0;
-    second.selection = 0;
-    second.window_start = 0;
-    second.page_size = 0;
-    second.item_count = 10;
-    second.selection = 9 - field<unsigned int>(0x428) / 10000u % 10u;
-    return static_cast<unsigned int>(second.selection);
+        digit.input_counter = 0;
+    digit.selection = 0;
+    digit.window_start = 0;
+    digit.page_size = 0;
+    digit.item_count = 10;
+    digit.selection = 9 - port / 10000u % 10u;
+    return static_cast<unsigned int>(digit.selection);
 }
 
-bool CMenuConnectStateRuntimeView::finalize_state()
+bool CMenuConnect::start_hosting()
 {
     clear_network_session();
-    field<void *>(0x04) = create_connect_session();
+    network = create_connect_session();
 
-    unsigned char *slot =
-        reinterpret_cast<unsigned char *>(get_player_slot_record(0));
-    MenuString *profile_path =
-        reinterpret_cast<MenuString *>(slot + 0xB4);
-    static_cast<CNetworkBase *>(field<void *>(0x04))
-        ->apply_profile(
-            profile_path->c_str(), field<unsigned char>(0x3B9));
+    network->apply_profile(
+        get_player_slot_record(0)->string_0b4.c_str(), allow_watchers);
 
-    ConnectKey16 key = get_connect_key();
-    bool result =
-        reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
-            ->status_3b4.configure_412e10(
-                &key,
-                static_cast<unsigned short>(field<unsigned int>(0x428)));
-    *reinterpret_cast<int *>(
-        reinterpret_cast<unsigned char *>(field<void *>(0x04)) + 0x4D0) = 1;
+    NetworkProtocolKey key = get_connect_key();
+    bool result = network->socket_3b4.initialize(
+        &key, static_cast<unsigned short>(port));
+    network->socket_3b4.peer_limit = 1;
     return result;
 }
 

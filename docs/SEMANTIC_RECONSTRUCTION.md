@@ -79,9 +79,9 @@ functions) is not scanned; use IDA `get_xrefs_to` after
   given offset; it is the tool for the per-offset names of overlay views.
   Read its clash report: a local or accessor of the new name in a changed
   file must be renamed first.
-- `scripts/verify-exact-units.py --units FILE --jobs 12` replays the listed
-  units in parallel; `--all --jobs 12` replays every accepted function in
-  about five minutes.
+- `scripts/verify-exact-units.py --units FILE --jobs 2` replays the listed
+  units with two workers. Use `replay_changed.py` to select the affected
+  units for an ordinary batch.
 - `scripts/semantic/fold_view.py SOURCE VIEW OWNER [--dry-run]` turns a
   view's methods in SOURCE into methods of OWNER (a roster fighter or
   object class, `Character`, `CharacterEx`, or a global base such as
@@ -166,65 +166,33 @@ functions) is not scanned; use IDA `get_xrefs_to` after
 
 ## Acceptance
 
-Verification is tiered so that small batches stay cheap. A folding or
-retyping batch runs, in order:
+**Source batches:** replay only the units the working-tree change can reach.
 
-    scripts/semantic/check_same_code.sh
-    scripts/repo-python scripts/semantic/replay_changed.py
-    scripts/semantic/gate.sh
-
-then copies the relocatable relink over `build/semantic/base.exe` after the
-commit. In the game link, a folded root and the helpers it now calls
-directly may change through LTCG (custom conventions, inlining); that is
-expected when their exact units replay exact. Any other changed body is a
-defect.
-
-**Every batch:** replay only the units the working-tree change can reach.
-
-    scripts/repo-python scripts/semantic/replay_changed.py
+    scripts/repo-python scripts/semantic/replay_changed.py --jobs 2
 
 It selects units whose source closure contains a changed file, whose
-manifest block changed, or whose sources name a changed relocation symbol,
-and replays them with 12 jobs. A private `.cpp` change replays one unit in
-about ten seconds; a widely included header reaches a few hundred units.
-Pass `--list` to see the selection first.
+manifest block changed, or whose sources name a changed relocation symbol.
+Pass `--list` to inspect the scope first. Include the changed functions'
+owned bodies, relocations, and switch data. Keep jobs low and finish replay
+before starting the native build; neither should run while sources change.
+A normal checkpoint does not need a cold corpus replay.
 
-**Rename-only batches:** compare the whole game's machine code instead of
-replaying units. Keep a relocatable relink from before the batch, build, and
-check that every function still has an identical body:
+**Ownership, layout, or binding changes:** also link the production image
+and compare its machine code against the previous relocatable build. This
+covers code that exact units do not compile.
 
-    scripts/repo-python scripts/probe-game-link.py
+    scripts/repo-python scripts/probe-game-link.py --jobs 2
     scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable
     scripts/repo-python scripts/semantic/compare_game_code.py \
         build/semantic/base.exe build/game-link/variants/reloc/th105-game.{exe,map}
+    scripts/semantic/gate.sh
 
-This covers the sources no exact unit compiles, in a few minutes with the
-parallel compiler (`--jobs`, default 12). Copy the new relink over
-`build/semantic/base.exe` after each accepted batch.
-
-Then replay the units the comparison cannot cover:
-
-    scripts/repo-python scripts/semantic/replay_changed.py --outside-game
-
-That leaves out units whose sources the game compiles, which is right for
-data-member renames only. A batch that renames functions changes the symbol
-names the units expect (including `Class_method` ledger keys and
-C-decorated `_name@N` symbols, which a whole-word rename misses): replay it
-without `--outside-game`.
-
-**Checkpoint** (every few batches, and before a push): the whole-game oracle.
-
-    scripts/repo-python scripts/verify-exact-units.py --all --jobs 12
-    scripts/repo-python scripts/probe-game-link.py
-    scripts/repo-python scripts/audit-native-vtables.py
-    scripts/repo-python scripts/audit-link-aliases.py
-    scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable
-    scripts/repo-python scripts/audit-native-pi.py reloc
-
-The game link is the only build of the sources that are not exact units, so
-a rename that breaks one of them shows up here. Renames, comments and
-retyping that keeps width and signedness emit the same code and need nothing
-more.
+Investigate changed native bodies. A folded root and the helpers it now
+calls directly may change through LTCG (custom conventions, inlining), but
+replaying the exact unit does not explain changes elsewhere. After accepting
+and committing a batch, copy the new relocatable image to
+`build/semantic/base.exe`. Rerun `scripts/audit-native-pi.py reloc` when
+shared data declarations or relocations change.
 
 **Runtime trace:** only when a batch can change code that no exact unit
 covers, such as a layout, view or storage-owner change in non-exact source.

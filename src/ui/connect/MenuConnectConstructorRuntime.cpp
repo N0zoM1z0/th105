@@ -15,20 +15,20 @@ CMenuConnect::CMenuConnect()
 {
     network = get_network_session();
 
-    texture_060.value = g_title_resource_manager.create_text_texture(
+    glyph_texture.value = g_title_resource_manager.create_text_texture(
         connect_ctor_initial_text,
         &profile_editor_records,
         256,
         256,
         0,
         0).value;
-    tile_064.set_texture(texture_060, 0, 0, 256, 16);
+    glyph_tile.set_texture(glyph_texture, 0, 0, 256, 16);
 
-    number.initialize(texture_060, 1, 0, 15, 16, 10, 0.0f, 0, 0, 0);
-    number.bind_value(&cursor_3bc.selection);
+    number.initialize(glyph_texture, 1, 0, 15, 16, 10, 0.0f, 0, 0, 0);
+    number.bind_value(&main_cursor.selection);
 
-    sprite_1d4.set_texture_options(texture_060, 0, 16, 16, 16, 15, -13);
-    sprite_268.set_texture(texture_060, 0, 32, 256, 16);
+    column_marker.set_texture_options(glyph_texture, 0, 16, 16, 16, 15, -13);
+    address_frame.set_texture(glyph_texture, 0, 32, 256, 16);
 
     design.load(connect_ctor_design_path);
     for (int i = 0; i < 7; ++i) {
@@ -37,16 +37,16 @@ CMenuConnect::CMenuConnect()
     }
 
     if (g_active_menu_input != 0)
-        cursor_3bc.input_counter = &g_active_menu_input->hold.vertical;
+        main_cursor.input_counter = &g_active_menu_input->hold.vertical;
     else
-        cursor_3bc.input_counter = 0;
-    cursor_3bc.selection = 0;
-    cursor_3bc.window_start = 0;
-    cursor_3bc.item_count = 7;
-    cursor_3bc.page_size = 0;
+        main_cursor.input_counter = 0;
+    main_cursor.selection = 0;
+    main_cursor.window_start = 0;
+    main_cursor.item_count = 7;
+    main_cursor.page_size = 0;
 
     hide_profile_message();
-    state_008 = 0;
+    state = 0;
     initialize_profile_menu();
 
     config = get_game_config();

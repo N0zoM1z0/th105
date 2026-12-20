@@ -3114,3 +3114,40 @@ SDK) are named after the SDK interfaces they stand for:
 `DirectInputInterfaces.hpp`. `RectangleStripView`, a borrowed vertex
 array rather than an overlay, is `RectangleStrip`. 12 affected units
 replay exact and the game's code is identical.
+
+### The Connect menu owns its state — 2026-12-20
+
+`CMenuConnect` now owns its host string, list renderer and menu actions.
+The two digit cursors are an array at +0x3F8 (`0x00441BD0` accesses the
+second at +0x14 from the first). `select_list_entry` (`0x00443030`) reads
+the list cursor's selection at +0x3F0. The joining side's +0x3B8 answer
+selects play or spectate and becomes the first byte of the 0x28-byte join
+request (`0x004425D0`); +0x3B9 answers the host's separate allow-spectators
+prompt. The windows at +0x3D0 and +0x650 are still unknown. The menu uses
+`g_configex_ini` (the same `IniFile` used for replay settings) and the existing
+`g_profile_ui_files`; it does not own the UDP transport.
+
+Three VC8 differences in the fold were resolved without receiver views:
+
+- `0x004434B0` (714 bytes): releasing `list_texture.value` through the raw
+  handle overload restores the checked-deque load order. Changing the
+  deque reference or iterator spelling did not fix it.
+- `0x00444490` (699 bytes): separate typed transport and status locals in
+  the play and watch branches restore the immediate substate bound.
+- `0x00442E30` (269 bytes): `host.assign("")` retains the two-argument
+  string assign call at `0x004021C0`; spelling `assign(empty, 0u)` inlines
+  part of it. The compiler's pooled empty literal replaces the named copy.
+
+`replay_changed.py --jobs 2` verified 63 affected exact units (137 functions).
+Render, join, main menu and virtual update compare the complete dispatch
+payloads (768, 760, 856 and 224 bytes), with table bytes outside callable
+coverage. The COFF unwind code and metadata for the constructor, destructor,
+profile choice, both list loaders, history writer and main menu also replay
+exact (`build/semantic/connect/eh.log`).
+
+The native link moved code only within Connect: 17 exact methods and two
+compiler-generated entries for `remember_endpoint` whose frame slots changed
+under LTCG. The binding, vtable and position-independence audits passed.
+In Wine the rebuilt menu opened `address.txt`, reached the play-or-watch
+prompt from its loopback entry, cancelled, handled empty history, and returned
+to the title. Local logs and screenshots are under `build/semantic/connect/`.

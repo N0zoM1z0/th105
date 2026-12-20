@@ -21,15 +21,14 @@ are current. For method and acceptance rules see
 | Replay storage | [ReplayStorage.hpp](../src/input/ReplayStorage.hpp) (`ReplayStorage`, `ReplayStorageSlot`) | [Replay storage](SEMANTIC_HISTORY.md#the-replay-storage--2026-12-19) | `get_player2_input()` returns it; it records and plays back both sides' control words. Slots fill from temporaries (a named slot local is a /GS buffer). |
 | Decks | [GameMode.hpp](../src/battle/GameMode.hpp), [PlayerSlotRecord.hpp](../src/ui/profile/PlayerSlotRecord.hpp) | [Short decks](SEMANTIC_HISTORY.md#decks-hold-short-card-ids--2026-12-19) | Every deck is `std::deque<short>`. |
 | Menus | [Menu.hpp](../src/ui/menu/Menu.hpp), [ProfileDeckEdit.hpp](../src/ui/profile/ProfileDeckEdit.hpp) | [Message box helpers](SEMANTIC_HISTORY.md#spell-card-records-the-message-box-helpers-are-menu-members--2026-12-19); [deck editor](SEMANTIC_HISTORY.md#the-deck-editors-own-members--2026-12-19) | The shared message box helpers are non-static `Menu` members whose bodies ignore `this`. |
+| Connect menu | [MenuConnect.hpp](../src/ui/connect/MenuConnect.hpp), [ConnectConfigFile.hpp](../src/ui/connect/ConnectConfigFile.hpp) | [Connect menu owner](SEMANTIC_HISTORY.md#the-connect-menu-owns-its-state--2026-12-20) | The menu owns the cursor array, endpoint and profile prompts. The network session owns the transport; `GameConfig` owns persistent connection history. |
 
 ## Open structure
 
-Run `scripts/repo-python scripts/report-semantic-debt.py` for current
-counts; 61 view classes and 142 link bindings remained on 2026-12-19.
-[RE_HANDOFF.md](RE_HANDOFF.md#where-to-pick-up) lists the open groups in
-order: the connect menu and `MenuString`, the `CNetworkUDP` transport,
-the character roots below, the texture-handle containers of the PAT
-loaders, and a few single files.
+[RE_HANDOFF.md](RE_HANDOFF.md#where-to-pick-up) lists the open groups:
+`CNetworkUDP`, the character roots below, the PAT loaders' texture-handle
+containers, the profile menus' `MenuString` twin, and a few single files.
+Use `scripts/repo-python scripts/report-semantic-debt.py` for current counts.
 
 - **Open character folds** (see SEMANTIC_HISTORY and the handoff):
   - Alice's action state (0x004E9F50) and Aya's (0x00602250): an x87

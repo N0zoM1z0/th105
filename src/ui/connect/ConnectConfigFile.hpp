@@ -2,7 +2,9 @@
 
 namespace th105 {
 
-struct ConnectConfigIniView {
+// An INI file in the current directory: has_file records its path and
+// the reads use it. Every caller opens configex.ini.
+struct IniFile {
     char path_buffer[260];
 
     bool has_file(const char *path);
@@ -11,6 +13,6 @@ struct ConnectConfigIniView {
         const char *section, const char *key, char *output, unsigned long size);
 };
 
-extern ConnectConfigIniView g_connect_config_ini;
+extern IniFile g_configex_ini;
 
 } // namespace th105

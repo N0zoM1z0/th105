@@ -7748,12 +7748,13 @@ dir32_targets = [
 [[units.cross-v106a-menu-overlay-wave.functions]]
 address = "0x00444B90"
 symbol_base = "CMenuConnect_update"
+switch_payload = { size = 224, sha256 = "cc8d3c59c3362e3f642e7f208ae0dda53909142b578bbeaf3c9c83837d285859", alignment_hex = "90", table_offset = 196, table_entries = 7, jump_offset = 126, tail_jumps = [143, 154, 165, 183] }
 rel32_targets = [
   "?update@GuideOverlay@th105@@QAEXXZ=0x0043F450",
-  "?update_state_zero@CMenuConnect@th105@@AAE_NXZ=0x00444830",
-  "?update_state_one@CMenuConnect@th105@@AAE_NXZ=0x00442790",
-  "?update_state_middle@CMenuConnect@th105@@AAE_NXZ=0x00444490",
-  "?update_state_six@CMenuConnect@th105@@AAE_NXZ=0x004428E0",
+  "?update_main_menu@CMenuConnect@th105@@AAE_NXZ=0x00444830",
+  "?update_host@CMenuConnect@th105@@AAE_NXZ=0x00442790",
+  "?update_join@CMenuConnect@th105@@AAE_NXZ=0x00444490",
+  "?update_profile_choice@CMenuConnect@th105@@AAE_NXZ=0x004428E0",
 ]
 [[units.cross-v106a-menu-overlay-wave.functions]]
 address = "0x00442190"
@@ -14516,17 +14517,17 @@ notes = "Current CMenuConnect private state-one runtime at 0x00442790. The alrea
 
 [[units.gpt-web-menu-connect-state-one.functions]]
 address = "0x00442790"
-symbol_base = "?update_state_one@CMenuConnectStateRuntimeView@th105@@QAE_NXZ"
+symbol_base = "?update_host@CMenuConnect@th105@@AAE_NXZ"
 rel32_targets = [
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?hide_profile_message@Menu@th105@@IAEXXZ=0x0043F8D0",
   "_clear_network_session=0x0043B0A0",
-  "?reset_state_4422f0@CMenuConnectStateRuntimeView@th105@@QAEIXZ=0x004422F0",
+  "?begin_port_edit@CMenuConnect@th105@@AAEIXZ=0x004422F0",
   "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0",
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
-  "?finalize_state@CMenuConnectStateRuntimeView@th105@@QAE_NXZ=0x00442530",
-  "?update_address@CMenuConnectStateRuntimeView@th105@@AAEHXZ=0x00441BD0",
+  "?start_hosting@CMenuConnect@th105@@AAE_NXZ=0x00442530",
+  "?edit_port@CMenuConnect@th105@@AAEHXZ=0x00441BD0",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
 ]
 dir32_targets = [
@@ -14547,7 +14548,7 @@ notes = "Current CMenuConnect private state-six profile selection runtime at 0x0
 
 [[units.gpt-web-menu-connect-state-six.functions]]
 address = "0x004428E0"
-symbol_base = "?update_state_six@CMenuConnectStateRuntimeView@th105@@QAE_NXZ"
+symbol_base = "?update_profile_choice@CMenuConnect@th105@@AAE_NXZ"
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
@@ -14558,7 +14559,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?update_state_six@CMenuConnectStateRuntimeView@th105@@QAE_NXZ=__ehhandler$?update_state_six@CMenuConnect@th105@@AAE_NXZ",
+  "__ehhandler$?update_profile_choice@CMenuConnect@th105@@AAE_NXZ=__ehhandler$?update_profile_choice@CMenuConnect@th105@@AAE_NXZ",
   "___security_cookie=___security_cookie",
 ]
 
@@ -14572,7 +14573,7 @@ notes = "Current CMenuConnect state-one utility pair. reset_state initializes tw
 
 [[units.gpt-web-menu-connect-state-utilities.functions]]
 address = "0x004422F0"
-symbol_base = "?reset_state_4422f0@CMenuConnectStateRuntimeView@th105@@QAEIXZ"
+symbol_base = "?begin_port_edit@CMenuConnect@th105@@AAEIXZ"
 rel32_targets = [
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
   "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
@@ -14581,14 +14582,14 @@ dir32_targets = ["_connect_address_result=_connect_address_result"]
 
 [[units.gpt-web-menu-connect-state-utilities.functions]]
 address = "0x00442530"
-symbol_base = "?finalize_state@CMenuConnectStateRuntimeView@th105@@QAE_NXZ"
+symbol_base = "?start_hosting@CMenuConnect@th105@@AAE_NXZ"
 rel32_targets = [
   "_clear_network_session=0x0043B0A0",
   "?create_connect_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043CE00",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "?apply_profile@CNetworkBase@th105@@QAEXPBDE@Z=0x0044D7D0",
-  "?get_connect_key@th105@@YA?AUConnectKey16@1@XZ=0x0043ABA0",
-  "?configure_412e10@ConnectStatusRuntimeView@th105@@QAE_NPBUConnectKey16@2@H@Z=0x00412E10",
+  "?get_connect_key@th105@@YA?AUNetworkProtocolKey@1@XZ=0x0043ABA0",
+  "?initialize@NetworkWinsockState314CtorView@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z=0x00412E10",
 ]
 
 [units.gpt-web-menu-connect-finalize-message]
@@ -14601,17 +14602,17 @@ notes = "Current CMenuConnect finalize-message runtime at 0x004425D0. The /GS bo
 
 [[units.gpt-web-menu-connect-finalize-message.functions]]
 address = "0x004425D0"
-symbol_base = "?finalize_message@CMenuConnectStateRuntimeView@th105@@QAEDXZ"
+symbol_base = "?start_joining@CMenuConnect@th105@@AAEDXZ"
 rel32_targets = [
   "_clear_network_session=0x0043B0A0",
   "?create_connect_client@th105@@YAPAUCNetworkBase@1@XZ=0x0043CE80",
-  "?has_file@ConnectConfigIniView@th105@@QAE_NPBD@Z=0x0040F0B0",
-  "?read_uint@ConnectConfigIniView@th105@@QAEIPBD0@Z=0x0040F100",
-  "?get_connect_key@th105@@YA?AUConnectKey16@1@XZ=0x0043ABA0",
-  "?configure_412e10@ConnectStatusRuntimeView@th105@@QAE_NPBUConnectKey16@2@H@Z=0x00412E10",
+  "?has_file@IniFile@th105@@QAE_NPBD@Z=0x0040F0B0",
+  "?read_uint@IniFile@th105@@QAEIPBD0@Z=0x0040F100",
+  "?get_connect_key@th105@@YA?AUNetworkProtocolKey@1@XZ=0x0043ABA0",
+  "?initialize@NetworkWinsockState314CtorView@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z=0x00412E10",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "_strcpy_s=0x0068AD95",
-  "?send_415340@ConnectStatusRuntimeView@th105@@QAEDPBDGPBUConnectPacket40@2@G@Z=0x00415340",
+  "?start_connection@NetworkWinsockState314CtorView@th105@@QAEDPBDGPBXG@Z=0x00415340",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
@@ -14619,7 +14620,7 @@ dir32_targets = [
   "_connect_config_file=_connect_config_file",
   "_connect_config_key_port=_connect_config_key_port",
   "_connect_config_section=_connect_config_section",
-  "?g_connect_config_ini@th105@@3UConnectConfigIniView@1@A=?g_connect_config_ini@th105@@3UConnectConfigIniView@1@A",
+  "?g_configex_ini@th105@@3UIniFile@1@A=?g_configex_ini@th105@@3UIniFile@1@A",
 ]
 
 [units.gpt-web-cnumber-lifetime]
@@ -14782,7 +14783,7 @@ notes = "Current CMenuConnect endpoint-history finalizer at 0x00443D70. The exac
 
 [[units.gpt-web-menu-connect-history-runtime.functions]]
 address = "0x00443D70"
-symbol_base = "?finish_transition_443d70@CMenuConnectHistoryView@th105@@QAEXXZ"
+symbol_base = "?remember_endpoint@CMenuConnect@th105@@AAEXXZ"
 rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -14795,7 +14796,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?finish_transition_443d70@CMenuConnectHistoryView@th105@@QAEXXZ=__ehhandler$?finish_transition_443d70@CMenuConnectHistoryView@th105@@QAEXXZ",
+  "__ehhandler$?remember_endpoint@CMenuConnect@th105@@AAEXXZ=__ehhandler$?remember_endpoint@CMenuConnect@th105@@AAEXXZ",
   "_connect_endpoint_port_format=_connect_endpoint_port_format",
   "___security_cookie=___security_cookie",
 ]
@@ -14806,20 +14807,19 @@ source = "src/ui/connect/MenuConnectEndpointRuntime.cpp"
 object = "build/match-units/GptWeb_MenuConnectEndpointRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CMenuConnect endpoint parser at 0x00442E30. Native std::string input preserves the target SSO c_str branch; a declaration-only assign_bytes view names the already target-backed std::string::assign(const char*, unsigned) boundary and avoids VC8 selecting a different iterator-template overload for assign(empty,0). Canonical exact 269/269."
+notes = "CMenuConnect endpoint parser, canonical 269/269. The one-argument host.assign(\"\") gives VC8 the shipped out-of-line string assignment on the empty branch."
 
 [[units.gpt-web-menu-connect-endpoint-runtime.functions]]
 address = "0x00442E30"
-symbol_base = "?parse_endpoint_442e30@CMenuConnectEndpointParseView@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+symbol_base = "?parse_endpoint@CMenuConnect@th105@@AAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
   "_strncpy_s=0x0068B2A8",
   "_strtok_s=0x0068B1BC",
   "_atol=0x0068B1B7",
-  "?assign_bytes@ConnectStringAssignView@th105@@QAEXPBDI@Z=0x004021C0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "_connect_empty_string=_connect_empty_string",
   "___security_cookie=___security_cookie",
 ]
 
@@ -15682,8 +15682,8 @@ dir32_targets = ["___security_cookie=___security_cookie"]
 address = "0x0044E2C0"
 symbol_base = "?save_replay_if_enabled@CNetworkBase@th105@@QAEXXZ"
 rel32_targets = [
-  "?has_file@ConnectConfigIniView@th105@@QAE_NPBD@Z=0x0040F0B0",
-  "?read_uint@ConnectConfigIniView@th105@@QAEIPBD0@Z=0x0040F100",
+  "?has_file@IniFile@th105@@QAE_NPBD@Z=0x0040F0B0",
+  "?read_uint@IniFile@th105@@QAEIPBD0@Z=0x0040F100",
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "?reset_locked@ReplayStorage@th105@@QAEXXZ=0x0044D700",
@@ -15699,7 +15699,7 @@ dir32_targets = [
   "_connect_config_file=_connect_config_file",
   "_connect_config_section=_connect_config_section",
   "_network_save_replay_key=_network_save_replay_key",
-  "?g_connect_config_ini@th105@@3UConnectConfigIniView@1@A=?g_connect_config_ini@th105@@3UConnectConfigIniView@1@A",
+  "?g_configex_ini@th105@@3UIniFile@1@A=?g_configex_ini@th105@@3UIniFile@1@A",
 ]
 
 [units.gpt-web-network-primary-packet-continuation]
@@ -15805,12 +15805,12 @@ notes = "Target-pinned 0x0043ABA0 copy of the current immutable 16-byte connecti
 
 [[units.gpt-web-connect-key.functions]]
 address = "0x0043ABA0"
-symbol_base = "?get_connect_key@th105@@YA?AUConnectKey16@1@XZ"
+symbol_base = "?get_connect_key@th105@@YA?AUNetworkProtocolKey@1@XZ"
 dir32_targets = [
-  "?g_connect_key@th105@@3UConnectKey16@1@B=?g_connect_key_word_0@th105@@3IB",
-  "?g_connect_key@th105@@3UConnectKey16@1@B+0x4=?g_connect_key_word_1@th105@@3IB",
-  "?g_connect_key@th105@@3UConnectKey16@1@B+0x8=?g_connect_key_word_2@th105@@3IB",
-  "?g_connect_key@th105@@3UConnectKey16@1@B+0xC=?g_connect_key_word_3@th105@@3IB",
+  "?g_connect_key@th105@@3UNetworkProtocolKey@1@B=?g_connect_key_word_0@th105@@3IB",
+  "?g_connect_key@th105@@3UNetworkProtocolKey@1@B+0x4=?g_connect_key_word_1@th105@@3IB",
+  "?g_connect_key@th105@@3UNetworkProtocolKey@1@B+0x8=?g_connect_key_word_2@th105@@3IB",
+  "?g_connect_key@th105@@3UNetworkProtocolKey@1@B+0xC=?g_connect_key_word_3@th105@@3IB",
 ]
 
 [units.gpt-web-input-merge-runtime]
@@ -16196,7 +16196,7 @@ notes = "Current ConnectConfigIni file-presence helper. Exact menu/network calle
 
 [[units.gpt-web-connect-config-file.functions]]
 address = "0x0040F0B0"
-symbol_base = "?has_file@ConnectConfigIniView@th105@@QAE_NPBD@Z"
+symbol_base = "?has_file@IniFile@th105@@QAE_NPBD@Z"
 rel32_targets = ["_strcat_s=0x0068BDE8"]
 dir32_targets = [
   "__imp__GetCurrentDirectoryA@8=__imp__GetCurrentDirectoryA@8",
@@ -16205,12 +16205,12 @@ dir32_targets = [
 
 [[units.gpt-web-connect-config-file.functions]]
 address = "0x0040F100"
-symbol_base = "?read_uint@ConnectConfigIniView@th105@@QAEIPBD0@Z"
+symbol_base = "?read_uint@IniFile@th105@@QAEIPBD0@Z"
 dir32_targets = ["__imp__GetPrivateProfileIntA@16=__imp__GetPrivateProfileIntA@16"]
 
 [[units.gpt-web-connect-config-file.functions]]
 address = "0x0040F120"
-symbol_base = "?read_string@ConnectConfigIniView@th105@@QAEKPBD0PADK@Z"
+symbol_base = "?read_string@IniFile@th105@@QAEKPBD0PADK@Z"
 dir32_targets = [
   "__imp__GetPrivateProfileStringA@24=__imp__GetPrivateProfileStringA@24",
   "??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@",
@@ -24820,7 +24820,7 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
   "?expand_pattern@ReplayStorage@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD11@Z=0x00429B70",
-  "?has_file@ConnectConfigIniView@th105@@QAE_NPBD@Z=0x0040F0B0",
+  "?has_file@IniFile@th105@@QAE_NPBD@Z=0x0040F0B0",
   "??A?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@QAEAAUReplayStorageSlot@th105@@I@Z=0x004284C0",
   "@__security_check_cookie@4=0x00689D25",
   "__localtime64_s=0x0068A6BC",
@@ -24835,7 +24835,7 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
   "?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z=0x004285C0",
-  "?read_string@ConnectConfigIniView@th105@@QAEKPBD0PADK@Z=0x0040F120",
+  "?read_string@IniFile@th105@@QAEKPBD0PADK@Z=0x0040F120",
   "?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIPBDI@Z=0x004294A0",
   "@__security_check_cookie@4=0x00689D25",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -26268,7 +26268,7 @@ enable_gs = false
 notes = "Complete441E10 endpoint decimal-digit editor with four ushort address parts and unsigned port."
 [[units.exact-first-connect-digit-editor.functions]]
 address = "0x00441E10"
-symbol_base = "?update@ConnectDigitEditorView@th105@@QAEHXZ"
+symbol_base = "?edit_address@CMenuConnect@th105@@AAEHXZ"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
@@ -26281,7 +26281,7 @@ dir32_targets = [
 
 [[units.exact-first-connect-digit-editor.functions]]
 address = "0x00441BD0"
-symbol_base = "?update_port@ConnectDigitEditorView@th105@@QAEHXZ"
+symbol_base = "?edit_port@CMenuConnect@th105@@AAEHXZ"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
@@ -26301,7 +26301,7 @@ enable_gs = false
 notes = "Endpoint17-digit initialization442390 and checked history selection443030."
 [[units.exact-first-connect-endpoint-selection.functions]]
 address = "0x00442390"
-symbol_base = "?begin_endpoint_edit@ConnectEndpointSelectionView@th105@@QAEXXZ"
+symbol_base = "?begin_address_edit@CMenuConnect@th105@@AAEXXZ"
 rel32_targets = [
  "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
  "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
@@ -26309,13 +26309,13 @@ rel32_targets = [
 dir32_targets = ["_connect_endpoint_edit_prompt=_connect_endpoint_edit_prompt"]
 [[units.exact-first-connect-endpoint-selection.functions]]
 address = "0x00443030"
-symbol_base = "?update_history_selection@ConnectEndpointSelectionView@th105@@QAEHXZ"
+symbol_base = "?select_list_entry@CMenuConnect@th105@@AAEHXZ"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
- "?parse_endpoint@ConnectEndpointSelectionView@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00442E30",
+ "?parse_endpoint@CMenuConnect@th105@@AAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00442E30",
  "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z=0x00412980",
 ]
 dir32_targets = ["?g_profile_message_main@th105@@3PAVCDesignObjectBase@@A=?g_profile_message_main@th105@@3PAVCDesignObjectBase@@A"]
@@ -29868,7 +29868,7 @@ notes = "TH105 1.06a exact 881-byte CMenuConnect address-list loader."
 
 [[units.exact-first-connect-address-list.functions]]
 address = "0x00443130"
-symbol_base = "?load_address_list_443130@CMenuConnectAddressListView@th105@@QAE_NXZ"
+symbol_base = "?load_address_list@CMenuConnect@th105@@AAE_NXZ"
 rel32_targets = [
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
@@ -29894,11 +29894,11 @@ source = "src/ui/connect/MenuConnectHistoryList.cpp"
 object = "build/match-units/ExactFirst_ConnectHistoryList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete 714-byte JP1.06a connect history list loader @ 0x004434B0; exact canonical match using config->history.size() == 0."
+notes = "Complete 714-byte connect history list loader. Releasing the raw texture handle selects the overload that preserves VC8's checked-deque instruction order."
 
 [[units.exact-first-connect-history-list.functions]]
 address = "0x004434B0"
-symbol_base = "?load_history_list_4434b0@CMenuConnectHistoryListView@th105@@QAE_NXZ"
+symbol_base = "?load_history_list@CMenuConnect@th105@@AAE_NXZ"
 rel32_targets = [
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
@@ -30164,12 +30164,13 @@ source = "src/ui/connect/MenuConnectJoinState.cpp"
 object = "build/match-units/ExactFirst_ConnectJoinState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Exact 699-byte connection join-state callable. Switch cases break to one trailing true return, using the typed local status object."
+notes = "Exact 699-byte connection join-state callable and both dispatch tables. Named transport and status locals preserve the immediate substate bound."
 
 [[units.exact-first-connect-join-state.functions]]
 address = "0x00444490"
-symbol_base = "?update_join_state@ConnectJoinStateView@th105@@QAE_NXZ"
-rel32_targets = ["?update_endpoint_digits@ConnectJoinStateView@th105@@QAEXXZ=0x00442CE0", "?update_endpoint_history@ConnectJoinStateView@th105@@QAEXXZ=0x004430D0", "?update_endpoint_clipboard@ConnectJoinStateView@th105@@QAEXXZ=0x004424D0", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?finalize_message@CMenuConnectStateRuntimeView@th105@@QAEDXZ=0x004425D0", "?status@JoinStatusView@th105@@QAEHXZ=0x00415D50", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?hide_profile_message@Menu@th105@@IAEXXZ=0x0043F8D0", "_clear_network_session=0x0043B0A0", "?finish_transition@ConnectJoinStateView@th105@@QAEXXZ=0x00443D70", "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870"]
+symbol_base = "?update_join@CMenuConnect@th105@@AAE_NXZ"
+switch_payload = { size = 760, sha256 = "1a11457cc5956e11c54f901a512b01186c4a8270c9815f09a597114fe523311b", alignment_hex = "90", table_offset = 700, table_entries = 11, jump_offset = 17, additional_tables = [{ alignment_hex = "", table_offset = 744, table_entries = 4, jump_offset = 40 }] }
+rel32_targets = ["?update_join_address@CMenuConnect@th105@@AAEXXZ=0x00442CE0", "?update_join_list@CMenuConnect@th105@@AAEXXZ=0x004430D0", "?update_join_clipboard@CMenuConnect@th105@@AAEXXZ=0x004424D0", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?start_joining@CMenuConnect@th105@@AAEDXZ=0x004425D0", "?status@NetworkWinsockState314CtorView@th105@@QAEHXZ=0x00415D50", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?hide_profile_message@Menu@th105@@IAEXXZ=0x0043F8D0", "_clear_network_session=0x0043B0A0", "?remember_endpoint@CMenuConnect@th105@@AAEXXZ=0x00443D70", "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870"]
 
 [units.exact-first-connect-endpoint-actions]
 kind = "probe"
@@ -30181,20 +30182,20 @@ notes = "Complete84/85/329 endpoint action roots exact. Genuine pinned swprintf.
 
 [[units.exact-first-connect-endpoint-actions.functions]]
 address = "0x004424D0"
-symbol_base = "?update_clipboard_action@ConnectEndpointActionView@th105@@QAEXXZ"
+symbol_base = "?update_join_clipboard@CMenuConnect@th105@@AAEXXZ"
 rel32_targets = ["?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0", "_swprintf=0x004418B0"]
 dir32_targets = ["??_C@_15MAOEGKJF@?$AA?$CF?$AAS?$AA?$AA@=_connect_endpoint_wide_string_format"]
 
 [[units.exact-first-connect-endpoint-actions.functions]]
 address = "0x004430D0"
-symbol_base = "?update_history_action@ConnectEndpointActionView@th105@@QAEXXZ"
-rel32_targets = ["?select_history@ConnectEndpointActionView@th105@@QAEHXZ=0x00443030", "_swprintf=0x004418B0"]
+symbol_base = "?update_join_list@CMenuConnect@th105@@AAEXXZ"
+rel32_targets = ["?select_list_entry@CMenuConnect@th105@@AAEHXZ=0x00443030", "_swprintf=0x004418B0"]
 dir32_targets = ["??_C@_15MAOEGKJF@?$AA?$CF?$AAS?$AA?$AA@=_connect_endpoint_wide_string_format"]
 
 [[units.exact-first-connect-endpoint-actions.functions]]
 address = "0x00442CE0"
-symbol_base = "?update_digits_action@ConnectEndpointActionView@th105@@QAEXXZ"
-rel32_targets = ["?edit_combined_digits@ConnectEndpointActionView@th105@@QAEHXZ=0x00441E10", "@__security_check_cookie@4=0x00689D25", "_swprintf=0x004418B0", "?assign_bytes@EndpointAssignView@th105@@QAEXPBDI@Z=0x004021C0"]
+symbol_base = "?update_join_address@CMenuConnect@th105@@AAEXXZ"
+rel32_targets = ["?edit_address@CMenuConnect@th105@@AAEHXZ=0x00441E10", "@__security_check_cookie@4=0x00689D25", "_swprintf=0x004418B0", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0"]
 dir32_targets = ["??_C@_1BI@FCMLLAGN@?$AA?$CF?$AAd?$AA?4?$AA?$CF?$AAd?$AA?4?$AA?$CF?$AAd?$AA?4?$AA?$CF?$AAd?$AA?$AA@=_connect_endpoint_wide_address_format", "??_C@_0M@PCENNPGA@?$CFd?4?$CFd?4?$CFd?4?$CFd?$AA@=_connect_endpoint_narrow_address_format"]
 
 [[units.exact-first-connect-endpoint-actions.functions]]
@@ -30232,9 +30233,10 @@ boost_regex_headers = true
 
 [[units.exact-first-connect-main-state.functions]]
 address = "0x00444830"
-symbol_base = "?update_main_state@ConnectMainStateView@th105@@QAE_NXZ"
-rel32_targets = ["?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?reset_host_editor@ConnectMainStateView@th105@@QAEIXZ=0x004422F0", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?begin_endpoint_edit@ConnectMainStateView@th105@@QAEXXZ=0x00442390", "?load_address_list@ConnectMainStateView@th105@@QAE_NXZ=0x00443130", "?load_history_list@ConnectMainStateView@th105@@QAE_NXZ=0x004434B0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?read_clipboard@ModulePathText@th105@@QAEXPADI@Z=0x0040D160", "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z=0x00401DC0", "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0", "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00", "?parse_endpoint@ConnectMainStateView@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00442E30", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "@__security_check_cookie@4=0x00689D25", "??0?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@PBDI@Z=0x00442710", "??0?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@ABV?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@std@@@Z=0x00443780", "??$regex_search@U?$char_traits@D@std@@V?$allocator@D@2@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@@Z=0x00444790", "?str@?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z=0x00442C00", "??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ=0x00442F40", "??1?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@XZ=0x00442440"]
-dir32_targets = ["_connect_main_select_prompt=_connect_main_select_prompt", "_connect_main_join_suffix=_connect_main_join_suffix", "_connect_main_regex=_connect_main_regex", "__ehhandler$?update_main_state@ConnectMainStateView@th105@@QAE_NXZ=__ehhandler$?update_main_state@ConnectMainStateView@th105@@QAE_NXZ"]
+symbol_base = "?update_main_menu@CMenuConnect@th105@@AAE_NXZ"
+switch_payload = { size = 856, sha256 = "5b9d706f7093d328f80d974cf1e872cc9389650cfb1689189bfe428e724dd95c", alignment_hex = "90", table_offset = 828, table_entries = 7, jump_offset = 128 }
+rel32_targets = ["?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?begin_port_edit@CMenuConnect@th105@@AAEIXZ=0x004422F0", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?begin_address_edit@CMenuConnect@th105@@AAEXXZ=0x00442390", "?load_address_list@CMenuConnect@th105@@AAE_NXZ=0x00443130", "?load_history_list@CMenuConnect@th105@@AAE_NXZ=0x004434B0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?read_clipboard@ModulePathText@th105@@QAEXPADI@Z=0x0040D160", "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z=0x00401DC0", "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0", "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00", "?parse_endpoint@CMenuConnect@th105@@AAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00442E30", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "@__security_check_cookie@4=0x00689D25", "??0?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@PBDI@Z=0x00442710", "??0?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@ABV?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@std@@@Z=0x00443780", "??$regex_search@U?$char_traits@D@std@@V?$allocator@D@2@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@@Z=0x00444790", "?str@?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z=0x00442C00", "??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ=0x00442F40", "??1?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@XZ=0x00442440"]
+dir32_targets = ["_connect_main_select_prompt=_connect_main_select_prompt", "_connect_main_join_suffix=_connect_main_join_suffix", "_connect_main_regex=_connect_main_regex", "__ehhandler$?update_main_menu@CMenuConnect@th105@@AAE_NXZ=__ehhandler$?update_main_menu@CMenuConnect@th105@@AAE_NXZ"]
 
 [[units.exact-first-connect-main-state.functions]]
 address = "0x00442710"
@@ -30581,8 +30583,8 @@ notes = "Complete CMenuConnect normal destructor443C30/315 canonical exact with 
 [[units.exact-first-connect-menu-lifetime.functions]]
 address = "0x00443C30"
 symbol_base = "??1CMenuConnect@th105@@UAE@XZ"
-rel32_targets = ["?shutdown@ConnectProfileListView@th105@@QAEXXZ=0x0043A0A0", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??1CDesignBase@@UAE@XZ=0x00421890", "??3@YAXPAX@Z=0x006898EA", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90"]
-dir32_targets = ["__ehhandler$??1CMenuConnect@th105@@UAE@XZ=__ehhandler$??1CMenuConnectLifetime@th105@@UAE@XZ", "??_7CMenuConnect@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@@6B@=??_7CNumber@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_connect_profile_list@th105@@3UConnectProfileListView@1@A=?g_profile_ui_files@th105@@3VCProfileList@1@A"]
+rel32_targets = ["?shutdown@CFileList@th105@@UAEXXZ=0x0043A0A0", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??1CDesignBase@@UAE@XZ=0x00421890", "??3@YAXPAX@Z=0x006898EA", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90"]
+dir32_targets = ["__ehhandler$??1CMenuConnect@th105@@UAE@XZ=__ehhandler$??1CMenuConnectLifetime@th105@@UAE@XZ", "??_7CMenuConnect@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@@6B@=??_7CNumber@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_profile_ui_files@th105@@3VCProfileList@1@A=?g_profile_ui_files@th105@@3VCProfileList@1@A"]
 
 [units.exact-first-wave-service-lifetime]
 kind = "linked_candidate"
@@ -33584,11 +33586,12 @@ source = "src/ui/connect/MenuConnectRender.cpp"
 object = "build/match-units/ExactFirst_MenuConnectRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Exact 752-byte Connect menu render callable. The cursor column sum rereads cursor_3f8.selection in each term."
+notes = "Exact 752-byte Connect menu render callable and its four dispatch destinations. The cursor column sum rereads the column selection in each term."
 
 [[units.exact-first-menu-connect-render.functions]]
 address = "0x004418D0"
 symbol_base = "?render@CMenuConnect@th105@@UAEXXZ"
+switch_payload = { size = 768, sha256 = "2926ee98089cfcd3a18bbbad9131921fac931241f2ce03e8bf0b1ea752e547ff", alignment_hex = "", table_offset = 752, table_entries = 4, jump_offset = 120 }
 rel32_targets = [
  "_render_menu_list@4=0x0043FA10",
  "?render_cursor@Menu@th105@@IAEXMMM@Z=0x0043F9D0",

@@ -4,44 +4,38 @@
 
 namespace th105 {
 
-char CMenuConnectStateRuntimeView::finalize_message()
+char CMenuConnect::start_joining()
 {
     clear_network_session();
-    field<void *>(0x04) = create_connect_client();
+    network = create_connect_client();
 
-    unsigned int port = 0;
-    if (g_connect_config_ini.has_file(connect_config_file))
-        port = static_cast<unsigned short>(
-            g_connect_config_ini.read_uint(
+    unsigned int local_port = 0;
+    if (g_configex_ini.has_file(connect_config_file))
+        local_port = static_cast<unsigned short>(
+            g_configex_ini.read_uint(
                 connect_config_section, connect_config_key_port));
 
-    ConnectKey16 key = get_connect_key();
-    reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
-        ->status_3b4.configure_412e10(&key, port);
-    *reinterpret_cast<int *>(
-        reinterpret_cast<unsigned char *>(field<void *>(0x04)) + 0x4D0) = 1;
+    NetworkProtocolKey key = get_connect_key();
+    network->socket_3b4.initialize(&key, local_port);
+    network->socket_3b4.peer_limit = 1;
 
-    ConnectPacket40 packet;
-    if (field<unsigned char>(0x3B8)) {
-        packet.include_profile = 1;
-        MenuString *profile = reinterpret_cast<MenuString *>(
-            reinterpret_cast<unsigned char *>(get_player_slot_record(0)) +
-            0xB4);
-        strcpy_s(packet.profile, 0x20, profile->c_str());
-        packet.profile_length =
-            static_cast<unsigned char>(strlen(packet.profile));
+    ConnectJoinRequest request;
+    if (join_as_player) {
+        request.as_player = 1;
+        strcpy_s(request.name, 0x20,
+            get_player_slot_record(0)->string_0b4.c_str());
+        request.name_length =
+            static_cast<unsigned char>(strlen(request.name));
     } else {
-        packet.include_profile = 0;
-        packet.profile_length = 0;
+        request.as_player = 0;
+        request.name_length = 0;
     }
 
-    MenuString &endpoint = field<MenuString>(0x42C);
-    return reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
-        ->status_3b4.send_415340(
-            endpoint.c_str(),
-            static_cast<unsigned short>(field<unsigned int>(0x428)),
-            &packet,
-            sizeof(packet));
+    return network->socket_3b4.start_connection(
+        host.c_str(),
+        static_cast<unsigned short>(port),
+        &request,
+        sizeof(request));
 }
 
 } // namespace th105

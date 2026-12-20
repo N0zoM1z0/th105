@@ -1,3 +1,4 @@
+#include "MenuConnect.hpp"
 #include "input/InputSelection.hpp"
 #include "input/InputCluster.hpp"
 #include "ui/profile/ProfileUiFont.hpp"
@@ -10,34 +11,25 @@
 #include <string>
 
 namespace th105 {
-struct ConnectHistoryConfig { unsigned char prefix[0x48]; std::deque<std::string> history; };
-class CMenuConnectHistoryListView {
-public:
- unsigned char prefix[0x2fc];
- unsigned texture;
- CTile tile;
- std::deque<std::string> rows;
- unsigned char gap_3b8[0x2c];
- MenuCursorState cursor;
- unsigned char gap_3f8[0x850];
- ConnectHistoryConfig *config;
- bool load_history_list_4434b0();
-};
-typedef char ConfigOffset[offsetof(CMenuConnectHistoryListView,config)==0xc48?1:-1];
-bool CMenuConnectHistoryListView::load_history_list_4434b0()
+
+bool CMenuConnect::load_history_list()
 {
- g_title_resource_manager.release_title_resource_handle(texture);
- texture=0;
- rows.clear();
- if(config->history.size()==0)return false;
- std::string text;
- for(unsigned i=0;i<config->history.size();++i){
-  rows.push_back(config->history[i]);
-  text+=config->history[i]+"<br>";
- }
- texture=g_title_resource_manager.create_text_texture(text.c_str(),&profile_editor_records,256,256,0,0).value;
- tile.set_texture(texture,0,0,256,16);
- cursor.bind_vertical(get_combined_menu_input(),rows.size(),1);
- return true;
+    g_title_resource_manager.release_title_resource_handle(list_texture.value);
+    list_texture = 0;
+    list_rows.clear();
+    if (config->connect_history.size() == 0)
+        return false;
+
+    std::string text;
+    for (unsigned i = 0; i < config->connect_history.size(); ++i) {
+        list_rows.push_back(config->connect_history[i]);
+        text += config->connect_history[i] + "<br>";
+    }
+    list_texture = g_title_resource_manager.create_text_texture(
+        text.c_str(), &profile_editor_records, 256, 256, 0, 0).value;
+    list_tile.set_texture(list_texture, 0, 0, 256, 16);
+    list_cursor.bind_vertical(get_combined_menu_input(), list_rows.size(), 1);
+    return true;
 }
-}
+
+} // namespace th105

@@ -6,41 +6,34 @@
 #include <string>
 namespace th105 {
 extern "C" const char connect_endpoint_edit_prompt[];
-extern ::CDesignObjectBase *g_profile_message_main;
-class ConnectEndpointSelectionView : public CMenuConnectStateRuntimeView {
-public:
-    void begin_endpoint_edit();
-    int update_history_selection();
-    void parse_endpoint(const std::string &);
-};
-void ConnectEndpointSelectionView::begin_endpoint_edit()
+void CMenuConnect::begin_address_edit()
 {
     show_profile_result(connect_endpoint_edit_prompt);
     CInputManager *input = get_combined_menu_input();
-    MenuCursorState &first = field<MenuCursorState>(0x3f8);
-    if (input != 0) first.input_counter = &input->hold.horizontal;
-    else first.input_counter = 0;
-    first.selection = 0;
-    first.window_start = 0;
-    first.item_count = 17;
-    first.page_size = 0;
-    MenuCursorState &second = field<MenuCursorState>(0x40c);
-    if (input != 0) second.input_counter = &input->hold.vertical;
-    else second.input_counter = 0;
-    second.selection = 0;
-    second.window_start = 0;
-    second.page_size = 0;
-    second.item_count = 10;
-    second.selection = 9 - field<unsigned short>(0x420) / 100 % 10;
+    MenuCursorState &column = editor_cursors[0];
+    if (input != 0) column.input_counter = &input->hold.horizontal;
+    else column.input_counter = 0;
+    column.selection = 0;
+    column.window_start = 0;
+    column.item_count = 17;
+    column.page_size = 0;
+    MenuCursorState &digit = editor_cursors[1];
+    if (input != 0) digit.input_counter = &input->hold.vertical;
+    else digit.input_counter = 0;
+    digit.selection = 0;
+    digit.window_start = 0;
+    digit.page_size = 0;
+    digit.item_count = 10;
+    digit.selection = 9 - address[0] / 100 % 10;
 }
-int ConnectEndpointSelectionView::update_history_selection()
+int CMenuConnect::select_list_entry()
 {
-    if (field<MenuCursorState>(0x3e4).update()) {
+    if (list_cursor.update()) {
         dispatch_indexed_event(0x27);
     } else if (get_combined_menu_input_counters()[2] == 1) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x28);
-        parse_endpoint(field<std::deque<std::string> >(0x3a4)[field<int>(0x3f0)]);
+        parse_endpoint(list_rows[list_cursor.selection]);
         return 1;
     } else if (get_combined_menu_input_counters()[3] == 1 || is_menu_initial_press(1,0,0,0)) {
         g_profile_message_main->enabled = false;

@@ -2,7 +2,7 @@
 
 namespace th105 {
 // The network protocol identifier is copied by the connection setup getter.
-extern const ConnectKey16 g_connect_key = {{
+extern const NetworkProtocolKey g_connect_key = {{
     0x5ff7108f, 0x45a6cebf, static_cast<int>(0xdc74b791u), static_cast<int>(0x967dfd28u),
 }};
 }
@@ -10,8 +10,6 @@ extern const ConnectKey16 g_connect_key = {{
 // Japanese 1.06a Connect menu literals; messages use the original Shift-JIS bytes.
 extern "C" const char connect_address_list_path[] =
     "address.txt";
-extern "C" const char connect_empty_string[] =
-    "";
 extern "C" const char connect_endpoint_edit_prompt[] =
     "\x90\xda\x91\xb1\x90\xe6\x82\xcc\x83\x41\x83h\x83\x8c\x83X\x82\xf0\x93\xfc\x97\xcd\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2";
 extern "C" const char connect_config_key_port[] =

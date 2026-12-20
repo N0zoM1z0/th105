@@ -2,21 +2,19 @@
 
 namespace th105 {
 
-bool CMenuConnectStateRuntimeView::update_state_one()
+bool CMenuConnect::update_host()
 {
-    switch (field<signed char>(0x09)) {
+    switch (substate) {
     case 0:
-        field<GuideOverlay>(0xD9C).visible = true;
-        switch (update_address()) {
+        guides[2].visible = true;
+        switch (edit_port()) {
         case 1:
-            field<signed char>(0x09) = 1;
-            *reinterpret_cast<int *>(
-                reinterpret_cast<unsigned char *>(field<void *>(0xC48)) +
-                0x38) = field<int>(0x428);
+            substate = 1;
+            config->server_port = port;
             show_profile_message(connect_enable_prompt, true);
             break;
         case 2:
-            field<signed char>(0x08) = 0;
+            state = 0;
             break;
         default:
             break;
@@ -24,23 +22,23 @@ bool CMenuConnectStateRuntimeView::update_state_one()
         break;
 
     case 1:
-        field<GuideOverlay>(0xE44).visible = true;
+        guides[3].visible = true;
         switch (update_profile_message()) {
         case 2:
-            reset_state_4422f0();
-            field<signed char>(0x09) = 0;
+            begin_port_edit();
+            substate = 0;
             break;
         case 3:
-            field<unsigned char>(0x3B9) = 1;
-            field<signed char>(0x09) = 2;
+            allow_watchers = 1;
+            substate = 2;
             show_profile_result(connect_waiting_message);
-            finalize_state();
+            start_hosting();
             break;
         case 4:
-            field<unsigned char>(0x3B9) = 0;
-            field<signed char>(0x09) = 2;
+            allow_watchers = 0;
+            substate = 2;
             show_profile_result(connect_waiting_message);
-            finalize_state();
+            start_hosting();
             break;
         default:
             break;
@@ -48,14 +46,12 @@ bool CMenuConnectStateRuntimeView::update_state_one()
         break;
 
     case 2:
-        field<GuideOverlay>(0xEEC).visible = true;
-        if (*reinterpret_cast<unsigned char *>(
-                reinterpret_cast<unsigned char *>(field<void *>(0x04)) +
-                0x3A4) != 0) {
+        guides[4].visible = true;
+        if (network->peer_joined != 0) {
             dispatch_indexed_event(0x39);
             g_scene_mode = 8;
             g_next_scene_mode = 4;
-            field<signed char>(0x09) = -1;
+            substate = -1;
             return true;
         }
         if (g_active_menu_input->hold.buttons[1] == 1 ||
@@ -63,9 +59,9 @@ bool CMenuConnectStateRuntimeView::update_state_one()
             dispatch_indexed_event(0x29);
             hide_profile_message();
             clear_network_session();
-            field<void *>(0x04) = 0;
-            field<signed char>(0x09) = 0;
-            reset_state_4422f0();
+            network = 0;
+            substate = 0;
+            begin_port_edit();
         }
         break;
 

@@ -2,9 +2,9 @@
 
 namespace th105 {
 
-extern const ConnectKey16 g_connect_key;
+extern const NetworkProtocolKey g_connect_key;
 
-ConnectKey16 __cdecl get_connect_key()
+NetworkProtocolKey __cdecl get_connect_key()
 {
     return g_connect_key;
 }

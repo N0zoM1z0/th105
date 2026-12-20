@@ -16,11 +16,11 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetPrivateProfileString
 extern "C" const char connect_config_file[] = "configex.ini";
 extern "C" const char connect_config_section[] = "network";
 
-ConnectConfigIniView g_connect_config_ini;
+IniFile g_configex_ini;
 typedef char ConnectConfigIniView_path_buffer_size[
-    sizeof(((ConnectConfigIniView *)0)->path_buffer) == 260 ? 1 : -1];
+    sizeof(((IniFile *)0)->path_buffer) == 260 ? 1 : -1];
 
-bool ConnectConfigIniView::has_file(const char *path)
+bool IniFile::has_file(const char *path)
 {
     GetCurrentDirectoryA(260, path_buffer);
     strcat_s(path_buffer, 260, "/");
@@ -31,13 +31,13 @@ bool ConnectConfigIniView::has_file(const char *path)
     return false;
 }
 
-unsigned int ConnectConfigIniView::read_uint(
+unsigned int IniFile::read_uint(
     const char *section, const char *key)
 {
     return GetPrivateProfileIntA(section, key, -1, path_buffer);
 }
 
-unsigned long ConnectConfigIniView::read_string(
+unsigned long IniFile::read_string(
     const char *section, const char *key, char *output, unsigned long size)
 {
     return GetPrivateProfileStringA(

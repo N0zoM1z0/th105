@@ -29,6 +29,11 @@ struct NetworkThreadHandleCtorView {
 
 typedef NetworkUdpPacketCriticalSectionView NetworkCriticalSectionCtorView;
 
+// The 16-byte protocol identifier both peers must present.
+struct NetworkProtocolKey {
+    int words[4];
+};
+
 struct NetworkSendRecord20CtorView {
     unsigned char reserved_00[0x20];
 };
@@ -39,6 +44,13 @@ public:
     virtual ~NetworkWinsockState314CtorView();
     void publish_callback(void *callback);
     void shutdown_412fd0();
+    // 0x00412E10: open the socket on the port and start the workers.
+    bool initialize(const NetworkProtocolKey *key, int port);
+    // 0x00415340: send the join request to a host.
+    char start_connection(const char *host, unsigned short port,
+        const void *payload, unsigned short size);
+    // 0x00415D50: the connection state (0 joined, 6 and 9 failures).
+    int status();
 
 public:
     NetworkThreadHandleCtorView worker_05c;

@@ -897,51 +897,11 @@ LINK_ALIASES = (
         '?publish_texture_state@AliceFighterActionStateView@th105@@QAEXCF@Z',
         '?texture@AyaActionStateView@th105@@QAEXCF@Z',
     )),
-    *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z') for view in (
-        '?assign_bytes@EndpointAssignView@th105@@QAEXPBDI@Z',
-        '?assign_bytes@ConnectStringAssignView@th105@@QAEXPBDI@Z',
-    )),  # 0x004021C0
-    *((f'?parse_endpoint@{view}@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z',
-       '?parse_endpoint_442e30@CMenuConnectEndpointParseView@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z')
-      for view in ('ConnectMainStateView', 'ConnectEndpointSelectionView')),  # 0x00442E30
-    ('?reset_host_editor@ConnectMainStateView@th105@@QAEIXZ',
-     '?reset_state_4422f0@CMenuConnectStateRuntimeView@th105@@QAEIXZ'),  # 0x004422F0
-    ('?begin_endpoint_edit@ConnectMainStateView@th105@@QAEXXZ',
-     '?begin_endpoint_edit@ConnectEndpointSelectionView@th105@@QAEXXZ'),  # 0x00442390
-    ('?load_address_list@ConnectMainStateView@th105@@QAE_NXZ',
-     '?load_address_list_443130@CMenuConnectAddressListView@th105@@QAE_NXZ'),  # 0x00443130
-    ('?load_history_list@ConnectMainStateView@th105@@QAE_NXZ',
-     '?load_history_list_4434b0@CMenuConnectHistoryListView@th105@@QAE_NXZ'),  # 0x004434B0
-    ('?edit_combined_digits@ConnectEndpointActionView@th105@@QAEHXZ',
-     '?update@ConnectDigitEditorView@th105@@QAEHXZ'),  # 0x00441E10
-    ('?update_address@CMenuConnectStateRuntimeView@th105@@AAEHXZ',
-     '?update_port@ConnectDigitEditorView@th105@@QAEHXZ'),  # 0x00441BD0
-    ('?select_history@ConnectEndpointActionView@th105@@QAEHXZ',
-     '?update_history_selection@ConnectEndpointSelectionView@th105@@QAEHXZ'),  # 0x00443030
-    ('?update_endpoint_digits@ConnectJoinStateView@th105@@QAEXXZ',
-     '?update_digits_action@ConnectEndpointActionView@th105@@QAEXXZ'),  # 0x00442CE0
-    ('?update_endpoint_history@ConnectJoinStateView@th105@@QAEXXZ',
-     '?update_history_action@ConnectEndpointActionView@th105@@QAEXXZ'),  # 0x004430D0
-    ('?update_endpoint_clipboard@ConnectJoinStateView@th105@@QAEXXZ',
-     '?update_clipboard_action@ConnectEndpointActionView@th105@@QAEXXZ'),  # 0x004424D0
-    ('?finish_transition@ConnectJoinStateView@th105@@QAEXXZ',
-     '?finish_transition_443d70@CMenuConnectHistoryView@th105@@QAEXXZ'),  # 0x00443D70
-    ('?status@JoinStatusView@th105@@QAEHXZ', '?status@NetworkSendStateView@th105@@QAEHXZ'),  # 0x00415D50
-    ('?configure_412e10@ConnectStatusRuntimeView@th105@@QAE_NPBUConnectKey16@2@H@Z',
+    ('?status@NetworkWinsockState314CtorView@th105@@QAEHXZ', '?status@NetworkSendStateView@th105@@QAEHXZ'),  # 0x00415D50
+    ('?initialize@NetworkWinsockState314CtorView@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z',
      '?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z'),  # 0x00412E10
-    ('?send_415340@ConnectStatusRuntimeView@th105@@QAEDPBDGPBUConnectPacket40@2@G@Z',
+    ('?start_connection@NetworkWinsockState314CtorView@th105@@QAEDPBDGPBXG@Z',
      '?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z'),  # 0x00415340
-    ('?g_connect_profile_list@th105@@3UConnectProfileListView@1@A',
-     '?g_profile_ui_files@th105@@3VCProfileList@1@A'),  # 0x006FD2C8
-    ('?shutdown@ConnectProfileListView@th105@@QAEXXZ', '?shutdown@CFileList@th105@@UAEXXZ'),  # 0x0043A0A0
-    ('?update_state_zero@CMenuConnect@th105@@AAE_NXZ',
-     '?update_main_state@ConnectMainStateView@th105@@QAE_NXZ'),  # 0x00444830
-    ('?update_state_one@CMenuConnect@th105@@AAE_NXZ',
-     '?update_state_one@CMenuConnectStateRuntimeView@th105@@QAE_NXZ'),  # 0x00442790
-    ('?update_state_middle@CMenuConnect@th105@@AAE_NXZ',
-     '?update_join_state@ConnectJoinStateView@th105@@QAE_NXZ'),  # 0x00444490
-    ('?update_state_six@CMenuConnect@th105@@AAE_NXZ',
-     '?update_state_six@CMenuConnectStateRuntimeView@th105@@QAE_NXZ'),  # 0x004428E0
     ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
     ('?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z',
      '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0

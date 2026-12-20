@@ -39,58 +39,22 @@ compile log, and link log in `build/game-link/application/`. See
   checks are in [semantic reconstruction](SEMANTIC_RECONSTRUCTION.md); what
   is done and what is open is in the [semantic index](SEMANTIC_INDEX.md),
   batch by batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md).
-  `scripts/repo-python scripts/report-semantic-debt.py` gives the current
-  counts: on 2026-12-20, 61 view classes and 142 link bindings remained
-  on this branch.
+  Use `scripts/repo-python scripts/report-semantic-debt.py` to select work.
+  Replay only affected exact units with
+  `scripts/repo-python scripts/semantic/replay_changed.py --jobs 2`.
+  Owner/binding changes also need the native link and audits; use
+  `scripts/repo-python scripts/probe-game-link.py --jobs 2` and a
+  `--variant reloc --relocatable` relink to compare against
+  `build/semantic/base.exe`. Do not edit sources during a replay or link.
+  Commit with the `gpt-6.2-sol:` prefix.
 
-  Setup: `build/semantic/base.exe` matches this branch's HEAD as of
-  2026-12-20. Otherwise build the game once and copy
-  `build/game-link/variants/reloc/th105-game.exe` to
-  `build/semantic/base.exe` (the relocatable relink is
-  `scripts/repo-python scripts/probe-game-link.py --variant reloc
-  --relocatable`). Per batch: `scripts/semantic/replay_changed.py` replays
-  every unit whose inputs changed, `scripts/semantic/check_same_code.sh`
-  relinks and compares the game's code with `base.exe` (differences in
-  functions whose units are exact are LTCG effects), `scripts/semantic/gate.sh`
-  runs tracking, the binding and vtable audits and CI; then add a
-  SEMANTIC_HISTORY entry, commit and copy the new reloc EXE to `base.exe`.
-  Never edit sources while a replay or relink runs in the background: it
-  compiles the tree as it finds it. Commit subjects on this branch carry no
-  model prefix and no trailer (the user's instruction).
+  The [Connect menu fold](SEMANTIC_HISTORY.md#the-connect-menu-owns-its-state--2026-12-20)
+  moved the menu views onto `CMenuConnect`. Its `host` is now a
+  `std::string`; the profile menus still have the separate `MenuString`
+  twin (`src/ui/select/MenuSelect.hpp`). The transport calls still bind to
+  the old network views, not a recovered `CNetworkUDP` implementation.
 
   Open, roughly in order of reach:
-  - **Connect menu** (`src/ui/connect`, 19 view types). A fold is in
-    progress on the local branch `connect-fold-wip` (commit f72e6ddb, not
-    pushed, based on this branch's HEAD). It makes every view method a
-    private `CMenuConnect` member, gives the class named members with
-    `offsetof` checks, uses `std::string` for the host instead of
-    `MenuString`, and calls the transport through
-    `network->socket_3b4.initialize/start_connection/status` (declared on
-    `NetworkWinsockState314CtorView` and still bound to the transport
-    views). 60 of the 63 affected units replay exact. Three still differ:
-    - `exact-first-connect-history-list`: in the checked `operator[]` on
-      `config->connect_history`, `_Myoff + _Mysize` is loaded in the
-      opposite order from the old `ConnectHistoryConfig` view.
-    - `exact-first-connect-join-state`: the substate switch keeps the
-      constant 10 in `ebx` (`cmp eax,ebx`); the target has `cmp eax,10`.
-    - `gpt-web-menu-connect-endpoint-runtime`: `host.assign(empty, 0u)` is
-      partly inlined; the target calls `std::string::assign` at
-      0x004021C0, which the old declaration-only view forced.
-    Layout facts the branch establishes: the two digit-editor cursors are
-    an array (`editor_cursors[2]` at +0x3f8; `edit_address` takes
-    `lea edi,[esi+0x3f8]` and reaches the second at +0x14); `+0x3b8` is the
-    joining side's "play a match?" answer, sent as the first byte of the
-    0x28-byte join request; `+0x3b9` is the host's "allow watchers?"
-    answer; the old `list_index` at +0x3f0 is the selection of the list
-    cursor at +0x3e4. `+0x3d0` (0x14 bytes) and `+0x650` (0x5f8 bytes) are
-    still unknown. `ConnectConfigIniView` is the real INI reader global
-    (`IniFile g_configex_ini` on the branch) and `ConnectProfileListView`
-    is `g_profile_ui_files`. Diff a failing unit with
-    `scripts/semantic/old_new_diff.sh`; it swaps in only the source's
-    namesake header, so for sources that include
-    `MenuConnectStateRuntime.hpp` compile HEAD's copy of that header too.
-    `MenuString` (`ui/select/MenuSelect.hpp`), a hand-written
-    `std::string` twin, remains in the profile menus.
   - **Transport** (`src/network/transport`, 12 view types): the 0x200-byte
     `CNetworkUDP` (base `CNetworkWinsock`, 0x5c bytes) at session+0x3b4,
     today `NetworkWinsockState314CtorView` plus per-function views. Its
