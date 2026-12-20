@@ -5,10 +5,10 @@
 #include "ui/design/UiPrimitives.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "battle/animation/EffectSprite.hpp"
-#include "assets/TextFontOwner.hpp"
 #include "ProfileDeckEdit.hpp"
+#include "ProfileUiFont.hpp"
+
 namespace th105 {
-extern TextFontOwner194 g_profile_deck_font;
 extern unsigned g_spell_texture_load_state;
 extern unsigned g_spell_texture_upload_state;
 
@@ -41,7 +41,7 @@ void CProfileDeckEdit::show_record(SpellCardRecord *record)
     }
 
     texture_94 = g_title_resource_manager.create_text_texture(
-        record->description.c_str(), &g_profile_deck_font, 220, 256, 0, 0);
+        record->description.c_str(), &profile_editor_records, 220, 256, 0, 0);
     sprite_98.set_texture_options(
         texture_94, 0, 0, 220, 256, -70, -26);
 

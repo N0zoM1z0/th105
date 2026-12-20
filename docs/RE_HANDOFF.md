@@ -20,21 +20,19 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 `config/matches.csv` is the exactness ledger, `config/implemented.csv`
 records source presence, and `config/match-units.toml` tells you how to
 rebuild the comparisons. A native link or playtest is not exact credit.
-The latest checkpoints named the replay control word, the fighter animation
-base calls, and the two independent match-mode and replay-option fields.
-The old partial Aya object scaffold is retired; both production and the
-exact unit use `src/characters/aya/AyaObjectActionState.cpp` at `0x0061A290`.
+`CProfileDeckEdit::show_record` (`0x00448B40`) now uses the same shared
+profile font as the constructor. The old partial Aya object scaffold is
+retired; both production and the exact unit use
+`src/characters/aya/AyaObjectActionState.cpp` at `0x0061A290`.
 
 ## Where to pick up
 
-Start with a bounded ownership question. For example, `CProfileDeckEdit::show_record`
-(`0x00448B40`) still spells its font as `g_profile_deck_font`, a link alias
-for the shared `TextFontOwner194` at `0x006FD0B8`. Its constructor and other
-profile UI consumers already use `profile_editor_records` from
-`src/ui/profile/ProfileUiFont.hpp`. Check the relocation and startup owner
-before changing the display caller; the two names must not become two objects.
-`report-semantic-debt.py` helps find other candidates, but does not establish
-completion or identify all protocol omissions.
+The deck renderer (`0x00448F60`) still describes its list cursor's vertical
+origin through a byte offset and casts `filtered` back to its own deque
+instantiation. Compare the typed origin and the direct deque reads before
+renaming the selected-card presentation fields. `report-semantic-debt.py`
+helps find other candidates, but does not establish completion or identify
+all protocol omissions.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

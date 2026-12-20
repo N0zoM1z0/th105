@@ -4056,3 +4056,16 @@ envelope and all 34 owners. Both native links and audits passed; function
 placement changed but all 6,801 normalized bodies matched. Wine played a
 short Komachi–Alice replay sample with all 443 common frames matching the
 original trace. Evidence is under `build/semantic/aya-scaffold-retirement/`.
+
+### Selected-card descriptions use the shared profile font
+
+`CProfileDeckEdit::show_record` passes `0x006FD0B8` to text texture creation
+at `0x00448BE7`, the same font the deck constructor configures at `0x0044ACE9`.
+Startup `0x006BEC50` constructs it and registers `0x006BF1D0` for cleanup.
+The display now uses the declaration in `ProfileUiFont.hpp`; the only
+storage remains in `ProfileUiStorage.cpp`. The deck-local alias is gone.
+
+The affected display unit matched all 439 bytes with relocations. Both
+native links passed, including byte comparison of the relocatable PE outside
+its timestamp. The link map resolves the display's font reference to the
+single `ProfileUiStorage.obj` definition.
