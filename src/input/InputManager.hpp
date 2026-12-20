@@ -6,7 +6,6 @@ namespace th105 {
 
 struct InputBindings {
     signed char source_id;
-    unsigned char reserved_01[3];
     int up;
     int down;
     int left;
@@ -30,10 +29,7 @@ public:
     virtual void update_player_input_counters_from_raw();
 
     th105::InputBindings bindings;
-    union {
-        th105::HoldCounters hold;
-        int counters[10];
-    };
+    th105::HoldCounters hold;
 
     void reset_counters();
     void assign_profile(const void *source);
@@ -50,7 +46,6 @@ public:
     unsigned short injected_mask;
     unsigned short resolved_mask;
     bool use_injected_input;
-    unsigned char reserved_65[3];
 
     // Native slot +4 overrides the base update; there is no third slot.
     virtual void update_player_input_counters_from_raw();

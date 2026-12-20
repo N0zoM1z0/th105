@@ -37,7 +37,7 @@ int CSelect::update_characters()
     for (int i = 0; i < 2; ++i) {
         if (inputs[i]) {
             if (fields_7f8[i] == 1) {
-                if (inputs[i]->counters[3] == 1) {
+                if (inputs[i]->hold.buttons[1] == 1) {
                     dispatch_indexed_event(41);
                     fields_7f8[i] = 0;
                 }
@@ -61,12 +61,12 @@ int CSelect::update_characters()
                     else
                         setup->sides[i].character_key_00 = select_character_ids_61c8[selected];
                     bind_character(i, setup->sides[i].character_key_00);
-                } else if (inputs[i]->counters[2] == 1) {
+                } else if (inputs[i]->hold.buttons[0] == 1) {
                     dispatch_indexed_event(40);
                     setup->sides[i].palette =
-                        static_cast<unsigned>(inputs[i]->counters[5]) > 0u;
+                        static_cast<unsigned>(inputs[i]->hold.buttons[3]) > 0u;
                     fields_7f8[i] = 1;
-                } else if (inputs[i]->counters[3] == 1) {
+                } else if (inputs[i]->hold.buttons[1] == 1) {
                     dispatch_indexed_event(41);
                     cancelled[i] = true;
                 }

@@ -172,7 +172,7 @@ get_player_slot_record,0x0043AFE0,function
 invalidate_selected_input,0x0043AFF0,function
 get_selected_input,0x0043B010,function
 get_combined_menu_input,0x0043B020,function
-get_combined_menu_input_counters,0x0043B030,function
+get_combined_menu_hold_counters,0x0043B030,function
 get_selected_input_source,0x0043B040,function
 get_player2_input,0x0043B060,function
 get_session_setup_option,0x0043B070,function
@@ -928,7 +928,7 @@ BG16_scalar_deleting_destructor,0x00469470,function
 BGCommon_ctor,0x004694A0,function
 BGCommon_scalar_deleting_destructor,0x00469510,function
 BGCommon_render_sprite,0x00469540,function
-std_vector_SceneBootstrapInputEx_subscript,0x0043B300,function
+std_vector_CInputManagerEx_subscript,0x0043B300,function
 CNetworkBase_bind_result_input,0x0043B410,function
 CNetworkBase_create_name_texture,0x0044DCB0,function
 BG04_render_front,0x00468360,function

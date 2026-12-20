@@ -92,5 +92,5 @@ void CInputManager::update_player_input_counters_from_raw()
         return;
     }
 
-    memset(counters, 0, sizeof(counters));
+    memset(&hold, 0, sizeof(hold));
 }

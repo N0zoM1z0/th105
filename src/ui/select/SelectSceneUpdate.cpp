@@ -17,7 +17,7 @@ int CSelect::update()
 {
     if(has_ui_selection_state_changed())return g_scene_mode==2?2:3;
     for(int i=0;i<2;++i) {
-        if(inputs[i] && inputs[i]->counters[4]==1) {
+        if(inputs[i] && inputs[i]->hold.buttons[2]==1) {
             dispatch_indexed_event(40);
             install_menu_object(new CMenuSelect);
             return 3;
@@ -55,13 +55,13 @@ int CSelect::update()
         inputs[1]=get_selected_input(1);
         if(!inputs[1])fields_090[2]=1;
     }
-    if(inputs[0])character_cursors[0][0].input_counter=&inputs[0]->counters[0];
+    if(inputs[0])character_cursors[0][0].input_counter=&inputs[0]->hold.horizontal;
     else character_cursors[0][0].input_counter=0;
-    if(inputs[0])character_cursors[0][1].input_counter=&inputs[0]->counters[1];
+    if(inputs[0])character_cursors[0][1].input_counter=&inputs[0]->hold.vertical;
     else character_cursors[0][1].input_counter=0;
-    if(inputs[1])character_cursors[1][0].input_counter=&inputs[1]->counters[0];
+    if(inputs[1])character_cursors[1][0].input_counter=&inputs[1]->hold.horizontal;
     else character_cursors[1][0].input_counter=0;
-    if(inputs[1])character_cursors[1][1].input_counter=&inputs[1]->counters[1];
+    if(inputs[1])character_cursors[1][1].input_counter=&inputs[1]->hold.vertical;
     else character_cursors[1][1].input_counter=0;
     input_018.sources.clear();
     if(inputs[0]) {

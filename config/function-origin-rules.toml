@@ -4994,7 +4994,7 @@ origin = "compiler_generated"
 subsystem = "input"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Original std::_Allocate<SceneBootstrapInputEx> from unchanged actual input-table/bootstrap source. All86 canonical callable bytes plus emitted INT3 tail agree with native87-byte window; full26-instruction normal/noreturn CFG and typed bad_alloc ThrowInfo/catchables/type descriptors/copy/destructor checked. No payload/code rewrite. Existing0.70/24 gate and explicit oneCC compiler-tail policy; whole callable inventory unique. docs/INPUT_RECORD_ALLOCATION_2026_11_01.md."
+evidence = "The production scene bootstrap emits std::_Allocate<CInputManagerEx> for the 0x68-byte device records. All86 canonical callable bytes plus emitted INT3 tail agree with native87-byte window; full26-instruction normal/noreturn CFG and typed bad_alloc ThrowInfo/catchables/type descriptors/copy/destructor checked. No payload/code rewrite. Existing0.70/24 gate and explicit oneCC compiler-tail policy; whole callable inventory unique. docs/INPUT_RECORD_ALLOCATION_2026_11_01.md."
 required_body_hashes = [{ address = "0x0043B3B0", size = 86, sha256 = "941f3e0a3cd572df7ea47cdb8c4d4f8555a116d2312d3aca15a413134d8f1460" }]
 
 [[rules]]

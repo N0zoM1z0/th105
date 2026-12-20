@@ -6,7 +6,7 @@
 
 using th105::g_render_mode_manager;
 using th105::g_title_resource_manager;
-using th105::get_combined_menu_input_counters;
+using th105::get_combined_menu_hold_counters;
 
 CLogo::CLogo()
 {
@@ -29,7 +29,7 @@ int CLogo::update()
     ++state_194;
     if (th105::get_async_scene_load_request())
         return 0;
-    get_combined_menu_input_counters();
+    get_combined_menu_hold_counters();
     return state_194 >= 180;
 }
 

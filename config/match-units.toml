@@ -3055,7 +3055,7 @@ dir32_targets = ["?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_selected_i
 
 [[units.cross-v106a-input-selection-accessors.functions]]
 address = "0x0043B030"
-symbol_base = "get_combined_menu_input_counters"
+symbol_base = "get_combined_menu_hold_counters"
 dir32_targets = ["?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_combined_menu_input_storage@th105@@3PAEA"]
 
 [[units.cross-v106a-input-selection-accessors.functions]]
@@ -6942,7 +6942,7 @@ address = "0x0041F670"
 symbol_base = "?update@CLogo@@UAEHXZ"
 rel32_targets = [
   "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
-  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+  "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
 ]
 
 [[units.exact-first-logo-owner.functions]]
@@ -7207,7 +7207,7 @@ symbol_base = "?update@CBattleWatch@th105@@UAEHXZ"
 rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
-  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+  "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
   "?pump_replay_request@CNetworkClient@th105@@QAEXXZ=0x0044D880",
   "?save_replay_if_enabled@CNetworkBase@th105@@QAEXXZ=0x0044E2C0",
 ]
@@ -7228,7 +7228,7 @@ rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?pump_replay_request@CNetworkClient@th105@@QAEXXZ=0x0044D880",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
-  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+  "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
   "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
@@ -12673,7 +12673,7 @@ source = "src/ui/menu/ResultInputRecordAccess.cpp"
 object = "build/match-units/GptWeb_ResultInputRecordAccess.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Compiler-owned checked vector<SceneBootstrapInputEx>::operator[] over the actual input table. Complete 59-byte body; excluded from authored credit. docs/INPUT_VECTOR_SUBSCRIPT_ORIGIN_2026_11_09.md."
+notes = "Compiler-owned checked vector<CInputManagerEx>::operator[] over the actual input table. Complete 59-byte body; excluded from authored credit. docs/INPUT_VECTOR_SUBSCRIPT_ORIGIN_2026_11_09.md."
 
 [[units.gpt-web-result-input-record-access.functions]]
 address = "0x0043B300"
@@ -13075,7 +13075,7 @@ rel32_targets = ["?render_profile_menu_footer@Menu@th105@@IAEXXZ=0x0043F970"]
 address = "0x00444FC0"
 symbol_base = "?update@CMenuEnd@th105@@UAE_NXZ"
 rel32_targets = [
-  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+  "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
@@ -14262,7 +14262,7 @@ address = "0x0041F850"
 symbol_base = "?update@Opening@@UAEHXZ"
 rel32_targets = [
   "?update_451400@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
-  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+  "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
 ]
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
@@ -14355,7 +14355,7 @@ rel32_targets = [
   "_has_ui_selection_state_changed=0x0043B6E0",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
   "?update_451400@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
-  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+  "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -14491,7 +14491,7 @@ rel32_targets = [
   "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "_has_ui_selection_state_changed=0x0043B6E0",
-  "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+  "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -15775,7 +15775,7 @@ dir32_targets = [
   "?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A",
   "?g_selected_input_sources@th105@@3PACA=?g_selected_input_sources@th105@@3PACA",
   "?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_combined_menu_input_storage@th105@@3PAEA",
-  "?g_frame_result_inputs@th105@@3V?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@A=?g_result_input_records@th105@@3UResultInputRecordTableView@1@A",
+
   "?g_frame_player_input@th105@@3VCInputManagerEx@@A=?g_default_input@th105@@3UPlayerInput@1@A",
 ]
 
@@ -24304,7 +24304,7 @@ dir32_targets = [
   "?g_score_data@th105@@3UScoreData@1@A=?g_score_data@th105@@3UScoreData@1@A",
   "?g_frame_input_state@th105@@3UInputStateTableStorage@1@A=?g_bootstrap_keys@th105@@3USceneBootstrapKeyTable@1@A",
   "?g_frame_player_input@th105@@3VCInputManagerEx@@A=?g_bootstrap_keyboard@th105@@3USceneBootstrapInputBase@1@A",
-  "?g_frame_result_inputs@th105@@3V?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@A=?g_bootstrap_gamepads@th105@@3V?$vector@USceneBootstrapInputEx@th105@@V?$allocator@USceneBootstrapInputEx@th105@@@std@@@std@@A",
+
   "?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_bootstrap_combined_input@th105@@3USceneBootstrapInputCluster@1@A",
   "?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_bootstrap_selected_inputs@th105@@3PAPAXA",
   "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=_direct_input_backend_key_capture",
@@ -26276,7 +26276,7 @@ symbol_base = "?edit_address@CMenuConnect@th105@@AAEHXZ"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
- "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+ "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
 dir32_targets = [
@@ -26289,7 +26289,7 @@ symbol_base = "?edit_port@CMenuConnect@th105@@AAEHXZ"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
- "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+ "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
 dir32_targets = [
@@ -26317,7 +26317,7 @@ symbol_base = "?select_list_entry@CMenuConnect@th105@@AAEHXZ"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
- "?get_combined_menu_input_counters@th105@@YAPAHXZ=0x0043B030",
+ "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
  "?parse_endpoint@CMenuConnect@th105@@AAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00442E30",
  "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z=0x00412980",
@@ -28625,7 +28625,7 @@ dir32_targets = [
  "?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@A",
  "?g_match_setup@th105@@3UMatchSetup@1@A=?g_match_setup@th105@@3UMatchSetup@1@A",
  "?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A",
- "?g_frame_result_inputs@th105@@3V?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@A=?g_result_input_records@th105@@3UResultInputRecordTableView@1@A",
+
  "?g_frame_player_input@th105@@3VCInputManagerEx@@A=?g_default_input@th105@@3UPlayerInput@1@A",
  "?g_replay_storage@th105@@3UReplayStorage@1@A=?g_replay_storage@th105@@3UReplayStorage@1@A",
 ]
@@ -31266,15 +31266,15 @@ dir32_targets = ["__ehhandler$??1ReplayStorage@th105@@QAE@XZ=_replay_storage_dto
 
 [units.vc8-result-input-table-lifetime]
 kind = "probe"
-source = "src/input/ResultInputTableLifetime.cpp"
+source = "src/input/MenuInputRuntime.cpp"
 object = "build/match-units/Vc8_ResultInputTableLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Actual global input-table lifetime emits complete checked vector<SceneBootstrapInputEx>::_Tidy73. Compiler-only; source bootstrap and its unresolved large root receive no exact credit. docs/INPUT_TABLE_LIFETIME_2026_11_01.md."
+notes = "The production menu-input global lifetime emits the complete 73-byte checked vector<CInputManagerEx> cleanup. Compiler-only; no authored byte credit. docs/INPUT_TABLE_LIFETIME_2026_11_01.md."
 
 [[units.vc8-result-input-table-lifetime.functions]]
 address = "0x0043C280"
-symbol_base = "?_Tidy@?$vector@USceneBootstrapInputEx@th105@@V?$allocator@USceneBootstrapInputEx@th105@@@std@@@std@@IAEXXZ"
+symbol_base = "?_Tidy@?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@IAEXXZ"
 rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 
 [units.exact-first-battle-request-list-runtime]
@@ -33713,7 +33713,7 @@ rel32_targets = [
 dir32_targets = [
  "?g_frame_input_state@th105@@3UInputStateTableStorage@1@A=?g_global_input_state@th105@@3UGlobalInputStateFacade@1@A",
  "?g_frame_player_input@th105@@3VCInputManagerEx@@A=?g_default_input@th105@@3UPlayerInput@1@A",
- "?g_frame_result_inputs@th105@@3V?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@A=?g_result_input_records@th105@@3UResultInputRecordTableView@1@A",
+
  "?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_combined_menu_input_storage@th105@@3PAEA",
 ]
 

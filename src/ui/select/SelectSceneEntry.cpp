@@ -20,7 +20,7 @@ extern "C" const char title_bgm_path[];
 extern "C" const int select_character_ids_61c8[];
 static void bind_cursor(MenuCursorState *cursor,CInputManager *input,int count,bool vertical)
 {
-    if(input)cursor->input_counter=&input->counters[vertical?1:0];
+    if(input)cursor->input_counter=&(vertical ? input->hold.vertical : input->hold.horizontal);
     else cursor->input_counter=0;
     cursor->selection=0;
     cursor->window_start=0;

@@ -103,7 +103,7 @@ int CBattleWatch::update()
     CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
     if (session->disconnected() ||
         is_menu_initial_press(1, false, false, false) ||
-        get_combined_menu_input_counters()[3] == 1)
+        get_combined_menu_hold_counters()->buttons[1] == 1)
         return 2;
 
     session->pump_replay_request();

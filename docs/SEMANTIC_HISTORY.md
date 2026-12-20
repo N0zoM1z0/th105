@@ -3736,3 +3736,32 @@ and rebuilt Wine runs loaded the same sequence of 91 commands on the first
 story page and agreed at five wait checkpoints, including advance into
 rendered dialogue. Both exited normally. Evidence is under
 `build/semantic/scenario-command-ids/`.
+
+### The input vector copies real device records
+
+The copy at `0x0043B760` transfers thirteen binding DWORDs at `+0x04`, ten
+counter DWORDs at `+0x38`, two shorts at `+0x60` and `+0x62`, and the flag
+at `+0x64` of each 0x68-byte `CInputManagerEx`. With the old `hold`/`counters`
+union VC8 transferred the counters twice. Treating the three tail bytes
+as members copied bytes the target skips. `CInputManager` now owns one
+`HoldCounters`; scene and menu code uses its axes and buttons directly.
+The three bytes after the binding's source ID are natural padding as well:
+leaving them as a named array changed checked vector growth and fill.
+
+`MenuInputRuntime.cpp` emits the 73-byte `_Tidy` at `0x0043C280` from the
+production global `g_frame_result_inputs`. Its initializer registers the
+callback that passes `0x006FCA2C` to `_Tidy`; the comparison-only global is
+gone. The real scene bootstrap emits the allocator at `0x0043B3B0` and all
+13 original copy, fill and insertion anchors with the checked sizes and
+relocation rules unchanged.
+
+All 414 accepted functions in the 230 affected exact units and eight input
+origin rules passed. Both native links and audits passed. The native comparison
+found 13 residuals, all in scene bootstrap, input-vector helpers and their
+cleanup. LTCG now inlines the record copy constructor and `_Ufill`, eliminating
+two separate bodies; the bootstrap has the same size with changed argument
+transport and register allocation. A Wine fixture using the production objects
+exercised vector copy and assignment, keyboard fallback, and rebinding a
+separate pad input without double assignment. The rebuilt Komachi vs. Alice
+replay agreed with the original on all 6,121 frames (318,292 values).
+Evidence is under `build/semantic/input-table-owner/`.

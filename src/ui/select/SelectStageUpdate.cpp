@@ -24,7 +24,7 @@ int CSelect::update_stage()
         dispatch_indexed_event(39);
         variant_cursor.selection = 0;
         field_2d7c = 10;
-        if (input_018.counters[1] > 0) {
+        if (input_018.hold.vertical > 0) {
             field_2d80 = static_cast<float>(field_2d80 + 1.0);
             field_2d84 = field_2d80;
         } else {
@@ -33,7 +33,7 @@ int CSelect::update_stage()
         }
         return 3;
     }
-    if (input_018.counters[2] == 1) {
+    if (input_018.hold.buttons[0] == 1) {
         if (stage_cursor.selection)
             setup->random[2] = 0;
         else
@@ -75,7 +75,7 @@ int CSelect::update_stage()
         fade_bgm(1000, 0);
         return 6;
     }
-    if (input_018.counters[3] == 1) {
+    if (input_018.hold.buttons[1] == 1) {
         dispatch_indexed_event(41);
         state_008 = 0;
         fields_7f8[1] = 0;

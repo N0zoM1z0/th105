@@ -51,11 +51,11 @@ int CTitle::update()
     if (has_ui_selection_state_changed())
         return 2;
 
-    int *input = get_combined_menu_input_counters();
+    HoldCounters *input = get_combined_menu_hold_counters();
     if (cursor.update())
         dispatch_indexed_event(0x27);
 
-    if (input[2] == 1) {
+    if (input->buttons[0] == 1) {
         dispatch_indexed_event(0x28);
         switch (cursor.selection) {
         case 0: prepare_title_match_mode(0, 1); return 16;
@@ -74,7 +74,7 @@ int CTitle::update()
         }
     }
 
-    if (input[3] == 1) {
+    if (input->buttons[1] == 1) {
         dispatch_indexed_event(0x29);
         cursor.selection = 11;
     }

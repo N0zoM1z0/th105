@@ -30,12 +30,12 @@ int CMenuConnect::select_list_entry()
 {
     if (list_cursor.update()) {
         dispatch_indexed_event(0x27);
-    } else if (get_combined_menu_input_counters()[2] == 1) {
+    } else if (get_combined_menu_hold_counters()->buttons[0] == 1) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x28);
         parse_endpoint(list_rows[list_cursor.selection]);
         return 1;
-    } else if (get_combined_menu_input_counters()[3] == 1 || is_menu_initial_press(1,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(1,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x29);
         return 2;

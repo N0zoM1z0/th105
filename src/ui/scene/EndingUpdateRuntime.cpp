@@ -32,7 +32,7 @@ int Ending::update()
     }
 
     if (!cluster.flag_91) {
-        if (get_combined_menu_input_counters()[4] == 1 ||
+        if (get_combined_menu_hold_counters()->buttons[2] == 1 ||
             is_menu_initial_press(1, false, false, false)) {
             cluster.flag_92 = 1;
             if (cluster.flag_90)

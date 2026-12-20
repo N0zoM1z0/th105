@@ -166,7 +166,7 @@ get_player_slot_record
 invalidate_selected_input
 get_selected_input
 get_combined_menu_input
-get_combined_menu_input_counters
+get_combined_menu_hold_counters
 get_selected_input_source
 get_player2_input
 get_session_setup_option
