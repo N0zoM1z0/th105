@@ -4732,3 +4732,16 @@ offsets in the source are layout assertions. All 32 affected units matched,
 including the full CPU, control-mode and action-initializer switch envelopes.
 Both native links passed. The relocatable image differed only in the COFF
 timestamp and its symbol/address rows were unchanged.
+
+### Roster object-manager signatures name the owning specialization
+
+The receiver at `0x00493750` is `CharacterObjectManager<Reimu, ReimuObject>`;
+its base lifetime at `0x00493570`/`0x00493640` belongs to
+`TObjectManagerBase<ReimuObject, CharacterObject>`, not the outer manager
+or `ICharacterObjectManager`. The base also owns acquisition and pool
+preallocation. `CHandleManagerEx<ReimuObject>` has its own constructor and
+destructor (`0x004932B0`/`0x00492FE0`). These distinctions hold for the 15
+roster instantiations. The 106 corrected signatures are grounded in the
+source templates and the decorated VC8 symbols selected by accepted units.
+The ledger change leaves address mappings, conventions and compiler inputs
+unchanged.
