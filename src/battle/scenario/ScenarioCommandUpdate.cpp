@@ -1,5 +1,6 @@
 #include "ScenarioFontView.hpp"
 #include "ScenarioData.hpp"
+#include "ScenarioCommandIds.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "battle/collision/Collision.hpp"
@@ -374,7 +375,7 @@ signed char CScenarioData::update()
             return 0;
         int command_id = command->command_id;
         switch (command_id) {
-        case 1: {
+        case ScenarioDialogue: {
             if (s.state_510) {
                 s.string_4b8 = s.string_4d4;
                 {
@@ -421,12 +422,12 @@ signed char CScenarioData::update()
             }
             break;
         }
-        case 2: {
+        case ScenarioCharacter: {
             CComCharacter *c = static_cast<CComCharacter *>(command);
             scenario_install_character(s, c);
             break;
         }
-        case 3: {
+        case ScenarioFace: {
             typedef TCommand2<std::string, std::string> StandCommand;
             StandCommand *c = static_cast<StandCommand *>(command);
             ScenarioTextMap::iterator it = s.text_entries.find(c->arg0);
@@ -455,7 +456,7 @@ signed char CScenarioData::update()
             }
             break;
         }
-        case 4: {
+        case ScenarioAction: {
             TCommand2<std::string, int> *c =
                 static_cast<TCommand2<std::string, int> *>(command);
             ScenarioTextMap::iterator it = s.text_entries.find(c->arg0);
@@ -476,36 +477,36 @@ signed char CScenarioData::update()
             }
             break;
         }
-        case 5: {
+        case ScenarioObject: {
             typedef TCommand4<std::string, int, float, float> Effect;
             Effect *c = static_cast<Effect *>(command);
             s.system_effects.spawn(scenario_string_data(c->arg0),
                 static_cast<unsigned short>(c->arg1), c->arg2, c->arg3);
             break;
         }
-        case 6: {
+        case ScenarioStage: {
             TCommand2<int, int> *c = static_cast<TCommand2<int, int> *>(command);
             s.set_stage_music(c->arg0, c->arg1);
             break;
         }
-        case 9:
+        case ScenarioPlayBgm:
             play_bgm(scenario_string_data(static_cast<TCommand1<std::string> *>(command)->arg0));
             break;
-        case 10:
+        case ScenarioStopBgm:
             stop_bgm();
             break;
-        case 11: {
+        case ScenarioFadeBgm: {
             TCommand2<int, int> *c = static_cast<TCommand2<int, int> *>(command);
             set_bgm_volume(c->arg0, c->arg1);
             break;
         }
-        case 13: {
+        case ScenarioCrossFadeBgm: {
             typedef TCommand3<std::string, int, bool> Sound;
             Sound *c = static_cast<Sound *>(command);
             transition_bgm(scenario_string_data(c->arg0), c->arg1, c->arg2);
             break;
         }
-        case 12: {
+        case ScenarioPlaySound: {
             TCommand2<std::string, int> *c =
                 static_cast<TCommand2<std::string, int> *>(command);
             ScenarioTextMap::iterator it = s.text_entries.find(c->arg0);
@@ -517,7 +518,7 @@ signed char CScenarioData::update()
             }
             break;
         }
-        case 7: {
+        case ScenarioBackground: {
             TCommand1<std::string> *c =
                 static_cast<TCommand1<std::string> *>(command);
             for (std::list<ScenarioRenderEntry9C>::iterator p =
@@ -544,7 +545,7 @@ signed char CScenarioData::update()
             }
             break;
         }
-        case 8: {
+        case ScenarioCg: {
             typedef TCommand3<std::string, int, int> Backdrop;
             Backdrop *c = static_cast<Backdrop *>(command);
             for (std::list<ScenarioRenderEntry9C>::iterator p =
@@ -577,11 +578,11 @@ signed char CScenarioData::update()
             }
             break;
         }
-        case 15:
+        case ScenarioNext:
             s.field_51c = static_cast<TCommand1<int> *>(command)->arg0;
             s.state_511 = 1;
             break;
-        case 0: {
+        case ScenarioLabel: {
             // Bind the C-string overload here to keep the native outlined call.
             int (std::string::*const compare)(const char *) const = &std::string::compare;
             const std::string &name = static_cast<TCommand1<std::string> *>(command)->arg0;
@@ -589,7 +590,7 @@ signed char CScenarioData::update()
                 goto keep_running;
             break;
         }
-        case 16: {
+        case ScenarioFont: {
             typedef TCommand4<std::string, int, int, int> Font;
             Font *c = static_cast<Font *>(command);
             const char *face = scenario_string_data(c->arg0);
@@ -606,7 +607,7 @@ signed char CScenarioData::update()
                 scenario_font_config(&config));
             break;
         }
-        case 17:
+        case ScenarioColor:
             if (!s.string_4d4.empty())
                 s.string_4b8.append("</color>");
             s.string_4d4.assign("<color ", 7);
@@ -614,7 +615,7 @@ signed char CScenarioData::update()
             s.string_4d4.append(">", 1);
             scenario_append_text(s.string_4b8, s.string_4d4);
             break;
-        case 18: {
+        case ScenarioWindow: {
             typedef TCommand4<unsigned char, unsigned char, unsigned char,
                               unsigned char> Color;
             Color *c = static_cast<Color *>(command);
@@ -626,7 +627,7 @@ signed char CScenarioData::update()
                 s.field_328 = 0;
             break;
         }
-        case 19:
+        case ScenarioHide:
             if (static_cast<TCommand1<int> *>(command)->arg0 != 0) {
                 {
                     it = s.text_entries.begin();
@@ -646,17 +647,17 @@ signed char CScenarioData::update()
                 }
             }
             break;
-        case 14:
+        case ScenarioSleep:
             s.field_518 = static_cast<TCommand1<int> *>(command)->arg0;
             goto keep_running;
-        case 20:
+        case ScenarioResult:
             s.result_resources.start();
             goto keep_running;
-        case 21:
+        case ScenarioStaffRoll:
             s.field_514 = 1;
             s.state_511 = 1;
             goto keep_running;
-        case 22:
+        case ScenarioEnd:
             {
                 it = s.text_entries.begin();
                 while (scenario_text_available(it, s.text_entries)) {

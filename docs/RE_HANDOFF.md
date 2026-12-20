@@ -72,8 +72,6 @@ compile log, and link log in `build/game-link/application/`. See
   - Collision preparation uses the real frame, bounds and shape types.
     Moving the receiver onto `AttackObject` still swaps the SIB operands
     at `0x0045C7C3`; the receiver view stays for exact comparison.
-  - **Battle scenario protocol:** map the registry and its payload readers
-    separately from the already named Opening/Ending timeline IDs.
   - **Input origin proofs:** `ResultInputTableLifetime.cpp` and the bootstrap
     anchors still name the retired `SceneBootstrapInputEx`. Three targeted
     proofs fail identically before and after the BGM fold. Recover the

@@ -3715,3 +3715,24 @@ the unchanged `wait_for_exit` body. In Wine the Music Room loaded `ta00.ogg`
 and `st00.ogg` through the queue, reused both stream addresses with fresh
 handle generations, returned to `op.ogg`, and exited normally. Evidence is
 under `build/semantic/bgm-manager-owner/`.
+
+### Battle scenario scripts have their own command IDs
+
+The 24 registrations in `CScenarioData::CScenarioData` (`0x00459C90`)
+select 23 IDs. `Bgm` and `PlayBgm` both create the string command for ID 9.
+The empty registration name installs the dialogue fallback at ID 1, and the
+label reader at `0x00455490` searches `Label` (ID 0) after rewinding the script.
+`ScenarioCommandIds.hpp` now names this vocabulary for registration, label
+lookup and the interpreter. The shared `CCommandBase` ID remains a 32-bit
+value at `+0x04`; Opening and Ending still use their own registry.
+
+The interpreter at `0x00458440` matched its complete 6,216-byte envelope:
+6,121 code bytes, three alignment bytes and all 23 jump destinations.
+Its 250 cleanup bytes matched separately. Four accepted bodies in three
+units and the three compiler-generated lifetime anchors passed. Only the
+three affected production objects were rebuilt; both native links and
+audits passed, with all 6,806 normalized bodies unchanged. The original
+and rebuilt Wine runs loaded the same sequence of 91 commands on the first
+story page and agreed at five wait checkpoints, including advance into
+rendered dialogue. Both exited normally. Evidence is under
+`build/semantic/scenario-command-ids/`.
