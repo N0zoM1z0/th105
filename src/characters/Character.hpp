@@ -63,9 +63,10 @@ public:
     short combo_damage;
     short combo_limit;
     short untech_time;
-    short value_4a0;
+    short hit_reaction_points;
     short limit;
-    short field_4a4;
+    // A hit below the reaction threshold keeps the exchange alive without hitstun.
+    short hit_exchange_hold_frames;
     short graze_count;
     short melee_invulnerable_time;
     short grab_invulnerable_time;
@@ -79,7 +80,7 @@ public:
     int weather;
     float attack_multiplier;
     float damage_taken_multiplier;
-    float threshold_scale_4c4;
+    float hit_reaction_gain_scale;
     float source_modifier_4c8;
     float source_modifier_4cc;
     float card_gain_multiplier;
@@ -256,6 +257,9 @@ TH105_CHARACTER_OFFSET(face_sprite, 0x33c);
 TH105_CHARACTER_OFFSET(cut_in, 0x3d0);
 TH105_CHARACTER_OFFSET(health_bar_target, 0x47c);
 TH105_CHARACTER_OFFSET(spirit, 0x482);
+TH105_CHARACTER_OFFSET(hit_reaction_points, 0x4a0);
+TH105_CHARACTER_OFFSET(hit_exchange_hold_frames, 0x4a4);
+TH105_CHARACTER_OFFSET(hit_reaction_gain_scale, 0x4c4);
 TH105_CHARACTER_OFFSET(weather, 0x4b8);
 TH105_CHARACTER_OFFSET(gate_4ed, 0x4ed);
 TH105_CHARACTER_OFFSET(hide_card_hand, 0x4e7);

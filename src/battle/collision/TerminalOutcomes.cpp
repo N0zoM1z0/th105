@@ -16,8 +16,8 @@ void CBattleManagerBase::apply_guard_crush(
     candidate->attack_state.related_object->combo_modifiers |= 4;
 
     fighter->attack_state.hit_stop = frame->target_guard_hitstop;
-    fighter->attack_state.hit_velocity_x = frame->response_3c;
-    fighter->attack_state.hit_velocity_y = frame->response_40;
+    fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;
+    fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
     fighter->untech_time = 0x4000;
 
     candidate->attack_state.related_object->add_card_gauge(frame->guard_card_gain);

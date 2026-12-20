@@ -1,5 +1,4 @@
 #include "battle/collision/Collision.hpp"
-#include "battle/BattleManagerVirtuals.hpp"
 
 namespace th105 {
 
@@ -15,7 +14,7 @@ void CBattleManagerBase::apply_forwarded_quantity_to_pair(
 {
     if (static_cast<signed char>(
             is_in_hit_reaction(fighter)) == 0 &&
-        fighter->field_4a4 == 0) {
+        fighter->hit_exchange_hold_frames == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
 
@@ -44,8 +43,7 @@ void CBattleManagerBase::apply_forwarded_quantity_to_pair(
     fighter->attack_state.health -= static_cast<short>(applied_quantity);
     if (fighter->attack_state.health <= 0) {
         fighter->attack_state.health = 0;
-        reinterpret_cast<CBattleManager *>(this)
-            ->on_fighter_defeated(fighter);
+        on_fighter_defeated(fighter);
     }
     fighter->attack_state.round_damage += applied_quantity;
 }

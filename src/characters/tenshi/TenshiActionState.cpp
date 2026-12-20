@@ -161,16 +161,16 @@ void Tenshi::update_slot_28()
 {
     default_center_x=0; default_center_y=95; word_830=0;
     if(word_82e>0) --word_82e;
-    if(field_838>0) {
-        --field_838; threshold_scale_4c4=0.0f;
+    if(armor_buff_frames>0) {
+        --armor_buff_frames; hit_reaction_gain_scale=0.0f;
         damage_taken_multiplier=static_cast<float>(damage_taken_multiplier*0.75);
         guard_disabled_time=1;
     }
     if((current_action>=50 && current_action<=149) ||
        field_834<=0 || attack_state.opponent->attack_state.health<=0) word_82e=0;
-    if(attack_state.health<=0 || attack_state.opponent->attack_state.health<=0) field_838=0;
+    if(attack_state.health<=0 || attack_state.opponent->attack_state.health<=0) armor_buff_frames=0;
     if(current_action>=600 && current_action<=689 &&
-       (current_action!=606 || sequence_index<1)) field_838=0;
+       (current_action!=606 || sequence_index<1)) armor_buff_frames=0;
     if(attack_state.health<=0 && fighter_category==2 && current_action>=70 && current_action<=149) {
         if(static_cast<signed char>(hand_count)>0 && (card()<=15 || card()>=248)) announce_weather(WEATHER_NONE);
         byte_82c=0;
@@ -1611,7 +1611,7 @@ case 606:
         p[2]=3.0f;spawn_owned_object_via_manager(856,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
     }
     if(!sequence_index && !frame_timer && frame_index==3)spell_flash(-72,178.0,4);
-    if(sequence_index>=1)field_838=900;
+    if(sequence_index>=1)armor_buff_frames=900;
     return;
 case 607:
     publish_texture_state(2,2);

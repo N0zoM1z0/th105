@@ -86,7 +86,7 @@ void CharacterEx::update_shared_state()
         limit_effect_shown = 1;
     }
 
-    if ((current_action < 50 || current_action > 149) && field_4a4 <= 0)
+    if ((current_action < 50 || current_action > 149) && hit_exchange_hold_frames <= 0)
         limit_effect_shown = 0;
 
     float zero = 0.0f;
@@ -150,7 +150,7 @@ void CharacterEx::update_shared_state()
     hide_card_hand = 0;
     source_modifier_4c8 = 1.0f;
     guard_disabled_time = 0;
-    threshold_scale_4c4 = 1.0f;
+    hit_reaction_gain_scale = 1.0f;
     factor_4d4 = zero;
     scale_4d8 = zero;
 
@@ -226,7 +226,7 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_TYPHOON:
-        threshold_scale_4c4 = zero;
+        hit_reaction_gain_scale = zero;
         guard_disabled_time = 1;
         return;
 

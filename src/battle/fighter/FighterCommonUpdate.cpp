@@ -8,7 +8,7 @@ void __fastcall run_common_character_update(Character *fighter)
         fighter->attack_state.opponent->time_stop == 0) {
         if (is_in_basic_movement_range(fighter)) {
             fighter->update_movement_action_state();
-            if (fighter->field_4a4 == 0) {
+            if (fighter->hit_exchange_hold_frames == 0) {
                 fighter->limit = 0;
             }
         }

@@ -80,6 +80,8 @@ enum PatFrameStateFlags {
     PatCanGuard = 0x00000010,
     PatCounterHitWindow = 0x00000040,
     PatObjectDamageTarget = 0x00000040,
+    PatSuppressHitReactionGain = 0x00000080,
+    PatHalveHitReactionGain = 0x00000100,
     PatForceGuardWithoutReaction = 0x00000200,
     PatGrazing = 0x00000400,
     PatRefreshThrowImmunity = 0x00001000,
@@ -95,8 +97,10 @@ enum PatAttackFlags {
     PatAllowsCrouchingGuard = 0x00000004,
     PatAllowsAirGuard = 0x00000008,
     PatUnguardable = 0x00000010,
+    PatBypassFrameReactionResistance = 0x00000020,
     PatDisallowWrongStanceGuard = 0x00000040,
     PatThrowUsesBodyBox = 0x00000080,
+    PatCounterHitEligible = 0x00000400,
     PatUnreflectable = 0x00020000,
     PatBypassProjectileImmunity = 0x00040000,
     PatCrushWrongStanceGuard = 0x00080000,
@@ -118,9 +122,9 @@ public:
     short owner_multiplier_per;
     short quantity_20;
     short guard_spirit_damage;
-    short boosted_response_quantity;
-    short threshold_increment;
-    short result_accumulator_increment;
+    short target_untech_frames;
+    short hit_reaction_gain;
+    short hit_limit_gain;
     unsigned short source_hitstop;
     unsigned short target_hitstop;
     unsigned short source_guard_hitstop;
@@ -130,8 +134,8 @@ public:
     unsigned short action_code;
     unsigned short alternate_action_code;
     // +0x3A..+0x3B are natural alignment padding and are not copy members.
-    float response_3c;
-    float response_40;
+    float target_hit_velocity_x;
+    float target_hit_velocity_y;
     short indexed_event;
     unsigned short effect;
     signed char action_offset;

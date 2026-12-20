@@ -4,6 +4,11 @@
 #include "characters/AnimationSequenceVirtuals.hpp"
 
 namespace th105 {
+
+namespace {
+const int HitReactionThreshold = 100;
+}
+
 // JP1.06a general hit resolver; see docs/GENERAL_HIT_RESOLVER_2026_10_27.md.
 
 void CBattleManagerBase::resolve_general_attack_hit(
@@ -15,41 +20,41 @@ void CBattleManagerBase::resolve_general_attack_hit(
 
     if (static_cast<signed char>(
             is_in_hit_reaction(fighter)) == 0 &&
-        fighter->field_4a4 == 0) {
+        fighter->hit_exchange_hold_frames == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
 
-    if (fighter->threshold_scale_4c4 != 0.0f) {
+    if (fighter->hit_reaction_gain_scale != 0.0f) {
         double increment;
         unsigned current_flags;
-        if ((candidate->attack_state.prepared_frame->attack_flags & 0x20) != 0) {
-            increment = static_cast<float>(frame->threshold_increment);
+        if ((candidate->attack_state.prepared_frame->attack_flags & PatBypassFrameReactionResistance) != 0) {
+            increment = static_cast<float>(frame->hit_reaction_gain);
         } else {
             current_flags = fighter->attack_state.collision_frame->state_flags;
-            if ((current_flags & 0x80) != 0) {
+            if ((current_flags & PatSuppressHitReactionGain) != 0) {
                 goto threshold_done;
             }
-            if ((current_flags & 0x100) != 0) {
+            if ((current_flags & PatHalveHitReactionGain) != 0) {
                 increment = static_cast<float>(
-                    frame->threshold_increment) *
-                    fighter->threshold_scale_4c4 * 0.5;
-                goto apply_threshold_increment;
+                    frame->hit_reaction_gain) *
+                    fighter->hit_reaction_gain_scale * 0.5;
+                goto apply_hit_reaction_gain;
             }
-            increment = static_cast<float>(frame->threshold_increment);
+            increment = static_cast<float>(frame->hit_reaction_gain);
         }
-        increment *= fighter->threshold_scale_4c4;
-apply_threshold_increment:
-        fighter->value_4a0 += static_cast<short>(increment);
+        increment *= fighter->hit_reaction_gain_scale;
+apply_hit_reaction_gain:
+        fighter->hit_reaction_points += static_cast<short>(increment);
     }
 threshold_done:
 
     int selected_action = -1;
     signed char action_bias = frame->action_offset;
-    if (fighter->value_4a0 >= 100) {
+    if (fighter->hit_reaction_points >= HitReactionThreshold) {
         candidate->attack_state.collision_result = 1;
-        fighter->value_4a0 = 0;
-        fighter->limit += frame->result_accumulator_increment;
-        fighter->field_4a4 = 0;
+        fighter->hit_reaction_points = 0;
+        fighter->limit += frame->hit_limit_gain;
+        fighter->hit_exchange_hold_frames = 0;
         candidate->attack_state.related_object->combo_limit = fighter->limit;
         fighter->reset_transform();
 
@@ -62,7 +67,7 @@ threshold_done:
             candidate->attack_state.related_object->combo_hits == 0) {
             boost_gate = true;
         }
-        if ((candidate->attack_state.prepared_frame->attack_flags & 0x400) != 0 && boost_gate) {
+        if ((candidate->attack_state.prepared_frame->attack_flags & PatCounterHitEligible) != 0 && boost_gate) {
             boosted_path = true;
             ++action_bias;
             if (action_bias > 3) {
@@ -105,9 +110,9 @@ threshold_done:
         }
     } else {
         candidate->attack_state.collision_result = 7;
-        fighter->limit += frame->result_accumulator_increment;
+        fighter->limit += frame->hit_limit_gain;
         candidate->attack_state.related_object->combo_limit = fighter->limit;
-        fighter->field_4a4 = 0x14;
+        fighter->hit_exchange_hold_frames = 0x14;
     }
 
 action_decided:
@@ -128,19 +133,19 @@ action_decided:
     short hit_quantity;
     if (boosted_path) {
         candidate->attack_state.related_object->combo_modifiers |= 0x20;
-        fighter->attack_state.hit_velocity_x = frame->response_3c * 1.5;
-        fighter->attack_state.hit_velocity_y = frame->response_40 * 1.5;
+        fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x * 1.5;
+        fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y * 1.5;
         fighter->untech_time = static_cast<short>(
-            ((frame->boosted_response_quantity * 3) / 2) *
+            ((frame->target_untech_frames * 3) / 2) *
             candidate->attack_state.related_object->combo_rate);
         hit_quantity = static_cast<short>(
             (static_cast<short>(candidate->calculate_descriptor_scaled_quantity_1c()) * 4) / 3);
         emit_effect_at_collision_center(0x36, candidate->facing);
     } else {
-        fighter->attack_state.hit_velocity_x = frame->response_3c;
-        fighter->attack_state.hit_velocity_y = frame->response_40;
+        fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;
+        fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
         fighter->untech_time = static_cast<short>(
-            frame->boosted_response_quantity *
+            frame->target_untech_frames *
             candidate->attack_state.related_object->combo_rate);
         hit_quantity = static_cast<short>(
             candidate->calculate_descriptor_scaled_quantity_1c());

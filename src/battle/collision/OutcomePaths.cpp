@@ -22,7 +22,7 @@ bool CBattleManagerBase::apply_matched_guard(
     Character *fighter)
 {
     PatRecord88 *frame = candidate->attack_state.prepared_frame;
-    if (is_in_hit_reaction(fighter) == 0 && fighter->field_4a4 == 0) {
+    if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
 
@@ -62,8 +62,8 @@ bool CBattleManagerBase::apply_matched_guard(
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
     candidate->attack_state.hit_stop = frame->source_guard_hitstop;
     fighter->attack_state.hit_stop = frame->target_guard_hitstop;
-    fighter->attack_state.hit_velocity_x = frame->response_3c;
-    fighter->attack_state.hit_velocity_y = frame->response_40;
+    fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;
+    fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
     const short adjusted_amount = static_cast<short>(
         static_cast<short>(frame->guard_card_gain) *
         candidate->attack_state.related_object->card_gain_multiplier);
@@ -84,7 +84,7 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
     Character *fighter)
 {
     PatRecord88 *frame = candidate->attack_state.prepared_frame;
-    if (is_in_hit_reaction(fighter) == 0 && fighter->field_4a4 == 0) {
+    if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
 
@@ -126,8 +126,8 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
     candidate->attack_state.hit_stop = frame->source_guard_hitstop;
     fighter->attack_state.hit_stop = frame->target_guard_hitstop;
-    fighter->attack_state.hit_velocity_x = frame->response_3c;
-    fighter->attack_state.hit_velocity_y = frame->response_40;
+    fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;
+    fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
     candidate->attack_state.related_object->add_card_gauge(static_cast<short>(
         static_cast<short>(frame->guard_card_gain) *
         candidate->attack_state.related_object->card_gain_multiplier));

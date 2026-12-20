@@ -176,9 +176,9 @@ void Character::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, &frame.owner_multiplier_per, 2);
             read_file_buffer(file.reader, &frame.quantity_20, 2);
             read_file_buffer(file.reader, &frame.guard_spirit_damage, 2);
-            read_file_buffer(file.reader, &frame.boosted_response_quantity, 2);
-            read_file_buffer(file.reader, &frame.threshold_increment, 2);
-            read_file_buffer(file.reader, &frame.result_accumulator_increment, 2);
+            read_file_buffer(file.reader, &frame.target_untech_frames, 2);
+            read_file_buffer(file.reader, &frame.hit_reaction_gain, 2);
+            read_file_buffer(file.reader, &frame.hit_limit_gain, 2);
             read_file_buffer(file.reader, &frame.source_hitstop, 2);
             read_file_buffer(file.reader, &frame.target_hitstop, 2);
             read_file_buffer(file.reader, &frame.source_guard_hitstop, 2);
@@ -188,9 +188,9 @@ void Character::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, &frame.action_code, 2);
             read_file_buffer(file.reader, &frame.alternate_action_code, 2);
             read_file_buffer(file.reader, &value, 2);
-            frame.response_3c = static_cast<float>(static_cast<double>(value) / 100.0);
+            frame.target_hit_velocity_x = static_cast<float>(static_cast<double>(value) / 100.0);
             read_file_buffer(file.reader, &value, 2);
-            frame.response_40 = static_cast<float>(static_cast<double>(value) / 100.0);
+            frame.target_hit_velocity_y = static_cast<float>(static_cast<double>(value) / 100.0);
             read_file_buffer(file.reader, &frame.indexed_event, 2);
             read_file_buffer(file.reader, &frame.effect, 2);
             // The file stores a word here, then a separate owner-flags byte.

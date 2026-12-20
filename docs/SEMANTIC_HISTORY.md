@@ -5120,3 +5120,26 @@ the PAT loader's EH. Both native links passed; 267 call/jump edges and the
 seven dispatch destinations agreed. Original/native emulation matched
 18 selector inputs and 28 dispatches, recording the selected damage path
 and action while supplying both normal-guard and crush results at that call boundary.
+
+### Minor hits hold the exchange without forcing a hit reaction
+
+`resolve_general_attack_hit` (`0x0046BF80`) adds the signed PAT gain at
+`+0x26` to the fighter's `hit_reaction_points` (`+0x4A0`). Defender bits can
+suppress or halve that gain unless the attack bypasses frame resistance.
+The outer scale check still applies. At 100 points the resolver clears the
+accumulator and starts a reaction; below 100 it records result 7 and holds
+the exchange for 20 frames at `+0x4A4` without changing the action. Both
+paths still account for damage and limit. The timer update (`0x0045E500`)
+decays the points and the hold separately, stops under hit stop or the
+opponent's time stop, and clears the hold on hit reaction entry.
+
+Typhoon zeros the gain scale at `+0x4C4` and disables guarding. Tenshi's
+900-frame action-606 armor uses the same two controls and reduces incoming
+damage to 75%; object 856 follows the owner while that timer is positive.
+The PAT velocity, untech, and limit fields now name their actual consumers.
+
+Thirteen units matched sixteen authored functions, with the complete Tenshi
+switch extents and the PAT loader/helper EH. Both native links passed;
+2,059 call/jump edges and 331 switch destinations agreed. Original/native
+emulation matched eleven reaction decisions, eight timer transitions, and
+three Tenshi armor updates.

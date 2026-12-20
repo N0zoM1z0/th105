@@ -28,7 +28,7 @@ public:
     short word_830;
     unsigned char unknown_832[2];
     int field_834;
-    int field_838;
+    int armor_buff_frames;
     int field_83c;
     short word_840;
     unsigned char unknown_842[2];
@@ -49,3 +49,4 @@ public:
 };
 
 typedef char TenshiAllocationSize[sizeof(Tenshi) == 0x844 ? 1 : -1];
+typedef char TenshiArmorBuffOffset[offsetof(Tenshi, armor_buff_frames) == 0x838 ? 1 : -1];

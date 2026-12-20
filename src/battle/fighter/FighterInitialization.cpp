@@ -131,10 +131,10 @@ void Character::initialize_battle_state()
     health_bar_target = 10000;
     guard_disabled_time = 0;
     untech_time = 0;
-    value_4a0 = 0;
+    hit_reaction_points = 0;
     limit = 0;
     graze_count = 0;
-    field_4a4 = 0;
+    hit_exchange_hold_frames = 0;
     hit_by_melee = 0;
     landing_slide = 0;
     air_action_count = 0;
@@ -151,7 +151,7 @@ void Character::initialize_battle_state()
     combo_hits = 0;
     damage_taken_multiplier = 1.0f;
     combo_damage = 0;
-    threshold_scale_4c4 = 1.0f;
+    hit_reaction_gain_scale = 1.0f;
     combo_modifiers = 0;
     source_modifier_4c8 = 1.0f;
     gate_4e4 = 0;

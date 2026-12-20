@@ -1477,7 +1477,7 @@ void TenshiObject::update_slot_28()
         }
         switch (sequence_index) {
         case 0:
-            if (owner_character->field_838 <= 0) {
+            if (owner_character->armor_buff_frames <= 0) {
                 retire();
                 return;
             }

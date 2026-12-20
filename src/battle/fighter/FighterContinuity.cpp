@@ -128,25 +128,25 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
     if (texture_frames > 0) {
         fighter->texture_state_duration = texture_frames - 1;
     }
-    if (fighter->value_4a0 != 0) {
-        --fighter->value_4a0;
+    if (fighter->hit_reaction_points != 0) {
+        --fighter->hit_reaction_points;
     }
 
     if (fighter->limit != 0) {
         if (fighter->current_action >= 197 && fighter->current_action <= 199) {
-            fighter->field_4a4 = 0;
+            fighter->hit_exchange_hold_frames = 0;
             fighter->limit = 0;
-        } else if (fighter->field_4a4 == 0 &&
+        } else if (fighter->hit_exchange_hold_frames == 0 &&
                    !is_in_hit_reaction(fighter)) {
-            fighter->field_4a4 = 0;
+            fighter->hit_exchange_hold_frames = 0;
             fighter->limit = 0;
         }
     }
-    if (fighter->field_4a4 != 0) {
+    if (fighter->hit_exchange_hold_frames != 0) {
         if (is_in_hit_reaction(fighter)) {
-            fighter->field_4a4 = 0;
+            fighter->hit_exchange_hold_frames = 0;
         } else {
-            --fighter->field_4a4;
+            --fighter->hit_exchange_hold_frames;
         }
     }
 
