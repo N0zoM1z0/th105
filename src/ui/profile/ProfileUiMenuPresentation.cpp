@@ -1,4 +1,5 @@
 #include "engine/Sprite.hpp"
+#include "battle/CardRewards.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ProfileMenu.hpp"
 #include "ui/design/UiPrimitives.hpp"
@@ -81,12 +82,11 @@ void Menu::render_profile_player_slot(
             static_cast<float>(anchor->position_y + 10.0 + y));
 }
 
-extern unsigned char g_round_counter;
 
 void Menu::render_profile_tiles()
 {
     int i = 0;
-    signed char count = static_cast<signed char>(g_round_counter);
+    signed char count = static_cast<signed char>(g_card_reward_rolls);
     if (count <= 0)
         return;
     do {
@@ -98,7 +98,7 @@ void Menu::render_profile_tiles()
             static_cast<double>(i / 16) * 260.0 + 60.0);
         g_profile_tile.render(x, y, 0, i);
         ++i;
-        count = static_cast<signed char>(g_round_counter);
+        count = static_cast<signed char>(g_card_reward_rolls);
     } while (i < count);
 }
 

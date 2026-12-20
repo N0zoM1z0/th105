@@ -1,4 +1,5 @@
 #include "BattleManagerVirtuals.hpp"
+#include "battle/CardRewards.hpp"
 #include "BattleController.hpp"
 #include "BattleObjectManagerRuntime.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
@@ -8,7 +9,6 @@
 
 namespace th105 {
 
-extern unsigned char g_round_counter;
 extern int g_battle_difficulty;
 extern "C" const char arcade_bgm_path_format[];
 extern "C" void __cdecl load_bgm_source(const char *path);
@@ -40,7 +40,7 @@ void CBattleManager::prepare_battle_setup(MatchSetup *setup)
     g_fighter_phase_context->initialize_slot(1, &setup->sides[1], false);
     initialize_fighter_pair();
     transition_state_5b0() = 0;
-    g_round_counter = static_cast<unsigned char>(selector_random_roll(4) + 3);
+    g_card_reward_rolls = static_cast<unsigned char>(selector_random_roll(4) + 3);
 }
 
 } // namespace th105

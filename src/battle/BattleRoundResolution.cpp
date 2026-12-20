@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "battle/CardRewards.hpp"
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
@@ -7,7 +8,6 @@
 
 namespace th105 {
 
-extern unsigned char g_round_counter;
 
 void CBattleManagerStory::on_fighter_defeated(Character *fighter)
 {
@@ -20,7 +20,7 @@ void CBattleManagerStory::on_fighter_defeated(Character *fighter)
             return;
         }
 
-        g_round_counter += one;
+        g_card_reward_rolls += one;
         emit_effect_at_collision_center(66, fighter->facing);
         return;
     }

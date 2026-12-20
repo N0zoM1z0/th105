@@ -1,11 +1,11 @@
 #include "ScenarioData.hpp"
+#include "battle/CardRewards.hpp"
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "ui/scene/Title.hpp"
 
 namespace th105 {
 
 int __cdecl selector_random_roll(int limit);
-extern unsigned char g_round_counter;
 void draw_profile_overlay(unsigned char alpha);
 
 void ScenarioResultResource::hide_and_reset()
@@ -48,7 +48,7 @@ void ScenarioResultResource::enter_phase_three()
         int remaining = 3;
         do {
             if (selector_random_roll(3) < *value)
-                ++g_round_counter;
+                ++g_card_reward_rolls;
             ++value;
         } while (--remaining != 0);
     }

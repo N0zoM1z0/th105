@@ -1,4 +1,5 @@
 #include "battle/BattleManagerArcade.hpp"
+#include "battle/CardRewards.hpp"
 #include "battle/GameMode.hpp"
 #include "config/ScoreData.hpp"
 #include "input/InputSelection.hpp"
@@ -11,7 +12,6 @@ namespace th105 {
 int __cdecl selector_random_roll(int limit);
 unsigned char __cdecl get_stage_for_character(int character_key);
 unsigned char __cdecl get_bgm_for_character(int character_key);
-extern unsigned char g_round_counter;
 unsigned char __cdecl start_async_engine_scene_load(int scene);
 
 void CBattleManagerArcade::finalize_arcade_round()
@@ -132,7 +132,7 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
     *reinterpret_cast<unsigned *>(
         reinterpret_cast<unsigned char *>(this) + 0x5c0) = 1;
     fade_transition_pending_5c4() = 0;
-    g_round_counter = 0;
+    g_card_reward_rolls = 0;
     CBattleManager::prepare_battle_setup(setup);
 }
 

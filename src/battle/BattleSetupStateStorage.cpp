@@ -1,4 +1,5 @@
 #include "BattleCamera.hpp"
+#include "battle/CardRewards.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "SharedBattleRuntime.hpp"
@@ -23,7 +24,7 @@ signed char g_fighter_phase_order_flag;
 
 int g_battle_difficulty;
 int g_pair_state;
-unsigned char g_round_counter;
+unsigned char g_card_reward_rolls;
 int g_weather;
 int g_weather_forecast;
 short g_weather_timer;

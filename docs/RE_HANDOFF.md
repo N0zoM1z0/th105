@@ -30,11 +30,12 @@ retired; both production and the exact unit use
 The deck editor now names its filter pages, card-image dimensions and
 card-name atlas. The old spell texture scaffold is retired; the three SDK
 string witnesses rebuild from `src/library/Vc8CStringCompareOrigin.cpp`.
-The story card timer and result eligibility now have names through the
-CSV, fighter, round resolution and HUD. `SpellCardRecord+0x3E` is a separate
-selector: `ScoreData::select_story_display_name` (`0x0042E990`) filters
-common and fighter card names by it after rolling a value of 0, 1 or 2.
-Recover that selection vocabulary without conflating it with the card kind.
+Match-end rewards now name the CSV tier and the shared number of draws.
+`ScoreData::grant_card_reward` (`0x0042E990`) increments the stock before
+formatting the reward name. For the next owner fold, Reimu's main action
+root still calls the random-range helper through a view of `this+4`.
+The existing `AnimationObjectBase::selector_random_range` has that receiver;
+verify all eight calls in the full `0x00478FA0` switch envelope.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

@@ -41,7 +41,7 @@ void SpellDeck::parse_spell_csv_via_325b0(
         parsed.value_1e = static_cast<short>(reader.next_int());
         reader.next_string(parsed.description);
         parsed.story_time_limit_frames = static_cast<short>(reader.next_int());
-        parsed.value_3e = static_cast<short>(reader.next_int());
+        parsed.reward_tier = static_cast<short>(reader.next_int());
 
         SpellTextureHandles *const handles = image_owner;
         if (handles != 0) {

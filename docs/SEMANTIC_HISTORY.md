@@ -4200,3 +4200,26 @@ as a timer or equating it with a successful capture.
 Twenty-two affected units matched 25 functions, including all configured
 switch envelopes for the declaration writers and the hand builder's EH.
 The flag keeps its original byte offset and type.
+
+### Match-end rewards draw from the card stock pools
+
+`ScoreData::grant_card_reward` (`0x0042E990`) picks the shared pool, a
+character from the secondary roster, or the supplied character. A second
+roll chooses CSV tier 0, 1 or 2 on six, three or one of the ten outcomes,
+respectively. `SpellCardRecord+0x3E` is that signed tier, separate from the
+card kind at `+0x1C`. If the chosen pool and tier have no candidate the draw
+returns false. Otherwise it increments that card's stock and adds `new`
+when the old count was zero. The deck editor reads the same stock maps.
+
+The global byte at `0x006FA88E` counts reward draws, not rounds played or
+cards successfully granted. Normal setup seeds it to 3–6. Arcade and story
+award draws along their own result paths; the end menu at `0x004404F0` and
+tile renderer at `0x0043FB60` both read the signed byte and cap their loops
+at 32. The declaration now lives in `src/battle/CardRewards.hpp`.
+
+Twelve affected units passed 26 functions. The end menu also passed its
+512-byte switch envelope. The grant function, menu, arcade setup and
+transition, and both parsers passed their owned EH; the filtered parser's
+compiler-generated helpers still match. Both native links passed. All 6,801
+normalized bodies matched the prior link; the end menu still calls the grant
+function at the same site and all 13 references to the draw count agree.

@@ -29,7 +29,7 @@ struct ScoreData {
     void initialize_defaults_42ed70();
     void refresh_story_progress();
     void record_story_event(int event_id, int selected_column);
-    bool select_story_display_name(int character_key, std::string *output);
+    bool grant_card_reward(int character_key, std::string *name_out);
 
     unsigned char initialized;
     unsigned char unknown_01[3];

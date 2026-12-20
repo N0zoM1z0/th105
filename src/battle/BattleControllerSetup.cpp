@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "battle/CardRewards.hpp"
 #include "battle/SharedBattleRuntime.hpp"
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
@@ -23,7 +24,6 @@ CInputManager *__cdecl get_selected_input(unsigned side);
 unsigned char __cdecl get_stage_for_character(int character_key);
 unsigned char __cdecl get_bgm_for_character(int character_key);
 extern int g_battle_difficulty;
-extern unsigned char g_round_counter;
 extern "C" const char arcade_bgm_path_format[];
 extern "C" void __cdecl play_bgm(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
@@ -135,7 +135,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
         enter_battle_phase(1);
     }
 
-    g_round_counter = 0;
+    g_card_reward_rolls = 0;
     remaining_continues = 3;
     continued = 0;
     fighters[0]->round_marks = 3;

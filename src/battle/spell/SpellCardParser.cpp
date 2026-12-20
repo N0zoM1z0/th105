@@ -30,7 +30,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
         parsed.value_1e = static_cast<short>(reader.next_int());
         reader.next_string(parsed.description);
         parsed.story_time_limit_frames = static_cast<short>(reader.next_int());
-        parsed.value_3e = static_cast<short>(reader.next_int());
+        parsed.reward_tier = static_cast<short>(reader.next_int());
 
         SpellTextureHandles *handles = image_owner;
         if (handles != 0) {

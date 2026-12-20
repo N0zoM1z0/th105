@@ -45,7 +45,7 @@ struct SpellCardRecord {
     SpellRecordCopyShort value_1e;
     std::string description;
     SpellRecordCopyShort story_time_limit_frames;
-    short value_3e;
+    short reward_tier;
     // The owner's texture deque keeps the atlas alive; this row borrows it.
     DesignTextureHandle name_atlas_texture;
     DesignTextureHandle card_texture_handle;
@@ -58,6 +58,7 @@ typedef char SpellCardRecordOffsets[
     offsetof(SpellCardRecord, name) == 0x00 &&
     offsetof(SpellCardRecord, kind) == 0x1c &&
     offsetof(SpellCardRecord, story_time_limit_frames) == 0x3c &&
+    offsetof(SpellCardRecord, reward_tier) == 0x3e &&
     offsetof(SpellCardRecord, name_atlas_texture) == 0x40 &&
     offsetof(SpellCardRecord, name_atlas_y) == 0x48 ? 1 : -1];
 typedef char SpellCardRecord_size_must_be_0x4c[

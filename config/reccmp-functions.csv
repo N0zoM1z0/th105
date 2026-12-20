@@ -1607,7 +1607,7 @@ ScoreData_initialize_defaults_42ed70,0x0042ED70,function
 ScoreData_load_42f6f0,0x0042F6F0,function
 ScoreBuffer_dtor,0x0042C910,function
 ScoreData_persist_42d3f0,0x0042D3F0,function
-ScoreData_select_story_display_name,0x0042E990,function
+ScoreData_grant_card_reward,0x0042E990,function
 ScoreData_refresh_story_progress,0x0042E3F0,function
 ReplayStorage_build_filename,0x0042A560,function
 ReplayStorage_expand_pattern,0x00429B70,function

@@ -1,4 +1,5 @@
 #include "battle/BattleManagerStory.hpp"
+#include "battle/CardRewards.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/SharedBattleRuntime.hpp"
 #include "battle/info/InfoManager.hpp"
@@ -16,7 +17,6 @@ extern float stage_surface_heights[1280];
 
 namespace th105 {
 extern int g_pair_state;
-extern unsigned char g_round_counter;
 void __cdecl set_session_setup_option(unsigned);
 void CBattleManagerStory::continue_battle()
 {
@@ -32,7 +32,7 @@ void CBattleManagerStory::continue_battle()
     g_pair_state = 0;
     frame_counter = 0;
     pending = 0;
-    g_round_counter = 0;
+    g_card_reward_rolls = 0;
     std::memset(stage_surface_heights, 0, sizeof(stage_surface_heights));
     info_manager->bind_fighters();
     fighters[0]->round_marks = 3;

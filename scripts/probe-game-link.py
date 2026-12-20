@@ -537,7 +537,7 @@ ui/connect/MenuConnectStateOne.cpp
 ui/connect/MenuConnectStateSix.cpp
 ui/connect/MenuConnectStateUtilities.cpp
 ui/menu/MenuOverlayWave.cpp
-config/ScoreDisplayName.cpp
+config/ScoreCardReward.cpp
 battle/BattleContinueRoundReset.cpp
 battle/BattleCameraForcing.cpp
 battle/input/BattleInputRecordingSave.cpp

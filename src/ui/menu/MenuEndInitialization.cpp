@@ -1,4 +1,5 @@
 #include "MenuContinueEnd.hpp"
+#include "battle/CardRewards.hpp"
 #include "battle/GameMode.hpp"
 #include "config/ScoreData.hpp"
 #include "ui/profile/ProfileUiFont.hpp"
@@ -11,7 +12,6 @@ namespace th105 {
 
 int __cdecl selector_random_roll(int limit);
 
-extern unsigned char g_round_counter;
 extern DesignTextureHandle g_profile_back_texture;
 
 void CMenuEnd::initialize_runtime()
@@ -43,16 +43,16 @@ void CMenuEnd::initialize_runtime()
     std::string name;
     std::string text;
     int index = 0;
-    if (static_cast<signed char>(g_round_counter) > 0) {
+    if (static_cast<signed char>(g_card_reward_rolls) > 0) {
         do {
             if (index >= 32)
                 break;
-            if (get_score_data()->select_story_display_name(
+            if (get_score_data()->grant_card_reward(
                     character_keys[selector_random_roll(2)], &name)) {
                 text.append(name + "<br>", 0, static_cast<unsigned int>(-1));
             }
             ++index;
-        } while (index < static_cast<signed char>(g_round_counter));
+        } while (index < static_cast<signed char>(g_card_reward_rolls));
     }
 
     unsigned int handle = g_title_resource_manager.create_text_texture(

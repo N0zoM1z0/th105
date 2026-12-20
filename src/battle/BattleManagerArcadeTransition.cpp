@@ -1,4 +1,5 @@
 #include "BattleManagerArcade.hpp"
+#include "battle/CardRewards.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "ui/menu/MenuContinueEnd.hpp"
 
@@ -7,7 +8,6 @@
 namespace th105 {
 
 void __cdecl install_menu_object(void *object);
-extern unsigned char g_round_counter;
 
 void CBattleManagerArcade::enter_battle_phase(int phase)
 {
@@ -19,9 +19,9 @@ void CBattleManagerArcade::enter_battle_phase(int phase)
         if (fighters[1]->lost_match != 0) {
             finalize_arcade_round();
             if (fighters[1]->round_marks != 0)
-                g_round_counter += 1;
+                g_card_reward_rolls += 1;
             else
-                g_round_counter += 2;
+                g_card_reward_rolls += 2;
         }
         break;
     case 6:
