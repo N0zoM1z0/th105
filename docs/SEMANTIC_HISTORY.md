@@ -4884,3 +4884,19 @@ than claiming the code-folded body is exclusive to Reimu. For the encoded
 file loader, the ledger still records the private target calling convention
 separately from its ordinary `FileBufferContext` source signature.
 Only signature cells changed; address mappings and exact evidence are unchanged.
+
+### Command gates use the fighter's existing PAT action tree
+
+`Character::lookup_command_gate_value` (`0x00493D40`) sign-extends the
+short key, looks up the current `PatGroup` and reads the signed word at
+`+0x10`. The three inline lookups in `0x00494450` now use the same
+`attack_state.action_tree` member, like PAT loading and sequence selection.
+The casts at `Character+0x160` and the redundant `CommandGateMap` alias
+are gone. Comparisons retain the checked iterator and do not add a
+missing-action fallback. The same PAT word participates in projectile
+clashes, so it is not called a command-window field globally.
+
+All eleven functions in the three affected units matched, including the
+78-byte lookup. Both native links passed; the relocatable PE changed only
+its timestamp. The target and native checked-tree lookups agreed on both
+negative and positive keys and signed threshold values.

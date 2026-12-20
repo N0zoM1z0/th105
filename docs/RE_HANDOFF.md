@@ -74,8 +74,10 @@ vertical offset and background transform now have separate names; their
 virtual slots were checked in the native image. Implemented signatures
 now refer to real source receivers rather than retired `*View` types.
 Continue checking other legacy signatures against the source and accepted
-symbols. Next, fold the command-gate lookups at `Character+0x160` onto the
-real action tree without changing their checked iterator access.
+symbols. Command gates now use the existing typed PAT action tree; the
+signed word at `PatGroup+0x10` also participates in projectile clashes.
+Next, use `ArcadeOpponentProgress` and the base manager's transition byte
+in arcade setup and round transition instead of raw offset accesses.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

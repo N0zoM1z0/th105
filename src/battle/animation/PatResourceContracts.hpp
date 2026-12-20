@@ -138,6 +138,7 @@ typedef char PatGroupDequeView_size_must_be_0x14[
     sizeof(PatGroupDequeView) == 0x14 ? 1 : -1];
 typedef char PatGroup_size_must_be_0x20[
     sizeof(PatGroup) == 0x20 ? 1 : -1];
+typedef char PatGroup_gate_word_offset[offsetof(PatGroup, field_10) == 0x10 ? 1 : -1];
 typedef char PatGroup_links_must_begin_at_0x18[
     offsetof(PatGroup, previous_18) == 0x18 ? 1 : -1];
 typedef char PatOptionalModePayload20_size_must_be_0x20[

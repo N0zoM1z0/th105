@@ -1,4 +1,4 @@
-#include "CommandGates.hpp"
+#include "battle/animation/PatResourceContracts.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/CharacterEx.hpp"
@@ -7,10 +7,6 @@
 #include "battle/spell/SpellRuntime.hpp"
 
 namespace th105 {
-
-namespace {
-
-} // namespace
 
 unsigned char Character::try_dispatch_signed_gate_actions_208_210()
 {
@@ -128,9 +124,7 @@ void Character::set_action_and_finalize_command(
 short Character::lookup_command_gate_value(short command_key)
 {
     int const signed_command_key = command_key;
-    return (*reinterpret_cast<CommandGateMap **>(
-        reinterpret_cast<unsigned char *>(this) + 0x160))->find(
-            signed_command_key)->second->field_10;
+    return attack_state.action_tree->find(signed_command_key)->second->field_10;
 }
 
 unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
@@ -360,9 +354,7 @@ unsigned char CharacterEx::try_dispatch_action_214_with_direction_angle(
 unsigned char Character::try_dispatch_front_word_actions_690_696(
     int window_value)
 {
-    PatGroup *found =
-        (*reinterpret_cast<CommandGateMap **>(
-            reinterpret_cast<unsigned char *>(this) + 0x160))->find(690)->second;
+    PatGroup *found = attack_state.action_tree->find(690)->second;
 
     if (window_value <= found->field_10 &&
         (&hand[0])->record_id_00 >= 100 &&
@@ -376,8 +368,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         }
     }
 
-    found = (*reinterpret_cast<CommandGateMap **>(
-        reinterpret_cast<unsigned char *>(this) + 0x160))->find(691)->second;
+    found = attack_state.action_tree->find(691)->second;
 
     if (window_value <= found->field_10 &&
         (&hand[0])->record_id_00 == 0) {
@@ -390,8 +381,7 @@ unsigned char Character::try_dispatch_front_word_actions_690_696(
         }
     }
 
-    found = (*reinterpret_cast<CommandGateMap **>(
-        reinterpret_cast<unsigned char *>(this) + 0x160))->find(695)->second;
+    found = attack_state.action_tree->find(695)->second;
 
     if (window_value <= found->field_10 &&
         (&hand[0])->record_id_00 == 1) {
