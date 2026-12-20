@@ -1,4 +1,5 @@
 #include "CommandGates.hpp"
+#include "characters/FighterCommandBits.hpp"
 #include "characters/CharacterEx.hpp"
 
 #include "battle/collision/Collision.hpp"
@@ -36,7 +37,7 @@ unsigned char Character::try_dispatch_signed_gate_actions_208_210()
 
 unsigned char CharacterEx::try_dispatch_flagged_gate_actions_220_224()
 {
-    if ((primary_command_flags & 0x20) == 0 ||
+    if ((primary_command_flags & COMMAND_DOUBLE_D) == 0 ||
         opponent_in_spell != 0 ||
         current_action < 150 || current_action > 157 ||
         (max_spirit < 200 && weather != 0)) {
@@ -86,7 +87,7 @@ positive_success:
 
 unsigned char CharacterEx::try_dispatch_flagged_gate_actions_225_226()
 {
-    if ((primary_command_flags & 0x20) != 0 &&
+    if ((primary_command_flags & COMMAND_DOUBLE_D) != 0 &&
         opponent_in_spell == 0 &&
         current_action == 158 &&
         (max_spirit >= 200 || weather == 0)) {
@@ -135,7 +136,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
     int window_value,
     int bypass_window_gate)
 {
-    if (((primary_command_flags & 0x04) != 0 ||
+    if (((primary_command_flags & COMMAND_HIGH_JUMP_NEUTRAL) != 0 ||
          (input_d > 0 &&
           input_vertical < 0 && input_horizontal == 0) ||
          (input_vertical < 0 && input_horizontal == 0 && window_value >= 40)) &&
@@ -150,7 +151,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         }
     }
 
-    if (((primary_command_flags & 0x10) != 0 ||
+    if (((primary_command_flags & COMMAND_HIGH_JUMP_FORWARD) != 0 ||
          (input_d > 0 && input_vertical < 0 &&
           input_horizontal * facing > 0) ||
          (input_vertical < 0 &&
@@ -167,7 +168,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         }
     }
 
-    if (((primary_command_flags & 0x08) != 0 ||
+    if (((primary_command_flags & COMMAND_HIGH_JUMP_BACK) != 0 ||
          (input_d > 0 && input_vertical < 0 &&
           input_horizontal * facing < 0) ||
          (input_vertical < 0 &&
@@ -191,8 +192,8 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
     int action_201_override)
 {
     int const first_flags = primary_command_flags;
-    if ((((first_flags & 1) != 0 && facing == 1) ||
-         ((first_flags & 2) != 0 && facing == -1) ||
+    if ((((first_flags & COMMAND_DOUBLE_TAP_RIGHT) != 0 && facing == 1) ||
+         ((first_flags & COMMAND_DOUBLE_TAP_LEFT) != 0 && facing == -1) ||
          (input_d > 0 && input_vertical == 0 &&
           input_horizontal * facing > 0)) &&
         current_action != 204 &&
@@ -207,8 +208,8 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
     }
 
     int const second_flags = primary_command_flags;
-    if ((((second_flags & 2) != 0 && facing == 1) ||
-         ((second_flags & 1) != 0 && facing == -1) ||
+    if ((((second_flags & COMMAND_DOUBLE_TAP_LEFT) != 0 && facing == 1) ||
+         ((second_flags & COMMAND_DOUBLE_TAP_RIGHT) != 0 && facing == -1) ||
          (input_d > 0 && input_vertical == 0 &&
           input_horizontal * facing < 0)) &&
         (window_value <= lookup_command_gate_value(201) ||
@@ -238,8 +239,8 @@ unsigned char Character::try_dispatch_action_202(
     }
 
     int const flags = primary_command_flags;
-    if ((((flags & 1) == 0 || facing != 1) &&
-         ((flags & 2) == 0 || facing != -1)) ||
+    if ((((flags & COMMAND_DOUBLE_TAP_RIGHT) == 0 || facing != 1) &&
+         ((flags & COMMAND_DOUBLE_TAP_LEFT) == 0 || facing != -1)) ||
         (window_value > lookup_command_gate_value(202) &&
          bypass_window_gate == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
@@ -272,8 +273,8 @@ unsigned char Character::try_dispatch_action_203(
     }
 
     int const flags = primary_command_flags;
-    if ((((flags & 2) == 0 || facing != 1) &&
-         ((flags & 1) == 0 || facing != -1)) ||
+    if ((((flags & COMMAND_DOUBLE_TAP_LEFT) == 0 || facing != 1) &&
+         ((flags & COMMAND_DOUBLE_TAP_RIGHT) == 0 || facing != -1)) ||
         (window_value > lookup_command_gate_value(203) &&
          bypass_window_gate == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {

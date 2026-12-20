@@ -1,5 +1,6 @@
 // JP1.06a 0x477830, exact.
 #include "battle/spell/SpellRuntime.hpp"
+#include "characters/FighterCommandBits.hpp"
 #include <deque>
 #include "characters/CharacterEx.hpp"
 
@@ -17,7 +18,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case 6:
-        if ((primary_command_flags&4) || (input_d>0 && input_vertical < 0 && input_horizontal == 0)) {
+        if ((primary_command_flags&COMMAND_HIGH_JUMP_NEUTRAL) || (input_d>0 && input_vertical < 0 && input_horizontal == 0)) {
             set_action(208);
             return;
         }
@@ -27,7 +28,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case 7:
-        if ((primary_command_flags&16) || (input_d>0 && input_vertical < 0 && facing*input_horizontal>0))
+        if ((primary_command_flags&COMMAND_HIGH_JUMP_FORWARD) || (input_d>0 && input_vertical < 0 && facing*input_horizontal>0))
             set_action(209);
         else {
             if (landing_slide == 0)
@@ -37,7 +38,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case 8:
-        if ((primary_command_flags&8) || (input_d>0 && input_vertical < 0 && facing*input_horizontal < 0))
+        if ((primary_command_flags&COMMAND_HIGH_JUMP_BACK) || (input_d>0 && input_vertical < 0 && facing*input_horizontal < 0))
             set_action(210);
         else {
             if (landing_slide == 0)

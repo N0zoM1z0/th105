@@ -1,4 +1,5 @@
 #include "characters/alice/AliceInputPolicy.hpp"
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/Collision.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
@@ -36,7 +37,7 @@ void Alice::dispatch_input()
         return;
     }
     if (primary || secondary) {
-        if (secondary_command_flags >= 700 && secondary_command_flags < 800) {
+        if (secondary_command_flags >= FIGHTER_ACTION_REQUEST_FIRST && secondary_command_flags < FIGHTER_ACTION_REQUEST_END) {
             set_action(static_cast<unsigned short>(secondary_command_flags));
             reset_input_history(this);
             return;
@@ -77,39 +78,39 @@ void Alice::dispatch_input()
                 }
             }
             if (spirit >= 200 && PERMITTED) {
-                if (secondary_command_flags & 0x400) {
+                if (secondary_command_flags & COMMAND_623_C) {
                     if (skill_levels[9] >= 1 && COMMAND_OK(531, 0x755)) DISPATCH(531, 0x755);
                     if (skill_levels[5] >= 1 && COMMAND_OK(526, 0x755)) DISPATCH(526, 0x755);
                     if (COMMAND_OK(521, 0x755)) DISPATCH(521, 0x755);
                 }
-                if (secondary_command_flags & 0x200) {
+                if (secondary_command_flags & COMMAND_623_B) {
                     if (skill_levels[9] >= 1 && COMMAND_OK(530, 0x755)) DISPATCH(530, 0x755);
                     if (skill_levels[5] >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(525, 0x755);
                     if (COMMAND_OK(520, 0x755)) DISPATCH(520, 0x755);
                 }
-                if (secondary_command_flags & 4) {
+                if (secondary_command_flags & COMMAND_236_C) {
                     if (skill_levels[4] >= 1 && COMMAND_OK(506, 0x754)) DISPATCH(506, 0x754);
                     if (COMMAND_OK(501, 0x754)) DISPATCH(501, 0x754);
                 }
-                if (secondary_command_flags & 2) {
+                if (secondary_command_flags & COMMAND_236_B) {
                     if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH(505, 0x754);
                     if (COMMAND_OK(500, 0x754)) DISPATCH(500, 0x754);
                 }
-                if (secondary_command_flags & 0x40) {
+                if (secondary_command_flags & COMMAND_214_C) {
                     if (skill_levels[6] >= 1 && COMMAND_OK(546, 0x756)) DISPATCH(546, 0x756);
                     if (COMMAND_OK(541, 0x756)) DISPATCH(541, 0x756);
                 }
-                if (secondary_command_flags & 0x20) {
+                if (secondary_command_flags & COMMAND_214_B) {
                     if (skill_levels[6] >= 1 && COMMAND_OK(545, 0x756)) DISPATCH(545, 0x756);
                     if (COMMAND_OK(540, 0x756)) DISPATCH(540, 0x756);
                 }
-                if (secondary_command_flags & 0x20000000) {
+                if (secondary_command_flags & COMMAND_2N2_B) {
                     if (doll_counters[1] >= 1 && skill_levels[11] >= 1 && COMMAND_OK(570, 0x757)) DISPATCH(570, 0x757);
                     if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757) && doll_counters[0] >= 3) DISPATCH(566, 0x757);
                     if (skill_levels[7] >= 1 && COMMAND_OK(568, 0x757) && doll_counters[0] <= 2) DISPATCH(568, 0x757);
                     if (doll_counters[1] >= 1 && COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
                 }
-                if (secondary_command_flags & 0x40000000) {
+                if (secondary_command_flags & COMMAND_2N2_C) {
                     reset_input_history(this);
                     if (window >= 10) combo_modifiers |= 8;
                     if (doll_counters[1] >= 1 && skill_levels[11] >= 1 && COMMAND_OK(570, 0x757)) DISPATCH(570, 0x757);
@@ -121,18 +122,18 @@ void Alice::dispatch_input()
         } else {
             if ((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) is_front_sequence_entry_ready_55a(0);
             if (spirit >= 200 && PERMITTED) {
-                if ((secondary_command_flags & 0x400) && skill_levels[1] >= 2 && skill_levels[5] == 0 && skill_levels[9] == 0 && COMMAND_OK(523, 0x755)) DISPATCH(523, 0x755);
-                if ((secondary_command_flags & 0x200) && skill_levels[1] >= 2 && skill_levels[5] == 0 && skill_levels[9] == 0 && COMMAND_OK(522, 0x755)) DISPATCH(522, 0x755);
-                if (secondary_command_flags & 0x40) {
+                if ((secondary_command_flags & COMMAND_623_C) && skill_levels[1] >= 2 && skill_levels[5] == 0 && skill_levels[9] == 0 && COMMAND_OK(523, 0x755)) DISPATCH(523, 0x755);
+                if ((secondary_command_flags & COMMAND_623_B) && skill_levels[1] >= 2 && skill_levels[5] == 0 && skill_levels[9] == 0 && COMMAND_OK(522, 0x755)) DISPATCH(522, 0x755);
+                if (secondary_command_flags & COMMAND_214_C) {
                     if (skill_levels[6] >= 1 && COMMAND_OK(548, 0x756)) DISPATCH(548, 0x756);
                     if (skill_levels[6] == 0 && skill_levels[10] == 0 && COMMAND_OK(546, 0x756)) DISPATCH(543, 0x756);
                 }
-                if (secondary_command_flags & 0x20) {
+                if (secondary_command_flags & COMMAND_214_B) {
                     if (skill_levels[6] >= 1 && COMMAND_OK(547, 0x756)) DISPATCH(547, 0x756);
                     if (skill_levels[6] == 0 && skill_levels[10] == 0 && COMMAND_OK(545, 0x756)) DISPATCH(542, 0x756);
                 }
-                if ((secondary_command_flags & 4) && skill_levels[4] >= 1 && COMMAND_OK(508, 0x754)) DISPATCH(508, 0x754);
-                if ((secondary_command_flags & 2) && skill_levels[4] >= 1 && COMMAND_OK(507, 0x754)) DISPATCH(507, 0x754);
+                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] >= 1 && COMMAND_OK(508, 0x754)) DISPATCH(508, 0x754);
+                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] >= 1 && COMMAND_OK(507, 0x754)) DISPATCH(507, 0x754);
             }
         }
     }

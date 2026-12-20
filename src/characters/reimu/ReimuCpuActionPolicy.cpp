@@ -1,4 +1,5 @@
 #include "engine/AngleAtan2.hpp"
+#include "characters/FighterCommandBits.hpp"
 
 #include "../../battle/collision/Collision.hpp"
 
@@ -70,13 +71,13 @@ void Reimu::update_cpu_action_policy()
         PREPARE();
         if (RANGE(0,30) && spirit>=300) OUTPUT(0x6C0,0,0)
         if (RANGE(30,50) && spirit>=400) OUTPUT(0x6C4,0,0)
-        if (skill_levels[7]==0 && static_cast<int>(attack_state.collision_result)==1 && RANGE(60,95) && spirit>=200 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { secondary_command_flags=0x200; break; }
+        if (skill_levels[7]==0 && static_cast<int>(attack_state.collision_result)==1 && RANGE(60,95) && spirit>=200 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { secondary_command_flags=COMMAND_623_B; break; }
         if (RANGE(60,65) && spirit>=200 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
-        if (RANGE(65,75) && spirit>=400) { secondary_command_flags=2; break; }
-        if (RANGE(75,76) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(77,78) && spirit>=400) { secondary_command_flags=0x4000; break; }
-        if (RANGE(79,81) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=0x20; break; }
-        if (skill_levels[5]>=1 && RANGE(82,84) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=0x40; break; }
+        if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(75,76) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(77,78) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
+        if (RANGE(79,81) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
+        if (skill_levels[5]>=1 && RANGE(82,84) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (FRONT) {
             case 200: input_bc=2; break;
@@ -115,43 +116,43 @@ void Reimu::update_cpu_action_policy()
         break;
     case 304:
         PREPARE();
-        if (RANGE(65,75) && spirit>=400) { secondary_command_flags=2; break; }
-        if (RANGE(75,80) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(80,85) && spirit>=400) { secondary_command_flags=0x4000; break; }
+        if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (FRONT) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 208: input_bc=2; break; }
         }
         break;
     case 305:
         PREPARE();
-        if (RANGE(65,75) && spirit>=400) { secondary_command_flags=2; break; }
-        if (RANGE(75,80) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(80,85) && spirit>=400) { secondary_command_flags=0x4000; break; }
+        if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(85,100) && hand_count>0 && FRONT==214 && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
         break;
     case 306:
         PREPARE();
         if (RANGE(0,15) && attack_state.opponent->position_y>position_y) { input_a=1; input_horizontal=facing; input_vertical=0; break; }
         if (RANGE(15,25) && spirit>=300) OUTPUT(0x6C0,0,AIM(30))
-        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=2; break; }
-        if (RANGE(30,40) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(40,45) && spirit>=400) { secondary_command_flags=0x4000; break; }
+        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(30,40) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0 && FRONT==208) input_bc=2;
         break;
     case 307:
         PREPARE();
         if (RANGE(0,30) && spirit>=300) OUTPUT(0x6C0,0,AIM(30))
-        if (RANGE(35,40) && spirit>=400) { secondary_command_flags=2; break; }
-        if (RANGE(40,42) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(42,44) && spirit>=400) { secondary_command_flags=0x4000; break; }
+        if (RANGE(35,40) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(40,42) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(42,44) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0 && FRONT==208) input_bc=2;
         break;
     case 308:
         PREPARE();
         if (RANGE(0,25) && spirit>=300) OUTPUT(0x6C0,0,AIM(20))
         if (RANGE(25,35) && spirit>=300) OUTPUT(0x6C4,0,1)
-        if (RANGE(40,45) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(45,50) && spirit>=400) { secondary_command_flags=0x4000; break; }
+        if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(45,50) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         break;
     case 320:
         PREPARE();
@@ -167,9 +168,9 @@ void Reimu::update_cpu_action_policy()
     case 400: case 401:
         PREPARE();
         if (RANGE(0,10) && spirit>=400) OUTPUT(0x6C4,0,1)
-        if (RANGE(10,20) && spirit>=400) { secondary_command_flags=2; break; }
-        if (RANGE(20,25) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=0x4000; break; }
+        if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (FRONT) {
             case 200: input_bc=2; break;
@@ -181,44 +182,44 @@ void Reimu::update_cpu_action_policy()
     case 402:
         PREPARE();
         if (RANGE(0,10) && spirit>=400) OUTPUT(0x6C4,0,1)
-        if (RANGE(10,20) && spirit>=400) { secondary_command_flags=2; break; }
-        if (RANGE(20,25) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=0x4000; break; }
+        if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         break;
     case 404: case 405: case 406:
         PREPARE();
         if (RANGE(0,5) && spirit>=400) OUTPUT(0x6C4,0,1)
-        if (RANGE(5,20) && spirit>=400 && v<150.0f) { secondary_command_flags=2; break; }
-        if (RANGE(20,25) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=0x4000; break; }
-        if (RANGE(30,32) && spirit>=400 && v<100.0) { secondary_command_flags=0x20; break; }
-        if (RANGE(32,34) && spirit>=400 && v<100.0) { secondary_command_flags=0x40; break; }
+        if (RANGE(5,20) && spirit>=400 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
+        if (RANGE(30,32) && spirit>=400 && v<100.0) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(32,34) && spirit>=400 && v<100.0) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (FRONT) { case 200: input_bc=2; break; case 201: input_bc=2; break; }
         }
         break;
     case 410: case 411:
         PREPARE();
-        if (RANGE(0,10) && spirit>=400 && v<150.0f) { secondary_command_flags=2; break; }
-        if (RANGE(10,15) && spirit>=400) { secondary_command_flags=0x2000; break; }
-        if (RANGE(15,20) && spirit>=400) { secondary_command_flags=0x4000; break; }
+        if (RANGE(0,10) && spirit>=400 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(10,15) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(15,20) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (FRONT) { case 200: input_bc=2; break; case 208: input_bc=2; break; }
         }
         break;
     case 414:
         PREPARE();
-        if (RANGE(0,15) && spirit>=600 && v<150.0f) { secondary_command_flags=2; break; }
-        if (RANGE(20,25) && spirit>=600) { secondary_command_flags=0x2000; break; }
-        if (RANGE(25,30) && spirit>=600) { secondary_command_flags=0x4000; break; }
+        if (RANGE(0,15) && spirit>=600 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
+        if (RANGE(20,25) && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(25,30) && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (FRONT) { case 200: input_bc=2; break; case 208: input_bc=2; break; }
         }
         break;
     case 416:
         PREPARE();
-        if (RANGE(20,25) && spirit>=600) { secondary_command_flags=0x2000; break; }
-        if (RANGE(25,30) && spirit>=600) { secondary_command_flags=0x4000; break; }
+        if (RANGE(20,25) && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
+        if (RANGE(25,30) && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
         break;
     }
 
@@ -232,7 +233,7 @@ void Reimu::update_cpu_action_policy()
                 if (attack_state.opponent->position_y==0.0f) {
                     if (h<=90.0f) {
                         if (RNG(1000)<75) CONTROL_DONE(0x6BC,0,0)
-                        if (RNG(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=0x2000; break; }
+                        if (RNG(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
                         if (hand_count>0 && RNG(1000)<10 && FRONT==214) INPUT_DONE
                     }
                     if (RNG(1000)<75 && h<350.0f && h>120.0) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); break; }
@@ -242,16 +243,16 @@ void Reimu::update_cpu_action_policy()
                     TRY(h>180.0f,20,200)
                     TRY(h>320.0f,10,208)
                     if (h<=240.0 && h>=90.0f) {
-                        if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=0x2000; break; }
-                        if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=0x4000; break; }
+                        if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
+                        if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
                         if (RNG(1000)<100) CONTROL_DONE(0x6BC,0,0)
                         if (RNG(1000)<125) CONTROL_DONE(0x6BC,0,1)
                         if (RNG(1000)<50) { input_horizontal=facing; input_a=2; input_vertical=0; break; }
                     }
                     if (h<=180.0f && h>=120.0 && RNG(1000)<=50) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
                     if (h<520.0f && h>180.0f) {
-                        if (RNG(1000)<=10 && spirit>=400) { secondary_command_flags=0x20; break; }
-                        if (RNG(1000)<=10 && spirit>=400) { secondary_command_flags=0x40; break; }
+                        if (RNG(1000)<=10 && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
+                        if (RNG(1000)<=10 && spirit>=400) { secondary_command_flags=COMMAND_214_C; break; }
                     }
                     if (control_count<=spirit) {
                         if (h>=120.0 && RNG(1000)<=5) CONTROL_DONE(0x6C0,0,1)
@@ -262,24 +263,24 @@ void Reimu::update_cpu_action_policy()
                     }
                 } else {
                     if (h<520.0f && h>240.0) {
-                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=0x20; break; }
-                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=0x40; break; }
+                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_B; break; }
+                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_C; break; }
                     }
                     TRY(h<280.0f,10,206)
                     TRY(h>240.0,10,210)
                     TRY(h>240.0,10,201)
                     if (h>180.0f && hand_count>0 && RNG(1000)<20 && FRONT==200 && v<150.0f) INPUT_DONE
                     TRY(h>320.0f,10,208)
-                    if (h<=90.0f && v<80.0f && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=0x2000; break; }
-                    if (h<=150.0f && v>250.0 && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=0x4000; break; }
+                    if (h<=90.0f && v<80.0f && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_B; break; }
+                    if (h<=150.0f && v>250.0 && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_C; break; }
                     if (RNG(1000)<75 && h<350.0f && h>120.0 && v<75.0f) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); break; }
                     if (h<=240.0 && h>=150.0f) {
-                        if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=0x2000; break; }
+                        if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
                         if (RNG(1000)<20 && v<100.0) { input_horizontal=facing; input_a=2; input_vertical=0; break; }
                     }
                     if (h<=200.0 && h>=100.0 && v>50.0 && v<150.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
                     if (control_count<=spirit) {
-                        if (h>480.0 && RNG(1000)<10 && spirit>=600) secondary_command_flags=0x2000;
+                        if (h>480.0 && RNG(1000)<10 && spirit>=600) secondary_command_flags=COMMAND_421_B;
                         else if (h<=150.0f && RNG(1000)<=5) { input_c=2; input_vertical=1; input_horizontal=0; }
                     }
                 }
@@ -288,8 +289,8 @@ void Reimu::update_cpu_action_policy()
                 if (h>180.0f && hand_count>0 && RNG(1000)<20 && FRONT==200 && v<150.0f) INPUT_DONE
                 TRY(h>320.0f,10,208)
                 if (h<520.0f && h>180.0f) {
-                    if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=0x20; break; }
-                    if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=0x40; break; }
+                    if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_B; break; }
+                    if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_C; break; }
                 }
                 if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
                     int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
@@ -312,8 +313,8 @@ void Reimu::update_cpu_action_policy()
                 TRY(h>240.0 && v<100.0,10,201)
                 if (h>120.0 && hand_count>0 && RNG(1000)<20 && FRONT==200 && v<150.0f) INPUT_DONE
                 TRY(h>320.0f,10,208)
-                if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=0x2000; break; }
-                if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=0x4000; break; }
+                if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
+                if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
                 if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
                     int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
                     if (v<static_cast<float>(rising*150+100) && RNG(1000)<50) CONTROL_DONE(0x6BC,0,0)
@@ -547,18 +548,18 @@ void Reimu::update_cpu_action_policy()
     case 3: input_horizontal=facing; input_vertical=-1; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
     case 4: input_horizontal=0; input_vertical=-1; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
     case 5: input_horizontal=1; input_vertical=-1; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case 6: primary_command_flags=16; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case 7: primary_command_flags=4; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case 8: primary_command_flags=8; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case 6: primary_command_flags=COMMAND_HIGH_JUMP_FORWARD; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case 7: primary_command_flags=COMMAND_HIGH_JUMP_NEUTRAL; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case 8: primary_command_flags=COMMAND_HIGH_JUMP_BACK; if (position_y>0.0f) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
     case 9:
-        input_horizontal=facing; input_vertical=0; primary_command_flags=(facing!=1)+1;
+        input_horizontal=facing; input_vertical=0; primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
         if (current_action==200 || current_action==202) {
             if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
         }
         else control_word_1=0;
         break;
     case 10:
-        input_horizontal=-facing; input_vertical=0; primary_command_flags=(facing==-1)?1:2;
+        input_horizontal=-facing; input_vertical=0; primary_command_flags = facing == -1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
         if (current_action==201 || current_action==203) {
             if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
         }
@@ -573,7 +574,7 @@ void Reimu::update_cpu_action_policy()
     case 17: input_horizontal=0; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
     case 18: input_horizontal=-facing; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=0; break;
     case 100:
-        input_horizontal=facing; input_vertical=0; input_a=0; primary_command_flags=(facing!=1)+1;
+        input_horizontal=facing; input_vertical=0; input_a=0; primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
         input_b=0; input_c=0; input_d=0;
         if (control_delay<=0) { control_word_1=0; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); break; }
         if (current_action==200 && h<220.0) input_a=2;

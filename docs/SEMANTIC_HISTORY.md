@@ -3836,3 +3836,30 @@ Both native links and the PI, vtable and binding audits passed, and all
 verified the live object update slot and matched the sampled transitions
 through 214B (action 520 and object 815). Case 811 and 817 coverage is exact
 only. Evidence is under `build/semantic/aya-object-calls/`.
+
+### Fighter command words name their motions and buttons
+
+`CharacterEx::build_command_flags` (`0x00476B10`) writes two dwords at
+`Character +0x724/+0x728`. The first records movement: `NRNR` and `NLNL`
+are absolute right and left taps, while `N07` and `N09` request backward and
+forward high jumps relative to facing. The two 44-byte translation tables
+read by `Character::match_command` (`0x00463500`) swap only the `L` and `R`
+entries. The input sampler packs back and forward relative to facing, which
+is why both the tables and the dash gates account for it.
+
+The second word has eight motion nibbles. The builder shifts each motion's
+base by the matcher's A/B/C/D ordinal minus one; it still returns the final
+`2N2X` match. `FighterCommandBits.hpp` names these bits for the builder, the
+fighter dispatchers and CPU policies. The dispatchers still check 700–799
+as direct action requests before testing bits. Aya, Alice and Komachi CPU
+control can write action 750 there. The physical words and input history
+are unchanged.
+
+All 36 functions in the 27 affected exact units passed, including both the
+matcher and builder and Remilia's full action switch. The two tables matched
+all 88 target bytes in the linked image. Both native links and the PI, vtable
+and binding audits passed. The relocatable executable differs from the
+previous one only in the COFF timestamp. In Wine, Aya's 236B, 214B, right
+and left double taps, and neutral high jump produced the same five command
+words and action transitions in both executables. Evidence is under
+`build/semantic/fighter-command-protocol/`.

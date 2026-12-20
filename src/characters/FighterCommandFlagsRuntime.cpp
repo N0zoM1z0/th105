@@ -1,11 +1,17 @@
 #include <stddef.h>
 #include <deque>
 #include "characters/CharacterEx.hpp"
+#include "characters/FighterCommandBits.hpp"
 
 namespace th105 {
 
-// The command alphabet uses ASCII '0' through 'X'. Only the horizontal
-// symbols L and R differ between the target's two orientation tables.
+typedef char FighterPrimaryCommandsOffset[
+    offsetof(Character, primary_command_flags) == 0x724 ? 1 : -1];
+typedef char FighterSecondaryCommandsOffset[
+    offsetof(Character, secondary_command_flags) == 0x728 ? 1 : -1];
+
+// L and R are absolute; their packed input bits swap with facing. Numeric
+// directions are relative and translate the same way in both tables.
 extern const unsigned char g_command_pattern_map_left[44] = {
     11, 9, 8, 10, 1, 0, 2, 5, 4, 6, 0, 0, 0, 0, 0, 0,
     0, 16, 32, 64, 128, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
@@ -102,21 +108,32 @@ unsigned char Character::match_command(
 
 unsigned char CharacterEx::build_command_flags()
 {
-    primary_command_flags=0; secondary_command_flags=0;
-    if(match_command("NRNR",4,15)) primary_command_flags|=1;
-    if(match_command("NLNL",4,15)) primary_command_flags|=2;
-    if(match_command("N09",3,20)) primary_command_flags|=0x10;
-    if(match_command("N07",3,20)) primary_command_flags|=8;
-    if(match_command("N08",3,20)) primary_command_flags|=4;
-    if(match_command("DD",2,15)) primary_command_flags|=0x20;
-    unsigned char r=match_command("421X",4,20); if(r) secondary_command_flags|=0x1000u<<(r-1);
-    r=match_command("214X",4,20); if(r) secondary_command_flags|=0x10u<<(r-1);
-    r=match_command("412X",4,20); if(r) secondary_command_flags|=0x10000u<<(r-1);
-    r=match_command("623X",4,20); if(r) secondary_command_flags|=0x100u<<(r-1);
-    r=match_command("236X",4,20); if(r) secondary_command_flags|=1u<<(r-1);
-    r=match_command("4136X",5,25); if(r) secondary_command_flags|=0x100000u<<(r-1);
-    r=match_command("6314X",5,25); if(r) secondary_command_flags|=0x1000000u<<(r-1);
-    r=match_command("2N2X",4,15); if(r) secondary_command_flags|=0x10000000u<<(r-1);
-    return r;
+    primary_command_flags = 0;
+    secondary_command_flags = 0;
+    if (match_command("NRNR", 4, 15)) primary_command_flags |= COMMAND_DOUBLE_TAP_RIGHT;
+    if (match_command("NLNL", 4, 15)) primary_command_flags |= COMMAND_DOUBLE_TAP_LEFT;
+    if (match_command("N09", 3, 20)) primary_command_flags |= COMMAND_HIGH_JUMP_FORWARD;
+    if (match_command("N07", 3, 20)) primary_command_flags |= COMMAND_HIGH_JUMP_BACK;
+    if (match_command("N08", 3, 20)) primary_command_flags |= COMMAND_HIGH_JUMP_NEUTRAL;
+    if (match_command("DD", 2, 15)) primary_command_flags |= COMMAND_DOUBLE_D;
+
+    // X returns the matched button as 1..4 (A, B, C, D).
+    unsigned char button = match_command("421X", 4, 20);
+    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_421_A) << (button - 1);
+    button = match_command("214X", 4, 20);
+    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_214_A) << (button - 1);
+    button = match_command("412X", 4, 20);
+    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_412_A) << (button - 1);
+    button = match_command("623X", 4, 20);
+    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_623_A) << (button - 1);
+    button = match_command("236X", 4, 20);
+    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_236_A) << (button - 1);
+    button = match_command("4136X", 5, 25);
+    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_4136_A) << (button - 1);
+    button = match_command("6314X", 5, 25);
+    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_6314_A) << (button - 1);
+    button = match_command("2N2X", 4, 15);
+    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_2N2_A) << (button - 1);
+    return button;
 }
 }

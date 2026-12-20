@@ -59,9 +59,9 @@ compile log, and link log in `build/game-link/application/`. See
     helper everywhere except action 811, whose call form preserves the x87
     load order in action 817. Reimu retains eight word-slot calls for action
     869's x87 schedule (see the index).
-  - **Fighter commands:** `CharacterEx::build_command_flags` maps motions
-    and buttons to bits. Name the masks together with their interpreters;
-    CPU control can also put a direct action ID in the secondary word.
+  - **Fighter input history:** movement and motion masks are named at their
+    producers and consumers. The preceding packed input samples consumed by
+    the command matcher still use numeric direction and button tokens.
   - **Texture handle containers**: callers of
     `TitleResourceManager::load_texture` that still spell its hidden result
     mostly store into containers that hold `DesignTextureHandle`, including
