@@ -3912,3 +3912,25 @@ origin rules passed. Both native links and audits passed; the relocatable PE
 matched the previous one except for its COFF timestamp. Wine reproduced all
 15 Practice labels and the same row-14 transition to Typhoon. Evidence is
 under `build/semantic/weather-ids/`.
+
+### Fighter portraits and spell backgrounds use texture values
+
+`SpellCutIn::load` (`0x004651E0`) and the fighter resource initializer
+(`0x00463070`) now store the returned `DesignTextureHandle` before binding
+it to the sprite. The cut-in still uses width minus one. The spell-background
+loop uses the same value return and pushes its DWORD token into the actual
+`textures_68c` deque until the first zero handle, with a limit of ten loads.
+This removes three calls through the explicit hidden-result overload and the
+receiver cast at `+0x68C`.
+
+All three bodies in the affected exact unit passed. Both native links and
+audits passed. LTCG now inlines the background texture load and failure
+cleanup, passes the initializer's receiver on the stack, and moves a stack
+cleanup in the cut-in loader. The three native residuals are those two
+loaders and the fighter factory that calls the initializer. All 15 factory
+switch destinations and unwind funclets still agree.
+
+Original and rebuilt Wine sessions loaded the same face and cut-in tokens,
+mirrored the right-side sprites, and stopped after seven backgrounds for
+both Youmu and Marisa. The cut-ins were loaded but no spell was declared.
+Evidence is under `build/semantic/fighter-texture-results/`.

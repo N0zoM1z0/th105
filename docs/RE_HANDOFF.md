@@ -65,8 +65,9 @@ compile log, and link log in `build/game-link/application/`. See
   - **Texture handle containers**: callers of
     `TitleResourceManager::load_texture` that still spell its hidden result
     mostly store into containers that hold `DesignTextureHandle`, including
-    the spell parsers and scene timeline loader. The fighter and effect PAT
-    loaders and the background constructors now use the real value return.
+    the spell parsers and scene timeline loader. Fighter portraits, cut-ins
+    and spell backgrounds now use the real value return, as do the PAT
+    loaders and background constructors.
     `PatGroupDequeReadView` remains local to its two checked reads after
     append; the stock `back()` reverses the two loads in VC8 COFF.
   - Collision preparation uses the real frame, bounds and shape types.

@@ -4596,7 +4596,7 @@ rel32_targets = [
   "?load_indexed_character_wave_resources@Character@th105@@QAEXXZ=0x0045F680",
   "?load_spell_data@SpellDeck@th105@@QAEEHCE@Z=0x00432360",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
-  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
+  "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x00417240",
   "?load@SpellCutIn@th105@@QAEXHH@Z=0x004651E0",
   "@__security_check_cookie@4=0x00689D25",
@@ -4615,7 +4615,7 @@ address = "0x004651E0"
 symbol_base = "?load@SpellCutIn@th105@@QAEXHH@Z"
 rel32_targets = [
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
-  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
+  "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [

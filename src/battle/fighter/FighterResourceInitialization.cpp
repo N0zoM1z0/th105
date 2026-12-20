@@ -40,9 +40,8 @@ void SpellCutIn::load(
     int character_key,
     int portrait_side)
 {
-    unsigned first_loader_extent;
-    unsigned second_loader_extent;
-    unsigned loaded_handle;
+    unsigned width;
+    unsigned height;
     char path[260];
 
     side = portrait_side;
@@ -50,16 +49,14 @@ void SpellCutIn::load(
         path,
         "data/stand/cutin/%s.bmp",
         character_key_to_name(character_key));
+    handle = g_title_resource_manager.load_texture(
+        path, &width, &height);
     sprite.set_texture(
-        handle = *g_title_resource_manager.load_texture(
-            &loaded_handle,
-            path,
-            &first_loader_extent,
-            &second_loader_extent),
+        handle,
         0,
         0,
-        first_loader_extent - 1,
-        second_loader_extent);
+        width - 1,
+        height);
 
     CSprite *const portrait = &sprite;
     if (side == 1) {
@@ -71,9 +68,8 @@ void SpellCutIn::load(
 
 void Character::initialize_fighter_spell_resources()
 {
-    unsigned first_loader_extent;
-    unsigned second_loader_extent;
-    unsigned loaded_handle;
+    unsigned width;
+    unsigned height;
     char path[260];
 
     load_pat_data_and_palette_resources();
@@ -91,16 +87,14 @@ void Character::initialize_fighter_spell_resources()
         character_name,
         0);
 
+    face_texture = g_title_resource_manager.load_texture(
+        path, &width, &height);
     face_sprite.set_texture(
-        face_texture = *g_title_resource_manager.load_texture(
-            &loaded_handle,
-            path,
-            &first_loader_extent,
-            &second_loader_extent),
+        face_texture,
         0,
         0,
-        first_loader_extent,
-        second_loader_extent);
+        width,
+        height);
 
     CSprite *const sprite = &face_sprite;
     if (player_index == 1) {
@@ -108,24 +102,18 @@ void Character::initialize_fighter_spell_resources()
         sprite->scale_y = 1.0f;
     }
 
-    std::deque<unsigned> *const back_resources =
-        reinterpret_cast<std::deque<unsigned> *>(
-            reinterpret_cast<unsigned char *>(this) + 0x68c);
     for (int index = 0; index < 10; ++index) {
         wsprintfA(
             path,
             "data/character/%s/back/spell%03d.bmp",
             character_name,
             index);
-        g_title_resource_manager.load_texture(
-            &loaded_handle,
-            path,
-            0,
-            0);
-        if (loaded_handle == 0) {
+        const DesignTextureHandle loaded_handle =
+            g_title_resource_manager.load_texture(path, 0, 0);
+        if (loaded_handle.value == 0) {
             break;
         }
-        back_resources->push_back(loaded_handle);
+        textures_68c.push_back(loaded_handle.value);
     }
 
     cut_in.load(character_key_330, static_cast<signed char>(player_index));
