@@ -36,9 +36,10 @@ Bitmap, DDS, and text texture creation use the typed D3D9 `TextureCaps`
 member and its square-only bit. The three loads retain their original
 widths. The render cache now names its depth, cull, alpha, and stencil
 state through the D3D9 setters and the auxiliary sprite pass. UI and battle
-callers now name their point/linear filter and blend modes. Next, trace the
-font renderer's GDI handles from acquisition through selection, glyph lookup,
-and release; keep its private VC8 calls and surface pitch intact.
+callers now name their point/linear filter and blend modes. The font renderer
+now distinguishes its window DC, render font, and previous selection. Next,
+name the shared font settings and interleaved gradient endpoints from the
+configure, markup, profile, and scenario paths.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

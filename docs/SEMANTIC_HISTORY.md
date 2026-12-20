@@ -4458,3 +4458,17 @@ native links passed; the relocatable PE again differed only in the COFF
 timestamp. A D3D9 call recorder verified five sampler selections and all
 20 transitions from an empty or known blend cache to a named blend mode
 against the original and both native links.
+
+### Text rendering restores the previous GDI font
+
+Font startup (`0x004119A0`) creates an `HFONT`, gets the window `HDC`, and
+saves the font displaced by `SelectObject`. The two glyph routines use that
+DC to measure and fetch `GGO_GRAY4_BITMAP` coverage. Cleanup (`0x00411AD0`)
+selects the previous font back into the DC, deletes the displaced render
+font, releases the DC, and clears the three fields. The typed handles at
+`+0x00`, `+0x04`, and `+0x08` keep the original order and widths. The font
+creation arguments now identify Shift-JIS, TrueType output precision, proof
+quality, and the modern fixed-pitch family.
+
+Five affected units matched 17 functions, including the linked ESI start/end
+helpers, both glyph routines, markup cleanup, and texture population.

@@ -1,5 +1,4 @@
 // JP1.06a native font rendering and actual file-local providers.
-// Hex, blend and surface helpers are exact; other complete comparisons remain open.
 #include "TextFontOwner.hpp"
 #include "GlyphTransform.hpp"
 
@@ -25,9 +24,9 @@ struct HWND__;
 namespace th105 {
 
 extern HWND__ *g_main_window;
-extern "C" __declspec(dllimport) void *__stdcall SelectObject(void *, void *);
+extern "C" __declspec(dllimport) void *__stdcall SelectObject(HDC__ *, void *);
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void *);
-extern "C" __declspec(dllimport) int __stdcall ReleaseDC(HWND__ *, void *);
+extern "C" __declspec(dllimport) int __stdcall ReleaseDC(HWND__ *, HDC__ *);
 
 
 // ANSI Win32 TEXTMETRICA layout, 56 bytes in the pinned x86 SDK.
@@ -39,22 +38,34 @@ struct TextMetricsA {
     unsigned char italic, underlined, struck_out, pitch_and_family, char_set;
 };
 typedef char TextMetricsSize[sizeof(TextMetricsA) == 56 ? 1 : -1];
-extern "C" __declspec(dllimport) void *__stdcall CreateFontA(
-    int, int, int, int, int, unsigned, unsigned, unsigned,
-    unsigned, unsigned, unsigned, unsigned, unsigned, const char *);
-extern "C" __declspec(dllimport) void *__stdcall GetDC(HWND__ *);
-extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(void *, TextMetricsA *);
+extern "C" __declspec(dllimport) HFONT__ *__stdcall CreateFontA(
+    int, int, int, int, int, unsigned long, unsigned long, unsigned long,
+    unsigned long, unsigned long, unsigned long, unsigned long, unsigned long,
+    const char *);
+extern "C" __declspec(dllimport) HDC__ *__stdcall GetDC(HWND__ *);
+extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(HDC__ *, TextMetricsA *);
+
+enum {
+    GdiShiftJisCharset = 128,
+    GdiTrueTypePrecision = 4,
+    GdiDefaultClipPrecision = 0,
+    GdiProofQuality = 2,
+    GdiFixedPitch = 1,
+    GdiModernFamily = 0x30,
+    GdiGray4Bitmap = 5
+};
 
 static void __stdcall start_text_render(TextFontOwner194 *font)
 {
-    font->font_004 = CreateFontA(font->config_00c.height_108, 0, 0, 0,
-        font->config_00c.weight, font->config_00c.italic_110, 0, 0, 0x80, 4, 0, 2, 0x31,
-        font->config_00c.face_000);
+    font->render_font = CreateFontA(font->config_00c.height_108, 0, 0, 0,
+        font->config_00c.weight, font->config_00c.italic_110, 0, 0,
+        GdiShiftJisCharset, GdiTrueTypePrecision, GdiDefaultClipPrecision,
+        GdiProofQuality, GdiFixedPitch | GdiModernFamily, font->config_00c.face_000);
     HWND__ *const &window = g_main_window;
-    font->dc_000 = GetDC(window);
-    font->old_font = SelectObject(font->dc_000, font->font_004);
+    font->render_dc = GetDC(window);
+    font->previous_font = static_cast<HFONT__ *>(SelectObject(font->render_dc, font->render_font));
     TextMetricsA metrics;
-    GetTextMetricsA(font->dc_000, &metrics);
+    GetTextMetricsA(font->render_dc, &metrics);
     font->font_ascent = metrics.ascent;
     font->pen_position.x = font->config_00c.origin_x + font->config_00c.outline;
     font->pen_position.y = font->config_00c.origin_y + font->config_00c.outline;
@@ -67,17 +78,17 @@ static void __stdcall start_text_render(TextFontOwner194 *font)
     }
 }
 
-// Real end cleanup in its actual text-render caller TU. VC8 naturally passes
-// font in ESI; conditional EDI saving still differs from the target function.
+// Kept in the renderer TU so LTCG can use its private ESI receiver.
 static void __stdcall finish_text_render(TextFontOwner194 *font)
 {
     while (!font->temporary_colors.empty()) {
         delete[] font->temporary_colors.front();
         font->temporary_colors.pop_front();
     }
-    DeleteObject(SelectObject(font->dc_000, font->old_font));
-    ReleaseDC(g_main_window, font->dc_000);
-    font->dc_000 = font->old_font = font->font_004 = 0;
+    DeleteObject(SelectObject(font->render_dc, font->previous_font));
+    ReleaseDC(g_main_window, font->render_dc);
+    font->previous_font = font->render_font = 0;
+    font->render_dc = 0;
 }
 
 // Native x86 Win32 GLYPHMETRICS layout.
@@ -98,15 +109,15 @@ typedef char GlyphMetricsSize[sizeof(GlyphMetrics) == 20 ? 1 : -1];
 typedef char GlyphOriginOffset[offsetof(GlyphMetrics, gmptGlyphOrigin) == 8 ? 1 : -1];
 typedef char GlyphAdvanceOffset[offsetof(GlyphMetrics, gmCellIncX) == 16 ? 1 : -1];
 extern "C" __declspec(dllimport) unsigned long __stdcall GetGlyphOutlineA(
-    void *, unsigned, unsigned, GlyphMetrics *, unsigned, void *, const GlyphTransform *);
+    HDC__ *, unsigned, unsigned, GlyphMetrics *, unsigned, void *, const GlyphTransform *);
 
 static void __stdcall draw_text_accent_dot(TextFontOwner194 *font, int center_x, int top_y)
 {
     // Read the measurement DC on entry; the fetch reads it again below.
-    void *query_dc = static_cast<void *const volatile &>(font->dc_000);
+    HDC__ *query_dc = static_cast<HDC__ *const volatile &>(font->render_dc);
     int row_y = top_y;
     GlyphMetrics metrics = GlyphMetrics();
-    const unsigned long bytes = GetGlyphOutlineA(query_dc, '.', 5,
+    const unsigned long bytes = GetGlyphOutlineA(query_dc, '.', GdiGray4Bitmap,
         &metrics, 0, 0, &g_text_accent_transform);
     if (bytes == 0xffffffffu)
         return;
@@ -121,7 +132,7 @@ static void __stdcall draw_text_accent_dot(TextFontOwner194 *font, int center_x,
         return;
     unsigned char *glyph = new unsigned char[bytes];
     unsigned char *coverage = glyph;
-    GetGlyphOutlineA(font->dc_000, '.', 5, &metrics, bytes, coverage,
+    GetGlyphOutlineA(font->render_dc, '.', GdiGray4Bitmap, &metrics, bytes, coverage,
         &g_text_accent_transform);
     // Rebase the incoming Y coordinate using the second query's origin.
     int &vertical = row_y;
@@ -158,7 +169,7 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
     unsigned character, unsigned *width_out, unsigned *height_out)
 {
     GlyphMetrics metrics = {0};
-    const unsigned long bytes = GetGlyphOutlineA(font->dc_000, character, 5,
+    const unsigned long bytes = GetGlyphOutlineA(font->render_dc, character, GdiGray4Bitmap,
         &metrics, 0, 0, &g_text_glyph_transform);
     if (bytes == 0xffffffffu)
         return;
@@ -178,7 +189,7 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
     if (bytes != 0) {
         unsigned char *glyph = new unsigned char[bytes];
         unsigned char *coverage = glyph;
-        GetGlyphOutlineA(font->dc_000, character, 5, &metrics, bytes, coverage,
+        GetGlyphOutlineA(font->render_dc, character, GdiGray4Bitmap, &metrics, bytes, coverage,
             &g_text_glyph_transform);
         unsigned *destination = static_cast<unsigned *>(font->surface_base) +
             (font->font_ascent - metrics.gmptGlyphOrigin.y + font->pen_position.y) * font->surface_pitch_dwords +

@@ -7,6 +7,9 @@
 #include <string.h>
 #include <stddef.h>
 
+struct HDC__;
+struct HFONT__;
+
 namespace th105 {
 struct TextFontConfig128 {
     char face_000[256];
@@ -62,9 +65,9 @@ struct TextFontConfig128 {
 struct TextFontPosition { int x, y; };
 
 struct TextFontOwner194 {
-    void *dc_000;
-    void *font_004;
-    void *old_font;
+    HDC__ *render_dc;
+    HFONT__ *render_font;
+    HFONT__ *previous_font;
     TextFontConfig128 config_00c;
     TextFontPosition pen_position;
     int font_ascent;
@@ -96,6 +99,10 @@ typedef char PositionSize[sizeof(TextFontPosition) == 8 ? 1 : -1];
 typedef char PositionYOffset[offsetof(TextFontPosition, y) == 4 ? 1 : -1];
 typedef char ConfigSize[sizeof(TextFontConfig128) == 0x128 ? 1 : -1];
 typedef char OwnerSize[sizeof(TextFontOwner194) == 0x194 ? 1 : -1];
+typedef char FontGdiOffsets[
+    offsetof(TextFontOwner194, render_dc) == 0x000 &&
+    offsetof(TextFontOwner194, render_font) == 0x004 &&
+    offsetof(TextFontOwner194, previous_font) == 0x008 ? 1 : -1];
 typedef char ConfigOffset[offsetof(TextFontOwner194, config_00c) == 0x00c ? 1 : -1];
 typedef char PenPositionOffset[offsetof(TextFontOwner194, pen_position) == 0x134 ? 1 : -1];
 typedef char RubyStartOffset[offsetof(TextFontOwner194, ruby_start) == 0x18c ? 1 : -1];

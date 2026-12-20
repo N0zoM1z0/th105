@@ -4,9 +4,9 @@
 namespace th105 {
 TextFontOwner194::TextFontOwner194()
 {
-    dc_000 = 0;
-    font_004 = 0;
-    old_font = 0;
+    render_dc = 0;
+    render_font = 0;
+    previous_font = 0;
     surface_cursor = 0;
     active_color = 0;
     base_color = 0;
