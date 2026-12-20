@@ -72,9 +72,12 @@ compile log, and link log in `build/game-link/application/`. See
   - Collision preparation uses the real frame, bounds and shape types.
     Moving the receiver onto `AttackObject` still swaps the SIB operands
     at `0x0045C7C3`; the receiver view stays for exact comparison.
-    BGM stream construction and destruction are shared with the running
-    game. The service and stream manager still have separate comparison
-    implementations.
+  - **Battle scenario protocol:** map the registry and its payload readers
+    separately from the already named Opening/Ending timeline IDs.
+  - **Input origin proofs:** `ResultInputTableLifetime.cpp` and the bootstrap
+    anchors still name the retired `SceneBootstrapInputEx`. Three targeted
+    proofs fail identically before and after the BGM fold. Recover the
+    container evidence from the real `CInputManagerEx` users.
   - Then the translation-unit merge (see the index's file layout note).
 
 - **Runtime:** every mode has been played, including a story ending and
@@ -110,11 +113,10 @@ compile log, and link log in `build/game-link/application/`. See
     of its class's target vtable (directly or through a register-only
     adjustor). The vtable step reads the native build. Safe width and layout
     differences carry their reason in `REVIEWED`.
-  - Some exact units compile the same source as the game through a different
-    translation unit. BGM still has separate service and manager implementations
-    in `BgmServiceLifetime.cpp` and `BgmStreamAllocation.cpp`. Comparisons now use
-    the game's stream lifetime in `BgmStreamLifetime.cpp` and Vorbis callbacks
-    in `BgmStreamRuntime.cpp`.
+  - BGM lifetime comparisons compile the production `BgmService` and
+    `BgmStreamManager` definitions through `BgmServiceLifetime.cpp` and
+    `BgmStreamAllocationLinked.cpp`. Keep those linked contexts for the
+    private acquire/release calls and VC8 container cleanup.
 - **Exactness:** the [package opener](PACKAGE_FILE_ENTRY_2026_10_19.md)
   `0x0041BFA0` remains non-exact at `0x0041C04C` and `0x0041C04E` in its
   356-byte body. The note has the replay command and compiler controls. The

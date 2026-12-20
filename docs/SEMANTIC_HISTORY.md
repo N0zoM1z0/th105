@@ -3679,3 +3679,39 @@ open, PCM fill, loop metadata and gain bodies already have exact units on
 the live source, so their superseded drafts and the callback twin were
 removed. No production input changed. Evidence is under
 `build/semantic/ogg-callback-owner/`.
+
+### BGM lifetime and handle allocation use the production owners
+
+`BgmService` at `0x007026E0` owns the playback and loading threads at
+`+0x00` and `+0x08`, and the `BgmStreamManager` at `+0x38`. The service
+initializes the two workers in that order and joins both before closing
+its events and draining the three handle queues. The stream manager
+reuses a freed slot with a new generation. Its free list stores slot
+indices; the queues hold complete slot/generation tokens.
+
+`BgmServiceLifetime.cpp` now includes the game implementation instead of
+redeclaring the service. `BgmStreamAllocationLinked.cpp` keeps the VC8
+container and destructor context for the real manager. The loading worker
+includes only the release definition in its comparison context: including
+allocation there also instantiates the manager's critical-section lifetime.
+The game builds that release definition once, in `BgmStreamRelease.cpp`.
+
+The 199-byte service constructor at `0x004032F0`, 148-byte destructor at
+`0x004033C0` and 449-byte shutdown at `0x004034F0` remain exact. So do the
+401-byte acquire at `0x004040D0`, 184-byte release at `0x00404270`, and both
+stream constructor call sites. The service and manager lifetime links
+verify 812 distinct bytes of cleanup code and metadata. All 52 accepted
+bodies in 15 affected units and the four BGM/wave origin proofs passed.
+Three input origins that include the BGM header still refer to the retired
+`SceneBootstrapInputEx`; the same failures reproduced on the parent commit.
+
+The normal and relocatable game links and audits passed. Of 6,806 native
+bodies checked, 11 changed: the service constructor and destructor now
+handle two individual thread members, acquire uses the shared lock shape,
+and eight cleanup funclets reflect the resulting lifetime or calling
+convention changes. The six non-BGM funclets still pass the same member
+addresses, now in ESI instead of ECX; the thread destructor tail-jumps to
+the unchanged `wait_for_exit` body. In Wine the Music Room loaded `ta00.ogg`
+and `st00.ogg` through the queue, reused both stream addresses with fresh
+handle generations, returned to `op.ogg`, and exited normally. Evidence is
+under `build/semantic/bgm-manager-owner/`.

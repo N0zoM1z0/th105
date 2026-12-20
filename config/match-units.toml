@@ -29496,10 +29496,10 @@ link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
-preserve_public_members = ["?lookup@BgmAllocationManager50@th105@@QAEPAUBgmStreamRuntime@2@H@Z", "?allocate_handle@BgmAllocationServiceView@th105@@QAE?AUBgmHandleResult@2@XZ"]
+preserve_public_members = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z", "?allocate_handle@BgmService@th105@@QAE?AUBgmHandleResult@2@XZ"]
 notes = "Real BGM manager/stream lifetime graph. Owning manager destructor403F60 exact279 plus complete four-state cleanup EH; stream220/spatial buffer139/reader15 remain exact. Genuine unsigned-list/vector COFF preserves observed cleanup ABI. Other allocation/token roots remain unaccepted."
 link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4"]
-link_vtables = [{ symbol = "??_7CDSBuffer@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@CDSBuffer@@UAE_NPBXI@Z=0x00418310", entry = "??_GCDSBuffer@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }, { symbol = "??_7CDS3DBuffer@@6B@", target = "??_7DirectSoundResourceDerived@th105@@6B@", initializer = "?initialize@CDS3DBuffer@@UAE_NPBXI@Z=0x00418180", entry = "??_GCDS3DBuffer@@UAEPAXI@Z=0x004180D0", target_type_name = ".?AVCDS3DBuffer@@" }, { symbol = "??_7BgmAllocationManager50@th105@@6B@", target = "??_7BgmAllocationManager50@th105@@6B@", entry = "??_GBgmAllocationManager50@th105@@UAEPAXI@Z=0x00404090", target_type_name = ".?AV?$CHandleManagerEx@VBgmBuffer@@@@" }, { symbol = "??_7CriticalSectionWrapper@th105@@6B@", target = "??_7CriticalSectionWrapper@th105@@6B@", entry = "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }]
+link_vtables = [{ symbol = "??_7CDSBuffer@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@CDSBuffer@@UAE_NPBXI@Z=0x00418310", entry = "??_GCDSBuffer@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }, { symbol = "??_7CDS3DBuffer@@6B@", target = "??_7DirectSoundResourceDerived@th105@@6B@", initializer = "?initialize@CDS3DBuffer@@UAE_NPBXI@Z=0x00418180", entry = "??_GCDS3DBuffer@@UAEPAXI@Z=0x004180D0", target_type_name = ".?AVCDS3DBuffer@@" }, { symbol = "??_7BgmStreamManager@th105@@6B@", target = "??_7BgmStreamManager@th105@@6B@", entry = "??_GBgmStreamManager@th105@@UAEPAXI@Z=0x00404090", target_type_name = ".?AV?$CHandleManagerEx@VBgmBuffer@@@@" }, { symbol = "??_7CriticalSectionWrapper@th105@@6B@", target = "??_7CriticalSectionWrapper@th105@@6B@", entry = "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }]
 
 [[units.exact-first-bgm-stream-lifetime.functions]]
 address = "0x00402880"
@@ -29521,15 +29521,15 @@ private_from = { caller = "0x00402880", site = "0x006BD8D9", cleanup = 2, throug
 
 [[units.exact-first-bgm-stream-lifetime.functions]]
 address = "0x00403F60"
-symbol_base = "??1BgmAllocationManager50@th105@@UAE@XZ"
+symbol_base = "??1BgmStreamManager@th105@@UAE@XZ"
 eh_cleanup = { handler = "0x006BDA2C", info = "0x006E4054" }
 rel32_targets = ["??1BgmStreamRuntime@th105@@QAE@XZ=0x00402880", "??3@YAXPAX@Z=0x006898EA", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "??1?$vector@PAUBgmStreamRuntime@th105@@V?$allocator@PAUBgmStreamRuntime@th105@@@std@@@std@@QAE@XZ=0x00405060", "??1?$vector@IV?$allocator@I@std@@@std@@QAE@XZ=0x0040C240", "??1?$list@IV?$allocator@I@std@@@std@@QAE@XZ=0x004021B0", "??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10"]
 
 [[units.exact-first-bgm-stream-lifetime.functions]]
 address = "0x00404090"
-symbol_base = "??_GBgmAllocationManager50@th105@@UAEPAXI@Z"
-vtable_entry = "??_7BgmAllocationManager50@th105@@6B@"
-rel32_targets = ["??1BgmAllocationManager50@th105@@UAE@XZ=0x00403F60", "??3@YAXPAX@Z=0x006898EA"]
+symbol_base = "??_GBgmStreamManager@th105@@UAEPAXI@Z"
+vtable_entry = "??_7BgmStreamManager@th105@@6B@"
+rel32_targets = ["??1BgmStreamManager@th105@@UAE@XZ=0x00403F60", "??3@YAXPAX@Z=0x006898EA"]
 
 [units.exact-first-bgm-loading-worker]
 kind = "linked_candidate"
@@ -30647,44 +30647,44 @@ linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedI
 linked_cil_sources = [{ source = "src/library/BgmPointerAccessor.cpp", inline_mode = "disabled" }, { source = "src/library/WaveFreeSlotErase.cpp", inline_mode = "disabled" }]
 notes = "BGM service and stream lifetime roots, shutdown 449, allocation wrapper 28, acquisition 401 and release 184 match. Genuine checked SDK accessor and erase boundaries recover the native private allocator and constructor calls."
 link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4", "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8", "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8", "__imp__CloseHandle@4=__imp__CloseHandle@4", "__imp__CreateThread@24=__imp__CreateThread@24", "__imp__SetEvent@4=__imp__SetEvent@4"]
-link_vtables = [{ symbol = "??_7BgmAllocationManager50@th105@@6B@", target = "??_7BgmAllocationManager50@th105@@6B@", entry = "??_GBgmAllocationManager50@th105@@UAEPAXI@Z=0x00404090", target_type_name = ".?AV?$CHandleManagerEx@VBgmBuffer@@@@" }, { symbol = "??_7CriticalSectionWrapper@th105@@6B@", target = "??_7CriticalSectionWrapper@th105@@6B@", entry = "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }, { symbol = "??_7CDSBuffer@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@CDSBuffer@@UAE_NPBXI@Z=0x00418310", entry = "??_GCDSBuffer@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }]
+link_vtables = [{ symbol = "??_7BgmStreamManager@th105@@6B@", target = "??_7BgmStreamManager@th105@@6B@", entry = "??_GBgmStreamManager@th105@@UAEPAXI@Z=0x00404090", target_type_name = ".?AV?$CHandleManagerEx@VBgmBuffer@@@@" }, { symbol = "??_7CriticalSectionWrapper@th105@@6B@", target = "??_7CriticalSectionWrapper@th105@@6B@", entry = "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }, { symbol = "??_7CDSBuffer@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@CDSBuffer@@UAE_NPBXI@Z=0x00418310", entry = "??_GCDSBuffer@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }]
 preserve_public_members = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ", "??1BgmAllocationLock@th105@@QAE@XZ"]
-link_objects = [{ symbol = "?g_bgm_service_lifetime@th105@@3UBgmServiceLifetime@1@A", target = "bgm_service_lifetime_object", size = 180, layout_source = "src/audio/BgmServiceLifetime.cpp", initializer = "0x006BE710", initializer_table = "0x006C0360", atexit = "0x0068AF1E", destructor_callback = "0x006BEDD0" }]
+link_objects = [{ symbol = "?g_bgm_service@th105@@3UBgmService@1@A", target = "bgm_service_lifetime_object", size = 180, layout_source = "src/audio/BgmServiceLifetime.cpp", initializer = "0x006BE710", initializer_table = "0x006C0360", atexit = "0x0068AF1E", destructor_callback = "0x006BEDD0" }]
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x004032F0"
-symbol_base = "??0BgmServiceLifetime@th105@@QAE@XZ"
-private_global = { object = "?g_bgm_service_lifetime@th105@@3UBgmServiceLifetime@1@A", role = "constructor" }
+symbol_base = "??0BgmService@th105@@QAE@XZ"
+private_global = { object = "?g_bgm_service@th105@@3UBgmService@1@A", role = "constructor" }
 eh_cleanup = { handler = "0x006BE505", info = "0x006E4D1C" }
-rel32_targets = ["??0BgmAllocationManager50@th105@@QAE@XZ=0x00403ED0", "??1BgmAllocationManager50@th105@@UAE@XZ=0x00403F60", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "??1BattleThreadHandle@th105@@QAE@XZ=0x004145F0", "??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@XZ=0x004040B0", "?_Tidy@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXXZ=0x00408A00", "??1?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@QAE@XZ=0x00404080"]
+rel32_targets = ["??0BgmStreamManager@th105@@QAE@XZ=0x00403ED0", "??1BgmStreamManager@th105@@UAE@XZ=0x00403F60", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "??1BattleThreadHandle@th105@@QAE@XZ=0x004145F0", "??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@XZ=0x004040B0", "?_Tidy@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXXZ=0x00408A00", "??1?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@QAE@XZ=0x00404080"]
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x004033C0"
-symbol_base = "??1BgmServiceLifetime@th105@@QAE@XZ"
-private_global = { object = "?g_bgm_service_lifetime@th105@@3UBgmServiceLifetime@1@A", role = "destructor" }
+symbol_base = "??1BgmService@th105@@QAE@XZ"
+private_global = { object = "?g_bgm_service@th105@@3UBgmService@1@A", role = "destructor" }
 eh_cleanup = { handler = "0x006BDA6E", info = "0x006E4090" }
-rel32_targets = ["??0BgmAllocationManager50@th105@@QAE@XZ=0x00403ED0", "??1BgmAllocationManager50@th105@@UAE@XZ=0x00403F60", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "??1BattleThreadHandle@th105@@QAE@XZ=0x004145F0", "??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@XZ=0x004040B0", "?_Tidy@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXXZ=0x00408A00", "??1?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@QAE@XZ=0x00404080"]
+rel32_targets = ["??0BgmStreamManager@th105@@QAE@XZ=0x00403ED0", "??1BgmStreamManager@th105@@UAE@XZ=0x00403F60", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "??1BattleThreadHandle@th105@@QAE@XZ=0x004145F0", "??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@XZ=0x004040B0", "?_Tidy@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXXZ=0x00408A00", "??1?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@QAE@XZ=0x00404080"]
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x00403ED0"
-symbol_base = "??0BgmAllocationManager50@th105@@QAE@XZ"
+symbol_base = "??0BgmStreamManager@th105@@QAE@XZ"
 eh_cleanup = { handler = "0x006BE496", info = "0x006E4CC8" }
 rel32_targets = ["@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "??1?$vector@PAUBgmStreamRuntime@th105@@V?$allocator@PAUBgmStreamRuntime@th105@@@std@@@std@@QAE@XZ=0x00405060", "??1?$vector@IV?$allocator@I@std@@@std@@QAE@XZ=0x0040C240", "?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@XZ=0x004040B0"]
 private_from = { caller = "0x004032F0", site = "0x0040334B", through_exact_caller = true }
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x004034F0"
-symbol_base = "?shutdown@BgmServiceLifetime@th105@@QAEXXZ"
-rel32_targets = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "?release@BgmAllocationManager50@th105@@QAEXI@Z=0x00404270", "??3@YAXPAX@Z=0x006898EA", "__invalid_parameter_noinfo=0x0068A143"]
+symbol_base = "?shutdown@BgmService@th105@@QAEXXZ"
+rel32_targets = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "?release@BgmStreamManager@th105@@QAEXI@Z=0x00404270", "??3@YAXPAX@Z=0x006898EA", "__invalid_parameter_noinfo=0x0068A143"]
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x004036C0"
-symbol_base = "?allocate_handle@BgmAllocationServiceView@th105@@QAE?AUBgmHandleResult@2@XZ"
-rel32_targets = ["?acquire@BgmAllocationManager50@th105@@QAEPAUBgmStreamRuntime@2@AAUBgmHandleResult@2@@Z=0x004040D0"]
+symbol_base = "?allocate_handle@BgmService@th105@@QAE?AUBgmHandleResult@2@XZ"
+rel32_targets = ["?acquire@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@AAUBgmHandleResult@2@@Z=0x004040D0"]
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x004040D0"
-symbol_base = "?acquire@BgmAllocationManager50@th105@@QAEPAUBgmStreamRuntime@2@AAUBgmHandleResult@2@@Z"
+symbol_base = "?acquire@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@AAUBgmHandleResult@2@@Z"
 private_from = { caller = "0x004036C0", site = "0x004036D0" }
 eh_cleanup = { handler = "0x006BE668", info = "0x006E4E34" }
 rel32_targets = [
@@ -30707,7 +30707,7 @@ private_from = { caller = "0x004040D0", sites = ["0x00404160", "0x00404231"], th
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x00404270"
-symbol_base = "?release@BgmAllocationManager50@th105@@QAEXI@Z"
+symbol_base = "?release@BgmStreamManager@th105@@QAEXI@Z"
 private_from = { caller = "0x004034F0", sites = ["0x00403571", "0x004035B9", "0x0040360D"], through_exact_caller = true }
 rel32_targets = [
   "??1BgmStreamRuntime@th105@@QAE@XZ=0x00402880",

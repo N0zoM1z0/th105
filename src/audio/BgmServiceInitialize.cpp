@@ -27,9 +27,9 @@ void BgmService::initialize()
     running = true;
     playback_event = CreateEventA(0,0,0,0);
     loading_event = CreateEventA(0,0,0,0);
-    workers_00[0].start(bgm_thread_one,0);
-    workers_00[0].set_priority(15);
-    workers_00[1].start(bgm_thread_two,0);
+    playback_thread.start(bgm_thread_one,0);
+    playback_thread.set_priority(15);
+    loading_thread.start(bgm_thread_two,0);
     gain_ac = gain_b0 = 1.0f;
 }
 }

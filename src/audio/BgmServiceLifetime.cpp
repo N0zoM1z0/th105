@@ -7,66 +7,6 @@ extern template std::vector<th105::BgmStreamRuntime *>::reference
 extern template std::list<unsigned>::iterator
     std::list<unsigned>::erase(std::list<unsigned>::iterator);
 
-#include "audio/BgmStreamAllocation.cpp"
+#include "audio/BgmStreamAllocationLinked.cpp"
 #include "platform/BattleThreadHandleRuntime.cpp"
-// Native4032F0/4033C0 own the service at7026E0. This models its natural
-// B4-byte member extent, not the following four-byte linker alignment gap.
-// Gains are initialized by the separate service initialization routine.
-namespace th105 {
-struct BgmServiceLifetime {
-    BattleThreadHandle playback_thread;
-    BattleThreadHandle loading_thread;
-    void *playback_event;
-    void *loading_event;
-    bool running;
-    CriticalSectionWrapper critical;
-    BgmAllocationManager50 manager;
-    // Queues contain allocated slot/generation tokens, unlike free index slots.
-    std::list<BgmHandleResult> active_88;
-    std::list<BgmHandleResult> pending_94;
-    std::list<BgmHandleResult> retired_a0;
-    float gain_ac;
-    float gain_b0;
-    BgmServiceLifetime();
-    ~BgmServiceLifetime();
-    void shutdown();
-};
-BgmServiceLifetime::BgmServiceLifetime()
-{
-    playback_event = 0;
-    loading_event = 0;
-    running = false;
-}
-BgmServiceLifetime::~BgmServiceLifetime() {}
-BgmServiceLifetime g_bgm_service_lifetime;
-typedef char BgmServiceTokenSize[sizeof(BgmHandleResult)==4?1:-1];
-typedef char BgmServiceSize[sizeof(BgmServiceLifetime)==0xb4?1:-1];
-typedef char BgmServiceLock[offsetof(BgmServiceLifetime,critical)==0x1c?1:-1];
-typedef char BgmServiceManager[offsetof(BgmServiceLifetime,manager)==0x38?1:-1];
-typedef char BgmServiceActive[offsetof(BgmServiceLifetime,active_88)==0x88?1:-1];
-typedef char BgmServicePending[offsetof(BgmServiceLifetime,pending_94)==0x94?1:-1];
-typedef char BgmServiceRetired[offsetof(BgmServiceLifetime,retired_a0)==0xa0?1:-1];
-typedef char BgmServiceGain[offsetof(BgmServiceLifetime,gain_ac)==0xac?1:-1];
-}
-
-namespace th105 {
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
-void BgmServiceLifetime::shutdown()
-{
-    running = false;
-    if (loading_event) SetEvent(loading_event);
-    playback_thread.wait_for_exit();
-    loading_thread.wait_for_exit();
-    if (playback_event) { CloseHandle(playback_event); playback_event = 0; }
-    if (loading_event) { CloseHandle(loading_event); loading_event = 0; }
-    for (std::list<BgmHandleResult>::iterator it = active_88.begin(); it != active_88.end(); ++it)
-        manager.release(it->value);
-    for (std::list<BgmHandleResult>::iterator it = pending_94.begin(); it != pending_94.end(); ++it)
-        manager.release(it->value);
-    for (std::list<BgmHandleResult>::iterator it = retired_a0.begin(); it != retired_a0.end(); ++it)
-        manager.release(it->value);
-    active_88.clear();
-    pending_94.clear();
-    retired_a0.clear();
-}
-}
+#include "audio/BgmService.cpp"

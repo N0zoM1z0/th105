@@ -29,6 +29,7 @@ struct BgmStreamManager {
 // and scene manager all use these events, queues and the same stream lock.
 struct BgmService {
     BgmService();
+    ~BgmService();
     void initialize();
     void shutdown();
     BgmHandleResult allocate_handle();
@@ -40,7 +41,8 @@ struct BgmService {
     void link_handles(unsigned first, unsigned second);
     void set_master_gain(float gain);
 
-    BattleThreadHandle workers_00[2];
+    BattleThreadHandle playback_thread;
+    BattleThreadHandle loading_thread;
     void *playback_event;
     void *loading_event;
     bool running;
@@ -57,7 +59,11 @@ void run_bgm_playback_worker();
 void run_bgm_loading_worker();
 
 typedef char BgmManagerExtent[sizeof(BgmStreamManager) == 0x50 ? 1 : -1];
+typedef char BgmManagerGenerationOffset[offsetof(BgmStreamManager, generation_30) == 0x30 ? 1 : -1];
+typedef char BgmManagerLockOffset[offsetof(BgmStreamManager, lock_34) == 0x34 ? 1 : -1];
 typedef char BgmServiceExtent[sizeof(BgmService) == 0xb4 ? 1 : -1];
+typedef char BgmPlaybackThreadOffset[offsetof(BgmService, playback_thread) == 0x00 ? 1 : -1];
+typedef char BgmLoadingThreadOffset[offsetof(BgmService, loading_thread) == 0x08 ? 1 : -1];
 typedef char BgmLockOffset[offsetof(BgmService, lock) == 0x1c ? 1 : -1];
 typedef char BgmManagerOffset[offsetof(BgmService, manager) == 0x38 ? 1 : -1];
 typedef char BgmActiveOffset[offsetof(BgmService, active_88) == 0x88 ? 1 : -1];

@@ -762,6 +762,8 @@ battle/BattleEvents.cpp
 ui/menu/ConfigAudioHelpers.cpp
 ui/IndexedEventWaveResources.cpp
 audio/BgmService.cpp
+audio/BgmStreamAllocation.cpp
+audio/BgmStreamRelease.cpp
 audio/BgmServiceInitialize.cpp
 audio/BgmServiceLeaves.cpp
 audio/BgmServiceLoad.cpp

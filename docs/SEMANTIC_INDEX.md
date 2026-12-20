@@ -21,6 +21,7 @@ are current. For method and acceptance rules see
 | Network session | [NetworkOwners.hpp](../src/network/NetworkOwners.hpp) (`CNetworkBase`, `CNetworkServer`, `CNetworkClient`) | [Session fold](SEMANTIC_HISTORY.md#the-network-session-is-cnetworkbase-cnetworkserver-and-cnetworkclient--2026-12-19); [its users](SEMANTIC_HISTORY.md#the-sessions-users-call-its-members--2026-12-19) | A real `MatchSetup` at +0x20c; scene packets [0] server, [1] client; input and replay words are `unsigned short`. Its `CNetworkUDP` is embedded at +0x3b4. |
 | UDP transport | [NetworkWinsockOwner.hpp](../src/network/transport/NetworkWinsockOwner.hpp), [NetworkWinsockTrees.hpp](../src/network/transport/NetworkWinsockTrees.hpp) | [UDP owner and peer queries](SEMANTIC_HISTORY.md#udp-owner-and-peer-queries--2026-12-20); [peer removal and shutdown](SEMANTIC_HISTORY.md#udp-peer-removal-and-shutdown--2026-12-20); [UDP send queue](SEMANTIC_HISTORY.md#udp-send-queue-and-worker--2026-12-20); [probe and acceptance](SEMANTIC_HISTORY.md#udp-probe-and-acceptance--2026-12-20); [connection startup](SEMANTIC_HISTORY.md#the-udp-transport-starts-its-own-connection--2026-12-20); [receive loop and admission](SEMANTIC_HISTORY.md#udp-receive-and-admission); [socket initialization](SEMANTIC_HISTORY.md#udp-socket-and-worker-initialization) | The base holds the socket and three endpoints. `CNetworkUDP` initializes the socket and owns its peers, send queue, probe counters and workers. |
 | Resource pools | [ResourceHandleManagerLifetime.hpp](../src/assets/ResourceHandleManagerLifetime.hpp), [NetworkUdpPacketPool.hpp](../src/network/transport/NetworkUdpPacketPool.hpp) | [UDP lock](SEMANTIC_HISTORY.md#the-udp-packet-pool-uses-the-real-critical-section); [pointer-resource locks](SEMANTIC_HISTORY.md#pointer-resource-pools-use-the-same-critical-section); [texture token lookup](SEMANTIC_HISTORY.md#texture-size-queries-use-the-service-lookup) | Packet, texture, sound and wave managers hold `CriticalSectionWrapper` at `+0x48`. Texture-size queries use the service's own token lookup. |
+| BGM | [BgmService.hpp](../src/audio/BgmService.hpp), [BgmStreamRuntime.hpp](../src/audio/BgmStreamRuntime.hpp) | [Service and stream manager](SEMANTIC_HISTORY.md#bgm-lifetime-and-handle-allocation-use-the-production-owners); [Vorbis callbacks](SEMANTIC_HISTORY.md#vorbis-callback-comparisons-use-the-games-source) | One service at `0x007026E0` owns the playback and loading threads. Its manager pairs 16-bit token slots with 16-bit generations; the free list stores slot indices, not tokens. |
 | Replay storage | [ReplayStorage.hpp](../src/input/ReplayStorage.hpp) (`ReplayStorage`, `ReplayStorageSlot`) | [Replay storage](SEMANTIC_HISTORY.md#the-replay-storage--2026-12-19) | `get_player2_input()` returns it; it records and plays back both sides' control words. Slots fill from temporaries (a named slot local is a /GS buffer). |
 | Decks | [GameMode.hpp](../src/battle/GameMode.hpp), [PlayerSlotRecord.hpp](../src/ui/profile/PlayerSlotRecord.hpp) | [Short decks](SEMANTIC_HISTORY.md#decks-hold-short-card-ids--2026-12-19) | Every deck is `std::deque<short>`. |
 | Menus | [Menu.hpp](../src/ui/menu/Menu.hpp), [ProfileMenu.hpp](../src/ui/profile/ProfileMenu.hpp), [ProfileDeckEdit.hpp](../src/ui/profile/ProfileDeckEdit.hpp) | [Message box helpers](SEMANTIC_HISTORY.md#spell-card-records-the-message-box-helpers-are-menu-members--2026-12-19); [deck editor](SEMANTIC_HISTORY.md#the-deck-editors-own-members--2026-12-19); [profile file workflows](SEMANTIC_HISTORY.md#profile-file-workflows-use-vc8-strings) | The shared message box helpers are non-static `Menu` members whose bodies ignore `this`. Profile names, paths and prompts use the VC8 `std::string`. |
@@ -45,10 +46,8 @@ Use `scripts/repo-python scripts/report-semantic-debt.py` for current counts.
 - The bindings in `scripts/probe-game-link.py` pair each remaining view
   method with its owner's symbol, which tells the owner to fold into. A few
   bindings still express a known compiler boundary: some
-  `TitleResourceManager::load_texture` callers keep a named result local,
-  and the BGM service/manager comparison copies in the handoff preserve
-  distinct LTCG bodies. [BGM stream lifetime](SEMANTIC_HISTORY.md#bgm-uses-the-same-stream-lifetime-in-comparisons-and-in-the-game)
-  is shared with production.
+  `TitleResourceManager::load_texture` callers keep a named result local
+  to preserve the target's instruction order.
 - Generic member stems (`color`, `cursor`, `config`, ...) keep offset
   suffixes where a base class or local makes the plain name unsafe.
 - File layout. The Rich header lists 42 objects compiled as C++ with LTCG
@@ -81,6 +80,7 @@ SEMANTIC_HISTORY and `config/functions.csv` keeps every address.
 | `CNetwork{Server,Client}*View`, `ClientPacingView`, `ClientImportView`, `DispatchOwner`, `NetworkSessionResultView` | `CNetworkServer`, `CNetworkClient`, `CNetworkBase` |
 | `ScenarioTransitionView`, `BattlePhaseStoryView` | `BattlePhaseBlock` |
 | `SpellRecordView` | `SpellCardRecord` |
+| `BgmServiceLifetime`, `BgmAllocationServiceView`, `BgmAllocationManager50` | `BgmService` and `BgmStreamManager` |
 | `PaletteDataView`, `CBitmapSourceView`, `CsvReaderLifetimeView` | `PaletteData`, `BitmapSource`, `CsvContext` |
 | `DirectInput8View`, `DirectInputDevice8View` (and `*VtableView`) | `IDirectInput8`, `IDirectInputDevice8` (`*Vtbl`) |
 

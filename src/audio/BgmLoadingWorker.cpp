@@ -8,26 +8,12 @@
 #include "audio/BgmServiceLoad.cpp"
 #undef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 #undef TH105_BGM_SEPARATE_BUFFER_VOLUME
+#include "audio/BgmStreamRelease.cpp"
 #endif
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
     void *, unsigned long);
 
 namespace th105 {
-
-void BgmStreamManager::release(unsigned handle)
-{
-    EnterCriticalSection(&lock_34.critical_section_04);
-    __declspec(align(8)) ResourceHandleToken token;
-    memcpy(&token, &handle, sizeof(token));
-    unsigned short slot = token.slot_00;
-    if (generations[slot] == token.generation_02) {
-        generations[slot] = 0;
-        streams.at(slot)->~BgmStreamRuntime();
-        free.push_back(slot);
-    }
-    LeaveCriticalSection(&lock_34.critical_section_04);
-}
-
 
 void run_bgm_loading_worker()
 {

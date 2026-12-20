@@ -1336,7 +1336,7 @@ push_ui_selection_menu_facade,0x0043B0F0,function
 ProfileMenuBaseData_cleanup,0x00431390,function
 CInputManager_ctor,0x00409CF0,function
 push_ui_selection_menu,0x004406F0,function
-BgmPlaybackServiceView_allocate_handle,0x004036C0,function
+BgmService_allocate_handle,0x004036C0,function
 EventEffectState_dispatch_emitter_state,0x004695F0,function
 MenuCursorState_update,0x0041FA20,function
 AnimationObjectBase_ctor,0x00421FF0,function
@@ -1805,7 +1805,7 @@ WaveBufferHandleManager_ctor,0x00401E40,function
 DirectSoundHandleManager_ctor,0x00401F80,function
 BgmService_ctor,0x004032F0,function
 BgmService_dtor,0x004033C0,function
-BgmAllocationManager_ctor,0x00403ED0,function
+BgmStreamHandleManager_ctor,0x00403ED0,function
 BgmService_play,0x004036E0,function
 BgmStream_prepare,0x00402960,function
 RenderModeManager_initialize,0x00401430,function

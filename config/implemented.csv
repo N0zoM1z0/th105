@@ -1154,7 +1154,7 @@ push_ui_selection_menu_facade
 ProfileMenuBaseData_cleanup
 CInputManager_ctor
 push_ui_selection_menu
-BgmPlaybackServiceView_allocate_handle
+BgmService_allocate_handle
 EventEffectState_dispatch_emitter_state
 MenuCursorState_update
 AnimationObjectBase_ctor
@@ -1603,7 +1603,7 @@ WaveBufferHandleManager_ctor
 DirectSoundHandleManager_ctor
 BgmService_ctor
 BgmService_dtor
-BgmAllocationManager_ctor
+BgmStreamHandleManager_ctor
 BgmService_play
 BgmStream_prepare
 RenderModeManager_initialize
