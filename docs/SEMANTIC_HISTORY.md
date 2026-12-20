@@ -4745,3 +4745,19 @@ roster instantiations. The 106 corrected signatures are grounded in the
 source templates and the decorated VC8 symbols selected by accepted units.
 The ledger change leaves address mappings, conventions and compiler inputs
 unchanged.
+
+### Input and file readers name their receivers
+
+Eleven signature records now identify the input manager, input state table,
+DirectInput backend, or file-reader class. `0x00409F70` is the virtual
+`CInputManagerEx::update_player_input_counters_from_raw`, not a mask builder;
+`0x00407C40` and `0x0041B880` are const `FileSize` accessors in the reader
+vtables. The source and accepted VC8 symbols agree on the member types.
+
+The gamepad accessor at `0x0040D990` stays on its existing narrow vector
+layout. With the standalone VC8 profile, `&gamepad_states[index]` leaves an
+out-of-line checked subscript where the target has inline code. A manual
+size check followed by `_VEC_ITER_BASE(gamepad_states.begin())` adds a second
+invalid-parameter call from `begin()` and grows the function from 88 to 105
+bytes. Any replacement needs to preserve the single checked subscript and
+reload of the start pointer.

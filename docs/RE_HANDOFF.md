@@ -58,9 +58,10 @@ fighter's typed hand and names Mountain Vapor's hidden-card controls.
 Rotation, preparation, readiness, spending and the roster policies now
 use `Character::hand` directly. Its cost word is distinct from the
 CSV payload. The roster object-manager, pool and handle-manager signatures
-now name their template receivers. Next, review the remaining opaque and
-obsolete receivers in `config/functions.csv`, starting with input and file
-readers. The local `build/semantic/receiver-symbol-audit.tsv`, when present,
+now name their template receivers. Input and file-reader signatures also
+name their actual classes. Next, review the remaining opaque and obsolete
+receivers in `config/functions.csv`, starting with shared battle and UI
+lifetimes. The local `build/semantic/receiver-symbol-audit.tsv`, when present,
 is a pre-edit snapshot of candidate symbols. Cross-check each against the
 source and the accepted comparison before updating the signature.
 
@@ -79,6 +80,9 @@ Keep these exact boundaries unless new evidence changes the source shape:
   at `0x00461ED2`. Don't repeat the same trials without a new hypothesis.
 - **Collision:** the geometry uses real frame, bounds and shape types. A real
   `AttackObject` receiver still swaps the SIB operands at `0x0045C7C3`.
+- **Gamepad vector:** at `0x0040D990`, the checked subscript compiles as a
+  separate call; the checked `begin()` adds an extra guard. Keep the narrow
+  layout until a direct typed read matches the original inline check.
 - **Other open work:** weather ID 17 has a HUD group and first-hit boost gate
   but no observed gameplay producer. TU consolidation should be incremental;
   some split files preserve real COFF/CIL boundaries. In particular, keep the
