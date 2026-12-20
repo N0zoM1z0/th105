@@ -10,18 +10,8 @@
 
 class CDesignObjectBase;
 
-namespace th105 {
-
-
-// The primary IColor interface contributes its vptr. The native vector at +4
-// contains an allocator subobject before its three pointers at +8/+C/+10.
-// The loader passes this+4 to vector operations; all three lifetime bodies
-// retain complete canonical matches with the native container.
-typedef ::IColor DesignColorLifetimeView;
-
-} // namespace th105
-
-// The native RTTI names this class at global scope.
+// The native RTTI names this class at global scope. The IColor vptr precedes
+// the texture vector at +4; the loader passes that member to vector operations.
 class CDesignBase : public IColor {
 public:
     // Default construction and virtual destruction are both implicit.
@@ -59,8 +49,8 @@ public:
 namespace th105 {
 using ::CDesignBase;
 
-typedef char DesignColorLifetimeView_size_must_be_0x04[
-    sizeof(DesignColorLifetimeView) == 0x04 ? 1 : -1];
+typedef char DesignColorInterface_size_must_be_0x04[
+    sizeof(::IColor) == 0x04 ? 1 : -1];
 typedef char DesignHandleVector_size_must_be_0x10[
     sizeof(std::vector<DesignTextureHandle>) == 0x10 ? 1 : -1];
 typedef char DesignTextureHandle_size_must_be_0x04[

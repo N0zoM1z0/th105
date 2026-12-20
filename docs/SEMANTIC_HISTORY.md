@@ -5009,3 +5009,17 @@ code and 780 metadata bytes), and the shared destructor cleanup and
 adjustor thunks. Both native links passed. All 165 manager vtable slots
 and the affected call/jump edges agreed. Original and native emulation
 matched four spawn bindings and four manager update gates.
+
+### Only the live checked PAT deque layout remains
+
+Removed the unused PAT grow declaration and opaque deque stub, the unused
+Patchouli forward declaration, and the design alias of `IColor`. The live
+PAT loader view now names the VC8 block map, capacity, first element
+offset, and element count. It still rereads the head at the same points
+in the checked decrement; replacing it with stock `back()` changes the
+target load order.
+
+The PAT loader and 15 helpers matched, including 659 EH bytes. The
+Patchouli root matched its complete 55,610-byte switch envelope; the
+Design base and Select constructor matched their bodies and audited EH.
+The removed declarations have no remaining consumers.

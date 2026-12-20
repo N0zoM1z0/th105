@@ -25,38 +25,38 @@ typedef char PatActionOffsetAndOwnerFlags[
 // reads from the 0x65c deque after an append.
 struct PatGroupDequeReadView {
     unsigned unknown_00;
-    PatGroup **blocks;
-    unsigned map_size;
-    unsigned offset_0c;
-    unsigned count_10;
+    PatGroup **block_map;
+    unsigned map_capacity;
+    unsigned first_element_offset;
+    unsigned element_count;
 };
 
 typedef char PatGroupDequeReadView_layout[
     sizeof(PatGroupDequeReadView) == sizeof(std::deque<PatGroup>) &&
     sizeof(PatGroup) == 0x20 &&
-    offsetof(PatGroupDequeReadView, blocks) == 4 &&
-    offsetof(PatGroupDequeReadView, map_size) == 8 &&
-    offsetof(PatGroupDequeReadView, offset_0c) == 0x0c &&
-    offsetof(PatGroupDequeReadView, count_10) == 0x10 ? 1 : -1];
+    offsetof(PatGroupDequeReadView, block_map) == 4 &&
+    offsetof(PatGroupDequeReadView, map_capacity) == 8 &&
+    offsetof(PatGroupDequeReadView, first_element_offset) == 0x0c &&
+    offsetof(PatGroupDequeReadView, element_count) == 0x10 ? 1 : -1];
 
 static __forceinline PatGroup &checked_last_pat_group(const std::deque<PatGroup> &groups)
 {
     const PatGroupDequeReadView &q =
         reinterpret_cast<const PatGroupDequeReadView &>(groups);
-    unsigned offset = q.offset_0c;
-    const unsigned end = offset + q.count_10;
+    unsigned offset = q.first_element_offset;
+    const unsigned end = offset + q.element_count;
     if (offset > end)
         _invalid_parameter_noinfo();
     unsigned position = end - 1;
     // Use the same freshly read head for both bounds of the decrement.
-    offset = q.offset_0c;
-    if (position > offset + q.count_10 || position < offset)
+    offset = q.first_element_offset;
+    if (position > offset + q.element_count || position < offset)
         _invalid_parameter_noinfo();
-    if (position >= q.offset_0c + q.count_10)
+    if (position >= q.first_element_offset + q.element_count)
         _invalid_parameter_noinfo();
-    if (q.map_size <= position)
-        position -= q.map_size;
-    return *q.blocks[position];
+    if (q.map_capacity <= position)
+        position -= q.map_capacity;
+    return *q.block_map[position];
 }
 
 void Character::load_pat_data_and_palette_resources()

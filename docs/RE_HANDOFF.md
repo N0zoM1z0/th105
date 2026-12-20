@@ -85,10 +85,11 @@ reads prepared geometry through `AttackObject::attack_state`; body collision
 transforms the local box using the actual `AnimationObject`. The five
 roster control modes now read the real opponent's signed health. The
 object-manager ledger now distinguishes opponent replacement from parent
-links and spawn attribution from the manager's borrowed fighter. Next,
-remove unused PAT, Patchouli and design layout-view declarations, keeping
-the live checked PAT deque access. The collision preparation view still
-has the SIB constraint below.
+links and spawn attribution from the manager's borrowed fighter. Unused
+PAT, Patchouli, and design view declarations are gone; only the live
+checked PAT deque access remains in the loader. Next, trace the PAT frame
+bits used to select attack/hurt box geometry and the appended bounds.
+The collision preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 
