@@ -1,7 +1,7 @@
 #include <windows.h>
 #include "input/ReplayStorage.hpp"
 #include "ui/connect/ConnectConfigFile.hpp"
-#include "assets/PlainFileReader.hpp"
+#include "assets/FileReader.hpp"
 #include <string>
 #include <ctime>
 
@@ -54,8 +54,8 @@ int ReplayStorage::build_filename(char *out, const char *first, const char *seco
     int index = 0;
     for (;;) {
         wsprintfA(out, "%s%s", name.c_str(), suffix.c_str());
-        PlainFileReader file(out);
-        if (!file.handle) break;
+        CFileReader file(out);
+        if (!file.is_open()) break;
         wsprintfA(buffer, "_%d.rep", index);
         suffix = buffer;
         ++index;

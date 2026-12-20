@@ -1,4 +1,4 @@
-#include "assets/PlainFileReader.hpp"
+#include "assets/FileReader.hpp"
 #include "input/ReplayStorage.hpp"
 #include <string>
 
@@ -8,8 +8,8 @@ int ReplayStorage::read_header_code(const char *path)
 {
     std::string filename("");
     filename.append(path);
-    PlainFileReader file(filename.c_str());
-    if (file.handle == 0)
+    CFileReader file(filename.c_str());
+    if (!file.is_open())
         return -1;
     int code;
     file.read(&code, sizeof(code));

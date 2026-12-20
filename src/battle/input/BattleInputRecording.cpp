@@ -26,14 +26,6 @@ static StringAssignCallGate *string_gate(std::string *value)
 // 0x0043AA40, not an inlined literal.
 int __cdecl get_current_replay_header_code();
 
-// Read-only handle view for the concrete reader's open test. Construction,
-// reads and all normal/exception cleanup belong to the real CFileReader.
-struct CFileReaderAccess {
-    void *vtable;
-    FileHandle file;
-    FileSize bytes_read;
-};
-
 typedef char CFileReader_size_must_be_0x0c[
     sizeof(CFileReader) == 0x0c ? 1 : -1];
 
@@ -44,7 +36,7 @@ bool ReplayStorage::load(const char *path)
     std::string open_path("");
     open_path.append(path, std::strlen(path));
     CFileReader reader(open_path.c_str());
-    if (reinterpret_cast<CFileReaderAccess *>(&reader)->file == 0) {
+    if (!reader.is_open()) {
         string_gate(&filename)->assign("", 0u);
         return false;
     }

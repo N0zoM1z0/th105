@@ -3460,3 +3460,20 @@ now point at `CFileReader`. The rebuilt host read non-default port 10801
 from `config.dat`. It and the original client agreed on all 52,312 values
 across 1,006 common battle frames, then released the port. Evidence is under
 `build/semantic/config-reader/`.
+
+### Score and replay code share the concrete file reader
+
+The score loader (`0x0042F6F0`), replay filename check (`0x0042A560`) and
+replay header reader (`0x00429A30`) construct `CFileReader` directly. Replay
+load (`0x0042C5C0`) uses its open check instead of a layout cast. This removes
+both `PlainFileReader` and `CFileReaderAccess` without changing the on-disk
+formats or moving the reader's implementation.
+
+All four affected units passed. The complete out-of-line cleanup code and
+unwind data match as well: 117 bytes for score load, 215 for replay filename,
+92 for replay header read and 133 for replay load. Both native links and
+the audits passed. All 6,770 named bodies matched the previous build after
+address normalization; the three reader constructors now store the real
+`CFileReader` vtable. The Komachi vs. Alice replay matched the original
+on all 318,292 values across 6,121 frames. Evidence is under
+`build/semantic/reader-users/`.

@@ -69,10 +69,6 @@ compile log, and link log in `build/game-link/application/`. See
     `effect_member`/`pat_member` offsets, the spell parsers, the background
     constructors. `PatGroupDequeView`/`PatGroupDequeReadView` belong to the
     same PAT loader work.
-  - **File readers:** score load, replay header reading and replay filename
-    checks still use the `PlainFileReader` twin. Replay loading uses
-    `CFileReader` but casts to test whether it opened. The config-load fold
-    shows how to retain the real reader lifetime in a focused COFF unit.
   - `prepare_collision_geometry_from_frame` is still on its view (see its
     history entry). The two BGM stream views are separate folds.
   - Then the translation-unit merge (see the index's file layout note).
