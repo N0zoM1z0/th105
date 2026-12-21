@@ -309,9 +309,15 @@ counter from action-specific retirement. The Wine replay matched the
 interruption path; overpowering, resistance and the counter limit
 were checked in emulation. See `build/semantic/object-clash-result-*`.
 
-Next, trace the paired PAT frame flags that write result 3 at
-`0x0046C8A0`, checking the special-action and command-cancel consumers.
-Use [the semantic index](SEMANTIC_INDEX.md) and
+[Reversal contact](SEMANTIC_HISTORY.md#reversal-contact-is-not-a-normal-hit-confirm)
+now names result 3 and its paired PAT flags. The result reaches the
+fighter's reversal action without entering ordinary damage or cancel
+paths. Live PAT rows and emulated transitions agree. See
+`build/semantic/paired-pat-contact-*`.
+
+Next, close the graze and direct object damage result paths: trace
+which updates restore a spent hit and which use the damaged object's
+HP or the attacker's result. Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

@@ -1,7 +1,7 @@
 // Canonical exact JP1.06a 0x0064CD50 TenshiObject slot +0x28 action-state update root.
 // Evidence: docs/TENSHI_OBJECT_UPDATE_2026_10_25.md.
 
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "TenshiObjectUpdate.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"

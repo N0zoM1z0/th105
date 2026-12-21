@@ -53,7 +53,7 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
 
     fighter->hit_by_melee = static_cast<unsigned char>(
         ~(candidate->attack_state.prepared_frame->attack_flags >> PatProjectileBit) & 1);
-    if (try_frame_flag_pair_outcome(candidate, fighter)) {
+    if (try_reversal_contact(candidate, fighter)) {
         return;
     }
     if (try_graze_attack(candidate, fighter)) {

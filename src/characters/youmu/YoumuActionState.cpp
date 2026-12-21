@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -2754,7 +2755,7 @@ void Youmu::update_slot_28()
                 charge_card_gauge(30);
                 dispatch_character_wave_handle(0xAu);
             }
-            if ( attack_state.collision_result == 3 )
+            if ( attack_state.collision_result == th105::CollisionReversalContact )
             {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;

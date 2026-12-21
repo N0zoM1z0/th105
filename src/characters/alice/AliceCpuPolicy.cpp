@@ -1,4 +1,5 @@
 #include "AliceCpuPolicy.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/CpuInputPlan.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/spell/SpellRuntime.hpp"
@@ -12,7 +13,7 @@ using namespace th105;
 
 namespace th105 {
 #define RNG(n) static_cast<unsigned>(selector_random_roll(n))
-#define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
+#define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
 #define RANGE(a,b) (control_word_0>=(a) && control_word_0<=(b))
 #define PRESS_AND_BREAK(button,x,y) { (button)=2; input_horizontal=(x); input_vertical=(y); break; }
 #define AIM(limit) (-(int)(short)(int)atan2_degrees(attack_state.opponent->position_y-position_y, (float)facing*(attack_state.opponent->position_x-position_x)) >= (limit))
@@ -35,8 +36,8 @@ void Alice::update_cpu_action_policy()
     control_count=static_cast<short>(selector_random_roll(1000));
     if (attack_state.opponent->attack_state.health<=0) return;
 // Action-stage windows and sequence choices are specific to this target root.
-#define PREPARE200() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(200))
-#define PREPARE_TIMER() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) { control_word_0=static_cast<short>(selector_random_roll(100)); control_phase=static_cast<short>(selector_random_roll(30)); control_step=0; } if (static_cast<int>(attack_state.collision_result)==1) ++control_step; if (control_step<control_phase) break
+#define PREPARE200() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(200))
+#define PREPARE_TIMER() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && control_word_0==0) { control_word_0=static_cast<short>(selector_random_roll(100)); control_phase=static_cast<short>(selector_random_roll(30)); control_step=0; } if (static_cast<int>(attack_state.collision_result)==1) ++control_step; if (control_step<control_phase) break
 #define ALICE_SEQUENCE_SWITCH() switch (hand[0].record_id) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: if (h<540.0f) input_bc=2; break; case 205: input_bc=2; break; case 206: if (h>320.0f) input_bc=2; break; }
     switch (current_action) {
     case 200:

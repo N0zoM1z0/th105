@@ -1,6 +1,6 @@
 // Canonical exact JP1.06a 0x0058DB80 YukariObject slot +0x28 action-state update root.
 // Evidence: docs/YUKARI_OBJECT_UPDATE_2026_10_25.md.
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/yukari/YukariObjectUpdate.hpp"
 #include "battle/BattleCamera.hpp"
 #include <math.h>

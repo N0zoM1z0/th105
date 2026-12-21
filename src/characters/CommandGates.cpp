@@ -1,4 +1,5 @@
 #include "battle/animation/PatResourceContracts.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/CharacterEx.hpp"
@@ -139,7 +140,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         (window_value <= lookup_command_gate_value(208) ||
          bypass_window_gate != 0)) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(208);
@@ -156,7 +157,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         (window_value <= lookup_command_gate_value(209) ||
          bypass_window_gate != 0)) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(209);
@@ -173,7 +174,7 @@ unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
         (window_value <= lookup_command_gate_value(210) ||
          bypass_window_gate != 0)) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(210);
@@ -195,7 +196,7 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
         current_action != 204 &&
         window_value <= lookup_command_gate_value(200)) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(200);
@@ -211,7 +212,7 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
         (window_value <= lookup_command_gate_value(201) ||
          action_201_override != 0)) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(201);
@@ -244,7 +245,7 @@ unsigned char Character::try_air_dash_forward(
     }
 
     short const state = current_action;
-    if ((state <= 299 || attack_state.collision_result == 0 || attack_state.collision_result == 3) &&
+    if ((state <= 299 || attack_state.collision_result == 0 || attack_state.collision_result == th105::CollisionReversalContact) &&
         state >= 300) {
         return 0;
     }
@@ -278,7 +279,7 @@ unsigned char Character::try_air_dash_back(
     }
 
     short const state = current_action;
-    if ((state <= 299 || attack_state.collision_result == 0 || attack_state.collision_result == 3) &&
+    if ((state <= 299 || attack_state.collision_result == 0 || attack_state.collision_result == th105::CollisionReversalContact) &&
         state >= 300) {
         return 0;
     }
@@ -300,7 +301,7 @@ unsigned char CharacterEx::try_start_flight(
         (!(velocity_y <= 0.0f) && !(position_y > 100.0)) ||
         (window_value > lookup_command_gate_value(FighterFlight) &&
          bypass_window_gate == 0) ||
-        ((current_action <= 299 || attack_state.collision_result == 0 || attack_state.collision_result == 3) &&
+        ((current_action <= 299 || attack_state.collision_result == 0 || attack_state.collision_result == th105::CollisionReversalContact) &&
          current_action >= 300)) {
         return 0;
     }
@@ -361,7 +362,7 @@ unsigned char Character::try_use_skill_or_system_card(
         (&hand[0])->record_id >= SKILL_CARD_FIRST_ID &&
         (&hand[0])->record_id <= SKILL_CARD_LAST_ID) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(FIGHTER_USE_SKILL_CARD);
@@ -374,7 +375,7 @@ unsigned char Character::try_use_skill_or_system_card(
     if (window_value <= found->command_gate_or_clash_value &&
         (&hand[0])->record_id == SYSTEM_CARD_WEATHER) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(FIGHTER_USE_WEATHER_CARD);
@@ -387,7 +388,7 @@ unsigned char Character::try_use_skill_or_system_card(
     if (window_value <= found->command_gate_or_clash_value &&
         (&hand[0])->record_id == SYSTEM_CARD_SPIRITUAL_STRIKE) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(FIGHTER_USE_SPIRITUAL_STRIKE_CARD);
@@ -398,7 +399,7 @@ unsigned char Character::try_use_skill_or_system_card(
     if (window_value <= lookup_command_gate_value(FIGHTER_USE_GUARD_REVERSAL_CARD) &&
         (&hand[0])->record_id == SYSTEM_CARD_GUARD_REVERSAL) {
         if (current_action >= FighterGuardOrRecoveryFirst && current_action <= FighterGroundGuardLast &&
-            ((current_action > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+            ((current_action > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
                 current_action < 300)) {
             reset_input_history(this);
             set_action(FIGHTER_USE_GUARD_REVERSAL_CARD);
@@ -409,7 +410,7 @@ unsigned char Character::try_use_skill_or_system_card(
     if (window_value <= lookup_command_gate_value(FIGHTER_USE_GAUGE_CARD) &&
         (&hand[0])->record_id == SYSTEM_CARD_GAUGE) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(FIGHTER_USE_GAUGE_CARD);
@@ -420,7 +421,7 @@ unsigned char Character::try_use_skill_or_system_card(
     if (window_value <= lookup_command_gate_value(FIGHTER_USE_HEALING_CARD) &&
         (&hand[0])->record_id == SYSTEM_CARD_HEALING) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(FIGHTER_USE_HEALING_CARD);
@@ -431,7 +432,7 @@ unsigned char Character::try_use_skill_or_system_card(
     if (window_value <= lookup_command_gate_value(FIGHTER_USE_SPIRIT_REPAIR_CARD) &&
         (&hand[0])->record_id == SYSTEM_CARD_SPIRIT_REPAIR) {
         short const state = current_action;
-        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
+        if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
             set_action(FIGHTER_USE_SPIRIT_REPAIR_CARD);

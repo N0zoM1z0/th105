@@ -1,5 +1,5 @@
 // Complete JP1.06a SuikaObject update candidate, 005b0460.
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/suika/SuikaObjectUpdate.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterObjectPools.hpp"

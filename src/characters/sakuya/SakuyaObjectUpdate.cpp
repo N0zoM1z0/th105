@@ -1,4 +1,4 @@
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterObjectPools.hpp"
 // Manual source hypothesis for JP1.06a SakuyaObject slot28, 4E0D30.
 #include "SakuyaObjectUpdate.hpp"

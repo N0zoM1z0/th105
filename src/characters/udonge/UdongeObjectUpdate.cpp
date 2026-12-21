@@ -1,5 +1,5 @@
 // JP1.06a UdongeObject primary-vtable +0x28 action-state update (0x005D46C0).
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 #include "characters/udonge/UdongeObjectUpdate.hpp"

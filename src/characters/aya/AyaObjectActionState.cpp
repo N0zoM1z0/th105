@@ -1,4 +1,4 @@
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "AyaObject.hpp"
 #include "Aya.hpp"
 #include "engine/BattleMath.hpp"

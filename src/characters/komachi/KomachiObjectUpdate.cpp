@@ -1,4 +1,4 @@
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/komachi/KomachiObjectUpdate.hpp"
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"

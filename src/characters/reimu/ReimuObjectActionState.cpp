@@ -1,4 +1,4 @@
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)

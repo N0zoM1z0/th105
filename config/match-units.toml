@@ -513,7 +513,7 @@ notes = "TH105 1.06a cross-version exact frame-flag outcome helper with current 
 
 [[units.cross-v106a-hit-detection.functions]]
 address = "0x0046C8A0"
-symbol_base = "try_frame_flag_pair_outcome"
+symbol_base = "try_reversal_contact"
 rel32_targets = ["CBattleManagerBase_reset_collision_extents=0x0046B6C0"]
 
 [units.cross-v106a-object-responses]
@@ -2115,7 +2115,7 @@ rel32_targets = [
   "?has_expired_air_hitstun@th105@@YIHPAVCharacter@1@@Z=0x0045E390",
   "?test_attack_against_primary_box@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046B940",
   "?test_attack_against_hurt_boxes@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
-  "?try_frame_flag_pair_outcome@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C8A0",
+  "?try_reversal_contact@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C8A0",
   "?try_graze_attack@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C7F0",
   "?resolve_guard@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D830",
   "?resolve_general_attack_hit@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z=0x0046BF80",

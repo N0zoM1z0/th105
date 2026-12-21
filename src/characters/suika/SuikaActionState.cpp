@@ -1,4 +1,5 @@
 #include "characters/suika/SuikaActionState.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
@@ -781,7 +782,7 @@ case 418:
     if(sequence_index==2 && sequence_time%15==0)dispatch_indexed_event_member(28);
     if(sequence_index<5){
         velocity_y-=acceleration_y;
-        if((sequence_index==1 || sequence_index==2) && attack_state.collision_result!=0 && attack_state.collision_result!=3){select_sequence(3);velocity_x=-3.0f;velocity_y=13.0f;acceleration_y=0.75f;attack_state.collision_result=1;return;}
+        if((sequence_index==1 || sequence_index==2) && attack_state.collision_result!=0 && attack_state.collision_result!=th105::CollisionReversalContact){select_sequence(3);velocity_x=-3.0f;velocity_y=13.0f;acceleration_y=0.75f;attack_state.collision_result=1;return;}
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){velocity_y=0.0f;acceleration_y=0.0f;position_y=stage_surface_height_at_x(this);select_sequence(5);return;}
     }
     if(sequence_index==5){

@@ -1,6 +1,6 @@
 // Canonical exact JP1.06a 0x00632C30 IkuObject slot +0x28 action-state update root.
 // Evidence: docs/IKU_OBJECT_UPDATE_2026_10_25.md.
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/iku/IkuObjectUpdate.hpp"
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"

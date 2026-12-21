@@ -47,7 +47,7 @@ test_and_accumulate_float_aabb_overlap,0x0046B740,function
 test_descriptor_point_inside,0x0046B8B0,function
 consume_spirit,0x0046BF30,function
 try_graze_attack,0x0046C7F0,function
-try_frame_flag_pair_outcome,0x0046C8A0,function
+try_reversal_contact,0x0046C8A0,function
 try_reflect_object,0x0046C9E0,function
 battle_publish_fighter_terminal_effect,0x00470D00,function
 BattleController_dispatch_battle_state_frame,0x00471340,function

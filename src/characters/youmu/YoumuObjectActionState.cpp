@@ -1,6 +1,6 @@
 // JP1.06a 53CEA0: complete compiling hypothesis; not selected or exact.
 // See docs/YOUMU_OBJECT_UPDATE_2026_10_25.md for reviewed facts and open questions.
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/youmu/YoumuObjectActionState.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"

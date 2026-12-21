@@ -1,5 +1,5 @@
 // JP1.06a 0x004BBE00; see exact-first-marisa-object-update.
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/marisa/MarisaObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"

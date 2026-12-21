@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
@@ -1758,7 +1759,7 @@ namespace th105 {
                     p[2]=static_cast<float>(mt19937_next_u32()&3u);
                     spawn_offset(810,-95,100.0,p,3);
                 }
-                if(attack_state.collision_result!=0 && attack_state.collision_result!=1 && attack_state.collision_result!=3){
+                if(attack_state.collision_result!=0 && attack_state.collision_result!=1 && attack_state.collision_result!=th105::CollisionReversalContact){
                     next_sequence_block();
                     velocity_x=-5.0f;
                     velocity_y=10.0f;

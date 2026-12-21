@@ -1,6 +1,6 @@
 // JP1.06a 0x0056F700; see exact-first-yuyuko-object-update.
 // Evidence: docs/YUYUKO_OBJECT_UPDATE_2026_10_25.md.
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/yuyuko/YuyukoObjectUpdate.hpp"
 #include "battle/BattleCamera.hpp"
 #include "characters/RosterObjectPools.hpp"

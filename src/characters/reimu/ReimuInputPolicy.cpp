@@ -1,4 +1,5 @@
 #include "characters/reimu/ReimuInputPolicy.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/Collision.hpp"
@@ -14,7 +15,7 @@ namespace th105 {
 #define C(offset) FIELD(signed char, offset)
 #define F(offset) FIELD(float, offset)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
-#define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != 3) || current_action < 300)
+#define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || current_action < 300)
 #define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= 500 && current_action <= 599 && (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
@@ -157,7 +158,7 @@ void Reimu::dispatch_input()
                 if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
             }
-            if (current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != 3) {
+            if (current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) {
                 if (current_action == 321) ACTION(322);
                 if (current_action == 320) ACTION(321);
                 if (current_action == 300) ACTION(320);

@@ -72,7 +72,7 @@ struct CBattleManagerBase : ::Environment {
         const struct ShapeWords *first_descriptor,
         const LocalAabb *second,
         const struct ShapeWords *second_descriptor);
-    bool try_frame_flag_pair_outcome(
+    bool try_reversal_contact(
         ::AttackObject *candidate,
         Character *fighter);
     bool try_graze_attack(

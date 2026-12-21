@@ -1,34 +1,35 @@
 #include "Collision.hpp"
+#include "CollisionResults.hpp"
 
 namespace th105 {
 
-bool CBattleManagerBase::try_frame_flag_pair_outcome(
+bool CBattleManagerBase::try_reversal_contact(
     ::AttackObject *candidate,
     Character *fighter)
 {
     const unsigned candidate_flags = candidate->attack_state.prepared_frame->attack_flags;
 
-    if ((candidate_flags & 0x2000) &&
-        (fighter->attack_state.collision_frame->state_flags & 0x8000)) {
+    if ((candidate_flags & PatReversalContactA) &&
+        (fighter->attack_state.collision_frame->state_flags & PatReversalWindowA)) {
         goto matched;
     }
-    if ((candidate_flags & 0x4000) &&
-        (fighter->attack_state.collision_frame->state_flags & 0x10000)) {
+    if ((candidate_flags & PatReversalContactB) &&
+        (fighter->attack_state.collision_frame->state_flags & PatReversalWindowB)) {
         goto matched;
     }
-    if ((candidate_flags & 0x8000) &&
-        (fighter->attack_state.collision_frame->state_flags & 0x20000)) {
+    if ((candidate_flags & PatReversalContactC) &&
+        (fighter->attack_state.collision_frame->state_flags & PatReversalWindowC)) {
         goto matched;
     }
-    if ((candidate_flags & 0x10000) &&
-        (fighter->attack_state.collision_frame->state_flags & 0x40000)) {
+    if ((candidate_flags & PatReversalContactProjectile) &&
+        (fighter->attack_state.collision_frame->state_flags & PatReversalWindowProjectile)) {
         goto matched;
     }
     return false;
 
 matched:
-    candidate->attack_state.collision_result = 3;
-    fighter->attack_state.collision_result = 3;
+    candidate->attack_state.collision_result = CollisionReversalContact;
+    fighter->attack_state.collision_result = CollisionReversalContact;
     reset_collision_extents();
     return true;
 }

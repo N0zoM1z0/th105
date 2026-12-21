@@ -1,4 +1,5 @@
 #include "engine/AngleAtan2.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/CpuInputPlan.hpp"
 #include "characters/FighterCommandBits.hpp"
 
@@ -17,7 +18,7 @@ unsigned int __cdecl mt19937_next_u32();
 int __cdecl selector_random_roll(int limit);
 
 #define RNG(n) static_cast<unsigned>(selector_random_roll(n))
-#define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
+#define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
 #define RANGE(a,b) (control_word_0>=(a) && control_word_0<=(b))
 #define PRESS_AND_BREAK(button,x,y) { (button)=2; input_horizontal=(x); input_vertical=(y); break; }
 #define AIM(limit) (-(int)(short)(int)atan2_degrees(attack_state.opponent->position_y-position_y, (float)facing*(attack_state.opponent->position_x-position_x)) >= (limit))

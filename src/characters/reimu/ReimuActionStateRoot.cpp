@@ -1,4 +1,5 @@
 #include "ReimuActionStateStaging.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -7389,7 +7390,7 @@ reimu_action416_gravity:
         switch (sequence_index) {
         case 0:
             resolve_stage_surface_landing_transition();
-            if (attack_state.collision_result == 3) {
+            if (attack_state.collision_result == th105::CollisionReversalContact) {
                 attack_state.collision_result = 0;
                 next_sequence_block();
                 dispatch_character_wave_handle(18);

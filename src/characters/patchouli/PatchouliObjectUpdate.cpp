@@ -1,5 +1,5 @@
 // JP1.06a 0x00520890; see exact-first-patchouli-object-update.
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/patchouli/PatchouliObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"

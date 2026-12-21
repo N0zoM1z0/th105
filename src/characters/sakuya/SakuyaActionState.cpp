@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
@@ -3035,7 +3036,7 @@ namespace th105 {
             {
                 resolve_stage_surface_landing_transition();
                 attack_state.skill_index=7;
-                if(!sequence_index&&attack_state.collision_result==3) {
+                if(!sequence_index&&attack_state.collision_result==th105::CollisionReversalContact) {
                     float request[3]= {
                         0.0f,20.0f,2.0f
                     };
@@ -3077,7 +3078,7 @@ namespace th105 {
             {
                 resolve_stage_surface_landing_transition();
                 attack_state.skill_index=7;
-                if(!sequence_index&&attack_state.collision_result==3) {
+                if(!sequence_index&&attack_state.collision_result==th105::CollisionReversalContact) {
                     float request[3]= {
                         0.0f,20.0f,2.0f
                     };

@@ -7872,3 +7872,33 @@ counter decisions and the three results at Marisa's action-800 entry.
 The Reimu–Marisa Wine replay agreed on 1,319 common frames, including
 43 with result 4 on action 800; results 5 and 8 and the counter limit
 were covered by emulation. See `build/semantic/object-clash-result-*`.
+
+### Reversal contact is not a normal hit confirm
+
+`try_reversal_contact` (`0x0046C8A0`) pairs the attack's prepared flag
+at `PatRecord88+0x50` with the defender's live frame state at `+0x4C`.
+The pairs are `0x2000/0x8000`, `0x4000/0x10000`, `0x8000/0x20000`,
+and `0x10000/0x40000`. The first three have neutral A/B/C names;
+the fourth marks the projectile contact channel in the sampled PATs.
+That contact tag is distinct from `PatProjectile`, which the resolver
+uses for immunity. After a valid overlap and the immunity checks,
+a matching pair writes result 3 to both objects and clears the overlap
+extents before the graze, guard, or damage paths. It spends no hit and
+sets no hit stop.
+
+Loaded Reimu action 550, sequence 0 frame 3, enables all four windows.
+Youmu 530/531 and Sakuya 565/566 open A/B/C only. In the action roots,
+Reimu clears result 3 and advances; Youmu also restores a hit; Sakuya
+spawns object 818 and requests 60 frames of time stop. Ordinary
+attack-confirm cancels exclude result 3, and CPU preparation does not
+roll a new cancel decision from it.
+
+Two scoped replays matched 64 functions in 52 units, including the
+reversal roots' full switch payloads and the input/CPU consumers. The
+fighter and effect PAT loader unwind regions matched. The native relink
+retained all 6,796 normalized bodies and identical PE sections. Both
+images agreed in emulation on all 16 individual flag pairs, seven
+resolver routes, six reversal-entry decisions and four dash-cancel
+checks. The loaded Reimu–Marisa PAT rows matched in Wine; the replay
+was a data check, not a live reversal. See
+`build/semantic/paired-pat-contact-*`.

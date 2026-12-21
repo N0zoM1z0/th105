@@ -1,6 +1,6 @@
 // JP1.06a 0x00557690: RemiliaObject_update_action_state (slot +0x28).
 // See docs/REMILIA_OBJECT_UPDATE_2026_10_25.md.
-#include "battle/collision/ObjectClashResults.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/remilia/RemiliaObjectActionState.hpp"
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
