@@ -7075,3 +7075,33 @@ sign changes, all eight button bits, and packing sampled counters. In the
 Wine replay, 38,006 sampled values matched across 613 common frames; the
 linked side's injected and resolved words agreed and stayed within ten
 bits. See `build/semantic/logical-input-word-*`.
+
+### Keyboard modifiers and the menu's contributing device are separate
+
+`InputStateTableStorage::update_input_state_table` (`0x0040A550`) ages
+only the tracked scan-code counters. Each of the three bytes at +0x410
+through +0x412 combines the left and right DirectInput scan codes for
+Shift, Alt, or Ctrl. `is_initial_press` (`0x0040A660`) requires a counter of
+exactly one and checks only the modifiers the caller requests. Extra held
+modifiers do not block an otherwise valid press. The raw key table and
+its three modifier bytes do not select a device.
+
+`CInputManagerCluster` (`0x0040A0F0`) borrows keyboard and gamepad sources.
+It clears the merged counters each update and selects each axis by
+absolute magnitude and each button by unsigned hold count. A tie keeps
+that component's previous winner. The signed byte at +0x74 records the
+last source to replace any component, not a single device responsible
+for the whole merged input. If no source contributes, the byte is left
+unchanged. Menu input binding and the profile key editor read that ID.
+
+Five affected units matched ten functions, including the linked key
+table updater and registration. The linked comparison retained the
+checked-vector error-tail contract. The scoped native link matched all
+6,796 normalized bodies. Emulation matched 81 observations of modifier
+pairs, key ages and mixed input sources; the predicate is inlined in the
+production link, so its direct probe used the exact COFF member. Wine
+confirmed Shift with a held and released F1, independent Alt and Ctrl,
+and Down contributing through the keyboard. Releasing Down cleared the
+counter but kept the keyboard's source ID. Mixed devices were checked in
+emulation, not with a physical controller. See
+`build/semantic/menu-input-provenance-*`.

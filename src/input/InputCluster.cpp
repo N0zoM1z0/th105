@@ -5,7 +5,7 @@
 
 signed char CInputManagerCluster::get_active_source() const
 {
-    return active_source;
+    return contributing_source_id;
 }
 
 namespace th105 {
@@ -20,9 +20,9 @@ void InputStateTableStorage::reset_input_state_table()
 {
     std::memset(key_counters, 0, sizeof(key_counters));
     clear_input_key_list_storage(&tracked_keys);
-    modifier_states[0] = 0;
-    modifier_states[1] = 0;
-    modifier_states[2] = 0;
+    shift_down = 0;
+    alt_down = 0;
+    control_down = 0;
 }
 
 void InputStateTableStorage::set_input_state_table_entry(unsigned char key, bool state)
@@ -32,17 +32,17 @@ void InputStateTableStorage::set_input_state_table_entry(unsigned char key, bool
 
 bool InputStateTableStorage::is_initial_press(
     unsigned char key,
-    bool require_modifier_0,
-    bool require_modifier_1,
-    bool require_modifier_2) const
+    bool require_shift,
+    bool require_alt,
+    bool require_control) const
 {
     if (key_counters[key] != 1)
         return false;
-    if (require_modifier_0 && !modifier_states[0])
+    if (require_shift && !shift_down)
         return false;
-    if (require_modifier_1 && !modifier_states[1])
+    if (require_alt && !alt_down)
         return false;
-    if (require_modifier_2 && !modifier_states[2])
+    if (require_control && !control_down)
         return false;
     return true;
 }

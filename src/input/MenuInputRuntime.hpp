@@ -12,8 +12,8 @@ extern CInputManagerCluster g_combined_menu_input;
 extern CInputManager *g_selected_inputs[2];
 extern signed char g_selected_input_sources[2];
 
-bool __cdecl is_menu_initial_press(unsigned char key, bool require_modifier_0,
-                                  bool require_modifier_1, bool require_modifier_2);
+bool __cdecl is_menu_initial_press(unsigned char key, bool require_shift,
+                                  bool require_alt, bool require_control);
 void __cdecl set_menu_input_state(unsigned char index, bool state);
 
 } // namespace th105

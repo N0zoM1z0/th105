@@ -159,9 +159,13 @@ now distinguish the local Start and eighth-button slots from the replay
 menu-key bits. Injection still prefers Left and Up and uses the native
 byte and word loads. See `build/semantic/logical-input-word-*`.
 
-Next, trace `InputStateTableStorage`'s tracked scan-code counters and
-Shift/Alt/Ctrl gates. Keep that keyboard state separate from the merged
-menu device selection in `CInputManagerCluster`. Use the
+[Menu input provenance](SEMANTIC_HISTORY.md#keyboard-modifiers-and-the-menus-contributing-device-are-separate)
+now separates the keyboard's Shift/Alt/Ctrl gates from the contributor ID
+of the merged device counters. See `build/semantic/menu-input-provenance-*`.
+
+Next, reconcile `SceneBootstrapBindings` with `InputBindings` across
+startup and profile selection. Check the `assign_profile` receiver and
+which source IDs select keyboard, a gamepad, or a disabled record. Use the
 [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.

@@ -2,6 +2,18 @@
 
 namespace th105 {
 
+namespace {
+enum DirectInputModifierScanCode {
+    ScanLeftShift = 0x2a,
+    ScanRightShift = 0x36,
+    ScanLeftAlt = 0x38,
+    ScanRightAlt = 0xb8,
+    ScanLeftControl = 0x1d,
+    ScanRightControl = 0x9d
+};
+const unsigned char KeyboardDownBit = 0x80;
+} // namespace
+
 void InputStateTableStorage::update_input_state_table()
 {
     const unsigned char *raw_keyboard_state =
@@ -9,33 +21,33 @@ void InputStateTableStorage::update_input_state_table()
 
     for (unsigned i = 0; i < tracked_keys.size(); i++) {
         unsigned char key = tracked_keys.at(i);
-        if (raw_keyboard_state[key] & 0x80)
+        if (raw_keyboard_state[key] & KeyboardDownBit)
             key_counters[key]++;
         else
             key_counters[key] = 0;
     }
 
     int modifier_down;
-    if (!(raw_keyboard_state[0x2a] & 0x80) &&
-        !(raw_keyboard_state[0x36] & 0x80))
+    if (!(raw_keyboard_state[ScanLeftShift] & KeyboardDownBit) &&
+        !(raw_keyboard_state[ScanRightShift] & KeyboardDownBit))
         modifier_down = 0;
     else
         modifier_down = 1;
-    modifier_states[0] = static_cast<unsigned char>(modifier_down);
+    shift_down = static_cast<unsigned char>(modifier_down);
 
-    if (!(raw_keyboard_state[0x38] & 0x80) &&
-        !(raw_keyboard_state[0xb8] & 0x80))
+    if (!(raw_keyboard_state[ScanLeftAlt] & KeyboardDownBit) &&
+        !(raw_keyboard_state[ScanRightAlt] & KeyboardDownBit))
         modifier_down = 0;
     else
         modifier_down = 1;
-    modifier_states[1] = static_cast<unsigned char>(modifier_down);
+    alt_down = static_cast<unsigned char>(modifier_down);
 
-    if (!(raw_keyboard_state[0x1d] & 0x80) &&
-        !(raw_keyboard_state[0x9d] & 0x80))
+    if (!(raw_keyboard_state[ScanLeftControl] & KeyboardDownBit) &&
+        !(raw_keyboard_state[ScanRightControl] & KeyboardDownBit))
         modifier_down = 0;
     else
         modifier_down = 1;
-    modifier_states[2] = static_cast<unsigned char>(modifier_down);
+    control_down = static_cast<unsigned char>(modifier_down);
 }
 
 void InputStateTableStorage::add_tracked_key(unsigned char key)
