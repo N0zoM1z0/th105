@@ -12553,6 +12553,7 @@ notes = "Current BattleObjectManager background request factory. The real +0x28 
 [[units.cross-v106a-battle-object-dispatch.functions]]
 address = "0x00467380"
 symbol_base = "?dispatch_request@BattleObjectManager@th105@@QAEXIM@Z"
+switch_payload = { size = 1064, sha256 = "f6c09c3cd8b559636a0e804e9f52c07804376ffa1c40e4f1653f6820189226df", table_offset = 988, table_entries = 19, jump_offset = 51, alignment_hex = "8bff" }
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
   "??3@YAXPAX@Z=0x006898EA",
@@ -33202,6 +33203,7 @@ notes = "Exact 407/407 callable bytes (424/424 full payload including 1-byte ali
 [[units.exact-first-background-set-transition.functions]]
 address = "0x004654F0"
 symbol_base = "?set_transition@BackgroundBase@th105@@QAEXHM@Z"
+switch_payload = { size = 424, sha256 = "014155cdc5f3a3d5aaf06dfa60aca492d5ca3db713dcc0f806d8b5e7a09968f6", table_offset = 408, table_entries = 4, jump_offset = 21, alignment_hex = "90" }
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 dir32_targets = ["__real@406fe00000000000=__real@406fe00000000000"]
 

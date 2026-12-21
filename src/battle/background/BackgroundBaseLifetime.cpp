@@ -4,17 +4,17 @@
 namespace th105 {
 
 BackgroundBase::BackgroundBase()
-    : handles_a(), sprites_a(), handles_b(), sprites_b()
+    : tile_texture_handles(), tile_sprites(), detail_texture_handles(), detail_sprites()
 {
-    value_44 = value_48 = value_4c = value_50 = value_54 = value_58 = 0.0f;
+    draw_offset_x = draw_offset_y = fade_alpha = rgb_adjust_red = rgb_adjust_green = rgb_adjust_blue = 0.0f;
 }
 
 BackgroundBase::~BackgroundBase()
 {
-    for (unsigned i = 0; i < handles_b.size(); ++i)
-        g_title_resource_manager.release_title_resource_handle(handles_b[i].value);
-    for (unsigned i = 0; i < handles_a.size(); ++i)
-        g_title_resource_manager.release_title_resource_handle(handles_a[i].value);
+    for (unsigned i = 0; i < detail_texture_handles.size(); ++i)
+        g_title_resource_manager.release_title_resource_handle(detail_texture_handles[i].value);
+    for (unsigned i = 0; i < tile_texture_handles.size(); ++i)
+        g_title_resource_manager.release_title_resource_handle(tile_texture_handles[i].value);
 }
 
 } // namespace th105

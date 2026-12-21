@@ -3,10 +3,10 @@
 
 namespace th105 {
 
-void BattleObjectManager::dispatch_request(unsigned kind, float value)
+void BattleObjectManager::dispatch_request(unsigned background_id, float fade_in_delta)
 {
     BackgroundBase *created;
-    switch (kind) {
+    switch (background_id) {
     case 0:  created = new BGCommon(0, 0); break;
     case 1:  created = new BGCommon(1, 0); break;
     case 2:  created = new BG02(); break;
@@ -27,16 +27,16 @@ void BattleObjectManager::dispatch_request(unsigned kind, float value)
     }
 
     if (!renderers.empty()) {
-        if (value != 0.0f)
-            created->set_transition(0, value);
+        if (fade_in_delta != 0.0f)
+            created->set_transition(BackgroundBase::FADE_IN, fade_in_delta);
         else
-            created->set_transition(1, 0.0f);
+            created->set_transition(BackgroundBase::FADE_OPAQUE, 0.0f);
 
         for (std::list<BackgroundBase *>::iterator it = renderers.begin();
              it != renderers.end(); ++it)
-            (*it)->set_transition(2, -0.01f);
+            (*it)->set_transition(BackgroundBase::FADE_OUT, -0.01f);
     } else {
-        created->set_transition(1, 0.0f);
+        created->set_transition(BackgroundBase::FADE_OPAQUE, 0.0f);
     }
 
     renderers.push_back(created);

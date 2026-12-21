@@ -2,39 +2,39 @@
 
 namespace th105 {
 
-void BackgroundBase::set_transition(int state, float value)
+void BackgroundBase::set_transition(int state, float alpha_delta)
 {
-    transition_state = state;
+    fade_state = state;
     switch (state) {
-    case 0:
-        transition_value = value;
+    case FADE_IN:
+        fade_alpha_delta = alpha_delta;
         break;
-    case 1:
-        value_4c = 1.0f;
+    case FADE_OPAQUE:
+        fade_alpha = 1.0f;
         break;
-    case 2:
-        transition_value = value;
+    case FADE_OUT:
+        fade_alpha_delta = alpha_delta;
         break;
-    case 3:
-        value_4c = 0.0f;
+    case FADE_TRANSPARENT:
+        fade_alpha = 0.0f;
         break;
     }
 
     {
         unsigned i = 0;
-        unsigned count = sprites_b.size();
+        unsigned count = detail_sprites.size();
         for (; i < count; ++i) {
-            unsigned alpha = static_cast<int>(value_4c * 255.0);
-            sprites_b[i].set_color((alpha << 24) | 0x00ffffffu);
+            unsigned alpha = static_cast<int>(fade_alpha * 255.0);
+            detail_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
         }
     }
 
     {
         unsigned i = 0;
-        unsigned count = sprites_a.size();
+        unsigned count = tile_sprites.size();
         for (; i < count; ++i) {
-            unsigned alpha = static_cast<int>(value_4c * 255.0);
-            sprites_a[i].set_color((alpha << 24) | 0x00ffffffu);
+            unsigned alpha = static_cast<int>(fade_alpha * 255.0);
+            tile_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
         }
     }
 }
@@ -43,51 +43,51 @@ void BackgroundBase::step_transition()
 {
     unsigned count;
     unsigned i;
-    switch (transition_state) {
-    case 0:
+    switch (fade_state) {
+    case FADE_IN:
         i = 0;
-        value_4c += transition_value;
-        if (value_4c >= 1.0f) {
-            value_4c = 1.0f;
-            transition_state = 1;
+        fade_alpha += fade_alpha_delta;
+        if (fade_alpha >= 1.0f) {
+            fade_alpha = 1.0f;
+            fade_state = FADE_OPAQUE;
         }
         {
-            count = sprites_b.size();
+            count = detail_sprites.size();
             for (; i < count; ++i) {
-                unsigned alpha = static_cast<int>(value_4c * 255.0);
-                sprites_b[i].set_color((alpha << 24) | 0x00ffffffu);
+                unsigned alpha = static_cast<int>(fade_alpha * 255.0);
+                detail_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
             }
         }
         i = 0;
         {
-            count = sprites_a.size();
+            count = tile_sprites.size();
             for (; i < count; ++i) {
-                unsigned alpha = static_cast<int>(value_4c * 255.0);
-                sprites_a[i].set_color((alpha << 24) | 0x00ffffffu);
+                unsigned alpha = static_cast<int>(fade_alpha * 255.0);
+                tile_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
             }
         }
         break;
 
-    case 2:
+    case FADE_OUT:
         i = 0;
-        value_4c += transition_value;
-        if (value_4c <= 0.0f) {
-            value_4c = 0.0f;
-            transition_state = 3;
+        fade_alpha += fade_alpha_delta;
+        if (fade_alpha <= 0.0f) {
+            fade_alpha = 0.0f;
+            fade_state = FADE_TRANSPARENT;
         }
         {
-            count = sprites_b.size();
+            count = detail_sprites.size();
             for (; i < count; ++i) {
-                unsigned alpha = static_cast<int>(value_4c * 255.0);
-                sprites_b[i].set_color((alpha << 24) | 0x00ffffffu);
+                unsigned alpha = static_cast<int>(fade_alpha * 255.0);
+                detail_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
             }
         }
         i = 0;
         {
-            count = sprites_a.size();
+            count = tile_sprites.size();
             for (; i < count; ++i) {
-                unsigned alpha = static_cast<int>(value_4c * 255.0);
-                sprites_a[i].set_color((alpha << 24) | 0x00ffffffu);
+                unsigned alpha = static_cast<int>(fade_alpha * 255.0);
+                tile_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
             }
         }
         break;

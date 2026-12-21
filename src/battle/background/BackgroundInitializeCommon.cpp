@@ -6,16 +6,16 @@ namespace th105 {
 void BackgroundBase::initialize_common(int background_id, int variant)
 {
     char path[260];
-    handles_a.assign(30, 0);
-    sprites_a.assign(30, CEffectSprite());
+    tile_texture_handles.assign(30, 0);
+    tile_sprites.assign(30, CEffectSprite());
     for (int i = 0; i < 30; ++i) {
         const int col = (i % 6) * 256;
         const int row = (i / 6) * 256;
         wsprintfA(path, "data/background/BG%02d/0000_%02d.bmp", background_id, i);
-        handles_a[i] = g_title_resource_manager.load_texture(path, 0, 0);
-        if (handles_a[i].value != 0) {
-            sprites_a[i].set_texture_options(
-                    handles_a[i].value, 0, 0, 256, 256,
+        tile_texture_handles[i] = g_title_resource_manager.load_texture(path, 0, 0);
+        if (tile_texture_handles[i].value != 0) {
+            tile_sprites[i].set_texture_options(
+                    tile_texture_handles[i].value, 0, 0, 256, 256,
                     700 - col,
                     variant - row + 860);
         }

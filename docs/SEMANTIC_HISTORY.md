@@ -6188,3 +6188,28 @@ it to `CPU_PLAN_UNSELECTED`; they do not assign a story-specific
 value. All 37 units with a direct reader or writer matched, including
 the complete affected action switches. See
 `build/semantic/cpu-plan-member-*`.
+
+### Background fades, tile resources, and RGB adjustments are separate
+
+The request dispatcher at `0x00467380` starts the first background
+opaque. When replacing it, a nonzero delta starts the new background
+fading in, and all existing backgrounds start fading out by 0.01 per
+tick. At `0x00466F40`, the multi-background update sends transparent
+entries to the deletion worker. The lone-background fast path still
+steps and updates its entry without testing for retirement.
+
+The vectors at +0x04/+0x14 own the 30 numbered base tiles. The vectors
+at +0x24/+0x34 hold stage-specific details: BG02 draws these in the back
+pass, BG04 in the front, and BG16 in middle and front. Both groups use
+the normalized fade alpha at +0x4C. The three floats at +0x50/+0x54/+0x58
+are RGB adjustments forwarded to `CSpriteEx::render_rgb`, not a
+3-D position. The draw offsets at +0x44/+0x48 remain separate.
+
+Seventeen affected units matched all 55 functions. The setter and
+dispatcher now check their full 424- and 1,064-byte switch envelopes.
+The dispatcher matched 214 cleanup/handler and 172 metadata bytes;
+the three detail constructors matched their cleanup and unwind regions.
+A native relink with the same fighter objects on both sides found no
+unmatched background-batch bodies. The older comparison image had
+a Reimu object predating the knockdown simplification. See
+`build/semantic/background-fade-*`.

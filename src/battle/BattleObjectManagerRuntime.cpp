@@ -195,17 +195,17 @@ void BattleObjectManager::update_background_runtime()
             while (it != renderers.end()) {
                 {
                     BackgroundBase *background = *it;
-                    background->set_runtime_position(
+                    background->set_rgb_adjustment(
                         background_x, background_y, background_z);
                 }
                 {
                     BackgroundBase *background = *it;
-                    background->set_runtime_offset(
+                    background->set_draw_offset(
                         background_offset_x, background_offset_y);
                 }
                 (*it)->step_transition();
 
-                if ((*it)->transition_state == 3) {
+                if ((*it)->fade_state == BackgroundBase::FADE_TRANSPARENT) {
                     owned.push_back(*it);
                     SetEvent(event_b);
                     it = renderers.erase(it);
@@ -215,9 +215,9 @@ void BattleObjectManager::update_background_runtime()
                 }
             }
         } else {
-            renderers.front()->set_runtime_position(
+            renderers.front()->set_rgb_adjustment(
                 background_x, background_y, background_z);
-            renderers.front()->set_runtime_offset(
+            renderers.front()->set_draw_offset(
                 background_offset_x, background_offset_y);
             renderers.front()->step_transition();
             renderers.front()->update();

@@ -18,21 +18,21 @@ struct BGCommon : BackgroundBase {
 };
 
 struct BG02 : BackgroundBase {
-    int state_64;
+    int animation_tick;
     BG02();
     virtual ~BG02();
     TH105_BG_OVERRIDES();
 };
 
 struct BG04 : BackgroundBase {
-    int state_64;
+    int animation_tick;
     BG04();
     virtual ~BG04();
     TH105_BG_OVERRIDES();
 };
 
 struct BG16 : BackgroundBase {
-    int state_64;
+    int animation_tick;
     BG16();
     virtual ~BG16();
     TH105_BG_OVERRIDES();

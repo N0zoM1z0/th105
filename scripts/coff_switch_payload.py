@@ -277,6 +277,12 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
             scheduled.append(store)
             bound_index -= 1
             continue
+        # The background fade setter saves EBX after comparing its state selector.
+        if (store.mnemonic == 'push' and dest.type == x.X86_OP_REG
+                and dest.reg == x.X86_REG_EBX and selector != x.X86_REG_ESP):
+            scheduled.append(store)
+            bound_index -= 1
+            continue
         # Tenshi story720 (7), Reimu object869 (1), and Yukari object854 (2) initialize EBX without changing CMP flags.
         if (store.mnemonic == 'mov' and dest.type == x.X86_OP_REG and selector != x.X86_REG_EBX
                 and store.operands[1].type == x.X86_OP_IMM

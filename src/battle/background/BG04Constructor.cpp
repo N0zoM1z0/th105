@@ -8,12 +8,12 @@ static const char bg04_cloud2_path[]="data/background/BG04/cloud2.bmp";
 BG04::BG04() : BackgroundBase()
 {
     initialize_common(4,0);
-    handles_b.assign(1,0);
-    sprites_b.assign(1,CEffectSprite());
+    detail_texture_handles.assign(1,0);
+    detail_sprites.assign(1,CEffectSprite());
     unsigned width,height;
-    handles_b[0] = g_title_resource_manager.load_texture(
+    detail_texture_handles[0] = g_title_resource_manager.load_texture(
         bg04_cloud2_path, &width, &height);
-    sprites_b[0].set_texture_options(handles_b[0].value,0,0,640,192,320,80);
-    state_64=0;
+    detail_sprites[0].set_texture_options(detail_texture_handles[0].value,0,0,640,192,320,80);
+    animation_tick=0;
 }
 }

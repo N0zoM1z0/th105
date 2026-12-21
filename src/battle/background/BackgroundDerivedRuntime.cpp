@@ -13,9 +13,9 @@ BG04::~BG04() {}
 BG16::~BG16() {}
 BGCommon::~BGCommon() {}
 
-void BG02::update() { ++state_64; }
-void BG04::update() { ++state_64; }
-void BG16::update() { ++state_64; }
+void BG02::update() { ++animation_tick; }
+void BG04::update() { ++animation_tick; }
+void BG16::update() { ++animation_tick; }
 
 void BG02::render_front() {}
 void BG02::render_middle() {}

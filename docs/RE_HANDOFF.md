@@ -68,9 +68,13 @@ The [CPU input plan protocol](SEMANTIC_HISTORY.md#cpu-input-plans-are-not-fighte
 now names the selector at `CharacterEx+0x766` and its resets. See
 `build/semantic/cpu-plan-member-*` for the 37 direct consumers.
 
-Next, trace `BackgroundBase` alpha states from the stage-manager
-callers through sprite updates. Check whether the two sprite
-collections have stable render roles before naming them. Use
+[Background presentation](SEMANTIC_HISTORY.md#background-fades-tile-resources-and-rgb-adjustments-are-separate)
+now distinguishes fades, tile/detail ownership, draw offsets, and RGB
+adjustments. The complete switch and EH comparisons are in
+`build/semantic/background-fade-*`.
+
+Next, trace `BattleRenderRequest` and the weather RGB targets back
+through `publish_stage` and `WeatherEmission.cpp`. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

@@ -8,35 +8,35 @@ void BG16::render_middle()
 {
     g_render_mode_manager.set_blend_mode(RenderBlendAdditive);
 
-    sprites_b[0].reset_transform();
-    sprites_b[0].rotate_xyz(
+    detail_sprites[0].reset_transform();
+    detail_sprites[0].rotate_xyz(
         0.0f, 0.0f,
-        static_cast<float>(static_cast<double>(state_64) / 5.0),
+        static_cast<float>(static_cast<double>(animation_tick) / 5.0),
         0.0f, 0.0f, 0.0f);
     {
-        CSpriteEx &sprite = sprites_b[0];
+        CSpriteEx &sprite = detail_sprites[0];
         sprite.scale_x(3.5f);
         sprite.scale_y(0.21875f);
         sprite.scale_z(1.0f);
     }
-    sprites_b[0].translate(value_44, value_48, 0.0f);
-    g_battle_camera.place_background_sprite(&sprites_b[0], 1.0f, 1.0f);
-    sprites_b[0].finalize_render();
+    detail_sprites[0].translate(draw_offset_x, draw_offset_y, 0.0f);
+    g_battle_camera.place_background_sprite(&detail_sprites[0], 1.0f, 1.0f);
+    detail_sprites[0].finalize_render();
 
-    sprites_b[1].reset_transform();
-    sprites_b[1].rotate_xyz(
+    detail_sprites[1].reset_transform();
+    detail_sprites[1].rotate_xyz(
         0.0f, 0.0f,
-        static_cast<float>(-static_cast<float>(state_64) / 5.0f),
+        static_cast<float>(-static_cast<float>(animation_tick) / 5.0f),
         0.0f, 0.0f, 0.0f);
     {
-        CSpriteEx &sprite = sprites_b[1];
+        CSpriteEx &sprite = detail_sprites[1];
         sprite.scale_x(4.0f);
         sprite.scale_y(0.25f);
         sprite.scale_z(1.0f);
     }
-    sprites_b[1].translate(value_44, value_48, 0.0f);
-    g_battle_camera.place_background_sprite(&sprites_b[1], 1.0f, 1.0f);
-    sprites_b[1].finalize_render();
+    detail_sprites[1].translate(draw_offset_x, draw_offset_y, 0.0f);
+    g_battle_camera.place_background_sprite(&detail_sprites[1], 1.0f, 1.0f);
+    detail_sprites[1].finalize_render();
 
     g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
 
@@ -48,24 +48,24 @@ void BG16::render_middle()
     base_scales[0]=1.2f; base_scales[1]=0.80000001f; base_scales[2]=0.80000001f; base_scales[3]=1.2f;
 
     for (int i = 0; i < 4; ++i) {
-        sprites_b[3].reset_transform();
+        detail_sprites[3].reset_transform();
         float scale = static_cast<float>(
-            static_cast<double>(lookup_orientation_sine(i * 90 + state_64 * (i + 4))) *
+            static_cast<double>(lookup_orientation_sine(i * 90 + animation_tick * (i + 4))) *
                 static_cast<double>(0.1f) +
             static_cast<double>(base_scales[i]));
         {
-            CSpriteEx &sprite = sprites_b[3];
+            CSpriteEx &sprite = detail_sprites[3];
             sprite.scale_x(scale);
             sprite.scale_y(scale);
             sprite.scale_z(1.0f);
         }
-        sprites_b[3].translate(
+        detail_sprites[3].translate(
             x_positions[i] - 700.0f,
             y_positions[i] - 860.0f,
             0.0f);
-        sprites_b[3].translate(value_44, value_48, 0.0f);
-        g_battle_camera.place_background_sprite(&sprites_b[3], 1.0f, 1.0f);
-        sprites_b[3].finalize_render();
+        detail_sprites[3].translate(draw_offset_x, draw_offset_y, 0.0f);
+        g_battle_camera.place_background_sprite(&detail_sprites[3], 1.0f, 1.0f);
+        detail_sprites[3].finalize_render();
     }
 
     g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
