@@ -358,7 +358,7 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 605:
+    case CAST_ELEMENT_ORBS:
     case 606:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;

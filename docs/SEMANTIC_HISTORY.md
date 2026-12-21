@@ -5911,3 +5911,30 @@ The short at +0x7A4 still has only a confirmed reset store, so it
 stays unknown. Seven affected units matched all 27 functions,
 including the full fighter/object roots and the relocated helper
 call. See `build/semantic/komachi-burst-*`.
+
+### Patchouli's element orbs answer different skill families
+
+Card 205 sets +0x7A4 to 1200 ticks and spawns five object-855
+orbiters. Their sequence selects one of the five action bands
+500–519 through 580–599. Once armed, a matching skill triggers
+that orb's shot ring. The orb spends 210 ticks recharging and
+checks the shared window even during recharge; it retires when
+the window ends.
+
+The level-four linked shots use a separate two-tick redirect
+signal at +0x7B0. The first qualifying collision marks that object
+and signals the remaining shots, which enter their aiming sequence.
+The stored pushback speed at +0x7B4 is separate again: actions 540
+and 541 set it, and the fighter decays it and selects its sign
+before publishing corner pushback.
+
+Story cards 4–7 use an independent target-respawn countdown and
+periodic ring cooldown. When the respawn counter reaches zero,
+the controller spawns object 910 and sets the counter to -1;
+the object's fade-out rearms it at 360. Cards 8–11 instead count
+toward a lattice of successive rings, using the current ring index
+to pick the radius. The reset-only short at +0x7AC stays unknown.
+
+All 20 functions in seven affected units replayed exact, including
+the full 55,610-byte fighter and 51,564-byte object update envelopes.
+See `build/semantic/patchouli-state-*`.

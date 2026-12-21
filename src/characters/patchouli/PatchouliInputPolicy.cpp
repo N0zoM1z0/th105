@@ -70,7 +70,7 @@ void Patchouli::dispatch_input()
                     case 202: set_action_and_finalize_command(602, window); return;
                     case 203: set_action_and_finalize_command(603, window); return;
                     case 204: set_action_and_finalize_command(604, window); return;
-                    case 205: set_action_and_finalize_command(605, window); return;
+                    case ELEMENT_ORB_CARD: set_action_and_finalize_command(CAST_ELEMENT_ORBS, window); return;
                     case 206: set_action_and_finalize_command(606, window); return;
                     case 207: set_action_and_finalize_command(607, window); return;
                     case 210: set_action_and_finalize_command(610, window); return;

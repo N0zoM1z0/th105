@@ -542,7 +542,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     }
-    case 855:
+    case Patchouli::ELEMENT_ORB:
         SELECT();
         if (sequence_index <= 4) {
             work_float_0 = position_x;

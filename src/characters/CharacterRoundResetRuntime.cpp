@@ -55,14 +55,14 @@ void Alice::initialize_battle_state()
 void Patchouli::initialize_battle_state()
 {
     stage_projection_y_offset = -6.0f;
-    word_7a4 = 0;
-    value_7b4 = 0.0f;
-    word_7a6 = 0;
-    word_7a8 = 0;
-    word_7aa = 0;
-    word_7ac = 0;
-    word_7ae = 0;
-    word_7b0 = 0;
+    element_orb_ticks = 0;
+    skill_pushback_speed = 0.0f;
+    story_target_respawn_ticks = 0;
+    story_ring_cooldown_ticks = 0;
+    story_lattice_tick = 0;
+    unknown_7ac = 0;
+    story_lattice_ring = 0;
+    linked_shot_redirect_ticks = 0;
     CharacterEx::initialize_battle_state();
     learned_skill_levels[4] = 0;
 }

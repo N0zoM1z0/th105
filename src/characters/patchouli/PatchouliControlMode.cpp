@@ -38,21 +38,21 @@ void Patchouli::update_control_mode()
     case 4: case 5: case 6: case 7: {
         float params[3];
         if ((current_action==720 && sequence_index==3) || current_action==721) {
-            if (word_7a6>0) --word_7a6;
-            if (word_7a6==0) {
+            if (story_target_respawn_ticks>0) --story_target_respawn_ticks;
+            if (story_target_respawn_ticks==0) {
                 params[0]=0.0f; params[1]=0.0f; params[2]=0.0f;
-                word_7a6=-1;
+                story_target_respawn_ticks=-1;
                 spawn_owned_object_via_manager(910,position_x,
                     static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
                 dispatch_character_wave_handle(12);
             }
-            --word_7a8;
-            if (word_7a8<=0) {
+            --story_ring_cooldown_ticks;
+            if (story_ring_cooldown_ticks<=0) {
                 dispatch_character_wave_handle(12);
                 float const phase=static_cast<float>(R(360));
                 switch (g_battle_difficulty) {
                 case 3:
-                    word_7a8=300;
+                    story_ring_cooldown_ticks=300;
                     for (float n=0.0f;n<12.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*30.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
@@ -61,7 +61,7 @@ void Patchouli::update_control_mode()
                     }
                     break;
                 case 2:
-                    word_7a8=300;
+                    story_ring_cooldown_ticks=300;
                     for (float n=0.0f;n<9.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*40.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
@@ -70,7 +70,7 @@ void Patchouli::update_control_mode()
                     }
                     break;
                 case 1:
-                    word_7a8=300;
+                    story_ring_cooldown_ticks=300;
                     for (float n=0.0f;n<8.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*45.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
@@ -79,7 +79,7 @@ void Patchouli::update_control_mode()
                     }
                     break;
                 case 0:
-                    word_7a8=360;
+                    story_ring_cooldown_ticks=360;
                     for (float n=0.0f;n<6.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*60.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
@@ -107,7 +107,7 @@ void Patchouli::update_control_mode()
         update_cpu_action_policy(); return;
     case 8: case 9: case 10: case 11: {
         if (current_action==730 && sequence_index==2) {
-            ++word_7aa;
+            ++story_lattice_tick;
             // Native identifiers0..3 supply these; no default initialization.
             float threshold, rings, chance;
             switch (g_battle_difficulty) {
@@ -116,25 +116,25 @@ void Patchouli::update_control_mode()
             case 1: threshold=120.0f; rings=2.0f; chance=10.0f; break;
             case 0: threshold=180.0f; rings=2.0f; chance=0.0f; break;
             }
-            if (static_cast<float>(word_7aa)>=threshold && word_7aa%10==0) {
-                if (static_cast<float>(word_7aa)==threshold) {
-                    word_7ae=0;
+            if (static_cast<float>(story_lattice_tick)>=threshold && story_lattice_tick%10==0) {
+                if (static_cast<float>(story_lattice_tick)==threshold) {
+                    story_lattice_ring=0;
                     work_float_0=position_x; work_float_1=static_cast<float>(position_y+100.0);
                 }
-                if (static_cast<float>(word_7ae)<rings) {
+                if (static_cast<float>(story_lattice_ring)<rings) {
                     dispatch_character_wave_handle(61);
                     float const selected=static_cast<float>(R(6));
                     float params[4];
                     for (float n=0.0f;n<6.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*60.0);
-                        params[1]=static_cast<float>((word_7ae+1)*200.0);
+                        params[1]=static_cast<float>((story_lattice_ring+1)*200.0);
                         params[2]=0.0f; params[3]=0.0f;
                         if (n==selected) params[3]=1.0f;
                         float const x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+work_float_0);
                         float const y=static_cast<float>(lookup_orientation_sine_quantized_abs(-params[0])*params[1]+work_float_1);
                         spawn_owned_object_via_manager(920,x,y,static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(params),4);
-                        if (word_7ae>=1) {
-                            for (float j=0.0f;j<static_cast<float>(word_7ae);j+=1.0) {
+                        if (story_lattice_ring>=1) {
+                            for (float j=0.0f;j<static_cast<float>(story_lattice_ring);j+=1.0) {
                                 float child[4];
                                 child[0]=static_cast<float>(params[0]-120.0);
                                 child[1]=static_cast<float>((j+1.0)*200.0);
@@ -146,8 +146,8 @@ void Patchouli::update_control_mode()
                             }
                         }
                     }
-                    ++word_7ae;
-                } else { word_7ae=0; word_7aa=0; }
+                    ++story_lattice_ring;
+                } else { story_lattice_ring=0; story_lattice_tick=0; }
             }
         }
         if (control_phase==0 && READY) { set_action(730); control_phase=1; return; }

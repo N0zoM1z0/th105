@@ -239,19 +239,19 @@ __forceinline void Patchouli::orbit900(float *p,float &angle)
 void Patchouli::update_slot_28()
 {
     default_center_x=0;default_center_y=103;
-    if(word_7a4>0) {
-        --word_7a4;
-        if(current_action>=600 && current_action<=689 && (current_action!=605 || sequence_index<1))word_7a4=0;
-        if(attack_state.owner_fighter->attack_state.health<=0 || attack_state.opponent->attack_state.health<=0)word_7a4=0;
+    if(element_orb_ticks>0) {
+        --element_orb_ticks;
+        if(current_action>=600 && current_action<=689 && (current_action!=CAST_ELEMENT_ORBS || sequence_index<1))element_orb_ticks=0;
+        if(attack_state.owner_fighter->attack_state.health<=0 || attack_state.opponent->attack_state.health<=0)element_orb_ticks=0;
     }
-    if(value_7b4>0.0f) {
-        value_7b4=static_cast<float>(value_7b4-(static_cast<double>(0.4f)-skill_levels[2]*static_cast<double>(0.05f)));
-        if(value_7b4<0.0f)value_7b4=0.0f;
-        corner_pushback=-value_7b4;
+    if(skill_pushback_speed>0.0f) {
+        skill_pushback_speed=static_cast<float>(skill_pushback_speed-(static_cast<double>(0.4f)-skill_levels[2]*static_cast<double>(0.05f)));
+        if(skill_pushback_speed<0.0f)skill_pushback_speed=0.0f;
+        corner_pushback=-skill_pushback_speed;
         if((attack_state.opponent->position_x>position_x && attack_state.opponent->facing==1) ||
-           (attack_state.opponent->position_x<position_x && attack_state.opponent->facing==-1))corner_pushback=value_7b4;
+           (attack_state.opponent->position_x<position_x && attack_state.opponent->facing==-1))corner_pushback=skill_pushback_speed;
     }
-    if(word_7b0>0)--word_7b0;
+    if(linked_shot_redirect_ticks>0)--linked_shot_redirect_ticks;
     if(current_action>149 && current_action<159 && !work_flag_1) {
         work_flag_1=1;
         if(current_action>149 && current_action<154)
@@ -1325,7 +1325,7 @@ case 540:{
         if(advance_frame_and_dispatch())set_action(0);
         if(entry(1)) {
             dispatch_character_wave_handle(6);charge_card_gauge(50);consume_spirit(200,60);
-            velocity_y=7.0f;acceleration_y=0.4f;value_7b4=14.5f;
+            velocity_y=7.0f;acceleration_y=0.4f;skill_pushback_speed=14.5f;
         }
     return;}
 case 541:{
@@ -1350,7 +1350,7 @@ case 541:{
         if(advance_frame_and_dispatch())set_action(0);
         if(entry(1)) {
             dispatch_character_wave_handle(6);charge_card_gauge(50);consume_spirit(200,60);
-            velocity_y=12.5f;acceleration_y=0.4f;value_7b4=18.5f;
+            velocity_y=12.5f;acceleration_y=0.4f;skill_pushback_speed=18.5f;
         }
     return;}
 case 545:
@@ -1700,14 +1700,14 @@ case 604:
         dispatch_character_wave_handle(55);sequence_time=0;
     }
     return;
-case 605:
+case CAST_ELEMENT_ORBS:
     resolve_stage_surface_landing_transition();publish_texture_state(5,2);
     if(sequence_index==1 && sequence_time>40){next_sequence_block();return;}
     if(advance_frame_and_dispatch())set_action(0);
     if(entry(1)) {
-        word_7a4=1200;dispatch_character_wave_handle(59);float p[3];
+        element_orb_ticks=1200;dispatch_character_wave_handle(59);float p[3];
         for(float n=0.0f;n<5.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(72.0*n);p[1]=0.0f;p[2]=n;spawn_offset(855,0,100.0,p,3);
+            p[0]=static_cast<float>(72.0*n);p[1]=0.0f;p[2]=n;spawn_offset(ELEMENT_ORB,0,100.0,p,3);
         }
     }
     if(!sequence_index && !frame_timer && frame_index==4)spell_flash(-51,75.0,5);

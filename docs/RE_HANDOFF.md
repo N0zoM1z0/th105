@@ -50,7 +50,13 @@ and the two object paths that consume it. See
 [burst order window](SEMANTIC_HISTORY.md#komachis-burst-command-applies-to-her-existing-objects)
 and `build/semantic/komachi-burst-*`.
 
-Next, trace Patchouli's fighter-specific state and its consumers. Use
+Patchouli's element-orb phases, linked-shot redirect, skill pushback, and
+story timers are named and exact. See
+[orb and pattern clocks](SEMANTIC_HISTORY.md#patchoulis-element-orbs-answer-different-skill-families)
+and `build/semantic/patchouli-state-*`.
+
+Next, trace the character select scene's state through
+`src/ui/select/SelectConstructor.hpp`, the update paths, and renderers. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

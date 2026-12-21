@@ -1377,11 +1377,11 @@ void PatchouliObject::update_slot_28()
                     if (work_short_0 == 0) {
                         if (attack_state.collision_result == 1 || attack_state.collision_result == 7 || attack_state.collision_result == 2) {
                             if (owner_character->skill_levels[3] >= 4) {
-                                owner_character->word_7b0 = 2;
+                                owner_character->linked_shot_redirect_ticks = 2;
                                 work_short_0 = 1;
                             }
                         }
-                        if (work_short_0 == 0 && owner_character->word_7b0 != 0) {
+                        if (work_short_0 == 0 && owner_character->linked_shot_redirect_ticks != 0) {
                             select_sequence(5);
                             attack_state.remaining_hits = 0;
                             attack_state.collision_result = 0;
@@ -2819,7 +2819,7 @@ void PatchouliObject::update_slot_28()
             STEP();
             return;
         }
-    case 855:
+    case Patchouli::ELEMENT_ORB:
         {
             if (advance_frame_and_dispatch()) {
                 retire();
@@ -2833,15 +2833,15 @@ void PatchouliObject::update_slot_28()
             case 4:
                 {
                     spawn_params[0] += 2.0;
-                    if (work_short_0 == 0) {
-                        if (owner_character->word_7a4 <= 0) {
-                            work_short_0 = 3;
+                    if (work_short_0 == Patchouli::ORB_APPEARING) {
+                        if (owner_character->element_orb_ticks <= 0) {
+                            work_short_0 = Patchouli::ORB_EXPIRING;
                             return;
                         }
                         if (color_alpha < 245) color_alpha += 10;
                         else {
                             color_alpha = 255;
-                            work_short_0 = 1;
+                            work_short_0 = Patchouli::ORB_ARMED;
                         }
                         if (lookup_orientation_sine_quantized_abs(-spawn_params[0]) >= 0.0) draw_layer = -1;
                         else draw_layer = 1;
@@ -2851,9 +2851,9 @@ void PatchouliObject::update_slot_28()
                         position_x = static_cast<float>(orbitX*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
                         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(0.2f)+(owner_character->position_y+100.0));
                     }
-                    if (work_short_0 == 1) {
-                        if (owner_character->word_7a4 <= 0) {
-                            work_short_0 = 3;
+                    if (work_short_0 == Patchouli::ORB_ARMED) {
+                        if (owner_character->element_orb_ticks <= 0) {
+                            work_short_0 = Patchouli::ORB_EXPIRING;
                             return;
                         }
                         if (lookup_orientation_sine_quantized_abs(-spawn_params[0]) >= 0.0) draw_layer = -1;
@@ -2873,7 +2873,7 @@ void PatchouliObject::update_slot_28()
                                 packet[0] = RF(360);
                                 packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
                                 packet[2] = static_cast<float>(sequence_index+5.0);
-                                spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                                spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                             }
                             packet[0] = 0.0f;
                             packet[1] = 0.25f;
@@ -2882,18 +2882,18 @@ void PatchouliObject::update_slot_28()
                                 packet[0] = static_cast<float>(index*45.0);
                                 packet[1] = 35.0f;
                                 packet[2] = static_cast<float>(sequence_index+15.0);
-                                spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                                spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                             }
-                            spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                             owner_character->dispatch_character_wave_handle(60);
                             color_alpha = 0;
                             work_short_1 = 0;
-                            work_short_0 = 2;
+                            work_short_0 = Patchouli::ORB_RECHARGING;
                         }
                     }
-                    if (work_short_0 == 2) {
-                        if (owner_character->word_7a4 <= 0) {
-                            work_short_0 = 3;
+                    if (work_short_0 == Patchouli::ORB_RECHARGING) {
+                        if (owner_character->element_orb_ticks <= 0) {
+                            work_short_0 = Patchouli::ORB_EXPIRING;
                             return;
                         }
                         if (++work_short_1 >= 210) {
@@ -2903,14 +2903,14 @@ void PatchouliObject::update_slot_28()
                                 packet[0] = RF(360);
                                 packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
                                 packet[2] = static_cast<float>(sequence_index+5.0);
-                                spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                                spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                             }
                             packet[0] = 0.0f;
                             packet[1] = 0.25f;
                             packet[2] = static_cast<float>(sequence_index+10.0);
-                            spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                             color_alpha = 255;
-                            work_short_0 = 1;
+                            work_short_0 = Patchouli::ORB_ARMED;
                         }
                         if (lookup_orientation_sine_quantized_abs(-spawn_params[0]) >= 0.0) draw_layer = -1;
                         else draw_layer = 1;
@@ -2920,18 +2920,18 @@ void PatchouliObject::update_slot_28()
                         position_x = static_cast<float>(orbitX*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
                         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(0.2f)+(owner_character->position_y+100.0));
                     }
-                    if (work_short_0 == 3) {
+                    if (work_short_0 == Patchouli::ORB_EXPIRING) {
                         float packet[3];
                         for (int count = 0;count < 8;++count) {
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
                             packet[2] = static_cast<float>(sequence_index+5.0);
-                            spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         packet[0] = 0.0f;
                         packet[1] = 0.5f;
                         packet[2] = static_cast<float>(sequence_index+10.0);
-                        spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                         retire();
                         return;
                     }
@@ -2979,13 +2979,13 @@ void PatchouliObject::update_slot_28()
             case 17:
             case 18:
             case 19:
-                if (owner_character->attack_state.health <= 0) work_short_0 = 2;
-                if (work_short_0 == 0) {
+                if (owner_character->attack_state.health <= 0) work_short_0 = Patchouli::ORB_RECHARGING;
+                if (work_short_0 == Patchouli::ORB_APPEARING) {
                     spawn_params[1] *= static_cast<double>(0.8f);
                     turn_heading_toward_related(0.0f, 0.25f, 100.0f);
                     if (spawn_params[1] <= 0.1f) {
                         spawn_params[1] = 0.0f;
-                        work_short_0 = 1;
+                        work_short_0 = Patchouli::ORB_ARMED;
                         turn_heading_toward_related(0.0f, 360.0f, 100.0f);
                         if (sequence_index == 15) replace_secondary_animation(994, 10.0f, 15, 1, 2);
                         if (sequence_index == 16) replace_secondary_animation(991, 10.0f, 15, 1, 2);
@@ -2994,28 +2994,28 @@ void PatchouliObject::update_slot_28()
                         if (sequence_index == 19) replace_secondary_animation(995, 10.0f, 15, 1, 2);
                     }
                 }
-                if (work_short_0 == 1) {
+                if (work_short_0 == Patchouli::ORB_ARMED) {
                     spawn_params[1] += 0.75;
                     if (spawn_params[1] >= 30.0f) spawn_params[1] = 30.0f;
                     turn_heading_toward_related(0.0f, 0.5f, 100.0f);
-                    if (attack_state.remaining_hits <= 0) work_short_0 = 2;
+                    if (attack_state.remaining_hits <= 0) work_short_0 = Patchouli::ORB_RECHARGING;
                     if (position_x > 1480.0f || position_x < -200.0 || position_y > 1000.0 || position_y < -300.0) {
                         retire();
                         return;
                     }
                 }
-                if (work_short_0 == 2) {
+                if (work_short_0 == Patchouli::ORB_RECHARGING) {
                     float packet[3];
                     for (int count = 0;count < 4;++count) {
                         packet[0] = RF(360);
                         packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
                         packet[2] = static_cast<float>(sequence_index+-10.0);
-                        spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     packet[0] = 0.0f;
                     packet[1] = 0.25f;
                     packet[2] = static_cast<float>(sequence_index-5.0);
-                    spawn_unparented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     retire();
                     return;
                 } else {
@@ -3098,7 +3098,7 @@ void PatchouliObject::update_slot_28()
                 if (color_alpha >= 20) {
                     color_alpha -= 20;
                 } else {
-                    owner_character->word_7a6 = 360;
+                    owner_character->story_target_respawn_ticks = 360;
                     retire();
                     return;
                 }
@@ -3723,7 +3723,7 @@ void PatchouliObject::update_slot_28()
                 if (color_alpha >= 20) {
                     color_alpha -= 20;
                 } else {
-                    owner_character->word_7a6 = 360;
+                    owner_character->story_target_respawn_ticks = 360;
                     retire();
                     return;
                 }

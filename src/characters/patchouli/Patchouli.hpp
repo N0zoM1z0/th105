@@ -14,15 +14,27 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    short word_7a4;
-    short word_7a6;
-    short word_7a8;
-    short word_7aa;
-    short word_7ac;
-    short word_7ae;
-    short word_7b0;
+    enum {
+        ELEMENT_ORB_CARD = 205,
+        CAST_ELEMENT_ORBS = 605,
+        ELEMENT_ORB = 855
+    };
+    enum ElementOrbPhase {
+        ORB_APPEARING = 0,
+        ORB_ARMED = 1,
+        ORB_RECHARGING = 2,
+        ORB_EXPIRING = 3
+    };
+
+    short element_orb_ticks;
+    short story_target_respawn_ticks; // -1 after the target is issued.
+    short story_ring_cooldown_ticks;
+    short story_lattice_tick;
+    short unknown_7ac;
+    short story_lattice_ring;
+    short linked_shot_redirect_ticks;
     unsigned char unknown_7b2[2];
-    float value_7b4;
+    float skill_pushback_speed;
     __forceinline void aim(float low,float high);
     __forceinline void air_fan_motion();
     __forceinline void air_fan_tick(int xoff,double height);
@@ -49,4 +61,12 @@ public:
     __forceinline void spell_flash(int xoff,double height,int outcome);
 };
 
+typedef char PatchouliStateOffsets[
+    offsetof(Patchouli, element_orb_ticks) == 0x7a4 &&
+    offsetof(Patchouli, story_target_respawn_ticks) == 0x7a6 &&
+    offsetof(Patchouli, story_ring_cooldown_ticks) == 0x7a8 &&
+    offsetof(Patchouli, story_lattice_tick) == 0x7aa &&
+    offsetof(Patchouli, story_lattice_ring) == 0x7ae &&
+    offsetof(Patchouli, linked_shot_redirect_ticks) == 0x7b0 &&
+    offsetof(Patchouli, skill_pushback_speed) == 0x7b4 ? 1 : -1];
 typedef char PatchouliAllocationSize[sizeof(Patchouli) == 0x7b8 ? 1 : -1];
