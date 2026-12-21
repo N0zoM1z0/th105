@@ -13,11 +13,11 @@ struct GameConfig {
     // cleanup for both. The pair and array share the same two string records.
     union {
         struct {
-            std::string primary_profile_00;
-            std::string secondary_profile_1c;
+            std::string player1_profile_filename;
+            std::string player2_profile_filename;
         };
         struct {
-            std::string profile_paths_00[2];
+            std::string profile_filenames[2];
         };
     };
     int server_port;
@@ -35,12 +35,13 @@ struct GameConfig {
     unsigned char auto_save_replay;
 
     unsigned char load_config();
-    void save_427390();
+    void save_config();
 };
 
 typedef char GameConfigLayout[
-    offsetof(GameConfig, profile_paths_00) == 0x00 &&
-    offsetof(GameConfig, secondary_profile_1c) == 0x1c &&
+    offsetof(GameConfig, profile_filenames) == 0x00 &&
+    offsetof(GameConfig, player1_profile_filename) == 0x00 &&
+    offsetof(GameConfig, player2_profile_filename) == 0x1c &&
     offsetof(GameConfig, server_port) == 0x38 &&
     offsetof(GameConfig, remote_address) == 0x3c &&
     offsetof(GameConfig, remote_port) == 0x44 &&

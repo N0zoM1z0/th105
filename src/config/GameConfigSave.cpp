@@ -7,17 +7,17 @@
 #include <stddef.h>
 namespace th105 {
 int __cdecl get_current_replay_header_code();
-void GameConfig::save_427390()
+void GameConfig::save_config()
 {
     CFileWriter writer("config.dat");
     unsigned version = get_current_replay_header_code();
     writer.write(&version, sizeof(version));
     unsigned length;
     for (int i=0;i<2;++i) {
-        length = profile_paths_00[i].size() > 260 ? 260 : profile_paths_00[i].size();
+        length = profile_filenames[i].size() > 260 ? 260 : profile_filenames[i].size();
         writer.write(&length, sizeof(length));
         if (length != 0)
-            writer.write(profile_paths_00[i].c_str(), length);
+            writer.write(profile_filenames[i].c_str(), length);
     }
     writer.write(&server_port, sizeof(server_port));
     for (int i=0;i<4;++i)

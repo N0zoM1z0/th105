@@ -23,52 +23,17 @@ not measure it.
 
 ## Where to pick up
 
-`ResultList::populate` (`0x004478B0`) now names the two string deques by
-what the target does with them: the base rows feed display textures, and
-the derived deque holds copies with no observed selection or render reader.
-Selection uses the opponent, difficulty, and signed card ID to start spell
-practice. See [the Result row evidence](SEMANTIC_HISTORY.md#result-rows-pair-display-text-with-spell-practice-setup)
-and `build/semantic/result-rows-*.log`.
+`GameConfig+0x00/+0x1c` now name the two saved profile filenames, and
+`save_config` names the serializer at `0x00427390`. Both views of the VC8
+union and the emitted cleanup are unchanged. See [the slot evidence](SEMANTIC_HISTORY.md#gameconfig-saves-the-two-selected-profile-filenames)
+and `build/semantic/config-filenames-*`.
 
-The shared `CFileList` now names its browsing paths, directory flags, and
-label trimming settings. See [the formatter and browser evidence](SEMANTIC_HISTORY.md#file-list-browsing-and-label-trimming-are-separate-policies)
-and `build/semantic/file-list-{exact,eh}.log`.
-
-The Replay menu's action and delete states are named, including the parent
-row stack used on directory ascent. See [the Replay evidence](SEMANTIC_HISTORY.md#replay-separates-the-action-menu-from-file-and-delete-navigation)
-and `build/semantic/replay-menu-*.log`.
-
-The shared message-box response codes now distinguish cancel, acknowledge,
-and the two confirmed choices. See [the response evidence](SEMANTIC_HISTORY.md#shared-message-responses-distinguish-cancellation-from-the-second-choice)
-and `build/semantic/menu-message-{exact,eh}.log`. The Battle menu update's
-shared handler selects a different unwind table than the probe's; both
-the accepted callable/switch payload and the probe's emitted EH are unchanged.
-
-The Battle pause menu now uses the actual battle result and replay-save
-configuration fields. Its action and prompt states are named. See
-[the pause-menu evidence](SEMANTIC_HISTORY.md#the-battle-pause-menu-publishes-the-battles-exit-result)
-and `build/semantic/battle-menu-*exact.log`.
-
-`save_recorded_replay` (`0x0043BAF0`) now names the shared helper called
-by Pause, Continue and End. See [the save-path evidence](SEMANTIC_HISTORY.md#the-shared-pause-and-end-helper-saves-the-recording)
-and `build/semantic/save-recorded-replay-{exact,eh}.log`.
-
-`PlayerSlotRecord+0x98/+0xB4` now distinguish the persisted filename from
-the shortened display name. See [the profile-name evidence](SEMANTIC_HISTORY.md#the-player-slot-keeps-a-filename-and-a-display-name)
-and `build/semantic/profile-names-{exact,eh}.log`.
-
-The slot's `name_texture`, `name_sprite` and `set_name_color` now describe
-the same name rendering used by Profile, Select and the battle HUD. See
-[the sprite lifetime evidence](SEMANTIC_HISTORY.md#the-player-slot-owns-the-name-texture-used-by-its-sprite)
-and `build/semantic/profile-name-sprite-*.log`.
-
-Next, trace the two saved filename slots in `GameConfig`, keeping their
-pair/array union lifetime intact. More broadly, use
-`scripts/repo-python scripts/report-semantic-debt.py` to
-select a coherent family, then review weak names, old aliases and stale
-signatures against the source and target. The
-[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) describes the
-remaining repository-wide review.
+Next, trace the display option at `GameConfig+0x70` through Config and
+scene bootstrap/shutdown. For a larger family after that, use
+`scripts/repo-python scripts/report-semantic-debt.py` to select an owner
+or protocol with weak names, then review its producers and consumers.
+The [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
+the remaining repository-wide review.
 
 ## Boundaries to retain
 

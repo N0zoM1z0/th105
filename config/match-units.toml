@@ -9638,7 +9638,7 @@ address = "0x0043CDD0"
 symbol_base = "?close_config_menu@th105@@YAXXZ"
 rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
-  "?save_427390@GameConfig@th105@@QAEXXZ=0x00427390",
+  "?save_config@GameConfig@th105@@QAEXXZ=0x00427390",
 ]
 
 [units.cross-v106a-spell-data-input-setup]
@@ -26591,7 +26591,7 @@ rel32_targets = [
  "?shutdown_scene_auxiliary@th105@@YAXXZ=0x006654C0",
  "?cleanup@PlayerSlotRecord@th105@@QAEXXZ=0x00431390",
  "?release_handle@WaveServiceLifetime@th105@@QAEEI@Z=0x00401BD0",
- "?save_427390@GameConfig@th105@@QAEXXZ=0x00427390",
+ "?save_config@GameConfig@th105@@QAEXXZ=0x00427390",
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
 ]
 dir32_targets = [
@@ -31299,9 +31299,9 @@ enable_gs = true
 notes = "GameConfig save matches all 877 bytes using the native SDK containers, real CFileWriter lifetime and one serialized-length word for both loops. Separately verified 35 bytes of GS/cleanup code and 44 bytes of EH metadata. docs/GAME_CONFIG_SAVE_SOURCE_2026_11_01.md."
 [[units.exact-first-game-config-save.functions]]
 address = "0x00427390"
-symbol_base = "?save_427390@GameConfig@th105@@QAEXXZ"
+symbol_base = "?save_config@GameConfig@th105@@QAEXXZ"
 rel32_targets = ["?get_current_replay_header_code@th105@@YAHXZ=0x0043AA40", "__invalid_parameter_noinfo=0x0068A143"]
-dir32_targets = ["__ehhandler$?save_427390@GameConfig@th105@@QAEXXZ=__ehhandler$?save_427390@GameConfig@th105@@QAEXXZ"]
+dir32_targets = ["__ehhandler$?save_config@GameConfig@th105@@QAEXXZ=__ehhandler$?save_config@GameConfig@th105@@QAEXXZ"]
 
 [units.exact-first-group-a-pair-collision]
 kind = "probe"

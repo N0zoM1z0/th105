@@ -23,7 +23,7 @@ unsigned char GameConfig::load_config()
         memset(buffer, 0, 260);
         if (length != 0) {
             reader.read(buffer, length);
-            profile_paths_00[i].assign(buffer, strlen(buffer));
+            profile_filenames[i].assign(buffer, strlen(buffer));
         }
     }
 

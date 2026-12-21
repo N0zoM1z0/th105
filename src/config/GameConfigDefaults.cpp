@@ -7,8 +7,8 @@ namespace th105 {
 
 GameConfig::GameConfig()
 {
-    profile_paths_00[0].assign("Profile1P.dat", sizeof("Profile1P.dat") - 1);
-    profile_paths_00[1].assign("Profile2P.dat", sizeof("Profile2P.dat") - 1);
+    profile_filenames[0].assign("Profile1P.dat", sizeof("Profile1P.dat") - 1);
+    profile_filenames[1].assign("Profile2P.dat", sizeof("Profile2P.dat") - 1);
     server_port = 10800;
     remote_address[0] = 192;
     remote_address[1] = 168;

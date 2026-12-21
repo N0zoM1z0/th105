@@ -5554,3 +5554,20 @@ texture operation. Fourteen affected authored units matched 25 functions.
 The separately selected design lifetime unit and the applicable cleanup
 graphs, including the Select constructor's, also matched. See
 `build/semantic/profile-name-sprite-*.{log,json}`.
+
+### GameConfig saves the two selected profile filenames
+
+`GameConfig+0x00/+0x1c` are the first and second local player's profile
+filenames. Config close (`0x0043CDD0`) copies the names from the two
+player slots into those strings; scene shutdown does the same. The
+loader (`0x00427800`) reads them from `config.dat` in slot order.
+Startup (`0x0043BA10`) tries each saved filename before falling back to
+`Profile1P.dat` or `Profile2P.dat`. These values are relative to the
+profile directory, not display names.
+
+The pair and array views remain a VC8 anonymous union: the constructor
+initializes both views, and both sets of cleanup actions remain. The
+serializer is now `GameConfig::save_config` (`0x00427390`). Six directly
+affected units matched, including both incoming tail calls, with the
+constructor, loader and writer EH also matching. See
+`build/semantic/config-filenames-*`.
