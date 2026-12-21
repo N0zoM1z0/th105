@@ -43,9 +43,9 @@ void Alice::initialize_battle_state()
 {
     for (int index = 0; index < 4; ++index) {
         doll_counters[index] = 0;
-        doll_x[index] = 0.0f;
-        doll_y[index] = 0.0f;
-        doll_flags[index] = 0;
+        placed_doll_x[index] = 0.0f;
+        placed_doll_y[index] = 0.0f;
+        placed_doll_consumed[index] = 0;
     }
     doll_orbit_phase = 0;
     orbit_doll_command_pending = 0;

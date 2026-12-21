@@ -5633,3 +5633,23 @@ Five affected units matched 18 functions, including the complete
 pairs are 104/104 and 40/40; the object diagnostic maps the primary switch,
 while the strict replay compares its auxiliary tables too. See
 `build/semantic/alice-orbits-*`.
+
+### Alice's placed dolls register positions for a chain projectile
+
+Deployable doll 805 registers a slot when it enters sequence 5
+(`0x004FE763`). The current count at `Alice+0x7A6` becomes its index at
+`AliceObject+0x388`; it increments the count and stores its position into
+the owner's X/Y tables at +0x7B0/+0x7C0. While placed, it keeps those
+coordinates current. Commands 560 and 609 remove it from the count and move
+it into object actions 825 and 859 respectively.
+
+The chain projectile (827) aims at the newest registered slot, snaps to it
+on arrival, marks it consumed in the byte table at +0x7D1, and decrements
+the count. It then aims at the previous slot or, after the last one, at the
+opponent. The doll's own update acknowledges and clears the consumed byte
+without decrementing the count a second time. This is independent of
+the orbiting doll count at +0x7A4.
+
+The input policy, CPU policy, both action-entry methods, both full update
+envelopes, and the shared round initializers matched in seven focused
+units. See `build/semantic/alice-placed-*`.

@@ -116,7 +116,7 @@ void AliceObject::finalize_action()
         }
         return;
 
-    case 805: {
+    case Alice::DEPLOYABLE_DOLL: {
         float payload[3];
         if (spawn_params[2] >= 2)
             SELECT();
@@ -126,7 +126,7 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
-            SPAWN(805, 1, 3);
+            SPAWN(Alice::DEPLOYABLE_DOLL, 1, 3);
         }
         if (sequence_index == 7 && parent_object)
             AIM();
@@ -298,7 +298,7 @@ void AliceObject::finalize_action()
         return;
     }
 
-    case 825: {
+    case Alice::COMMANDED_DOLL: {
         float payload[3];
         attack_state.skill_index = 3;
         SELECT();
@@ -324,7 +324,7 @@ void AliceObject::finalize_action()
         return;
     }
 
-    case 827:
+    case Alice::DOLL_CHAIN_PROJECTILE:
         attack_state.skill_index = 11;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3 || sequence_index == 5 || sequence_index == 6)
@@ -689,7 +689,7 @@ void AliceObject::finalize_action()
         return;
     }
 
-    case 859:
+    case Alice::SPELL_COMMANDED_DOLL:
         SELECT();
         if (sequence_index == 6)
             scale_y = scale_x = static_cast<float>(random_float(10)*static_cast<double>(0.1f) + 0.5);

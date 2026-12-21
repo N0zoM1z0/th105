@@ -42,10 +42,14 @@ read together across the fighter, input policy, and objects. See
 [the orbit doll evidence](SEMANTIC_HISTORY.md#alices-summoned-orbit-dolls-respond-to-two-distinct-commands)
 and `build/semantic/alice-orbits-*`.
 
-Next, distinguish Alice's separately placed dolls from the orbiting ones:
-follow registration and removal of the placed slots through objects 825
-and 827, including the projectile's traversal of the stored positions.
-Use `scripts/repo-python scripts/report-semantic-debt.py` to find other
+Alice's placed dolls now name their count, slot, positions and consumed
+flags separately from orbiting dolls. See
+[the placed-doll evidence](SEMANTIC_HISTORY.md#alices-placed-dolls-register-positions-for-a-chain-projectile)
+and `build/semantic/alice-placed-*`.
+
+Next, trace the two Marisa skill counters at +0x7A4 and +0x7A6 from reset
+through the action roots and any object readers. Use
+`scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols.
 The [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
 the remaining repository-wide review.

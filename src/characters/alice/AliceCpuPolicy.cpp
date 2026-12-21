@@ -235,7 +235,7 @@ void Alice::update_cpu_action_policy()
                         if (RNG(1000)<=10 && spirit>=600) { secondary_command_flags=COMMAND_236_C; goto policy_dispatch; }
                     }
                     if (h<=800.0 && h>=400.0 && RNG(1000)<15 && spirit>=600) { secondary_command_flags=COMMAND_623_C; goto policy_dispatch; }
-                    if (doll_counters[1]>0 && RNG(1000)<15 && spirit>=400) { secondary_command_flags=COMMAND_2N2_C; goto policy_dispatch; }
+                    if (doll_counters[PLACED_DOLL_COUNT]>0 && RNG(1000)<15 && spirit>=400) { secondary_command_flags=COMMAND_2N2_C; goto policy_dispatch; }
                     if (h<=110.0) {
                         if (RNG(1000)<60) CONTROL_DONE(0x6BC,0,0)
                         if (h>80.0f && RNG(1000)<40) CONTROL_DONE(0x6BC,0,1)

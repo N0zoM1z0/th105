@@ -1564,7 +1564,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[1] = 40.0f;
             spawn_payload[2] = 0.0f;
             facing_value = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(805,
+            spawn_owned_object_via_manager(DEPLOYABLE_DOLL,
                 position_x + static_cast<float>(5 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 108.0),
                 facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
@@ -1608,7 +1608,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[2] = 0.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
-                805,
+                DEPLOYABLE_DOLL,
                 position_x + static_cast<float>(5 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 108.0),
                 facing_value,
@@ -1661,7 +1661,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 spawn_payload[2] = 0.0f;
                 facing_value = static_cast<unsigned char>(facing);
                 spawn_owned_object_via_manager(
-                    805,
+                    DEPLOYABLE_DOLL,
                     position_x + static_cast<float>(5 * static_cast<signed char>(facing_value)),
                     static_cast<float>(position_y + 108.0),
                     facing_value,
@@ -1708,7 +1708,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0) {
    if(frame_timer==0 && frame_index==6) {
     float packet[3]={45,40,0};
-    SPAWN(805,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(DEPLOYABLE_DOLL,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(2); ADJUST(200,60); attack_state.collision_result=1; SCALE(30); return;
    }
    if(frame_timer==0 && frame_index==11 && static_cast<signed char>(work_flag_0)==1) {
@@ -1730,7 +1730,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0) {
    if(frame_timer==0 && frame_index==6) {
     float packet[3]={0,40,0};
-    SPAWN(805,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(DEPLOYABLE_DOLL,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(2); attack_state.collision_result=1; ADJUST(200,60); SCALE(30); return;
    }
    if(frame_timer==0 && frame_index==11 && static_cast<signed char>(work_flag_0)==1) {
@@ -1752,7 +1752,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0) {
    if(frame_timer==0 && frame_index==5) {
     float packet[3]={80,40,0};
-    SPAWN(805,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(DEPLOYABLE_DOLL,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(2); attack_state.collision_result=1; ADJUST(200,60); SCALE(30); return;
    }
    if(frame_timer==0 && frame_index==8 && static_cast<signed char>(work_flag_0)==1) {
@@ -2321,7 +2321,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) ACTION(9);
   return;
  }
- case 560:
+ case COMMAND_PLACED_DOLLS:
   RESOLVE();
   if((sequence_index==1 && sequence_time>=10) || (sequence_index==2 && sequence_time>=10)) { BLOCK(); return; }
   if(FRAME()) ACTION(0);
@@ -2352,36 +2352,36 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) ACTION(0);
   return;
- case 570: {
+ case FIRE_DOLL_CHAIN: {
   RESOLVE(); if(sequence_index==2 && sequence_time>=18) { BLOCK(); return; }
   if(FRAME()) ACTION(0);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    WAVE(13); ADJUST(200,120); attack_state.collision_result=1; SCALE(50);
-   float packet[3]; short const index=doll_counters[1];
+   float packet[3]; short const index=doll_counters[PLACED_DOLL_COUNT];
    // Native count is four; this arm has no store to packet[3].
-   if(index>0) packet[0]=-atan2_degrees(static_cast<float>(doll_y[index-1]-position_y-115.0),static_cast<float>((doll_x[index-1]-position_x-13*facing)*facing));
+   if(index>0) packet[0]=-atan2_degrees(static_cast<float>(placed_doll_y[index-1]-position_y-115.0),static_cast<float>((placed_doll_x[index-1]-position_x-13*facing)*facing));
    else packet[0]=0;
    packet[1]=30; if(skill_levels[11]>=4) packet[2]=3; else packet[2]=0;
-   SPAWN(827,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+115.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(DOLL_CHAIN_PROJECTILE,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+115.0),static_cast<unsigned char>(facing),-1,packet,4);
    packet[0]=0; packet[1]=0; packet[2]=2;
-   SPAWN(827,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+115.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(DOLL_CHAIN_PROJECTILE,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+115.0),static_cast<unsigned char>(facing),-1,packet,4);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) ACTION(0);
   return;
  }
- case 571: {
+ case FIRE_DOLL_CHAIN_VARIANT: {
   RESOLVE(); if(sequence_index==2 && sequence_time>=18) { BLOCK(); return; }
   if(FRAME()) ACTION(0);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    WAVE(13); ADJUST(200,120); attack_state.collision_result=1; SCALE(50);
-   float packet[3]; short const index=doll_counters[1];
+   float packet[3]; short const index=doll_counters[PLACED_DOLL_COUNT];
    // As in570, the fourth transmitted word is not assigned by this arm.
-   if(index>0) packet[0]=-atan2_degrees(static_cast<float>(doll_y[index-1]-position_y-115.0),static_cast<float>((doll_x[index-1]-position_x-13*facing)*facing));
+   if(index>0) packet[0]=-atan2_degrees(static_cast<float>(placed_doll_y[index-1]-position_y-115.0),static_cast<float>((placed_doll_x[index-1]-position_x-13*facing)*facing));
    else packet[0]=0;
    packet[1]=30; if(skill_levels[11]>=4) packet[2]=6; else packet[2]=5;
-   SPAWN(827,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+115.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(DOLL_CHAIN_PROJECTILE,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+115.0),static_cast<unsigned char>(facing),-1,packet,4);
    packet[0]=0; packet[1]=0; packet[2]=2;
-   SPAWN(827,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+115.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(DOLL_CHAIN_PROJECTILE,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+115.0),static_cast<unsigned char>(facing),-1,packet,4);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) ACTION(0);
   return;
@@ -2536,7 +2536,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   }
   return;
  }
- case 609:
+ case SPELL_COMMAND_PLACED_DOLLS:
   RESOLVE(); publish_texture_state(3,2); if(FRAME()) ACTION(0);
   if(sequence_index==0) {
    if(frame_timer==0 && frame_index==2) {

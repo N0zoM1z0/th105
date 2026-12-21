@@ -292,8 +292,8 @@ void Alice::finalize_action()
                 work_short_4 = 0;
                 return;
 
-                case 560:
-                case 570:
+                case COMMAND_PLACED_DOLLS:
+                case FIRE_DOLL_CHAIN:
                 attack_state.collision_result = 0;
                 zero_velocity_acceleration();
                 return;
@@ -315,7 +315,7 @@ void Alice::finalize_action()
                 case 604:
                 case 607:
                 case 608:
-                case 609:
+                case SPELL_COMMAND_PLACED_DOLLS:
                 work_short_0 = 0;
                 work_short_1 = 0;
                 attack_state.collision_result = 1;

@@ -19,7 +19,19 @@ public:
         COMMAND_ALL_ORBIT_DOLLS = 566,
         SUMMON_ORBIT_DOLL = 568
     };
-    enum { ORBIT_DOLL_COUNT = 0 };
+    enum PlacedDollAction {
+        COMMAND_PLACED_DOLLS = 560,
+        FIRE_DOLL_CHAIN = 570,
+        FIRE_DOLL_CHAIN_VARIANT = 571,
+        SPELL_COMMAND_PLACED_DOLLS = 609
+    };
+    enum PlacedDollObject {
+        DEPLOYABLE_DOLL = 805,
+        COMMANDED_DOLL = 825,
+        DOLL_CHAIN_PROJECTILE = 827,
+        SPELL_COMMANDED_DOLL = 859
+    };
+    enum { ORBIT_DOLL_COUNT = 0, PLACED_DOLL_COUNT = 1 };
 
     union {
         short doll_counters[4];
@@ -27,10 +39,10 @@ public:
     };
     short doll_orbit_phase;
     unsigned char unknown_7ae[2];
-    float doll_x[4];
-    float doll_y[4];
+    float placed_doll_x[4];
+    float placed_doll_y[4];
     unsigned char orbit_doll_command_pending;
-    unsigned char doll_flags[4];
+    unsigned char placed_doll_consumed[4];
     unsigned char unknown_7d5[3];
     __forceinline void dash_dust(bool reverse);
     __forceinline void idle_motion();
@@ -40,4 +52,7 @@ typedef char AliceAllocationSize[sizeof(Alice) == 0x7d8 ? 1 : -1];
 typedef char AliceDollCounterLayout[
     offsetof(Alice, doll_counter_pair) == 0x7a4 &&
     offsetof(Alice, doll_orbit_phase) == 0x7ac &&
-    offsetof(Alice, orbit_doll_command_pending) == 0x7d0 ? 1 : -1];
+    offsetof(Alice, placed_doll_x) == 0x7b0 &&
+    offsetof(Alice, placed_doll_y) == 0x7c0 &&
+    offsetof(Alice, orbit_doll_command_pending) == 0x7d0 &&
+    offsetof(Alice, placed_doll_consumed) == 0x7d1 ? 1 : -1];
