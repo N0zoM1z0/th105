@@ -56,7 +56,7 @@ unsigned char GameConfig::load_config()
     reader.read(&difficulty, 4);
     reader.read(&volume_bgm, 4);
     reader.read(&volume_se, 4);
-    reader.read(&flag_70, 1);
+    reader.read(&fullscreen, 1);
     reader.read(&auto_save_replay, 1);
     return 1;
 }

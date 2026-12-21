@@ -9594,7 +9594,7 @@ rel32_targets = [
   "?update@GuideOverlay@th105@@QAEXXZ=0x0043F450",
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
-  "?update_secondary_for_primary@CMenuConfig@th105@@AAEXH@Z=0x00440FF0",
+  "?refresh_setting_value@CMenuConfig@th105@@AAEXH@Z=0x00440FF0",
   "?apply_bgm_percent@th105@@YAXH@Z=0x0043B1C0",
   "?apply_se_percent@th105@@YAXH@Z=0x0043B1F0",
   "?close_config_menu@th105@@YAXXZ=0x0043CDD0",
@@ -33502,7 +33502,7 @@ notes = "Exact 413-byte CMenuConfig secondary selection callable at 0x00440FF0. 
 
 [[units.gpt-web-menu-config-secondary.functions]]
 address = "0x00440FF0"
-symbol_base = "?update_secondary_for_primary@CMenuConfig@th105@@AAEXH@Z"
+symbol_base = "?refresh_setting_value@CMenuConfig@th105@@AAEXH@Z"
 rel32_targets = ["?bind_horizontal@MenuCursorState@th105@@QAEXPAVCInputManager@@HH@Z=0x004204E0"]
 dir32_targets = ["_g_active_menu_input=_g_active_menu_input"]
 

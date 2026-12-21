@@ -28,10 +28,14 @@ not measure it.
 union and the emitted cleanup are unchanged. See [the slot evidence](SEMANTIC_HISTORY.md#gameconfig-saves-the-two-selected-profile-filenames)
 and `build/semantic/config-filenames-*`.
 
-Next, trace the display option at `GameConfig+0x70` through Config and
-scene bootstrap/shutdown. For a larger family after that, use
-`scripts/repo-python scripts/report-semantic-debt.py` to select an owner
-or protocol with weak names, then review its producers and consumers.
+Config now names the persisted fullscreen selection and the menu's
+setting rows, value cursor, and meters. See [the display evidence](SEMANTIC_HISTORY.md#config-separates-setting-rows-value-selection-and-live-fullscreen-mode)
+and `build/semantic/config-display-{exact,eh}.log`.
+
+Next, review a bounded fighter state family. Start with the shared reset
+path and confirm which counters are read after a round begins before
+naming them. Use `scripts/repo-python scripts/report-semantic-debt.py` to
+find other high-debt owners and protocols.
 The [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
 the remaining repository-wide review.
 

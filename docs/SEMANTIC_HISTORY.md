@@ -5571,3 +5571,25 @@ serializer is now `GameConfig::save_config` (`0x00427390`). Six directly
 affected units matched, including both incoming tail calls, with the
 constructor, loader and writer EH also matching. See
 `build/semantic/config-filenames-*`.
+
+### Config separates setting rows, value selection, and live fullscreen mode
+
+The Config menu uses a vertical setting cursor for Difficulty, BGM volume,
+sound volume, Display, Replay Save, and Exit. A separate horizontal cursor
+selects the current value: four difficulty choices, 21 volume steps of
+five percent, or either side of a toggle. Design objects 300 and 400 are
+volume meter anchors; 500 and 501 are the fullscreen and windowed labels.
+The paired volume sprites share the meter texture.
+
+The display setting is the saved byte at `GameConfig+0x70`. Update
+(`0x004411B0`) asks the window procedure to toggle via
+`WM_SYSKEYDOWN/VK_RETURN`, then resynchronizes the byte from the actual
+D3D `windowed` setting before drawing the labels. This matters if a
+device reset fails and the backend restores the previous mode. Startup
+(`0x0043E2E0`) applies the saved choice; shutdown (`0x0043D670`) records
+the current choice before restoring windowed mode. No behavior was
+assigned to the other serialized bytes at +0x5c–+0x60.
+
+Nine affected units matched 15 functions. The Config menu lifetime,
+startup, and configuration persistence cleanup regions also matched.
+See `build/semantic/config-display-{exact,eh}.log`.

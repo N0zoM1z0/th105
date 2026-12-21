@@ -172,8 +172,8 @@ void __cdecl initialize_scene_resources()
     initialize_player_profiles_from_game_config();
     g_bootstrap_deck_refresh.reload_common_resources(255, 96, 96);
     g_score_data.load_42f6f0();
-    if (g_game_config.flag_70)
-        SendMessageA(g_main_window, 0x104, 13, 0);
+    if (g_game_config.fullscreen)
+        SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);
     const float volume = static_cast<float>(
         static_cast<double>(g_game_config.volume_bgm) * 0.01f * 0.75);
     g_bgm_service.set_master_gain(volume);

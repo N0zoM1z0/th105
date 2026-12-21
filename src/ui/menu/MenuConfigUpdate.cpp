@@ -19,45 +19,45 @@ bool CMenuConfig::update()
     guide.update();
     HoldCounters *input = &g_active_menu_input->hold;
 
-    if (primary_264.update()) {
+    if (setting_cursor.update()) {
         dispatch_indexed_event(0x27);
-        update_secondary_for_primary(primary_264.selection);
-    } else if (secondary.update() && input->vertical == 0) {
+        refresh_setting_value(setting_cursor.selection);
+    } else if (value_cursor.update() && input->vertical == 0) {
         dispatch_indexed_event(0x27);
-        switch (primary_264.selection) {
-        case 0:
-            config->difficulty = secondary.selection;
+        switch (setting_cursor.selection) {
+        case DIFFICULTY_ROW:
+            config->difficulty = value_cursor.selection;
             break;
-        case 1:
-            config->volume_bgm = 5 * secondary.selection;
+        case BGM_VOLUME_ROW:
+            config->volume_bgm = 5 * value_cursor.selection;
             apply_bgm_percent(config->volume_bgm);
-            sprites[0].set_texture(
-                texture, 0, 0,
+            volume_meters[0].set_texture(
+                meter_texture, 0, 0,
                 static_cast<int>(
-                    grid_width * config->volume_bgm / 100),
-                grid_height);
+                    meter_texture_width * config->volume_bgm / 100),
+                meter_texture_height);
             break;
-        case 2:
-            config->volume_se = 5 * secondary.selection;
+        case SE_VOLUME_ROW:
+            config->volume_se = 5 * value_cursor.selection;
             apply_se_percent(config->volume_se);
-            sprites[1].set_texture(
-                texture, 0, 0,
+            volume_meters[1].set_texture(
+                meter_texture, 0, 0,
                 static_cast<int>(
-                    grid_width * config->volume_se / 100),
-                grid_height);
+                    meter_texture_width * config->volume_se / 100),
+                meter_texture_height);
             break;
-        case 3:
-            config->flag_70 = !config->flag_70;
-            SendMessageA(g_main_window, 0x104, 0x0d, 0);
+        case DISPLAY_MODE_ROW:
+            config->fullscreen = !config->fullscreen;
+            SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);
             break;
-        case 4:
+        case REPLAY_SAVE_ROW:
             config->auto_save_replay = !config->auto_save_replay;
             break;
         default:
             break;
         }
     } else {
-        if (input->buttons[0] == 1 && primary_264.selection == 5) {
+        if (input->buttons[0] == 1 && setting_cursor.selection == EXIT_ROW) {
             dispatch_indexed_event(0x28);
             close_config_menu();
             return false;
@@ -72,25 +72,25 @@ bool CMenuConfig::update()
 
     for (int i = 0; i < 4; ++i) {
         if (config->difficulty == i)
-            option_objects[i]->set_color(0xffffffffu);
+            difficulty_labels[i]->set_color(0xffffffffu);
         else
-            option_objects[i]->set_color(0xff808080u);
+            difficulty_labels[i]->set_color(0xff808080u);
     }
 
-    config->flag_70 = (g_d3d_backend.presentation.windowed == 0);
-    if (config->flag_70) {
-        window_objects[2]->set_color(0xffffffffu);
-        window_objects[3]->set_color(0xff808080u);
+    config->fullscreen = (g_d3d_backend.presentation.windowed == 0);
+    if (config->fullscreen) {
+        meter_and_display_objects[FULLSCREEN_LABEL]->set_color(0xffffffffu);
+        meter_and_display_objects[WINDOWED_LABEL]->set_color(0xff808080u);
     } else {
-        window_objects[2]->set_color(0xff808080u);
-        window_objects[3]->set_color(0xffffffffu);
+        meter_and_display_objects[FULLSCREEN_LABEL]->set_color(0xff808080u);
+        meter_and_display_objects[WINDOWED_LABEL]->set_color(0xffffffffu);
     }
     if (config->auto_save_replay) {
-        option_toggle_objects[0]->set_color(0xffffffffu);
-        option_toggle_objects[1]->set_color(0xff808080u);
+        replay_save_labels[0]->set_color(0xffffffffu);
+        replay_save_labels[1]->set_color(0xff808080u);
     } else {
-        option_toggle_objects[0]->set_color(0xff808080u);
-        option_toggle_objects[1]->set_color(0xffffffffu);
+        replay_save_labels[0]->set_color(0xff808080u);
+        replay_save_labels[1]->set_color(0xffffffffu);
     }
     return true;
 }

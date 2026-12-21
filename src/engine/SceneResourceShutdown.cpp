@@ -41,8 +41,8 @@ void __cdecl shutdown_scene_resources()
     g_player_slot_records[1].cleanup();
     for (int i=0;i<128;++i)
         g_wave_service_lifetime.release_handle(g_indexed_event_handles[i]);
-    g_game_config.flag_70 = g_d3d_backend.presentation.windowed == 0;
-    if (g_game_config.flag_70)
+    g_game_config.fullscreen = g_d3d_backend.presentation.windowed == 0;
+    if (g_game_config.fullscreen)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);
     g_game_config.profile_filenames[0] = g_player_slot_records[0].profile_filename;
     g_game_config.profile_filenames[1] = g_player_slot_records[1].profile_filename;

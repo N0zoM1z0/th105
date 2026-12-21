@@ -23,7 +23,7 @@ GameConfig::GameConfig()
     flag_5e = true;
     mode_60 = 1;
     difficulty = 1;
-    flag_70 = false;
+    fullscreen = false;
     auto_save_replay = false;
 }
 
