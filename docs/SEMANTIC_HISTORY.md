@@ -5895,3 +5895,19 @@ ordinary inherited calls. VC8 still supplies the +4 animation-motion
 receiver for `set_velocity_polar`; neither a byte offset nor a cast is
 needed. The fighter root and both object roots matched their full
 envelopes. See `build/semantic/sakuya-typed-objects-exact.log`.
+
+### Komachi's burst command applies to her existing objects
+
+Komachi's action 412 opens a ten-tick window at +0x7A8
+(`0x005E7A23`). Eligible projectiles call `spawn_burst_if_ordered`
+(`0x005F9350`): while the window is nonzero, the helper spawns
+the hit and flash sequences of object 826 and the caller retires
+the old projectile. An already drifting 826 can change its own
+sequence to the hit and spawn just the flash, provided its age
+is below 90. Neither reader consumes the window.
+
+The fighter decrements the counter before the hit-stop return.
+The short at +0x7A4 still has only a confirmed reset store, so it
+stays unknown. Seven affected units matched all 27 functions,
+including the full fighter/object roots and the relocated helper
+call. See `build/semantic/komachi-burst-*`.

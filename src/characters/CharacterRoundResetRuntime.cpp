@@ -121,8 +121,8 @@ void Komachi::initialize_battle_state()
 {
     CharacterEx::initialize_battle_state();
     stage_projection_y_offset = -6.0f;
-    word_7a4 = 0;
-    field_7a8 = 0;
+    unknown_7a4 = 0;
+    orb_burst_ticks = 0;
 }
 
 namespace th105 {

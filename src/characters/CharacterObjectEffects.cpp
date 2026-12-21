@@ -30,21 +30,21 @@ typedef void *(__thiscall *SpawnOwnedObject)(
 
 } // namespace th105
 
-// While Komachi's 0x7A8 gate is set, spawn the two halves of object 826.
-unsigned char KomachiObject::emit_owner_gated_object_826_pair()
+// Replace an eligible projectile with a burst and its flash during the order window.
+unsigned char KomachiObject::spawn_burst_if_ordered()
 {
-    if (owner_character->field_7a8) {
+    if (owner_character->orb_burst_ticks) {
         float payload[3];
         payload[0] = 0.0f;
         payload[1] = 1.0f;
-        payload[2] = 1.0f;
+        payload[2] = Komachi::ORB_BURST;
         owner_character->object_manager->spawn_object(
-            0, attack_state.related_object, 826,
+            0, attack_state.related_object, Komachi::BURSTABLE_ORB,
             position_x, position_y, facing, 1,
             reinterpret_cast<const unsigned *>(payload), 3);
-        payload[2] = 2.0f;
+        payload[2] = Komachi::ORB_BURST_FLASH;
         owner_character->object_manager->spawn_object(
-            0, attack_state.related_object, 826,
+            0, attack_state.related_object, Komachi::BURSTABLE_ORB,
             position_x, position_y, facing, 1,
             reinterpret_cast<const unsigned *>(payload), 3);
         return 1;

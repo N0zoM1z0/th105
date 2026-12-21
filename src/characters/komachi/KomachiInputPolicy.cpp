@@ -182,8 +182,8 @@ void Komachi::dispatch_input()
         if (SURFACE) {
             if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD) ACTION(418);
             if (!PERMITTED) return;
-            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (UP && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
+            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(REQUEST_ORB_BURSTS)) ACTION(REQUEST_ORB_BURSTS);
+            if (UP && spirit >= 200 && window <= lookup_command_gate_value(REQUEST_ORB_BURSTS)) ACTION(REQUEST_ORB_BURSTS);
             if (input_vertical == 0 && FORWARD) {
                 if (spirit < 200) return;
                 if (window <= lookup_command_gate_value(411)) ACTION(411);

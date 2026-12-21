@@ -14,9 +14,19 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    short word_7a4;
+    enum {
+        REQUEST_ORB_BURSTS = 412,
+        BURSTABLE_ORB = 826
+    };
+    enum OrbSequence {
+        ORB_DRIFT = 0,
+        ORB_BURST = 1,
+        ORB_BURST_FLASH = 2
+    };
+
+    short unknown_7a4;
     unsigned char unknown_7a6[2];
-    int field_7a8;
+    int orb_burst_ticks;
     __forceinline void accelerate822();
     __forceinline void aim(float low,float high);
     __forceinline void aim_short();
@@ -64,4 +74,5 @@ public:
     __forceinline unsigned char ufacing();
 };
 
+typedef char KomachiOrbBurstOffset[offsetof(Komachi, orb_burst_ticks) == 0x7a8 ? 1 : -1];
 typedef char KomachiAllocationSize[sizeof(Komachi) == 0x7ac ? 1 : -1];

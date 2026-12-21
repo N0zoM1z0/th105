@@ -157,7 +157,7 @@ void Komachi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 412:
+    case REQUEST_ORB_BURSTS:
         attack_state.collision_result = 1;
         zero_velocity_acceleration();
         work_short_1 = 0;

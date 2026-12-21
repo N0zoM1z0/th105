@@ -37,7 +37,7 @@ namespace th105 {
             pkt[2] = (kind); \
             SPAWN((a), 1, pkt); \
         } \
-        pkt[0] = velocity_x; pkt[1] = velocity_y; pkt[2] = 0; SPAWN(826, 1, pkt); \
+        pkt[0] = velocity_x; pkt[1] = velocity_y; pkt[2] = Komachi::ORB_DRIFT; SPAWN(Komachi::BURSTABLE_ORB, 1, pkt); \
     }
 #define TRAIL(a, kind) \
     { \
@@ -168,7 +168,7 @@ void KomachiObject::update_slot_28() {
         if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5) || emit_owner_gated_object_826_pair()) RETIRE();
+            if (emit_repeated_effects_for_owner_state(0, 3, 5) || spawn_burst_if_ordered()) RETIRE();
             ORBIT_WAVE_UNCAPTURED();
             advance_state_six_counter_conditional(0);
             if (attack_state.collision_result != 0) {
@@ -275,7 +275,7 @@ void KomachiObject::update_slot_28() {
             break;
         }
         case 1:
-            if (emit_repeated_effects_for_owner_state(0, 2, 5) || emit_owner_gated_object_826_pair()) RETIRE();
+            if (emit_repeated_effects_for_owner_state(0, 2, 5) || spawn_burst_if_ordered()) RETIRE();
             advance_state_six_counter_conditional(0);
             if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
             if (attack_state.collision_result != 0) {
@@ -300,7 +300,7 @@ void KomachiObject::update_slot_28() {
             break;
         case 4:
             if (emit_repeated_effects_for_owner_state(0, 1, 5)) RETIRE();
-            if (emit_owner_gated_object_826_pair()) RETIRE();
+            if (spawn_burst_if_ordered()) RETIRE();
             advance_state_six_counter_conditional(0);
             if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
             if (attack_state.collision_result != 0) {
@@ -314,7 +314,7 @@ void KomachiObject::update_slot_28() {
             break;
         case 5:
             if (emit_repeated_effects_for_owner_state(0, 1, 2)) RETIRE();
-            if (emit_owner_gated_object_826_pair()) RETIRE();
+            if (spawn_burst_if_ordered()) RETIRE();
             advance_state_six_counter_conditional(0);
             if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
             if (attack_state.collision_result != 0) {
@@ -402,7 +402,7 @@ void KomachiObject::update_slot_28() {
                 BURST(815, 50, 5.0, 2);
                 RETIRE();
             }
-            if (emit_owner_gated_object_826_pair()) RETIRE();
+            if (spawn_burst_if_ordered()) RETIRE();
             velocity_y -= 0.5;
             if (velocity_y < -6.0f) velocity_y = -6.0f;
             advance_state_six_counter_conditional(10);
@@ -514,7 +514,7 @@ void KomachiObject::update_slot_28() {
                 BURST(815, 50, 5.0, 2);
                 RETIRE();
             }
-            if (emit_owner_gated_object_826_pair()) RETIRE();
+            if (spawn_burst_if_ordered()) RETIRE();
             velocity_y += D(0.05f);
             if (attack_state.collision_result != 0 || sequence_time >= 30) {
                 BURST(815, 50, 5.0, 2);
@@ -634,7 +634,7 @@ void KomachiObject::update_slot_28() {
                 BURST(825, 50, 5.0, 1);
                 RETIRE();
             }
-            if (emit_owner_gated_object_826_pair()) RETIRE();
+            if (spawn_burst_if_ordered()) RETIRE();
             ORBIT_WAVE_FACING();
             if (attack_state.collision_result == 6) {
                 ++attack_state.remaining_hits;
@@ -653,22 +653,22 @@ void KomachiObject::update_slot_28() {
         STEP();
         FRAME_EXIT();
 
-    case 826:
+    case Komachi::BURSTABLE_ORB:
     {
         if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
-        case 0: {
+        case Komachi::ORB_DRIFT: {
             float pkt[3];
             if (emit_repeated_effects_for_owner_state(0, 0, 0)) RETIRE();
             if (sequence_time >= 90) {
                 FADE_GE(10);
             } else {
-                if (owner_character->field_7a8 != 0) {
-                    select_sequence(1);
+                if (owner_character->orb_burst_ticks != 0) {
+                    select_sequence(Komachi::ORB_BURST);
                     pkt[0] = 0;
                     pkt[1] = 0;
-                    pkt[2] = 2;
-                    SPAWN(826, 1, pkt);
+                    pkt[2] = Komachi::ORB_BURST_FLASH;
+                    SPAWN(Komachi::BURSTABLE_ORB, 1, pkt);
                     RESET_MOTION_RETURN();
                 }
             }
@@ -680,7 +680,7 @@ void KomachiObject::update_slot_28() {
             position_y += spawn_params[1] + velocity_y;
             break;
         }
-        case 1:
+        case Komachi::ORB_BURST:
             if (sequence_time < 15) {
                 advance_state_six_counter_conditional(0);
             } else {
@@ -689,7 +689,7 @@ void KomachiObject::update_slot_28() {
                 FADE_GE(10);
             }
             break;
-        case 2:
+        case Komachi::ORB_BURST_FLASH:
             SCALE(scale_x + D(0.15f));
             FADE_GE(20);
             break;
@@ -701,7 +701,7 @@ void KomachiObject::update_slot_28() {
         if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_owner_gated_object_826_pair()) RETIRE();
+            if (spawn_burst_if_ordered()) RETIRE();
             SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0);
             if ((position_x - attack_state.opponent->position_x) * facing < 0.0) {
                 velocity_x += D(0.2f);
@@ -757,7 +757,7 @@ void KomachiObject::update_slot_28() {
         if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_owner_gated_object_826_pair()) RETIRE();
+            if (spawn_burst_if_ordered()) RETIRE();
             ORBIT_WAVE_UNCAPTURED();
             advance_state_six_counter_conditional(0);
             advance_phase_counter_conditional(2);
@@ -950,7 +950,7 @@ void KomachiObject::update_slot_28() {
         if (attack_state.collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_owner_gated_object_826_pair()) RETIRE();
+            if (spawn_burst_if_ordered()) RETIRE();
             SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0);
             if ((position_x - attack_state.opponent->position_x) * facing < 0.0) {
                 velocity_x += D(0.2f);

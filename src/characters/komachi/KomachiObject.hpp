@@ -10,7 +10,7 @@ public:
     __forceinline KomachiObject() {}
     virtual void update_slot_28();
     virtual void finalize_action();
-    unsigned char emit_owner_gated_object_826_pair();
+    unsigned char spawn_burst_if_ordered();
     // Komachi's objects test this landing check as a byte. Its body is
     // AnimationObject's (0x005F9310, next to the helper above); the two
     // declarations reach the same identical-code-folded function.

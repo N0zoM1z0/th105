@@ -422,10 +422,10 @@ if (fighter_category == 2 && hand_count > 0) {
         break;
     }
 }
-if (field_7a8 > 0)
-    --field_7a8;
+if (orb_burst_ticks > 0)
+    --orb_burst_ticks;
 else
-    field_7a8 = 0;
+    orb_burst_ticks = 0;
 if (attack_state.hit_stop || peer()->time_stop)
     return;
 
@@ -757,10 +757,10 @@ case 411:
     resolve_stage_surface_landing_transition();if(!input_c)work_flag_0=0;if(advance_frame_and_dispatch())set_action(0);if(entry(1))set_action(0);
     if(!sequence_index){if(!frame_timer && frame_index==7 && work_flag_0){charge(-100,164.0);return;}if(!frame_timer && frame_index==10)fan801(10.0,7.0,24.0f,35.0,120.0,false,-10.0f,10.0f);}
     if(sequence_index==1 && !frame_timer && frame_index==4)fan801(10.0,7.0,24.0f,35.0,120.0,true,-10.0f,10.0f);return;
-case 412:
+case REQUEST_ORB_BURSTS:
     resolve_stage_surface_landing_transition();if(!input_c)work_flag_0=0;if(advance_frame_and_dispatch())set_action(0);if(entry(1))set_action(0);
     if(!sequence_index && !frame_timer && frame_index==13){
-        charge_card_gauge(50);field_7a8=10;consume_spirit(200,60);dispatch_character_wave_handle(15);
+        charge_card_gauge(50);orb_burst_ticks=10;consume_spirit(200,60);dispatch_character_wave_handle(15);
         float p[3]={0.0f,85.0f,4.0f};spawn_owned_object_via_manager(801,static_cast<float>(84*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
         p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(80))))-40.0);p[1]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(80))))-40.0);spawn_owned_object_via_manager(801,static_cast<float>(84*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
         p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(80))))-40.0);p[1]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(80))))-40.0);spawn_owned_object_via_manager(801,static_cast<float>(84*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);

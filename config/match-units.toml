@@ -309,7 +309,7 @@ symbol_base = "?set_secondary_animation_runtime_flags@CharacterObject@@QAEXEE@Z"
 
 [[units.cross-v106a-character-object-effects.functions]]
 address = "0x005F9350"
-symbol_base = "?emit_owner_gated_object_826_pair@KomachiObject@@QAEEXZ"
+symbol_base = "?spawn_burst_if_ordered@KomachiObject@@QAEEXZ"
 dir32_targets = ["__real@40000000=__real@40000000"]
 
 [[units.cross-v106a-character-object-effects.functions]]
@@ -23247,7 +23247,7 @@ rel32_targets = [
     "?advance_state_six_counter_conditional@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAEEH@Z=0x004963A0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
-    "?emit_owner_gated_object_826_pair@KomachiObject@@QAEEXZ=0x005F9350",
+    "?spawn_burst_if_ordered@KomachiObject@@QAEEXZ=0x005F9350",
     "?emit_repeated_effects_for_owner_state@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAEEHHH@Z=0x005575C0",
     "?has_crossed_stage_surface_while_descending@KomachiObject@@QAEEXZ=0x005F9310",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",

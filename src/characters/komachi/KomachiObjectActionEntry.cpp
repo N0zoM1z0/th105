@@ -209,10 +209,10 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 3)
             rotation_z = spawn_params[0];
         return;
-    case 826:
+    case Komachi::BURSTABLE_ORB:
         attack_state.remaining_hits = 1;
         SELECT();
-        if (sequence_index == 1) {
+        if (sequence_index == Komachi::ORB_BURST) {
             MOVE();
             rotation_z = random_float(360);
         }

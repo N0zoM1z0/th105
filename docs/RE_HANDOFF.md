@@ -45,8 +45,12 @@ time-stop effect and knife actions. See
 [typed Sakuya object roots](SEMANTIC_HISTORY.md#sakuyas-object-roots-use-the-actual-fighter-and-motion-members)
 and `build/semantic/sakuya-typed-objects-exact.log`.
 
-Next, trace Komachi's retained fighter-specific fields and tie their
-behavior to the object consumers. Use
+Komachi's action 412 now names the burst order, its ten-tick window,
+and the two object paths that consume it. See
+[burst order window](SEMANTIC_HISTORY.md#komachis-burst-command-applies-to-her-existing-objects)
+and `build/semantic/komachi-burst-*`.
+
+Next, trace Patchouli's fighter-specific state and its consumers. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
