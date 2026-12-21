@@ -5478,3 +5478,28 @@ actions at `0x006BB9F0` and `0x006BB9FB`, not the two adjacent delete
 funclets. The probe's table and all EH relocations are unchanged from
 HEAD; the actual target table is not part of the probe's exact credit.
 See `build/semantic/menu-message-{exact,eh}.log`.
+
+### The battle pause menu publishes the battle's exit result
+
+The pause constructor (`0x00440B50`) takes the actual battle manager and
+stores it at +0x74. Update (`0x004407E0`) reads and writes the manager's
+`scene_result` at +0x84, the same result the normal and Story dispatchers
+return while UI selection is active. The Select and Title prompt literals
+corroborate values 1 and 2. The menu's own byte at +0x04 is a separate
+state: choose an action, ask whether to save before the chosen exit, or
+wait for acknowledgement of the save result. The constructor omits some
+actions by mode; the menu does not renumber them.
+
+`GameConfig+0x71` is the saved automatic replay-save switch, not a
+continue flag. Config option 4 toggles it (`0x004411B0`); Pause, Continue
+and End test it before choosing between prompting and calling
+`0x0043BAF0`. That helper writes a named replay only in recording mode.
+The config loader and writer retain the byte at its original position.
+Using the true `CBattleManagerBase` and `GameConfig` fields removes both
+pause overlays without changing layout, calling conventions or emission.
+
+Ten affected units matched 23 authored functions, including the pause
+switch payload. The config constructor's cleanup and six other EH
+graphs also matched; the Battle update's probe graph remains unchanged.
+See `build/semantic/battle-menu-*exact.log` and
+`build/semantic/battle-menu-{eh.log,config-ctor-eh.json}`.

@@ -24,7 +24,7 @@ GameConfig::GameConfig()
     mode_60 = 1;
     difficulty = 1;
     flag_70 = false;
-    continue_flag = false;
+    auto_save_replay = false;
 }
 
 GameConfig g_game_config;

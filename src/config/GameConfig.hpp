@@ -32,7 +32,7 @@ struct GameConfig {
     int volume_bgm;
     int volume_se;
     unsigned char flag_70;
-    unsigned char continue_flag;
+    unsigned char auto_save_replay;
 
     unsigned char load_config();
     void save_427390();
@@ -50,6 +50,7 @@ typedef char GameConfigLayout[
     offsetof(GameConfig, difficulty) == 0x64 &&
     offsetof(GameConfig, volume_bgm) == 0x68 &&
     offsetof(GameConfig, flag_70) == 0x70 &&
+    offsetof(GameConfig, auto_save_replay) == 0x71 &&
     sizeof(GameConfig) == 0x74 ? 1 : -1];
 
 extern GameConfig g_game_config;

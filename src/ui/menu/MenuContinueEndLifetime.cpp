@@ -16,7 +16,7 @@ CMenuContinue::CMenuContinue(void *owner) : owner_3c(owner)
     design.load(menu_continue_design_path);
     CBattleManagerStory *story = static_cast<CBattleManagerStory *>(owner);
     if (story->continued == 0) {
-        if (get_game_config()->continue_flag != 0)
+        if (get_game_config()->auto_save_replay != 0)
             refresh_continue_network_state();
         else {
             state_04 = 0;

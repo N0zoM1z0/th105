@@ -51,7 +51,7 @@ bool CMenuConfig::update()
             SendMessageA(g_main_window, 0x104, 0x0d, 0);
             break;
         case 4:
-            config->continue_flag = !config->continue_flag;
+            config->auto_save_replay = !config->auto_save_replay;
             break;
         default:
             break;
@@ -85,7 +85,7 @@ bool CMenuConfig::update()
         window_objects[2]->set_color(0xff808080u);
         window_objects[3]->set_color(0xffffffffu);
     }
-    if (config->continue_flag) {
+    if (config->auto_save_replay) {
         option_toggle_objects[0]->set_color(0xffffffffu);
         option_toggle_objects[1]->set_color(0xff808080u);
     } else {

@@ -8,46 +8,54 @@
 #include "ui/design/UiPrimitives.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "battle/GameMode.hpp"
+#include <stddef.h>
 #include <vector>
 extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" const char battle_menu_story_path[], battle_menu_normal_path[], battle_menu_practice_path[];
 namespace th105 {
 CMenuBattle::CMenuBattle(CBattleManagerBase *owner)
- : owner_74(owner)
+ : battle(owner)
 {
+ typedef char PauseMenuLayout[
+    offsetof(CMenuBattle, pause_state) == 0x04 &&
+    offsetof(CMenuBattle, entry_rows) == 0x3C &&
+    offsetof(CMenuBattle, entry_cursor) == 0x50 &&
+    offsetof(CMenuBattle, menu_entries) == 0x64 &&
+    offsetof(CMenuBattle, battle) == 0x74 ? 1 : -1];
+
  menu_entries.clear();
  if(get_game_mode()==GAME_MODE_STORY || get_game_mode()==GAME_MODE_ARCADE || get_game_mode()==GAME_MODE_VS_COM) {
   design.load(battle_menu_story_path);
-  menu_entries.push_back(0);
-  menu_entries.push_back(1);
-  menu_entries.push_back(3);
-  menu_entries.push_back(4);
+  menu_entries.push_back(RESUME_BATTLE);
+  menu_entries.push_back(PLAYER_ONE_KEYS);
+  menu_entries.push_back(EXIT_TO_SELECT);
+  menu_entries.push_back(EXIT_TO_TITLE);
   for(unsigned i=0;i<menu_entries.size();++i) {
-   design.bind_object_alt(&items[i],100+10*i);
-   items[i]->enabled=true;
+   design.bind_object_alt(&entry_rows[i],100+10*i);
+   entry_rows[i]->enabled=true;
   }
  } else if(get_game_mode()==GAME_MODE_SPELL_PRACTICE) {
   design.load(battle_menu_practice_path);
-  menu_entries.push_back(0);
-  menu_entries.push_back(1);
-  menu_entries.push_back(4);
+  menu_entries.push_back(RESUME_BATTLE);
+  menu_entries.push_back(PLAYER_ONE_KEYS);
+  menu_entries.push_back(EXIT_TO_TITLE);
   for(unsigned i=0;i<menu_entries.size();++i) {
-   design.bind_object_alt(&items[i],100+10*i);
-   items[i]->enabled=true;
+   design.bind_object_alt(&entry_rows[i],100+10*i);
+   entry_rows[i]->enabled=true;
   }
  } else {
   design.load(battle_menu_normal_path);
-  menu_entries.push_back(0);
-  menu_entries.push_back(1);
-  menu_entries.push_back(2);
-  menu_entries.push_back(3);
-  menu_entries.push_back(4);
+  menu_entries.push_back(RESUME_BATTLE);
+  menu_entries.push_back(PLAYER_ONE_KEYS);
+  menu_entries.push_back(PLAYER_TWO_KEYS);
+  menu_entries.push_back(EXIT_TO_SELECT);
+  menu_entries.push_back(EXIT_TO_TITLE);
   for(unsigned i=0;i<menu_entries.size();++i) {
-   design.bind_object_alt(&items[i],100+10*i);
-   items[i]->enabled=true;
+   design.bind_object_alt(&entry_rows[i],100+10*i);
+   entry_rows[i]->enabled=true;
   }
  }
- cursor_50.bind_vertical(g_active_menu_input,menu_entries.size(),0);
- state_04=0;
+ entry_cursor.bind_vertical(g_active_menu_input, menu_entries.size(), 0);
+ pause_state = SELECT_ENTRY;
 }
 }

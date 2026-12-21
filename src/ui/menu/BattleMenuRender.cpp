@@ -11,7 +11,7 @@ CMenuBattle::~CMenuBattle()
 
 void CMenuBattle::render()
 {
-    ::CDesignObjectBase *item = items[cursor_50.selection];
+    ::CDesignObjectBase *item = entry_rows[entry_cursor.selection];
     render_cursor(item->position_x, item->position_y + 4.0f + 4.0f, 256.0f);
     design.render();
     render_profile_menu_footer();

@@ -109,7 +109,7 @@ bool CMenuEnd::update()
         dispatch_indexed_event(0x28);
         if (get_session_setup_option() != SESSION_REPLAY_RECORD)
             goto complete;
-        if (get_game_config()->continue_flag != 0) {
+        if (get_game_config()->auto_save_replay != 0) {
             refresh_continue_network_state();
             goto complete;
         }

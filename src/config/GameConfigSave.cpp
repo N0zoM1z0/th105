@@ -39,6 +39,6 @@ void GameConfig::save_427390()
     writer.write(&volume_bgm,4);
     writer.write(&volume_se,4);
     writer.write(&flag_70,1);
-    writer.write(&continue_flag,1);
+    writer.write(&auto_save_replay,1);
 }
 }

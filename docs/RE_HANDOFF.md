@@ -44,9 +44,15 @@ and `build/semantic/menu-message-{exact,eh}.log`. The Battle menu update's
 shared handler selects a different unwind table than the probe's; both
 the accepted callable/switch payload and the probe's emitted EH are unchanged.
 
-Next, trace the Battle pause-menu owner at +0x74 and the shared transition
-state at owner+0x84 before replacing the narrow casts in `BattleMenuUpdate.cpp`.
-More broadly, use `scripts/repo-python scripts/report-semantic-debt.py` to
+The Battle pause menu now uses the actual battle result and replay-save
+configuration fields. Its action and prompt states are named. See
+[the pause-menu evidence](SEMANTIC_HISTORY.md#the-battle-pause-menu-publishes-the-battles-exit-result)
+and `build/semantic/battle-menu-*exact.log`.
+
+Next, close the identity of replay-save helper `0x0043BAF0`, currently
+`refresh_continue_network_state`, across its actual callers, symbols and
+comparison units. More broadly, use
+`scripts/repo-python scripts/report-semantic-debt.py` to
 select a coherent family, then review weak names, old aliases and stale
 signatures against the source and target. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) describes the

@@ -40,7 +40,7 @@ void CMenuConfig::update_secondary_for_primary(int primary)
         return;
     case 4:
         secondary.bind_horizontal(g_active_menu_input, 2, 0);
-        secondary.selection = !config->continue_flag;
+        secondary.selection = !config->auto_save_replay;
         return;
     default:
         return;
