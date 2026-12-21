@@ -528,7 +528,7 @@ notes = "All three collision response functions match exactly. The effect-center
 address = "0x0046C9E0"
 symbol_base = "try_reflect_object"
 rel32_targets = [
-  "CBattleManagerBase_test_group_b_against_group_b=0x0046BCA0",
+  "CBattleManagerBase_test_hurt_boxes_overlap=0x0046BCA0",
   "CBattleManagerBase_reset_collision_extents=0x0046B6C0",
 ]
 
@@ -536,7 +536,7 @@ rel32_targets = [
 address = "0x0046C930"
 symbol_base = "?try_damage_object@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@0@Z"
 rel32_targets = [
-  "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
+  "?test_attack_against_hurt_boxes@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
@@ -544,9 +544,9 @@ rel32_targets = [
 
 [[units.cross-v106a-object-responses.functions]]
 address = "0x0046CA80"
-symbol_base = "?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAVAttackObject@@0@Z"
+symbol_base = "?resolve_object_clash@CBattleManagerBase@th105@@QAEXPAVAttackObject@@0@Z"
 rel32_targets = [
-  "?test_group_b_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BCA0",
+  "?test_hurt_boxes_overlap@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BCA0",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
 ]
 
@@ -2113,8 +2113,8 @@ address = "0x0046DA10"
 symbol_base = "resolve_attack_candidate_against_fighter"
 rel32_targets = [
   "?has_expired_air_hitstun@th105@@YIHPAVCharacter@1@@Z=0x0045E390",
-  "?test_group_a_against_primary_box@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046B940",
-  "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
+  "?test_attack_against_primary_box@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046B940",
+  "?test_attack_against_hurt_boxes@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
   "?try_frame_flag_pair_outcome@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C8A0",
   "?try_graze_attack@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C7F0",
   "?resolve_guard@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D830",
@@ -20046,7 +20046,7 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?_Buynode@?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@2@PAU342@0ABQAVAttackObject@@@Z=0x00421F30",
   "?_Incsize@?$list@PAVAttackObject@@V?$allocator@PAVAttackObject@@@std@@@std@@IAEXI@Z=0x00440370",
-  "?prepare_collision_geometry_from_frame@th105@@YIXPAX@Z=0x0045C500",
+  "?prepare_collision_geometry_from_frame@th105@@YIXPAVAttackObject@@@Z=0x0045C500",
   "?resolve_object_clashes@CBattleManagerBase@th105@@QAEXXZ=0x0046DD40",
   "?resolve_attacks_on_objects@CBattleManagerBase@th105@@QAEXXZ=0x0046DB30",
   "?resolve_attack_candidate_against_fighter@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@@Z=0x0046DA10",
@@ -20066,7 +20066,7 @@ address = "0x0046DD40"
 symbol_base = "?resolve_object_clashes@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?resolve_group_b_object_clash@CBattleManagerBase@th105@@QAEXPAVAttackObject@@0@Z=0x0046CA80",
+  "?resolve_object_clash@CBattleManagerBase@th105@@QAEXPAVAttackObject@@0@Z=0x0046CA80",
 ]
 
 [units.gpt-web-reimu-object-action-state]
@@ -28145,7 +28145,7 @@ enable_gs = false
 notes = "Exact Group-A collision against the primary box. Bind the count before the opposing-box guard and accumulate each branch's hit in that branch. Compares all 197 bytes including the internal alignment instruction and both REL32 calls."
 [[units.exact-first-group-a-primary-collision.functions]]
 address = "0x0046B940"
-symbol_base = "?test_group_a_against_primary_box@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z"
+symbol_base = "?test_attack_against_primary_box@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z"
 rel32_targets = [
  "?test_aabb_against_descriptor_shape@CBattleManagerBase@th105@@QAEHPBULocalAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
  "?accumulate_collision_extents@CBattleManagerBase@th105@@QAEXPBULocalAabb@2@0@Z=0x0046B3B0",
@@ -28757,7 +28757,7 @@ notes = "Exact 398-byte group-B pair traversal. Bind the second count once for b
 
 [[units.exact-first-group-b-pair-collision.functions]]
 address = "0x0046BCA0"
-symbol_base = "test_group_b_against_group_b"
+symbol_base = "test_hurt_boxes_overlap"
 rel32_targets = [
  "?test_descriptor_shapes_overlap@CBattleManagerBase@th105@@QAEHPBULocalAabb@2@PBUShapeWords@2@01@Z=0x0046BA10",
  "?test_aabb_against_descriptor_shape@CBattleManagerBase@th105@@QAEHPBULocalAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",
@@ -31329,7 +31329,7 @@ notes = "Exact 398-byte group-A/B traversal. The second count reference places t
 
 [[units.exact-first-group-a-pair-collision.functions]]
 address = "0x0046BB10"
-symbol_base = "?test_group_a_against_group_b@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z"
+symbol_base = "?test_attack_against_hurt_boxes@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z"
 rel32_targets = [
  "?test_descriptor_shapes_overlap@CBattleManagerBase@th105@@QAEHPBULocalAabb@2@PBUShapeWords@2@01@Z=0x0046BA10",
  "?test_aabb_against_descriptor_shape@CBattleManagerBase@th105@@QAEHPBULocalAabb@2@PBUShapeWords@2@0@Z=0x0046B7B0",

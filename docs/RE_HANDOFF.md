@@ -119,10 +119,14 @@ now distinguish edited copies from unlocked inventory and the saved
 slots. The original and rebuilt editors matched the filter and save
 paths in Wine. See `build/semantic/profile-deck-draft-*`.
 
-Next, trace the collision-preparation snapshot through its consumers
-in `ObjectResponses.cpp` and the shared `AttackObject` layout. Check
-which remaining fields have consumers before renaming them; keep the
-known receiver-codegen constraint. Use the [semantic index](SEMANTIC_INDEX.md)
+[Collision preparation](SEMANTIC_HISTORY.md#collision-preparation-saves-inputs-before-the-pair-passes)
+now takes an `AttackObject *`; the pair tests and lists name the actual
+boxes and candidate sets. The internal flat view still preserves the
+mirrored descriptor encoding. See `build/semantic/typed-collision-snapshot-*`.
+
+Next, trace the fighter defeat byte at `Character+0x4E9` and its collision
+snapshot at `+0x4EA` through round resolution and hit responses. Keep the
+live writes distinct from the snapshot gates. Use the [semantic index](SEMANTIC_INDEX.md)
 and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for the remaining repository-wide review.
 
@@ -152,7 +156,7 @@ for the remaining repository-wide review.
 Use `scripts/repo-python scripts/semantic/replay_changed.py --list` to find
 potential consumers. Narrow shared-header changes to real consumers and relevant
 emitters. Include owned switch payloads, relocations and unwind regions. Use
-`nice -n 12 scripts/repo-python scripts/verify-exact-units.py --units FILE --jobs 2`
+`nice -n 12 scripts/repo-python scripts/verify-exact-units.py --units FILE --jobs 1`
 for focused comparisons. Do not edit live build inputs or run a full cold
 replay for an ordinary batch.
 

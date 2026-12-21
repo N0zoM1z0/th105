@@ -11,6 +11,8 @@ float __cdecl lookup_orientation_cosine(int angle);
 
 namespace {
 
+// Flat view of the AttackObject fields used here. Accessing the composed
+// owner directly changes the VC8 encoding in the mirrored descriptor path.
 struct CollisionGeometryObject {
     unsigned char unknown_000[0xec];
     float position_x;
@@ -23,23 +25,23 @@ struct CollisionGeometryObject {
     unsigned char unknown_110[0x1c];
     float rotation_z;
     unsigned char unknown_130[0x0c];
-    unsigned short current_action;
+    short current_action;
     unsigned char unknown_13e[0x1a];
     PatRecord88 *collision_frame;
-    void *sequence_block;
+    PatGroup *sequence_block;
     unsigned char unknown_160[0x14];
-    unsigned short health;
+    short health;
     unsigned char unknown_176[0x0a];
     unsigned collision_result;
-    unsigned char remaining_hits;
+    signed char remaining_hits;
     unsigned char unknown_185[0x0f];
     AttackBounds *bounds;
     short prepared_health;
     unsigned prepared_collision_result;
     unsigned char prepared_remaining_hits;
-    unsigned short prepared_1a2;
+    unsigned short unknown_snapshot_word_04a;
     PatRecord88 *prepared_frame;
-    void *prepared_sequence;
+    PatGroup *prepared_sequence;
     short prepared_action;
     signed char prepared_facing;
     signed char attack_box_count;
@@ -73,10 +75,16 @@ typedef char CollisionBoundsGeometryLayout[
     offsetof(AttackBounds, pivot_y) == 0x14 ? 1 : -1];
 typedef char CollisionGeometryObject_size[
     sizeof(CollisionGeometryObject) == 0x330 ? 1 : -1];
-typedef char CollisionGeometryObject_frame_offset[
-    offsetof(CollisionGeometryObject, collision_frame) == 0x158 ? 1 : -1];
-typedef char CollisionGeometryObject_cached_frame_offset[
-    offsetof(CollisionGeometryObject, prepared_frame) == 0x1a4 ? 1 : -1];
+typedef char CollisionGeometrySnapshotLayout[
+    offsetof(CollisionGeometryObject, collision_frame) == offsetof(AttackObject, attack_state) &&
+    offsetof(CollisionGeometryObject, prepared_health) == 0x198 &&
+    offsetof(CollisionGeometryObject, prepared_collision_result) == 0x19c &&
+    offsetof(CollisionGeometryObject, prepared_remaining_hits) == 0x1a0 &&
+    offsetof(CollisionGeometryObject, unknown_snapshot_word_04a) == 0x1a2 &&
+    offsetof(CollisionGeometryObject, prepared_frame) == 0x1a4 &&
+    offsetof(CollisionGeometryObject, prepared_sequence) == 0x1a8 &&
+    offsetof(CollisionGeometryObject, prepared_action) == 0x1ac &&
+    offsetof(CollisionGeometryObject, prepared_facing) == 0x1ae ? 1 : -1];
 typedef char CollisionGeometryObject_group_a_shapes_offset[
     offsetof(CollisionGeometryObject, attack_box_shapes) == 0x254 ? 1 : -1];
 typedef char CollisionGeometryObject_shape_pointers_offset[
@@ -239,23 +247,20 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(
 
 } // namespace
 
-void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
+void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
 {
-    CollisionGeometryObject *self =
-        static_cast<CollisionGeometryObject *>(raw_object);
-    // Snapshot live actor state for collision processing. Refresh cached
-    // frame counts and descriptor pointers when the current frame changes;
-    // the box geometry below is transformed on each preparation.
-    self->prepared_health = static_cast<short>(self->health);
+    CollisionGeometryObject *self = reinterpret_cast<CollisionGeometryObject *>(object);
+    // Capture the inputs before collision resolution can change them.
+    self->prepared_health = self->health;
     self->prepared_collision_result = self->collision_result;
     self->prepared_remaining_hits = self->remaining_hits;
-    self->prepared_1a2 = 0;
-    self->prepared_action = static_cast<short>(self->current_action);
+    self->unknown_snapshot_word_04a = 0;
+    self->prepared_action = self->current_action;
     self->prepared_facing = self->facing;
     self->prepared_sequence = self->sequence_block;
 
-    // Refresh frame-dependent pointers/counts only when the live frame changes.
-    // Per-call geometry below still uses the current position and facing.
+    // Frame changes refresh the PAT box counts and shape slots. Positions,
+    // edges, and any script-attached box are transformed on every call.
     if (self->prepared_frame != self->collision_frame) {
         self->prepared_frame = self->collision_frame;
         self->attack_box_count =

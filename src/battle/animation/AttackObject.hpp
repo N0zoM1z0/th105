@@ -211,14 +211,16 @@ public:
     float hit_velocity_x;
     float hit_velocity_y;
     th105::AttackBounds *bounds;
-    // Hit resolution reads this snapshot of the object as collision
-    // preparation left it, not the live fields above.
+    // Saved at collision preparation, before clashes or hits mutate the live state.
+    // Damage scaling reads prepared_health; collision filters and responses
+    // read the saved frame, sequence, and remaining-hit byte.
     short prepared_health;
     unsigned char unknown_042[0x02];
     unsigned prepared_collision_result;
     unsigned char prepared_remaining_hits;
     unsigned char unknown_049;
-    unsigned short prepared_04a;
+    unsigned short unknown_snapshot_word_04a; // Cleared during preparation; no confirmed reader.
+    // Also keys the cache of box counts and shape pointers.
     th105::PatRecord88 *prepared_frame;
     th105::PatGroup *prepared_sequence;
     short prepared_action;

@@ -93,13 +93,14 @@ struct CBattleManagerBase : ::Environment {
         const struct ShapeWords *first_descriptor,
         const LocalAabb *second,
         const struct ShapeWords *second_descriptor);
-    int test_group_a_against_primary_box(
+    // A hit in any pair contributes to the shared collision extents.
+    int test_attack_against_primary_box(
         ::AttackObject *first,
         ::AttackObject *second);
-    int test_group_b_against_group_b(
+    int test_hurt_boxes_overlap(
         ::AttackObject *source,
         ::AttackObject *other);
-    int test_group_a_against_group_b(
+    int test_attack_against_hurt_boxes(
         ::AttackObject *source,
         ::AttackObject *other);
     bool try_damage_object(
@@ -108,7 +109,7 @@ struct CBattleManagerBase : ::Environment {
     bool try_reflect_object(
         ::AttackObject *source,
         ::AttackObject *other);
-    void resolve_group_b_object_clash(
+    void resolve_object_clash(
         ::AttackObject *left,
         ::AttackObject *right);
     void reset_hit_exchange_scratch(Character *owner, Character *fighter);
@@ -147,12 +148,12 @@ struct CBattleManagerBase : ::Environment {
     int overlap_top;
     int overlap_right;
     int overlap_bottom;
-    // Each side's collision candidates, rebuilt every frame: everything
-    // that can attack a fighter, everything that can be hit, and the
-    // objects that attack other objects.
-    std::list< ::AttackObject *> fighter_attackers[2];
-    std::list< ::AttackObject *> hittable_objects[2];
-    std::list< ::AttackObject *> object_attackers[2];
+    // Rebuilt per side at the start of the collision pass. The object
+    // hit list admits both attackers and reflectors; each response tests
+    // its own gates before accepting a pair.
+    std::list< ::AttackObject *> fighter_hit_candidates[2];
+    std::list< ::AttackObject *> objects_with_hurt_boxes[2];
+    std::list< ::AttackObject *> object_hit_candidates[2];
     // Applied per fighter after candidate resolution, not after each hit.
     int pending_hit_healing[2];
     int pending_card_gauge_drain[2];
@@ -168,9 +169,9 @@ extern CBattleManagerBase *g_scene_renderer;
 typedef char BattleManagerBaseSize[sizeof(CBattleManagerBase) == 0x8c ? 1 : -1];
 typedef char BattleManagerBaseCollisionOffsets[
     offsetof(CBattleManagerBase, overlap_left) == 0x1c &&
-    offsetof(CBattleManagerBase, fighter_attackers) == 0x2c &&
-    offsetof(CBattleManagerBase, hittable_objects) == 0x44 &&
-    offsetof(CBattleManagerBase, object_attackers) == 0x5c &&
+    offsetof(CBattleManagerBase, fighter_hit_candidates) == 0x2c &&
+    offsetof(CBattleManagerBase, objects_with_hurt_boxes) == 0x44 &&
+    offsetof(CBattleManagerBase, object_hit_candidates) == 0x5c &&
     offsetof(CBattleManagerBase, pending_hit_healing) == 0x74 &&
     offsetof(CBattleManagerBase, pending_card_gauge_drain) == 0x7c &&
     offsetof(CBattleManagerBase, battle_phase) == 0x88 ? 1 : -1];

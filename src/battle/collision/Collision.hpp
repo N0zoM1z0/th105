@@ -35,7 +35,7 @@ void __fastcall clear_fighter_attack_input(CBattleManagerBase *context);
 void __fastcall clear_fighter_input(CBattleManagerBase *context);
 float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
-void __fastcall prepare_collision_geometry_from_frame(void *object);
+void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object);
 
 // The selector's integer result drives the battle manager's guard dispatch.
 enum GuardOutcome {

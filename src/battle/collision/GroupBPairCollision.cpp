@@ -1,8 +1,8 @@
-// Group-B pair traversal with native per-call descriptor reloads.
+// Hurt-box pair traversal with native per-call descriptor reloads.
 #include "Collision.hpp"
 #include <stddef.h>
 namespace th105 {
-int CBattleManagerBase::test_group_b_against_group_b(
+int CBattleManagerBase::test_hurt_boxes_overlap(
     ::AttackObject *first,
     ::AttackObject *second)
 {

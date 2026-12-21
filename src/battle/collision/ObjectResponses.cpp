@@ -9,7 +9,7 @@ bool CBattleManagerBase::try_damage_object(
     if ((other->attack_state.collision_frame->state_flags & PatObjectDamageTarget) == 0) {
         return false;
     }
-    if (!test_group_a_against_group_b(source, other)) {
+    if (!test_attack_against_hurt_boxes(source, other)) {
         return false;
     }
 
@@ -38,7 +38,7 @@ bool CBattleManagerBase::try_reflect_object(
     if (other->attack_state.reflection_disabled != 0) {
         return false;
     }
-    if (!test_group_b_against_group_b(source, other)) {
+    if (!test_hurt_boxes_overlap(source, other)) {
         return false;
     }
 
@@ -51,11 +51,11 @@ bool CBattleManagerBase::try_reflect_object(
     return true;
 }
 
-void CBattleManagerBase::resolve_group_b_object_clash(
+void CBattleManagerBase::resolve_object_clash(
     ::AttackObject *left,
     ::AttackObject *right)
 {
-    if (!test_group_b_against_group_b(left, right)) {
+    if (!test_hurt_boxes_overlap(left, right)) {
         return;
     }
 

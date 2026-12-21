@@ -39,11 +39,11 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
             (fighter->attack_state.collision_frame->state_flags & PatThrowImmuneMask) != 0) {
             return;
         }
-        overlap = test_group_a_against_primary_box(
+        overlap = test_attack_against_primary_box(
             reinterpret_cast<::AttackObject *>(candidate),
             reinterpret_cast<::AttackObject *>(fighter));
     } else {
-        overlap = test_group_a_against_group_b(
+        overlap = test_attack_against_hurt_boxes(
             reinterpret_cast<::AttackObject *>(candidate),
             reinterpret_cast<::AttackObject *>(fighter));
     }

@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-int CBattleManagerBase::test_group_a_against_primary_box(
+int CBattleManagerBase::test_attack_against_primary_box(
     ::AttackObject *first,
     ::AttackObject *second)
 {

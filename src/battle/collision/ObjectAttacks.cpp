@@ -22,16 +22,16 @@ void CBattleManagerBase::resolve_attacks_on_objects()
     do {
         const int source_slot =
             static_cast<int>((*fighter)->player_index);
-        for (ObjectList::iterator source = object_attackers[source_slot].begin(),
-                 source_end = object_attackers[source_slot].end();
+        for (ObjectList::iterator source = object_hit_candidates[source_slot].begin(),
+                 source_end = object_hit_candidates[source_slot].end();
              source != source_end; ++source) {
             if ((*source)->attack_state.collision_result == 0 &&
                 (*source)->attack_state.remaining_hits != 0) {
                 Character *other_fighter = (*fighter)->attack_state.opponent;
                 const int other_slot =
                     static_cast<int>(other_fighter->player_index);
-                for (ObjectList::iterator other = hittable_objects[other_slot].begin(),
-                         other_end = hittable_objects[other_slot].end();
+                for (ObjectList::iterator other = objects_with_hurt_boxes[other_slot].begin(),
+                         other_end = objects_with_hurt_boxes[other_slot].end();
                      other != other_end; ++other) {
                     if (!try_reflect_object(
                             (*source),
@@ -43,8 +43,8 @@ void CBattleManagerBase::resolve_attacks_on_objects()
 
                 if ((prepared_attack_flags((*source)) &
                      PatCanHitOwnSide) != 0) {
-                    for (ObjectList::iterator same = hittable_objects[source_slot].begin(),
-                             same_end = hittable_objects[source_slot].end();
+                    for (ObjectList::iterator same = objects_with_hurt_boxes[source_slot].begin(),
+                             same_end = objects_with_hurt_boxes[source_slot].end();
                          same != same_end; ++same) {
                         if (*source != *same) {
                             if (!try_reflect_object(

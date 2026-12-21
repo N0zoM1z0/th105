@@ -6842,3 +6842,30 @@ the draft, exercised both empty-filter fallbacks, stopped at four
 copies, and rejected an underfilled save without writing the file.
 They then reopened the unchanged twenty-card deck and saved matching
 profile files. See `build/semantic/profile-deck-draft-*`.
+
+### Collision preparation saves inputs before the pair passes
+
+`prepare_collision_geometry_from_frame` (`0x0045C500`) now takes an
+`AttackObject *`. It saves the live fields before collision resolution;
+`HitScalars.cpp` reads the saved health, and `ObjectResponses.cpp` reads
+the saved `PatGroup` for the clash rank and fallback comparison. The saved
+`PatRecord88 *` also keys the local box-count and shape-slot cache. Geometry
+still transforms each call. The word at `AttackObject+0x1A2` is cleared;
+no reader has been confirmed.
+
+The collection pass (`0x0046DFF0`) keeps separate lists for fighter-hit
+candidates, objects with hurt boxes, and candidates for the object-hit pass.
+Names at `0x0046B940`, `0x0046BB10`, and `0x0046BCA0` now identify attack
+against primary box, attack against hurt boxes, and hurt-box overlap.
+Object clashes (`0x0046CA80`) use the last test; object damage and fighter
+hits use attack boxes, except the fighter throw path that uses the primary
+box. The pass order and live/saved gates are unchanged.
+
+The private preparation view remains flat: the direct owner trial changes
+the first mirrored descriptor SIB at `0x0045C7C3`; the shared embedded state
+trial first differs at `0x0045C7F8`. Typing the entry and sequence pointers
+without changing that view preserves all 2,156 bytes. Ten focused units
+matched 14 functions, including the 1,452-byte collision phase and its
+relocations. The scoped native link matched all 6,796 normalized bodies;
+Wine matched all 32,084 sampled values across 617 common Komachi–Alice
+frames (658 original, 617 rebuilt). See `build/semantic/typed-collision-snapshot-*`.
