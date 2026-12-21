@@ -15,23 +15,20 @@ evidence only. Accepted batches are recorded in
     scripts/repo-python scripts/report-semantic-debt.py
     scripts/repo-python scripts/report-semantic-debt.py --category link-binding --details
 
-The report is a work selector, not a completion metric. Baseline at the
-start of the phase (2026-12-17): 90,567 offset-suffixed and 26,713 anonymous
-member uses, 4,781 `*View` overlay uses (533 types), 1,254 address-named
-uses, 251 raw byte-offset accesses and 1,597 link bindings. Run the report
-for the current figures.
+The report is a work selector, not a completion metric. Run it for current
+candidates rather than carrying totals forward in handoff notes.
 
 Start each batch from one question about one owner: who owns this storage,
 what state transition a field takes part in, which values form one protocol,
 or whether several names are the same object. Stop and split the batch when
 it reaches another manager. Priorities, in order:
 
-1. **Ownership closure.** A link binding or a second declaration of the same
-   global means the sources do not yet say that two names are one object.
-   Rename the alias onto its owner, or give the view its real owner type.
-2. **Overlay views.** Replace a `*View` by its real owner type once the
-   owner is established. The fighter, character-object, network session
-   and replay storage views are folded; the handoff lists what remains.
+1. **Ownership closure.** Check whether a link binding or an alternate
+   declaration hides the real owner. Unify names for one object, but keep
+   distinct typed owners when identical-code folding shares a body.
+2. **Overlay views.** Replace a `*View` where the real receiver and layout
+   are established and the new source stays exact. Keep a justified view
+   when the direct representation changes target code generation.
 3. **Address-named identifiers.** Rename when producers and consumers support a
    role; keep the address in a declaration comment.
 4. **Offset-named members.** One owner and field family at a time.
@@ -80,9 +77,9 @@ attest it with `scripts/check-ida-mcp.py` before using its xrefs.
   given offset; it is the tool for the per-offset names of overlay views.
   Read its clash report: a local or accessor of the new name in a changed
   file must be renamed first.
-- `scripts/verify-exact-units.py --units FILE --jobs 2` replays the listed
-  units with two workers. Use `replay_changed.py` to select the affected
-  units for an ordinary batch.
+- `scripts/repo-python scripts/verify-exact-units.py --units FILE --jobs 1`
+  replays the listed units. Use `replay_changed.py --list` to find candidates
+  and narrow shared-header changes to the real consumers.
 - `scripts/semantic/fold_view.py SOURCE VIEW OWNER [--dry-run]` turns a
   view's methods in SOURCE into methods of OWNER (a roster fighter or
   object class, `Character`, `CharacterEx`, or a global base such as
@@ -105,8 +102,10 @@ attest it with `scripts/check-ida-mcp.py` before using its xrefs.
   at that offset when its declared type matches the macro's exactly.
 - `scripts/semantic/class_layout.sh SOURCE CLASS` prints VC8's layout report
   of a class as one source sees it.
-- `scripts/semantic/gate.sh [PIN_BASE]` is the pre-commit gate: tracking,
-  binding audit with no warnings, vtable audit, basic CI.
+- `python3 scripts/ci.py` is the ordinary local commit gate. The separate
+  `scripts/semantic/gate.sh` also audits bindings and vtables in the default
+  native build; use those audits when the change warrants them. Source-pin
+  refresh is not part of routine acceptance.
 
 ### Folding notes
 
@@ -167,35 +166,26 @@ attest it with `scripts/check-ida-mcp.py` before using its xrefs.
 
 ## Acceptance
 
-**Source batches:** replay only the units the working-tree change can reach.
+**Source batches:** find and replay the affected units only.
 
-    nice -n 12 scripts/repo-python scripts/semantic/replay_changed.py --jobs 2
+    scripts/repo-python scripts/semantic/replay_changed.py --list
+    nice -n 12 scripts/repo-python scripts/verify-exact-units.py --units FILE --jobs 1
 
-It selects units whose source closure contains a changed file, whose
-manifest block changed, or whose sources name a changed relocation symbol.
-Inspect `--list` first. For a shared header change, the list can include
-files that don't use the changed declaration. Verify the real consumers and
-use `verify-exact-units.py --units FILE --jobs 2` for justified narrower
-scope. Include the changed functions' owned extents, relocations, switch data
-and unwind regions. Finish replay before the native build; neither should
-run while sources change. An ordinary batch does not need a cold corpus replay.
+The candidate list follows source includes, changed manifest blocks and
+changed relocation symbols. A shared header can reach TUs that do not use
+the changed declaration. Check the real consumers and include all owned
+extents, relocations, switch data and unwind regions. Finish replay before
+the native build; do not edit active compiler inputs.
 
-**Ownership, layout, or binding changes:** also link the production image
-and compare its machine code against the previous relocatable build. This
-covers code that exact units do not compile.
-
-    nice -n 12 scripts/repo-python scripts/probe-game-link.py --jobs 1
-    nice -n 12 scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable --jobs 1
-    scripts/repo-python scripts/semantic/compare_game_code.py \
-        build/semantic/base.exe build/game-link/variants/reloc/th105-game.{exe,map}
-    scripts/semantic/gate.sh
-
-Investigate changed native bodies. A folded root and the helpers it now
-calls directly may change through LTCG (custom conventions, inlining), but
-replaying the exact unit does not explain changes elsewhere. After accepting
-and committing a batch, refresh `build/semantic/base.exe` and `base.map`
-from the same relocatable link. Rerun `scripts/audit-native-pi.py reloc`
-when shared data declarations or relocations change.
+**Ownership, layout, or binding changes:** relink the affected native object
+providers and compare against the preceding verified image. See
+[the handoff](RE_HANDOFF.md) for the current baseline and build fallback.
+`compare_game_code.py OLD_EXE NEW_EXE NEW_MAP` checks normalized bodies, not
+binding identity or exactness against the original. Investigate new LTCG
+conventions, inlining and changed call targets. Run the relevant binding,
+vtable or data relocation audit when its inputs change. Keep the EXE and map
+from the same link; do not overwrite the historical baseline as a routine
+step.
 
 **Runtime trace:** choose a bounded check for the changed path, especially
 when layout, lifetime or native LTCG changes reach beyond the exact unit.
@@ -214,11 +204,11 @@ route ALSA to a null device instead:
 
 ```sh
 printf 'pcm.!default { type null }\npcm.null { type null }\n' > asound-null.conf
-DISPLAY=:93 PULSE_SERVER=unix:/nonexistent/pulse \
-ALSA_CONFIG_PATH=$PWD/asound-null.conf \
+DISPLAY=:93 LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 \
+PULSE_SERVER=unix:/nonexistent/pulse ALSA_CONFIG_PATH=$PWD/asound-null.conf \
 WINEDLLOVERRIDES="winepulse.drv,wineoss.drv=d" \
 scripts/repo-python scripts/trace-battle-frames.py STAGE \
-  --map build/game-link/variants/reloc/th105-game.map --out new.log --status new.scene
+  --map PATH_TO_MATCHING_MAP --out new.log --status new.scene
 ```
 
 Drive the menus to the replay with `xdotool` (z; six Downs to Replay; z
@@ -239,11 +229,8 @@ with the exact evidence for affected units and a verified playable native build.
 
 ## Batch record
 
-Append to [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md):
-
-    ### Owner / field family — YYYY-MM-DD
-    Question: the one question the batch answers
-    Observed: addresses, widths, producers, consumers, transitions
-    Names: chosen names, the rung each reaches, unknowns kept
-    Layout: assertions added
-    Oracles: replay scope and result; link, audits and traces when applicable
+Record the finding in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md). Include
+addresses, producers and consumers, the observations that support the name,
+and the scope of the exact, native and runtime checks that were actually run.
+Keep useful failed trials and unresolved questions where they affect the
+next decision.

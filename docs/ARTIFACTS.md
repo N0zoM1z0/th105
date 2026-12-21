@@ -15,23 +15,26 @@ before comparing or tracing it. `compare-linked-unit.py` reads an existing
 DLL and its map; it does not rebuild them. The linker-generated `.exp` and
 same-stem export `.lib` beside a configured match DLL are not needed for its
 comparison. Keep SDK and third-party import libraries used as link inputs.
-The native launcher uses `build/game-link/application/th105-game.exe` without
-reading the `application/obj/` cache. Regenerate that cache with
-`scripts/repo-python scripts/probe-game-link.py` if a fixture needs the objects.
-Keep the production map and logs with the EXE. The accepted comparison
-baseline is `build/semantic/base.exe` and `build/semantic/base.map`, copied
-from the same audited relocatable link. `build/semantic/tmp/` and
-`build/semantic/layout/` are disposable folding-tool scratch. Standalone
-`*-smoke.exe` binaries are also disposable; rerun the corresponding probe
-build before using them. Keep useful traces and result captures, not duplicate
-screens of menu navigation.
+The native launcher uses `build/game-link/application/th105-game.exe`
+without reading `application/obj/`. The latest scoped relink may
+still use objects in that cache and in older `*-native/obj/` directories.
+Read its `link.rsp` before deleting any object directory. If those providers
+are unavailable, rebuild the application with
+`nice -n 12 scripts/repo-python scripts/probe-game-link.py --jobs 1`.
+Keep the map and response files with the retained EXE; the current scoped
+baseline is listed in [the handoff](RE_HANDOFF.md).
+`build/semantic/base.{exe,map}` is the earlier relocatable baseline, not a
+current image to refresh for each batch. `build/semantic/tmp/` and
+`build/semantic/layout/` are disposable folding-tool scratch. Keep useful
+traces and result captures, not duplicate screens of menu navigation.
 
 A Wine stage under `build/semantic/` or `build/game-link/run/` may have logs,
-traces and saves but no `th105.exe`. Restage the executable before rerunning:
-copy `resources/th105.exe` for the original role, or the current verified
-native EXE for the rebuilt role. For a native trace, use the map from the same
-link as the copied EXE. Don't read a historical trace with the new map or
-symlink a writable stage executable to the pinned target.
+traces and saves but no `th105.exe`. A staged copy is expendable once its
+contents are verified identical to a retained image. Before rerunning, copy
+`resources/th105.exe` for the original role or a verified native EXE for the
+rebuilt role, or use the smoke script's staging step. The trace must use the
+map from that same link. Don't interpret a historical trace with a new map
+or symlink a writable stage executable to the pinned target.
 
 Keep originals, DATs and saves. The Linux-local DATs under
 `build/game-link/local-data/` avoid the WSL archive slowdown described in

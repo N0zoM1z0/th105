@@ -1,26 +1,27 @@
 # Native TH105 runtime smoke
 
-The VC8 SP1 rebuild plays every offline mode, a full story to its ending and
-staff roll, network play and spectating in Wine, and keeps lockstep with the
-original executable in network play. The tested build was SHA-256
-`5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`; a rebuild
-of the same sources differs only in the PE header timestamp at file offset
-`0x108`, so compare builds with those four bytes zeroed.
+This records historical Wine coverage for one VC8 SP1 build: offline menus
+and battles, a Story run through the ending, and network play and spectating.
+The tested EXE had SHA-256
+`5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`.
+A repeat build at that checkpoint differed only in the PE timestamp. That
+observation does not apply to arbitrary later links. The
+[handoff](RE_HANDOFF.md) identifies the latest scoped native image and checks.
 
 ## Build and run
 
 ```sh
-scripts/repo-python scripts/probe-game-link.py
-scripts/repo-python scripts/audit-native-vtables.py
-scripts/repo-python scripts/audit-link-aliases.py
+nice -n 12 scripts/repo-python scripts/probe-game-link.py --jobs 1
 scripts/repo-python scripts/run-game.py --data-dir /path/to/local/game-data
 ```
 
-The build produces a WinMain-rooted PE32 i386 Windows GUI image; the two
-audits check that the link bound the right code (see the
-[handoff](RE_HANDOFF.md)). The launcher prints the staged EXE's SHA-256, uses
-this game's private Wine prefix, and keeps saves and logs under
-`build/game-link/run/`. `--reference` runs the pinned original as a control.
+The default build produces `build/game-link/application/th105-game.exe`,
+a WinMain-rooted PE32 i386 image. Run `scripts/audit-native-vtables.py` or
+`scripts/audit-link-aliases.py` when changing their respective bindings.
+The launcher prints the staged EXE's SHA-256, uses this game's private Wine
+prefix, and keeps saves and logs under `build/game-link/run/`.
+`--reference` runs the pinned original as a control. A scoped native build
+must be staged separately with its own map for tracing.
 
 Stage `th105c.dat` with the base archives; the launcher does so when the data
 directory has it. Without it the 1.06a code runs against 1.00 character data.
@@ -39,8 +40,9 @@ On WSL, put the DATs on the Linux filesystem. An earlier build was still
 servicing 9P calls 28 seconds after stage confirmation with archives on
 `/mnt/d` (`build/game-link/run/play-diagnostic-hmv7055r/trace.log`).
 
-For a headless run, start the launcher with `DISPLAY` on an Xvfb server and
-`LIBGL_ALWAYS_SOFTWARE=1`, and send keys to the focused game window. Wine
+For a headless run, start the launcher with `DISPLAY` on an Xvfb server,
+`LIBGL_ALWAYS_SOFTWARE=1` and `LP_NUM_THREADS=1`, and send keys to the
+focused game window. Wine
 shows some Shift-JIS glyphs and digits as boxes with its fallback font; the
 original shows the same boxes in the same places.
 
@@ -68,8 +70,8 @@ original shows the same boxes in the same places.
   replays every health state the original logged appears in the rebuild's
   log in the same order (146 of 152 and 81 of 82; the extra states are
   denser sampling), and the matches end identically (Marisa 719, Reimu 0;
-  Marisa 4658, Youmu 0). A replay holds only inputs, so a one-frame logic
-  difference would diverge.
+  Marisa 4658, Youmu 0). Matching those HP samples is not a frame-exact
+  comparison of all battle state.
 - **Network play** (`build/game-link/run/rebuilt-netplay/`): the native host
   accepted a native client and the original client over UDP 10800 through
   character select, stage select and battle. With patch data, a Youmu mirror
@@ -84,8 +86,8 @@ original shows the same boxes in the same places.
   joined as a spectator and showed the native host's match into round two
   with the same HP, hand, orbs and positions, a fraction of a second behind.
 - **Story mode to the end** (`build/game-link/run/rebuilt-story/`): Reimu's
-  story with patch data, through all seven battles (Marisa, Alice, Komachi,
-  Aya, Iku and Tenshi's multi-phase final), the ending, staff roll, END card,
+  story with patch data, through the battles with Marisa, Alice, Komachi,
+  Aya, Iku and Tenshi's multi-phase final, the ending, staff roll, END card,
   story Result and the score save, back to the opening. `launch_story.py`
   kept Reimu at full health and set each opponent to 1 HP through the
   fighter health at `+0x174`; nothing else was changed.
@@ -95,7 +97,7 @@ original shows the same boxes in the same places.
   profile. In Practice she declared spell 602 twice; `youmu-probe.log` shows
   `+0x7EA` set to 240 and counting down while she ran actions 400, 208, 306
   and 301, with the history deque at 60 entries, so the half-phantom read
-  `records_7d0.at(10)` every frame. The game ran on and exited with status 0.
+  `pose_history.at(10)` every frame. The game ran on and exited with status 0.
   The earlier link left the deque empty, and that read would have thrown.
   Spell declaration is B+C, the D key by default; C alone is a strong shot.
 - **Menus** (`rebuilt-youmu-spell/screens/e*.png`): Config, Profile, deck
