@@ -153,21 +153,21 @@ void Tenshi::initialize_battle_state()
 {
     CharacterEx::initialize_battle_state();
     stage_projection_y_offset = -6.0f;
-    terrain_y[0] = 0.0f;
-    terrain_y[1] = 0.0f;
-    terrain_y[2] = 0.0f;
-    terrain_y[3] = 0.0f;
-    terrain_y[4] = 0.0f;
-    terrain_y[5] = 0.0f;
-    terrain_y[6] = 0.0f;
-    terrain_y[7] = 0.0f;
+    terrain_segment_heights[0] = 0.0f;
+    terrain_segment_heights[1] = 0.0f;
+    terrain_segment_heights[2] = 0.0f;
+    terrain_segment_heights[3] = 0.0f;
+    terrain_segment_heights[4] = 0.0f;
+    terrain_segment_heights[5] = 0.0f;
+    terrain_segment_heights[6] = 0.0f;
+    terrain_segment_heights[7] = 0.0f;
     for (int index = 0; index < 12; ++index) {
         pillar_x[index] = 0.0f;
         pillar_y[index] = 0.0f;
     }
     value_824 = 0.0f;
-    field_828 = 0.0f;
-    byte_82c = 0;
+    terrain_backdrop_shift = 0.0f;
+    terrain_targets_active = 0;
     word_840 = 0;
     orbiter_window_ticks = 0;
     orbiter_release_command = ORBITER_HOLD;

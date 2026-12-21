@@ -2358,7 +2358,7 @@ void TenshiObject::update_slot_28()
         STEP();
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
-    case 960:
+    case Tenshi::BACKDROP_TERRAIN_SEGMENT:
         switch (sequence_index) {
         case 0:
         case 1:
@@ -2384,7 +2384,7 @@ void TenshiObject::update_slot_28()
                 color_green = 128;
             }
             if (work_short_4 == 0) {
-                if (owner_character->byte_82c == 0) {
+                if (owner_character->terrain_targets_active == 0) {
                     if (sequence_time%8 == 0) {
                         p256[1] = 20;
                         p256[2] = 4;
@@ -2413,10 +2413,10 @@ void TenshiObject::update_slot_28()
                         fill_x = static_cast<float>(sequence_index*160);
                         fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
                     }
-                    owner_character->terrain_y[sequence_index] = position_y;
+                    owner_character->terrain_segment_heights[sequence_index] = position_y;
                 } else {
-                    aux_sprite->position_y = -owner_character->field_828;
-                    if (position_y < owner_character->terrain_y[sequence_index]) {
+                    aux_sprite->position_y = -owner_character->terrain_backdrop_shift;
+                    if (position_y < owner_character->terrain_segment_heights[sequence_index]) {
                         if (work_short_0 == 0) {
                             attack_state.collision_result = 0;
                             attack_state.remaining_hits = 1;
@@ -2429,15 +2429,15 @@ void TenshiObject::update_slot_28()
                                 else spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p364)), 3);
                             }
                         }
-                        velocity_y = (owner_character->terrain_y[sequence_index]-position_y)*0.5;
+                        velocity_y = (owner_character->terrain_segment_heights[sequence_index]-position_y)*0.5;
                         if (velocity_y > 60.0) velocity_y = 60;
                         if (velocity_y < 1.0) {
                             attack_state.remaining_hits = 0;
                             velocity_y = 0;
                             work_short_0 = 0;
-                            position_y = owner_character->terrain_y[sequence_index];
+                            position_y = owner_character->terrain_segment_heights[sequence_index];
                         }
-                    } else if (position_y > owner_character->terrain_y[sequence_index]) {
+                    } else if (position_y > owner_character->terrain_segment_heights[sequence_index]) {
                         if (work_short_0 == 0) {
                             attack_state.remaining_hits = 0;
                             work_short_0 = 1;
@@ -2449,12 +2449,12 @@ void TenshiObject::update_slot_28()
                                 else spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p328)), 3);
                             }
                         }
-                        velocity_y = (owner_character->terrain_y[sequence_index]-position_y)*0.5;
+                        velocity_y = (owner_character->terrain_segment_heights[sequence_index]-position_y)*0.5;
                         if (velocity_y < -60.0) velocity_y = -60;
                         if (velocity_y > -1.0f) {
                             velocity_y = 0;
                             work_short_0 = 0;
-                            position_y = owner_character->terrain_y[sequence_index];
+                            position_y = owner_character->terrain_segment_heights[sequence_index];
                         }
                     }
                     position_x = static_cast<float>(sequence_index*160)+80.0;
@@ -2477,7 +2477,7 @@ void TenshiObject::update_slot_28()
             return;
         }
         return;
-    case 961:
+    case Tenshi::QUAKE_TERRAIN_SEGMENT:
         switch (sequence_index) {
         case 0:
         case 1:
@@ -2502,7 +2502,7 @@ void TenshiObject::update_slot_28()
                 color_red = 128;
                 color_green = 128;
             }
-            if (owner_character->byte_82c == 0) {
+            if (owner_character->terrain_targets_active == 0) {
                 if (sequence_time%8 == 0) {
                     p280[1] = 20;
                     p280[2] = 4;
@@ -2524,9 +2524,9 @@ void TenshiObject::update_slot_28()
                     fill_x = static_cast<float>(sequence_index*160);
                     fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
                 }
-                owner_character->terrain_y[sequence_index] = position_y;
+                owner_character->terrain_segment_heights[sequence_index] = position_y;
             } else {
-                if (position_y < owner_character->terrain_y[sequence_index]) {
+                if (position_y < owner_character->terrain_segment_heights[sequence_index]) {
                     if (work_short_0 == 0) {
                         attack_state.collision_result = 0;
                         attack_state.remaining_hits = 1;
@@ -2539,15 +2539,15 @@ void TenshiObject::update_slot_28()
                             else spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p304)), 3);
                         }
                     }
-                    velocity_y = (owner_character->terrain_y[sequence_index]-position_y)*0.5;
+                    velocity_y = (owner_character->terrain_segment_heights[sequence_index]-position_y)*0.5;
                     if (velocity_y > 60.0) velocity_y = 60;
                     if (velocity_y < 1.0) {
                         attack_state.remaining_hits = 0;
                         velocity_y = 0;
                         work_short_0 = 0;
-                        position_y = owner_character->terrain_y[sequence_index];
+                        position_y = owner_character->terrain_segment_heights[sequence_index];
                     }
-                } else if (position_y > owner_character->terrain_y[sequence_index]) {
+                } else if (position_y > owner_character->terrain_segment_heights[sequence_index]) {
                     if (work_short_0 == 0) {
                         attack_state.remaining_hits = 1;
                         work_short_0 = 1;
@@ -2559,13 +2559,13 @@ void TenshiObject::update_slot_28()
                             else spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p352)), 3);
                         }
                     }
-                    velocity_y = (owner_character->terrain_y[sequence_index]-position_y)*0.5;
+                    velocity_y = (owner_character->terrain_segment_heights[sequence_index]-position_y)*0.5;
                     if (velocity_y < -60.0) velocity_y = -60;
                     if (velocity_y > -1.0f) {
                         attack_state.remaining_hits = 0;
                         velocity_y = 0;
                         work_short_0 = 0;
-                        position_y = owner_character->terrain_y[sequence_index];
+                        position_y = owner_character->terrain_segment_heights[sequence_index];
                     }
                 }
                 if (position_y == 0.0) color_alpha = 0;
@@ -2582,7 +2582,7 @@ void TenshiObject::update_slot_28()
             return;
         }
         return;
-    case 962:
+    case Tenshi::FINALE_TERRAIN_SEGMENT:
         switch (sequence_index) {
         case 0:
         case 1:
@@ -2607,7 +2607,7 @@ void TenshiObject::update_slot_28()
                 color_red = 255;
                 color_green = 255;
             }
-            position_y = owner_character->terrain_y[sequence_index];
+            position_y = owner_character->terrain_segment_heights[sequence_index];
             position_x = static_cast<float>(sequence_index*160)+80.0;
             {
                 fill_x = static_cast<float>(sequence_index*160);

@@ -5801,3 +5801,20 @@ count; the count is not a general registry of live objects.
 Six affected units matched 19 functions, including Tenshi's full
 48,968-byte fighter and 41,984-byte object update envelopes. See
 `build/semantic/tenshi-orbiter-*`.
+
+### Tenshi's stage objects switch who supplies the segment heights
+
+Objects 960 and 961 update eight 160-pixel strips of the collision
+surface. When the flag at +0x82C is clear, the strips fall and publish
+their current heights in the fighter's array at +0x7A4. Actions 720 and
+740 set the flag before spawning their segments and write destinations
+to the same array; the objects then move toward those targets. The
+finale's object 962 applies the height directly rather than chasing it.
+
+The float at +0x828 is the backdrop shift, not part of the collision
+surface. Action 740 passes it to the background with a positive sign;
+action 750 passes the negative value as the surface descends. The
+auxiliary sprite reads the negative value separately.
+
+The round reset, fighter root, and both object roots matched all 17
+functions in four units. See `build/semantic/tenshi-terrain-*`.

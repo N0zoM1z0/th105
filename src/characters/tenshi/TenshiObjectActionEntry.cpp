@@ -592,8 +592,8 @@ void TenshiObject::finalize_action() {
         }
         return;
     }
-    case 960:
-    case 961:
+    case Tenshi::BACKDROP_TERRAIN_SEGMENT:
+    case Tenshi::QUAKE_TERRAIN_SEGMENT:
         SELECT();
         if (sequence_index <= 7) {
             if (g_announced_weather == WEATHER_RANDOM) {
@@ -608,7 +608,7 @@ void TenshiObject::finalize_action() {
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
-    case 962: {
+    case Tenshi::FINALE_TERRAIN_SEGMENT: {
         float payload[3];
         SELECT();
         if (sequence_index <= 7) {
@@ -620,7 +620,7 @@ void TenshiObject::finalize_action() {
             aux_sprite->scale_x = 1.05f;
             aux_sprite->scale_y = 1;
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = -owner_character->field_828;
+            aux_sprite->position_y = -owner_character->terrain_backdrop_shift;
             aux_sprite->facing = static_cast<unsigned char>(facing);
             payload[1] = 20;
             payload[2] = 4;

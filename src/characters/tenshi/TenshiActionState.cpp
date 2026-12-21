@@ -173,7 +173,7 @@ void Tenshi::update_slot_28()
        (current_action!=606 || sequence_index<1)) armor_buff_frames=0;
     if(attack_state.health<=0 && fighter_category==2 && current_action>=70 && current_action<=149) {
         if(static_cast<signed char>(hand_count)>0 && (card()<=15 || card()>=248)) announce_weather(WEATHER_NONE);
-        byte_82c=0;
+        terrain_targets_active=0;
     }
     if(fighter_category==2 && hand_count==1 && word_840==0 && attack_state.health<=0) {
         if(card()>=16 && card()<=19) {
@@ -267,7 +267,7 @@ case 99:
             float payload[3]={0.0f,0.0f,0.0f};
             for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
                 payload[2]=n;
-                spawn_owned_object_via_manager(962,static_cast<float>(n*160.0+80.0),0.0f,1,-1,reinterpret_cast<const unsigned *>(payload),3);
+                spawn_owned_object_via_manager(FINALE_TERRAIN_SEGMENT,static_cast<float>(n*160.0+80.0),0.0f,1,-1,reinterpret_cast<const unsigned *>(payload),3);
             }
             next_sequence_block();work_short_0=0;
         }
@@ -284,7 +284,7 @@ case 99:
         if(work_short_0%10==0) publish_battle_layout_scalar(10.0f);
         ++work_short_0;
         int i=0;
-        float *position=&terrain_y[0];
+        float *position=&terrain_segment_heights[0];
         for(;i<8;++i,++position) {
             *position=static_cast<float>(*position+40.0);
             if(*position>=1000.0f) {
@@ -1718,10 +1718,10 @@ case 720:
         velocity_y=-40.0f;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             work_short_1=1;work_short_2=static_cast<short>(static_cast<int>(position_x/160.0));
-            if(!byte_82c) {
-                byte_82c=1;float p[3]={0.0f,0.0f,0.0f};
+            if(!terrain_targets_active) {
+                terrain_targets_active=1;float p[3]={0.0f,0.0f,0.0f};
                 for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
-                    p[2]=n;spawn_owned_object_via_manager(961,static_cast<float>(n*160.0+80.0),0.0f,1,-1,reinterpret_cast<const unsigned *>(p),3);
+                    p[2]=n;spawn_owned_object_via_manager(QUAKE_TERRAIN_SEGMENT,static_cast<float>(n*160.0+80.0),0.0f,1,-1,reinterpret_cast<const unsigned *>(p),3);
                 }
             }
             zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);publish_battle_layout_scalar(5.0f);
@@ -1742,10 +1742,10 @@ case 720:
         }
         if(work_short_1%10==1 && work_short_3<=spread) {
             dispatch_character_wave_handle(10);publish_battle_layout_scalar(4.0f);
-            if(work_short_3==0) terrain_y[work_short_2]=0.0f;
+            if(work_short_3==0) terrain_segment_heights[work_short_2]=0.0f;
             else {
-                if(work_short_2+work_short_3<=7)terrain_y[work_short_2+work_short_3]=static_cast<float>(static_cast<unsigned>(selector_random_roll(budget)));
-                if(work_short_2-work_short_3>=0)terrain_y[work_short_2-work_short_3]=static_cast<float>(static_cast<unsigned>(selector_random_roll(budget)));
+                if(work_short_2+work_short_3<=7)terrain_segment_heights[work_short_2+work_short_3]=static_cast<float>(static_cast<unsigned>(selector_random_roll(budget)));
+                if(work_short_2-work_short_3>=0)terrain_segment_heights[work_short_2-work_short_3]=static_cast<float>(static_cast<unsigned>(selector_random_roll(budget)));
             }
             ++work_short_3;
         }
@@ -1807,17 +1807,17 @@ case 740:
     }
     if(!sequence_index && !frame_timer && frame_index==10) {
         dispatch_character_wave_handle(10);
-        if(!byte_82c) {
-            byte_82c=1;float p[3]={0.0f,0.0f,0.0f};
+        if(!terrain_targets_active) {
+            terrain_targets_active=1;float p[3]={0.0f,0.0f,0.0f};
             for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
-                p[2]=n;spawn_owned_object_via_manager(960,static_cast<float>(n*160.0+80.0),0.0f,1,-1,reinterpret_cast<const unsigned *>(p),3);
+                p[2]=n;spawn_owned_object_via_manager(BACKDROP_TERRAIN_SEGMENT,static_cast<float>(n*160.0+80.0),0.0f,1,-1,reinterpret_cast<const unsigned *>(p),3);
             }
         }
         int start_index=static_cast<int>(position_x/160.0);
         int budget;
         switch(g_battle_difficulty){case 3:budget=350;break;case 2:budget=350;break;case 1:budget=350;break;case 0:budget=250;break;}
         int index=start_index;
-        float *height=&terrain_y[0];
+        float *height=&terrain_segment_heights[0];
         for(int count=8;count;--count) {
             *height=static_cast<float>(static_cast<unsigned>(selector_random_roll(150)));
             work_float_0=static_cast<float>(budget-125*abs(index));
@@ -1829,10 +1829,10 @@ case 740:
         work_float_1=15.0f;
     }
     if(g_battle_stage==5 && hand_count==2) {
-        field_828+=work_float_1;work_float_1=static_cast<float>(work_float_1-1.0);
+        terrain_backdrop_shift+=work_float_1;work_float_1=static_cast<float>(work_float_1-1.0);
         if(work_float_1<0.0f)work_float_1=0.0f;
-        if(field_828>=800.0f)field_828=800.0f;
-        set_background_offset(0.0f,field_828);
+        if(terrain_backdrop_shift>=800.0f)terrain_backdrop_shift=800.0f;
+        set_background_offset(0.0f,terrain_backdrop_shift);
     }
     return;
 case 741:
@@ -1866,25 +1866,25 @@ case 750:
     if(work_short_4==5 && sequence_time%5==0)publish_battle_layout_scalar(5.0f);
     if(!sequence_index) {
         if(!sequence_time && !frame_timer && !frame_index) {
-            float *height=&terrain_y[0];
+            float *height=&terrain_segment_heights[0];
             for(int count=8;count;--count) {
                 *height=200.0f;attack_state.opponent->position_y=200.0f;
                 attack_state.opponent->velocity_y=0.0f;attack_state.opponent->set_action(0);
-                ++height;field_828=200.0f;
+                ++height;terrain_backdrop_shift=200.0f;
             }
         }
         position_y=static_cast<float>(stage_surface_height_at_x(this)+200.0);position_x=800.0f;
         if(++work_short_0>=120) {
-            terrain_y[0]=static_cast<float>(terrain_y[0]-1.0);terrain_y[1]=static_cast<float>(terrain_y[1]-1.0);
-            terrain_y[2]=static_cast<float>(terrain_y[2]-1.0);terrain_y[3]=static_cast<float>(terrain_y[3]-1.0);
-            terrain_y[4]=static_cast<float>(terrain_y[4]-1.0);terrain_y[5]=static_cast<float>(terrain_y[5]-1.0);
-            terrain_y[6]=static_cast<float>(terrain_y[6]-1.0);terrain_y[7]=static_cast<float>(terrain_y[7]-1.0);
-            field_828=terrain_y[0];if(field_828<0.0f)field_828=0.0f;
-            set_background_offset(0.0f,-field_828);
-            if(terrain_y[0]<=0.0f) {
-                terrain_y[0]=0.0f;terrain_y[1]=0.0f;terrain_y[2]=0.0f;terrain_y[3]=0.0f;
-                terrain_y[4]=0.0f;terrain_y[5]=0.0f;terrain_y[6]=0.0f;terrain_y[7]=0.0f;
-                next_sequence_block();field_828=0.0f;set_background_offset(0.0f,-0.0f);work_short_0=0;return;
+            terrain_segment_heights[0]=static_cast<float>(terrain_segment_heights[0]-1.0);terrain_segment_heights[1]=static_cast<float>(terrain_segment_heights[1]-1.0);
+            terrain_segment_heights[2]=static_cast<float>(terrain_segment_heights[2]-1.0);terrain_segment_heights[3]=static_cast<float>(terrain_segment_heights[3]-1.0);
+            terrain_segment_heights[4]=static_cast<float>(terrain_segment_heights[4]-1.0);terrain_segment_heights[5]=static_cast<float>(terrain_segment_heights[5]-1.0);
+            terrain_segment_heights[6]=static_cast<float>(terrain_segment_heights[6]-1.0);terrain_segment_heights[7]=static_cast<float>(terrain_segment_heights[7]-1.0);
+            terrain_backdrop_shift=terrain_segment_heights[0];if(terrain_backdrop_shift<0.0f)terrain_backdrop_shift=0.0f;
+            set_background_offset(0.0f,-terrain_backdrop_shift);
+            if(terrain_segment_heights[0]<=0.0f) {
+                terrain_segment_heights[0]=0.0f;terrain_segment_heights[1]=0.0f;terrain_segment_heights[2]=0.0f;terrain_segment_heights[3]=0.0f;
+                terrain_segment_heights[4]=0.0f;terrain_segment_heights[5]=0.0f;terrain_segment_heights[6]=0.0f;terrain_segment_heights[7]=0.0f;
+                next_sequence_block();terrain_backdrop_shift=0.0f;set_background_offset(0.0f,-0.0f);work_short_0=0;return;
             }
         }
         if(work_short_0==120){start_scene_fade_out(0xffffffffu,90);play_bgm("data/bgm/st06.ogg");g_info_manager->publish_transition_effect_at(480.0f);}

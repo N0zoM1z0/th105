@@ -34,12 +34,18 @@ public:
         ORBITER_TRAVELING_ORBIT = 2
     };
 
-    float terrain_y[8];
+    enum TerrainSegmentAction {
+        BACKDROP_TERRAIN_SEGMENT = 960,
+        QUAKE_TERRAIN_SEGMENT = 961,
+        FINALE_TERRAIN_SEGMENT = 962
+    };
+
+    float terrain_segment_heights[8];
     float pillar_x[12];
     float pillar_y[12];
     float value_824;
-    float field_828;
-    unsigned char byte_82c;
+    float terrain_backdrop_shift;
+    unsigned char terrain_targets_active;
     unsigned char unknown_82d;
     short orbiter_window_ticks;
     short orbiter_release_command;
@@ -66,6 +72,10 @@ public:
 };
 
 typedef char TenshiAllocationSize[sizeof(Tenshi) == 0x844 ? 1 : -1];
+typedef char TenshiTerrainOffsets[
+    offsetof(Tenshi, terrain_segment_heights) == 0x7a4 &&
+    offsetof(Tenshi, terrain_backdrop_shift) == 0x828 &&
+    offsetof(Tenshi, terrain_targets_active) == 0x82c ? 1 : -1];
 typedef char TenshiOrbiterOffsets[
     offsetof(Tenshi, orbiter_window_ticks) == 0x82e &&
     offsetof(Tenshi, orbiter_release_command) == 0x830 &&

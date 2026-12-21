@@ -51,8 +51,13 @@ Tenshi's orbiter skill now names the hold window, release command, and
 held count. See [aimed and group release](SEMANTIC_HISTORY.md#tenshis-aimed-release-is-consumed-but-the-group-release-is-shared)
 and `build/semantic/tenshi-orbiter-*`.
 
-Next, trace Tenshi's terrain controller: the sampled heights, takeover
-flag, and offset at +0x828. Use
+Tenshi's terrain segment heights, target flag, and backdrop shift are
+named across their fighter and object users. See
+[segment height ownership](SEMANTIC_HISTORY.md#tenshis-stage-objects-switch-who-supplies-the-segment-heights)
+and `build/semantic/tenshi-terrain-*`.
+
+Next, trace Tenshi's finale transition and the remaining fields at
++0x824, +0x83C, and +0x840. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
