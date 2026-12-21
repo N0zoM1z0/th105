@@ -285,7 +285,7 @@ Menu_render_cursor,0x0043F9D0,function
 is_menu_initial_press,0x0043ABD0,function
 set_menu_input_state,0x0043ABF0,function
 Environment_announce_weather,0x00434E90,function
-Environment_set_stage_music,0x00434DE0,function
+Environment_change_stage,0x00434DE0,function
 EventEffectStateView_set_event_id,0x00469DF0,function
 CInfoManagerBase_emit_effect,0x0046E9D0,function
 Environment_announce_weather_forecast,0x00434E40,function
@@ -983,7 +983,7 @@ EventEffectState_dtor,0x00438C10,function
 BattlePhaseBlock_ctor,0x00439200,function
 BattlePhaseBlock_dtor,0x00438E90,function
 destroy_shared_battle_runtime,0x004394E0,function
-EventEffectState_publish_stage_state,0x00469D50,function
+EventEffectState_refresh_stage_sky,0x00469D50,function
 EventEffectState_prepare_shutdown,0x00469EC0,function
 EventEffectState_reset_runtime_state,0x00469F40,function
 FighterPhaseContext_dtor,0x00464BA0,function

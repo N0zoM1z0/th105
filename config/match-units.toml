@@ -1124,7 +1124,7 @@ rel32_targets = [
   "BattlePhaseBlock_load_next_story_page=0x0045A2E0",
   "get_stage_for_character=0x0043C0B0",
   "get_bgm_for_character=0x0043C100",
-  "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
+  "?change_stage@Environment@@QAEXHH@Z=0x00434DE0",
   "play_bgm=0x0043CF80",
   "?follow_target@BattleCamera@th105@@QAEXXZ=0x00426DF0",
   "__security_check_cookie=0x00689D25",
@@ -5139,10 +5139,10 @@ notes = "TH105 1.06a stage/music facade recovered from exact battle_initialize_o
 
 [[units.cross-v106a-battle-stage-music.functions]]
 address = "0x00434DE0"
-symbol_base = "?set_stage_music@Environment@@QAEXHH@Z"
+symbol_base = "?change_stage@Environment@@QAEXHH@Z"
 rel32_targets = [
   "?publish_stage@BattleObjectManager@th105@@QAEXHH_N@Z=0x00467850",
-  "?publish_stage_state@EventEffectStateData@th105@@QAEXC@Z=0x00469D50",
+  "?refresh_stage_sky@EventEffectStateData@th105@@QAEXC@Z=0x00469D50",
 ]
 dir32_targets = [
   "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
@@ -5160,7 +5160,7 @@ notes = "TH105 1.06a shared event/background state at receiver 0x006FBCAC. Exact
 [[units.cross-v106a-event-effect-state.functions]]
 address = "0x00469DF0"
 symbol_base = "set_event_id"
-rel32_targets = ["?publish_stage_state@EventEffectStateData@th105@@QAEXC@Z=0x00469D50"]
+rel32_targets = ["?refresh_stage_sky@EventEffectStateData@th105@@QAEXC@Z=0x00469D50"]
 dir32_targets = ["?g_battle_stage@th105@@3EA=?g_battle_stage@th105@@3EA"]
 
 [[units.cross-v106a-event-effect-state.functions]]
@@ -5468,7 +5468,7 @@ symbol_base = "start_next_opponent"
 rel32_targets = [
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
   "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
-  "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
+  "?change_stage@Environment@@QAEXHH@Z=0x00434DE0",
   "_load_bgm_source=0x0043CF00",
   "?retire_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
   "?swap_slots@FighterPhaseContext@th105@@QAEXII@Z=0x004642B0",
@@ -8864,7 +8864,7 @@ rel32_targets = [
   "?save_setup_slot@ReplayStorage@th105@@QAEXCPAUMatchSetup@2@@Z=0x0042B9B0",
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
   "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
-  "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
+  "?change_stage@Environment@@QAEXHH@Z=0x00434DE0",
   "_load_bgm_source=0x0043CF00",
   "?initialize_slot@FighterPhaseContext@th105@@QAEXIPAUSide@MatchSetup@2@_N@Z=0x00465130",
   "?initialize_fighter_pair@CBattleManagerBase@th105@@QAEXXZ=0x0046AE70",
@@ -13673,12 +13673,20 @@ notes = "Current EventEffectState authored runtime over the target-backed 0xE8 p
 
 [[units.gpt-web-event-effect-state-runtime.functions]]
 address = "0x00469D50"
-symbol_base = "?publish_stage_state@EventEffectStateData@th105@@QAEXC@Z"
+symbol_base = "?refresh_stage_sky@EventEffectStateData@th105@@QAEXC@Z"
 rel32_targets = [
   "?find@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABC@Z=0x004698E0",
   "__invalid_parameter_noinfo=0x0068A143",
   "??A?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@QAEAAVCEffectSprite@@I@Z=0x004654B0",
-  "?push_back@?$deque@UBackgroundRenderEntry@th105@@V?$allocator@UBackgroundRenderEntry@th105@@@std@@@std@@QAEXABUBackgroundRenderEntry@th105@@@Z=0x004306D0",
+  "?push_front@?$deque@UBackgroundRenderEntry@th105@@V?$allocator@UBackgroundRenderEntry@th105@@@std@@@std@@QAEXABUBackgroundRenderEntry@th105@@@Z=0x004306D0",
+]
+
+[[units.gpt-web-event-effect-state-runtime.functions]]
+address = "0x004306D0"
+symbol_base = "?push_front@?$deque@UBackgroundRenderEntry@th105@@V?$allocator@UBackgroundRenderEntry@th105@@@std@@@std@@QAEXABUBackgroundRenderEntry@th105@@@Z"
+rel32_targets = [
+  "?_Growmap@?$deque@UBackgroundRenderEntry@th105@@V?$allocator@UBackgroundRenderEntry@th105@@@std@@@std@@IAEXI@Z=0x00449A80",
+  "??2@YAPAXI@Z=0x00689DCB",
 ]
 
 [[units.gpt-web-event-effect-state-runtime.functions]]
@@ -13699,7 +13707,7 @@ symbol_base = "?reset_runtime_state_469f40@EventEffectStateData@th105@@QAEXXZ"
 rel32_targets = [
   "?release_all_tracked_objects@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "?_Tidy@?$deque@UBackgroundRenderEntry@th105@@V?$allocator@UBackgroundRenderEntry@th105@@@std@@@std@@IAEXXZ=0x00420A80",
-  "?publish_stage_state@EventEffectStateData@th105@@QAEXC@Z=0x00469D50",
+  "?refresh_stage_sky@EventEffectStateData@th105@@QAEXC@Z=0x00469D50",
 ]
 dir32_targets = [
   "?g_event_runtime_state@th105@@3HA=?g_event_runtime_state@th105@@3HA",
@@ -15546,7 +15554,7 @@ rel32_targets = [
   "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
   "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
   "?set_background_offset@Environment@@QAEPAUBattleObjectManager@th105@@MM@Z=0x00434E10",
-  "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
+  "?change_stage@Environment@@QAEXHH@Z=0x00434DE0",
   "_play_bgm=0x0043CF80",
 ]
 dir32_targets = [
@@ -24278,7 +24286,7 @@ rel32_targets = [
   "?set_bgm_volume@th105@@YAXHH@Z=0x0043B170",
   "?set_effect_color_bytes@CScenarioData@th105@@QAEXEEE@Z=0x00454EC0",
   "?spawn@?$SystemEffectManager@VSystemEffectObject@@@th105@@QAEPAVSystemEffectObject@@PBDFMM@Z=0x00458340",
-  "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
+  "?change_stage@Environment@@QAEXHH@Z=0x00434DE0",
   "?start@ScenarioResultResource@th105@@QAEXXZ=0x004547D0",
   "?stop_bgm@th105@@YAXXZ=0x0043B120",
   "?trim_render_entries_and_begin_fade@CScenarioData@th105@@QAEXXZ=0x00455CD0",
@@ -25291,7 +25299,7 @@ rel32_targets = [
     "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
     "?publish_battle_layout_scalar@AttackObject@@QAEXM@Z=0x004359D0",
     "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
-    "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
+    "?change_stage@Environment@@QAEXHH@Z=0x00434DE0",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?restore_health_to_max@Character@th105@@QAEXXZ=0x0045B250",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
@@ -29277,7 +29285,7 @@ rel32_targets = [
  "?load@CsvContext@th105@@QAE_NPBD@Z=0x0040F150",
  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
  "?next_int@CsvContext@th105@@QAEHXZ=0x0040F480",
- "?publish_stage_state@EventEffectStateData@th105@@QAEXC@Z=0x00469D50",
+ "?refresh_stage_sky@EventEffectStateData@th105@@QAEXC@Z=0x00469D50",
  "?release_all_tracked_objects@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
  "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
  "@__security_check_cookie@4=0x00689D25",

@@ -5,15 +5,15 @@ namespace th105 {
 void EventEffectStateData::update_background_entries()
 {
     std::deque<BackgroundRenderEntry>::iterator entry =
-        background_entries.begin();
+        sky_layers.begin();
     ++entry;
 
-    while (entry != background_entries.end()) {
+    while (entry != sky_layers.end()) {
         if (entry->alpha != 0) {
             entry->alpha -= 15;
             ++entry;
         } else {
-            entry = background_entries.erase(entry);
+            entry = sky_layers.erase(entry);
         }
     }
 

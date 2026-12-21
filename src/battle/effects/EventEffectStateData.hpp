@@ -12,12 +12,13 @@ namespace th105 {
 // RGB targets untouched; the runtime reset initializes them after loading.
 struct EventEffectStateData {
     int current_event_id;
-    signed char current_stage;
+    signed char selected_sky_id; // Negative means no sky sprite.
     unsigned char reserved_05[3];
     std::vector<unsigned> resources;
     std::vector<CEffectSprite> sprites;
-    std::deque<BackgroundRenderEntry> background_entries;
-    std::map<signed char, std::vector<unsigned char> > stage_rows;
+    // The newest sky is first. Older layers fade above it.
+    std::deque<BackgroundRenderEntry> sky_layers;
+    std::map<signed char, std::vector<unsigned char> > sky_ids_by_stage;
     CEffectManager<WeatherEffectObject> emitter;
     float target_background_red;
     float target_background_green;
@@ -31,7 +32,7 @@ struct EventEffectStateData {
     void dispatch_emitter_state(signed char layer);
     void set_event_id(int event_id);
     void initialize_effect_runtime();
-    void publish_stage_state(signed char state);
+    void refresh_stage_sky(signed char stage_id);
     void prepare_shutdown();
     void reset_runtime_state_469f40();
 };

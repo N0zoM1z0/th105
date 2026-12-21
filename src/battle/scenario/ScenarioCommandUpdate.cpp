@@ -482,7 +482,7 @@ signed char CScenarioData::update()
         }
         case ScenarioStage: {
             TCommand2<int, int> *c = static_cast<TCommand2<int, int> *>(command);
-            s.set_stage_music(c->arg0, c->arg1);
+            s.change_stage(c->arg0, c->arg1);
             break;
         }
         case ScenarioPlayBgm:

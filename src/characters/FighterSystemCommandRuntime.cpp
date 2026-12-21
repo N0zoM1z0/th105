@@ -56,21 +56,21 @@ unsigned char CharacterEx::handle_system_command(int command)
     case 180:
         set_background_offset(0.0f, 0.0f);
         if (g_battle_stage == 6) {
-            set_stage_music(5, 0);
+            change_stage(5, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
     case 181:
         set_background_offset(0.0f, 0.0f);
         if (g_battle_stage == 6) {
-            set_stage_music(10, 0);
+            change_stage(10, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
     case 182:
         set_background_offset(0.0f, 0.0f);
         if (g_battle_stage == 6) {
-            set_stage_music(0, 0);
+            change_stage(0, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;

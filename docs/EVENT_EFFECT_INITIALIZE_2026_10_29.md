@@ -33,10 +33,11 @@ source keeps the row alive through the call and breaks afterward on false;
 normal RAII then destroys the row on either branch. Temporary map values are
 destroyed before advance_row, independently of the longer-lived row.
 
-Finally the weather object manager releases tracked objects, stage becomes-2,
-event/global IDs become 16, the companion global becomes 0, transitions clear,
-the current battle stage is published, and the three position floats become 0.
-The CSV owner remains alive until after this reset sequence.
+Finally the weather object manager releases tracked objects, the selected
+sky ID becomes -2, event/global IDs become 16, and the companion global
+becomes 0. The sky deque is cleared, a new sky is chosen for the current
+battle stage, and the RGB targets are cleared. The CSV owner remains alive
+until after this reset sequence.
 
 ## Exactness boundary
 

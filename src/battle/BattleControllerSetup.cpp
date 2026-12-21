@@ -121,7 +121,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
         }
         setup->bgm_id = get_bgm_for_character(
             setup->sides[1].character_key_00);
-        set_stage_music(setup->stage, 0);
+        change_stage(setup->stage, 0);
         wsprintfA(
             path,
             arcade_bgm_path_format,

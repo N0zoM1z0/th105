@@ -292,7 +292,7 @@ case 99:
         for(;i<8;++i,++position) {
             *position=static_cast<float>(*position+40.0);
             if(*position>=1000.0f) {
-                set_action(750);set_stage_music(6,0);
+                set_action(750);change_stage(6,0);
                 attack_state.opponent->position_x=480.0f;
                 attack_state.opponent->position_y=stage_surface_height_at_x(attack_state.opponent);
                 attack_state.opponent->facing=1;

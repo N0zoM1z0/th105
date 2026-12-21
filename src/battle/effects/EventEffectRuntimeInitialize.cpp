@@ -47,19 +47,19 @@ void EventEffectStateData::initialize_effect_runtime()
         row.assign(17, 0);
         for (int i = 0; i <= 16; ++i)
             row[i] = static_cast<unsigned char>(reader.next_int());
-        stage_rows.insert(
+        sky_ids_by_stage.insert(
             std::pair<signed char, std::vector<unsigned char> >(key, row));
         if (!reader.advance_row())
             break;
     }
 
     emitter.release_all_tracked_objects();
-    current_stage = -2;
+    selected_sky_id = -2;
     current_event_id = WEATHER_NONE;
     g_event_runtime_state = WEATHER_NONE;
     g_event_runtime_zero = 0;
-    background_entries.clear();
-    publish_stage_state(g_battle_stage);
+    sky_layers.clear();
+    refresh_stage_sky(g_battle_stage);
     target_background_red = 0.0f;
     target_background_green = 0.0f;
     target_background_blue = 0.0f;

@@ -8,9 +8,8 @@ namespace th105 { struct BattleObjectManager; }
 
 class Environment {
 public:
-    // 0x00434DE0: publish the stage and its music to the battle object
-    // manager and the event effects.
-    void set_stage_music(int stage, int fade_ticks);
+    // 0x00434DE0: request the stage background and select its weather sky.
+    void change_stage(int stage_id, int fade_ticks);
     void announce_weather(int value);
     void announce_weather_forecast(int event_id);
     // 0x00434E10: offset the stage background (screen shake and the like).

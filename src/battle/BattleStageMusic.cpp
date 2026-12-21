@@ -6,9 +6,9 @@
 
 extern "C" const char arcade_bgm_path_format[] = "data/bgm/st%02d.ogg";
 
-void Environment::set_stage_music(int stage, int fade_ticks)
+void Environment::change_stage(int stage_id, int fade_ticks)
 {
-    th105::g_battle_object_manager->publish_stage(stage, fade_ticks, true);
+    th105::g_battle_object_manager->publish_stage(stage_id, fade_ticks, true);
     th105::g_event_effect_state
-        ->publish_stage_state(static_cast<signed char>(stage));
+        ->refresh_stage_sky(static_cast<signed char>(stage_id));
 }

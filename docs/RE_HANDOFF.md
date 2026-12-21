@@ -196,10 +196,16 @@ now name the path lookup and HUD owner separately from the round-start
 cue. Two Wine stage transitions matched the track labels and banner
 positions. See `build/semantic/bgm-banner-*`.
 
-Next, trace `Environment::set_stage_music` through the background manager
-and stage event state. Its callers separately choose or load a BGM;
-verify both forwarded arguments before replacing the misleading name.
-Use [the semantic index](SEMANTIC_INDEX.md) and
+[Stage and sky changes](SEMANTIC_HISTORY.md#stage-changes-select-a-sky-without-changing-music)
+now separate stage requests from BGM and use the original front insertion
+for weather skies. Original and rebuilt sky order matched in Wine; the
+prior build faded the new layer instead. See `build/semantic/stage-sky-*`.
+
+Next, audit the remaining secondary-animation bindings to `0x004306D0`.
+The target helper prepends, but the trail callers still name `push_back`.
+Check sample and edge order through the Hermite update and render walks,
+then compare the actual deque helper as well as its callers. Use
+[the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 

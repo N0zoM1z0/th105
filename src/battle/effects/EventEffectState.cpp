@@ -10,7 +10,7 @@ void EventEffectStateData::set_event_id(int event_id)
 {
     if (current_event_id != event_id) {
         current_event_id = event_id;
-        publish_stage_state(static_cast<signed char>(g_battle_stage));
+        refresh_stage_sky(static_cast<signed char>(g_battle_stage));
     }
 }
 
@@ -34,8 +34,8 @@ void EventEffectStateData::render_background_effects()
     g_render_mode_manager.set_sampler_state(0, 2, 3);
 
     for (std::deque<BackgroundRenderEntry>::iterator it =
-             background_entries.begin();
-         it != background_entries.end(); ++it) {
+             sky_layers.begin();
+         it != sky_layers.end(); ++it) {
         CSpriteEx *sprite = it->sprite;
         if (sprite != 0) {
             sprite->reset_transform();
@@ -47,7 +47,7 @@ void EventEffectStateData::render_background_effects()
             sprite->set_color((static_cast<unsigned int>(it->alpha) << 24) |
                               0x00ffffffu);
             sprite->finalize_render();
-        } else if (it != background_entries.begin()) {
+        } else if (it != sky_layers.begin()) {
             g_render_mode_manager.draw_rect(
                 0.0f, 0.0f, 640.0f, 480.0f,
                 static_cast<unsigned int>(it->alpha) << 24, 1);

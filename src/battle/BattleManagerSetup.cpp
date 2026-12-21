@@ -32,7 +32,7 @@ void CBattleManager::prepare_battle_setup(MatchSetup *setup)
     g_battle_difficulty = setup->difficulty;
     mt19937_seed_u32(setup->seed_48);
     g_battle_object_manager->reset_render_state();
-    set_stage_music(setup->stage, 0);
+    change_stage(setup->stage, 0);
     wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
     load_bgm_source(path);
 

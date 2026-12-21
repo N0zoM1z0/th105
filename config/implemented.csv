@@ -260,7 +260,7 @@ Menu_render_cursor
 is_menu_initial_press
 set_menu_input_state
 Environment_announce_weather
-Environment_set_stage_music
+Environment_change_stage
 EventEffectStateView_set_event_id
 CInfoManagerBase_emit_effect
 Environment_announce_weather_forecast
@@ -836,7 +836,7 @@ EventEffectState_dtor
 BattlePhaseBlock_ctor
 BattlePhaseBlock_dtor
 destroy_shared_battle_runtime
-EventEffectState_publish_stage_state
+EventEffectState_refresh_stage_sky
 EventEffectState_prepare_shutdown
 EventEffectState_reset_runtime_state
 FighterPhaseContext_dtor

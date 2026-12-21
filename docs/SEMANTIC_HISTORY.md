@@ -7278,3 +7278,32 @@ the shared lookup object. In Wine, both images showed `st00.ogg` as
 action 900 and `st01.ogg` as action 901, at y=400. Screenshots show the
 track title beside the separate round cue. Tenshi's caller was checked
 statically. See `build/semantic/bgm-banner-*`.
+
+### Stage changes select a sky without changing music
+
+`Environment::change_stage` (`0x00434DE0`) publishes the background ID
+and fade length, then selects the weather sky for the signed stage byte.
+It does not touch BGM. The background manager can queue a positive-length
+fade; the sky selection uses the stage immediately. The Scenario stage
+and BGM commands call separate functions.
+
+`EventEffectStateData::refresh_stage_sky` (`0x00469D50`) reads the
+stage's `sky.csv` row at the current weather index. The byte at `+0x04`
+is the selected sky sprite, not the battle stage. On change, a new fully
+opaque layer goes at the front of the deque. Later layers render over
+it and fade by 15 per update; the front does not fade. A negative sky
+ID contributes no sprite.
+
+The old sky caller matched only because its `push_back` relocation was
+mapped onto `0x004306D0`. That helper decrements and writes the deque
+head: it is `push_front`. The corrected caller and all 120 bytes of its
+emitted helper now match. Check the remaining secondary-animation calls
+to `0x004306D0` for the same direction error before trusting strip order.
+
+Twelve affected units matched 20 accepted functions, plus the generated
+sky prepend helper. Scenario and Tenshi switch envelopes, 107 Tenshi
+owners, and the relevant sky and Scenario EH regions matched. The only
+new native normalized body is the corrected deque helper. In Wine, both
+games changed from sky 0 to sky 3 on stage 0 and kept sky 3 opaque while
+sky 0 faded. The prior build retained sky 0 and faded the newly selected
+sky instead. See `build/semantic/stage-sky-*`.
