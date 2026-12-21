@@ -140,8 +140,13 @@ now separate the motion samples from the interpolated edge pairs. The
 sampling gate does not hide the remaining strip, and the expiry step
 retains its signed-byte interpretation. See `build/semantic/secondary-trail-*`.
 
-Next, trace `FighterPhaseContext`'s two workers and their event lifetimes
-through slot loading, release, shutdown, and the borrowed fighter traversal.
+[Fighter slots](SEMANTIC_HISTORY.md#fighter-slots-own-the-objects-and-publish-a-separate-active-list)
+now use `FighterPhaseContext` for creation as well as retirement. The
+active vector borrows the slot objects, and the two events wake distinct
+load and release workers. See `build/semantic/fighter-slot-owner-*`.
+
+Next, trace `BattleObjectManager`'s background-loading and retirement
+workers, including when the live renderer list hands off ownership.
 Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for the
 remaining repository-wide review.

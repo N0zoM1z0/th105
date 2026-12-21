@@ -11,43 +11,37 @@ void __fastcall process_fighter_transient_status(Character *fighter);
 void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter);
 
 void __fastcall run_active_character_and_owned_object_callbacks(
-    void *raw_context)
+    FighterPhaseContext *context)
 {
-    FighterPhaseContext *context =
-        static_cast<FighterPhaseContext *>(raw_context);
-
     unsigned index;
-    for (index = 0; index < context->fighters.size(); ++index) {
-        context->fighters[index]->update_shared_state();
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        context->active_fighters[index]->update_shared_state();
     }
-    for (index = 0; index < context->fighters.size(); ++index) {
-        context->fighters[index]->object_manager->invoke_slot_40_each();
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        context->active_fighters[index]->object_manager->invoke_slot_40_each();
     }
-    for (index = 0; index < context->fighters.size(); ++index) {
-        context->fighters[index]->update_slot_28();
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        context->active_fighters[index]->update_slot_28();
     }
-    for (index = 0; index < context->fighters.size(); ++index) {
-        run_common_character_update(context->fighters[index]);
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        run_common_character_update(context->active_fighters[index]);
     }
-    for (index = 0; index < context->fighters.size(); ++index) {
-        context->fighters[index]->object_manager->update_objects();
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        context->active_fighters[index]->object_manager->update_objects();
     }
 }
 
-void __fastcall commit_fighter_physics_status_timers(void *raw_context)
+void __fastcall commit_fighter_physics_status_timers(FighterPhaseContext *context)
 {
-    FighterPhaseContext *context =
-        static_cast<FighterPhaseContext *>(raw_context);
-
     unsigned index;
-    for (index = 0; index < context->fighters.size(); ++index) {
-        integrate_and_clamp_fighter_position(context->fighters[index]);
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        integrate_and_clamp_fighter_position(context->active_fighters[index]);
     }
-    for (index = 0; index < context->fighters.size(); ++index) {
-        process_fighter_transient_status(context->fighters[index]);
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        process_fighter_transient_status(context->active_fighters[index]);
     }
-    for (index = 0; index < context->fighters.size(); ++index) {
-        decrement_fighter_timers_and_cleanup(context->fighters[index]);
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        decrement_fighter_timers_and_cleanup(context->active_fighters[index]);
     }
 }
 

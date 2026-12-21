@@ -1,4 +1,4 @@
-#include "battle/BattleSetup.hpp"
+#include "FighterPhaseContext.hpp"
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -6,7 +6,7 @@
 
 namespace th105 {
 
-int BattleSlotState::create_fighter_for_slot(
+int FighterPhaseContext::create_fighter_for_slot(
     int slot,
     const MatchSetup::Side *setup)
 {
@@ -75,8 +75,8 @@ int BattleSlotState::create_fighter_for_slot(
     }
     }
 
-    reinterpret_cast<Character *>(fighter)->initialize_fighter_spell_resources();
-    slot_characters[slot] = fighter;
+    fighter->initialize_fighter_spell_resources();
+    owned_slots[slot] = fighter;
     return slot;
 }
 

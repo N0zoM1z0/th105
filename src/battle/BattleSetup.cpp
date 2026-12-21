@@ -1,4 +1,3 @@
-#include "BattleSetup.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "BattleSlotActivity.cpp"
 

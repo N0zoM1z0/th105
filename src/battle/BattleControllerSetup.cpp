@@ -47,7 +47,7 @@ void CBattleManagerStory::prepare_match_roster()
 
     // Drop the effects the outgoing fighter spawned.
     g_battle_effect_pool->clear_effect_context(reinterpret_cast<int>(fighters[1]));
-    g_fighter_phase_context->begin_slot(1);
+    g_fighter_phase_context->retire_slot(1);
     g_fighter_phase_context->swap_slots(1, 2);
     fighters[1] = g_fighter_phase_context->get_slot_character(1);
 

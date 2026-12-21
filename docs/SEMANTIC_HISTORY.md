@@ -6952,3 +6952,36 @@ sampling calls retained their target. The Reimu–Marisa Wine replay matched
 90,180 values across 1,503 common frames, including 79 frames with drawable
 strips. Iku's explicit stop-sampling path was checked statically. See
 `build/semantic/secondary-trail-*`.
+
+### Fighter slots own the objects and publish a separate active list
+
+The factory (`0x004642F0`) stores the new fighter in the same three slots
+that `FighterPhaseContext` activates and retires. It now belongs to that
+context directly instead of casting the receiver to `BattleSlotState`.
+Activation rebuilds the vector of borrowed fighters in slot order, and
+simulation and rendering read that vector. The simulation wrappers now
+pass a typed context. `retire_slot` (`0x004650B0`) clears the active flag,
+rebuilds the vector, moves the pointer to the release queue, clears the
+owned slot, then signals the worker. Bulk retirement unpublishes the vector
+before signaling too.
+
+The context owns two auto-reset events. `initialize_slot` (`0x00465130`)
+can queue a slot and a borrowed `MatchSetup::Side *` and signal +0x20, or
+load immediately. The loader consumes that queue (`0x00464D40`); the other
+worker waits on +0x24 and deletes retired fighters (`0x00464DD0`). Shutdown
+clears the run byte, signals both events, joins both workers, closes the
+events, then disposes of any remaining fighters. The shared header uses
+SDK `HANDLE`; the scenario event uses the same declarations instead of
+private imports.
+
+Eighteen scoped units matched 47 callable functions. The 828-byte roster
+factory envelope includes all 15 destinations; its 192 cleanup/handler
+and 156 metadata bytes matched. The shared constructor/destructor EH
+matched 79 code and 76 metadata bytes for each owner, and the scenario
+interpreter matched 142 and 108. Scoped native comparison found all 6,796
+normalized bodies unchanged and verified the updated factory, retirement,
+and simulation call bindings. In Wine, both builds kept the same two
+workers and event handles while returning from VS COM to selection and
+starting a new pair. The slot owners, active vector, and battle manager
+agreed on Reimu–Marisa and then Sakuya–Marisa. The asynchronous request
+branch was checked statically. See `build/semantic/fighter-slot-owner-*`.

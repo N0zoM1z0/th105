@@ -13,6 +13,7 @@
 
 #include <string.h>
 #include <mbstring.h>
+#include <windows.h>
 #include "input/ReplayStorage.hpp"
 
 // The inlined peeks and pops use the SDK's checked iterator dereference.
@@ -33,21 +34,15 @@ template __forceinline int std::string::compare(const char *) const;
 extern template std::string::const_iterator &
     std::string::const_iterator::operator+=(int);
 
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
-    void *, int, int, const char *);
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
-    void *, unsigned long);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-
 namespace th105 {
 
 extern int g_pair_state;
 
 typedef std::map<std::string, ScenarioTextEntryDC> ScenarioTextMap;
 struct ScenarioEventHandle {
-    void *handle;
+    HANDLE handle;
     unsigned wait_ms;
-    ScenarioEventHandle() : handle(CreateEventA(0, 0, 0, 0)), wait_ms(16) {}
+    ScenarioEventHandle() : handle(CreateEventA(0, FALSE, FALSE, 0)), wait_ms(16) {}
     ~ScenarioEventHandle() { CloseHandle(handle); }
     void wait() { WaitForSingleObject(handle, wait_ms); }
 };

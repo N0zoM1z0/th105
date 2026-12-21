@@ -29,7 +29,7 @@ void CBattleManagerArcade::start_next_opponent()
     wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
     load_bgm_source(path);
 
-    g_fighter_phase_context->begin_slot(1);
+    g_fighter_phase_context->retire_slot(1);
     g_fighter_phase_context->swap_slots(1, 2);
     round_intro_index = 0;
     initialize_fighter_pair();

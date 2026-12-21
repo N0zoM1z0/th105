@@ -1,7 +1,4 @@
 #include "FighterPhaseContext.hpp"
-#include "battle/BattleSetup.hpp"
-
-#include <windows.h>
 
 extern template void std::list<th105::FighterPhaseInitRequest>::push_back(const th105::FighterPhaseInitRequest &);
 
@@ -15,15 +12,15 @@ void FighterPhaseContext::initialize_slot(
     if (slot > 2)
         return;
 
-    begin_slot(slot);
+    retire_slot(slot);
     if (asynchronous) {
         FighterPhaseInitRequest request = {slot, side};
-        pending.push_back(request);
-        SetEvent(wake);
+        load_requests.push_back(request);
+        SetEvent(load_event);
         return;
     }
 
-    reinterpret_cast<BattleSlotState *>(this)->create_fighter_for_slot(slot, side);
+    create_fighter_for_slot(slot, side);
 }
 
 } // namespace th105

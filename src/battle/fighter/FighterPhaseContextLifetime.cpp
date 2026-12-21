@@ -1,8 +1,6 @@
 #include "FighterPhaseContext.hpp"
-#include "battle/BattleSetup.hpp"
 #include "characters/Character.hpp"
 
-#include <windows.h>
 #include <string.h>
 
 template void std::list<th105::Character *>::push_back(th105::Character *const &);
@@ -15,15 +13,15 @@ unsigned long __stdcall released_worker_entry(void *context);
 
 FighterPhaseContext::FighterPhaseContext()
 {
-    BattleThreadHandle *pending_worker = &worker0;
-    BattleThreadHandle *released_worker = &worker1;
+    BattleThreadHandle *load_worker = &load_thread;
+    BattleThreadHandle *release_worker = &release_thread;
     g_fighter_phase_context = this;
     running = 1;
-    wake = CreateEventA(0, FALSE, FALSE, 0);
-    done = CreateEventA(0, FALSE, FALSE, 0);
-    pending_worker->start(pending_worker_entry, this);
-    released_worker->start(released_worker_entry, this);
-    released_worker->set_priority(THREAD_PRIORITY_IDLE);
+    load_event = CreateEventA(0, FALSE, FALSE, 0);
+    release_event = CreateEventA(0, FALSE, FALSE, 0);
+    load_worker->start(pending_worker_entry, this);
+    release_worker->start(released_worker_entry, this);
+    release_worker->set_priority(THREAD_PRIORITY_IDLE);
     memset(owned_slots, 0, sizeof(owned_slots));
     memset(active_slots, 0, sizeof(active_slots));
 }
@@ -31,18 +29,18 @@ FighterPhaseContext::FighterPhaseContext()
 FighterPhaseContext::~FighterPhaseContext()
 {
     running = 0;
-    SetEvent(wake);
-    SetEvent(done);
-    worker0.wait_for_exit();
-    worker1.wait_for_exit();
-    CloseHandle(wake);
-    CloseHandle(done);
+    SetEvent(load_event);
+    SetEvent(release_event);
+    load_thread.wait_for_exit();
+    release_thread.wait_for_exit();
+    CloseHandle(load_event);
+    CloseHandle(release_event);
 
-    while (released.size() != 0) {
-        Character *handle = released.front();
-        if (handle != 0)
-            delete handle;
-        released.pop_front();
+    while (retired_fighters.size() != 0) {
+        Character *fighter = retired_fighters.front();
+        if (fighter != 0)
+            delete fighter;
+        retired_fighters.pop_front();
     }
 
     for (int i = 0; i < 3; ++i) {
@@ -57,12 +55,11 @@ FighterPhaseContext::~FighterPhaseContext()
 void FighterPhaseContext::pending_worker_loop()
 {
     while (running) {
-        WaitForSingleObject(wake, INFINITE);
-        while (pending.size() != 0) {
-            reinterpret_cast<BattleSlotState *>(this)->create_fighter_for_slot(
-                pending.front().slot,
-                pending.front().side);
-            pending.pop_front();
+        WaitForSingleObject(load_event, INFINITE);
+        while (load_requests.size() != 0) {
+            create_fighter_for_slot(load_requests.front().slot,
+                                    load_requests.front().side);
+            load_requests.pop_front();
         }
     }
 }
@@ -71,11 +68,11 @@ void FighterPhaseContext::release_slots_and_signal()
 {
     for (int i = 0; i < 3; ++i) {
         active_slots[i] = 0;
-        released.push_back(owned_slots[i]);
+        retired_fighters.push_back(owned_slots[i]);
         owned_slots[i] = 0;
     }
-    fighters.clear();
-    SetEvent(done);
+    active_fighters.clear();
+    SetEvent(release_event);
 }
 
 void FighterPhaseContext::swap_slots(
@@ -112,23 +109,23 @@ unsigned long __stdcall released_worker_entry(void *context)
 void FighterPhaseContext::released_worker_loop()
 {
     while (running) {
-        WaitForSingleObject(done, INFINITE);
-        while (released.size() != 0) {
-            Character *handle = released.front();
-            if (handle != 0)
-                delete handle;
-            released.pop_front();
+        WaitForSingleObject(release_event, INFINITE);
+        while (retired_fighters.size() != 0) {
+            Character *fighter = retired_fighters.front();
+            if (fighter != 0)
+                delete fighter;
+            retired_fighters.pop_front();
         }
     }
 }
 
-void FighterPhaseContext::reset_slot_state()
+void FighterPhaseContext::rebuild_active_fighters()
 {
-    fighters.clear();
+    active_fighters.clear();
     for (int i = 0; i < 3; ++i) {
         Character *&owned = owned_slots[i];
         if (owned != 0 && active_slots[i] != 0)
-            fighters.push_back(owned);
+            active_fighters.push_back(owned);
     }
 }
 

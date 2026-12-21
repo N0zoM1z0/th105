@@ -6,24 +6,25 @@
 #include <list>
 #include <stddef.h>
 #include <vector>
+#include <windows.h>
 
 namespace th105 {
 
 class Character;
 
-// The loader and release workers share this 0x54-byte context with the
-// checked fighter vector consumed by the render and simulation phases.
 struct FighterPhaseContext {
-    std::list<FighterPhaseInitRequest> pending;
+    std::list<FighterPhaseInitRequest> load_requests;
     unsigned char running;
-    BattleThreadHandle worker0;
-    BattleThreadHandle worker1;
-    void *wake;
-    void *done;
+    BattleThreadHandle load_thread;
+    BattleThreadHandle release_thread;
+    HANDLE load_event;
+    HANDLE release_event;
     Character *owned_slots[3];
     unsigned char active_slots[3];
-    std::vector<Character *> fighters;
-    std::list<Character *> released;
+    // Render and simulation borrow the active slot objects in slot order.
+    std::vector<Character *> active_fighters;
+    // Leaving a slot transfers ownership to the release worker's queue.
+    std::list<Character *> retired_fighters;
 
     FighterPhaseContext();
     ~FighterPhaseContext();
@@ -33,11 +34,12 @@ struct FighterPhaseContext {
     void swap_slots(unsigned first, unsigned second);
 
     void initialize_slot(unsigned slot, MatchSetup::Side *side, bool asynchronous);
-    void begin_slot(unsigned slot);
+    int create_fighter_for_slot(int slot, const MatchSetup::Side *setup);
+    void retire_slot(unsigned slot);
     Character *get_slot_character(unsigned slot) const;
     unsigned char is_slot_active(unsigned slot) const;
     unsigned char finish_fighter_slot_setup(int slot);
-    void reset_slot_state();
+    void rebuild_active_fighters();
     void render_fighters_with_priority();
     void render_stage_projections();
     void render_objects_for_layer(int layer);
@@ -47,13 +49,18 @@ struct FighterPhaseContext {
 
 typedef char FighterPhaseContext_size[sizeof(FighterPhaseContext) == 0x54 ? 1 : -1];
 typedef char FighterPhaseContext_slot_layout[
-    offsetof(FighterPhaseContext, worker0) == 0x10 &&
-    offsetof(FighterPhaseContext, wake) == 0x20 &&
+    offsetof(FighterPhaseContext, load_requests) == 0x00 &&
+    offsetof(FighterPhaseContext, load_thread) == 0x10 &&
+    offsetof(FighterPhaseContext, release_thread) == 0x18 &&
+    offsetof(FighterPhaseContext, load_event) == 0x20 &&
+    offsetof(FighterPhaseContext, release_event) == 0x24 &&
     offsetof(FighterPhaseContext, owned_slots) == 0x28 &&
     offsetof(FighterPhaseContext, active_slots) == 0x34 &&
-    offsetof(FighterPhaseContext, fighters) == 0x38 &&
-    offsetof(FighterPhaseContext, released) == 0x48 ? 1 : -1];
+    offsetof(FighterPhaseContext, active_fighters) == 0x38 &&
+    offsetof(FighterPhaseContext, retired_fighters) == 0x48 ? 1 : -1];
 
 extern FighterPhaseContext *g_fighter_phase_context;
+void __fastcall run_active_character_and_owned_object_callbacks(FighterPhaseContext *context);
+void __fastcall commit_fighter_physics_status_timers(FighterPhaseContext *context);
 
 } // namespace th105

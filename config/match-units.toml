@@ -1150,7 +1150,7 @@ rel32_targets = [
   "get_player2_input=0x0043B060",
   "ReplayStorage_load_setup_slot=0x0042BAF0",
   "ReplayStorage_save_setup_slot=0x0042B9B0",
-  "?begin_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
+  "?retire_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
   "?swap_slots@FighterPhaseContext@th105@@QAEXII@Z=0x004642B0",
   "?get_slot_character@FighterPhaseContext@th105@@QBEPAVCharacter@2@I@Z=0x00464290",
   "?is_slot_active@FighterPhaseContext@th105@@QBEEI@Z=0x004642A0",
@@ -3100,13 +3100,13 @@ notes = "TH105 1.06a battle phase wrapper cluster. Retained 1.06 magic globals a
 [[units.cross-v106a-battle-post-update-wrapper.functions]]
 address = "0x0046AF90"
 symbol_base = "CBattleManagerBase_run_fighter_action_phase"
-rel32_targets = ["?run_active_character_and_owned_object_callbacks@th105@@YIXPAX@Z=0x00464630"]
+rel32_targets = ["?run_active_character_and_owned_object_callbacks@th105@@YIXPAUFighterPhaseContext@1@@Z=0x00464630"]
 dir32_targets = ["?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A"]
 
 [[units.cross-v106a-battle-post-update-wrapper.functions]]
 address = "0x0046AFA0"
 symbol_base = "CBattleManagerBase_run_fighter_physics_phase"
-rel32_targets = ["?commit_fighter_physics_status_timers@th105@@YIXPAX@Z=0x00464780"]
+rel32_targets = ["?commit_fighter_physics_status_timers@th105@@YIXPAUFighterPhaseContext@1@@Z=0x00464780"]
 dir32_targets = ["?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A"]
 
 [[units.cross-v106a-battle-post-update-wrapper.functions]]
@@ -5470,7 +5470,7 @@ rel32_targets = [
   "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
   "?set_stage_music@Environment@@QAEXHH@Z=0x00434DE0",
   "_load_bgm_source=0x0043CF00",
-  "?begin_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
+  "?retire_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
   "?swap_slots@FighterPhaseContext@th105@@QAEXII@Z=0x004642B0",
   "?initialize_fighter_pair@CBattleManagerBase@th105@@QAEXXZ=0x0046AE70",
   "?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z=0x0043FC40",
@@ -8930,9 +8930,9 @@ notes = "Current FighterPhaseContext slot-begin body. Unsigned slot bounds, thre
 
 [[units.cross-v106a-fighter-phase-slot-begin.functions]]
 address = "0x004650B0"
-symbol_base = "?begin_slot@FighterPhaseContext@th105@@QAEXI@Z"
+symbol_base = "?retire_slot@FighterPhaseContext@th105@@QAEXI@Z"
 rel32_targets = [
-  "?reset_slot_state@FighterPhaseContext@th105@@QAEXXZ=0x00465040",
+  "?rebuild_active_fighters@FighterPhaseContext@th105@@QAEXXZ=0x00465040",
   "?push_back@?$list@PAVCharacter@th105@@V?$allocator@PAVCharacter@th105@@@std@@@std@@QAEXABQAVCharacter@th105@@@Z=0x004229A0",
 ]
 dir32_targets = ["__imp__SetEvent@4=__imp__SetEvent@4"]
@@ -8943,15 +8943,15 @@ source = "src/battle/fighter/FighterPhaseInitialization.cpp"
 object = "build/match-units/CrossV106a_FighterPhaseInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current FighterPhaseContext initialize-slot body. Target unsigned slot check and low-byte async test fix the ABI; an 8-byte {slot,MatchSetup::Side*} request, out-of-line begin_slot TU, queue helper, and SetEvent +0x20 reproduce 88/88."
+notes = "Current FighterPhaseContext initialize-slot body. Target unsigned slot check and low-byte async test fix the ABI; an 8-byte {slot,MatchSetup::Side*} request, out-of-line retire_slot TU, queue helper, and SetEvent +0x20 reproduce 88/88."
 
 [[units.cross-v106a-fighter-phase-initialization.functions]]
 address = "0x00465130"
 symbol_base = "?initialize_slot@FighterPhaseContext@th105@@QAEXIPAUSide@MatchSetup@2@_N@Z"
 rel32_targets = [
-  "?begin_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
+  "?retire_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
   "?push_back@?$list@UFighterPhaseInitRequest@th105@@V?$allocator@UFighterPhaseInitRequest@th105@@@std@@@std@@QAEXABUFighterPhaseInitRequest@th105@@@Z=0x00466DB0",
-  "?create_fighter_for_slot@BattleSlotState@th105@@QAEHHPBUSide@MatchSetup@2@@Z=0x004642F0",
+  "?create_fighter_for_slot@FighterPhaseContext@th105@@QAEHHPBUSide@MatchSetup@2@@Z=0x004642F0",
 ]
 dir32_targets = ["__imp__SetEvent@4=__imp__SetEvent@4"]
 
@@ -11798,11 +11798,11 @@ source = "src/battle/fighter/FighterFactory.cpp"
 object = "build/match-units/CrossV106a_FighterFactory.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current BattleSlotState fighter factory. Native roster subclasses preserve every allocation extent. Ordinary typed new expressions reuse the dead setup argument as VC8 allocation-cleanup storage; target block addresses and EH order fix the case order."
+notes = "FighterPhaseContext creates the roster subclasses in its owned slots. The native allocation extents, jump destinations, and EH order fix the case order."
 
 [[units.cross-v106a-fighter-factory.functions]]
 address = "0x004642F0"
-symbol_base = "?create_fighter_for_slot@BattleSlotState@th105@@QAEHHPBUSide@MatchSetup@2@@Z"
+symbol_base = "?create_fighter_for_slot@FighterPhaseContext@th105@@QAEHHPBUSide@MatchSetup@2@@Z"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
   "??0Reimu@@QAE@PBUSide@MatchSetup@th105@@@Z=0x00493A40",
@@ -11822,6 +11822,14 @@ rel32_targets = [
   "??0Tenshi@@QAE@PBUSide@MatchSetup@th105@@@Z=0x0064B6F0",
   "?initialize_fighter_spell_resources@Character@th105@@QAEXXZ=0x00463070",
 ]
+
+[units.cross-v106a-fighter-factory.functions.switch_payload]
+size = 828
+sha256 = "4db0232001dee245905081eda60670df9a1f77373a9cac84362fd506be41bfcf"
+alignment_hex = "90"
+table_offset = 768
+table_entries = 15
+jump_offset = 54
 
 [units.cross-v106a-battle-manager-arcade-setup-override]
 kind = "probe"
@@ -13705,7 +13713,7 @@ source = "src/battle/fighter/FighterPhaseContextLifetime.cpp"
 object = "build/match-units/GptWeb_FighterPhaseContextLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current FighterPhaseContext 0x54 lifetime/runtime island. Native members are list<FighterPhaseInitRequest> +0, two 8-byte thread owners +0x10/+0x18, event handles +0x20/+0x24, three owned handles +0x28, checked vector<Fighter*> +0x38 and list<Fighter*> +0x48. The destructor uses stop/join in the body and lets implicit member destruction run at the tail; reset_slot_state passes owned handle members by reference directly to vector::push_back."
+notes = "Current FighterPhaseContext 0x54 lifetime/runtime island. Native members are list<FighterPhaseInitRequest> +0, two 8-byte thread owners +0x10/+0x18, event handles +0x20/+0x24, three owned handles +0x28, checked vector<Fighter*> +0x38 and list<Fighter*> +0x48. The destructor uses stop/join in the body and lets implicit member destruction run at the tail; rebuild_active_fighters passes owned handle members by reference directly to vector::push_back."
 
 [[units.gpt-web-fighter-phase-context-lifetime.functions]]
 address = "0x00464B20"
@@ -13741,7 +13749,7 @@ dir32_targets = [
 
 [[units.gpt-web-fighter-phase-context-lifetime.functions]]
 address = "0x00465040"
-symbol_base = "?reset_slot_state@FighterPhaseContext@th105@@QAEXXZ"
+symbol_base = "?rebuild_active_fighters@FighterPhaseContext@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?erase@?$vector@PAVCharacter@th105@@V?$allocator@PAVCharacter@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@PAVCharacter@th105@@V?$allocator@PAVCharacter@th105@@@std@@@2@V32@0@Z=0x00464B40",
@@ -13757,7 +13765,7 @@ address = "0x00464D40"
 symbol_base = "?pending_worker_loop@FighterPhaseContext@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?create_fighter_for_slot@BattleSlotState@th105@@QAEHHPBUSide@MatchSetup@2@@Z=0x004642F0",
+  "?create_fighter_for_slot@FighterPhaseContext@th105@@QAEHHPBUSide@MatchSetup@2@@Z=0x004642F0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = ["__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8"]
@@ -16083,7 +16091,7 @@ symbol_base = "?reset@PracticeSettings@th105@@QAEXXZ"
 address = "0x00465100"
 symbol_base = "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z"
 rel32_targets = [
-  "?reset_slot_state@FighterPhaseContext@th105@@QAEXXZ=0x00465040",
+  "?rebuild_active_fighters@FighterPhaseContext@th105@@QAEXXZ=0x00465040",
 ]
 
 [units.gpt-web-battle-phase-block-runtime]
