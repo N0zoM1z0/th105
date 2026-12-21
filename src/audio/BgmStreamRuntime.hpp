@@ -55,7 +55,7 @@ struct BgmStreamRuntime {
     bool start();
     bool update();
     void handoff(BgmStreamRuntime *source);
-    void transition(int delay_ms, float level, int retire, int duration_ms);
+    void transition(int delay_ms, float target_gain, int retire_after_fade, int duration_ms);
     void prepare(std::string path, float master, float gain);
 };
 

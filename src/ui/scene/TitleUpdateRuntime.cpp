@@ -8,6 +8,7 @@
 #include "ui/menu/ResultMenu.hpp"
 #include "ui/select/UiSelectionState.hpp"
 #include "audio/IndexedSoundEvents.hpp"
+#include "audio/BgmTransition.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "input/Input.hpp"
 #include "input/ReplayStorage.hpp"
@@ -22,7 +23,6 @@ extern "C" int g_scene_mode;
 extern "C" int g_next_scene_mode;
 
 void __cdecl prepare_title_match_mode(int game_mode, int setup_option);
-void __cdecl fade_bgm(int duration, int target);
 
 typedef char ConnectSize[sizeof(CMenuConnect) == 0x118C ? 1 : -1];
 typedef char ReplaySize[sizeof(CMenuReplay) == 0x280 ? 1 : -1];

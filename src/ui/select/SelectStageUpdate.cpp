@@ -1,6 +1,7 @@
 #include "ui/select/SelectConstructor.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
+#include "audio/BgmTransition.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/design/UiPrimitives.hpp"
 #include <vector>
@@ -8,7 +9,6 @@
 
 namespace th105 {
 int __cdecl selector_random_roll(int count);
-void __cdecl fade_bgm(int duration, int target);
 
 int CSelect::update_stage()
 {

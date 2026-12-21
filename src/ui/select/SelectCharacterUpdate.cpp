@@ -1,6 +1,7 @@
 // Complete native character-selection policy; canonical exact 619/619.
 #include "ui/select/SelectConstructor.hpp"
 #include "audio/IndexedSoundEvents.hpp"
+#include "audio/BgmTransition.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "battle/GameMode.hpp"
 #include <stddef.h>
@@ -8,7 +9,6 @@
 namespace th105 {
 int __cdecl selector_random_roll(int count);
 void __cdecl prepare_scenario_match(int player);
-void __cdecl fade_bgm(int duration, int target);
 extern "C" const int select_character_grid_ids[];
 
 int CSelect::update_characters()

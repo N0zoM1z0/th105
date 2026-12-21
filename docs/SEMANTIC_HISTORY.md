@@ -6297,3 +6297,24 @@ reader makes them playback cursors.
 Eight focused units matched 15 functions, including the linked
 global lifetime and both handle-management paths. See
 `build/semantic/wave-service-storage-*`.
+
+### Scene BGM fades distinguish milliseconds from target gain
+
+At `0x0043B140`, the second integer is a delay in milliseconds, not
+a target volume. The wrapper passes both times to `0x00403940`,
+whose stream transition always targets silence. It clears the
+scene's handle immediately; the worker handles retirement.
+`set_bgm_volume` at `0x0043B170` passes a zero delay, converts its
+percentage to a gain, and does not request retirement.
+
+The timed stream transition at `0x00402B70` starts at
+`timeGetTime() + delay_ms`. The nonpositive-duration branch sets
+gain directly without scheduling a fade or updating the retirement
+flag. Crossfade requests `duration_ms / 2` of delay on the outgoing
+stream and a separate 1,000 ms delay on the incoming stream.
+
+The title and selection callers now use the common declarations.
+Six focused units matched 15 functions, including the private
+stream transition and both title switches. The title update also
+matched 93 cleanup/handler and 84 metadata bytes. See
+`build/semantic/bgm-scene-*`.

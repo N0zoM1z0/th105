@@ -34,10 +34,10 @@ struct BgmService {
     void shutdown();
     BgmHandleResult allocate_handle();
     bool play(BgmHandleResult handle, const char *path, bool queued, float gain);
-    void schedule_or_start(unsigned handle, int delay);
+    void schedule_or_start(unsigned handle, int delay_ms);
     void stop(unsigned handle);
-    void fade(unsigned handle, int duration, int delay, int retire);
-    void set_level(unsigned handle, int duration, int delay, float gain);
+    void fade(unsigned handle, int duration_ms, int delay_ms, int retire_after_fade);
+    void set_level(unsigned handle, int duration_ms, int delay_ms, float gain);
     void link_handles(unsigned first, unsigned second);
     void set_master_gain(float gain);
 

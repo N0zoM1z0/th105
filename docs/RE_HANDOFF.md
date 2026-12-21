@@ -90,9 +90,13 @@ spell replay traces are in `build/semantic/spell-overlay-smoke/`.
 now distinguishes loaded handles from the two preallocated buffer arrays.
 The focused receipts are in `build/semantic/wave-service-storage-*`.
 
-Next, trace the scene BGM fade and volume wrappers in
-`src/audio/BgmTransition.cpp` into the stream timer consumers; check
-the second integer to `fade_bgm` before naming it. Use
+[Scene BGM transitions](SEMANTIC_HISTORY.md#scene-bgm-fades-distinguish-milliseconds-from-target-gain)
+now distinguish duration, delay, and target gain. The complete title
+switch and EH comparisons are in `build/semantic/bgm-scene-*`.
+
+Next, make the [audio scheduler](../src/audio/AudioSchedulerThread.cpp)
+timing loop readable without folding the target's repeated x87 drift
+evaluations. Trace the event list through registration and teardown. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

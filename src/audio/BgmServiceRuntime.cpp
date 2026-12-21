@@ -44,10 +44,10 @@ static void stop_buffer(BgmBufferRuntime &buffer)
     buffer.sound_buffer->stop();
 }
 
-void BgmStreamRuntime::transition(int delay_ms, float level, int retire, int duration_ms)
+void BgmStreamRuntime::transition(int delay_ms, float target_gain, int retire_after_fade, int duration_ms)
 {
     if (duration_ms <= 0) {
-        __declspec(align(8)) const float requested_gain = level;
+        __declspec(align(8)) const float requested_gain = target_gain;
         stream_gain = requested_gain;
         float effective = requested_gain * master_gain_scale;
         int volume;
@@ -60,19 +60,19 @@ void BgmStreamRuntime::transition(int delay_ms, float level, int retire, int dur
         fade_start_ms = timeGetTime() + delay_ms;
         fade_initial_gain = stream_gain;
         fade_duration_ms = duration_ms;
-        fade_target_gain = level;
-        retire_requested = static_cast<unsigned char>(retire);
+        fade_target_gain = target_gain;
+        retire_requested = static_cast<unsigned char>(retire_after_fade);
     }
 }
 
-void BgmService::schedule_or_start(unsigned handle, int delay)
+void BgmService::schedule_or_start(unsigned handle, int delay_ms)
 {
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0) {
         stream->start_mode = BgmStartWhenReady;
-        if (delay != 0) {
-            stream->start_deadline_ms = timeGetTime() + delay;
+        if (delay_ms != 0) {
+            stream->start_deadline_ms = timeGetTime() + delay_ms;
         } else if (stream->initialized != 0) {
             stream->start_deadline_ms = 0;
             play_looping(stream->playback_buffer);
@@ -96,21 +96,21 @@ void BgmService::stop(unsigned handle)
     LeaveCriticalSection(&lock.critical_section_04);
 }
 
-void BgmService::fade(unsigned handle, int duration, int delay, int retire)
+void BgmService::fade(unsigned handle, int duration_ms, int delay_ms, int retire_after_fade)
 {
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0)
-        stream->transition(delay, 0.0f, retire, duration);
+        stream->transition(delay_ms, 0.0f, retire_after_fade, duration_ms);
     LeaveCriticalSection(&lock.critical_section_04);
 }
 
-void BgmService::set_level(unsigned handle, int duration, int delay, float gain)
+void BgmService::set_level(unsigned handle, int duration_ms, int delay_ms, float gain)
 {
     EnterCriticalSection(&lock.critical_section_04);
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0)
-        stream->transition(delay, gain, 0, duration);
+        stream->transition(delay_ms, gain, 0, duration_ms);
     LeaveCriticalSection(&lock.critical_section_04);
 }
 
