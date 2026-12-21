@@ -70,38 +70,49 @@ public:
         ::AnimationObject *object,
         const PatRecord88 *frame,
         float half_width,
-        int subdivision_count,
-        int band_count,
+        int sample_span_limit,
+        int subdivisions_per_span,
         int blend_mode);
     void update_secondary();
     void render_secondary();
     void set_vertex_color(unsigned int color);
-    void set_runtime_flags(unsigned char render_enabled, unsigned char update_step)
+    void set_sampling(unsigned char append, unsigned char expire)
     {
-        render_enabled_24 = render_enabled;
-        update_step_25 = update_step;
+        append_samples = append;
+        span_expiry_step = static_cast<signed char>(expire);
     }
 
 private:
-    // The object the ribbon trails.
+    friend struct SecondaryAnimationLayout;
+
+    // The ribbon borrows the object it trails and a handle from that object.
     ::AnimationObject *owner;
-    int subdivision_count_04;
-    int band_count_08;
-    int elapsed;
-    float half_width_10;
-    int blend_mode_14;
+    int sample_span_limit;
+    int subdivisions_per_span;
+    int unknown_0c; // Initialized to -1; no confirmed reader.
+    float half_width;
+    int blend_mode;
     float texture_u_extent;
     float texture_v_extent;
     DesignTextureHandle texture_handle;
-    unsigned char render_enabled_24;
-    unsigned char update_step_25;
+    unsigned char append_samples;
+    signed char span_expiry_step;
     unsigned char reserved_26[2];
-    std::deque<SecondaryAnimationPoint> source_points;
-    std::deque<SecondaryAnimationPoint> points;
+    std::deque<SecondaryAnimationPoint> motion_samples;
+    std::deque<SecondaryAnimationPoint> strip_edge_points;
     SpriteVertex28 *vertices;
 };
 
-typedef char SecondaryAnimation_size[
-    sizeof(SecondaryAnimation) == 0x54 ? 1 : -1];
+struct SecondaryAnimationLayout {
+    typedef char ExpectedLayout[
+        sizeof(SecondaryAnimation) == 0x54 &&
+        offsetof(SecondaryAnimation, sample_span_limit) == 0x04 &&
+        offsetof(SecondaryAnimation, subdivisions_per_span) == 0x08 &&
+        offsetof(SecondaryAnimation, append_samples) == 0x24 &&
+        offsetof(SecondaryAnimation, span_expiry_step) == 0x25 &&
+        offsetof(SecondaryAnimation, motion_samples) == 0x28 &&
+        offsetof(SecondaryAnimation, strip_edge_points) == 0x3c &&
+        offsetof(SecondaryAnimation, vertices) == 0x50 ? 1 : -1];
+};
 
 } // namespace th105

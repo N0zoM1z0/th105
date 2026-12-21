@@ -6924,3 +6924,31 @@ native link matched all 6,796 normalized bodies. In Wine, the original
 and rebuilt VS COM, Practice, and Story starts agreed on both setup
 bytes and both input bindings. Their live category pairs were `(0, 1)`,
 `(0, 3)`, and `(0, 2)`, respectively. See `build/semantic/fighter-category-*`.
+
+### Secondary trails retain motion samples and render paired strip edges
+
+`SecondaryAnimation` borrows its object and texture handle. It retains
+object positions in `motion_samples` and owns a separate deque of paired
+strip-edge points plus the submitted vertex array. The sample-span limit
+and Hermite subdivisions per span size that array. Render reads the edge
+pairs, projects them through the battle camera, assigns UVs and submits a
+triangle strip when more than two edge points remain.
+
+`update_secondary` (`0x004309F0`) reads the expiry step at `+0x25` as signed.
+Beyond the sample-span limit it expires at least one span; otherwise it
+uses the supplied step. In the non-clearing branch it pops one motion
+sample and erases the edge points for the expiry count before deciding
+whether to append a new sample. The byte at `+0x24` gates appending, not
+rendering. Iku's two calls to `set_secondary_animation_sampling`
+(`0x00632C10`) set `(0, 1)`, so existing geometry can draw while the trail
+shortens. The 32-bit field at `+0x0C` is initialized to -1 without a confirmed read.
+
+Six units matched eighteen functions, including the complete 2,452-byte
+trail update and 34,524-byte Iku object envelopes. The replacement
+function's 38 cleanup/handler and 44 unwind bytes matched. Refreshing a
+stale Komachi object caller resolved its old helper reference during the
+scoped native link; all 6,796 normalized bodies then matched, and both Iku
+sampling calls retained their target. The Reimu–Marisa Wine replay matched
+90,180 values across 1,503 common frames, including 79 frames with drawable
+strips. Iku's explicit stop-sampling path was checked statically. See
+`build/semantic/secondary-trail-*`.

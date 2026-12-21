@@ -94,12 +94,12 @@ void CharacterObject::set_secondary_animation_alpha(unsigned char alpha)
             (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
 }
 
-void CharacterObject::set_secondary_animation_runtime_flags(
-    unsigned char render_enabled, unsigned char update_step)
+void CharacterObject::set_secondary_animation_sampling(
+    unsigned char append, unsigned char expire)
 {
     SecondaryAnimation *const renderer = secondary_renderer;
     if (renderer)
-        renderer->set_runtime_flags(render_enabled, update_step);
+        renderer->set_sampling(append, expire);
 }
 
 void CharacterObject::release_secondary_animation_renderer()

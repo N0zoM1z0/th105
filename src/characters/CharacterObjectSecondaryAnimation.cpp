@@ -11,8 +11,8 @@ namespace th105 {
 using namespace th105;
 
 void CharacterObject::replace_secondary_animation(
-    short key, float half_width, int subdivision_count,
-    int band_count, int blend_mode)
+    short key, float half_width, int sample_span_limit,
+    int subdivisions_per_span, int blend_mode)
 {
     {
         if (secondary_renderer)
@@ -27,5 +27,5 @@ void CharacterObject::replace_secondary_animation(
     AnimationSequenceFrame &frame = block->records[0];
     secondary_renderer->initialize(
         this, &frame,
-        half_width, subdivision_count, band_count, blend_mode);
+        half_width, sample_span_limit, subdivisions_per_span, blend_mode);
 }

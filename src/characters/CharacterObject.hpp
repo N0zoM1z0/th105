@@ -60,9 +60,9 @@ public:
     // 0x00493880
     void replace_opponent(th105::Character *old_opponent, th105::Character *new_opponent);
     void set_secondary_animation_alpha(unsigned char alpha);
-    void set_secondary_animation_runtime_flags(unsigned char render_enabled, unsigned char update_step);
-    void replace_secondary_animation(short key, float half_width, int subdivision_count,
-                                     int band_count, int blend_mode);
+    void set_secondary_animation_sampling(unsigned char append, unsigned char expire);
+    void replace_secondary_animation(short key, float half_width, int sample_span_limit,
+                                     int subdivisions_per_span, int blend_mode);
 
     th105::SecondaryAnimation *secondary_renderer;
     signed char draw_layer;

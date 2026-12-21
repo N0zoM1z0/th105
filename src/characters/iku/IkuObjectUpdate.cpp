@@ -166,7 +166,7 @@ void IkuObject::update_slot_28()
                         return;
                     }
                 }
-                set_secondary_animation_runtime_flags(0, 1);
+                set_secondary_animation_sampling(0, 1);
                 set_secondary_animation_alpha(static_cast<unsigned char>(work_short_0));
             }
             break;
@@ -1035,7 +1035,7 @@ void IkuObject::update_slot_28()
                         return;
                     }
                 }
-                set_secondary_animation_runtime_flags(0, 1);
+                set_secondary_animation_sampling(0, 1);
                 set_secondary_animation_alpha(static_cast<unsigned char>(work_short_0));
             }
             break;

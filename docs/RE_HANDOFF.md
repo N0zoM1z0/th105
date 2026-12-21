@@ -135,10 +135,14 @@ roster readers. The constructor uses live category zero for a linked
 side; an unlinked side keeps the ordinary, story, or practice category.
 See `build/semantic/fighter-category-*`.
 
-Next, separate the secondary trail renderer's source samples from the
-interpolated strip edges. Trace the flag writers in `CharacterObjectEffects.cpp`
-before naming the update bytes; retain the target's deque removals and
-signed byte load. Use the [semantic index](SEMANTIC_INDEX.md) and the
+[Secondary animation trails](SEMANTIC_HISTORY.md#secondary-trails-retain-motion-samples-and-render-paired-strip-edges)
+now separate the motion samples from the interpolated edge pairs. The
+sampling gate does not hide the remaining strip, and the expiry step
+retains its signed-byte interpretation. See `build/semantic/secondary-trail-*`.
+
+Next, trace `FighterPhaseContext`'s two workers and their event lifetimes
+through slot loading, release, shutdown, and the borrowed fighter traversal.
+Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for the
 remaining repository-wide review.
 

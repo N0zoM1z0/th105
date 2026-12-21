@@ -305,7 +305,7 @@ symbol_base = "?position_relative_to_owner_offsets@?$CharacterObjectEx@VReimu@@V
 
 [[units.cross-v106a-character-object-effects.functions]]
 address = "0x00632C10"
-symbol_base = "?set_secondary_animation_runtime_flags@CharacterObject@@QAEXEE@Z"
+symbol_base = "?set_secondary_animation_sampling@CharacterObject@@QAEXEE@Z"
 
 [[units.cross-v106a-character-object-effects.functions]]
 address = "0x005F9350"
@@ -23409,7 +23409,7 @@ rel32_targets = [
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
     "?set_secondary_animation_alpha@CharacterObject@@QAEXE@Z=0x00496370",
-    "?set_secondary_animation_runtime_flags@CharacterObject@@QAEXEE@Z=0x00632C10",
+    "?set_secondary_animation_sampling@CharacterObject@@QAEXEE@Z=0x00632C10",
     "?set_sprite_uv_size@AnimationObject@@QAEXMM@Z=0x00435520",
     "?spawn_parented_related_object@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEPAXHMMCCPBIH@Z=0x004FCA60",
     "?spawn_unparented_related_object@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEPAXHMMCCPBIH@Z=0x0064CCB0",
