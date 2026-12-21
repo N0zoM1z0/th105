@@ -27,14 +27,14 @@ bool PlayerSlotRecord::load_profile(const char *path)
     reader.read(&input_link.direct_combo_buttons, 1);
     reader.read(&requested_input_source, 1);
 
-    for (int deck_index = 0; deck_index < 20; ++deck_index) {
+    for (int deck_index = 0; deck_index < SAVED_DECK_SLOTS; ++deck_index) {
         unsigned char count;
         reader.read(&count, 1);
-        decks_1ac[deck_index].clear();
+        saved_decks[deck_index].clear();
         for (int index = 0; index < count; ++index) {
             unsigned short value = 0;
-            decks_1ac[deck_index].push_back(value);
-            reader.read(&decks_1ac[deck_index].back(), 2);
+            saved_decks[deck_index].push_back(value);
+            reader.read(&saved_decks[deck_index].back(), 2);
         }
     }
 

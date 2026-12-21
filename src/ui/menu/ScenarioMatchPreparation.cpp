@@ -20,7 +20,7 @@ void __cdecl prepare_scenario_match(int player)
     g_match_setup.sides[1].fighter_category = FighterCategoryStoryOpponent;
     g_match_setup.sides[0].palette = static_cast<unsigned char>(zero);
     g_match_setup.sides[1].palette = static_cast<unsigned char>(zero);
-    record->copy_deck(
+    record->saved_deck(
         &g_match_setup.sides[0].deck,
         g_match_setup.sides[0].character_key_00);
 

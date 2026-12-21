@@ -3,13 +3,13 @@
 namespace th105 {
 
 
-std::deque<short> *PlayerSlotRecord::copy_deck(
-    std::deque<short> *output,
-    int index)
+std::deque<short> *PlayerSlotRecord::saved_deck(
+    std::deque<short> *copy_to,
+    int slot)
 {
-    if (output != 0)
-        *output = decks_1ac[index];
-    return &decks_1ac[index];
+    if (copy_to != 0)
+        *copy_to = saved_decks[slot];
+    return &saved_decks[slot];
 }
 
 } // namespace th105

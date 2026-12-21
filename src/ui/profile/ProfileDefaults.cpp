@@ -28,7 +28,7 @@ void PlayerSlotRecord::initialize_defaults()
     primary.buttons[6] = 16;
 
     memset(&secondary, 0, sizeof(secondary));
-    std::deque<short> *decks = decks_1ac;
+    std::deque<short> *decks = saved_decks;
     secondary.source_id = 0;
     secondary.buttons[0] = 0;
     secondary.buttons[1] = 1;
@@ -41,10 +41,11 @@ void PlayerSlotRecord::initialize_defaults()
     input_link.direct_combo_buttons = 0;
     requested_input_source = static_cast<unsigned char>(InputSourceKeyboard);
 
-    for (int i = 0; i < 20; ++i)
+    for (int i = 0; i < SAVED_DECK_SLOTS; ++i)
         decks[i].clear();
-    for (int i = 0; i < 15; ++i)
-        load_default_deck(&decks[i], i);
+    // Only the fifteen roster slots have stock decks.
+    for (int character = 0; character < 15; ++character)
+        load_default_deck(&decks[character], character);
 }
 
 

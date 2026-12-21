@@ -112,7 +112,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     filter_page = FILTER_ALL_CARDS;
     select_filter(FILTER_ALL_CARDS);
     draft_card_count = 0;
-    import_deck_counts(*edited_profile->copy_deck(0, character_id));
+    import_deck_counts(*edited_profile->saved_deck(0, character_id));
     show_record(&filtered_cards[0]->second);
     CInputManager *input = g_active_menu_input;
     if (input) {

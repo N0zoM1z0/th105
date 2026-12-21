@@ -42,7 +42,7 @@ void CNetworkClient::consume_ack_info(const NetworkAckInfoPacket40 *packet)
         setup.sides[1].palette = packet->palettes[1];
         setup.sides[0].deck = packet->decks[0];
         setup.sides[0].transition_link->direct_combo_buttons = packet->combo_buttons[0];
-        get_player_slot_record(0)->copy_deck(
+        get_player_slot_record(0)->saved_deck(
             &setup.sides[1].deck, setup.sides[1].character_key_00);
         setup.stage = packet->stage;
         setup.bgm_id = packet->bgm_id;

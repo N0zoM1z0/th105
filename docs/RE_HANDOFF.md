@@ -168,11 +168,15 @@ now share `InputBindings` with startup. `PlayerSlotRecord` preserves the
 requested source separately from the validated live binding. See
 `build/semantic/profile-input-*`.
 
-Next, trace `PlayerSlotRecord`'s twenty saved decks through default
-initialization, Deck Edit, and match setup. Check which IDs reach the
-extra slots and whether `copy_deck` returns a borrowed deck even when it
-also copies into a caller's destination. Use the
-[semantic index](SEMANTIC_INDEX.md) and the
+[Saved profile decks](SEMANTIC_HISTORY.md#saved-profile-decks-are-borrowed-by-the-editor-and-copied-into-matches)
+now distinguish the optional copy from the borrowed result. The twenty
+file slots survive a save, but the roster only picks from the first
+fifteen. See `build/semantic/saved-decks-*`.
+
+Next, separate the two random-character choices and the random-stage
+choice in `MatchSetup`. Trace how Select restores those choices after a
+match whose actual character and stage IDs have already been resolved.
+Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

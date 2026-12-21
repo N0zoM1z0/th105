@@ -7131,3 +7131,24 @@ unbound cases. In Wine, both games applied the edited keyboard binding
 and saved identical profiles, including the requested-source byte.
 Gamepad selection was exercised in emulation, not with hardware. See
 `build/semantic/profile-input-*`.
+
+### Saved profile decks are borrowed by the editor and copied into matches
+
+`PlayerSlotRecord::saved_deck` (`0x00431E50`) computes the address of a
+20-byte deque at `+0x1AC + slot * 0x14`. It always returns that borrowed
+pointer, even when it also assigns the deque to the caller's destination.
+The editor imports from and exports to the borrowed slot; local and
+network match setup copy into their own side decks.
+
+Profile I/O at `0x004317A0` and `0x00431AC0` visits twenty slots, each
+with a one-byte length followed by two-byte card IDs. Defaults
+(`0x00432050`) clear all twenty and load stock decks only for roster
+IDs 0–14. No separate meaning is established for slots 15–19.
+
+Eleven affected units matched 16 accepted functions, including the
+match-mode switch envelope. The deck editor constructor's 380 EH bytes
+matched, as did profile construction and persistence and the snapshot
+import's lock cleanup. The native link matched all 6,796 normalized
+bodies and retained nine inlined deck accesses across five callers. In Wine, both builds saved the edited roster
+deck and preserved five seeded trailing slots with lengths 1–5; the
+resulting files matched byte for byte. See `build/semantic/saved-decks-*`.

@@ -4,7 +4,7 @@ namespace th105 {
 
 PlayerSlotRecord::PlayerSlotRecord()
     : name_texture(0), name_sprite(), profile_filename(), display_name(), input(),
-      decks_1ac()
+      saved_decks()
 {
     name_texture.value = 0;
     input_link.manager = &input;

@@ -50,11 +50,11 @@ bool PlayerSlotRecord::save_to_profile(const char *path)
     writer.write(&input_link.direct_combo_buttons, 1);
     writer.write(&requested_input_source, 1);
 
-    for (int deck_index = 0; deck_index < 20; ++deck_index) {
-        unsigned char count = static_cast<unsigned char>(decks_1ac[deck_index].size());
+    for (int deck_index = 0; deck_index < SAVED_DECK_SLOTS; ++deck_index) {
+        unsigned char count = static_cast<unsigned char>(saved_decks[deck_index].size());
         writer.write(&count, 1);
         for (int item_index = 0; item_index < count; ++item_index)
-            writer.write(&decks_1ac[deck_index].at(item_index), sizeof(unsigned short));
+            writer.write(&saved_decks[deck_index].at(item_index), sizeof(unsigned short));
     }
 
     return true;
