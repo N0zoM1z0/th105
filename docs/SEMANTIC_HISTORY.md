@@ -5737,3 +5737,23 @@ at `0x0049655F`; the named scalar fields restore equality. Removing the
 constant branch scaffolding from story actions 730/760 changed the fighter
 root from `0x004791F3`, so this batch keeps that source shape. See
 `build/semantic/reimu-boundary-*`.
+
+### Reimu's seven-orb spell charges before it releases
+
+Spell entry 619 spawns seven orbiting objects (869) indexed from 0 to 6.
+The fighter starts the window at `Reimu+0x7C8` with 900 ticks and clears
+the charge count at +0x7CA. While the window is active, a collision
+result of 1 or 7 adds one charge only if the short at +0x7CC is clear.
+The same update locks out a second charge. Action initialization clears
+the lock for eligible attacks and presets it for attacks that must not
+add a charge.
+
+Each orb flashes once when the charge count passes its slot. With seven
+charges, the fighter takes release action 669 when its current action is
+at most 10; the charge phase does not use the orb's flash as the trigger.
+The release and timeout paths retire the orbiting objects differently.
+The signed countdown still decrements after the in-update defeat clear,
+so it can finish that update at -1.
+
+Six affected units matched 19 functions, including the full fighter
+and object envelopes. See `build/semantic/reimu-orb-exact.log`.

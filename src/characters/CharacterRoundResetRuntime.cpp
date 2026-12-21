@@ -6,11 +6,11 @@ void Reimu::initialize_battle_state()
 {
     stage_projection_y_offset = -6.0f;
     word_7a4 = 0;
-    word_7c8 = 0;
+    orb_charge_ticks = 0;
     inner_boundary_min_x = 0.0f;
-    word_7ca = 0;
+    orb_charges = 0;
     outer_boundary_min_x = 0.0f;
-    word_7cc = 0;
+    orb_charge_locked = 0;
     inner_boundary_max_x = 0.0f;
     outer_boundary_max_x = 0.0f;
     inner_boundary_max_y = 0.0f;

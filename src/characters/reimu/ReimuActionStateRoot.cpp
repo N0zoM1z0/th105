@@ -46,20 +46,20 @@ void Reimu::update_slot_28()
                 static_cast<float>(position_y + 100.0), direction, 1, 0, 0);
         }
     }
-    if (word_7c8 > 0) {
+    if (orb_charge_ticks > 0) {
         if (attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0)
-            word_7c8 = 0;
-        if (word_7cc == 0 && (attack_state.collision_result == 1 || attack_state.collision_result == 7)) {
-            word_7ca = static_cast<short>(word_7ca + 1);
-            word_7cc = 1;
+            orb_charge_ticks = 0;
+        if (orb_charge_locked == 0 && (attack_state.collision_result == 1 || attack_state.collision_result == 7)) {
+            orb_charges = static_cast<short>(orb_charges + 1);
+            orb_charge_locked = 1;
         }
-        if (word_7ca >= 7 && current_action <= 10) {
-            set_action(669);
+        if (orb_charges >= 7 && current_action <= 10) {
+            set_action(RELEASE_SEVEN_ORB_SPELL);
             return;
         }
         // Clearing the timer above does not bypass this decrement or the
         // action-669 test: the cleared timer can finish this phase at -1.
-        word_7c8 = static_cast<short>(word_7c8 - 1);
+        orb_charge_ticks = static_cast<short>(orb_charge_ticks - 1);
     }
     if (attack_state.hit_stop != 0 || attack_state.opponent->time_stop != 0)
         return;
@@ -9023,7 +9023,7 @@ reimu_action416_gravity:
         return;
         }
 
-        case 619:
+        case BEGIN_SEVEN_ORB_SPELL:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         if (sequence_index == 1 && sequence_time >= 20) {
@@ -9050,18 +9050,18 @@ reimu_complete_action0_619:
                     const float parameters[4] = {
                         static_cast<float>(static_cast<double>(51.4f) * i), 0.0f, 0.0f, i};
                     if (lookup_orientation_sine_quantized_abs(parameters[0]) > 0.0f) {
-                        spawn_owned_object_via_manager(869, position_x,
+                        spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x,
                             static_cast<float>(stage_surface_height_at_x(this) + 150.0),
                             static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 4);
                     } else {
-                        spawn_owned_object_via_manager(869, position_x,
+                        spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x,
                             static_cast<float>(stage_surface_height_at_x(this) + 150.0),
                             static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
                     }
                 }
-                word_7c8 = 900;
-                word_7ca = 0;
-                word_7cc = 0;
+                orb_charge_ticks = 900;
+                orb_charges = 0;
+                orb_charge_locked = 0;
             }
         }
         return;
@@ -9248,7 +9248,7 @@ reimu_complete_action0_619:
             }
         }
         return;
-        case 669:
+        case RELEASE_SEVEN_ORB_SPELL:
         publish_texture_state(6, 2);
         if (sequence_index == 1) {
             if (sequence_time >= 240) {
@@ -9263,7 +9263,7 @@ reimu_complete_action0_619:
                         parameters[0] = static_cast<float>(i * 120.0 + work_float_0);
                         parameters[1] = 30.0f;
                         parameters[2] = 3.0f;
-                        spawn_owned_object_via_manager(869,
+                        spawn_owned_object_via_manager(SEVEN_ORB_OBJECT,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 80.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -9274,7 +9274,7 @@ reimu_complete_action0_619:
                         parameters[0] = static_cast<float>(i * 90.0 - work_float_0);
                         parameters[1] = 30.0f;
                         parameters[2] = 3.0f;
-                        spawn_owned_object_via_manager(869,
+                        spawn_owned_object_via_manager(SEVEN_ORB_OBJECT,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 80.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -9285,13 +9285,13 @@ reimu_complete_action0_619:
                 }
                 if (sequence_time % 8 == 0) {
                     const float parameters[3] = {0.0f, 0.0f, 4.0f};
-                    spawn_owned_object_via_manager(869, position_x, static_cast<float>(position_y + 100.0),
+                    spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x, static_cast<float>(position_y + 100.0),
                         static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
                 }
                 if (sequence_time % 10 == 0) {
                     const float parameters[3] = {
                         static_cast<float>(static_cast<unsigned int>(selector_random_roll(360))), 0.0f, 5.0f};
-                    spawn_owned_object_via_manager(869, position_x, static_cast<float>(position_y + 100.0),
+                    spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x, static_cast<float>(position_y + 100.0),
                         static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
                 }
             }
@@ -9319,9 +9319,9 @@ reimu_complete_action0_619:
             dispatch_indexed_event_member(23);
             emit_effect(115, position_x, static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(facing), 1);
-            word_7c8 = 0;
-            word_7ca = 0;
-            word_7cc = 0;
+            orb_charge_ticks = 0;
+            orb_charges = 0;
+            orb_charge_locked = 0;
         }
         return;
         case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:

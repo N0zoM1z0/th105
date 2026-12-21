@@ -34,8 +34,12 @@ Reimu's story pattern now names the inner and outer edges and the shots
 that cross them. See [boundary behavior](SEMANTIC_HISTORY.md#reimus-story-shots-cross-the-inner-boundary-before-the-outer-one)
 and `build/semantic/reimu-boundary-*`.
 
-Next, trace Reimu's three short counters at +0x7C8..+0x7CD from the
-fighter to the seven orbiting objects. Use
+Reimu's seven-orb spell now names the charge window, charge count and
+per-action lock. See [orb charging and release](SEMANTIC_HISTORY.md#reimus-seven-orb-spell-charges-before-it-releases)
+and `build/semantic/reimu-orb-exact.log`.
+
+Next, check Reimu's object-951 spawn latch and the fighter states that
+start and retire that effect. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

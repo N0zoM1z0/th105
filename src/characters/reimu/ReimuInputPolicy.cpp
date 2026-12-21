@@ -72,7 +72,7 @@ void Reimu::dispatch_input()
                     case 209: set_action_and_finalize_command(609, window); return;
                     case 210: set_action_and_finalize_command(610, window); return;
                     case 214: set_action_and_finalize_command(614, window); return;
-                    case 219: set_action_and_finalize_command(619, window); return;
+                    case 219: set_action_and_finalize_command(BEGIN_SEVEN_ORB_SPELL, window); return;
                     }
                 }
             }

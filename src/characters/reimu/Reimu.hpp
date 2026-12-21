@@ -16,6 +16,11 @@ public:
     virtual unsigned char handle_character_event(int event_code);
 
     enum { CAST_STORY_BOUNDARY_PATTERN = 730, STORY_BOUNDARY_PATTERN = 902 };
+    enum OrbSpellAction {
+        BEGIN_SEVEN_ORB_SPELL = 619,
+        RELEASE_SEVEN_ORB_SPELL = 669,
+        SEVEN_ORB_OBJECT = 869
+    };
     // Object 902 selects these sequences using the third float of its spawn packet.
     enum BoundarySequence {
         INNER_BOUNDARY = 0,
@@ -35,9 +40,9 @@ public:
     float outer_boundary_max_y;
     float inner_boundary_min_y;
     float outer_boundary_min_y;
-    short word_7c8;
-    short word_7ca;
-    short word_7cc;
+    short orb_charge_ticks;
+    short orb_charges;
+    short orb_charge_locked;
     unsigned char unknown_7ce[2];
     __forceinline void emit_fighter_effect_byte_direction( int code, float x, float y, unsigned char direction, int trailing);
 };
@@ -51,4 +56,8 @@ typedef char ReimuBoundaryOffsets[
     offsetof(Reimu, outer_boundary_max_y) == 0x7bc &&
     offsetof(Reimu, inner_boundary_min_y) == 0x7c0 &&
     offsetof(Reimu, outer_boundary_min_y) == 0x7c4 ? 1 : -1];
+typedef char ReimuOrbChargeOffsets[
+    offsetof(Reimu, orb_charge_ticks) == 0x7c8 &&
+    offsetof(Reimu, orb_charges) == 0x7ca &&
+    offsetof(Reimu, orb_charge_locked) == 0x7cc ? 1 : -1];
 typedef char ReimuAllocationSize[sizeof(Reimu) == 0x7d0 ? 1 : -1];

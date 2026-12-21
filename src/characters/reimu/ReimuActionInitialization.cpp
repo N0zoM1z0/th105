@@ -64,29 +64,29 @@ void Reimu::finalize_action()
   center_y=95.0f;work_float_0=10.0f;work_float_4=0;return;
  case 300:
   if(static_cast<unsigned char>(landing_slide)==0)zero_velocity_acceleration();
-  attack_state.collision_result=0;word_7cc=0;attack_state.remaining_hits=1;return;
+  attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case 301:case 320:
   if(static_cast<unsigned char>(landing_slide)==0)zero_velocity_acceleration();
-  attack_state.collision_result=0;word_7cc=0;attack_state.remaining_hits=1;return;
+  attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case 302:
   if(static_cast<unsigned char>(landing_slide)==0)zero_velocity_acceleration();
-  work_flag_0=1;attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;word_7cc=0;return;
+  work_flag_0=1;attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case 303:
   if(static_cast<unsigned char>(landing_slide)==0)zero_velocity_acceleration();
-  attack_state.collision_result=0;word_7cc=0;attack_state.remaining_hits=6;return;
+  attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=6;return;
  case 304:
-  zero_velocity_acceleration();work_flag_0=1;attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;word_7cc=0;return;
+  zero_velocity_acceleration();work_flag_0=1;attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case 305:
-  velocity_x=15.0f;work_short_4=0;attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;word_7cc=0;return;
+  velocity_x=15.0f;work_short_4=0;attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case 307:
   zero_velocity_acceleration();
  case 306:
-  work_short_0=0;attack_state.collision_result=0;word_7cc=0;attack_state.remaining_hits=1;return;
+  work_short_0=0;attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case 308:case 309:
-  attack_state.collision_result=0;word_7cc=0;attack_state.remaining_hits=1;return;
+  attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case 310:
   velocity_x=15.0f;work_short_0=0;acceleration_y=0.5f;attack_state.collision_result=0;
-  word_7cc=0;center_x=0;attack_state.remaining_hits=3;center_y=105.0f;return;
+  orb_charge_locked=0;center_x=0;attack_state.remaining_hits=3;center_y=105.0f;return;
  case 322:
   if (static_cast<unsigned char>(landing_slide) == 0) {
    zero_velocity_acceleration();
@@ -94,20 +94,20 @@ void Reimu::finalize_action()
    attack_state.remaining_hits = 1;
    landing_slide = 0;
    attack_state.collision_result = 0;
-   word_7cc = 0;
+   orb_charge_locked = 0;
    return;
   }
   work_short_4 = 0;
   attack_state.remaining_hits = 1;
   landing_slide = 0;
   attack_state.collision_result = 0;
-  word_7cc = 0;
+  orb_charge_locked = 0;
   return;
  case 400:case 401:case 410:case 412:
   attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=work_short_1=work_short_0=work_short_4=0;
-  work_flag_0=1;word_7cc=1;return;
+  work_flag_0=1;orb_charge_locked=1;return;
  case 402:
-  attack_state.collision_result=0;zero_velocity_acceleration();work_short_4=work_short_3=work_short_1=work_short_0=0;word_7cc=1;return;
+  attack_state.collision_result=0;zero_velocity_acceleration();work_short_4=work_short_3=work_short_1=work_short_0=0;orb_charge_locked=1;return;
  case 404:
  case 406:
   acceleration_y = 0;
@@ -124,7 +124,7 @@ void Reimu::finalize_action()
   attack_state.remaining_hits = 1;
   landing_slide = 0;
   attack_state.collision_result = 0;
-  word_7cc = 0;
+  orb_charge_locked = 0;
   return;
  case 414:
  case 416:
@@ -133,74 +133,74 @@ void Reimu::finalize_action()
   velocity_y *= 0.25;
   break;
  case 418:
-  velocity_x=8.5f;acceleration_y=velocity_y=0;attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;word_7cc=0;return;
+  velocity_x=8.5f;acceleration_y=velocity_y=0;attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case 500:case 501:
-  attack_state.skill_index=0;attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=work_short_1=work_short_0=0;work_flag_0=1;word_7cc=1;return;
+  attack_state.skill_index=0;attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
  case 502:case 503:case 512:case 513:
   attack_state.skill_index=0;attack_state.collision_result=0;velocity_x*=0.25;velocity_y*=0.25;
-  work_short_3=work_short_1=work_short_0=0;work_flag_0=1;word_7cc=1;return;
+  work_short_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
  case 505:case 506:
-  attack_state.skill_index=4;attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=work_short_1=work_short_0=0;work_flag_0=1;word_7cc=1;return;
+  attack_state.skill_index=4;attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
  case 507:case 508:
   attack_state.skill_index=4;attack_state.collision_result=0;velocity_x*=0.25;velocity_y*=0.25;
-  work_short_3=work_short_1=work_short_0=0;work_flag_0=1;word_7cc=1;return;
+  work_short_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
  case 510:case 511:
-  attack_state.skill_index=8;attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=work_short_1=work_short_0=0;work_flag_0=1;word_7cc=1;return;
+  attack_state.skill_index=8;attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
  case 520:case 521:
-  attack_state.skill_index=1;attack_state.collision_result=0;zero_velocity_acceleration();word_7cc=1;return;
+  attack_state.skill_index=1;attack_state.collision_result=0;zero_velocity_acceleration();orb_charge_locked=1;return;
  case 522:case 523:
-  attack_state.skill_index=1;attack_state.collision_result=0;word_7cc=1;velocity_x*=0.25;velocity_y*=0.25;return;
+  attack_state.skill_index=1;attack_state.collision_result=0;orb_charge_locked=1;velocity_x*=0.25;velocity_y*=0.25;return;
  case 525:case 526:
-  attack_state.skill_index=5;work_short_4=work_short_1=work_short_0=0;attack_state.collision_result=0;zero_velocity_acceleration();word_7cc=1;return;
+  attack_state.skill_index=5;work_short_4=work_short_1=work_short_0=0;attack_state.collision_result=0;zero_velocity_acceleration();orb_charge_locked=1;return;
  case 530:case 531:
-  attack_state.skill_index=9;attack_state.collision_result=0;zero_velocity_acceleration();word_7cc=1;return;
+  attack_state.skill_index=9;attack_state.collision_result=0;zero_velocity_acceleration();orb_charge_locked=1;return;
  case 540:
-  attack_state.skill_index=2;zero_velocity_acceleration();attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;word_7cc=0;return;
+  attack_state.skill_index=2;zero_velocity_acceleration();attack_state.remaining_hits=1;landing_slide=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case 541:
   attack_state.skill_index=2;zero_velocity_acceleration();attack_state.remaining_hits=99;work_short_2=work_short_0=0;
-  landing_slide=0;attack_state.collision_result=0;word_7cc=0;return;
+  landing_slide=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case 545:case 546:
-  attack_state.skill_index=6;zero_velocity_acceleration();attack_state.remaining_hits=1;attack_state.collision_result=1;landing_slide=0;word_7cc=1;return;
+  attack_state.skill_index=6;zero_velocity_acceleration();attack_state.remaining_hits=1;attack_state.collision_result=1;landing_slide=0;orb_charge_locked=1;return;
  case 550:case 551:
-  attack_state.skill_index=10;zero_velocity_acceleration();attack_state.remaining_hits=0;attack_state.collision_result=0;landing_slide=0;word_7cc=1;return;
+  attack_state.skill_index=10;zero_velocity_acceleration();attack_state.remaining_hits=0;attack_state.collision_result=0;landing_slide=0;orb_charge_locked=1;return;
  case 560:case 561:
-  velocity_y=velocity_x=0;attack_state.skill_index=3;acceleration_y=0;attack_state.remaining_hits=1;attack_state.collision_result=0;word_7cc=0;
+  velocity_y=velocity_x=0;attack_state.skill_index=3;acceleration_y=0;attack_state.remaining_hits=1;attack_state.collision_result=0;orb_charge_locked=0;
   if(skill_levels[3]>=4)bullet_invulnerable_time=melee_invulnerable_time=15;return;
  case 565:case 566:
   velocity_y=velocity_x=0;work_short_1=work_short_0=0;acceleration_y=0;landing_slide=0;attack_state.collision_result=0;
-  word_7cc=0;attack_state.skill_index=7;attack_state.remaining_hits=1;work_flag_0=1;return;
+  orb_charge_locked=0;attack_state.skill_index=7;attack_state.remaining_hits=1;work_flag_0=1;return;
  case 600:case 601:case 602:case 604:case 605:case 606:
-  work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();word_7cc=1;return;
+  work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();orb_charge_locked=1;return;
  case 608:case 658:
-  work_short_1=work_short_0=work_short_2=0;attack_state.collision_result=1;zero_velocity_acceleration();word_7cc=1;return;
+  work_short_1=work_short_0=work_short_2=0;attack_state.collision_result=1;zero_velocity_acceleration();orb_charge_locked=1;return;
  case 609:
   work_short_4=work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();
   dispatch_indexed_sequence_window(0,2,60);advance_secondary_event_effect_cycle();pending_time_stop=40;dispatch_indexed_event_member(23);
   emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
-  word_7cc=1;return;
+  orb_charge_locked=1;return;
  case 610:
   work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();
   dispatch_indexed_sequence_window(0,4,60);advance_secondary_event_effect_cycle();pending_time_stop=40;dispatch_indexed_event_member(23);
   emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
-  word_7cc=1;return;
+  orb_charge_locked=1;return;
  case 612:
-  zero_velocity_acceleration();attack_state.collision_result=0;landing_slide=0;attack_state.remaining_hits=5;word_7cc=1;return;
+  zero_velocity_acceleration();attack_state.collision_result=0;landing_slide=0;attack_state.remaining_hits=5;orb_charge_locked=1;return;
  case 614:
-  velocity_y=velocity_x=0;work_short_0=0;attack_state.collision_result=0;acceleration_y=0;word_7cc=0;return;
+  velocity_y=velocity_x=0;work_short_0=0;attack_state.collision_result=0;acceleration_y=0;orb_charge_locked=0;return;
  case 616:
-  zero_velocity_acceleration();work_float_0=0;attack_state.collision_result=0;attack_state.remaining_hits=5;landing_slide=0;word_7cc=1;return;
- case 619:
-  zero_velocity_acceleration();work_float_0=0;word_7ca=word_7c8=0;landing_slide=0;attack_state.collision_result=0;word_7cc=0;return;
+  zero_velocity_acceleration();work_float_0=0;attack_state.collision_result=0;attack_state.remaining_hits=5;landing_slide=0;orb_charge_locked=1;return;
+ case BEGIN_SEVEN_ORB_SPELL:
+  zero_velocity_acceleration();work_float_0=0;orb_charges=orb_charge_ticks=0;landing_slide=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case 650:case 651:
-  work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();word_7cc=1;acceleration_y=0.25f;return;
- case 669:
-  work_short_2=0;work_float_0=0;work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();word_7cc=1;return;
+  work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();orb_charge_locked=1;acceleration_y=0.25f;return;
+ case RELEASE_SEVEN_ORB_SPELL:
+  work_short_2=0;work_float_0=0;work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();orb_charge_locked=1;return;
  case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
-  attack_state.remaining_hits=1;attack_state.collision_result=0;zero_velocity_acceleration();dispatch_indexed_sequence_window(0,1,60);word_7cc=0;return;
+  attack_state.remaining_hits=1;attack_state.collision_result=0;zero_velocity_acceleration();dispatch_indexed_sequence_window(0,1,60);orb_charge_locked=0;return;
  case FIGHTER_USE_GUARD_REVERSAL_CARD:
   attack_state.remaining_hits=1;attack_state.collision_result=0;landing_slide=0;zero_velocity_acceleration();
   emit_effect(69,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-  pending_time_stop=15;dispatch_indexed_sequence_window(0,1,60);word_7cc=0;return;
+  pending_time_stop=15;dispatch_indexed_sequence_window(0,1,60);orb_charge_locked=0;return;
  case 710:case 711:case 720:case 721:case CAST_STORY_BOUNDARY_PATTERN:case 731:case 740:
   zero_velocity_acceleration();
  case 797:work_short_0=0;return;
@@ -214,7 +214,7 @@ void Reimu::finalize_action()
 
  work_short_3 = work_short_1 = work_short_0 = work_short_4 = 0;
  work_flag_0 = 1;
- word_7cc = 1;
+ orb_charge_locked = 1;
  return;
 }
 

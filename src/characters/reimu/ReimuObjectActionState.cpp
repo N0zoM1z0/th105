@@ -2380,7 +2380,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 869: {
+    case Reimu::SEVEN_ORB_OBJECT: {
         float packet_869_sequence[3];
         float packet_869_owner[3];
         if (attack_state.collision_result == 5)
@@ -2390,7 +2390,7 @@ advance_and_retire_on_completion:
         }
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action == 669) {
+            if (owner_character->current_action == Reimu::RELEASE_SEVEN_ORB_SPELL) {
                 this->work_float_3 = static_cast<float>(this->work_float_3 - 0.5);
                 if (this->work_float_3 <= -15.0)
                     this->work_float_3 = -15.0f;
@@ -2410,7 +2410,7 @@ advance_and_retire_on_completion:
                     packet_869_sequence[1] = 0.0f;
                     packet_869_sequence[2] = 2.0f;
                     spawn_unparented_related_object(
-                        869, position_x, position_y,
+                        Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         reinterpret_cast<const unsigned *>(packet_869_sequence), 3);
                     --active;
@@ -2435,25 +2435,25 @@ advance_and_retire_on_completion:
                 if (this->work_float_2 < 0.0f)
                     this->work_float_2 = 0.0f;
             }
-            if (work_short_0 == 0 && owner_character->word_7ca > spawn_params[3]) {
+            if (work_short_0 == 0 && owner_character->orb_charges > spawn_params[3]) {
                 work_short_0 = 1;
                 float copied[3] = {0.0f, 0.0f, 1.0f};
                 spawn_parented_related_object(
-                    869, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    Reimu::SEVEN_ORB_OBJECT, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[2] = 2.0f;
                 spawn_unparented_related_object(
-                    869, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    Reimu::SEVEN_ORB_OBJECT, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 owner_character->dispatch_character_wave_handle(23);
             }
-            if (owner_character->word_7c8 <= 0 &&
-                    owner_character->current_action != 669) {
+            if (owner_character->orb_charge_ticks <= 0 &&
+                    owner_character->current_action != Reimu::RELEASE_SEVEN_ORB_SPELL) {
                 packet_869_owner[0] = 0.0f;
                 packet_869_owner[1] = 0.0f;
                 packet_869_owner[2] = 2.0f;
                 spawn_unparented_related_object(
-                    869, position_x, position_y,
+                    Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     reinterpret_cast<const unsigned *>(packet_869_owner), 3);
                 --active;

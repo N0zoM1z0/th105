@@ -319,7 +319,7 @@ zero_scales_angle_and_positive_sequence:
             break;
         }
         return;
-    case 869:
+    case Reimu::SEVEN_ORB_OBJECT:
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         ignores_time_stop = 1;
