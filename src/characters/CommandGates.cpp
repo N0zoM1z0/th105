@@ -221,23 +221,23 @@ unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
     return 0;
 }
 
-unsigned char Character::try_dispatch_action_202(
+unsigned char Character::try_air_dash_forward(
     int window_value,
     int bypass_window_gate,
-    int repeat_limit,
-    int same_action_minimum)
+    int air_movement_limit,
+    int repeat_from_sequence)
 {
-    if (static_cast<signed char>(air_action_count) >= repeat_limit ||
-        (current_action == 202 &&
+    if (static_cast<signed char>(air_action_count) >= air_movement_limit ||
+        (current_action == FighterAirDashForward &&
          sequence_index <
-             same_action_minimum)) {
+             repeat_from_sequence)) {
         return 0;
     }
 
     int const flags = primary_command_flags;
     if ((((flags & COMMAND_DOUBLE_TAP_RIGHT) == 0 || facing != 1) &&
          ((flags & COMMAND_DOUBLE_TAP_LEFT) == 0 || facing != -1)) ||
-        (window_value > lookup_command_gate_value(202) &&
+        (window_value > lookup_command_gate_value(FighterAirDashForward) &&
          bypass_window_gate == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
         return 0;
@@ -251,27 +251,27 @@ unsigned char Character::try_dispatch_action_202(
 
     reset_input_history(this);
     ++air_action_count;
-    set_action(202);
+    set_action(FighterAirDashForward);
     return 1;
 }
 
-unsigned char Character::try_dispatch_action_203(
+unsigned char Character::try_air_dash_back(
     int window_value,
     int bypass_window_gate,
-    int repeat_limit,
-    int same_action_minimum)
+    int air_movement_limit,
+    int repeat_from_sequence)
 {
-    if (static_cast<signed char>(air_action_count) >= repeat_limit ||
-        (current_action == 203 &&
+    if (static_cast<signed char>(air_action_count) >= air_movement_limit ||
+        (current_action == FighterAirDashBack &&
          sequence_index <
-             same_action_minimum)) {
+             repeat_from_sequence)) {
         return 0;
     }
 
     int const flags = primary_command_flags;
     if ((((flags & COMMAND_DOUBLE_TAP_LEFT) == 0 || facing != 1) &&
          ((flags & COMMAND_DOUBLE_TAP_RIGHT) == 0 || facing != -1)) ||
-        (window_value > lookup_command_gate_value(203) &&
+        (window_value > lookup_command_gate_value(FighterAirDashBack) &&
          bypass_window_gate == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
         return 0;
@@ -285,20 +285,20 @@ unsigned char Character::try_dispatch_action_203(
 
     reset_input_history(this);
     ++air_action_count;
-    set_action(203);
+    set_action(FighterAirDashBack);
     return 1;
 }
 
-unsigned char CharacterEx::try_dispatch_action_214_with_direction_angle(
+unsigned char CharacterEx::try_start_flight(
     int window_value,
     int bypass_window_gate,
-    int maximum_count)
+    int air_movement_limit)
 {
-    if (static_cast<signed char>(air_action_count) >= maximum_count ||
+    if (static_cast<signed char>(air_action_count) >= air_movement_limit ||
         input_d < 1 ||
         (input_horizontal == 0 && input_vertical == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0)) ||
-        (window_value > lookup_command_gate_value(214) &&
+        (window_value > lookup_command_gate_value(FighterFlight) &&
          bypass_window_gate == 0) ||
         ((current_action <= 299 || attack_state.collision_result == 0 || attack_state.collision_result == 3) &&
          current_action >= 300)) {
@@ -348,7 +348,7 @@ unsigned char CharacterEx::try_dispatch_action_214_with_direction_angle(
 
     reset_input_history(this);
     ++air_action_count;
-    set_action(214);
+    set_action(FighterFlight);
     return 1;
 }
 

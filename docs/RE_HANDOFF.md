@@ -243,12 +243,18 @@ The input history, spell-action latch, and Sunny cost waiver were
 checked against both images. Wine also matched the ground backdash
 and its one-orb cost. See `build/semantic/border-escape-*`.
 
-Next, trace the separate aerial movement gates (202, 203 and 214):
-which commands spend `air_action_count`, how Wind and Rain changes
-the allowance, and where landing restores it. Keep these gates
-separate from the orb-funded border escape. Use
-[the semantic index](SEMANTIC_INDEX.md) and
-[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[Air dash and flight](SEMANTIC_HISTORY.md#air-dashes-and-flight-share-a-limit)
+use one counter for actions 202, 203 and 214. Wind and Rain raises the
+limit from two to three; the common movement update resets the count
+at the stage surface. The original and rebuilt Practice traces show
+the flight and forward-dash increments and resets. See
+`build/semantic/air-movement-*`.
+
+Next, trace the writers and consumers of `Character+0x4B0` in the
+pinned image. It gates the attack/card branch after movement dispatch
+and counts down separately from the weather seal at `+0x4B2`; establish
+what sets it before naming it. Use [the semantic index](SEMANTIC_INDEX.md)
+and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain

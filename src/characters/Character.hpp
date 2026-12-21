@@ -57,7 +57,7 @@ public:
     SpellCutIn cut_in;
     short health_bar_target;
     signed char landing_slide;
-    unsigned char air_action_count;
+    unsigned char air_action_count; // Air dashes and flight starts since the last reset.
     unsigned char byte_480;
     unsigned char unknown_481;
     short spirit;
@@ -222,16 +222,16 @@ public:
     unsigned char try_dispatch_mirrored_gate_actions_200_201(
         int window_value,
         int action_201_override);
-    unsigned char try_dispatch_action_202(
+    unsigned char try_air_dash_forward(
         int window_value,
         int bypass_window_gate,
-        int repeat_limit,
-        int same_action_minimum);
-    unsigned char try_dispatch_action_203(
+        int air_movement_limit,
+        int repeat_from_sequence);
+    unsigned char try_air_dash_back(
         int window_value,
         int bypass_window_gate,
-        int repeat_limit,
-        int same_action_minimum);
+        int air_movement_limit,
+        int repeat_from_sequence);
     unsigned char try_use_skill_or_system_card(
         int window_value);
     short skill_card_activation_effect(int card_id) const;
@@ -275,6 +275,7 @@ TH105_CHARACTER_OFFSET(character_key_330, 0x330);
 TH105_CHARACTER_OFFSET(face_sprite, 0x33c);
 TH105_CHARACTER_OFFSET(cut_in, 0x3d0);
 TH105_CHARACTER_OFFSET(health_bar_target, 0x47c);
+TH105_CHARACTER_OFFSET(air_action_count, 0x47f);
 TH105_CHARACTER_OFFSET(spirit, 0x482);
 TH105_CHARACTER_OFFSET(max_spirit, 0x484);
 TH105_CHARACTER_OFFSET(spirit_regen_delay, 0x486);

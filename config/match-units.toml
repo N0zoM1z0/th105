@@ -2064,7 +2064,7 @@ rel32_targets = [
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x004940E0"
-symbol_base = "try_dispatch_action_202"
+symbol_base = "try_air_dash_forward"
 rel32_targets = [
   "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
   "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
@@ -2072,7 +2072,7 @@ rel32_targets = [
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x004941D0"
-symbol_base = "try_dispatch_action_203"
+symbol_base = "try_air_dash_back"
 rel32_targets = [
   "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
   "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
@@ -2364,7 +2364,7 @@ notes = "Whole-corpus retained-source recovery of action-214 direction-angle gat
 
 [[units.cross-v106a-command-gate-angle.functions]]
 address = "0x004942C0"
-symbol_base = "try_dispatch_action_214_with_direction_angle"
+symbol_base = "try_start_flight"
 rel32_targets = [
   "?lookup_command_gate_value@Character@th105@@QAEFF@Z=0x00493D40",
   "?reset_input_history@th105@@YIXPAVCharacter@1@@Z=0x00464200",
@@ -21078,9 +21078,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21109,9 +21109,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21140,9 +21140,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21171,9 +21171,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21202,9 +21202,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21233,9 +21233,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21264,9 +21264,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21295,9 +21295,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Yukari@@QAEEHH@Z=0x0058C170",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21326,9 +21326,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21357,9 +21357,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21388,9 +21388,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21419,9 +21419,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21450,9 +21450,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21482,9 +21482,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
@@ -21513,9 +21513,9 @@ rel32_targets = [
     "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
     "?try_dispatch_threshold_gated_actions_208_210@Character@th105@@QAEEHH@Z=0x00493D90",
     "?try_dispatch_mirrored_gate_actions_200_201@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
+    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
     "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 

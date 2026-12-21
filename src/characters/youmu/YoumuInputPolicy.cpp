@@ -51,10 +51,10 @@ void Youmu::dispatch_input()
             if (try_dispatch_mirrored_gate_actions_200_201(window, secondary)) return;
         } else {
             if (try_air_border_escape()) return;
-            int const count = (weather == WEATHER_WIND_AND_RAIN) + 2;
-            if (try_dispatch_action_202(window, secondary, count, 2)) return;
-            if (try_dispatch_action_203(window, secondary, count, 2)) return;
-            if (try_dispatch_action_214_with_direction_angle(window, secondary, count)) return;
+            int const air_movement_limit = (weather == WEATHER_WIND_AND_RAIN) + StandardAirMovementLimit;
+            if (try_air_dash_forward(window, secondary, air_movement_limit, 2)) return;
+            if (try_air_dash_back(window, secondary, air_movement_limit, 2)) return;
+            if (try_start_flight(window, secondary, air_movement_limit)) return;
         }
     }
     if (!primary) return;

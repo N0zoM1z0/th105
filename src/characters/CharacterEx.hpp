@@ -24,10 +24,10 @@ public:
     unsigned char try_ground_border_escape();
     unsigned char try_air_border_escape();
     // Flight (action 214): stores the input direction's angle in work_float_1.
-    unsigned char try_dispatch_action_214_with_direction_angle(
+    unsigned char try_start_flight(
         int window_value,
         int bypass_window_gate,
-        int maximum_count);
+        int air_movement_limit);
 
     // Work slots: every action and event handler gives them its own meaning
     // and clears them on entry. They are separate members in the target; an

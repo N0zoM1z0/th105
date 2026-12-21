@@ -13,6 +13,14 @@ enum FighterMovementCommand {
     COMMAND_DOUBLE_D = 0x20 // Two D press samples in the 15-sample command window.
 };
 
+enum FighterAirMovementAction {
+    FighterAirDashForward = 202,
+    FighterAirDashBack = 203,
+    FighterFlight = 214
+};
+
+enum { StandardAirMovementLimit = 2 };
+
 enum FighterBorderEscapeAction {
     FighterBorderEscapeJump = 220,
     FighterBorderEscapeJumpForward = 221,

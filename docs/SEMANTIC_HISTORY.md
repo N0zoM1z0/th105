@@ -7537,3 +7537,32 @@ two D presses seven frames apart, entered action 224 from a ground
 guard, and lowered the spirit cap from 1,000 to 800. The air gate
 and Sunny waiver were checked in emulation. See
 `build/semantic/border-escape-*`.
+
+### Air dashes and flight share a limit
+
+`try_air_dash_forward` (`0x004940E0`) and `try_air_dash_back`
+(`0x004941D0`) read the absolute double-tap flags relative to facing.
+`try_start_flight` (`0x004942C0`) instead needs a held D and a
+direction; it seeds action 214's steering angle in `work_float_1`
+(`+0x740`). Action 214 then steers and consumes spirit in its update,
+separate from the command's use of the aerial allowance.
+
+All three commands reset history, increment `air_action_count`
+(`+0x47F`), and then set the action. Each input policy allows two
+starts, or three when its fighter weather is Wind and Rain. The air
+dash gate blocks repeats until sequence 2, except that Yuyuko's back
+dash permits sequence 1. All three share the rising-height check:
+with positive vertical velocity, position Y must exceed 100. The
+common movement update (`0x0045AF60`) clears the byte at or below
+the stage surface; initialization and some special action paths
+also clear it. Border escape does not spend this allowance.
+
+Nineteen scoped units matched 27 functions. The scoped native link
+retained all 6,796 normalized bodies and the same PE section bytes;
+all 45 roster call edges still reached the three intended gates.
+Emulation ran 40 aerial dispatch decisions and three surface checks
+per image with PAT lookup and the action setter intercepted. Wine
+Practice executed an upward flight (214) and a forward air dash
+(202) in both images; each spent one start and reset it on touching
+the ground. Back dash and the third Wind and Rain start were checked
+in emulation. See `build/semantic/air-movement-*`.
