@@ -19,7 +19,7 @@ template <typename ObjectType>
 class SystemEffectManager
     : public TObjectManagerBase<ObjectType, ::SystemEffectObjectBase> {
 public:
-    ObjectType *spawn(const char *path, short mode, float x, float y);
+    ObjectType *spawn(const char *path, short display_profile, float x, float y);
     void render_each(void (::SystemEffectObjectBase::*method)());
 };
 

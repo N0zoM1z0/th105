@@ -6486,3 +6486,22 @@ Three affected units matched all three functions. Both picture
 switches stayed exact inside the complete loader envelope; its
 entry construction and EH matched too. See
 `build/semantic/timeline-picture-*`.
+
+### Scripted system effects select one of three display profiles
+
+The battle scenario's `Object` command passes a display selector
+to the spawn routine at `0x00458340`, which publishes it at +0x13C
+before reset. Selectors 0 and 2 stay still and change alpha in steps
+of three; profile 2 holds longer before fading out. Selector 1
+drifts right and uses faster fade-in and fade-out steps. The timer
+at +0x140 is zero during fade-in and continues through fade-out.
+Once a profile finishes fading, it decrements the existing active
+count; the manager's prune path owns reclamation.
+
+The byte at +0x11B is the existing typed `color_alpha` member.
+Using it directly matches the reset and update bodies. Combining
+the reset's three identical arms instead emitted a single memory
+compare at `0x00660B00`; the separate arms reproduce the original
+dispatch. Four focused units matched seven functions, including
+spawn, pool allocation, and pruning. See
+`build/semantic/system-effect-display-*`.

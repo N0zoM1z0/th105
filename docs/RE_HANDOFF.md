@@ -51,11 +51,15 @@ native caller and lifetime checks are in `build/semantic/timeline-content-*`.
 now distinguish U/V addressing, pivot, and blend. See
 `build/semantic/timeline-picture-*`.
 
-Next, trace the shared effect object's offset fields through
-`SystemEffectObject.cpp`, its action entry, and battle producers.
-Use the [semantic index](SEMANTIC_INDEX.md) and the
-[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for the
-remaining repository-wide review.
+[Scripted system effects](SEMANTIC_HISTORY.md#scripted-system-effects-select-one-of-three-display-profiles)
+now name their display profiles, post-fade-in timer, and typed alpha.
+See `build/semantic/system-effect-display-*`.
+
+Next, trace the Continue and End menu states in
+`MenuContinueEndRuntime.cpp` through replay prompts, the battle
+manager, and the menu fade. Use the [semantic index](SEMANTIC_INDEX.md)
+and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+for the remaining repository-wide review.
 
 ## Boundaries to retain
 

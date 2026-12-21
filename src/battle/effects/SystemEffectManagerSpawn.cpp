@@ -2,7 +2,7 @@
 #include "ui/scene/Title.hpp"
 namespace th105 {
 template <>
-SystemEffectObject *SystemEffectManager< ::SystemEffectObject>::spawn(const char *path, short mode, float x, float y)
+SystemEffectObject *SystemEffectManager< ::SystemEffectObject>::spawn(const char *path, short display_profile, float x, float y)
 {
     SystemEffectObject *object = acquire_and_link_object();
     unsigned int width, height;
@@ -10,7 +10,7 @@ SystemEffectObject *SystemEffectManager< ::SystemEffectObject>::spawn(const char
     object->sprite.set_texture_options(object->resource_handle, 0, 0, width, height, 0, 0);
     object->position_x = x;
     object->position_y = y;
-    object->mode_13c = mode;
+    object->display_profile = display_profile;
     object->reset_state();
     return object;
 }

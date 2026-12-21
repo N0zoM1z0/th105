@@ -12,38 +12,39 @@ SystemEffectObjectBase::~SystemEffectObjectBase()
 
 void SystemEffectObject::reset_state()
 {
-    switch (mode_13c) {
-    case 0:
-        timer_140 = 0;
-        alpha_byte() = 0;
+    // Separate arms keep the target's VC8 reset dispatch.
+    switch (display_profile) {
+    case DISPLAY_STILL:
+        post_fade_in_tick = 0;
+        color_alpha = 0;
         break;
-    case 1:
-        timer_140 = 0;
-        alpha_byte() = 0;
+    case DISPLAY_DRIFT_RIGHT:
+        post_fade_in_tick = 0;
+        color_alpha = 0;
         break;
-    case 2:
-        timer_140 = 0;
-        alpha_byte() = 0;
+    case DISPLAY_STILL_EXTENDED:
+        post_fade_in_tick = 0;
+        color_alpha = 0;
         break;
     }
 }
 
 void SystemEffectObject::update_state()
 {
-    unsigned char &alpha = alpha_byte();
-    switch (mode_13c) {
-    case 2:
-        if (timer_140 == 0) {
+    unsigned char &alpha = color_alpha;
+    switch (display_profile) {
+    case DISPLAY_STILL_EXTENDED:
+        if (post_fade_in_tick == 0) {
             if (alpha <= 0xfc) {
                 alpha = static_cast<unsigned char>(alpha + 3);
                 return;
             }
             alpha = 0xff;
-            timer_140 = 1;
+            post_fade_in_tick = 1;
             return;
         }
-        ++timer_140;
-        if (timer_140 < 180)
+        ++post_fade_in_tick;
+        if (post_fade_in_tick < 180)
             return;
         if (alpha >= 3) {
             alpha = static_cast<unsigned char>(alpha - 3);
@@ -52,19 +53,19 @@ void SystemEffectObject::update_state()
         --active;
         return;
 
-    case 1:
+    case DISPLAY_DRIFT_RIGHT:
         position_x += 0.2f;
-        if (timer_140 == 0) {
+        if (post_fade_in_tick == 0) {
             if (alpha <= 0xf5) {
                 alpha = static_cast<unsigned char>(alpha + 10);
                 return;
             }
             alpha = 0xff;
-            timer_140 = 1;
+            post_fade_in_tick = 1;
             return;
         }
-        ++timer_140;
-        if (timer_140 < 120)
+        ++post_fade_in_tick;
+        if (post_fade_in_tick < 120)
             return;
         if (alpha >= 5) {
             alpha = static_cast<unsigned char>(alpha - 5);
@@ -73,18 +74,18 @@ void SystemEffectObject::update_state()
         --active;
         return;
 
-    case 0:
-        if (timer_140 == 0) {
+    case DISPLAY_STILL:
+        if (post_fade_in_tick == 0) {
             if (alpha <= 0xfc) {
                 alpha = static_cast<unsigned char>(alpha + 3);
                 return;
             }
             alpha = 0xff;
-            timer_140 = 1;
+            post_fade_in_tick = 1;
             return;
         }
-        ++timer_140;
-        if (timer_140 < 120)
+        ++post_fade_in_tick;
+        if (post_fade_in_tick < 120)
             return;
         if (alpha >= 3) {
             alpha = static_cast<unsigned char>(alpha - 3);
