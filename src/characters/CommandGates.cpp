@@ -381,26 +381,26 @@ unsigned char Character::try_use_skill_or_system_card(
         }
     }
 
-    found = attack_state.action_tree->find(695)->second;
+    found = attack_state.action_tree->find(FIGHTER_USE_SPIRITUAL_STRIKE_CARD)->second;
 
     if (window_value <= found->field_10 &&
-        (&hand[0])->record_id_00 == 1) {
+        (&hand[0])->record_id_00 == SYSTEM_CARD_SPIRITUAL_STRIKE) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_action(695);
+            set_action(FIGHTER_USE_SPIRITUAL_STRIKE_CARD);
             return 1;
         }
     }
 
-    if (window_value <= lookup_command_gate_value(696) &&
-        (&hand[0])->record_id_00 == 2) {
-        if (current_action >= 150 && current_action <= 157 &&
+    if (window_value <= lookup_command_gate_value(FIGHTER_USE_GUARD_REVERSAL_CARD) &&
+        (&hand[0])->record_id_00 == SYSTEM_CARD_GUARD_REVERSAL) {
+        if (current_action >= FighterGuardOrRecoveryFirst && current_action <= FighterGroundGuardLast &&
             ((current_action > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
                 current_action < 300)) {
             reset_input_history(this);
-            set_action(696);
+            set_action(FIGHTER_USE_GUARD_REVERSAL_CARD);
             return 1;
         }
     }

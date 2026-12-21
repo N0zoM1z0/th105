@@ -975,9 +975,9 @@ case 662:{
  if(sequence_index==1&&sequence_time>20){select_sequence(4);velocity_x*=0.5;}return;
 }
 
-case 695:{resolve_stage_surface_landing_transition();ADVANCE_TO(0);if(FRAME(0,7)){dispatch_indexed_event_member(55);emit_effect(140,position_x,position_y+100.0,facing,1);emit_effect(140,position_x,position_y+100.0,facing,1);emit_effect(140,position_x,position_y+100.0,facing,1);emit_effect(141,position_x,position_y+100.0,facing,-1);emit_effect(142,position_x,position_y,facing,-1);}return;}
+case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:{resolve_stage_surface_landing_transition();ADVANCE_TO(0);if(FRAME(0,7)){dispatch_indexed_event_member(55);emit_effect(140,position_x,position_y+100.0,facing,1);emit_effect(140,position_x,position_y+100.0,facing,1);emit_effect(140,position_x,position_y+100.0,facing,1);emit_effect(141,position_x,position_y+100.0,facing,-1);emit_effect(142,position_x,position_y,facing,-1);}return;}
 
-case 696:{resolve_stage_surface_landing_transition();ADVANCE_TO(0);if(FRAME(0,3))dispatch_indexed_event_member(29);return;}
+case FIGHTER_USE_GUARD_REVERSAL_CARD:{resolve_stage_surface_landing_transition();ADVANCE_TO(0);if(FRAME(0,3))dispatch_indexed_event_member(29);return;}
 
 case 710:{
  if(!sequence_index||sequence_index==6)resolve_stage_surface_landing_transition();

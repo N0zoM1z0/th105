@@ -1,4 +1,4 @@
-// Complete manual JP1.06a56F700 source hypothesis; not canonically exact.
+// JP1.06a 0x0056F700; see exact-first-yuyuko-object-update.
 // Evidence: docs/YUYUKO_OBJECT_UPDATE_2026_10_25.md.
 #include "characters/yuyuko/YuyukoObjectUpdate.hpp"
 #include "battle/BattleCamera.hpp"
@@ -1051,7 +1051,7 @@ void YuyukoObject::update_slot_28()
             break;
         case 4:
             position_relative_to_owner_offsets(20, 100);
-            if (owner_character->current_action != 302 && owner_character->current_action != 408 && owner_character->current_action != 696) {
+            if (owner_character->current_action != 302 && owner_character->current_action != 408 && owner_character->current_action != FIGHTER_USE_GUARD_REVERSAL_CARD) {
                 retire();
                 return;
             }

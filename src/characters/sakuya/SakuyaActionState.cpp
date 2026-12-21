@@ -3532,7 +3532,7 @@ namespace th105 {
                 if((sequence_index==2&&frame_timer==0&&frame_index==1))acceleration_y=0.5f;
                 return;
             }
-            case 695:
+            case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
             {
                 resolve_stage_surface_landing_transition();
                 ADVANCE_TO(0);
@@ -3545,7 +3545,7 @@ namespace th105 {
                 emit_effect(142,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 return;
             }
-            case 696:
+            case FIGHTER_USE_GUARD_REVERSAL_CARD:
             {
                 resolve_stage_surface_landing_transition();
                 velocity_x-=0.5;

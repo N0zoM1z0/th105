@@ -812,14 +812,14 @@ case 607:
     if(advance_frame_and_dispatch())set_action(0);if(entry(1))aim_unbounded();
     if(!sequence_index && !frame_timer && frame_index==3)spell_flash(-53,76.0,3);return;
 
-case 695:
+case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(0);
     if(!sequence_index && !frame_timer && frame_index==7){dispatch_indexed_event_member(55);
         emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
         emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
         emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
         emit_effect(141,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1);emit_effect(142,position_x,position_y,static_cast<unsigned char>(facing),-1);}return;
-case 696:
+case FIGHTER_USE_GUARD_REVERSAL_CARD:
     resolve_stage_surface_landing_transition();decelerate(0.5,false);if(advance_frame_and_dispatch())set_action(0);
     if(!sequence_index && !frame_timer){if(frame_index==6)velocity_x=15.0f;if(!frame_timer){if(frame_index==7)dispatch_indexed_event_member(29);if(!frame_timer && frame_index==8)velocity_x=0.0f;}}return;
 case 707:

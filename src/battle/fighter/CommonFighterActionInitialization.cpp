@@ -644,14 +644,14 @@ void CharacterEx::initialize_common_action_entry()
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
 
-    case 695:
+    case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
 
-    case 696:
+    case FIGHTER_USE_GUARD_REVERSAL_CARD:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         landing_slide = 0;

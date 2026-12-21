@@ -5234,3 +5234,26 @@ Nine units matched 17 functions, including the full common-initializer,
 common-update and weather switches. Both native links passed, and the
 relocatable image differs only in its COFF timestamp. Three original/native
 producer cases, seven shared-update cases and the 18 gate regressions agreed.
+
+### Spiritual Strike and Guard Reversal keep their roster timing
+
+The pinned original's deck editor loaded common record 1 as `「霊撃」`
+(Spiritual Strike) and record 2 as `「ガード反撃」` (Guard Reversal).
+The card gate (`0x00494450`) requests actions 695 and 696 respectively;
+only Guard Reversal requires a grounded guard action (150–157). Its common
+initializer clears the slide flag and queues 15 frames of time stop. The
+fighters still choose their own movement, sound, and object timing.
+Marisa, Patchouli and Yuyuko also test for the owning fighter's reversal
+action before retiring object 848; their other eligible moves differ.
+
+Spiritual Strike uses the same sound event and five-effect burst at a
+roster-specific frame: Reimu at six, Aya and Patchouli at seven. Original
+and native matched 14 frame snapshots across those three fighters and 18
+card-gate cases. The frame probe supplies the animation step and observes
+sound/effect calls and movement, not hit outcomes.
+
+Twenty-three units matched 31 functions, including 20 complete switch
+envelopes. Both native links passed. Placement changed, but all 6,796
+normalized bodies and the audited internal relocations and external calls
+across the 21 affected native roots agreed. Ten stale ledger signatures now
+point to their actual roster virtual methods.

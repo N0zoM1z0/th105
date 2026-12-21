@@ -2550,7 +2550,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   publish_texture_state(3,2); publish_texture_state(3,2);
   if(sequence_index==2 && sequence_time>=24) BLOCK();
   return;
- case 695:
+ case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
   RESOLVE(); if(FRAME()) ACTION(0);
   if(sequence_index==0 && frame_timer==0 && frame_index==7) {
    EVENT(55);
@@ -2562,7 +2562,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   }
   return;
 
-    case 696:
+    case FIGHTER_USE_GUARD_REVERSAL_CARD:
         resolve_stage_surface_landing_transition();
         velocity_x = static_cast<float>(velocity_x - 1.5);
             if (velocity_x < 0.0f)

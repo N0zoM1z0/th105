@@ -237,6 +237,7 @@ int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 enum FighterReactionActionRange {
     FighterHitReactionFirst = 50,
     FighterGuardOrRecoveryFirst = 150,
+    FighterGroundGuardLast = 157,
     FighterGuardOrRecoveryEnd = 200,
     FighterAirRecoverForward = 180,
     FighterAirRecoverBackward = 181,

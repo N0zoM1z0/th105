@@ -1438,7 +1438,7 @@ void Udonge::update_slot_28() {
         if (advance_frame_and_dispatch()) set_action(9);
         if (!sequence_index && frame_index == 7 && !frame_timer) spell_flash(0, 100.0, 5);
         return;
-    case 695:
+    case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition(); if (advance_frame_and_dispatch()) set_action(0);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             dispatch_indexed_event_member(55);
@@ -1449,7 +1449,7 @@ void Udonge::update_slot_28() {
             emit_effect(142, position_x, position_y, facing, -1);
         }
         return;
-    case 696:
+    case FIGHTER_USE_GUARD_REVERSAL_CARD:
         resolve_stage_surface_landing_transition();
         if (!frame_timer && !frame_index) { if (!landing_slide) zero_velocity_acceleration(); attack_state.remaining_hits = 1; attack_state.collision_result = 0; }
         if (frame_index >= 5) { velocity_x = static_cast<float>(velocity_x - 0.5); if (velocity_x < 0.0f) velocity_x = 0.0f; }

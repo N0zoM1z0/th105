@@ -195,9 +195,9 @@ void Reimu::finalize_action()
   work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();word_7cc=1;acceleration_y=0.25f;return;
  case 669:
   work_short_2=0;work_float_0=0;work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();word_7cc=1;return;
- case 695:
+ case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
   attack_state.remaining_hits=1;attack_state.collision_result=0;zero_velocity_acceleration();dispatch_indexed_sequence_window(0,1,60);word_7cc=0;return;
- case 696:
+ case FIGHTER_USE_GUARD_REVERSAL_CARD:
   attack_state.remaining_hits=1;attack_state.collision_result=0;landing_slide=0;zero_velocity_acceleration();
   emit_effect(69,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   pending_time_stop=15;dispatch_indexed_sequence_window(0,1,60);word_7cc=0;return;

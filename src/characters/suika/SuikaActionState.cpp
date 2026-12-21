@@ -1350,7 +1350,7 @@ case 608:
 case 650:
     publish_texture_state(5,2);if(advance_frame_and_dispatch())set_action(0);
     if(entry(1)){set_action(600);select_sequence(1);spell_flash(0,100.0,2);float p[3]={0.0f,0.0f,0.0f};spawn_offset(850,0,100.0,p,3);dispatch_character_wave_handle(50);velocity_y=10.0f;}return;
-case 695:
+case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(0);
     if(!sequence_index && !frame_timer && frame_index==4){dispatch_indexed_event_member(55);
         emit_effect(140,position_x,static_cast<float>(position_y+100.0),facing,1);
@@ -1358,7 +1358,7 @@ case 695:
         emit_effect(140,position_x,static_cast<float>(position_y+100.0),facing,1);
         emit_effect(141,position_x,static_cast<float>(position_y+100.0),facing,-1);emit_effect(142,position_x,position_y,facing,-1);
     }return;
-case 696:
+case FIGHTER_USE_GUARD_REVERSAL_CARD:
     resolve_stage_surface_landing_transition();decelerate(0.5,true);if(advance_frame_and_dispatch())set_action(0);
     if(!sequence_index && !frame_timer && frame_index==6){dispatch_indexed_event_member(29);landing_slide=0;}return;
 case 707:

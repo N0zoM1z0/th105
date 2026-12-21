@@ -1,4 +1,4 @@
-// Complete manual JP1.06a MarisaObject update hypothesis, 004BBE00.
+// JP1.06a 0x004BBE00; see exact-first-marisa-object-update.
 #include "characters/marisa/MarisaObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -1293,7 +1293,7 @@ case 848: {
 
         position_x=owner_character->position_x;position_y=owner_character->position_y;
         short action=owner_character->current_action;
-        if(action!=322 && action!=418 && action!=696) RETIRE();
+        if(action!=322 && action!=418 && action!=FIGHTER_USE_GUARD_REVERSAL_CARD) RETIRE();
     } break; case 1: {
 
         if(spawn_params[1]==0.0) {

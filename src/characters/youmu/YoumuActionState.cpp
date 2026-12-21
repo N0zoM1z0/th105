@@ -3791,7 +3791,7 @@ void Youmu::update_slot_28()
             }
         }
         return;
-    case 695:
+    case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)advance_frame_and_dispatch() )
             set_action(0);
@@ -3813,7 +3813,7 @@ void Youmu::update_slot_28()
                 -1);
         }
         return;
-    case 696:
+    case FIGHTER_USE_GUARD_REVERSAL_CARD:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)advance_frame_and_dispatch()
             || sequence_entry(1) )

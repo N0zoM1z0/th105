@@ -1087,14 +1087,14 @@ case 611:
     if(!sequence_index && !frame_timer){if(frame_index==5)spell_flash(-97,122.0,3);if(!frame_timer && frame_index==10){float p[3]={0.0f,10.0f,0.0f};spawn_owned_object_via_manager(861,static_cast<float>(200*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,reinterpret_cast<const unsigned *>(p),3);
         p[2]=4.0f;spawn_owned_object_via_manager(861,static_cast<float>(200*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),-1,reinterpret_cast<const unsigned *>(p),3);dispatch_character_wave_handle(10);}}return;
 
-case 695:
+case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(0);
     if(!sequence_index && !frame_timer && frame_index==5){dispatch_indexed_event_member(55);
         emit_effect(140,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
         emit_effect(140,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
         emit_effect(140,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
         emit_effect(141,position_x,static_cast<float>(position_y+100.0),ufacing(),-1);emit_effect(142,position_x,position_y,ufacing(),-1);}return;
-case 696:resolve_stage_surface_landing_transition();normal301();return;
+case FIGHTER_USE_GUARD_REVERSAL_CARD:resolve_stage_surface_landing_transition();normal301();return;
 case 710:
     if(sequence_index==1){
         if(sequence_time>=120)next_sequence_block();

@@ -9324,7 +9324,7 @@ reimu_complete_action0_619:
             word_7cc = 0;
         }
         return;
-        case 695:
+        case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
             set_action(0);
@@ -9341,7 +9341,7 @@ reimu_complete_action0_619:
             emit_effect(142, position_x, position_y, static_cast<unsigned char>(facing), -1);
         }
         return;
-        case 696:
+        case FIGHTER_USE_GUARD_REVERSAL_CARD:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f)
             velocity_x = static_cast<float>(velocity_x - 1.5);

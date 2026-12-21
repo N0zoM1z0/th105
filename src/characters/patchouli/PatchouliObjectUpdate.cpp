@@ -1,4 +1,4 @@
-// Complete JP1.06a PatchouliObject update candidate, 00520890.
+// JP1.06a 0x00520890; see exact-first-patchouli-object-update.
 #include "characters/patchouli/PatchouliObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -1822,7 +1822,7 @@ void PatchouliObject::update_slot_28()
                 case 0:
                     {
                         short action = owner_character->current_action;
-                        if ((action != 301 && action != 696 && action != 418) || owner_character->sequence_index != 0 || owner_character->frame_index < 1) {
+                        if ((action != 301 && action != FIGHTER_USE_GUARD_REVERSAL_CARD && action != 418) || owner_character->sequence_index != 0 || owner_character->frame_index < 1) {
                             retire();
                             return;
                         }

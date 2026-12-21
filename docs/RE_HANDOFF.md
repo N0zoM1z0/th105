@@ -107,10 +107,13 @@ read from the learned-level member; deck IDs pass a record lookup, not a
 32-slot range check. The weather, gauge, healing and spirit-repair system
 cards now name their actions. The weather card arms the user's weather drain
 only when weather is active; the healing card still restores HP on the hit
-frame that cancels its timer. Next, trace the two attack system cards (IDs
-1 and 2, actions 695 and 696) across roster entry and update paths before
-naming their common effects. The collision preparation view still has the
-SIB constraint below.
+frame that cancels its timer. The original deck records identify cards
+1 and 2 as Spiritual Strike and Guard Reversal; the names now follow the
+roster actions and the three object updates that test Guard Reversal.
+Next, recover the card-resource owner currently named
+`ProfileDeckResourceGroupNative20`, including its local/common lookup,
+optional texture loads and checked cleanup. The collision preparation
+view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

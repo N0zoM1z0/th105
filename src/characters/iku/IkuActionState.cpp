@@ -2990,7 +2990,7 @@ void Iku::update_slot_28()
         return;
     }
 
-    case 695: {
+    case FIGHTER_USE_SPIRITUAL_STRIKE_CARD: {
         resolve_stage_surface_landing_transition();
         advance_or_action(0);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 9) {
@@ -3004,7 +3004,7 @@ void Iku::update_slot_28()
         return;
     }
 
-    case 696: {
+    case FIGHTER_USE_GUARD_REVERSAL_CARD: {
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
             float adjusted = static_cast<float>(velocity_x - static_cast<double>(0.85f));
