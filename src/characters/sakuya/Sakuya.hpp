@@ -1,6 +1,7 @@
 #pragma once
 
 #include "characters/CharacterEx.hpp"
+#include <stddef.h>
 
 // The Sakuya fighter (RTTI .?AVSakuya@@); its own state follows CharacterEx at +0x7A4.
 class Sakuya : public th105::CharacterEx {
@@ -14,9 +15,12 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    short word_7a4;
-    short word_7a6;
+    short continuous_time_stop_ticks;
+    short alternating_time_stop_ticks;
     __forceinline void idle_motion();
 };
 
+typedef char SakuyaTimeStopOffsets[
+    offsetof(Sakuya, continuous_time_stop_ticks) == 0x7a4 &&
+    offsetof(Sakuya, alternating_time_stop_ticks) == 0x7a6 ? 1 : -1];
 typedef char SakuyaAllocationSize[sizeof(Sakuya) == 0x7a8 ? 1 : -1];

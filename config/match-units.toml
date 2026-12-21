@@ -27862,7 +27862,7 @@ notes = "Canonical exact Sakuya 4CADB0: 74937 owned bytes in 75042 physical code
 [[units.exact-first-sakuya-action-state.functions]]
 address = "0x004CADB0"
 owned_extent = true
-symbol_base = "Sakuya_update_slot_28"
+symbol_base = "?update_slot_28@Sakuya@@UAEXXZ"
 rel32_targets = [
     "?update_common_action_state@CharacterEx@th105@@QAEXXZ=0x004740C0",
     "?restore_health_to_max@Character@th105@@QAEXXZ=0x0045B250",

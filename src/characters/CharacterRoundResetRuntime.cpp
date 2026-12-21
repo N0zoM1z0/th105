@@ -35,8 +35,8 @@ void Sakuya::initialize_battle_state()
 {
     CharacterEx::initialize_battle_state();
     stage_projection_y_offset = -6.0f;
-    word_7a6 = 0;
-    word_7a4 = 0;
+    alternating_time_stop_ticks = 0;
+    continuous_time_stop_ticks = 0;
 }
 
 void Alice::initialize_battle_state()

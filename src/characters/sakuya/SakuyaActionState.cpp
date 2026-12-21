@@ -43,7 +43,15 @@ namespace th105 {
 #define AIM_KNIVES_TAIL() do {float dx=(attack_state.opponent->position_x-position_x)*facing;work_float_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);if(work_float_2<-10.0)work_float_2=-10.0;if(work_float_2>10.0)work_float_2=10.0;{work_short_0=1;consume_spirit(200,45);return;}}while(0)
 #define AIM_KNIVES_HIGH() do {float dx=(attack_state.opponent->position_x-position_x)*facing;work_float_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);if(work_float_2<40.0)work_float_2=40.0;if(work_float_2>60.0)work_float_2=60.0;work_short_0=1;consume_spirit(200,45);}while(0)
 #define AIM_KNIVES_HIGH_TAIL() do {float dx=(attack_state.opponent->position_x-position_x)*facing;work_float_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);if(work_float_2<40.0)work_float_2=40.0;if(work_float_2>60.0)work_float_2=60.0;{work_short_0=1;consume_spirit(200,45);return;}}while(0)
-#define SPELL_FLASH(x,y,cost) do {pending_time_stop=40;word_7a4=0;word_7a6=0;dispatch_indexed_event_member(23);emit_effect(115,x,y,static_cast<unsigned char>(facing),1);dispatch_indexed_sequence_window(0,cost,60);advance_secondary_event_effect_cycle();}while(0)
+#define SPELL_FLASH(x,y,cost) do { \
+    pending_time_stop = 40; \
+    continuous_time_stop_ticks = 0; \
+    alternating_time_stop_ticks = 0; \
+    dispatch_indexed_event_member(23); \
+    emit_effect(115,x,y,static_cast<unsigned char>(facing),1); \
+    dispatch_indexed_sequence_window(0,cost,60); \
+    advance_secondary_event_effect_cycle(); \
+} while (0)
 #define ENTRY(n) (sequence_time==0&&frame_timer==0&&frame_index==0&&sequence_index==(n))
 #define FRAME(n,f) (sequence_index==(n)&&frame_timer==0&&frame_index==(f))
 #define ADVANCE_TO(n) do {if(advance_frame_and_dispatch())set_action(n);}while(0)
@@ -62,27 +70,35 @@ namespace th105 {
             if(current_action>153&&current_action<158)spawn_owned_object_via_manager(998,57*facing+position_x,position_y+60.0,static_cast<unsigned char>(facing),1,0,0);
             if(current_action==158)spawn_owned_object_via_manager(998,57*facing+position_x,position_y+100.0,static_cast<unsigned char>(facing),1,0,0);
         }
-        if(word_7a6>0) {
-            if(attack_state.opponent->attack_state.health<=0||attack_state.health<=0||is_in_hit_reaction(this))word_7a6=0;
-            if(current_action>=600&&current_action<=689&&(current_action!=601||sequence_index<4))word_7a6=0;
-            if(!(word_7a6%2))pending_time_stop=1;
-            --word_7a6;
+        // These durations are advanced even when hit stop skips the action below.
+        if (alternating_time_stop_ticks > 0) {
+            if (attack_state.opponent->attack_state.health <= 0 ||
+                attack_state.health <= 0 || is_in_hit_reaction(this))
+                alternating_time_stop_ticks = 0;
+            if (current_action >= 600 && current_action <= 689 &&
+                (current_action != 601 || sequence_index < 4))
+                alternating_time_stop_ticks = 0;
+            if (!(alternating_time_stop_ticks % 2))
+                pending_time_stop = 1;
+            --alternating_time_stop_ticks;
         }
-        if(word_7a4>0) {
-            if(attack_state.opponent->attack_state.health<=0||attack_state.health<=0) {
-                word_7a4=0;
-                attack_state.opponent->color_mode=0;
+        if (continuous_time_stop_ticks > 0) {
+            if (attack_state.opponent->attack_state.health <= 0 || attack_state.health <= 0) {
+                continuous_time_stop_ticks = 0;
+                attack_state.opponent->color_mode = 0;
             }
-            if(current_action>=600&&current_action<=689&&(current_action!=604||sequence_index<4)) {
-                word_7a4=0;
-                attack_state.opponent->color_mode=0;
+            if (current_action >= 600 && current_action <= 689 &&
+                (current_action != 604 || sequence_index < 4)) {
+                continuous_time_stop_ticks = 0;
+                attack_state.opponent->color_mode = 0;
             }
-            melee_invulnerable_time=2;
-            bullet_invulnerable_time=2;
-            pending_time_stop=2;
-            attack_state.opponent->color_mode=1;
-            --word_7a4;
-            if(word_7a4<=0)attack_state.opponent->color_mode=0;
+            melee_invulnerable_time = 2;
+            bullet_invulnerable_time = 2;
+            pending_time_stop = 2;
+            attack_state.opponent->color_mode = 1;
+            --continuous_time_stop_ticks;
+            if (continuous_time_stop_ticks <= 0)
+                attack_state.opponent->color_mode = 0;
         }
         if(attack_state.hit_stop||attack_state.opponent->time_stop)return;
         switch(current_action) {
@@ -3215,7 +3231,7 @@ namespace th105 {
                     };
                     spawn_owned_object_via_manager(851,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
                     dispatch_character_wave_handle(52);
-                    word_7a6=300;
+                    alternating_time_stop_ticks = 300;
                 }
                 return;
             }
@@ -3300,7 +3316,7 @@ namespace th105 {
                     spawn_owned_object_via_manager(854,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
                     dispatch_character_wave_handle(53);
                     pending_time_stop=40;
-                    word_7a4=300;
+                    continuous_time_stop_ticks = 300;
                 }
                 return;
             }
@@ -3447,8 +3463,8 @@ namespace th105 {
                     dispatch_indexed_event_member(23);
                     emit_effect(115,26*facing+position_x,position_y+88.0,static_cast<unsigned char>(facing),1);
                     dispatch_indexed_sequence_window(0,4,60);
-                    word_7a4=0;
-                    word_7a6=0;
+                    continuous_time_stop_ticks = 0;
+                    alternating_time_stop_ticks = 0;
                     advance_secondary_event_effect_cycle();
                 }
                 if(!ENTRY(4))return;
@@ -4007,7 +4023,7 @@ namespace th105 {
                 if(sequence_index==1) {
                     if(sequence_time==40) {
                         dispatch_character_wave_handle(53);
-                        word_7a4=60;
+                        continuous_time_stop_ticks = 60;
                         attack_state.opponent->color_mode=1;
                         float request[3]= {
                             0.0f,0.0f,0.0f
@@ -4104,7 +4120,7 @@ namespace th105 {
                     if(sequence_time>=threshold) {
                         next_sequence_block();
                         dispatch_character_wave_handle(53);
-                        word_7a4=60;
+                        continuous_time_stop_ticks = 60;
                         attack_state.opponent->color_mode=1;
                         float request[3]= {
                             0.0f,0.0f,0.0f

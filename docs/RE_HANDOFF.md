@@ -32,10 +32,15 @@ Config now names the persisted fullscreen selection and the menu's
 setting rows, value cursor, and meters. See [the display evidence](SEMANTIC_HISTORY.md#config-separates-setting-rows-value-selection-and-live-fullscreen-mode)
 and `build/semantic/config-display-{exact,eh}.log`.
 
-Next, review a bounded fighter state family. Start with the shared reset
-path and confirm which counters are read after a round begins before
-naming them. Use `scripts/repo-python scripts/report-semantic-debt.py` to
-find other high-debt owners and protocols.
+Sakuya's signed time-stop counters at +0x7A4/+0x7A6 now distinguish the
+continuous and alternating paths. The complete action envelope and shared
+round initialization unit remain exact; see [the timer evidence](SEMANTIC_HISTORY.md#sakuya-has-continuous-and-alternating-time-stop-counters)
+and `build/semantic/sakuya-time-stop-*`.
+
+Next, trace Alice's doll orbit phase and release request from the fighter
+to the doll object states. Use
+`scripts/repo-python scripts/report-semantic-debt.py` to find other
+high-debt owners and protocols.
 The [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
 the remaining repository-wide review.
 

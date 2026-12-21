@@ -5593,3 +5593,20 @@ assigned to the other serialized bytes at +0x5c–+0x60.
 Nine affected units matched 15 functions. The Config menu lifetime,
 startup, and configuration persistence cleanup regions also matched.
 See `build/semantic/config-display-{exact,eh}.log`.
+
+### Sakuya has continuous and alternating time-stop counters
+
+Sakuya's action update (`0x004CADB0`) checks two signed words before the
+hit-stop guard. The counter at +0x7A6 requests one tick of time stop on
+even iterations. The counter at +0x7A4 requests two ticks every iteration,
+refreshes both invulnerability timers, and manages the opponent's color
+override. Actions 601 and 604 respectively start the two counters at
+300; story actions 730 and 740 start the continuous one at 60. Battle
+initialization (`0x004DE030`) and the common spell flash clear both.
+Cancellation can clear a counter and still reach its final decrement in
+the same update; the signed words and that ordering remain.
+
+The complete 76,336-byte action envelope and all 14 round initializers
+in the shared unit matched. The separate dispatcher audit pairs all 106
+owners and now uses the emitted `Sakuya::update_slot_28` symbol in the
+unit recipe. See `build/semantic/sakuya-time-stop-*`.
