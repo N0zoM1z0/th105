@@ -2733,7 +2733,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(700);
   if(sequence_index!=0 || frame_timer!=0 || frame_index!=6) return;
   story_spell_result_eligible=1; set_story_card_banner(-1); publish_texture_state(3,-1); restore_health_to_max();
-  control_step=0; control_phase=1; control_word_1=0; control_delay=0; control_word_0=0; EVENT(23); return;
+  control_step=0; control_phase=1; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; control_word_0=0; EVENT(23); return;
  case 795:
   if(sequence_index==0) {
    velocity_y-=D(0.3f);

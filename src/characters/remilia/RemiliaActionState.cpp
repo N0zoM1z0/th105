@@ -354,7 +354,7 @@ __forceinline void Remilia::teleport902(float vx, float vy)
 
 __forceinline void Remilia::spell_finish()
 {
-        publish_texture_state(2, -1); restore_health_to_max(); control_step = 0; control_phase = 1; control_word_1 = 0; control_delay = 0; control_word_0 = 0; dispatch_indexed_event_member(23);
+        publish_texture_state(2, -1); restore_health_to_max(); control_step = 0; control_phase = 1; cpu_input_plan = CPU_PLAN_UNSELECTED; control_delay = 0; control_word_0 = 0; dispatch_indexed_event_member(23);
     }
 
 __forceinline void Remilia::ring903(float *p, int count, double step)

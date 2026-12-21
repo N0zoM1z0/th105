@@ -65,9 +65,12 @@ The scoped native comparison also includes Yukari's story and Yuyuko's
 hover changes. See `build/semantic/cpu-typed-input-*`.
 
 The [CPU input plan protocol](SEMANTIC_HISTORY.md#cpu-input-plans-are-not-fighter-action-ids)
-now names the values at `CharacterEx+0x766` in all five roots. Next,
-carry that meaning into the member name and the story/reset writers.
-The observed non-CPU uses just clear the selector. Use
+now names the selector at `CharacterEx+0x766` and its resets. See
+`build/semantic/cpu-plan-member-*` for the 37 direct consumers.
+
+Next, trace `BackgroundBase` alpha states from the stage-manager
+callers through sprite updates. Check whether the two sprite
+collections have stable render roles before naming them. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

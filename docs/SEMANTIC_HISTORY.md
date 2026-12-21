@@ -6181,3 +6181,10 @@ B/C for the A in plan 100; the handlers are observed, but no producer
 for those two values is known. The enum leaves the signed storage and
 all transitions unchanged. Five complete roots replayed exact; see
 `build/semantic/cpu-plan-*`.
+
+The member is now `cpu_input_plan`, still a signed short at +0x766.
+The sparse battle reset and the story entry/controller writers clear
+it to `CPU_PLAN_UNSELECTED`; they do not assign a story-specific
+value. All 37 units with a direct reader or writer matched, including
+the complete affected action switches. See
+`build/semantic/cpu-plan-member-*`.

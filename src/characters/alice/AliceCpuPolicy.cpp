@@ -28,7 +28,7 @@ void Alice::update_cpu_action_policy()
     input_a=0; input_b=0; input_c=0;
     input_d=0; input_ab=0; input_bc=0;
     if (current_action>49 && current_action<150) {
-        control_step=0; control_phase=0; control_word_1=CPU_PLAN_UNSELECTED; control_delay=0; control_word_0=0;
+        control_step=0; control_phase=0; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; control_word_0=0;
         if (mt19937_next_u32()%100<=10) { input_a=1; input_horizontal=selector_random_roll(3)-1; }
     }
     if (current_action<=199) { control_step=0; control_word_0=0; }
@@ -203,7 +203,7 @@ void Alice::update_cpu_action_policy()
 #undef PREPARE200
 
     // Common proposals, preserving independent RNG and sequence observations.
-    if (control_word_1==CPU_PLAN_UNSELECTED) {
+    if (cpu_input_plan==CPU_PLAN_UNSELECTED) {
         if (control_step==0) control_step=static_cast<short>(selector_random_roll(100));
         if (((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) && (attack_state.opponent->current_action<=95 || attack_state.opponent->current_action>=140)) {
 #define INPUT_DONE { input_bc=2; goto policy_dispatch; }
@@ -234,7 +234,7 @@ void Alice::update_cpu_action_policy()
                         if (RNG(1000)<60) PRESS_AND_DISPATCH(input_a,0,0)
                         if (h>80.0f && RNG(1000)<40) PRESS_AND_DISPATCH(input_a,0,1)
                     }
-                    if (RNG(1000)<75 && h<350.0f && h>80.0f) { control_word_1=CPU_PLAN_DASH_ATTACK_A; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
+                    if (RNG(1000)<75 && h<350.0f && h>80.0f) { cpu_input_plan=CPU_PLAN_DASH_ATTACK_A; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
                     if (h<=300.0f && h>=60.0) {
                         if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_623_B; goto policy_dispatch; }
                         if (h<210.0 && RNG(1000)<50) { input_a=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
@@ -270,7 +270,7 @@ void Alice::update_cpu_action_policy()
                         if (h>300.0f && RNG(1000)<3 && hand[0].record_id==206 && v<400.0) INPUT_DONE
                     }
                     if (h<=300.0f && h>=100.0 && v>50.0 && v<150.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
-                    if (RNG(1000)<75 && h<350.0f && h>80.0f && v<75.0f) { control_word_1=CPU_PLAN_DASH_ATTACK_A; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
+                    if (RNG(1000)<75 && h<350.0f && h>80.0f && v<75.0f) { cpu_input_plan=CPU_PLAN_DASH_ATTACK_A; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
                     if (control_count<=spirit) {
                         if (h>=400.0 && v<200.0 && RNG(1000)<=5) PRESS_AND_DISPATCH(input_b,0,0)
                         if (h>=250.0) {
@@ -342,12 +342,12 @@ void Alice::update_cpu_action_policy()
 policy_dispatch:
 
     // Final movement policy, with independently checked Alice windows.
-#define CHOOSE(id) { control_word_1=static_cast<short>(id); return; }
-#define DURATION(id,bound,add) { control_word_1=static_cast<short>(id); control_delay=static_cast<short>(selector_random_roll(bound)+(add)); return; }
+#define CHOOSE(id) { cpu_input_plan=static_cast<short>(id); return; }
+#define DURATION(id,bound,add) { cpu_input_plan=static_cast<short>(id); control_delay=static_cast<short>(selector_random_roll(bound)+(add)); return; }
 #define WAIT(bound) { control_delay=static_cast<short>(selector_random_roll(bound)); return; }
 #define WALL ((facing==1 && position_x<240.0) || (facing==-1 && position_x>1040.0f))
 #define INTERIOR ((facing==1 && position_x>=240.0) || (facing==-1 && position_x<=1040.0f))
-    switch (control_word_1) {
+    switch (cpu_input_plan) {
     case CPU_PLAN_UNSELECTED: {
         if (control_delay>0) return;
         int const roll=selector_random_roll(100);
@@ -462,7 +462,7 @@ policy_dispatch:
             if (P(50,54)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,10)
             if (P(55,79)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,20)
             if (P(80,94)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,40,30)
-            if (P(95,99)) control_word_1=static_cast<short>((facing==1)+CPU_PLAN_DASH_FORWARD);
+            if (P(95,99)) cpu_input_plan=static_cast<short>((facing==1)+CPU_PLAN_DASH_FORWARD);
             WAIT(10)
         }
         if (attack_state.opponent->position_y==0.0f) {
@@ -542,48 +542,48 @@ policy_dispatch:
     case CPU_PLAN_WALK_RIGHT:
         input_horizontal=1;
         if (control_delay>0) break;
-        control_word_1=CPU_PLAN_UNSELECTED;
+        cpu_input_plan=CPU_PLAN_UNSELECTED;
         if (RNG(100)<=10) control_delay=static_cast<short>(selector_random_roll(60));
         break;
     case CPU_PLAN_WALK_LEFT:
         input_horizontal=-1;
         if (control_delay>0) break;
-        control_word_1=CPU_PLAN_UNSELECTED;
+        cpu_input_plan=CPU_PLAN_UNSELECTED;
         if (RNG(100)<=10) control_delay=static_cast<short>(selector_random_roll(60));
         break;
-    case CPU_PLAN_JUMP_FORWARD: input_horizontal=facing; input_vertical=-1; if (position_y>0.0f) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_JUMP_NEUTRAL: input_horizontal=0; input_vertical=-1; if (position_y>0.0f) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_JUMP_RIGHT: input_horizontal=1; input_vertical=-1; if (position_y>0.0f) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_HIGH_JUMP_FORWARD: primary_command_flags=COMMAND_HIGH_JUMP_FORWARD; if (position_y>0.0f) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_HIGH_JUMP_NEUTRAL: primary_command_flags=COMMAND_HIGH_JUMP_NEUTRAL; if (position_y>0.0f) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_HIGH_JUMP_BACK: primary_command_flags=COMMAND_HIGH_JUMP_BACK; if (position_y>0.0f) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case CPU_PLAN_JUMP_FORWARD: input_horizontal=facing; input_vertical=-1; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case CPU_PLAN_JUMP_NEUTRAL: input_horizontal=0; input_vertical=-1; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case CPU_PLAN_JUMP_RIGHT: input_horizontal=1; input_vertical=-1; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case CPU_PLAN_HIGH_JUMP_FORWARD: primary_command_flags=COMMAND_HIGH_JUMP_FORWARD; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case CPU_PLAN_HIGH_JUMP_NEUTRAL: primary_command_flags=COMMAND_HIGH_JUMP_NEUTRAL; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case CPU_PLAN_HIGH_JUMP_BACK: primary_command_flags=COMMAND_HIGH_JUMP_BACK; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
     case CPU_PLAN_DASH_FORWARD:
         input_horizontal=facing; input_vertical=0; primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
         if (current_action==200 || current_action==202) {
-            if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
+            if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
         }
-        else control_word_1=CPU_PLAN_UNSELECTED;
+        else cpu_input_plan=CPU_PLAN_UNSELECTED;
         break;
     case CPU_PLAN_DASH_BACK:
         input_horizontal=-facing; input_vertical=0; primary_command_flags = facing == -1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
         if (current_action==201 || current_action==203) {
-            if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
+            if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
         }
-        else control_word_1=CPU_PLAN_UNSELECTED;
+        else cpu_input_plan=CPU_PLAN_UNSELECTED;
         break;
-    case CPU_PLAN_FLY_UP_FORWARD: input_horizontal=facing; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_UP: input_horizontal=0; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_UP_BACK: input_horizontal=-facing; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_FORWARD: input_horizontal=facing; input_vertical=0; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_BACK: input_horizontal=-facing; input_vertical=0; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_DOWN_FORWARD: input_horizontal=facing; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_DOWN: input_horizontal=0; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_DOWN_BACK: input_horizontal=-facing; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { control_word_1=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else control_word_1=CPU_PLAN_UNSELECTED; break;
+    case CPU_PLAN_FLY_UP_FORWARD: input_horizontal=facing; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
+    case CPU_PLAN_FLY_UP: input_horizontal=0; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
+    case CPU_PLAN_FLY_UP_BACK: input_horizontal=-facing; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
+    case CPU_PLAN_FLY_FORWARD: input_horizontal=facing; input_vertical=0; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
+    case CPU_PLAN_FLY_BACK: input_horizontal=-facing; input_vertical=0; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
+    case CPU_PLAN_FLY_DOWN_FORWARD: input_horizontal=facing; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
+    case CPU_PLAN_FLY_DOWN: input_horizontal=0; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
+    case CPU_PLAN_FLY_DOWN_BACK: input_horizontal=-facing; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
     case CPU_PLAN_DASH_ATTACK_A:
         input_horizontal=facing; input_vertical=0; input_a=0; primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
         input_b=0; input_c=0; input_d=0;
         if (control_delay<=0) {
-            control_word_1=CPU_PLAN_UNSELECTED;
+            cpu_input_plan=CPU_PLAN_UNSELECTED;
             if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60));
             break;
         }

@@ -28,7 +28,7 @@ void Marisa::update_control_mode()
     if (current_action > 49 && current_action < 150) {
         control_step = 0;
         control_phase = 0;
-        control_word_1 = 0;
+        cpu_input_plan = CPU_PLAN_UNSELECTED;
         control_delay = 0;
         control_word_0 = 0;
     }

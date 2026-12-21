@@ -19,7 +19,7 @@ void CharacterEx::initialize_battle_state()
     motion_y = 0.0f;
     work_flag_0 = 0;
     policy_x = 0.0f;
-    control_word_1 = 0;
+    cpu_input_plan = CPU_PLAN_UNSELECTED;
     policy_y = 0.0f;
     control_delay = 0;
     policy_scale = 0.0f;

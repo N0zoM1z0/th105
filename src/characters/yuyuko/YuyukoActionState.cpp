@@ -255,7 +255,7 @@ __forceinline void Yuyuko::fade_alpha()
 __forceinline void Yuyuko::finish_story_state()
 {
         story_spell_result_eligible=1;set_story_card_banner(-1);publish_texture_state(2,-1);restore_health_to_max();control_step=0;control_phase=1;
-        control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
+        cpu_input_plan=CPU_PLAN_UNSELECTED;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
     }
 
 void Yuyuko::update_slot_28()

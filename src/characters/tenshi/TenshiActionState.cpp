@@ -1898,7 +1898,7 @@ case 750:
         if(!sequence_time) {
             set_story_card_banner(-1);story_spell_result_eligible=1;set_weather(WEATHER_TENSHI_FINALE,1);restore_health_to_max();
             control_phase=1;control_step=0;control_count=0;defeated=0;phase_ready=1;
-            control_word_1=0;control_delay=120;control_word_0=0;dispatch_indexed_event_member(23);work_short_3=1;
+            cpu_input_plan=CPU_PLAN_UNSELECTED;control_delay=120;control_word_0=0;dispatch_indexed_event_member(23);work_short_3=1;
         }
         position_y=static_cast<float>(stage_surface_height_at_x(this)+200.0);position_x=800.0f;
     }
@@ -1916,7 +1916,7 @@ case 770:
     story_spell_result_eligible=1;set_story_card_banner(-1);
     if(g_battle_stage==5)announce_weather(WEATHER_RANDOM);else publish_texture_state(2,-1);
     restore_health_to_max();control_step=0;control_phase=1;
-    control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
+    cpu_input_plan=CPU_PLAN_UNSELECTED;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
     return;
 case 771:
     if(sequence_index==1) {
@@ -1927,7 +1927,7 @@ case 771:
     if(ENTRY(1)) {
         story_spell_result_eligible=1;set_story_card_banner(-1);
         if(g_battle_stage==5)announce_weather(WEATHER_RANDOM);
-        restore_health_to_max();control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
+        restore_health_to_max();control_step=0;control_phase=1;cpu_input_plan=CPU_PLAN_UNSELECTED;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
     }
     return;
 case 780:

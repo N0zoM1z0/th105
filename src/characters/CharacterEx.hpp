@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Character.hpp"
+#include "characters/CpuInputPlan.hpp"
 
 namespace th105 {
 
@@ -57,7 +58,7 @@ public:
     int seal_aura_period;
     int seal_aura_duration;
     short control_word_0;
-    short control_word_1;
+    short cpu_input_plan; // CpuInputPlan; keep the target signed width.
     short control_delay;
     short control_phase;
     short control_step;
@@ -90,6 +91,7 @@ public:
 
 typedef char CharacterExSize[sizeof(CharacterEx) == 0x7a4 ? 1 : -1];
 typedef char CharacterExFirstField[offsetof(CharacterEx, work_short_0) == 0x730 ? 1 : -1];
+typedef char CharacterExCpuInputPlanOffset[offsetof(CharacterEx, cpu_input_plan) == 0x766 ? 1 : -1];
 typedef char CharacterExMotionOffset[offsetof(CharacterEx, motion_x) == 0x778 ? 1 : -1];
 typedef char CharacterExStoryCueOffsets[
     offsetof(CharacterEx, story_effect_cues) == 0x78c &&
