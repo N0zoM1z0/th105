@@ -27,8 +27,9 @@ struct CBattleManagerStory : CBattleManagerBase {
     virtual void update_battle_input();
 
     CInfoManagerStory *info_manager;
-    signed char mode_90;
-    unsigned char transition_flag;
+    signed char round_transition_code;
+    // Remembers a player defeat until the opponent's segment ends.
+    unsigned char player_defeated_in_segment;
     unsigned char reserved_92[2];
     int damage_rank_delta;
     int time_rank_delta;
@@ -47,7 +48,8 @@ typedef char BattleManagerStorySize[sizeof(CBattleManagerStory) == 0xa8 ? 1 : -1
 typedef char BattleManagerStoryOffsets[
     offsetof(CBattleManagerStory, battle_phase) == 0x88 &&
     offsetof(CBattleManagerStory, info_manager) == 0x8c &&
-    offsetof(CBattleManagerStory, mode_90) == 0x90 &&
+    offsetof(CBattleManagerStory, round_transition_code) == 0x90 &&
+    offsetof(CBattleManagerStory, player_defeated_in_segment) == 0x91 &&
     offsetof(CBattleManagerStory, damage_rank_delta) == 0x94 &&
     offsetof(CBattleManagerStory, time_rank_delta) == 0x98 &&
     offsetof(CBattleManagerStory, spell_rank_delta) == 0x9c &&

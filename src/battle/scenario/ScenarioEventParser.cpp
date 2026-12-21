@@ -20,8 +20,8 @@ void BattlePhaseBlock::read_opponent_row(MatchSetup::Side *destination)
     reader.advance_row();
 
     output.deck.clear();
-    transition_codes.clear();
-    saved_transition_codes.clear();
+    remaining_round_transition_codes.clear();
+    initial_round_transition_codes.clear();
 
     if (row_count > 0) {
         int remaining = row_count;
@@ -37,17 +37,17 @@ void BattlePhaseBlock::read_opponent_row(MatchSetup::Side *destination)
                 const short value = static_cast<short>(selected);
                 output.deck.push_back(value);
             }
-            int source_value = reader.next_int();
-            saved_transition_codes.push_back(source_value);
+            int transition_code = reader.next_int();
+            initial_round_transition_codes.push_back(transition_code);
             reader.advance_row();
         } while (--remaining);
     }
 
-    std::list<int> &source = saved_transition_codes;
-    if (&transition_codes != &source) {
+    std::list<int> &source = initial_round_transition_codes;
+    if (&remaining_round_transition_codes != &source) {
         std::list<int>::iterator first = source.begin();
         std::list<int>::iterator last = source.end();
-        transition_codes.assign(first, last);
+        remaining_round_transition_codes.assign(first, last);
     }
 }
 

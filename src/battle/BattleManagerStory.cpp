@@ -59,23 +59,25 @@ int CBattleManagerStory::run_reset_pipeline()
 
 int CBattleManagerStory::run_120_frame_pipeline()
 {
-    unsigned threshold;
-    switch (mode_90) {
-    case 0:
-        threshold = 0;
+    unsigned full_rate_from_frame;
+    switch (round_transition_code) {
+    case StoryRoundTransitionFullRate:
+        full_rate_from_frame = 0;
         break;
-    case 1:
-        threshold = 120;
+    case StoryRoundTransitionQuarterRate120:
+        full_rate_from_frame = 120;
         break;
-    case 2:
-        threshold = 180;
+    case StoryRoundTransitionQuarterRate180:
+        full_rate_from_frame = 180;
         break;
     }
 
     unsigned frame = frame_counter;
-    if (frame >= threshold || (static_cast<unsigned char>(frame) & 3) == 0) {
+    // Slow only the battle pipeline; the frame clock still advances.
+    if (frame >= full_rate_from_frame || (static_cast<unsigned char>(frame) & 3) == 0) {
         update_battle_input();
-        if (mode_90 == 2 && frame_counter > threshold)
+        if (round_transition_code == StoryRoundTransitionQuarterRate180 &&
+            frame_counter > full_rate_from_frame)
             clear_fighter_input(this);
 
         unsigned char previous_defeat_state = fighters[0]->defeat_state;

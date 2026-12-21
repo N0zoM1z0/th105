@@ -182,13 +182,15 @@ round trip restored both Random and explicit choices. See
 now distinguish the serialized count, last recorded slot, current playback
 index and queue lock. See `build/semantic/replay-slot-cursor-*`.
 
-Next, trace the Story round-transition byte at `CBattleManagerStory+0x90`
-through `BattlePhaseBlock::consume_transition_code`, the phase entry
-switch and the different input timings in `run_120_frame_pipeline`. Keep
-it separate from the common battle mode and the pending round flag. Use
-[the semantic index](SEMANTIC_INDEX.md) and
-[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
-remaining repository-wide review.
+[Story round transitions](SEMANTIC_HISTORY.md#story-round-transitions-select-the-hud-effect-and-update-rate)
+now distinguish the CSV-supplied speed/effect code from the player defeat
+latch used for spell ranking. See `build/semantic/story-round-transition-*`.
+
+Next, trace `CBattleManagerBase+0x08` from the HUD's action 15 through
+`finish_frame` and the Story and normal round-intro pipelines. Check when
+it is cleared, published and read. Use [the semantic index](SEMANTIC_INDEX.md)
+and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+for remaining repository-wide review.
 
 ## Boundaries to retain
 

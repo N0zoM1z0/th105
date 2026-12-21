@@ -33,7 +33,7 @@ void CBattleManagerStory::advance_round_resolution()
     unsigned char spent_round = 0;
 
     if (fighters[0]->defeat_state != FighterDefeatNone) {
-        transition_flag = 1;
+        player_defeated_in_segment = 1;
         if (fighters[0]->round_marks <= 0) {
             fighters[0]->lost_match = 1;
             fighters[1]->set_story_card_banner(0);
@@ -48,7 +48,7 @@ void CBattleManagerStory::advance_round_resolution()
     if (fighters[1]->defeat_state != FighterDefeatNone) {
         if (fighters[1]->story_time_limit_frames > 0) {
             if (fighters[1]->story_spell_result_eligible == 0 ||
-                transition_flag != 0) {
+                player_defeated_in_segment != 0) {
                 fighters[1]->story_spell_result_eligible = 0;
                 --spell_rank_delta;
             }
@@ -56,7 +56,7 @@ void CBattleManagerStory::advance_round_resolution()
                 --time_rank_delta;
             }
         }
-        transition_flag = 0;
+        player_defeated_in_segment = 0;
 
         if (fighters[1]->consume_spell_sequence_entry() != 0) {
             info_manager->bind_opponent_gauge_values();

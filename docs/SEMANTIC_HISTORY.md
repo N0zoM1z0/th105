@@ -7203,3 +7203,31 @@ In Wine, short one- and two-slot fixtures showed both games returning to
 title on final-slot drain but remaining in battle when the earlier slot
 ran dry. The two-slot fixture did not advance to its second match.
 See `build/semantic/replay-slot-cursor-*`.
+
+### Story round transitions select the HUD effect and update rate
+
+The fifth column of each opponent's `story.csv` row supplies a transition
+code, separate from the four difficulty-specific card IDs. The phase
+block keeps the initial integer list and the remaining queue. A continue
+restores the queue. Entering phase 3 (`0x00470F00`) consumes one code
+after an opponent defeat, stores its low byte at Story manager `+0x90`,
+and chooses HUD effect 22, 18 or 17 for codes 0, 1 or 2. A player-only
+defeat uses code 0 and does not consume the queue.
+
+The phase-3 pipeline (`0x00471670`) runs every tick for code 0. Codes 1
+and 2 run every fourth tick until frame 120 or 180, then every tick.
+Code 2 still reads input, but clears it after frame 180, not on that
+frame. Presentation and the ready check run even on skipped ticks.
+The separate byte at `+0x91` latches a player defeat until the current
+opponent segment ends; it can disqualify a timed spell result even if
+the player recovered before the opponent was defeated.
+
+Six affected units matched 12 accepted functions, including the 632-byte
+phase-entry switch envelope. Phase entry, opponent row parsing and the
+Story info phase matched their complete EH regions. The scoped native
+link matched all 6,796 normalized bodies. Twenty original/rebuilt
+emulation cases checked the HUD selection, timing boundaries, health
+restore and defeat latch with engine calls observed at their boundaries.
+Wine both reached active Story play with the same first-page queue;
+post-defeat timings were covered by the emulation cases.
+See `build/semantic/story-round-transition-*`.

@@ -25,7 +25,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         damage_rank_delta = 0;
         time_rank_delta = 0;
         spell_rank_delta = 0;
-        transition_flag = 0;
+        player_defeated_in_segment = 0;
         fighters[0]->attack_state.round_damage = 0;
         break;
     case 1:
@@ -41,17 +41,17 @@ void CBattleManagerStory::enter_battle_phase(int phase)
     case 3:
         fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
         fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
-        mode_90 = 0;
+        round_transition_code = StoryRoundTransitionFullRate;
         if (fighters[1]->defeat_state != FighterDefeatNone) {
-            mode_90 = g_battle_phase_block->consume_transition_code();
-            switch (static_cast<signed char>(mode_90)) {
-            case 0:
+            round_transition_code = g_battle_phase_block->consume_transition_code();
+            switch (static_cast<signed char>(round_transition_code)) {
+            case StoryRoundTransitionFullRate:
                 info_manager->publish_transition_effect(22);
                 break;
-            case 1:
+            case StoryRoundTransitionQuarterRate120:
                 info_manager->publish_transition_effect(18);
                 break;
-            case 2:
+            case StoryRoundTransitionQuarterRate180:
                 info_manager->publish_transition_effect(17);
                 break;
             }

@@ -7,6 +7,14 @@
 
 namespace th105 {
 
+// Per-opponent-round values from the fifth column of story.csv. The lists
+// store the full CSV integers; the Story manager keeps the active low byte.
+enum StoryRoundTransitionCode {
+    StoryRoundTransitionFullRate = 0,
+    StoryRoundTransitionQuarterRate120 = 1,
+    StoryRoundTransitionQuarterRate180 = 2
+};
+
 struct BattlePhaseBlock {
     BattlePhaseBlock();
     ~BattlePhaseBlock();
@@ -18,14 +26,14 @@ struct BattlePhaseBlock {
         int character_key, CInputManager *selected_input, int selected_difficulty);
     void read_opponent_row(MatchSetup::Side *destination);
     void load_story_ending_page();
-    // 0x0045A360: the next outcome code of the story's current stage.
+    // 0x0045A360: consume the next opponent round's transition code.
     int consume_transition_code();
     // 0x0045A450: jump the script to a label ("Win", "Lose", "Continue").
     unsigned char select_script_label(std::string label);
-    // A continued round replays the stage's outcome codes from the start.
+    // A continue restores the stage's transition codes from the beginning.
     void restore_round_state()
     {
-        transition_codes = saved_transition_codes;
+        remaining_round_transition_codes = initial_round_transition_codes;
         script.reset_runtime_state();
     }
 
@@ -39,8 +47,8 @@ struct BattlePhaseBlock {
     // The number of stages, the first value of the character's story.csv.
     signed char page_count;
     unsigned char reserved_596[2];
-    std::list<int> saved_transition_codes;
-    std::list<int> transition_codes;
+    std::list<int> initial_round_transition_codes;
+    std::list<int> remaining_round_transition_codes;
 };
 
 typedef char BattlePhaseBlockSize[sizeof(BattlePhaseBlock) == 0x5b0 ? 1 : -1];
@@ -51,8 +59,8 @@ typedef char BattlePhaseBlockOffsets[
     offsetof(BattlePhaseBlock, difficulty) == 0x590 &&
     offsetof(BattlePhaseBlock, page_index) == 0x594 &&
     offsetof(BattlePhaseBlock, page_count) == 0x595 &&
-    offsetof(BattlePhaseBlock, saved_transition_codes) == 0x598 &&
-    offsetof(BattlePhaseBlock, transition_codes) == 0x5a4 ? 1 : -1];
+    offsetof(BattlePhaseBlock, initial_round_transition_codes) == 0x598 &&
+    offsetof(BattlePhaseBlock, remaining_round_transition_codes) == 0x5a4 ? 1 : -1];
 
 extern BattlePhaseBlock *g_battle_phase_block;
 
