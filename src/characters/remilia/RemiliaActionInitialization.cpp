@@ -1,5 +1,6 @@
 // JP1.06a554D50: complete action initializer, independently reviewed.
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -215,7 +216,7 @@ void Remilia::finalize_action()
         attack_state.skill_index = 1;
         work_flag_0 = 1;
         zero_velocity_acceleration();
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         landing_slide = 0;
         return;
 
@@ -224,7 +225,7 @@ void Remilia::finalize_action()
         attack_state.skill_index = 5;
         work_flag_0 = 1;
         zero_velocity_acceleration();
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         landing_slide = 0;
         return;
 
@@ -234,7 +235,7 @@ void Remilia::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         landing_slide = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 1;
         return;
 
@@ -302,7 +303,7 @@ void Remilia::finalize_action()
         return;
 
     case 599:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -312,13 +313,13 @@ void Remilia::finalize_action()
 
     case 600:
         work_float_0 = 240.0f;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case 601:
     case 604:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -332,7 +333,7 @@ void Remilia::finalize_action()
         return;
 
     case 603:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_float_0 = 320.0f;
         zero_velocity_acceleration();
         return;
@@ -348,7 +349,7 @@ void Remilia::finalize_action()
     case 607:
     case 710:
     case 711:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_float_0 = 0;
         work_float_2 = 0;
@@ -359,13 +360,13 @@ void Remilia::finalize_action()
     case 611:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case 612:
     case 615:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;

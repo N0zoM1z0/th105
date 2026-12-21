@@ -1,5 +1,6 @@
 // JP1.06a53A1D0: complete independently reviewed Character initializer.
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -115,7 +116,7 @@ void Youmu::finalize_action()
     case 410:
     case 411:
     case 412:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_4 = 0;
         work_short_3 = 0;
@@ -126,7 +127,7 @@ void Youmu::finalize_action()
         return;
 
     case 404:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_short_4 = 0;
         work_short_3 = 0;
         work_short_2 = 0;
@@ -150,7 +151,7 @@ void Youmu::finalize_action()
     case 415:
     case 416:
         acceleration_y = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         work_short_4 = 0;

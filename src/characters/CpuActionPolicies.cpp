@@ -70,19 +70,19 @@ void Komachi::update_cpu_action_policy()
         if (RANGE(50,60) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(60,65) && spirit>=200 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
-        if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
             case 200:
-                if (((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+                if (((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { input_bc=2; break; }
             case 201:
                 if ((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) { input_bc=2; break; }
             case 202:
                 input_bc=2; break;
             case 205:
-                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { input_bc=2; break; }
             case 212:
-                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
+                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2;
                 break;
             }
         }
@@ -100,11 +100,11 @@ void Komachi::update_cpu_action_policy()
         if (RANGE(50,60) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(60,65) && spirit>=200 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
-        if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
             case 200: case 201: case 202: input_bc=2; break;
-            case 205: case 212: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break;
+            case 205: case 212: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2; break;
             }
         }
         break;
@@ -125,11 +125,11 @@ void Komachi::update_cpu_action_policy()
         if (RANGE(0,30) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
         if (RANGE(30,40) && spirit>=300) PRESS_AND_BREAK(input_c,0,AIM(30))
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
-        if (RANGE(45,55) && spirit>=400 && static_cast<int>(attack_state.collision_result)==1) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(45,55) && spirit>=400 && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 211: if (static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
-            case 212: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break;
+            case 211: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { input_bc=2; break; }
+            case 212: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2; break;
             }
         }
         break;
@@ -137,7 +137,7 @@ void Komachi::update_cpu_action_policy()
         PREPARE();
         if (RANGE(0,25) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(20))
         if (RANGE(25,35) && spirit>=300) PRESS_AND_BREAK(input_c,0,1)
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==211 && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==211 && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2;
         break;
     case 320:
         PREPARE();
@@ -154,19 +154,19 @@ void Komachi::update_cpu_action_policy()
     case 322:
         PREPARE();
         if (RANGE(50,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
-        if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
             case 200:
-                if (((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+                if (((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { input_bc=2; break; }
             case 201:
                 if ((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) { input_bc=2; break; }
             case 202:
                 input_bc=2; break;
             case 205:
-                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { input_bc=2; break; }
             case 212:
-                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
+                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2;
                 break;
             }
         }
@@ -201,7 +201,7 @@ void Komachi::update_cpu_action_policy()
     case 410: case 412:
         PREPARE();
         if (RANGE(50,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
-        if (RANGE(75,80) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(75,80) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
             case 200:
@@ -213,7 +213,7 @@ void Komachi::update_cpu_action_policy()
             case 205:
                 input_bc=2; break;
             case 212:
-                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
+                if (((position_x>860.0 && facing==1) || (position_x<400.0 && facing==-1)) && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2;
                 break;
             }
         }
@@ -221,7 +221,7 @@ void Komachi::update_cpu_action_policy()
     case 414: case 415: case 416:
         PREPARE();
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
-        if (RANGE(45,55) && spirit>=400 && static_cast<int>(attack_state.collision_result)==1) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(45,55) && spirit>=400 && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
             case 211: input_bc=2; break;

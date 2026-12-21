@@ -1,4 +1,5 @@
 #include "Collision.hpp"
+#include "CollisionResults.hpp"
 
 namespace th105 {
 
@@ -26,7 +27,7 @@ void CBattleManagerBase::resolve_attacks_on_objects()
                  source_end = object_hit_candidates[source_slot].end();
              source != source_end; ++source) {
             // Test once per source: a contact does not end the target scan.
-            if ((*source)->attack_state.collision_result == 0 &&
+            if ((*source)->attack_state.collision_result == CollisionNone &&
                 (*source)->attack_state.remaining_hits != 0) {
                 Character *other_fighter = (*fighter)->attack_state.opponent;
                 const int other_slot =

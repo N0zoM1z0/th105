@@ -50,7 +50,7 @@ void Reimu::update_slot_28()
     if (orb_charge_ticks > 0) {
         if (attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0)
             orb_charge_ticks = 0;
-        if (orb_charge_locked == 0 && (attack_state.collision_result == 1 || attack_state.collision_result == 7)) {
+        if (orb_charge_locked == 0 && (attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
             orb_charges = static_cast<short>(orb_charges + 1);
             orb_charge_locked = 1;
         }
@@ -2048,7 +2048,7 @@ reimu_action_320_advance:
             work_short_0 = static_cast<short>(work_short_0 + 1);
             if (work_flag_0 == 0) {
                 if (work_short_0 % 3 == 1 && work_short_1 < 5) {
-                    attack_state.collision_result = 1;
+                    attack_state.collision_result = th105::CollisionHitConfirm;
                     if (aerial)
                         charge_card_gauge(10);
                     if (work_short_1 == 0)
@@ -2072,7 +2072,7 @@ reimu_action_320_advance:
                 }
             } else {
                 if (work_short_0 % 3 == 1 && work_short_1 < 5) {
-                    attack_state.collision_result = 1;
+                    attack_state.collision_result = th105::CollisionHitConfirm;
                     if (aerial)
                         charge_card_gauge(10);
                     if (work_short_1 == 0)
@@ -2189,7 +2189,7 @@ reimu_action_320_advance:
             work_short_0 = static_cast<short>(work_short_0 + 1);
             if (work_flag_0 == 0) {
                 if (work_short_0 % 3 == 1 && work_short_1 < 5) {
-                    attack_state.collision_result = 1;
+                    attack_state.collision_result = th105::CollisionHitConfirm;
                     if (aerial)
                         charge_card_gauge(10);
                     if (work_short_1 == 0)
@@ -2213,7 +2213,7 @@ reimu_action_320_advance:
                 }
             } else {
                 if (work_short_0 % 3 == 1 && work_short_1 < 5) {
-                    attack_state.collision_result = 1;
+                    attack_state.collision_result = th105::CollisionHitConfirm;
                     if (aerial)
                         charge_card_gauge(10);
                     if (work_short_1 == 0)
@@ -2323,7 +2323,7 @@ reimu_action_320_advance:
             set_action(2);
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 2) {
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(30);
             float parameters[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(807,
@@ -2362,7 +2362,7 @@ reimu_action_320_advance:
             work_short_0 = static_cast<short>(work_short_0 + 1);
             if (work_flag_0 == 0) {
                 if (work_short_0 % 3 == 1 && work_short_1 < 5) {
-                    attack_state.collision_result = 1;
+                    attack_state.collision_result = th105::CollisionHitConfirm;
                     if (aerial)
                         charge_card_gauge(10);
                     if (work_short_1 == 0)
@@ -2386,7 +2386,7 @@ reimu_action_320_advance:
                 }
             } else {
                 if (work_short_0 % 3 == 1 && work_short_1 < 5) {
-                    attack_state.collision_result = 1;
+                    attack_state.collision_result = th105::CollisionHitConfirm;
                     if (aerial)
                         charge_card_gauge(10);
                     if (work_short_1 == 0)
@@ -2503,7 +2503,7 @@ reimu_action_320_advance:
             work_short_0 = static_cast<short>(work_short_0 + 1);
             if (work_flag_0 == 0) {
                 if (work_short_0 % 3 == 1 && work_short_1 < 5) {
-                    attack_state.collision_result = 1;
+                    attack_state.collision_result = th105::CollisionHitConfirm;
                     if (aerial)
                         charge_card_gauge(10);
                     if (work_short_1 == 0)
@@ -2527,7 +2527,7 @@ reimu_action_320_advance:
                 }
             } else {
                 if (work_short_0 % 3 == 1 && work_short_1 < 5) {
-                    attack_state.collision_result = 1;
+                    attack_state.collision_result = th105::CollisionHitConfirm;
                     if (aerial)
                         charge_card_gauge(10);
                     if (work_short_1 == 0)
@@ -2723,7 +2723,7 @@ reimu_action410_frame3_done:
                     work_short_2 = 10;
                 dispatch_character_wave_handle(2);
                 consume_spirit(200, 60);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 const float parameters[4] = {static_cast<float>(work_short_2), 10.0f, 1.0f, 0.0f};
                 if (!aerial)
                     charge_card_gauge(50);
@@ -2752,7 +2752,7 @@ reimu_action410_after_frame_gates:
                 work_short_2 = 10;
             dispatch_character_wave_handle(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[4] = {static_cast<float>(work_short_2), 10.0f, 1.0f, 1.0f};
             if (!aerial)
                 charge_card_gauge(50);
@@ -2776,7 +2776,7 @@ reimu_action410_after_frame_gates:
         }
         if (sequence_index == 0 && frame_index == 5 && frame_timer == 0) {
             consume_spirit(200, 60);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(3);
             float parameters[3] = {0.0f, 0.0f, 0.0f};
@@ -2844,7 +2844,7 @@ reimu_action414_set_action9_exit:
                     work_short_2 = 10;
                 dispatch_character_wave_handle(2);
                 consume_spirit(200, 60);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 const float parameters[4] = {static_cast<float>(work_short_2), 10.0f, 1.0f, 0.0f};
                 if (!aerial)
                     charge_card_gauge(50);
@@ -2873,7 +2873,7 @@ reimu_action414_set_action9_exit:
                 work_short_2 = 10;
             dispatch_character_wave_handle(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[4] = {static_cast<float>(work_short_2), 10.0f, 1.0f, 1.0f};
             if (!aerial)
                 charge_card_gauge(50);
@@ -2926,7 +2926,7 @@ reimu_action416_frame_threshold_check:
             work_float_2 = 45.0f;
             dispatch_character_wave_handle(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const float parameters[4] = {work_float_2, 10.0f, 1.0f, 0.0f};
             spawn_owned_object_via_manager(801,
@@ -2946,7 +2946,7 @@ reimu_action416_after_frame_threshold:
             work_float_2 = 45.0f;
             dispatch_character_wave_handle(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const float parameters[4] = {work_float_2, 10.0f, 1.0f, 1.0f};
             spawn_owned_object_via_manager(801,
@@ -3022,7 +3022,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -3286,7 +3286,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -3550,7 +3550,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -3814,7 +3814,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -4078,7 +4078,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -4342,7 +4342,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -4608,7 +4608,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? frame_one : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -4874,7 +4874,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? frame_one : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -5138,7 +5138,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -5402,7 +5402,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -5668,7 +5668,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? frame_one : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -5934,7 +5934,7 @@ reimu_action416_gravity:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? frame_one : 2)) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
@@ -6189,7 +6189,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const int x_offset = aerial ? 43 : 114;
             const double y_offset = aerial ? 107.0 : 96.0;
@@ -6258,7 +6258,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const int x_offset = aerial ? 43 : 114;
             const double y_offset = aerial ? 107.0 : 96.0;
@@ -6327,7 +6327,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const int x_offset = aerial ? 43 : 114;
             const double y_offset = aerial ? 107.0 : 96.0;
@@ -6396,7 +6396,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const int x_offset = aerial ? 43 : 114;
             const double y_offset = aerial ? 107.0 : 96.0;
@@ -6458,7 +6458,7 @@ reimu_action416_gravity:
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             float parameters[3];
             if (525 == 525) {
                 parameters[0] = 0.0f;
@@ -6514,7 +6514,7 @@ reimu_action416_gravity:
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             float parameters[3];
             if (526 == 525) {
                 parameters[0] = 0.0f;
@@ -6570,7 +6570,7 @@ reimu_action416_gravity:
                 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[3] = {0.0f, 530 == 530 ? 0.0f : 20.0f,
                 530 == 530 ? 0.0f : 9.0f};
             spawn_owned_object_via_manager(817,
@@ -6595,7 +6595,7 @@ reimu_action416_gravity:
                 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[3] = {0.0f, 531 == 530 ? 0.0f : 20.0f,
                 531 == 530 ? 0.0f : 9.0f};
             spawn_owned_object_via_manager(817,
@@ -6787,7 +6787,7 @@ reimu_action416_gravity:
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 5) {
@@ -6980,7 +6980,7 @@ reimu_action416_gravity:
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 5) {
@@ -7173,7 +7173,7 @@ reimu_action416_gravity:
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 5) {
@@ -7366,7 +7366,7 @@ reimu_action416_gravity:
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 5) {

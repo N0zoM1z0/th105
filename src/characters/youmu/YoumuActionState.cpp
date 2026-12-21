@@ -2214,7 +2214,7 @@ void Youmu::update_slot_28()
         v76 = v323;
         v147 = v76;
         spawn_owned_object_via_manager(810, v147, v158, v175, 1, reinterpret_cast<const unsigned *>(v224), 1);
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
         emit_effect(127,
             position_x,
@@ -2239,7 +2239,7 @@ void Youmu::update_slot_28()
         v76 = v325;
         v147 = v76;
         spawn_owned_object_via_manager(810, v147, v158, v175, 1, reinterpret_cast<const unsigned *>(v224), 1);
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
         emit_effect(127,
             position_x,
@@ -2268,7 +2268,7 @@ void Youmu::update_slot_28()
         v77 = v326;
         v148 = v77;
         spawn_owned_object_via_manager(815, v148, v159, v176, 1, reinterpret_cast<const unsigned *>(v225), 3);
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
         emit_effect(127,
             position_x,
@@ -2297,7 +2297,7 @@ void Youmu::update_slot_28()
         v77 = v327;
         v148 = v77;
         spawn_owned_object_via_manager(815, v148, v159, v176, 1, reinterpret_cast<const unsigned *>(v225), 3);
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
         emit_effect(127,
             position_x,
@@ -2520,7 +2520,7 @@ void Youmu::update_slot_28()
                 if ( !(unsigned char)is_y_at_or_below_stage_surface(attack_state.opponent) )
                     attack_state.remaining_hits = 0;
             }
-            if ( attack_state.collision_result == 1 )
+            if ( attack_state.collision_result == th105::CollisionHitConfirm )
             {
                 next_sequence_block();
                 attack_state.opponent->set_action(100);
@@ -2624,7 +2624,7 @@ void Youmu::update_slot_28()
                 if ( !(unsigned char)is_y_at_or_below_stage_surface(attack_state.opponent) )
                     attack_state.remaining_hits = 0;
             }
-            if ( attack_state.collision_result == 1 )
+            if ( attack_state.collision_result == th105::CollisionHitConfirm )
             {
                 next_sequence_block();
                 attack_state.opponent->set_action(100);
@@ -3008,7 +3008,7 @@ void Youmu::update_slot_28()
                 phantom_command_status = 1;
                 phantom_command = PHANTOM_DASH_AND_FOLLOW;
                 consume_spirit(200, 120);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
             }
         }
@@ -3026,7 +3026,7 @@ void Youmu::update_slot_28()
             phantom_command_status = 1;
             phantom_command = PHANTOM_SHOT_BARRAGE;
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
         }
         return;
@@ -3042,7 +3042,7 @@ void Youmu::update_slot_28()
             phantom_command_status = 1;
             phantom_command = PHANTOM_ANGLE_SWEEP;
             consume_spirit(200, 120);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
         }
         return;
@@ -3052,7 +3052,7 @@ void Youmu::update_slot_28()
         publish_texture_state(3, 2);
         if ( work_short_0 )
             goto LABEL_1769;
-        if ( attack_state.collision_result == 1 )
+        if ( attack_state.collision_result == th105::CollisionHitConfirm )
         {
             work_short_0 = 1;
             v481[0] = 0.0;
@@ -3315,7 +3315,7 @@ void Youmu::update_slot_28()
             if (sequence_entry(1)) { set_action(0); return; }
             if (sequence_index == 0) {
 
-                if ( attack_state.collision_result == 1 )
+                if ( attack_state.collision_result == th105::CollisionHitConfirm )
                 {
                     v468[0] = 0.0;
                     v468[1] = 0.0;
@@ -3474,7 +3474,7 @@ void Youmu::update_slot_28()
                     velocity_x = 0.0;
                     velocity_y = 60.0;
                 }
-                if ( attack_state.collision_result == 1 )
+                if ( attack_state.collision_result == th105::CollisionHitConfirm )
                 {
                     v470[0] = -90.0;
                     v470[1] = 0.0;

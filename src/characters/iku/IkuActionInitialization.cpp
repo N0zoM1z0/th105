@@ -1,5 +1,6 @@
 // JP1.06a62FFF0: complete action initializer, independently reviewed.
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -227,7 +228,7 @@ void Iku::finalize_action()
         attack_state.remaining_hits = 0;
         landing_slide = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 1;
         return;
 
@@ -318,7 +319,7 @@ void Iku::finalize_action()
         return;
 
     case 599:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_4 = 0;
@@ -345,7 +346,7 @@ void Iku::finalize_action()
         return;
 
     case 603:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -371,13 +372,13 @@ void Iku::finalize_action()
     case 660:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case 612:
     case 615:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_4 = 0;

@@ -1,5 +1,6 @@
 // JP1.06a5F6700: complete action initializer, independently reviewed.
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -94,7 +95,7 @@ void Komachi::finalize_action()
     case 400:
     case 401:
     case 402:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_float_0 = 0;
         work_float_1 = 0;
@@ -115,7 +116,7 @@ void Komachi::finalize_action()
         work_float_2 = 0;
         work_short_2 = 0;
         acceleration_y = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -139,7 +140,7 @@ void Komachi::finalize_action()
         return;
 
     case 410:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -149,7 +150,7 @@ void Komachi::finalize_action()
         return;
 
     case 411:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -158,7 +159,7 @@ void Komachi::finalize_action()
         return;
 
     case REQUEST_ORB_BURSTS:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_1 = 0;
         work_short_3 = 0;
@@ -173,7 +174,7 @@ void Komachi::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 1;
         velocity_y *= 0.2f;
         return;
@@ -182,7 +183,7 @@ void Komachi::finalize_action()
     case 416:
         acceleration_y = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 1;
         velocity_x *= 0.2f;
         work_short_1 = 0;
@@ -205,7 +206,7 @@ void Komachi::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         landing_slide = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 505:
@@ -214,7 +215,7 @@ void Komachi::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         landing_slide = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 1;
         return;
 
@@ -224,7 +225,7 @@ void Komachi::finalize_action()
         attack_state.remaining_hits = 0;
         landing_slide = 0;
         attack_state.skill_index = 4;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 1;
         velocity_y *= 0.1f;
         acceleration_y = 0;
@@ -236,14 +237,14 @@ void Komachi::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         landing_slide = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 520:
     case 521:
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         landing_slide = 0;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -274,7 +275,7 @@ void Komachi::finalize_action()
     case 543:
         attack_state.skill_index = 2;
         work_short_4 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_flag_0 = 0;
         return;
@@ -282,7 +283,7 @@ void Komachi::finalize_action()
     case 545:
     case 546:
         attack_state.skill_index = 6;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
@@ -308,7 +309,7 @@ void Komachi::finalize_action()
     case 560:
     case 561:
         attack_state.skill_index = 3;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -320,7 +321,7 @@ void Komachi::finalize_action()
     case 565:
     case 566:
         attack_state.skill_index = 7;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -330,7 +331,7 @@ void Komachi::finalize_action()
         return;
 
     case 599:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_1 = 0;
         work_short_3 = 0;
@@ -363,7 +364,7 @@ void Komachi::finalize_action()
     case 603:
         work_short_0 = 0;
         attack_state.remaining_hits = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -383,7 +384,7 @@ void Komachi::finalize_action()
 
     case 612:
     case 615:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;

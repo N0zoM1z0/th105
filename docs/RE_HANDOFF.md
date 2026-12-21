@@ -321,8 +321,14 @@ direct damage changes only the target object's live health. The object
 pass can damage multiple targets with one prepared hit. See
 `build/semantic/graze-object-damage-*`.
 
-Next, distinguish ordinary hit reaction, guard and damage without a
-new reaction (results 1, 2 and 7), then close their numeric consumers.
+[Hit-confirm and guard results](SEMANTIC_HISTORY.md#hit-confirm-state-can-come-from-an-action-script-or-from-collision)
+now distinguish results 1, 2 and 7. Reimu action 400 can grant a hit
+confirm without dealing damage. A below-threshold hit still deals
+damage and can KO the target. See `build/semantic/fighter-contact-result-*`.
+
+Next, trace the horizontal push sent to a fighter by its opponent.
+`corner_pushback` also has skill and object writers away from the
+corner; check the contact gate, sign convention and consumption order.
 Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.

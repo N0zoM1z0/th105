@@ -84,7 +84,7 @@ __forceinline void Marisa::shot825_burst(bool air,bool phase)
             if(work_short_0>0 && (sequence_index==2 || sequence_index==3)){
                 if(work_short_0%4==1){
                     if(phase)charge_card_gauge(10);
-                    attack_state.collision_result=1;
+                    attack_state.collision_result=th105::CollisionHitConfirm;
                     aim_short(-10,10);
                     dispatch_character_wave_handle(9);
                     if(!air)emit_effect(129,position_x,position_y,static_cast<unsigned char>(facing),-1);
@@ -133,7 +133,7 @@ __forceinline void Marisa::shot800_fan(int xoff,double height,int angle_step)
                 ++work_short_0;
                 if(!work_flag_0){
                     if(work_short_0%3==1 && work_short_1<3){
-                        attack_state.collision_result=1;
+                        attack_state.collision_result=th105::CollisionHitConfirm;
                         charge_card_gauge(10);
                         float p[3]={
                             static_cast<float>(work_short_2+angle_step*work_short_1),2.0f,0.0f
@@ -145,7 +145,7 @@ __forceinline void Marisa::shot800_fan(int xoff,double height,int angle_step)
                 }
                 else{
                     if(work_short_0%3==1 && work_short_1<5){
-                        attack_state.collision_result=1;
+                        attack_state.collision_result=th105::CollisionHitConfirm;
                         charge_card_gauge(10);
                         float p[3]={
                             static_cast<float>(work_short_2+angle_step*work_short_1),2.0f,0.0f
@@ -1224,7 +1224,7 @@ namespace th105 {
                     position_y=stage_surface_height_at_x(this);
                     velocity_y=0.0f;
                     acceleration_y=0.0f;
-                    attack_state.collision_result=1;
+                    attack_state.collision_result=th105::CollisionHitConfirm;
                 }
             }
             if(advance_frame_and_dispatch()){
@@ -1319,7 +1319,7 @@ namespace th105 {
             if(work_short_0>=0){
                 --work_short_0;
                 if(!work_short_0 && sequence_index<4){
-                    attack_state.collision_result=1;
+                    attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(0);
                     charge_card_gauge(5);
                     float p[3];
@@ -1431,7 +1431,7 @@ namespace th105 {
                 aim_short(-20,20);
                 dispatch_character_wave_handle(2);
                 consume_spirit(200,60);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 if(work_short_4){
                     float p[3]={
@@ -1466,7 +1466,7 @@ namespace th105 {
                 charge_card_gauge(50);
                 aim_short(-10,10);
                 dispatch_character_wave_handle(4);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 consume_spirit(200,60);
                 if(work_short_4==1)spawn_offset(803,44,85.0,0,0);
                 else spawn_offset(803,44,85.0,0,0);
@@ -1482,7 +1482,7 @@ namespace th105 {
                 float p[3]={
                     0.0f,0.0f,0.0f
                 };
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 consume_spirit(200,60);
                 charge_card_gauge(50);
                 if(work_short_4==1)spawn_offset(802,70,162.0,p,3);
@@ -1504,7 +1504,7 @@ namespace th105 {
             if(!input_c)work_flag_0=0;
             if(sequence_index==2 && frame_index==2 && !frame_timer){
                 consume_spirit(200,60);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 aim_short(-40,40);
                 dispatch_character_wave_handle(2);
@@ -1557,7 +1557,7 @@ namespace th105 {
             if(sequence_index==2 && frame_index==2 && !frame_timer){
                 aim_short(-10,10);
                 dispatch_character_wave_handle(4);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 consume_spirit(200,60);
                 charge_card_gauge(50);
                 if(work_short_4==1){
@@ -1608,7 +1608,7 @@ namespace th105 {
                 float p[3]={
                     60.0f,0.0f,0.0f
                 };
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 consume_spirit(200,60);
                 charge_card_gauge(50);
                 spawn_offset(801,30,30.0,p,3);
@@ -1639,7 +1639,7 @@ namespace th105 {
                 return;
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 orbit_attack_ticks=40;
                 orbit_command=PICK_ORBITER_TO_FIRE;
                 work_short_0=1;
@@ -1650,7 +1650,7 @@ namespace th105 {
             resolve_stage_surface_landing_transition();
             if(advance_frame_and_dispatch())set_action(2);
             if(sequence_index==2 && !frame_timer && frame_index==2){
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 orbit_attack_ticks=40;
                 orbit_command=PICK_ORBITER_TO_FIRE;
                 work_short_0=1;
@@ -1673,7 +1673,7 @@ namespace th105 {
                 return;
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 velocity_x=-6.0f;
                 velocity_y=6.0f;
                 acceleration_y=0.5f;
@@ -1691,7 +1691,7 @@ namespace th105 {
                 consume_spirit(200,120);
                 orbit_attack_ticks=60;
                 orbit_command=FIRE_ORBITER_BEAMS;
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 charge_card_gauge(50);
             }
             if(advance_frame_and_dispatch())set_action(0);
@@ -1701,7 +1701,7 @@ namespace th105 {
             resolve_stage_surface_landing_transition();
             if(advance_frame_and_dispatch())set_action(2);
             if(sequence_index==2 && !frame_timer && frame_index==2){
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 orbit_attack_ticks=60;
                 orbit_command=FIRE_ORBITER_BEAMS;
                 work_short_0=1;
@@ -1721,7 +1721,7 @@ namespace th105 {
             }
             if(sequence_index==2 && frame_index==2 && !frame_timer){
                 consume_spirit(200,120);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 orbit_attack_ticks=60;
                 orbit_command=FIRE_ORBITER_BEAMS;
                 charge_card_gauge(50);
@@ -1759,7 +1759,7 @@ namespace th105 {
                     p[2]=static_cast<float>(mt19937_next_u32()&3u);
                     spawn_offset(810,-95,100.0,p,3);
                 }
-                if(attack_state.collision_result!=0 && attack_state.collision_result!=1 && attack_state.collision_result!=th105::CollisionReversalContact){
+                if(attack_state.collision_result!=0 && attack_state.collision_result!=th105::CollisionHitConfirm && attack_state.collision_result!=th105::CollisionReversalContact){
                     next_sequence_block();
                     velocity_x=-5.0f;
                     velocity_y=10.0f;
@@ -2000,9 +2000,9 @@ namespace th105 {
                 velocity_x=7.0f;
                 velocity_y=30.0f;
                 acceleration_y=0.5f;
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
             }
-            if(entry(3))attack_state.collision_result=1;
+            if(entry(3))attack_state.collision_result=th105::CollisionHitConfirm;
             return;
         case 526:
             if(!sequence_index || sequence_index==4)resolve_stage_surface_landing_transition();
@@ -2033,9 +2033,9 @@ namespace th105 {
                 velocity_x=25.0f;
                 velocity_y=20.0f;
                 acceleration_y=0.5f;
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
             }
-            if(entry(3))attack_state.collision_result=1;
+            if(entry(3))attack_state.collision_result=th105::CollisionHitConfirm;
             return;
         case 530:
             resolve_stage_surface_landing_transition();
@@ -2050,7 +2050,7 @@ namespace th105 {
                 dispatch_character_wave_handle(30);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
             }
             return;
         case 531:
@@ -2066,7 +2066,7 @@ namespace th105 {
                 dispatch_character_wave_handle(30);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
             }
             return;
         case 540:
@@ -2081,7 +2081,7 @@ namespace th105 {
             if(!sequence_index && !frame_timer && frame_index==5){
                 charge_card_gauge(50);
                 consume_spirit(200,120);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 float p[3]={
                     4.0f,0.0f,0.0f
                 };
@@ -2105,7 +2105,7 @@ namespace th105 {
             if(!sequence_index && !frame_timer && frame_index==5){
                 charge_card_gauge(50);
                 consume_spirit(200,120);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 float p[3]={
                     10.0f,0.0f,0.0f
                 };
@@ -2140,7 +2140,7 @@ namespace th105 {
                 velocity_x=-4.0f;
                 velocity_y=8.0f;
                 acceleration_y=0.5f;
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 float p[3]={
                     0.0f,0.0f,1.0f
                 };
@@ -2161,7 +2161,7 @@ namespace th105 {
             if(!sequence_index && !frame_timer && frame_index==5){
                 charge_card_gauge(50);
                 consume_spirit(200,120);
-                attack_state.collision_result=1;
+                attack_state.collision_result=th105::CollisionHitConfirm;
                 float p=0.0f;
                 spawn_offset(821,70,165.0,&p,1);
                 dispatch_character_wave_handle(7);
@@ -2195,7 +2195,7 @@ namespace th105 {
                     return;
                 }
                 if(!frame_timer && frame_index==6){
-                    attack_state.collision_result=1;
+                    attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(7);
                     velocity_x=-4.0f;
                     velocity_y=8.0f;
@@ -2411,7 +2411,7 @@ namespace th105 {
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     {
                         charge_card_gauge(50);
-                        attack_state.collision_result=1;
+                        attack_state.collision_result=th105::CollisionHitConfirm;
                         dispatch_character_wave_handle(29);
                     }
                     aim_short(-10,10);
@@ -2447,7 +2447,7 @@ namespace th105 {
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     {
                         charge_card_gauge(50);
-                        attack_state.collision_result=1;
+                        attack_state.collision_result=th105::CollisionHitConfirm;
                         dispatch_character_wave_handle(29);
                     }
                     aim_short(-10,10);
@@ -2494,7 +2494,7 @@ namespace th105 {
                     aim_short(-10,10);
                     {
                         dispatch_character_wave_handle(29);
-                        attack_state.collision_result=1;
+                        attack_state.collision_result=th105::CollisionHitConfirm;
                     }
                     consume_spirit(200,60);
                     charge_card_gauge(50);
@@ -2544,7 +2544,7 @@ namespace th105 {
                     aim_short(-10,10);
                     {
                         dispatch_character_wave_handle(29);
-                        attack_state.collision_result=1;
+                        attack_state.collision_result=th105::CollisionHitConfirm;
                     }
                     consume_spirit(200,60);
                     charge_card_gauge(50);
@@ -2582,7 +2582,7 @@ namespace th105 {
                 if(sequence_index<2 && !input_c)work_flag_0=0;
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     charge_card_gauge(50);
-                    attack_state.collision_result=1;
+                    attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(34);
                     consume_spirit(200,60);
                     float p[3]={
@@ -2651,7 +2651,7 @@ namespace th105 {
                 if(sequence_index<2 && !input_c)work_flag_0=0;
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     charge_card_gauge(50);
-                    attack_state.collision_result=1;
+                    attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(34);
                     consume_spirit(200,60);
                     float p[3]={
@@ -2730,7 +2730,7 @@ namespace th105 {
                 if(sequence_index<2 && !input_c)work_flag_0=0;
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     charge_card_gauge(50);
-                    attack_state.collision_result=1;
+                    attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(34);
                     consume_spirit(200,60);
                     float p[3]={
@@ -2814,7 +2814,7 @@ namespace th105 {
                 if(sequence_index<2 && !input_c)work_flag_0=0;
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     charge_card_gauge(50);
-                    attack_state.collision_result=1;
+                    attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(34);
                     consume_spirit(200,60);
                     float p[3]={
@@ -3067,12 +3067,12 @@ namespace th105 {
         case 605:
             if(sequence_index==4)resolve_stage_surface_landing_transition();
             if(sequence_index<2)publish_texture_state(5,2);
-            if(attack_state.collision_result==1 && !work_short_1){
+            if(attack_state.collision_result==th105::CollisionHitConfirm && !work_short_1){
                 work_short_1=1;
                 dispatch_character_wave_handle(14);
             }
             if(sequence_index==1){
-                if((classify_fighter_x_boundary()!=0 && attack_state.collision_result!=1 && ((facing==1 && position_x>640.0f) || (facing==-1 && position_x<640.0f))) || (!attack_state.remaining_hits && attack_state.collision_result==2)){
+                if((classify_fighter_x_boundary()!=0 && attack_state.collision_result!=th105::CollisionHitConfirm && ((facing==1 && position_x>640.0f) || (facing==-1 && position_x<640.0f))) || (!attack_state.remaining_hits && attack_state.collision_result==th105::CollisionGuardContact)){
                     next_sequence_block();
                     velocity_x=-2.5f;
                     velocity_y=15.0f;

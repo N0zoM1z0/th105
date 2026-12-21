@@ -230,7 +230,7 @@ void ReimuObject::update_slot_28()
             rotation_z = spawn_params[0];
             set_velocity_polar(spawn_params[0], 35.0f);
             count_projectile_graze(10);
-            if (attack_state.collision_result == 1 || attack_state.collision_result == th105::CollisionHitObject) {
+            if (attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitObject) {
                 set_velocity_polar(spawn_params[0], 2.0f);
                 ++work_short_0;
                 if (work_short_0 > 3) {
@@ -238,7 +238,7 @@ void ReimuObject::update_slot_28()
                     attack_state.collision_result = 0;
                 }
             }
-            if (attack_state.collision_result == 2 || attack_state.collision_result == th105::CollisionClashInterrupted) {
+            if (attack_state.collision_result == th105::CollisionGuardContact || attack_state.collision_result == th105::CollisionClashInterrupted) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
                 release_secondary_animation_renderer();
@@ -256,7 +256,7 @@ void ReimuObject::update_slot_28()
             rotation_z = spawn_params[0];
             set_velocity_polar(spawn_params[0], 35.0f);
             count_projectile_graze(10);
-            if (attack_state.collision_result == 2 || attack_state.collision_result == 1 || attack_state.collision_result == th105::CollisionHitObject) {
+            if (attack_state.collision_result == th105::CollisionGuardContact || attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitObject) {
                 set_velocity_polar(spawn_params[0], 2.0f);
                 ++work_short_0;
                 if (work_short_0 > 3) {
@@ -264,7 +264,7 @@ void ReimuObject::update_slot_28()
                     attack_state.collision_result = 0;
                 }
             }
-            if ((attack_state.collision_result == 2 || attack_state.collision_result == th105::CollisionClashInterrupted) &&
+            if ((attack_state.collision_result == th105::CollisionGuardContact || attack_state.collision_result == th105::CollisionClashInterrupted) &&
                     static_cast<signed char>(attack_state.remaining_hits) <= 0) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
@@ -860,7 +860,7 @@ advance_and_retire_on_completion:
                 if (velocity_x > -0.5f)
                     velocity_x = -0.5f;
                 count_projectile_graze(0);
-                if (attack_state.collision_result == 1 ||
+                if (attack_state.collision_result == th105::CollisionHitConfirm ||
                         (owner_character->current_action != 525 &&
                          owner_character->current_action != 526) ||
                         ((owner_character->current_action == 525 ||
@@ -928,7 +928,7 @@ advance_and_retire_on_completion:
                         velocity_y = 1.0f;
                 }
                 count_projectile_graze(0);
-                if (attack_state.collision_result == 1 ||
+                if (attack_state.collision_result == th105::CollisionHitConfirm ||
                         (owner_character->current_action != 525 &&
                          owner_character->current_action != 526) ||
                         ((owner_character->current_action == 525 ||
@@ -1270,7 +1270,7 @@ advance_and_retire_on_completion:
             rotation_z = spawn_params[0];
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             count_projectile_graze(3);
-            if (static_cast<signed char>(attack_state.remaining_hits) <= 0 && attack_state.collision_result != 1) {
+            if (static_cast<signed char>(attack_state.remaining_hits) <= 0 && attack_state.collision_result != th105::CollisionHitConfirm) {
                 float copied[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     821, position_x, position_y, static_cast<unsigned char>(facing), 1,

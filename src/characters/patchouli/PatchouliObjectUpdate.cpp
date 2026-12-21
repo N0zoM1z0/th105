@@ -1376,7 +1376,7 @@ void PatchouliObject::update_slot_28()
                     }
                     set_velocity_polar(spawn_params[0], static_cast<float>((lookup_orientation_cosine_quantized_abs(spawn_params[0])*0.5+0.5)*spawn_params[1]));
                     if (work_short_0 == 0) {
-                        if (attack_state.collision_result == 1 || attack_state.collision_result == 7 || attack_state.collision_result == 2) {
+                        if (attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitBelowReactionThreshold || attack_state.collision_result == th105::CollisionGuardContact) {
                             if (owner_character->skill_levels[3] >= 4) {
                                 owner_character->linked_shot_redirect_ticks = 2;
                                 work_short_0 = 1;

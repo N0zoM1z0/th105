@@ -1,4 +1,5 @@
 #include "Collision.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 namespace th105 {
 
@@ -58,7 +59,7 @@ bool CBattleManagerBase::apply_matched_guard(
         }
     }
 
-    candidate->attack_state.collision_result = 2;
+    candidate->attack_state.collision_result = CollisionGuardContact;
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
     candidate->attack_state.hit_stop = frame->source_guard_hitstop;
     fighter->attack_state.hit_stop = frame->target_guard_hitstop;
@@ -122,7 +123,7 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
         }
     }
 
-    candidate->attack_state.collision_result = 2;
+    candidate->attack_state.collision_result = CollisionGuardContact;
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
     candidate->attack_state.hit_stop = frame->source_guard_hitstop;
     fighter->attack_state.hit_stop = frame->target_guard_hitstop;

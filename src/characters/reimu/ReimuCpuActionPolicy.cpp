@@ -65,29 +65,29 @@ void Reimu::update_cpu_action_policy()
         PREPARE();
         if (RANGE(0,30) && spirit>=300) PRESS_AND_BREAK(input_b,0,0)
         if (RANGE(30,50) && spirit>=400) PRESS_AND_BREAK(input_c,0,0)
-        if (skill_levels[7]==0 && static_cast<int>(attack_state.collision_result)==1 && RANGE(60,95) && spirit>=200 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { secondary_command_flags=COMMAND_623_B; break; }
+        if (skill_levels[7]==0 && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && RANGE(60,95) && spirit>=200 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { secondary_command_flags=COMMAND_623_B; break; }
         if (RANGE(60,65) && spirit>=200 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,76) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(77,78) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
-        if (RANGE(79,81) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
-        if (skill_levels[5]>=1 && RANGE(82,84) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_C; break; }
+        if (RANGE(79,81) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
+        if (skill_levels[5]>=1 && RANGE(82,84) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
             case 200: input_bc=2; break;
             case 201: input_bc=2; break;
             case 202: input_bc=2; break;
             case 204:
-                if (static_cast<int>(attack_state.collision_result)==1 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { input_bc=2; break; }
+                if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { input_bc=2; break; }
             case 205: input_bc=2; break;
             case 206:
-                if (static_cast<int>(attack_state.collision_result)==1 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { input_bc=2; break; }
+                if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { input_bc=2; break; }
             case 209:
-                if (static_cast<int>(attack_state.collision_result)==1 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { input_bc=2; break; }
+                if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { input_bc=2; break; }
             case 210: input_bc=2; break;
             case 212: input_bc=2; break;
             case 214:
-                if (static_cast<int>(attack_state.collision_result)==1 && ((facing==1 && position_x>980.0) || (facing==-1 && position_x<200.0))) input_bc=2;
+                if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && ((facing==1 && position_x>980.0) || (facing==-1 && position_x<200.0))) input_bc=2;
                 break;
             }
         }
@@ -101,9 +101,9 @@ void Reimu::update_cpu_action_policy()
             switch (hand[0].record_id) {
             case 200: case 201: input_bc=2; break;
             case 209:
-                if (static_cast<int>(attack_state.collision_result)==1 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { input_bc=2; break; }
+                if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { input_bc=2; break; }
             case 214:
-                if (static_cast<int>(attack_state.collision_result)==1 && ((facing==1 && position_x>980.0) || (facing==-1 && position_x<200.0))) input_bc=2;
+                if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && ((facing==1 && position_x>980.0) || (facing==-1 && position_x<200.0))) input_bc=2;
                 break;
             }
         }
@@ -122,7 +122,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
-        if (RANGE(85,100) && hand_count>0 && hand[0].record_id==214 && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
+        if (RANGE(85,100) && hand_count>0 && hand[0].record_id==214 && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2;
         break;
     case 306:
         PREPARE();
@@ -169,7 +169,7 @@ void Reimu::update_cpu_action_policy()
             switch (hand[0].record_id) {
             case 200: input_bc=2; break;
             case 201: input_bc=2; break;
-            case 209: if (static_cast<int>(attack_state.collision_result)==1 && h<300.0f) input_bc=2; break;
+            case 209: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && h<300.0f) input_bc=2; break;
             }
         }
         break;

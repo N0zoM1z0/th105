@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -1378,11 +1379,11 @@ case 5: RESOLVE();velocity_x=-6.0;break;
     EFFECT(62,static_cast<float>(25*facing+position_x),static_cast<float>(position_y+148.0),static_cast<unsigned char>(facing),1);
     float packet[3]={-74,100,0};
     SPAWN(802,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
-    WAVE(2); ADJUST(200,45); attack_state.collision_result=1; SCALE(30); return;
+    WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30); return;
    }
    float packet[3]={-74,100,0};
    SPAWN(801,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
-   WAVE(2); ADJUST(200,45); attack_state.collision_result=1; SCALE(30);
+   WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) { ACTION(0); return; }
   if(sequence_index==2 && sequence_time>=20) BLOCK();
@@ -1412,7 +1413,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 104.0),
                 facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
             dispatch_character_wave_handle(2);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 45);
             charge_card_gauge(30);
         }
@@ -1450,7 +1451,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
             dispatch_character_wave_handle(2);
             consume_spirit(200, 45);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(30);
         }
         return;
@@ -1467,11 +1468,11 @@ case 5: RESOLVE();velocity_x=-6.0;break;
     SEQUENCE(4); EFFECT(62,static_cast<float>(25*facing+position_x),static_cast<float>(position_y+148.0),static_cast<unsigned char>(facing),1);
     float packet[3]={-74,100,0};
     SPAWN(802,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
-    WAVE(2); ADJUST(200,45); attack_state.collision_result=1; SCALE(30); return;
+    WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30); return;
    }
    float packet[3]={-74,100,0};
    SPAWN(801,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
-   WAVE(2); ADJUST(200,45); attack_state.collision_result=1; SCALE(30);
+   WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) { ACTION(9); return; }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==8) ACTION(9);
@@ -1491,11 +1492,11 @@ case 5: RESOLVE();velocity_x=-6.0;break;
     SEQUENCE(4); EFFECT(62,static_cast<float>(25*facing+position_x),static_cast<float>(position_y+148.0),static_cast<unsigned char>(facing),1);
     float packet[3]={-74,100,1};
     SPAWN(802,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
-    WAVE(2); ADJUST(200,45); attack_state.collision_result=1; SCALE(30); return;
+    WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30); return;
    }
    float packet[3]={-74,100,1};
    SPAWN(801,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
-   WAVE(2); ADJUST(200,45); attack_state.collision_result=1; SCALE(30);
+   WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) { ACTION(9); return; }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==8) ACTION(9);
@@ -1571,7 +1572,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             dispatch_character_wave_handle(2);
             consume_spirit(200, 60);
             charge_card_gauge(30);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             return;
         }
         if (!static_cast<unsigned>(sequence_time)
@@ -1616,7 +1617,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 reinterpret_cast<const unsigned *>(spawn_payload),
                 3);
             dispatch_character_wave_handle(2);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(30);
             return;
@@ -1669,7 +1670,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                     reinterpret_cast<const unsigned *>(spawn_payload),
                     3);
                 dispatch_character_wave_handle(2);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 60);
                 charge_card_gauge(30);
                 return;
@@ -1709,7 +1710,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
    if(frame_timer==0 && frame_index==6) {
     float packet[3]={45,40,0};
     SPAWN(DEPLOYABLE_DOLL,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
-    WAVE(2); ADJUST(200,60); attack_state.collision_result=1; SCALE(30); return;
+    WAVE(2); ADJUST(200,60); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30); return;
    }
    if(frame_timer==0 && frame_index==11 && static_cast<signed char>(work_flag_0)==1) {
     EFFECT(62,static_cast<float>(position_x-47*facing),static_cast<float>(position_y+185.0),static_cast<unsigned char>(facing),1); BLOCK(); return;
@@ -1731,7 +1732,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
    if(frame_timer==0 && frame_index==6) {
     float packet[3]={0,40,0};
     SPAWN(DEPLOYABLE_DOLL,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
-    WAVE(2); attack_state.collision_result=1; ADJUST(200,60); SCALE(30); return;
+    WAVE(2); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,60); SCALE(30); return;
    }
    if(frame_timer==0 && frame_index==11 && static_cast<signed char>(work_flag_0)==1) {
     EFFECT(62,static_cast<float>(position_x-47*facing),static_cast<float>(position_y+185.0),static_cast<unsigned char>(facing),1); BLOCK(); return;
@@ -1753,7 +1754,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
    if(frame_timer==0 && frame_index==5) {
     float packet[3]={80,40,0};
     SPAWN(DEPLOYABLE_DOLL,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
-    WAVE(2); attack_state.collision_result=1; ADJUST(200,60); SCALE(30); return;
+    WAVE(2); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,60); SCALE(30); return;
    }
    if(frame_timer==0 && frame_index==8 && static_cast<signed char>(work_flag_0)==1) {
     EFFECT(62,static_cast<float>(position_x-47*facing),static_cast<float>(position_y+185.0),static_cast<unsigned char>(facing),1); BLOCK(); return;
@@ -1796,7 +1797,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[0] = 20.0f;
             spawn_payload[1] = 30.0f;
             spawn_payload[2] = 0.0f;
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(810,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
@@ -1821,7 +1822,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[0] = -25.0f;
             spawn_payload[1] = 30.0f;
             spawn_payload[2] = 0.0f;
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(810,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
@@ -1846,7 +1847,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[0] = 0.0f;
             spawn_payload[1] = 25.0f;
             spawn_payload[2] = 0.0f;
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(811,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
@@ -1871,7 +1872,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[0] = -45.0f;
             spawn_payload[1] = 25.0f;
             spawn_payload[2] = 0.0f;
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(811,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
@@ -1911,7 +1912,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 spawn_payload[0] = 0.0f;
                 spawn_payload[1] = 25.0f;
                 spawn_payload[2] = 0.0f;
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 facing_value = static_cast<unsigned char>(facing);
                 spawn_owned_object_via_manager(811,
                     position_x + static_cast<float>(17 * static_cast<signed char>(facing_value)),
@@ -1957,7 +1958,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 spawn_payload[0] = 45.0f;
                 spawn_payload[1] = 25.0f;
                 spawn_payload[2] = 0.0f;
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 facing_value = static_cast<unsigned char>(facing);
                 spawn_owned_object_via_manager(811,
                     position_x + static_cast<float>(17 * static_cast<signed char>(facing_value)),
@@ -1982,7 +1983,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
    switch(skill_levels[1]) { case 0: work_short_1=3; break; case 1: case 2: work_short_1=4; break; case 3: case 4: work_short_1=5; break; }
    if(sequence_time%6==0 && work_short_0<work_short_1) {
-    attack_state.collision_result=1; SCALE(10); ++work_short_0;
+    attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++work_short_0;
     float packet[3]; packet[0]=static_cast<float>(-25*work_short_0+70); packet[1]=15; packet[2]=0;
     SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
@@ -1991,7 +1992,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==6 || sequence_index==7) && sequence_time>=0) {
    switch(skill_levels[1]) { case 0: work_short_1=5; break; case 1: case 2: work_short_1=6; break; case 3: case 4: work_short_1=7; break; }
    if(sequence_time%3==0 && work_short_0<work_short_1) {
-    attack_state.collision_result=1; ++work_short_0; SCALE(10);
+    attack_state.collision_result=th105::CollisionHitConfirm; ++work_short_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-work_short_0)*15); packet[1]=15; packet[2]=0;
     SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
@@ -2015,7 +2016,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
    switch(skill_levels[1]) { case 0: work_short_1=3; break; case 1: case 2: work_short_1=4; break; case 3: case 4: work_short_1=5; break; }
    if(sequence_time%6==0 && work_short_0<work_short_1) {
-    attack_state.collision_result=1; SCALE(10); ++work_short_0;
+    attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++work_short_0;
     float packet[3]; packet[0]=static_cast<float>(-25*work_short_0+40); packet[1]=15; packet[2]=0;
     SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
@@ -2024,7 +2025,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==6 || sequence_index==7) && sequence_time>=0) {
    switch(skill_levels[1]) { case 0: work_short_1=5; break; case 1: case 2: work_short_1=6; break; case 3: case 4: work_short_1=7; break; }
    if(sequence_time%3==0 && work_short_0<work_short_1) {
-    attack_state.collision_result=1; ++work_short_0; SCALE(10);
+    attack_state.collision_result=th105::CollisionHitConfirm; ++work_short_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-work_short_0)*15); packet[1]=15; packet[2]=0;
     SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
@@ -2048,7 +2049,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
    switch(skill_levels[1]) { case 0: work_short_1=3; break; case 1: case 2: work_short_1=4; break; case 3: case 4: work_short_1=5; break; }
    if(sequence_time%6==0 && work_short_0<work_short_1) {
-    attack_state.collision_result=1; SCALE(10); ++work_short_0;
+    attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++work_short_0;
     float packet[3]; packet[0]=static_cast<float>(-25*work_short_0+70); packet[1]=15; packet[2]=0;
     SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
@@ -2057,7 +2058,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==6 || sequence_index==7) && sequence_time>=0) {
    switch(skill_levels[1]) { case 0: work_short_1=5; break; case 1: case 2: work_short_1=6; break; case 3: case 4: work_short_1=7; break; }
    if(sequence_time%3==0 && work_short_0<work_short_1) {
-    attack_state.collision_result=1; ++work_short_0; SCALE(10);
+    attack_state.collision_result=th105::CollisionHitConfirm; ++work_short_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-work_short_0)*15); packet[1]=15; packet[2]=0;
     SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
@@ -2081,7 +2082,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
    switch(skill_levels[1]) { case 0: work_short_1=3; break; case 1: case 2: work_short_1=4; break; case 3: case 4: work_short_1=5; break; }
    if(sequence_time%6==0 && work_short_0<work_short_1) {
-    attack_state.collision_result=1; SCALE(10); ++work_short_0;
+    attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++work_short_0;
     float packet[3]; packet[0]=static_cast<float>(-25*work_short_0+40); packet[1]=15; packet[2]=0;
     SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
@@ -2090,7 +2091,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==6 || sequence_index==7) && sequence_time>=0) {
    switch(skill_levels[1]) { case 0: work_short_1=5; break; case 1: case 2: work_short_1=6; break; case 3: case 4: work_short_1=7; break; }
    if(sequence_time%3==0 && work_short_0<work_short_1) {
-    attack_state.collision_result=1; ++work_short_0; SCALE(10);
+    attack_state.collision_result=th105::CollisionHitConfirm; ++work_short_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-work_short_0)*15); packet[1]=15; packet[2]=0;
     SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
@@ -2119,7 +2120,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
      float packet[3]; packet[0]=2.0+n*2.0; packet[1]=n*2.0+21.0; packet[2]=0;
      SPAWN(816,static_cast<float>(124*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
     }
-    WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50);
+    WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
    }
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) { ACTION(0); return; }
@@ -2128,7 +2129,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
     float packet[3]; packet[0]=1.0+n*2.0; packet[1]=n*2.0+21.0; packet[2]=0;
     SPAWN(816,static_cast<float>(124*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
    }
-   WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50);
+   WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
   }
   return;
  }
@@ -2143,7 +2144,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
      float packet[3]; packet[0]=10.0+n*2.0; packet[1]=n*2.0+21.0; packet[2]=0;
      SPAWN(816,static_cast<float>(124*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
     }
-    WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50);
+    WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
    }
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) { ACTION(0); return; }
@@ -2152,7 +2153,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
     float packet[3]; packet[0]=2.0+n*2.0; packet[1]=n*2.0+21.0; packet[2]=0;
     SPAWN(816,static_cast<float>(124*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
    }
-   WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50);
+   WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
   }
   return;
  }
@@ -2161,7 +2162,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(0);
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
    float packet[3]={3,5,0}; SPAWN(817,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
-   WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50);
+   WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
   }
   return;
  }
@@ -2170,7 +2171,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(0);
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
    float packet[3]={3,5,9}; SPAWN(817,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
-   WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50);
+   WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
   }
   return;
  }
@@ -2178,7 +2179,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   RESOLVE(); if(sequence_index==2 && sequence_time>=20) { BLOCK(); return; }
   if(FRAME()) ACTION(0);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   WAVE(3); ADJUST(200,120); attack_state.collision_result=1; SCALE(50);
+   WAVE(3); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[4]={4,15,0,30};
    SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
    packet[0]=-4; packet[1]=15; packet[3]=15;
@@ -2195,7 +2196,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   RESOLVE(); if(sequence_index==2 && sequence_time>=10) { BLOCK(); return; }
   if(FRAME()) ACTION(0);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   WAVE(3); ADJUST(200,120); attack_state.collision_result=1; SCALE(50);
+   WAVE(3); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[4]={5,17,0,0};
    SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
    packet[0]=10; packet[1]=17; packet[3]=5;
@@ -2216,7 +2217,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   }
   if(FRAME()) ACTION(0);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   WAVE(3); ADJUST(200,120); attack_state.collision_result=1; SCALE(50);
+   WAVE(3); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[4]={4,15,0,30};
    SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
    packet[0]=-4; packet[1]=15; packet[3]=15;
@@ -2238,7 +2239,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   }
   if(FRAME()) ACTION(0);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   WAVE(3); ADJUST(200,120); attack_state.collision_result=1; SCALE(50);
+   WAVE(3); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[4]={5,17,0,0};
    SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
    packet[0]=10; packet[1]=17; packet[3]=5;
@@ -2325,14 +2326,14 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   RESOLVE();
   if((sequence_index==1 && sequence_time>=10) || (sequence_index==2 && sequence_time>=10)) { BLOCK(); return; }
   if(FRAME()) ACTION(0);
-  if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) { WAVE(3); ADJUST(200,120); attack_state.collision_result=1; SCALE(50); }
+  if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) { WAVE(3); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50); }
   return;
  case COMMAND_ONE_ORBIT_DOLL:
   RESOLVE();
   if(sequence_index==1 && sequence_time>12) BLOCK();
   if(sequence_index==2 && sequence_time>18) BLOCK();
   if(FRAME()) ACTION(0);
-  if(sequence_index==0 && frame_timer==0 && frame_index==6) { WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50); }
+  if(sequence_index==0 && frame_timer==0 && frame_index==6) { WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50); }
   return;
  case COMMAND_ALL_ORBIT_DOLLS:
   RESOLVE();
@@ -2340,12 +2341,12 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==1 && sequence_time>12) BLOCK();
   if(sequence_index==2 && sequence_time>33) BLOCK();
   if(FRAME()) ACTION(0);
-  if(sequence_index==0 && frame_timer==0 && frame_index==6) { WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50); }
+  if(sequence_index==0 && frame_timer==0 && frame_index==6) { WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50); }
   return;
  case SUMMON_ORBIT_DOLL:
   RESOLVE(); if(FRAME()) ACTION(0);
   if(frame_timer==0 && frame_index==8) {
-   WAVE(3); ADJUST(200,45); attack_state.collision_result=1; SCALE(50);
+   WAVE(3); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    ++doll_counters[ORBIT_DOLL_COUNT]; if(doll_counters[ORBIT_DOLL_COUNT]>=3) doll_counters[ORBIT_DOLL_COUNT]=3;
    float packet[3]; packet[0]=0; packet[1]=0; packet[2]=doll_counters[ORBIT_DOLL_COUNT];
    SPAWN(830,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,3);
@@ -2356,7 +2357,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   RESOLVE(); if(sequence_index==2 && sequence_time>=18) { BLOCK(); return; }
   if(FRAME()) ACTION(0);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   WAVE(13); ADJUST(200,120); attack_state.collision_result=1; SCALE(50);
+   WAVE(13); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[3]; short const index=doll_counters[PLACED_DOLL_COUNT];
    // Native count is four; this arm has no store to packet[3].
    if(index>0) packet[0]=-atan2_degrees(static_cast<float>(placed_doll_y[index-1]-position_y-115.0),static_cast<float>((placed_doll_x[index-1]-position_x-13*facing)*facing));
@@ -2373,7 +2374,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   RESOLVE(); if(sequence_index==2 && sequence_time>=18) { BLOCK(); return; }
   if(FRAME()) ACTION(0);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   WAVE(13); ADJUST(200,120); attack_state.collision_result=1; SCALE(50);
+   WAVE(13); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[3]; short const index=doll_counters[PLACED_DOLL_COUNT];
    // As in570, the fourth transmitted word is not assigned by this arm.
    if(index>0) packet[0]=-atan2_degrees(static_cast<float>(placed_doll_y[index-1]-position_y-115.0),static_cast<float>((placed_doll_x[index-1]-position_x-13*facing)*facing));

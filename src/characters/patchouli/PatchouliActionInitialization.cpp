@@ -1,5 +1,6 @@
 // JP1.06a51D650: complete target-reviewed action initialization.
 #include "PatchouliActionInitialization.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 #include "characters/RosterFighters.hpp"
@@ -179,7 +180,7 @@ void Patchouli::finalize_action()
         return;
 
     case 412:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -222,7 +223,7 @@ void Patchouli::finalize_action()
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         landing_slide = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 505:
@@ -232,7 +233,7 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         landing_slide = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 520:
@@ -241,7 +242,7 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         landing_slide = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 525:
@@ -313,7 +314,7 @@ void Patchouli::finalize_action()
     case 580:
     case 581:
         attack_state.skill_index = 4;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_float_2 = 0;
@@ -371,13 +372,13 @@ void Patchouli::finalize_action()
         return;
 
     case 610:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case 612:
     case 615:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -396,7 +397,7 @@ void Patchouli::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_4 = hand[0].record_id;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         const int card = work_short_4;
         switch (card) {

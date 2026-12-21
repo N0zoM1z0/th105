@@ -1,4 +1,5 @@
 #include "Collision.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 namespace th105 {
 
@@ -10,7 +11,7 @@ void CBattleManagerBase::apply_guard_crush(
     fighter->crush_spirit_orbs(1);
     reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);
 
-    candidate->attack_state.collision_result = 2;
+    candidate->attack_state.collision_result = CollisionGuardContact;
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
     candidate->attack_state.hit_stop = frame->source_guard_hitstop;
     candidate->attack_state.credited_fighter->combo_modifiers |= ComboGuardCrush;

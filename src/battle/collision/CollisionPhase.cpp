@@ -1,4 +1,5 @@
 #include "Collision.hpp"
+#include "CollisionResults.hpp"
 #include "characters/CharacterObject.hpp"
 #include "characters/CharacterObjectManager.hpp"
 
@@ -32,7 +33,9 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
                 if (((*it)->attack_state.collision_frame->state_flags & PatCopyAttackBoxesToHurtBoxes)!=0)
                     ++hurt_box_count;
             }
-            if (attack_box_count!=0 && (*it)->attack_state.collision_result==0 && (*it)->attack_state.remaining_hits>0) {
+            if (attack_box_count != 0 &&
+                (*it)->attack_state.collision_result == CollisionNone &&
+                (*it)->attack_state.remaining_hits > 0) {
                 prepare_collision_geometry_from_frame(*it);
                 fighter_hit_candidates[credited_side].push_back(*it);
                 if (hurt_box_count != 0)
@@ -46,7 +49,9 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
         }
     }
     for (slot=0;slot<2;++slot) {
-        if (fighters[slot]->attack_state.attack_box_count!=0 && fighters[slot]->attack_state.collision_result==0 && fighters[slot]->attack_state.remaining_hits>0) {
+        if (fighters[slot]->attack_state.attack_box_count != 0 &&
+            fighters[slot]->attack_state.collision_result == CollisionNone &&
+            fighters[slot]->attack_state.remaining_hits > 0) {
             fighter_hit_candidates[slot].push_back(fighters[slot]);
             object_hit_candidates[slot].push_back(fighters[slot]);
         }

@@ -1,5 +1,6 @@
 // JP1.06a64A0A0: complete target-reviewed action initializer.
 #include <cmath>
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -244,7 +245,7 @@ void Tenshi::finalize_action()
         acceleration_y = 0.55f;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 505:
@@ -253,7 +254,7 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 0;
         landing_slide = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 520:
@@ -263,7 +264,7 @@ void Tenshi::finalize_action()
         landing_slide = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 99;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case SUMMON_SKILL_ORBITERS:
@@ -274,12 +275,12 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 0;
         landing_slide = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 540:
         attack_state.skill_index = 2;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -291,7 +292,7 @@ void Tenshi::finalize_action()
     case 542:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 0;
         return;
 
@@ -300,7 +301,7 @@ void Tenshi::finalize_action()
     case 547:
     case 548: {
         attack_state.skill_index = 6;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         if (current_action == 547 || current_action == 548) {
@@ -334,7 +335,7 @@ void Tenshi::finalize_action()
         return;
 
     case 599:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -413,7 +414,7 @@ void Tenshi::finalize_action()
 
     case 740:
     case 741:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_float_0 = 0;
         work_short_0 = 0;

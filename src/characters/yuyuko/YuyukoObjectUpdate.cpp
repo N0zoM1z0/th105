@@ -1281,7 +1281,7 @@ void YuyukoObject::update_slot_28()
                 SPAWN(852, 1, p240);
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result == 1 || attack_state.collision_result == 7) {
+            if (attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
                 position_x = attack_state.opponent->position_x;
                 position_y = attack_state.opponent->position_y+100.0;
                 color_alpha = 0;
@@ -1504,7 +1504,7 @@ void YuyukoObject::update_slot_28()
                 SPAWN(855, 1, p396);
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result == 1 || attack_state.collision_result == 7) {
+            if (attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
                 position_x = attack_state.opponent->position_x;
                 position_y = attack_state.opponent->position_y+100.0;
                 color_alpha = 0;

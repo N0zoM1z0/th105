@@ -37,7 +37,7 @@ void Alice::update_cpu_action_policy()
     if (attack_state.opponent->attack_state.health<=0) return;
 // Action-stage windows and sequence choices are specific to this target root.
 #define PREPARE200() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(200))
-#define PREPARE_TIMER() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && control_word_0==0) { control_word_0=static_cast<short>(selector_random_roll(100)); control_phase=static_cast<short>(selector_random_roll(30)); control_step=0; } if (static_cast<int>(attack_state.collision_result)==1) ++control_step; if (control_step<control_phase) break
+#define PREPARE_TIMER() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && control_word_0==0) { control_word_0=static_cast<short>(selector_random_roll(100)); control_phase=static_cast<short>(selector_random_roll(30)); control_step=0; } if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) ++control_step; if (control_step<control_phase) break
 #define ALICE_SEQUENCE_SWITCH() switch (hand[0].record_id) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: if (h<540.0f) input_bc=2; break; case 205: input_bc=2; break; case 206: if (h>320.0f) input_bc=2; break; }
     switch (current_action) {
     case 200:
@@ -74,10 +74,10 @@ void Alice::update_cpu_action_policy()
         if (RANGE(0,5) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(5,10) && spirit>=400) { secondary_command_flags=COMMAND_236_C; break; }
         if (RANGE(10,15) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
-        if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
-        if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_C; break; }
+        if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 200: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: input_bc=2; break; case 205: input_bc=2; break; }
+            switch (hand[0].record_id) { case 200: if (static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: input_bc=2; break; case 205: input_bc=2; break; }
         }
         break;
     case 303:
@@ -97,10 +97,10 @@ void Alice::update_cpu_action_policy()
         if (RANGE(0,5) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(5,10) && spirit>=400) { secondary_command_flags=COMMAND_236_C; break; }
         if (RANGE(10,15) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
-        if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
-        if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_C; break; }
+        if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 200: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 203: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 201: input_bc=2; break; case 204: input_bc=2; break; }
+            switch (hand[0].record_id) { case 200: if (static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) input_bc=2; break; case 203: if (static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) input_bc=2; break; case 201: input_bc=2; break; case 204: input_bc=2; break; }
         }
         break;
     case 305:
@@ -110,7 +110,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(85,90) && spirit>=400) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(90,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 201: input_bc=2; break; case 204: input_bc=2; break; case 202: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break; case 205: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break; }
+            switch (hand[0].record_id) { case 201: input_bc=2; break; case 204: input_bc=2; break; case 202: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2; break; case 205: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2; break; }
         }
         break;
     case 306:

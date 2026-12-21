@@ -7937,3 +7937,32 @@ Alice objects 825 and 810 fell from zero to -800 health. The
 Reimu–Marisa replay agreed on 1,296 common frames and showed result
 6 and projectile graze-counter increments on Reimu objects 801 and
 810. See `build/semantic/graze-object-damage-*`.
+
+### Hit-confirm state can come from an action script or from collision
+
+`resolve_general_attack_hit` (`0x0046BF80`) writes result 1 when the
+defender's reaction meter reaches 100. It clears the meter and exchange
+hold before selecting the usual hit reaction. Result 7 means the hit
+stayed below that threshold: the meter survives, the exchange hold is
+set to 20 frames, and the defender normally keeps its facing and
+current action. Both paths still deal damage, spend a hit and update
+hit stop and combo credit. A lethal result 7 can still turn the defender
+and request a defeat action. Result 2 records guard contact in matched,
+wrong-stance, forced-without-reaction and guard-crush paths; it does not
+by itself distinguish those reactions.
+
+Result 1 is also a hit-confirm token that a move can set on its own.
+Reimu's action 400 writes it while spawning object 800, before any
+fighter collision. Practice runs of both images reached result 1 at
+sequence 2, frame 1 with both fighters still at 10,000 HP and no combo
+credit. The enum names the code, rather than implying every consumer
+observed a physical hit. Zero means no recorded result; boolean tests
+and direct clears still use the field's zero value.
+
+The 49 scoped units matched 50 functions, including the guard switch
+and the affected roster switches and relocations. The scoped native
+relink retained all 6,796 normalized bodies. Differential emulation
+checked six hit cases, including the 99/100 boundary, PAT resistance,
+and a lethal hit below threshold. Four complete guard routes reached
+the same result 2 while retaining their different actions, spirit and
+presentation effects. See `build/semantic/fighter-contact-result-*`.

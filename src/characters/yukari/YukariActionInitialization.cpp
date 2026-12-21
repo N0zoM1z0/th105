@@ -1,5 +1,6 @@
 // JP1.06a58A4F0: complete target-reviewed action initialization.
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -325,7 +326,7 @@ void Yukari::finalize_action()
     case 502:
     case 503:
         attack_state.skill_index = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
@@ -333,7 +334,7 @@ void Yukari::finalize_action()
     case 505:
     case 506:
         attack_state.skill_index = 4;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_1 = 0;
@@ -344,7 +345,7 @@ void Yukari::finalize_action()
     case 510:
     case 511:
         attack_state.skill_index = 8;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_1 = 0;
@@ -377,7 +378,7 @@ void Yukari::finalize_action()
         attack_state.skill_index = 5;
         work_short_0 = 0;
         attack_state.remaining_hits = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
@@ -388,7 +389,7 @@ void Yukari::finalize_action()
     case OPEN_AIR_RELEASE_GAP:
         attack_state.skill_index = 2;
         zero_velocity_acceleration();
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         landing_slide = 0;
         return;
 
@@ -397,7 +398,7 @@ void Yukari::finalize_action()
         attack_state.skill_index = 6;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         landing_slide = 0;
         return;
 
@@ -405,7 +406,7 @@ void Yukari::finalize_action()
     case CAST_AIR_PAIRED_ORB_C:
         attack_state.skill_index = 6;
         zero_velocity_acceleration();
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         landing_slide = 0;
         return;
 
@@ -453,7 +454,7 @@ void Yukari::finalize_action()
     case 601:
     case 602:
     case 603:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -461,7 +462,7 @@ void Yukari::finalize_action()
     case 605:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -495,7 +496,7 @@ void Yukari::finalize_action()
     case 701:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         acceleration_y = 0.25f;
         return;
@@ -504,7 +505,7 @@ void Yukari::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 

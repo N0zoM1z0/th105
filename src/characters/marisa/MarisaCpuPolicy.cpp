@@ -59,7 +59,7 @@ void Marisa::update_cpu_action_policy()
         break;
     case 302:
         PREPARE();
-        if (RANGE(0,25) && skill_levels[5]==0 && static_cast<int>(attack_state.collision_result)!=1 && spirit>=200 && h<200.0) { secondary_command_flags=COMMAND_623_B; break; }
+        if (RANGE(0,25) && skill_levels[5]==0 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm && spirit>=200 && h<200.0) { secondary_command_flags=COMMAND_623_B; break; }
         if (RANGE(25,50) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(50,75) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(75,85) && spirit>=400) { secondary_command_flags=COMMAND_2N2_B; break; }
@@ -73,7 +73,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(35,60)) { input_horizontal=facing; input_a=2; input_vertical=1; break; }
         if (RANGE(65,75) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
         if (RANGE(75,95) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==205 && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==205 && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { input_bc=2; break; }
         break;
     case 304:
         PREPARE();
@@ -88,7 +88,7 @@ void Marisa::update_cpu_action_policy()
         break;
     case 305:
         PREPARE();
-        if (static_cast<int>(attack_state.collision_result)==1 && h<90.0f && RANGE(30,65) && spirit>=400) { secondary_command_flags=COMMAND_623_C; break; }
+        if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && h<90.0f && RANGE(30,65) && spirit>=400) { secondary_command_flags=COMMAND_623_C; break; }
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(85,100) && hand_count>0) {
@@ -102,7 +102,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(30,40) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(40,45) && spirit>=300) PRESS_AND_BREAK(input_c,0,AIM(50))
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==205 && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==205 && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { input_bc=2; break; }
         break;
     case 307:
         PREPARE();
@@ -110,7 +110,7 @@ void Marisa::update_cpu_action_policy()
         if (RANGE(15,40) && spirit>=400) PRESS_AND_BREAK(input_c,facing,0)
         if (RANGE(40,50) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(50,65) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==205 && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==205 && static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { input_bc=2; break; }
         break;
     case 308:
         PREPARE();
@@ -133,7 +133,7 @@ void Marisa::update_cpu_action_policy()
     case 322:
         PREPARE();
         if (RANGE(50,75) && spirit>=600) { secondary_command_flags=COMMAND_236_B; break; }
-        if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
+        if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) { case 200: input_bc=2; break; case 202: input_bc=2; break; case 205: input_bc=2; break; case 206: input_bc=2; break; case 208: input_bc=2; break; case 211: input_bc=2; break; }
         }

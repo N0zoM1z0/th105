@@ -1,5 +1,6 @@
 // JP 1.06a Reimu action initializer at 0x491C40.
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -164,7 +165,7 @@ void Reimu::finalize_action()
   attack_state.skill_index=2;zero_velocity_acceleration();attack_state.remaining_hits=99;work_short_2=work_short_0=0;
   landing_slide=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case 545:case 546:
-  attack_state.skill_index=6;zero_velocity_acceleration();attack_state.remaining_hits=1;attack_state.collision_result=1;landing_slide=0;orb_charge_locked=1;return;
+  attack_state.skill_index=6;zero_velocity_acceleration();attack_state.remaining_hits=1;attack_state.collision_result=th105::CollisionHitConfirm;landing_slide=0;orb_charge_locked=1;return;
  case 550:case 551:
   attack_state.skill_index=10;zero_velocity_acceleration();attack_state.remaining_hits=0;attack_state.collision_result=0;landing_slide=0;orb_charge_locked=1;return;
  case 560:case 561:
@@ -174,16 +175,16 @@ void Reimu::finalize_action()
   velocity_y=velocity_x=0;work_short_1=work_short_0=0;acceleration_y=0;landing_slide=0;attack_state.collision_result=0;
   orb_charge_locked=0;attack_state.skill_index=7;attack_state.remaining_hits=1;work_flag_0=1;return;
  case 600:case 601:case 602:case 604:case 605:case 606:
-  work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();orb_charge_locked=1;return;
+  work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();orb_charge_locked=1;return;
  case 608:case 658:
-  work_short_1=work_short_0=work_short_2=0;attack_state.collision_result=1;zero_velocity_acceleration();orb_charge_locked=1;return;
+  work_short_1=work_short_0=work_short_2=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();orb_charge_locked=1;return;
  case 609:
-  work_short_4=work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();
+  work_short_4=work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
   dispatch_indexed_sequence_window(0,2,60);advance_secondary_event_effect_cycle();pending_time_stop=40;dispatch_indexed_event_member(23);
   emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
   orb_charge_locked=1;return;
  case 610:
-  work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();
+  work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
   dispatch_indexed_sequence_window(0,4,60);advance_secondary_event_effect_cycle();pending_time_stop=40;dispatch_indexed_event_member(23);
   emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
   orb_charge_locked=1;return;
@@ -196,9 +197,9 @@ void Reimu::finalize_action()
  case BEGIN_SEVEN_ORB_SPELL:
   zero_velocity_acceleration();work_float_0=0;orb_charges=orb_charge_ticks=0;landing_slide=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case 650:case 651:
-  work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();orb_charge_locked=1;acceleration_y=0.25f;return;
+  work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();orb_charge_locked=1;acceleration_y=0.25f;return;
  case RELEASE_SEVEN_ORB_SPELL:
-  work_short_2=0;work_float_0=0;work_short_1=work_short_0=0;attack_state.collision_result=1;zero_velocity_acceleration();orb_charge_locked=1;return;
+  work_short_2=0;work_float_0=0;work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();orb_charge_locked=1;return;
  case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
   attack_state.remaining_hits=1;attack_state.collision_result=0;zero_velocity_acceleration();dispatch_indexed_sequence_window(0,1,60);orb_charge_locked=0;return;
  case FIGHTER_USE_GUARD_REVERSAL_CARD:

@@ -1,5 +1,6 @@
 // JP1.06a617000: complete action initializer, independently reviewed.
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -310,7 +311,7 @@ void Aya::finalize_action()
     case 533:
         attack_state.skill_index = 9;
         zero_velocity_acceleration();
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         landing_slide = 0;
         return;
 
@@ -387,7 +388,7 @@ void Aya::finalize_action()
     case 661:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 

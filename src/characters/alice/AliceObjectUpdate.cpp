@@ -963,7 +963,7 @@ case 858: {
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==11) {select_sequence(0);return;}
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==13) {select_sequence(0);return;}
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==15) {select_sequence(0);return;}
-    if(sequence_index==2) {if(frame_index>=2 && frame_index<=6) {if(frame_timer!=0) return;attack_state.remaining_hits=1;if(attack_state.collision_result!=0) work_short_0=1;attack_state.collision_result=0;}if(frame_timer==0 && frame_index==8 && work_short_0>0) attack_state.collision_result=1;}return;
+    if(sequence_index==2) {if(frame_index>=2 && frame_index<=6) {if(frame_timer!=0) return;attack_state.remaining_hits=1;if(attack_state.collision_result!=0) work_short_0=1;attack_state.collision_result=0;}if(frame_timer==0 && frame_index==8 && work_short_0>0) attack_state.collision_result=th105::CollisionHitConfirm;}return;
 }
 
 }

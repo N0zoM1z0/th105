@@ -1,5 +1,6 @@
 // JP1.06a4B89C0: complete target-reviewed action initializer.
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -253,7 +254,7 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
         acceleration_y = 0.55f;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 505:
@@ -263,7 +264,7 @@ void Marisa::finalize_action()
         landing_slide = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 510:
@@ -428,7 +429,7 @@ void Marisa::finalize_action()
         return;
 
     case 599:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -445,7 +446,7 @@ void Marisa::finalize_action()
     case 658:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -453,7 +454,7 @@ void Marisa::finalize_action()
         float payload[3];
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) == 0) {
             payload[0] = 0;
@@ -489,7 +490,7 @@ void Marisa::finalize_action()
 
     case 612:
     case SUMMON_ORBITERS:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_4 = 0;
         work_short_3 = 0;

@@ -1,5 +1,6 @@
 // JP1.06a 0x477830, exact.
 #include "battle/spell/SpellRuntime.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <deque>
 #include "characters/CharacterEx.hpp"
@@ -441,7 +442,7 @@ void CharacterEx::initialize_common_action_entry()
         work_short_1 = 0;
         if (hand_count>0) {
             work_short_4 = hand[0].record_id;
-            attack_state.collision_result = 1;
+            attack_state.collision_result = CollisionHitConfirm;
             zero_velocity_acceleration();
             switch (work_short_4) {
             case 100:
@@ -613,7 +614,7 @@ void CharacterEx::initialize_common_action_entry()
     case FIGHTER_USE_WEATHER_CARD:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -621,7 +622,7 @@ void CharacterEx::initialize_common_action_entry()
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
@@ -630,7 +631,7 @@ void CharacterEx::initialize_common_action_entry()
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
@@ -639,7 +640,7 @@ void CharacterEx::initialize_common_action_entry()
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
@@ -664,7 +665,7 @@ void CharacterEx::initialize_common_action_entry()
     case 700:
         zero_velocity_acceleration();
         acceleration_y = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case 701:

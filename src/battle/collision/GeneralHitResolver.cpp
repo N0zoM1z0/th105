@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/SharedBattleRuntime.hpp"
 #include "battle/GameMode.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
@@ -51,7 +52,7 @@ threshold_done:
     int selected_action = -1;
     signed char action_bias = frame->action_offset;
     if (fighter->hit_reaction_points >= HitReactionThreshold) {
-        candidate->attack_state.collision_result = 1;
+        candidate->attack_state.collision_result = CollisionHitConfirm;
         fighter->hit_reaction_points = 0;
         fighter->limit += frame->hit_limit_gain;
         fighter->hit_exchange_hold_frames = 0;
@@ -109,7 +110,7 @@ threshold_done:
             } else selected_action = 0x46;
         }
     } else {
-        candidate->attack_state.collision_result = 7;
+        candidate->attack_state.collision_result = CollisionHitBelowReactionThreshold;
         fighter->limit += frame->hit_limit_gain;
         candidate->attack_state.credited_fighter->combo_limit = fighter->limit;
         fighter->hit_exchange_hold_frames = 0x14;
@@ -186,7 +187,7 @@ action_decided:
         }
     }
 
-    if (candidate->attack_state.collision_result != 7 || fighter->attack_state.health <= 0) {
+    if (candidate->attack_state.collision_result != CollisionHitBelowReactionThreshold || fighter->attack_state.health <= 0) {
         update_fighter_facing_from_other_x(fighter);
     }
     if (static_cast<short>(selected_action) >= 0) {

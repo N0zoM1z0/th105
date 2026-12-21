@@ -16,8 +16,8 @@ namespace th105 {
 #define RETIRE() {--active;return;}
 #define FRAME_EXIT() {if(advance_frame_and_dispatch())--active;return;}
 #define OUTSIDE(xh,xl,yh,yl) (position_x>xh || position_x<xl || position_y>yh || position_y<yl)
-#define CONTACT2468 (attack_state.collision_result==2 || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionGrazed || attack_state.collision_result==th105::CollisionClashResisted)
-#define CONTACT24768 (attack_state.collision_result==2 || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==7 || attack_state.collision_result==th105::CollisionGrazed || attack_state.collision_result==th105::CollisionClashResisted)
+#define CONTACT2468 (attack_state.collision_result==th105::CollisionGuardContact || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionGrazed || attack_state.collision_result==th105::CollisionClashResisted)
+#define CONTACT24768 (attack_state.collision_result==th105::CollisionGuardContact || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionHitBelowReactionThreshold || attack_state.collision_result==th105::CollisionGrazed || attack_state.collision_result==th105::CollisionClashResisted)
 #define WORDS(a) reinterpret_cast<const unsigned *>(a)
 #define SPAWN(a,l,c) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(WORDS(payload)),c)
 #define PARENTED(a,l,c) spawn_parented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(WORDS(payload)),c)
@@ -89,7 +89,7 @@ void SakuyaObject::update_slot_28()
    if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,2))RETIRE();
    if(frame_index==0)MOVE();else velocity_y-=0.5;
    spawn_params[1]+=0.5;
-   if(frame_index<2 && (attack_state.collision_result==th105::CollisionGrazed || attack_state.collision_result==2 || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionClashResisted)) {
+   if(frame_index<2 && (attack_state.collision_result==th105::CollisionGrazed || attack_state.collision_result==th105::CollisionGuardContact || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionClashResisted)) {
     owner_character->dispatch_character_wave_handle(3);set_sequence_frame(2);
     const double scale = 0.5-random_float(30)*D(0.01f);
     velocity_x=-velocity_x*scale;velocity_y=static_cast<float>(random_float(30)*D(0.1f))+5.0;
@@ -108,7 +108,7 @@ void SakuyaObject::update_slot_28()
   if(sequence_index>=4 && sequence_index<=6) {
    if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,4))RETIRE();
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,5,2,2);
-   if(frame_index<2 && (attack_state.collision_result==2 || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionClashResisted)) {
+   if(frame_index<2 && (attack_state.collision_result==th105::CollisionGuardContact || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionClashResisted)) {
     owner_character->dispatch_character_wave_handle(3);set_sequence_frame(2);release_secondary_animation_renderer();
     velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.1f))+5.0;
    }
@@ -414,7 +414,7 @@ void SakuyaObject::update_slot_28()
  case 812:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==0)replace_secondary_animation(994,6.0f,30,2,2);
-  if(sequence_index==0){if(frame_index==0){if(emit_repeated_effects_for_owner_state(0,2,2))RETIRE();MOVE();count_projectile_graze(10);if(attack_state.collision_result==2 || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==7 || attack_state.collision_result==th105::CollisionClashResisted){release_secondary_animation_renderer();next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x*0.25;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}}
+  if(sequence_index==0){if(frame_index==0){if(emit_repeated_effects_for_owner_state(0,2,2))RETIRE();MOVE();count_projectile_graze(10);if(attack_state.collision_result==th105::CollisionGuardContact || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionHitBelowReactionThreshold || attack_state.collision_result==th105::CollisionClashResisted){release_secondary_animation_renderer();next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x*0.25;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}}
    else{velocity_y-=D(0.35f);rotation_z-=30.0;if (color_alpha <= 10) RETIRE();color_alpha-=10;}}
   if(sequence_index==1){if(!parent_object)RETIRE();facing=parent_object->facing;position_x=parent_object->position_x;position_y=parent_object->position_y;rotation_z=parent_object->rotation_z;if(parent_object->frame_index>0)RETIRE();}
   STEP();if(OUTSIDE(1680.0,-400.0,1000.0,-160.0f))RETIRE();
@@ -798,11 +798,11 @@ void SakuyaObject::update_slot_28()
  case 857:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   if(sequence_index==0){if(frame_index==0)MOVE();else velocity_y-=0.5;spawn_params[1]+=0.5;
-   if(frame_index<2 && (attack_state.collision_result==th105::CollisionGrazed || attack_state.collision_result==2 || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==7)){set_sequence_frame(2);velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.1f))+5.0;}
+   if(frame_index<2 && (attack_state.collision_result==th105::CollisionGrazed || attack_state.collision_result==th105::CollisionGuardContact || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionHitBelowReactionThreshold)){set_sequence_frame(2);velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.1f))+5.0;}
    if(frame_index==2){rotation_z-=30.0;velocity_y-=0.5;if(color_alpha <= 10)RETIRE();color_alpha-=10;}
   }
   if(sequence_index==1){if(frame_index==0)MOVE();else velocity_y-=0.5;spawn_params[1]+=0.5;
-   if(frame_index<2){count_projectile_graze(0);if(attack_state.collision_result==2 || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==7){set_sequence_frame(2);velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.1f))+5.0;}}
+   if(frame_index<2){count_projectile_graze(0);if(attack_state.collision_result==th105::CollisionGuardContact || attack_state.collision_result==th105::CollisionClashInterrupted || attack_state.collision_result==th105::CollisionHitBelowReactionThreshold){set_sequence_frame(2);velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.1f))+5.0;}}
    if(frame_index==2){rotation_z-=30.0;velocity_y-=0.5;if(color_alpha <= 10)RETIRE();color_alpha-=10;}
   }
   if(sequence_index==2 || sequence_index==3){if(!parent_object)RETIRE();facing=parent_object->facing;if(parent_object->frame_index!=0)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;facing=parent_object->facing;}

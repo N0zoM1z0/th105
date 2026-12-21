@@ -1,5 +1,6 @@
 // JP1.06a Suika primary action initialization 0x5AD4A0; exact callable and complete 3171-byte payload.
 #include "SuikaActionInitialization.hpp"
+#include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -251,7 +252,7 @@ void Suika::finalize_action()
         landing_slide = 0;
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 520:
@@ -282,7 +283,7 @@ void Suika::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         landing_slide = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 540:
@@ -316,7 +317,7 @@ void Suika::finalize_action()
     case 560:
     case 561:
         attack_state.skill_index = 3;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
@@ -324,7 +325,7 @@ void Suika::finalize_action()
     case 565:
     case 566:
         attack_state.skill_index = 7;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_1 = 0;
@@ -345,7 +346,7 @@ void Suika::finalize_action()
         return;
 
     case 599:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -355,7 +356,7 @@ void Suika::finalize_action()
 
     case 600:
     case 650:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;
@@ -416,13 +417,13 @@ void Suika::finalize_action()
     case 611:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case 612:
     case 615:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_4 = 0;
         work_short_3 = 0;

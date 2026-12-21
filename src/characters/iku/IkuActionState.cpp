@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -216,10 +217,10 @@ __forceinline void Iku::start_object818_emission(bool second_variant)
         // 566/568 publish +180 before the scaled-counter helper; 565/567
         // publish it afterwards. Preserve the observed call/store ordering.
         if (second_variant)
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
         charge_card_gauge(50);
         if (!second_variant)
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(18);
     }
 
@@ -285,7 +286,7 @@ __forceinline void Iku::emit_813_aimed(int variant)
         charge_card_gauge(50);
         float payload[3] = {variant == 1 ? -45.0f : variant == 2 ? 45.0f : 0.0f, 17.5f, 0.0f};
         emit_upper_object(813, payload);
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(14);
         consume_spirit(200, 120);
     }
@@ -294,7 +295,7 @@ __forceinline void Iku::emit_823(bool second, bool wave_first)
 {
         float payload[3] = {second ? -2.0f : 2.0f, 0.0f, 2.0f};
         emit_upper_object(823, payload);
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         // Only airborne573 publishes the wave before the scaled counter.
         if (wave_first) dispatch_character_wave_handle(22);
         charge_card_gauge(50);
@@ -1488,14 +1489,14 @@ void Iku::update_slot_28()
             if (middle_frame(7)) {
                 dispatch_character_wave_handle(0);
                 middle_cost(45, 30);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 middle_fan800(60, 132.0, 40.0, 20, 100);
             }
         }
         if (sequence_index == 1) {
             if (middle_frame(4)) {
                 middle_cost(45, 50);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
                 middle_fan800(60, 132.0, 60.0, 15, 135);
             }
@@ -1515,7 +1516,7 @@ void Iku::update_slot_28()
             }
             if (middle_frame(7)) {
                 middle_cost(45, 30);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
                 middle_fan800(60, 132.0, 40.0, 20, 100);
             }
@@ -1523,7 +1524,7 @@ void Iku::update_slot_28()
         if (sequence_index == 1) {
             if (middle_frame(4)) {
                 middle_cost(45, 50);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
                 middle_fan800(60, 132.0, 60.0, 15, 135);
             }
@@ -1543,7 +1544,7 @@ void Iku::update_slot_28()
             }
             if (middle_frame(7)) {
                 middle_cost(45, 30);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
                 middle_fan800(55, 85.0, 12.0, 12, 36);
             }
@@ -1551,7 +1552,7 @@ void Iku::update_slot_28()
         if (sequence_index == 1) {
             if (middle_frame(4)) {
                 middle_cost(45, 50);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
                 middle_fan800(55, 85.0, 10.0, 10, 50);
             }
@@ -1578,7 +1579,7 @@ void Iku::update_slot_28()
             }
             if (middle_frame(7)) {
                 middle_cost(45, 30);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
                 middle_fan800(52, 150.0, 40.0, 20, 100);
             }
@@ -1587,7 +1588,7 @@ void Iku::update_slot_28()
         if (sequence_index == 1) {
             if (middle_frame(4)) {
                 middle_cost(45, 50);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
                 middle_fan800(52, 150.0, 60.0, 15, 135);
             }
@@ -1616,7 +1617,7 @@ void Iku::update_slot_28()
             if (middle_frame(7)) {
                 dispatch_character_wave_handle(0);
                 middle_cost(45, 30);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 middle_fan800(52, 150.0, 40.0, 20, 100);
             }
             if (frame_timer == 0) { if (frame_index == 14) acceleration_y = 0.5f; }
@@ -1625,7 +1626,7 @@ void Iku::update_slot_28()
             if (middle_frame(4)) {
                 dispatch_character_wave_handle(0);
                 middle_cost(45, 50);
-                attack_state.collision_result = 1;
+                attack_state.collision_result = th105::CollisionHitConfirm;
                 middle_fan800(52, 150.0, 60.0, 15, 135);
             }
             if (middle_frame(11)) acceleration_y = 0.5f;
@@ -1681,7 +1682,7 @@ void Iku::update_slot_28()
                         next_sequence_block();
                     }
                     if (middle_frame(6)) {
-                        attack_state.collision_result = 1;
+                        attack_state.collision_result = th105::CollisionHitConfirm;
                         middle_cost(60, 50);
 
                         dispatch_character_wave_handle(1);
@@ -1695,7 +1696,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {(0.0f), 22.5f, 0.0f};
                         spawn_middle(801, (130),
@@ -1725,7 +1726,7 @@ void Iku::update_slot_28()
                         next_sequence_block();
                     }
                     if (middle_frame(6)) {
-                        attack_state.collision_result = 1;
+                        attack_state.collision_result = th105::CollisionHitConfirm;
                         middle_cost(60, 50);
 
                         dispatch_character_wave_handle(1);
@@ -1735,7 +1736,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     middle_scatter801(true);
                 }
             }
@@ -1756,7 +1757,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) {
             if (middle_frame(2)) { velocity_x = 6.0f; velocity_y = 6.0f; acceleration_y = 0.2f; }
             if (middle_frame(9)) {
-                middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(16);
+                middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(16);
                 float payload[3] = {-20.0f, 13.0f, 0.0f}; spawn_middle(802, 75, 168.0, payload);
                 middle_ring(802, 0, 15.0f, true, payload);
             }
@@ -1789,7 +1790,7 @@ void Iku::update_slot_28()
                 }
                 if (middle_frame(6)) {
                         middle_cost(60, 50);
-                        attack_state.collision_result = 1;
+                        attack_state.collision_result = th105::CollisionHitConfirm;
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {0.0f, 15.0f, 0.0f};
@@ -1800,7 +1801,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {(0.0f), 22.5f, 0.0f};
                         spawn_middle(801, (130),
@@ -1837,7 +1838,7 @@ void Iku::update_slot_28()
                     next_sequence_block();
                 }
                 if (middle_frame(6)) {
-                        attack_state.collision_result = 1;
+                        attack_state.collision_result = th105::CollisionHitConfirm;
                         middle_cost(60, 50);
 
                         dispatch_character_wave_handle(1);
@@ -1847,7 +1848,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     middle_scatter801(true);
                 }
                 if (middle_frame(5)) acceleration_y = 0.5f;
@@ -1879,7 +1880,7 @@ void Iku::update_slot_28()
                 }
                 if (middle_frame(4)) {
                         middle_cost(60, 50);
-                        attack_state.collision_result = 1;
+                        attack_state.collision_result = th105::CollisionHitConfirm;
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {30.0f, 15.0f, 5.0f};
@@ -1890,7 +1891,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {30.0f, 15.0f, 5.0f};
                         spawn_middle(801, 62, 114.0, payload);
@@ -1927,7 +1928,7 @@ void Iku::update_slot_28()
                 }
                 if (middle_frame(4)) {
                         middle_cost(60, 50);
-                        attack_state.collision_result = 1;
+                        attack_state.collision_result = th105::CollisionHitConfirm;
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {50.0f, 15.0f, 5.0f};
@@ -1938,7 +1939,7 @@ void Iku::update_slot_28()
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
-                    middle_cost(60, 50); attack_state.collision_result = 1; dispatch_character_wave_handle(1);
+                    middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {50.0f, 15.0f, 5.0f};
                         spawn_middle(801, 46, 106.0, payload);
@@ -2109,7 +2110,7 @@ void Iku::update_slot_28()
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
             float payload[3] = {0.0f, 10.0f, 0.0f}; spawn_middle(816, 90, 105.0, payload);
-            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); attack_state.collision_result = 1;
+            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
     }
@@ -2118,7 +2119,7 @@ void Iku::update_slot_28()
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
             float payload[3] = {0.0f, 10.0f, 6.0f}; spawn_middle(816, 90, 105.0, payload);
-            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); attack_state.collision_result = 1;
+            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
     }
@@ -2136,7 +2137,7 @@ void Iku::update_slot_28()
                     facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (middle_frame(12)) {
-                attack_state.collision_result = 1; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
+                attack_state.collision_result = th105::CollisionHitConfirm; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
                 payload[2] = 3.0f;
                 spawn_owned_object_via_manager(812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
                 dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
@@ -2168,7 +2169,7 @@ void Iku::update_slot_28()
                     facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (middle_frame(12)) {
-                attack_state.collision_result = 1; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
+                attack_state.collision_result = th105::CollisionHitConfirm; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
                 payload[2] = 3.0f;
                 spawn_owned_object_via_manager(812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
                 dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
@@ -2191,7 +2192,7 @@ void Iku::update_slot_28()
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 6; advance_or_action(0);
         if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0 && middle_frame(12)) {
-            charge_card_gauge(50); consume_spirit(200, 120); attack_state.collision_result = 1;
+            charge_card_gauge(50); consume_spirit(200, 120); attack_state.collision_result = th105::CollisionHitConfirm;
             float payload[3] = {0.0f, 0.0f, 0.0f}; spawn_middle(817, 0, 320.0, payload);
             payload[2] = 5.0f; spawn_middle(817, 0, 320.0, payload); dispatch_character_wave_handle(17);
         }
@@ -2202,7 +2203,7 @@ void Iku::update_slot_28()
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 6; advance_or_action(0);
         if (sequence_entry(1)) { set_action(0); return; }
         if (sequence_index == 0 && middle_frame(12)) {
-            charge_card_gauge(50); consume_spirit(200, 120); attack_state.collision_result = 1;
+            charge_card_gauge(50); consume_spirit(200, 120); attack_state.collision_result = th105::CollisionHitConfirm;
             float payload[3] = {0.0f, 1.0f, 0.0f}; spawn_middle(817, 0, 320.0, payload);
             payload[2] = 5.0f; spawn_middle(817, 0, 320.0, payload); dispatch_character_wave_handle(17);
         }
@@ -2226,7 +2227,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 8 && work_flag_0 == 1) { next_sequence_block(); return; }
             if (frame_timer == 0 && frame_index == 6) {
-                attack_state.collision_result = 1; dispatch_character_wave_handle(7); velocity_x = -4.0f; velocity_y = 8.0f; acceleration_y = 0.5f;
+                attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(7); velocity_x = -4.0f; velocity_y = 8.0f; acceleration_y = 0.5f;
                 spawn_owned_object_via_manager(816, static_cast<float>(signed_facing() * 30) + position_x,
                     static_cast<float>(position_y + 62.0), facing, 1, 0, 0);
                 consume_spirit(200, 120); charge_card_gauge(50);
@@ -2677,7 +2678,7 @@ void Iku::update_slot_28()
             finish_spell_effect(1);
         }
         if (frame_timer == 0 && frame_index == 6) {
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(50);
             float payload[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(850, static_cast<float>(signed_facing() * 130) + position_x,
@@ -2759,7 +2760,7 @@ void Iku::update_slot_28()
                         facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                 }
                 if (frame_timer == 0 && frame_index == 12) {
-                    attack_state.collision_result = 1;
+                    attack_state.collision_result = th105::CollisionHitConfirm;
                     float payload[3] = {0.0f, 0.0f, 2.0f};
                     spawn_owned_object_via_manager(852, position_x, position_y,
                         facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
@@ -2843,7 +2844,7 @@ void Iku::update_slot_28()
             float payload[3] = {0.0f, 20.0f, 0.0f};
             spawn_owned_object_via_manager(856, static_cast<float>(signed_facing() * 99) + position_x,
                 static_cast<float>(position_y + 145.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(13);
         }
         return;
@@ -2954,7 +2955,7 @@ void Iku::update_slot_28()
             finish_effect(1);
         }
         if (frame_timer == 0 && frame_index == 6) {
-            attack_state.collision_result = 1;
+            attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(50);
             float payload[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(850, static_cast<float>(signed_facing() * 130) + position_x,

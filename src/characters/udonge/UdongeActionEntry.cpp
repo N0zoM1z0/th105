@@ -1,4 +1,5 @@
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -139,7 +140,7 @@ void Udonge::finalize_action()
         case 412:
             attack_state.collision_result=0; zero_velocity_acceleration(); return;
         case 414: case 415: case 416:
-            work_short_0=0; work_short_1=0; work_short_3=0; velocity_x*=0.25f; attack_state.collision_result=1;
+            work_short_0=0; work_short_1=0; work_short_3=0; velocity_x*=0.25f; attack_state.collision_result=th105::CollisionHitConfirm;
             work_flag_0=1; velocity_y=0.25f*velocity_y; acceleration_y=0.0f; return;
         case 418:
             velocity_x=12.0f; attack_state.collision_result=0; landing_slide=0; attack_state.remaining_hits=1; return;
@@ -169,7 +170,7 @@ void Udonge::finalize_action()
         case 600: case 606: case 607: case 608:
             zero_velocity_acceleration(); attack_state.collision_result=0; landing_slide=0; return;
         case 602: case 605: case 652: case 655:
-            work_short_0=0; work_short_1=0; attack_state.collision_result=1; zero_velocity_acceleration(); return;
+            work_short_0=0; work_short_1=0; attack_state.collision_result=th105::CollisionHitConfirm; zero_velocity_acceleration(); return;
         case 603:
             zero_velocity_acceleration(); work_short_0=0; attack_state.collision_result=0; landing_slide=0; return;
         case 609:

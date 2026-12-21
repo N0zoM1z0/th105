@@ -493,7 +493,7 @@ void YoumuObject::update_slot_28()
    owner_character->phantom_command_status=0; ignores_time_stop=0; color_mode=0; color_alpha=255; select_sequence(0); work_short_0=0; return;
   case 8:
    owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; count_projectile_graze(0);
-   if(attack_state.collision_result==1) owner_character->phantom_follow_opponent_ticks=180;
+   if(attack_state.collision_result==th105::CollisionHitConfirm) owner_character->phantom_follow_opponent_ticks=180;
    if(sequence_time>=14 || position_x>1380.0f || position_x<-100.0 || attack_state.health<=(-1-owner_character->skill_levels[3])*500) {
     attack_state.remaining_hits=0; spawn_params[1]=0; velocity_x=0; velocity_y=0; select_sequence(0); draw_layer=-1; owner_character->phantom_command_status=0; return;
    }

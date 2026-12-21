@@ -1,5 +1,6 @@
 // JP1.06a56C840: complete target-reviewed action initializer.
 #include "characters/RosterFighters.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 using namespace th105;
 
@@ -189,7 +190,7 @@ void Yuyuko::finalize_action()
         zero_velocity_acceleration();
         landing_slide = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 502:
@@ -200,7 +201,7 @@ void Yuyuko::finalize_action()
         acceleration_y = 0;
         landing_slide = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 505:
@@ -209,7 +210,7 @@ void Yuyuko::finalize_action()
         zero_velocity_acceleration();
         landing_slide = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 507:
@@ -220,14 +221,14 @@ void Yuyuko::finalize_action()
         acceleration_y = 0;
         landing_slide = 0;
         work_short_0 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
     case 510:
     case 511:
         attack_state.skill_index = 8;
         zero_velocity_acceleration();
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         landing_slide = 0;
         work_short_0 = 0;
         work_float_1 = 0;
@@ -239,7 +240,7 @@ void Yuyuko::finalize_action()
         landing_slide = 0;
         work_short_0 = 0;
         attack_state.skill_index = 8;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         velocity_y *= 0.2f;
         acceleration_y = 0;
         work_float_1 = 0;
@@ -334,7 +335,7 @@ void Yuyuko::finalize_action()
         return;
 
     case 599:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -346,7 +347,7 @@ void Yuyuko::finalize_action()
     case 602:
     case 605:
     case 606:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -357,7 +358,7 @@ void Yuyuko::finalize_action()
     case 611:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -366,7 +367,7 @@ void Yuyuko::finalize_action()
         work_short_0 = 0;
         velocity_y *= 0.2f;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         velocity_x *= 0.2f;
         return;
 
@@ -374,13 +375,13 @@ void Yuyuko::finalize_action()
         work_short_0 = 0;
         work_float_1 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case 607:
     case 657:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -388,7 +389,7 @@ void Yuyuko::finalize_action()
 
     case 612:
     case 615:
-        attack_state.collision_result = 1;
+        attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
