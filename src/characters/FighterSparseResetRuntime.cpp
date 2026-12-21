@@ -48,10 +48,10 @@ void CharacterEx::initialize_battle_state()
     trigger_4b6 = 0;
     seal_aura_period = 0;
     seal_aura_duration = 0;
-    skill_card_levels[0][0] = 0;
-    skill_card_levels[0][1] = 0;
-    skill_card_levels[0][2] = 0;
-    skill_card_levels[0][3] = 0;
+    learned_skill_levels[0] = 0;
+    learned_skill_levels[1] = 0;
+    learned_skill_levels[2] = 0;
+    learned_skill_levels[3] = 0;
     expiry_flag = 0;
     dword_790 = 0;
     dword_794 = 0;

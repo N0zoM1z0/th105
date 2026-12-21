@@ -5161,3 +5161,29 @@ guard switch extents. Both native links passed; the relocatable image
 changed only its COFF timestamp. Seven weather refreshes and eight
 original/native damage/resource cases distinguished caster and credited
 fighters, both PAT gates, and the separate healing and gauge quantities.
+
+### Learned skill slots are separate from effective levels
+
+`Character+0x624` owns 32 signed learned levels, including the 16 bytes
+formerly declared as unknown. Base reset fills all 32 with `-1` before
+the extended reset enables the default variants at level zero. Common
+action 690 (`0x00477830`) replaces variants in groups of four; Patchouli
+(`0x0051D650`) uses groups of three and does not learn from card 115.
+The activation effect uses `130 + learned level`, before the effective
+array at `+0x604` is refreshed. The unchecked effect lookup accepts a wider
+range than the known cards; follow the deck producers before changing it.
+
+`0x0045E3D0` copies nonnegative levels and substitutes zero for a disabled
+slot. Sprinkle (`0x00476D10`) sets `+0x4E5`, causing the same refresh to use
+level four for enabled slots, including learned level zero. A two-pointer
+loop introduced a second address at `0x0045E4BC`; a single walk of the
+owning object's bytes, with both offsets derived from its members, matched.
+The same replay caught the stale Tenshi reset reference to `+0x838`, now
+reset through `armor_buff_frames`.
+
+Eight units matched 23 functions, including all three switch envelopes
+(5,521, 3,868 and 1,676 bytes). Both native links passed. All 6,796 normalized
+bodies agreed; the only moved symbols were two D3DX import/thunk pairs, and
+all eleven affected call sites retained their targets. The original and
+native builds agreed on 36 skill-card activations and on enabling, clearing
+and restoring Sprinkle with all 32 slots populated.

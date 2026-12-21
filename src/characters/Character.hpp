@@ -89,7 +89,7 @@ public:
     float x_scale_4dc;
     float y_scale_4e0;
     unsigned char wrong_stance_guard_crush;
-    unsigned char unknown_4e5;
+    unsigned char force_max_skill_levels;
     unsigned char first_hit_counter_window;
     unsigned char hide_card_hand;
     signed char round_marks;
@@ -105,9 +105,10 @@ public:
     signed char hand_size;
     std::deque<FighterSequenceSlot> hand;
     CSprite sprite_570;
+    // Effective levels are rebuilt from the learned slots each frame.
+    // Negative learned levels disable that skill variant.
     signed char skill_levels[0x20];
-    signed char skill_card_levels[4][4];
-    unsigned char unknown_634[0x10];
+    signed char learned_skill_levels[0x20];
     int field_644;
     int field_648;
     int story_time_remaining_frames;
@@ -270,7 +271,8 @@ TH105_CHARACTER_OFFSET(weather, 0x4b8);
 TH105_CHARACTER_OFFSET(gate_4ed, 0x4ed);
 TH105_CHARACTER_OFFSET(hide_card_hand, 0x4e7);
 TH105_CHARACTER_OFFSET(spell_deck, 0x4f0);
-TH105_CHARACTER_OFFSET(skill_card_levels, 0x624);
+TH105_CHARACTER_OFFSET(learned_skill_levels, 0x624);
+TH105_CHARACTER_OFFSET(force_max_skill_levels, 0x4e5);
 TH105_CHARACTER_OFFSET(story_spell_result_eligible, 0x655);
 TH105_CHARACTER_OFFSET(corner_pushback, 0x6ac);
 TH105_CHARACTER_OFFSET(input_horizontal, 0x6b4);

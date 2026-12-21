@@ -143,7 +143,7 @@ void CharacterEx::update_shared_state()
     card_gain_multiplier = 1.0f;
     wrong_stance_guard_crush = 0;
     attack_multiplier = 1.0f;
-    unknown_4e5 = 0;
+    force_max_skill_levels = 0;
     damage_taken_multiplier = 1.0f;
     first_hit_counter_window = 0;
     hail_damage_multiplier = 1.0f;
@@ -193,7 +193,7 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_SPRINKLE:
-        unknown_4e5 = 1;
+        force_max_skill_levels = 1;
         return;
 
     case WEATHER_FIRST_HIT_BOOST:

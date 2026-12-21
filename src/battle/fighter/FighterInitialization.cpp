@@ -156,7 +156,7 @@ void Character::initialize_battle_state()
     drizzle_damage_multiplier = 1.0f;
     wrong_stance_guard_crush = 0;
     hail_damage_multiplier = 1.0f;
-    unknown_4e5 = 0;
+    force_max_skill_levels = 0;
     card_gain_multiplier = 1.0f;
     first_hit_counter_window = 0;
     hide_card_hand = 0;
@@ -166,8 +166,7 @@ void Character::initialize_battle_state()
     x_scale_4dc = 1.0f;
     y_scale_4e0 = 1.0f;
 
-    // Clears the 4x4 skill card table and the 16 bytes after it.
-    std::memset(skill_card_levels, -1, 0x20);
+    std::memset(learned_skill_levels, -1, sizeof(learned_skill_levels));
     std::memset(skill_levels, 0, sizeof(skill_levels));
 
     attack_state.remaining_hits = 0;

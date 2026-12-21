@@ -64,7 +64,7 @@ void Patchouli::initialize_battle_state()
     word_7ae = 0;
     word_7b0 = 0;
     CharacterEx::initialize_battle_state();
-    skill_card_levels[1][0] = 0;
+    learned_skill_levels[4] = 0;
 }
 
 void Youmu::initialize_battle_state()
@@ -172,7 +172,7 @@ void Tenshi::initialize_battle_state()
     word_82e = 0;
     word_830 = 0;
     field_834 = 0;
-    field_838 = 0;
+    armor_buff_frames = 0;
     field_83c = 0;
 }
 

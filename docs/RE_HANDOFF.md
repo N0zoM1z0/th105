@@ -98,10 +98,13 @@ The guard selector distinguishes standing, crouching, air, and wrong-stance
 guards and the forced path that leaves the action unchanged. Hit reaction
 points, the short exchange hold timer, and Tenshi's armor timer now have
 separate names. Weather damage multipliers now belong to the casting
-fighter; heal and card-gauge transfer use the credited fighter. Next,
-recover the learned-skill storage at `Character+0x624` as a real owner
-before changing the 32-byte level refresh and Sprinkle override. The
-collision preparation view still has the SIB constraint below.
+fighter; heal and card-gauge transfer use the credited fighter. Skill
+cards now write the full learned-level owner at `Character+0x624`;
+Sprinkle raises the effective levels without changing the learned slots.
+Next, trace the card-ID range accepted by the action-690 gate: the effect
+indexes the learned level for ordinary skill cards, but the gate admits
+IDs through 199, beyond the 32-slot table. The collision preparation view
+still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

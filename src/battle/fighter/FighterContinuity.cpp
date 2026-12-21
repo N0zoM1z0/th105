@@ -45,19 +45,22 @@ void __fastcall process_fighter_transient_status(Character *fighter)
         fighter->weather = g_weather;
     }
 
-    signed char *entry = fighter->skill_levels;
-    if (fighter->unknown_4e5 != 0) {
-        int remaining = 32;
+    // Walk the owning character's byte representation once. Independent
+    // pointers to the two tables introduce a second address in VC8.
+    const size_t levels_offset = offsetof(Character, skill_levels);
+    const size_t learned_delta = offsetof(Character, learned_skill_levels) - levels_offset;
+    unsigned char *entry = reinterpret_cast<unsigned char *>(fighter) + levels_offset;
+    if (fighter->force_max_skill_levels != 0) {
+        int remaining = sizeof(fighter->skill_levels);
         do {
-            *entry = entry[32] < 0 ? 0 : 4;
+            *entry = static_cast<signed char>(entry[learned_delta]) < 0 ? 0 : 4;
             ++entry;
         } while (--remaining != 0);
     } else {
-        int remaining = 32;
+        int remaining = sizeof(fighter->skill_levels);
         do {
-            unsigned int const value =
-                static_cast<unsigned char>(entry[32]);
-            *entry++ = static_cast<signed char>(
+            unsigned int const value = entry[learned_delta];
+            *entry++ = static_cast<unsigned char>(
                 static_cast<signed char>(value) < 0 ? 0 : value);
         } while (--remaining != 0);
     }
