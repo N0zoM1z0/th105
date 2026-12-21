@@ -101,10 +101,13 @@ separate names. Weather damage multipliers now belong to the casting
 fighter; heal and card-gauge transfer use the credited fighter. Skill
 cards now write the full learned-level owner at `Character+0x624`;
 Sprinkle raises the effective levels without changing the learned slots.
-Next, trace the card-ID range accepted by the action-690 gate: the effect
-indexes the learned level for ordinary skill cards, but the gate admits
-IDs through 199, beyond the 32-slot table. The collision preparation view
-still has the SIB constraint below.
+The shared skill/system card gate now names action 690 and its signed
+100..199 ID range. The activation effect derives its original unchecked
+read from the learned-level member; deck IDs pass a record lookup, not a
+32-slot range check. Next, trace system-card activation into the personal
+weather drain (`+0x4B6`) and healing timer (`+0x4B4`), including the heal
+on the frame that cancels the timer. The collision preparation view still
+has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

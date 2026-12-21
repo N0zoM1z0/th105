@@ -434,13 +434,12 @@ handle token. Six source spellings change nothing. A manual `/GL` build with
 target lacks, so LTCG does not explain the register.
 
 - **Literal map keys reuse a dead parameter slot.**
-  `Fighter_try_dispatch_front_word_actions_690_696` 0x494450 stores the second
-  and later `find` keys into its own parameter's stack slot, once the parameter
-  lives in EBX. That only happens when `find(691)` takes a literal, so the key
-  is an unnamed temporary. A named `command_key` or a reassigned parameter gets
-  its own slot or forces an extra register copy. The same function needed its
-  150..157 range test written against the field (`action_id_13c >= 150 &&
-  action_id_13c <= 157`). Through a `short` local, VC8 folds the test into
+  `Character::try_use_skill_or_system_card` at `0x00494450` stores the
+  second and later `find` keys into its own parameter's stack slot once the
+  parameter lives in EBX. `find(691)` supplies an unnamed temporary; a named
+  `command_key` or a reassigned parameter gets its own slot or forces an extra
+  register copy. The same function needs the 150..157 range test written
+  against `current_action`. Through a `short` local, VC8 folds the test into
   `lea; cmp; ja` instead of the target's two signed compares.
 
 - **Duplicate-body merging stops for a branching `ACTION` body after a plain

@@ -217,8 +217,9 @@ public:
         int bypass_window_gate,
         int repeat_limit,
         int same_action_minimum);
-    unsigned char try_dispatch_front_word_actions_690_696(
+    unsigned char try_use_skill_or_system_card(
         int window_value);
+    short skill_card_activation_effect(int card_id) const;
     int select_guard_outcome(unsigned incoming_attack_flags);
     signed char classify_fighter_x_boundary();
     int test_proposed_x_against_stage_height(float delta_x);
@@ -288,5 +289,14 @@ TH105_CHARACTER_OFFSET(textures_68c, 0x68c);
 TH105_CHARACTER_OFFSET(history_710, 0x710);
 TH105_CHARACTER_OFFSET(fighter_category, 0x72c);
 #undef TH105_CHARACTER_OFFSET
+
+inline short Character::skill_card_activation_effect(int card_id) const
+{
+    // The activation gate's ID range is wider than the learned-level array.
+    // Keep the original unchecked read relative to the whole fighter.
+    const int level_base = offsetof(Character, learned_skill_levels) - SKILL_CARD_FIRST_ID;
+    const unsigned char *state = reinterpret_cast<const unsigned char *>(this);
+    return static_cast<short>(130 + static_cast<signed char>(state[level_base + card_id]));
+}
 
 } // namespace th105

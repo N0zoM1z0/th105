@@ -351,19 +351,19 @@ unsigned char CharacterEx::try_dispatch_action_214_with_direction_angle(
     return 1;
 }
 
-unsigned char Character::try_dispatch_front_word_actions_690_696(
+unsigned char Character::try_use_skill_or_system_card(
     int window_value)
 {
-    PatGroup *found = attack_state.action_tree->find(690)->second;
+    PatGroup *found = attack_state.action_tree->find(FIGHTER_USE_SKILL_CARD)->second;
 
     if (window_value <= found->field_10 &&
-        (&hand[0])->record_id_00 >= 100 &&
-        (&hand[0])->record_id_00 <= 199) {
+        (&hand[0])->record_id_00 >= SKILL_CARD_FIRST_ID &&
+        (&hand[0])->record_id_00 <= SKILL_CARD_LAST_ID) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_action(690);
+            set_action(FIGHTER_USE_SKILL_CARD);
             return 1;
         }
     }

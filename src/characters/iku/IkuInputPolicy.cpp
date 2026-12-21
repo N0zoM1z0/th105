@@ -61,7 +61,7 @@ void Iku::dispatch_input()
     if (gate_4b0 == 0) {
         if (SURFACE) {
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)) {
-                if (try_dispatch_front_word_actions_690_696(window)) return;
+                if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id_00 >= 200 && hand[0].record_id_00 <= 299 && PERMITTED) {
                     switch (hand[0].record_id_00) {
                     case 200: set_action_and_finalize_command(600, window); return;

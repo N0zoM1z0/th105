@@ -5187,3 +5187,29 @@ bodies agreed; the only moved symbols were two D3DX import/thunk pairs, and
 all eleven affected call sites retained their targets. The original and
 native builds agreed on 36 skill-card activations and on enabling, clearing
 and restoring Sprinkle with all 32 slots populated.
+
+### The skill/system card gate classifies IDs, not CSV kinds
+
+`Character::try_use_skill_or_system_card` (`0x00494450`) checks the signed
+front-card ID against 100..199 for action 690. System IDs 0..5 request
+691, 695, 696, 692, 693 and 694 respectively; card 2 has the additional
+150..157 guard-reaction requirement. Both the PAT window and the fighter's
+current action/collision state still gate the request. Success resets
+input history before calling the virtual action setter.
+
+The side deck is copied into both ID deques at `0x004324F0`; drawing at
+`0x00432310` takes the next ID as stored. Hand preparation (`0x0045DC90`)
+requires a record for that ID and uses its CSV kind for the cost, but it
+does not validate a learned-slot index. The two action-690 initializers
+still read a signed byte relative to the whole fighter for the effect:
+`offsetof(learned_skill_levels) + card_id - 100`. For known skill cards
+that reads the newly learned level. The named expression preserves the
+wider gate instead of asserting that every accepted ID has a slot.
+
+The 21 affected units matched 29 functions, including the three complete
+switch envelopes (5,521, 3,868 and 10,725 bytes). Both native links passed;
+6,796 normalized bodies, all 15 roster calls to the gate, and 221 relocated
+internal operands across the switch roots agreed. The original and native
+builds agreed on 18 gate decisions and reset/request call ordering, plus
+36 learning/effect cases. The gate probe stops at the action and history
+call boundaries.

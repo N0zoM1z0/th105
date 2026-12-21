@@ -21045,7 +21045,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-tenshi-input-policy]
@@ -21076,7 +21076,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-sakuya-input-policy]
@@ -21107,7 +21107,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-suika-input-policy]
@@ -21138,7 +21138,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-youmu-input-policy]
@@ -21169,7 +21169,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-marisa-input-policy]
@@ -21200,7 +21200,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-yuyuko-input-policy]
@@ -21231,7 +21231,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-yukari-input-policy]
@@ -21262,7 +21262,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-iku-input-policy]
@@ -21293,7 +21293,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-komachi-input-policy]
@@ -21324,7 +21324,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-aya-input-policy]
@@ -21355,7 +21355,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-alice-input-policy]
@@ -21386,7 +21386,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-reimu-input-policy]
@@ -21417,7 +21417,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-udonge-input-policy]
@@ -21449,7 +21449,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-patchouli-input-policy]
@@ -21480,7 +21480,7 @@ rel32_targets = [
     "?try_dispatch_action_202@Character@th105@@QAEEHHHH@Z=0x004940E0",
     "?try_dispatch_action_203@Character@th105@@QAEEHHHH@Z=0x004941D0",
     "?try_dispatch_action_214_with_direction_angle@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
 ]
 
 [units.exact-first-marisa-cpu-policy]
@@ -31145,7 +31145,7 @@ symbol_base = "?get_floating@?$TNumberValue@PAM@th105@@UAEMXZ"
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00494450"
-symbol_base = "?try_dispatch_front_word_actions_690_696@Character@th105@@QAEEH@Z"
+symbol_base = "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z"
 rel32_targets = [
  "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
  "__invalid_parameter_noinfo=0x0068A143",

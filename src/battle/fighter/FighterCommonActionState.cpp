@@ -988,7 +988,7 @@ LABEL_357:
         }
         advance_frame_and_dispatch();
         return;
-      case 690:
+      case FIGHTER_USE_SKILL_CARD:
         // VC8 merges this landing path into case 54.
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())

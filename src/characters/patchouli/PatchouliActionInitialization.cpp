@@ -391,7 +391,7 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 690: {
+    case FIGHTER_USE_SKILL_CARD: {
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         work_short_0 = 0;
         work_short_1 = 0;
@@ -565,7 +565,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[9] = -1;
             break;
         }
-        emit_effect(static_cast<short>(reinterpret_cast<signed char *>(this)[0x5c0 + card] + 130), position_x, position_y, 1, 1);
+        emit_effect(skill_card_activation_effect(card), position_x, position_y, 1, 1);
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
     }
