@@ -9,8 +9,8 @@ namespace th105 {
 
 void PlayerSlotRecord::initialize_defaults()
 {
-    string_098.assign(profile_name_empty, 0u);
-    string_0b4.assign(profile_name_empty, 0u);
+    profile_filename.assign(profile_name_empty, 0u);
+    display_name.assign(profile_name_empty, 0u);
 
     memset(&primary, 0, sizeof(primary));
     primary.source_id = -1;

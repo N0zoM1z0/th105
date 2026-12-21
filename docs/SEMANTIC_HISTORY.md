@@ -5519,3 +5519,23 @@ edges resolve to the same symbol. Four affected units matched ten authored
 functions. Continue's two cleanup graphs replayed exactly; Battle's
 physical cleanup code matched and its probe table remained unchanged.
 See `build/semantic/save-recorded-replay-{exact,eh}.log`.
+
+### The player slot keeps a filename and a display name
+
+The successful profile loader (`0x00431AC0`) assigns the supplied filename
+to +0x98. Save (`0x004317A0`) accepts a replacement or reuses that name;
+reload (`0x00431DA0`) copies it before calling the loader. Both the config
+menu close and scene shutdown save the filename with its extension. The
+actual files are under `profile/`; the slot keeps the name relative to it.
+
+The normalizer (`0x00431690`) copies the filename to +0xB4, strips the
+four-byte extension, then trims to the first Shift-JIS boundary at or
+beyond 16 bytes. +0xB4 is the displayed player name, not a path: the
+name-text texture and battle HUD read it, and the network UI and local
+replay filename builder use it as the player's label. Both string offsets
+and their construction order are unchanged. Reload still copies the
+filename before passing its buffer back into the loader.
+
+Twelve affected units matched 16 functions, including the loader's
+728/728 bytes. Five cleanup graphs also matched, including load, save, and
+reload. See `build/semantic/profile-names-{exact,eh}.log`.

@@ -25,8 +25,8 @@ void save_recorded_replay()
     } else {
         replay->build_filename(
             path,
-            g_player_slot_records[0].string_0b4.c_str(),
-            g_player_slot_records[1].string_0b4.c_str());
+            g_player_slot_records[0].display_name.c_str(),
+            g_player_slot_records[1].display_name.c_str());
     }
     replay->save(path);
 }

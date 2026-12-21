@@ -23,7 +23,7 @@ void PlayerSlotRecord::set_profile_color(
 
     g_title_resource_manager.release_title_resource_handle(texture);
     texture = g_title_resource_manager.create_text_texture(
-        string_0b4.c_str(), &text_owner, 256, 64, 0, 0).value;
+        display_name.c_str(), &text_owner, 256, 64, 0, 0).value;
     sprite_004.set_texture(texture, 0, 0, 256, 32);
 }
 

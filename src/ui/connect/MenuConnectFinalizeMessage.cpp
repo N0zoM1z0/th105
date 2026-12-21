@@ -23,7 +23,7 @@ char CMenuConnect::start_joining()
     if (join_as_player) {
         request.as_player = 1;
         strcpy_s(request.name, 0x20,
-            get_player_slot_record(0)->string_0b4.c_str());
+            get_player_slot_record(0)->display_name.c_str());
         request.name_length =
             static_cast<unsigned char>(strlen(request.name));
     } else {

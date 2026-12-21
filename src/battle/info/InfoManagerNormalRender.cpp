@@ -17,7 +17,7 @@ namespace th105 {
 float __cdecl lookup_orientation_cosine(int angle);
 
 // Reached through an inline accessor: calling get_player_slot_record
-// directly leaves VC8 computing &string_0b4 once more before the second call.
+// directly leaves VC8 computing &display_name once more before the second call.
 static __forceinline PlayerSlotRecord *player_slot(unsigned slot)
 {
     return get_player_slot_record(slot);
@@ -50,7 +50,7 @@ void CInfoManagerNormal::render_info()
                         212.0 - static_cast<float>(static_cast<float>(name_length) * 7.0)),
                     8.0f - shift);
         } else if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
-            unsigned name_length = player_slot(0)->string_0b4.size();
+            unsigned name_length = player_slot(0)->display_name.size();
             player_slot(0)->sprite_004.render(
                 static_cast<float>(
                     212.0 - static_cast<float>(static_cast<float>(name_length) * 7.0)),

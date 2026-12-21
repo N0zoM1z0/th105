@@ -10,15 +10,15 @@ namespace th105 {
 
 void PlayerSlotRecord::normalize_profile_name()
 {
-    string_0b4.assign(string_098, 0, ~0u);
-    string_0b4.erase(string_098.size() - 4, 4);
+    display_name.assign(profile_filename, 0, ~0u);
+    display_name.erase(profile_filename.size() - 4, 4);
 
     unsigned int position = 0;
-    while (position < string_0b4.size()) {
+    while (position < display_name.size()) {
         position += g_module_path_text.extra_bytes(
-            static_cast<unsigned char>(string_098[position])) + 1;
+            static_cast<unsigned char>(profile_filename[position])) + 1;
         if (position >= 16)
-            string_0b4.erase(position, string_0b4.size() - position);
+            display_name.erase(position, display_name.size() - position);
     }
 }
 
@@ -28,11 +28,11 @@ bool PlayerSlotRecord::save_to_profile(const char *path)
 
     if (path != 0) {
         file_name.assign(path, strlen(path));
-        string_098.assign(path, strlen(path));
+        profile_filename.assign(path, strlen(path));
     } else {
-        if (string_098 == "")
+        if (profile_filename == "")
             return false;
-        file_name.assign(string_098, 0, ~0u);
+        file_name.assign(profile_filename, 0, ~0u);
     }
 
     normalize_profile_name();

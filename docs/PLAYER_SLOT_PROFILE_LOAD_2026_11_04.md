@@ -1,5 +1,10 @@
 # Player-slot profile load refinement
 
+This note records the old two-byte mismatch. The loader has since matched
+all 728 bytes after dropping the redundant deck-local alias. See the current
+`exact-first-player-slot-profile-load` unit and
+[the profile-name evidence](SEMANTIC_HISTORY.md#the-player-slot-keeps-a-filename-and-a-display-name).
+
 The original `0x00431AC0` function loads a profile string and fixed blocks, then
 reads 20 card decks. The source now accesses the actual 20 deque members by
 index in the natural loop, instead of carrying an incremented deque pointer.

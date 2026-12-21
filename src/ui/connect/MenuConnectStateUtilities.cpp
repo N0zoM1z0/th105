@@ -38,7 +38,7 @@ bool CMenuConnect::start_hosting()
     network = create_connect_session();
 
     network->apply_profile(
-        get_player_slot_record(0)->string_0b4.c_str(), allow_watchers);
+        get_player_slot_record(0)->display_name.c_str(), allow_watchers);
 
     NetworkProtocolKey key = get_connect_key();
     bool result = network->transport.initialize(

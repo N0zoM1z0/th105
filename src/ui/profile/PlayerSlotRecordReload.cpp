@@ -1,12 +1,10 @@
-#include "ProfileMenu.hpp"
+#include "PlayerSlotRecord.hpp"
 
 namespace th105 {
 
 bool PlayerSlotRecord::reload_profile()
 {
-    ProfileMenuBaseData *data =
-        reinterpret_cast<ProfileMenuBaseData *>(this);
-    std::string path(data->string_098);
+    std::string path(profile_filename);
     return load_profile(path.c_str());
 }
 

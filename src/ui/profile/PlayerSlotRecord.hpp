@@ -10,8 +10,8 @@ namespace th105 {
 struct PlayerSlotRecord {
     DesignTextureHandle texture;
     CSprite sprite_004;
-    std::string string_098;
-    std::string string_0b4;
+    std::string profile_filename;
+    std::string display_name;
     CInputManagerEx input;
     PlayerInputLink input_link;
     InputBindings primary;
@@ -39,6 +39,9 @@ typedef PlayerSlotRecord ProfileMenuBaseData;
 
 extern PlayerSlotRecord g_player_slot_records[2];
 
+typedef char ProfileNameOffsets[
+    offsetof(PlayerSlotRecord, profile_filename) == 0x98 &&
+    offsetof(PlayerSlotRecord, display_name) == 0xb4 ? 1 : -1];
 typedef char ProfileInputOffset[offsetof(PlayerSlotRecord, input) == 0xd0 ? 1 : -1];
 typedef char ProfileInputOwnerOffset[offsetof(PlayerSlotRecord, input_link) == 0x138 ? 1 : -1];
 typedef char ProfilePrimaryOffset[offsetof(PlayerSlotRecord, primary) == 0x140 ? 1 : -1];

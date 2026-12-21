@@ -19,7 +19,7 @@ bool PlayerSlotRecord::load_profile(const char *path)
     if (!reader.is_open())
         return false;
 
-    string_098.assign(path, strlen(path));
+    profile_filename.assign(path, strlen(path));
     normalize_profile_name();
 
     reader.read(&primary, sizeof(primary));

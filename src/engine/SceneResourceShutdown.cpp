@@ -44,8 +44,8 @@ void __cdecl shutdown_scene_resources()
     g_game_config.flag_70 = g_d3d_backend.presentation.windowed == 0;
     if (g_game_config.flag_70)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);
-    g_game_config.profile_paths_00[0] = g_player_slot_records[0].string_098;
-    g_game_config.profile_paths_00[1] = g_player_slot_records[1].string_098;
+    g_game_config.profile_paths_00[0] = g_player_slot_records[0].profile_filename;
+    g_game_config.profile_paths_00[1] = g_player_slot_records[1].profile_filename;
     g_game_config.save_427390();
 }
 }

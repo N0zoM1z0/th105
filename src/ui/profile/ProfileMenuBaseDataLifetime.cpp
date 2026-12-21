@@ -3,7 +3,7 @@
 namespace th105 {
 
 PlayerSlotRecord::PlayerSlotRecord()
-    : texture(0), sprite_004(), string_098(), string_0b4(), input(),
+    : texture(0), sprite_004(), profile_filename(), display_name(), input(),
       decks_1ac()
 {
     texture.value = 0;
