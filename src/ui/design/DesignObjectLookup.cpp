@@ -2,9 +2,9 @@
 
 void CDesignBase::find_object(::CDesignObjectBase **object, int object_id)
 {
-    std::map<unsigned int, ::CDesignObjectBase *>::iterator it = object_tree.find(object_id);
-    if (it == object_tree.end())
+    std::map<unsigned int, ::CDesignObjectBase *>::iterator it = objects_by_id.find(object_id);
+    if (it == objects_by_id.end())
         *object = 0;
     else
-        *object = reinterpret_cast<::CDesignObjectBase *>(it->second);
+        *object = it->second;
 }

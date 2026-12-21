@@ -32,8 +32,8 @@ public:
     // find_object as LTCG inlines it into the scenario select constructor.
     __forceinline void find_object_inlined(::CDesignObjectBase **object, int object_id)
     {
-        std::map<unsigned int, ::CDesignObjectBase *>::iterator it = object_tree.find(object_id);
-        if (it == object_tree.end())
+        std::map<unsigned int, ::CDesignObjectBase *>::iterator it = objects_by_id.find(object_id);
+        if (it == objects_by_id.end())
             *object = 0;
         else
             *object = it->second;
@@ -41,9 +41,10 @@ public:
     void bind_object_alt(::CDesignObjectBase **object, int object_id);
 
     std::vector<th105::DesignTextureHandle> texture_handles;
-    std::list< ::CDesignObjectBase *> objects;
-    std::map<unsigned int, ::CDesignObjectBase *> object_tree;
-    std::list< ::CDesignObjectBase *>::iterator current_2c;
+    // Objects live in draw order; nonzero IDs index borrowed pointers.
+    std::list< ::CDesignObjectBase *> draw_order;
+    std::map<unsigned int, ::CDesignObjectBase *> objects_by_id;
+    std::list< ::CDesignObjectBase *>::iterator draw_cursor; // Next object in a split draw.
 };
 
 namespace th105 {
@@ -62,10 +63,10 @@ typedef char CDesignBase_size_must_be_0x34[
 typedef char CDesignBase_handle_vector_offset_must_be_0x04[
     offsetof(CDesignBase, texture_handles) == 0x04 ? 1 : -1];
 typedef char CDesignBase_object_list_offset_must_be_0x14[
-    offsetof(CDesignBase, objects) == 0x14 ? 1 : -1];
+    offsetof(CDesignBase, draw_order) == 0x14 ? 1 : -1];
 typedef char CDesignBase_object_tree_offset_must_be_0x20[
-    offsetof(CDesignBase, object_tree) == 0x20 ? 1 : -1];
+    offsetof(CDesignBase, objects_by_id) == 0x20 ? 1 : -1];
 typedef char CDesignBase_current_offset_must_be_0x2c[
-    offsetof(CDesignBase, current_2c) == 0x2c ? 1 : -1];
+    offsetof(CDesignBase, draw_cursor) == 0x2c ? 1 : -1];
 
 } // namespace th105

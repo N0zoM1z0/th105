@@ -7,6 +7,9 @@ namespace th105 {
 extern "C" const int select_character_grid_ids[];
 void __cdecl draw_profile_overlay(unsigned char alpha);
 
+static const unsigned int CharacterDesignBeforePortraits = 115;
+static const unsigned int CharacterDesignBeforeProfileNames = 301;
+
 bool CSelect::render()
 {
     if (!g_render_mode_manager.begin_frame())
@@ -21,7 +24,7 @@ bool CSelect::render()
                 static_cast<float>(character_cell_anchors[i]->position_y + 95.0 + 5.0), 0x60000000, 1);
         }
     }
-    character_design.render_through(115);
+    character_design.render_through(CharacterDesignBeforePortraits);
     if (portrait_textures[0] && show_character_panel[0]) {
         portrait_images[0].render(0.0f, 0.0f);
         selected_effects[0]->render_effects_for_layer(0);
@@ -42,7 +45,7 @@ bool CSelect::render()
                 random_name_image.render(character_name_anchors[player]->position_x, character_name_anchors[player]->position_y);
         }
     }
-    character_design.render_through(301);
+    character_design.render_through(CharacterDesignBeforeProfileNames);
     for (int player = 0; player < 2; ++player) {
         if (show_character_panel[player] && player_info_anchors[player]->enabled)
             player_name_sprites[player]->render(

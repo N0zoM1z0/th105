@@ -63,9 +63,14 @@ prompt and fade states. See `build/semantic/continue-menu-*`.
 now distinguish owned adapters from borrowed HUD/fighter samples and
 name the three fill directions. See `build/semantic/battle-gauge-*`.
 
-Next, trace the design object list, ID lookup and draw cursor in
-`DesignBaseRender.cpp` through loading, cleanup and split-pass callers.
-Use the [semantic index](SEMANTIC_INDEX.md) and the
+[Design split passes](SEMANTIC_HISTORY.md#design-rendering-resumes-at-the-next-object-after-a-split-pass)
+now distinguish the owning list, borrowed ID map and draw cursor.
+See `build/semantic/design-draw-cursor-*` for the exact and native
+checks and the original/rebuilt battle trace.
+
+Next, trace the `CNumber` binding, glyph layout and remaining fields
+from `CNumberRuntime.hpp` through the design loader and number draw
+methods. Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 the remaining repository-wide review.
 

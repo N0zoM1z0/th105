@@ -162,18 +162,18 @@ void CDesignBase::load(const char *path)
             }
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {
-                object_tree.insert(std::make_pair(object_id, entry));
+                objects_by_id.insert(std::make_pair(object_id, entry));
                 object->enabled = false;
             }
-            objects.push_back(entry);
+            draw_order.push_back(entry);
             break;
         }
         case 1: {
             CDesignObjectBase *object = new CDesignObjectBase;
             read_design_position(*reader, *object, coordinate);
             CDesignObjectBase *const entry = object;
-            publish_design_entry(object_tree, object_id, entry);
-            objects.push_back(entry);
+            publish_design_entry(objects_by_id, object_id, entry);
+            draw_order.push_back(entry);
             break;
         }
         case 2: case 3: case 4: case 5: {
@@ -203,10 +203,10 @@ void CDesignBase::load(const char *path)
             read_design_gage_flip(*reader, *object, input_gauge_flags);
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {
-                object_tree.insert(std::make_pair(object_id, entry));
+                objects_by_id.insert(std::make_pair(object_id, entry));
                 object->enabled = false;
             }
-            objects.push_back(entry);
+            draw_order.push_back(entry);
             break;
         }
         case 6: {
@@ -226,15 +226,15 @@ void CDesignBase::load(const char *path)
                 input_width, input_height, input_columns, static_cast<float>(input_spacing),
                 input_integer_digits, input_fractional_digits, 0);
             CDesignObjectBase *const entry = object;
-            publish_design_entry(object_tree, object_id, entry);
-            objects.push_back(entry);
+            publish_design_entry(objects_by_id, object_id, entry);
+            draw_order.push_back(entry);
             break;
         }
         default:
             break;
         }
     } while (++index < section_count);
-    current_2c = objects.begin();
+    draw_cursor = draw_order.begin();
 }
 
 namespace th105 {

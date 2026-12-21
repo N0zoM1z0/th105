@@ -7,6 +7,8 @@
 
 namespace th105 {
 
+static const unsigned int ScenarioDesignBeforeScenarioList = 501;
+
 bool CSelectScenario::render()
 {
     if (!g_render_mode_manager.begin_frame())
@@ -16,7 +18,7 @@ bool CSelectScenario::render()
     g_render_mode_manager.prepare_frame();
     backdrop.render(0.0f, 0.0f);
     stand_image.render(0.0f, 0.0f);
-    scenario_design.render_through(501);
+    scenario_design.render_through(ScenarioDesignBeforeScenarioList);
 
     for (int item = 0; item < 7; ++item) {
         unsigned int scenario_index =

@@ -29,6 +29,8 @@ static __forceinline const char *network_profile_name(CNetworkBase *session)
     return session->profile.names[1];
 }
 
+static const unsigned int UpperDesignBeforeLowerHud = 26;
+
 void CInfoManagerNormal::render_info()
 {
     g_render_mode_manager.set_cull_mode(D3DCullNone);
@@ -66,7 +68,7 @@ void CInfoManagerNormal::render_info()
         }
     }
 
-    upper.render_offset_through(0.0f, negative_shift, 26);
+    upper.render_offset_through(0.0f, negative_shift, UpperDesignBeforeLowerHud);
     lower.render_offset(0.0f, shift);
 
     InfoEffectManager *effect = &hud_effects;

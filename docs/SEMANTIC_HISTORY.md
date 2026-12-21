@@ -6553,3 +6553,27 @@ design loader envelope, its EH and vtable checks, and the gauge
 render and lifetime functions. The scoped native relink had no
 unmatched bodies across 6,796 functions. Evidence:
 `build/semantic/battle-gauge-*`.
+
+### Design rendering resumes at the next object after a split pass
+
+`CDesignBase::load` (`0x0040B000`) appends every constructed design
+object to the owning draw list. It inserts only nonzero IDs into
+the borrowed lookup map and initially disables those objects.
+`virtual_cleanup` (`0x0040BB40`) deletes from the back of the list and
+releases the texture handles; the ID map does not delete its targets.
+
+The four draw methods (`0x0040BC80`–`0x0040BEC0`) share the checked
+iterator now named `draw_cursor`. A split draw stops after visiting the
+requested object and advances to its successor. A missing or already
+passed ID makes the loop run to the end. Reaching the end resets the
+cursor to the beginning. Character Select inserts portraits and names
+at two split points; Scenario Select inserts its list; the battle HUD
+draws the lower HUD and effects between the two parts of the upper HUD.
+
+Sixteen units matched 53 functions. A separate replay of the
+design lifetime probe matched all 11 bodies, and map-erase EH
+matched 35 code and 44 metadata bytes. The scoped native relink
+had no unmatched bodies across 6,796 functions. A rebuilt
+Komachi–Alice replay matched all 34,216 recorded values over 658
+frames against the original; the captured battle frame shows both
+HUD passes. See `build/semantic/design-draw-cursor-*`.
