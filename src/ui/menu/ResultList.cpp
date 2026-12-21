@@ -13,8 +13,8 @@ ResultList::ResultList()
         offsetof(ResultList, practice_difficulties) == 0xE0 &&
         offsetof(ResultList, practice_card_ids) == 0xF4 ? 1 : -1];
 
-    field_ac = 0;
-    field_a8 = 0;
+    label_suffix_bytes = 0;
+    label_byte_limit = 0;
 }
 
 } // namespace th105 // namespace th105

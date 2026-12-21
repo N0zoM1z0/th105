@@ -17,12 +17,12 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
 
 CReplayList::CReplayList()
 {
-    path_054.assign(replay_list_pattern, 12);
-    path_054.assign(replay_extension_pattern, 5);
-    std::string &directory = directory_08c.assign(replay_directory_name, 6);
-    filter.assign(directory, 0, std::string::npos);
-    field_a8 = 96;
-    field_b0 = 1;
+    search_pattern.assign(replay_list_pattern, 12);
+    search_pattern.assign(replay_extension_pattern, 5);
+    std::string &directory = browse_directory.assign(replay_directory_name, 6);
+    root_directory.assign(directory, 0, std::string::npos);
+    label_byte_limit = 96;
+    browse_subdirectories = 1;
 }
 
 unsigned int CReplayList::format_item(
@@ -31,13 +31,13 @@ unsigned int CReplayList::format_item(
 {
     std::string value = *current;
     unsigned int index = current - rows.begin();
-    if (flags_018[index]) {
+    if (directory_flags[index]) {
         output->append("<color 40FF40>", 14);
         output->append(value, 0, static_cast<unsigned int>(-1));
         output->append("</color>", 8);
     } else {
         char path[260];
-        wsprintfA(path, "%s/%s", directory_08c.c_str(), value.c_str());
+        wsprintfA(path, "%s/%s", browse_directory.c_str(), value.c_str());
         if (get_player2_input()->read_header_code(path) !=
             get_current_replay_header_code()) {
             output->append("<color 404040>", 14);

@@ -2,6 +2,7 @@
 #include "ui/scene/Title.hpp"
 #include "platform/SystemUtilities.hpp"
 
+#include <stddef.h>
 #include <string.h>
 #include <windows.h>
 
@@ -9,8 +10,16 @@ namespace th105 {
 
 
 CFileList::CFileList()
-    : field_a8(0), field_ac(4), field_b0(0)
+    : label_byte_limit(0), label_suffix_bytes(4), browse_subdirectories(0)
 {
+    typedef char FileListLayout[
+        offsetof(CFileList, directory_flags) == 0x18 &&
+        offsetof(CFileList, search_pattern) == 0x54 &&
+        offsetof(CFileList, root_directory) == 0x70 &&
+        offsetof(CFileList, browse_directory) == 0x8C &&
+        offsetof(CFileList, label_byte_limit) == 0xA8 &&
+        offsetof(CFileList, label_suffix_bytes) == 0xAC &&
+        offsetof(CFileList, browse_subdirectories) == 0xB0 ? 1 : -1];
 }
 
 CFileList::~CFileList()
@@ -50,15 +59,15 @@ void CFileList::shutdown()
 
 void CFileList::trim_item_text(std::string *value)
 {
-    if (field_ac != 0)
-        value->erase(value->size() - field_ac, field_ac);
+    if (label_suffix_bytes != 0)
+        value->erase(value->size() - label_suffix_bytes, label_suffix_bytes);
 
-    if (field_a8 != 0) {
+    if (label_byte_limit != 0) {
         unsigned int position = 0;
         while (position < value->size()) {
             position += g_module_path_text.extra_bytes(
                 static_cast<unsigned char>((*value)[position])) + 1;
-            if (position >= static_cast<unsigned int>(field_a8))
+            if (position >= static_cast<unsigned int>(label_byte_limit))
                 value->erase(position, value->size() - position);
         }
     }
@@ -94,26 +103,26 @@ std::string *CFileList::row_at(unsigned int index)
 
 unsigned char CFileList::row_is_directory(unsigned int index)
 {
-    if (index >= flags_018.size())
+    if (index >= directory_flags.size())
         return 0;
-    return flags_018[index];
+    return directory_flags[index];
 }
 
 void CFileList::enter_directory(unsigned int index)
 {
-    if (index < rows.size() && flags_018[index])
-        directory_08c.append("/" + rows[index]);
+    if (index < rows.size() && directory_flags[index])
+        browse_directory.append("/" + rows[index]);
 }
 
 void CFileList::populate()
 {
     rows.clear();
-    flags_018.clear();
+    directory_flags.clear();
 
     WIN32_FIND_DATAA find_data;
-    if (field_b0) {
+    if (browse_subdirectories) {
         std::string pattern;
-        pattern = directory_08c + "/*";
+        pattern = browse_directory + "/*";
         HANDLE find = FindFirstFileA(pattern.c_str(), &find_data);
         if (find != INVALID_HANDLE_VALUE) {
             do {
@@ -121,27 +130,27 @@ void CFileList::populate()
                     strcmp(find_data.cFileName, ".") != 0 &&
                     strcmp(find_data.cFileName, "..") != 0) {
                     unsigned char directory = 1;
-                    flags_018.push_back(directory);
+                    directory_flags.push_back(directory);
                     rows.push_back(std::string(find_data.cFileName));
                 }
             } while (FindNextFileA(find, &find_data));
             FindClose(find);
         }
 
-        pattern = directory_08c + "/" + path_054;
+        pattern = browse_directory + "/" + search_pattern;
         find = FindFirstFileA(pattern.c_str(), &find_data);
         if (find != INVALID_HANDLE_VALUE) {
             do {
                 if ((find_data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0) {
                     unsigned char directory = 0;
-                    flags_018.push_back(directory);
+                    directory_flags.push_back(directory);
                     rows.push_back(std::string(find_data.cFileName));
                 }
             } while (FindNextFileA(find, &find_data));
         }
         FindClose(find);
     } else {
-        const char *pattern = path_054.c_str();
+        const char *pattern = search_pattern.c_str();
         HANDLE find = FindFirstFileA(pattern, &find_data);
         if (find == INVALID_HANDLE_VALUE)
             return;

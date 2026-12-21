@@ -4,7 +4,7 @@ namespace th105 {
 
 std::string *CFileList::current_directory()
 {
-    return &directory_08c;
+    return &browse_directory;
 }
 
 } // namespace th105

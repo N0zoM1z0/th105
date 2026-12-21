@@ -30,8 +30,12 @@ Selection uses the opponent, difficulty, and signed card ID to start spell
 practice. See [the Result row evidence](SEMANTIC_HISTORY.md#result-rows-pair-display-text-with-spell-practice-setup)
 and `build/semantic/result-rows-*.log`.
 
-Next, trace the shared `CFileList` formatter settings and path strings
-through Replay, Profile, and Result. More broadly, use
+The shared `CFileList` now names its browsing paths, directory flags, and
+label trimming settings. See [the formatter and browser evidence](SEMANTIC_HISTORY.md#file-list-browsing-and-label-trimming-are-separate-policies)
+and `build/semantic/file-list-{exact,eh}.log`.
+
+Next, inspect the remaining weak names in the Replay menu's navigation and
+action cursor states. More broadly, use
 `scripts/repo-python scripts/report-semantic-debt.py` to
 select a coherent family, then review weak names, old aliases and stale
 signatures against the source and target. The

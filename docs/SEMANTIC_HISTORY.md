@@ -5412,3 +5412,27 @@ Seven affected accepted units matched nine functions, with the ResultList
 destructor and both deleting wrappers also checked. Replaying the four
 Result population/menu cleanup graphs matched 393 remote code bytes and
 288 metadata bytes. See `build/semantic/result-rows-*.{log,json}`.
+
+### File list browsing and label trimming are separate policies
+
+`CFileList::populate` (`0x0043A150`) tests the byte at +0xB0. In Replay
+browsing mode it appends subdirectories first, then files matching the
+wildcard at +0x54 under the browse directory at +0x8C. It puts a byte flag
+for each row into +0x18. The formatter and directory-entry method consume
+those flags. Without browsing, as in Profile, the wildcard is a path sent
+directly to `FindFirstFileA`. The Replay constructor (`0x0042A0A0`) sets
+both directory strings to `Replay`; +0x70 is the root that
+`go_parent_directory` (`0x004398B0`) will not leave.
+
+The base constructor (`0x00439F40`) strips four trailing bytes from
+displayed names (+0xAC), typically the extension. The formatter
+(`0x00439910`) then uses the limit at +0xA8 to stop on the first Shift-JIS
+character boundary at or beyond the limit, so it is not a glyph count or a
+strict maximum. Replay sets 96; Profile sets 24. Music and Result disable
+both trimming operations. These are display rules: the row still holds
+the full filename used for navigation and file operations.
+
+The replay covered seven direct units and 21 authored functions, with
+393 EH code bytes and 372 metadata bytes also exact. The shared header
+changed names only; callers of the out-of-line API and the object layout
+are unchanged. See `build/semantic/file-list-{exact,eh}.log`.

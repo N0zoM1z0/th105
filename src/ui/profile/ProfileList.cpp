@@ -9,8 +9,8 @@ void create_default_profile_for_list();
 
 CProfileList::CProfileList()
 {
-    path_054.assign(profile_file_pattern, 13);
-    field_a8 = 24;
+    search_pattern.assign(profile_file_pattern, 13);
+    label_byte_limit = 24;
 }
 
 void CProfileList::populate()

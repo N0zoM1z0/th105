@@ -33,15 +33,15 @@ public:
 
 protected:
     std::deque<std::string> rows;
-    std::deque<unsigned char> flags_018;
+    std::deque<unsigned char> directory_flags;
     std::deque<unsigned int> handles;
     std::deque<CTile> render_items;
-    std::string path_054;
-    std::string filter;
-    std::string directory_08c;
-    int field_a8;
-    int field_ac;
-    unsigned char field_b0;
+    std::string search_pattern;
+    std::string root_directory;
+    std::string browse_directory;
+    int label_byte_limit;  // Stop at a Shift-JIS character boundary.
+    int label_suffix_bytes;
+    unsigned char browse_subdirectories;
     unsigned char reserved_b1[3];
 };
 
