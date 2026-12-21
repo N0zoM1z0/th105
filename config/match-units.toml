@@ -12471,7 +12471,7 @@ dir32_targets = ["?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_e
 
 [[units.cross-v106a-battle-object-manager-runtime.functions]]
 address = "0x00466C70"
-symbol_base = "?manager_worker_loop@BattleObjectManager@th105@@QAEXXZ"
+symbol_base = "?background_release_worker_loop@BattleObjectManager@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "??3@YAXPAX@Z=0x006898EA",
@@ -12480,8 +12480,8 @@ dir32_targets = ["__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8"]
 
 [[units.cross-v106a-battle-object-manager-runtime.functions]]
 address = "0x00466CF0"
-symbol_base = "?battle_object_manager_worker_proc@th105@@YGKPAX@Z"
-rel32_targets = ["?manager_worker_loop@BattleObjectManager@th105@@QAEXXZ=0x00466C70"]
+symbol_base = "?battle_background_release_worker_entry@th105@@YGKPAX@Z"
+rel32_targets = ["?background_release_worker_loop@BattleObjectManager@th105@@QAEXXZ=0x00466C70"]
 dir32_targets = [
   "__imp__CoInitialize@4=__imp__CoInitialize@4",
   "__imp__CoUninitialize@0=__imp__CoUninitialize@0",
@@ -12489,7 +12489,7 @@ dir32_targets = [
 
 [[units.cross-v106a-battle-object-manager-runtime.functions]]
 address = "0x004677B0"
-symbol_base = "?render_worker_loop@BattleObjectManager@th105@@QAEXXZ"
+symbol_base = "?background_load_worker_loop@BattleObjectManager@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?dispatch_request@BattleObjectManager@th105@@QAEXIM@Z=0x00467380",
@@ -12499,8 +12499,8 @@ dir32_targets = ["__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8"]
 
 [[units.cross-v106a-battle-object-manager-runtime.functions]]
 address = "0x004678D0"
-symbol_base = "?battle_object_render_worker_proc@th105@@YGKPAX@Z"
-rel32_targets = ["?render_worker_loop@BattleObjectManager@th105@@QAEXXZ=0x004677B0"]
+symbol_base = "?battle_background_load_worker_entry@th105@@YGKPAX@Z"
+rel32_targets = ["?background_load_worker_loop@BattleObjectManager@th105@@QAEXXZ=0x004677B0"]
 dir32_targets = [
   "__imp__CoInitialize@4=__imp__CoInitialize@4",
   "__imp__CoUninitialize@0=__imp__CoUninitialize@0",
@@ -12547,8 +12547,8 @@ dir32_targets = [
   "___security_cookie=___security_cookie",
   "__imp__CreateEventA@16=__imp__CreateEventA@16",
   "?battle_object_effect_blob@th105@@3QBEB=?battle_object_effect_blob@th105@@3QBEB",
-  "?battle_object_render_worker_proc@th105@@YGKPAX@Z=?battle_object_render_worker_proc@th105@@YGKPAX@Z",
-  "?battle_object_manager_worker_proc@th105@@YGKPAX@Z=?battle_object_manager_worker_proc@th105@@YGKPAX@Z",
+  "?battle_background_load_worker_entry@th105@@YGKPAX@Z=?battle_background_load_worker_entry@th105@@YGKPAX@Z",
+  "?battle_background_release_worker_entry@th105@@YGKPAX@Z=?battle_background_release_worker_entry@th105@@YGKPAX@Z",
 ]
 
 [units.cross-v106a-battle-object-dispatch]

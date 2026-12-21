@@ -6,9 +6,9 @@ void BattleObjectManager::reset_render_state()
 {
     overlay_quad[0].screen_x = -0.5f;
     overlay_quad[0].screen_y = -0.5f;
-    const bool transfer_pending = !renderers.empty();
+    const bool had_active_backgrounds = !active_backgrounds.empty();
     overlay_quad[1].screen_x = 639.5f;
-    runtime_tick = 0;
+    background_update_tick = 0;
     overlay_quad[3].diffuse_argb = 0xffffffffu;
     overlay_quad[1].screen_y = -0.5f;
     overlay_quad[2].diffuse_argb = 0xffffffffu;
@@ -38,15 +38,15 @@ void BattleObjectManager::reset_render_state()
     background_offset_y = 0.0f;
     background_offset_x = 0.0f;
 
-    if (transfer_pending) {
-        std::list<BackgroundBase *> &active = owned;
+    if (had_active_backgrounds) {
+        std::list<BackgroundBase *> &retirement_queue = retired_backgrounds;
         do {
-            active.push_back(renderers.front());
-            renderers.pop_front();
-        } while (!renderers.empty());
+            retirement_queue.push_back(active_backgrounds.front());
+            active_backgrounds.pop_front();
+        } while (!active_backgrounds.empty());
     }
 
-    SetEvent(event_b);
+    SetEvent(background_release_event);
 }
 
 } // namespace th105

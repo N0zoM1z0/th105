@@ -145,10 +145,16 @@ now use `FighterPhaseContext` for creation as well as retirement. The
 active vector borrows the slot objects, and the two events wake distinct
 load and release workers. See `build/semantic/fighter-slot-owner-*`.
 
-Next, trace `BattleObjectManager`'s background-loading and retirement
-workers, including when the live renderer list hands off ownership.
-Use the [semantic index](SEMANTIC_INDEX.md) and the
-[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for the
+[Background ownership](SEMANTIC_HISTORY.md#the-stage-manager-loads-backgrounds-and-retires-them-on-separate-workers)
+now names the load and retirement workers, their separate events, and the
+handoff from the live renderer list to the retirement queue.
+See `build/semantic/background-owner-*`.
+
+Next, trace the practice dummy's option rows through `PracticeSettings`,
+`FighterCpuInputRuntime.cpp` and the guard and recovery consumers. Separate
+menu options from the per-frame guard value. The bytes at +0x2C/+0x2E have
+reset stores but no confirmed reader. Use the [semantic index](SEMANTIC_INDEX.md)
+and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 
 ## Boundaries to retain

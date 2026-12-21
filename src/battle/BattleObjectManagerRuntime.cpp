@@ -8,40 +8,40 @@
 namespace th105 {
 
 BattleObjectManager::BattleObjectManager()
-    : render_requests(),
-      worker_a(),
-      worker_b(),
-      renderers(),
-      owned(),
+    : background_load_requests(),
+      background_load_thread(),
+      background_release_thread(),
+      active_backgrounds(),
+      retired_backgrounds(),
       effect()
 {
     effect.initialize(battle_object_effect_blob, sizeof battle_object_effect_blob);
 
     running = 1;
-    event_a = CreateEventA(0, FALSE, FALSE, 0);
-    event_b = CreateEventA(0, FALSE, FALSE, 0);
-    worker_a.start(battle_object_render_worker_proc, this);
-    worker_b.start(battle_object_manager_worker_proc, this);
-    worker_b.set_priority(-15);
+    background_load_event = CreateEventA(0, FALSE, FALSE, 0);
+    background_release_event = CreateEventA(0, FALSE, FALSE, 0);
+    background_load_thread.start(battle_background_load_worker_entry, this);
+    background_release_thread.start(battle_background_release_worker_entry, this);
+    background_release_thread.set_priority(THREAD_PRIORITY_IDLE);
 }
 
 BattleObjectManager::~BattleObjectManager()
 {
     running = 0;
-    SetEvent(event_a);
-    SetEvent(event_b);
-    worker_a.wait_for_exit();
-    worker_b.wait_for_exit();
-    CloseHandle(event_a);
-    CloseHandle(event_b);
+    SetEvent(background_load_event);
+    SetEvent(background_release_event);
+    background_load_thread.wait_for_exit();
+    background_release_thread.wait_for_exit();
+    CloseHandle(background_load_event);
+    CloseHandle(background_release_event);
 
-    while (owned.size() != 0) {
-        delete owned.front();
-        owned.pop_front();
+    while (retired_backgrounds.size() != 0) {
+        delete retired_backgrounds.front();
+        retired_backgrounds.pop_front();
     }
-    while (!renderers.empty()) {
-        delete renderers.front();
-        renderers.pop_front();
+    while (!active_backgrounds.empty()) {
+        delete active_backgrounds.front();
+        active_backgrounds.pop_front();
     }
     effect.shutdown();
 }
@@ -50,65 +50,65 @@ void BattleObjectManager::render_back_layer()
 {
     g_event_effect_state->render_background_effects();
     g_event_effect_state->dispatch_emitter_state(-2);
-    for (std::list<BackgroundBase *>::iterator it = renderers.begin();
-         it != renderers.end(); ++it)
+    for (std::list<BackgroundBase *>::iterator it = active_backgrounds.begin();
+         it != active_backgrounds.end(); ++it)
         (*it)->render_back();
     render_tail();
 }
 
 void BattleObjectManager::render_middle_layer()
 {
-    for (std::list<BackgroundBase *>::iterator it = renderers.begin();
-         it != renderers.end(); ++it)
+    for (std::list<BackgroundBase *>::iterator it = active_backgrounds.begin();
+         it != active_backgrounds.end(); ++it)
         (*it)->render_middle();
     g_event_effect_state->dispatch_emitter_state(-1);
 }
 
 void BattleObjectManager::render_front_layer()
 {
-    for (std::list<BackgroundBase *>::iterator it = renderers.begin();
-         it != renderers.end(); ++it)
+    for (std::list<BackgroundBase *>::iterator it = active_backgrounds.begin();
+         it != active_backgrounds.end(); ++it)
         (*it)->render_front();
     g_event_effect_state->dispatch_emitter_state(1);
 }
 
-void BattleObjectManager::manager_worker_loop()
+void BattleObjectManager::background_release_worker_loop()
 {
     while (running) {
-        WaitForSingleObject(event_b, INFINITE);
-        while (!owned.empty()) {
-            delete owned.front();
-            owned.pop_front();
+        WaitForSingleObject(background_release_event, INFINITE);
+        while (!retired_backgrounds.empty()) {
+            delete retired_backgrounds.front();
+            retired_backgrounds.pop_front();
         }
     }
 }
 
-void BattleObjectManager::render_worker_loop()
+void BattleObjectManager::background_load_worker_loop()
 {
     while (running) {
-        WaitForSingleObject(event_a, INFINITE);
-        while (!render_requests.empty()) {
+        WaitForSingleObject(background_load_event, INFINITE);
+        while (!background_load_requests.empty()) {
             dispatch_request(
-                render_requests.front().background_id,
-                render_requests.front().fade_in_delta);
-            render_requests.pop_front();
+                background_load_requests.front().background_id,
+                background_load_requests.front().fade_in_delta);
+            background_load_requests.pop_front();
         }
     }
 }
 
-DWORD WINAPI battle_object_render_worker_proc(void *argument)
+DWORD WINAPI battle_background_load_worker_entry(void *argument)
 {
     if (CoInitialize(0) >= 0) {
-        static_cast<BattleObjectManager *>(argument)->render_worker_loop();
+        static_cast<BattleObjectManager *>(argument)->background_load_worker_loop();
         CoUninitialize();
     }
     return 0;
 }
 
-DWORD WINAPI battle_object_manager_worker_proc(void *argument)
+DWORD WINAPI battle_background_release_worker_entry(void *argument)
 {
     if (CoInitialize(0) >= 0) {
-        static_cast<BattleObjectManager *>(argument)->manager_worker_loop();
+        static_cast<BattleObjectManager *>(argument)->background_release_worker_loop();
         CoUninitialize();
     }
     return 0;
@@ -190,10 +190,10 @@ void BattleObjectManager::update_background_runtime()
     g_event_effect_state
         ->update_background_entries();
 
-    if (!renderers.empty()) {
-        if (renderers.size() > 1) {
-            std::list<BackgroundBase *>::iterator it = renderers.begin();
-            while (it != renderers.end()) {
+    if (!active_backgrounds.empty()) {
+        if (active_backgrounds.size() > 1) {
+            std::list<BackgroundBase *>::iterator it = active_backgrounds.begin();
+            while (it != active_backgrounds.end()) {
                 {
                     BackgroundBase *background = *it;
                     background->set_rgb_adjustment(
@@ -208,26 +208,26 @@ void BattleObjectManager::update_background_runtime()
                 (*it)->step_transition();
 
                 if ((*it)->fade_state == BackgroundBase::FADE_TRANSPARENT) {
-                    owned.push_back(*it);
-                    SetEvent(event_b);
-                    it = renderers.erase(it);
+                    retired_backgrounds.push_back(*it);
+                    SetEvent(background_release_event);
+                    it = active_backgrounds.erase(it);
                 } else {
                     (*it)->update();
                     ++it;
                 }
             }
         } else {
-            renderers.front()->set_rgb_adjustment(
+            active_backgrounds.front()->set_rgb_adjustment(
                 background_red_adjustment, background_green_adjustment,
                 background_blue_adjustment);
-            renderers.front()->set_draw_offset(
+            active_backgrounds.front()->set_draw_offset(
                 background_offset_x, background_offset_y);
-            renderers.front()->step_transition();
-            renderers.front()->update();
+            active_backgrounds.front()->step_transition();
+            active_backgrounds.front()->update();
         }
     }
 
-    ++runtime_tick;
+    ++background_update_tick;
 }
 
 } // namespace th105

@@ -6985,3 +6985,31 @@ workers and event handles while returning from VS COM to selection and
 starting a new pair. The slot owners, active vector, and battle manager
 agreed on Reimu–Marisa and then Sakuya–Marisa. The asynchronous request
 branch was checked statically. See `build/semantic/fighter-slot-owner-*`.
+
+### The stage manager loads backgrounds and retires them on separate workers
+
+`publish_stage` (`0x00467850`) publishes the stage byte before loading. It
+queues a background ID and fade delta only when queuing is allowed, an
+active background exists, and the requested fade is positive. The +0x20
+load event wakes the worker that constructs the background and appends it
+to the live list. That worker does not draw. The render passes borrow from
+the live list, which owns backgrounds until they retire.
+
+The +0x24 event wakes the release worker, which deletes only backgrounds
+in the retired list. During a crossfade, update queues a transparent
+background, signals release, then erases the active list entry. Reset moves
+all active backgrounds to retirement before signaling. Shutdown wakes and
+joins both workers, closes both events, and drains both owning lists. Their
+names now reflect those roles. The tick at +0x114 counts background updates
+since reset; no reader has been confirmed.
+
+Four focused units matched 13 functions, including the 1,064-byte factory
+switch envelope. Three generated request-list helpers also matched, with
+35 cleanup/handler and 44 unwind bytes for list growth. Factory EH matched
+214 and 172 bytes; the constructor and destructor shared a target handler
+and matched 90 and 84 bytes each. The scoped native link matched all 6,796
+normalized bodies and verified the worker entry and dispatch bindings.
+In Wine, both builds kept the same workers across two matches and switched
+from stage 0 to stage 1. In each match, one opaque background remained active
+and both queues were empty when the round began. Queued loading and the
+crossfade handoff were checked statically. See `build/semantic/background-owner-*`.
