@@ -19,15 +19,15 @@ void ApplicationState::shutdown()
 {
     running = false;
     scene_creation.wait_for_exit();
-    SetEvent(retired_event);
+    SetEvent(scene_disposal_event);
     scene_disposal.wait_for_exit();
     SetEvent(graphics_wake_event);
     graphics.wait_for_exit();
     control.wait_for_exit();
     EnterCriticalSection(&scene_lock.critical_section_04);
-    if (previous_scene) {
-        delete previous_scene;
-        previous_scene = 0;
+    if (active_scene) {
+        delete active_scene;
+        active_scene = 0;
     }
     if (pending_scene) {
         delete pending_scene;
@@ -56,5 +56,5 @@ void ApplicationState::shutdown()
 }
 typedef char ApplicationShutdownRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
 typedef char ApplicationShutdownThreadsOffset[offsetof(ApplicationState, scene_creation) == 0x64 ? 1 : -1];
-typedef char ApplicationShutdownEventOffset[offsetof(ApplicationState, retired_event) == 0x90 ? 1 : -1];
+typedef char ApplicationShutdownEventOffset[offsetof(ApplicationState, scene_disposal_event) == 0x90 ? 1 : -1];
 } // namespace th105

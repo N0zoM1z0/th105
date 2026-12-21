@@ -6365,3 +6365,25 @@ Wine's default-mode replay reached and rendered battle. All 656
 captured frames matched the original trace's common frames. The
 vsync branch was compared statically, not exercised in that run.
 See `build/semantic/application-present-*`.
+
+### The application publishes the active scene before retiring the outgoing one
+
+At `ApplicationState+0x7C`, both workers use the active scene, not
+the previous one. Bootstrap creates the first pending scene at +0x80;
+later requests use the creation callback at `0x00408840`. The
+control worker waits for the fade midpoint when a fade is present.
+Even at the midpoint, the commit at `0x00408080` returns until a
+pending pointer is available.
+
+Commit swaps the pointers under the scene lock. After unlocking, it
+notifies the outgoing scene of the requested ID, queues that scene
+for deletion, and signals the disposal event at +0x90. The incoming
+scene then receives the previous active ID before the active ID is
+updated. The disposal worker at `0x00408870` deletes queued scenes
+and removes their list entries. Shutdown joins the workers and
+deletes any still-owned active or pending scene itself.
+
+Ten affected units matched all 19 functions, including the control
+and graphics workers' typed catch regions. A scoped native relink
+had zero unmatched bodies after normalization. See
+`build/semantic/application-scene-owner-*`.

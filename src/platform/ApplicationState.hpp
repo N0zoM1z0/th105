@@ -32,11 +32,11 @@ struct ApplicationState {
     BattleThreadHandle scene_creation, scene_disposal;
     CSceneManager *manager;
     CFade *fade;
-    IScene *previous_scene, *pending_scene;
+    IScene *active_scene, *pending_scene;
     std::list<IScene *> retired_scenes;
-    void *retired_event;
+    void *scene_disposal_event;
     CriticalSectionWrapper scene_lock;
-    int requested_state, active_state;
+    int requested_scene_id, active_scene_id;
 };
 
 extern ApplicationState g_application_state;

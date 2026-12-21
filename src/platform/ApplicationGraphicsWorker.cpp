@@ -21,8 +21,8 @@ extern "C" void __cdecl application_graphics_worker()
             while (self.running) {
                 if (TryEnterCriticalSection(&self.scene_lock.critical_section_04) > 0) {
                     bool rendered = false;
-                    if (self.previous_scene) {
-                        rendered = self.previous_scene->render();
+                    if (self.active_scene) {
+                        rendered = self.active_scene->render();
                         if (rendered && self.fade)
                             rendered = self.fade->render();
                     }
@@ -71,5 +71,5 @@ typedef char GraphicsWorkerRenderCountOffset[offsetof(ApplicationState, render_c
 typedef char GraphicsWorkerPresentCountOffset[offsetof(ApplicationState, present_count) == 0x48 ? 1 : -1];
 typedef char GraphicsWorkerRunOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
 typedef char GraphicsWorkerEventOffset[offsetof(ApplicationState, graphics_wake_event) == 0x60 ? 1 : -1];
-typedef char GraphicsWorkerSceneOffset[offsetof(ApplicationState, previous_scene) == 0x7c ? 1 : -1];
+typedef char GraphicsWorkerSceneOffset[offsetof(ApplicationState, active_scene) == 0x7c ? 1 : -1];
 } // namespace th105

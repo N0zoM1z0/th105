@@ -82,18 +82,18 @@ extern "C" void __cdecl application_control_worker()
                     static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)->acquire();
             }
             self.manager->update();
-            if (self.active_state == self.requested_state) {
+            if (self.active_scene_id == self.requested_scene_id) {
                 if (self.fade)
                     self.fade->update_fade();
-                if (self.previous_scene) {
-                    self.requested_state = self.previous_scene->update();
-                    if (self.requested_state == -1) {
+                if (self.active_scene) {
+                    self.requested_scene_id = self.active_scene->update();
+                    if (self.requested_scene_id == -1) {
                         self.running = false;
                         goto frame_pacing;
                     }
                     ++self.control_count;
                 }
-                if (self.requested_state != self.active_state) {
+                if (self.requested_scene_id != self.active_scene_id) {
                     self.scene_creation.start(bootstrap_scene_creation_thread, 0);
                 }
             } else if (!self.fade || self.fade->advance_to_midpoint()) {
@@ -105,7 +105,7 @@ extern "C" void __cdecl application_control_worker()
                     EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
                     g_render_mode_manager.frame_pending_present = 0;
                     LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                    IScene *const scene = self.previous_scene;
+                    IScene *const scene = self.active_scene;
                     ready = scene ? static_cast<unsigned char>(scene->render()) & 1 : 0;
                     ready &= self.manager->render();
                     if (self.fade)
@@ -135,6 +135,6 @@ typedef char ControlWorkerTimestampOffset[offsetof(ApplicationState, timestamp) 
 typedef char ControlWorkerRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
 typedef char ControlWorkerSceneThreadOffset[offsetof(ApplicationState, scene_creation) == 0x64 ? 1 : -1];
 typedef char ControlWorkerManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
-typedef char ControlWorkerSceneOffset[offsetof(ApplicationState, previous_scene) == 0x7c ? 1 : -1];
-typedef char ControlWorkerStateOffset[offsetof(ApplicationState, requested_state) == 0xb0 ? 1 : -1];
+typedef char ControlWorkerSceneOffset[offsetof(ApplicationState, active_scene) == 0x7c ? 1 : -1];
+typedef char ControlWorkerStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];
 } // namespace th105

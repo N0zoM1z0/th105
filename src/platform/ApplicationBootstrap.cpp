@@ -132,10 +132,10 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
     manager->initialize();
     if (fade)
         fade->initialize();
-    requested_state = options_08.initial_state;
-    previous_scene = pending_scene = 0;
-    active_state = -1;
-    pending_scene = manager->create_scene(requested_state);
+    requested_scene_id = options_08.initial_state;
+    active_scene = pending_scene = 0;
+    active_scene_id = -1;
+    pending_scene = manager->create_scene(requested_scene_id);
     scene_disposal.start(bootstrap_scene_thread, 0);
     scene_disposal.set_priority(-15);
     control.start(bootstrap_control_thread, 0);
@@ -255,5 +255,5 @@ typedef char BootstrapWindowInfoSize[sizeof(BootstrapWindowInfo60) == 60 ? 1 : -
 typedef char BootstrapSoundCapsSize[sizeof(BootstrapSoundCaps96) == 96 ? 1 : -1];
 typedef char BootstrapRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
 typedef char BootstrapManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
-typedef char BootstrapRequestedStateOffset[offsetof(ApplicationState, requested_state) == 0xb0 ? 1 : -1];
+typedef char BootstrapRequestedStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];
 }
