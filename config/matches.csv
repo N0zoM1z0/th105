@@ -148,7 +148,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00409D60,CInputManager_assign_profile,52,matching,100.00,gpt-web-profile-block-assign,python3 scripts/build.py --unit gpt-web-profile-block-assign --compare --json reports canonical exact 52/52 against TH105 1.06a
 0x00409DA0,CInputManager_update_player_input_counters_from_raw,407,matching,100.00,gpt-web-input-raw-counters,407/407 exact under vc8-sp1-probe-o2
 0x00409F40,reset_counters,33,matching,100.00,cross-v106a-input-manager,python3 scripts/build.py --unit cross-v106a-input-manager --compare --json reports exact 33/33 against TH105 1.06a
-0x00409F70,build_player_logical_input_mask,378,matching,100.00,cross-v106a-input-logical,python3 scripts/build.py --unit cross-v106a-input-logical --compare --json reports exact 378/378 against TH105 1.06a
+0x00409F70,CInputManagerEx_update_player_input_counters_from_raw,378,matching,100.00,cross-v106a-input-logical,python3 scripts/build.py --unit cross-v106a-input-logical --compare --json reports exact 378/378 against TH105 1.06a
 0x0040A0F0,CInputManagerCluster_merge_menu_input_sources,1003,matching,100.00,gpt-web-input-merge-runtime,python3 scripts/build.py --unit gpt-web-input-merge-runtime --compare --json reports canonical exact 1003/1003 against TH105 1.06a
 0x0040A4E0,get_active_source,4,matching,100.00,cross-v106a-input-cluster,python3 scripts/build.py --unit cross-v106a-input-cluster --compare --json reports exact 4/4 against TH105 1.06a
 0x0040A4F0,InputStateTableStorage_ctor,23,matching,100.00,cross-v106a-input-cluster,python3 scripts/build.py --unit cross-v106a-input-cluster --compare --json reports exact 23/23 against TH105 1.06a

@@ -24,7 +24,7 @@ void CBattleManager::update_battle_input()
         do {
             PlayerInputLink *link=(*fighter)->input_binding;
             // Pressing start (button 6) opens the pause menu.
-            if(link && link->manager->hold.buttons[6]==1) {
+            if(link && link->manager->hold.buttons[InputButtonStart]==1) {
                 dispatch_indexed_event(0x29);
                 void *menu;
                 if(get_game_mode()==GAME_MODE_PRACTICE)

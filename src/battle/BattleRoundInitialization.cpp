@@ -29,7 +29,7 @@ void CBattleManagerStory::update_battle_input()
         int count = 2;
         do {
             PlayerInputLink *link = (*fighter)->input_binding;
-            if (link && link->manager->hold.buttons[6] == 1) {
+            if (link && link->manager->hold.buttons[InputButtonStart] == 1) {
                 dispatch_indexed_event(0x29);
                 CMenuBattle *transition = new CMenuBattle(this);
                 install_menu_object(transition);

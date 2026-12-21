@@ -1,8 +1,21 @@
 #pragma once
 
+#include <stddef.h>
 #include <vector>
 
 namespace th105 {
+
+enum InputButtonIndex {
+    InputButtonA = 0,
+    InputButtonB = 1,
+    InputButtonC = 2,
+    InputButtonD = 3,
+    InputButtonAB = 4,
+    InputButtonBC = 5,
+    InputButtonStart = 6,
+    InputButton7 = 7,
+    InputButtonCount = 8
+};
 
 struct InputBindings {
     signed char source_id;
@@ -10,13 +23,13 @@ struct InputBindings {
     int down;
     int left;
     int right;
-    int buttons[8];
+    int buttons[InputButtonCount];
 };
 
 struct HoldCounters {
     int horizontal;
     int vertical;
-    int buttons[8];
+    int buttons[InputButtonCount];
 };
 
 } // namespace th105
@@ -44,6 +57,7 @@ public:
     }
 
     unsigned short injected_mask;
+    // The word from this update, whether sampled locally or injected.
     unsigned short resolved_mask;
     bool use_injected_input;
 
@@ -53,8 +67,11 @@ public:
 
 typedef char CInputManager_size_must_be_0x60[
     sizeof(CInputManager) == 0x60 ? 1 : -1];
-typedef char CInputManagerEx_size_must_be_0x68[
-    sizeof(CInputManagerEx) == 0x68 ? 1 : -1];
+typedef char CInputManagerEx_control_word_layout[
+    sizeof(CInputManagerEx) == 0x68 &&
+    offsetof(CInputManagerEx, injected_mask) == 0x60 &&
+    offsetof(CInputManagerEx, resolved_mask) == 0x62 &&
+    offsetof(CInputManagerEx, use_injected_input) == 0x64 ? 1 : -1];
 
 namespace th105 {
 

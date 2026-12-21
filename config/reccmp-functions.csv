@@ -2,7 +2,7 @@ name,address,type
 selector_random_roll,0x004067D0,function
 CFileReader_last_read_size,0x00407C40,function
 reset_counters,0x00409F40,function
-build_player_logical_input_mask,0x00409F70,function
+CInputManagerEx_update_player_input_counters_from_raw,0x00409F70,function
 get_active_source,0x0040A4E0,function
 InputStateTableStorage_ctor,0x0040A4F0,function
 is_initial_press,0x0040A660,function

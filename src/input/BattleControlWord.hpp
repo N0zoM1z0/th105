@@ -2,9 +2,25 @@
 
 namespace th105 {
 
-// The low ten bits carry fighter directions and buttons. Only side 0's
-// replay word carries menu-key presses in the remaining bits, and the
-// recorder sets those bits only offline. Network input sends the low ten.
+// CInputManagerEx's local input word includes all eight button slots.
+enum LogicalInputBits {
+    PLAYER_INPUT_UP = 0x0001,
+    PLAYER_INPUT_DOWN = 0x0002,
+    PLAYER_INPUT_LEFT = 0x0004,
+    PLAYER_INPUT_RIGHT = 0x0008,
+    PLAYER_INPUT_A = 0x0010,
+    PLAYER_INPUT_B = 0x0020,
+    PLAYER_INPUT_C = 0x0040,
+    PLAYER_INPUT_D = 0x0080,
+    PLAYER_INPUT_AB = 0x0100,
+    PLAYER_INPUT_BC = 0x0200,
+    PLAYER_INPUT_START = 0x0400,
+    PLAYER_INPUT_BUTTON_7 = 0x0800
+};
+
+// Replay and network fighter input keeps only directions and the six
+// action buttons. Side 0's offline replay word uses the high six bits
+// for menu keys, not for the local Start and eighth-button slots.
 enum BattleControlBits {
     BATTLE_PLAYER_INPUT_MASK = 0x03ff,
     REPLAY_CONTROL_F7 = 0x0400,

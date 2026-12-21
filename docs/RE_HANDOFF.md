@@ -154,9 +154,14 @@ See `build/semantic/background-owner-*`.
 now keep seven editable values separate from the runtime guard word.
 Original/rebuilt menu and policy observations are in `build/semantic/practice-options-*`.
 
-Next, trace the logical input word from local sampling to replay injection.
-In `InputLogical.cpp`, recover the named direction and button bits without
-losing the native byte/word reads or opposing-direction priority. Use the
+[Logical input words](SEMANTIC_HISTORY.md#local-input-words-and-replay-words-give-different-meanings-to-the-high-bits)
+now distinguish the local Start and eighth-button slots from the replay
+menu-key bits. Injection still prefers Left and Up and uses the native
+byte and word loads. See `build/semantic/logical-input-word-*`.
+
+Next, trace `InputStateTableStorage`'s tracked scan-code counters and
+Shift/Alt/Ctrl gates. Keep that keyboard state separate from the merged
+menu device selection in `CInputManagerCluster`. Use the
 [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.

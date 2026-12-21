@@ -1,7 +1,10 @@
 #include "InputManager.hpp"
+#include "BattleControlWord.hpp"
 
 void CInputManagerEx::update_player_input_counters_from_raw()
 {
+    using namespace th105;
+
     if (use_injected_input) {
         int zero = 0;
         int decrement = -1;
@@ -9,11 +12,11 @@ void CInputManagerEx::update_player_input_counters_from_raw()
 
         {
             unsigned short initial_mask = injected_mask;
-            if (initial_mask & 0x0004) {
+            if (initial_mask & PLAYER_INPUT_LEFT) {
                 if (hold.horizontal > zero)
                     hold.horizontal = zero;
                 hold.horizontal += decrement;
-            } else if (initial_mask & 0x0008) {
+            } else if (initial_mask & PLAYER_INPUT_RIGHT) {
                 if (hold.horizontal < zero)
                     hold.horizontal = zero;
                 hold.horizontal += increment;
@@ -21,11 +24,11 @@ void CInputManagerEx::update_player_input_counters_from_raw()
                 hold.horizontal = zero;
             }
 
-            if (initial_mask & 0x0001) {
+            if (initial_mask & PLAYER_INPUT_UP) {
                 if (hold.vertical > zero)
                     hold.vertical = zero;
                 hold.vertical += decrement;
-            } else if (initial_mask & 0x0002) {
+            } else if (initial_mask & PLAYER_INPUT_DOWN) {
                 if (hold.vertical < zero)
                     hold.vertical = zero;
                 hold.vertical += increment;
@@ -33,42 +36,44 @@ void CInputManagerEx::update_player_input_counters_from_raw()
                 hold.vertical = zero;
             }
 
-            if (initial_mask & 0x0010)
-                hold.buttons[0] += increment;
+            if (initial_mask & PLAYER_INPUT_A)
+                hold.buttons[InputButtonA] += increment;
             else
-                hold.buttons[0] = zero;
+                hold.buttons[InputButtonA] = zero;
         }
 
+        // The native injection path reloads B, C and D from the low byte,
+        // then tests AB through button 7 as full words.
         unsigned char *mask_bytes = reinterpret_cast<unsigned char *>(
             &injected_mask);
-        if (mask_bytes[0] & 0x20)
-            hold.buttons[1] += increment;
+        if (mask_bytes[0] & PLAYER_INPUT_B)
+            hold.buttons[InputButtonB] += increment;
         else
-            hold.buttons[1] = zero;
-        if (mask_bytes[0] & 0x40)
-            hold.buttons[2] += increment;
+            hold.buttons[InputButtonB] = zero;
+        if (mask_bytes[0] & PLAYER_INPUT_C)
+            hold.buttons[InputButtonC] += increment;
         else
-            hold.buttons[2] = zero;
-        if (mask_bytes[0] & 0x80)
-            hold.buttons[3] += increment;
+            hold.buttons[InputButtonC] = zero;
+        if (mask_bytes[0] & PLAYER_INPUT_D)
+            hold.buttons[InputButtonD] += increment;
         else
-            hold.buttons[3] = zero;
-        if (*reinterpret_cast<unsigned short *>(mask_bytes) & 0x0100)
-            hold.buttons[4] += increment;
+            hold.buttons[InputButtonD] = zero;
+        if (*reinterpret_cast<unsigned short *>(mask_bytes) & PLAYER_INPUT_AB)
+            hold.buttons[InputButtonAB] += increment;
         else
-            hold.buttons[4] = zero;
-        if (*reinterpret_cast<unsigned short *>(mask_bytes) & 0x0200)
-            hold.buttons[5] += increment;
+            hold.buttons[InputButtonAB] = zero;
+        if (*reinterpret_cast<unsigned short *>(mask_bytes) & PLAYER_INPUT_BC)
+            hold.buttons[InputButtonBC] += increment;
         else
-            hold.buttons[5] = zero;
-        if (*reinterpret_cast<unsigned short *>(mask_bytes) & 0x0400)
-            hold.buttons[6] += increment;
+            hold.buttons[InputButtonBC] = zero;
+        if (*reinterpret_cast<unsigned short *>(mask_bytes) & PLAYER_INPUT_START)
+            hold.buttons[InputButtonStart] += increment;
         else
-            hold.buttons[6] = zero;
-        if (*reinterpret_cast<unsigned short *>(mask_bytes) & 0x0800)
-            hold.buttons[7] += increment;
+            hold.buttons[InputButtonStart] = zero;
+        if (*reinterpret_cast<unsigned short *>(mask_bytes) & PLAYER_INPUT_BUTTON_7)
+            hold.buttons[InputButton7] += increment;
         else
-            hold.buttons[7] = zero;
+            hold.buttons[InputButton7] = zero;
         resolved_mask = *reinterpret_cast<unsigned short *>(mask_bytes);
         return;
     }
@@ -76,15 +81,15 @@ void CInputManagerEx::update_player_input_counters_from_raw()
     CInputManager::update_player_input_counters_from_raw();
     resolved_mask = 0;
     if (hold.horizontal < 0)
-        resolved_mask |= 0x0004;
+        resolved_mask |= PLAYER_INPUT_LEFT;
     else if (hold.horizontal > 0)
-        resolved_mask |= 0x0008;
+        resolved_mask |= PLAYER_INPUT_RIGHT;
     if (hold.vertical < 0)
-        resolved_mask |= 0x0001;
+        resolved_mask |= PLAYER_INPUT_UP;
     else if (hold.vertical > 0)
-        resolved_mask |= 0x0002;
-    for (unsigned i = 0; i < 8; i++) {
+        resolved_mask |= PLAYER_INPUT_DOWN;
+    for (unsigned i = 0; i < InputButtonCount; i++) {
         if (hold.buttons[i] != 0)
-            resolved_mask |= static_cast<unsigned short>(0x0010 << i);
+            resolved_mask |= static_cast<unsigned short>(PLAYER_INPUT_A << i);
     }
 }

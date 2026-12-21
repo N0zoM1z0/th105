@@ -1,7 +1,7 @@
 selector_random_roll
 CFileReader_last_read_size
 reset_counters
-build_player_logical_input_mask
+CInputManagerEx_update_player_input_counters_from_raw
 get_active_source
 InputStateTableStorage_ctor
 is_initial_press

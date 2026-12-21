@@ -7046,3 +7046,32 @@ cases for reactive guard, action-range boundaries, and air recovery. In Wine, ed
 six options updated the matching stored values without writing the live
 guard word; after resuming, both games applied guard, left/crouch input,
 and the 800 spirit cap. See `build/semantic/practice-options-*`.
+
+### Local input words and replay words give different meanings to the high bits
+
+`CInputManagerEx::update_player_input_counters_from_raw` (`0x00409F70`)
+updates eight named button slots and two signed direction counters. A
+sampled device produces a local word from those counters; an injected
+word drives them and is copied back to `resolved_mask`. Opposing injected
+directions prefer Left and Up. A change of direction resets the old
+signed count before the first step in the new direction. B, C, and D are
+reloaded from the low byte; AB through the eighth slot use word reads.
+
+Start is slot 6 and opens the pause menu. No separate action is known
+for slot 7. Those local slots use bits 10 and 11, but replay recording and
+playback keep only the low ten fighter bits: the first side's offline
+replay word uses its high bits for the menu F-keys. Keeping those two
+contracts separate prevents confusing an injected replay F7 bit with
+local Start. The checked layout fixes the two local words at `+0x60` and
+`+0x62` and the injection flag at `+0x64`.
+
+Ten affected units matched 19 callable functions, including the 378-byte
+logical-input body and the linked startup and control units that compile
+the real DirectInput context. The two pause callers' cleanup and unwind
+regions matched (38/44 and 49/52 bytes). The scoped link preserved all
+6,796 normalized bodies, the local sampler call, and the +4 input override.
+Fourteen original/rebuilt emulation cases exercised opposing directions,
+sign changes, all eight button bits, and packing sampled counters. In the
+Wine replay, 38,006 sampled values matched across 613 common frames; the
+linked side's injected and resolved words agreed and stayed within ten
+bits. See `build/semantic/logical-input-word-*`.

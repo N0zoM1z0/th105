@@ -24,10 +24,10 @@ void Character::update_input()
 
     input_horizontal = source->hold.horizontal;
     input_vertical = source->hold.vertical;
-    input_a = source->hold.buttons[0];
-    input_b = source->hold.buttons[1];
-    input_c = source->hold.buttons[2];
-    input_d = source->hold.buttons[3];
+    input_a = source->hold.buttons[InputButtonA];
+    input_b = source->hold.buttons[InputButtonB];
+    input_c = source->hold.buttons[InputButtonC];
+    input_d = source->hold.buttons[InputButtonD];
 
     if (!input_binding->direct_combo_buttons) {
         unsigned first = input_a;
@@ -46,17 +46,17 @@ void Character::update_input()
         }
 
         unsigned next = input_ab;
-        if (next <= source->hold.buttons[4])
-            next = source->hold.buttons[4];
+        if (next <= source->hold.buttons[InputButtonAB])
+            next = source->hold.buttons[InputButtonAB];
         input_ab = next;
 
         next = input_bc;
-        if (next <= source->hold.buttons[5])
-            next = source->hold.buttons[5];
+        if (next <= source->hold.buttons[InputButtonBC])
+            next = source->hold.buttons[InputButtonBC];
         input_bc = next;
     } else {
-        input_ab = source->hold.buttons[4];
-        input_bc = source->hold.buttons[5];
+        input_ab = source->hold.buttons[InputButtonAB];
+        input_bc = source->hold.buttons[InputButtonBC];
     }
 
     if (input_a != 0 || old_a == 0)
