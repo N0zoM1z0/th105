@@ -3,8 +3,8 @@
 namespace th105 {
 void CBattleManagerArcade::advance_round_resolution()
 {
-    if (fighters[0]->defeated != 0) {
-        if (fighters[1]->defeated != 0) {
+    if (fighters[0]->defeat_state != FighterDefeatNone) {
+        if (fighters[1]->defeat_state != FighterDefeatNone) {
             fighters[1]->round_marks = 1;
             fighters[0]->round_marks = 1;
             round_intro_index = 2;
@@ -22,7 +22,7 @@ void CBattleManagerArcade::advance_round_resolution()
         enter_battle_phase(3);
         return;
     }
-    if (fighters[1]->defeated != 0) {
+    if (fighters[1]->defeat_state != FighterDefeatNone) {
         ++fighters[0]->round_marks;
         if (fighters[0]->round_marks == 2) {
             fighters[1]->lost_match = 1;

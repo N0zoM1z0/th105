@@ -6869,3 +6869,28 @@ matched 14 functions, including the 1,452-byte collision phase and its
 relocations. The scoped native link matched all 6,796 normalized bodies;
 Wine matched all 32,084 sampled values across 617 common Komachi–Alice
 frames (658 original, 617 rebuilt). See `build/semantic/typed-collision-snapshot-*`.
+
+### Collision latches the live defeat state before resolving hits
+
+`Character+0x4E9` is the live `defeat_state`: initialization and recovery
+clear it, the regular manager writes 1 (`0x00472490`, except for category 3),
+and the story manager writes 2 (`0x00470D00`) before choosing its effect.
+Round resolution reads that live byte. At `0x0046E0C9` the collision pass
+copies it to `defeat_state_at_collision_start` (`+0x4EA`) before resolving
+any pair. Candidate resolution rejects a source whose owner had either
+kind of defeat and rejects a target with the story value. General hits and
+both guard chip paths subtract health only if the target's snapshot is
+zero. The separate forwarded-quantity helper does not use that gate.
+
+Both members remain unsigned bytes. Fifteen focused units matched 31
+functions, including the complete 10,725-byte common-action and
+48,968-byte Tenshi switch envelopes. Tenshi's 107 owners matched, and
+three phase functions matched their cleanup and unwind regions. The
+scoped native link matched all 6,796 normalized bodies, and the sampled
+collision calls and both managers' defeat vtable slots stayed bound to
+the same symbols. Wine matched all 6,121 frames and 342,776 values in
+the Komachi–Alice replay, including both defeat bytes. The trace caught
+the live byte changing to 1 before the snapshot, and the snapshot
+remaining 1 after the live byte was cleared. Story defeat (2) was
+verified against the target code, not exercised by this replay. See
+`build/semantic/fighter-defeat-*`.

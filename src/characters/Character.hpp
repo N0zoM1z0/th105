@@ -19,6 +19,12 @@ namespace th105 {
 
 typedef std::map<int, PatGroup *> CharacterActionTree;
 
+enum FighterDefeatState {
+    FighterDefeatNone = 0,
+    FighterDefeatRegular = 1,
+    FighterDefeatStory = 2,
+};
+
 // The abstract base publishes the 24-slot table at 0x006C2BE4. CharacterEx
 // overrides the shared action-state slots and starts its fields at +0x730.
 class Character : public ::AttackObject {
@@ -93,8 +99,9 @@ public:
     unsigned char first_hit_counter_window;
     unsigned char hide_card_hand;
     signed char round_marks;
-    unsigned char defeated;
-    unsigned char state_4ea;
+    unsigned char defeat_state;
+    // Latched at the start of collision processing, before hits can set defeat_state.
+    unsigned char defeat_state_at_collision_start;
     unsigned char lost_match;
     unsigned char phase_ready;
     unsigned char gate_4ed;
@@ -274,6 +281,8 @@ TH105_CHARACTER_OFFSET(weather_card_drain_active, 0x4b6);
 TH105_CHARACTER_OFFSET(weather, 0x4b8);
 TH105_CHARACTER_OFFSET(gate_4ed, 0x4ed);
 TH105_CHARACTER_OFFSET(hide_card_hand, 0x4e7);
+TH105_CHARACTER_OFFSET(defeat_state, 0x4e9);
+TH105_CHARACTER_OFFSET(defeat_state_at_collision_start, 0x4ea);
 TH105_CHARACTER_OFFSET(spell_deck, 0x4f0);
 TH105_CHARACTER_OFFSET(learned_skill_levels, 0x624);
 TH105_CHARACTER_OFFSET(force_max_skill_levels, 0x4e5);

@@ -15,9 +15,9 @@ namespace {
 void CBattleManager::advance_round_resolution()
 {
     Character *first = fighters[0];
-    if (first->defeated != 0) {
+    if (first->defeat_state != FighterDefeatNone) {
         Character *second = fighters[1];
-        if (second->defeated != 0) {
+        if (second->defeat_state != FighterDefeatNone) {
             ++first->round_marks;
             ++fighters[1]->round_marks;
             round_intro_index = 2;
@@ -50,7 +50,7 @@ void CBattleManager::advance_round_resolution()
         return;
     }
 
-    if (fighters[1]->defeated != 0) {
+    if (fighters[1]->defeat_state != FighterDefeatNone) {
         ++first->round_marks;
         if (fighters[0]->round_marks == 2) {
             fighters[1]->lost_match = 1;
@@ -71,7 +71,7 @@ int CBattleManager::constant_one()
 void CBattleManager::on_fighter_defeated(Character *fighter)
 {
     if (fighter->fighter_category != 3)
-        fighter->defeated = 1;
+        fighter->defeat_state = FighterDefeatRegular;
 }
 
 void CBattleManager::render_battle()

@@ -566,7 +566,7 @@ finish_common_action:
           if (advance_frame_and_dispatch())
           {
             set_action(98);
-            if ( defeated )
+            if ( defeat_state )
               set_action(99);
           }
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
@@ -631,7 +631,7 @@ finish_common_action:
             restore_health_to_max();
           }
           set_action(199);
-          defeated = 0;
+          defeat_state = FighterDefeatNone;
           phase_ready = 1;
         }
         return;

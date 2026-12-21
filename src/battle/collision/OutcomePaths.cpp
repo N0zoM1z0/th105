@@ -26,7 +26,7 @@ bool CBattleManagerBase::apply_matched_guard(
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
 
-    if (fighter->state_4ea == 0) {
+    if (fighter->defeat_state_at_collision_start == FighterDefeatNone) {
         const unsigned short quantity = static_cast<unsigned short>(
             candidate->calculate_descriptor_scaled_quantity_20());
         fighter->attack_state.health -= quantity;
@@ -88,7 +88,7 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
         reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
     }
 
-    if (fighter->state_4ea == 0) {
+    if (fighter->defeat_state_at_collision_start == FighterDefeatNone) {
         const unsigned short quantity = static_cast<unsigned short>(
             candidate->calculate_descriptor_scaled_quantity_20());
         fighter->attack_state.health -= quantity;

@@ -124,11 +124,18 @@ now takes an `AttackObject *`; the pair tests and lists name the actual
 boxes and candidate sets. The internal flat view still preserves the
 mirrored descriptor encoding. See `build/semantic/typed-collision-snapshot-*`.
 
-Next, trace the fighter defeat byte at `Character+0x4E9` and its collision
-snapshot at `+0x4EA` through round resolution and hit responses. Keep the
-live writes distinct from the snapshot gates. Use the [semantic index](SEMANTIC_INDEX.md)
-and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
-for the remaining repository-wide review.
+[Fighter defeat](SEMANTIC_HISTORY.md#collision-latches-the-live-defeat-state-before-resolving-hits)
+now distinguishes the live byte at `Character+0x4E9` from the snapshot
+at `+0x4EA`. Round resolution reads the live state; attack and damage
+resolution preserve their separate snapshot gates.
+
+Next, trace the adjacent fighter-category protocol from `MatchSetup::Side`
+to input selection and battle rules. The story opponent and practice dummy
+use dedicated categories; a bound input source takes precedence over the
+category. Split the shared setup and roster consumer batches if needed.
+Use the [semantic index](SEMANTIC_INDEX.md) and the
+[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for the
+remaining repository-wide review.
 
 ## Boundaries to retain
 

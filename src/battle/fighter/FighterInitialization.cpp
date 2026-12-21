@@ -172,8 +172,8 @@ void Character::initialize_battle_state()
     attack_state.remaining_hits = 0;
     attack_state.collision_result = 0;
     set_action(0);
-    state_4ea = 0;
-    defeated = 0;
+    defeat_state_at_collision_start = FighterDefeatNone;
+    defeat_state = FighterDefeatNone;
     lost_match = 0;
     phase_ready = 0;
     round_marks = 0;

@@ -18,7 +18,7 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
     }
     for (slot=0;slot<2;++slot) {
         prepare_collision_geometry_from_frame(fighters[slot]);
-        fighters[slot]->state_4ea=fighters[slot]->defeated;
+        fighters[slot]->defeat_state_at_collision_start = fighters[slot]->defeat_state;
         std::list<CharacterObject *>::iterator it=fighters[slot]->object_manager->objects().begin();
         std::list<CharacterObject *>::iterator end=fighters[slot]->object_manager->objects().end();
         for (;it!=end;++it) {

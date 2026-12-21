@@ -39,10 +39,10 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         fighters[1]->phase_ready = 0;
         break;
     case 3:
-        fighters[0]->phase_ready = fighters[0]->defeated == 0;
-        fighters[1]->phase_ready = fighters[1]->defeated == 0;
+        fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
+        fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
         mode_90 = 0;
-        if (fighters[1]->defeated != 0) {
+        if (fighters[1]->defeat_state != FighterDefeatNone) {
             mode_90 = g_battle_phase_block->consume_transition_code();
             switch (static_cast<signed char>(mode_90)) {
             case 0:
@@ -55,7 +55,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
                 info_manager->publish_transition_effect(17);
                 break;
             }
-        } else if (fighters[0]->defeated != 0) {
+        } else if (fighters[0]->defeat_state != FighterDefeatNone) {
             info_manager->publish_transition_effect(22);
         }
         break;

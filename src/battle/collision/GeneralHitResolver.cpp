@@ -176,7 +176,7 @@ action_decided:
     }
 
     fighter->attack_state.round_damage += hit_quantity;
-    if (fighter->state_4ea == 0) {
+    if (fighter->defeat_state_at_collision_start == FighterDefeatNone) {
         fighter->attack_state.health -= hit_quantity;
         if (fighter->attack_state.health <= 0) {
             fighter->attack_state.health = 0;

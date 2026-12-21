@@ -78,9 +78,10 @@ int CBattleManagerStory::run_120_frame_pipeline()
         if (mode_90 == 2 && frame_counter > threshold)
             clear_fighter_input(this);
 
-        unsigned char was_defeated = fighters[0]->defeated;
+        unsigned char previous_defeat_state = fighters[0]->defeat_state;
         run_fighter_action_phase();
-        if (was_defeated != 0 && fighters[0]->defeated == 0)
+        if (previous_defeat_state != FighterDefeatNone &&
+            fighters[0]->defeat_state == FighterDefeatNone)
             fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
 
         run_attack_projectile_collision_phase();

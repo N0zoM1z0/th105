@@ -6,10 +6,10 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
     ::AttackObject *candidate,
     Character *fighter)
 {
-    if (candidate->attack_state.owner_fighter->state_4ea != 0) {
+    if (candidate->attack_state.owner_fighter->defeat_state_at_collision_start != FighterDefeatNone) {
         return;
     }
-    if (fighter->state_4ea == 2) {
+    if (fighter->defeat_state_at_collision_start == FighterDefeatStory) {
         return;
     }
     if (static_cast<signed char>(

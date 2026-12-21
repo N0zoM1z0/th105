@@ -13,7 +13,7 @@ void CBattleManagerStory::on_fighter_defeated(Character *fighter)
 {
     const signed char one = 1;
 
-    fighter->defeated = 2;
+    fighter->defeat_state = FighterDefeatStory;
     if (fighter->fighter_category == 2) {
         if (fighter->hand_count > one) {
             emit_effect_at_collision_center(64, fighter->facing);
@@ -32,7 +32,7 @@ void CBattleManagerStory::advance_round_resolution()
 {
     unsigned char spent_round = 0;
 
-    if (fighters[0]->defeated != 0) {
+    if (fighters[0]->defeat_state != FighterDefeatNone) {
         transition_flag = 1;
         if (fighters[0]->round_marks <= 0) {
             fighters[0]->lost_match = 1;
@@ -45,7 +45,7 @@ void CBattleManagerStory::advance_round_resolution()
         spent_round = 1;
     }
 
-    if (fighters[1]->defeated != 0) {
+    if (fighters[1]->defeat_state != FighterDefeatNone) {
         if (fighters[1]->story_time_limit_frames > 0) {
             if (fighters[1]->story_spell_result_eligible == 0 ||
                 transition_flag != 0) {
@@ -77,7 +77,7 @@ void CBattleManagerStory::advance_round_resolution()
             g_battle_phase_block->script.story_result.apply_rank_deltas(
                     damage_rank_delta, time_rank_delta, spell_rank_delta);
         }
-        fighters[0]->defeated = 0;
+        fighters[0]->defeat_state = FighterDefeatNone;
         fighters[0]->lost_match = 0;
         enter_battle_phase(4);
         return;
