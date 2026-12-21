@@ -6,7 +6,7 @@
 
 namespace th105 {
 
-// One frame of Youmu's afterimage history: the frame drawn and the
+// A fighter pose with a borrowed PAT frame and an optional hit reload for the phantom.
 struct YoumuObjectRecord {
     PatRecord88 *frame;
     float position_x;
@@ -19,11 +19,11 @@ struct YoumuObjectRecord {
     float rotation_y;
     float rotation_z;
     unsigned char facing;
-    unsigned char phase;
+    unsigned char mimic_hit_reload; // Zero leaves the phantom's hit state unchanged.
 };
 
-typedef char CheckYoumuObjectRecordPhaseOffset[
-    offsetof(YoumuObjectRecord, phase) == 0x29 ? 1 : -1];
+typedef char CheckYoumuObjectRecordHitReloadOffset[
+    offsetof(YoumuObjectRecord, mimic_hit_reload) == 0x29 ? 1 : -1];
 
 } // namespace th105
 

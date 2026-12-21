@@ -5691,7 +5691,8 @@ instead of Youmu. The separate timer at +0x7EA covers the mimic behavior
 started by actions 602 and 605. It keeps the phantom in sequence 7,
 applying the owner's ten-frame-old record. +0x7EC suppresses card gain
 while that timer is active for the 602 version. The timer checks and
-copies remain in their original update order.
+copies remain in their original update order. The [pose record audit](#youmus-delayed-poses-can-reload-the-phantoms-remaining-hits)
+explains which snapshots restart the phantom's hits.
 
 Five affected units matched 18 functions, including both action roots
 and both entry handlers. The separate owner diagnostics pair 98/98 for
@@ -7333,3 +7334,33 @@ including the raw coordinates of samples and edges in deque order.
 The prior build disagreed on geometry in 47 of its 1,202 common frames
 without differing on sample or edge counts. A count-only trail oracle
 misses this bug. See `build/semantic/trail-prepend-*`.
+
+### Youmu's delayed poses can reload the phantom's remaining hits
+
+The byte at `Youmu+0x7CD` is the `mimic_hit_reload` in the pending
+pose (`+0x7A4`, byte `+0x29`). Fighter action entry writes it with the
+new hit count: 1 for many attacks, 3 for action 546, 5 for 601, and 6
+for 604. Two mid-action hit resets also stage 1. It is not a live
+copy of the fighter's remaining hits. The battle reset clears the
+staging byte and frame pointer, not the deque.
+
+The history override (`0x00539B70`) borrows the current collision
+frame pointer, copies the transform and facing, prepends the pose to
+`pose_history` (`+0x7D0`), and keeps at most 60 entries. It clears
+the staging byte before the shared fighter update. Phantom sequence 7
+selects index 10. `YoumuObject::apply_delayed_owner_pose` (`0x0053CDF0`)
+copies the pose and changes both frame pointers if the frame differs.
+A nonzero reload replaces the phantom's remaining hits and clears its
+collision result; zero preserves both.
+
+Seven affected units matched 20 functions, including the 38,816-byte
+fighter update, 1,874-byte entry, and 26,576-byte object update envelopes.
+The generated deque prepend and checked accessor matched independently
+at `0x00539B00` and `0x0053CD90`. All 6,796 normalized native bodies
+matched the preceding link; the Youmu vtable and delayed-pose call also
+resolved to the right owners. Native LTCG specializes the accessor to
+index 10. Emulation ran 70 commits, five action entries, and 14 pose
+reads per image with the shared-update and frame-application calls
+intercepted. In Wine, all 973 common frames matched, including stored
+reloads of 1 and the 60-pose cap; the replay did not activate mimic.
+See `build/semantic/youmu-pose-*`.

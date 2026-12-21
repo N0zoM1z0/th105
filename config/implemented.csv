@@ -48,7 +48,7 @@ ReplayStorageSlotVector_index
 ReplayStorageSlot_read
 ReplayStorage_collect_control_words
 Character_lookup_command_gate_value
-YoumuObjectRecordState_apply_owner_record
+YoumuObject_apply_delayed_owner_pose
 AttackObject_ctor
 CharacterObject_ctor
 SpellCutIn_start

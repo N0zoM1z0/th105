@@ -13,7 +13,7 @@ void Youmu::finalize_action()
         phantom_spawn_requested = 1;
     }
 
-    unsigned char phase;
+    unsigned char hit_reload;
     switch (current_action) {
     case 4:
         velocity_x = 4.0f;
@@ -46,7 +46,7 @@ void Youmu::finalize_action()
         }
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         return;
 
     case 302:
@@ -57,7 +57,7 @@ void Youmu::finalize_action()
         work_short_4 = 0;
         work_flag_0 = 1;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         return;
 
     case 304:
@@ -65,7 +65,7 @@ void Youmu::finalize_action()
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
         return;
 
@@ -73,7 +73,7 @@ void Youmu::finalize_action()
     case 308:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         return;
 
     case 306:
@@ -81,7 +81,7 @@ void Youmu::finalize_action()
         attack_state.collision_result = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         return;
 
     case 307:
@@ -90,7 +90,7 @@ void Youmu::finalize_action()
         work_float_0 = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         return;
 
     case 310:
@@ -106,7 +106,7 @@ void Youmu::finalize_action()
         landing_slide = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         return;
 
     case 400:
@@ -143,7 +143,7 @@ void Youmu::finalize_action()
         velocity_y = 0;
         attack_state.remaining_hits = 1;
         acceleration_y = 0;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         return;
 
     case 414:
@@ -168,7 +168,7 @@ void Youmu::finalize_action()
         work_short_0 = 0;
         velocity_y = 0;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         return;
 
     case 500:
@@ -201,7 +201,7 @@ void Youmu::finalize_action()
     case 545:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
@@ -210,7 +210,7 @@ void Youmu::finalize_action()
     case 526: {
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
         signed char sequence = skill_levels[5];
         work_flag_0 = 1;
@@ -225,7 +225,7 @@ void Youmu::finalize_action()
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
         return;
 
@@ -240,7 +240,7 @@ void Youmu::finalize_action()
     case 546:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 3;
-        record.phase = 3;
+        pending_pose.mimic_hit_reload = 3;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_flag_0 = 1;
@@ -250,30 +250,30 @@ void Youmu::finalize_action()
     case 603:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        record.phase = 1;
+        pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;
 
     case 601:
-        phase = 5;
+        hit_reload = 5;
         attack_state.collision_result = 0;
-        attack_state.remaining_hits = phase;
-        record.phase = phase;
+        attack_state.remaining_hits = hit_reload;
+        pending_pose.mimic_hit_reload = hit_reload;
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;
 
     case 604:
-        phase = 6;
+        hit_reload = 6;
         attack_state.collision_result = 0;
-        attack_state.remaining_hits = phase;
-        record.phase = phase;
+        attack_state.remaining_hits = hit_reload;
+        pending_pose.mimic_hit_reload = hit_reload;
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;
 
-    // Keep the reset-only cases after both phase changes for VC8 tail merging.
+    // Keep the reset-only cases after both hit reloads for VC8 tail merging.
     case 602:
     case 605:
     case 606:

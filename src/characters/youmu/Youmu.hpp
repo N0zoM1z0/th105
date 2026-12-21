@@ -30,8 +30,8 @@ public:
     };
     enum { PHANTOM_OBJECT = 899 };
 
-    th105::YoumuObjectRecord record;
-    std::deque<th105::YoumuObjectRecord> records;
+    th105::YoumuObjectRecord pending_pose;
+    std::deque<th105::YoumuObjectRecord> pose_history; // Newest first, up to 60 poses.
     unsigned char phantom_spawn_requested;
     unsigned char phantom_command_status; // Published by the fighter and phantom.
     short phantom_command;
@@ -50,8 +50,8 @@ public:
 
 typedef char YoumuAllocationSize[sizeof(Youmu) == 0x800 ? 1 : -1];
 
-typedef char YoumuRecordOffset[offsetof(Youmu, record) == 0x7a4 ? 1 : -1];
-typedef char YoumuDequeOffset[offsetof(Youmu, records) == 0x7d0 ? 1 : -1];
+typedef char YoumuPendingPoseOffset[offsetof(Youmu, pending_pose) == 0x7a4 ? 1 : -1];
+typedef char YoumuPoseHistoryOffset[offsetof(Youmu, pose_history) == 0x7d0 ? 1 : -1];
 typedef char YoumuPhantomLayout[
     offsetof(Youmu, phantom_spawn_requested) == 0x7e4 &&
     offsetof(Youmu, phantom_command_status) == 0x7e5 &&

@@ -10,7 +10,7 @@ public:
     __forceinline YoumuObject() {}
     virtual void update_slot_28();
     virtual void finalize_action();
-    unsigned char apply_owner_record(unsigned int index);
+    unsigned char apply_delayed_owner_pose(unsigned int frames_ago);
 
 private:
     enum { STORY_SLASH_PATTERN = 930 };

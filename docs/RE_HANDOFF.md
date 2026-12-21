@@ -207,10 +207,17 @@ and the helper were checked. Original and rebuilt traces match ordered
 sample and strip coordinates; the old append path only matched counts.
 See `build/semantic/trail-prepend-*`.
 
-Next, trace Youmu's `YoumuObjectRecord::phase`: action code writes it before
-`update_shared_state` commits the newest pose and clears the staging byte.
-Follow the indexed snapshot reader into the phantom/afterimage consumers
-to determine what the saved values select. Use [the semantic index](SEMANTIC_INDEX.md)
+[Youmu's pose history](SEMANTIC_HISTORY.md#youmus-delayed-poses-can-reload-the-phantoms-remaining-hits)
+now separates pending pose data from the committed deque and names the
+byte that reloads the phantom's remaining hits. Wine matched the history
+and staged hits; original and rebuilt delayed reads agreed in emulation.
+See `build/semantic/youmu-pose-*`.
+
+Next, trace the normal HUD card-slot highlight and ready-glow rules in
+`PlayerInfoPanel::update_runtime`. It compares adjusted cost against both
+held and queued cards, independently of the spell readiness helper.
+Follow the bound design rows and HUD actions 32/33 before naming the
+cost threshold and slot roles. Use [the semantic index](SEMANTIC_INDEX.md)
 and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 

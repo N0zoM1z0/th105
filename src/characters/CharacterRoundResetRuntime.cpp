@@ -70,8 +70,8 @@ void Patchouli::initialize_battle_state()
 void Youmu::initialize_battle_state()
 {
     stage_projection_y_offset = -6.0f;
-    record.frame = 0;
-    record.phase = 0;
+    pending_pose.frame = 0;
+    pending_pose.mimic_hit_reload = 0;
     story_slash_origin_x = 0.0f;
     phantom_spawn_requested = 0;
     story_slash_origin_y = 0.0f;
