@@ -472,8 +472,10 @@ void Iku::update_slot_28()
 {
     default_center_x = 0;
     default_center_y = 117;
-    if (attack_state.health <= 0 || attack_state.opponent->attack_state.health < 0) word_7b0 = 0;
-    if (word_7b0 > 0) --word_7b0;
+    if (attack_state.health <= 0 || attack_state.opponent->attack_state.health < 0)
+        melee_ward_ticks = 0;
+    if (melee_ward_ticks > 0)
+        --melee_ward_ticks;
     if (current_action > 149 && current_action < 159 && work_flag_1 == 0) {
         work_flag_1 = 1;
         if (current_action > 149 && current_action < 154) {
@@ -681,7 +683,7 @@ void Iku::update_slot_28()
     }
 
     case 200: {
-        if (word_7b0 > 0) melee_invulnerable_time = 2;
+        if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         resolve_stage_surface_landing_transition(); landing_slide = 1;
 
         advance_frame_and_dispatch();
@@ -704,7 +706,7 @@ void Iku::update_slot_28()
     }
 
     case 201: {
-        if (word_7b0 > 0 && sequence_index < 3) melee_invulnerable_time = 2;
+        if (melee_ward_ticks > 0 && sequence_index < 3) melee_invulnerable_time = 2;
         if (sequence_index == 0 || sequence_index == 3) resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
             velocity_x = static_cast<float>(velocity_x + 1.0);
@@ -731,7 +733,7 @@ void Iku::update_slot_28()
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(10); return;
         }
-        if (word_7b0 > 0) melee_invulnerable_time = 2;
+        if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         if ((sequence_index == 1 || sequence_index == 2)
             && sequence_time % 5 == 0) opening_periodic_effect(false);
         advance_frame_and_dispatch();
@@ -752,7 +754,7 @@ void Iku::update_slot_28()
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(10); return;
         }
-        if (word_7b0 > 0) melee_invulnerable_time = 2;
+        if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         if (((sequence_index < 3))
             && sequence_time % 5 == 0) opening_periodic_effect(true);
         advance_frame_and_dispatch();
@@ -779,7 +781,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
-            if (word_7b0 > 0) melee_invulnerable_time = 2;
+            if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
             graze_time = 2;
         }
         if (sequence_index > 0) {
@@ -801,7 +803,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
-            if (word_7b0 > 0) melee_invulnerable_time = 2;
+            if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
             graze_time = 2;
         }
         if (sequence_index > 0) {
@@ -823,7 +825,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
-            if (word_7b0 > 0) melee_invulnerable_time = 2;
+            if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
             graze_time = 2;
         }
         if (sequence_index > 0) {
@@ -845,7 +847,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
-            if (word_7b0 > 0) melee_invulnerable_time = 2;
+            if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
             graze_time = 2;
         }
         if (sequence_index > 0) {
@@ -867,7 +869,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
-            if (word_7b0 > 0) melee_invulnerable_time = 2;
+            if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
             graze_time = 2;
         }
         if (sequence_index > 0) {
@@ -909,7 +911,7 @@ void Iku::update_slot_28()
         }
         if (sequence_index == 9 || sequence_index == 10 || sequence_index == 11)
             velocity_y -= acceleration_y;
-        else if (word_7b0 > 0) melee_invulnerable_time = 2;
+        else if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         if (sequence_index > 0 && sequence_index < 9) {
             ++work_short_3;
             work_short_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(work_float_1)));
@@ -989,7 +991,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); { restore_surface_motion(); return; } }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
-            if (word_7b0 > 0) melee_invulnerable_time = 2;
+            if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
             graze_time = 2;
         }
         if (sequence_index > 0) {
@@ -1011,7 +1013,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
-            if (word_7b0 > 0) melee_invulnerable_time = 2;
+            if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
             graze_time = 2;
         }
         if (sequence_index > 0) {
@@ -1033,7 +1035,7 @@ void Iku::update_slot_28()
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); restore_surface_motion(); return; }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
-            if (word_7b0 > 0) melee_invulnerable_time = 2;
+            if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
             graze_time = 2;
         }
         if (sequence_index > 0) {
@@ -1053,7 +1055,7 @@ void Iku::update_slot_28()
 
     case 223: {
         resolve_stage_surface_landing_transition(); landing_slide = 1;
-        if (word_7b0 > 0) melee_invulnerable_time = 2;
+        if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         advance_frame_and_dispatch();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) opening_periodic_effect(false);
@@ -1071,7 +1073,7 @@ void Iku::update_slot_28()
     }
 
     case 224: {
-        if (word_7b0 > 0 && sequence_index < 3) melee_invulnerable_time = 2;
+        if (melee_ward_ticks > 0 && sequence_index < 3) melee_invulnerable_time = 2;
         if (sequence_index == 0 || sequence_index == 3) resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
             velocity_x = static_cast<float>(velocity_x + 1.0);
@@ -1098,7 +1100,7 @@ void Iku::update_slot_28()
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(10); return;
         }
-        if (word_7b0 > 0) melee_invulnerable_time = 2;
+        if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         if ((((frame_index <= 7)))
             && sequence_time % 5 == 0) opening_periodic_effect(true);
         if (advance_frame_and_dispatch()) { set_action(9);  }
@@ -1118,7 +1120,7 @@ void Iku::update_slot_28()
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(10); return;
         }
-        if (word_7b0 > 0) melee_invulnerable_time = 2;
+        if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         if ((((sequence_index == 2)))
             && sequence_time % 5 == 0) opening_periodic_effect(false);
         if (advance_frame_and_dispatch()) { set_action(9); return; }
@@ -2847,7 +2849,7 @@ void Iku::update_slot_28()
         return;
     }
 
-    case 607: {
+    case CAST_MELEE_WARD: {
         publish_texture_state(2, 2);
         resolve_stage_surface_landing_transition();
         // These entry gates precede frame advancement in the target.
@@ -2860,9 +2862,9 @@ void Iku::update_slot_28()
             }
             if (frame_timer == 0 && frame_index == 11) {
                 float payload[3] = {0.0f, 0.0f, 0.0f};
-                spawn_owned_object_via_manager(857, position_x, position_y,
+                spawn_owned_object_via_manager(MELEE_WARD_AURA, position_x, position_y,
                     facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
-                word_7b0 = 900;
+                melee_ward_ticks = 900;
                 dispatch_character_wave_handle(16);
             }
         }
@@ -3226,13 +3228,16 @@ void Iku::update_slot_28()
         return;
     }
 
-    case 781: {
-        ++word_7b2;
-        if (word_7b2 > 255) word_7b2 = 255;
-        switch (sequence_index) { case 0: {
+    case STORY_REVEAL: {
+        ++story_reveal_tint;
+        if (story_reveal_tint > 255)
+            story_reveal_tint = 255;
+        switch (sequence_index) {
+        case REVEAL_HOLD:
             if (sequence_time % 15 == 0) {
-                float payload[3] = {0.0f, 0.0f, static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(2))) + 1.0)};
-                spawn_owned_object_via_manager(995,
+                float payload[3] = {0.0f, 0.0f,
+                    static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(2))) + 1.0)};
+                spawn_owned_object_via_manager(STORY_REVEAL_SCREEN_EFFECT,
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(640))),
                     -200.0f,
                     static_cast<signed char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) < 50)),
@@ -3240,24 +3245,30 @@ void Iku::update_slot_28()
                 advance_frame_and_dispatch();
                 return;
             }
-        } break; case 1: {
+            break;
+        case REVEAL_RESTORE_BACKDROP:
             word_78c = 1;
             force_camera_center_x(1, 640.0f);
             force_camera_center_y(1, 0.0f);
             force_camera_scale(1, 1.0f);
             if (work_short_1 == 0) {
-                double step_y = work_float_0; work_float_1 = static_cast<float>(step_y + work_float_1);
+                double step_y = work_float_0;
+                work_float_1 = static_cast<float>(step_y + work_float_1);
                 work_float_0 = static_cast<float>(work_float_0 - 0.5);
-                float_7b4 = work_float_1;
+                story_backdrop_y = work_float_1;
                 if (work_float_1 <= 0.0f) {
                     work_float_1 = 0.0f;
                     work_short_1 = 1;
-                    float_7b4 = 0.0f;
+                    story_backdrop_y = 0.0f;
                 }
             }
-            set_background_offset(0.0f, float_7b4);
-            if (work_short_1 == 1) { set_action(700); return; }
-        } break; }
+            set_background_offset(0.0f, story_backdrop_y);
+            if (work_short_1 == 1) {
+                set_action(700);
+                return;
+            }
+            break;
+        }
         break;
     }
 

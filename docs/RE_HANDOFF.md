@@ -30,8 +30,13 @@ See [pillar slots and landing signal](SEMANTIC_HISTORY.md#tenshis-pillar-rain-an
 and `build/semantic/tenshi-story-*`. Earlier Tenshi, Reimu, and Youmu
 batches are linked from the [semantic index](SEMANTIC_INDEX.md).
 
-Next, trace Iku's story backdrop and its fighter/object state from
-`src/characters/iku/IkuActionState.cpp` and `IkuEventBridge.cpp`.
+Iku's reveal backdrop and tint, melee ward, and storm scheduler are
+now named across their fighter and object paths. See
+[reveal, ward, and storm state](SEMANTIC_HISTORY.md#ikus-reveal-melee-ward-and-story-storm-have-separate-clocks)
+and `build/semantic/iku-state-*`.
+
+Next, review the shared story-effect cues at `CharacterEx+0x78C/+0x78E`
+against their writers and the object sequences that consume them.
 Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The

@@ -355,7 +355,7 @@ void IkuObject::finalize_action()
         return;
     }
 
-    case 857:
+    case Iku::MELEE_WARD_AURA:
         ignores_time_stop = 1;
         SELECT();
         if (sequence_index == 1) {
@@ -555,7 +555,7 @@ void IkuObject::finalize_action()
         continue_action_980();
         return;
 
-    case 995:
+    case Iku::STORY_REVEAL_SCREEN_EFFECT:
         screen_space = 1;
         if (spawn_params[2]>0.0f)
             SELECT();

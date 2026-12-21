@@ -5837,3 +5837,29 @@ delay itself.
 Five affected units matched all 18 functions, including the story
 control dispatcher and the full fighter and object roots. See
 `build/semantic/tenshi-story-*`.
+
+### Iku's reveal, melee ward, and story storm have separate clocks
+
+Character events 138 and 139 set the backdrop Y to 300. Event 134
+starts action 781 and seeds the reveal tint at 32; the fighter
+increments it to 255 and screen-space object 995 copies its low byte
+into green and blue. Event 135 selects the sequence that restores the
+backdrop to zero. This offset goes to the background renderer, not the
+stage height. The shared +0x78C cue makes the screen-space effects fade
+during restoration; it is not the tint.
+
+At `0x0062CA29`, card 207's action sets a 900-tick melee ward. Selected
+movement branches refresh melee invulnerability while the count is
+positive. Aura 857 follows Iku and starts fading when the count expires.
+The original health comparisons remain asymmetric: own HP at or below
+zero, opponent HP strictly below zero.
+
+For story cards 12–15, the main storm tick at +0x7A4 schedules a ring
+and a separate burst. The latter begins with next shot 1 and age 0,
+emits every four ticks, and stops after the post-emission shot count
+exceeds its difficulty limit. The extra shot implied by the strict
+comparison is retained.
+
+Eight affected units matched all 21 functions, including the full
+60,194-byte fighter and 34,524-byte object envelopes. See
+`build/semantic/iku-state-*`.

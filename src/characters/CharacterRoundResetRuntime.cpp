@@ -140,12 +140,12 @@ void Remilia::initialize_battle_state()
 
 void Iku::initialize_battle_state()
 {
-    float_7b4 = 0.0f;
-    word_7b0 = 0;
-    word_7b2 = 0;
-    field_7a4 = 0;
-    field_7a8 = 0;
-    field_7ac = 0;
+    story_backdrop_y = 0.0f;
+    melee_ward_ticks = 0;
+    story_reveal_tint = 0;
+    story_storm_tick = 0;
+    storm_burst_next_shot = 0;
+    storm_burst_tick = 0;
     CharacterEx::initialize_battle_state();
 }
 

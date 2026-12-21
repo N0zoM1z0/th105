@@ -140,17 +140,17 @@ unsigned char Iku::handle_character_event(int event_code)
         announce_weather(WEATHER_NONE);
         return false;
     case 134:
-        set_action(781);
+        set_action(STORY_REVEAL);
         spawn_995_words[0] = 0.0f;
         spawn_995_words[1] = 0.0f;
         spawn_995_words[2] = 0.0f;
-        word_7b2 = 32;
-        spawn_owned_object_via_manager(995, 0.0f, 0.0f, 1, 1,
+        story_reveal_tint = 32;
+        spawn_owned_object_via_manager(STORY_REVEAL_SCREEN_EFFECT, 0.0f, 0.0f, 1, 1,
             reinterpret_cast<const unsigned *>(spawn_995_words), 3);
         return false;
     case 135:
-        set_action(781);
-        select_sequence(1);
+        set_action(STORY_REVEAL);
+        select_sequence(REVEAL_RESTORE_BACKDROP);
         return false;
     case 138:
         position_x = 0.0f;
@@ -166,7 +166,7 @@ unsigned char Iku::handle_character_event(int event_code)
         work_short_4 = 700;
         control_word_2 = 255;
         announce_weather(WEATHER_TYPHOON);
-        float_7b4 = 300.0f;
+        story_backdrop_y = 300.0f;
         set_background_offset(0.0f, 300.0f);
         return false;
     case 139:
@@ -182,7 +182,7 @@ unsigned char Iku::handle_character_event(int event_code)
         work_short_4 = 700;
         control_word_2 = 255;
         announce_weather(WEATHER_TYPHOON);
-        float_7b4 = 300.0f;
+        story_backdrop_y = 300.0f;
         set_background_offset(0.0f, 300.0f);
         return false;
     }

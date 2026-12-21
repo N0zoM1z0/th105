@@ -70,7 +70,7 @@ void Iku::dispatch_input()
                     case 203: set_action_and_finalize_command(603, window); return;
                     case 205: set_action_and_finalize_command(605, window); return;
                     case 206: set_action_and_finalize_command(606, window); return;
-                    case 207: set_action_and_finalize_command(607, window); return;
+                    case MELEE_WARD_CARD: set_action_and_finalize_command(CAST_MELEE_WARD, window); return;
                     case 208: set_action_and_finalize_command(608, window); return;
                     case 209: set_action_and_finalize_command(609, window); return;
                     case 210: set_action_and_finalize_command(610, window); return;

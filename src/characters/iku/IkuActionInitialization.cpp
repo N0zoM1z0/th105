@@ -358,7 +358,7 @@ void Iku::finalize_action()
         work_short_2 = 0;
         return;
 
-    case 607:
+    case CAST_MELEE_WARD:
         zero_velocity_acceleration();
         landing_slide = 0;
         work_short_0 = 0;
@@ -409,7 +409,7 @@ void Iku::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 781:
+    case STORY_REVEAL:
         work_float_0 = 13.0f;
         work_short_1 = 0;
         work_float_1 = 200.0f;

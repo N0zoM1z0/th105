@@ -14,12 +14,24 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    int field_7a4;
-    int field_7a8;
-    int field_7ac;
-    short word_7b0;
-    short word_7b2;
-    float float_7b4;
+    enum {
+        MELEE_WARD_CARD = 207,
+        CAST_MELEE_WARD = 607,
+        MELEE_WARD_AURA = 857,
+        STORY_REVEAL = 781,
+        STORY_REVEAL_SCREEN_EFFECT = 995
+    };
+    enum StoryRevealSequence {
+        REVEAL_HOLD = 0,
+        REVEAL_RESTORE_BACKDROP = 1
+    };
+
+    int story_storm_tick;
+    int storm_burst_next_shot; // 1-based while emitting; zero when idle.
+    int storm_burst_tick;
+    short melee_ward_ticks;
+    short story_reveal_tint;
+    float story_backdrop_y;
     __forceinline void advance_or_action(short action);
     __forceinline void advance_spell_frame();
     __forceinline void begin_effect();
@@ -60,4 +72,11 @@ public:
     __forceinline void steer(bool fixed_limit);
 };
 
+typedef char IkuStateOffsets[
+    offsetof(Iku, story_storm_tick) == 0x7a4 &&
+    offsetof(Iku, storm_burst_next_shot) == 0x7a8 &&
+    offsetof(Iku, storm_burst_tick) == 0x7ac &&
+    offsetof(Iku, melee_ward_ticks) == 0x7b0 &&
+    offsetof(Iku, story_reveal_tint) == 0x7b2 &&
+    offsetof(Iku, story_backdrop_y) == 0x7b4 ? 1 : -1];
 typedef char IkuAllocationSize[sizeof(Iku) == 0x7b8 ? 1 : -1];

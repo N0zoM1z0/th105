@@ -109,9 +109,9 @@ void Iku::update_control_mode()
         case 1: count=10.0f; burst_period=140; period=300; break;
         case 0: count=10.0f; burst_period=150; period=300; break;
         }
-        ++field_7a4;
+        ++story_storm_tick;
         float params[3];
-        if (field_7a4%period==0 && g_battle_difficulty!=0) {
+        if (story_storm_tick%period==0 && g_battle_difficulty!=0) {
             dispatch_character_wave_handle(0);
             float const phase=static_cast<float>(R(30));
             for (float n=0.0f;n<count;n+=1.0) {
@@ -129,13 +129,16 @@ void Iku::update_control_mode()
                 }
             }
         }
-        if (field_7a4%burst_period==60) {
-            params[0]=0.0f; params[1]=0.0f; params[2]=4.0f;
-            field_7a8=1; field_7ac=0;
+        if (story_storm_tick % burst_period == 60) {
+            params[0] = 0.0f;
+            params[1] = 0.0f;
+            params[2] = 4.0f;
+            storm_burst_next_shot = 1;
+            storm_burst_tick = 0;
             spawn_owned_object_via_manager(930,position_x,
                 static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
         }
-        if (field_7a8>0) {
+        if (storm_burst_next_shot>0) {
             float limit;
             switch (g_battle_difficulty) {
             case 3: limit=8.0f; break;
@@ -143,7 +146,7 @@ void Iku::update_control_mode()
             case 1: limit=6.0f; break;
             case 0: limit=4.0f; break;
             }
-            if (field_7ac%4==0) {
+            if (storm_burst_tick % 4 == 0) {
                 params[0]=static_cast<float>(R(360));
                 params[1]=static_cast<float>(R(480))+20.0;
                 params[2]=2.0f;
@@ -151,10 +154,11 @@ void Iku::update_control_mode()
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]*static_cast<float>(facing)+position_x),
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+position_y+100.0),
                     static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
-                ++field_7a8;
+                ++storm_burst_next_shot;
             }
-            if (static_cast<float>(field_7a8-1)>limit) field_7a8=0;
-            ++field_7ac;
+            if (static_cast<float>(storm_burst_next_shot - 1) > limit)
+                storm_burst_next_shot = 0;
+            ++storm_burst_tick;
         }
         return;
     }

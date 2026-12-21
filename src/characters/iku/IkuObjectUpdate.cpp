@@ -1646,7 +1646,7 @@ void IkuObject::update_slot_28()
         }
         if (ENTRY(3)) retire();
         return;
-    case 857:
+    case Iku::MELEE_WARD_AURA:
         if (attack_state.collision_result == 5) {
             retire();
             return;
@@ -1656,15 +1656,15 @@ void IkuObject::update_slot_28()
             {
                 position_y = owner_character->position_y;
                 position_x = owner_character->position_x;
-                if (owner_character->word_7b0 <= 0) work_short_0 = 1;
+                if (owner_character->melee_ward_ticks <= 0) work_short_0 = 1;
                 if (work_short_0 == 1) FADEGT(10, 10);
                 else {
                     if (sequence_time%10 == 0) {
                         PACKET(p432, RND(360), 0, 1);
                         if (static_cast<unsigned>(selector_random_roll(100)) > 50) {
-                            spawn_unparented_related_object(857, position_x, position_y+100.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p432)), 3);
+                            spawn_unparented_related_object(Iku::MELEE_WARD_AURA, position_x, position_y+100.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p432)), 3);
                         } else {
-                            spawn_unparented_related_object(857, position_x, position_y+100.0, static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p432)), 3);
+                            spawn_unparented_related_object(Iku::MELEE_WARD_AURA, position_x, position_y+100.0, static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p432)), 3);
                         }
                     }
                     if (owner_character->position_y == stage_surface_height_at_x(owner_character)) {
@@ -2799,13 +2799,13 @@ void IkuObject::update_slot_28()
         update_ping_pong_motion_and_periodic_spawn();
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 995:
+    case Iku::STORY_REVEAL_SCREEN_EFFECT:
         switch (sequence_index) {
         case 0:
             {
                 work_float_0 -= 15.0;
-                color_green = owner_character->word_7b2;
-                color_blue = owner_character->word_7b2;
+                color_green = owner_character->story_reveal_tint;
+                color_blue = owner_character->story_reveal_tint;
                 set_sprite_uv_size(0, work_float_0);
                 if (owner_character->word_78c > 0) FADE(5, 5);
             }
@@ -2813,8 +2813,8 @@ void IkuObject::update_slot_28()
         case 1:
         case 2:
             {
-                color_green = owner_character->word_7b2;
-                color_blue = owner_character->word_7b2;
+                color_green = owner_character->story_reveal_tint;
+                color_blue = owner_character->story_reveal_tint;
                 if (owner_character->word_78c > 0) FADE(5, 5);
                 position_y += 30.0;
                 if (position_y > 800.0) {
