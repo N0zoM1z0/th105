@@ -17,19 +17,22 @@ struct AudioSchedulerState {
     AudioSchedulerState();
     ~AudioSchedulerState();
 
-    CriticalSectionWrapper critical_section_00;
+    CriticalSectionWrapper listener_lock;
     BattleThreadHandle thread;
-    int tick_interval;
-    int wait_adjustment;
-    ListenerHandles listeners_2c;
+    int tick_wait_ms;
+    int next_wait_adjustment_ms;
+    ListenerHandles listener_events;
     unsigned char running;
 };
 
 extern AudioSchedulerState g_audio_scheduler_state;
 
+typedef char AudioSchedulerTimingOffsets[
+    offsetof(AudioSchedulerState, tick_wait_ms) == 0x24 &&
+    offsetof(AudioSchedulerState, next_wait_adjustment_ms) == 0x28 ? 1 : -1];
 typedef char AudioSchedulerListenerLayout[
     sizeof(ListenerHandles) == 0xC &&
-    offsetof(AudioSchedulerState, listeners_2c) == 0x2C ? 1 : -1];
+    offsetof(AudioSchedulerState, listener_events) == 0x2C ? 1 : -1];
 typedef char AudioSchedulerStateSize[
     sizeof(AudioSchedulerState) == 0x3C ? 1 : -1];
 

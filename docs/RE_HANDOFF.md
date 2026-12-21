@@ -94,9 +94,14 @@ The focused receipts are in `build/semantic/wave-service-storage-*`.
 now distinguish duration, delay, and target gain. The complete title
 switch and EH comparisons are in `build/semantic/bgm-scene-*`.
 
-Next, make the [audio scheduler](../src/audio/AudioSchedulerThread.cpp)
-timing loop readable without folding the target's repeated x87 drift
-evaluations. Trace the event list through registration and teardown. Use
+The [scheduler timing loop](SEMANTIC_HISTORY.md#the-audio-scheduler-paces-registered-event-listeners)
+now names the accumulated wait, correction, and listener events. The
+scoped native relink also covers the wave and BGM changes; see
+`build/semantic/audio-scheduler-*`.
+
+Next, trace the application graphics wake event and render flags
+through `ApplicationControlWorker.cpp`, startup, and the graphics
+worker. Keep them separate from the scheduler's listener events. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

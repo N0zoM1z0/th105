@@ -6318,3 +6318,25 @@ Six focused units matched 15 functions, including the private
 stream transition and both title switches. The title update also
 matched 93 cleanup/handler and 84 metadata bytes. See
 `build/semantic/bgm-scene-*`.
+
+### The audio scheduler paces registered event listeners
+
+The constructor at `0x00418F00` sets the base wait to 16 ms. The
+callback at `0x00419100` tracks scheduled waits in one-second
+windows. It adds a fractional millisecond correction each tick and
+adds a whole millisecond to the wait when the fraction reaches 1.
+The repeated drift expressions keep the target's x87 evaluation
+and rounding. The +0x28 adjustment, when nonzero, extends one wait
+and skips the next correction update; no nonzero writer was found.
+
+The listener list owns auto-reset event handles. The scheduler
+signals them after each wait, including the application control
+worker's event. Removal signals and closes one event; teardown
+joins the scheduler thread before draining the list.
+
+Both focused units matched all six routines, including the
+constructor's 98 cleanup and metadata bytes. The separate checked
+list erase matched its 96-byte body. A scoped native relink also
+covered the previous wave and BGM batches, with all 6,796 bodies
+matching after normalization. See
+`build/semantic/audio-scheduler-*`.

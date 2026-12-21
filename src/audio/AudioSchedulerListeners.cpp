@@ -18,19 +18,19 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
 void *__cdecl create_audio_scheduler_listener_event()
 {
     void *empty_handle = 0;
-    EnterCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
-    g_audio_scheduler_state.listeners_2c.push_back(empty_handle);
-    g_audio_scheduler_state.listeners_2c.back() = CreateEventA(0, 0, 0, 0);
-    LeaveCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
-    return g_audio_scheduler_state.listeners_2c.back();
+    EnterCriticalSection(&g_audio_scheduler_state.listener_lock.critical_section_04);
+    g_audio_scheduler_state.listener_events.push_back(empty_handle);
+    g_audio_scheduler_state.listener_events.back() = CreateEventA(0, 0, 0, 0);
+    LeaveCriticalSection(&g_audio_scheduler_state.listener_lock.critical_section_04);
+    return g_audio_scheduler_state.listener_events.back();
 }
 
 // Removal closes the Win32 event and erases a node of plain handles.
 __declspec(nothrow) int __stdcall remove_audio_scheduler_listener_event(void *handle)
 {
     int result = 0;
-    EnterCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
-    ListenerHandles &listeners = g_audio_scheduler_state.listeners_2c;
+    EnterCriticalSection(&g_audio_scheduler_state.listener_lock.critical_section_04);
+    ListenerHandles &listeners = g_audio_scheduler_state.listener_events;
     struct ListenerSearch {
         std::list<void *>::iterator current, end;
     } search;
@@ -44,21 +44,21 @@ __declspec(nothrow) int __stdcall remove_audio_scheduler_listener_event(void *ha
             break;
         }
     }
-    LeaveCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
+    LeaveCriticalSection(&g_audio_scheduler_state.listener_lock.critical_section_04);
     return result;
 }
 
 int __stdcall wait_audio_scheduler_listener_event(void *handle)
 {
     if (TryEnterCriticalSection(
-            &g_audio_scheduler_state.critical_section_00.critical_section_04) > 0) {
-        std::list<void *>::const_iterator it = g_audio_scheduler_state.listeners_2c.begin();
-        std::list<void *>::const_iterator end = g_audio_scheduler_state.listeners_2c.end();
+            &g_audio_scheduler_state.listener_lock.critical_section_04) > 0) {
+        std::list<void *>::const_iterator it = g_audio_scheduler_state.listener_events.begin();
+        std::list<void *>::const_iterator end = g_audio_scheduler_state.listener_events.end();
         for (; it != end; ++it) {
             if (*it == handle)
                 break;
         }
-        LeaveCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
+        LeaveCriticalSection(&g_audio_scheduler_state.listener_lock.critical_section_04);
         if (it != end)
             WaitForSingleObject(*it, 0xFFFFFFFFu);
     }

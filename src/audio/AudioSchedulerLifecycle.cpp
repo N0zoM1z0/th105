@@ -22,19 +22,19 @@ AudioSchedulerState::~AudioSchedulerState()
     running = 0;
     thread.wait_for_exit();
     EnterCriticalSection(
-        &critical_section_00.critical_section_04);
+        &listener_lock.critical_section_04);
 
-    for (std::list<void *>::iterator it = listeners_2c.begin(),
-         end = listeners_2c.end();
+    for (std::list<void *>::iterator it = listener_events.begin(),
+         end = listener_events.end();
          it != end;
          ++it) {
         SetEvent(*it);
         CloseHandle(*it);
     }
-    listeners_2c.clear();
+    listener_events.clear();
 
     LeaveCriticalSection(
-        &critical_section_00.critical_section_04);
+        &listener_lock.critical_section_04);
 }
 
 AudioSchedulerState g_audio_scheduler_state;
