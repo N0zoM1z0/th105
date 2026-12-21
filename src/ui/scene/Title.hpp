@@ -14,6 +14,7 @@ class CDesignObjectBase;
 
 namespace th105 {
 
+struct TextFontOwner194;
 
 // Texture loaders return the same four-byte handle class the binder takes.
 typedef DesignTextureHandle TextureHandleResult;
@@ -35,7 +36,7 @@ struct TitleResourceManager : CHandleManager4 {
         unsigned int *height);
     TextureHandleResult create_text_texture(
         const char *text,
-        const void *config,
+        TextFontOwner194 *font,
         unsigned int width,
         unsigned int height,
         unsigned int *width_out,

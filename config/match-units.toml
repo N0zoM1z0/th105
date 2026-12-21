@@ -2396,7 +2396,7 @@ rel32_targets = [
   "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??0ProfileEditor168@th105@@QAE@XZ=0x00428000",
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
-  "?initialize@ProfileEditor168@th105@@QAEXPAXH@Z=0x00427BD0",
+  "?initialize@ProfileEditor168@th105@@QAEXPAUTextFontOwner194@2@H@Z=0x00427BD0",
   "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
   "?initialize_profile_menu@Menu@th105@@IAEXXZ=0x0043FBF0",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
@@ -2408,7 +2408,7 @@ dir32_targets = [
   "??_7CProfileMenu@th105@@6B@=??_7CProfileMenu@th105@@6B@",
   "??1GuideOverlay@th105@@QAE@XZ=??1GuideOverlay@th105@@QAE@XZ",
   "??0GuideOverlay@th105@@QAE@XZ=??0GuideOverlay@th105@@QAE@XZ",
-  "_profile_editor_records=_profile_editor_records",
+  "_g_profile_ui_font=_g_profile_ui_font",
   "_profile_menu_design_path=_profile_menu_design_path",
   "_g_active_menu_input=_g_active_menu_input",
 ]
@@ -7569,7 +7569,7 @@ dir32_targets = [
   "___security_cookie=___security_cookie",
   "_profile_ui_effect_label=_profile_ui_effect_label",
   "_g_active_menu_input=_g_active_menu_input",
-  "_profile_editor_records=_profile_editor_records",
+  "_g_profile_ui_font=_g_profile_ui_font",
   "_profile_menu_back_path=_profile_menu_back_path",
   "?g_profile_overlay_list@th105@@3VCDesignBase@@A=?g_profile_overlay_list@th105@@3VCDesignBase@@A",
   "_profile_menu_profile_path=_profile_menu_profile_path",
@@ -8811,7 +8811,7 @@ address = "0x0043F810"
 symbol_base = "?show_profile_result@Menu@th105@@IAEXPBD@Z"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CSprite@@UAEXUDesignTextureHandle@th105@@HHHH@Z=0x00406A60",
 ]
 
@@ -8822,7 +8822,7 @@ address = "0x0043F640"
 symbol_base = "?show_profile_message@Menu@th105@@IAEXPBD_N@Z"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CSprite@@UAEXUDesignTextureHandle@th105@@HHHH@Z=0x00406A60",
 ]
 
@@ -11176,7 +11176,7 @@ rel32_targets = [
   "_strcpy_s=0x0068AD95",
   "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -12750,7 +12750,7 @@ rel32_targets = [
   "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "operator_delete=0x006898EA",
   "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0",
   "@__security_check_cookie@4=0x00689D25",
@@ -13859,11 +13859,11 @@ source = "src/ui/profile/ProfileEditorRuntime.cpp"
 object = "build/match-units/GptWeb_ProfileEditorRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current ProfileEditor168 initialize member. Exact CProfileMenu ctor/state/render/dtor callers own the 0x168 object. The initializer publishes source +0x08 and record limit +0x164, clamps shared editor limit to 1023, reads outer width +0x114, then advances one real 0x0C record cursor before deriving x/y from inner bias +0x111 and offsets +0x118/+0x11C."
+notes = "The 0x168-byte profile editor borrows the shared font, stores the name byte limit and publishes its clamped copy. Font height sizes a full cell; the outline byte offsets both atlas origins. The offsetof-based cursor retains the target config base adjustment."
 
 [[units.gpt-web-profile-editor-runtime.functions]]
 address = "0x00427BD0"
-symbol_base = "?initialize@ProfileEditor168@th105@@QAEXPAXH@Z"
+symbol_base = "?initialize@ProfileEditor168@th105@@QAEXPAUTextFontOwner194@2@H@Z"
 dir32_targets = [
   "_g_profile_menu_controller=_g_profile_menu_controller",
 ]
@@ -14793,7 +14793,7 @@ rel32_targets = [
   "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
   "?initialize@CNumber@@QAEXUDesignTextureHandle@th105@@HHHHHMHHH@Z=0x00414E40",
   "??3@YAXPAX@Z=0x006898EA",
@@ -14805,7 +14805,7 @@ rel32_targets = [
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
 ]
 dir32_targets = [
-  "_profile_editor_records=_profile_editor_records",
+  "_g_profile_ui_font=_g_profile_ui_font",
   "_g_active_menu_input=_g_active_menu_input",
   "___security_cookie=___security_cookie",
 ]
@@ -16724,7 +16724,7 @@ rel32_targets = [
   "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x00408B40",
   "??3@YAXPAX@Z=0x006898EA",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
   "?persist_42d3f0@ScoreData@th105@@QAEXXZ=0x0042D3F0",
   "@__security_check_cookie@4=0x00689D25",
@@ -16734,7 +16734,7 @@ dir32_targets = [
   "___security_cookie=___security_cookie",
   "?g_card_reward_rolls@th105@@3EA=?g_card_reward_rolls@th105@@3EA",
   "?g_profile_back_texture@th105@@3UDesignTextureHandle@1@A=?g_profile_back_texture@th105@@3UDesignTextureHandle@1@A",
-  "_profile_editor_records=_profile_editor_records",
+  "_g_profile_ui_font=_g_profile_ui_font",
   "?g_profile_tile@th105@@3VCTile@@A=?g_profile_tile@th105@@3UProfileTileView@1@A",
   "??_C@_04NKJDMFKO@?$DMbr?$DO?$AA@=_connect_break_markup",
 ]
@@ -20554,7 +20554,7 @@ notes = "Text texture wrapper 111/111 and private backend 270/270 through its re
 
 [[units.gpt-web-text-texture-runtime.functions]]
 address = "0x00404D00"
-symbol_base = "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z"
+symbol_base = "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z"
 rel32_targets = [
   "?acquire@?$CHandleManager@PAUIDirect3DTexture9@@@@QAEPAPAUIDirect3DTexture9@@AAUResourceHandleToken@th105@@@Z=0x00405090",
   "?release@?$CHandleManager@PAUIDirect3DTexture9@@@@QAEXI@Z=0x00405200",
@@ -24324,7 +24324,7 @@ rel32_targets = [
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x00408B40",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?clear_rows@CsvContext@th105@@QAEXXZ=0x0040FDB0", "?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ=0x0040FDB0",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "?erase@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x004335C0",
   "?find@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@ABF@Z=0x00432CB0",
   "?insert@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHUSpellCardRecord@th105@@@2@@Z=0x00433890",
@@ -24361,7 +24361,7 @@ rel32_targets = [
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x00408B40",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ=0x0040FDB0",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "?insert@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHUSpellCardRecord@th105@@@2@@Z=0x00433890",
   "?load@CsvContext@th105@@QAE_NPBD@Z=0x0040F150",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
@@ -28338,7 +28338,7 @@ rel32_targets = [
   "_strcpy_s=0x0068AD95",
   "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
   "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -28406,7 +28406,7 @@ address = "0x00448B40"
 symbol_base = "?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellCardRecord@2@@Z"
 rel32_targets = [
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
- "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+ "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
 ]
 
 [units.exact-first-wave-resource-release-linked]
@@ -29032,7 +29032,7 @@ rel32_targets = [
  "??3@YAXPAX@Z=0x006898EA",
  "?_Buynode@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@2@PAU342@0ABUScenarioRenderEntry9C@th105@@@Z=0x00455BE0",
  "?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z=0x00455E50",
- "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+ "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "__invalid_parameter_noinfo=0x0068A143",
 ]
@@ -30000,7 +30000,7 @@ rel32_targets = [
  "?push_back@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z=0x0040F8F0",
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
  "??_V@YAXPAX@Z=0x0068AA26",
- "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+ "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
  "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
  "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
  "?bind_vertical@MenuCursorState@th105@@QAEXPAVCInputManager@@HH@Z=0x00420520",
@@ -30029,7 +30029,7 @@ rel32_targets = [
  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x00408B40",
  "??3@YAXPAX@Z=0x006898EA",
- "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+ "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
  "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
  "?get_combined_menu_input@th105@@YAPAVCInputManagerCluster@@XZ=0x0043B020",
  "@__security_check_cookie@4=0x00689D25",
@@ -31427,7 +31427,7 @@ notes = "TH105 1.06a exact 1106-byte CFileList::finalize; real deque growth (341
 [[units.exact-first-file-list-finalize.functions]]
 address = "0x0043A590"
 symbol_base = "?finalize@CFileList@th105@@UAEXXZ"
-rel32_targets = ["??0TextFontOwner194@th105@@QAE@XZ=0x00411430", "_strcpy_s=0x0068AD95", "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0", "__invalid_parameter_noinfo=0x0068A143", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90", "?_Tidy@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXXZ=0x00420AF0", "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50", "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00", "?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x00417240", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?_Growmap@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXI@Z=0x00439D70", "??2@YAPAXI@Z=0x00689DCB", "??0CTile@@QAE@ABV0@@Z=0x004396A0", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "??3@YAXPAX@Z=0x006898EA", "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0", "@__security_check_cookie@4=0x00689D25"]
+rel32_targets = ["??0TextFontOwner194@th105@@QAE@XZ=0x00411430", "_strcpy_s=0x0068AD95", "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0", "__invalid_parameter_noinfo=0x0068A143", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90", "?_Tidy@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXXZ=0x00420AF0", "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50", "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00", "?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x00417240", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?_Growmap@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXI@Z=0x00439D70", "??2@YAPAXI@Z=0x00689DCB", "??0CTile@@QAE@ABV0@@Z=0x004396A0", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "??3@YAXPAX@Z=0x006898EA", "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0", "@__security_check_cookie@4=0x00689D25"]
 
 [[units.exact-first-file-list-finalize.functions]]
 address = "0x00439D70"
@@ -33290,7 +33290,7 @@ rel32_targets = [
   "?read_edit_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
   "?take_composition_update@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB70",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
+  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner194@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
 ]
 

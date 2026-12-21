@@ -17,7 +17,7 @@ CMenuConnect::CMenuConnect()
 
     glyph_texture.value = g_title_resource_manager.create_text_texture(
         connect_ctor_initial_text,
-        &profile_editor_records,
+        &g_profile_ui_font,
         256,
         256,
         0,

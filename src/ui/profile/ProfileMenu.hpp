@@ -13,20 +13,20 @@
 namespace th105 {
 
 struct ProfileEditor168 {
-    DesignTextureHandle texture_primary;
-    DesignTextureHandle texture_secondary;
-    void *source;
-    CTile primary_tile;
-    CTile secondary_tile;
-    int width;
-    int x_158;
-    int y_15c;
+    DesignTextureHandle edit_texture;
+    DesignTextureHandle composition_texture;
+    TextFontOwner194 *font; // Borrowed; the editor owns only the rendered textures.
+    CTile edit_tile;
+    CTile composition_tile;
+    int cell_size;
+    int atlas_x;
+    int atlas_y;
     int caret_blink_tick;
-    int record_limit_164;
+    int configured_byte_limit;
 
     ProfileEditor168();
     ~ProfileEditor168();
-    void initialize(void *records, int record_size);
+    void initialize(TextFontOwner194 *text_font, int byte_limit);
     void shutdown();
     signed char update_selection();
     void read_profile_name(std::string *output);
@@ -83,12 +83,14 @@ typedef char ProfileMenuBaseData_size_must_be_0x33c[
     sizeof(ProfileMenuBaseData) == 0x33C ? 1 : -1];
 typedef char ProfileEditor168_size_must_be_0x168[
     sizeof(ProfileEditor168) == 0x168 ? 1 : -1];
-typedef char ProfileEditor168_source_offset_must_be_0x08[
-    offsetof(ProfileEditor168, source) == 0x08 ? 1 : -1];
-typedef char ProfileEditor168_width_offset_must_be_0x154[
-    offsetof(ProfileEditor168, width) == 0x154 ? 1 : -1];
+typedef char ProfileEditor168_font_offset_must_be_0x08[
+    offsetof(ProfileEditor168, font) == 0x08 ? 1 : -1];
+typedef char ProfileEditor168_cell_geometry[
+    offsetof(ProfileEditor168, cell_size) == 0x154 &&
+    offsetof(ProfileEditor168, atlas_x) == 0x158 &&
+    offsetof(ProfileEditor168, atlas_y) == 0x15c ? 1 : -1];
 typedef char ProfileEditor168_limit_offset_must_be_0x164[
-    offsetof(ProfileEditor168, record_limit_164) == 0x164 ? 1 : -1];
+    offsetof(ProfileEditor168, configured_byte_limit) == 0x164 ? 1 : -1];
 typedef char ProfileMenu_std_string_size_must_be_0x1c[
     sizeof(std::string) == 0x1C ? 1 : -1];
 typedef char CProfileMenu_size_must_be_0x8ec[

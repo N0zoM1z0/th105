@@ -90,11 +90,16 @@ Enter request consumed by Create and Rename. Original/rebuilt ASCII
 editing produced identical profile files. See
 `build/semantic/profile-ime-edit-*`.
 
-Next, trace the font record and character-cell metrics read by
-`ProfileEditor168::initialize` from the editor's actual producer to
-its two text textures. Use the [semantic index](SEMANTIC_INDEX.md)
-and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
-for the remaining repository-wide review.
+[The profile editor font](SEMANTIC_HISTORY.md#the-profile-editor-borrows-a-font-and-owns-two-text-textures)
+is now a borrowed `TextFontOwner194`, all the way through texture
+creation. See `build/semantic/profile-font-typed-*` for the layout,
+exact replay, EH, and original/rebuilt editor smoke.
+
+Next, trace the top-level Profile menu state and its operation-local
+substates through the create, copy, delete and rename handlers.
+Use the [semantic index](SEMANTIC_INDEX.md) and the
+[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
+the remaining repository-wide review.
 
 ## Boundaries to retain
 

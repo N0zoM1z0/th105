@@ -16,8 +16,8 @@ void ProfileEditor168::read_profile_name(std::string *output)
 
 void ProfileEditor168::shutdown()
 {
-    g_title_resource_manager.release_title_resource_handle(texture_primary);
-    g_title_resource_manager.release_title_resource_handle(texture_secondary);
+    g_title_resource_manager.release_title_resource_handle(edit_texture);
+    g_title_resource_manager.release_title_resource_handle(composition_texture);
 }
 
 } // namespace th105

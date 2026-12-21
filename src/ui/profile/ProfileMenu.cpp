@@ -14,7 +14,7 @@ void __cdecl initialize_default_player_profiles();
 
 CProfileMenu::CProfileMenu()
 {
-    editor.initialize(&profile_editor_records, 0x18);
+    editor.initialize(&g_profile_ui_font, 24);
     design.load(profile_menu_design_path);
 
     if (g_active_menu_input != 0)

@@ -6689,3 +6689,30 @@ ASCII name after Left, insertion, Backspace, and Enter, and saved
 byte-identical profile files. This tested the text edit and submit
 path, not Japanese composition. See
 `build/semantic/profile-ime-edit-*`.
+
+### The profile editor borrows a font and owns two text textures
+
+`CProfileMenu` passes the shared `g_profile_ui_font` and a 24-byte
+name limit to `ProfileEditor168::initialize` (`0x00427BD0`).
+The old “records” pointer is a `TextFontOwner194 *`. The editor takes
+its full cell size from the configured font height, advances half a
+cell per byte, and adds the outline byte to each atlas origin.
+The editor releases the two texture handles, not the shared font.
+`TitleResourceManager::create_text_texture` (`0x00404D00`) also takes the
+actual mutable font: its renderer writes the surface and pen state.
+
+Direct config member access folded the +0x0C base adjustment at
+`0x00427C00` into the field displacements. A typed config pointer
+formed from the byte cursor folded the same way. The selected
+cursor uses `offsetof` for the observed byte/word accesses while
+the owner and all callers use the font type.
+
+Twenty-four related units matched 34 functions; the generated
+164-byte tile copy and both the profile menu constructor and
+player name-color EH regions also matched. The scope-limited native
+link refreshed callers still using the older player color symbol;
+all 6,796 normalized function bodies matched. The original and
+rebuilt ASCII editing runs created identical profile files, and
+the captured 150x18 input strip was pixel-identical. Wine displayed
+substitute glyphs in both images. See
+`build/semantic/profile-font-typed-*`.

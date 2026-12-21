@@ -61,7 +61,7 @@ REVIEWED = {
         'opaque views span at most 0x68 bytes of the 0x458-byte service',
     '?g_profile_ui_files@th105@@3VCProfileList@1@A':
         'the views declare member functions only and no storage',
-    '_profile_editor_records':
+    '_g_profile_ui_font':
         'both declarations name th105::TextFontOwner194',
     '?render_debug_geometry@AttackObject@@QAEXXZ':
         'only CharacterObjectManagerBaseRuntime::invoke_each calls it, through a member pointer, '

@@ -65,7 +65,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     config.spacing_y = 2;
     config.outline = 1;
     config.wrap = 1;
-    profile_editor_records.configure(&config);
+    g_profile_ui_font.configure(&config);
 
     std::string digits;
     char text[1024];
@@ -75,7 +75,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     }
     digits.append(deck_disabled_text, sizeof(deck_disabled_text)-1);
     digit_atlas_texture = g_title_resource_manager.create_text_texture(
-        digits.c_str(), &profile_editor_records, 256, 256, 0, 0).value;
+        digits.c_str(), &g_profile_ui_font, 256, 256, 0, 0).value;
     card_count_digits.set_texture(digit_atlas_texture, 0, 0, 21, 16);
 
     design.load(deck_design_path);

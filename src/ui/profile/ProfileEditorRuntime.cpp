@@ -1,23 +1,27 @@
 #include "ProfileMenu.hpp"
 #include "ProfileMenuControllerRuntime.hpp"
+#include "assets/TextFontOwner.hpp"
 
 namespace th105 {
 
-void ProfileEditor168::initialize(void *records, int record_limit)
+void ProfileEditor168::initialize(TextFontOwner194 *text_font, int byte_limit)
 {
-    source = records;
-    record_limit_164 = record_limit;
-    // 1.06a publishes the limit into the IME controller's maximum length
-    // (0x00702B80 +0xA08), which the text-entry helpers clamp against.
-    g_profile_menu_controller.max_text_bytes = record_limit;
-    if (record_limit >= 1023)
+    font = text_font;
+    configured_byte_limit = byte_limit;
+    g_profile_menu_controller.max_text_bytes = byte_limit;
+    if (byte_limit >= 1023)
         g_profile_menu_controller.max_text_bytes = 1023;
 
-    unsigned char *record = static_cast<unsigned char *>(source);
-    width = *reinterpret_cast<int *>(record + 0x114);
-    record += 0x0c;
-    x_158 = *reinterpret_cast<int *>(record + 0x118) + record[0x111];
-    y_15c = *reinterpret_cast<int *>(record + 0x11c) + record[0x111];
+    // VC8 keeps the nested settings base only for the byte cursor. Direct
+    // member access folds it into the displacements at 0x00427C00.
+    const unsigned char *settings = reinterpret_cast<const unsigned char *>(font);
+    cell_size = *reinterpret_cast<const int *>(settings +
+        offsetof(TextFontOwner194, config) + offsetof(TextFontConfig128, height));
+    settings += offsetof(TextFontOwner194, config);
+    atlas_x = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig128, origin_x))
+        + settings[offsetof(TextFontConfig128, outline)];
+    atlas_y = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig128, origin_y))
+        + settings[offsetof(TextFontConfig128, outline)];
     caret_blink_tick = 0;
 }
 

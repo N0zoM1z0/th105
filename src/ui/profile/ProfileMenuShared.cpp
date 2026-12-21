@@ -18,7 +18,7 @@ void Menu::show_profile_result(const char *message)
 
     g_profile_message_texture =
         g_title_resource_manager.create_text_texture(
-            message, &profile_editor_records, 512, 32, 0, 0);
+            message, &g_profile_ui_font, 512, 32, 0, 0);
 
     g_profile_message_sprite.set_texture(
         g_profile_message_texture, 0, 0, 307, 18);
@@ -32,7 +32,7 @@ void Menu::show_profile_message(const char *message, bool alternate)
 
     g_profile_message_texture =
         g_title_resource_manager.create_text_texture(
-            message, &profile_editor_records, 512, 32, 0, 0);
+            message, &g_profile_ui_font, 512, 32, 0, 0);
 
     g_profile_message_sprite.set_texture(
         g_profile_message_texture, 0, 0, 307, 18);

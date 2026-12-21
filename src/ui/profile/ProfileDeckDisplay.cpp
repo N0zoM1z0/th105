@@ -38,7 +38,7 @@ void CProfileDeckEdit::show_record(SpellCardRecord *record)
     }
 
     description_texture = g_title_resource_manager.create_text_texture(
-        record->description.c_str(), &profile_editor_records, 220, 256, 0, 0);
+        record->description.c_str(), &g_profile_ui_font, 220, 256, 0, 0);
     description_sprite.set_texture_options(
         description_texture, 0, 0, 220, 256, -70, -26);
 

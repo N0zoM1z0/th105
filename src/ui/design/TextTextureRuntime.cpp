@@ -78,7 +78,7 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
 }
 
 TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
-    const void *config, unsigned width, unsigned height,
+    TextFontOwner194 *font, unsigned width, unsigned height,
     unsigned *width_out, unsigned *height_out)
 {
     ResourceHandleToken token;
@@ -86,8 +86,7 @@ TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
     IDirect3DTexture9 **cell = tokens.acquire(token);
     *cell = 0;
     if (populate_text_texture(reinterpret_cast<TextTexture9 **>(cell), text,
-            static_cast<TextFontOwner194 *>(const_cast<void *>(config)), width, height,
-            width_out, height_out) < 0) {
+            font, width, height, width_out, height_out) < 0) {
         unsigned packed;
         memcpy(&packed, &token, sizeof packed);
         tokens.release(packed);

@@ -91,7 +91,7 @@ _g_scene_mode,0x006E694C,16000000,0,IDA 1.06a CProfileMenu ctor stores scene mod
 ??_7CProfileMenu@th105@@6B@,0x006C2484,e0d64400,0,IDA 1.06a CProfileMenu ctor writes off_6C2484 as its vtable; attested 2026-08-21,address
 ??1GuideOverlay@th105@@QAE@XZ,0x0043F330,6aff685b,0,IDA 1.06a CProfileMenu ctor passes sub_43F330 as GuideOverlay vector destructor; attested 2026-08-21,address
 ??0GuideOverlay@th105@@QAE@XZ,0x0043F540,8bc133c9,0,IDA 1.06a CProfileMenu ctor passes sub_43F540 as GuideOverlay vector constructor; attested 2026-08-21,address
-_profile_editor_records,0x006FD0B8,00000000,0,Shared Profile UI TextFontOwner194; startup at 0x006BEC50 calls the 0x00411430 constructor and registers cleanup at 0x006BF1D0,address
+_g_profile_ui_font,0x006FD0B8,00000000,0,Shared Profile UI TextFontOwner194; startup at 0x006BEC50 calls the 0x00411430 constructor and registers cleanup at 0x006BF1D0,address
 _profile_menu_design_path,0x006C2494,646174612f70726f66696c652f70726f66696c652e64617400,0,IDA 1.06a CProfileMenu ctor loads the NUL-terminated data/profile/profile.dat design path from this address; attested 2026-08-21,address
 _g_active_menu_input,0x006FD030,00000000,0,IDA 1.06a CProfileMenu ctor reads this shared active-menu-input pointer and uses +0x3C when non-null; attested 2026-08-21,address
 __real@43800000,0x006C197C,00008043,0,TH105 1.06a current target identifies 256.0f at 0x006C197C; attested 2026-08-21,literal

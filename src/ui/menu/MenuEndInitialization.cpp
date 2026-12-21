@@ -56,7 +56,7 @@ void CMenuEnd::initialize_runtime()
     }
 
     unsigned int handle = g_title_resource_manager.create_text_texture(
-        text.c_str(), &profile_editor_records, 512, 512, 0, 0).value;
+        text.c_str(), &g_profile_ui_font, 512, 512, 0, 0).value;
     g_profile_back_texture = handle;
     g_profile_tile.set_texture(handle, 0, 0, 512, 16);
     get_score_data()->persist_42d3f0();

@@ -38,7 +38,7 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
     config.spacing_x = 0;
     config.spacing_y = 2;
     config.outline = 1;
-    profile_editor_records.configure(&config);
+    g_profile_ui_font.configure(&config);
 
     g_profile_overlay_list.CDesignBase::load(profile_menu_back_path);
     g_profile_menu_background.CDesignBase::load(profile_menu_profile_path);
