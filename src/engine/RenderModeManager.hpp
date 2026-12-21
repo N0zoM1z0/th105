@@ -51,7 +51,7 @@ struct RenderModeManager : DeviceResetListener {
     unsigned unknown_08;
     RenderStateCache render_state;
     unsigned char unknown_28[2];
-    unsigned char reset_flag;
+    unsigned char frame_pending_present;
     unsigned char unknown_2b;
     unsigned state_2c;
     unsigned clear_color;
@@ -119,8 +119,8 @@ typedef char RenderModeManager_device_offset_must_be_0x04[
     offsetof(RenderModeManager, device) == 0x04 ? 1 : -1];
 typedef char RenderModeManager_state_offset_must_be_0x0c[
     offsetof(RenderModeManager, render_state) == 0x0c ? 1 : -1];
-typedef char RenderModeManager_reset_flag_offset_must_be_0x2a[
-    offsetof(RenderModeManager, reset_flag) == 0x2a ? 1 : -1];
+typedef char RenderModeManager_frame_pending_present_offset_must_be_0x2a[
+    offsetof(RenderModeManager, frame_pending_present) == 0x2a ? 1 : -1];
 typedef char RenderModeManager_clear_color_offset_must_be_0x30[
     offsetof(RenderModeManager, clear_color) == 0x30 ? 1 : -1];
 

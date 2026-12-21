@@ -21,7 +21,7 @@ void ApplicationState::shutdown()
     scene_creation.wait_for_exit();
     SetEvent(retired_event);
     scene_disposal.wait_for_exit();
-    SetEvent(event_060);
+    SetEvent(graphics_wake_event);
     graphics.wait_for_exit();
     control.wait_for_exit();
     EnterCriticalSection(&scene_lock.critical_section_04);

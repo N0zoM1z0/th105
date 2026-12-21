@@ -99,9 +99,15 @@ now names the accumulated wait, correction, and listener events. The
 scoped native relink also covers the wave and BGM changes; see
 `build/semantic/audio-scheduler-*`.
 
-Next, trace the application graphics wake event and render flags
-through `ApplicationControlWorker.cpp`, startup, and the graphics
-worker. Keep them separate from the scheduler's listener events. Use
+The [application render handshake](SEMANTIC_HISTORY.md#the-graphics-wake-event-retries-a-pending-presentation)
+now names pending presentation, the graphics wake event, and the
+startup options. The current native build reached battle in
+`build/semantic/application-present-smoke/`.
+
+Next, trace the active, pending, and retired scene pointers through
+`ApplicationSceneLifecycle.cpp` and the control/graphics workers.
+Check ownership through enter, fade midpoint, and disposal before
+renaming the scene fields. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

@@ -117,7 +117,7 @@ void RenderModeManager::on_device_reset()
 
     RenderStateCache saved = render_state;
     memset(&render_state, 0, sizeof(render_state));
-    reset_flag = 0;
+    frame_pending_present = 0;
 
     set_alpha_state(saved.alpha_blend, saved.alpha_test);
     device->SetRenderState(D3DStateDepthEnable, saved.depth_test);

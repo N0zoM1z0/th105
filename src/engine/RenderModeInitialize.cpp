@@ -8,7 +8,7 @@ bool initialize_render_mode_manager()
     g_render_mode_manager.device = g_d3d_backend.device_020;
     g_d3d_backend.register_reset_listener(&g_render_mode_manager);
     g_render_mode_manager.clear_color = 0;
-    g_render_mode_manager.reset_flag = 0;
+    g_render_mode_manager.frame_pending_present = 0;
     g_render_mode_manager.state_2c = 0;
     g_d3d_backend.device_020->Clear(0, 0, 3, 0, 1.0f, 0);
     g_render_mode_manager.device->SetRenderState(58, 255);

@@ -6326,7 +6326,7 @@ callback at `0x00419100` tracks scheduled waits in one-second
 windows. It adds a fractional millisecond correction each tick and
 adds a whole millisecond to the wait when the fraction reaches 1.
 The repeated drift expressions keep the target's x87 evaluation
-and rounding. The +0x28 adjustment, when nonzero, extends one wait
+and rounding. The +0x28 adjustment, when nonzero, changes one wait
 and skips the next correction update; no nonzero writer was found.
 
 The listener list owns auto-reset event handles. The scheduler
@@ -6340,3 +6340,28 @@ list erase matched its 96-byte body. A scoped native relink also
 covered the previous wave and BGM batches, with all 6,796 bodies
 matching after normalization. See
 `build/semantic/audio-scheduler-*`.
+
+### The graphics wake event retries a pending presentation
+
+In the default non-vsync path, the control worker at `0x004081E0`
+renders a frame, sets the byte at `RenderModeManager+0x2A`, and
+tries to present. If it cannot present, it signals the graphics
+worker's wake event at `ApplicationState+0x60`. That worker tries
+at most 16 times per wake. A successful swap clears the pending
+byte. Shutdown also signals this event before joining the worker.
+It is not an audio scheduler listener or a device-reset flag.
+
+The startup byte at option +0x25 both selects the vsync presentation
+interval and moves scene rendering to the graphics worker. The
+default WinMain sets it false. The separate +0x26 byte gates the
+FPS counters in the window title. Back-buffer dimensions at
++0x08/+0x0C apply only if both are positive; otherwise graphics
+initialization measures the client area.
+
+All 14 affected units matched 31 functions. The workers matched
+their typed catch and cleanup regions (139 control, 126 graphics
+bytes). The scoped native relink found no unmatched bodies, and
+Wine's default-mode replay reached and rendered battle. All 656
+captured frames matched the original trace's common frames. The
+vsync branch was compared statically, not exercised in that run.
+See `build/semantic/application-present-*`.

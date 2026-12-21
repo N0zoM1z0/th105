@@ -82,7 +82,7 @@ struct BootstrapDirectSound8 : DirectSound8 {
 };
 
 static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *window);
-static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool synchronized);
+static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool vsync_enabled);
 static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions flags);
 
 bool ApplicationState::initialize(const ApplicationStartupOptions *options)
@@ -105,8 +105,9 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
         ShowCursor(0);
     running = true;
     if (options_08.graphics_enabled) {
-        if (!initialize_graphics(static_cast<HWND__ *>(window_00), options_08.graphics_option_08,
-                options_08.graphics_option_0c, options_08.graphics_flag))
+        if (!initialize_graphics(static_cast<HWND__ *>(window_00),
+                options_08.requested_back_buffer_width, options_08.requested_back_buffer_height,
+                options_08.vsync_enabled))
             return false;
         graphics.start(bootstrap_graphics_thread, 0);
         graphics.set_priority(-15);
@@ -154,7 +155,7 @@ static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *win
     strcpy_s(g_module_path_text.path, sizeof(g_module_path_text.path), path);
 }
 
-static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool synchronized)
+static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool vsync_enabled)
 {
     g_d3d_backend.saved_window_style = GetWindowLongA(window, -16);
     g_d3d_backend.direct3d = Direct3DCreate9(32);
@@ -195,7 +196,7 @@ static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
     parameters.auto_depth_stencil_format = 75;
     parameters.flags_2c = 2;
     parameters.fullscreen_refresh_rate = 0;
-    parameters.presentation_interval = synchronized ? 1 : 0x80000000u;
+    parameters.presentation_interval = vsync_enabled ? 1 : 0x80000000u;
     if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(0, 1, window, 0x44, &parameters, &g_d3d_backend.device_020) < 0
         && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(0, 1, window, 0x24, &parameters, &g_d3d_backend.device_020) < 0
         && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(0, 2, window, 0x24, &parameters, &g_d3d_backend.device_020) < 0) {

@@ -15,8 +15,8 @@ struct ApplicationStartupOptions {
 
     void *window_00;
     void *instance_04;
-    unsigned graphics_option_08;
-    unsigned graphics_option_0c;
+    unsigned requested_back_buffer_width;
+    unsigned requested_back_buffer_height;
     BootstrapAudioOptions audio_option;
     void *application_callbacks;
     unsigned initial_state;
@@ -26,8 +26,8 @@ struct ApplicationStartupOptions {
     bool audio_enabled;
     bool ime_enabled;
     bool cursor_visible;
-    bool graphics_flag;
-    bool flag_26;
+    bool vsync_enabled; // Also selects rendering on the graphics worker.
+    bool show_fps_in_title;
     bool flag_27;
 };
 
@@ -36,5 +36,7 @@ typedef char ApplicationStartupOptionsSize[
 typedef char ApplicationStartupOptionsAudio[
     offsetof(ApplicationStartupOptions, audio_option) == 0x10 ? 1 : -1];
 typedef char ApplicationStartupOptionsFlags[
-    offsetof(ApplicationStartupOptions, graphics_enabled) == 0x20 ? 1 : -1];
+    offsetof(ApplicationStartupOptions, graphics_enabled) == 0x20 &&
+    offsetof(ApplicationStartupOptions, vsync_enabled) == 0x25 &&
+    offsetof(ApplicationStartupOptions, show_fps_in_title) == 0x26 ? 1 : -1];
 } // namespace th105

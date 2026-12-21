@@ -28,7 +28,7 @@ struct ApplicationState {
     int render_fps, present_fps, render_count, present_count;
     bool running;
     BattleThreadHandle control, graphics;
-    void *event_060;
+    void *graphics_wake_event;
     BattleThreadHandle scene_creation, scene_disposal;
     CSceneManager *manager;
     CFade *fade;

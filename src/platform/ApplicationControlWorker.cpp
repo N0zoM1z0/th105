@@ -58,7 +58,7 @@ extern "C" void __cdecl application_control_worker()
                 self.control_count = 0;
                 self.render_count = 0;
                 self.present_count = 0;
-                if (self.options_08.flag_26) {
+                if (self.options_08.show_fps_in_title) {
                     wsprintfA(title, control_fps_format, control_fps_prefix,
                         self.control_fps, self.render_fps, self.present_fps);
                     SetWindowTextA(self.window_00, title);
@@ -100,10 +100,10 @@ extern "C" void __cdecl application_control_worker()
                 application_commit_pending_scene();
             }
         frame_pacing:
-            if (!self.options_08.graphics_flag) {
-                if (!g_render_mode_manager.reset_flag) {
+            if (!self.options_08.vsync_enabled) {
+                if (!g_render_mode_manager.frame_pending_present) {
                     EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                    g_render_mode_manager.reset_flag = 0;
+                    g_render_mode_manager.frame_pending_present = 0;
                     LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
                     IScene *const scene = self.previous_scene;
                     ready = scene ? static_cast<unsigned char>(scene->render()) & 1 : 0;
@@ -112,15 +112,15 @@ extern "C" void __cdecl application_control_worker()
                         ready &= static_cast<unsigned char>(self.fade->render());
                     if (ready) {
                         EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                        g_render_mode_manager.reset_flag = 1;
+                        g_render_mode_manager.frame_pending_present = 1;
                         LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
                         if (present_d3d_frame())
                             ++self.render_count;
                         else
-                            SetEvent(self.event_060);
+                            SetEvent(self.graphics_wake_event);
                     }
                 } else {
-                    SetEvent(self.event_060);
+                    SetEvent(self.graphics_wake_event);
                 }
             }
             wait_audio_scheduler_listener_event(listener);

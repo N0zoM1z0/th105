@@ -4,7 +4,7 @@ namespace th105 {
 
 bool present_d3d_frame()
 {
-    if (!g_render_mode_manager.reset_flag)
+    if (!g_render_mode_manager.frame_pending_present)
         return false;
 
     if (TryEnterCriticalSection(
@@ -17,7 +17,7 @@ bool present_d3d_frame()
         return false;
     }
 
-    g_render_mode_manager.reset_flag = 0;
+    g_render_mode_manager.frame_pending_present = 0;
     LeaveCriticalSection(
         &g_d3d_backend.critical_section_000.critical_section_04);
     return true;

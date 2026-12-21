@@ -70,7 +70,7 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     options.instance_04 = instance;
     options.application_callbacks = new th105::CSceneManager;
     options.secondary_callbacks = new th105::CFade;
-    options.graphics_flag = false;
+    options.vsync_enabled = false;
     options.ime_enabled = true;
     options.flag_27 = true;
     if (!th105::load_package_archive(th105::startup_package_b)) {
