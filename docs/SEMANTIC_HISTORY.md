@@ -5981,3 +5981,19 @@ effect calls. The scoped native relink found no unmatched function
 bodies. Under Wine, a VS COM smoke moved both character cursors, confirmed
 them, scrolled the stage list and reached battle. Screenshots and the
 scene/frame trace are in `build/semantic/select-character-smoke/`.
+
+### Story selection uses a vertical route list and a horizontal difficulty cursor
+
+The story selector at `0x00425350` lists only characters marked
+available in the score. Scene entry (`0x00424790`) restores the selected
+route and difficulty independently. Moving vertically reloads the stand
+preview and starts a ten-tick row scroll; moving horizontally only
+changes the difficulty and its indicator. The clear badge reads the
+selected difficulty bit for each route. The player-name sprite comes
+from the profile slot, not from the selected route.
+
+The selector retains the actual checked vector of scenario IDs. The
+old integer-vector overlay had no users and was removed. Seventeen
+selected units replayed all 22 accepted functions, including the
+constructor, destructor, preview, and both cursor paths. See
+`build/semantic/select-scenario-exact.log`.

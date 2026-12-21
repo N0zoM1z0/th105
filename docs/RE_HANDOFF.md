@@ -64,8 +64,12 @@ effect-bank virtuals. The focused native link and a VS COM selection-to-battle
 smoke passed. See [cursor pairs and input routing](SEMANTIC_HISTORY.md#character-select-owns-cursor-pairs-and-routes-input-after-confirmation)
 and `build/semantic/select-character-*`.
 
-Next, trace the story scenario selector's slot locks, preview and return
-paths through `src/ui/select/SelectScenario*.cpp`. Use
+The story selector now distinguishes its route cursor, difficulty cursor,
+stand preview and clear badge. See [route list and difficulty](SEMANTIC_HISTORY.md#story-selection-uses-a-vertical-route-list-and-a-horizontal-difficulty-cursor)
+and `build/semantic/select-scenario-exact.log`.
+
+Next, trace the persisted story-clear and availability bytes through
+`src/config/ScoreStoryProgress.cpp`, the ending, and selection consumers. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

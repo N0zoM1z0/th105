@@ -15,24 +15,24 @@ extern "C" const char select_design_path[];
 namespace th105 {
 
 CSelectScenario::CSelectScenario()
-    : texture_40(0), texture_d8(0), texture_170(0), texture_218(0)
+    : backdrop_texture(0), clear_badge_texture(0), scenario_name_texture(0), stand_texture(0)
 {
     unsigned int width;
     unsigned int height;
 
-    texture_40 = g_title_resource_manager.load_texture(
+    backdrop_texture = g_title_resource_manager.load_texture(
         select_background_path, &width, &height);
-    color_44.set_texture(texture_40, 0, 0, width, height);
+    backdrop.set_texture(backdrop_texture, 0, 0, width, height);
 
-    texture_d8 = g_title_resource_manager.load_texture(
+    clear_badge_texture = g_title_resource_manager.load_texture(
         select_clear_path, &width, &height);
-    color_dc.set_texture(texture_d8, 0, 0, width, height);
+    clear_badge.set_texture(clear_badge_texture, 0, 0, width, height);
 
-    texture_170 = g_title_resource_manager.load_texture(
+    scenario_name_texture = g_title_resource_manager.load_texture(
         select_character_name_path, &width, &height);
-    color_174.set_texture(texture_170, 0, 0, width, 64);
+    scenario_name_tiles.set_texture(scenario_name_texture, 0, 0, width, 64);
 
-    preview_data = &get_player_slot_record(0)->name_sprite;
+    profile_name_sprite = &get_player_slot_record(0)->name_sprite;
 
     scenario_ids.clear();
     long scenario_id = 0;
@@ -44,29 +44,29 @@ CSelectScenario::CSelectScenario()
     } while (scenario_id < 15);
     scenario_count = scenario_ids.size();
 
-    design_2e4.load(select_design_path);
-    design_2e4.find_object(&selection_data, 200);
-    design_2e4.bind_object_alt(&scenario_data, 300);
-    scenario_data->enabled = true;
+    scenario_design.load(select_design_path);
+    scenario_design.find_object(&scenario_list_anchor, 200);
+    scenario_design.bind_object_alt(&profile_info_anchor, 300);
+    profile_info_anchor->enabled = true;
 
     int index = 0;
     do {
-        design_2e4.bind_object_alt(&design_500[index], index + 500);
-        design_500[index]->enabled = true;
+        scenario_design.bind_object_alt(&scenario_widgets[index], index + 500);
+        scenario_widgets[index]->enabled = true;
         ++index;
     } while (index < 3);
 
-    design_2e4.find_object_inlined(&design_100, 100);
+    scenario_design.find_object_inlined(&clear_badge_anchor, 100);
 
     index = 0;
     do {
-        design_2e4.find_object(&design_600[index], index + 600);
+        scenario_design.find_object(&difficulty_indicators[index], index + 600);
         ++index;
     } while (index < 4);
 
-    preview_alpha = 0.0f;
-    transition = 0.0f;
-    timer_338 = 0;
+    list_scroll_start_offset = 0.0f;
+    list_row_offset = 0.0f;
+    list_scroll_ticks = 0;
     guide.load(92);
     guide.visible = true;
 }

@@ -15,58 +15,6 @@
 
 namespace th105 {
 
-struct SelectIntVector16;
-
-struct SelectIntVectorIterator {
-    SelectIntVector16 *owner;
-    int *current;
-};
-
-typedef char SelectIntVectorIterator_size_must_be_0x08[
-    sizeof(SelectIntVectorIterator) == 0x08 ? 1 : -1];
-
-struct SelectIntVector16 {
-    unsigned int allocator_state;
-    int *begin;
-    int *end;
-    int *capacity;
-
-    SelectIntVector16() : begin(0), end(0), capacity(0) {}
-
-    SelectIntVectorIterator erase(
-        SelectIntVectorIterator first, SelectIntVectorIterator last);
-
-    __forceinline void clear()
-    {
-        int *last_position = end;
-        if (begin > last_position)
-            _invalid_parameter_noinfo();
-
-        int *first_position = begin;
-        if (first_position > end)
-            _invalid_parameter_noinfo();
-
-        SelectIntVectorIterator first = {this, first_position};
-        SelectIntVectorIterator last = {this, last_position};
-        erase(first, last);
-    }
-    void append(const int &value);
-
-    __forceinline int size() const
-    {
-        return begin == 0 ? 0 : end - begin;
-    }
-
-    __declspec(nothrow) ~SelectIntVector16()
-    {
-        if (begin)
-            operator delete(begin);
-        begin = 0;
-        end = 0;
-        capacity = 0;
-    }
-};
-
 class CSelectScenario : public CSceneBase {
 public:
     CSelectScenario();
@@ -82,30 +30,30 @@ public:
 
 private:
     MatchSetup *match_setup;
-    CInputManager *input_0c;
+    CInputManager *scenario_input;
     std::string scenario_name;
     std::vector<int> scenario_ids;
     int scenario_count;
-    DesignTextureHandle texture_40;
-    CSprite color_44;
-    DesignTextureHandle texture_d8;
-    CSprite color_dc;
-    DesignTextureHandle texture_170;
-    CTile color_174;
-    DesignTextureHandle texture_218;
-    CSprite color_21c;
-    ::CDesignObjectBase *selection_data;
-    ::CDesignObjectBase *scenario_data;
-    CSprite *preview_data;
-    MenuCursorState player_cursor;
+    DesignTextureHandle backdrop_texture;
+    CSprite backdrop;
+    DesignTextureHandle clear_badge_texture;
+    CSprite clear_badge;
+    DesignTextureHandle scenario_name_texture;
+    CTile scenario_name_tiles;
+    DesignTextureHandle stand_texture;
+    CSprite stand_image;
+    ::CDesignObjectBase *scenario_list_anchor;
+    ::CDesignObjectBase *profile_info_anchor;
+    CSprite *profile_name_sprite;
     MenuCursorState scenario_cursor;
-    CDesignBase design_2e4;
-    ::CDesignObjectBase *design_500[3];
-    ::CDesignObjectBase *design_100;
-    ::CDesignObjectBase *design_600[4];
-    unsigned int timer_338;
-    float transition;
-    float preview_alpha;
+    MenuCursorState difficulty_cursor;
+    CDesignBase scenario_design;
+    ::CDesignObjectBase *scenario_widgets[3];
+    ::CDesignObjectBase *clear_badge_anchor;
+    ::CDesignObjectBase *difficulty_indicators[4];
+    unsigned int list_scroll_ticks;
+    float list_row_offset;
+    float list_scroll_start_offset;
     GuideOverlay guide;
 };
 

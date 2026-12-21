@@ -56,7 +56,7 @@ int CSelectScenario::update()
     if (has_ui_selection_state_changed())
         return g_scene_mode == 2 ? 2 : 16;
 
-    if (input_0c != 0 && input_0c->hold.buttons[2] == 1) {
+    if (scenario_input != 0 && scenario_input->hold.buttons[2] == 1) {
         dispatch_indexed_event(0x28);
         install_menu_object(new CMenuSelect);
         return 16;
@@ -74,26 +74,26 @@ void CSelectScenario::on_scene_enter(int previous_scene)
         play_bgm(title_bgm_path);
 
     CInputManager *player_input =
-        reinterpret_cast<CInputManager *>(get_selected_input(0));
-    input_0c = player_input;
+        get_selected_input(0);
+    scenario_input = player_input;
     bind_scenario_cursor_vertical(
-        player_cursor, player_input, scenario_count, 0);
+        scenario_cursor, player_input, scenario_count, 0);
     bind_scenario_cursor_horizontal(
-        scenario_cursor, input_0c, 4, 0);
+        difficulty_cursor, scenario_input, 4, 0);
 
     int index = 0;
     while (index < scenario_count) {
         if (match_setup->sides[0].character_key_00 ==
             scenario_ids[index]) {
-            player_cursor.selection = index;
+            scenario_cursor.selection = index;
             break;
         }
         ++index;
     }
 
     match_setup->difficulty = get_game_config()->difficulty;
-    design_600[match_setup->difficulty]->enabled = true;
-    scenario_cursor.selection = match_setup->difficulty;
+    difficulty_indicators[match_setup->difficulty]->enabled = true;
+    difficulty_cursor.selection = match_setup->difficulty;
     apply_scenario(match_setup->sides[0].character_key_00);
 }
 
@@ -102,43 +102,43 @@ int CSelectScenario::update_selection()
     int one = 1;
     guide.update();
 
-    if (timer_338 != 0) {
-        --timer_338;
-        transition = static_cast<float>(
-            (1.0 - lookup_orientation_cosine(timer_338 * 18)) *
-            0.5 * preview_alpha);
+    if (list_scroll_ticks != 0) {
+        --list_scroll_ticks;
+        list_row_offset = static_cast<float>(
+            (1.0 - lookup_orientation_cosine(list_scroll_ticks * 18)) *
+            0.5 * list_scroll_start_offset);
+    }
+
+    if (difficulty_cursor.update()) {
+        dispatch_indexed_event(0x27);
+        match_setup->difficulty = difficulty_cursor.selection;
+        difficulty_indicators[0]->enabled = match_setup->difficulty == 0;
+        difficulty_indicators[1]->enabled = match_setup->difficulty == one;
+        difficulty_indicators[2]->enabled = match_setup->difficulty == 2;
+        difficulty_indicators[3]->enabled = match_setup->difficulty == 3;
     }
 
     if (scenario_cursor.update()) {
         dispatch_indexed_event(0x27);
-        match_setup->difficulty = scenario_cursor.selection;
-        design_600[0]->enabled = match_setup->difficulty == 0;
-        design_600[1]->enabled = match_setup->difficulty == one;
-        design_600[2]->enabled = match_setup->difficulty == 2;
-        design_600[3]->enabled = match_setup->difficulty == 3;
-    }
-
-    if (player_cursor.update()) {
-        dispatch_indexed_event(0x27);
-        unsigned int index = player_cursor.selection;
+        unsigned int index = scenario_cursor.selection;
         match_setup->sides[0].character_key_00 =
             scenario_ids[index];
         apply_scenario(match_setup->sides[0].character_key_00);
-        if (input_0c->hold.vertical > 0) {
-            timer_338 = 10;
-            transition = static_cast<float>(transition + 1.0);
-            preview_alpha = transition;
+        if (scenario_input->hold.vertical > 0) {
+            list_scroll_ticks = 10;
+            list_row_offset = static_cast<float>(list_row_offset + 1.0);
+            list_scroll_start_offset = list_row_offset;
         } else {
-            timer_338 = 10;
-            transition = static_cast<float>(transition - 1.0);
-            preview_alpha = transition;
+            list_scroll_ticks = 10;
+            list_row_offset = static_cast<float>(list_row_offset - 1.0);
+            list_scroll_start_offset = list_row_offset;
         }
-    } else if (input_0c->hold.buttons[0] == one) {
+    } else if (scenario_input->hold.buttons[0] == one) {
         dispatch_indexed_event(0x28);
         prepare_scenario_match(0);
         fade_bgm(1000, 0);
         return 6;
-    } else if (input_0c->hold.buttons[1] == one) {
+    } else if (scenario_input->hold.buttons[1] == one) {
         dispatch_indexed_event(0x29);
         return 2;
     }
