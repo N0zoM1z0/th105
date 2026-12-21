@@ -6740,3 +6740,30 @@ native link had no unmatched bodies. Both the original and rebuilt
 UI created a profile, declined a copy without writing a file, then
 confirmed it. The generated files and the copies matched.
 See `build/semantic/profile-operation-*`.
+
+### Deck and key editors borrow the profile menu's temporary player slot
+
+`CProfileMenu` owns a `PlayerSlotRecord` at +0x04. The deck and key
+openers (`0x0044BEF0`, `0x0044BFE0`) load the selected file into it and
+pass its address to the child menu only on success. The character
+selector passes that same address and a pointer to its stand sprite
+to the deck editor. The key editor receives live slot -1, so saving
+from this menu does not rebind a live player. The same child classes
+can also borrow live player records from other menus.
+
+`PlayerSlotRecord::release_name_texture` (`0x00431390`) releases and
+zeros just the name handle. The implicit destructor (`0x0042D320`)
+destroys the value members and remains compiler-owned. Returning
+from a child does not destroy the parent slot; the menu stack
+deletes children before their parent. Creating a new file uses a
+separate local slot.
+
+Sixteen units matched 24 accepted functions. The generated
+205-byte slot destructor also matched, and both child-open EH
+graphs and the Profile menu destructor cleanup matched. The scoped
+native link matched all 6,796 normalized bodies after refreshing
+the older save-config provider and caller. In Wine, both images
+passed the parent's slot through the character and deck editors,
+borrowed the same stand sprite, opened the key editor with slot
+-1, and returned to the parent. See
+`build/semantic/profile-slot-owner-*`.

@@ -999,7 +999,7 @@ mt19937_seed_u32
 ConnectConfigIni_has_file
 ReplayStorage_queue_control_word
 ReplayStorage_save
-ProfileMenuBaseData_ctor
+PlayerSlotRecord_ctor
 ScoreMusicLookup_publish_bgm_path
 CNetworkServer_ctor
 CNetworkClient_ctor
@@ -1151,7 +1151,7 @@ ReplayStorageSlot_clear_controls
 CFileList_current_directory
 get_active_input_source
 push_ui_selection_menu_facade
-ProfileMenuBaseData_cleanup
+PlayerSlotRecord_release_name_texture
 CInputManager_ctor
 push_ui_selection_menu
 BgmService_allocate_handle

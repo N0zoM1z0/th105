@@ -43,10 +43,10 @@ bool CProfileMenu::commit_create()
         return false;
     }
 
-    ProfileMenuBaseData data;
-    data.initialize_defaults();
+    PlayerSlotRecord new_profile;
+    new_profile.initialize_defaults();
 
-    if (data.save_to_profile(requested_filename.c_str())) {
+    if (new_profile.save_to_profile(requested_filename.c_str())) {
         message.assign(std::operator+(
             entered_stem, profile_commit_success_suffix));
         show_profile_result(message.c_str());

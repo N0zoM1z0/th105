@@ -14,6 +14,7 @@ void __cdecl initialize_default_player_profiles();
 
 CProfileMenu::CProfileMenu()
 {
+    typedef char EditorProfileOffset[offsetof(CProfileMenu, profile_to_edit) == 0x04 ? 1 : -1];
     editor.initialize(&g_profile_ui_font, 24);
     design.load(profile_menu_design_path);
 
@@ -47,7 +48,7 @@ CProfileMenu::~CProfileMenu()
 {
     design.virtual_cleanup();
     editor.shutdown();
-    base_data.cleanup();
+    profile_to_edit.release_name_texture();
     initialize_default_player_profiles();
 }
 

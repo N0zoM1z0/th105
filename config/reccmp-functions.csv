@@ -1157,8 +1157,8 @@ mt19937_seed_u32,0x00406670,function
 ConnectConfigIni_has_file,0x0040F0B0,function
 ReplayStorage_queue_control_word,0x0042B270,function
 ReplayStorage_save,0x00428D90,function
-ProfileMenuBaseData_ctor,0x0042D260,function
-ProfileMenuBaseData_dtor,0x0042D320,function
+PlayerSlotRecord_ctor,0x0042D260,function
+PlayerSlotRecord_dtor,0x0042D320,function
 ScoreMusicLookup_publish_bgm_path,0x0042DEB0,function
 CNetworkServer_ctor,0x0043CB30,function
 CNetworkClient_ctor,0x0043CCA0,function
@@ -1333,7 +1333,7 @@ ReplayStorageSlot_clear_controls,0x00428B70,function
 CFileList_current_directory,0x00439570,function
 get_active_input_source,0x0043B050,function
 push_ui_selection_menu_facade,0x0043B0F0,function
-ProfileMenuBaseData_cleanup,0x00431390,function
+PlayerSlotRecord_release_name_texture,0x00431390,function
 CInputManager_ctor,0x00409CF0,function
 push_ui_selection_menu,0x004406F0,function
 BgmService_allocate_handle,0x004036C0,function

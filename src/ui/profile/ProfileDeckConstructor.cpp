@@ -37,9 +37,9 @@ CProfileDeckEdit::CProfileDeckEdit(
     PlayerSlotRecord *player, int character, CSprite *stand)
     : description_texture(0), field_12c(0), digit_atlas_texture(0), character_name_texture(0)
 {
-    player_04 = player;
+    edited_profile = player;
     character_08 = character;
-    stand_0c = stand;
+    character_stand = stand;
 
     char path[260];
     wsprintfA(path, deck_name_path_format, character_key_to_name(character));
@@ -112,7 +112,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     filter_page = FILTER_ALL_CARDS;
     select_filter(FILTER_ALL_CARDS);
     total = 0;
-    import_deck_counts(*player_04->copy_deck(0, character_08));
+    import_deck_counts(*edited_profile->copy_deck(0, character_08));
     show_record(&filtered[0]->second);
     CInputManager *input = g_active_menu_input;
     if (input) {

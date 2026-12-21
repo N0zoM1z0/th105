@@ -20,10 +20,10 @@ void __cdecl rebind_selected_input(int slot, signed char prefer_other);
 CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     : texture_3c(0), texture_e4(0)
 {
-    player_04 = player;
-    input_slot_32c = input_slot;
+    edited_profile = player;
+    live_player_slot = input_slot;
     signed char source = get_active_input_source();
-    PlayerSlotRecord *slot = player_04;
+    PlayerSlotRecord *slot = edited_profile;
     if (source == -1) {
         memcpy(&character, &slot->primary, sizeof(slot->primary));
     } else {
@@ -61,7 +61,7 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
         objects[3]->set_color(0xff808080u);
     }
 
-    player_04->set_name_color(160, 160, 255);
+    edited_profile->set_name_color(160, 160, 255);
     guides[0].load(16);
     guides[1].load(17);
     guides[0].visible = true;
@@ -105,7 +105,7 @@ void CProfileKeyConfig::render()
         }
     }
 
-    render_profile_player_slot(player_04, 0.0f, 0.0f);
+    render_profile_player_slot(edited_profile, 0.0f, 0.0f);
     guides[0].render();
     guides[1].render();
 }
@@ -139,20 +139,20 @@ bool CProfileKeyConfig::update()
             dispatch_indexed_event(0x28);
 
             if (character == -1)
-                memcpy(&player_04->primary, &character, sizeof(player_04->primary));
+                memcpy(&edited_profile->primary, &character, sizeof(edited_profile->primary));
             else
-                memcpy(&player_04->secondary, &character, sizeof(player_04->secondary));
-            player_04->input_link.direct_combo_buttons = alternate;
+                memcpy(&edited_profile->secondary, &character, sizeof(edited_profile->secondary));
+            edited_profile->input_link.direct_combo_buttons = alternate;
 
-            player_04->select_deck(character);
-            player_04->save_to_profile(0);
+            edited_profile->select_deck(character);
+            edited_profile->save_to_profile(0);
 
-            if (input_slot_32c == 0) {
+            if (live_player_slot == 0) {
                 invalidate_selected_input(0);
-                rebind_selected_input(input_slot_32c, 0);
-            } else if (input_slot_32c == 1) {
+                rebind_selected_input(live_player_slot, 0);
+            } else if (live_player_slot == 1) {
                 invalidate_selected_input(1);
-                rebind_selected_input(input_slot_32c, 1);
+                rebind_selected_input(live_player_slot, 1);
             }
             return false;
         }

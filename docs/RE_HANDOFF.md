@@ -100,9 +100,13 @@ now distinguish rows, operations, phases and filename operands.
 The original/rebuilt create and copy flows matched; see
 `build/semantic/profile-operation-*`.
 
-Next, trace the Profile menu's temporary player-slot record through
-deck and key editor opening, loading, and cleanup. Check whether the
-remaining base-data alias and cast still express a real boundary.
+[Profile editor ownership](SEMANTIC_HISTORY.md#deck-and-key-editors-borrow-the-profile-menus-temporary-player-slot)
+now uses the real player slot for both child editors and separates
+name-texture release from member destruction. Both Wine runs verified
+the borrowed pointers. See `build/semantic/profile-slot-owner-*`.
+
+Next, trace the key editor's working input binding, prompt states and
+capture step in `ProfileKeyConfigRuntime.cpp` and `ProfileKeyCapture.cpp`.
 Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 the remaining repository-wide review.

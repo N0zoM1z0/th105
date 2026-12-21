@@ -35,8 +35,8 @@ bool CProfileDeckEdit::update()
                 save_prompt_open = 0;
                 return true;
             }
-            export_deck_counts(player_04->copy_deck(0, character_08));
-            player_04->save_to_profile(0);
+            export_deck_counts(edited_profile->copy_deck(0, character_08));
+            edited_profile->save_to_profile(0);
             return false;
         case MESSAGE_SECOND_CHOICE:
             return false;

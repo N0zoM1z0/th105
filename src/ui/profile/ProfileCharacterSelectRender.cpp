@@ -14,7 +14,7 @@ void CProfileCharacterSelect::render()
             static_cast<float>(items[2 * row_1c8.selection + column.selection]->position_y + 8.0), 256.0f);
     }
     design.render();
-    render_profile_player_slot(player_9c, 0.0f, 0.0f);
+    render_profile_player_slot(edited_profile, 0.0f, 0.0f);
     guide.render();
 }
 }

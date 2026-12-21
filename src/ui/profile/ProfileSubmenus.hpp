@@ -21,7 +21,7 @@ private:
     void refresh_character_preview();
     DesignTextureHandle texture;
     CSprite stand;
-    PlayerSlotRecord *player_9c;
+    PlayerSlotRecord *edited_profile; // Borrowed.
     int character;
     unsigned field_a4;
     CSprite portrait;
@@ -42,7 +42,7 @@ public:
 
 private:
     bool capture_key_input();
-    PlayerSlotRecord *player_04;
+    PlayerSlotRecord *edited_profile; // Borrowed.
     CDesignBase design;
     DesignTextureHandle texture_3c;
     CTile tile_40;
@@ -56,7 +56,7 @@ private:
     unsigned char alternate;
     int count_324;
     int state_328;
-    int input_slot_32c;
+    int live_player_slot; // -1 skips live input rebinding.
 };
 
 typedef char CProfileCharacterSelect_size_must_be_0x288[

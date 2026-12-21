@@ -13,7 +13,7 @@ void CProfileDeckEdit::render()
         (card_list_cursor.selection - card_list_cursor.window_start) * 16.0);
     objects[18]->enabled = total != 20;
     objects[19]->enabled = !objects[18]->enabled;
-    stand_0c->render(-64.0f, 0.0f);
+    character_stand->render(-64.0f, 0.0f);
     render_cursor(static_cast<float>(objects[0]->position_x + 8.0),
                   static_cast<float>(objects[0]->origin_y + objects[0]->position_y),
                   384.0f);
@@ -100,7 +100,7 @@ void CProfileDeckEdit::render()
         description_sprite.render(grid_x, grid_y);
     }
     character_name_sprite.render(0.0f, 0.0f);
-    render_profile_player_slot(player_04, 0.0f, 0.0f);
+    render_profile_player_slot(edited_profile, 0.0f, 0.0f);
     render_profile_menu_footer();
     for (int index = 0; index < 4; ++index)
         guides[index].render();

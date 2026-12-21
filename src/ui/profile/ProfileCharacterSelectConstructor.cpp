@@ -37,7 +37,7 @@ CProfileCharacterSelect::CProfileCharacterSelect(
     typedef char CProfileCharacterSelect_row[
         offsetof(CProfileCharacterSelect, row_1c8) == 0x1c8 ? 1 : -1];
 
-    player_9c = player;
+    edited_profile = player;
     design.load(profile_character_select_design_path);
 
     if (get_score_data()->story_progress_flags != 0) {

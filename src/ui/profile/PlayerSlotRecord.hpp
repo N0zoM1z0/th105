@@ -21,7 +21,7 @@ struct PlayerSlotRecord {
     std::deque<short> decks_1ac[20];
 
     PlayerSlotRecord();
-    void cleanup();
+    void release_name_texture();
     void initialize_defaults();
     bool save_to_profile(const char *path);
     bool load_profile(const char *path);
@@ -34,8 +34,6 @@ struct PlayerSlotRecord {
 private:
     void normalize_profile_name();
 };
-
-typedef PlayerSlotRecord ProfileMenuBaseData;
 
 extern PlayerSlotRecord g_player_slot_records[2];
 

@@ -27,7 +27,7 @@ bool CProfileCharacterSelect::update()
         dispatch_indexed_event(0x28);
         if (row_1c8.selection < item_count) {
             CProfileDeckEdit *menu = new CProfileDeckEdit(
-                player_9c, character, &stand);
+                edited_profile, character, &stand);
             install_menu_object(menu);
             return true;
         }

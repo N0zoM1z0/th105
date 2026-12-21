@@ -95,7 +95,8 @@ private:
     bool commit_delete();
     signed char commit_profile_change();
 
-    ProfileMenuBaseData base_data;
+    // Child editors borrow this slot while they are on the menu stack.
+    PlayerSlotRecord profile_to_edit;
     Operation operation;
     signed char phase;
     unsigned char reserved_345[3];
@@ -112,8 +113,6 @@ private:
     GuideOverlay guides[5];
 };
 
-typedef char ProfileMenuBaseData_size_must_be_0x33c[
-    sizeof(ProfileMenuBaseData) == 0x33C ? 1 : -1];
 typedef char ProfileEditor168_size_must_be_0x168[
     sizeof(ProfileEditor168) == 0x168 ? 1 : -1];
 typedef char ProfileEditor168_font_offset_must_be_0x08[

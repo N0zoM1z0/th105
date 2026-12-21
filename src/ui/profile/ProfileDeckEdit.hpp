@@ -44,9 +44,9 @@ private:
     void select_filter(signed char page);
     void show_record(SpellCardRecord *record);
 
-    PlayerSlotRecord *player_04;
+    PlayerSlotRecord *edited_profile; // Borrowed.
     int character_08;
-    CSprite *stand_0c;
+    CSprite *character_stand; // Borrowed from the character selector.
     CDesignBase design;
     ::CDesignObjectBase *objects[20];
     DesignTextureHandle description_texture;
