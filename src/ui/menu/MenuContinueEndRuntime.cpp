@@ -3,6 +3,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "MenuContinueEnd.hpp"
+#include "ContinueReplaySave.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
 #include "input/InputSelection.hpp"
@@ -17,7 +18,6 @@ extern "C" const char continue_count_prompt_format[];
 
 namespace th105 {
 
-void refresh_continue_network_state();
 void __cdecl install_menu_object(void *object);
 
 bool CMenuContinue::update()
@@ -37,7 +37,7 @@ bool CMenuContinue::update()
             break;
         case MESSAGE_FIRST_CHOICE:
             show_profile_result(continue_save_success);
-            refresh_continue_network_state();
+            save_recorded_replay();
             state_04 = 2;
             break;
         }
@@ -110,7 +110,7 @@ bool CMenuEnd::update()
         if (get_session_setup_option() != SESSION_REPLAY_RECORD)
             goto complete;
         if (get_game_config()->auto_save_replay != 0) {
-            refresh_continue_network_state();
+            save_recorded_replay();
             goto complete;
         }
         state_04 = 1;
@@ -126,7 +126,7 @@ bool CMenuEnd::update()
             goto complete;
         case MESSAGE_FIRST_CHOICE:
             show_profile_result(continue_save_success);
-            refresh_continue_network_state();
+            save_recorded_replay();
             state_04 = 3;
             return true;
         default:

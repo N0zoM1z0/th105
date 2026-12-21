@@ -49,9 +49,13 @@ configuration fields. Its action and prompt states are named. See
 [the pause-menu evidence](SEMANTIC_HISTORY.md#the-battle-pause-menu-publishes-the-battles-exit-result)
 and `build/semantic/battle-menu-*exact.log`.
 
-Next, close the identity of replay-save helper `0x0043BAF0`, currently
-`refresh_continue_network_state`, across its actual callers, symbols and
-comparison units. More broadly, use
+`save_recorded_replay` (`0x0043BAF0`) now names the shared helper called
+by Pause, Continue and End. See [the save-path evidence](SEMANTIC_HISTORY.md#the-shared-pause-and-end-helper-saves-the-recording)
+and `build/semantic/save-recorded-replay-{exact,eh}.log`.
+
+Next, distinguish the two local profile-name strings at
+`PlayerSlotRecord+0x98/+0xB4` using the loader, save path, and display/replay
+consumers. More broadly, use
 `scripts/repo-python scripts/report-semantic-debt.py` to
 select a coherent family, then review weak names, old aliases and stale
 signatures against the source and target. The

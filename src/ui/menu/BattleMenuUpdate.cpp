@@ -1,4 +1,5 @@
 #include "ui/menu/BattleMenu.hpp"
+#include "ContinueReplaySave.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "battle/GameMode.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -16,7 +17,6 @@ extern "C" const char battle_save_select_prompt[], battle_save_title_prompt[], b
 namespace th105 {
 
 void __cdecl install_menu_object(void *);
-void refresh_continue_network_state();
 
 typedef char PauseMenuSceneResultOffset[
     offsetof(CBattleManagerBase, scene_result) == 0x84 ? 1 : -1];
@@ -46,7 +46,7 @@ bool CMenuBattle::update()
             case EXIT_TO_TITLE:
                 if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                     if (get_game_config()->auto_save_replay) {
-                        refresh_continue_network_state();
+                        save_recorded_replay();
                         if (menu_entries[entry_cursor.selection] == EXIT_TO_SELECT)
                             battle->scene_result = 1;
                         else
@@ -78,7 +78,7 @@ bool CMenuBattle::update()
         switch (update_profile_message()) {
         case MESSAGE_FIRST_CHOICE:
             ++pause_state;
-            refresh_continue_network_state();
+            save_recorded_replay();
             show_profile_result(battle_save_success);
             return true;
         case MESSAGE_SECOND_CHOICE:

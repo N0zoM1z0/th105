@@ -5503,3 +5503,19 @@ switch payload. The config constructor's cleanup and six other EH
 graphs also matched; the Battle update's probe graph remains unchanged.
 See `build/semantic/battle-menu-*exact.log` and
 `build/semantic/battle-menu-{eh.log,config-ctor-eh.json}`.
+
+### The shared pause and end helper saves the recording
+
+`save_recorded_replay` (`0x0043BAF0`) checks the session option at
+`0x006FBD44` and exits unless it is recording. It passes the two network
+profile names (inline strings at +0x04 and +0x24) or the local slot names
+(`PlayerSlotRecord+0xB4`) to `ReplayStorage::build_filename`
+(`0x0042A560`), then calls `save` (`0x00428D90`) on the same recording
+object at `0x006FBDD0`. There is no network-state refresh.
+
+The six target call sites are in Battle pause, Continue construction and
+update, and End update. They share a declaration now, and all compiled
+edges resolve to the same symbol. Four affected units matched ten authored
+functions. Continue's two cleanup graphs replayed exactly; Battle's
+physical cleanup code matched and its probe table remained unchanged.
+See `build/semantic/save-recorded-replay-{exact,eh}.log`.

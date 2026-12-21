@@ -1,3 +1,4 @@
+#include "ContinueReplaySave.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "battle/GameMode.hpp"
 #include "network/NetworkOwners.hpp"
@@ -9,7 +10,7 @@ namespace th105 {
 // emits a memory CMP and therefore does not see this object through volatile.
 extern unsigned g_session_setup_option;
 
-void refresh_continue_network_state()
+void save_recorded_replay()
 {
     if (g_session_setup_option != SESSION_REPLAY_RECORD)
         return;

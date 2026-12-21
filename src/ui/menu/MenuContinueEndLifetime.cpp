@@ -1,4 +1,5 @@
 #include "MenuContinueEnd.hpp"
+#include "ContinueReplaySave.hpp"
 #include "battle/BattleManagerStory.hpp"
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "config/GameConfig.hpp"
@@ -9,15 +10,13 @@ extern "C" const char menu_end_design_path[];
 
 namespace th105 {
 
-void refresh_continue_network_state();
-
 CMenuContinue::CMenuContinue(void *owner) : owner_3c(owner)
 {
     design.load(menu_continue_design_path);
     CBattleManagerStory *story = static_cast<CBattleManagerStory *>(owner);
     if (story->continued == 0) {
         if (get_game_config()->auto_save_replay != 0)
-            refresh_continue_network_state();
+            save_recorded_replay();
         else {
             state_04 = 0;
             return;
