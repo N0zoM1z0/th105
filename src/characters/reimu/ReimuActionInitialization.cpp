@@ -55,7 +55,11 @@ void Reimu::finalize_action()
  case 89:
   advance_secondary_event_effect_cycle();
   for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-  if(word_7a4==0) {word_7a4=1;spawn_owned_object_via_manager(951,position_x,position_y,static_cast<unsigned char>(facing),1,0,0);}
+  if (knockdown_effect_spawned == 0) {
+   knockdown_effect_spawned = 1;
+   spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
+       static_cast<unsigned char>(facing), 1, 0, 0);
+  }
   emit_effect(58,position_x,0,static_cast<unsigned char>(facing),-1);rotation_z=0;return;
  case 145:
   velocity_x=-10.0f;velocity_y=14.0f;acceleration_y=0.5f;work_short_0=7;rotation_z=0;return;

@@ -4207,48 +4207,53 @@ advance_and_retire_on_completion:
         return;
     }
 
-    case 951: {
+    case Reimu::KNOCKDOWN_EFFECT: {
         color_alpha = owner_character->color_alpha;
-        if (sequence_index == 0 || sequence_index == 3)
+        if (sequence_index == Reimu::EFFECT_FOLLOW_TUMBLE || sequence_index == Reimu::EFFECT_FOLLOW_GETUP)
             position_y = owner_character->position_y;
         else
             position_y = stage_surface_height_at_x(owner_character);
         position_x = owner_character->position_x;
-        owner_character->word_7a4 = 1;
+        owner_character->knockdown_effect_spawned = 1;
         const Reimu *const owner = owner_character;
         if (owner->sequence_index == 0 && owner->frame_index == 0 &&
                 ((owner->current_action >= 70 && owner->current_action <= 88) ||
-                owner->current_action == 181 || owner->current_action == 180 ||
+                owner->current_action == FighterAirRecoverBackward ||
+                owner->current_action == FighterAirRecoverForward ||
                 owner->current_action == 145)) {
             --active;
-            owner_character->word_7a4 = 0;
+            owner_character->knockdown_effect_spawned = 0;
             return;
         }
         if (owner->sequence_index == 0 && owner->frame_index == 0 &&
                 owner->current_action >= 100 && owner->current_action <= 111) {
             --active;
-            owner_character->word_7a4 = 0;
+            owner_character->knockdown_effect_spawned = 0;
             return;
         }
-        if (sequence_index == 0 && (owner->current_action == 96 || owner->current_action == 97) && owner->sequence_index == 3) {
+        if (sequence_index == Reimu::EFFECT_FOLLOW_TUMBLE &&
+                (owner->current_action == 96 || owner->current_action == 97) && owner->sequence_index == 3) {
             next_sequence_block();
             rotation_z = 0.0f;
             return;
         }
-        if (sequence_index == 1 && (owner->current_action == 199 || owner->current_action == 198 || owner->current_action == 197 ||
-                owner->current_action == 796 || owner->current_action == 771) && owner->sequence_index == 0 && owner->frame_index == 3) {
+        if (sequence_index == Reimu::EFFECT_WAIT_ON_STAGE &&
+                (owner->current_action == 199 || owner->current_action == 198 || owner->current_action == 197 ||
+                owner->current_action == 796 || owner->current_action == 771) &&
+                owner->sequence_index == 0 && owner->frame_index == 3) {
             next_sequence_block();
             return;
         }
-        if (sequence_index == 3 && (owner->current_action == 199 || owner->current_action == 198 || owner->current_action == 197 ||
+        if (sequence_index == Reimu::EFFECT_FOLLOW_GETUP &&
+                (owner->current_action == 199 || owner->current_action == 198 || owner->current_action == 197 ||
                 owner->current_action == 796) && owner->sequence_index == 2) {
             --active;
-            owner_character->word_7a4 = 0;
+            owner_character->knockdown_effect_spawned = 0;
             return;
         }
-        if (sequence_index == 0 || sequence_index == 3)
+        if (sequence_index == Reimu::EFFECT_FOLLOW_TUMBLE || sequence_index == Reimu::EFFECT_FOLLOW_GETUP)
             rotation_z = static_cast<float>(rotation_z - 35.0);
-        if (sequence_index == 1 && frame_index == 4)
+        if (sequence_index == Reimu::EFFECT_WAIT_ON_STAGE && frame_index == 4)
             return;
         {
             if (advance_frame_and_dispatch())

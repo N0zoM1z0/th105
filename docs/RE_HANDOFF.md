@@ -38,8 +38,13 @@ Reimu's seven-orb spell now names the charge window, charge count and
 per-action lock. See [orb charging and release](SEMANTIC_HISTORY.md#reimus-seven-orb-spell-charges-before-it-releases)
 and `build/semantic/reimu-orb-exact.log`.
 
-Next, check Reimu's object-951 spawn latch and the fighter states that
-start and retire that effect. Use
+Reimu's knockdown effect now names the spawn latch and the sequence phases
+that follow the fighter or use the stage height.
+See [knockdown effect lifecycle](SEMANTIC_HISTORY.md#reimus-knockdown-effect-follows-the-tumble-and-waits-onstage)
+and `build/semantic/reimu-knockdown-exact.log`.
+
+Next, review the mechanical branch scaffolding in Reimu's knockdown and
+get-up actions. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

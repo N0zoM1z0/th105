@@ -548,7 +548,7 @@ zero_scales_angle_and_positive_sequence:
             break;
         }
         return;
-    case 951:
+    case Reimu::KNOCKDOWN_EFFECT:
         center_x = -45.0f;
         center_y = 45.0f;
         return;

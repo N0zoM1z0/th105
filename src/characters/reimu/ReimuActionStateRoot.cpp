@@ -269,9 +269,9 @@ void Reimu::update_slot_28()
 // Shared source fragment; include only within the matching staging context.
     if (71 == 71 || 71 == 74) {
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(951, position_x, position_y,
+                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, 0, 0);
         }
     }
@@ -333,9 +333,9 @@ void Reimu::update_slot_28()
         advance_frame_and_dispatch();
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
             if (velocity_y) {
@@ -377,18 +377,18 @@ void Reimu::update_slot_28()
             velocity_x = 71 == 76 ? -3.0f : -5.0f;
             velocity_y = 71 == 76 ? 10.0f : 3.0f;
             acceleration_y = 0.5f;
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
         }
         return;
     }
     if (71 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-        word_7a4 = 1;
-        spawn_owned_object_via_manager(951, position_x, position_y,
+            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+        knockdown_effect_spawned = 1;
+        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
             static_cast<unsigned char>(facing), 1, 0, 0);
     }
     advance_frame_and_dispatch();
@@ -400,9 +400,9 @@ void Reimu::update_slot_28()
 // Shared source fragment; include only within the matching staging context.
     if (72 == 71 || 72 == 74) {
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(951, position_x, position_y,
+                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, 0, 0);
         }
     }
@@ -464,9 +464,9 @@ void Reimu::update_slot_28()
         advance_frame_and_dispatch();
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
             if (velocity_y) {
@@ -508,18 +508,18 @@ void Reimu::update_slot_28()
             velocity_x = 72 == 76 ? -3.0f : -5.0f;
             velocity_y = 72 == 76 ? 10.0f : 3.0f;
             acceleration_y = 0.5f;
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
         }
         return;
     }
     if (72 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-        word_7a4 = 1;
-        spawn_owned_object_via_manager(951, position_x, position_y,
+            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+        knockdown_effect_spawned = 1;
+        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
             static_cast<unsigned char>(facing), 1, 0, 0);
     }
     advance_frame_and_dispatch();
@@ -531,9 +531,9 @@ void Reimu::update_slot_28()
 // Shared source fragment; include only within the matching staging context.
     if (73 == 71 || 73 == 74) {
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(951, position_x, position_y,
+                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, 0, 0);
         }
     }
@@ -595,9 +595,9 @@ void Reimu::update_slot_28()
         advance_frame_and_dispatch();
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
             if (velocity_y) {
@@ -639,18 +639,18 @@ void Reimu::update_slot_28()
             velocity_x = 73 == 76 ? -3.0f : -5.0f;
             velocity_y = 73 == 76 ? 10.0f : 3.0f;
             acceleration_y = 0.5f;
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
         }
         return;
     }
     if (73 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-        word_7a4 = 1;
-        spawn_owned_object_via_manager(951, position_x, position_y,
+            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+        knockdown_effect_spawned = 1;
+        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
             static_cast<unsigned char>(facing), 1, 0, 0);
     }
     advance_frame_and_dispatch();
@@ -662,9 +662,9 @@ void Reimu::update_slot_28()
 // Shared source fragment; include only within the matching staging context.
     if (74 == 71 || 74 == 74) {
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(951, position_x, position_y,
+                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, 0, 0);
         }
     }
@@ -726,9 +726,9 @@ void Reimu::update_slot_28()
         advance_frame_and_dispatch();
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
             if (velocity_y) {
@@ -770,18 +770,18 @@ void Reimu::update_slot_28()
             velocity_x = 74 == 76 ? -3.0f : -5.0f;
             velocity_y = 74 == 76 ? 10.0f : 3.0f;
             acceleration_y = 0.5f;
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
         }
         return;
     }
     if (74 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-        word_7a4 = 1;
-        spawn_owned_object_via_manager(951, position_x, position_y,
+            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+        knockdown_effect_spawned = 1;
+        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
             static_cast<unsigned char>(facing), 1, 0, 0);
     }
     advance_frame_and_dispatch();
@@ -793,9 +793,9 @@ void Reimu::update_slot_28()
 // Shared source fragment; include only within the matching staging context.
     if (75 == 71 || 75 == 74) {
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(951, position_x, position_y,
+                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, 0, 0);
         }
     }
@@ -857,9 +857,9 @@ void Reimu::update_slot_28()
         advance_frame_and_dispatch();
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
             if (velocity_y) {
@@ -901,18 +901,18 @@ void Reimu::update_slot_28()
             velocity_x = 75 == 76 ? -3.0f : -5.0f;
             velocity_y = 75 == 76 ? 10.0f : 3.0f;
             acceleration_y = 0.5f;
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
         }
         return;
     }
     if (75 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-        word_7a4 = 1;
-        spawn_owned_object_via_manager(951, position_x, position_y,
+            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+        knockdown_effect_spawned = 1;
+        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
             static_cast<unsigned char>(facing), 1, 0, 0);
     }
     advance_frame_and_dispatch();
@@ -924,9 +924,9 @@ void Reimu::update_slot_28()
 // Shared source fragment; include only within the matching staging context.
     if (76 == 71 || 76 == 74) {
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(951, position_x, position_y,
+                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, 0, 0);
         }
     }
@@ -988,9 +988,9 @@ void Reimu::update_slot_28()
         advance_frame_and_dispatch();
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
             if (velocity_y) {
@@ -1032,18 +1032,18 @@ void Reimu::update_slot_28()
             velocity_x = 76 == 76 ? -3.0f : -5.0f;
             velocity_y = 76 == 76 ? 10.0f : 3.0f;
             acceleration_y = 0.5f;
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
         }
         return;
     }
     if (76 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-        word_7a4 = 1;
-        spawn_owned_object_via_manager(951, position_x, position_y,
+            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+        knockdown_effect_spawned = 1;
+        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
             static_cast<unsigned char>(facing), 1, 0, 0);
     }
     advance_frame_and_dispatch();
@@ -1068,9 +1068,9 @@ void Reimu::update_slot_28()
             return;
         }
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(951, position_x, position_y,
+                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, 0, 0);
         }
         advance_frame_and_dispatch();
@@ -1081,9 +1081,9 @@ void Reimu::update_slot_28()
 // Shared source fragment; include only within the matching staging context.
     if (78 == 71 || 78 == 74) {
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(951, position_x, position_y,
+                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, 0, 0);
         }
     }
@@ -1145,9 +1145,9 @@ void Reimu::update_slot_28()
         advance_frame_and_dispatch();
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
             if (velocity_y) {
@@ -1189,18 +1189,18 @@ void Reimu::update_slot_28()
             velocity_x = 78 == 76 ? -3.0f : -5.0f;
             velocity_y = 78 == 76 ? 10.0f : 3.0f;
             acceleration_y = 0.5f;
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
         }
         return;
     }
     if (78 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-        word_7a4 = 1;
-        spawn_owned_object_via_manager(951, position_x, position_y,
+            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+        knockdown_effect_spawned = 1;
+        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
             static_cast<unsigned char>(facing), 1, 0, 0);
     }
     advance_frame_and_dispatch();
@@ -1222,9 +1222,9 @@ void Reimu::update_slot_28()
         advance_frame_and_dispatch();
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            if (word_7a4 == 0) {
-                word_7a4 = 1;
-                spawn_owned_object_via_manager(951, position_x, position_y,
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
             if (velocity_y) {
@@ -1278,9 +1278,9 @@ void Reimu::update_slot_28()
         return;
         case 145:
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(951, position_x, position_y,
+                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, 0, 0);
         }
         if (sequence_index == 1 && velocity_y < 2.0f) {

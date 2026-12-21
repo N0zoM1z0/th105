@@ -5757,3 +5757,21 @@ so it can finish that update at -1.
 
 Six affected units matched 19 functions, including the full fighter
 and object envelopes. See `build/semantic/reimu-orb-exact.log`.
+
+### Reimu's knockdown effect follows the tumble and waits onstage
+
+Fighter action initialization at `0x00491C40` and the fighter update
+set the short at +0x7A4 before spawning object 951. At `0x004A144B`,
+the object sets the same latch each time it updates. It copies Reimu's
+X and alpha, but follows her Y only during sequences 0 and 3. Between
+those phases it uses the stage height, pausing on frame 4 of sequence 1
+until the fighter reaches the matching get-up frame.
+
+A new knockdown or air recovery can retire the previous effect at the
+start of the fighter sequence. Retirement also occurs when certain
+get-up actions reach sequence 2. These paths clear the latch; the generic
+animation-end path only decrements the object's activity. The field
+remains a short latch, not an object pointer or an exact liveness query.
+
+The round reset, fighter update and entry, and both object roots passed:
+18 functions across five units. See `build/semantic/reimu-knockdown-exact.log`.

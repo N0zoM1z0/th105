@@ -5,7 +5,7 @@ using namespace th105;
 void Reimu::initialize_battle_state()
 {
     stage_projection_y_offset = -6.0f;
-    word_7a4 = 0;
+    knockdown_effect_spawned = 0;
     orb_charge_ticks = 0;
     inner_boundary_min_x = 0.0f;
     orb_charges = 0;

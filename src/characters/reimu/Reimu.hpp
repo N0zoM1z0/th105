@@ -29,7 +29,14 @@ public:
         EDGE_FLASH = 3
     };
 
-    short word_7a4;
+    enum { KNOCKDOWN_EFFECT = 951 };
+    enum KnockdownEffectSequence {
+        EFFECT_FOLLOW_TUMBLE = 0,
+        EFFECT_WAIT_ON_STAGE = 1,
+        EFFECT_FOLLOW_GETUP = 3
+    };
+
+    short knockdown_effect_spawned;
     unsigned char unknown_7a6[2];
     // Corresponding edges are interleaved in the original fighter.
     float inner_boundary_min_x;
@@ -48,6 +55,7 @@ public:
 };
 
 typedef char ReimuBoundaryOffsets[
+    offsetof(Reimu, knockdown_effect_spawned) == 0x7a4 &&
     offsetof(Reimu, inner_boundary_min_x) == 0x7a8 &&
     offsetof(Reimu, outer_boundary_min_x) == 0x7ac &&
     offsetof(Reimu, inner_boundary_max_x) == 0x7b0 &&
