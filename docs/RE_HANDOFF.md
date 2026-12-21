@@ -105,11 +105,15 @@ now uses the real player slot for both child editors and separates
 name-texture release from member destruction. Both Wine runs verified
 the borrowed pointers. See `build/semantic/profile-slot-owner-*`.
 
-Next, trace the key editor's working input binding, prompt states and
-capture step in `ProfileKeyConfigRuntime.cpp` and `ProfileKeyCapture.cpp`.
-Use the [semantic index](SEMANTIC_INDEX.md) and the
-[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
-the remaining repository-wide review.
+[Key configuration](SEMANTIC_HISTORY.md#key-configuration-captures-eleven-rows-in-a-complete-binding-draft)
+now owns a typed working draft. Original/rebuilt keyboard capture
+and profile saves matched. See `build/semantic/key-config-draft-*`.
+
+Next, trace the profile character selector's row limits, locked
+roster and preview resources through open, selection changes and
+return from the deck editor. Use the [semantic index](SEMANTIC_INDEX.md)
+and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+for the remaining repository-wide review.
 
 ## Boundaries to retain
 

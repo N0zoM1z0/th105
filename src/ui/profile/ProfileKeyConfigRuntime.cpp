@@ -18,22 +18,29 @@ extern "C" CInputManager *g_active_menu_input;
 void __cdecl rebind_selected_input(int slot, signed char prefer_other);
 
 CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
-    : texture_3c(0), texture_e4(0)
+    : keyboard_labels(0), gamepad_labels(0)
 {
+    typedef char BindingDraftOffsets[
+        sizeof(BindingDraft) == sizeof(InputBindings) &&
+        offsetof(BindingDraft, source_id) == offsetof(InputBindings, source_id) &&
+        offsetof(BindingDraft, codes) == offsetof(InputBindings, up) &&
+        offsetof(BindingDraft, codes) + DIRECTION_ROWS * sizeof(int) == offsetof(InputBindings, buttons) &&
+        offsetof(CProfileKeyConfig, draft) == 0x2ec ? 1 : -1];
+
     edited_profile = player;
     live_player_slot = input_slot;
     signed char source = get_active_input_source();
     PlayerSlotRecord *slot = edited_profile;
     if (source == -1) {
-        memcpy(&character, &slot->primary, sizeof(slot->primary));
+        memcpy(&draft, &slot->primary, sizeof(slot->primary));
     } else {
-        memcpy(&character, &slot->secondary, sizeof(slot->secondary));
-        character = source;
+        memcpy(&draft, &slot->secondary, sizeof(slot->secondary));
+        draft.source_id = source;
     }
 
-    alternate = slot->input_link.direct_combo_buttons;
-    state_328 = 1;
-    count_324 = 0;
+    direct_combo_buttons = slot->input_link.direct_combo_buttons;
+    held_input_ticks = 1;
+    next_binding_row = 0;
 
     design.load(
         "data/profile/keyconfig/keyconfig.dat");
@@ -46,14 +53,14 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     objects[2]->enabled = true;
     objects[3]->enabled = true;
 
-    texture_3c = g_title_resource_manager.load_texture(
+    keyboard_labels = g_title_resource_manager.load_texture(
         "data/profile/keyconfig/010_KeyConfig_moji1.bmp", 0, 0).value;
-    tile_40.set_texture(texture_3c, 0, 0, 64, 16);
-    texture_e4 = g_title_resource_manager.load_texture(
+    keyboard_label_tile.set_texture(keyboard_labels, 0, 0, 64, 16);
+    gamepad_labels = g_title_resource_manager.load_texture(
         "data/profile/keyconfig/011_KeyConfig_moji2.bmp", 0, 0).value;
-    tile_e8.set_texture(texture_e4, 0, 0, 64, 16);
+    gamepad_label_tile.set_texture(gamepad_labels, 0, 0, 64, 16);
 
-    if (alternate) {
+    if (direct_combo_buttons) {
         objects[2]->set_color(0xff808080u);
         objects[3]->set_color(0xffffffffu);
     } else {
@@ -69,7 +76,7 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
 
 void CProfileKeyConfig::render()
 {
-    float cursor_index = static_cast<float>(count_324);
+    float cursor_index = static_cast<float>(next_binding_row);
     float cursor_y = static_cast<float>(
         objects[1]->position_y + static_cast<double>(cursor_index) * 20.0);
     float cursor_x = static_cast<float>(
@@ -80,25 +87,25 @@ void CProfileKeyConfig::render()
 
     float x = static_cast<float>(objects[1]->position_x + 176.0);
     float y = objects[1]->position_y;
-    if (character == -1) {
-        for (int i = 0; i < 11; ++i) {
-            if (keys[i] >= 0) {
-                tile_40.render(
-                    x, y, keys[i] % 8, keys[i] / 8);
+    if (draft.source_id == -1) {
+        for (int i = 0; i < CAPTURE_ROWS; ++i) {
+            if (draft.codes[i] >= 0) {
+                keyboard_label_tile.render(
+                    x, y, draft.codes[i] % 8, draft.codes[i] / 8);
             }
             x = static_cast<float>(x + 16.0);
             y = static_cast<float>(y + 20.0);
         }
-    } else if (character >= 0) {
-        for (int i = 0; i < 4; ++i) {
-            tile_e8.render(x, y, i, 0);
+    } else if (draft.source_id >= 0) {
+        for (int i = 0; i < DIRECTION_ROWS; ++i) {
+            gamepad_label_tile.render(x, y, i, 0);
             x = static_cast<float>(x + 16.0);
             y = static_cast<float>(y + 20.0);
         }
-        for (int i = 4; i < 11; ++i) {
-            if (keys[i] >= 0) {
-                tile_e8.render(
-                    x, y, keys[i] % 4, keys[i] / 4 + 1);
+        for (int i = DIRECTION_ROWS; i < CAPTURE_ROWS; ++i) {
+            if (draft.codes[i] >= 0) {
+                gamepad_label_tile.render(
+                    x, y, draft.codes[i] % 4, draft.codes[i] / 4 + 1);
             }
             x = static_cast<float>(x + 16.0);
             y = static_cast<float>(y + 20.0);
@@ -120,11 +127,11 @@ bool CProfileKeyConfig::update()
         return false;
     }
 
-    if (!capture_key_input()) {
+    if (!capture_binding()) {
         if (std::abs(g_active_menu_input->hold.horizontal) == 1) {
             dispatch_indexed_event(0x27);
-            alternate = 1 - alternate;
-            if (alternate) {
+            direct_combo_buttons = 1 - direct_combo_buttons;
+            if (direct_combo_buttons) {
                 objects[2]->set_color(0xff808080u);
                 objects[3]->set_color(0xffffffffu);
             } else {
@@ -138,13 +145,13 @@ bool CProfileKeyConfig::update()
             guides[1].visible = true;
             dispatch_indexed_event(0x28);
 
-            if (character == -1)
-                memcpy(&edited_profile->primary, &character, sizeof(edited_profile->primary));
+            if (draft.source_id == -1)
+                memcpy(&edited_profile->primary, &draft, sizeof(edited_profile->primary));
             else
-                memcpy(&edited_profile->secondary, &character, sizeof(edited_profile->secondary));
-            edited_profile->input_link.direct_combo_buttons = alternate;
+                memcpy(&edited_profile->secondary, &draft, sizeof(edited_profile->secondary));
+            edited_profile->input_link.direct_combo_buttons = direct_combo_buttons;
 
-            edited_profile->select_deck(character);
+            edited_profile->select_deck(draft.source_id);
             edited_profile->save_to_profile(0);
 
             if (live_player_slot == 0) {

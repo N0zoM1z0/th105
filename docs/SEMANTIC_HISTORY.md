@@ -6767,3 +6767,26 @@ passed the parent's slot through the character and deck editors,
 borrowed the same stand sprite, opened the key editor with slot
 -1, and returned to the parent. See
 `build/semantic/profile-slot-owner-*`.
+
+### Key configuration captures eleven rows in a complete binding draft
+
+The key editor seeds a 52-byte draft from the profile's keyboard or
+secondary binding. The draft has the same byte layout as
+`InputBindings`, but exposes the codes in menu row order. Capture
+edits eleven rows and leaves the last stored code alone. Saving
+copies the whole draft back to the binding selected by its device ID.
+The separate option byte controls direct combo-button mappings.
+
+`capture_binding` (`0x0044B540`) accepts new inputs after the held-input
+counter returns to zero and rejects codes already captured. Choosing a
+keyboard starts at the first direction row. A gamepad starts at row
+four, after the uneditable direction rows; button capture checks the
+axis-center window. The render and save paths read the same draft.
+
+Three units matched six functions. The key editor constructor and
+destructor each matched 98 EH code and 76 metadata bytes. The scoped
+native link had no unmatched bodies. In Wine, both images rejected a
+held and repeated keyboard code as a second assignment, captured
+eleven distinct codes, preserved the final stored code, and wrote
+identical profile files. Gamepad capture was checked statically.
+See `build/semantic/key-config-draft-*`.

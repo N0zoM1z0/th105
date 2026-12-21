@@ -41,21 +41,34 @@ public:
     virtual void render();
 
 private:
-    bool capture_key_input();
+    enum {
+        DIRECTION_ROWS = 4,
+        CAPTURE_ROWS = 11,
+        STORED_CODES = 12,
+        CAPTURE_AXIS_CENTER_LIMIT = 500,
+        SCAN_KANJI = 0x94
+    };
+
+    // Same byte layout as InputBindings. The editor indexes its rows in
+    // display order and copies the last binding without editing it.
+    struct BindingDraft {
+        signed char source_id;
+        int codes[STORED_CODES];
+    };
+
+    bool capture_binding(); // True while capture consumes the frame.
     PlayerSlotRecord *edited_profile; // Borrowed.
     CDesignBase design;
-    DesignTextureHandle texture_3c;
-    CTile tile_40;
-    DesignTextureHandle texture_e4;
-    CTile tile_e8;
+    DesignTextureHandle keyboard_labels;
+    CTile keyboard_label_tile;
+    DesignTextureHandle gamepad_labels;
+    CTile gamepad_label_tile;
     ::CDesignObjectBase *objects[4];
     GuideOverlay guides[2];
-    signed char character;
-    int keys[11];
-    int field_31c;
-    unsigned char alternate;
-    int count_324;
-    int state_328;
+    BindingDraft draft;
+    unsigned char direct_combo_buttons;
+    int next_binding_row;
+    int held_input_ticks;
     int live_player_slot; // -1 skips live input rebinding.
 };
 

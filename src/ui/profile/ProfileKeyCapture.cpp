@@ -3,73 +3,73 @@
 #include "input/InputManager.hpp"
 #include <stdlib.h>
 namespace th105 {
-bool CProfileKeyConfig::capture_key_input()
+bool CProfileKeyConfig::capture_binding()
 {
-    if (count_324 >= 11)
+    if (next_binding_row >= CAPTURE_ROWS)
         return false;
-    bool active = false;
+    bool input_down = false;
     for (int key = 1; key < 255; ++key) {
-        if (key != 148 && g_direct_input_backend.is_raw_key_down(static_cast<unsigned char>(key))) {
-            active = true;
-            if (state_328 == 0 && count_324 < 11) {
-                if (character != -1) {
-                    for (int i = 0; i < 11; ++i) keys[i] = -1;
-                    count_324 = 0;
-                    character = -1;
+        if (key != SCAN_KANJI && g_direct_input_backend.is_raw_key_down(static_cast<unsigned char>(key))) {
+            input_down = true;
+            if (held_input_ticks == 0 && next_binding_row < CAPTURE_ROWS) {
+                if (draft.source_id != -1) {
+                    for (int i = 0; i < CAPTURE_ROWS; ++i) draft.codes[i] = -1;
+                    next_binding_row = 0;
+                    draft.source_id = -1;
                 }
                 bool duplicate = false;
-                for (int i = 0; i < count_324; ++i)
-                    if (keys[i] == key) duplicate = true;
+                for (int i = 0; i < next_binding_row; ++i)
+                    if (draft.codes[i] == key) duplicate = true;
                 if (!duplicate) {
-                    keys[count_324] = key;
-                    ++count_324;
+                    draft.codes[next_binding_row] = key;
+                    ++next_binding_row;
                     dispatch_indexed_event(40);
                 }
             }
         }
     }
     for (int pad = 0; pad < g_direct_input_backend.gamepad_count; ++pad) {
-        if (abs(g_direct_input_backend.get_gamepad_state(pad)->x) <= 500 &&
-            abs(g_direct_input_backend.get_gamepad_state(pad)->y) <= 500) {
+        if (abs(g_direct_input_backend.get_gamepad_state(pad)->x) <= CAPTURE_AXIS_CENTER_LIMIT &&
+            abs(g_direct_input_backend.get_gamepad_state(pad)->y) <= CAPTURE_AXIS_CENTER_LIMIT) {
             for (int button = 0; button < 16; ++button) {
                 if (g_direct_input_backend.get_gamepad_state(pad)->buttons[button]) {
-                    active = true;
-                    if (state_328 == 0 && count_324 < 11) {
-                        if (character < 0 || count_324 < 4) {
-                            for (int i = 0; i < 11; ++i) keys[i] = -1;
-                            character = static_cast<signed char>(pad);
-                            count_324 = 4;
+                    input_down = true;
+                    if (held_input_ticks == 0 && next_binding_row < CAPTURE_ROWS) {
+                        if (draft.source_id < 0 || next_binding_row < DIRECTION_ROWS) {
+                            for (int i = 0; i < CAPTURE_ROWS; ++i) draft.codes[i] = -1;
+                            draft.source_id = static_cast<signed char>(pad);
+                            next_binding_row = DIRECTION_ROWS;
                             dispatch_indexed_event(40);
                             break;
                         }
                         bool duplicate = false;
-                        for (int i = 4; i < count_324; ++i)
-                            if (keys[i] == button) duplicate = true;
+                        for (int i = DIRECTION_ROWS; i < next_binding_row; ++i)
+                            if (draft.codes[i] == button) duplicate = true;
                         if (!duplicate) {
-                            keys[count_324] = button;
-                            ++count_324;
+                            draft.codes[next_binding_row] = button;
+                            ++next_binding_row;
                             dispatch_indexed_event(40);
-                            if (count_324 - 4 >= g_direct_input_backend.get_gamepad_button_count(pad))
-                                count_324 = 11;
+                            if (next_binding_row - DIRECTION_ROWS >= g_direct_input_backend.get_gamepad_button_count(pad))
+                                next_binding_row = CAPTURE_ROWS;
                         }
                     }
                 }
             }
         } else {
-            active = true;
-            if (state_328 == 0 && (character < 0 || count_324 < 4)) {
-                character = static_cast<signed char>(pad);
-                count_324 = 4;
+            input_down = true;
+            if (held_input_ticks == 0 && (draft.source_id < 0 || next_binding_row < DIRECTION_ROWS)) {
+                draft.source_id = static_cast<signed char>(pad);
+                next_binding_row = DIRECTION_ROWS;
                 dispatch_indexed_event(40);
-                for (int i = 4; i < 11; ++i) keys[i] = -1;
+                for (int i = DIRECTION_ROWS; i < CAPTURE_ROWS; ++i) draft.codes[i] = -1;
             }
         }
     }
-    if (active) {
-        ++state_328;
+    if (input_down) {
+        ++held_input_ticks;
     } else {
-        state_328 = 0;
-        if (count_324 == 11)
+        held_input_ticks = 0;
+        if (next_binding_row == CAPTURE_ROWS)
             return false;
     }
     return true;

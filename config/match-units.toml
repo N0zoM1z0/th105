@@ -13927,7 +13927,7 @@ rel32_targets = [
   "?update@GuideOverlay@th105@@QAEXXZ=0x0043F450",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
-  "?capture_key_input@CProfileKeyConfig@th105@@AAE_NXZ=0x0044B540",
+  "?capture_binding@CProfileKeyConfig@th105@@AAE_NXZ=0x0044B540",
   "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
   "?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x004317A0",
   "?invalidate_selected_input@th105@@YAXI@Z=0x0043AFF0",
@@ -33190,7 +33190,7 @@ notes = "Complete keyboard and gamepad capture member; canonical exact 790/790."
 
 [[units.exact-first-profile-key-capture.functions]]
 address = "0x0044B540"
-symbol_base = "?capture_key_input@CProfileKeyConfig@th105@@AAE_NXZ"
+symbol_base = "?capture_binding@CProfileKeyConfig@th105@@AAE_NXZ"
 rel32_targets = ["?is_raw_key_down@DirectInputBackend@th105@@QBE_NE@Z=0x0040D930", "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?get_gamepad_state@DirectInputBackend@th105@@QAEPAURawGamepadState@2@H@Z=0x0040D990", "?get_gamepad_button_count@DirectInputBackend@th105@@QAEHH@Z=0x0040D940"]
 dir32_targets = ["?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=_direct_input_backend_key_capture"]
 
