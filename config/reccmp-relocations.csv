@@ -691,8 +691,8 @@ __ehhandler$??1ScenarioResultResource@th105@@QAE@XZ,0x006BA816,8b542408,0,Curren
 ??_7?$TCommand4@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HHH@@6B@,0x006C2854,f0574500f0634500d4936d00,0,"Current RTTI-owned TCommand4<std::string,int,int,int> vtable; attested 2026-08-25",address
 __real@41200000,0x006D6EEC,00002041,0,Current Fighter landing-transition helper 0x00473DD0 clamps positive horizontal velocity to canonical +10.0f; target bytes attested 2026-08-25,literal
 __real@c1200000,0x006C3B20,000020c1,0,Current Fighter landing-transition helper 0x00473DD0 clamps negative horizontal velocity to canonical -10.0f; target bytes attested 2026-08-25,literal
-?g_body_collision_edge_owner_a@th105@@3CA,0x006E7B6C,ff,0,IDA 1.06a body-collision state uses byte_6E7B6C as the +1 stage-edge owner and target byte is 0xFF; attested 2026-08-25,address
-?g_body_collision_edge_owner_b@th105@@3CA,0x006E7B6D,ff,0,IDA 1.06a body-collision state uses byte_6E7B6D as the -1 stage-edge owner and target byte is 0xFF; attested 2026-08-25,address
+?g_left_wall_fighter_slot@th105@@3CA,0x006E7B6C,ff,0,Body collision 0x0046CCA0 latches a fighter slot at the left wall (+1 from 0x00435910); initially -1,address
+?g_right_wall_fighter_slot@th105@@3CA,0x006E7B6D,ff,0,Body collision 0x0046CCA0 latches a fighter slot at the right wall (-1 from 0x00435910); initially -1,address
 __ehhandler$??0CSelectScenario@th105@@QAE@XZ,0x006B782F,8b542408,0,IDA 1.06a disassembly of 0x00425350 pushes SEH_425350 at 0x006B782F and target bytes begin 8B 54 24 08; attested 2026-08-25,address
 ??_7CSceneBase@th105@@6B@,0x006C077C,e0f84100,0,IDA 1.06a CSelectScenario ctor at 0x0042537D installs the CSceneBase vtable at 0x006C077C; first entry is 0x0041F8E0; attested 2026-08-25,address
 _g_active_scene_id,0x00702898,00000000,0,IDA 1.06a CSelectScenario ctor/CSceneBase initialization reads dword_702898 into +4; PE storage bytes are zero while the live IDA image currently contains FF FF FF FF; identity attested 2026-08-25,address

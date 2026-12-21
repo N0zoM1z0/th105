@@ -19,9 +19,9 @@ void __fastcall process_fighter_transient_status(Character *fighter)
         fighter->pending_time_stop = 0;
     }
 
-    fighter->corner_pushback = 0.0f;
-    fighter->x_scale_4dc = 1.0f;
-    fighter->y_scale_4e0 = 1.0f;
+    fighter->outgoing_push_x = 0.0f;
+    fighter->horizontal_movement_scale = 1.0f;
+    fighter->vertical_movement_scale = 1.0f;
 
     if (fighter->attack_state.health < 0) {
         fighter->attack_state.health = 0;

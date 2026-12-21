@@ -299,8 +299,8 @@ void Reimu::update_slot_28()
                 velocity_x = static_cast<float>(velocity_x + 1.0);
                 if (velocity_x > 0.0f)
                     velocity_x = 0.0f;
-                if (hit_by_melee)
-                    corner_pushback = static_cast<float>(work_short_0 * -2.0);
+                if (contact_was_nonprojectile)
+                    outgoing_push_x = static_cast<float>(work_short_0 * -2.0);
             }
             advance_frame_and_dispatch();
             return;
@@ -327,8 +327,8 @@ void Reimu::update_slot_28()
                 velocity_x = static_cast<float>(velocity_x + 1.0);
                 if (velocity_x > 0.0f)
                     velocity_x = 0.0f;
-                if (hit_by_melee)
-                    corner_pushback = velocity_x;
+                if (contact_was_nonprojectile)
+                    outgoing_push_x = velocity_x;
             }
             advance_frame_and_dispatch();
             return;
@@ -369,8 +369,8 @@ void Reimu::update_slot_28()
                 velocity_x = static_cast<float>(velocity_x + 2.5);
                 if (velocity_x > 0.0f)
                     velocity_x = 0.0f;
-                if (hit_by_melee)
-                    corner_pushback = static_cast<float>(work_short_0 * -2.0);
+                if (contact_was_nonprojectile)
+                    outgoing_push_x = static_cast<float>(work_short_0 * -2.0);
             }
             return;
         }
@@ -571,8 +571,8 @@ void Reimu::update_slot_28()
             velocity_x = static_cast<float>(velocity_x + 2.5);
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (hit_by_melee)
-                corner_pushback = static_cast<float>(work_short_0 * -2.0);
+            if (contact_was_nonprojectile)
+                outgoing_push_x = static_cast<float>(work_short_0 * -2.0);
         }
         return;
         case 89:
@@ -634,8 +634,8 @@ void Reimu::update_slot_28()
             velocity_x = static_cast<float>(velocity_x + 1.0);
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (hit_by_melee)
-                corner_pushback = static_cast<float>(work_short_0 * -2.0);
+            if (contact_was_nonprojectile)
+                outgoing_push_x = static_cast<float>(work_short_0 * -2.0);
         }
         advance_frame_and_dispatch();
         return;

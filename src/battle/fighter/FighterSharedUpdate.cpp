@@ -218,10 +218,11 @@ void CharacterEx::update_shared_state()
             else if (adjustment < -3.0f)
                 adjustment = -3.0f;
 
-            peer->corner_pushback =
+            // River Mist writes the peer's slot because this fighter will read it.
+            peer->outgoing_push_x =
                 ((peer->position_x < position_x && facing == 1) ||
                  (peer->position_x > position_x && facing == -1))
-                    ? peer->corner_pushback - adjustment
+                    ? peer->outgoing_push_x - adjustment
                     : adjustment;
         }
         return;

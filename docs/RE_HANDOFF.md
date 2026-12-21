@@ -326,10 +326,16 @@ now distinguish results 1, 2 and 7. Reimu action 400 can grant a hit
 confirm without dealing damage. A below-threshold hit still deals
 damage and can KO the target. See `build/semantic/fighter-contact-result-*`.
 
-Next, trace the horizontal push sent to a fighter by its opponent.
-`corner_pushback` also has skill and object writers away from the
-corner; check the contact gate, sign convention and consumption order.
-Use [the semantic index](SEMANTIC_INDEX.md) and
+[Outgoing push](SEMANTIC_HISTORY.md#horizontal-push-is-stored-on-the-fighter-whose-opponent-will-move)
+now distinguishes the peer contribution from the receiver's movement
+scales. The physics phase consumes both contributions before clearing
+either, and the wall slots stay latched to the first arrival. See
+`build/semantic/fighter-outgoing-push-*`.
+
+Next, trace stage-surface table writes and the movement clearance
+check. Check whether the adjacent `body_overlap_y` has any use beyond
+initialization before assigning it a movement role. Use
+[the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

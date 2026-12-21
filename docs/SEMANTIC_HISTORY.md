@@ -7966,3 +7966,43 @@ checked six hit cases, including the 99/100 boundary, PAT resistance,
 and a lethal hit below threshold. Four complete guard routes reached
 the same result 2 while retaining their different actions, spirit and
 presentation effects. See `build/semantic/fighter-contact-result-*`.
+
+### Horizontal push is stored on the fighter whose opponent will move
+
+`Character+0x6AC` is `outgoing_push_x`. The position integrator
+(`0x0045AE30`) adds the **opponent's** value to the receiver's own X
+velocity and body-overlap correction, then applies the receiver's facing
+and horizontal movement scale at `+0x4DC`. Vertical integration uses
+`+0x4E0` and the fighter's own Y velocity. Komachi's objects can lower
+the horizontal multiplier without changing the stored velocity. Only
+the default vertical multiplier has a confirmed writer.
+
+The active battle pipeline runs action and object updates before body
+collision (`0x0046CCA0`). Physics (`0x00464780`) integrates both fighters
+before transient maintenance clears their outgoing pushes and resets the
+scales to one. Body collision calculates coupled motion with the same
+opponent contribution, but still uses uncoupled motion for ordinary
+approach tests. It latches the battle-array slot that first reaches each
+wall. `0x006E7B6C` is the left-wall slot (`x <= 40`, classifier +1);
+`0x006E7B6D` is the right-wall slot (`x >= 1240`, classifier -1). A
+second fighter cannot take the latch while the existing slot stays at
+that wall.
+
+In common reaction action 50, a wall reaction publishes three quarters
+of the remaining horizontal speed only when `contact_was_nonprojectile`
+(`+0x490`) is set. The candidate resolver writes that byte after admitting
+the overlap but before reversal, graze, guard or damage, so it is not
+proof of a damaging melee hit. Skills and objects also write outgoing
+push away from walls. River Mist writes the peer's slot for the current
+fighter to consume; its signed adjustment drives idle fighters toward
+480 units of separation, with a maximum of three units per fighter per
+tick.
+
+All 20 affected units matched (26 functions), including the changed
+roster switches and the wall-slot relocations. The scoped native link
+kept all 6,796 normalized bodies. Original and rebuilt emulation matched
+position integration, the two-fighter consume-then-reset order, wall
+latching, contact gating and River Mist's sign and clamp. In Wine
+Practice, both idle fighters followed the same positions on all 178
+shared River Mist ticks as their gap widened from 320 to 475.522.
+See `build/semantic/fighter-outgoing-push-*`.

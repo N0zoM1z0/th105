@@ -80,8 +80,8 @@ void CharacterEx::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 3.0)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -94,8 +94,8 @@ void CharacterEx::update_common_action_state()
           if (adjusted > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -109,8 +109,8 @@ void CharacterEx::update_common_action_state()
           if (adjusted > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -151,8 +151,8 @@ void CharacterEx::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x - 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -165,8 +165,8 @@ void CharacterEx::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -177,8 +177,8 @@ void CharacterEx::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
@@ -189,8 +189,8 @@ void CharacterEx::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
@@ -201,8 +201,8 @@ void CharacterEx::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x + 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
@@ -219,8 +219,8 @@ void CharacterEx::update_common_action_state()
           if ((velocity_x = static_cast<float>(velocity_x - 1.5)) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
@@ -243,8 +243,8 @@ void CharacterEx::update_common_action_state()
         if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
           if ((velocity_x = static_cast<float>(velocity_x + 1.0)) > 0.0f)
             velocity_x = 0.0f;
-          if (hit_by_melee)
-            corner_pushback = velocity_x;
+          if (contact_was_nonprojectile)
+            outgoing_push_x = velocity_x;
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
           zero_velocity_acceleration();
@@ -282,8 +282,8 @@ void CharacterEx::update_common_action_state()
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 1.0)) > 0.0f)
             velocity_x = 0.0f;
-          if (hit_by_melee)
-            corner_pushback = static_cast<float>((double)work_short_0 * -2.0);
+          if (contact_was_nonprojectile)
+            outgoing_push_x = static_cast<float>((double)work_short_0 * -2.0);
         }
         advance_frame_and_dispatch();
         return;
@@ -307,8 +307,8 @@ void CharacterEx::update_common_action_state()
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 1.0)) > 0.0f)
             velocity_x = 0.0f;
-          if (hit_by_melee)
-            corner_pushback = velocity_x;
+          if (contact_was_nonprojectile)
+            outgoing_push_x = velocity_x;
         }
         advance_frame_and_dispatch();
         return;
@@ -337,8 +337,8 @@ void CharacterEx::update_common_action_state()
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;
-          if (hit_by_melee)
-            corner_pushback = static_cast<float>((double)work_short_0 * -2.0);
+          if (contact_was_nonprojectile)
+            outgoing_push_x = static_cast<float>((double)work_short_0 * -2.0);
         }
         return;
 
@@ -495,8 +495,8 @@ finish_common_action:
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = static_cast<float>(velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;
-          if (hit_by_melee)
-            corner_pushback = static_cast<float>((double)work_short_0 * -2.0);
+          if (contact_was_nonprojectile)
+            outgoing_push_x = static_cast<float>((double)work_short_0 * -2.0);
         }
         return;
       case 89:
@@ -644,8 +644,8 @@ finish_common_action:
           if ( v87 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -658,8 +658,8 @@ finish_common_action:
           if ( v88 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -672,8 +672,8 @@ finish_common_action:
           if ( v89 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -720,8 +720,8 @@ finish_common_action:
           if ( v90 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -734,8 +734,8 @@ finish_common_action:
           if ( v91 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -748,8 +748,8 @@ finish_common_action:
           if ( v92 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -762,8 +762,8 @@ finish_common_action:
           if ( v93 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -776,8 +776,8 @@ finish_common_action:
           if ( v94 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
         return;
@@ -790,8 +790,8 @@ finish_common_action:
           if ( v95 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
         return;
@@ -804,8 +804,8 @@ finish_common_action:
           if ( v96 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
         return;
@@ -818,8 +818,8 @@ finish_common_action:
           if ( v97 > 0.0 )
             velocity_x = 0.0;
         }
-        if ( classify_fighter_x_boundary() && hit_by_melee )
-          corner_pushback = velocity_x * 0.75;
+        if ( classify_fighter_x_boundary() && contact_was_nonprojectile )
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
         return;
@@ -841,8 +841,8 @@ finish_common_action:
           velocity_x = v98;
           if ( v98 > 0.0 )
             velocity_x = 0.0;
-          if ( hit_by_melee )
-            corner_pushback = (double)work_short_0 * -2.0;
+          if ( contact_was_nonprojectile )
+            outgoing_push_x = (double)work_short_0 * -2.0;
         }
         if (advance_frame_and_dispatch())
           set_action(9);
@@ -855,8 +855,8 @@ finish_common_action:
           if ((velocity_x = second_step) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -868,8 +868,8 @@ finish_common_action:
           if ((velocity_x = second_step) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -881,8 +881,8 @@ finish_common_action:
           if ((velocity_x = second_step) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -894,8 +894,8 @@ finish_common_action:
           if ((velocity_x = second_step) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = static_cast<float>(velocity_x * 0.75);
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = static_cast<float>(velocity_x * 0.75);
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
@@ -907,8 +907,8 @@ finish_common_action:
           if ((velocity_x = v108) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = velocity_x * 0.75;
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
@@ -920,8 +920,8 @@ finish_common_action:
           if ((velocity_x = v110) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = velocity_x * 0.75;
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
@@ -933,8 +933,8 @@ finish_common_action:
           if ((velocity_x = v112) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = velocity_x * 0.75;
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
@@ -946,8 +946,8 @@ finish_common_action:
           if ((velocity_x = v114) > 0.0f)
             velocity_x = 0.0f;
         }
-        if (classify_fighter_x_boundary() && hit_by_melee)
-          corner_pushback = velocity_x * 0.75;
+        if (classify_fighter_x_boundary() && contact_was_nonprojectile)
+          outgoing_push_x = velocity_x * 0.75;
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
@@ -969,8 +969,8 @@ finish_common_action:
           velocity_x = v115;
           if ( v115 > 0.0 )
             velocity_x = 0.0;
-          if ( hit_by_melee )
-            corner_pushback = (double)work_short_0 * -2.0;
+          if ( contact_was_nonprojectile )
+            outgoing_push_x = (double)work_short_0 * -2.0;
         }
         if (advance_frame_and_dispatch())
           set_action(9);

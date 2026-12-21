@@ -248,9 +248,9 @@ void Patchouli::update_slot_28()
     if(skill_pushback_speed>0.0f) {
         skill_pushback_speed=static_cast<float>(skill_pushback_speed-(static_cast<double>(0.4f)-skill_levels[2]*static_cast<double>(0.05f)));
         if(skill_pushback_speed<0.0f)skill_pushback_speed=0.0f;
-        corner_pushback=-skill_pushback_speed;
+        outgoing_push_x=-skill_pushback_speed;
         if((attack_state.opponent->position_x>position_x && attack_state.opponent->facing==1) ||
-           (attack_state.opponent->position_x<position_x && attack_state.opponent->facing==-1))corner_pushback=skill_pushback_speed;
+           (attack_state.opponent->position_x<position_x && attack_state.opponent->facing==-1))outgoing_push_x=skill_pushback_speed;
     }
     if(linked_shot_redirect_ticks>0)--linked_shot_redirect_ticks;
     if(current_action>149 && current_action<159 && !work_flag_1) {

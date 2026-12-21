@@ -118,8 +118,8 @@ rel32_targets = [
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
 ]
 dir32_targets = [
-  "?g_body_collision_edge_owner_a@th105@@3CA=?g_body_collision_edge_owner_a@th105@@3CA",
-  "?g_body_collision_edge_owner_b@th105@@3CA=?g_body_collision_edge_owner_b@th105@@3CA",
+  "?g_left_wall_fighter_slot@th105@@3CA=?g_left_wall_fighter_slot@th105@@3CA",
+  "?g_right_wall_fighter_slot@th105@@3CA=?g_right_wall_fighter_slot@th105@@3CA",
   "__real@3ff0000000000000=__real@3ff0000000000000",
   "__real@3fe0000000000000=__real@3fe0000000000000",
 ]

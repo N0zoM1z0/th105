@@ -3729,8 +3729,8 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                corner_pushback=-work_float_0;
-                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))corner_pushback=work_float_0;
+                outgoing_push_x=-work_float_0;
+                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))outgoing_push_x=work_float_0;
                 if(advance_frame_and_dispatch())set_action(700);
                 if(entry(1))spawn_offset(990,-80,130.0,0,0);
             }
@@ -3798,8 +3798,8 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                corner_pushback=-work_float_0;
-                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))corner_pushback=work_float_0;
+                outgoing_push_x=-work_float_0;
+                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))outgoing_push_x=work_float_0;
                 if(advance_frame_and_dispatch())set_action(700);
                 if(entry(1))spawn_offset(990,-80,130.0,0,0);
             }

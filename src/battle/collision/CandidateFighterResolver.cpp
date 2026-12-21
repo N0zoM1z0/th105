@@ -51,7 +51,7 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
         return;
     }
 
-    fighter->hit_by_melee = static_cast<unsigned char>(
+    fighter->contact_was_nonprojectile = static_cast<unsigned char>(
         ~(candidate->attack_state.prepared_frame->attack_flags >> PatProjectileBit) & 1);
     if (try_reversal_contact(candidate, fighter)) {
         return;

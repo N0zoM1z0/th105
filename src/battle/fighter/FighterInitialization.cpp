@@ -109,7 +109,7 @@ void Character::initialize_battle_state()
     velocity_y = 0.0f;
     body_overlap_x = 0.0f;
     body_overlap_y = 0.0f;
-    corner_pushback = 0.0f;
+    outgoing_push_x = 0.0f;
     attack_state.hit_velocity_x = 0.0f;
     attack_state.hit_velocity_y = 0.0f;
     acceleration_x = 0.0f;
@@ -135,7 +135,7 @@ void Character::initialize_battle_state()
     limit = 0;
     graze_count = 0;
     hit_exchange_hold_frames = 0;
-    hit_by_melee = 0;
+    contact_was_nonprojectile = 0;
     landing_slide = 0;
     air_action_count = 0;
     byte_480 = 0;
@@ -163,8 +163,8 @@ void Character::initialize_battle_state()
     damage_heal_fraction = 0.0f;
     combo_limit = 0;
     card_gauge_drain_fraction = 0.0f;
-    x_scale_4dc = 1.0f;
-    y_scale_4e0 = 1.0f;
+    horizontal_movement_scale = 1.0f;
+    vertical_movement_scale = 1.0f;
 
     std::memset(learned_skill_levels, -1, sizeof(learned_skill_levels));
     std::memset(skill_levels, 0, sizeof(skill_levels));

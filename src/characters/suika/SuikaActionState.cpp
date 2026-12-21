@@ -1577,8 +1577,8 @@ case 751:
         case 1:if(work_float_0>=4.0f)work_float_0=4.0f;break;
         case 0:if(work_float_0>=3.0f)work_float_0=3.0f;break;
         }
-        corner_pushback=work_float_0;
-        if((attack_state.opponent->position_x>position_x && attack_state.opponent->facing==1) || (attack_state.opponent->position_x<position_x && attack_state.opponent->facing==-1))corner_pushback=-work_float_0;
+        outgoing_push_x=work_float_0;
+        if((attack_state.opponent->position_x>position_x && attack_state.opponent->facing==1) || (attack_state.opponent->position_x<position_x && attack_state.opponent->facing==-1))outgoing_push_x=-work_float_0;
         if(sequence_time>=300){next_sequence_block();return;}
     }
     if(sequence_index==2 && !frame_timer){if(frame_index==2){face_opponent_and_flip_horizontal_velocity();release_fragments811();}if(!frame_timer && frame_index==9)acceleration_y=0.2f;}

@@ -583,7 +583,7 @@ void KomachiObject::update_slot_28() {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
             } else if (fabsf(position_x - attack_state.opponent->position_x) <= scale_x * 50.0) {
-                attack_state.opponent->x_scale_4dc = 0.2f;
+                attack_state.opponent->horizontal_movement_scale = 0.2f;
             }
             break;
         case 3:
@@ -1100,7 +1100,7 @@ void KomachiObject::update_slot_28() {
             set_sprite_uv_size(0, work_float_0);
             if (sequence_time >= 480 || attack_state.opponent->attack_state.health <= 0) work_short_0 = 1;
             if (work_short_0 == 0) {
-                if (fabsf(position_x - attack_state.opponent->position_x) <= 100.0) attack_state.opponent->x_scale_4dc = 0.1f;
+                if (fabsf(position_x - attack_state.opponent->position_x) <= 100.0) attack_state.opponent->horizontal_movement_scale = 0.1f;
             } else {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
@@ -1270,7 +1270,7 @@ void KomachiObject::update_slot_28() {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
             } else if (fabsf(position_x - attack_state.opponent->position_x) <= scale_x * 100.0) {
-                attack_state.opponent->x_scale_4dc = 0.1f;
+                attack_state.opponent->horizontal_movement_scale = 0.1f;
             }
             break;
         }

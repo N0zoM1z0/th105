@@ -1155,10 +1155,10 @@ void AyaObject::update_slot_28()
             ::Aya *const owner = owner_character;
             if (owner->attack_state.health <= 0) { retire(); return; }
             if (facing == -1) {
-                owner->corner_pushback =
+                owner->outgoing_push_x =
                     static_cast<float>(static_cast<double>(owner->attack_state.opponent->facing) * (-work_float_1));
             } else {
-                owner->corner_pushback =
+                owner->outgoing_push_x =
                     static_cast<float>(static_cast<double>(owner->attack_state.opponent->facing) * work_float_1);
             }
         }

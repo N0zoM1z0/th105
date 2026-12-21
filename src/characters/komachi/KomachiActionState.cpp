@@ -291,9 +291,9 @@ __forceinline void Komachi::accelerate822()
 
 __forceinline void Komachi::publish822()
 {
-        Character *other=peer();corner_pushback=work_float_0;
+        Character *other=peer();outgoing_push_x=work_float_0;
         if((other->position_x>position_x && other->facing==1) ||
-           (other->position_x<position_x && other->facing==-1))corner_pushback=-work_float_0;
+           (other->position_x<position_x && other->facing==-1))outgoing_push_x=-work_float_0;
     }
 
 __forceinline void Komachi::movement822(unsigned &control,unsigned &alternate,bool clear_first)
@@ -309,7 +309,7 @@ __forceinline void Komachi::movement822(unsigned &control,unsigned &alternate,bo
                 if(static_cast<unsigned int>(alternate)>0){select_sequence(3);attack_state.collision_result=0;return;}
             }
         }
-        if(sequence_index==2){work_float_0=static_cast<float>(work_float_0-static_cast<double>(0.4f));if(work_float_0<0.0f)work_float_0=0.0f;corner_pushback=work_float_0;if(facing==peer()->facing)corner_pushback=-work_float_0;}
+        if(sequence_index==2){work_float_0=static_cast<float>(work_float_0-static_cast<double>(0.4f));if(work_float_0<0.0f)work_float_0=0.0f;outgoing_push_x=work_float_0;if(facing==peer()->facing)outgoing_push_x=-work_float_0;}
         if(advance_frame_and_dispatch())set_action(0);
         if(entry(1)){dispatch_character_wave_handle(20);attack_state.collision_result=th105::CollisionHitConfirm;}if(entry(3))set_action(0);
         if(!sequence_index && !frame_timer && frame_index==5){consume_spirit(200,120);charge_card_gauge(50);}

@@ -100,7 +100,7 @@ __forceinline void Yukari::recovery_slide(double step, bool counter_velocity)
         if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
             velocity_x = static_cast<float>(velocity_x + step);
             if (velocity_x > 0.0f) velocity_x = 0.0f;
-            if (hit_by_melee) corner_pushback = counter_velocity ? static_cast<float>(work_short_0 * -2.0) : velocity_x;
+            if (contact_was_nonprojectile) outgoing_push_x = counter_velocity ? static_cast<float>(work_short_0 * -2.0) : velocity_x;
         }
     }
 

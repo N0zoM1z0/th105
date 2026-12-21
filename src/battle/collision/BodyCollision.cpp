@@ -5,10 +5,10 @@
 
 namespace th105 {
 
-// Each byte remembers which fighter owns one stage-boundary side.  The target
-// stores -1 while no owner is latched and player indices 0/1 otherwise.
-signed char g_body_collision_edge_owner_a = -1;
-signed char g_body_collision_edge_owner_b = -1;
+// Keep the first fighter at each wall latched until that fighter leaves it.
+// These are battle fighter-array slots 0/1, or -1 for an unclaimed wall.
+signed char g_left_wall_fighter_slot = -1;
+signed char g_right_wall_fighter_slot = -1;
 
 void CBattleManagerBase::resolve_fighter_body_collision()
 {
@@ -25,15 +25,15 @@ void CBattleManagerBase::resolve_fighter_body_collision()
     float first_motion;
     float second_motion;
     first_motion =
-        fighters[0]->x_scale_4dc * fighters[0]->velocity_x;
+        fighters[0]->horizontal_movement_scale * fighters[0]->velocity_x;
     second_motion =
-        fighters[1]->x_scale_4dc * fighters[1]->velocity_x;
+        fighters[1]->horizontal_movement_scale * fighters[1]->velocity_x;
     first_coupled_motion =
-        (fighters[1]->corner_pushback + fighters[0]->velocity_x) *
-        fighters[0]->x_scale_4dc;
+        (fighters[1]->outgoing_push_x + fighters[0]->velocity_x) *
+        fighters[0]->horizontal_movement_scale;
     second_coupled_motion =
-        (fighters[0]->corner_pushback + fighters[1]->velocity_x) *
-        fighters[1]->x_scale_4dc;
+        (fighters[0]->outgoing_push_x + fighters[1]->velocity_x) *
+        fighters[1]->horizontal_movement_scale;
 
     // Target +0x08 is a boundary byte until edge resolution finishes, then
     // a float separation. Only the member written in the active phase is read.
@@ -44,33 +44,33 @@ void CBattleManagerBase::resolve_fighter_body_collision()
     first_scratch.boundary = fighters[0]->classify_fighter_x_boundary();
     signed char second_boundary = fighters[1]->classify_fighter_x_boundary();
 
-    if (g_body_collision_edge_owner_b == 0) {
+    if (g_right_wall_fighter_slot == 0) {
         if (first_scratch.boundary != -1) {
-            g_body_collision_edge_owner_b = -1;
+            g_right_wall_fighter_slot = -1;
         }
-    } else if (g_body_collision_edge_owner_b == 1 && second_boundary != -1) {
-        g_body_collision_edge_owner_b = -1;
+    } else if (g_right_wall_fighter_slot == 1 && second_boundary != -1) {
+        g_right_wall_fighter_slot = -1;
     }
 
-    if (g_body_collision_edge_owner_a == 0) {
+    if (g_left_wall_fighter_slot == 0) {
         if (first_scratch.boundary != 1) {
-            g_body_collision_edge_owner_a = -1;
+            g_left_wall_fighter_slot = -1;
         }
-    } else if (g_body_collision_edge_owner_a == 1 && second_boundary != 1) {
-        g_body_collision_edge_owner_a = -1;
+    } else if (g_left_wall_fighter_slot == 1 && second_boundary != 1) {
+        g_left_wall_fighter_slot = -1;
     }
 
     WorldAabb first_box;
     WorldAabb second_box;
-    if (first_scratch.boundary == -1 && g_body_collision_edge_owner_b < 0) {
-        g_body_collision_edge_owner_b = 0;
-    } else if (second_boundary == -1 && g_body_collision_edge_owner_b < 0) {
-        g_body_collision_edge_owner_b = 1;
+    if (first_scratch.boundary == -1 && g_right_wall_fighter_slot < 0) {
+        g_right_wall_fighter_slot = 0;
+    } else if (second_boundary == -1 && g_right_wall_fighter_slot < 0) {
+        g_right_wall_fighter_slot = 1;
     }
-    if (first_scratch.boundary == 1 && g_body_collision_edge_owner_a < 0) {
-        g_body_collision_edge_owner_a = 0;
-    } else if (second_boundary == 1 && g_body_collision_edge_owner_a < 0) {
-        g_body_collision_edge_owner_a = 1;
+    if (first_scratch.boundary == 1 && g_left_wall_fighter_slot < 0) {
+        g_left_wall_fighter_slot = 0;
+    } else if (second_boundary == 1 && g_left_wall_fighter_slot < 0) {
+        g_left_wall_fighter_slot = 1;
     }
 
     transform_local_aabb_to_world(
@@ -86,7 +86,7 @@ void CBattleManagerBase::resolve_fighter_body_collision()
     }
     reset_collision_extents();
 
-    if (first_scratch.boundary == -1 && g_body_collision_edge_owner_b == 0) {
+    if (first_scratch.boundary == -1 && g_right_wall_fighter_slot == 0) {
         fighters[1]->position_x -= second_box.right - first_box.left - 1.0;
         if (!(first_coupled_motion *
                     static_cast<signed char>(fighters[0]->facing) +
@@ -104,7 +104,7 @@ void CBattleManagerBase::resolve_fighter_body_collision()
         return;
     }
 
-    if (second_boundary == -1 && g_body_collision_edge_owner_b == 1) {
+    if (second_boundary == -1 && g_right_wall_fighter_slot == 1) {
         fighters[0]->position_x -= first_box.right - second_box.left - 1.0;
         if (!(second_coupled_motion *
                     static_cast<signed char>(fighters[1]->facing) +
@@ -122,7 +122,7 @@ void CBattleManagerBase::resolve_fighter_body_collision()
         return;
     }
 
-    if (second_boundary == 1 && g_body_collision_edge_owner_a == 1) {
+    if (second_boundary == 1 && g_left_wall_fighter_slot == 1) {
         fighters[0]->position_x += second_box.right - first_box.left - 1.0;
         if (!(second_coupled_motion *
                     static_cast<signed char>(fighters[1]->facing) +
@@ -140,7 +140,7 @@ void CBattleManagerBase::resolve_fighter_body_collision()
         return;
     }
 
-    if (first_scratch.boundary == 1 && g_body_collision_edge_owner_a == 0) {
+    if (first_scratch.boundary == 1 && g_left_wall_fighter_slot == 0) {
         fighters[1]->position_x += first_box.right - second_box.left - 1.0;
         if (!(first_coupled_motion *
                     static_cast<signed char>(fighters[0]->facing) +

@@ -68,7 +68,7 @@ public:
     unsigned short pending_time_stop;
     short time_stop;
     short guard_disabled_time;
-    unsigned char hit_by_melee;
+    unsigned char contact_was_nonprojectile; // Last admitted attack overlap, even if guarded or grazed.
     unsigned char combo_modifiers;
     unsigned char unknown_492[2];
     float combo_rate;
@@ -99,8 +99,9 @@ public:
     float card_gain_multiplier;
     float damage_heal_fraction;
     float card_gauge_drain_fraction;
-    float x_scale_4dc;
-    float y_scale_4e0;
+    // Frame-local multipliers for displacement, not for the stored velocity.
+    float horizontal_movement_scale;
+    float vertical_movement_scale;
     unsigned char wrong_stance_guard_crush;
     unsigned char force_max_skill_levels;
     unsigned char first_hit_counter_window;
@@ -144,7 +145,8 @@ public:
     unsigned char byte_6a3;
     float body_overlap_x;
     float body_overlap_y;
-    float corner_pushback;
+    // Add to the opponent's facing-relative X motion before their movement scale.
+    float outgoing_push_x;
     PlayerInputLink *input_binding;
     int input_horizontal;
     int input_vertical;
@@ -281,6 +283,7 @@ TH105_CHARACTER_OFFSET(spirit, 0x482);
 TH105_CHARACTER_OFFSET(max_spirit, 0x484);
 TH105_CHARACTER_OFFSET(spirit_regen_delay, 0x486);
 TH105_CHARACTER_OFFSET(orb_repair_progress, 0x488);
+TH105_CHARACTER_OFFSET(contact_was_nonprojectile, 0x490);
 TH105_CHARACTER_OFFSET(combo_modifiers, 0x491);
 TH105_CHARACTER_OFFSET(hit_reaction_points, 0x4a0);
 TH105_CHARACTER_OFFSET(hit_exchange_hold_frames, 0x4a4);
@@ -289,6 +292,8 @@ TH105_CHARACTER_OFFSET(drizzle_damage_multiplier, 0x4c8);
 TH105_CHARACTER_OFFSET(hail_damage_multiplier, 0x4cc);
 TH105_CHARACTER_OFFSET(damage_heal_fraction, 0x4d4);
 TH105_CHARACTER_OFFSET(card_gauge_drain_fraction, 0x4d8);
+TH105_CHARACTER_OFFSET(horizontal_movement_scale, 0x4dc);
+TH105_CHARACTER_OFFSET(vertical_movement_scale, 0x4e0);
 TH105_CHARACTER_OFFSET(wrong_stance_guard_crush, 0x4e4);
 TH105_CHARACTER_OFFSET(first_hit_counter_window, 0x4e6);
 TH105_CHARACTER_OFFSET(skill_and_card_lock_frames, 0x4b0);
@@ -306,7 +311,7 @@ TH105_CHARACTER_OFFSET(force_max_skill_levels, 0x4e5);
 TH105_CHARACTER_OFFSET(story_card_damage_remaining, 0x644);
 TH105_CHARACTER_OFFSET(story_card_damage_threshold, 0x648);
 TH105_CHARACTER_OFFSET(story_spell_result_eligible, 0x655);
-TH105_CHARACTER_OFFSET(corner_pushback, 0x6ac);
+TH105_CHARACTER_OFFSET(outgoing_push_x, 0x6ac);
 TH105_CHARACTER_OFFSET(input_horizontal, 0x6b4);
 TH105_CHARACTER_OFFSET(previous_input, 0x6d4);
 TH105_CHARACTER_OFFSET(released_bc, 0x708);

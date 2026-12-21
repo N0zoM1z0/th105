@@ -1370,8 +1370,8 @@ void YukariObject::update_slot_28()
                 } else {
                     work_float_0 += D(0.2f);
                     if (work_float_0 > 8.0f) work_float_0 = 8;
-                    owner_character->corner_pushback = work_float_0;
-                    if ((attack_state.opponent->position_x > position_x && attack_state.opponent->facing == 1) || (attack_state.opponent->position_x < position_x && attack_state.opponent->facing == -1)) owner_character->corner_pushback = -work_float_0;
+                    owner_character->outgoing_push_x = work_float_0;
+                    if ((attack_state.opponent->position_x > position_x && attack_state.opponent->facing == 1) || (attack_state.opponent->position_x < position_x && attack_state.opponent->facing == -1)) owner_character->outgoing_push_x = -work_float_0;
                 }
                 if (sequence_time%5 == 0) {
                     PACKET(p436, rotation_z, scale_x, 2);
