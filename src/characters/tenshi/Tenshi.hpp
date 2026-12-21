@@ -17,6 +17,23 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
+    enum OrbiterAction {
+        SUMMON_SKILL_ORBITERS = 525,
+        RELEASE_ONE_ORBITER = 526,
+        RELEASE_ALL_ORBITERS = 527,
+        SKILL_ORBITER = 816
+    };
+    enum OrbiterReleaseCommand {
+        ORBITER_HOLD = 0,
+        ORBITER_RELEASE_AIMED = 1,
+        ORBITER_RELEASE_GROUP = 2
+    };
+    enum OrbiterSequence {
+        ORBITER_ATTACHED = 0,
+        ORBITER_AIMED_SHOT = 1,
+        ORBITER_TRAVELING_ORBIT = 2
+    };
+
     float terrain_y[8];
     float pillar_x[12];
     float pillar_y[12];
@@ -24,10 +41,10 @@ public:
     float field_828;
     unsigned char byte_82c;
     unsigned char unknown_82d;
-    short word_82e;
-    short word_830;
+    short orbiter_window_ticks;
+    short orbiter_release_command;
     unsigned char unknown_832[2];
-    int field_834;
+    int held_orbiter_count;
     int armor_buff_frames;
     int field_83c;
     short word_840;
@@ -49,4 +66,8 @@ public:
 };
 
 typedef char TenshiAllocationSize[sizeof(Tenshi) == 0x844 ? 1 : -1];
+typedef char TenshiOrbiterOffsets[
+    offsetof(Tenshi, orbiter_window_ticks) == 0x82e &&
+    offsetof(Tenshi, orbiter_release_command) == 0x830 &&
+    offsetof(Tenshi, held_orbiter_count) == 0x834 ? 1 : -1];
 typedef char TenshiArmorBuffOffset[offsetof(Tenshi, armor_buff_frames) == 0x838 ? 1 : -1];

@@ -456,15 +456,15 @@ void TenshiObject::update_slot_28()
         }
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
-    case 816:
+    case Tenshi::SKILL_ORBITER:
         if (attack_state.collision_result == 5) {
             retire();
             return;
         }
         switch (sequence_index) {
-        case 0:
+        case Tenshi::ORBITER_ATTACHED:
             {
-                if (owner_character->word_82e <= 0 || attack_state.opponent->attack_state.health <= 0 || emit_repeated_effects_for_owner_state(0, 0, 0)) work_short_0 = 1;
+                if (owner_character->orbiter_window_ticks <= 0 || attack_state.opponent->attack_state.health <= 0 || emit_repeated_effects_for_owner_state(0, 0, 0)) work_short_0 = 1;
                 spawn_params[0] -= 3.0;
                 if (work_short_0 == 0) {
                     if (color_alpha <= 245) color_alpha += 10;
@@ -479,12 +479,12 @@ void TenshiObject::update_slot_28()
                     else draw_layer = 1;
                     work_float_1 *= D(0.95f);
                     if (work_float_1 <= 0.01f) work_float_1 = 0;
-                    if (owner_character->word_830 == 1) {
+                    if (owner_character->orbiter_release_command == Tenshi::ORBITER_RELEASE_AIMED) {
                         facing = static_cast<unsigned char>(owner_character->facing);
-                        owner_character->word_830 = 0;
+                        owner_character->orbiter_release_command = Tenshi::ORBITER_HOLD;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
-                        select_sequence(1);
+                        select_sequence(Tenshi::ORBITER_AIMED_SHOT);
                         float direction = -atan2_degrees((attack_state.opponent->position_y+100.0)-position_y, facing*(attack_state.opponent->position_x-position_x));
                         spawn_params[0] = direction;
                         if (spawn_params[0] >= 45.0f) spawn_params[0] = 45;
@@ -492,38 +492,38 @@ void TenshiObject::update_slot_28()
                         spawn_params[1] = 15;
                         color_alpha = 255;
                         draw_layer = 1;
-                        --owner_character->field_834;
+                        --owner_character->held_orbiter_count;
                         return;
                     }
-                    if (owner_character->word_830 == 2) {
+                    if (owner_character->orbiter_release_command == Tenshi::ORBITER_RELEASE_GROUP) {
                         facing = static_cast<unsigned char>(owner_character->facing);
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
-                        select_sequence(2);
+                        select_sequence(Tenshi::ORBITER_TRAVELING_ORBIT);
                         work_float_1 = 1;
                         work_float_2 = owner_character->position_x;
                         work_float_3 = owner_character->position_y+100.0;
                         color_alpha = 255;
                         draw_layer = 1;
-                        --owner_character->field_834;
+                        --owner_character->held_orbiter_count;
                         return;
                     }
                 } else {
-                    owner_character->field_834 = 0;
+                    owner_character->held_orbiter_count = 0;
                     for (int count = 0; count < 3; ++count) {
                         PACKET(p444, RND(360), RND(10)+4.0, 3);
-                        SPAWN(816, 1, p444);
+                        SPAWN(Tenshi::SKILL_ORBITER, 1, p444);
                     }
                     for (int count = 0; count < 4; ++count) {
                         PACKET(p444, RND(360), RND(10)+4.0, 4);
-                        SPAWN(816, 1, p444);
+                        SPAWN(Tenshi::SKILL_ORBITER, 1, p444);
                     }
                     retire();
                     return;
                 }
                 break;
             }
-        case 1:
+        case Tenshi::ORBITER_AIMED_SHOT:
             {
                 if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
                     retire();
@@ -533,11 +533,11 @@ void TenshiObject::update_slot_28()
                 if (attack_state.collision_result != 0) {
                     for (int count = 0; count < 3; ++count) {
                         PACKET(p396, RND(360), RND(10)+4.0, 3);
-                        SPAWN(816, 1, p396);
+                        SPAWN(Tenshi::SKILL_ORBITER, 1, p396);
                     }
                     for (int count = 0; count < 4; ++count) {
                         PACKET(p396, RND(360), RND(10)+4.0, 4);
-                        SPAWN(816, 1, p396);
+                        SPAWN(Tenshi::SKILL_ORBITER, 1, p396);
                     }
                     {
                         retire();
@@ -552,7 +552,7 @@ void TenshiObject::update_slot_28()
                 }
                 break;
             }
-        case 2:
+        case Tenshi::ORBITER_TRAVELING_ORBIT:
             {
                 if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
                     retire();
@@ -563,11 +563,11 @@ void TenshiObject::update_slot_28()
                 if (attack_state.collision_result != 0) {
                     for (int count = 0; count < 3; ++count) {
                         PACKET(p408, RND(360), RND(10)+4.0, 3);
-                        SPAWN(816, 1, p408);
+                        SPAWN(Tenshi::SKILL_ORBITER, 1, p408);
                     }
                     for (int count = 0; count < 4; ++count) {
                         PACKET(p408, RND(360), RND(10)+4.0, 4);
-                        SPAWN(816, 1, p408);
+                        SPAWN(Tenshi::SKILL_ORBITER, 1, p408);
                     }
                     {
                         retire();

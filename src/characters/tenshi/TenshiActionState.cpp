@@ -159,15 +159,15 @@ __forceinline short Tenshi::card()
 
 void Tenshi::update_slot_28()
 {
-    default_center_x=0; default_center_y=95; word_830=0;
-    if(word_82e>0) --word_82e;
+    default_center_x=0; default_center_y=95; orbiter_release_command=ORBITER_HOLD;
+    if(orbiter_window_ticks>0) --orbiter_window_ticks;
     if(armor_buff_frames>0) {
         --armor_buff_frames; hit_reaction_gain_scale=0.0f;
         damage_taken_multiplier=static_cast<float>(damage_taken_multiplier*0.75);
         guard_disabled_time=1;
     }
     if((current_action>=50 && current_action<=149) ||
-       field_834<=0 || attack_state.opponent->attack_state.health<=0) word_82e=0;
+       held_orbiter_count<=0 || attack_state.opponent->attack_state.health<=0) orbiter_window_ticks=0;
     if(attack_state.health<=0 || attack_state.opponent->attack_state.health<=0) armor_buff_frames=0;
     if(current_action>=600 && current_action<=689 &&
        (current_action!=606 || sequence_index<1)) armor_buff_frames=0;
@@ -1161,31 +1161,59 @@ case 521:
         }
         consume_spirit(200,120);charge_card_gauge(50);dispatch_character_wave_handle(11);
     }return;
-case 525:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=5;if(advance_frame_and_dispatch())set_action(0);
-    if(sequence_index!=0)return;
-    if(!frame_timer && frame_index==6) {
+case SUMMON_SKILL_ORBITERS:
+    resolve_stage_surface_landing_transition();
+    attack_state.skill_index = 5;
+    if (advance_frame_and_dispatch())
+        set_action(0);
+    if (sequence_index != 0)
+        return;
+    if (!frame_timer && frame_index == 6) {
         float p[3];
-        for(float n=0.0f;n<4.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=-n*90.0;p[1]=100.0f;p[2]=0.0f;
-            spawn_owned_object_via_manager(816,lookup_orientation_cosine_quantized_abs(-p[0])*p[1]*facing+position_x,
-                  lookup_orientation_sine_quantized_abs(-p[0])*(p[1]*0.25)+position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
-            ++field_834;
+        for (float n = 0.0f; n < 4.0f; n = static_cast<float>(n + 1.0)) {
+            p[0] = -n * 90.0;
+            p[1] = 100.0f;
+            p[2] = ORBITER_ATTACHED;
+            spawn_owned_object_via_manager(SKILL_ORBITER,
+                lookup_orientation_cosine_quantized_abs(-p[0]) * p[1] * facing + position_x,
+                lookup_orientation_sine_quantized_abs(-p[0]) * (p[1] * 0.25) + position_y,
+                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p), 3);
+            ++held_orbiter_count;
         }
-        word_82e=static_cast<short>(60*(skill_levels[5]+2));consume_spirit(200,45);charge_card_gauge(50);dispatch_character_wave_handle(16);
+        orbiter_window_ticks = static_cast<short>(60 * (skill_levels[5] + 2));
+        consume_spirit(200, 45);
+        charge_card_gauge(50);
+        dispatch_character_wave_handle(16);
     }
-    if(frame_index>=6)word_82e=static_cast<short>(60*(skill_levels[5]+2));
+    if (frame_index >= 6)
+        orbiter_window_ticks = static_cast<short>(60 * (skill_levels[5] + 2));
     return;
-case 526:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=5;if(advance_frame_and_dispatch())set_action(0);
-    if(!sequence_index && !frame_timer && frame_index==6) {
-        attack_state.collision_result=1;word_830=1;consume_spirit(200,45);charge_card_gauge(25);dispatch_character_wave_handle(11);
-    }return;
-case 527:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=5;if(advance_frame_and_dispatch())set_action(0);
-    if(!sequence_index && !frame_timer && frame_index==6) {
-        attack_state.collision_result=1;word_830=2;consume_spirit(200,60);charge_card_gauge(50);dispatch_character_wave_handle(11);
-    }return;
+case RELEASE_ONE_ORBITER:
+    resolve_stage_surface_landing_transition();
+    attack_state.skill_index = 5;
+    if (advance_frame_and_dispatch())
+        set_action(0);
+    if (!sequence_index && !frame_timer && frame_index == 6) {
+        attack_state.collision_result = 1;
+        orbiter_release_command = ORBITER_RELEASE_AIMED;
+        consume_spirit(200, 45);
+        charge_card_gauge(25);
+        dispatch_character_wave_handle(11);
+    }
+    return;
+case RELEASE_ALL_ORBITERS:
+    resolve_stage_surface_landing_transition();
+    attack_state.skill_index = 5;
+    if (advance_frame_and_dispatch())
+        set_action(0);
+    if (!sequence_index && !frame_timer && frame_index == 6) {
+        attack_state.collision_result = 1;
+        orbiter_release_command = ORBITER_RELEASE_GROUP;
+        consume_spirit(200, 60);
+        charge_card_gauge(50);
+        dispatch_character_wave_handle(11);
+    }
+    return;
 case 540:
     resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_b)work_flag_0=0;
     if(advance_frame_and_dispatch())set_action(0);
@@ -1228,7 +1256,7 @@ case 542:
         dispatch_character_wave_handle(7);velocity_x=-4.0f;velocity_y=8.0f;acceleration_y=0.5f;attack_state.collision_result=1;
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+62.0);
         float x=static_cast<float>(30*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(816,x,y,direction,1,0,0);consume_spirit(200,120);charge_card_gauge(50);
+        spawn_owned_object_via_manager(SKILL_ORBITER,x,y,direction,1,0,0);consume_spirit(200,120);charge_card_gauge(50);
     }return;
 case 545:
     resolve_stage_surface_landing_transition();attack_state.skill_index=6;if(!input_b)work_flag_0=0;

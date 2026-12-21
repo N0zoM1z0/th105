@@ -101,13 +101,19 @@ void Tenshi::dispatch_input()
                     if (COMMAND_OK(500, 0x754)) DISPATCH(500, 0x754);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (word_82e > 0 && skill_levels[5] >= 1 && COMMAND_OK(527, 0x755)) DISPATCH(527, 0x755);
-                    if (skill_levels[5] >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(525, 0x755);
+                    if (orbiter_window_ticks > 0 && skill_levels[5] >= 1 &&
+                            COMMAND_OK(RELEASE_ALL_ORBITERS, 0x755))
+                        DISPATCH(RELEASE_ALL_ORBITERS, 0x755);
+                    if (skill_levels[5] >= 1 && COMMAND_OK(SUMMON_SKILL_ORBITERS, 0x755))
+                        DISPATCH(SUMMON_SKILL_ORBITERS, 0x755);
                     if (COMMAND_OK(521, 0x755)) DISPATCH(521, 0x755);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (word_82e > 0 && skill_levels[5] >= 1 && COMMAND_OK(526, 0x755)) DISPATCH(526, 0x755);
-                    if (skill_levels[5] >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(525, 0x755);
+                    if (orbiter_window_ticks > 0 && skill_levels[5] >= 1 &&
+                            COMMAND_OK(RELEASE_ONE_ORBITER, 0x755))
+                        DISPATCH(RELEASE_ONE_ORBITER, 0x755);
+                    if (skill_levels[5] >= 1 && COMMAND_OK(SUMMON_SKILL_ORBITERS, 0x755))
+                        DISPATCH(SUMMON_SKILL_ORBITERS, 0x755);
                     if (COMMAND_OK(520, 0x755)) DISPATCH(520, 0x755);
                 }
             }

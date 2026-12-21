@@ -5782,3 +5782,22 @@ still runs before landing in 74 and after it in 75. The forward and
 backward get-up hops keep their respective launches at +12.5 and -12.5;
 the stationary get-up has no launch. The complete 82,924-byte fighter
 envelope matched in `build/semantic/reimu-clean-actions.log`.
+
+### Tenshi's aimed release is consumed, but the group release is shared
+
+Tenshi's skill action 525 creates four object-816 orbiters 90 degrees
+apart. At `0x0064325E` the fighter adds to the held-orbiter count
+(+0x834); the signed window at +0x82E lets the input policy select
+a release instead of a new summon. Entry actions 526 and 527 write
+1 and 2 respectively to the command at +0x830.
+
+At `0x0064E75E`, the first attached orbiter receiving command 1 clears
+it and launches toward the opponent, clamping the angle. Command 2
+stays set so all eligible orbiters can see it: they detach into orbits
+whose centers move horizontally. Either release subtracts one from the
+count. Timeout breaks the remaining attached orbiters and clears the
+count; the count is not a general registry of live objects.
+
+Six affected units matched 19 functions, including Tenshi's full
+48,968-byte fighter and 41,984-byte object update envelopes. See
+`build/semantic/tenshi-orbiter-*`.

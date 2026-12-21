@@ -266,9 +266,9 @@ void Tenshi::finalize_action()
         attack_state.collision_result = 1;
         return;
 
-    case 525:
-    case 526:
-    case 527:
+    case SUMMON_SKILL_ORBITERS:
+    case RELEASE_ONE_ORBITER:
+    case RELEASE_ALL_ORBITERS:
         attack_state.skill_index = 5;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;

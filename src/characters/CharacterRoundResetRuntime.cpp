@@ -169,9 +169,9 @@ void Tenshi::initialize_battle_state()
     field_828 = 0.0f;
     byte_82c = 0;
     word_840 = 0;
-    word_82e = 0;
-    word_830 = 0;
-    field_834 = 0;
+    orbiter_window_ticks = 0;
+    orbiter_release_command = ORBITER_HOLD;
+    held_orbiter_count = 0;
     armor_buff_frames = 0;
     field_83c = 0;
 }

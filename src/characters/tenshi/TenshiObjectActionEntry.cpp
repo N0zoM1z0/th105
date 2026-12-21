@@ -158,10 +158,10 @@ void TenshiObject::finalize_action() {
                 work_float_1 = -1;
         }
         return;
-    case 816:
+    case Tenshi::SKILL_ORBITER:
         attack_state.skill_index = 5;
         SELECT();
-        if (sequence_index == 0) {
+        if (sequence_index == Tenshi::ORBITER_ATTACHED) {
             color_alpha = 0;
             work_float_0 = 0.25f;
             attack_state.remaining_hits = 1;

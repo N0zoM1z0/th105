@@ -47,8 +47,12 @@ The Reimu fighter root no longer carries the staging copies of the
 knockdown and get-up branches. Its full envelope matches; see
 `build/semantic/reimu-clean-actions.log`.
 
-Next, trace Tenshi's fighter-owned fields from round reset through her
-actions and objects. Use
+Tenshi's orbiter skill now names the hold window, release command, and
+held count. See [aimed and group release](SEMANTIC_HISTORY.md#tenshis-aimed-release-is-consumed-but-the-group-release-is-shared)
+and `build/semantic/tenshi-orbiter-*`.
+
+Next, trace Tenshi's terrain controller: the sampled heights, takeover
+flag, and offset at +0x828. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
