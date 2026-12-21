@@ -10,19 +10,18 @@ extern "C" const char menu_end_design_path[];
 
 namespace th105 {
 
-CMenuContinue::CMenuContinue(void *owner) : owner_3c(owner)
+CMenuContinue::CMenuContinue(CBattleManagerStory *owner) : story_owner(owner)
 {
     design.load(menu_continue_design_path);
-    CBattleManagerStory *story = static_cast<CBattleManagerStory *>(owner);
-    if (story->continued == 0) {
+    if (owner->continued == 0) {
         if (get_game_config()->auto_save_replay != 0)
             save_recorded_replay();
         else {
-            state_04 = 0;
+            state = SHOW_REPLAY_PROMPT;
             return;
         }
     }
-    state_04 = 10;
+    state = SHOW_CONTINUE_PROMPT;
 }
 
 CMenuContinue::~CMenuContinue()
@@ -30,10 +29,10 @@ CMenuContinue::~CMenuContinue()
     design.virtual_cleanup();
 }
 
-CMenuEnd::CMenuEnd(void *owner) : owner_3c(owner)
+CMenuEnd::CMenuEnd(CBattleManagerBase *owner) : battle_owner(owner)
 {
     design.load(menu_end_design_path);
-    state_04 = 0;
+    state = WAIT_DISMISSAL;
     initialize_runtime();
     hide_profile_message();
     if (get_network_session() != 0)

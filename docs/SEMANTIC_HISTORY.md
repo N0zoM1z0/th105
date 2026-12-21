@@ -6505,3 +6505,28 @@ compare at `0x00660B00`; the separate arms reproduce the original
 dispatch. Four focused units matched seven functions, including
 spawn, pool allocation, and pruning. See
 `build/semantic/system-effect-display-*`.
+
+### Continue borrows the story manager; End accepts the common battle manager
+
+Only the story defeat path creates Continue. It reads the story
+continue count and flag and calls `continue_battle` after the fade.
+The End menu also comes from ordinary battles and arcade. It reads
+and writes only the common `CBattleManagerBase::scene_result`;
+the ending scene passes no owner and End returns to the title
+through the scene selector instead. Both menus borrow their manager;
+neither destructor deletes it. The constructors and members now
+express those separate pointer contracts.
+
+Both menus name the replay prompt, choice, and notice as separate
+states. Continue then offers another attempt and waits for the
+covering fade before restarting. The signed-byte dispatch and
+the original prompt, save, and fade order are unchanged.
+
+Seven units matched all 13 functions, including all typed
+constructor callers and the complete 486- and 276-byte menu
+switch envelopes. Both constructor cleanup graphs and Continue's
+update EH matched. The native relink emitted both typed
+constructors with no unmatched bodies. The older baseline's
+replay saver still used its prior name, so the relink also
+refreshed that provider and the pause-menu caller. See
+`build/semantic/continue-menu-*`.

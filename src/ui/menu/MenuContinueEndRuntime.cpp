@@ -22,45 +22,45 @@ void __cdecl install_menu_object(void *object);
 
 bool CMenuContinue::update()
 {
-    CBattleManagerStory *owner = static_cast<CBattleManagerStory *>(owner_3c);
+    CBattleManagerStory *owner = story_owner;
 
-    switch (static_cast<signed char>(state_04)) {
-    case 0:
+    switch (static_cast<signed char>(state)) {
+    case SHOW_REPLAY_PROMPT:
         show_profile_message(continue_save_prompt, true);
-        state_04 = 1;
+        state = WAIT_REPLAY_CHOICE;
         break;
-    case 1:
+    case WAIT_REPLAY_CHOICE:
         switch (update_profile_message()) {
         case MESSAGE_CANCELLED:
         case MESSAGE_SECOND_CHOICE:
-            state_04 = 10;
+            state = SHOW_CONTINUE_PROMPT;
             break;
         case MESSAGE_FIRST_CHOICE:
             show_profile_result(continue_save_success);
             save_recorded_replay();
-            state_04 = 2;
+            state = WAIT_REPLAY_NOTICE;
             break;
         }
         break;
-    case 2:
+    case WAIT_REPLAY_NOTICE:
         switch (update_profile_confirmation()) {
         case MESSAGE_ACKNOWLEDGED:
         case MESSAGE_CANCELLED:
-            state_04 = 10;
+            state = SHOW_CONTINUE_PROMPT;
             break;
         }
         break;
-    case 10: {
+    case SHOW_CONTINUE_PROMPT: {
         char message[1024];
         wsprintfA(
             message,
             continue_count_prompt_format,
             owner->remaining_continues);
         show_profile_message(message, true);
-        state_04 = 11;
+        state = WAIT_CONTINUE_CHOICE;
         break;
     }
-    case 11:
+    case WAIT_CONTINUE_CHOICE:
         switch (update_profile_message()) {
         case MESSAGE_CANCELLED:
         case MESSAGE_SECOND_CHOICE:
@@ -70,15 +70,15 @@ bool CMenuContinue::update()
         case MESSAGE_FIRST_CHOICE:
             --owner->remaining_continues;
             owner->continued = 1;
-            state_04 = 12;
+            state = START_CONTINUE_FADE;
             break;
         }
         break;
-    case 12:
+    case START_CONTINUE_FADE:
         start_scene_fade_in(0xFF000000u, 60);
-        state_04 = 13;
+        state = WAIT_CONTINUE_FADE;
         break;
-    case 13:
+    case WAIT_CONTINUE_FADE:
         if (static_cast<unsigned char>(is_scene_fade_in_progress()))
             break;
         owner->continue_battle();
@@ -96,12 +96,12 @@ void CMenuContinue::render()
 
 bool CMenuEnd::update()
 {
-    CBattleManagerStory *owner = static_cast<CBattleManagerStory *>(owner_3c);
+    CBattleManagerBase *owner = battle_owner;
     if (owner != 0 && owner->scene_result != 0)
         return true;
 
-    switch (static_cast<signed char>(state_04)) {
-    case 0:
+    switch (static_cast<signed char>(state)) {
+    case WAIT_DISMISSAL:
         if (get_combined_menu_hold_counters()->buttons[0] != 1 &&
             get_combined_menu_hold_counters()->buttons[1] != 1 &&
             !is_menu_initial_press(1, 0, 0, 0))
@@ -113,13 +113,13 @@ bool CMenuEnd::update()
             save_recorded_replay();
             goto complete;
         }
-        state_04 = 1;
+        state = SHOW_REPLAY_PROMPT;
         return true;
-    case 1:
+    case SHOW_REPLAY_PROMPT:
         show_profile_message(continue_save_prompt, false);
-        state_04 = 2;
+        state = WAIT_REPLAY_CHOICE;
         return true;
-    case 2:
+    case WAIT_REPLAY_CHOICE:
         switch (update_profile_message()) {
         case MESSAGE_CANCELLED:
         case MESSAGE_SECOND_CHOICE:
@@ -127,12 +127,12 @@ bool CMenuEnd::update()
         case MESSAGE_FIRST_CHOICE:
             show_profile_result(continue_save_success);
             save_recorded_replay();
-            state_04 = 3;
+            state = WAIT_REPLAY_NOTICE;
             return true;
         default:
             return true;
         }
-    case 3:
+    case WAIT_REPLAY_NOTICE:
         switch (update_profile_confirmation()) {
         case MESSAGE_ACKNOWLEDGED:
         case MESSAGE_CANCELLED:

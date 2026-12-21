@@ -1024,8 +1024,8 @@ rel32_targets = [
   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z=0x00401DC0",
   "?select_script_label@BattlePhaseBlock@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0045A450",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuContinue@th105@@QAE@PAX@Z=0x00444E80",
-  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
+  "??0CMenuContinue@th105@@QAE@PAUCBattleManagerStory@1@@Z=0x00444E80",
+  "??0CMenuEnd@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
@@ -8018,14 +8018,14 @@ notes = "Current RTTI-owned CMenuContinue/CMenuEnd 0x40 lifetime island. Natural
 
 [[units.cross-v106a-menu-continue-end-lifetimes.functions]]
 address = "0x00444E80"
-symbol_base = "CMenuContinue_ctor"
+symbol_base = "??0CMenuContinue@th105@@QAE@PAUCBattleManagerStory@1@@Z"
 rel32_targets = [
   "??0CDesignBase@@QAE@XZ=0x004217F0",
   "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10",
   "?save_recorded_replay@th105@@YAXXZ=0x0043BAF0",
 ]
 dir32_targets = [
-  "__ehhandler$??0CMenuContinue@th105@@QAE@PAX@Z=__ehhandler$??0CMenuContinue@th105@@QAE@PAX@Z",
+  "__ehhandler$??0CMenuContinue@th105@@QAE@PAUCBattleManagerStory@1@@Z=__ehhandler$??0CMenuContinue@th105@@QAE@PAUCBattleManagerStory@1@@Z",
   "_g_scene_mode=_g_scene_mode",
   "??_7CMenuContinue@th105@@6B@=??_7CMenuContinue@th105@@6B@",
   "_menu_continue_design_path=_menu_continue_design_path",
@@ -8052,7 +8052,7 @@ rel32_targets = [
 
 [[units.cross-v106a-menu-continue-end-lifetimes.functions]]
 address = "0x00445100"
-symbol_base = "CMenuEnd_ctor"
+symbol_base = "??0CMenuEnd@th105@@QAE@PAUCBattleManagerBase@1@@Z"
 rel32_targets = [
   "??0CDesignBase@@QAE@XZ=0x004217F0",
   "?initialize_runtime@CMenuEnd@th105@@AAEXXZ=0x004404F0",
@@ -8060,7 +8060,7 @@ rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
 ]
 dir32_targets = [
-  "__ehhandler$??0CMenuEnd@th105@@QAE@PAX@Z=_menu_design_lifetime_dtor_eh",
+  "__ehhandler$??0CMenuEnd@th105@@QAE@PAUCBattleManagerBase@1@@Z=_menu_design_lifetime_dtor_eh",
   "_g_scene_mode=_g_scene_mode",
   "??_7CMenuEnd@th105@@6B@=??_7CMenuEnd@th105@@6B@",
   "_menu_end_design_path=_menu_end_design_path",
@@ -9001,7 +9001,7 @@ rel32_targets = [
   "?publish_transition_effect_at@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
   "?begin_win_quote@CBattleManager@th105@@QAEXXZ=0x004724E0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
+  "??0CMenuEnd@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
@@ -11885,7 +11885,7 @@ symbol_base = "?enter_battle_phase@CBattleManagerArcade@th105@@UAEXH@Z"
 rel32_targets = [
   "?enter_battle_phase@CBattleManager@th105@@UAEXH@Z=0x004728C0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
+  "??0CMenuEnd@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?publish_transition_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H@Z=0x0046EA10",
   "?preload_next_opponent@CBattleManagerArcade@th105@@QAEXXZ=0x00473110",
@@ -13081,6 +13081,7 @@ notes = "Current CMenuContinue/CMenuEnd runtime state machines. Shared switch-re
 [[units.gpt-web-menu-continue-end-runtime.functions]]
 address = "0x00444C70"
 symbol_base = "?update@CMenuContinue@th105@@UAE_NXZ"
+switch_payload = { size = 486, sha256 = "48afb442ed466e97e42b7f3ce78c886d4ffd07dfaef873456ef62fa5be135d65", table_offset = 440, table_entries = 8, map_offset = 472, map_size = 14, load_offset = 71, jump_offset = 78, alignment_hex = "" }
 rel32_targets = [
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0",
@@ -13089,7 +13090,7 @@ rel32_targets = [
   "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870",
   "?set_session_setup_option@th105@@YAXI@Z=0x0043B080",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
+  "??0CMenuEnd@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
   "?is_scene_fade_in_progress@th105@@YAHXZ=0x0043B2C0",
@@ -13114,6 +13115,7 @@ rel32_targets = ["?render_profile_menu_footer@Menu@th105@@IAEXXZ=0x0043F970"]
 [[units.gpt-web-menu-continue-end-runtime.functions]]
 address = "0x00444FC0"
 symbol_base = "?update@CMenuEnd@th105@@UAE_NXZ"
+switch_payload = { size = 276, sha256 = "3ef8dedcd083f81d7f4cf96c17ceae674a2e276b907766bc4b6fa81058bec896", table_offset = 260, table_entries = 4, jump_offset = 44, alignment_hex = "8d4900" }
 rel32_targets = [
   "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
@@ -14398,7 +14400,7 @@ rel32_targets = [
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
+  "??0CMenuEnd@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [

@@ -5,22 +5,35 @@
 
 namespace th105 {
 
+struct CBattleManagerBase;
+struct CBattleManagerStory;
+
 class CMenuContinue : public Menu {
 public:
-    explicit CMenuContinue(void *owner);
+    explicit CMenuContinue(CBattleManagerStory *owner);
     virtual ~CMenuContinue();
     virtual bool update();
     virtual void render();
 
 private:
-    unsigned char state_04;
+    enum State {
+        SHOW_REPLAY_PROMPT = 0,
+        WAIT_REPLAY_CHOICE = 1,
+        WAIT_REPLAY_NOTICE = 2,
+        SHOW_CONTINUE_PROMPT = 10,
+        WAIT_CONTINUE_CHOICE = 11,
+        START_CONTINUE_FADE = 12,
+        WAIT_CONTINUE_FADE = 13
+    };
+
+    unsigned char state;
     CDesignBase design;
-    void *owner_3c;
+    CBattleManagerStory *story_owner;
 };
 
 class CMenuEnd : public Menu {
 public:
-    explicit CMenuEnd(void *owner);
+    explicit CMenuEnd(CBattleManagerBase *owner);
     virtual ~CMenuEnd();
     virtual bool update();
     virtual void render();
@@ -28,9 +41,16 @@ public:
 private:
     void initialize_runtime();
 
-    unsigned char state_04;
+    enum State {
+        WAIT_DISMISSAL = 0,
+        SHOW_REPLAY_PROMPT = 1,
+        WAIT_REPLAY_CHOICE = 2,
+        WAIT_REPLAY_NOTICE = 3
+    };
+
+    unsigned char state;
     CDesignBase design;
-    void *owner_3c;
+    CBattleManagerBase *battle_owner;
     unsigned char reserved_40[4];
 };
 

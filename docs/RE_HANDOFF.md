@@ -55,11 +55,16 @@ now distinguish U/V addressing, pivot, and blend. See
 now name their display profiles, post-fade-in timer, and typed alpha.
 See `build/semantic/system-effect-display-*`.
 
-Next, trace the Continue and End menu states in
-`MenuContinueEndRuntime.cpp` through replay prompts, the battle
-manager, and the menu fade. Use the [semantic index](SEMANTIC_INDEX.md)
-and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
-for the remaining repository-wide review.
+[Continue and End menus](SEMANTIC_HISTORY.md#continue-borrows-the-story-manager-end-accepts-the-common-battle-manager)
+now distinguish the story and common battle owners, and name their
+prompt and fade states. See `build/semantic/continue-menu-*`.
+
+Next, trace the gauge value provider in `BattleInfoGaugeRuntime.cpp`
+from binding through `CGage` update/render and cleanup. Check which
+gauge fields own resources and which only borrow fighter state. Use the
+[semantic index](SEMANTIC_INDEX.md) and the
+[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
+the remaining repository-wide review.
 
 ## Boundaries to retain
 
