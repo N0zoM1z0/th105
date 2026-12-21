@@ -1533,8 +1533,11 @@ a SHA-pinned origin manifest and a complete relocation-masked search over every
 tracked candidate.  The secondary-animation TU is the reference case:
 constructor/destructor/initializer/renderer are authored exact, while
 `deque<SecondaryAnimationPoint>::operator[] @ 0x004300B0` is a unique generated
-fingerprint and excluded.  Its neighboring `push_back @ 0x004306D0` did not
-match the regenerated helper and therefore stays review-pending.
+fingerprint and excluded. The neighboring `0x004306D0` updates the deque
+head and is `push_front`, not `push_back`. It matches all 120 bytes with
+both sky-layer and trail-point types. Exact callers alone had hidden the
+wrong direction because their relocation overrides supplied the target
+address rather than checking its body.
 
 Source lifetime can be codegen-significant without being artificial.  In the
 secondary-animation initializer, rereading the stored owner member after native

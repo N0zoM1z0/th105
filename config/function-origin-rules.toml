@@ -1502,7 +1502,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Canonical-exact EventEffectState publish and SecondaryAnimation initializer TUs independently carry current VC8 decorated REL32 identities for checked std::deque<BackgroundRenderEntry>::push_back and std::deque<SecondaryAnimationPoint>::push_back to the same 0x004306D0 target. Both element types are trivial 8-byte records; the target body is the checked deque growmap/block-allocation/copy/size increment lowering. This exact-caller template identity proves compiler ownership even though standalone regeneration does not reproduce the private/folded target body byte-for-byte."
+evidence = "The target helper wraps and decrements the deque head at +0x0C, copies the 8-byte record, increments size, and stores the new head. VC8 emits all 120 canonical bytes independently for checked std::deque<BackgroundRenderEntry>::push_front and std::deque<SecondaryAnimationPoint>::push_front. The sky refresh and both secondary-animation callers bind to this helper."
 
 [[rules]]
 id = "scenario-text-tree-erase-generated-106a"

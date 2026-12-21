@@ -54,7 +54,8 @@ void SecondaryAnimation::update_secondary()
     if (append_samples == 0)
         return;
 
-    motion_samples.push_back(SecondaryAnimationPoint(
+    // Keep the newest sample and strip vertices at the front.
+    motion_samples.push_front(SecondaryAnimationPoint(
         owner->position_x,
         owner->position_y));
 
@@ -73,8 +74,8 @@ void SecondaryAnimation::update_secondary()
 
     case 1:
         strip_edge_points.clear();
-        strip_edge_points.push_back(motion_samples.front());
-        strip_edge_points.push_back(motion_samples.front());
+        strip_edge_points.push_front(motion_samples.front());
+        strip_edge_points.push_front(motion_samples.front());
         return;
 
     case 2: {
@@ -105,8 +106,8 @@ void SecondaryAnimation::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 previous_center.y - center.y, center.x - previous_center.x));
             normal *= half_width;
-            strip_edge_points.push_back(center + normal);
-            strip_edge_points.push_back(center - normal);
+            strip_edge_points.push_front(center + normal);
+            strip_edge_points.push_front(center - normal);
             previous_center = center;
         }
         return;
@@ -139,8 +140,8 @@ void SecondaryAnimation::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 previous_center.y - center.y, center.x - previous_center.x));
             normal *= half_width;
-            strip_edge_points.push_back(center + normal);
-            strip_edge_points.push_back(center - normal);
+            strip_edge_points.push_front(center + normal);
+            strip_edge_points.push_front(center - normal);
             previous_center = center;
         }
 
@@ -156,8 +157,8 @@ void SecondaryAnimation::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 previous_center.y - center.y, center.x - previous_center.x));
             normal *= half_width;
-            strip_edge_points.push_back(center + normal);
-            strip_edge_points.push_back(center - normal);
+            strip_edge_points.push_front(center + normal);
+            strip_edge_points.push_front(center - normal);
             previous_center = center;
         }
         return;
@@ -187,8 +188,8 @@ void SecondaryAnimation::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 previous_center.y - center.y, center.x - previous_center.x));
             normal *= half_width;
-            strip_edge_points.push_back(center + normal);
-            strip_edge_points.push_back(center - normal);
+            strip_edge_points.push_front(center + normal);
+            strip_edge_points.push_front(center - normal);
             previous_center = center;
         }
 
@@ -204,8 +205,8 @@ void SecondaryAnimation::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 previous_center.y - center.y, center.x - previous_center.x));
             normal *= half_width;
-            strip_edge_points.push_back(center + normal);
-            strip_edge_points.push_back(center - normal);
+            strip_edge_points.push_front(center + normal);
+            strip_edge_points.push_front(center - normal);
             previous_center = center;
         }
         return;
@@ -246,9 +247,9 @@ void SecondaryAnimation::initialize(
     SecondaryAnimationPoint source;
     source.x = owner->position_x;
     source.y = owner->position_y;
-    motion_samples.push_back(source);
-    strip_edge_points.push_back(motion_samples.front());
-    strip_edge_points.push_back(motion_samples.front());
+    motion_samples.push_front(source);
+    strip_edge_points.push_front(motion_samples.front());
+    strip_edge_points.push_front(motion_samples.front());
 
     unknown_0c = -1;
     texture_handle =

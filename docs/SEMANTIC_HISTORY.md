@@ -7297,8 +7297,8 @@ ID contributes no sprite.
 The old sky caller matched only because its `push_back` relocation was
 mapped onto `0x004306D0`. That helper decrements and writes the deque
 head: it is `push_front`. The corrected caller and all 120 bytes of its
-emitted helper now match. Check the remaining secondary-animation calls
-to `0x004306D0` for the same direction error before trusting strip order.
+emitted helper now match; the [trail audit](#secondary-trails-keep-the-newest-sample-at-the-front)
+found the same issue in two other callers.
 
 Twelve affected units matched 20 accepted functions, plus the generated
 sky prepend helper. Scenario and Tenshi switch envelopes, 107 Tenshi
@@ -7307,3 +7307,29 @@ new native normalized body is the corrected deque helper. In Wine, both
 games changed from sky 0 to sky 3 on stage 0 and kept sky 3 opaque while
 sky 0 faded. The prior build retained sky 0 and faded the newly selected
 sky instead. See `build/semantic/stage-sky-*`.
+
+### Secondary trails keep the newest sample at the front
+
+The initializer (`0x00430750`) and update (`0x004309F0`) call the same
+deque prepend as weather skies: three and thirteen sites, respectively.
+Each update inserts the current position at sample 0, uses the following
+older samples for Hermite tangents, and inserts the new strip pairs at
+the front. Expiry still pops one oldest sample and erases the requested
+number of spans from the back. The renderer walks those edge points in
+deque order, assigning increasing texture V.
+
+The previous source appended both samples and edges. Its callers looked
+exact because a relocation override sent `push_back` to the target's
+`push_front` address. After correcting the source and call mappings,
+four affected units matched all 22 functions, including the 2,452-byte
+update envelope. The trail specialization independently reproduced all
+120 bytes at `0x004306D0`; the manifest keeps the generated comparison
+under the sky unit so the shared body is not counted twice. The native
+link changed no section bytes outside the generated trail helper's
+range, and all sixteen calls now resolve to the prepend symbol.
+
+Wine matched 1,503 common replay frames, 81 with a drawable strip,
+including the raw coordinates of samples and edges in deque order.
+The prior build disagreed on geometry in 47 of its 1,202 common frames
+without differing on sample or edge counts. A count-only trail oracle
+misses this bug. See `build/semantic/trail-prepend-*`.

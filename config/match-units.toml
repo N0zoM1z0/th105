@@ -17216,7 +17216,7 @@ source = "src/battle/animation/SecondaryAnimationRender.cpp"
 object = "build/match-units/GptWeb_SecondaryAnimationRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current 0x54 secondary-animation runtime owned by object callback 0x00496420 and shared render callback 0x00493820. All six functions are canonical exact. Update 0x004309F0 is 2434/2434 with the first Normalize input named and field-staged and five loop inputs as address-taken expression temporaries. Actual temporary lifetimes recover the checked-deque stack coloring and loop alignment under unchanged /O2 /GS-; no forced storage or compiler flags. Complete main RET is +0x981; separate table/alignment bytes are not authored progress.and build/secondary-update-native-formal.json."
+notes = "Six exact methods on the 0x54 secondary-animation renderer. The update stages the first Normalize input and uses address-taken expression temporaries in the five loops, preserving stack coloring. Its switch payload includes alignment and table bytes beyond the 2434-byte callable extent. Initialization and update call the same push_front specialization: its 120-byte target body at 0x004306D0 is covered by the sky unit and independently reproducible for SecondaryAnimationPoint."
 
 [[units.gpt-web-secondary-animation-runtime.functions]]
 address = "0x0042FD80"
@@ -17256,7 +17256,7 @@ rel32_targets = [
   "??G?$_Deque_iterator@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@$00@std@@QBE?AV01@H@Z=0x00430000",
   "?erase@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAE?AV?$_Deque_iterator@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@$00@2@V32@0@Z=0x004304F0",
   "?_Tidy@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@IAEXXZ=0x00420A80",
-  "?push_back@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAEXABUSecondaryAnimationPoint@th105@@@Z=0x004306D0",
+  "?push_front@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAEXABUSecondaryAnimationPoint@th105@@@Z=0x004306D0",
   "?front@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAEAAUSecondaryAnimationPoint@th105@@XZ=0x0042FDC0",
   "??A?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAEAAUSecondaryAnimationPoint@th105@@I@Z=0x004300B0",
   "_D3DXVec2Normalize@8=0x00689896",
@@ -17278,7 +17278,7 @@ address = "0x00430750"
 symbol_base = "?initialize@SecondaryAnimation@th105@@QAEXPAVAnimationObject@@PBVPatRecord88@2@MHHH@Z"
 rel32_targets = [
   "?_Tidy@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@IAEXXZ=0x00420A80",
-  "?push_back@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAEXABUSecondaryAnimationPoint@th105@@@Z=0x004306D0",
+  "?push_front@?$deque@USecondaryAnimationPoint@th105@@V?$allocator@USecondaryAnimationPoint@th105@@@std@@@std@@QAEXABUSecondaryAnimationPoint@th105@@@Z=0x004306D0",
   "__invalid_parameter_noinfo=0x0068A143",
   "?at@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@QAEAAUDesignTextureHandle@th105@@I@Z=0x0040C100",
   "?get_texture_size@TitleResourceManager@th105@@QAEXIPAI0@Z=0x00404E60",

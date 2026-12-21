@@ -201,12 +201,17 @@ now separate stage requests from BGM and use the original front insertion
 for weather skies. Original and rebuilt sky order matched in Wine; the
 prior build faded the new layer instead. See `build/semantic/stage-sky-*`.
 
-Next, audit the remaining secondary-animation bindings to `0x004306D0`.
-The target helper prepends, but the trail callers still name `push_back`.
-Check sample and edge order through the Hermite update and render walks,
-then compare the actual deque helper as well as its callers. Use
-[the semantic index](SEMANTIC_INDEX.md) and
-[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[Secondary trails](SEMANTIC_HISTORY.md#secondary-trails-keep-the-newest-sample-at-the-front)
+now call the same prepend helper as weather skies. All 16 trail calls
+and the helper were checked. Original and rebuilt traces match ordered
+sample and strip coordinates; the old append path only matched counts.
+See `build/semantic/trail-prepend-*`.
+
+Next, trace Youmu's `YoumuObjectRecord::phase`: action code writes it before
+`update_shared_state` commits the newest pose and clears the staging byte.
+Follow the indexed snapshot reader into the phantom/afterimage consumers
+to determine what the saved values select. Use [the semantic index](SEMANTIC_INDEX.md)
+and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain
