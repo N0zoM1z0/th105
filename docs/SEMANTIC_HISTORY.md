@@ -6054,3 +6054,18 @@ Both loaders retain the separate stores and reads in file order.
 
 Five affected units replayed all seven exact functions. Both loaders'
 remote EH checks matched again. See `build/semantic/pat-frame-*`.
+
+### Suika's spirit drain and giant form run on separate timers
+
+At `0x005989B3`, Suika decrements the +0x7A4 counter and drains two
+spirit from the opponent with a recovery delay of 30. The completed
+grab in action 604 starts the counter at 600. The +0x7A6 counter
+instead halves incoming damage while the giant form is active; the
+intro of action 605 refreshes it to 600, and ground movement checks
+for expiry before selecting the shrink sequence.
+
+Both timers act before the hit-stop return. If either fighter has
+been defeated, the current update clears the active timer but still
+applies that update's drain or damage multiplier. Five affected units
+matched all 18 functions, including the fighter and object switch
+envelopes. See `build/semantic/suika-counters-*`.

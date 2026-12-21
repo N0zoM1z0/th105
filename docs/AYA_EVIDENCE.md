@@ -80,6 +80,14 @@ The partial object-action scaffold and its last receiver overlay were
 removed after the complete root took over both the native and comparison
 builds. The action 811 call shape remains in the real root.
 
+A later trial using the ordinary byte-parameter spawn confirmed the same
+first mismatch at `0x0061B2DF`. Reordering the sum, naming the angle
+before reading alpha, and factoring the shared 817/822 fade into an
+inline helper all emitted the same candidate body. Neither facing cast
+affected the result. Restoring the existing call shape matched the full
+root again. See `build/semantic/aya-typed-811-*`; a new trial needs
+evidence beyond a spelling change to the addition.
+
 ## CPU policy `0x006126E0` and Object initializer `0x0061F0B0` (exact)
 
 - `AyaCpuActionPolicy.cpp` (`gpt-web-aya-cpu-action-policy`, commit `b75c42c0`)

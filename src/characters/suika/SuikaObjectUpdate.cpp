@@ -2175,7 +2175,8 @@ void SuikaObject::update_slot_28()
             switch (sequence_index) {
             case 0:
                 {
-                    if (owner_character->current_action != 604 || owner_character->sequence_index != 3 || owner_character->frame_index != 2) {
+                    if (owner_character->current_action != Suika::SPIRIT_DRAIN_GRAB ||
+                        owner_character->sequence_index != 3 || owner_character->frame_index != 2) {
                         retire();
                         return;
                     }

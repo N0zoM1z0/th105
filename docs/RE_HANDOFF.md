@@ -38,9 +38,13 @@ The shared PAT render options now name the tint channels, scale axes,
 and rotations. See [custom tint and transforms](SEMANTIC_HISTORY.md#pat-custom-frames-store-a-tint-and-three-rotations-not-three-extra-scales)
 and `build/semantic/pat-frame-*`.
 
-Next, revisit Aya's action-811 word-call view against its action-817
-x87 scheduling constraint. Keep the ordinary spawn ABI and verify the
-full object envelope. Use
+The focused Aya trial still swaps the x87 loads in action 817; the
+existing exact root was restored. See [Aya's evidence](AYA_EVIDENCE.md).
+Suika's [spell timers](SEMANTIC_HISTORY.md#suikas-spirit-drain-and-giant-form-run-on-separate-timers)
+are now named and exact.
+
+Next, trace Udonge's cone angle and effect timers through the fighter
+and object paths. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

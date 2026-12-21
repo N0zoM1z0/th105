@@ -361,7 +361,7 @@ void Suika::finalize_action()
         return;
 
     case 601:
-    case 604:
+    case SPIRIT_DRAIN_GRAB:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -383,7 +383,7 @@ void Suika::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 605:
+    case GIANT_FORM:
     case 730:
         work_short_0 = 0;
         work_float_0 = 2;

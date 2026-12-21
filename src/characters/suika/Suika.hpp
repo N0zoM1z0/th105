@@ -14,8 +14,14 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    short word_7a4;
-    short word_7a6;
+    enum {
+        SPIRIT_DRAIN_GRAB = 604,
+        GIANT_FORM = 605,
+        GIANT_FORM_SHRINK = 14
+    };
+
+    short spirit_drain_ticks;
+    short giant_form_ticks;
     __forceinline void aim_float(float minimum, float maximum);
     __forceinline void aim_short(short low, short high);
     __forceinline void burst999();
@@ -46,4 +52,7 @@ public:
     __forceinline void update_oriented_velocity();
 };
 
+typedef char SuikaSpellTimerOffsets[
+    offsetof(Suika, spirit_drain_ticks) == 0x7a4 &&
+    offsetof(Suika, giant_form_ticks) == 0x7a6 ? 1 : -1];
 typedef char SuikaAllocationSize[sizeof(Suika) == 0x7a8 ? 1 : -1];

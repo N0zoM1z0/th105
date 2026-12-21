@@ -99,8 +99,8 @@ void Suika::initialize_battle_state()
 {
     stage_projection_y_offset = -6.0f;
     CharacterEx::initialize_battle_state();
-    word_7a4 = 0;
-    word_7a6 = 0;
+    spirit_drain_ticks = 0;
+    giant_form_ticks = 0;
 }
 
 void Udonge::initialize_battle_state()

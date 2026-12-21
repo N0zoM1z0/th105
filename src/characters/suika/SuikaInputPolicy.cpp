@@ -68,8 +68,8 @@ void Suika::dispatch_input()
                     case 201: set_action_and_finalize_command(601, window); return;
                     case 202: set_action_and_finalize_command(602, window); return;
                     case 203: set_action_and_finalize_command(603, window); return;
-                    case 204: set_action_and_finalize_command(604, window); return;
-                    case 205: set_action_and_finalize_command(605, window); return;
+                    case 204: set_action_and_finalize_command(SPIRIT_DRAIN_GRAB, window); return;
+                    case 205: set_action_and_finalize_command(GIANT_FORM, window); return;
                     case 206: set_action_and_finalize_command(606, window); return;
                     case 207: set_action_and_finalize_command(607, window); return;
                     case 208: set_action_and_finalize_command(608, window); return;
