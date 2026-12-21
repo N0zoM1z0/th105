@@ -31,7 +31,7 @@ bool CProfileMenu::update_primary()
         case 2:
             state_340 = 1;
             label->enabled = true;
-            g_profile_menu_controller.set_mode(1);
+            g_profile_menu_controller.set_editing(1);
             break;
         case 3:
             state_340 = 4;

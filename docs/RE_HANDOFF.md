@@ -84,11 +84,17 @@ after a failed fullscreen request in Xvfb. Keep the original path;
 successful fullscreen still needs a compatible display mode. The
 new windowed replay passed. See `build/semantic/window-dispatch-*`.
 
-Next, trace the profile IME's active mode, composition buffer and
-edit cursor across the window handler and profile editors. Use the
-[semantic index](SEMANTIC_INDEX.md) and the
-[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
-the remaining repository-wide review.
+[Profile text editing](SEMANTIC_HISTORY.md#the-profile-editor-separates-edit-text-ime-composition-and-submission)
+now distinguishes edit text, composition, cursor bytes, and the
+Enter request consumed by Create and Rename. Original/rebuilt ASCII
+editing produced identical profile files. See
+`build/semantic/profile-ime-edit-*`.
+
+Next, trace the font record and character-cell metrics read by
+`ProfileEditor168::initialize` from the editor's actual producer to
+its two text textures. Use the [semantic index](SEMANTIC_INDEX.md)
+and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+for the remaining repository-wide review.
 
 ## Boundaries to retain
 

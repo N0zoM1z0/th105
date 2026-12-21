@@ -9,15 +9,15 @@ namespace th105 {
 void ProfileEditor168::render(float x, float y)
 {
     ProfileMenuControllerRuntime &controller = g_profile_menu_controller;
-    if (!controller.mode_a0f)
+    if (!controller.editing)
         return;
 
-    const int cursor = controller.cursor_a10;
-    const int comp_len = static_cast<int>(std::strlen(controller.composition));
-    const int prim_len = static_cast<int>(std::strlen(controller.primary));
+    const int cursor = controller.cursor_byte;
+    const int comp_len = static_cast<int>(std::strlen(controller.composition_text));
+    const int prim_len = static_cast<int>(std::strlen(controller.edit_text));
     const int composition_end = comp_len + cursor;
     const int display_length = prim_len > composition_end
-        ? static_cast<int>(std::strlen(controller.primary))
+        ? static_cast<int>(std::strlen(controller.edit_text))
         : composition_end;
 
     for (int index = 0; index < display_length; ++index) {
@@ -28,7 +28,7 @@ void ProfileEditor168::render(float x, float y)
             SetRect(&rect, left, top, left + width / 2, top + width + 1);
             const int composition_index = index - cursor;
             unsigned color = 0;
-            switch (controller.attributes[composition_index]) {
+            switch (controller.composition_attributes[composition_index]) {
             case 0:
                 color = 0xffffffffu;
                 SetRect(&rect, left, top + width, left + width / 2, top + width + 1);
@@ -53,7 +53,7 @@ void ProfileEditor168::render(float x, float y)
         }
     }
 
-    if (state_160 % 60 < 30) {
+    if (caret_blink_tick % 60 < 30) {
         RECT rect;
         SetRect(&rect,
             static_cast<int>(x) + cursor * width / 2,

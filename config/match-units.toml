@@ -2328,8 +2328,8 @@ symbol_base = "CProfileMenu_update_rename"
 switch_payload = { size = 716, sha256 = "63f8e99924756cf45349dfd3eaf4a3a3cdd7c9888ce7444857464819db05460e", alignment_hex = "", table_offset = 696, table_entries = 5, jump_offset = 56 }
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
-  "?set_mode@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
-  "?select_profile@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z=0x0040EB90",
+  "?set_editing@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
+  "?set_edit_text@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z=0x0040EB90",
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?read_profile_name@ProfileEditor168@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0044C0E0",
@@ -13995,7 +13995,7 @@ dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040E7F0"
-symbol_base = "?set_mode@ProfileMenuControllerRuntime@th105@@QAEXE@Z"
+symbol_base = "?set_editing@ProfileMenuControllerRuntime@th105@@QAEXE@Z"
 rel32_targets = ["_memset=0x0068A440"]
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
@@ -14022,15 +14022,15 @@ dir32_targets = [
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040EB60"
-symbol_base = "?take_primary_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ"
+symbol_base = "?read_edit_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ"
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040EB70"
-symbol_base = "?take_secondary_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ"
+symbol_base = "?take_composition_update@ProfileMenuControllerRuntime@th105@@QAEPADXZ"
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040EB90"
-symbol_base = "?select_profile@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z"
+symbol_base = "?set_edit_text@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z"
 rel32_targets = ["_strcpy_s=0x0068AD95"]
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
@@ -14048,13 +14048,13 @@ dir32_targets = [
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040ED90"
-symbol_base = "?request_profile_input_reset@th105@@YAXXZ"
+symbol_base = "?request_profile_text_submit@th105@@YAXXZ"
 rel32_targets = ["_memset=0x0068A440"]
 dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040EDC0"
-symbol_base = "?consume_reset@ProfileMenuControllerRuntime@th105@@QAEEXZ"
+symbol_base = "?consume_submit_request@ProfileMenuControllerRuntime@th105@@QAEEXZ"
 
 [units.gpt-web-create-default-profile-for-list]
 kind = "probe"
@@ -16616,7 +16616,7 @@ notes = "Two exact ProfileEditor168 leaves on the exact-backed 0x168 layout: rea
 address = "0x0044C0E0"
 symbol_base = "?read_profile_name@ProfileEditor168@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
-  "?take_primary_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
+  "?read_edit_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
 ]
 dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
@@ -29886,20 +29886,20 @@ rel32_targets = ["?dispatch_application_window_message@th105@@YGJPAUApplicationS
 [[units.exact-first-application-window-messages.functions]]
 address = "0x0040E8B0"
 symbol_base = "?commit_profile_ime_composition@th105@@YAXXZ"
-rel32_targets = ["_ImmGetCompositionStringA@16=0x0066B830", "_strcpy_s=0x0068AD95", "_strncpy_s=0x0068B2A8", "_memset=0x0068A440", "@__security_check_cookie@4=0x00689D25", "?refresh_profile_ime_composition@th105@@YAJXZ=0x0040E840", "?commit_profile_ime_composition@th105@@YAXXZ=0x0040E8B0", "?insert_profile_input_character@th105@@YGXD@Z=0x0040EA30", "?move_profile_input_cursor@th105@@YGXH@Z=0x0040EBC0", "?delete_profile_input_character@th105@@YAXXZ=0x0040EC60", "?request_profile_input_reset@th105@@YAXXZ=0x0040ED90"]
+rel32_targets = ["_ImmGetCompositionStringA@16=0x0066B830", "_strcpy_s=0x0068AD95", "_strncpy_s=0x0068B2A8", "_memset=0x0068A440", "@__security_check_cookie@4=0x00689D25", "?refresh_profile_ime_composition@th105@@YAJXZ=0x0040E840", "?commit_profile_ime_composition@th105@@YAXXZ=0x0040E8B0", "?insert_profile_input_character@th105@@YGXD@Z=0x0040EA30", "?move_profile_input_cursor@th105@@YGXH@Z=0x0040EBC0", "?delete_profile_input_character@th105@@YAXXZ=0x0040EC60", "?request_profile_text_submit@th105@@YAXXZ=0x0040ED90"]
 dir32_targets = ["_g_profile_menu_controller=profile_ime_runtime_address"]
 
 [[units.exact-first-application-window-messages.functions]]
 address = "0x0040EBC0"
 symbol_base = "?move_profile_input_cursor@th105@@YGXH@Z"
-rel32_targets = ["_ImmGetCompositionStringA@16=0x0066B830", "_strcpy_s=0x0068AD95", "_strncpy_s=0x0068B2A8", "_memset=0x0068A440", "@__security_check_cookie@4=0x00689D25", "?refresh_profile_ime_composition@th105@@YAJXZ=0x0040E840", "?commit_profile_ime_composition@th105@@YAXXZ=0x0040E8B0", "?insert_profile_input_character@th105@@YGXD@Z=0x0040EA30", "?move_profile_input_cursor@th105@@YGXH@Z=0x0040EBC0", "?delete_profile_input_character@th105@@YAXXZ=0x0040EC60", "?request_profile_input_reset@th105@@YAXXZ=0x0040ED90"]
+rel32_targets = ["_ImmGetCompositionStringA@16=0x0066B830", "_strcpy_s=0x0068AD95", "_strncpy_s=0x0068B2A8", "_memset=0x0068A440", "@__security_check_cookie@4=0x00689D25", "?refresh_profile_ime_composition@th105@@YAJXZ=0x0040E840", "?commit_profile_ime_composition@th105@@YAXXZ=0x0040E8B0", "?insert_profile_input_character@th105@@YGXD@Z=0x0040EA30", "?move_profile_input_cursor@th105@@YGXH@Z=0x0040EBC0", "?delete_profile_input_character@th105@@YAXXZ=0x0040EC60", "?request_profile_text_submit@th105@@YAXXZ=0x0040ED90"]
 dir32_targets = ["_g_profile_menu_controller=profile_ime_runtime_address"]
 
 [[units.exact-first-application-window-messages.functions]]
 address = "0x0040EDE0"
 symbol_base = "?process_ime_window_message@th105@@YG_NPAUHWND__@@IIJ@Z"
 switch_payload = { size = 715, sha256 = "218986b214b9d0bdf660caef4ac455e3004e2cce3970162f1f072f74ea579e30", table_offset = 0x268, table_entries = 4, map_offset = 0x278, map_size = 20, load_offset = 0x6e, jump_offset = 0x75, alignment_hex = "", additional_tables = [{ table_offset = 0x28c, table_entries = 6, map_offset = 0x2a4, map_size = 39, load_offset = 0xd3, jump_offset = 0xda, alignment_hex = "" }] }
-rel32_targets = ["_ImmGetCompositionStringA@16=0x0066B830", "_strcpy_s=0x0068AD95", "_strncpy_s=0x0068B2A8", "_memset=0x0068A440", "@__security_check_cookie@4=0x00689D25", "?refresh_profile_ime_composition@th105@@YAJXZ=0x0040E840", "?commit_profile_ime_composition@th105@@YAXXZ=0x0040E8B0", "?insert_profile_input_character@th105@@YGXD@Z=0x0040EA30", "?move_profile_input_cursor@th105@@YGXH@Z=0x0040EBC0", "?delete_profile_input_character@th105@@YAXXZ=0x0040EC60", "?request_profile_input_reset@th105@@YAXXZ=0x0040ED90"]
+rel32_targets = ["_ImmGetCompositionStringA@16=0x0066B830", "_strcpy_s=0x0068AD95", "_strncpy_s=0x0068B2A8", "_memset=0x0068A440", "@__security_check_cookie@4=0x00689D25", "?refresh_profile_ime_composition@th105@@YAJXZ=0x0040E840", "?commit_profile_ime_composition@th105@@YAXXZ=0x0040E8B0", "?insert_profile_input_character@th105@@YGXD@Z=0x0040EA30", "?move_profile_input_cursor@th105@@YGXH@Z=0x0040EBC0", "?delete_profile_input_character@th105@@YAXXZ=0x0040EC60", "?request_profile_text_submit@th105@@YAXXZ=0x0040ED90"]
 dir32_targets = ["_g_profile_menu_controller=profile_ime_runtime_address"]
 
 [units.exact-first-dds-texture-loading]
@@ -33285,10 +33285,10 @@ notes = "Exact 333-byte ProfileEditor selection update. DesignTextureHandle rele
 address = "0x00427C60"
 symbol_base = "?update_selection@ProfileEditor168@th105@@QAECXZ"
 rel32_targets = [
-  "?consume_reset@ProfileMenuControllerRuntime@th105@@QAEEXZ=0x0040EDC0",
-  "?set_mode@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
-  "?take_primary_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
-  "?take_secondary_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB70",
+  "?consume_submit_request@ProfileMenuControllerRuntime@th105@@QAEEXZ=0x0040EDC0",
+  "?set_editing@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
+  "?read_edit_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
+  "?take_composition_update@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB70",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
@@ -33309,7 +33309,7 @@ rel32_targets = [
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
-  "?set_mode@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
+  "?set_editing@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
 ]
 
 [units.exact-first-profile-menu-state-one]

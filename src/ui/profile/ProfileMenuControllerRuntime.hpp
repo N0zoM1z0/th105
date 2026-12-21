@@ -1,5 +1,7 @@
 #pragma once
 
+#include <stddef.h>
+
 namespace th105 {
 
 typedef void *HWND;
@@ -13,22 +15,22 @@ extern "C" LONG __stdcall ImmGetCompositionStringA(
 struct ProfileMenuControllerRuntime {
     HIMC ime_context;
     unsigned unknown_004;
-    char primary[0x400];
-    char work[0x400];
-    char composition[0x100];
-    signed char attributes[0x100];
-    int max_length;
-    unsigned char reset;
-    unsigned char primary_pending;
-    unsigned char secondary_pending;
-    unsigned char mode_a0f;
-    int cursor_a10;
+    char edit_text[0x400];
+    char unrecovered_408[0x400];
+    char composition_text[0x100];
+    signed char composition_attributes[0x100];
+    int max_text_bytes;
+    unsigned char submit_requested;
+    unsigned char edit_pending;
+    unsigned char composition_pending;
+    unsigned char editing;
+    int cursor_byte;
 
-    void set_mode(unsigned char mode);
-    char *take_primary_text();
-    char *take_secondary_text();
-    void select_profile(const char *text);
-    unsigned char consume_reset();
+    void set_editing(unsigned char enabled);
+    char *read_edit_text();
+    char *take_composition_update();
+    void set_edit_text(const char *text);
+    unsigned char consume_submit_request();
 };
 
 extern "C" ProfileMenuControllerRuntime g_profile_menu_controller;

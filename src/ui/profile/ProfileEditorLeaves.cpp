@@ -10,7 +10,7 @@ namespace th105 {
 
 void ProfileEditor168::read_profile_name(std::string *output)
 {
-    char *text = g_profile_menu_controller.take_primary_text();
+    char *text = g_profile_menu_controller.read_edit_text();
     output->assign(text, std::strlen(text));
 }
 

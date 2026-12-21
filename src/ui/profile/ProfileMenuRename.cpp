@@ -25,8 +25,8 @@ bool CProfileMenu::update_rename()
         guides[4].visible = true;
         switch (select_profile(&string_518, &string_534)) {
         case 1:
-            g_profile_menu_controller.set_mode(1);
-            g_profile_menu_controller.select_profile(string_534.c_str());
+            g_profile_menu_controller.set_editing(1);
+            g_profile_menu_controller.set_edit_text(string_534.c_str());
             label->enabled = true;
             substate = 4;
             return true;

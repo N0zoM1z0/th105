@@ -6661,3 +6661,31 @@ faulted at `0x0040107D`, the same null-swap-chain load that faulted in
 the earlier rebuilt run. Recovery timing varied across runs of the
 failed request; successful fullscreen Reset still needs a compatible
 display mode. See `build/semantic/window-dispatch-*`.
+
+### The profile editor separates edit text, IME composition, and submission
+
+The profile controller keeps the name being edited separate from
+uncommitted composition text and its attributes. Its cursor counts
+bytes, and the target's Shift-JIS lead-byte check makes cursor moves
+and deletion step over two-byte characters. The editor's 60-tick
+caret clock is separate from the text cursor. The unobserved region
+at +0x408 remains opaque.
+
+`read_edit_text` (`0x0040EB60`) returns the edit buffer and clears its
+pending flag regardless of whether it was set. In contrast,
+`take_composition_update` (`0x0040EB70`) returns null without a pending
+composition update. Enter only queues submission at `0x0040ED90`
+when neither update is pending. The editor consumes the request,
+leaves editing mode, and returns the result that Create and Rename
+use to read the name. Escape clears editing mode instead. The
+Win32 IME handler keeps its original suppression mask for the
+default composition, candidate and guideline UI.
+
+Eight units passed all 24 comparisons, including both IME switch
+tables, controller helpers, and editor rendering. The scoped
+native link had no unmatched bodies across 6,796 functions.
+In Wine, both the original and rebuilt editors accepted the same
+ASCII name after Left, insertion, Backspace, and Enter, and saved
+byte-identical profile files. This tested the text edit and submit
+path, not Japanese composition. See
+`build/semantic/profile-ime-edit-*`.

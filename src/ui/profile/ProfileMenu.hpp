@@ -21,7 +21,7 @@ struct ProfileEditor168 {
     int width;
     int x_158;
     int y_15c;
-    int state_160;
+    int caret_blink_tick;
     int record_limit_164;
 
     ProfileEditor168();

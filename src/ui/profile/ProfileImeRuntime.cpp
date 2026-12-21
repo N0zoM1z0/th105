@@ -1,89 +1,93 @@
 #include "ProfileMenuControllerRuntime.cpp"
 namespace th105 {
+
+static const unsigned DefaultImeUiFlags = 0xc000000fu;
+
 void __cdecl commit_profile_ime_composition()
 {
     LONG length = ImmGetCompositionStringA(g_profile_menu_controller.ime_context,
-        0x800,g_profile_menu_controller.composition,0xff);
-    g_profile_menu_controller.composition[length] = 0;
+        ImeResultString,g_profile_menu_controller.composition_text,0xff);
+    g_profile_menu_controller.composition_text[length] = 0;
     char suffix[1024];
-    strcpy_s(suffix,sizeof(suffix),&g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10]);
+    strcpy_s(suffix,sizeof(suffix),&g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte]);
     unsigned count;
-    if ((int)(1024-g_profile_menu_controller.cursor_a10) < (int)strlen(g_profile_menu_controller.composition))
-        count = 1024-g_profile_menu_controller.cursor_a10;
-    else count = strlen(g_profile_menu_controller.composition);
-    strncpy_s(&g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10],
-        1024-g_profile_menu_controller.cursor_a10,g_profile_menu_controller.composition,count);
-    g_profile_menu_controller.cursor_a10 += length;
-    if ((int)(1024-g_profile_menu_controller.cursor_a10) < (int)strlen(suffix))
-        count = 1024-g_profile_menu_controller.cursor_a10;
+    if ((int)(1024-g_profile_menu_controller.cursor_byte) < (int)strlen(g_profile_menu_controller.composition_text))
+        count = 1024-g_profile_menu_controller.cursor_byte;
+    else count = strlen(g_profile_menu_controller.composition_text);
+    strncpy_s(&g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte],
+        1024-g_profile_menu_controller.cursor_byte,g_profile_menu_controller.composition_text,count);
+    g_profile_menu_controller.cursor_byte += length;
+    if ((int)(1024-g_profile_menu_controller.cursor_byte) < (int)strlen(suffix))
+        count = 1024-g_profile_menu_controller.cursor_byte;
     else count = strlen(suffix);
-    strncpy_s(&g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10],
-        1024-g_profile_menu_controller.cursor_a10,suffix,count);
-    if (g_profile_menu_controller.cursor_a10 > g_profile_menu_controller.max_length)
-        g_profile_menu_controller.cursor_a10 -= length;
-    char *const last = &g_profile_menu_controller.primary[g_profile_menu_controller.max_length-1];
+    strncpy_s(&g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte],
+        1024-g_profile_menu_controller.cursor_byte,suffix,count);
+    if (g_profile_menu_controller.cursor_byte > g_profile_menu_controller.max_text_bytes)
+        g_profile_menu_controller.cursor_byte -= length;
+    char *const last = &g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes-1];
     if (!profile_non_lead(*last)) {
         *last = 0;
-        g_profile_menu_controller.primary[g_profile_menu_controller.max_length] = 0;
+        g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes] = 0;
     } else last[1] = 0;
-    memset(g_profile_menu_controller.composition,0,sizeof(g_profile_menu_controller.composition));
-    g_profile_menu_controller.primary_pending = 1;
+    memset(g_profile_menu_controller.composition_text,0,sizeof(g_profile_menu_controller.composition_text));
+    g_profile_menu_controller.edit_pending = 1;
 }
 static void __stdcall move_profile_input_cursor(int direction)
 {
     if (direction < 0) {
-        if (g_profile_menu_controller.cursor_a10 < 2) g_profile_menu_controller.cursor_a10 = 0;
-        else if (!profile_non_lead(g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10-2]))
-            g_profile_menu_controller.cursor_a10 -= 2;
-        else --g_profile_menu_controller.cursor_a10;
-    } else if (direction > 0 && g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10]) {
-        if (g_profile_menu_controller.cursor_a10 >= 1022) g_profile_menu_controller.cursor_a10 = 1023;
-        if (!profile_non_lead(g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10]))
-            g_profile_menu_controller.cursor_a10 += 2;
-        else ++g_profile_menu_controller.cursor_a10;
-        if (g_profile_menu_controller.cursor_a10 > g_profile_menu_controller.max_length)
-            g_profile_menu_controller.cursor_a10 = g_profile_menu_controller.max_length;
+        if (g_profile_menu_controller.cursor_byte < 2) g_profile_menu_controller.cursor_byte = 0;
+        else if (!profile_non_lead(g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte-2]))
+            g_profile_menu_controller.cursor_byte -= 2;
+        else --g_profile_menu_controller.cursor_byte;
+    } else if (direction > 0 && g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte]) {
+        if (g_profile_menu_controller.cursor_byte >= 1022) g_profile_menu_controller.cursor_byte = 1023;
+        if (!profile_non_lead(g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte]))
+            g_profile_menu_controller.cursor_byte += 2;
+        else ++g_profile_menu_controller.cursor_byte;
+        if (g_profile_menu_controller.cursor_byte > g_profile_menu_controller.max_text_bytes)
+            g_profile_menu_controller.cursor_byte = g_profile_menu_controller.max_text_bytes;
     }
 }
 static bool __stdcall process_ime_window_message(
     ::HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    if (!g_profile_menu_controller.mode_a0f) return false;
+    if (!g_profile_menu_controller.editing) return false;
     switch(message) {
-    case 0x10d: case 0x10f:
-        if (lparam & 8) refresh_profile_ime_composition();
+    case WM_IME_STARTCOMPOSITION:
+    case WM_IME_COMPOSITION:
+        if (lparam & ImeCompositionString) refresh_profile_ime_composition();
         return true;
-    case 0x102:
+    case WM_CHAR:
         switch(wparam) {
-        case 8: case 9: return true;
-        case 27: g_profile_menu_controller.mode_a0f = 0; return true;
-        case 13: request_profile_input_reset(); break;
+        case '\b': case '\t': return true;
+        case '\x1b': g_profile_menu_controller.editing = 0; return true;
+        case '\r': request_profile_text_submit(); break;
         default: insert_profile_input_character(static_cast<char>(wparam)); break;
         }
         break;
-    case 0x100:
+    case WM_KEYDOWN:
         switch(wparam) {
-        case 13: request_profile_input_reset(); return true;
-        case 37: move_profile_input_cursor(-1); return true;
-        case 39: move_profile_input_cursor(1); return true;
-        case 8:
-            if (g_profile_menu_controller.cursor_a10 > 0) {
+        case VK_RETURN: request_profile_text_submit(); return true;
+        case VK_LEFT: move_profile_input_cursor(-1); return true;
+        case VK_RIGHT: move_profile_input_cursor(1); return true;
+        case VK_BACK:
+            if (g_profile_menu_controller.cursor_byte > 0) {
                 move_profile_input_cursor(-1);
                 delete_profile_input_character();
             }
             return true;
-        case 46: delete_profile_input_character(); return true;
+        case VK_DELETE: delete_profile_input_character(); return true;
         default:
             unsigned short output[10];
             memset(output,0,sizeof(output));
             if (ToAscii(wparam,lparam >> 16,0,output,1) > 0) return false;
             return true;
         }
-    case 0x10e: commit_profile_ime_composition(); return true;
-    case 0x281:
-        DefWindowProcA(window,0x281,wparam,lparam & 0x3ffffff0);
+    case WM_IME_ENDCOMPOSITION: commit_profile_ime_composition(); return true;
+    case WM_IME_SETCONTEXT:
+        DefWindowProcA(window, WM_IME_SETCONTEXT, wparam, lparam & ~DefaultImeUiFlags);
         return true;
-    case 0x282:
+    case WM_IME_NOTIFY:
         switch (wparam) {
         case 1: case 2: case 3: case 4: case 5: return true;
         }
