@@ -93,19 +93,19 @@ void Yukari::update_control_mode()
     case 10:
     case 11:
         if (control_phase >= 1) {
-            --word_7c0;
-            if (word_7c0 <= 0 &&
+            --story_ambush_recast_ticks;
+            if (story_ambush_recast_ticks <= 0 &&
                 (current_action == 700 || current_action == 705 || current_action == 706 ||
                  (current_action >= 701 && current_action <= 703 && sequence_index > 0) ||
                  current_action == 704)) {
                 face_opponent_and_flip_horizontal_velocity();
-                set_action(730);
+                set_action(CAST_STORY_AMBUSH);
                 return;
             }
         }
-        if (word_7be > 0) {
+        if (story_ambush_ticks > 0) {
             if (attack_state.owner_fighter->attack_state.health <= 0)
-                word_7be = 0;
+                story_ambush_ticks = 0;
             int period;
             switch (g_battle_difficulty) {
             case 3: period = 6; break;
@@ -113,12 +113,12 @@ void Yukari::update_control_mode()
             case 1: period = 9; break;
             case 0: period = 10; break;
             }
-            if (word_7be % period == 0) {
+            if (story_ambush_ticks % period == 0) {
                 params[0] = 0.0f;
                 params[1] = 0.0f;
                 params[2] = 0.0f;
                 spawn_owned_object_via_manager(
-                    920,
+                    STORY_AMBUSH_GAP,
                     static_cast<float>(position_x + (100.0 - static_cast<float>(R(300))) * static_cast<float>(facing)),
                     static_cast<float>((position_y + 300.0) - static_cast<float>(R(400))),
                     static_cast<unsigned char>(facing),
@@ -126,7 +126,7 @@ void Yukari::update_control_mode()
                     reinterpret_cast<const unsigned *>(params),
                     3);
             }
-            --word_7be;
+            --story_ambush_ticks;
         }
         if (control_phase == 0 && READY) {
             set_action(770);
@@ -238,18 +238,18 @@ void Yukari::update_control_mode()
     case 14:
     case 15:
         if (attack_state.health <= attack_state.max_health * static_cast<double>(0.33f)) {
-            if (word_7c2 <= 0) {
+            if (story_crossfire_cooldown <= 0) {
                 switch (g_battle_difficulty) {
-                case 3: word_7c2 = 60; break;
-                case 2: word_7c2 = 65; break;
+                case 3: story_crossfire_cooldown = 60; break;
+                case 2: story_crossfire_cooldown = 65; break;
                 case 1:
-                case 0: word_7c2 = 70; break;
+                case 0: story_crossfire_cooldown = 70; break;
                 }
                 params[0] = 0.0f;
                 params[1] = 0.0f;
                 params[2] = 0.0f;
                 spawn_owned_object_via_manager(
-                    930,
+                    STORY_CROSSFIRE,
                     attack_state.opponent->position_x,
                     static_cast<float>(attack_state.opponent->position_y + 100.0),
                     static_cast<unsigned char>(facing),
@@ -257,18 +257,18 @@ void Yukari::update_control_mode()
                     reinterpret_cast<const unsigned *>(params),
                     3);
             }
-            --word_7c2;
+            --story_crossfire_cooldown;
         }
-        if (word_7c4 > 0) {
-            if (word_7c4 % 10 == 0) {
+        if (story_edge_barrage_ticks > 0) {
+            if (story_edge_barrage_ticks % 10 == 0) {
                 dispatch_character_wave_handle(22);
                 float burst[3];
                 burst[0] = 0.0f;
                 burst[1] = 40.0f;
                 burst[2] = 1.0f;
-                if (word_7c6 == 0) {
+                if (story_edge_barrage_row == 0) {
                     spawn_owned_object_via_manager(
-                        930,
+                        STORY_CROSSFIRE,
                         static_cast<float>((facing == -1) * 1280.0),
                         static_cast<float>(position_y + 100.0),
                         static_cast<unsigned char>(facing),
@@ -276,9 +276,9 @@ void Yukari::update_control_mode()
                         reinterpret_cast<const unsigned *>(burst),
                         3);
                 } else {
-                    double off = word_7c6 * 75.0;
+                    double off = story_edge_barrage_row * 75.0;
                     spawn_owned_object_via_manager(
-                        930,
+                        STORY_CROSSFIRE,
                         static_cast<float>((facing == -1) * 1280.0),
                         static_cast<float>(off + (position_y + 100.0)),
                         static_cast<unsigned char>(facing),
@@ -286,17 +286,17 @@ void Yukari::update_control_mode()
                         reinterpret_cast<const unsigned *>(burst),
                         3);
                     spawn_owned_object_via_manager(
-                        930,
+                        STORY_CROSSFIRE,
                         static_cast<float>((facing == -1) * 1280.0),
-                        static_cast<float>((position_y + 100.0) - word_7c6 * 75.0),
+                        static_cast<float>((position_y + 100.0) - story_edge_barrage_row * 75.0),
                         static_cast<unsigned char>(facing),
                         1,
                         reinterpret_cast<const unsigned *>(burst),
                         3);
                 }
-                ++word_7c6;
+                ++story_edge_barrage_row;
             }
-            --word_7c4;
+            --story_edge_barrage_ticks;
         }
         if (control_phase == 0 && READY) {
             set_action(770);
@@ -308,7 +308,7 @@ void Yukari::update_control_mode()
             if (attack_state.health <= attack_state.max_health * static_cast<double>(0.33f)) {
                 ++control_count;
                 control_phase = 2;
-                set_action(741);
+                set_action(CAST_STORY_EDGE_BARRAGE);
                 return;
             }
             if (control_count % 2 == 0) {
@@ -319,7 +319,7 @@ void Yukari::update_control_mode()
             }
             control_phase = 2;
             ++control_count;
-            set_action(741);
+            set_action(CAST_STORY_EDGE_BARRAGE);
             return;
         }
         if (control_phase == 2 && READY) {
@@ -386,8 +386,8 @@ void Yukari::update_control_mode()
     case 17:
     case 18:
     case 19:
-        if (current_action == 750 && sequence_index == 2) {
-            if (word_7c8 % 300 == 0) {
+        if (current_action == STORY_FINALE && sequence_index == 2) {
+            if (finale_ring_tick % 300 == 0) {
                 float count;
                 switch (g_battle_difficulty) {
                 case 3: count = 10.0f; break;
@@ -401,7 +401,7 @@ void Yukari::update_control_mode()
                     params[1] = static_cast<float>(360.0 / count);
                     params[2] = 1.0f;
                     spawn_owned_object_via_manager(
-                        940,
+                        STORY_FINALE_RING,
                         position_x,
                         static_cast<float>(position_y + 100.0),
                         static_cast<unsigned char>(facing),
@@ -411,7 +411,7 @@ void Yukari::update_control_mode()
                 }
                 params[2] = 5.0f;
                 spawn_owned_object_via_manager(
-                    940,
+                    STORY_FINALE_RING,
                     position_x,
                     static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing),
@@ -420,7 +420,7 @@ void Yukari::update_control_mode()
                     3);
                 dispatch_character_wave_handle(53);
             }
-            ++word_7c8;
+            ++finale_ring_tick;
         }
         if (control_phase == 0 && READY) {
             set_action(771);

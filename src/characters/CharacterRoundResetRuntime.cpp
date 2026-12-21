@@ -193,14 +193,14 @@ void Yukari::initialize_battle_state()
         paired_orb_y[orb] = 0.0f;
     }
     paired_orb_count = 0;
-    word_7be = 0;
-    word_7c0 = 0;
-    word_7c6 = 0;
-    word_7c2 = 0;
-    word_7c4 = 0;
-    word_7c8 = 0;
-    word_7a4 = 0;
+    story_ambush_ticks = 0;
+    story_ambush_recast_ticks = 0;
+    story_edge_barrage_row = 0;
+    story_crossfire_cooldown = 0;
+    story_edge_barrage_ticks = 0;
+    finale_ring_tick = 0;
+    recovery_effect_spawned = 0;
     stored_shot_count = 0;
-    byte_7a8 = 0;
-    byte_7a9 = 0;
+    unknown_7a8 = 0;
+    unknown_7a9 = 0;
 }

@@ -52,8 +52,12 @@ typed X/Y reads in the object root. See
 [shot credits and orb positions](SEMANTIC_HISTORY.md#yukaris-stockpile-and-paired-orbs-are-separate-skills)
 and `build/semantic/yukari-gap-*`.
 
-Next, trace Yukari's story timers in `YukariControlMode.cpp` and the
-fighter actions that start them. Use
+Yukari's story controller now names the ambush, edge barrage and finale
+clocks alongside the recovery latch. See [story clocks](SEMANTIC_HISTORY.md#yukaris-story-controller-uses-independent-attack-clocks)
+and `build/semantic/yukari-story-*`.
+
+Next, trace Yuyuko's fighter-owned counters from round reset into
+the object and story consumers. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

@@ -84,7 +84,7 @@ __forceinline void Yukari::spawn_offset(int object, int xoff, double height, flo
 
 __forceinline void Yukari::ensure_recovery_object()
 {
-        if (!word_7a4) { word_7a4 = 1; spawn_owned_object_via_manager(999, position_x, position_y, facing, -1, 0, 0); }
+        if (!recovery_effect_spawned) { recovery_effect_spawned = 1; spawn_owned_object_via_manager(RECOVERY_EFFECT, position_x, position_y, facing, -1, 0, 0); }
     }
 
 __forceinline void Yukari::recovery_land(short action)
@@ -600,7 +600,7 @@ case 199:
     if(!frame_timer && !frame_index)packet981_pair();
     if(recover_action())return;
     if(!frame_timer && frame_index==10 && hand_count>0) {
-        if(fighter_category==2 && hand[0].record_id>=16 && hand[0].record_id<=19){color_alpha=0;position_x=640.0f;position_y=200.0f;set_action(750);facing=1;return;}
+        if(fighter_category==2 && hand[0].record_id>=16 && hand[0].record_id<=19){color_alpha=0;position_x=640.0f;position_y=200.0f;set_action(STORY_FINALE);facing=1;return;}
         packet981(3.0f);
     }
     if(!frame_timer && frame_index==23)ground_face();return;
@@ -1010,24 +1010,24 @@ case 721:
     if(sequence_index==1){if(!frame_timer && !frame_index){velocity_y=0.0f;float choice=static_cast<float>(static_cast<unsigned>(selector_random_roll(3)));if(choice==0.0f)position_y=0.0f;if(choice==1.0f)position_y=200.0f;if(choice==2.0f)position_y=400.0f;packet910(6.0f);}
         if(!frame_index){if(frame_timer<10)velocity_x=7.0f;if(frame_timer==10)launch910(10.0f,7.0f);}if(frame_index==1)interval_clear();}
     if(sequence_index==2)falling826();return;
-case 730:
+case CAST_STORY_AMBUSH:
     velocity_x=static_cast<float>(velocity_x*static_cast<double>(0.98f));velocity_y=static_cast<float>(static_cast<double>(0.98f)*velocity_y);
     if(sequence_index==1 && sequence_time>=120){next_sequence_block();return;}
-    if(advance_frame_and_dispatch()){set_action(704);word_7c0=static_cast<short>(static_cast<unsigned>(selector_random_roll(60))+120);return;}
-    if(entry(1)){switch(g_battle_difficulty){case 3:word_7be=270;break;case 2:word_7be=240;break;case 1:word_7be=210;break;case 0:word_7be=180;break;}}
-    if(entry(3)){double y=position_y;if(stage_surface_height_at_x(this)>=y){zero_velocity_acceleration();set_action(700);word_7c0=static_cast<short>(static_cast<unsigned>(selector_random_roll(60))+120);}}return;
+    if(advance_frame_and_dispatch()){set_action(704);story_ambush_recast_ticks=static_cast<short>(static_cast<unsigned>(selector_random_roll(60))+120);return;}
+    if(entry(1)){switch(g_battle_difficulty){case 3:story_ambush_ticks=270;break;case 2:story_ambush_ticks=240;break;case 1:story_ambush_ticks=210;break;case 0:story_ambush_ticks=180;break;}}
+    if(entry(3)){double y=position_y;if(stage_surface_height_at_x(this)>=y){zero_velocity_acceleration();set_action(700);story_ambush_recast_ticks=static_cast<short>(static_cast<unsigned>(selector_random_roll(60))+120);}}return;
 case 740:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(700);if(entry(1)){set_action(0);return;}
     if(work_short_0==1){if(work_short_1%5==0){int limit;switch(g_battle_difficulty){case 3:limit=5;break;case 2:limit=4;break;case 1:case 0:limit=3;break;}
         // Native invalid-difficulty path reads an uninitialized local (588718).
         if(work_short_2<static_cast<short>(limit)){dispatch_character_wave_handle(21);float p[3]={0.0f,0.0f,0.0f};
-            if(!work_short_2)spawn_owned_object_via_manager(930,attack_state.opponent->position_x,static_cast<float>(attack_state.opponent->position_y+100.0),facing,1,reinterpret_cast<const unsigned *>(p),3);
-            else{float x=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(640)))+attack_state.opponent->position_x);if(x>1200.0f)x=1200.0f;else if(x<80.0f)x=80.0f;float y=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(480)))-140.0);if(y<-50.0f)y=-50.0f;else if(y>680.0f)y=680.0f;spawn_owned_object_via_manager(930,x,y,facing,1,reinterpret_cast<const unsigned *>(p),3);}}++work_short_2;}++work_short_1;}
+            if(!work_short_2)spawn_owned_object_via_manager(STORY_CROSSFIRE,attack_state.opponent->position_x,static_cast<float>(attack_state.opponent->position_y+100.0),facing,1,reinterpret_cast<const unsigned *>(p),3);
+            else{float x=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(640)))+attack_state.opponent->position_x);if(x>1200.0f)x=1200.0f;else if(x<80.0f)x=80.0f;float y=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(480)))-140.0);if(y<-50.0f)y=-50.0f;else if(y>680.0f)y=680.0f;spawn_owned_object_via_manager(STORY_CROSSFIRE,x,y,facing,1,reinterpret_cast<const unsigned *>(p),3);}}++work_short_2;}++work_short_1;}
     if(!sequence_index && !frame_timer && frame_index==5)work_short_0=1;return;
-case 741:
+case CAST_STORY_EDGE_BARRAGE:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(700);if(entry(1)){set_action(0);return;}
-    if(!sequence_index && !frame_timer && frame_index==6){switch(g_battle_difficulty){case 3:word_7c4=150;break;case 2:word_7c4=115;break;case 1:word_7c4=80;break;case 0:word_7c4=45;break;}word_7c6=0;}return;
-case 750:
+    if(!sequence_index && !frame_timer && frame_index==6){switch(g_battle_difficulty){case 3:story_edge_barrage_ticks=150;break;case 2:story_edge_barrage_ticks=115;break;case 1:story_edge_barrage_ticks=80;break;case 0:story_edge_barrage_ticks=45;break;}story_edge_barrage_row=0;}return;
+case STORY_FINALE:
     position_x=640.0f;position_y=200.0f;
     if(!work_short_0){if(!sequence_index)select_sequence(1);if(++work_short_1==60)finish_story_state();if(work_short_1>=60){unsigned char alpha=color_alpha;if(alpha<=250)color_alpha=static_cast<unsigned char>(alpha+5);else{color_alpha=255;work_short_0=1;work_short_1=0;}}}
     if(work_short_0==1)++work_short_1;if(advance_frame_and_dispatch())set_action(0);
@@ -1035,7 +1035,7 @@ case 750:
 case 770:
     if(advance_frame_and_dispatch())set_action(700);if(!sequence_index && !frame_timer && frame_index==4)finish_story_state();return;
 case 771:
-    if(color_alpha>=5){color_alpha=static_cast<unsigned char>(color_alpha-5);if(advance_frame_and_dispatch())set_action(700);}else{color_alpha=0;position_x=640.0f;position_y=200.0f;facing=1;set_action(750);}return;
+    if(color_alpha>=5){color_alpha=static_cast<unsigned char>(color_alpha-5);if(advance_frame_and_dispatch())set_action(700);}else{color_alpha=0;position_x=640.0f;position_y=200.0f;facing=1;set_action(STORY_FINALE);}return;
 case 794:
     if(advance_frame_and_dispatch())set_action(700);
     if(!sequence_index){if(!frame_timer && frame_index==4){float p[3]={0.0f,0.0f,1.0f};spawn_owned_object_via_manager(899,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);p[1]=0.5f;p[2]=4.0f;spawn_owned_object_via_manager(899,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);p[2]=4.0f;p[1]=0.25f;spawn_owned_object_via_manager(899,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);dispatch_character_wave_handle(1);}if(!frame_timer && frame_index==6){float p[3]={0.0f,0.0f,5.0f};spawn_owned_object_via_manager(899,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);dispatch_character_wave_handle(5);}}return;

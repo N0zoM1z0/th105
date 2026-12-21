@@ -6108,3 +6108,23 @@ Six units matched all 19 functions, including the complete fighter and
 object envelopes. A native relink of the six changed TUs found no
 unmatched bodies against the prior scoped link. See
 `build/semantic/yukari-gap-*`.
+
+### Yukari's story controller uses independent attack clocks
+
+For cards 8–11, action 730 sets the ambush window. The controller
+spawns gap object 920 on the difficulty-dependent period inside that
+window. A separate signed countdown determines when the controller
+can cast action 730 again. When a defeat clears the active window,
+the original modulo test and final decrement still run that tick.
+
+For cards 12–15, a low-health cooldown gates object 930 at the
+opponent's position. Action 741 instead starts an edge barrage:
+the first row is centered and later rows are mirrored in Y, 75 pixels
+farther apart on each emission. The finale uses a different counter
+to emit object 940 every 300 ticks during its active sequence.
+
+The recovery-effect latch is independent of those timers. Both
+remaining bytes at +0x7A8 and +0x7A9 stay unknown: the observed
+writes clear them, but do not show a use. Seven affected units
+replayed all 20 functions, including the controller and full action
+envelopes. See `build/semantic/yukari-story-*`.

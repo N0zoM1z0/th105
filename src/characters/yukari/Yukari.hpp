@@ -36,20 +36,32 @@ public:
         RELEASED_SHOT_FADE = 8
     };
 
-    short word_7a4;
+    enum StoryAction {
+        CAST_STORY_AMBUSH = 730,
+        CAST_STORY_EDGE_BARRAGE = 741,
+        STORY_FINALE = 750
+    };
+    enum StoryObjectAction {
+        STORY_AMBUSH_GAP = 920,
+        STORY_CROSSFIRE = 930,
+        STORY_FINALE_RING = 940,
+        RECOVERY_EFFECT = 999
+    };
+
+    short recovery_effect_spawned;
     short stored_shot_count;
-    unsigned char byte_7a8;
-    unsigned char byte_7a9;
+    unsigned char unknown_7a8;
+    unsigned char unknown_7a9;
     unsigned char unknown_7aa[2];
     float paired_orb_x[2];
     float paired_orb_y[2];
     short paired_orb_count;
-    short word_7be;
-    short word_7c0;
-    short word_7c2;
-    short word_7c4;
-    short word_7c6;
-    short word_7c8;
+    short story_ambush_ticks;
+    short story_ambush_recast_ticks;
+    short story_crossfire_cooldown;
+    short story_edge_barrage_ticks;
+    short story_edge_barrage_row;
+    short finale_ring_tick;
     unsigned char unknown_7ca[2];
     __forceinline void aim800(float cap);
     __forceinline void air802(float speed, float first_x, float first_square, float second_x, float second_square);
@@ -106,4 +118,12 @@ typedef char YukariGapSkillOffsets[
     offsetof(Yukari, paired_orb_x) == 0x7ac &&
     offsetof(Yukari, paired_orb_y) == 0x7b4 &&
     offsetof(Yukari, paired_orb_count) == 0x7bc ? 1 : -1];
+typedef char YukariStoryOffsets[
+    offsetof(Yukari, recovery_effect_spawned) == 0x7a4 &&
+    offsetof(Yukari, story_ambush_ticks) == 0x7be &&
+    offsetof(Yukari, story_ambush_recast_ticks) == 0x7c0 &&
+    offsetof(Yukari, story_crossfire_cooldown) == 0x7c2 &&
+    offsetof(Yukari, story_edge_barrage_ticks) == 0x7c4 &&
+    offsetof(Yukari, story_edge_barrage_row) == 0x7c6 &&
+    offsetof(Yukari, finale_ring_tick) == 0x7c8 ? 1 : -1];
 typedef char YukariAllocationSize[sizeof(Yukari) == 0x7cc ? 1 : -1];

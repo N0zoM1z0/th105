@@ -521,7 +521,7 @@ void YukariObject::finalize_action() {
         }
         return;
     }
-    case 920:
+    case Yukari::STORY_AMBUSH_GAP:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
@@ -544,7 +544,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 2)
             work_float_0 = 0.4f;
         return;
-    case 930: {
+    case Yukari::STORY_CROSSFIRE: {
         float payload[3];
         rotation_z = spawn_params[0];
         SELECT();
@@ -555,7 +555,7 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            UNSPAWN(930, position_x, position_y, 1, 3);
+            UNSPAWN(Yukari::STORY_CROSSFIRE, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
             work_float_0 = 18;
@@ -570,11 +570,11 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            UNSPAWN(930, position_x, position_y, 1, 3);
+            UNSPAWN(Yukari::STORY_CROSSFIRE, position_x, position_y, 1, 3);
         }
         return;
     }
-    case 940:
+    case Yukari::STORY_FINALE_RING:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1) {
@@ -603,7 +603,7 @@ void YukariObject::finalize_action() {
         rotation_x = facing * -30.0;
         rotation_y = 65;
         return;
-    case 999:
+    case Yukari::RECOVERY_EFFECT:
         center_x = 60;
         screen_space = 0;
         center_y = 135;

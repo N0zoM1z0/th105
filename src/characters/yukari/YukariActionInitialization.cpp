@@ -113,9 +113,9 @@ void Yukari::finalize_action()
         for (int i = 0; i < 5; ++i) {
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
-        if (word_7a4 == 0) {
-            word_7a4 = 1;
-            spawn_owned_object_via_manager(999, position_x, position_y, static_cast<unsigned char>(facing), 1, 0, 0);
+        if (recovery_effect_spawned == 0) {
+            recovery_effect_spawned = 1;
+            spawn_owned_object_via_manager(RECOVERY_EFFECT, position_x, position_y, static_cast<unsigned char>(facing), 1, 0, 0);
         }
         emit_effect(58, position_x, 0, static_cast<unsigned char>(facing), -1);
         rotation_z = 0;
@@ -476,8 +476,8 @@ void Yukari::finalize_action()
 
     case 607:
     case 740:
-    case 741:
-    case 750:
+    case CAST_STORY_EDGE_BARRAGE:
+    case STORY_FINALE:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -531,7 +531,7 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 10;
         return;
 
-    case 730:
+    case CAST_STORY_AMBUSH:
         work_short_0 = 0;
         work_short_4 = 0;
         attack_state.collision_result = 0;
