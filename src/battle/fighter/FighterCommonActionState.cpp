@@ -995,7 +995,7 @@ LABEL_357:
           set_action(0);
         return;
 
-      case 691:
+      case FIGHTER_USE_WEATHER_CARD:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
           set_action(0);
@@ -1010,7 +1010,7 @@ LABEL_357:
           }
           else
           {
-            trigger_4b6 = 1;
+            weather_card_drain_active = 1;
           }
           dispatch_indexed_sequence_window(0, 1, 60);
         }
@@ -1025,7 +1025,7 @@ LABEL_357:
               static_cast<unsigned char>(facing),
               1);
         break;
-      case 692:
+      case FIGHTER_USE_GAUGE_CARD:
         resolve_stage_surface_landing_transition();
         if ( sequence_index == 1 )
         {
@@ -1045,7 +1045,7 @@ LABEL_357:
         if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
           dispatch_indexed_event_member(0x38u);
         break;
-      case 693:
+      case FIGHTER_USE_HEALING_CARD:
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1 && sequence_time >= 40) {
           next_sequence_block();
@@ -1055,11 +1055,11 @@ LABEL_357:
           set_action(0);
         if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
         {
-          gate_4b4 = 250;
+          healing_card_frames = 250;
           dispatch_indexed_event_member(0x38u);
         }
         break;
-      case 694:
+      case FIGHTER_USE_SPIRIT_REPAIR_CARD:
         resolve_stage_surface_landing_transition();
         if ( sequence_index != 1 )
           goto LABEL_522;

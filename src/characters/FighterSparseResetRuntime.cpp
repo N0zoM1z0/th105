@@ -45,7 +45,7 @@ void CharacterEx::initialize_battle_state()
     seal_aura_active = 0;
     opponent_in_spell = 0;
     flag_776 = 0;
-    trigger_4b6 = 0;
+    weather_card_drain_active = 0;
     seal_aura_period = 0;
     seal_aura_duration = 0;
     learned_skill_levels[0] = 0;

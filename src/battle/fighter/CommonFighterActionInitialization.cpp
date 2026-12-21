@@ -610,14 +610,14 @@ void CharacterEx::initialize_common_action_entry()
         return;
     }
 
-    case 691:
+    case FIGHTER_USE_WEATHER_CARD:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = 1;
         zero_velocity_acceleration();
         return;
 
-    case 692:
+    case FIGHTER_USE_GAUGE_CARD:
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         work_short_0 = 0;
         work_short_1 = 0;
@@ -626,7 +626,7 @@ void CharacterEx::initialize_common_action_entry()
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
 
-    case 693:
+    case FIGHTER_USE_HEALING_CARD:
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         work_short_0 = 0;
         work_short_1 = 0;
@@ -635,7 +635,7 @@ void CharacterEx::initialize_common_action_entry()
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
 
-    case 694:
+    case FIGHTER_USE_SPIRIT_REPAIR_CARD:
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         work_short_0 = 0;
         work_short_1 = 0;

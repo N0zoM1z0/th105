@@ -368,15 +368,15 @@ unsigned char Character::try_use_skill_or_system_card(
         }
     }
 
-    found = attack_state.action_tree->find(691)->second;
+    found = attack_state.action_tree->find(FIGHTER_USE_WEATHER_CARD)->second;
 
     if (window_value <= found->field_10 &&
-        (&hand[0])->record_id_00 == 0) {
+        (&hand[0])->record_id_00 == SYSTEM_CARD_WEATHER) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_action(691);
+            set_action(FIGHTER_USE_WEATHER_CARD);
             return 1;
         }
     }
@@ -405,35 +405,35 @@ unsigned char Character::try_use_skill_or_system_card(
         }
     }
 
-    if (window_value <= lookup_command_gate_value(692) &&
-        (&hand[0])->record_id_00 == 3) {
+    if (window_value <= lookup_command_gate_value(FIGHTER_USE_GAUGE_CARD) &&
+        (&hand[0])->record_id_00 == SYSTEM_CARD_GAUGE) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_action(692);
+            set_action(FIGHTER_USE_GAUGE_CARD);
             return 1;
         }
     }
 
-    if (window_value <= lookup_command_gate_value(693) &&
-        (&hand[0])->record_id_00 == 4) {
+    if (window_value <= lookup_command_gate_value(FIGHTER_USE_HEALING_CARD) &&
+        (&hand[0])->record_id_00 == SYSTEM_CARD_HEALING) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_action(693);
+            set_action(FIGHTER_USE_HEALING_CARD);
             return 1;
         }
     }
 
-    if (window_value <= lookup_command_gate_value(694) &&
-        (&hand[0])->record_id_00 == 5) {
+    if (window_value <= lookup_command_gate_value(FIGHTER_USE_SPIRIT_REPAIR_CARD) &&
+        (&hand[0])->record_id_00 == SYSTEM_CARD_SPIRIT_REPAIR) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
             reset_input_history(this);
-            set_action(694);
+            set_action(FIGHTER_USE_SPIRIT_REPAIR_CARD);
             return 1;
         }
     }

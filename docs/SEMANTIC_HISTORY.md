@@ -5213,3 +5213,24 @@ internal operands across the switch roots agreed. The original and native
 builds agreed on 18 gate decisions and reset/request call ordering, plus
 36 learning/effect cases. The gate probe stops at the action and history
 call boundaries.
+
+### System cards own separate weather, gauge, healing and spirit effects
+
+The common action update (`0x004740C0`) arms `Character+0x4B6` on action
+691's frame 20 if weather is active. The shared update (`0x00476D10`)
+subtracts three from the global timer while that byte equals one, then
+clears the fighter's flag when there is no weather or fewer than three
+units remain. With no active weather, the action instead sets the timer
+to 999 and tries to start the forecast. Action 692 adds 15 to the card
+gauge per frame in sequence 1; action 694 restores spirit and advances
+orb repair there. These are separate from the healing timer at `+0x4B4`.
+
+Action 693 sets that signed timer to 250 at sequence 1 entry. It heals four
+HP per active update, bounded by maximum HP. A hit reaction clears the timer
+inside the branch, so that frame still heals, can emit both effects, and
+ends with the timer at `-1`. A defeated fighter clears it before the branch.
+
+Nine units matched 17 functions, including the full common-initializer,
+common-update and weather switches. Both native links passed, and the
+relocatable image differs only in its COFF timestamp. Three original/native
+producer cases, seven shared-update cases and the 18 gate regressions agreed.

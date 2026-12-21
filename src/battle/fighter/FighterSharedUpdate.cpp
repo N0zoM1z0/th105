@@ -28,7 +28,7 @@ void CharacterEx::update_shared_state()
     if (current_health <= 0) {
         gate_4b0 = 0;
         weather_seal_time = 0;
-        gate_4b4 = 0;
+        healing_card_frames = 0;
     }
     if (peer->attack_state.health <= 0) {
         gate_4b0 = 0;
@@ -41,38 +41,39 @@ void CharacterEx::update_shared_state()
         publish_texture_state(0, 0);
     }
 
-    if (gate_4b4 > 0) {
+    if (healing_card_frames > 0) {
         if (is_in_hit_reaction(this))
-            gate_4b4 = 0;
+            healing_card_frames = 0;
 
+        // Even the frame that cancels the effect still heals and decrements.
         attack_state.health += 4;
         if (attack_state.health >= attack_state.max_health)
             attack_state.health = attack_state.max_health;
 
-        if (gate_4b4 % 15 == 0) {
+        if (healing_card_frames % 15 == 0) {
             emit_effect(
                 151, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
-        if (gate_4b4 % 10 == 0) {
+        if (healing_card_frames % 10 == 0) {
             const double y = position_y;
             if (stage_surface_height_at_x(this) >= y) {
                 emit_effect(
                     150, position_x, position_y, static_cast<unsigned char>(facing), -1);
             }
         }
-        --gate_4b4;
+        --healing_card_frames;
     }
 
-    if (trigger_4b6 == 1) {
+    if (weather_card_drain_active == 1) {
         if (g_weather != WEATHER_NONE) {
             if (g_weather_timer >= 3) {
                 g_weather_timer -= 3;
             } else {
                 g_weather_timer = 0;
-                trigger_4b6 = 0;
+                weather_card_drain_active = 0;
             }
         } else {
-            trigger_4b6 = 0;
+            weather_card_drain_active = 0;
         }
     }
 

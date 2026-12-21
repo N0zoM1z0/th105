@@ -139,7 +139,7 @@ void Character::initialize_battle_state()
     landing_slide = 0;
     air_action_count = 0;
     byte_480 = 0;
-    gate_4b4 = 0;
+    healing_card_frames = 0;
     card_gauge = 0;
     max_spirit = 1000;
     spirit = 1000;
