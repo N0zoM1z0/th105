@@ -67,16 +67,16 @@ bool CMenuBattle::update()
  case 30:
  case 40:
   switch(update_profile_message()) {
-  case 3:
+  case MESSAGE_FIRST_CHOICE:
    ++state_04;
    refresh_continue_network_state();
    show_profile_result(battle_save_success);
    return true;
-  case 4:
+  case MESSAGE_SECOND_CHOICE:
    if(state_04==30) reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending=1;
    else reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending=2;
-   // Both native result4 branches join the result2 state reset.
-  case 2:
+   // Declining requests the transition, then clears the prompt state.
+  case MESSAGE_CANCELLED:
    state_04=0;
    return true;
   }

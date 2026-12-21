@@ -7,8 +7,8 @@ namespace th105 {
 void CMenuConnect::update_join_clipboard()
 {
  switch(update_profile_message()) {
- case 2:case 4:state=0;break;
- case 3:
+ case MESSAGE_CANCELLED:case MESSAGE_SECOND_CHOICE:state=0;break;
+ case MESSAGE_FIRST_CHOICE:
   swprintf(endpoint_text,260,L"%S",host.c_str());
   substate=1;
   break;

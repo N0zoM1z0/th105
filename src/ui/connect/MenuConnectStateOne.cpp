@@ -24,17 +24,17 @@ bool CMenuConnect::update_host()
     case 1:
         guides[3].visible = true;
         switch (update_profile_message()) {
-        case 2:
+        case MESSAGE_CANCELLED:
             begin_port_edit();
             substate = 0;
             break;
-        case 3:
+        case MESSAGE_FIRST_CHOICE:
             allow_watchers = 1;
             substate = 2;
             show_profile_result(connect_waiting_message);
             start_hosting();
             break;
-        case 4:
+        case MESSAGE_SECOND_CHOICE:
             allow_watchers = 0;
             substate = 2;
             show_profile_result(connect_waiting_message);

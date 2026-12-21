@@ -31,11 +31,11 @@ bool CMenuContinue::update()
         break;
     case 1:
         switch (update_profile_message()) {
-        case 2:
-        case 4:
+        case MESSAGE_CANCELLED:
+        case MESSAGE_SECOND_CHOICE:
             state_04 = 10;
             break;
-        case 3:
+        case MESSAGE_FIRST_CHOICE:
             show_profile_result(continue_save_success);
             refresh_continue_network_state();
             state_04 = 2;
@@ -44,8 +44,8 @@ bool CMenuContinue::update()
         break;
     case 2:
         switch (update_profile_confirmation()) {
-        case 1:
-        case 2:
+        case MESSAGE_ACKNOWLEDGED:
+        case MESSAGE_CANCELLED:
             state_04 = 10;
             break;
         }
@@ -62,12 +62,12 @@ bool CMenuContinue::update()
     }
     case 11:
         switch (update_profile_message()) {
-        case 2:
-        case 4:
+        case MESSAGE_CANCELLED:
+        case MESSAGE_SECOND_CHOICE:
             set_session_setup_option(SESSION_REPLAY_NONE);
             install_menu_object(new CMenuEnd(owner));
             break;
-        case 3:
+        case MESSAGE_FIRST_CHOICE:
             --owner->remaining_continues;
             owner->continued = 1;
             state_04 = 12;
@@ -121,10 +121,10 @@ bool CMenuEnd::update()
         return true;
     case 2:
         switch (update_profile_message()) {
-        case 2:
-        case 4:
+        case MESSAGE_CANCELLED:
+        case MESSAGE_SECOND_CHOICE:
             goto complete;
-        case 3:
+        case MESSAGE_FIRST_CHOICE:
             show_profile_result(continue_save_success);
             refresh_continue_network_state();
             state_04 = 3;
@@ -134,8 +134,8 @@ bool CMenuEnd::update()
         }
     case 3:
         switch (update_profile_confirmation()) {
-        case 1:
-        case 2:
+        case MESSAGE_ACKNOWLEDGED:
+        case MESSAGE_CANCELLED:
             goto complete;
         default:
             break;

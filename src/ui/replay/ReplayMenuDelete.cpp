@@ -58,11 +58,11 @@ bool CMenuReplay::update_delete_state()
         return 1;
     case CONFIRM_DELETE:
         switch (update_profile_message()) {
-        case 2:
-        case 4:
+        case MESSAGE_CANCELLED:
+        case MESSAGE_SECOND_CHOICE:
             delete_phase = SELECT_FILE_TO_DELETE;
             return 1;
-        case 3: {
+        case MESSAGE_FIRST_CHOICE: {
             std::string *row = replay_list.row_at(file_cursor.selection);
             const char *name = row->c_str();
             const char *directory = replay_list.current_directory()->c_str();

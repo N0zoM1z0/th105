@@ -5458,3 +5458,23 @@ the start of an array.
 Six affected accepted units matched eight functions. The deleting wrapper
 and list sentinel matched separately, and both lifetime EH graphs matched
 202 code bytes and 152 metadata bytes. See `build/semantic/replay-menu-*.log`.
+
+### Shared message responses distinguish cancellation from the second choice
+
+The two-choice prompt (`Menu::update_profile_message`, `0x0043F6E0`)
+returns 0 while open, 2 when cancelled, and 3 or 4 when the first or second
+row is confirmed. The result notice (`0x0043F870`) returns 0 while open,
+1 on confirm, and 2 on cancel. The choice labels are deliberately positional:
+Network can assign the two rows to player/spectator, and the deck editor
+goes back to editing on cancel but exits on the second choice.
+
+The raw target's direct-call sites and the implemented consumers agree.
+`Menu::MessageResponse` now names the return codes without changing the
+two functions' integer return or their callers' dispatch order. Twelve
+affected units matched all 18 authored functions. Five cleanup graphs
+mapped exactly. Battle menu update's 49-byte remote code also matched;
+its target handler at `0x006BB9C6` uses the table for the other cleanup
+actions at `0x006BB9F0` and `0x006BB9FB`, not the two adjacent delete
+funclets. The probe's table and all EH relocations are unchanged from
+HEAD; the actual target table is not part of the probe's exact credit.
+See `build/semantic/menu-message-{exact,eh}.log`.

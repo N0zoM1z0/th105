@@ -21,11 +21,11 @@ bool CMenuConnect::update_join()
  case 2:
   guides[3].visible=true;
   switch(update_profile_message()) {
-  case 2:state=0;break;
-  case 3:
+  case MESSAGE_CANCELLED:state=0;break;
+  case MESSAGE_FIRST_CHOICE:
    substate=3;join_as_player=1;
    show_profile_result(connect_join_text_6c1d2c);start_joining();break;
-  case 4:
+  case MESSAGE_SECOND_CHOICE:
    substate=6;join_as_player=0;
    show_profile_result(connect_join_text_6c1d2c);start_joining();break;
   default:break;
@@ -58,9 +58,9 @@ bool CMenuConnect::update_join()
  case 5:
   guides[3].visible=true;
   switch(update_profile_message()) {
-  case 2:case 4:
+  case MESSAGE_CANCELLED:case MESSAGE_SECOND_CHOICE:
    state=0;clear_network_session();network=0;break;
-  case 3:
+  case MESSAGE_FIRST_CHOICE:
    substate=6;join_as_player=0;
    show_profile_result(connect_join_text_6c1d2c);start_joining();break;
   default:break;

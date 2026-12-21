@@ -38,9 +38,14 @@ The Replay menu's action and delete states are named, including the parent
 row stack used on directory ascent. See [the Replay evidence](SEMANTIC_HISTORY.md#replay-separates-the-action-menu-from-file-and-delete-navigation)
 and `build/semantic/replay-menu-*.log`.
 
-Next, trace the shared message box's response codes from
-`Menu::update_profile_message` (`0x0043F6E0`) through its callers; the
-header's old 1/2 choice description does not match that producer.
+The shared message-box response codes now distinguish cancel, acknowledge,
+and the two confirmed choices. See [the response evidence](SEMANTIC_HISTORY.md#shared-message-responses-distinguish-cancellation-from-the-second-choice)
+and `build/semantic/menu-message-{exact,eh}.log`. The Battle menu update's
+shared handler selects a different unwind table than the probe's; both
+the accepted callable/switch payload and the probe's emitted EH are unchanged.
+
+Next, trace the Battle pause-menu owner at +0x74 and the shared transition
+state at owner+0x84 before replacing the narrow casts in `BattleMenuUpdate.cpp`.
 More broadly, use `scripts/repo-python scripts/report-semantic-debt.py` to
 select a coherent family, then review weak names, old aliases and stale
 signatures against the source and target. The

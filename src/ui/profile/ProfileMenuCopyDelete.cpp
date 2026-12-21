@@ -36,11 +36,11 @@ bool CProfileMenu::update_copy()
     case 3:
         guides[3].visible = true;
         switch (update_profile_message()) {
-        case 2:
-        case 4:
+        case MESSAGE_CANCELLED:
+        case MESSAGE_SECOND_CHOICE:
             substate = 0;
             break;
-        case 3:
+        case MESSAGE_FIRST_CHOICE:
             substate = commit_copy() ? 1 : 2;
             break;
         default:
@@ -79,11 +79,11 @@ bool CProfileMenu::update_delete()
     case 3:
         guides[3].visible = true;
         switch (update_profile_message()) {
-        case 2:
-        case 4:
+        case MESSAGE_CANCELLED:
+        case MESSAGE_SECOND_CHOICE:
             substate = 0;
             break;
-        case 3:
+        case MESSAGE_FIRST_CHOICE:
             substate = commit_delete() ? 1 : 2;
             break;
         default:

@@ -14,15 +14,15 @@ int Menu::update_profile_confirmation()
     if (input->hold.buttons[0] == 1) {
         dispatch_indexed_event(0x28);
         th105::g_profile_message_main->enabled = false;
-        return 1;
+        return MESSAGE_ACKNOWLEDGED;
     }
     if (input->hold.buttons[1] == 1 ||
         is_menu_initial_press(1, false, false, false)) {
         dispatch_indexed_event(0x29);
         th105::g_profile_message_main->enabled = false;
-        return 2;
+        return MESSAGE_CANCELLED;
     }
-    return 0;
+    return MESSAGE_PENDING;
 }
 
 } // namespace th105

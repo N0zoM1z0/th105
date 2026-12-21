@@ -25,10 +25,10 @@ bool CProfileDeckEdit::update()
     if (save_prompt_open) {
         guides[2].visible = true;
         switch (update_profile_message()) {
-        case 2:
+        case MESSAGE_CANCELLED:
             save_prompt_open = 0;
             return true;
-        case 3:
+        case MESSAGE_FIRST_CHOICE:
             if (total != 20) {
                 show_profile_result("\x83\x66\x83\x62\x83\x4c\x82\xaa\x32\x30\x96\x87\x82\xc5\x82\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1");
                 result_open = 1;
@@ -38,7 +38,7 @@ bool CProfileDeckEdit::update()
             export_deck_counts(player_04->copy_deck(0, character_08));
             player_04->save_to_profile(0);
             return false;
-        case 4:
+        case MESSAGE_SECOND_CHOICE:
             return false;
         default:
             return true;

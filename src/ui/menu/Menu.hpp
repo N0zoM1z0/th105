@@ -25,8 +25,15 @@ protected:
     void render_profile_tiles();
     void render_profile_menu_footer();
     void show_profile_message(const char *message, bool alternate);
-    // The shared message box's choice (0 none yet, 1 or 2) and confirmation
-    // (0x0043F6E0, 0x0043F870); neither reads the menu.
+    enum MessageResponse {
+        MESSAGE_PENDING = 0,
+        MESSAGE_ACKNOWLEDGED = 1,
+        MESSAGE_CANCELLED = 2,
+        MESSAGE_FIRST_CHOICE = 3,
+        MESSAGE_SECOND_CHOICE = 4
+    };
+
+    // Two-choice prompt (0x0043F6E0) and result notice (0x0043F870).
     int update_profile_message();
     int update_profile_confirmation();
     // 0x0043F8D0: hide the message box.

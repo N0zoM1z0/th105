@@ -83,11 +83,11 @@ bool CProfileMenu::update_rename()
     case 3: {
         guides[3].visible = true;
         switch (update_profile_message()) {
-        case 2:
-        case 4:
+        case MESSAGE_CANCELLED:
+        case MESSAGE_SECOND_CHOICE:
             substate = 0;
             break;
-        case 3:
+        case MESSAGE_FIRST_CHOICE:
             goto commit_change;
         default:
             return true;
