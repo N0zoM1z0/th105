@@ -8006,3 +8006,35 @@ latching, contact gating and River Mist's sign and clamp. In Wine
 Practice, both idle fighters followed the same positions on all 178
 shared River Mist ticks as their gap widened from 320 to 475.522.
 See `build/semantic/fighter-outgoing-push-*`.
+
+### The stage surface blocks horizontal movement at the destination column
+
+`Character::stage_surface_blocks_x_move` (`0x00435950`) reports whether
+`position_y + 5` is strictly below the height at `position_x + delta_x`.
+The check samples only the destination. The physics integrator uses the
+old Y for this check, then integrates Y and clamps it to the surface at
+the resulting X. Ordinary body separation checks each fighter's
+proposed X independently. `0x00435DC0` is instead an inclusive floor
+predicate at the object's current position.
+
+The height table at `0x006FA898` has 1,280 world-X columns. For in-game
+coordinates, reads round to the nearest column and clamp to 0–1279.
+`Environment` fills
+(`0x00434EE0`) truncate both endpoints and include the last column.
+Pair initialization and Story Continue clear the entire table. Tenshi's
+960–962 terrain segments write their 160-column bands. In 961, the
+object publishes its current Y before moving toward the owner's target;
+when the terrain is deactivated it falls, preserves the descending
+height in the owner's slot, and clears the band before retiring. In 962,
+it publishes the owner's height directly. The owner's eight values are
+not the collision table.
+
+The adjacent `Character+0x6A8` is now `unknown_float_6a8`: its only
+observed direct access is the zero store at `0x004602DD`. The position
+integrator applies the X correction at `+0x6A4` but has no corresponding
+Y correction. Ten scoped units (19 functions) matched, including the
+Tenshi switch envelope and table relocations. The rebuilt PE retained
+all 6,796 normalized bodies. Original/rebuilt emulation covered table
+bounds, the five-unit threshold, body separation and 961/962 terrain
+publication; only animation advance was stubbed in the object probes.
+See `build/semantic/stage-surface-clearance-*`.

@@ -139,7 +139,7 @@ CMenuSelect_ctor,0x004482E0,function
 CMenuSelect_dtor,0x00448250,function
 CMenuSelect_render,0x00447FE0,function
 classify_fighter_x_boundary,0x00435910,function
-test_proposed_x_against_stage_height,0x00435950,function
+stage_surface_blocks_x_move,0x00435950,function
 stage_surface_height_at_x,0x00435D60,function
 CFileReader_read,0x0040CED0,function
 CFileReader_size,0x0040CF00,function

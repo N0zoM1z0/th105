@@ -135,7 +135,7 @@ CMenuSelect_ctor
 CMenuSelect_dtor
 CMenuSelect_render
 classify_fighter_x_boundary
-test_proposed_x_against_stage_height
+stage_surface_blocks_x_move
 stage_surface_height_at_x
 CFileReader_read
 CFileReader_size

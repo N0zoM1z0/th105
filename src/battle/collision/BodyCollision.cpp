@@ -171,12 +171,12 @@ void CBattleManagerBase::resolve_fighter_body_collision()
             first_scratch.separation = 0.0f;
         }
         if (static_cast<char>(
-                fighters[0]->test_proposed_x_against_stage_height(
+                fighters[0]->stage_surface_blocks_x_move(
                     -first_scratch.separation * 0.5)) == 0) {
             fighters[0]->position_x -= first_scratch.separation * 0.5;
         }
         if (static_cast<char>(
-                fighters[1]->test_proposed_x_against_stage_height(
+                fighters[1]->stage_surface_blocks_x_move(
                     first_scratch.separation * 0.5)) == 0) {
             fighters[1]->position_x += first_scratch.separation * 0.5;
         }
@@ -210,11 +210,11 @@ void CBattleManagerBase::resolve_fighter_body_collision()
     }
     const double half_separation = first_scratch.separation * 0.5;
     if (static_cast<char>(
-            fighters[0]->test_proposed_x_against_stage_height(half_separation)) == 0) {
+            fighters[0]->stage_surface_blocks_x_move(half_separation)) == 0) {
         fighters[0]->position_x += half_separation;
     }
     if (static_cast<char>(
-            fighters[1]->test_proposed_x_against_stage_height(
+            fighters[1]->stage_surface_blocks_x_move(
                 -first_scratch.separation * 0.5)) == 0) {
         fighters[1]->position_x -= half_separation;
     }

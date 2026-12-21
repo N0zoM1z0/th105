@@ -18,7 +18,7 @@ void __fastcall integrate_and_clamp_fighter_position(Character *fighter)
     const signed char edge = fighter->classify_fighter_x_boundary();
     if (0.0 <= delta_x * static_cast<float>(edge) &&
         static_cast<char>(
-            fighter->test_proposed_x_against_stage_height(delta_x)) == 0) {
+            fighter->stage_surface_blocks_x_move(delta_x)) == 0) {
         fighter->position_x += delta_x;
     }
 

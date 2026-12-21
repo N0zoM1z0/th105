@@ -112,7 +112,7 @@ address = "0x0046CCA0"
 symbol_base = "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910",
-  "?test_proposed_x_against_stage_height@Character@th105@@QAEHM@Z=0x00435950",
+  "?stage_surface_blocks_x_move@Character@th105@@QAEHM@Z=0x00435950",
   "?transform_local_aabb_to_world@CBattleManagerBase@th105@@QAEXPBVAnimationObject@@PBULocalAabb@2@PAUWorldAabb@2@@Z=0x0046B6E0",
   "?test_and_accumulate_float_aabb_overlap@CBattleManagerBase@th105@@QAEHPAUWorldAabb@2@0@Z=0x0046B740",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
@@ -2304,7 +2304,7 @@ address = "0x0045AE30"
 symbol_base = "integrate_and_clamp_fighter_position"
 rel32_targets = [
   "?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910",
-  "?test_proposed_x_against_stage_height@Character@th105@@QAEHM@Z=0x00435950",
+  "?stage_surface_blocks_x_move@Character@th105@@QAEHM@Z=0x00435950",
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
 ]
@@ -2656,7 +2656,7 @@ dir32_targets = [
 
 [[units.cross-v106a-stage-geometry.functions]]
 address = "0x00435950"
-symbol_base = "test_proposed_x_against_stage_height"
+symbol_base = "stage_surface_blocks_x_move"
 rel32_targets = ["__ftol2_sse=0x0068A1A0"]
 dir32_targets = [
   "?stage_surface_heights@@3PAMA=?g_stage_surface_heights@th105@@3PAMA",

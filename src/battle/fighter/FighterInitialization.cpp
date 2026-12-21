@@ -108,7 +108,7 @@ void Character::initialize_battle_state()
     velocity_x = 0.0f;
     velocity_y = 0.0f;
     body_overlap_x = 0.0f;
-    body_overlap_y = 0.0f;
+    unknown_float_6a8 = 0.0f;
     outgoing_push_x = 0.0f;
     attack_state.hit_velocity_x = 0.0f;
     attack_state.hit_velocity_y = 0.0f;

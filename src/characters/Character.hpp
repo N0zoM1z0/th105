@@ -144,7 +144,7 @@ public:
     signed char spell_background_index;
     unsigned char byte_6a3;
     float body_overlap_x;
-    float body_overlap_y;
+    float unknown_float_6a8; // Only observed being cleared during battle initialization.
     // Add to the opponent's facing-relative X motion before their movement scale.
     float outgoing_push_x;
     PlayerInputLink *input_binding;
@@ -240,7 +240,7 @@ public:
     short skill_card_activation_effect(int card_id) const;
     int select_guard_outcome(unsigned incoming_attack_flags);
     signed char classify_fighter_x_boundary();
-    int test_proposed_x_against_stage_height(float delta_x);
+    int stage_surface_blocks_x_move(float world_delta_x);
     unsigned char match_command(const char *pattern, int length, int window);
 };
 
@@ -311,6 +311,7 @@ TH105_CHARACTER_OFFSET(force_max_skill_levels, 0x4e5);
 TH105_CHARACTER_OFFSET(story_card_damage_remaining, 0x644);
 TH105_CHARACTER_OFFSET(story_card_damage_threshold, 0x648);
 TH105_CHARACTER_OFFSET(story_spell_result_eligible, 0x655);
+TH105_CHARACTER_OFFSET(unknown_float_6a8, 0x6a8);
 TH105_CHARACTER_OFFSET(outgoing_push_x, 0x6ac);
 TH105_CHARACTER_OFFSET(input_horizontal, 0x6b4);
 TH105_CHARACTER_OFFSET(previous_input, 0x6d4);

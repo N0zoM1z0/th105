@@ -332,10 +332,14 @@ scales. The physics phase consumes both contributions before clearing
 either, and the wall slots stay latched to the first arrival. See
 `build/semantic/fighter-outgoing-push-*`.
 
-Next, trace stage-surface table writes and the movement clearance
-check. Check whether the adjacent `body_overlap_y` has any use beyond
-initialization before assigning it a movement role. Use
-[the semantic index](SEMANTIC_INDEX.md) and
+[Stage-surface clearance](SEMANTIC_HISTORY.md#the-stage-surface-blocks-horizontal-movement-at-the-destination-column)
+now distinguishes destination clearance from the floor predicate and
+Tenshi's target heights from the shared collision table. `+0x6A8`
+remains unknown; only the battle-init zero store has been found.
+
+Next, distinguish the above-floor transition from the descending floor
+predicate, then check which action families preserve `landing_slide`
+and when they clear it. Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

@@ -1,7 +1,12 @@
 #include "battle/collision/Collision.hpp"
 
+namespace {
+const int StageSurfaceSampleCount = 1280;
+}
+
+// World X indexes this shared height table, not the inset fighter bounds.
 #pragma data_seg(".data")
-float stage_surface_heights[0x500] = {0.0f};
+float stage_surface_heights[StageSurfaceSampleCount] = {0.0f};
 #pragma data_seg()
 
 namespace th105 {
@@ -17,22 +22,23 @@ signed char Character::classify_fighter_x_boundary()
     return 0;
 }
 
-int Character::test_proposed_x_against_stage_height(float x_delta)
+int Character::stage_surface_blocks_x_move(float world_delta_x)
 {
-    x_delta += position_x;
-
-    if (x_delta <= 0.0) {
-        x_delta = stage_surface_heights[0];
+    const float destination_x = world_delta_x + position_x;
+    float surface_y;
+    if (destination_x <= 0.0) {
+        surface_y = stage_surface_heights[0];
     } else {
-        const int index = static_cast<int>(x_delta + 0.5);
-        if (index >= 0x500) {
-            x_delta = stage_surface_heights[0x4ff];
+        const int index = static_cast<int>(destination_x + 0.5);
+        if (index >= StageSurfaceSampleCount) {
+            surface_y = stage_surface_heights[StageSurfaceSampleCount - 1];
         } else {
-            x_delta = stage_surface_heights[index];
+            surface_y = stage_surface_heights[index];
         }
     }
 
-    if (position_y + 5.0 < x_delta) {
+    // This is a destination check, not a sweep of the crossed columns.
+    if (position_y + 5.0 < surface_y) {
         return 1;
     }
     return 0;
@@ -47,8 +53,8 @@ float __fastcall stage_surface_height_at_x(::AnimationObject *object)
         result = stage_surface_heights[0];
     } else {
         const int index = static_cast<int>(x + 0.5);
-        if (index >= 0x500) {
-            result = stage_surface_heights[0x4ff];
+        if (index >= StageSurfaceSampleCount) {
+            result = stage_surface_heights[StageSurfaceSampleCount - 1];
         } else {
             result = stage_surface_heights[index];
         }
@@ -61,13 +67,14 @@ float __fastcall stage_surface_height_at_x(::AnimationObject *object)
 void Environment::fill_stage_surface_range(
     float begin_x, float end_x, float height)
 {
+    // Writes truncate both endpoints and include the last column.
     int begin = static_cast<int>(begin_x);
     if (begin < 0)
         begin = 0;
 
     int end = static_cast<int>(end_x);
-    if (end >= 0x500)
-        end = 0x4ff;
+    if (end >= StageSurfaceSampleCount)
+        end = StageSurfaceSampleCount - 1;
 
     if (begin <= end) {
         for (int index = begin; index <= end; ++index)
