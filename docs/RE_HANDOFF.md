@@ -115,9 +115,11 @@ used by the profile editor, fighters, score and result screens. The CSV
 loader's texture flag and local-before-common lookup are explicit. The
 hand now names its record ID, card sprite, affordability and front-entry
 discard. Discard applies story max health only when the next record is the
-health kind. Next, trace the kind-dependent CSV payload at
-`SpellCardRecord+0x1E` and the 32-byte deck lookup it indexes for skill rows;
-do not collapse profile color, story HP and card cost into one meaning.
+health kind. The CSV word at `SpellCardRecord+0x1E` is a kind-dependent
+payload: skill group, displayed cost or story HP. It also indexes the
+32-byte table of selected skill IDs. Next, trace Komachi's story-card
+expiry test through `Character+0x644/+0x648` and `round_damage`: match
+both the threshold producer and the hit/expiry clears before naming them.
 The collision preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:

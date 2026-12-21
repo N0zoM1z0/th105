@@ -42,16 +42,17 @@ void CProfileDeckEdit::show_record(SpellCardRecord *record)
     description_sprite.set_texture_options(
         description_texture, 0, 0, 220, 256, -70, -26);
 
-    color = static_cast<unsigned char>(record->value_1e.value);
+    displayed_card_cost = static_cast<unsigned char>(record->kind_payload.value);
     if (record->kind == SPELL_RECORD_SKILL_CARD) {
-        objects[12]->enabled = color == 0;
-        objects[13]->enabled = color == 1;
-        objects[14]->enabled = color == 2;
-        objects[15]->enabled = color == 3;
-        objects[16]->enabled = color == 4;
+        // The cost byte temporarily holds the skill group for its badge.
+        objects[12]->enabled = displayed_card_cost == 0;
+        objects[13]->enabled = displayed_card_cost == 1;
+        objects[14]->enabled = displayed_card_cost == 2;
+        objects[15]->enabled = displayed_card_cost == 3;
+        objects[16]->enabled = displayed_card_cost == 4;
         objects[5]->enabled = false;
         objects[6]->enabled = false;
-        color = 1;
+        displayed_card_cost = 1;
         objects[17]->enabled = false;
     } else {
         objects[17]->enabled = true;

@@ -205,7 +205,7 @@ void Character::initialize_battle_state()
         const int first_id = front->record_id;
         SpellCardRecord *record =
             lookup->find_local_then_common_spell_record(first_id);
-        attack_state.health = attack_state.max_health = record->value_1e;
+        attack_state.health = attack_state.max_health = record->kind_payload;
         texture_index = 0;
 
         front = checked_front_sequence_slot(&hand);

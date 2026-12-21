@@ -63,7 +63,7 @@ private:
     SpellRecordMap *common_tree;
     ProfileDeckCountMap counts;
     ProfileDeckIteratorDeque filtered;
-    char color;
+    char displayed_card_cost;
     char total;
     MenuCursorState card_list_cursor;
     MenuCursorState filter_cursor;
@@ -87,6 +87,7 @@ struct CProfileDeckEdit::Layout {
         offsetof(CProfileDeckEdit, character_name_texture) == 0x300 &&
         offsetof(CProfileDeckEdit, character_name_sprite) == 0x304 ? 1 : -1];
     typedef char FilterOffsets[
+        offsetof(CProfileDeckEdit, displayed_card_cost) == 0x3e0 &&
         offsetof(CProfileDeckEdit, card_list_cursor) == 0x3e4 &&
         offsetof(CProfileDeckEdit, filter_cursor) == 0x3f8 &&
         offsetof(CProfileDeckEdit, filter_page) == 0x40c ? 1 : -1];

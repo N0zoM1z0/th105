@@ -50,7 +50,7 @@ void Character::discard_front_hand_entry()
             static_cast<unsigned char>(SPELL_RECORD_MAX_HEALTH)) {
             record_id = controller[0].record_id;
             attack_state.max_health = lookup->find_local_then_common_spell_record(record_id)
-                ->value_1e.value;
+                ->kind_payload.value;
         }
     }
 }
@@ -86,7 +86,7 @@ unsigned char Character::consume_spell_sequence_entry()
                 static_cast<short>(hand[0].record_id));
         // The bound health temporary delays the store past the next call's setup
         // and keeps the 16-bit load.
-        const SpellRecordCopyShort &record_health = SpellRecordCopyShort(record->value_1e.value);
+        const SpellRecordCopyShort &record_health = SpellRecordCopyShort(record->kind_payload.value);
         attack_state.max_health = record_health;
         if (hand[0].record_id < 200) {
             const int id = hand[0].record_id;
@@ -118,7 +118,7 @@ void Character::prepare_next_spell_sequence_entry()
     SpellCardRecord *record = lookup->find_local_then_common_spell_record(sequence_record.record_id);
     if (!record)
         return;
-    sequence_record.card_cost = record->value_1e.value;
+    sequence_record.card_cost = record->kind_payload.value;
     if (record->kind == SPELL_RECORD_SKILL_CARD)
         sequence_record.card_cost = 1;
     if (record->card_texture_handle)

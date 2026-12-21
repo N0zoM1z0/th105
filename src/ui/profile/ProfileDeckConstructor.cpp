@@ -92,7 +92,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     for (int i = 0; i < FILTER_PAGE_COUNT; ++i)
         design.bind_object_alt(&objects[FIRST_FILTER_MARK_SLOT + i], 101+i);
     FIND_DECK_DESIGN(17, 130);
-    reinterpret_cast<CDesignNumber *>(objects[17])->number_18.bind_value(&color);
+    reinterpret_cast<CDesignNumber *>(objects[17])->number_18.bind_value(&displayed_card_cost);
     objects[17]->enabled = true;
     FIND_DECK_DESIGN(18, 1002);
     objects[18]->enabled = true;

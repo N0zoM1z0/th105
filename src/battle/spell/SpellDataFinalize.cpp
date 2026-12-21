@@ -5,7 +5,7 @@
 namespace th105 {
 void SpellDeck::finalize_loaded_spell_data()
 {
-    std::memset(selected_value_by_index, 0, sizeof(selected_value_by_index));
+    std::memset(selected_skill_card_ids, 0, sizeof(selected_skill_card_ids));
     for (std::deque<short>::iterator it =
              loaded_spell_ids.begin();
          it != loaded_spell_ids.end();
@@ -13,7 +13,7 @@ void SpellDeck::finalize_loaded_spell_data()
         int spell_id = *it;
         SpellCardRecord *record = find_local_then_common_spell_record(spell_id);
         if (record != 0 && record->kind == SPELL_RECORD_SKILL_CARD)
-            selected_value_by_index[static_cast<unsigned short>(record->value_1e)] = static_cast<unsigned char>(*it);
+            selected_skill_card_ids[static_cast<unsigned short>(record->kind_payload)] = static_cast<unsigned char>(*it);
     }
 }
 }

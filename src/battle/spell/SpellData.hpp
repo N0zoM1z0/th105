@@ -42,7 +42,8 @@ enum SpellNameAtlasGeometry {
 struct SpellCardRecord {
     std::string name;
     signed char kind;
-    SpellRecordCopyShort value_1e;
+    // The CSV word supplies the skill group, spell cost, or story health.
+    SpellRecordCopyShort kind_payload;
     std::string description;
     SpellRecordCopyShort story_time_limit_frames;
     short reward_tier;
@@ -57,6 +58,7 @@ struct SpellCardRecord {
 typedef char SpellCardRecordOffsets[
     offsetof(SpellCardRecord, name) == 0x00 &&
     offsetof(SpellCardRecord, kind) == 0x1c &&
+    offsetof(SpellCardRecord, kind_payload) == 0x1e &&
     offsetof(SpellCardRecord, story_time_limit_frames) == 0x3c &&
     offsetof(SpellCardRecord, reward_tier) == 0x3e &&
     offsetof(SpellCardRecord, name_atlas_texture) == 0x40 &&
@@ -154,12 +156,12 @@ struct SpellCardResources : SpellCardCsvLoader {
 typedef char SpellResourceGroupSize[sizeof(SpellCardResources) == 0x20 ? 1 : -1];
 typedef char SpellResourceGroupMap[offsetof(SpellCardResources, local_records) == 0x14 ? 1 : -1];
 
-// A fighter's spell cards: the loaded card ids, the deck order drawn from
-// and a per-index value table. Character owns one at +0x4F0.
+// A fighter's spell cards: the loaded IDs, current draw order, and the
+// selected skill ID for each skill group. Character owns one at +0x4F0.
 struct SpellDeck : SpellCardResources {
     std::deque<short> loaded_spell_ids;
     std::deque<short> selection_ids;
-    unsigned char selected_value_by_index[0x20];
+    unsigned char selected_skill_card_ids[0x20];
 
     ~SpellDeck() { clear_resources(); }
     void initialize_side_payload(const std::deque<short> *payload);
@@ -185,7 +187,9 @@ struct SpellDeck : SpellCardResources {
         std::deque<short> *selected_spell_ids);
 };
 
-typedef char SpellDataOwnerIds[offsetof(SpellDeck, loaded_spell_ids) == 0x20 ? 1 : -1];
+typedef char SpellDataOwnerIds[
+    offsetof(SpellDeck, loaded_spell_ids) == 0x20 &&
+    offsetof(SpellDeck, selected_skill_card_ids) == 0x48 ? 1 : -1];
 typedef char SpellDataOwnerSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];
 
 extern SpellRecordMap g_common_spell_tree;

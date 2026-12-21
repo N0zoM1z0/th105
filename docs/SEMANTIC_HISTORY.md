@@ -5303,3 +5303,25 @@ of metadata. The 8-byte slot destructor and 116-byte sprite copy also matched. B
 passed; 6,796 normalized bodies and 34 calls to the renamed accessors
 agreed. Original/native probes matched four removals, four HUD render
 cases, Cloudy affordability and full-slot rotation.
+
+### The card CSV payload is interpreted by kind
+
+Both CSV loaders write the fourth column to the word at
+`SpellCardRecord+0x1E`. It is a cost for playable system/spell cards and
+health for story records. For skill rows it supplies the group index:
+`SpellDeck::finalize_loaded_spell_data` (`0x00432200`) clears its table at
+`+0x48` and walks the loaded IDs in order, storing only skill-card IDs.
+The last matching row wins when two loaded cards share a group. This
+32-byte ID table is not the fighter's learned or effective skill levels.
+
+In the profile editor the byte at `+0x3E0` is bound to the cost number,
+not a color. `show_record` (`0x00448B40`) temporarily uses it to select a
+skill badge, then writes one and hides the number for skill rows. The
+original and native Wine captures agree on System cost 1, a Skill badge
+and Spell cost 2, with matching card art, list and detail crops.
+
+Nine units matched 13 functions, including the CSV parsers' remote EH and
+the profile constructor's cleanup graph. Both native links passed, with
+only the COFF timestamp changing in the relocatable image. Four original/
+native table cases covered group overwrite, local precedence/common fallback,
+non-skill and missing records, and an empty deck.
