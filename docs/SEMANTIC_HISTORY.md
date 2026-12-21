@@ -6635,3 +6635,29 @@ original later reacquired it in that run; the rebuilt run faulted in
 the byte-matched Present caller before recovery. This test did not
 exercise successful fullscreen Reset. The normal replay and the two
 toggle traces are under `build/semantic/d3d-presentation-*`.
+
+### Fullscreen requests share the Win32 system-key path
+
+`WinMain` installs the typed window callback. At `0x00408690`, the
+dispatcher gives the IME first refusal, then handles `WM_SYSKEYDOWN`:
+Enter requests a toggle, F4 goes to `DefWindowProcA`, and other system
+keys are swallowed. The helper at `0x00408780` checks the **current**
+fullscreen mode against its argument before taking the scene lock.
+Its return is not a Reset success flag.
+
+Scene bootstrap, Config, and scene shutdown all send the same
+synthetic system-key message as Alt+Enter. Config reads the live
+back-buffer mode again before drawing its labels; shutdown records
+the live mode before returning to windowed and saving it.
+
+Both exact units passed all seven functions, including the 715-byte
+IME handler envelope with two destination tables and both index maps.
+The scoped native comparison had no unmatched bodies across 6,796
+functions. A windowed replay matched all 32,344 values over 622 frames.
+
+With an 800x600 Xvfb screen, a 640x480 fullscreen request also failed.
+The latest rebuilt run recovered the swap chain, while an original run
+faulted at `0x0040107D`, the same null-swap-chain load that faulted in
+the earlier rebuilt run. Recovery timing varied across runs of the
+failed request; successful fullscreen Reset still needs a compatible
+display mode. See `build/semantic/window-dispatch-*`.

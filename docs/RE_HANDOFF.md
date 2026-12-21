@@ -77,10 +77,15 @@ now names the device settings and uses typed Reset and GetSwapChain
 parameters. Windowed replay passed; the small Xvfb screen only
 exercised a failed fullscreen request. See `build/semantic/d3d-presentation-*`.
 
-Next, trace the fullscreen request and the window message paths
-from `ApplicationWindowMessages.cpp` through Config and WinMain.
-A successful fullscreen smoke needs a display mode that can accept
-the game's actual buffer dimensions. Use the
+[Window dispatch](SEMANTIC_HISTORY.md#fullscreen-requests-share-the-win32-system-key-path)
+now uses the Win32 message and handle types and verifies both IME
+switch tables. The original also hit the null-swap-chain fault
+after a failed fullscreen request in Xvfb. Keep the original path;
+successful fullscreen still needs a compatible display mode. The
+new windowed replay passed. See `build/semantic/window-dispatch-*`.
+
+Next, trace the profile IME's active mode, composition buffer and
+edit cursor across the window handler and profile editors. Use the
 [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 the remaining repository-wide review.

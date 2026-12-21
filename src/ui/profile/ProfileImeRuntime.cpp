@@ -45,9 +45,8 @@ static void __stdcall move_profile_input_cursor(int direction)
             g_profile_menu_controller.cursor_a10 = g_profile_menu_controller.max_length;
     }
 }
-extern "C" __declspec(dllimport) int __stdcall ToAscii(unsigned,unsigned,const unsigned char *,unsigned short *,unsigned);
-extern "C" __declspec(dllimport) long __stdcall DefWindowProcA(void *,unsigned,unsigned,long);
-static bool __stdcall process_ime_window_message(void *window,unsigned message,unsigned wparam,long lparam)
+static bool __stdcall process_ime_window_message(
+    ::HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
     if (!g_profile_menu_controller.mode_a0f) return false;
     switch(message) {

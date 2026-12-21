@@ -1,15 +1,21 @@
+// The profile input provider supplies its own IMM declarations.
+#define NOIME
+#include <windows.h>
+#undef NOIME
+
 #include "platform/ApplicationState.hpp"
 #include "engine/D3DBackend.hpp"
 #include "ui/profile/ProfileImeRuntime.cpp"
+
 namespace th105 {
-extern "C" __declspec(dllimport) long __stdcall DefWindowProcA(void *,unsigned,unsigned,long);
-extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int);
-extern "C" __declspec(dllimport) int __stdcall ShowCursor(int);
+
 void toggle_application_window_mode();
-static bool __stdcall change_application_window_mode(ApplicationState *owner,bool expected_fullscreen)
+
+static bool __stdcall change_application_window_mode(
+    ApplicationState *owner, bool expected_current_fullscreen)
 {
     bool was_fullscreen = !g_d3d_backend.presentation.windowed;
-    if (!expected_fullscreen) {
+    if (!expected_current_fullscreen) {
         if (was_fullscreen) return false;
     } else if (!was_fullscreen) return false;
     EnterCriticalSection(&owner->scene_lock.critical_section_04);
@@ -24,40 +30,51 @@ static bool __stdcall change_application_window_mode(ApplicationState *owner,boo
             ShowCursor(1); return true;
         }
     }
+    // This fallback reports the inverse of the old mode even if Reset failed.
     return !was_fullscreen;
 }
-long __stdcall dispatch_application_window_message(ApplicationState *owner,
-    void *window,unsigned message,unsigned wparam,long lparam)
+
+LRESULT __stdcall dispatch_application_window_message(
+    ApplicationState *owner, ::HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    if (owner->options_08.ime_enabled && process_ime_window_message(window,message,wparam,lparam))
+    if (owner->options_08.ime_enabled && process_ime_window_message(window, message, wparam, lparam))
         return 0;
-    switch(message) {
-    case 1: case 0x12: case 0x105: case 0x282: return 0;
-    case 2:
+    switch (message) {
+    case WM_CREATE:
+    case WM_QUIT:
+    case WM_SYSKEYUP:
+    case WM_IME_NOTIFY:
+        return 0;
+    case WM_DESTROY:
         g_application_state.running = false;
         PostQuitMessage(0);
         return 0;
-    case 0x104:
+    case WM_SYSKEYDOWN:
         switch (wparam) {
-        case 0x73:
-            return DefWindowProcA(window,message,wparam,lparam);
-        case 13:
-            change_application_window_mode(owner,!g_d3d_backend.presentation.windowed);
+        case VK_F4:
+            return DefWindowProcA(window, message, wparam, lparam);
+        case VK_RETURN:
+            change_application_window_mode(owner, !g_d3d_backend.presentation.windowed);
             return 0;
         default:
             return 0;
         }
-    case 0x112:
+    case WM_SYSCOMMAND:
         switch (wparam) {
-        case 0xf140: case 0xf170: return 1;
-        default: return DefWindowProcA(window,message,wparam,lparam);
+        case SC_SCREENSAVE:
+        case SC_MONITORPOWER:
+            return 1;
+        default:
+            return DefWindowProcA(window, message, wparam, lparam);
         }
     default:
-        return DefWindowProcA(window,message,wparam,lparam);
+        return DefWindowProcA(window, message, wparam, lparam);
     }
 }
-extern "C" long __stdcall application_window_proc(void *window,unsigned message,unsigned wparam,long lparam)
+
+extern "C" LRESULT __stdcall application_window_proc(::HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    return dispatch_application_window_message(&g_application_state,window,message,wparam,lparam);
+    return dispatch_application_window_message(&g_application_state, window, message, wparam, lparam);
 }
-}
+
+} // namespace th105
