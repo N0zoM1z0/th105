@@ -1008,7 +1008,7 @@ void KomachiObject::update_slot_28() {
                 pkt[2] = 4;
                 SPAWN(856, 1, pkt);
             }
-            if (has_crossed_stage_surface_while_descending() == 0) {
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) == 0) {
                 position_y += velocity_y;
                 break;
             }
@@ -1323,7 +1323,7 @@ void KomachiObject::update_slot_28() {
             pkt[1] = RND(50) * D(0.01f) + 5.0;
             pkt[2] = 6;
             SPAWN(901, 1, pkt);
-            if (has_crossed_stage_surface_while_descending() != 0) {
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
                 float p[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
@@ -1349,7 +1349,7 @@ void KomachiObject::update_slot_28() {
             pkt[1] = RND(50) * D(0.01f) + 5.0;
             pkt[2] = 6;
             SPAWN(901, 1, pkt);
-            if (has_crossed_stage_surface_while_descending() != 0) {
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
                 float p[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
@@ -1375,7 +1375,7 @@ void KomachiObject::update_slot_28() {
             pkt[1] = RND(50) * D(0.01f) + 5.0;
             pkt[2] = 6;
             SPAWN(901, 1, pkt);
-            if (has_crossed_stage_surface_while_descending() != 0) {
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
                 float p[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
@@ -1401,7 +1401,7 @@ void KomachiObject::update_slot_28() {
             pkt[1] = RND(50) * D(0.01f) + 5.0;
             pkt[2] = 6;
             SPAWN(901, 1, pkt);
-            if (has_crossed_stage_surface_while_descending() != 0) {
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
                 float p[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {

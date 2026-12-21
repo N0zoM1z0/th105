@@ -337,9 +337,12 @@ now distinguishes destination clearance from the floor predicate and
 Tenshi's target heights from the shared collision table. `+0x6A8`
 remains unknown; only the battle-init zero store has been found.
 
-Next, distinguish the above-floor transition from the descending floor
-predicate, then check which action families preserve `landing_slide`
-and when they clear it. Use [the semantic index](SEMANTIC_INDEX.md) and
+[Komachi's floor check](SEMANTIC_HISTORY.md#komachi-reads-the-low-byte-of-the-shared-floor-predicate)
+now calls the shared `AnimationObject` predicate without a linker alias.
+The distinct above-floor fighter helper can request action 9, 71 or 704.
+
+Next, check which action families preserve `landing_slide` and when
+velocity or action entry clears it. Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

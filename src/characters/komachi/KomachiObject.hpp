@@ -11,10 +11,6 @@ public:
     virtual void update_slot_28();
     virtual void finalize_action();
     unsigned char spawn_burst_if_ordered();
-    // Komachi's objects test this landing check as a byte. Its body is
-    // AnimationObject's (0x005F9310, next to the helper above); the two
-    // declarations reach the same identical-code-folded function.
-    unsigned char has_crossed_stage_surface_while_descending();
 };
 
 typedef char KomachiObject_size_must_match[sizeof(KomachiObject) == 0x388 ? 1 : -1];

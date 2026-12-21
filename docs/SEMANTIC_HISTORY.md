@@ -8038,3 +8038,26 @@ all 6,796 normalized bodies. Original/rebuilt emulation covered table
 bounds, the five-unit threshold, body separation and 961/962 terrain
 publication; only animation advance was stubbed in the object probes.
 See `build/semantic/stage-surface-clearance-*`.
+
+### Komachi reads the low byte of the shared floor predicate
+
+All five Komachi object calls now use `AnimationObject`'s int-returning
+predicate (`0x005F9310`) and explicitly test the low byte. The target's
+`test al, al` does not require a separate byte-returning member or a
+native linker alias. The expression tests current Y at or below the
+surface and strictly negative Y velocity; it reads no previous pose.
+
+The separate fighter helper at `0x00473DD0` takes no action at or below
+floor level. Above it, a gap of at most five units or action 98/99 snaps
+Y down without changing action. A larger gap requests action 71 in
+50–149, 704 in 700–799, or 9 otherwise. Emulation matched both
+predicates and the three request routes, with the virtual `set_action`
+call intercepted. It also exercised both outcomes at each of Komachi's
+five real call sites. The strict comparison covers the shared helper and
+Komachi's entire 28,520-byte object switch envelope. Removing the alias
+lets the native LTCG link pass the receiver in ESI rather than ECX; the
+predicate and its 21 native callers change in the normalized comparison.
+In Wine, the rebuilt Komachi–Alice replay matched 1,675 common frames
+against the original trace. The five specific object branches were
+verified in emulation, not in that replay. See
+`build/semantic/fighter-ground-transition-*`.

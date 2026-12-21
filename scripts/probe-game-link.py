@@ -876,8 +876,6 @@ LINK_ALIASES = (
     )),
     *((view, '?set_pending_gate_48a@Character@th105@@QAEXF@Z') for view in (  # 0x004776C0
     )),
-    ('?has_crossed_stage_surface_while_descending@KomachiObject@@QAEEXZ',
-     '?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ'),  # 0x005F9310
     # Concrete fighter and pooled object slots, followed by each manager's
     # secondary-base preallocation and primary spawn slot. All use ECX
     # unadjusted relative to the corresponding vtable's subobject.

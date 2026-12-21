@@ -111,7 +111,7 @@ reused only for reviewed call/return/storage contracts.
 |435D60|5|stage height, this/ST0 result|
 |435520|6|sprite UV size, two floats|
 |406540 /406580|2 /4|cdecl atan2 /square, ST0 result|
-|5F9310|5|descending surface predicate, caller consumes AL|
+|5F9310|5|shared `AnimationObject` descending surface predicate; Komachi takes the low byte at the call site|
 |4359D0|1|owner battle-layout scalar, float|
 |4E0BF0 /53CBC0|1 each|heading adjustment /ping-pong update|
 
