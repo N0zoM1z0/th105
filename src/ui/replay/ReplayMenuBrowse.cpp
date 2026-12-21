@@ -21,7 +21,7 @@ bool CMenuReplay::update_browse_state()
     if(input->buttons[0]==1) {
         dispatch_indexed_event(40);
         if(replay_list.row_is_directory(file_cursor.selection)) {
-            entries.push_back(file_cursor.selection);
+            parent_row_indices.push_back(file_cursor.selection);
             replay_list.enter_directory(file_cursor.selection);
             refresh_file_list();
         } else if(replay_list.row_at(file_cursor.selection)) {
@@ -35,12 +35,12 @@ bool CMenuReplay::update_browse_state()
     } else if(input->buttons[1]==1) {
         dispatch_indexed_event(41);
         if(replay_list.go_parent_directory()) {
-            state_04=0;
-            items[1]->set_color(0xffffffffu);
-            items[2]->set_color(0xffffffffu);
+            view = CHOOSE_ACTION;
+            action_rows[REMOVE_REPLAY]->set_color(0xffffffffu);
+            action_rows[LEAVE_MENU]->set_color(0xffffffffu);
         } else {
-            file_cursor.selection=entries.back();
-            entries.pop_back();
+            file_cursor.selection = parent_row_indices.back();
+            parent_row_indices.pop_back();
             refresh_file_list();
         }
     }

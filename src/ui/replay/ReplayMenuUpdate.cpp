@@ -6,25 +6,25 @@ namespace th105 {
 
 bool CMenuReplay::update()
 {
-    guides[0].update();
-    guides[1].update();
-    if (!state_04) {
-        guides[0].visible = true;
-        guides[1].visible = false;
+    guides[ACTION_GUIDE].update();
+    guides[BROWSE_GUIDE].update();
+    if (view == CHOOSE_ACTION) {
+        guides[ACTION_GUIDE].visible = true;
+        guides[BROWSE_GUIDE].visible = false;
     } else {
-        guides[0].visible = false;
-        guides[1].visible = true;
+        guides[ACTION_GUIDE].visible = false;
+        guides[BROWSE_GUIDE].visible = true;
     }
 
     if (is_menu_initial_press(1, 0, 0, 0))
         return false;
 
-    switch (state_04) {
-    case 0:
+    switch (view) {
+    case CHOOSE_ACTION:
         return update_mode_state();
-    case 1:
+    case BROWSE_REPLAYS:
         return update_browse_state();
-    case 2:
+    case DELETE_REPLAYS:
         return update_delete_state();
     default:
         return true;

@@ -5,8 +5,8 @@ namespace th105 {
 
 void CMenuReplay::render()
 {
-    if (!state_04) {
-        ::CDesignObjectBase *item = items[mode_cursor.selection];
+    if (view == CHOOSE_ACTION) {
+        ::CDesignObjectBase *item = action_rows[action_cursor.selection];
         render_cursor(
             item->position_x,
             static_cast<float>(item->position_y + 4.0),
@@ -34,8 +34,8 @@ void CMenuReplay::render()
     }
 
     design.render();
-    guides[0].render();
-    guides[1].render();
+    guides[ACTION_GUIDE].render();
+    guides[BROWSE_GUIDE].render();
     render_profile_menu_footer();
 }
 

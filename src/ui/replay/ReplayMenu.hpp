@@ -24,16 +24,41 @@ private:
     bool update_browse_state();
     bool update_mode_state();
 
-    signed char state_04;
-    signed char state_05;
+    enum View {
+        CHOOSE_ACTION = 0,
+        BROWSE_REPLAYS = 1,
+        DELETE_REPLAYS = 2
+    };
+
+    enum DeletePhase {
+        SELECT_FILE_TO_DELETE = 0,
+        CONFIRM_DELETE = 1,
+        SHOW_DELETE_RESULT = 2
+    };
+
+    enum Action {
+        PLAY_REPLAY = 0,
+        REMOVE_REPLAY = 1,
+        LEAVE_MENU = 2,
+        ACTION_COUNT = 3
+    };
+
+    enum Guide {
+        ACTION_GUIDE = 0,
+        BROWSE_GUIDE = 1,
+        GUIDE_COUNT = 2
+    };
+
+    signed char view;
+    signed char delete_phase;
     unsigned char reserved_06[2];
     CReplayList replay_list;
     CDesignBase design;
-    ::CDesignObjectBase *items[3];
-    MenuCursorState mode_cursor;
+    ::CDesignObjectBase *action_rows[ACTION_COUNT];
+    MenuCursorState action_cursor;
     MenuCursorState file_cursor;
-    GuideOverlay guides[2];
-    std::list<int> entries;
+    GuideOverlay guides[GUIDE_COUNT];
+    std::list<int> parent_row_indices;
 };
 
 typedef char CMenuReplay_size_must_be_0x280[

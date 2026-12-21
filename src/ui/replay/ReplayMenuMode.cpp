@@ -9,32 +9,32 @@ namespace th105 {
 
 bool CMenuReplay::update_mode_state()
 {
-    int *axis = &g_active_menu_input->hold.horizontal;
-    if (mode_cursor.update())
+    HoldCounters *input = &g_active_menu_input->hold;
+    if (action_cursor.update())
         dispatch_indexed_event(0x27);
 
-    if (axis[2] == 1) {
+    if (input->buttons[0] == 1) {
         dispatch_indexed_event(0x28);
-        switch (mode_cursor.selection) {
-        case 0:
+        switch (action_cursor.selection) {
+        case PLAY_REPLAY:
             if (replay_list.item_count()) {
-                state_04 = 1;
-                items[1]->set_color(0xff808080u);
-                items[2]->set_color(0xff808080u);
+                view = BROWSE_REPLAYS;
+                action_rows[REMOVE_REPLAY]->set_color(0xff808080u);
+                action_rows[LEAVE_MENU]->set_color(0xff808080u);
             }
             break;
-        case 1:
+        case REMOVE_REPLAY:
             if (replay_list.item_count()) {
-                state_04 = 2;
-                state_05 = 0;
-                items[0]->set_color(0xff808080u);
-                items[2]->set_color(0xff808080u);
+                view = DELETE_REPLAYS;
+                delete_phase = SELECT_FILE_TO_DELETE;
+                action_rows[PLAY_REPLAY]->set_color(0xff808080u);
+                action_rows[LEAVE_MENU]->set_color(0xff808080u);
             }
             break;
-        case 2:
+        case LEAVE_MENU:
             return 0;
         }
-    } else if (axis[3] == 1) {
+    } else if (input->buttons[1] == 1) {
         dispatch_indexed_event(0x29);
         return 0;
     }

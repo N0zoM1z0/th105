@@ -5436,3 +5436,25 @@ The replay covered seven direct units and 21 authored functions, with
 393 EH code bytes and 372 metadata bytes also exact. The shared header
 changed names only; callers of the out-of-line API and the object layout
 are unchanged. See `build/semantic/file-list-{exact,eh}.log`.
+
+### Replay separates the action menu from file and delete navigation
+
+The signed byte at `CMenuReplay+0x04` selects the action menu, replay
+browser, or deletion workflow. The constructor (`0x00446DE0`) binds design
+IDs 100–102 to the three action rows. The action handler (`0x00446590`)
+enters browsing or deletion only if the list is not empty. The per-frame
+dispatcher (`0x00446C90`) selects the visible guide with the same byte, and
+render selects the action cursor or the file cursor.
+
+Deletion has its own signed byte at +0x05: select a file, confirm, then
+dismiss the result. `0x00446A60` refreshes the list only on successful
+deletion, but shows a result on either outcome. When the user descends
+into a directory, both the browse and delete paths push the selected row
+onto the list at +0x274. Going up restores that row; backing out at the
+root returns to action selection. The mode and delete handlers now use
+`HoldCounters` directly rather than treating its horizontal counter as
+the start of an array.
+
+Six affected accepted units matched eight functions. The deleting wrapper
+and list sentinel matched separately, and both lifetime EH graphs matched
+202 code bytes and 152 metadata bytes. See `build/semantic/replay-menu-*.log`.

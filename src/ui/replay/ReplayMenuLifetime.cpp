@@ -2,6 +2,7 @@
 #include "ui/design/DesignObjects.hpp"
 
 #include "input/InputManager.hpp"
+#include <stddef.h>
 
 extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" int g_next_scene_mode;
@@ -24,24 +25,33 @@ static inline void bind_replay_vertical_cursor(
 
 CMenuReplay::CMenuReplay()
 {
+    typedef char ReplayMenuLayout[
+        offsetof(CMenuReplay, view) == 0x04 &&
+        offsetof(CMenuReplay, delete_phase) == 0x05 &&
+        offsetof(CMenuReplay, action_rows) == 0xF0 &&
+        offsetof(CMenuReplay, action_cursor) == 0xFC &&
+        offsetof(CMenuReplay, file_cursor) == 0x110 &&
+        offsetof(CMenuReplay, guides) == 0x124 &&
+        offsetof(CMenuReplay, parent_row_indices) == 0x274 ? 1 : -1];
+
     g_scene_mode = 22;
     g_next_scene_mode = 3;
     design.load(menu_replay_design_path);
 
     int index = 0;
     do {
-        design.bind_object_alt(&items[index], index + 100);
-        items[index]->enabled = true;
+        design.bind_object_alt(&action_rows[index], index + 100);
+        action_rows[index]->enabled = true;
         ++index;
-    } while (index < 3);
+    } while (index < ACTION_COUNT);
 
-    bind_replay_vertical_cursor(&mode_cursor, g_active_menu_input, 3, 0);
+    bind_replay_vertical_cursor(&action_cursor, g_active_menu_input, ACTION_COUNT, 0);
     file_cursor.selection = 0;
     refresh_file_list();
 
-    state_04 = 0;
-    guides[0].load(5);
-    guides[1].load(11);
+    view = CHOOSE_ACTION;
+    guides[ACTION_GUIDE].load(5);
+    guides[BROWSE_GUIDE].load(11);
 }
 
 CMenuReplay::~CMenuReplay()

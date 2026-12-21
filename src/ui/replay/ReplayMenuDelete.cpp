@@ -17,50 +17,50 @@ namespace th105 {
 
 bool CMenuReplay::update_delete_state()
 {
-    int *axis = &g_active_menu_input->hold.horizontal;
-    switch (state_05) {
-    case 0:
-        if (axis[0] == 1) {
+    HoldCounters *input = &g_active_menu_input->hold;
+    switch (delete_phase) {
+    case SELECT_FILE_TO_DELETE:
+        if (input->horizontal == 1) {
             dispatch_indexed_event(0x27);
             file_cursor.move_page_forward();
-        } else if (axis[0] == -1) {
+        } else if (input->horizontal == -1) {
             dispatch_indexed_event(0x27);
             file_cursor.move_page_backward();
         }
         if (file_cursor.update())
             dispatch_indexed_event(0x27);
-        if (axis[2] == 1) {
+        if (input->buttons[0] == 1) {
             dispatch_indexed_event(0x28);
             if (replay_list.row_is_directory(file_cursor.selection)) {
-                entries.push_back(file_cursor.selection);
+                parent_row_indices.push_back(file_cursor.selection);
                 replay_list.enter_directory(file_cursor.selection);
             } else {
                 if (replay_list.row_at(file_cursor.selection)) {
                     show_profile_message(replay_delete_prompt, 0);
-                    state_05 = 1;
+                    delete_phase = CONFIRM_DELETE;
                 }
                 return 1;
             }
-        } else if (axis[3] == 1) {
+        } else if (input->buttons[1] == 1) {
             dispatch_indexed_event(0x29);
             if (replay_list.go_parent_directory()) {
-                state_04 = 0;
-                items[0]->set_color(0xffffffffu);
-                items[2]->set_color(0xffffffffu);
+                view = CHOOSE_ACTION;
+                action_rows[PLAY_REPLAY]->set_color(0xffffffffu);
+                action_rows[LEAVE_MENU]->set_color(0xffffffffu);
                 return 1;
             }
-            file_cursor.selection = entries.back();
-            entries.pop_back();
+            file_cursor.selection = parent_row_indices.back();
+            parent_row_indices.pop_back();
         } else {
             return 1;
         }
         refresh_file_list();
         return 1;
-    case 1:
+    case CONFIRM_DELETE:
         switch (update_profile_message()) {
         case 2:
         case 4:
-            state_05 = 0;
+            delete_phase = SELECT_FILE_TO_DELETE;
             return 1;
         case 3: {
             std::string *row = replay_list.row_at(file_cursor.selection);
@@ -74,15 +74,15 @@ bool CMenuReplay::update_delete_state()
             } else {
                 show_profile_result(profile_delete_failure_text);
             }
-            state_05 = 2;
+            delete_phase = SHOW_DELETE_RESULT;
             return 1;
         }
         default:
             return 1;
         }
-    case 2:
+    case SHOW_DELETE_RESULT:
         if (update_profile_confirmation())
-            state_05 = 0;
+            delete_phase = SELECT_FILE_TO_DELETE;
         return 1;
     default:
         return 1;

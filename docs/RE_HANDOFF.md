@@ -34,9 +34,14 @@ The shared `CFileList` now names its browsing paths, directory flags, and
 label trimming settings. See [the formatter and browser evidence](SEMANTIC_HISTORY.md#file-list-browsing-and-label-trimming-are-separate-policies)
 and `build/semantic/file-list-{exact,eh}.log`.
 
-Next, inspect the remaining weak names in the Replay menu's navigation and
-action cursor states. More broadly, use
-`scripts/repo-python scripts/report-semantic-debt.py` to
+The Replay menu's action and delete states are named, including the parent
+row stack used on directory ascent. See [the Replay evidence](SEMANTIC_HISTORY.md#replay-separates-the-action-menu-from-file-and-delete-navigation)
+and `build/semantic/replay-menu-*.log`.
+
+Next, trace the shared message box's response codes from
+`Menu::update_profile_message` (`0x0043F6E0`) through its callers; the
+header's old 1/2 choice description does not match that producer.
+More broadly, use `scripts/repo-python scripts/report-semantic-debt.py` to
 select a coherent family, then review weak names, old aliases and stale
 signatures against the source and target. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) describes the
