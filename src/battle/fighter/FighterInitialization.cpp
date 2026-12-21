@@ -192,12 +192,12 @@ void Character::initialize_battle_state()
     if (fighter_category == FighterCategoryStoryOpponent) {
         SpellDeck *lookup = &spell_deck;
         lookup->reset_draw_queue(0);
-        hand_size = static_cast<signed char>(
+        hand_capacity = static_cast<signed char>(
             spell_deck.draw_queue.size());
         hand_count = 0;
         hand.clear();
-        for (int i = 0; i < hand_size; ++i) {
-            prepare_next_spell_sequence_entry();
+        for (int i = 0; i < hand_capacity; ++i) {
+            draw_card_into_hand();
         }
 
         FighterSequenceSlot *front =
@@ -224,7 +224,7 @@ void Character::initialize_battle_state()
     }
 
     spell_deck.reset_draw_queue(1);
-    hand_size = 5;
+    hand_capacity = StandardHandCapacity;
     hand_count = 0;
     hand.clear();
     spell_background_index = 0;

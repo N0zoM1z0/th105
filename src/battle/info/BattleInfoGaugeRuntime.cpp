@@ -83,7 +83,7 @@ void PlayerInfoPanel::bind_fighter(Character *fighter)
         CGage *card = gauge_of(record->card_charge_gauges[i]);
         short *card_charge = &record->fighter->card_gauge;
         release_value_source(card);
-        card->value_source = new TGageValue<short *>(card_charge, 0.0f, 500.0f);
+        card->value_source = new TGageValue<short *>(card_charge, 0.0f, static_cast<float>(CardChargePerDraw));
         if (record->card_ready_glows[i] != 0) {
             record->card_ready_glows[i]->retire();
             record->card_ready_glows[i] = 0;

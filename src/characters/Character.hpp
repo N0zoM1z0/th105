@@ -109,7 +109,7 @@ public:
     SpellDeck spell_deck;
     short card_gauge;
     signed char hand_count;
-    signed char hand_size;
+    signed char hand_capacity;
     std::deque<FighterSequenceSlot> hand;
     CSprite sprite_570;
     // Effective levels are rebuilt from the learned slots each frame.
@@ -168,7 +168,8 @@ public:
     unsigned char rotate_front_spell_sequence_entry_to_back();
     void zero_velocity_acceleration();
     int configure_render_history(int countdown, signed char period, int color_mask);
-    int charge_card_gauge(int value);
+    // Action gain applies card_gain_multiplier before crediting the meter.
+    int charge_card_gauge(int base_charge);
     // At or below the stage surface, as a byte. Its body is the free
     // is_y_at_or_below_stage_surface (0x00435DC0); the two declarations
     // reach the same identical-code-folded function.
@@ -185,8 +186,9 @@ public:
     unsigned char resolve_stage_surface_landing_transition();
     void publish_texture_state(signed char spell_background_index, short duration);
     void consume_spirit(short amount, int floor_value);
-    void add_card_gauge(short amount);
-    void reduce_card_gauge(short amount);
+    // Collision callers pass an already computed award; this caps the meter.
+    void add_card_gauge(short award);
+    void reduce_card_gauge(short drain);
     void add_health(short amount);
     void discard_front_hand_entry();
     void set_story_card_banner(int hold_frames);
@@ -197,7 +199,7 @@ public:
     void update_input();
     bool can_afford_hand_entry(signed char index);
     unsigned char consume_spell_sequence_entry();
-    void prepare_next_spell_sequence_entry();
+    void draw_card_into_hand();
     void set_pending_gate_48a(short value);
     void update_cpu_input();
     int reset_input_snapshot();
@@ -293,6 +295,9 @@ TH105_CHARACTER_OFFSET(corner_pushback, 0x6ac);
 TH105_CHARACTER_OFFSET(input_horizontal, 0x6b4);
 TH105_CHARACTER_OFFSET(previous_input, 0x6d4);
 TH105_CHARACTER_OFFSET(released_bc, 0x708);
+TH105_CHARACTER_OFFSET(card_gauge, 0x558);
+TH105_CHARACTER_OFFSET(hand_count, 0x55a);
+TH105_CHARACTER_OFFSET(hand_capacity, 0x55b);
 TH105_CHARACTER_OFFSET(hand, 0x55c);
 TH105_CHARACTER_OFFSET(sprite_570, 0x570);
 TH105_CHARACTER_OFFSET(skill_levels, 0x604);

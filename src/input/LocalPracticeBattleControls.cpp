@@ -52,7 +52,7 @@ void PracticeSettings::handle_function_keys()
            is_in_hit_reaction(g_scene_renderer->fighters[1]))
             return;
         if(is_menu_initial_press(CycleHandsKey,0,0,0)) {
-            int count=5;
+            int count=StandardHandCapacity;
             do {
                 g_scene_renderer->fighters[0]->discard_front_hand_entry();
                 g_scene_renderer->fighters[1]->discard_front_hand_entry();
@@ -61,10 +61,10 @@ void PracticeSettings::handle_function_keys()
             g_scene_renderer->fighters[1]->spell_deck.reset_draw_queue(1);
         }
         if(is_menu_initial_press(FillHandsKey,0,0,0)) {
-            int count=5;
+            int count=StandardHandCapacity;
             do {
-                g_scene_renderer->fighters[0]->prepare_next_spell_sequence_entry();
-                g_scene_renderer->fighters[1]->prepare_next_spell_sequence_entry();
+                g_scene_renderer->fighters[0]->draw_card_into_hand();
+                g_scene_renderer->fighters[1]->draw_card_into_hand();
             }while(--count!=0);
         }
     }

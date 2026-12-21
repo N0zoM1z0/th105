@@ -106,9 +106,9 @@ unsigned char Character::consume_spell_sequence_entry()
     return 0;
 }
 
-void Character::prepare_next_spell_sequence_entry()
+void Character::draw_card_into_hand()
 {
-    if (static_cast<signed char>(hand.size()) >= hand_size ||
+    if (static_cast<signed char>(hand.size()) >= hand_capacity ||
         spell_deck.draw_queue.size() == 0)
         return;
     card_gauge = 0;

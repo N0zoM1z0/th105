@@ -6,6 +6,8 @@ namespace th105 {
 
 extern int g_weather;
 
+enum { CardChargeFullSound = 0x24 };
+
 void __fastcall process_fighter_transient_status(Character *fighter)
 {
     if (fighter->time_stop != 0) {
@@ -184,17 +186,18 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
         --weather_seal_time;
     }
 
-    signed char threshold_state = 5;
-    if (fighter->card_gauge >= 500 &&
-        fighter->hand_count < threshold_state &&
+    const signed char standard_hand_limit = StandardHandCapacity;
+    if (fighter->card_gauge >= CardChargePerDraw &&
+        fighter->hand_count < standard_hand_limit &&
         fighter->fighter_category != FighterCategoryStoryOpponent) {
-        fighter->prepare_next_spell_sequence_entry();
-        fighter->dispatch_indexed_event_member(0x24);
+        fighter->draw_card_into_hand();
+        // Notify and clear the charge even if the draw queue was empty.
+        fighter->dispatch_indexed_event_member(CardChargeFullSound);
         fighter->card_gauge = 0;
         update_fighter_counter_thresholds(fighter);
         return;
     }
-    if (fighter->hand_count >= threshold_state) {
+    if (fighter->hand_count >= standard_hand_limit) {
         fighter->card_gauge = 0;
     }
 

@@ -225,12 +225,17 @@ fighter setup shuffles ordinary decks but deals Story opponent decks
 in order. Wine verified Practice F2/F3 on both sides; normal round
 entry does not refill the queue. See `build/semantic/spell-draw-queue-*`.
 
-Next, trace the card-charge paths that feed the queue consumer.
-`add_card_gauge` scales gain relative to hand capacity and caps it at
-500, while `charge_card_gauge` scales against fixed hand counts. Resolve
-their callers and when the continuity pass turns charge into a draw.
-Use [the semantic index](SEMANTIC_INDEX.md) and
-[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[Card charge](SEMANTIC_HISTORY.md#action-and-collision-charge-feed-the-same-draw-meter)
+now distinguishes the action and collision gain rules, the signed hand
+capacity, and the continuity pass that spends a full meter on a draw
+attempt. The natural draw and forced hand fills share
+`draw_card_into_hand`. See `build/semantic/card-charge-*`.
+
+Next, trace the spirit recovery pass at `0x0045B300` on the other side
+of that timer update. Separate the active spirit refill from the broken
+orb repair accumulator, then follow the HUD's slot selection and repair
+effect when a slot returns. Use [the semantic index](SEMANTIC_INDEX.md)
+and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain

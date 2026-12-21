@@ -5,6 +5,11 @@
 
 namespace th105 {
 
+enum {
+    StandardHandCapacity = 5,
+    CardChargePerDraw = 500
+};
+
 enum CardActivationId {
     SYSTEM_CARD_WEATHER = 0,
     SYSTEM_CARD_SPIRITUAL_STRIKE = 1,

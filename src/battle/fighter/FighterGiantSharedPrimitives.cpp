@@ -3,27 +3,28 @@
 
 namespace th105 {
 
-int Character::charge_card_gauge(int value)
+int Character::charge_card_gauge(int base_charge)
 {
+    // Unlike collision awards, action gain uses fixed counts and does not cap the meter.
     if (hand_count >= 4) {
-        double scaled = static_cast<double>(value);
+        double scaled = static_cast<double>(base_charge);
         scaled *= 0.5;
         scaled *= card_gain_multiplier;
-        int const result = static_cast<int>(scaled);
-        card_gauge += result;
-        return result;
+        int const gained = static_cast<int>(scaled);
+        card_gauge += gained;
+        return gained;
     }
     if (hand_count >= 3) {
-        double scaled = static_cast<double>(value);
-        scaled *= 0.6600000262260437;
+        double scaled = static_cast<double>(base_charge);
+        scaled *= static_cast<double>(0.66f);
         scaled *= card_gain_multiplier;
-        int const result = static_cast<int>(scaled);
-        card_gauge += result;
-        return result;
+        int const gained = static_cast<int>(scaled);
+        card_gauge += gained;
+        return gained;
     }
-    int const result = static_cast<int>(card_gain_multiplier * value);
-    card_gauge += result;
-    return result;
+    int const gained = static_cast<int>(card_gain_multiplier * base_charge);
+    card_gauge += gained;
+    return gained;
 }
 
 void Character::face_opponent_and_flip_horizontal_velocity()

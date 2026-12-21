@@ -7430,3 +7430,37 @@ duplicates, wrap, one-card and empty queues. In Wine, F2 moved exactly
 the next five IDs into each hand; F3 restored both 20-card multisets,
 and F2 dealt the new prefixes. The two local sessions used independent
 shuffle seeds. See `build/semantic/spell-draw-queue-*`.
+
+### Action and collision charge feed the same draw meter
+
+The action helper (`0x00478DF0`) uses fixed held counts: at three cards
+it multiplies by the binary32 value 0.66 promoted to double, and at four
+or more by 0.5. It then applies the fighter's gain multiplier, truncates,
+and adds to the signed 16-bit meter without clamping. The collision award
+helper (`0x0045CED0`) instead uses the signed hand capacity at `+0x55B`:
+two free slots scale the award to two thirds, one to half. It caps the
+result at 500 and skips full hands and Story opponents. Callers supply
+the award, including any multiplier appropriate to the outcome.
+
+The continuity pass (`0x0045E500`) skips charge processing during the
+opponent's time stop or the fighter's hit stop. At 500 or more with
+fewer than five cards and a non-Story-opponent fighter, it calls
+`draw_card_into_hand` (`0x0045DC90`), dispatches indexed sound 36, and
+clears the meter even if no card was granted. The draw itself checks the
+actual capacity and remaining queue, then clears charge before consuming
+an ID; a missing record does not return the ID to the queue. At five
+or more held cards the continuity pass clears the meter without a draw.
+A drain (`0x0045D510`) that exceeds the meter either computes old charge
+minus drain plus 500 and spends one front card, or clears the meter when
+the hand is empty. It does not loop over the hand for larger drains.
+
+Seven affected units matched 16 functions and the draw's 44-byte EH
+code and 44-byte metadata. All 6,796 normalized native bodies matched
+the preceding link, and the charge, award, drain and draw call edges
+agreed. Emulation checked 27 cases per image, including fixed versus
+capacity-relative scaling, empty or missing card records, and a single
+discard request for a large drain. In Wine, the card fields matched in
+all 1,298 common Komachi–Alice frames. Both draws moved one queued ID
+into the hand and reset charge on the same frame. Three isolated
+non-card samples differed, with matching adjacent frames. See
+`build/semantic/card-charge-*`.
