@@ -50,6 +50,39 @@ public:
     virtual void render();
 
 private:
+    enum Operation {
+        OP_ACTION_LIST = 0,
+        OP_CREATE = 1,
+        OP_EDIT_DECK = 2,
+        OP_CONFIGURE_KEYS = 3,
+        OP_COPY = 4,
+        OP_DELETE = 5,
+        OP_RENAME = 6
+    };
+    enum ActionRow {
+        ROW_EDIT_DECK = 0,
+        ROW_CONFIGURE_KEYS = 1,
+        ROW_CREATE = 2,
+        ROW_COPY = 3,
+        ROW_DELETE = 4,
+        ROW_RENAME = 5,
+        ROW_EXIT = 6
+    };
+    enum OperationPhase {
+        PHASE_BEGIN = 0, // Edit a new name for Create; browse profiles for the other operations.
+        PHASE_SUCCESS_NOTICE = 1,
+        PHASE_FAILURE_NOTICE = 2,
+        PHASE_CONFIRM = 3,
+        PHASE_EDIT_RENAME = 4
+    };
+    enum GuideIndex {
+        GUIDE_ACTION_LIST = 0,
+        GUIDE_EDIT_NAME = 1,
+        GUIDE_RESULT = 2,
+        GUIDE_CONFIRM = 3,
+        GUIDE_PROFILE_LIST = 4
+    };
+
     bool update_primary();
     bool update_create();
     bool update_deck_edit();
@@ -63,19 +96,19 @@ private:
     signed char commit_profile_change();
 
     ProfileMenuBaseData base_data;
-    int state_340;
-    signed char substate;
+    Operation operation;
+    signed char phase;
     unsigned char reserved_345[3];
     CDesignBase design;
     ::CDesignObjectBase *label;
     ::CDesignObjectBase *items[7];
     MenuCursorState cursor;
     ProfileEditor168 editor;
-    std::string string_518;
-    std::string string_534;
-    std::string string_550;
-    std::string string_56c;
-    std::string string_588;
+    std::string selected_filename;
+    std::string selected_stem;
+    std::string requested_filename;
+    std::string entered_stem;
+    std::string message_text;
     GuideOverlay guides[5];
 };
 

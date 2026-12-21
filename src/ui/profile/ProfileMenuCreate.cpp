@@ -13,51 +13,51 @@ extern template __declspec(noinline) std::string::~basic_string();
 namespace th105 {
 bool CProfileMenu::update_create()
 {
-    switch (substate) {
-    case 0: {
-        guides[1].visible = true;
+    switch (phase) {
+    case PHASE_BEGIN: {
+        guides[GUIDE_EDIT_NAME].visible = true;
         signed char result = editor.update_selection();
         if (result > 0) {
             dispatch_indexed_event(0x28);
             label->enabled = false;
-            editor.read_profile_name(&string_56c);
-            if (!(string_56c == profile_name_empty)) {
-                string_550.assign(
-                    std::operator+(string_56c, profile_file_extension));
-                if (g_profile_ui_files.contains(&string_550)) {
-                    string_588.assign(
-                        std::operator+(string_56c, profile_copy_suffix));
-                    show_profile_message(string_588.c_str(), 0);
-                    substate = 3;
+            editor.read_profile_name(&entered_stem);
+            if (!(entered_stem == profile_name_empty)) {
+                requested_filename.assign(
+                    std::operator+(entered_stem, profile_file_extension));
+                if (g_profile_ui_files.contains(&requested_filename)) {
+                    message_text.assign(
+                        std::operator+(entered_stem, profile_copy_suffix));
+                    show_profile_message(message_text.c_str(), 0);
+                    phase = PHASE_CONFIRM;
                 } else {
-                    substate = commit_create() ? 1 : 2;
+                    phase = commit_create() ? PHASE_SUCCESS_NOTICE : PHASE_FAILURE_NOTICE;
                 }
             } else {
-                state_340 = 0;
+                operation = OP_ACTION_LIST;
                 return true;
             }
         } else if (result < 0) {
             dispatch_indexed_event(0x29);
             label->enabled = false;
-            state_340 = 0;
+            operation = OP_ACTION_LIST;
             return true;
         }
         break;
     }
-    case 1:
-    case 2:
-        guides[2].visible = true;
-        if (update_profile_confirmation() != 0) state_340 = 0;
+    case PHASE_SUCCESS_NOTICE:
+    case PHASE_FAILURE_NOTICE:
+        guides[GUIDE_RESULT].visible = true;
+        if (update_profile_confirmation() != 0) operation = OP_ACTION_LIST;
         break;
-    case 3:
-        guides[3].visible = true;
+    case PHASE_CONFIRM:
+        guides[GUIDE_CONFIRM].visible = true;
         switch (update_profile_message()) {
         case MESSAGE_CANCELLED:
         case MESSAGE_SECOND_CHOICE:
-            state_340 = 0;
+            operation = OP_ACTION_LIST;
             break;
         case MESSAGE_FIRST_CHOICE:
-            substate = commit_create() ? 1 : 2;
+            phase = commit_create() ? PHASE_SUCCESS_NOTICE : PHASE_FAILURE_NOTICE;
             break;
         }
         break;

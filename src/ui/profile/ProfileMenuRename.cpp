@@ -20,44 +20,44 @@ namespace th105 {
 
 bool CProfileMenu::update_rename()
 {
-    switch (substate) {
-    case 0: {
-        guides[4].visible = true;
-        switch (select_profile(&string_518, &string_534)) {
+    switch (phase) {
+    case PHASE_BEGIN: {
+        guides[GUIDE_PROFILE_LIST].visible = true;
+        switch (select_profile(&selected_filename, &selected_stem)) {
         case 1:
             g_profile_menu_controller.set_editing(1);
-            g_profile_menu_controller.set_edit_text(string_534.c_str());
+            g_profile_menu_controller.set_edit_text(selected_stem.c_str());
             label->enabled = true;
-            substate = 4;
+            phase = PHASE_EDIT_RENAME;
             return true;
         case 2:
-            state_340 = 0;
+            operation = OP_ACTION_LIST;
             return true;
         }
         break;
     }
 
-    case 4: {
-        guides[1].visible = true;
+    case PHASE_EDIT_RENAME: {
+        guides[GUIDE_EDIT_NAME].visible = true;
         signed char result = editor.update_selection();
         if (result > 0) {
             dispatch_indexed_event(0x28);
             label->enabled = false;
-            editor.read_profile_name(&string_56c);
-            if (!(string_56c == profile_name_empty)) {
-            string_550.assign(
+            editor.read_profile_name(&entered_stem);
+            if (!(entered_stem == profile_name_empty)) {
+            requested_filename.assign(
                 std::operator+(
-                    string_56c,
+                    entered_stem,
                     profile_file_extension));
 
-                if (_stricmp(string_550.c_str(), string_518.c_str()) != 0) {
-                    if (g_profile_ui_files.contains(&string_550)) {
-                        string_588.assign(
+                if (_stricmp(requested_filename.c_str(), selected_filename.c_str()) != 0) {
+                    if (g_profile_ui_files.contains(&requested_filename)) {
+                        message_text.assign(
                             std::operator+(
-                                string_56c,
+                                entered_stem,
                                 profile_copy_suffix));
-                        show_profile_message(string_588.c_str(), 0);
-                        substate = 3;
+                        show_profile_message(message_text.c_str(), 0);
+                        phase = PHASE_CONFIRM;
                         return true;
                     }
                     goto commit_change;
@@ -69,23 +69,23 @@ bool CProfileMenu::update_rename()
             dispatch_indexed_event(0x29);
             label->enabled = false;
         }
-        substate = 0;
+        phase = PHASE_BEGIN;
         break;
     }
 
-    case 1:
-    case 2:
-        guides[2].visible = true;
+    case PHASE_SUCCESS_NOTICE:
+    case PHASE_FAILURE_NOTICE:
+        guides[GUIDE_RESULT].visible = true;
         if (update_profile_confirmation() != 0)
-            substate = 0;
+            phase = PHASE_BEGIN;
         break;
 
-    case 3: {
-        guides[3].visible = true;
+    case PHASE_CONFIRM: {
+        guides[GUIDE_CONFIRM].visible = true;
         switch (update_profile_message()) {
         case MESSAGE_CANCELLED:
         case MESSAGE_SECOND_CHOICE:
-            substate = 0;
+            phase = PHASE_BEGIN;
             break;
         case MESSAGE_FIRST_CHOICE:
             goto commit_change;
@@ -101,7 +101,7 @@ bool CProfileMenu::update_rename()
     return true;
 
 commit_change:
-    substate = commit_profile_change() ? 1 : 2;
+    phase = commit_profile_change() ? PHASE_SUCCESS_NOTICE : PHASE_FAILURE_NOTICE;
     return true;
 }
 

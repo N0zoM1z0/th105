@@ -6716,3 +6716,27 @@ rebuilt ASCII editing runs created identical profile files, and
 the captured 150x18 input strip was pixel-identical. Wine displayed
 substitute glyphs in both images. See
 `build/semantic/profile-font-typed-*`.
+
+### Profile operations keep the action row, operation phase, and filenames separate
+
+The action list (`0x0044BCF0`) maps rows to a separate operation
+selector (`0x0044D240`); Create is row 2 but operation 1. Each operation
+starts at byte phase 0. That phase edits a name in Create and browses
+profiles in Copy, Delete, and Rename. Phases 1 and 2 wait on success
+and failure notices, 3 asks for confirmation, and 4 edits the new
+name in Rename. Dismissing a Create notice returns to the action
+list; the other file operations return to profile browsing.
+
+The file handlers distinguish the selected filename (with extension),
+its displayed stem, the newly entered stem, and the requested
+destination filename. Prompt and result text shares a fifth string
+and is not a path. Copy appends underscores to find a new filename.
+
+Ten units matched 15 functions, including complete dispatch tables
+for action selection, operation dispatch, and all four file workflows.
+Create and Rename each matched 43 EH code and 52 metadata bytes;
+Copy and Delete share the target's 35+44-byte cleanup. The scoped
+native link had no unmatched bodies. Both the original and rebuilt
+UI created a profile, declined a copy without writing a file, then
+confirmed it. The generated files and the copies matched.
+See `build/semantic/profile-operation-*`.

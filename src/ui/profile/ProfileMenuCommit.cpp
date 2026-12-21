@@ -34,11 +34,11 @@ bool CProfileMenu::commit_create()
     std::string message;
 
     if (_mbschr(
-            reinterpret_cast<const unsigned char *>(string_56c.c_str()), '/') ||
+            reinterpret_cast<const unsigned char *>(entered_stem.c_str()), '/') ||
         _mbschr(
-            reinterpret_cast<const unsigned char *>(string_56c.c_str()), '\\')) {
+            reinterpret_cast<const unsigned char *>(entered_stem.c_str()), '\\')) {
         message.assign(std::operator+(
-            string_56c, profile_commit_failure_suffix));
+            entered_stem, profile_commit_failure_suffix));
         show_profile_result(message.c_str());
         return false;
     }
@@ -46,16 +46,16 @@ bool CProfileMenu::commit_create()
     ProfileMenuBaseData data;
     data.initialize_defaults();
 
-    if (data.save_to_profile(string_550.c_str())) {
+    if (data.save_to_profile(requested_filename.c_str())) {
         message.assign(std::operator+(
-            string_56c, profile_commit_success_suffix));
+            entered_stem, profile_commit_success_suffix));
         show_profile_result(message.c_str());
         initialize_profile_menu();
         return true;
     }
 
     message.assign(std::operator+(
-        string_56c, profile_commit_failure_suffix));
+        entered_stem, profile_commit_failure_suffix));
     show_profile_result(message.c_str());
     return false;
 }
@@ -67,10 +67,10 @@ bool CProfileMenu::commit_copy()
     std::string destination_stem;
 
     source_path.assign(std::operator+(
-        profile_directory_prefix, string_518));
+        profile_directory_prefix, selected_filename));
 
     destination_stem.assign(std::operator+(
-        std::operator+(profile_directory_prefix, string_534),
+        std::operator+(profile_directory_prefix, selected_stem),
         profile_copy_stem_suffix));
 
     destination_path.assign(std::operator+(
@@ -78,8 +78,8 @@ bool CProfileMenu::commit_copy()
 
     while (!CopyFileA(source_path.c_str(), destination_path.c_str(), 1)) {
         if (destination_path.size() >= 0x104) {
-            string_588.assign(profile_copy_failure_text, 20);
-            show_profile_result(string_588.c_str());
+            message_text.assign(profile_copy_failure_text, 20);
+            show_profile_result(message_text.c_str());
             return false;
         }
 
@@ -88,8 +88,8 @@ bool CProfileMenu::commit_copy()
             destination_stem, profile_file_extension));
     }
 
-    string_588.assign(profile_copy_success_text, 14);
-    show_profile_result(string_588.c_str());
+    message_text.assign(profile_copy_success_text, 14);
+    show_profile_result(message_text.c_str());
     initialize_profile_menu();
     return true;
 }
@@ -98,46 +98,46 @@ bool CProfileMenu::commit_delete()
 {
     std::string path;
     path.assign(std::operator+(
-        profile_directory_prefix, string_518));
+        profile_directory_prefix, selected_filename));
 
     if (DeleteFileA(path.c_str())) {
-        string_588.assign(profile_delete_success_text, 12);
-        show_profile_result(string_588.c_str());
+        message_text.assign(profile_delete_success_text, 12);
+        show_profile_result(message_text.c_str());
         initialize_profile_menu();
         return true;
     }
 
-    string_588.assign(profile_delete_failure_text, 18);
-    show_profile_result(string_588.c_str());
+    message_text.assign(profile_delete_failure_text, 18);
+    show_profile_result(message_text.c_str());
     return false;
 }
 
 signed char CProfileMenu::commit_profile_change()
 {
     if (_mbschr(
-            reinterpret_cast<const unsigned char *>(string_56c.c_str()), '/') ||
+            reinterpret_cast<const unsigned char *>(entered_stem.c_str()), '/') ||
         _mbschr(
-            reinterpret_cast<const unsigned char *>(string_56c.c_str()), '\\')) {
-        string_588.assign(profile_rename_failure_text, 24);
-        show_profile_result(string_588.c_str());
+            reinterpret_cast<const unsigned char *>(entered_stem.c_str()), '\\')) {
+        message_text.assign(profile_rename_failure_text, 24);
+        show_profile_result(message_text.c_str());
         return 0;
     }
 
     std::string new_path = std::operator+(
-        profile_directory_prefix, string_550);
+        profile_directory_prefix, requested_filename);
     std::string old_path = std::operator+(
-        profile_directory_prefix, string_518);
+        profile_directory_prefix, selected_filename);
 
-    DeleteFileA(string_518.c_str());
+    DeleteFileA(selected_filename.c_str());
     if (MoveFileA(old_path.c_str(), new_path.c_str())) {
-        string_588.assign(profile_rename_success_text, 18);
-        show_profile_result(string_588.c_str());
+        message_text.assign(profile_rename_success_text, 18);
+        show_profile_result(message_text.c_str());
         initialize_profile_menu();
         return 1;
     }
 
-    string_588.assign(profile_rename_failure_text, 24);
-    show_profile_result(string_588.c_str());
+    message_text.assign(profile_rename_failure_text, 24);
+    show_profile_result(message_text.c_str());
     return 0;
 }
 

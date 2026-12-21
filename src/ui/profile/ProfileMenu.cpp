@@ -35,12 +35,12 @@ CProfileMenu::CProfileMenu()
     } while (index < 7);
 
     initialize_profile_menu();
-    guides[0].load(8);
-    guides[1].load(9);
-    guides[2].load(10);
-    guides[3].load(2);
-    guides[4].load(11);
-    state_340 = 0;
+    guides[GUIDE_ACTION_LIST].load(8);
+    guides[GUIDE_EDIT_NAME].load(9);
+    guides[GUIDE_RESULT].load(10);
+    guides[GUIDE_CONFIRM].load(2);
+    guides[GUIDE_PROFILE_LIST].load(11);
+    operation = OP_ACTION_LIST;
 }
 
 CProfileMenu::~CProfileMenu()
@@ -53,7 +53,7 @@ CProfileMenu::~CProfileMenu()
 
 void CProfileMenu::render()
 {
-    if (state_340 == 0 || state_340 == 1) {
+    if (operation == OP_ACTION_LIST || operation == OP_CREATE) {
         render_menu_list(false);
         ::CDesignObjectBase *item = items[cursor.selection];
         render_cursor(item->position_x, item->position_y + 4.0f, 256.0f);

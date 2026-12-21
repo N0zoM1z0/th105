@@ -7310,6 +7310,7 @@ notes = "TH105 1.06a CProfileMenu virtual update dispatcher. The accepted body i
 [[units.cross-v106a-profile-menu-dispatch.functions]]
 address = "0x0044D240"
 symbol_base = "?update@CProfileMenu@th105@@UAE_NXZ"
+switch_payload = { size = 256, sha256 = "97bcc7b7dbe77a1083b94104561e73e368f286817679767403f1952131ca5e48", alignment_hex = "90", table_offset = 228, table_entries = 7, jump_offset = 144, tail_jumps = [0x9c, 0xa6, 0xb0, 0xba, 0xc4, 0xce, 0xd8] }
 rel32_targets = [
   "?update@GuideOverlay@th105@@QAEXXZ=0x0043F450",
   "?update_primary@CProfileMenu@th105@@AAE_NXZ=0x0044BCF0",
@@ -33305,6 +33306,7 @@ notes = "Exact 256-byte primary profile menu update. Break cases inside an else-
 [[units.exact-first-profile-menu-primary.functions]]
 address = "0x0044BCF0"
 symbol_base = "?update_primary@CProfileMenu@th105@@AAE_NXZ"
+switch_payload = { size = 284, sha256 = "25398ca0d19af5a7fc0747c2545fb3ab8c64768fa159f7e53da1af75e09f1a46", alignment_hex = "", table_offset = 256, table_entries = 7, jump_offset = 91 }
 rel32_targets = [
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",

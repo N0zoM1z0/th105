@@ -95,8 +95,14 @@ is now a borrowed `TextFontOwner194`, all the way through texture
 creation. See `build/semantic/profile-font-typed-*` for the layout,
 exact replay, EH, and original/rebuilt editor smoke.
 
-Next, trace the top-level Profile menu state and its operation-local
-substates through the create, copy, delete and rename handlers.
+[Profile file operations](SEMANTIC_HISTORY.md#profile-operations-keep-the-action-row-operation-phase-and-filenames-separate)
+now distinguish rows, operations, phases and filename operands.
+The original/rebuilt create and copy flows matched; see
+`build/semantic/profile-operation-*`.
+
+Next, trace the Profile menu's temporary player-slot record through
+deck and key editor opening, loading, and cleanup. Check whether the
+remaining base-data alias and cast still express a real boundary.
 Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 the remaining repository-wide review.

@@ -13,36 +13,36 @@ namespace th105 {
 bool CProfileMenu::update_primary()
 {
     HoldCounters *input = &g_active_menu_input->hold;
-    guides[0].visible = true;
+    guides[GUIDE_ACTION_LIST].visible = true;
 
     if (cursor.update())
         dispatch_indexed_event(0x27);
 
     if (input->buttons[0] == 1) {
         dispatch_indexed_event(0x28);
-        substate = 0;
+        phase = PHASE_BEGIN;
         switch (cursor.selection) {
-        case 0:
-            state_340 = 2;
+        case ROW_EDIT_DECK:
+            operation = OP_EDIT_DECK;
             break;
-        case 1:
-            state_340 = 3;
+        case ROW_CONFIGURE_KEYS:
+            operation = OP_CONFIGURE_KEYS;
             break;
-        case 2:
-            state_340 = 1;
+        case ROW_CREATE:
+            operation = OP_CREATE;
             label->enabled = true;
             g_profile_menu_controller.set_editing(1);
             break;
-        case 3:
-            state_340 = 4;
+        case ROW_COPY:
+            operation = OP_COPY;
             break;
-        case 4:
-            state_340 = 5;
+        case ROW_DELETE:
+            operation = OP_DELETE;
             break;
-        case 5:
-            state_340 = 6;
+        case ROW_RENAME:
+            operation = OP_RENAME;
             break;
-        case 6:
+        case ROW_EXIT:
             return false;
         }
     } else if (input->buttons[1] == 1 || is_menu_initial_press(1, 0, 0, 0)) {

@@ -6,7 +6,7 @@ namespace th105 {
 bool CProfileMenu::update()
 {
     ::CDesignObjectBase **item = items;
-    if (state_340 == 0) {
+    if (operation == OP_ACTION_LIST) {
         int count = 7;
         do {
             (*item)->set_color(0xFFFFFFFF);
@@ -34,20 +34,20 @@ bool CProfileMenu::update()
         --guide_count;
     } while (guide_count != 0);
 
-    switch (state_340) {
-    case 0:
+    switch (operation) {
+    case OP_ACTION_LIST:
         return update_primary();
-    case 1:
+    case OP_CREATE:
         return update_create();
-    case 2:
+    case OP_EDIT_DECK:
         return update_deck_edit();
-    case 4:
+    case OP_COPY:
         return update_copy();
-    case 5:
+    case OP_DELETE:
         return update_delete();
-    case 6:
+    case OP_RENAME:
         return update_rename();
-    case 3:
+    case OP_CONFIGURE_KEYS:
         return update_key_config();
     default:
         return true;

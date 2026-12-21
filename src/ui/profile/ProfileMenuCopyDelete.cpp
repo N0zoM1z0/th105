@@ -10,38 +10,38 @@ namespace th105 {
 
 bool CProfileMenu::update_copy()
 {
-    switch (substate) {
-    case 0:
-        guides[4].visible = true;
-        switch (select_profile(&string_518, &string_534)) {
+    switch (phase) {
+    case PHASE_BEGIN:
+        guides[GUIDE_PROFILE_LIST].visible = true;
+        switch (select_profile(&selected_filename, &selected_stem)) {
         case 1:
-            string_588.assign(
+            message_text.assign(
                 std::operator+(
-                    string_534,
+                    selected_stem,
                     profile_copy_prompt_suffix));
-            show_profile_message(string_588.c_str(), 0);
-            substate = 3;
+            show_profile_message(message_text.c_str(), 0);
+            phase = PHASE_CONFIRM;
             return true;
         case 2:
-            state_340 = 0;
+            operation = OP_ACTION_LIST;
             return true;
         }
         break;
-    case 1:
-    case 2:
-        guides[2].visible = true;
+    case PHASE_SUCCESS_NOTICE:
+    case PHASE_FAILURE_NOTICE:
+        guides[GUIDE_RESULT].visible = true;
         if (update_profile_confirmation() != 0)
-            substate = 0;
+            phase = PHASE_BEGIN;
         break;
-    case 3:
-        guides[3].visible = true;
+    case PHASE_CONFIRM:
+        guides[GUIDE_CONFIRM].visible = true;
         switch (update_profile_message()) {
         case MESSAGE_CANCELLED:
         case MESSAGE_SECOND_CHOICE:
-            substate = 0;
+            phase = PHASE_BEGIN;
             break;
         case MESSAGE_FIRST_CHOICE:
-            substate = commit_copy() ? 1 : 2;
+            phase = commit_copy() ? PHASE_SUCCESS_NOTICE : PHASE_FAILURE_NOTICE;
             break;
         default:
             return true;
@@ -53,38 +53,38 @@ bool CProfileMenu::update_copy()
 
 bool CProfileMenu::update_delete()
 {
-    switch (substate) {
-    case 0:
-        guides[4].visible = true;
-        switch (select_profile(&string_518, &string_534)) {
+    switch (phase) {
+    case PHASE_BEGIN:
+        guides[GUIDE_PROFILE_LIST].visible = true;
+        switch (select_profile(&selected_filename, &selected_stem)) {
         case 1:
-            string_588.assign(
+            message_text.assign(
                 std::operator+(
-                    string_534,
+                    selected_stem,
                     profile_delete_prompt_suffix));
-            show_profile_message(string_588.c_str(), 0);
-            substate = 3;
+            show_profile_message(message_text.c_str(), 0);
+            phase = PHASE_CONFIRM;
             return true;
         case 2:
-            state_340 = 0;
+            operation = OP_ACTION_LIST;
             return true;
         }
         break;
-    case 1:
-    case 2:
-        guides[2].visible = true;
+    case PHASE_SUCCESS_NOTICE:
+    case PHASE_FAILURE_NOTICE:
+        guides[GUIDE_RESULT].visible = true;
         if (update_profile_confirmation() != 0)
-            substate = 0;
+            phase = PHASE_BEGIN;
         break;
-    case 3:
-        guides[3].visible = true;
+    case PHASE_CONFIRM:
+        guides[GUIDE_CONFIRM].visible = true;
         switch (update_profile_message()) {
         case MESSAGE_CANCELLED:
         case MESSAGE_SECOND_CHOICE:
-            substate = 0;
+            phase = PHASE_BEGIN;
             break;
         case MESSAGE_FIRST_CHOICE:
-            substate = commit_delete() ? 1 : 2;
+            phase = commit_delete() ? PHASE_SUCCESS_NOTICE : PHASE_FAILURE_NOTICE;
             break;
         default:
             return true;

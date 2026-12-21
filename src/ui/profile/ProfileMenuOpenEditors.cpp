@@ -9,10 +9,10 @@ void __cdecl install_menu_object(void *object);
 
 bool CProfileMenu::update_deck_edit()
 {
-    guides[4].visible = true;
-    switch (select_profile(&string_518, &string_534)) {
+    guides[GUIDE_PROFILE_LIST].visible = true;
+    switch (select_profile(&selected_filename, &selected_stem)) {
     case 1: {
-        const char *profile_path = string_518.c_str();
+        const char *profile_path = selected_filename.c_str();
         PlayerSlotRecord *player =
             reinterpret_cast<PlayerSlotRecord *>(&base_data);
         if (player->load_profile(profile_path)) {
@@ -24,7 +24,7 @@ bool CProfileMenu::update_deck_edit()
         return true;
     }
     case 2:
-        state_340 = 0;
+        operation = OP_ACTION_LIST;
         return true;
     default:
         return true;
@@ -33,10 +33,10 @@ bool CProfileMenu::update_deck_edit()
 
 bool CProfileMenu::update_key_config()
 {
-    guides[4].visible = true;
-    switch (select_profile(&string_518, &string_534)) {
+    guides[GUIDE_PROFILE_LIST].visible = true;
+    switch (select_profile(&selected_filename, &selected_stem)) {
     case 1: {
-        const char *profile_path = string_518.c_str();
+        const char *profile_path = selected_filename.c_str();
         PlayerSlotRecord *player =
             reinterpret_cast<PlayerSlotRecord *>(&base_data);
         if (player->load_profile(profile_path)) {
@@ -48,7 +48,7 @@ bool CProfileMenu::update_key_config()
         return true;
     }
     case 2:
-        state_340 = 0;
+        operation = OP_ACTION_LIST;
         return true;
     default:
         return true;
