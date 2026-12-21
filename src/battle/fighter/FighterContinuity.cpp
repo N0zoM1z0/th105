@@ -178,10 +178,10 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
         --fighter->story_time_remaining_frames;
     }
 
-    short &gate_4b0 = fighter->gate_4b0;
+    short &skill_and_card_lock_frames = fighter->skill_and_card_lock_frames;
     short &weather_seal_time = fighter->weather_seal_time;
-    if (gate_4b0 > 0) {
-        --gate_4b0;
+    if (skill_and_card_lock_frames > 0) {
+        --skill_and_card_lock_frames;
     }
     if (weather_seal_time > 0) {
         --weather_seal_time;

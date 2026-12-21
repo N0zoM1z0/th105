@@ -84,7 +84,7 @@ public:
     short grab_invulnerable_time;
     short bullet_invulnerable_time;
     short graze_time;
-    short gate_4b0;
+    short skill_and_card_lock_frames; // Blocks the skill-motion and card branch, not normal attacks.
     short weather_seal_time;
     short healing_card_frames;
     unsigned char weather_card_drain_active;
@@ -289,6 +289,8 @@ TH105_CHARACTER_OFFSET(damage_heal_fraction, 0x4d4);
 TH105_CHARACTER_OFFSET(card_gauge_drain_fraction, 0x4d8);
 TH105_CHARACTER_OFFSET(wrong_stance_guard_crush, 0x4e4);
 TH105_CHARACTER_OFFSET(first_hit_counter_window, 0x4e6);
+TH105_CHARACTER_OFFSET(skill_and_card_lock_frames, 0x4b0);
+TH105_CHARACTER_OFFSET(weather_seal_time, 0x4b2);
 TH105_CHARACTER_OFFSET(healing_card_frames, 0x4b4);
 TH105_CHARACTER_OFFSET(weather_card_drain_active, 0x4b6);
 TH105_CHARACTER_OFFSET(weather, 0x4b8);

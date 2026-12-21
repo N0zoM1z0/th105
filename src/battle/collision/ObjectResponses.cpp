@@ -59,9 +59,9 @@ void CBattleManagerBase::resolve_object_clash(
         return;
     }
 
-    short left_clash_rank = left->attack_state.prepared_sequence->clash_rank;
+    short left_clash_rank = left->attack_state.prepared_sequence->input_window_or_clash_rank;
     if (left_clash_rank != 0) {
-        short right_clash_rank = right->attack_state.prepared_sequence->clash_rank;
+        short right_clash_rank = right->attack_state.prepared_sequence->input_window_or_clash_rank;
         if (left_clash_rank == right_clash_rank) {
             left->attack_state.collision_result = 4;
             left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
@@ -89,7 +89,7 @@ void CBattleManagerBase::resolve_object_clash(
         }
     } else {
         PatGroup *right_sequence = right->attack_state.prepared_sequence;
-        if (right_sequence->clash_rank != 0) {
+        if (right_sequence->input_window_or_clash_rank != 0) {
             if (right_sequence->command_gate_or_clash_value < 0) {
                 right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
                 right->attack_state.collision_result = 4;

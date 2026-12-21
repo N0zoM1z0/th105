@@ -94,6 +94,7 @@ enum PatFrameGeometryFlags {
 enum PatFrameStateFlags {
     PatUseAirborneReaction = 0x00000004,
     PatCanGuard = 0x00000010,
+    PatAllowFighterAttackInput = 0x00000020,
     PatCounterHitWindow = 0x00000040,
     PatObjectDamageTarget = 0x00000040,
     PatSuppressHitReactionGain = 0x00000080,
@@ -106,6 +107,7 @@ enum PatFrameStateFlags {
     PatProjectileImmune = 0x00004000,
     PatObjectReflector = 0x00080000,
     PatSuppressAirRecovery = 0x00100000,
+    PatFighterMovementInputOverride = 0x00200000,
 };
 
 enum PatAttackFlags {
@@ -173,7 +175,9 @@ struct PatGroup {
     // Command records use this as a window limit; object clashes also
     // compare it when one or both operands have no clash rank.
     short command_gate_or_clash_value;
-    short clash_rank;
+    // Fighter dispatch compares this active-block window to a destination limit.
+    // Object clashes use the same word as the rank of the prepared sequence.
+    short input_window_or_clash_rank;
     // Nonzero suppresses the frame-wrap signal used for automatic block advance.
     // Frames still wrap, and explicit block selection remains possible.
     unsigned char suppress_wrap_signal;
@@ -200,7 +204,7 @@ typedef char PatGroup_size_must_be_0x20[
     sizeof(PatGroup) == 0x20 ? 1 : -1];
 typedef char PatGroupCommandAndClashOffsets[
     offsetof(PatGroup, command_gate_or_clash_value) == 0x10 &&
-    offsetof(PatGroup, clash_rank) == 0x12 ? 1 : -1];
+    offsetof(PatGroup, input_window_or_clash_rank) == 0x12 ? 1 : -1];
 typedef char PatGroup_links_must_begin_at_0x18[
     offsetof(PatGroup, previous_block) == 0x18 ? 1 : -1];
 typedef char PatFrameRenderOptionsLayout[
@@ -218,6 +222,8 @@ typedef char PatRecord88_render_style_must_be_at_0x14[
 typedef char PatRecord88_hitstop_word_offsets[
     offsetof(PatRecord88, source_hitstop) == 0x2a &&
     offsetof(PatRecord88, target_hitstop) == 0x2c ? 1 : -1];
+typedef char PatRecord88_state_flags_offset[
+    offsetof(PatRecord88, state_flags) == 0x4c ? 1 : -1];
 typedef char PatRecord88_nested_vectors_must_begin_at_0x58[
     offsetof(PatRecord88, local_hurt_boxes) == 0x58 ? 1 : -1];
 typedef char PatTransientPairNode_size_must_be_0x0c[

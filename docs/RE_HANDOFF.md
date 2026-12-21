@@ -250,10 +250,16 @@ at the stage surface. The original and rebuilt Practice traces show
 the flight and forward-dash increments and resets. See
 `build/semantic/air-movement-*`.
 
-Next, trace the writers and consumers of `Character+0x4B0` in the
-pinned image. It gates the attack/card branch after movement dispatch
-and counts down separately from the weather seal at `+0x4B2`; establish
-what sets it before naming it. Use [the semantic index](SEMANTIC_INDEX.md)
+[Fighter frame gates](SEMANTIC_HISTORY.md#fighter-frames-separate-attack-input-from-the-skill-and-card-lock)
+now read typed PAT fields and distinguish attack input from movement
+overrides. The `+0x4B0` lock gates only skill motions and cards.
+The direct writers found so far clear or decrement it. See
+`build/semantic/skill-card-lock-*`.
+
+Next, trace the five `skill_cancel_0`–`4` latches from the shared
+weather update through each roster's motion overrides. Check which
+motion families share a slot, when it is spent, and how the weather
+seal affects their reset. Use [the semantic index](SEMANTIC_INDEX.md)
 and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 

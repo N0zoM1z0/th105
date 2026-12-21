@@ -6,7 +6,7 @@ PatGroup::PatGroup()
 {
     records.clear();
     command_gate_or_clash_value = 0;
-    clash_rank = 0;
+    input_window_or_clash_rank = 0;
 }
 
 PatGroup::~PatGroup()

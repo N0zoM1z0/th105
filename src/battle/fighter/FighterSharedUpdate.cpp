@@ -26,12 +26,12 @@ void CharacterEx::update_shared_state()
 
     const short current_health = attack_state.health;
     if (current_health <= 0) {
-        gate_4b0 = 0;
+        skill_and_card_lock_frames = 0;
         weather_seal_time = 0;
         healing_card_frames = 0;
     }
     if (peer->attack_state.health <= 0) {
-        gate_4b0 = 0;
+        skill_and_card_lock_frames = 0;
         weather_seal_time = 0;
     }
 

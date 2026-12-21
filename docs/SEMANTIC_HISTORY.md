@@ -6032,6 +6032,8 @@ command-window limit. The object clash at `0x0046CA80` compares the
 separate signed +0x12 ranks and also uses +0x10 in zero-rank paths.
 The first word therefore keeps both roles in its name. In particular,
 the asymmetric branch still uses the other object's prepared hit count.
+[The input-policy audit](#fighter-frames-separate-attack-input-from-the-skill-and-card-lock)
+also found a fighter-input use for the +0x12 word.
 
 Nine affected units matched 36 functions, including both loaders and
 the command, clash, and sequence consumers. The fighter's remote EH
@@ -7566,3 +7568,35 @@ Practice executed an upward flight (214) and a forward air dash
 (202) in both images; each spent one start and reset it on touching
 the ground. Back dash and the third Wind and Rain start were checked
 in emulation. See `build/semantic/air-movement-*`.
+
+### Fighter frames separate attack input from the skill and card lock
+
+The 15 dispatchers read the signed current window from the active
+`PatGroup` at `+0x12`, not from the destination action's threshold at
+`+0x10`. Object collisions read `+0x12` as a rank from the prepared
+sequence, so the shared field is `input_window_or_clash_rank`.
+Both input bits come from the collision frame's `state_flags` at
+`+0x4C`. Bit `0x20` admits both movement and attack processing;
+`0x200000` admits movement and direct action requests without
+opening the attack branch. It bypasses some movement thresholds,
+not all of them.
+
+`Character::skill_and_card_lock_frames` (`+0x4B0`) is a signed
+short. A nonzero value skips the skill-motion and card branch but
+does not block normal attacks, movement, or direct action requests.
+The timer update at `0x0045E500` decrements positive values only,
+after the opponent-time-stop and hit-stop exits. The shared update
+at `0x00476D10` clears it if either fighter's health has reached zero.
+The direct writers found in the target only clear or decrement it;
+no path that sets a positive duration was identified. The adjacent
+`+0x4B2` weather seal has its own writers and consumers.
+
+The 24 scoped units matched 29 functions, including the PAT loader
+and all 15 input policies. All four PAT loader exception-region
+pairs matched. The scoped native build retained all 6,796 normalized
+bodies. The only raw differences were an import-order swap and four
+call displacements; resolving the thunks confirmed the same imports.
+Emulation covered 18 dispatch decisions, six countdown decisions,
+and four health-branch snapshots per image. It intercepted PAT
+threshold and card helpers and the action setter. See
+`build/semantic/skill-card-lock-*`.

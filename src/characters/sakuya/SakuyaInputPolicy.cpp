@@ -27,38 +27,38 @@ namespace th105 {
 
 void Sakuya::dispatch_input()
 {
-    short const window = *reinterpret_cast<short *>(FIELD(unsigned char *, 0x15C) + 0x12);
-    unsigned const flags = *reinterpret_cast<unsigned *>(FIELD(unsigned char *, 0x158) + 0x4C);
-    unsigned const primary = flags & 0x20;
-    unsigned const secondary = flags & 0x200000;
+    short const window = attack_state.sequence_block->input_window_or_clash_rank;
+    unsigned const flags = attack_state.collision_frame->state_flags;
+    unsigned const allow_attack_input = flags & PatAllowFighterAttackInput;
+    unsigned const movement_override = flags & PatFighterMovementInputOverride;
     if (static_cast<int>(input_ab) == 1 && current_action <= 599) {
         input_ab = 4;
         rotate_front_spell_sequence_entry_to_back();
         return;
     }
-    if (primary || secondary) {
+    if (allow_attack_input || movement_override) {
         if (secondary_command_flags >= FIGHTER_ACTION_REQUEST_FIRST && secondary_command_flags < FIGHTER_ACTION_REQUEST_END) {
             set_action(static_cast<unsigned short>(secondary_command_flags));
             reset_input_history(this);
             return;
         }
     }
-    if (primary || secondary) {
+    if (allow_attack_input || movement_override) {
         if (SURFACE) {
-            if (secondary && window >= 10 && try_dispatch_signed_gate_actions_208_210()) return;
+            if (movement_override && window >= 10 && try_dispatch_signed_gate_actions_208_210()) return;
             if (try_ground_border_escape()) return;
-            if (try_dispatch_threshold_gated_actions_208_210(window, secondary)) return;
-            if (try_dispatch_mirrored_gate_actions_200_201(window, secondary)) return;
+            if (try_dispatch_threshold_gated_actions_208_210(window, movement_override)) return;
+            if (try_dispatch_mirrored_gate_actions_200_201(window, movement_override)) return;
         } else {
             if (try_air_border_escape()) return;
             int const air_movement_limit = (weather == WEATHER_WIND_AND_RAIN) + StandardAirMovementLimit;
-            if (try_air_dash_forward(window, secondary, air_movement_limit, 2)) return;
-            if (try_air_dash_back(window, secondary, air_movement_limit, 2)) return;
-            if (try_start_flight(window, secondary, air_movement_limit)) return;
+            if (try_air_dash_forward(window, movement_override, air_movement_limit, 2)) return;
+            if (try_air_dash_back(window, movement_override, air_movement_limit, 2)) return;
+            if (try_start_flight(window, movement_override, air_movement_limit)) return;
         }
     }
-    if (!primary) return;
-    if (gate_4b0 == 0) {
+    if (!allow_attack_input) return;
+    if (skill_and_card_lock_frames == 0) {
         if (SURFACE) {
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)) {
                 if (try_use_skill_or_system_card(window)) return;

@@ -129,7 +129,7 @@ void Character::load_pat_data_and_palette_resources()
         }
 
         read_file_buffer(file.reader, &current->command_gate_or_clash_value, 2);
-        read_file_buffer(file.reader, &current->clash_rank, 2);
+        read_file_buffer(file.reader, &current->input_window_or_clash_rank, 2);
         read_file_buffer(file.reader, &current->suppress_wrap_signal, 1);
         int frame_count;
         read_file_buffer(file.reader, &frame_count, 4);

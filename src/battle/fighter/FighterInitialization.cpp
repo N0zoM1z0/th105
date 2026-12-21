@@ -123,7 +123,7 @@ void Character::initialize_battle_state()
     grab_invulnerable_time = 0;
     bullet_invulnerable_time = 0;
     graze_time = 0;
-    gate_4b0 = 0;
+    skill_and_card_lock_frames = 0;
     weather_seal_time = 0;
     weather = g_weather;
     attack_state.max_health = 10000;

@@ -32,7 +32,7 @@ void CharacterEx::initialize_battle_state()
     word_774 = 0;
     default_center_x = 0;
     default_center_y = 0;
-    gate_4b0 = 0;
+    skill_and_card_lock_frames = 0;
     weather_seal_time = 0;
     work_flag_1 = 0;
     limit_effect_shown = 0;
