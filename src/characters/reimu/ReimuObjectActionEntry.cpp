@@ -387,20 +387,20 @@ zero_scales_angle_and_positive_sequence:
         }
         }
         return;
-    case 902:
+    case Reimu::STORY_BOUNDARY_PATTERN:
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
-        case 0: case 1:
+        case Reimu::INNER_BOUNDARY: case Reimu::OUTER_BOUNDARY:
             work_float_0 = 1.0f;
             break;
-        case 2: {
+        case Reimu::CROSSING_SHOT: {
             rotation_z = spawn_params[0];
             set_velocity_polar(spawn_params[0], spawn_params[1]);
-            float payload[3] = {0.0f, 0.0f, 3.0f};
+            float payload[3] = {0.0f, 0.0f, Reimu::EDGE_FLASH};
             attack_state.remaining_hits = 1;
             reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
-                902, position_x, position_y,
+                Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y,
                 static_cast<unsigned char>(facing),
                 1, reinterpret_cast<const unsigned *>(payload), 3);
             break;

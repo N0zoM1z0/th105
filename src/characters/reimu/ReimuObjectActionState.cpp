@@ -14,17 +14,6 @@ namespace th105 {
 
 // Match-mode switches retain target-observed 3,2,1,0 physical block order.
 
-// Action 902 publishes the fighter's two interleaved rectangles.
-typedef char ReimuBoundaryOffsets[
-    offsetof(Reimu, x_lower_0) == 0x7a8 &&
-    offsetof(Reimu, x_lower_1) == 0x7ac &&
-    offsetof(Reimu, x_upper_0) == 0x7b0 &&
-    offsetof(Reimu, x_upper_1) == 0x7b4 &&
-    offsetof(Reimu, y_upper_0) == 0x7b8 &&
-    offsetof(Reimu, y_upper_1) == 0x7bc &&
-    offsetof(Reimu, y_lower_0) == 0x7c0 &&
-    offsetof(Reimu, y_lower_1) == 0x7c4 ? 1 : -1];
-
 // This caller-side float view follows869/901 consumers; the original lookup
 // C++ return types remain unproved.
 float __cdecl lookup_orientation_sine_quantized_abs(float angle);
@@ -2873,10 +2862,10 @@ advance_and_retire_on_completion:
         return;
     }
 
-    case 902: {
-        float packet_902_retirement[3];
+    case Reimu::STORY_BOUNDARY_PATTERN: {
+        float retirement_flash[3];
         switch (sequence_index) {
-        case 0:
+        case Reimu::INNER_BOUNDARY:
             if (owner_character->attack_state.health <= 0)
                 work_short_0 = 2;
             if (work_short_0 == 0) {
@@ -2885,10 +2874,10 @@ advance_and_retire_on_completion:
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
                 scale_y = scale_x;
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
-                owner_character->x_lower_0 = static_cast<float>(position_x - scale_x * 45.0);
-                owner_character->x_upper_0 = static_cast<float>(scale_x * 45.0 + position_x);
-                owner_character->y_upper_0 = static_cast<float>(scale_x * 45.0 + position_y);
-                owner_character->y_lower_0 = static_cast<float>(position_y - scale_x * 45.0);
+                owner_character->inner_boundary_min_x = static_cast<float>(position_x - scale_x * 45.0);
+                owner_character->inner_boundary_max_x = static_cast<float>(scale_x * 45.0 + position_x);
+                owner_character->inner_boundary_max_y = static_cast<float>(scale_x * 45.0 + position_y);
+                owner_character->inner_boundary_min_y = static_cast<float>(position_y - scale_x * 45.0);
             }
             if (work_short_0 == 2) {
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
@@ -2903,7 +2892,7 @@ advance_and_retire_on_completion:
                 }
             }
             break;
-        case 1:
+        case Reimu::OUTER_BOUNDARY:
             if (owner_character->attack_state.health <= 0)
                 work_short_0 = 2;
             if (work_short_0 == 0) {
@@ -2912,10 +2901,10 @@ advance_and_retire_on_completion:
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
                 scale_y = scale_x;
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
-                owner_character->x_lower_1 = static_cast<float>(position_x - scale_x * 45.0);
-                owner_character->x_upper_1 = static_cast<float>(scale_x * 45.0 + position_x);
-                owner_character->y_upper_1 = static_cast<float>(scale_x * 45.0 + position_y);
-                owner_character->y_lower_1 = static_cast<float>(position_y - scale_x * 45.0);
+                owner_character->outer_boundary_min_x = static_cast<float>(position_x - scale_x * 45.0);
+                owner_character->outer_boundary_max_x = static_cast<float>(scale_x * 45.0 + position_x);
+                owner_character->outer_boundary_max_y = static_cast<float>(scale_x * 45.0 + position_y);
+                owner_character->outer_boundary_min_y = static_cast<float>(position_y - scale_x * 45.0);
             }
             if (work_short_0 == 2) {
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
@@ -2930,127 +2919,128 @@ advance_and_retire_on_completion:
                 }
             }
             break;
-        case 2: {
+        case Reimu::CROSSING_SHOT: {
             if (attack_state.collision_result != 0 || owner_character->attack_state.health <= 0) {
-                packet_902_retirement[0] = 0.0f;
-                packet_902_retirement[1] = 0.0f;
-                packet_902_retirement[2] = 3.0f;
+                retirement_flash[0] = 0.0f;
+                retirement_flash[1] = 0.0f;
+                retirement_flash[2] = 3.0f;
                 spawn_unparented_related_object(
-                    902, position_x, position_y,
+                    Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(packet_902_retirement), 3);
+                    reinterpret_cast<const unsigned *>(retirement_flash), 3);
                 --active;
                 return;
             }
             double directed_x_heading = facing;
             directed_x_heading *= velocity_x;
             rotation_z = atan2_degrees(velocity_y, static_cast<float>(directed_x_heading));
+            // A crossing flips the velocity and wraps the shot to the opposite edge.
             if (work_short_0 == 0) {
-                if (velocity_y > 0.0 && position_y > owner_character->y_upper_0) {
+                if (velocity_y > 0.0 && position_y > owner_character->inner_boundary_max_y) {
                     velocity_y = -velocity_y;
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
-                    position_y = owner_character->y_lower_0;
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
+                    position_y = owner_character->inner_boundary_min_y;
                     work_short_0 = 1;
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
                 }
-                if (velocity_y < 0.0 && position_y < owner_character->y_lower_0) {
+                if (velocity_y < 0.0 && position_y < owner_character->inner_boundary_min_y) {
                     velocity_y = -velocity_y;
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
-                    position_y = owner_character->y_upper_0;
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
+                    position_y = owner_character->inner_boundary_max_y;
                     work_short_0 = 1;
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
                 }
-                double directed_x_primary_right = facing;
-                directed_x_primary_right *= velocity_x;
-                if (directed_x_primary_right > 0.0 && position_x > owner_character->x_upper_0) {
+                double directed_x_inner_right = facing;
+                directed_x_inner_right *= velocity_x;
+                if (directed_x_inner_right > 0.0 && position_x > owner_character->inner_boundary_max_x) {
                     velocity_x = -velocity_x;
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
-                    position_x = owner_character->x_lower_0;
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
+                    position_x = owner_character->inner_boundary_min_x;
                     work_short_0 = 1;
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
                 }
-                double directed_x_primary_left = facing;
-                directed_x_primary_left *= velocity_x;
-                if (directed_x_primary_left < 0.0 && position_x < owner_character->x_lower_0) {
+                double directed_x_inner_left = facing;
+                directed_x_inner_left *= velocity_x;
+                if (directed_x_inner_left < 0.0 && position_x < owner_character->inner_boundary_min_x) {
                     velocity_x = -velocity_x;
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
-                    position_x = owner_character->x_upper_0;
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
+                    position_x = owner_character->inner_boundary_max_x;
                     work_short_0 = 1;
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
                 }
             }
             if ((g_battle_difficulty == 3 || g_battle_difficulty == 2) && work_short_0 == 1) {
-                if (velocity_y > 0.0 && position_y > owner_character->y_upper_1) {
+                if (velocity_y > 0.0 && position_y > owner_character->outer_boundary_max_y) {
                     velocity_y = -velocity_y;
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
-                    position_y = owner_character->y_lower_1;
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
+                    position_y = owner_character->outer_boundary_min_y;
                     work_short_0 = 2;
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
                 }
-                if (velocity_y < 0.0 && position_y < owner_character->y_lower_1) {
+                if (velocity_y < 0.0 && position_y < owner_character->outer_boundary_min_y) {
                     velocity_y = -velocity_y;
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
-                    position_y = owner_character->y_upper_1;
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
+                    position_y = owner_character->outer_boundary_max_y;
                     work_short_0 = 2;
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
                 }
-                double directed_x_secondary_right = facing;
-                directed_x_secondary_right *= velocity_x;
-                if (directed_x_secondary_right > 0.0 && position_x > owner_character->x_upper_1) {
+                double directed_x_outer_right = facing;
+                directed_x_outer_right *= velocity_x;
+                if (directed_x_outer_right > 0.0 && position_x > owner_character->outer_boundary_max_x) {
                     velocity_x = -velocity_x;
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
-                    position_x = owner_character->x_lower_1;
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
+                    position_x = owner_character->outer_boundary_min_x;
                     work_short_0 = 2;
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
                 }
-                double directed_x_secondary_left = facing;
-                directed_x_secondary_left *= velocity_x;
-                if (directed_x_secondary_left < 0.0 && position_x < owner_character->x_lower_1) {
+                double directed_x_outer_left = facing;
+                directed_x_outer_left *= velocity_x;
+                if (directed_x_outer_left < 0.0 && position_x < owner_character->outer_boundary_min_x) {
                     velocity_x = -velocity_x;
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
-                    position_x = owner_character->x_upper_1;
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
+                    position_x = owner_character->outer_boundary_max_x;
                     work_short_0 = 2;
                     spawn_unparented_related_object(
-                        902, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(flash), 3);
                 }
             }
             if (position_x > 1380.0 || position_x < -100.0 || position_y < -200.0 || position_y > 900.0)
@@ -3060,7 +3050,7 @@ advance_and_retire_on_completion:
         }
             break;
         }
-        case 3:
+        case Reimu::EDGE_FLASH:
             scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
             scale_y = scale_x;
             if (sequence_time >= 5) {

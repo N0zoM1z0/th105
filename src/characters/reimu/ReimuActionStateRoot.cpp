@@ -9819,7 +9819,7 @@ reimu_complete_action0_619:
                 }
         }
         return;
-        case 730:
+        case CAST_STORY_BOUNDARY_PATTERN:
         if (advance_frame_and_dispatch())
             set_action(700);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
@@ -9835,13 +9835,13 @@ reimu_complete_action0_619:
             zero_velocity_acceleration();
             if (730 == 730) {
                 float parameters[3] = {0.0f, 0.0f, 0.0f};
-                spawn_owned_object_via_manager(902, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, static_cast<float>(position_y + 100.0),
                     1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
                 if (g_battle_difficulty == 2 || g_battle_difficulty == 3) {
                     parameters[0] = 0.0f;
                     parameters[1] = 0.0f;
                     parameters[2] = 1.0f;
-                    spawn_owned_object_via_manager(902, position_x, static_cast<float>(position_y + 100.0),
+                    spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, static_cast<float>(position_y + 100.0),
                         -1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
                 }
             } else {
@@ -9877,7 +9877,7 @@ reimu_complete_action0_619:
                         parameters[0] = work_float_0;
                         parameters[1] = 4.0f;
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(902,
+                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -9890,7 +9890,7 @@ reimu_complete_action0_619:
                         parameters[0] = work_float_0;
                         parameters[1] = 4.0f;
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(902,
+                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -9904,7 +9904,7 @@ reimu_complete_action0_619:
                         parameters[1] = static_cast<float>(4.0
                             - static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) * static_cast<double>(0.1f));
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(902,
+                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -9919,7 +9919,7 @@ reimu_complete_action0_619:
                         parameters[1] = static_cast<float>(4.0
                             - static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.1f));
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(902,
+                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -10030,13 +10030,13 @@ reimu_complete_action0_619:
             zero_velocity_acceleration();
             if (760 == 730) {
                 float parameters[3] = {0.0f, 0.0f, 0.0f};
-                spawn_owned_object_via_manager(902, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, static_cast<float>(position_y + 100.0),
                     1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
                 if (g_battle_difficulty == 2 || g_battle_difficulty == 3) {
                     parameters[0] = 0.0f;
                     parameters[1] = 0.0f;
                     parameters[2] = 1.0f;
-                    spawn_owned_object_via_manager(902, position_x, static_cast<float>(position_y + 100.0),
+                    spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, static_cast<float>(position_y + 100.0),
                         -1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
                 }
             } else {
@@ -10072,7 +10072,7 @@ reimu_complete_action0_619:
                         parameters[0] = work_float_0;
                         parameters[1] = 4.0f;
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(902,
+                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -10085,7 +10085,7 @@ reimu_complete_action0_619:
                         parameters[0] = work_float_0;
                         parameters[1] = 4.0f;
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(902,
+                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -10099,7 +10099,7 @@ reimu_complete_action0_619:
                         parameters[1] = static_cast<float>(4.0
                             - static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) * static_cast<double>(0.1f));
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(902,
+                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -10114,7 +10114,7 @@ reimu_complete_action0_619:
                         parameters[1] = static_cast<float>(4.0
                             - static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.1f));
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(902,
+                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])

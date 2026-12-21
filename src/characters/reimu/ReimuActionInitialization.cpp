@@ -201,7 +201,7 @@ void Reimu::finalize_action()
   attack_state.remaining_hits=1;attack_state.collision_result=0;landing_slide=0;zero_velocity_acceleration();
   emit_effect(69,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   pending_time_stop=15;dispatch_indexed_sequence_window(0,1,60);word_7cc=0;return;
- case 710:case 711:case 720:case 721:case 730:case 731:case 740:
+ case 710:case 711:case 720:case 721:case CAST_STORY_BOUNDARY_PATTERN:case 731:case 740:
   zero_velocity_acceleration();
  case 797:work_short_0=0;return;
  case 760:

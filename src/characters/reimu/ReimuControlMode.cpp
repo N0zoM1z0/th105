@@ -76,7 +76,7 @@ void Reimu::update_control_mode()
         if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
         if (control_phase==1) {
             facing=-1;
-            if (READY) { control_phase=1; set_action(730); }
+            if (READY) { control_phase=1; set_action(CAST_STORY_BOUNDARY_PATTERN); }
         }
         return;
     case 12: case 13: case 14: case 15:

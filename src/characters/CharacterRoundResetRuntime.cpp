@@ -7,16 +7,16 @@ void Reimu::initialize_battle_state()
     stage_projection_y_offset = -6.0f;
     word_7a4 = 0;
     word_7c8 = 0;
-    x_lower_0 = 0.0f;
+    inner_boundary_min_x = 0.0f;
     word_7ca = 0;
-    x_lower_1 = 0.0f;
+    outer_boundary_min_x = 0.0f;
     word_7cc = 0;
-    x_upper_0 = 0.0f;
-    x_upper_1 = 0.0f;
-    y_upper_0 = 0.0f;
-    y_upper_1 = 0.0f;
-    y_lower_0 = 0.0f;
-    y_lower_1 = 0.0f;
+    inner_boundary_max_x = 0.0f;
+    outer_boundary_max_x = 0.0f;
+    inner_boundary_max_y = 0.0f;
+    outer_boundary_max_y = 0.0f;
+    inner_boundary_min_y = 0.0f;
+    outer_boundary_min_y = 0.0f;
     CharacterEx::initialize_battle_state();
 }
 

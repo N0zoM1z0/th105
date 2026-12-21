@@ -5718,3 +5718,22 @@ initializer clears the whole pose.
 All three affected units matched, including the 26,576-byte object update
 and 5,492-byte object entry switch envelopes. Both owner diagnostics
 pair 30/30. See `build/semantic/youmu-slash-*`.
+
+### Reimu's story shots cross the inner boundary before the outer one
+
+Story action 730 spawns object 902 at a common center, with sequence 0
+for the inner rectangle and sequence 1 for the larger one on Hard and
+Lunatic. The two objects write their four edges into interleaved scalar
+fields at `Reimu+0x7A8..0x7C7`. The shot uses sequence 2. When it crosses
+an edge in the direction of travel, it flips that velocity component,
+moves to the opposite edge, and emits sequence-3 flashes at both
+positions. The outer check requires that the shot has already crossed
+the inner rectangle; the four edge checks retain their original order.
+
+Six affected units matched 19 functions, including the full
+82,924-byte fighter and 47,008-byte object envelopes. Pairing the edges
+as arrays preserved offsets but changed the object root's code beginning
+at `0x0049655F`; the named scalar fields restore equality. Removing the
+constant branch scaffolding from story actions 730/760 changed the fighter
+root from `0x004791F3`, so this batch keeps that source shape. See
+`build/semantic/reimu-boundary-*`.

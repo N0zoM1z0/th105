@@ -30,8 +30,12 @@ See [phantom commands](SEMANTIC_HISTORY.md#youmus-phantom-receives-commands-and-
 [the slash line](SEMANTIC_HISTORY.md#youmus-story-slash-splits-nearby-ring-shots),
 and `build/semantic/youmu-{phantom,slash}-*`.
 
-Next, trace Reimu's two stored bounds and short activation counters
-through her fighter and object updates. Use
+Reimu's story pattern now names the inner and outer edges and the shots
+that cross them. See [boundary behavior](SEMANTIC_HISTORY.md#reimus-story-shots-cross-the-inner-boundary-before-the-outer-one)
+and `build/semantic/reimu-boundary-*`.
+
+Next, trace Reimu's three short counters at +0x7C8..+0x7CD from the
+fighter to the seven orbiting objects. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

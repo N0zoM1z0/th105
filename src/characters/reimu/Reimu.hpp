@@ -1,6 +1,7 @@
 #pragma once
 
 #include "characters/CharacterEx.hpp"
+#include <stddef.h>
 
 // The Reimu fighter (RTTI .?AVReimu@@); its own state follows CharacterEx at +0x7A4.
 class Reimu : public th105::CharacterEx {
@@ -14,16 +15,26 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
+    enum { CAST_STORY_BOUNDARY_PATTERN = 730, STORY_BOUNDARY_PATTERN = 902 };
+    // Object 902 selects these sequences using the third float of its spawn packet.
+    enum BoundarySequence {
+        INNER_BOUNDARY = 0,
+        OUTER_BOUNDARY = 1,
+        CROSSING_SHOT = 2,
+        EDGE_FLASH = 3
+    };
+
     short word_7a4;
     unsigned char unknown_7a6[2];
-    float x_lower_0;
-    float x_lower_1;
-    float x_upper_0;
-    float x_upper_1;
-    float y_upper_0;
-    float y_upper_1;
-    float y_lower_0;
-    float y_lower_1;
+    // Corresponding edges are interleaved in the original fighter.
+    float inner_boundary_min_x;
+    float outer_boundary_min_x;
+    float inner_boundary_max_x;
+    float outer_boundary_max_x;
+    float inner_boundary_max_y;
+    float outer_boundary_max_y;
+    float inner_boundary_min_y;
+    float outer_boundary_min_y;
     short word_7c8;
     short word_7ca;
     short word_7cc;
@@ -31,4 +42,13 @@ public:
     __forceinline void emit_fighter_effect_byte_direction( int code, float x, float y, unsigned char direction, int trailing);
 };
 
+typedef char ReimuBoundaryOffsets[
+    offsetof(Reimu, inner_boundary_min_x) == 0x7a8 &&
+    offsetof(Reimu, outer_boundary_min_x) == 0x7ac &&
+    offsetof(Reimu, inner_boundary_max_x) == 0x7b0 &&
+    offsetof(Reimu, outer_boundary_max_x) == 0x7b4 &&
+    offsetof(Reimu, inner_boundary_max_y) == 0x7b8 &&
+    offsetof(Reimu, outer_boundary_max_y) == 0x7bc &&
+    offsetof(Reimu, inner_boundary_min_y) == 0x7c0 &&
+    offsetof(Reimu, outer_boundary_min_y) == 0x7c4 ? 1 : -1];
 typedef char ReimuAllocationSize[sizeof(Reimu) == 0x7d0 ? 1 : -1];
