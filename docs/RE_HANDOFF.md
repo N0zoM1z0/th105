@@ -109,9 +109,14 @@ the borrowed pointers. See `build/semantic/profile-slot-owner-*`.
 now owns a typed working draft. Original/rebuilt keyboard capture
 and profile saves matched. See `build/semantic/key-config-draft-*`.
 
-Next, trace the profile character selector's row limits, locked
-roster and preview resources through open, selection changes and
-return from the deck editor. Use the [semantic index](SEMANTIC_INDEX.md)
+[The profile roster](SEMANTIC_HISTORY.md#the-profile-roster-uses-two-cursor-axes-and-a-separate-back-row)
+now names both axes, the Back row, and the owned preview. Original and
+rebuilt matched the fresh-score and expanded routes in Wine. See
+`build/semantic/profile-roster-*`.
+
+Next, trace the deck editor's card counts through import/export,
+filtering, and the save prompt. Distinguish the hand-edited draft
+from the persisted twenty-slot deck. Use the [semantic index](SEMANTIC_INDEX.md)
 and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for the remaining repository-wide review.
 

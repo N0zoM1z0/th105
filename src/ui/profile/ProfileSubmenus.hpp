@@ -18,19 +18,31 @@ public:
     virtual void render();
 
 private:
+    enum {
+        COLUMN_CURSOR = 0,
+        ROW_CURSOR = 1,
+        ROSTER_COLUMNS = 2,
+        FIRST_ROSTER_ANCHOR = 100,
+        BACK_ANCHOR = 115,
+        FULL_ROSTER_ANCHORS = 16, // Includes Back.
+        LIMITED_ROSTER_CHARACTERS = 13,
+        FULL_ROSTER_BACK_ROW = 8,
+        LIMITED_ROSTER_BACK_ROW = 7,
+        NO_CHARACTER = -1
+    };
+
     void refresh_character_preview();
-    DesignTextureHandle texture;
-    CSprite stand;
+    DesignTextureHandle stand_texture;
+    CSprite character_stand;
     PlayerSlotRecord *edited_profile; // Borrowed.
-    int character;
-    unsigned field_a4;
-    CSprite portrait;
+    int character_id;
+    unsigned unknown_a4;
+    CSprite reserved_sprite_a8;
     CDesignBase design;
-    ::CDesignObjectBase *items[17];
-    MenuCursorState column;
-    MenuCursorState row_1c8;
+    ::CDesignObjectBase *cell_anchors[17];
+    MenuCursorState roster_cursors[2];
     GuideOverlay guide;
-    int item_count;
+    int back_row;
 };
 
 class CProfileKeyConfig : public Menu {

@@ -4,7 +4,7 @@ namespace th105 {
 
 CProfileCharacterSelect::~CProfileCharacterSelect()
 {
-    g_title_resource_manager.release_title_resource_handle(texture);
+    g_title_resource_manager.release_title_resource_handle(stand_texture);
     design.virtual_cleanup();
 }
 

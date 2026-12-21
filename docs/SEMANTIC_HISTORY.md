@@ -6790,3 +6790,29 @@ held and repeated keyboard code as a second assignment, captured
 eleven distinct codes, preserved the final stored code, and wrote
 identical profile files. Gamepad capture was checked statically.
 See `build/semantic/key-config-draft-*`.
+
+### The profile roster uses two cursor axes and a separate Back row
+
+`CProfileCharacterSelect` (`0x004487E0`) uses seven character rows on
+fresh score data and eight when the story progress flags are nonzero.
+The last character row has only a left cell, and the next row is Back.
+The limited roster binds Back explicitly to design ID 115; the full
+roster includes that anchor at the end of its design list.
+
+The update (`0x004485B0`) processes the row cursor before the column
+cursor and clears the column on both trailing rows. A typed two-element
+cursor array retains that order and eliminates indexing across separate
+members. Calling the separate members directly changed register
+allocation at `0x004485C1`. Entering Back sets the character ID to -1
+and releases the stand texture; entering a character loads its stand.
+The deck editor borrows that sprite and returns without resetting the
+selector. The unused sprite at +0xA8 retains its lifetime; +0xA4 is
+still only known to be cleared.
+
+Five scoped units matched all six functions. Constructor and destructor
+EH each matched 88 code and 76 metadata bytes, and update EH matched
+38 and 44. All 6,796 normalized native bodies matched. In Wine, both
+images navigated the expanded roster with the saved score and the
+limited roster with no score file, confirmed the one-column final row
+and Back, and returned from Deck Edit with the same selection. See
+`build/semantic/profile-roster-*`.

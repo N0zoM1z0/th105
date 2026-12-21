@@ -25,9 +25,9 @@ bool CProfileCharacterSelect::update()
     CInputManager *input = g_active_menu_input;
     if (input->hold.buttons[0] == 1) {
         dispatch_indexed_event(0x28);
-        if (row_1c8.selection < item_count) {
+        if (roster_cursors[ROW_CURSOR].selection < back_row) {
             CProfileDeckEdit *menu = new CProfileDeckEdit(
-                edited_profile, character, &stand);
+                edited_profile, character_id, &character_stand);
             install_menu_object(menu);
             return true;
         }
@@ -39,18 +39,18 @@ bool CProfileCharacterSelect::update()
         return false;
     }
 
-    MenuCursorState *cursor = &column;
-    unsigned char changed = static_cast<unsigned char>(2 * cursor[1].update());
-    changed = static_cast<unsigned char>(changed | cursor[0].update());
+    MenuCursorState *cursor = roster_cursors;
+    unsigned char changed = static_cast<unsigned char>(2 * cursor[ROW_CURSOR].update());
+    changed = static_cast<unsigned char>(changed | cursor[COLUMN_CURSOR].update());
     if (changed != 0) {
         dispatch_indexed_event(0x27);
-        int const count = item_count;
-        int const row = row_1c8.selection;
-        if (row >= count - 1)
-            column.selection = 0;
-        character = column.selection + 2 * row;
-        if (row == count)
-            character = -1;
+        int const last_row = back_row;
+        int const row = roster_cursors[ROW_CURSOR].selection;
+        if (row >= last_row - 1)
+            roster_cursors[COLUMN_CURSOR].selection = 0;
+        character_id = roster_cursors[COLUMN_CURSOR].selection + 2 * row;
+        if (row == last_row)
+            character_id = NO_CHARACTER;
         refresh_character_preview();
     }
 
