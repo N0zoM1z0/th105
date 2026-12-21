@@ -24,9 +24,9 @@ void ReplayStorage::publish_control_words()
 {
     unsigned short control_word;
     if ((header.link_mask & 1) != 0) {
-        lock_124.enter();
+        control_queue_lock.enter();
         selected_slot->pop_control_word(&control_word);
-        lock_124.leave();
+        control_queue_lock.leave();
         injected[0].injected_mask =
             static_cast<unsigned short>(control_word & BATTLE_PLAYER_INPUT_MASK);
         set_menu_input_state(REPLAY_SCAN_F1, (control_word & REPLAY_CONTROL_F1) > 0);
@@ -37,9 +37,9 @@ void ReplayStorage::publish_control_words()
         set_menu_input_state(REPLAY_SCAN_F7, (control_word & REPLAY_CONTROL_F7) > 0);
     }
     if ((header.link_mask & 2) != 0) {
-        lock_124.enter();
+        control_queue_lock.enter();
         selected_slot->pop_control_word(&control_word);
-        lock_124.leave();
+        control_queue_lock.leave();
         injected[1].injected_mask =
             static_cast<unsigned short>(control_word & BATTLE_PLAYER_INPUT_MASK);
     }

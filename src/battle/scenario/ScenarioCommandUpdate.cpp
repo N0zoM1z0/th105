@@ -68,7 +68,7 @@ typedef std::deque<unsigned short> ScenarioControlDeque;
 static __forceinline unsigned short scenario_peek_inline()
 {
     ReplayStorage *input = get_player2_input();
-    input->lock_124.enter();
+    input->control_queue_lock.enter();
     const ReplayStorageSlot &state = *input->selected_slot;
     const ScenarioControlDeque &queue = state.controls;
     unsigned short word;
@@ -78,14 +78,14 @@ static __forceinline unsigned short scenario_peek_inline()
     } else {
         word = 0;
     }
-    input->lock_124.leave();
+    input->control_queue_lock.leave();
     return word;
 }
 
 static __forceinline void scenario_pop_inline()
 {
     ReplayStorage *input = get_player2_input();
-    input->lock_124.enter();
+    input->control_queue_lock.enter();
     ReplayStorageSlot &state = *input->selected_slot;
     ScenarioControlDeque &queue = state.controls;
     if (SCENARIO_CONTROL_COUNT(state) != 0) {
@@ -95,7 +95,7 @@ static __forceinline void scenario_pop_inline()
         static_cast<void>(*first);
         queue.pop_front();
     }
-    input->lock_124.leave();
+    input->control_queue_lock.leave();
 }
 
 typedef char ScenarioStringIterator_size[sizeof(std::string::iterator) == 8 ? 1 : -1];
@@ -348,9 +348,9 @@ signed char CScenarioData::update()
                 get_player2_input()->peek_control_word(&word))
                 goto keep_running;
             ReplayStorage *input = get_player2_input();
-            input->lock_124.enter();
+            input->control_queue_lock.enter();
             input->selected_slot->pop_control_word(&word);
-            input->lock_124.leave();
+            input->control_queue_lock.leave();
         } else {
             CInputManager *input = s.input_064;
             if (input->hold.buttons[0] != 1 && input->hold.buttons[2] == 0)

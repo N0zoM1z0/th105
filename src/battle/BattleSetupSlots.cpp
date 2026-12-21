@@ -38,7 +38,7 @@ void ReplayStorage::save_setup_slot(signed char slot, MatchSetup *setup)
     selected_slot->stage = setup->stage;
     selected_slot->bgm_id = setup->bgm_id;
     selected_slot->seed = setup->seed_48;
-    last_saved_slot = slot > last_saved_slot ? slot : last_saved_slot;
+    last_recorded_slot_index = slot > last_recorded_slot_index ? slot : last_recorded_slot_index;
 }
 
 // Restores a slot's setup for playback; linked sides read the replay's own
@@ -55,7 +55,7 @@ void ReplayStorage::load_setup_slot(signed char slot, MatchSetup *setup)
         return;
 
     ReplayStorageSlot *selected = &storage->slots[slot];
-    storage->loaded_slot = slot;
+    storage->playback_slot_index = slot;
     storage->selected_slot = selected;
     for (int side = 0; side < 2; ++side) {
         setup->sides[side].character_key_00 = storage->selected_slot->character_keys[side];

@@ -27,9 +27,10 @@ struct SceneEventWait {
 };
 
 // The control words a watcher has buffered.
-static unsigned read_watch_ready_state() {
+static unsigned watch_buffered_control_count()
+{
     ReplayStorage *input = get_player2_input();
-    CriticalSectionWrapper *lock = &input->lock_124;
+    CriticalSectionWrapper *lock = &input->control_queue_lock;
     lock->enter();
     unsigned value = input->selected_slot->controls.size();
     lock->leave();
@@ -86,15 +87,15 @@ void CBattleWatch::on_scene_enter(int)
 {
     CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
     SceneEventWait event;
-    unsigned state = read_watch_ready_state();
-    if (state < 5) {
+    unsigned buffered_controls = watch_buffered_control_count();
+    if (buffered_controls < 5) {
         do {
             session->pump_replay_request();
             if (session->disconnected())
                 break;
             event.wait();
-            state = read_watch_ready_state();
-        } while (state < 5);
+            buffered_controls = watch_buffered_control_count();
+        } while (buffered_controls < 5);
     }
 }
 

@@ -178,11 +178,16 @@ now distinguish the two character flags from the stage flag. A VS COM
 round trip restored both Random and explicit choices. See
 `build/semantic/select-random-choices-*`.
 
-Next, distinguish the replay header's serialized match count from the
-recorded endpoint and current playback index. Check which queue operations
-hold `ReplayStorage`'s critical section and where playback tests for the
-last match. Use the [semantic index](SEMANTIC_INDEX.md) and the
-[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
+[Replay slot cursors](SEMANTIC_HISTORY.md#replay-playback-ends-only-when-the-last-recorded-slot-is-drained)
+now distinguish the serialized count, last recorded slot, current playback
+index and queue lock. See `build/semantic/replay-slot-cursor-*`.
+
+Next, trace the Story round-transition byte at `CBattleManagerStory+0x90`
+through `BattlePhaseBlock::consume_transition_code`, the phase entry
+switch and the different input timings in `run_120_frame_pipeline`. Keep
+it separate from the common battle mode and the pending round flag. Use
+[the semantic index](SEMANTIC_INDEX.md) and
+[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 
 ## Boundaries to retain

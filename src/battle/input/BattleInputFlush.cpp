@@ -15,7 +15,7 @@ private:
 // Appends the control words recorded since the destination's last copy.
 void ReplayStorage::copy_controls_to(std::deque<unsigned short> *destination)
 {
-    CriticalSectionScopeFlush scope(&lock_124);
+    CriticalSectionScopeFlush scope(&control_queue_lock);
 
     unsigned int index = destination->size();
     while (index < selected_slot->controls.size()) {

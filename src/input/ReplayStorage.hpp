@@ -45,7 +45,7 @@ struct ReplayHeader {
     unsigned char day;
     signed char game_mode;
     unsigned char reserved_05[2];
-    signed char slot_count;
+    signed char recorded_slot_count;
     signed char link_mask;
     unsigned char reserved_09;
 };
@@ -60,11 +60,11 @@ struct ReplayStorage {
     ReplayHeader header;
     unsigned char reserved_0f2[2];
     std::vector<ReplayStorageSlot> slots;
-    ReplayStorageSlot *selected_slot;
+    ReplayStorageSlot *selected_slot; // Borrows an entry in slots.
     std::string filename;
-    CriticalSectionWrapper lock_124;
-    signed char last_saved_slot;
-    signed char loaded_slot;
+    CriticalSectionWrapper control_queue_lock;
+    signed char last_recorded_slot_index;
+    signed char playback_slot_index;
 
     ReplayStorage();
     unsigned char playback_finished();
@@ -103,7 +103,11 @@ typedef char ReplayStorageLayout[
     offsetof(ReplayStorage, slots) == 0xf4 &&
     offsetof(ReplayStorage, selected_slot) == 0x104 &&
     offsetof(ReplayStorage, filename) == 0x108 &&
-    offsetof(ReplayStorage, lock_124) == 0x124 &&
-    offsetof(ReplayStorage, loaded_slot) == 0x141 ? 1 : -1];
+    offsetof(ReplayStorage, control_queue_lock) == 0x124 &&
+    offsetof(ReplayStorage, last_recorded_slot_index) == 0x140 &&
+    offsetof(ReplayStorage, playback_slot_index) == 0x141 ? 1 : -1];
+typedef char ReplayHeaderLayout[
+    sizeof(ReplayHeader) == 10 &&
+    offsetof(ReplayHeader, recorded_slot_count) == 7 ? 1 : -1];
 
 } // namespace th105

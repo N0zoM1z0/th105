@@ -16,16 +16,16 @@ bool CNetworkClient::advance_frame()
         input_lock.leave();
         if (replay_end > 0) {
             ReplayStorage *peer = replay_storage;
-            peer->lock_124.enter();
+            peer->control_queue_lock.enter();
             unsigned int remote_count = peer->selected_slot->controls.size();
-            peer->lock_124.leave();
+            peer->control_queue_lock.leave();
             if (local_frame - remote_count + 30 >= replay_end)
                 set_peer_scene(3);
         }
         ReplayStorage *peer = replay_storage;
-        peer->lock_124.enter();
+        peer->control_queue_lock.enter();
         unsigned int remote_count = peer->selected_slot->controls.size();
-        peer->lock_124.leave();
+        peer->control_queue_lock.leave();
         if (remote_count > 2) {
             if (pacing) {
                 if (remote_count > 64) { recovery_frames = 30; return true; }

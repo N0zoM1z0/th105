@@ -38,11 +38,11 @@ bool ReplayStorage::load(const char *path)
         filename.assign("", 0u);
         return false;
     }
-    reader.read(&header, 10);
-    last_saved_slot = static_cast<signed char>(header.slot_count - 1);
+    reader.read(&header, sizeof(header));
+    last_recorded_slot_index = static_cast<signed char>(header.recorded_slot_count - 1);
     slots.clear();
-    slots.assign(header.slot_count, ReplayStorageSlot());
-    for (int slot = 0; slot < header.slot_count; ++slot) {
+    slots.assign(header.recorded_slot_count, ReplayStorageSlot());
+    for (int slot = 0; slot < header.recorded_slot_count; ++slot) {
         if (!slots[slot].read(&reader))
             return false;
     }

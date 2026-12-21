@@ -7176,3 +7176,30 @@ unchanged. Original and rebuilt Wine VS COM both resolved Random choices
 into playable IDs, restored Random on return, then cleared the flags and
 restored the explicit row after a second match. The sampled random fighter
 IDs need not match between runs. See `build/semantic/select-random-choices-*`.
+
+### Replay playback ends only when the last recorded slot is drained
+
+`ReplayStorage+0x140` is the last recorded slot index, not the number of
+slots allocated for the session. `reset_slots` (`0x0042C4D0`) prepares
+empty slots and starts the index at zero. `save_setup_slot` (`0x0042B9B0`)
+keeps the larger of that index and the supplied slot. The file writer
+(`0x00428D90`) stores index plus one in the ten-byte header; the loader
+(`0x0042C5C0`) reverses that conversion.
+
+`load_setup_slot` (`0x0042BAF0`) selects a borrowed slot and records its
+playback index at `+0x141`. `playback_finished` (`0x004712B0`) checks both
+index equality and queue exhaustion under the critical section at
+`+0x124`; an earlier empty queue does not end playback. The same lock
+covers queue reads, pushes, pops, clearing, suffix copies and the watcher
+buffer checks. Slot allocation and file serialization are separate.
+
+Fourteen affected units matched 33 accepted functions, including the
+6,216-byte Scenario command envelope. Four generated slot-config bodies
+also matched. Loader, writer, slot setup, queue guards and watcher EH
+matched, along with the Scenario interpreter's 142 code and 108 metadata
+bytes. The scoped native link matched all 6,796 normalized bodies and
+retained the checked lock and playback call targets after placement moved.
+In Wine, short one- and two-slot fixtures showed both games returning to
+title on final-slot drain but remaining in battle when the earlier slot
+ran dry. The two-slot fixture did not advance to its second match.
+See `build/semantic/replay-slot-cursor-*`.

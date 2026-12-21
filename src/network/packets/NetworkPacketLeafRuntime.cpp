@@ -242,7 +242,7 @@ void CNetworkBase::apply_profile(const char *name, unsigned char option)
 // Drops the selected match's control words.
 void ReplayStorage::reset_locked()
 {
-    ScopedNetworkCriticalSection scope(&lock_124);
+    ScopedNetworkCriticalSection scope(&control_queue_lock);
     selected_slot->clear_controls();
 }
 

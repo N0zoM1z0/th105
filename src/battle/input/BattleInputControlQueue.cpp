@@ -16,7 +16,7 @@ private:
 
 void ReplayStorage::queue_control_word(unsigned short word)
 {
-    CriticalSectionScopeProbe scope(&lock_124);
+    CriticalSectionScopeProbe scope(&control_queue_lock);
     ReplayStorageSlot *slot = selected_slot;
     unsigned short value = word;
     slot->controls.push_back(value);
