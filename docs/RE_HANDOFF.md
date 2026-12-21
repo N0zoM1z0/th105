@@ -231,11 +231,16 @@ capacity, and the continuity pass that spends a full meter on a draw
 attempt. The natural draw and forced hand fills share
 `draw_card_into_hand`. See `build/semantic/card-charge-*`.
 
-Next, trace the spirit recovery pass at `0x0045B300` on the other side
-of that timer update. Separate the active spirit refill from the broken
-orb repair accumulator, then follow the HUD's slot selection and repair
-effect when a slot returns. Use [the semantic index](SEMANTIC_INDEX.md)
-and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[Spirit recovery](SEMANTIC_HISTORY.md#broken-orb-repair-advances-independently-of-spirit-refill)
+now separates the orb repair accumulator from the active refill delay.
+Break and restore effects select the same slot from the capacity on
+opposite sides of the update. See `build/semantic/spirit-orb-recovery-*`.
+
+Next, trace the guard and hit-reaction escape helpers in `CommandGates.cpp`
+before naming actions 220/222/223/224 and 225/226. Check the double-D
+input, Sunny's orb-cost waiver, and the opponent-spell gate separately
+from ordinary high jump. Use [the semantic index](SEMANTIC_INDEX.md) and
+[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain

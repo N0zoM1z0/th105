@@ -23,11 +23,11 @@ using namespace th105;
 void InfoEffectObject::update_slot_28()
 {
     switch (current_action) {
-    case 1:
+    case SpiritOrbCrushed:
         scale_x = static_cast<float>(scale_x + 0.2f);
         scale_y = static_cast<float>(scale_y + 0.2f);
         if (advance_frame_and_dispatch()) --active; return;
-    case 2:
+    case SpiritOrbRestored:
         if (sequence_time == 0) dispatch_indexed_event_member(47);
         if (advance_frame_and_dispatch()) --active; return;
     case FirstRoundIntro: case SecondRoundIntro: case FinalRoundIntro: case StoryRoundIntro:

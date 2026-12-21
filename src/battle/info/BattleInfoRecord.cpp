@@ -47,7 +47,7 @@ void PlayerInfoPanel::initialize(
         lower_design->bind_object_alt(&spirit_slot[i], i + 10 * (side + 6));
         set_enabled(spirit_slot[i]);
         lower_design->bind_object_alt(&spirit_broken[i], i + 10 * (side + 8));
-        lower_design->bind_object_alt(&spirit_repair[i], i + 10 * (side + 10));
+        lower_design->bind_object_alt(&spirit_repair_gauges[i], i + 10 * (side + 10));
     }
 
     for (int i = 0; i < 5; ++i) {

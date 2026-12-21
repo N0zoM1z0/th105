@@ -33,8 +33,8 @@ void CharacterEx::update_common_action_state()
   __int16 v41; // ax
   char v42; // al
   int v45; // edx
-  __int16 v46; // ax
-  __int16 v48; // ax
+  short repair_before;
+  short spirit_capacity;
   char v50; // al
   int v52; // eax
   double v53; // st7
@@ -1063,12 +1063,13 @@ LABEL_357:
         resolve_stage_surface_landing_transition();
         if ( sequence_index != 1 )
           goto LABEL_522;
-        if ( max_spirit < 1000 )
+        if (max_spirit < FullSpiritCapacity)
         {
-          v46 = orb_repair;
-          if (v46 < 4800) {
-            if ((orb_repair += 240) >= 4800)
-              orb_repair = 4799;
+          repair_before = orb_repair_progress;
+          if (repair_before < OrbRepairThreshold) {
+            // The normal recovery pass completes the orb, not the card pulse.
+            if ((orb_repair_progress += 240) >= OrbRepairThreshold)
+              orb_repair_progress = OrbRepairThreshold - 1;
           }
         }
         if ( !(sequence_time % 15) )
@@ -1088,10 +1089,10 @@ LABEL_522:
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
           {
             dispatch_indexed_event_member(0x38u);
-            spirit += 1000;
-            v48 = max_spirit;
-            if ( spirit >= v48 )
-              spirit = v48;
+            spirit += FullSpiritCapacity;
+            spirit_capacity = max_spirit;
+            if (spirit >= spirit_capacity)
+              spirit = spirit_capacity;
           }
         }
         break;

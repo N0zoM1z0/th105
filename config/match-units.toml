@@ -1829,7 +1829,7 @@ dir32_targets = ["?g_weather@th105@@3HA=?g_weather@th105@@3HA"]
 
 [[units.cross-v106a-fighter-continuity.functions]]
 address = "0x0045B300"
-symbol_base = "?update_fighter_counter_thresholds@th105@@YIXPAVCharacter@1@@Z"
+symbol_base = "?update_spirit_recovery@th105@@YIXPAVCharacter@1@@Z"
 dir32_targets = [
   "?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A",
 ]
@@ -1841,7 +1841,7 @@ rel32_targets = [
   "?is_in_hit_reaction@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
   "?draw_card_into_hand@Character@th105@@QAEXXZ=0x0045DC90",
   "?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z=0x004359F0",
-  "?update_fighter_counter_thresholds@th105@@YIXPAVCharacter@1@@Z=0x0045B300",
+  "?update_spirit_recovery@th105@@YIXPAVCharacter@1@@Z=0x0045B300",
 ]
 
 [units.gpt-web-strict-fp-math-primitives]
@@ -3350,7 +3350,7 @@ notes = "TH105 1.06a fighter counter-step boundary recovery. Historical 138-byte
 
 [[units.cross-v106a-hit-counter-consume.functions]]
 address = "0x0045B260"
-symbol_base = "crush_spirit_orbs"
+symbol_base = "?crush_spirit_orbs@Character@th105@@QAEXD@Z"
 dir32_targets = ["?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A"]
 
 [units.cross-v106a-title-menu-wave]

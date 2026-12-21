@@ -1,4 +1,5 @@
 #include "Collision.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
 #include "battle/info/InfoManager.hpp"
 
 namespace th105 {
@@ -31,7 +32,7 @@ void Character::crush_spirit_orbs(char count)
                 return;
             }
 
-            max_spirit -= 200;
+            max_spirit -= SpiritPerOrb;
             if (max_spirit < 0) {
                 max_spirit = 0;
             }
@@ -39,9 +40,9 @@ void Character::crush_spirit_orbs(char count)
             spirit = max_spirit;
             spirit_regen_delay = 0;
 
-            g_info_manager->emit_record_effect(1,
+            g_info_manager->emit_record_effect(InfoEffectObject::SpiritOrbCrushed,
                 player_index,
-                max_spirit / 200);
+                max_spirit / SpiritPerOrb);
 
             ++completed_steps;
         } while (completed_steps < requested_steps);

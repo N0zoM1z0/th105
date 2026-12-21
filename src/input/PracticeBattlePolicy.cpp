@@ -34,18 +34,18 @@ void PracticeSettings::apply_to_fighters()
         }
         if(is_in_basic_movement_range(fighters[0])) {
             fighters[0]->attack_state.health=fighters[0]->attack_state.max_health;
-            fighters[0]->max_spirit=1000;
-            fighters[0]->spirit=1000;
+            fighters[0]->max_spirit=FullSpiritCapacity;
+            fighters[0]->spirit=FullSpiritCapacity;
             fighters[0]->spirit_regen_delay=0;
-            fighters[0]->orb_repair=0;
+            fighters[0]->orb_repair_progress=0;
         }
         if(is_in_basic_movement_range(fighters[1])) {
             fighters[1]->attack_state.health=fighters[1]->attack_state.max_health;
-            int spirit = g_practice_settings->dummy_spirit_fifths * 1000 / 5;
+            int spirit = g_practice_settings->dummy_spirit_fifths * FullSpiritCapacity / 5;
             if(fighters[1]->spirit<spirit)spirit=fighters[1]->spirit;
             fighters[1]->spirit=static_cast<short>(spirit);
-            fighters[1]->max_spirit=1000;
-            fighters[1]->orb_repair=0;
+            fighters[1]->max_spirit=FullSpiritCapacity;
+            fighters[1]->orb_repair_progress=0;
         }
         int mode;
         if (weather_choice != 0) {
@@ -76,10 +76,10 @@ void PracticeSettings::apply_to_fighters()
             if(!is_in_hit_reaction(fighter))
                 fighter->attack_state.health=fighter->attack_state.max_health;
             if(is_in_basic_movement_range(fighter)) {
-                fighter->max_spirit=1000;
-                fighter->spirit=1000;
+                fighter->max_spirit=FullSpiritCapacity;
+                fighter->spirit=FullSpiritCapacity;
                 fighter->spirit_regen_delay=0;
-                fighter->orb_repair=0;
+                fighter->orb_repair_progress=0;
             }
         }
     }

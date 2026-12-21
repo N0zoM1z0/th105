@@ -7464,3 +7464,40 @@ all 1,298 common Komachi–Alice frames. Both draws moved one queued ID
 into the hand and reset charge on the same frame. Three isolated
 non-card samples differed, with matching adjacent frames. See
 `build/semantic/card-charge-*`.
+
+### Broken orb repair advances independently of spirit refill
+
+`update_spirit_recovery` (`0x0045B300`) advances the signed repair
+progress at `Character+0x488` even when the spirit regeneration delay
+at `+0x486` is active. At capacities 800, 600, 400, 200 and 0 it adds
+5, 7, 10, 18 and 28 points, respectively. Sunshower adds 50 instead.
+Crossing 4,800 requests HUD action 2 at the **old** capacity divided by
+200, adds 200 to the capacity, and clears progress. The spirit repair
+card's active sequence adds 240 but stops at 4,799 so this pass completes
+the repair. Active spirit refills by 6, or 12 in Hail, once its delay
+expires, and stops at the current capacity.
+
+The crush helper (`0x0045B260`) lowers capacity by one 200-point orb
+per step, sets current spirit to the new capacity, clears the refill
+delay, and requests HUD action 1 at the **new** capacity divided by 200.
+It keeps the repair progress. Normal round entry (`0x0045F610`) resets
+both meters to full spirit with no pending repair.
+
+The HUD's repair gauges all read the same progress, but it shows a
+gauge only at the row whose lower spirit bound equals the capacity.
+`PlayerInfoPanel::emit_spirit_effect` (`0x0046F9F0`) uses that orb
+row's slot position and the side's facing. Normal mode routes both
+sides; Story routes only the player. The restored-orb action plays
+indexed sound 47 on its first update.
+
+Twelve affected units matched 22 functions, including the full
+common-action, Practice and HUD effect switch envelopes. All 6,796
+normalized native bodies matched the previous link; both recovery
+calls and both HUD vtable routes retained their targets. Emulation
+checked 27 cases per image with the final effect spawn intercepted:
+both normal sides, Story filtering, all five orb rows, and notification
+before the restored capacity is stored. Wine matched Alice's crush and
+repair on the same frames, with both effects at (485, 438). Of 2,649
+common snapshots, one original sample repeated the previous frame's
+state; the next frame agreed again. See
+`build/semantic/spirit-orb-recovery-*`.

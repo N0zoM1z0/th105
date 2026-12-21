@@ -59,6 +59,10 @@ public:
 
 class InfoEffectObject : public EffectObjectBase {
 public:
+    enum SpiritOrbAction {
+        SpiritOrbCrushed = 1,
+        SpiritOrbRestored = 2
+    };
     enum RoundIntroAction {
         FirstRoundIntro = 10,
         SecondRoundIntro = 11,

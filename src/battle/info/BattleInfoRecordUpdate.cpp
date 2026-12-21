@@ -55,19 +55,19 @@ void PlayerInfoPanel::update_runtime()
     else if (round_mark_3 != 0)
         round_mark_3->enabled = false;
 
-#define UPDATE_GAUGE_ROW(I, UPPER, LOWER)                                    \
-    spirit_fill[I]->enabled = fighter->spirit < (UPPER);                \
-    spirit_full[I]->enabled = !spirit_fill[I]->enabled;                            \
-    spirit_slot[I]->enabled = fighter->max_spirit > (LOWER);                \
-    spirit_broken[I]->enabled = !spirit_slot[I]->enabled;                            \
-    spirit_repair[I]->enabled = fighter->max_spirit == (LOWER)
+#define UPDATE_SPIRIT_ORB_ROW(I)                                           \
+    spirit_fill[I]->enabled = fighter->spirit < ((I) + 1) * SpiritPerOrb;  \
+    spirit_full[I]->enabled = !spirit_fill[I]->enabled;                    \
+    spirit_slot[I]->enabled = fighter->max_spirit > (I) * SpiritPerOrb;    \
+    spirit_broken[I]->enabled = !spirit_slot[I]->enabled;                  \
+    spirit_repair_gauges[I]->enabled = fighter->max_spirit == (I) * SpiritPerOrb
 
-    UPDATE_GAUGE_ROW(0, 200, 0);
-    UPDATE_GAUGE_ROW(1, 400, 200);
-    UPDATE_GAUGE_ROW(2, 600, 400);
-    UPDATE_GAUGE_ROW(3, 800, 600);
-    UPDATE_GAUGE_ROW(4, 1000, 800);
-#undef UPDATE_GAUGE_ROW
+    UPDATE_SPIRIT_ORB_ROW(0);
+    UPDATE_SPIRIT_ORB_ROW(1);
+    UPDATE_SPIRIT_ORB_ROW(2);
+    UPDATE_SPIRIT_ORB_ROW(3);
+    UPDATE_SPIRIT_ORB_ROW(4);
+#undef UPDATE_SPIRIT_ORB_ROW
 
     Character *panel_fighter = fighter;
     const int held_cards = panel_fighter->hand_count;

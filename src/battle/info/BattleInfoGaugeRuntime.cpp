@@ -65,18 +65,18 @@ void PlayerInfoPanel::bind_fighter(Character *fighter)
     secondary->value_source = new TGageValue<int *>(&record->shown_trail, 0.0f, secondary_span);
 
     for (int i = 0; i < 5; ++i) {
-        double start = static_cast<double>(i) * 200.0;
+        double start = static_cast<double>(i) * SpiritPerOrb;
         float start_value = static_cast<float>(start);
         CGage *spirit = gauge_of(record->spirit_fill[i]);
         short *spirit_points = &record->fighter->spirit;
         release_value_source(spirit);
         spirit->value_source = new TGageValue<short *>(
-            spirit_points, start_value, static_cast<float>(start + 200.0));
+            spirit_points, start_value, static_cast<float>(start + SpiritPerOrb));
 
-        CGage *repair = gauge_of(record->spirit_repair[i]);
-        short *repair_ticks = &record->fighter->orb_repair;
+        CGage *repair = gauge_of(record->spirit_repair_gauges[i]);
+        short *repair_progress = &record->fighter->orb_repair_progress;
         release_value_source(repair);
-        repair->value_source = new TGageValue<short *>(repair_ticks, 0.0f, 4800.0f);
+        repair->value_source = new TGageValue<short *>(repair_progress, 0.0f, static_cast<float>(OrbRepairThreshold));
     }
 
     for (int i = 0; i < 5; ++i) {

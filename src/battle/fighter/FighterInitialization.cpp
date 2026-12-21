@@ -141,11 +141,11 @@ void Character::initialize_battle_state()
     byte_480 = 0;
     healing_card_frames = 0;
     card_gauge = 0;
-    max_spirit = 1000;
-    spirit = 1000;
+    max_spirit = FullSpiritCapacity;
+    spirit = FullSpiritCapacity;
     spirit_regen_delay = 0;
     combo_rate = 1.0f;
-    orb_repair = 0;
+    orb_repair_progress = 0;
     spell_overlay_ticks = 0;
     attack_multiplier = 1.0f;
     combo_hits = 0;

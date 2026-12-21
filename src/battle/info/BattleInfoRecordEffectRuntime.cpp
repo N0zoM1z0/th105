@@ -17,11 +17,11 @@ static void read_design_object_position(
 
 void PlayerInfoPanel::emit_spirit_effect(
     int effect_id,
-    int orb)
+    int orb_index)
 {
     float x;
     float y;
-    read_design_object_position(spirit_slot[orb], &x, &y);
+    read_design_object_position(spirit_slot[orb_index], &x, &y);
     signed char direction;
     if (side == 0)
         direction = 1;

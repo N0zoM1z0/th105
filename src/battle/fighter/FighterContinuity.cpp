@@ -1,5 +1,6 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/WeatherIds.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
 #include "battle/info/InfoManager.hpp"
 
 namespace th105 {
@@ -68,38 +69,38 @@ void __fastcall process_fighter_transient_status(Character *fighter)
     }
 }
 
-void __fastcall update_fighter_counter_thresholds(Character *fighter)
+void __fastcall update_spirit_recovery(Character *fighter)
 {
-    short const counter = fighter->max_spirit;
-    if (counter < 1000) {
-        short const accumulated = fighter->orb_repair;
-        if (accumulated < 4800) {
+    short const previous_capacity = fighter->max_spirit;
+    if (previous_capacity < FullSpiritCapacity) {
+        short const accumulated = fighter->orb_repair_progress;
+        if (accumulated < OrbRepairThreshold) {
             if (fighter->weather == WEATHER_SUNSHOWER) {
-                fighter->orb_repair = accumulated + 50;
+                fighter->orb_repair_progress = accumulated + 50;
             } else {
-                if (counter <= 800) {
-                    fighter->orb_repair = accumulated + 5;
+                if (previous_capacity <= 4 * SpiritPerOrb) {
+                    fighter->orb_repair_progress = accumulated + 5;
                 }
-                if (counter <= 600) {
-                    fighter->orb_repair += 2;
+                if (previous_capacity <= 3 * SpiritPerOrb) {
+                    fighter->orb_repair_progress += 2;
                 }
-                if (counter <= 400) {
-                    fighter->orb_repair += 3;
+                if (previous_capacity <= 2 * SpiritPerOrb) {
+                    fighter->orb_repair_progress += 3;
                 }
-                if (counter <= 200) {
-                    fighter->orb_repair += 8;
+                if (previous_capacity <= SpiritPerOrb) {
+                    fighter->orb_repair_progress += 8;
                 }
-                if (counter <= 0) {
-                    fighter->orb_repair += 10;
+                if (previous_capacity <= 0) {
+                    fighter->orb_repair_progress += 10;
                 }
             }
 
-            if (fighter->orb_repair >= 4800) {
-                g_info_manager->emit_record_effect(2,
+            if (fighter->orb_repair_progress >= OrbRepairThreshold) {
+                g_info_manager->emit_record_effect(InfoEffectObject::SpiritOrbRestored,
                     fighter->player_index,
-                    counter / 200);
-                fighter->max_spirit += 200;
-                fighter->orb_repair = 0;
+                    previous_capacity / SpiritPerOrb);
+                fighter->max_spirit += SpiritPerOrb;
+                fighter->orb_repair_progress = 0;
             }
         }
     }
@@ -194,14 +195,14 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
         // Notify and clear the charge even if the draw queue was empty.
         fighter->dispatch_indexed_event_member(CardChargeFullSound);
         fighter->card_gauge = 0;
-        update_fighter_counter_thresholds(fighter);
+        update_spirit_recovery(fighter);
         return;
     }
     if (fighter->hand_count >= standard_hand_limit) {
         fighter->card_gauge = 0;
     }
 
-    update_fighter_counter_thresholds(fighter);
+    update_spirit_recovery(fighter);
 }
 
 } // namespace th105

@@ -19,6 +19,12 @@ namespace th105 {
 
 typedef std::map<int, PatGroup *> CharacterActionTree;
 
+enum SpiritMeterLimits {
+    SpiritPerOrb = 200,
+    FullSpiritCapacity = 1000,
+    OrbRepairThreshold = 4800
+};
+
 enum FighterDefeatState {
     FighterDefeatNone = 0,
     FighterDefeatRegular = 1,
@@ -57,7 +63,7 @@ public:
     short spirit;
     short max_spirit;
     short spirit_regen_delay;
-    short orb_repair;
+    short orb_repair_progress;
     unsigned short pending_time_stop;
     short time_stop;
     short guard_disabled_time;
@@ -269,6 +275,9 @@ TH105_CHARACTER_OFFSET(face_sprite, 0x33c);
 TH105_CHARACTER_OFFSET(cut_in, 0x3d0);
 TH105_CHARACTER_OFFSET(health_bar_target, 0x47c);
 TH105_CHARACTER_OFFSET(spirit, 0x482);
+TH105_CHARACTER_OFFSET(max_spirit, 0x484);
+TH105_CHARACTER_OFFSET(spirit_regen_delay, 0x486);
+TH105_CHARACTER_OFFSET(orb_repair_progress, 0x488);
 TH105_CHARACTER_OFFSET(hit_reaction_points, 0x4a0);
 TH105_CHARACTER_OFFSET(hit_exchange_hold_frames, 0x4a4);
 TH105_CHARACTER_OFFSET(hit_reaction_gain_scale, 0x4c4);

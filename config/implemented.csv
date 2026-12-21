@@ -186,7 +186,7 @@ CSelectScenario_dtor
 CMenuSelect_update_player_assignment
 clear_fighter_attack_input
 clear_fighter_input
-crush_spirit_orbs
+Character_crush_spirit_orbs
 advance_menu_item_wave
 CFileReader_seek
 get_game_mode
@@ -494,7 +494,7 @@ ProfileSpriteView_set_texture
 Menu_show_profile_message
 Menu_show_profile_result
 Menu_select_profile
-update_fighter_counter_thresholds
+update_spirit_recovery
 decrement_fighter_timers_and_cleanup
 reset_fighter_round_counters
 FighterPhaseContext_retire_slot
@@ -1208,7 +1208,7 @@ BgmService_set_level
 CScript_clear_commands
 D3DBackend_register_reset_listener
 BattleBaseEffect_initialize
-BattleInfoRecord_emit_group_effect
+PlayerInfoPanel_emit_spirit_effect
 BgmService_schedule_or_start
 ProfileRenderListView_set_color
 ReplayStorage_playback_finished

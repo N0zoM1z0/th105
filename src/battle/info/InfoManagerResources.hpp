@@ -33,7 +33,7 @@ struct PlayerInfoPanel {
     ::CDesignObjectBase *health_bar;
     ::CDesignObjectBase *trail_bar;
     ::CDesignObjectBase *spirit_fill[5];
-    ::CDesignObjectBase *spirit_repair[5];
+    ::CDesignObjectBase *spirit_repair_gauges[5];
     ::CDesignObjectBase *spirit_full[5];
     ::CDesignObjectBase *spirit_slot[5];
     ::CDesignObjectBase *spirit_broken[5];
@@ -55,13 +55,14 @@ struct PlayerInfoPanel {
     void bind_fighter(Character *fighter);
     void update_runtime();
     void render_hand(float shift);
-    void emit_spirit_effect(int effect_id, int orb);
+    void emit_spirit_effect(int effect_id, int orb_index);
 };
 
 typedef char PlayerInfoPanel_size_must_be_0xf8[
     sizeof(PlayerInfoPanel) == 0xf8 ? 1 : -1];
-typedef char PlayerInfoPanel_group_24_offset_must_be_0x24[
-    offsetof(PlayerInfoPanel, spirit_fill) == 0x24 ? 1 : -1];
+typedef char PlayerInfoPanel_spirit_rows_layout[
+    offsetof(PlayerInfoPanel, spirit_fill) == 0x24 &&
+    offsetof(PlayerInfoPanel, spirit_repair_gauges) == 0x38 ? 1 : -1];
 typedef char PlayerInfoPanel_card_rows_layout[
     offsetof(PlayerInfoPanel, card_charge_gauges) == 0x88 &&
     offsetof(PlayerInfoPanel, hidden_hand_slots) == 0x9c &&

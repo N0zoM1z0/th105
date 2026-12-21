@@ -192,7 +192,7 @@ CSelectScenario_dtor,0x00425230,function
 CMenuSelect_update_player_assignment,0x00448060,function
 clear_fighter_attack_input,0x0046AFF0,function
 clear_fighter_input,0x0046B080,function
-crush_spirit_orbs,0x0045B260,function
+Character_crush_spirit_orbs,0x0045B260,function
 advance_menu_item_wave,0x004258F0,function
 CFileReader_seek,0x00407C50,function
 CFileReader_scalar_deleting_destructor,0x0041B890,function
@@ -606,7 +606,7 @@ ProfileSpriteView_set_texture,0x00406A60,function
 Menu_show_profile_message,0x0043F640,function
 Menu_show_profile_result,0x0043F810,function
 Menu_select_profile,0x00440410,function
-update_fighter_counter_thresholds,0x0045B300,function
+update_spirit_recovery,0x0045B300,function
 decrement_fighter_timers_and_cleanup,0x0045E500,function
 reset_fighter_round_counters,0x0045F610,function
 FighterPhaseContext_retire_slot,0x004650B0,function
@@ -1393,7 +1393,7 @@ BgmService_set_level,0x00403990,function
 CScript_clear_commands,0x004056C0,function
 D3DBackend_register_reset_listener,0x00414CB0,function
 BattleBaseEffect_initialize,0x00417FF0,function
-BattleInfoRecord_emit_group_effect,0x0046F9F0,function
+PlayerInfoPanel_emit_spirit_effect,0x0046F9F0,function
 BgmService_schedule_or_start,0x00403840,function
 ProfileRenderListView_set_color,0x0040BFE0,function
 ReplayStorage_playback_finished,0x004712B0,function
