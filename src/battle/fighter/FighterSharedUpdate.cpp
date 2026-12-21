@@ -134,11 +134,11 @@ void CharacterEx::update_shared_state()
     attack_state.skill_index = -1;
 
     if (weather_id != WEATHER_BLUE_SKY || weather_seal_time > 0) {
-        skill_cancel_0 = 1;
-        skill_cancel_1 = 1;
-        skill_cancel_2 = 1;
-        skill_cancel_3 = 1;
-        skill_cancel_4 = 1;
+        skill_cancel_blocked_0 = 1;
+        skill_cancel_blocked_1 = 1;
+        skill_cancel_blocked_2 = 1;
+        skill_cancel_blocked_3 = 1;
+        skill_cancel_blocked_4 = 1;
     }
 
     card_gain_multiplier = 1.0f;
@@ -169,11 +169,11 @@ void CharacterEx::update_shared_state()
 
     case WEATHER_BLUE_SKY:
         if (current_action <= 499 || current_action >= 600) {
-            skill_cancel_0 = 0;
-            skill_cancel_1 = 0;
-            skill_cancel_2 = 0;
-            skill_cancel_3 = 0;
-            skill_cancel_4 = 0;
+            skill_cancel_blocked_0 = 0;
+            skill_cancel_blocked_1 = 0;
+            skill_cancel_blocked_2 = 0;
+            skill_cancel_blocked_3 = 0;
+            skill_cancel_blocked_4 = 0;
         }
         return;
 

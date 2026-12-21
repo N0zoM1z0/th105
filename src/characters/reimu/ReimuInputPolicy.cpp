@@ -12,16 +12,15 @@ namespace th105 {
 #define U(offset) FIELD(unsigned, offset)
 #define S(offset) FIELD(short, offset)
 #define C(offset) FIELD(signed char, offset)
-#define B(offset) FIELD(unsigned char, offset)
 #define F(offset) FIELD(float, offset)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
 #define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != 3) || current_action < 300)
-#define OVERRIDE(flag) (current_action >= 500 && current_action <= 599 && B(flag) == 0)
-#define COMMAND_OK(key, flag) (window <= lookup_command_gate_value(key) || OVERRIDE(flag))
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= 500 && current_action <= 599 && (cancel_blocked) == 0)
+#define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
-#define DISPATCH(key, flag) { B(flag) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; set_action(key); return; }
+#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; set_action(key); return; }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
 
@@ -78,42 +77,42 @@ void Reimu::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[10] >= 1 && COMMAND_OK(550, 0x756)) DISPATCH(550, 0x756);
-                    if (skill_levels[6] >= 1 && COMMAND_OK(546, 0x756)) DISPATCH(546, 0x756);
-                    if (COMMAND_OK(541, 0x756)) DISPATCH(541, 0x756);
+                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(541, skill_cancel_blocked_2)) START_SKILL(541, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[10] >= 1 && COMMAND_OK(550, 0x756)) DISPATCH(550, 0x756);
-                    if (skill_levels[6] >= 1 && COMMAND_OK(545, 0x756)) DISPATCH(545, 0x756);
-                    if (COMMAND_OK(540, 0x756)) DISPATCH(540, 0x756);
+                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
-                    if (COMMAND_OK(561, 0x757)) DISPATCH(561, 0x757);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[7] >= 1 && COMMAND_OK(565, 0x757)) DISPATCH(565, 0x757);
-                    if (COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[9] >= 1 && COMMAND_OK(531, 0x755)) DISPATCH(531, 0x755);
-                    if (skill_levels[5] >= 1 && COMMAND_OK(526, 0x755)) DISPATCH(526, 0x755);
-                    if (COMMAND_OK(521, 0x755)) DISPATCH(521, 0x755);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(531, skill_cancel_blocked_1)) START_SKILL(531, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(526, skill_cancel_blocked_1)) START_SKILL(526, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(521, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[9] >= 1 && COMMAND_OK(530, 0x755)) DISPATCH(530, 0x755);
-                    if (skill_levels[5] >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(525, 0x755);
-                    if (COMMAND_OK(520, 0x755)) DISPATCH(520, 0x755);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(530, skill_cancel_blocked_1)) START_SKILL(530, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(525, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && COMMAND_OK(511, 0x754)) DISPATCH(511, 0x754);
-                    if (skill_levels[4] >= 1 && COMMAND_OK(506, 0x754)) DISPATCH(506, 0x754);
-                    if (COMMAND_OK(500, 0x754)) DISPATCH(501, 0x754);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(511, skill_cancel_blocked_0)) START_SKILL(511, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(506, skill_cancel_blocked_0)) START_SKILL(506, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(501, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && COMMAND_OK(510, 0x754)) DISPATCH(510, 0x754);
-                    if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH(505, 0x754);
-                    if (COMMAND_OK(500, 0x754)) DISPATCH(500, 0x754);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL(510, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
                 }
             }
         } else {
@@ -127,24 +126,24 @@ void Reimu::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(546, 0x756)) DISPATCH(546, 0x756);
-                    if (skill_levels[6] == 0 && skill_levels[10] == 0 && COMMAND_OK(541, 0x756)) DISPATCH(541, 0x756);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
+                    if (skill_levels[6] == 0 && skill_levels[10] == 0 && SKILL_ALLOWED(541, skill_cancel_blocked_2)) START_SKILL(541, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(545, 0x756)) DISPATCH(545, 0x756);
-                    if (skill_levels[6] == 0 && skill_levels[10] == 0 && COMMAND_OK(540, 0x756)) DISPATCH(540, 0x756);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
+                    if (skill_levels[6] == 0 && skill_levels[10] == 0 && SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
                 }
-                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[5] == 0 && skill_levels[9] == 0 && COMMAND_OK(523, 0x755)) DISPATCH(523, 0x755);
-                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[5] == 0 && skill_levels[9] == 0 && COMMAND_OK(522, 0x755)) DISPATCH(522, 0x755);
+                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[5] == 0 && skill_levels[9] == 0 && SKILL_ALLOWED(523, skill_cancel_blocked_1)) START_SKILL(523, skill_cancel_blocked_1);
+                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[5] == 0 && skill_levels[9] == 0 && SKILL_ALLOWED(522, skill_cancel_blocked_1)) START_SKILL(522, skill_cancel_blocked_1);
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && COMMAND_OK(513, 0x754)) DISPATCH(513, 0x754);
-                    if (skill_levels[4] >= 1 && COMMAND_OK(508, 0x754)) DISPATCH(508, 0x754);
-                    if (skill_levels[4] == 0 && skill_levels[8] == 0 && COMMAND_OK(502, 0x754)) DISPATCH(503, 0x754);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(513, skill_cancel_blocked_0)) START_SKILL(513, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(508, skill_cancel_blocked_0)) START_SKILL(508, skill_cancel_blocked_0);
+                    if (skill_levels[4] == 0 && skill_levels[8] == 0 && SKILL_ALLOWED(502, skill_cancel_blocked_0)) START_SKILL(503, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && COMMAND_OK(512, 0x754)) DISPATCH(512, 0x754);
-                    if (skill_levels[4] >= 1 && COMMAND_OK(507, 0x754)) DISPATCH(507, 0x754);
-                    if (skill_levels[4] == 0 && skill_levels[8] == 0 && COMMAND_OK(502, 0x754)) DISPATCH(502, 0x754);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(512, skill_cancel_blocked_0)) START_SKILL(512, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(507, skill_cancel_blocked_0)) START_SKILL(507, skill_cancel_blocked_0);
+                    if (skill_levels[4] == 0 && skill_levels[8] == 0 && SKILL_ALLOWED(502, skill_cancel_blocked_0)) START_SKILL(502, skill_cancel_blocked_0);
                 }
             }
         }
@@ -214,15 +213,14 @@ void Reimu::dispatch_input()
 
 namespace th105 {
 #undef ACTION
-#undef DISPATCH
+#undef START_SKILL
 #undef FORWARD
 #undef UP
-#undef COMMAND_OK
-#undef OVERRIDE
+#undef SKILL_ALLOWED
+#undef SKILL_CANCEL_AVAILABLE
 #undef PERMITTED
 #undef SURFACE
 #undef F
-#undef B
 #undef C
 #undef S
 #undef U

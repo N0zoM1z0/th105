@@ -7600,3 +7600,32 @@ Emulation covered 18 dispatch decisions, six countdown decisions,
 and four health-branch snapshots per image. It intercepted PAT
 threshold and card helpers and the action setter. See
 `build/semantic/skill-card-lock-*`.
+
+### Blue Sky tracks skill cancels in roster-specific latches
+
+The shared update at `0x00476D10` writes 1 to all five latch
+bytes (`CharacterEx+0x754..+0x758`) outside Blue Sky or under a
+positive weather seal. In unsealed Blue Sky, it clears the bytes
+outside actions 500–599 and leaves them alone within that range.
+A motion skill can bypass its destination window only from
+500–599 with the selected latch clear. The usual spirit and
+collision checks still apply. On dispatch the policy writes 1
+before resetting history, even if the ordinary window already
+allowed the skill.
+
+The latches are not fixed motion slots. Reimu's 236 uses slot 0;
+Sakuya's 236 uses slot 2. Patchouli alone uses slot 4 (421).
+Aya's airborne 421+B is asymmetric: it tests slot 2 and writes
+slot 3 for action 567. The typed members keep those roles separate.
+
+Seventeen affected units matched exactly, including all 15
+input policies and the shared weather switch. The scoped native
+relink retained all 6,796 normalized bodies and identical PE
+section bytes. Emulation ran 13 weather/reset observations and
+33 command decisions across Reimu, Sakuya, Patchouli, and Aya per
+image. It used the real latch writers and history reset with
+destination threshold lookup and the action setter intercepted.
+In Wine Practice, both images switched to Blue Sky, set slot 0
+when Reimu entered action 500, and cleared it one tick after
+returning to idle. The actual window override was exercised in
+emulation. See `build/semantic/blue-sky-cancel-*`.

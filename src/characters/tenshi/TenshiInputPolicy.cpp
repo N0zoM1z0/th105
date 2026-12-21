@@ -12,16 +12,15 @@ namespace th105 {
 #define U(offset) FIELD(unsigned, offset)
 #define S(offset) FIELD(short, offset)
 #define C(offset) FIELD(signed char, offset)
-#define B(offset) FIELD(unsigned char, offset)
 #define F(offset) FIELD(float, offset)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
 #define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != 3) || current_action < 300)
-#define OVERRIDE(flag) (current_action >= 500 && current_action <= 599 && B(flag) == 0)
-#define COMMAND_OK(key, flag) (window <= lookup_command_gate_value(key) || OVERRIDE(flag))
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= 500 && current_action <= 599 && (cancel_blocked) == 0)
+#define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
-#define DISPATCH(key, flag) { B(flag) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; set_action(key); return; }
+#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; set_action(key); return; }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
 
@@ -77,44 +76,44 @@ void Tenshi::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
-                    if (COMMAND_OK(561, 0x757)) DISPATCH(561, 0x757);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[7] >= 1 && COMMAND_OK(565, 0x757)) DISPATCH(565, 0x757);
-                    if (COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(546, 0x756)) DISPATCH(546, 0x756);
-                    if (COMMAND_OK(540, 0x756)) DISPATCH(540, 0x756);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(545, 0x756)) DISPATCH(545, 0x756);
-                    if (COMMAND_OK(540, 0x756)) DISPATCH(540, 0x756);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH(505, 0x754);
-                    if (COMMAND_OK(501, 0x754)) DISPATCH(501, 0x754);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(501, skill_cancel_blocked_0)) START_SKILL(501, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH(505, 0x754);
-                    if (COMMAND_OK(500, 0x754)) DISPATCH(500, 0x754);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
                     if (orbiter_window_ticks > 0 && skill_levels[5] >= 1 &&
-                            COMMAND_OK(RELEASE_ALL_ORBITERS, 0x755))
-                        DISPATCH(RELEASE_ALL_ORBITERS, 0x755);
-                    if (skill_levels[5] >= 1 && COMMAND_OK(SUMMON_SKILL_ORBITERS, 0x755))
-                        DISPATCH(SUMMON_SKILL_ORBITERS, 0x755);
-                    if (COMMAND_OK(521, 0x755)) DISPATCH(521, 0x755);
+                            SKILL_ALLOWED(RELEASE_ALL_ORBITERS, skill_cancel_blocked_1))
+                        START_SKILL(RELEASE_ALL_ORBITERS, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1))
+                        START_SKILL(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(521, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
                     if (orbiter_window_ticks > 0 && skill_levels[5] >= 1 &&
-                            COMMAND_OK(RELEASE_ONE_ORBITER, 0x755))
-                        DISPATCH(RELEASE_ONE_ORBITER, 0x755);
-                    if (skill_levels[5] >= 1 && COMMAND_OK(SUMMON_SKILL_ORBITERS, 0x755))
-                        DISPATCH(SUMMON_SKILL_ORBITERS, 0x755);
-                    if (COMMAND_OK(520, 0x755)) DISPATCH(520, 0x755);
+                            SKILL_ALLOWED(RELEASE_ONE_ORBITER, skill_cancel_blocked_1))
+                        START_SKILL(RELEASE_ONE_ORBITER, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1))
+                        START_SKILL(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
                 }
             }
         } else {
@@ -125,10 +124,10 @@ void Tenshi::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(548, 0x756)) DISPATCH(548, 0x756);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(548, skill_cancel_blocked_2)) START_SKILL(548, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(547, 0x756)) DISPATCH(547, 0x756);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(547, skill_cancel_blocked_2)) START_SKILL(547, skill_cancel_blocked_2);
                 }
             }
         }
@@ -207,15 +206,14 @@ void Tenshi::dispatch_input()
 
 namespace th105 {
 #undef ACTION
-#undef DISPATCH
+#undef START_SKILL
 #undef FORWARD
 #undef UP
-#undef COMMAND_OK
-#undef OVERRIDE
+#undef SKILL_ALLOWED
+#undef SKILL_CANCEL_AVAILABLE
 #undef PERMITTED
 #undef SURFACE
 #undef F
-#undef B
 #undef C
 #undef S
 #undef U

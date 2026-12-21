@@ -37,11 +37,11 @@ void CharacterEx::initialize_battle_state()
     work_flag_1 = 0;
     limit_effect_shown = 0;
     work_flag_2 = 0;
-    skill_cancel_0 = 0;
-    skill_cancel_1 = 0;
-    skill_cancel_2 = 0;
-    skill_cancel_3 = 0;
-    skill_cancel_4 = 0;
+    skill_cancel_blocked_0 = 0;
+    skill_cancel_blocked_1 = 0;
+    skill_cancel_blocked_2 = 0;
+    skill_cancel_blocked_3 = 0;
+    skill_cancel_blocked_4 = 0;
     seal_aura_active = 0;
     opponent_in_spell_action = 0;
     flag_776 = 0;

@@ -256,11 +256,18 @@ overrides. The `+0x4B0` lock gates only skill motions and cards.
 The direct writers found so far clear or decrement it. See
 `build/semantic/skill-card-lock-*`.
 
-Next, trace the five `skill_cancel_0`–`4` latches from the shared
-weather update through each roster's motion overrides. Check which
-motion families share a slot, when it is spent, and how the weather
-seal affects their reset. Use [the semantic index](SEMANTIC_INDEX.md)
-and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[Blue Sky skill cancels](SEMANTIC_HISTORY.md#blue-sky-tracks-skill-cancels-in-roster-specific-latches)
+now use typed per-roster latches. They override a destination window
+only from a skill action, and Aya's airborne 421+B tests and blocks
+different slots. Original and rebuilt Wine runs agreed on the
+slot-0 set and clear after Reimu's action 500. See
+`build/semantic/blue-sky-cancel-*`.
+
+Next, trace the separate combo modifier bits set by skill and card
+dispatch when the active window is at least 10. Follow their producers,
+hit-scaling consumers and HUD labels before naming the bits. Use
+[the semantic index](SEMANTIC_INDEX.md) and
+[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain

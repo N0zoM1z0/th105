@@ -12,16 +12,15 @@ namespace th105 {
 #define U(offset) FIELD(unsigned, offset)
 #define S(offset) FIELD(short, offset)
 #define C(offset) FIELD(signed char, offset)
-#define B(offset) FIELD(unsigned char, offset)
 #define F(offset) FIELD(float, offset)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
 #define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != 3) || current_action < 300)
-#define OVERRIDE(flag) (current_action >= 500 && current_action <= 599 && B(flag) == 0)
-#define COMMAND_OK(key, flag) (window <= lookup_command_gate_value(key) || OVERRIDE(flag))
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= 500 && current_action <= 599 && (cancel_blocked) == 0)
+#define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
-#define DISPATCH(key, flag) { B(flag) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; rotation_z = 0.0f; set_action(key); return; }
+#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; rotation_z = 0.0f; set_action(key); return; }
 #define ACTION(key) { rotation_z = 0.0f; set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 #define ACTION_KEEP(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
@@ -79,38 +78,38 @@ void Yukari::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757)) DISPATCH(566, 0x757);
-                    if (COMMAND_OK(561, 0x757)) DISPATCH(561, 0x757);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[7] >= 1 && COMMAND_OK(565, 0x757)) DISPATCH(565, 0x757);
-                    if (COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[5] >= 1 && COMMAND_OK(526, 0x755)) DISPATCH(526, 0x755);
-                    if (COMMAND_OK(521, 0x755)) DISPATCH(521, 0x755);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(526, skill_cancel_blocked_1)) START_SKILL(526, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(521, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[5] >= 1 && COMMAND_OK(525, 0x755)) DISPATCH(525, 0x755);
-                    if (COMMAND_OK(520, 0x755)) DISPATCH(520, 0x755);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(525, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(CAST_PAIRED_ORB_C, 0x756)) DISPATCH(CAST_PAIRED_ORB_C, 0x756);
-                    if (COMMAND_OK(OPEN_RELEASE_GAP, 0x756)) DISPATCH(OPEN_RELEASE_GAP, 0x756);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(CAST_PAIRED_ORB_C, skill_cancel_blocked_2)) START_SKILL(CAST_PAIRED_ORB_C, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(OPEN_RELEASE_GAP, skill_cancel_blocked_2)) START_SKILL(OPEN_RELEASE_GAP, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(CAST_PAIRED_ORB_B, 0x756)) DISPATCH(CAST_PAIRED_ORB_B, 0x756);
-                    if (COMMAND_OK(OPEN_CAPTURE_GAP, 0x756)) DISPATCH(OPEN_CAPTURE_GAP, 0x756);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(CAST_PAIRED_ORB_B, skill_cancel_blocked_2)) START_SKILL(CAST_PAIRED_ORB_B, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(OPEN_CAPTURE_GAP, skill_cancel_blocked_2)) START_SKILL(OPEN_CAPTURE_GAP, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && COMMAND_OK(511, 0x754)) DISPATCH(511, 0x754);
-                    if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH(505, 0x754);
-                    if (COMMAND_OK(500, 0x754)) DISPATCH(501, 0x754);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(511, skill_cancel_blocked_0)) START_SKILL(511, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(501, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && COMMAND_OK(510, 0x754)) DISPATCH(510, 0x754);
-                    if (skill_levels[4] >= 1 && COMMAND_OK(505, 0x754)) DISPATCH(505, 0x754);
-                    if (COMMAND_OK(500, 0x754)) DISPATCH(500, 0x754);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL(510, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
                 }
             }
         } else {
@@ -120,12 +119,12 @@ void Yukari::dispatch_input()
                 return;
             }
             if (spirit >= 200 && PERMITTED) {
-                if ((secondary_command_flags & COMMAND_421_C) && skill_levels[7] == 0 && skill_levels[11] == 0 && COMMAND_OK(563, 0x757)) DISPATCH(563, 0x757);
-                if ((secondary_command_flags & COMMAND_421_B) && skill_levels[7] == 0 && skill_levels[11] == 0 && COMMAND_OK(562, 0x757)) DISPATCH(562, 0x757);
-                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[6] >= 1 && COMMAND_OK(CAST_PAIRED_ORB_C, 0x756)) DISPATCH(CAST_AIR_PAIRED_ORB_C, 0x756);
-                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[6] >= 1 && COMMAND_OK(CAST_PAIRED_ORB_B, 0x756)) DISPATCH(CAST_AIR_PAIRED_ORB_B, 0x756);
-                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] == 0 && skill_levels[8] == 0 && COMMAND_OK(500, 0x754)) DISPATCH(503, 0x754);
-                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] == 0 && skill_levels[8] == 0 && COMMAND_OK(500, 0x754)) DISPATCH(502, 0x754);
+                if ((secondary_command_flags & COMMAND_421_C) && skill_levels[7] == 0 && skill_levels[11] == 0 && SKILL_ALLOWED(563, skill_cancel_blocked_3)) START_SKILL(563, skill_cancel_blocked_3);
+                if ((secondary_command_flags & COMMAND_421_B) && skill_levels[7] == 0 && skill_levels[11] == 0 && SKILL_ALLOWED(562, skill_cancel_blocked_3)) START_SKILL(562, skill_cancel_blocked_3);
+                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[6] >= 1 && SKILL_ALLOWED(CAST_PAIRED_ORB_C, skill_cancel_blocked_2)) START_SKILL(CAST_AIR_PAIRED_ORB_C, skill_cancel_blocked_2);
+                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[6] >= 1 && SKILL_ALLOWED(CAST_PAIRED_ORB_B, skill_cancel_blocked_2)) START_SKILL(CAST_AIR_PAIRED_ORB_B, skill_cancel_blocked_2);
+                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] == 0 && skill_levels[8] == 0 && SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(503, skill_cancel_blocked_0);
+                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] == 0 && skill_levels[8] == 0 && SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(502, skill_cancel_blocked_0);
             }
         }
     }
@@ -194,15 +193,14 @@ void Yukari::dispatch_input()
 namespace th105 {
 #undef ACTION
 #undef ACTION_KEEP
-#undef DISPATCH
+#undef START_SKILL
 #undef FORWARD
 #undef UP
-#undef COMMAND_OK
-#undef OVERRIDE
+#undef SKILL_ALLOWED
+#undef SKILL_CANCEL_AVAILABLE
 #undef PERMITTED
 #undef SURFACE
 #undef F
-#undef B
 #undef C
 #undef S
 #undef U

@@ -47,11 +47,13 @@ public:
     unsigned char work_flag_1;
     unsigned char work_flag_2;
     unsigned char limit_effect_shown;
-    unsigned char skill_cancel_0;
-    unsigned char skill_cancel_1;
-    unsigned char skill_cancel_2;
-    unsigned char skill_cancel_3;
-    unsigned char skill_cancel_4;
+    // Blue Sky clears these outside skill actions. Each roster policy maps
+    // its own motion commands to the five window-override latches.
+    unsigned char skill_cancel_blocked_0;
+    unsigned char skill_cancel_blocked_1;
+    unsigned char skill_cancel_blocked_2;
+    unsigned char skill_cancel_blocked_3;
+    unsigned char skill_cancel_blocked_4;
     unsigned char seal_aura_active;
     unsigned char opponent_in_spell_action; // Sampled from the opponent's action ID, 600..689.
     unsigned char reserved_75b;
@@ -91,6 +93,12 @@ public:
 
 typedef char CharacterExSize[sizeof(CharacterEx) == 0x7a4 ? 1 : -1];
 typedef char CharacterExFirstField[offsetof(CharacterEx, work_short_0) == 0x730 ? 1 : -1];
+typedef char CharacterExSkillCancelOffsets[
+    offsetof(CharacterEx, skill_cancel_blocked_0) == 0x754 &&
+    offsetof(CharacterEx, skill_cancel_blocked_1) == 0x755 &&
+    offsetof(CharacterEx, skill_cancel_blocked_2) == 0x756 &&
+    offsetof(CharacterEx, skill_cancel_blocked_3) == 0x757 &&
+    offsetof(CharacterEx, skill_cancel_blocked_4) == 0x758 ? 1 : -1];
 typedef char CharacterExOpponentSpellActionOffset[
     offsetof(CharacterEx, opponent_in_spell_action) == 0x75a ? 1 : -1];
 typedef char CharacterExCpuInputPlanOffset[offsetof(CharacterEx, cpu_input_plan) == 0x766 ? 1 : -1];
