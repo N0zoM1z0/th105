@@ -9,8 +9,8 @@ bool SceneRenderCluster::load_script(const char *path)
     CScript *script = &script_18;
     if(!script->load(path,0)) return false;
     bpm=120;
-    previous_tick=0;
-    accumulated_time=0;
+    tempo_anchor_beat=0;
+    tempo_anchor_ms=0;
     // A notify event initializes only time/type. Native ignores its other
     // fields, so do not invent zero initialization for the reusable record.
     SceneInterpolationEntry24 event;
@@ -19,13 +19,13 @@ bool SceneRenderCluster::load_script(const char *path)
         switch(command->command_id) {
         case TimelineTempo: {
             TCommand2<int,int> *c=static_cast<TCommand2<int,int> *>(command);
-            accumulated_time+=(static_cast<unsigned>(c->arg0)-previous_tick)*60000u/static_cast<unsigned>(bpm);
-            previous_tick=c->arg0;
+            tempo_anchor_ms+=(static_cast<unsigned>(c->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm);
+            tempo_anchor_beat=c->arg0;
             bpm=c->arg1;
             break;
         }
         case TimelineMusic:
-            path_70=static_cast<TCommand1<std::string> *>(command)->arg0;
+            bgm_path=static_cast<TCommand1<std::string> *>(command)->arg0;
             break;
         case TimelinePicture: {
             typedef TCommand5<int,std::string,int,int,int> Picture;
@@ -71,11 +71,11 @@ bool SceneRenderCluster::load_script(const char *path)
             event.command_id=command->command_id;
             event.object_id=c->arg0;
             event.start=static_cast<unsigned>(
-                (c->arg1-static_cast<float>(previous_tick))*60000.0/
-                static_cast<float>(bpm)+static_cast<float>(accumulated_time));
+                (c->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
+                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
             event.end=static_cast<unsigned>(
-                (c->arg1+c->arg2-static_cast<float>(previous_tick))*60000.0/
-                static_cast<float>(bpm)+static_cast<float>(accumulated_time));
+                (c->arg1+c->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
+                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
             event.target.float_0c=c->arg3;
             event.easing=c->arg4;
             values.insert(event);
@@ -88,11 +88,11 @@ bool SceneRenderCluster::load_script(const char *path)
             event.command_id=command->command_id;
             event.object_id=c->arg0;
             event.start=static_cast<unsigned>(
-                (c->arg1-static_cast<float>(previous_tick))*60000.0/
-                static_cast<float>(bpm)+static_cast<float>(accumulated_time));
+                (c->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
+                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
             event.end=static_cast<unsigned>(
-                (c->arg1+c->arg2-static_cast<float>(previous_tick))*60000.0/
-                static_cast<float>(bpm)+static_cast<float>(accumulated_time));
+                (c->arg1+c->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
+                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
             event.target.uint_0c=c->arg3;
             event.easing=c->arg4;
             values.insert(event);
@@ -105,7 +105,7 @@ bool SceneRenderCluster::load_script(const char *path)
             break;
         }
         case TimelineNotify: {
-            unsigned time=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-previous_tick)*60000u/static_cast<unsigned>(bpm)+accumulated_time;
+            unsigned time=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm)+tempo_anchor_ms;
             event.command_id=TimelineNotify;
             event.start=time;
             event.end=time;
@@ -113,12 +113,12 @@ bool SceneRenderCluster::load_script(const char *path)
             break;
         }
         case TimelineEnd:
-            end_time=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-previous_tick)*60000u/static_cast<unsigned>(bpm)+accumulated_time;
+            timeline_end_ms=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm)+tempo_anchor_ms;
             break;
         }
         command=script->next_command();
     }
-    start_tick=0;
+    playback_start_ms=0;
     notify_fired=0;
     return true;
 }

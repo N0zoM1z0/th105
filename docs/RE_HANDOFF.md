@@ -35,10 +35,14 @@ now names the midpoint, reveal, and tint. The current native build
 reached battle in `build/semantic/scene-fade-smoke/`, which includes
 the live handoff trace.
 
-Next, trace the independent opening/ending timeline clock and
-interpolation state through `SceneRenderClusterRuntime.cpp` and its
-loader. Use the [semantic index](SEMANTIC_INDEX.md) for earlier owners
-and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+The [opening/ending timeline clock](SEMANTIC_HISTORY.md#the-opening-and-ending-timelines-advance-on-a-smoothed-millisecond-clock)
+now names the tempo anchors, smoothed time, and shared update. See
+`build/semantic/scene-timeline-clock-*` for the loader, EH, and native call checks.
+
+Next, trace the paired interpolation fields in `RenderTimelineEntry`
+from the script loader through the interpolation helpers and draw.
+Use the [semantic index](SEMANTIC_INDEX.md) for earlier owners and
+the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for the remaining repository-wide review.
 
 ## Boundaries to retain

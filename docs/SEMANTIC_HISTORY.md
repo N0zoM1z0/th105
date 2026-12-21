@@ -6404,3 +6404,25 @@ unmatched bodies. In Wine, the original-to-rebuilt replay comparison
 matched all 663 captured battle frames. The rebuilt fade trace also
 showed five active scene publications at tick 60, followed by the
 reveal and reset. See `build/semantic/scene-fade-*`.
+
+### The opening and ending timelines advance on a smoothed millisecond clock
+
+`SceneRenderCluster::advance_timeline` at `0x00451400` starts the
+timeline's own BGM and records `timeGetTime()`. Subsequent updates
+average elapsed clock time with the previous timeline value plus
+16 ms, truncating the result. Interpolations and picture frame
+selection use this timeline value, not the application fade tick.
+
+The loader at `0x004540F0` keeps an anchor beat and its accumulated
+milliseconds across tempo changes. It converts script coordinates
+to absolute timeline timestamps using the current tempo, while
+frame intervals are taken directly. The `End` command sets the
+timeline's finish time.
+
+Both callers now name the shared update directly. Four units
+matched all eight functions, including the full 848-byte update
+and 1,676-byte loader envelopes. The loader's entry-construction
+proof and both the loader and Ending update EH comparisons passed.
+The native link preserved the Opening and Ending call edges to the
+shared method and had no unmatched bodies after normalization.
+See `build/semantic/scene-timeline-clock-*`.

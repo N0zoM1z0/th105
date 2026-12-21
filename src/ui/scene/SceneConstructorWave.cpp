@@ -58,7 +58,7 @@ Opening::Opening()
 
 int Opening::update()
 {
-    if (cluster.update_451400()) {
+    if (cluster.advance_timeline()) {
         return (th105::get_combined_menu_hold_counters()->buttons[0] - 1) ? 1 : 2;
     }
     fade->tint_rgb = 0xFFFFFF;

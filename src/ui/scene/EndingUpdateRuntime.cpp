@@ -25,7 +25,7 @@ int Ending::update()
     }
 
     if (cluster.staff_roll_active) {
-        if (!cluster.update_451400())
+        if (!cluster.advance_timeline())
             cluster.staff_roll_active = 0;
         if (cluster.notify_fired && cluster.ending_script_active)
             g_battle_phase_block->script.command_dispatch_paused = 0;

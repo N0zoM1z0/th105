@@ -14,25 +14,25 @@ namespace th105 {
 typedef char SceneInterpolationEntry24_size[
     sizeof(SceneInterpolationEntry24) == 0x18 &&
     offsetof(SceneInterpolationEntry24, command_id) == 0x14 ? 1 : -1];
-bool SceneRenderCluster::update_451400()
+bool SceneRenderCluster::advance_timeline()
 {
     notify_fired = 0;
-    if (start_tick == 0) {
-        elapsed_08 = 0;
-        load_bgm_source(path_70.c_str());
+    if (playback_start_ms == 0) {
+        smoothed_elapsed_ms = 0;
+        load_bgm_source(bgm_path.c_str());
         play_bgm(0);
-        start_tick = timeGetTime();
+        playback_start_ms = timeGetTime();
     } else {
-        unsigned int delta = timeGetTime() - start_tick;
-        unsigned int elapsed = (delta + elapsed_08 + 16) >> 1;
-        elapsed_08 = elapsed;
-        if (elapsed >= end_time)
+        unsigned int clock_elapsed_ms = timeGetTime() - playback_start_ms;
+        unsigned int next_elapsed_ms = (clock_elapsed_ms + smoothed_elapsed_ms + 16) >> 1;
+        smoothed_elapsed_ms = next_elapsed_ms;
+        if (next_elapsed_ms >= timeline_end_ms)
             return false;
     }
 
     for (SceneTimelineEntries::iterator it = values.begin();
          it != values.end();) {
-        if (elapsed_08 < it->start)
+        if (smoothed_elapsed_ms < it->start)
             break;
 
         if (it->command_id == TimelineNotify) {
@@ -45,74 +45,74 @@ bool SceneRenderCluster::update_451400()
                 interpolate_scene_float(
                     &object->translate_x, &object->translate_secondary_x,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineTranslateY:
                 interpolate_scene_float(
                     &object->translate_y, &object->translate_secondary_y,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineRed:
                 interpolate_scene_byte(
                     &object->red, &object->color_57,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineGreen:
                 interpolate_scene_byte(
                     &object->green, &object->color_59,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineBlue:
                 interpolate_scene_byte(
                     &object->blue, &object->color_5b,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineUvWidth:
                 interpolate_scene_float(
                     &object->uv_width, &object->uv_secondary_width,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineUvHeight:
                 interpolate_scene_float(
                     &object->uv_height, &object->uv_secondary_height,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineAlpha:
                 interpolate_scene_byte(
                     &object->alpha, &object->flag_55,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineScaleX:
                 interpolate_scene_float(
                     &object->scale_x, &object->scale_secondary_x,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineScaleY:
                 interpolate_scene_float(
                     &object->scale_y, &object->scale_secondary_y,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             case TimelineRotate:
                 interpolate_scene_float(
                     &object->rotation_z, &object->rotation_secondary_z,
                     &*it,
-                    elapsed_08);
+                    smoothed_elapsed_ms);
                 break;
             default:
                 break;
             }
         }
 
-        if (elapsed_08 >= it->end)
+        if (smoothed_elapsed_ms >= it->end)
             it = values.erase(it);
         else
             ++it;
@@ -120,7 +120,7 @@ bool SceneRenderCluster::update_451400()
 
     for (std::list<RenderTimelineEntry>::iterator it = records.begin();
          it != records.end(); ++it)
-        it->frame = elapsed_08 / static_cast<unsigned int>(it->duration);
+        it->frame = smoothed_elapsed_ms / static_cast<unsigned int>(it->duration);
 
     return true;
 }

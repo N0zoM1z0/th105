@@ -14300,7 +14300,7 @@ dir32_targets = [
 address = "0x0041F850"
 symbol_base = "?update@Opening@@UAEHXZ"
 rel32_targets = [
-  "?update_451400@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
+  "?advance_timeline@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
   "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
 ]
 
@@ -14393,7 +14393,7 @@ symbol_base = "?update@Ending@th105@@UAEHXZ"
 rel32_targets = [
   "_has_ui_selection_state_changed=0x0043B6E0",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
-  "?update_451400@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
+  "?advance_timeline@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
   "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
@@ -15426,7 +15426,7 @@ notes = "Current Opening/Ending shared SceneRenderCluster update. The exact cons
 
 [[units.gpt-web-scene-render-cluster-runtime.functions]]
 address = "0x00451400"
-symbol_base = "?update_451400@SceneRenderCluster@th105@@QAE_NXZ"
+symbol_base = "?advance_timeline@SceneRenderCluster@th105@@QAE_NXZ"
 rel32_targets = [
   "_load_bgm_source=0x0043CF00",
   "_play_bgm=0x0043CF80",
