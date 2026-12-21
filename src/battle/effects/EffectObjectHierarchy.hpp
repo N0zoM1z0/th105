@@ -59,14 +59,22 @@ public:
 
 class InfoEffectObject : public EffectObjectBase {
 public:
+    enum RoundIntroAction {
+        FirstRoundIntro = 10,
+        SecondRoundIntro = 11,
+        FinalRoundIntro = 12,
+        StoryRoundIntro = 13,
+        RoundStartCue = 15
+    };
+
     InfoEffectObject() {}
     virtual void update_slot_28();
     virtual void prepare_render_transform();
     virtual void initialize_effect_action();
     // 0x006609C0: a HUD effect; the object only provides the call.
     InfoEffectObject *emit_info_effect(int effect_id, float x, float y, int facing, int flag);
-    // 0x006609F0: store the battle manager's pending word.
-    void set_battle_pending(int value);
+    // 0x006609F0: send the HUD's round-start request to the active battle.
+    void set_round_start_request(int value);
 
     // How far the effect slides with the HUD: 1 down, -1 up, 0 not at all.
     float slide_factor;

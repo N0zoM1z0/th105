@@ -31,7 +31,7 @@ void CBattleManagerStory::continue_battle()
     scene_result = 0;
     g_pair_state = 0;
     frame_counter = 0;
-    pending = 0;
+    round_start_request = 0;
     g_card_reward_rolls = 0;
     std::memset(stage_surface_heights, 0, sizeof(stage_surface_heights));
     info_manager->bind_fighters();

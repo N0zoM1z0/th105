@@ -25226,7 +25226,7 @@ rel32_targets = [
   "?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z=0x004359F0",
   "?emit_info_effect@InfoEffectObject@@QAEPAV1@HMMHH@Z=0x006609C0",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
-  "?set_battle_pending@InfoEffectObject@@QAEXH@Z=0x006609F0",
+  "?set_round_start_request@InfoEffectObject@@QAEXH@Z=0x006609F0",
   "?advance_frame_and_dispatch@AnimationObject@@QAEEXZ=0x004351C0",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
@@ -26489,6 +26489,17 @@ address = "0x00660780"
 symbol_base = "?initialize_effect_action@InfoEffectObject@@UAEXXZ"
 rel32_targets = ["?dispatch_indexed_event_member@AnimationObject@@QAEXI@Z=0x004359F0"]
 
+[units.exact-first-info-effect-visual.functions.switch_payload]
+size = 576
+sha256 = "72c841b08b5c50b7fec3c72ad900341cc7f52c010a0d590585dc794b537fc2a3"
+alignment_hex = "8bff"
+table_offset = 0x10c
+table_entries = 11
+map_offset = 0x138
+map_size = 264
+load_offset = 0x59
+jump_offset = 0x60
+
 [units.exact-first-effect-global-forwarders]
 kind = "probe"
 source = "src/battle/effects/EffectGlobalForwarders.cpp"
@@ -26503,7 +26514,7 @@ rel32_targets = ["?emit_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H
 dir32_targets = ["?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manager@th105@@3PAUCInfoManagerBase@1@A"]
 [[units.exact-first-effect-global-forwarders.functions]]
 address = "0x006609F0"
-symbol_base = "?set_battle_pending@InfoEffectObject@@QAEXH@Z"
+symbol_base = "?set_round_start_request@InfoEffectObject@@QAEXH@Z"
 dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 [[units.exact-first-effect-global-forwarders.functions]]
 address = "0x00665470"

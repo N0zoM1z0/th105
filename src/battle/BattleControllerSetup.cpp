@@ -64,7 +64,7 @@ void CBattleManagerStory::prepare_match_roster()
         &fighters[1]->position_x,
         &fighters[1]->position_y);
     frame_counter = 0;
-    pending = 0;
+    round_start_request = 0;
     fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
     info_manager->bind_story_opponent();
     g_battle_phase_block->load_next_story_page();

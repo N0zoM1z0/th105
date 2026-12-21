@@ -30,7 +30,7 @@ void InfoEffectObject::update_slot_28()
     case 2:
         if (sequence_time == 0) dispatch_indexed_event_member(47);
         if (advance_frame_and_dispatch()) --active; return;
-    case 10: case 11: case 12: case 13:
+    case FirstRoundIntro: case SecondRoundIntro: case FinalRoundIntro: case StoryRoundIntro:
         if (sequence_time == 0) emit_info_effect(20,position_x,position_y,1,1);
         if (sequence_time < 15) {
             scale_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(sequence_time * 6.0)) + 1.0);
@@ -39,14 +39,14 @@ void InfoEffectObject::update_slot_28()
             scale_x = static_cast<float>(scale_x - 0.001f);
             scale_y = static_cast<float>(scale_y - 0.001f);
             if (sequence_time == 90) {
-                emit_info_effect(15,position_x,position_y,1,1);
+                emit_info_effect(RoundStartCue,position_x,position_y,1,1);
                 emit_info_effect(21,position_x,position_y,1,1);
                 goto retire_before_advancing;
             }
         }
         if (advance_frame_and_dispatch()) --active; return;
-    case 15: {
-        if (sequence_time == 30) set_battle_pending(1);
+    case RoundStartCue: {
+        if (sequence_time == 30) set_round_start_request(1);
         if (scale_x <= 1.5) {
             scale_x = static_cast<float>(scale_x + 0.2f);
             scale_y = static_cast<float>(scale_y + 0.2f);

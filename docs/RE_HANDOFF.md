@@ -186,10 +186,16 @@ index and queue lock. See `build/semantic/replay-slot-cursor-*`.
 now distinguish the CSV-supplied speed/effect code from the player defeat
 latch used for spell ranking. See `build/semantic/story-round-transition-*`.
 
-Next, trace `CBattleManagerBase+0x08` from the HUD's action 15 through
-`finish_frame` and the Story and normal round-intro pipelines. Check when
-it is cleared, published and read. Use [the semantic index](SEMANTIC_INDEX.md)
-and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[The HUD round-start cue](SEMANTIC_HISTORY.md#the-round-start-request-comes-from-the-hud)
+now names the one-frame request at `CBattleManagerBase+0x08`. The live
+normal match trace follows the intro cue into active play. See
+`build/semantic/round-start-hud-*`.
+
+Next, trace the round intro's offscreen HUD effect from the selected BGM
+path through the lookup built by `initialize_shared_battle_runtime`.
+Distinguish it from the central HUD cue that actually starts the round.
+Use [the semantic index](SEMANTIC_INDEX.md) and
+[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain

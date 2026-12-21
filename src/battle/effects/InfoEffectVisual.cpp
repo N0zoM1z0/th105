@@ -23,9 +23,9 @@ void InfoEffectObject::initialize_effect_action()
     else slide_factor=1.0f;
     screen_space=1;
     switch(current_action) {
-    case 10: case 11: case 12: case 13:
+    case FirstRoundIntro: case SecondRoundIntro: case FinalRoundIntro: case StoryRoundIntro:
         scale_y=scale_x=2.0f; break;
-    case 15: case 16: case 17: case 18:
+    case RoundStartCue: case 16: case 17: case 18:
         scale_y=scale_x=0.5f; break;
     case 20: color_alpha=128; break;
     case 22: dispatch_indexed_event_member(44); break;

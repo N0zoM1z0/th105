@@ -7231,3 +7231,25 @@ restore and defeat latch with engine calls observed at their boundaries.
 Wine both reached active Story play with the same first-page queue;
 post-defeat timings were covered by the emulation cases.
 See `build/semantic/story-round-transition-*`.
+
+### The round-start request comes from the HUD
+
+`CBattleManagerBase+0x08` is a one-frame round-start request. In
+`finish_frame` (`0x0046AFB0`) the battle updates presentation, clears the
+request, then updates the HUD. Round intro actions 10–13 spawn the
+round-start cue (action 15) at tick 90. At tick 30 that cue calls
+`InfoEffectObject::set_round_start_request` (`0x006609F0`), which writes
+through the active battle manager. Both normal and Story intro pipelines
+read the request after `finish_frame` and enter phase 2 when it is set.
+It is separate from the fighters' phase-ready bytes.
+
+Eleven affected units matched 31 accepted functions. The 15,330-byte HUD
+update envelope covers both switch tables; the initializer now also
+checks its full 576-byte envelope. Its screen-space byte store between
+`cmp` and `ja` is a narrow addition to the switch verifier, with positive
+and negative cases; all 43 tests passed. Normal and Story phase-entry
+switches and EH also matched. The native link matched all 6,796 normalized
+bodies; both virtual consumers and the inlined HUD store were checked.
+Wine VS COM traces were identical: action 15 at age 30 was followed by
+phase 2 with request 1 at age 31, then request 0 at age 32. See
+`build/semantic/round-start-hud-*`.

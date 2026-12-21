@@ -4,7 +4,7 @@
 #include "battle/BattleController.hpp"
 #include "battle/BattleManagerStory.hpp"
 #include "battle/collision/Collision.hpp"
-#include "battle/info/InfoManager.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
 
 #include "ui/menu/MenuContinueEnd.hpp"
 #include <new>
@@ -31,7 +31,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
     case 1:
         reset_fighter_round_counters(fighters[0]);
         reset_fighter_round_counters(fighters[1]);
-        info_manager->publish_transition_effect(13);
+        info_manager->publish_transition_effect(InfoEffectObject::StoryRoundIntro);
         info_manager->publish_transition_effect_at(480.0f);
         break;
     case 2:

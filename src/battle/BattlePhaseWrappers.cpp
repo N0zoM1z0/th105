@@ -19,7 +19,7 @@ void CBattleManagerBase::run_fighter_physics_phase()
 void CBattleManagerBase::finish_frame()
 {
     update_presentation();
-    pending = 0;
+    round_start_request = 0;
 
     g_info_manager->update_info();
 

@@ -140,7 +140,8 @@ struct CBattleManagerBase : ::Environment {
     void run_attack_projectile_collision_phase();
 
     unsigned frame_counter;
-    int pending;
+    // Cleared before each HUD update, then set by the round-start cue.
+    int round_start_request;
     Character *fighters[2];
     unsigned char reserved_14[0x08];
     // Running intersection bounds in collision coordinates.
@@ -167,6 +168,8 @@ struct CBattleManagerBase : ::Environment {
 extern CBattleManagerBase *g_scene_renderer;
 
 typedef char BattleManagerBaseSize[sizeof(CBattleManagerBase) == 0x8c ? 1 : -1];
+typedef char BattleManagerBaseRoundStartOffset[
+    offsetof(CBattleManagerBase, round_start_request) == 0x08 ? 1 : -1];
 typedef char BattleManagerBaseCollisionOffsets[
     offsetof(CBattleManagerBase, overlap_left) == 0x1c &&
     offsetof(CBattleManagerBase, fighter_hit_candidates) == 0x2c &&

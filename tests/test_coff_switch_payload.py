@@ -138,6 +138,15 @@ class CompactSwitchTests(unittest.TestCase):
             with self.subTest(offset=at), self.assertRaises(ValueError):
                 payload.inspect(raw, raw, a, n, contract, r)
 
+    def test_hud_screen_space_store_preserves_the_bound_and_guard(self):
+        body, address, size, contract, relocations = fixture(
+            compare=bytes.fromhex('90 83f801 c6813401000001'))
+        payload.inspect(body, body, address, size, contract, relocations)
+        for at, value in [(5, b'\x82'), (6, b'\x35'), (10, b'\x00')]:
+            wrong, updated = changed(body, contract, at, value)
+            with self.subTest(at=at), self.assertRaisesRegex(ValueError, 'unsupported instruction'):
+                payload.inspect(wrong, wrong, address, size, updated, relocations)
+
     def test_scheduled_float_store_preserves_the_bound_and_guard(self):
         # Sakuya story730 keeps zero on x87 while writing its first packet field.
         body, address, size, contract, relocations = fixture(

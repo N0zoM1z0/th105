@@ -376,7 +376,12 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
                                  and store.operands[1].reg == x.X86_REG_EDI)
                                 or (dest.mem.disp == 0x18 and store.operands[1].type == x.X86_OP_IMM
                                     and store.operands[1].imm == 1)))
-        if not receiver_store and not stack_spill and not collation_spill:
+        # The HUD initializer marks its sprite screen-space before JA.
+        hud_screen_space = (store.mnemonic == 'mov' and selector == x.X86_REG_EAX
+                            and dest.mem.base == x.X86_REG_ECX and dest.mem.disp == 0x134
+                            and dest.size == 1 and store.operands[1].type == x.X86_OP_IMM
+                            and store.operands[1].imm == 1)
+        if not (receiver_store or stack_spill or collation_spill or hud_screen_space):
             raise ValueError('unsupported instruction between compact-switch bound and guard')
         scheduled.append(store)
         bound_index -= 1

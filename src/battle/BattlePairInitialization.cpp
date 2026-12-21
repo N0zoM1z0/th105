@@ -50,7 +50,7 @@ void CBattleManagerBase::initialize_fighter_pair()
     scene_result = zero;
     g_pair_state = zero;
     frame_counter = zero;
-    pending = zero;
+    round_start_request = zero;
     std::memset(
         stage_surface_heights,
         zero,

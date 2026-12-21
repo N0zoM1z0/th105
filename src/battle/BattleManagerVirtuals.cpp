@@ -102,7 +102,7 @@ int CBattleManager::run_reset_pipeline()
     resolve_fighter_body_collision();
     run_fighter_physics_phase();
     finish_frame();
-    if (pending != 0)
+    if (round_start_request != 0)
         enter_battle_phase(2);
     return 0;
 }

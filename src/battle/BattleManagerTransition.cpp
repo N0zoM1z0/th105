@@ -1,5 +1,6 @@
 #include "BattleManagerVirtuals.hpp"
 #include "battle/info/InfoManager.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
 #include "ui/menu/MenuContinueEnd.hpp"
 
 #include <new>
@@ -17,7 +18,7 @@ void CBattleManager::enter_battle_phase(int phase)
         reset_fighter_round_counters(fighters[0]);
         reset_fighter_round_counters(fighters[1]);
         g_info_manager->publish_transition_effect(
-            static_cast<signed char>(round_intro_index) + 10);
+            static_cast<signed char>(round_intro_index) + InfoEffectObject::FirstRoundIntro);
         if (round_intro_index == 0)
             g_info_manager->publish_transition_effect_at(400.0f);
         fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
