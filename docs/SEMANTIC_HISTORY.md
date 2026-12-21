@@ -7364,3 +7364,38 @@ reads per image with the shared-update and frame-application calls
 intercepted. In Wine, all 973 common frames matched, including stored
 reloads of 1 and the 60-pose cap; the replay did not activate mimic.
 See `build/semantic/youmu-pose-*`.
+
+### The card HUD highlights stock but lights only a payable hand
+
+For each side, `PlayerInfoPanel::initialize` (`0x0046FD20`) borrows five
+design objects in each row starting at IDs 120, 140, 200, and 205, plus
+ten times the side. They are the charge gauges, hidden-hand overlays,
+cost markers, and remainder markers. Each charge gauge borrows the
+same `card_gauge` value on a 0–500 scale; the gauges also position the
+hand's sprites and ready effects.
+
+`PlayerInfoPanel::update_runtime` (`0x0046FF30`) adds the held and queued
+card counts. The charge gauge is enabled at the held count only if a
+queued card remains. The marker split uses the front card's cost, with
+the Cloudy discount only above one. If the adjusted cost exceeds total
+stock, the cutoff becomes 15 so every remaining slot gets a cost marker.
+A slot outside the cost prefix can still represent a queued card, not
+just a held one.
+
+Only a positive cost covered by the held count creates glows. The first
+slot requests action 32, which sets a different sprite pivot, and the
+other slots request 33. The HUD manager owns the pooled effects; the
+panel retains pointers and requests retirement when the glows are no
+longer needed. Hiding the hand enables all overlay and cost markers and
+retires the glows without changing the charge selection.
+
+Eight affected units matched 20 functions, including the complete
+15,330-byte effect update and 576-byte action initializer envelopes.
+All 6,796 normalized native bodies matched the preceding link, and the
+normal and Story panels still call the same update and hand renderer.
+Emulation checked both sides' bindings and 24 slot/glow transitions
+with the design lookup and effect allocation intercepted. In Wine the
+1,374 common Komachi–Alice frames matched: one held card highlighted
+both required slots without lighting them, and 279 frames with two held
+cards had both effects at matching positions. See
+`build/semantic/hud-card-slots-*`.

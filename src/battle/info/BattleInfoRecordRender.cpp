@@ -31,18 +31,18 @@ void PlayerInfoPanel::render_hand(float shift)
         float x;
         if (index > 0) {
             if (side == 0)
-                x = card_fill[index]->position_x;
+                x = card_charge_gauges[index]->position_x;
             else
-                x = card_fill[index]->position_x - card_scale * first_card_width;
+                x = card_charge_gauges[index]->position_x - card_scale * first_card_width;
 
             set_sprite_scale(
                 &fighter->hand[index].card_sprite,
                 card_scale);
         } else {
             if (side == 0)
-                x = card_fill[index]->position_x;
+                x = card_charge_gauges[index]->position_x;
             else
-                x = card_fill[index]->position_x - first_card_width;
+                x = card_charge_gauges[index]->position_x - first_card_width;
 
             set_sprite_scale(
                 &fighter->hand[index].card_sprite,
@@ -50,7 +50,7 @@ void PlayerInfoPanel::render_hand(float shift)
         }
 
         fighter->hand[static_cast<unsigned>(index)].card_sprite.render(
-            x, card_fill[index]->position_y + shift);
+            x, card_charge_gauges[index]->position_y + shift);
 
         --index;
     } while (index >= 0);

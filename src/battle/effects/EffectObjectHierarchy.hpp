@@ -66,6 +66,10 @@ public:
         StoryRoundIntro = 13,
         RoundStartCue = 15
     };
+    enum CardReadyAction {
+        FirstCardReadyGlow = 32,
+        FollowingCardReadyGlow = 33
+    };
 
     InfoEffectObject() {}
     virtual void update_slot_28();

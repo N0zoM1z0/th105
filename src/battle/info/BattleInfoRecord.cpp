@@ -51,21 +51,21 @@ void PlayerInfoPanel::initialize(
     }
 
     for (int i = 0; i < 5; ++i) {
-        lower_design->bind_object_alt(&card_fill[i], i + 10 * (side + 12));
+        lower_design->bind_object_alt(&card_charge_gauges[i], i + 10 * (side + 12));
         lower_design->bind_object_alt(&hidden_hand_slots[i], i + 10 * (side + 14));
-        lower_design->bind_object_alt(&card_cost[i], i + 10 * (side + 20));
-        lower_design->bind_object_alt(&card_held[i], i + 10 * side + 205);
-        set_enabled(card_cost[i]);
-        if (ready_glow[i] != 0) {
-            ready_glow[i]->retire();
-            ready_glow[i] = 0;
+        lower_design->bind_object_alt(&card_cost_markers[i], i + 10 * (side + 20));
+        lower_design->bind_object_alt(&card_remainder_markers[i], i + 10 * side + 205);
+        set_enabled(card_cost_markers[i]);
+        if (card_ready_glows[i] != 0) {
+            card_ready_glows[i]->retire();
+            card_ready_glows[i] = 0;
         }
     }
 
     first_card_width = static_cast<float>(
-        static_cast<int>(hand_slot_texture_width(card_fill[0])));
+        static_cast<int>(hand_slot_texture_width(card_charge_gauges[0])));
     card_scale = static_cast<float>(
-        static_cast<int>(hand_slot_texture_width(card_fill[1]))) / first_card_width;
+        static_cast<int>(hand_slot_texture_width(card_charge_gauges[1]))) / first_card_width;
 }
 
 // Object IDs in data/battle/battleUpperStory.dat.

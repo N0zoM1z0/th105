@@ -135,7 +135,8 @@ void InfoEffectObject::update_slot_28()
         color_alpha = static_cast<unsigned char>(127.0 - lookup_orientation_cosine_quantized_abs(static_cast<float>(sequence_time * 12.0)) * 127.0);
         ++sequence_time;
         return;
-    case 32: case 33: if (advance_frame_and_dispatch()) --active; return;
+    case FirstCardReadyGlow: case FollowingCardReadyGlow:
+        if (advance_frame_and_dispatch()) --active; return;
     case 100:
         if (sequence_time == 0) {
             emit_info_effect(103,position_x,static_cast<float>(position_y-10.0),1,1);

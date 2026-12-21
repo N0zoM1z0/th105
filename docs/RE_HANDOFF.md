@@ -213,12 +213,18 @@ byte that reloads the phantom's remaining hits. Wine matched the history
 and staged hits; original and rebuilt delayed reads agreed in emulation.
 See `build/semantic/youmu-pose-*`.
 
-Next, trace the normal HUD card-slot highlight and ready-glow rules in
-`PlayerInfoPanel::update_runtime`. It compares adjusted cost against both
-held and queued cards, independently of the spell readiness helper.
-Follow the bound design rows and HUD actions 32/33 before naming the
-cost threshold and slot roles. Use [the semantic index](SEMANTIC_INDEX.md)
-and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[Card HUD slots](SEMANTIC_HISTORY.md#the-card-hud-highlights-stock-but-lights-only-a-payable-hand)
+now distinguish charge gauges, the cost prefix, and the slots beyond it.
+Original and rebuilt replay traces show that queued cards count for the
+markers, but actions 32/33 only light up when enough cards are held.
+See `build/semantic/hud-card-slots-*`.
+
+Next, trace the deck queue behind those markers: `SpellDeck::selection_ids`
+is copied from the loaded deck, optionally shuffled, and consumed from
+the front by the card grant path. Check which match modes choose shuffle,
+how round resets replenish the queue, and when an empty queue returns -1.
+Use [the semantic index](SEMANTIC_INDEX.md) and
+[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain

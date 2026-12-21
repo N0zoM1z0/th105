@@ -69,76 +69,77 @@ void PlayerInfoPanel::update_runtime()
     UPDATE_GAUGE_ROW(4, 1000, 800);
 #undef UPDATE_GAUGE_ROW
 
-    Character *status_fighter = fighter;
-    const int state_index = status_fighter->hand_count;
-    const int total = state_index +
-        static_cast<int>(status_fighter->spell_deck.selection_ids.size());
+    Character *panel_fighter = fighter;
+    const int held_cards = panel_fighter->hand_count;
+    const int total_cards_left = held_cards +
+        static_cast<int>(panel_fighter->spell_deck.selection_ids.size());
 
-    if (status_fighter->hide_card_hand != 0) {
-#define RESET_ACTIVE_ROW(I)                                                  \
-        hidden_hand_slots[I]->enabled = true;                                         \
-        card_cost[I]->enabled = true;                                         \
-        card_held[I]->enabled = false;                                        \
-        release_effect(ready_glow[I])
-        RESET_ACTIVE_ROW(0);
-        RESET_ACTIVE_ROW(1);
-        RESET_ACTIVE_ROW(2);
-        RESET_ACTIVE_ROW(3);
-        RESET_ACTIVE_ROW(4);
-#undef RESET_ACTIVE_ROW
+    if (panel_fighter->hide_card_hand != 0) {
+#define HIDE_HAND_SLOT(I)                                                 \
+        hidden_hand_slots[I]->enabled = true;                             \
+        card_cost_markers[I]->enabled = true;                             \
+        card_remainder_markers[I]->enabled = false;                       \
+        release_effect(card_ready_glows[I])
+        HIDE_HAND_SLOT(0);
+        HIDE_HAND_SLOT(1);
+        HIDE_HAND_SLOT(2);
+        HIDE_HAND_SLOT(3);
+        HIDE_HAND_SLOT(4);
+#undef HIDE_HAND_SLOT
         return;
     }
 
-#define UPDATE_CURRENT_ROW(I)                                                \
-    card_fill[I]->enabled = fighter->hand_count == (I) && total > (I)
-    card_fill[0]->enabled = state_index == 0 && total > 0;
-    UPDATE_CURRENT_ROW(1);
-    UPDATE_CURRENT_ROW(2);
-    UPDATE_CURRENT_ROW(3);
-    UPDATE_CURRENT_ROW(4);
-#undef UPDATE_CURRENT_ROW
+#define UPDATE_CARD_CHARGE_SLOT(I)                                        \
+    card_charge_gauges[I]->enabled = fighter->hand_count == (I) && total_cards_left > (I)
+    card_charge_gauges[0]->enabled = held_cards == 0 && total_cards_left > 0;
+    UPDATE_CARD_CHARGE_SLOT(1);
+    UPDATE_CARD_CHARGE_SLOT(2);
+    UPDATE_CARD_CHARGE_SLOT(3);
+    UPDATE_CARD_CHARGE_SLOT(4);
+#undef UPDATE_CARD_CHARGE_SLOT
 
-    int visible_count = 0;
-    const Character *const sequence_fighter = fighter;
-    if (sequence_fighter->hand_count != 0) {
+    int cost_cutoff = 0;
+    const Character *const hand_owner = fighter;
+    if (hand_owner->hand_count != 0) {
         // Indexed iterator access retains the native offset-range validation.
-        visible_count = (sequence_fighter->hand.begin() + 0)->card_cost;
-        if (fighter->weather == WEATHER_CLOUDY && visible_count > 1)
-            --visible_count;
+        cost_cutoff = (hand_owner->hand.begin() + 0)->card_cost;
+        if (fighter->weather == WEATHER_CLOUDY && cost_cutoff > 1)
+            --cost_cutoff;
     }
-    if (visible_count > total)
-        visible_count = 15;
+    // If the deck cannot cover the cost, put every remaining slot below the cutoff.
+    if (cost_cutoff > total_cards_left)
+        cost_cutoff = 15;
 
-#define UPDATE_EFFECT_ROW(I)                                                 \
-    hidden_hand_slots[I]->enabled = false;                                            \
-    card_cost[I]->enabled = visible_count > (I) && total > (I);               \
-    card_held[I]->enabled = visible_count <= (I) && total > (I);              \
-    if (visible_count <= (I))                                                \
-        release_effect(ready_glow[I])
-    UPDATE_EFFECT_ROW(0);
-    UPDATE_EFFECT_ROW(1);
-    UPDATE_EFFECT_ROW(2);
-    UPDATE_EFFECT_ROW(3);
-    UPDATE_EFFECT_ROW(4);
-#undef UPDATE_EFFECT_ROW
+#define UPDATE_CARD_COST_MARKERS(I)                                                    \
+    hidden_hand_slots[I]->enabled = false;                                             \
+    card_cost_markers[I]->enabled = cost_cutoff > (I) && total_cards_left > (I);       \
+    card_remainder_markers[I]->enabled = cost_cutoff <= (I) && total_cards_left > (I); \
+    if (cost_cutoff <= (I))                                                            \
+        release_effect(card_ready_glows[I])
+    UPDATE_CARD_COST_MARKERS(0);
+    UPDATE_CARD_COST_MARKERS(1);
+    UPDATE_CARD_COST_MARKERS(2);
+    UPDATE_CARD_COST_MARKERS(3);
+    UPDATE_CARD_COST_MARKERS(4);
+#undef UPDATE_CARD_COST_MARKERS
 
-    if (visible_count > fighter->hand_count || visible_count <= 0) {
-        release_effect(ready_glow[0]);
-        release_effect(ready_glow[1]);
-        release_effect(ready_glow[2]);
-        release_effect(ready_glow[3]);
-        release_effect(ready_glow[4]);
+    if (cost_cutoff > fighter->hand_count || cost_cutoff <= 0) {
+        release_effect(card_ready_glows[0]);
+        release_effect(card_ready_glows[1]);
+        release_effect(card_ready_glows[2]);
+        release_effect(card_ready_glows[3]);
+        release_effect(card_ready_glows[4]);
         return;
     }
 
-    for (int i = 0; i < visible_count; ++i) {
-        if (ready_glow[i] == 0) {
+    for (int i = 0; i < cost_cutoff; ++i) {
+        if (card_ready_glows[i] == 0) {
             const unsigned short effect_id = static_cast<unsigned short>(
-                (i > 0) + 32);
-            ready_glow[i] = effects->spawn_effect(
+                (i > 0) + InfoEffectObject::FirstCardReadyGlow);
+            card_ready_glows[i] = effects->spawn_effect(
                     effect_id,
-                    card_fill[i]->position_x,
-                    card_fill[i]->position_y,
+                    card_charge_gauges[i]->position_x,
+                    card_charge_gauges[i]->position_y,
                     direction,
                     1,
                     0);

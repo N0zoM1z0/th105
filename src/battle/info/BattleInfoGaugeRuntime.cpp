@@ -80,13 +80,13 @@ void PlayerInfoPanel::bind_fighter(Character *fighter)
     }
 
     for (int i = 0; i < 5; ++i) {
-        CGage *card = gauge_of(record->card_fill[i]);
+        CGage *card = gauge_of(record->card_charge_gauges[i]);
         short *card_charge = &record->fighter->card_gauge;
         release_value_source(card);
         card->value_source = new TGageValue<short *>(card_charge, 0.0f, 500.0f);
-        if (record->ready_glow[i] != 0) {
-            record->ready_glow[i]->retire();
-            record->ready_glow[i] = 0;
+        if (record->card_ready_glows[i] != 0) {
+            record->card_ready_glows[i]->retire();
+            record->card_ready_glows[i] = 0;
         }
     }
 

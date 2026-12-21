@@ -5,11 +5,11 @@ namespace th105 {
 
 PlayerInfoPanel::PlayerInfoPanel()
 {
-    ready_glow[0] = 0;
-    ready_glow[1] = 0;
-    ready_glow[2] = 0;
-    ready_glow[3] = 0;
-    ready_glow[4] = 0;
+    card_ready_glows[0] = 0;
+    card_ready_glows[1] = 0;
+    card_ready_glows[2] = 0;
+    card_ready_glows[3] = 0;
+    card_ready_glows[4] = 0;
 }
 
 static __forceinline void release_effect(InfoEffectObject *&effect)
@@ -22,11 +22,11 @@ static __forceinline void release_effect(InfoEffectObject *&effect)
 
 PlayerInfoPanel::~PlayerInfoPanel()
 {
-    release_effect(ready_glow[0]);
-    release_effect(ready_glow[1]);
-    release_effect(ready_glow[2]);
-    release_effect(ready_glow[3]);
-    release_effect(ready_glow[4]);
+    release_effect(card_ready_glows[0]);
+    release_effect(card_ready_glows[1]);
+    release_effect(card_ready_glows[2]);
+    release_effect(card_ready_glows[3]);
+    release_effect(card_ready_glows[4]);
 }
 
 } // namespace th105

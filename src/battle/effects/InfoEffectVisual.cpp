@@ -29,7 +29,7 @@ void InfoEffectObject::initialize_effect_action()
         scale_y=scale_x=0.5f; break;
     case 20: color_alpha=128; break;
     case 22: dispatch_indexed_event_member(44); break;
-    case 32: center_x=20.0f; center_y=-33.0f; break;
+    case FirstCardReadyGlow: center_x=20.0f; center_y=-33.0f; break;
     case 100: case 110: case 120: case 130: case 140: case 150: case 160: case 170: case 180: case 190: case 200: case 210: case 220: case 230: case 240: case 250: case 260:
         color_alpha=0; fade_timer=0.0f; break;
     case 101: case 111: case 121: case 131: case 141: case 151: case 161: case 171: case 181: case 191: case 201: case 211: case 221: case 231: case 241: case 251: case 261:
