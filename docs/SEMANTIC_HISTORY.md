@@ -6279,3 +6279,21 @@ normalization. The original and rebuilt Wine runs of Komachi vs.
 Alice each logged 6,121 frames, with all 318,292 compared values
 equal. The replay included Komachi's spell action 605. See
 `build/semantic/spell-overlay-*`.
+
+### Loaded sound handles are separate from prepared wave buffers
+
+The wave service's +0x64 table owns the buffers allocated by
+`load_wave`. Handle gain, dispatch, and release all look up that
+table. The dispatch receiver at `0x00401D50` is the wave service,
+not a separate volume service. It stops a playing buffer if needed,
+rewinds it, and starts a non-looping play.
+
+The arrays at +0xC8 and +0x248 are instead prepared from silence
+when the service starts. Master gain updates both arrays, and
+shutdown releases their DirectSound interfaces. The DWORDs at
++0x448/+0x44C are observed being cleared at init; no confirmed
+reader makes them playback cursors.
+
+Eight focused units matched 15 functions, including the linked
+global lifetime and both handle-management paths. See
+`build/semantic/wave-service-storage-*`.

@@ -86,8 +86,13 @@ now name the resource deque, signed index, and timer. The scoped native
 link also covers the stage/overlay changes. The original and rebuilt
 spell replay traces are in `build/semantic/spell-overlay-smoke/`.
 
-Next, trace the reusable voice entries in `src/audio/WaveHandlePool.cpp`
-from acquisition and playback through reset and release. Use
+[Wave playback storage](SEMANTIC_HISTORY.md#loaded-sound-handles-are-separate-from-prepared-wave-buffers)
+now distinguishes loaded handles from the two preallocated buffer arrays.
+The focused receipts are in `build/semantic/wave-service-storage-*`.
+
+Next, trace the scene BGM fade and volume wrappers in
+`src/audio/BgmTransition.cpp` into the stream timer consumers; check
+the second integer to `fade_bgm` before naming it. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

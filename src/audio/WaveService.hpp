@@ -20,10 +20,12 @@ typedef char WaveLoadResultSize[sizeof(WaveLoadResult) == 4 ? 1 : -1];
 
 struct WaveServiceLifetime {
     CHandleManager<CWaveBuffer *> wave_handles;
-    CHandleManager<CDSBuffer *> sound_handles;
-    CDSBuffer buffers[32];
-    CDS3DBuffer spatial_buffers[32];
-    unsigned next_448, next_44c;
+    CHandleManager<CDSBuffer *> loaded_sound_handles;
+    CDSBuffer preallocated_buffers[32];
+    CDS3DBuffer preallocated_spatial_buffers[32];
+    // Known only from the stores in silent-buffer initialization.
+    unsigned unknown_448;
+    unsigned unknown_44c;
     float master_gain;
     float default_buffer_gain;
 
@@ -41,10 +43,12 @@ struct WaveServiceLifetime {
 extern WaveServiceLifetime g_wave_service_lifetime;
 
 typedef char WaveServiceExtent[sizeof(WaveServiceLifetime) == 0x458 ? 1 : -1];
-typedef char WaveServiceHandlesOffset[offsetof(WaveServiceLifetime, sound_handles) == 0x64 ? 1 : -1];
-typedef char WaveServiceBuffersOffset[offsetof(WaveServiceLifetime, buffers) == 0xc8 ? 1 : -1];
-typedef char WaveServiceSpatialOffset[offsetof(WaveServiceLifetime, spatial_buffers) == 0x248 ? 1 : -1];
-typedef char WaveServiceCountersOffset[offsetof(WaveServiceLifetime, next_448) == 0x448 ? 1 : -1];
+typedef char WaveServiceHandlesOffset[offsetof(WaveServiceLifetime, loaded_sound_handles) == 0x64 ? 1 : -1];
+typedef char WaveServiceBuffersOffset[offsetof(WaveServiceLifetime, preallocated_buffers) == 0xc8 ? 1 : -1];
+typedef char WaveServiceSpatialOffset[offsetof(WaveServiceLifetime, preallocated_spatial_buffers) == 0x248 ? 1 : -1];
+typedef char WaveServiceUnknownOffsets[
+    offsetof(WaveServiceLifetime, unknown_448) == 0x448 &&
+    offsetof(WaveServiceLifetime, unknown_44c) == 0x44c ? 1 : -1];
 typedef char WaveServiceGainOffsets[
     offsetof(WaveServiceLifetime, master_gain) == 0x450 &&
     offsetof(WaveServiceLifetime, default_buffer_gain) == 0x454 ? 1 : -1];

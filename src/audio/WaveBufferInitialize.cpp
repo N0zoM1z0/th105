@@ -15,8 +15,8 @@ bool WaveServiceLifetime::initialize()
     format.channels=1;
     format.block_align=2;
     format.average_bytes_per_second=88200;
-    CDS3DBuffer *spatial=spatial_buffers;
-    CDSBuffer *buffer=buffers;
+    CDS3DBuffer *spatial=preallocated_spatial_buffers;
+    CDSBuffer *buffer=preallocated_buffers;
     unsigned remaining=32;
     do {
         buffer->load_raw(silence,sizeof(silence),&format);
@@ -25,8 +25,8 @@ bool WaveServiceLifetime::initialize()
         ++spatial;
     } while(--remaining);
     master_gain=default_buffer_gain=1.0f;
-    next_448=0;
-    next_44c=0;
+    unknown_448=0;
+    unknown_44c=0;
     return true;
 }
 } // namespace th105
