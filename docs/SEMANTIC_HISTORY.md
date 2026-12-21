@@ -5653,3 +5653,25 @@ the orbiting doll count at +0x7A4.
 The input policy, CPU policy, both action-entry methods, both full update
 envelopes, and the shared round initializers matched in seven focused
 units. See `build/semantic/alice-placed-*`.
+
+### Marisa's orbiters have a lifetime, an attack window, and a shared angle
+
+Marisa's action 615 starts a 600-tick lifetime at +0x7A6 and spawns six
+instances of object 865 on `0x004A3710`'s summon path. The input policy
+substitutes orbiter commands for the ordinary moves while that lifetime is
+positive. The object update (`0x004BBE00`) disperses the orbiters when it
+expires or a fighter is defeated.
+
+The attack window at +0x7A8 is separate. Actions 420–422 set 40 ticks and
+arm a shot request; every fifth tick while armed, the fighter publishes an
+orbiter index in the command word at +0x7A4. The selected object fires and
+returns the command to the armed state. Actions 430–432 set 60 ticks and
+request beams from the orbiters instead. The object uses the fighter's
+angle at +0x7AC when positioning itself and its beam. +0x7B0 is the step
+subtracted from that angle, adjusted by mode. Keep the observed shot-mode
+comparison with 3 even though it stores 12.
+
+Six affected units matched 19 functions, including the full 67,936-byte
+fighter and 49,744-byte object envelopes. The fighter's separate
+dispatcher diagnostic pairs all 125 owners. See
+`build/semantic/marisa-orbit-*`.

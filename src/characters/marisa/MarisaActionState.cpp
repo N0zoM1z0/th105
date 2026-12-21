@@ -192,69 +192,69 @@ namespace th105 {
     void Marisa::update_slot_28() {
         default_center_x=0;
         default_center_y=106;
-        if(word_7a6>0){
-            if((current_action>=600 && current_action!=615) || (current_action==615 && !frame_index)){
-                word_7a6=0;
-                word_7a8=0;
-                word_7a4=0;
-                value_7ac=0.0f;
-                value_7b0=0.0f;
+        if(orbit_lifetime_ticks>0){
+            if((current_action>=600 && current_action!=SUMMON_ORBITERS) || (current_action==SUMMON_ORBITERS && !frame_index)){
+                orbit_lifetime_ticks=0;
+                orbit_attack_ticks=0;
+                orbit_command=ORBIT_IDLE;
+                orbit_angle=0.0f;
+                orbit_angular_step=0.0f;
             }
-            --word_7a6;
-            --word_7a8;
+            --orbit_lifetime_ticks;
+            --orbit_attack_ticks;
             if(attack_state.health<=0 || peer()->attack_state.health<=0){
-                word_7a6=0;
-                word_7a8=0;
-                word_7a4=0;
+                orbit_lifetime_ticks=0;
+                orbit_attack_ticks=0;
+                orbit_command=ORBIT_IDLE;
             }
             if(current_action>=50 && current_action<=149){
-                word_7a8=0;
-                word_7a4=0;
+                orbit_attack_ticks=0;
+                orbit_command=ORBIT_IDLE;
             }
-            if(word_7a8<=0){
-                word_7a8=0;
-                word_7a4=0;
+            if(orbit_attack_ticks<=0){
+                orbit_attack_ticks=0;
+                orbit_command=ORBIT_IDLE;
             }
-            if(!word_7a4){
-                if(value_7b0>3.0f){
-                    value_7b0=static_cast<float>(value_7b0-static_cast<double>(0.1f));
-                    if(value_7b0<3.0f)value_7b0=3.0f;
+            if(!orbit_command){
+                if(orbit_angular_step>3.0f){
+                    orbit_angular_step=static_cast<float>(orbit_angular_step-static_cast<double>(0.1f));
+                    if(orbit_angular_step<3.0f)orbit_angular_step=3.0f;
                 }
-                if(value_7b0<3.0f){
-                    value_7b0=static_cast<float>(value_7b0+static_cast<double>(0.1f));
-                    if(value_7b0>3.0f)value_7b0=3.0f;
+                if(orbit_angular_step<3.0f){
+                    orbit_angular_step=static_cast<float>(orbit_angular_step+static_cast<double>(0.1f));
+                    if(orbit_angular_step>3.0f)orbit_angular_step=3.0f;
                 }
             }
-            if(word_7a4>=1 && word_7a4<=7){
+            if(orbit_command >= PICK_ORBITER_TO_FIRE && orbit_command <= FIRE_ORBITER_LAST){
                 // Native 4A38CD/38FF compares the adjusted value with 3, then stores 12.
-                if(value_7b0>12.0f){
-                    value_7b0=static_cast<float>(value_7b0-static_cast<double>(0.1f));
-                    if(value_7b0<3.0f)value_7b0=12.0f;
+                if(orbit_angular_step>12.0f){
+                    orbit_angular_step=static_cast<float>(orbit_angular_step-static_cast<double>(0.1f));
+                    if(orbit_angular_step<3.0f)orbit_angular_step=12.0f;
                 }
-                if(value_7b0<12.0f){
-                    value_7b0=static_cast<float>(value_7b0+static_cast<double>(0.1f));
-                    if(value_7b0>3.0f)value_7b0=12.0f;
+                if(orbit_angular_step<12.0f){
+                    orbit_angular_step=static_cast<float>(orbit_angular_step+static_cast<double>(0.1f));
+                    if(orbit_angular_step>3.0f)orbit_angular_step=12.0f;
                 }
-                if(word_7a8%5==0 && word_7a4==1 && word_7a8>0)word_7a4=static_cast<short>(static_cast<unsigned>(selector_random_roll(4))+2);
+                if(orbit_attack_ticks%5==0 && orbit_command==PICK_ORBITER_TO_FIRE && orbit_attack_ticks>0)orbit_command=static_cast<short>(static_cast<unsigned>(selector_random_roll(4))+FIRE_ORBITER_FIRST);
             }
-            if(word_7a4==8){
-                if(value_7b0>0.5f){
-                    value_7b0=static_cast<float>(value_7b0-static_cast<double>(0.1f));
-                    if(value_7b0<0.5f)value_7b0=0.5f;
+            if(orbit_command==FIRE_ORBITER_BEAMS){
+                if(orbit_angular_step>0.5f){
+                    orbit_angular_step=static_cast<float>(orbit_angular_step-static_cast<double>(0.1f));
+                    if(orbit_angular_step<0.5f)orbit_angular_step=0.5f;
                 }
-                if(value_7b0<0.5f){
-                    value_7b0=static_cast<float>(value_7b0+static_cast<double>(0.1f));
-                    if(value_7b0>0.5f)value_7b0=0.5f;
+                if(orbit_angular_step<0.5f){
+                    orbit_angular_step=static_cast<float>(orbit_angular_step+static_cast<double>(0.1f));
+                    if(orbit_angular_step>0.5f)orbit_angular_step=0.5f;
                 }
             }
-            value_7ac-=value_7b0;
+            orbit_angle-=orbit_angular_step;
         }
         else{
-            word_7a6=0;
-            word_7a8=0;
-            word_7a4=0;
-            value_7ac=0.0f;
-            value_7b0=0.0f;
+            orbit_lifetime_ticks=0;
+            orbit_attack_ticks=0;
+            orbit_command=ORBIT_IDLE;
+            orbit_angle=0.0f;
+            orbit_angular_step=0.0f;
         }
         if(current_action==720){
             if(sequence_index==1){
@@ -1639,8 +1639,8 @@ namespace th105 {
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 attack_state.collision_result=1;
-                word_7a8=40;
-                word_7a4=1;
+                orbit_attack_ticks=40;
+                orbit_command=PICK_ORBITER_TO_FIRE;
                 work_short_0=1;
                 consume_spirit(200,60);
             }
@@ -1650,8 +1650,8 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(2);
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 attack_state.collision_result=1;
-                word_7a8=40;
-                word_7a4=1;
+                orbit_attack_ticks=40;
+                orbit_command=PICK_ORBITER_TO_FIRE;
                 work_short_0=1;
                 consume_spirit(200,60);
             }
@@ -1676,8 +1676,8 @@ namespace th105 {
                 velocity_x=-6.0f;
                 velocity_y=6.0f;
                 acceleration_y=0.5f;
-                word_7a8=40;
-                word_7a4=1;
+                orbit_attack_ticks=40;
+                orbit_command=PICK_ORBITER_TO_FIRE;
                 work_short_0=1;
                 consume_spirit(200,60);
             }
@@ -1688,8 +1688,8 @@ namespace th105 {
             if(sequence_index<2 && !input_c)work_flag_0=0;
             if(sequence_index==2 && frame_index==2 && !frame_timer){
                 consume_spirit(200,120);
-                word_7a8=60;
-                word_7a4=8;
+                orbit_attack_ticks=60;
+                orbit_command=FIRE_ORBITER_BEAMS;
                 attack_state.collision_result=1;
                 charge_card_gauge(50);
             }
@@ -1701,8 +1701,8 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(2);
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 attack_state.collision_result=1;
-                word_7a8=60;
-                word_7a4=8;
+                orbit_attack_ticks=60;
+                orbit_command=FIRE_ORBITER_BEAMS;
                 work_short_0=1;
                 consume_spirit(200,120);
             }
@@ -1721,8 +1721,8 @@ namespace th105 {
             if(sequence_index==2 && frame_index==2 && !frame_timer){
                 consume_spirit(200,120);
                 attack_state.collision_result=1;
-                word_7a8=60;
-                word_7a4=8;
+                orbit_attack_ticks=60;
+                orbit_command=FIRE_ORBITER_BEAMS;
                 charge_card_gauge(50);
             }
             if(advance_frame_and_dispatch())set_action(0);
@@ -3405,22 +3405,22 @@ namespace th105 {
                 }
             }
             return;
-        case 615:
+        case SUMMON_ORBITERS:
             resolve_stage_surface_landing_transition();
             publish_texture_state(5,2);
             if(advance_frame_and_dispatch())set_action(0);
             {
                 if(!sequence_index && !frame_timer && frame_index==7){
                     dispatch_character_wave_handle(24);
-                    word_7a6=600;
-                    word_7a4=0;
+                    orbit_lifetime_ticks=600;
+                    orbit_command=ORBIT_IDLE;
                     float p[3];
                     float n=0.0f;
                     do{
                         p[0]=static_cast<float>(90.0*n);
                         p[1]=0.0f;
                         p[2]=static_cast<float>(n+0.0);
-                        spawn_owned_object_via_manager(865,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);
+                        spawn_owned_object_via_manager(ORBITER_OBJECT,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);
                         n=static_cast<float>(n+1.0);
                     }
                     while(n<4.0f);

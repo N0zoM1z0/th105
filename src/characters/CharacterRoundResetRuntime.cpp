@@ -22,11 +22,11 @@ void Reimu::initialize_battle_state()
 
 void Marisa::initialize_battle_state()
 {
-    value_7ac = 0.0f;
-    word_7a4 = 0;
-    value_7b0 = 0.0f;
-    word_7a6 = 0;
-    word_7a8 = 0;
+    orbit_angle = 0.0f;
+    orbit_command = ORBIT_IDLE;
+    orbit_angular_step = 0.0f;
+    orbit_lifetime_ticks = 0;
+    orbit_attack_ticks = 0;
     stage_projection_y_offset = -6.0f;
     CharacterEx::initialize_battle_state();
 }

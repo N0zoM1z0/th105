@@ -25631,7 +25631,7 @@ notes = "Canonical exact JP1.06a Marisa action root 0x004A3710: 66695 callable /
 
 [[units.exact-first-marisa-action-state.functions]]
 address = "0x004A3710"
-symbol_base = "Marisa_update_slot_28"
+symbol_base = "?update_slot_28@Marisa@@UAEXXZ"
 rel32_targets = [
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",

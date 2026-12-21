@@ -47,8 +47,13 @@ flags separately from orbiting dolls. See
 [the placed-doll evidence](SEMANTIC_HISTORY.md#alices-placed-dolls-register-positions-for-a-chain-projectile)
 and `build/semantic/alice-placed-*`.
 
-Next, trace the two Marisa skill counters at +0x7A4 and +0x7A6 from reset
-through the action roots and any object readers. Use
+Marisa's orbiters now name their summon lifetime, attack window, command
+word and shared travel angle. See
+[the orbiter evidence](SEMANTIC_HISTORY.md#marisas-orbiters-have-a-lifetime-an-attack-window-and-a-shared-angle)
+and `build/semantic/marisa-orbit-*`.
+
+Next, trace Youmu's saved position and short timers at +0x7E4–+0x7FC
+across her fighter and object updates. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols.
 The [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

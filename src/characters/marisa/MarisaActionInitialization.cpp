@@ -193,8 +193,8 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        word_7a8 = 0;
-        word_7a4 = 0;
+        orbit_attack_ticks = 0;
+        orbit_command = ORBIT_IDLE;
         return;
 
     case 422:
@@ -204,8 +204,8 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        word_7a8 = 0;
-        word_7a4 = 0;
+        orbit_attack_ticks = 0;
+        orbit_command = ORBIT_IDLE;
         velocity_y *= 0.2f;
         return;
 
@@ -217,8 +217,8 @@ void Marisa::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        word_7a8 = 0;
-        word_7a4 = 0;
+        orbit_attack_ticks = 0;
+        orbit_command = ORBIT_IDLE;
         return;
 
     case 432:
@@ -229,8 +229,8 @@ void Marisa::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        word_7a8 = 0;
-        word_7a4 = 0;
+        orbit_attack_ticks = 0;
+        orbit_command = ORBIT_IDLE;
         velocity_y *= 0.2f;
         return;
 
@@ -488,7 +488,7 @@ void Marisa::finalize_action()
         return;
 
     case 612:
-    case 615:
+    case SUMMON_ORBITERS:
         attack_state.collision_result = 1;
         zero_velocity_acceleration();
         work_short_4 = 0;

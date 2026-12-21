@@ -22,7 +22,7 @@ namespace th105 {
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
 #define DISPATCH(key, flag) { B(flag) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; set_action(key); rotation_z = 0.0f; return; }
-#define ACTION_MODE(key, extra) { set_action(key); if (word_7a6 > 0) set_action(extra); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
+#define ACTION_MODE(key, extra) { set_action(key); if (orbit_lifetime_ticks > 0) set_action(extra); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
 
@@ -80,7 +80,7 @@ void Marisa::dispatch_input()
                     case 212: set_action_and_finalize_command(612, window); return;
                     case 213: set_action_and_finalize_command(613, window); return;
                     case 214: set_action_and_finalize_command(614, window); return;
-                    case 215: set_action_and_finalize_command(615, window); return;
+                    case 215: set_action_and_finalize_command(SUMMON_ORBITERS, window); return;
                     case 216: set_action_and_finalize_command(616, window); return;
                     case 217: set_action_and_finalize_command(617, window); return;
                     case 218: set_action_and_finalize_command(618, window); return;
@@ -223,13 +223,13 @@ void Marisa::dispatch_input()
             if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD) ACTION(418);
             if (!PERMITTED) return;
             if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) {
-                if (word_7a6 > 0) set_action(431);
+                if (orbit_lifetime_ticks > 0) set_action(431);
                 else set_action(412);
                 reinterpret_cast<Character *>(this)->reset_input_snapshot();
                 return;
             }
             if (UP && spirit >= 200 && window <= lookup_command_gate_value(412)) {
-                if (word_7a6 > 0) set_action(431);
+                if (orbit_lifetime_ticks > 0) set_action(431);
                 else set_action(412);
                 reinterpret_cast<Character *>(this)->reset_input_snapshot();
                 return;
@@ -237,32 +237,32 @@ void Marisa::dispatch_input()
             if (input_vertical == 0 && FORWARD) {
                 if (spirit < 200) return;
                 if (window <= lookup_command_gate_value(411)) {
-                    if (word_7a6 > 0) ACTION(430);
+                    if (orbit_lifetime_ticks > 0) ACTION(430);
                     ACTION(411);
                 }
             }
             if (spirit >= 200 && window <= lookup_command_gate_value(410) && PERMITTED) {
-                if (word_7a6 > 0) ACTION(430);
+                if (orbit_lifetime_ticks > 0) ACTION(430);
                 ACTION(410);
             }
         } else {
             if (PERMITTED) {
                 if (input_vertical <= 0) {
                     if (FORWARD && spirit >= 200 && window <= lookup_command_gate_value(415)) {
-                        if (word_7a6 > 0) ACTION(432);
+                        if (orbit_lifetime_ticks > 0) ACTION(432);
                         ACTION(415);
                     }
                     if (input_vertical <= 0) goto fallback414;
                 }
                 if (spirit < 200) return;
                 if (window <= lookup_command_gate_value(416)) {
-                    if (word_7a6 > 0) ACTION(432);
+                    if (orbit_lifetime_ticks > 0) ACTION(432);
                     ACTION(416);
                 }
             }
             fallback414:
             if (spirit >= 200 && window <= lookup_command_gate_value(414) && PERMITTED) {
-                if (word_7a6 > 0) ACTION(432);
+                if (orbit_lifetime_ticks > 0) ACTION(432);
                 ACTION(414);
             }
         }

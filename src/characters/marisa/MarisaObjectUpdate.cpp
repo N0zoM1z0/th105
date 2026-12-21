@@ -1922,42 +1922,42 @@ case 863: {
     return;
 
 }
-case 865: {
+case Marisa::ORBITER_OBJECT: {
 
     switch(sequence_index) {
     case 0:case 1:case 2:case 3:case 4:case 5: {
-        if(owner_character->word_7a4==0) {work_short_0=0;work_short_1=0;work_short_2=0;}
+        if(owner_character->orbit_command==Marisa::ORBIT_IDLE) {work_short_0=0;work_short_1=0;work_short_2=0;}
 
-        if(owner_character->attack_state.health<=0 || attack_state.opponent->attack_state.health<=0 || owner_character->word_7a6<=0) {
+        if(owner_character->attack_state.health<=0 || attack_state.opponent->attack_state.health<=0 || owner_character->orbit_lifetime_ticks<=0) {
             float packet[3]={0.0f,0.0f,6.0f};
-            spawn_unparented_related_object(865,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
+            spawn_unparented_related_object(Marisa::ORBITER_OBJECT,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
             packet[2]=7.0f;
-            spawn_unparented_related_object(865,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);RETIRE();
+            spawn_unparented_related_object(Marisa::ORBITER_OBJECT,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);RETIRE();
         }
-        if(owner_character->word_7a4==sequence_index+2) {
-            owner_character->word_7a4=1;WAVE(0);
+        if(owner_character->orbit_command == sequence_index + Marisa::FIRE_ORBITER_FIRST) {
+            owner_character->orbit_command=Marisa::PICK_ORBITER_TO_FIRE;WAVE(0);
 
             float packet[3];
             packet[0]=-atan2_degrees(attack_state.opponent->position_y-owner_character->position_y,static_cast<float>((attack_state.opponent->position_x-owner_character->position_x)*static_cast<double>(owner_character->facing)));
             if(packet[0]>30.0) packet[0]=30.0f;if(packet[0]<-30.0) packet[0]=-30.0f;
             packet[1]=15.0f;packet[2]=8.0f;
-            spawn_unparented_related_object(865,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
+            spawn_unparented_related_object(Marisa::ORBITER_OBJECT,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
             packet[2]=9.0f;
-            spawn_unparented_related_object(865,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
+            spawn_unparented_related_object(Marisa::ORBITER_OBJECT,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
             packet[2]=10.0f;
-            spawn_unparented_related_object(865,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
+            spawn_unparented_related_object(Marisa::ORBITER_OBJECT,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
         }
-        if(owner_character->word_7a4==8 && work_short_0==0) {
+        if(owner_character->orbit_command==Marisa::FIRE_ORBITER_BEAMS && work_short_0==0) {
             work_short_0=1;if(sequence_index==0) WAVE(4);
             float packet[3]={0.0f,0.0f,19.0f};
-            spawn_parented_related_object(865,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
+            spawn_parented_related_object(Marisa::ORBITER_OBJECT,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
             packet[2]=21.0f;
-            spawn_parented_related_object(865,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
+            spawn_parented_related_object(Marisa::ORBITER_OBJECT,position_x,position_y,static_cast<unsigned char>(owner_character->facing),1,reinterpret_cast<const unsigned *>(packet),3);
         }
         spawn_params[1]+=5.0;if(spawn_params[1]>120.0) spawn_params[1]=120.0f;
-        double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[0]-owner_character->value_7ac);
+        double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[0]-owner_character->orbit_angle);
         position_x=static_cast<float>(cosine*spawn_params[1]*facing+owner_character->position_x);
-        position_y=static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]-owner_character->value_7ac)*spawn_params[1]+(owner_character->position_y+100.0));
+        position_y=static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]-owner_character->orbit_angle)*spawn_params[1]+(owner_character->position_y+100.0));
         break;
     }
     case 7:case 10:
@@ -1967,8 +1967,8 @@ case 865: {
         advance_state_six_counter_conditional(5);if(emit_repeated_effects_for_owner_state(0,0,3)) RETIRE();
         if(attack_state.remaining_hits<=0) {
             float packet[3]={0.0f,0.0f,9.0f};
-            spawn_unparented_related_object(865,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(packet),3);packet[2]=10.0f;
-            spawn_unparented_related_object(865,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(packet),3);RETIRE();
+            spawn_unparented_related_object(Marisa::ORBITER_OBJECT,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(packet),3);packet[2]=10.0f;
+            spawn_unparented_related_object(Marisa::ORBITER_OBJECT,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(packet),3);RETIRE();
         }
         spawn_params[1]+=0.1f;set_velocity_polar(spawn_params[0],spawn_params[1]);MOVE();
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();break;
@@ -1979,10 +1979,10 @@ case 865: {
     case 19:case 20:
         if(parent_object) {
             position_x=static_cast<float>(50*facing+parent_object->position_x);position_y=parent_object->position_y;
-            rotation_z=static_cast<float>(lookup_orientation_sine_quantized_abs(-parent_object->spawn_params[0]-owner_character->value_7ac)*(-4.0));
+            rotation_z=static_cast<float>(lookup_orientation_sine_quantized_abs(-parent_object->spawn_params[0]-owner_character->orbit_angle)*(-4.0));
         } else {work_short_0=1;attack_state.remaining_hits=0;}
         if(work_short_0==0) {
-            if(owner_character->word_7a8<=0) {work_short_0=1;attack_state.remaining_hits=0;return;}
+            if(owner_character->orbit_attack_ticks<=0) {work_short_0=1;attack_state.remaining_hits=0;return;}
             scale_y+=0.1f;if(scale_y>1.0f) scale_y=1.0f;advance_state_six_counter_conditional(0);
             if(attack_state.collision_result!=0 && ++work_short_1>=5) {work_short_1=0;attack_state.remaining_hits=1;attack_state.collision_result=0;}
         } else {
@@ -1996,7 +1996,7 @@ case 865: {
             scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(static_cast<double>(sequence_time)*3.0))*0.2f+1.0);
             scale_y=scale_x;
             if(color_alpha<=245) color_alpha+=10;else color_alpha=255;
-            if(owner_character->word_7a8<=0) {work_short_0=1;attack_state.remaining_hits=0;return;}
+            if(owner_character->orbit_attack_ticks<=0) {work_short_0=1;attack_state.remaining_hits=0;return;}
         } else {
             scale_y*=0.98f;if(color_alpha>10) {color_alpha-=10;color_red-=10;color_green-=10;} else RETIRE();
         }

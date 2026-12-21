@@ -513,7 +513,7 @@ void MarisaObject::finalize_action() {
         }
         return;
     }
-    case 865:
+    case Marisa::ORBITER_OBJECT:
         SELECT();
         if (sequence_index == 8) {
             double const heading = spawn_params[0];
@@ -524,7 +524,7 @@ void MarisaObject::finalize_action() {
             scale_x = 2;
             attack_state.remaining_hits = 1;
             if (parent_object)
-                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-parent_object->spawn_params[0] - owner_character->value_7ac)) * -4.0);
+                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-parent_object->spawn_params[0] - owner_character->orbit_angle)) * -4.0);
             scale_y = 0.1f;
         }
         return;

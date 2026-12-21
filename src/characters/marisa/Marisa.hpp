@@ -1,6 +1,7 @@
 #pragma once
 
 #include "characters/CharacterEx.hpp"
+#include <stddef.h>
 
 // The Marisa fighter (RTTI .?AVMarisa@@); its own state follows CharacterEx at +0x7A4.
 class Marisa : public th105::CharacterEx {
@@ -14,12 +15,21 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    short word_7a4;
-    short word_7a6;
-    short word_7a8;
+    enum OrbitalCommand {
+        ORBIT_IDLE = 0,
+        PICK_ORBITER_TO_FIRE = 1,
+        FIRE_ORBITER_FIRST = 2,
+        FIRE_ORBITER_LAST = 7,
+        FIRE_ORBITER_BEAMS = 8
+    };
+    enum { SUMMON_ORBITERS = 615, ORBITER_OBJECT = 865 };
+
+    short orbit_command;
+    short orbit_lifetime_ticks;
+    short orbit_attack_ticks;
     unsigned char unknown_7aa[2];
-    float value_7ac;
-    float value_7b0;
+    float orbit_angle;
+    float orbit_angular_step;
     __forceinline void aim_short(short low,short high);
     __forceinline void aimed900(int xoff,double height);
     __forceinline void dash_dust(bool reverse);
@@ -37,4 +47,10 @@ public:
     __forceinline void spell_flash(int xoff,double height,int window);
 };
 
+typedef char MarisaOrbiterLayout[
+    offsetof(Marisa, orbit_command) == 0x7a4 &&
+    offsetof(Marisa, orbit_lifetime_ticks) == 0x7a6 &&
+    offsetof(Marisa, orbit_attack_ticks) == 0x7a8 &&
+    offsetof(Marisa, orbit_angle) == 0x7ac &&
+    offsetof(Marisa, orbit_angular_step) == 0x7b0 ? 1 : -1];
 typedef char MarisaAllocationSize[sizeof(Marisa) == 0x7b4 ? 1 : -1];
