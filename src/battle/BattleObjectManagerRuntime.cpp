@@ -1,4 +1,5 @@
 #include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/WeatherIds.hpp"
 #include "battle/effects/EventEffectState.hpp"
 #include "battle/effects/EventEffectStateData.hpp"
 
@@ -88,8 +89,8 @@ void BattleObjectManager::render_worker_loop()
         WaitForSingleObject(event_a, INFINITE);
         while (!render_requests.empty()) {
             dispatch_request(
-                render_requests.front().kind_00,
-                render_requests.front().value_04);
+                render_requests.front().background_id,
+                render_requests.front().fade_in_delta);
             render_requests.pop_front();
         }
     }
@@ -130,7 +131,7 @@ void BattleObjectManager::update_background_runtime()
         else
             effect_level = static_cast<unsigned char>(level);
         effect_level_delta = 0;
-        update_weather_emission(16);
+        update_weather_emission(WEATHER_NONE);
     } else {
         if (effect_level < 245)
             effect_level += 10;
@@ -144,46 +145,46 @@ void BattleObjectManager::update_background_runtime()
     drift_e4 += 0.005f;
     drift_ec += 0.005f;
 
-    if (background_x < g_event_effect_state->runtime_x) {
-        const double next = background_x + 0.01f;
-        background_x = static_cast<float>(
-            next < g_event_effect_state->runtime_x
+    if (background_red_adjustment < g_event_effect_state->target_background_red) {
+        const double next = background_red_adjustment + 0.01f;
+        background_red_adjustment = static_cast<float>(
+            next < g_event_effect_state->target_background_red
                 ? next
-                : g_event_effect_state->runtime_x);
-    } else if (background_x > g_event_effect_state->runtime_x) {
-        const double next = background_x - 0.01f;
-        background_x = static_cast<float>(
-            next > g_event_effect_state->runtime_x
+                : g_event_effect_state->target_background_red);
+    } else if (background_red_adjustment > g_event_effect_state->target_background_red) {
+        const double next = background_red_adjustment - 0.01f;
+        background_red_adjustment = static_cast<float>(
+            next > g_event_effect_state->target_background_red
                 ? next
-                : g_event_effect_state->runtime_x);
+                : g_event_effect_state->target_background_red);
     }
 
-    if (background_y < g_event_effect_state->runtime_y) {
-        const double next = background_y + 0.01f;
-        background_y = static_cast<float>(
-            next < g_event_effect_state->runtime_y
+    if (background_green_adjustment < g_event_effect_state->target_background_green) {
+        const double next = background_green_adjustment + 0.01f;
+        background_green_adjustment = static_cast<float>(
+            next < g_event_effect_state->target_background_green
                 ? next
-                : g_event_effect_state->runtime_y);
-    } else if (background_y > g_event_effect_state->runtime_y) {
-        const double next = background_y - 0.01f;
-        background_y = static_cast<float>(
-            next > g_event_effect_state->runtime_y
+                : g_event_effect_state->target_background_green);
+    } else if (background_green_adjustment > g_event_effect_state->target_background_green) {
+        const double next = background_green_adjustment - 0.01f;
+        background_green_adjustment = static_cast<float>(
+            next > g_event_effect_state->target_background_green
                 ? next
-                : g_event_effect_state->runtime_y);
+                : g_event_effect_state->target_background_green);
     }
 
-    if (background_z < g_event_effect_state->runtime_z) {
-        const double next = background_z + 0.01f;
-        background_z = static_cast<float>(
-            next < g_event_effect_state->runtime_z
+    if (background_blue_adjustment < g_event_effect_state->target_background_blue) {
+        const double next = background_blue_adjustment + 0.01f;
+        background_blue_adjustment = static_cast<float>(
+            next < g_event_effect_state->target_background_blue
                 ? next
-                : g_event_effect_state->runtime_z);
-    } else if (background_z > g_event_effect_state->runtime_z) {
-        const double next = background_z - 0.01f;
-        background_z = static_cast<float>(
-            next > g_event_effect_state->runtime_z
+                : g_event_effect_state->target_background_blue);
+    } else if (background_blue_adjustment > g_event_effect_state->target_background_blue) {
+        const double next = background_blue_adjustment - 0.01f;
+        background_blue_adjustment = static_cast<float>(
+            next > g_event_effect_state->target_background_blue
                 ? next
-                : g_event_effect_state->runtime_z);
+                : g_event_effect_state->target_background_blue);
     }
 
     g_event_effect_state
@@ -196,7 +197,8 @@ void BattleObjectManager::update_background_runtime()
                 {
                     BackgroundBase *background = *it;
                     background->set_rgb_adjustment(
-                        background_x, background_y, background_z);
+                        background_red_adjustment, background_green_adjustment,
+                        background_blue_adjustment);
                 }
                 {
                     BackgroundBase *background = *it;
@@ -216,7 +218,8 @@ void BattleObjectManager::update_background_runtime()
             }
         } else {
             renderers.front()->set_rgb_adjustment(
-                background_x, background_y, background_z);
+                background_red_adjustment, background_green_adjustment,
+                background_blue_adjustment);
             renderers.front()->set_draw_offset(
                 background_offset_x, background_offset_y);
             renderers.front()->step_transition();

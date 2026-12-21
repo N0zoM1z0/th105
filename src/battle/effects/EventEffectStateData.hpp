@@ -8,8 +8,8 @@
 #include <vector>
 
 namespace th105 {
-// The resource-owning event/effect state. Construction leaves the coordinates
-// untouched; the runtime reset initializes them after loading resources.
+// The resource-owning event/effect state. Construction leaves the background
+// RGB targets untouched; the runtime reset initializes them after loading.
 struct EventEffectStateData {
     int current_event_id;
     signed char current_stage;
@@ -19,9 +19,9 @@ struct EventEffectStateData {
     std::deque<BackgroundRenderEntry> background_entries;
     std::map<signed char, std::vector<unsigned char> > stage_rows;
     CEffectManager<WeatherEffectObject> emitter;
-    float runtime_x;
-    float runtime_y;
-    float runtime_z;
+    float target_background_red;
+    float target_background_green;
+    float target_background_blue;
 
     EventEffectStateData();
     ~EventEffectStateData();

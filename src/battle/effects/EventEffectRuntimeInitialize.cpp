@@ -60,8 +60,8 @@ void EventEffectStateData::initialize_effect_runtime()
     g_event_runtime_zero = 0;
     background_entries.clear();
     publish_stage_state(g_battle_stage);
-    runtime_x = 0.0f;
-    runtime_y = 0.0f;
-    runtime_z = 0.0f;
+    target_background_red = 0.0f;
+    target_background_green = 0.0f;
+    target_background_blue = 0.0f;
 }
 }

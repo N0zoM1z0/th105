@@ -6213,3 +6213,26 @@ A native relink with the same fighter objects on both sides found no
 unmatched background-batch bodies. The older comparison image had
 a Reimu object predating the knockdown simplification. See
 `build/semantic/background-fade-*`.
+
+### Stage requests carry fade deltas; weather supplies RGB targets
+
+The stage publisher at `0x00467850` writes the stage ID immediately.
+It forms the new background's per-tick alpha delta as the reciprocal
+of a nonzero duration, or zero. With queuing enabled, a nonempty
+renderer list, and a positive duration, it sends the eight-byte
+stage ID/delta record to the render worker. Other requests call the
+same dispatcher directly.
+
+Weather emission at `0x00660B30` writes RGB targets at
+`EventEffectStateData+0xDC/+0xE0/+0xE4`. The battle object manager
+moves its own RGB adjustment toward these targets by 0.01 on each
+channel, clamping to the target. It then supplies that adjustment to
+each background separately from its fade alpha and draw offsets.
+The call with `WEATHER_NONE` during the battle overlay clears the
+targets; it does not immediately zero the smoothed values.
+
+Eight affected units matched 20 functions, including both jump
+tables in the 12,348-byte weather emission envelope. The three
+compiler-owned request-list routines also matched. Event resource
+initialization matched 101 cleanup/handler and 76 metadata bytes.
+See `build/semantic/background-weather-*`.

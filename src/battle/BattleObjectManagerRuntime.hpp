@@ -13,9 +13,12 @@
 namespace th105 {
 
 struct BattleRenderRequest {
-    unsigned kind_00;
-    float value_04;
+    unsigned background_id;
+    float fade_in_delta;
 };
+typedef char BattleRenderRequest_layout[
+    sizeof(BattleRenderRequest) == 0x08 &&
+    offsetof(BattleRenderRequest, fade_in_delta) == 0x04 ? 1 : -1];
 
 struct BattleRenderVertex36 {
     float screen_x;
@@ -52,9 +55,9 @@ struct BattleObjectManager {
     unsigned char effect_level;
     unsigned char reserved_f9[0x03];
     int effect_level_delta;
-    float background_x;
-    float background_y;
-    float background_z;
+    float background_red_adjustment;
+    float background_green_adjustment;
+    float background_blue_adjustment;
     float background_offset_x;
     float background_offset_y;
     unsigned runtime_tick;
@@ -73,7 +76,7 @@ struct BattleObjectManager {
     void render_tail();
     void apply_stage_projection(CSpriteEx *sprite);
     void dispatch_request(unsigned background_id, float fade_in_delta);
-    void publish_stage(int stage, int count, bool notify);
+    void publish_stage(int stage, int fade_ticks, bool allow_queue);
 };
 
 typedef char BattleObjectManager_vertices_offset[
@@ -99,8 +102,8 @@ typedef char BattleObjectManager_drift_offset_must_be_0xe0[
     offsetof(BattleObjectManager, drift_e0) == 0xe0 ? 1 : -1];
 typedef char BattleObjectManager_effect_level_offset_must_be_0xf8[
     offsetof(BattleObjectManager, effect_level) == 0xf8 ? 1 : -1];
-typedef char BattleObjectManager_background_x_offset_must_be_0x100[
-    offsetof(BattleObjectManager, background_x) == 0x100 ? 1 : -1];
+typedef char BattleObjectManager_background_red_adjustment_offset_must_be_0x100[
+    offsetof(BattleObjectManager, background_red_adjustment) == 0x100 ? 1 : -1];
 typedef char BattleObjectManager_runtime_tick_offset_must_be_0x114[
     offsetof(BattleObjectManager, runtime_tick) == 0x114 ? 1 : -1];
 

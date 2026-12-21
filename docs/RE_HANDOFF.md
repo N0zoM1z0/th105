@@ -73,8 +73,13 @@ now distinguishes fades, tile/detail ownership, draw offsets, and RGB
 adjustments. The complete switch and EH comparisons are in
 `build/semantic/background-fade-*`.
 
-Next, trace `BattleRenderRequest` and the weather RGB targets back
-through `publish_stage` and `WeatherEmission.cpp`. Use
+[Stage requests and weather color](SEMANTIC_HISTORY.md#stage-requests-carry-fade-deltas-weather-supplies-rgb-targets)
+now name queued fade deltas and the RGB targets/adjustments. See
+`build/semantic/background-weather-*`.
+
+Next, trace the battle overlay in `BattleObjectRenderTail.cpp`
+from its presentation producer through its two texture coordinates
+and alpha. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

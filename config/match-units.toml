@@ -25173,6 +25173,17 @@ rel32_targets = [
 ]
 dir32_targets = ["?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_event_effect_state@th105@@3PAUEventEffectStateView@1@A"]
 
+[units.exact-first-weather-emission.functions.switch_payload]
+size = 12348
+sha256 = "598abdd1b31a7e9075e52ef26dc6f075dbe37bcebfea0e97452b94bbcd0f8dd4"
+alignment_hex = "8bff"
+table_offset = 12200
+table_entries = 19
+jump_offset = 59
+additional_tables = [
+  { alignment_hex = "", table_offset = 12276, table_entries = 18, jump_offset = 91 },
+]
+
 [units.exact-first-info-effect-update]
 kind = "probe"
 source = "src/battle/effects/InfoEffectUpdate.cpp"

@@ -32,9 +32,9 @@ void BattleObjectManager::reset_render_state()
     drift_e0 = 0.0f;
     drift_ec = 0.3f;
     drift_e4 = 0.3f;
-    background_z = 0.0f;
-    background_y = 0.0f;
-    background_x = 0.0f;
+    background_blue_adjustment = 0.0f;
+    background_green_adjustment = 0.0f;
+    background_red_adjustment = 0.0f;
     background_offset_y = 0.0f;
     background_offset_x = 0.0f;
 
