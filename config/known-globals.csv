@@ -1,6 +1,6 @@
 address,name,module,confidence,evidence
 0x006FA888,g_battle_input_gate,battle,observed,Current IDA battle/input paths use this shared BattleInputGate pointer; 0x00470C8A call sequence and exact 0x00470BC0 establish identity
-0x006FA894,g_battle_difficulty,battle,observed,Exact 0x00470880 stores MatchSetup match_identifier here immediately before BattleObjectSetupManager reset
+0x006FA894,g_battle_difficulty,battle,observed,Story setup stores MatchSetup::difficulty here at 0x0047096A; the guard selector at 0x0045E120 uses values 0 and 1 for its two CPU input thresholds
 0x006FA898,g_stage_surface_heights,battle,observed,Exact 0x0046AE70 passes this address to memset size 0x1400 as the retained 1280-float stage-surface array
 0x006FA88E,g_card_reward_rolls,battle,observed,Battle and scenario results add reward draws; 0x004404F0 attempts them when building the end menu
 0x006FA88F,g_battle_stage,battle,observed,Exact 0x00470F00 compares this byte with 6 in round phase 5; current PE virtual mapping defines zero initialization

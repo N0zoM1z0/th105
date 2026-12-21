@@ -8114,3 +8114,32 @@ entered sequence 4, advanced through sequence 5, and reached x=1240;
 all 22 wall-relative sampled frames through the move matched. Naming
 sequence 5 after that observation left all native PE sections unchanged.
 See `build/semantic/ground-dash-gate-*`.
+
+### Starting guard checks opponent-relative input, not facing
+
+`Character::select_guard_outcome` (`0x0045E120`) tests horizontal input
+against the opponent's current X, not the incoming projectile or the
+fighter's facing. Outside guard/recovery (150–199), a neutral axis or a
+positive product of axis and opponent displacement rejects guard. At
+exactly equal X, either nonzero direction passes. `+0x4ED` bypasses only
+this check; its only direct writer found is the battle-init zero store
+at `0x004604F7`. It does not bypass PAT or guard-disable checks.
+
+An unbound Practice dummy clears its axes before trying to start a
+guard, then synthesizes input only if `dummy_guard_start_allowed` is
+positive. The separate After Hit policy at `0x00428260` arms the latch
+during hit reaction, clears it in guard/recovery or when both fighters
+return to ordinary movement, and otherwise preserves it. A dummy
+already in guard/recovery can select a stance without consulting that
+latch or rewriting horizontal input. A non-Practice unbound fighter
+synthesizes guard input on a roll below 70 or 95 at difficulty 0 or 1,
+and unconditionally at other values; a failed roll leaves existing
+axes intact rather than forbidding guard.
+
+All eight scoped units matched (15 functions), including the Practice
+switch tables and guard dispatch. The native link retained all 6,796
+normalized bodies. Emulation checked 42 guard decisions and 13 latch
+updates, intercepting only the RNG. In Wine After Hit Practice, each
+image recorded 176 armed hit-reaction ticks and cleared the latch on
+return to neutral; that run did not reach a subsequent guard. See
+`build/semantic/guard-direction-*`.

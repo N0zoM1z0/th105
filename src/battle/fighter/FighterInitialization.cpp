@@ -177,7 +177,7 @@ void Character::initialize_battle_state()
     lost_match = 0;
     phase_ready = 0;
     round_marks = 0;
-    gate_4ed = 0;
+    bypass_guard_direction_check = 0;
     primary_command_flags = 0;
     secondary_command_flags = 0;
     stage_projection_enabled = 1;

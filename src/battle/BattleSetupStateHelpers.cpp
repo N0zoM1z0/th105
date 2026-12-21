@@ -226,7 +226,7 @@ void PracticeSettings::reset()
     unknown_2e = 0;
     versus_refill = 0;
     weather_locked = 0;
-    dummy_guard_enabled = 0;
+    dummy_guard_start_allowed = 0;
     weather_choice = 0;
     dummy_stance = PracticeStanceStand;
     unknown_00 = 1;

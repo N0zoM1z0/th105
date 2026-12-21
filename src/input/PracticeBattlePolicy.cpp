@@ -19,17 +19,17 @@ void PracticeSettings::apply_to_fighters()
     };
     if (get_game_mode()==GAME_MODE_PRACTICE) {
         switch (guard_policy) {
-        case PracticeGuardAuto: dummy_guard_enabled = 1; break;
-        case PracticeGuardOff: dummy_guard_enabled = 0; break;
-        case PracticeGuardStanding: dummy_guard_enabled = 1; break;
-        case PracticeGuardCrouching: dummy_guard_enabled = 1; break;
+        case PracticeGuardAuto: dummy_guard_start_allowed = 1; break;
+        case PracticeGuardOff: dummy_guard_start_allowed = 0; break;
+        case PracticeGuardStanding: dummy_guard_start_allowed = 1; break;
+        case PracticeGuardCrouching: dummy_guard_start_allowed = 1; break;
         case PracticeGuardAfterHit:
             if (static_cast<unsigned char>(is_in_guard_or_recovery_range(fighters[1])))
-                dummy_guard_enabled = 0;
+                dummy_guard_start_allowed = 0;
             else if (is_in_hit_reaction(fighters[1]))
-                dummy_guard_enabled = 1;
+                dummy_guard_start_allowed = 1;
             else if (is_in_basic_movement_range(fighters[0]) && is_in_basic_movement_range(fighters[1]))
-                dummy_guard_enabled = 0;
+                dummy_guard_start_allowed = 0;
             break;
         }
         if(is_in_basic_movement_range(fighters[0])) {

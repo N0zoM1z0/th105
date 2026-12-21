@@ -113,7 +113,7 @@ public:
     unsigned char defeat_state_at_collision_start;
     unsigned char lost_match;
     unsigned char phase_ready;
-    unsigned char gate_4ed;
+    unsigned char bypass_guard_direction_check; // Only checked outside guard/recovery.
     unsigned char unknown_4ee[2];
     SpellDeck spell_deck;
     short card_gauge;
@@ -303,7 +303,7 @@ TH105_CHARACTER_OFFSET(weather_seal_time, 0x4b2);
 TH105_CHARACTER_OFFSET(healing_card_frames, 0x4b4);
 TH105_CHARACTER_OFFSET(weather_card_drain_active, 0x4b6);
 TH105_CHARACTER_OFFSET(weather, 0x4b8);
-TH105_CHARACTER_OFFSET(gate_4ed, 0x4ed);
+TH105_CHARACTER_OFFSET(bypass_guard_direction_check, 0x4ed);
 TH105_CHARACTER_OFFSET(hide_card_hand, 0x4e7);
 TH105_CHARACTER_OFFSET(defeat_state, 0x4e9);
 TH105_CHARACTER_OFFSET(defeat_state_at_collision_start, 0x4ea);

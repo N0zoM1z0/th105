@@ -347,9 +347,14 @@ from replacement at jump launch. The [ground-dash gate](SEMANTIC_HISTORY.md#grou
 now names the backward-only threshold override and Yukari's cross-stage
 wall back dash. Both images took the same wall route in Practice.
 
-Next, trace guard direction in `Character::select_guard_outcome`
-(`0x0045E120`), especially the `+0x4ED` bypass and how the dummy and
-story CPU choose their guard direction. Use [the semantic index](SEMANTIC_INDEX.md) and
+[Guard direction](SEMANTIC_HISTORY.md#starting-guard-checks-opponent-relative-input-not-facing)
+now distinguishes the opponent-relative start check from ongoing guard
+and from the Practice dummy's start latch. No setter for the `+0x4ED`
+bypass beyond the zero initialization has been found.
+
+Next, trace the guard response actions and the prepared PAT action
+offset through `CBattleManagerBase::resolve_guard`, including which paths
+replace that offset with fixed reaction IDs. Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

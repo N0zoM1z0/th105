@@ -49,7 +49,7 @@ struct PracticeSettings : ::Environment {
     int versus_refill;
     int weather_locked;
     // Computed by battle policy, not a setting on the menu's Resume row.
-    int dummy_guard_enabled;
+    int dummy_guard_start_allowed; // Existing guard/recovery does not consult this latch.
     union {
         int menu_options[7]; // Weather through Air Recovery, in row order.
         struct {
@@ -76,7 +76,7 @@ struct PracticeSettings : ::Environment {
 
 typedef char PracticeSettingsSize[sizeof(PracticeSettings) == 0x30 ? 1 : -1];
 typedef char PracticeSettingsOptions[
-    offsetof(PracticeSettings, dummy_guard_enabled) == 0x0c &&
+    offsetof(PracticeSettings, dummy_guard_start_allowed) == 0x0c &&
     offsetof(PracticeSettings, menu_options) == 0x10 &&
     offsetof(PracticeSettings, weather_choice) == 0x10 &&
     offsetof(PracticeSettings, air_recovery) == 0x28 &&
