@@ -114,9 +114,15 @@ now names both axes, the Back row, and the owned preview. Original and
 rebuilt matched the fresh-score and expanded routes in Wine. See
 `build/semantic/profile-roster-*`.
 
-Next, trace the deck editor's card counts through import/export,
-filtering, and the save prompt. Distinguish the hand-edited draft
-from the persisted twenty-slot deck. Use the [semantic index](SEMANTIC_INDEX.md)
+[Deck drafts](SEMANTIC_HISTORY.md#the-deck-editor-keeps-draft-copies-separate-from-unlocked-inventory)
+now distinguish edited copies from unlocked inventory and the saved
+slots. The original and rebuilt editors matched the filter and save
+paths in Wine. See `build/semantic/profile-deck-draft-*`.
+
+Next, trace the collision-preparation snapshot through its consumers
+in `ObjectResponses.cpp` and the shared `AttackObject` layout. Check
+which remaining fields have consumers before renaming them; keep the
+known receiver-codegen constraint. Use the [semantic index](SEMANTIC_INDEX.md)
 and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for the remaining repository-wide review.
 

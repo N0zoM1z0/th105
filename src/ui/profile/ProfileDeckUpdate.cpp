@@ -29,13 +29,13 @@ bool CProfileDeckEdit::update()
             save_prompt_open = 0;
             return true;
         case MESSAGE_FIRST_CHOICE:
-            if (total != 20) {
+            if (draft_card_count != REQUIRED_DECK_CARDS) {
                 show_profile_result("\x83\x66\x83\x62\x83\x4c\x82\xaa\x32\x30\x96\x87\x82\xc5\x82\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1");
                 result_open = 1;
                 save_prompt_open = 0;
                 return true;
             }
-            export_deck_counts(edited_profile->copy_deck(0, character_08));
+            export_deck_counts(edited_profile->copy_deck(0, character_id));
             edited_profile->save_to_profile(0);
             return false;
         case MESSAGE_SECOND_CHOICE:
@@ -44,56 +44,56 @@ bool CProfileDeckEdit::update()
             return true;
         }
     }
-    ProfileDeckCountMap::iterator count = counts.find(
-        static_cast<short>(static_cast<unsigned short>(filtered[card_list_cursor.selection]->first)));
+    ProfileDeckCountMap::iterator count = draft_counts.find(
+        static_cast<short>(static_cast<unsigned short>(filtered_cards[card_list_cursor.selection]->first)));
     if (g_active_menu_input->hold.buttons[0] == 1) {
         if (available_count_for_index(card_list_cursor.selection)) {
             dispatch_indexed_event(40);
-            card_held = !card_held;
-        } else if (count != counts.end() && count->second) {
+            editing_card_count = !editing_card_count;
+        } else if (count != draft_counts.end() && count->second) {
             dispatch_indexed_event(40);
-            card_held = !card_held;
+            editing_card_count = !editing_card_count;
         }
     } else if (g_active_menu_input->hold.buttons[1] == 1 || is_menu_initial_press(1, 0, 0, 0)) {
         dispatch_indexed_event(41);
-        if (card_held)
-            card_held = 0;
+        if (editing_card_count)
+            editing_card_count = 0;
         else {
             show_profile_message("\x8d\x5c\x92\x7a\x82\xf0\x8f\x49\x97\xb9\x82\xb5\x82\xdc\x82\xb7\x81\x42\x95\xd2\x8f\x57\x93\xe0\x97\x65\x82\xf0\x83\x5a\x81\x5b\x83\x75\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48", false);
             save_prompt_open = 1;
         }
     }
-    if (card_held) {
+    if (editing_card_count) {
         guides[1].visible = true;
         if (g_active_menu_input->hold.horizontal == 1 || g_active_menu_input->hold.vertical == -1) {
             dispatch_indexed_event(39);
-            if (count == counts.end()) {
-                counts.insert(std::make_pair(
-                    static_cast<short>(filtered[card_list_cursor.selection]->first), static_cast<signed char>(0)));
-                count = counts.find(static_cast<short>(static_cast<unsigned short>(filtered[card_list_cursor.selection]->first)));
+            if (count == draft_counts.end()) {
+                draft_counts.insert(std::make_pair(
+                    static_cast<short>(filtered_cards[card_list_cursor.selection]->first), static_cast<signed char>(0)));
+                count = draft_counts.find(static_cast<short>(static_cast<unsigned short>(filtered_cards[card_list_cursor.selection]->first)));
             }
-            if (count->second < available_count_for_index(card_list_cursor.selection) && count->second < 4) {
+            if (count->second < available_count_for_index(card_list_cursor.selection) && count->second < MAX_COPIES_PER_CARD) {
                 ++count->second;
-                ++total;
+                ++draft_card_count;
             }
         } else if (g_active_menu_input->hold.horizontal == -1 || g_active_menu_input->hold.vertical == 1) {
             dispatch_indexed_event(39);
-            if (count != counts.end() && count->second > 0) {
+            if (count != draft_counts.end() && count->second > 0) {
                 --count->second;
-                --total;
+                --draft_card_count;
             }
         }
     } else {
-        if (is_menu_initial_press(59, 0, 0, 0)) {
-            for (ProfileDeckCountMap::iterator item = counts.begin(); item != counts.end(); ++item)
+        if (is_menu_initial_press(CLEAR_DRAFT_SCAN_CODE, 0, 0, 0)) {
+            for (ProfileDeckCountMap::iterator item = draft_counts.begin(); item != draft_counts.end(); ++item)
                 item->second = 0;
-            total = 0;
+            draft_card_count = 0;
             dispatch_indexed_event(41);
         }
         guides[0].visible = true;
         if (card_list_cursor.update()) {
             if (available_count_for_index(card_list_cursor.selection))
-                show_record(&filtered[card_list_cursor.selection]->second);
+                show_record(&filtered_cards[card_list_cursor.selection]->second);
             else {
                 objects[17]->enabled = false;
                 objects[5]->enabled = false;

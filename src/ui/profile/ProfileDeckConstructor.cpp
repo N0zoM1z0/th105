@@ -38,7 +38,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     : description_texture(0), field_12c(0), digit_atlas_texture(0), character_name_texture(0)
 {
     edited_profile = player;
-    character_08 = character;
+    character_id = character;
     character_stand = stand;
 
     char path[260];
@@ -92,28 +92,28 @@ CProfileDeckEdit::CProfileDeckEdit(
     for (int i = 0; i < FILTER_PAGE_COUNT; ++i)
         design.bind_object_alt(&objects[FIRST_FILTER_MARK_SLOT + i], 101+i);
     FIND_DECK_DESIGN(17, 130);
-    reinterpret_cast<CDesignNumber *>(objects[17])->number.bind_value(&displayed_card_cost);
+    static_cast<CDesignNumber *>(objects[17])->number.bind_value(&displayed_card_cost);
     objects[17]->enabled = true;
     FIND_DECK_DESIGN(18, 1002);
     objects[18]->enabled = true;
-    reinterpret_cast<CDesignNumber *>(objects[18])->number.bind_value(&total);
+    static_cast<CDesignNumber *>(objects[18])->number.bind_value(&draft_card_count);
     FIND_DECK_DESIGN(19, 1001);
-    reinterpret_cast<CDesignNumber *>(objects[19])->number.bind_value(&total);
+    static_cast<CDesignNumber *>(objects[19])->number.bind_value(&draft_card_count);
 
     ProfileDeckRefreshFacade refresh;
     refresh.clear_common_resources();
     refresh.reload_common_resources(96, 96, 255);
-    resources.load_character_card_resources(character_08, 0, 1);
+    resources.load_character_card_resources(character_id, 0, 1);
     local_tree = &resources.local_records;
-    common_tree = reinterpret_cast<SpellRecordMap *>(&g_common_spell_tree);
+    common_tree = &g_common_spell_tree;
     result_open = 0;
     save_prompt_open = 0;
-    card_held = 0;
+    editing_card_count = 0;
     filter_page = FILTER_ALL_CARDS;
     select_filter(FILTER_ALL_CARDS);
-    total = 0;
-    import_deck_counts(*edited_profile->copy_deck(0, character_08));
-    show_record(&filtered[0]->second);
+    draft_card_count = 0;
+    import_deck_counts(*edited_profile->copy_deck(0, character_id));
+    show_record(&filtered_cards[0]->second);
     CInputManager *input = g_active_menu_input;
     if (input) {
         filter_cursor.input_counter = &input->hold.horizontal;

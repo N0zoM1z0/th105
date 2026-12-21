@@ -28,6 +28,7 @@ public:
 
     void import_deck_counts(const ProfileDeckKeyDeque &source);
     void export_deck_counts(ProfileDeckKeyDeque *destination);
+    // Unlocked inventory for this row, before accounting for draft copies.
     int available_count_for_index(int index);
 
 private:
@@ -39,13 +40,19 @@ private:
         FILTER_DECK_CONTENTS = 4,
         FILTER_PAGE_COUNT = 5
     };
-    enum { FIRST_FILTER_MARK_SLOT = 7 };
+    enum {
+        FIRST_FILTER_MARK_SLOT = 7,
+        REQUIRED_DECK_CARDS = 20,
+        MAX_COPIES_PER_CARD = 4,
+        CARD_LIST_PAGE_ROWS = 15,
+        CLEAR_DRAFT_SCAN_CODE = 0x3b // DIK_F1
+    };
 
     void select_filter(signed char page);
     void show_record(SpellCardRecord *record);
 
     PlayerSlotRecord *edited_profile; // Borrowed.
-    int character_08;
+    int character_id;
     CSprite *character_stand; // Borrowed from the character selector.
     CDesignBase design;
     ::CDesignObjectBase *objects[20];
@@ -61,17 +68,17 @@ private:
     SpellCardResources resources;
     SpellRecordMap *local_tree;
     SpellRecordMap *common_tree;
-    ProfileDeckCountMap counts;
-    ProfileDeckIteratorDeque filtered;
+    // Scratch counts for the edited deck; saving expands these into its file slots.
+    ProfileDeckCountMap draft_counts;
+    ProfileDeckIteratorDeque filtered_cards;
     char displayed_card_cost;
-    char total;
+    char draft_card_count;
     MenuCursorState card_list_cursor;
     MenuCursorState filter_cursor;
     signed char filter_page;
-    // The result box, the save prompt, and a card picked up to change its count.
     unsigned char result_open;
     unsigned char save_prompt_open;
-    unsigned char card_held;
+    unsigned char editing_card_count;
     GuideOverlay guides[4];
 
     struct Layout;
@@ -88,6 +95,7 @@ struct CProfileDeckEdit::Layout {
         offsetof(CProfileDeckEdit, character_name_sprite) == 0x304 ? 1 : -1];
     typedef char FilterOffsets[
         offsetof(CProfileDeckEdit, displayed_card_cost) == 0x3e0 &&
+        offsetof(CProfileDeckEdit, draft_card_count) == 0x3e1 &&
         offsetof(CProfileDeckEdit, card_list_cursor) == 0x3e4 &&
         offsetof(CProfileDeckEdit, filter_cursor) == 0x3f8 &&
         offsetof(CProfileDeckEdit, filter_page) == 0x40c ? 1 : -1];

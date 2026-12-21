@@ -6816,3 +6816,29 @@ images navigated the expanded roster with the saved score and the
 limited roster with no score file, confirmed the one-column final row
 and Back, and returned from Deck Edit with the same selection. See
 `build/semantic/profile-roster-*`.
+
+### The deck editor keeps draft copies separate from unlocked inventory
+
+The profile editor imports a saved deck into a map of card IDs to
+draft copy counts (`0x00449BE0`). Import and export cap each ID at
+four; export walks the map in key order to write repeated IDs into
+the deck slots. The constructor sets the draft total to zero before
+import; import itself does not reset it.
+
+The unlocked count (`0x00448DF0`) comes from the character reward
+map, falling back to the common map only when the key is absent.
+It is capped at 99 and is not reduced by draft copies. Editing
+checks both that inventory and the four-copy cap. F1 zeroes the
+draft; changing filters prunes zero-count entries. An empty Deck
+Contents filter falls back to Spells from All Cards, and to All Cards
+from another filter. Saving only exports a draft of exactly twenty
+cards. Declining the prompt leaves the stored deck untouched.
+
+Six units matched nine functions, including the complete 1,396-byte
+filter envelope. The deck constructor's 380 EH bytes, render EH,
+and destructor cleanup also matched. The scoped native link matched
+all 6,796 normalized bodies. Original and rebuilt Wine runs cleared
+the draft, exercised both empty-filter fallbacks, stopped at four
+copies, and rejected an underfilled save without writing the file.
+They then reopened the unchanged twenty-card deck and saved matching
+profile files. See `build/semantic/profile-deck-draft-*`.

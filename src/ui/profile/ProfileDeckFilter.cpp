@@ -15,9 +15,9 @@ extern "C" th105::CInputManager *g_active_menu_input;
 namespace th105 {
 void CProfileDeckEdit::select_filter(signed char page)
 {
-    for (ProfileDeckCountMap::iterator it = counts.begin(); it != counts.end();) {
+    for (ProfileDeckCountMap::iterator it = draft_counts.begin(); it != draft_counts.end();) {
         if (it->second == 0)
-            it = counts.erase(it);
+            it = draft_counts.erase(it);
         else
             ++it;
     }
@@ -26,53 +26,53 @@ void CProfileDeckEdit::select_filter(signed char page)
 
     switch (page) {
     case FILTER_ALL_CARDS:
-        filtered.clear();
+        filtered_cards.clear();
         for (SpellRecordMap::iterator it = common_tree->begin(); it != common_tree->end(); ++it)
-            filtered.push_back(it);
+            filtered_cards.push_back(it);
         for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
-            filtered.push_back(it);
+            filtered_cards.push_back(it);
         break;
     case FILTER_SYSTEM_CARDS:
-        filtered.clear();
+        filtered_cards.clear();
         for (SpellRecordMap::iterator it = common_tree->begin(); it != common_tree->end(); ++it)
-            filtered.push_back(it);
+            filtered_cards.push_back(it);
         break;
     case FILTER_SKILL_CARDS:
-        filtered.clear();
+        filtered_cards.clear();
         for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
             if (it->second.kind == SPELL_RECORD_SKILL_CARD)
-                filtered.push_back(it);
+                filtered_cards.push_back(it);
         break;
     case FILTER_SPELL_CARDS:
-        filtered.clear();
+        filtered_cards.clear();
         for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
             if (it->second.kind == SPELL_RECORD_SPELL_CARD)
-                filtered.push_back(it);
+                filtered_cards.push_back(it);
         break;
     case FILTER_DECK_CONTENTS:
-        if (counts.empty()) {
+        if (draft_counts.empty()) {
             if (filter_page == FILTER_ALL_CARDS)
                 select_filter(FILTER_SPELL_CARDS);
             else
                 select_filter(FILTER_ALL_CARDS);
             return;
         }
-        filtered.clear();
+        filtered_cards.clear();
         for (SpellRecordMap::iterator it = common_tree->begin(); it != common_tree->end(); ++it)
-            if (counts.find(static_cast<short>(it->first)) != counts.end())
-                filtered.push_back(it);
+            if (draft_counts.find(static_cast<short>(it->first)) != draft_counts.end())
+                filtered_cards.push_back(it);
         for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
-            if (counts.find(static_cast<short>(it->first)) != counts.end())
-                filtered.push_back(it);
+            if (draft_counts.find(static_cast<short>(it->first)) != draft_counts.end())
+                filtered_cards.push_back(it);
         break;
     }
 
     filter_page = page;
     if (objects[FIRST_FILTER_MARK_SLOT + filter_page])
         objects[FIRST_FILTER_MARK_SLOT + filter_page]->enabled = true;
-    card_list_cursor.bind_vertical(g_active_menu_input, filtered.size(), 15);
+    card_list_cursor.bind_vertical(g_active_menu_input, filtered_cards.size(), CARD_LIST_PAGE_ROWS);
     if (available_count_for_index(card_list_cursor.selection)) {
-        show_record(&filtered[card_list_cursor.selection]->second);
+        show_record(&filtered_cards[card_list_cursor.selection]->second);
     } else {
         objects[17]->enabled = false;
         objects[5]->enabled = false;
