@@ -6148,3 +6148,19 @@ from reset; both stay unnamed by purpose.
 Six affected units replayed all 19 functions, including the complete
 fighter and object switches. See `build/semantic/yuyuko-story-fields-target.txt`
 and `build/semantic/yuyuko-spiral-*`.
+
+### CPU policies write through the fighter's typed buttons
+
+The CPU roots at `0x005F1F80` (eleven roster classes), `0x0048D390`
+(Reimu), `0x004B4070` (Marisa), `0x004F4B80` (Alice), and
+`0x006126E0` (Aya) wrote A, B and C at +0x6BC/+0x6C0/+0x6C4 through
+raw offset macros. Those DWORDs are the existing `Character` button
+members used by input dispatch. The roots now write those members
+directly. Each branch still sets the button and axes in its original
+order. Alice's later input branches still continue at policy dispatch
+rather than breaking as the other roots do.
+
+All five roots matched their complete code and switches. A scoped
+native relink also covered the Yukari story and Yuyuko hover changes;
+all 6,796 mapped bodies matched the previous build after normalization.
+See `build/semantic/cpu-typed-input-*`.

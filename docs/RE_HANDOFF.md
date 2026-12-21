@@ -60,9 +60,14 @@ Yuyuko's [story hover](SEMANTIC_HISTORY.md#yuyuko-emits-spiral-waves-only-during
 now names its wave cadence, count, and emitter separately from the aura.
 See `build/semantic/yuyuko-spiral-*`.
 
-Next, trace the generic CPU policy state through its readers, writers
-and resets in `src/characters/CpuActionPolicies.cpp` and a roster
-override before attempting shared names. Use
+The five CPU roots now use [typed button writes](SEMANTIC_HISTORY.md#cpu-policies-write-through-the-fighters-typed-buttons).
+The scoped native comparison also includes Yukari's story and Yuyuko's
+hover changes. See `build/semantic/cpu-typed-input-*`.
+
+Next, trace the signed selector at `CharacterEx+0x766` through
+`CpuActionPolicies.cpp`, the four overrides, and the story resets.
+Separate the CPU movement plan from the current fighter action and
+check nonzero story uses before naming the field. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

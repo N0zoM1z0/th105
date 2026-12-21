@@ -10,17 +10,10 @@
 using namespace th105;
 
 namespace th105 {
-#define FIELD(type, offset) (*reinterpret_cast<type *>(reinterpret_cast<unsigned char *>(this) + (offset)))
-#define I(o) FIELD(int,o)
-#define U(o) FIELD(unsigned,o)
-#define S(o) FIELD(short,o)
-#define B(o) FIELD(unsigned char,o)
-#define C(o) FIELD(signed char,o)
-#define F(o) FIELD(float,o)
 #define RNG(n) static_cast<unsigned>(selector_random_roll(n))
 #define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
 #define RANGE(a,b) (control_word_0>=(a) && control_word_0<=(b))
-#define OUTPUT(button,x,y) { I(button)=2; input_horizontal=(x); input_vertical=(y); break; }
+#define PRESS_AND_BREAK(button,x,y) { (button)=2; input_horizontal=(x); input_vertical=(y); break; }
 #define AIM(limit) (-(int)(short)(int)atan2_degrees(attack_state.opponent->position_y-position_y, (float)facing*(attack_state.opponent->position_x-position_x)) >= (limit))
 } // namespace th105
 
@@ -56,26 +49,26 @@ void Alice::update_cpu_action_policy()
         break;
     case 300:
         PREPARE();
-        if (RANGE(10,90)) OUTPUT(0x6BC,0,0)
+        if (RANGE(10,90)) PRESS_AND_BREAK(input_a,0,0)
         break;
     case 301:
         PREPARE200();
-        if (RANGE(30,45)) OUTPUT(0x6BC,facing,0)
-        if (RANGE(45,55) && spirit>=400) OUTPUT(0x6C0,0,0)
-        if (RANGE(55,65) && spirit>=400) OUTPUT(0x6C0,facing,0)
-        if (RANGE(65,75) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
-        if (RANGE(75,80) && spirit>=600) OUTPUT(0x6C0,0,0)
-        if (RANGE(80,85) && spirit>=600) OUTPUT(0x6C0,facing,0)
-        if (RANGE(85,90) && spirit>=600) OUTPUT(0x6C0,0,1)
+        if (RANGE(30,45)) PRESS_AND_BREAK(input_a,facing,0)
+        if (RANGE(45,55) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
+        if (RANGE(55,65) && spirit>=400) PRESS_AND_BREAK(input_b,facing,0)
+        if (RANGE(65,75) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
+        if (RANGE(75,80) && spirit>=600) PRESS_AND_BREAK(input_b,0,0)
+        if (RANGE(80,85) && spirit>=600) PRESS_AND_BREAK(input_b,facing,0)
+        if (RANGE(85,90) && spirit>=600) PRESS_AND_BREAK(input_b,0,1)
         break;
     case 302:
         PREPARE();
-        if (RANGE(45,55) && spirit>=400) OUTPUT(0x6C0,0,0)
-        if (RANGE(55,65) && spirit>=400) OUTPUT(0x6C0,facing,0)
-        if (RANGE(65,75) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
-        if (RANGE(75,80) && spirit>=600) OUTPUT(0x6C4,0,0)
-        if (RANGE(80,85) && spirit>=600) OUTPUT(0x6C0,facing,0)
-        if (RANGE(85,90) && spirit>=600) OUTPUT(0x6C4,0,1)
+        if (RANGE(45,55) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
+        if (RANGE(55,65) && spirit>=400) PRESS_AND_BREAK(input_b,facing,0)
+        if (RANGE(65,75) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
+        if (RANGE(75,80) && spirit>=600) PRESS_AND_BREAK(input_c,0,0)
+        if (RANGE(80,85) && spirit>=600) PRESS_AND_BREAK(input_b,facing,0)
+        if (RANGE(85,90) && spirit>=600) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(0,5) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(5,10) && spirit>=400) { secondary_command_flags=COMMAND_236_C; break; }
         if (RANGE(10,15) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
@@ -87,18 +80,18 @@ void Alice::update_cpu_action_policy()
         break;
     case 303:
         PREPARE();
-        if (RANGE(40,50) && h>250.0) OUTPUT(0x6BC,facing,0)
+        if (RANGE(40,50) && h>250.0) PRESS_AND_BREAK(input_a,facing,0)
         if (RANGE(50,55) && h>100.0) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
-        if (RANGE(55,65) && spirit>=400) OUTPUT(0x6C0,0,0)
-        if (RANGE(65,75) && spirit>=400) OUTPUT(0x6BC,0,1)
+        if (RANGE(55,65) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
+        if (RANGE(65,75) && spirit>=400) PRESS_AND_BREAK(input_a,0,1)
         break;
     case 304:
         PREPARE200();
-        if (RANGE(45,65) && spirit>=400) OUTPUT(0x6C0,0,0)
-        if (RANGE(65,70) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
-        if (RANGE(75,80) && spirit>=600) OUTPUT(0x6C0,0,0)
-        if (RANGE(80,85) && spirit>=600) OUTPUT(0x6C0,facing,0)
-        if (RANGE(85,90) && spirit>=600) OUTPUT(0x6C0,0,1)
+        if (RANGE(45,65) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
+        if (RANGE(65,70) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
+        if (RANGE(75,80) && spirit>=600) PRESS_AND_BREAK(input_b,0,0)
+        if (RANGE(80,85) && spirit>=600) PRESS_AND_BREAK(input_b,facing,0)
+        if (RANGE(85,90) && spirit>=600) PRESS_AND_BREAK(input_b,0,1)
         if (RANGE(0,5) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(5,10) && spirit>=400) { secondary_command_flags=COMMAND_236_C; break; }
         if (RANGE(10,15) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
@@ -122,47 +115,47 @@ void Alice::update_cpu_action_policy()
         PREPARE();
         if (RANGE(0,5) && v<50.0) { input_a=1; input_horizontal=facing; input_vertical=0; break; }
         if (RANGE(5,10)) { input_a=1; input_horizontal=0; input_vertical=1; break; }
-        if (RANGE(15,20) && spirit>=300) OUTPUT(0x6C0,0,AIM(30))
+        if (RANGE(15,20) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
         if (RANGE(20,22) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(23,24) && spirit>=400) { secondary_command_flags=COMMAND_236_C; break; }
-        if (RANGE(25,30) && spirit>=800) OUTPUT(0x6C4,0,0)
-        if (RANGE(30,35) && spirit>=800) OUTPUT(0x6C4,facing,0)
-        if (RANGE(35,40) && spirit>=800) OUTPUT(0x6C4,0,1)
+        if (RANGE(25,30) && spirit>=800) PRESS_AND_BREAK(input_c,0,0)
+        if (RANGE(30,35) && spirit>=800) PRESS_AND_BREAK(input_c,facing,0)
+        if (RANGE(35,40) && spirit>=800) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(40,60) && spirit>=700) { secondary_command_flags=COMMAND_214_B; break; }
         break;
     case 307:
         PREPARE();
-        if (RANGE(0,40) && spirit>=300) OUTPUT(0x6C0,0,AIM(30))
-        if (RANGE(40,45) && spirit>=800) OUTPUT(0x6C4,0,0)
-        if (RANGE(45,50) && spirit>=800) OUTPUT(0x6C4,facing,0)
-        if (RANGE(50,55) && spirit>=800) OUTPUT(0x6C4,0,1)
+        if (RANGE(0,40) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
+        if (RANGE(40,45) && spirit>=800) PRESS_AND_BREAK(input_c,0,0)
+        if (RANGE(45,50) && spirit>=800) PRESS_AND_BREAK(input_c,facing,0)
+        if (RANGE(50,55) && spirit>=800) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(55,60) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(60,65) && spirit>=400) { secondary_command_flags=COMMAND_236_C; break; }
         if (RANGE(65,80) && spirit>=700) { secondary_command_flags=COMMAND_214_B; break; }
         break;
     case 308:
         PREPARE200();
-        if (RANGE(50,70) && spirit>=300) OUTPUT(0x6C0,0,AIM(30))
-        if (RANGE(70,75) && spirit>=800) OUTPUT(0x6C4,0,0)
-        if (RANGE(75,80) && spirit>=800) OUTPUT(0x6C4,facing,0)
-        if (RANGE(80,85) && spirit>=800) OUTPUT(0x6C4,0,1)
+        if (RANGE(50,70) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
+        if (RANGE(70,75) && spirit>=800) PRESS_AND_BREAK(input_c,0,0)
+        if (RANGE(75,80) && spirit>=800) PRESS_AND_BREAK(input_c,facing,0)
+        if (RANGE(80,85) && spirit>=800) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(85,90) && spirit>=400) { primary_command_flags=COMMAND_DOUBLE_TAP_LEFT; break; }
         if (RANGE(90,95) && spirit>=400) { primary_command_flags=COMMAND_HIGH_JUMP_NEUTRAL; break; }
         break;
     case 320:
         PREPARE();
-        if (RANGE(0,90)) OUTPUT(0x6BC,0,0)
+        if (RANGE(0,90)) PRESS_AND_BREAK(input_a,0,0)
         break;
     case 321:
         PREPARE();
-        if (RANGE(0,50)) OUTPUT(0x6BC,0,0)
+        if (RANGE(0,50)) PRESS_AND_BREAK(input_a,0,0)
         if (RANGE(50,60)) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
-        if (RANGE(60,70) && spirit>=400) OUTPUT(0x6BC,0,0)
-        if (RANGE(70,80) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6BC,0,1)
+        if (RANGE(60,70) && spirit>=400) PRESS_AND_BREAK(input_a,0,0)
+        if (RANGE(70,80) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_a,0,1)
         break;
     case 400: case 401:
         PREPARE_TIMER();
-        if (RANGE(0,10) && spirit>=400) OUTPUT(0x6C4,0,1)
+        if (RANGE(0,10) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_623_C; break; }
@@ -172,7 +165,7 @@ void Alice::update_cpu_action_policy()
         break;
     case 402:
         PREPARE();
-        if (RANGE(0,10) && spirit>=400) OUTPUT(0x6C4,0,1)
+        if (RANGE(0,10) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_623_C; break; }
@@ -183,7 +176,7 @@ void Alice::update_cpu_action_policy()
     case 404: case 405: case 406:
         PREPARE_TIMER();
         if (RANGE(0,10) && spirit>=600) { input_c=2; input_horizontal=facing; input_vertical=1; break; }
-        if (RANGE(10,20) && spirit>=600) OUTPUT(0x6C4,0,1)
+        if (RANGE(10,20) && spirit>=600) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_623_C; break; }
@@ -214,7 +207,7 @@ void Alice::update_cpu_action_policy()
         if (((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) && (attack_state.opponent->current_action<=95 || attack_state.opponent->current_action>=140)) {
 #define INPUT_DONE { input_bc=2; goto policy_dispatch; }
 #define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && hand[0].record_id==(sequence)) INPUT_DONE
-#define CONTROL_DONE(button,x,y) { I(button)=2; input_vertical=(y); input_horizontal=(x); goto policy_dispatch; }
+#define PRESS_AND_DISPATCH(button,x,y) { (button)=2; input_vertical=(y); input_horizontal=(x); goto policy_dispatch; }
             if (position_y==0.0f) {
                 if (attack_state.opponent->position_y==0.0f) {
                     if (hand_count>0) {
@@ -237,23 +230,23 @@ void Alice::update_cpu_action_policy()
                     if (h<=800.0 && h>=400.0 && RNG(1000)<15 && spirit>=600) { secondary_command_flags=COMMAND_623_C; goto policy_dispatch; }
                     if (doll_counters[PLACED_DOLL_COUNT]>0 && RNG(1000)<15 && spirit>=400) { secondary_command_flags=COMMAND_2N2_C; goto policy_dispatch; }
                     if (h<=110.0) {
-                        if (RNG(1000)<60) CONTROL_DONE(0x6BC,0,0)
-                        if (h>80.0f && RNG(1000)<40) CONTROL_DONE(0x6BC,0,1)
+                        if (RNG(1000)<60) PRESS_AND_DISPATCH(input_a,0,0)
+                        if (h>80.0f && RNG(1000)<40) PRESS_AND_DISPATCH(input_a,0,1)
                     }
                     if (RNG(1000)<75 && h<350.0f && h>80.0f) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
                     if (h<=300.0f && h>=60.0) {
                         if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_623_B; goto policy_dispatch; }
                         if (h<210.0 && RNG(1000)<50) { input_a=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
                     }
-                    if (h>=250.0 && h<=500.0 && RNG(1000)<70) CONTROL_DONE(0x6BC,0,0)
+                    if (h>=250.0 && h<=500.0 && RNG(1000)<70) PRESS_AND_DISPATCH(input_a,0,0)
                     if (h>=250.0 && h<=400.0 && RNG(1000)<30) { input_a=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
                     if (control_count<=spirit) {
-                        if (h>=120.0 && RNG(1000)<=5) CONTROL_DONE(0x6C0,0,0)
+                        if (h>=120.0 && RNG(1000)<=5) PRESS_AND_DISPATCH(input_b,0,0)
                         if (h>=200.0 && RNG(1000)<=5) { input_b=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
                         if (h>=400.0) {
-                            if (RNG(1000)<=5) CONTROL_DONE(0x6C0,0,0)
+                            if (RNG(1000)<=5) PRESS_AND_DISPATCH(input_b,0,0)
                             if (RNG(1000)<=5) { input_b=2; input_horizontal=facing; input_vertical=0; }
-                            else if (RNG(1000)<=5) CONTROL_DONE(0x6C0,0,1)
+                            else if (RNG(1000)<=5) PRESS_AND_DISPATCH(input_b,0,1)
                         }
                     }
                 } else {
@@ -278,10 +271,10 @@ void Alice::update_cpu_action_policy()
                     if (h<=300.0f && h>=100.0 && v>50.0 && v<150.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
                     if (RNG(1000)<75 && h<350.0f && h>80.0f && v<75.0f) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
                     if (control_count<=spirit) {
-                        if (h>=400.0 && v<200.0 && RNG(1000)<=5) CONTROL_DONE(0x6C0,0,0)
+                        if (h>=400.0 && v<200.0 && RNG(1000)<=5) PRESS_AND_DISPATCH(input_b,0,0)
                         if (h>=250.0) {
-                            if (RNG(1000)<=5) CONTROL_DONE(0x6C4,0,0)
-                            if (RNG(1000)<=5) CONTROL_DONE(0x6C4,0,1)
+                            if (RNG(1000)<=5) PRESS_AND_DISPATCH(input_c,0,0)
+                            if (RNG(1000)<=5) PRESS_AND_DISPATCH(input_c,0,1)
                         }
                     }
                 }
@@ -293,12 +286,12 @@ void Alice::update_cpu_action_policy()
                     }
                     if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
                         int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
-                        if (v<static_cast<float>(rising*150+100) && RNG(1000)<20) CONTROL_DONE(0x6BC,0,0)
+                        if (v<static_cast<float>(rising*150+100) && RNG(1000)<20) PRESS_AND_DISPATCH(input_a,0,0)
                     }
                     if (h<=300.0f && h<=150.0f && v<80.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
                     if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
                         int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
-                        if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) CONTROL_DONE(0x6BC,0,1)
+                        if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) PRESS_AND_DISPATCH(input_a,0,1)
                     }
                     if (control_count<=spirit) {
                         if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
@@ -309,7 +302,7 @@ void Alice::update_cpu_action_policy()
                         if (h>250.0) {
                             if (RNG(1000)<5) { input_c=2; input_vertical=0; input_horizontal=0; }
                             if (RNG(1000)<5 && h>480.0) { input_c=2; input_vertical=0; input_horizontal=facing; }
-                            if (RNG(1000)<25 && v>100.0 && h>300.0f) CONTROL_DONE(0x6C4,0,1)
+                            if (RNG(1000)<25 && v>100.0 && h>300.0f) PRESS_AND_DISPATCH(input_c,0,1)
                         }
                     }
                 } else {
@@ -319,12 +312,12 @@ void Alice::update_cpu_action_policy()
                     }
                     if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
                         int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
-                        if (v<static_cast<float>(rising*150+100) && RNG(1000)<20) CONTROL_DONE(0x6BC,0,0)
+                        if (v<static_cast<float>(rising*150+100) && RNG(1000)<20) PRESS_AND_DISPATCH(input_a,0,0)
                     }
                     if (h<=300.0f && h<=150.0f && v<80.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
                     if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
                         int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
-                        if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) CONTROL_DONE(0x6BC,0,1)
+                        if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) PRESS_AND_DISPATCH(input_a,0,1)
                     }
                     if (control_count<=spirit) {
                         if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
@@ -335,12 +328,12 @@ void Alice::update_cpu_action_policy()
                         if (h>250.0) {
                             if (RNG(1000)<5) { input_c=2; input_vertical=0; input_horizontal=0; }
                             if (RNG(1000)<5 && h>480.0) { input_c=2; input_vertical=0; input_horizontal=facing; }
-                            if (RNG(1000)<25 && v>100.0 && h>300.0f) CONTROL_DONE(0x6C4,0,1)
+                            if (RNG(1000)<25 && v>100.0 && h>300.0f) PRESS_AND_DISPATCH(input_c,0,1)
                         }
                     }
                 }
             }
-#undef CONTROL_DONE
+#undef PRESS_AND_DISPATCH
 #undef TRY
 #undef INPUT_DONE
         }
@@ -607,15 +600,8 @@ namespace th105 {
 #undef DURATION
 #undef CHOOSE
 #undef AIM
-#undef OUTPUT
+#undef PRESS_AND_BREAK
 #undef RANGE
 #undef PREPARE
 #undef RNG
-#undef F
-#undef C
-#undef B
-#undef S
-#undef U
-#undef I
-#undef FIELD
 }

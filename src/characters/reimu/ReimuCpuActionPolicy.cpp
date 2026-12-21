@@ -13,17 +13,10 @@ namespace th105 {
 unsigned int __cdecl mt19937_next_u32();
 int __cdecl selector_random_roll(int limit);
 
-#define FIELD(type, offset) (*reinterpret_cast<type *>(reinterpret_cast<unsigned char *>(this) + (offset)))
-#define I(o) FIELD(int,o)
-#define U(o) FIELD(unsigned,o)
-#define S(o) FIELD(short,o)
-#define B(o) FIELD(unsigned char,o)
-#define C(o) FIELD(signed char,o)
-#define F(o) FIELD(float,o)
 #define RNG(n) static_cast<unsigned>(selector_random_roll(n))
 #define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
 #define RANGE(a,b) (control_word_0>=(a) && control_word_0<=(b))
-#define OUTPUT(button,x,y) { I(button)=2; input_horizontal=(x); input_vertical=(y); break; }
+#define PRESS_AND_BREAK(button,x,y) { (button)=2; input_horizontal=(x); input_vertical=(y); break; }
 #define AIM(limit) (-(int)(short)(int)atan2_degrees(attack_state.opponent->position_y-position_y, (float)facing*(attack_state.opponent->position_x-position_x)) >= (limit))
 
 } // namespace th105
@@ -57,21 +50,21 @@ void Reimu::update_cpu_action_policy()
         break;
     case 300:
         PREPARE();
-        if (RANGE(10,90)) OUTPUT(0x6BC,0,0)
-        if (control_word_0>=90) OUTPUT(0x6BC,facing,0)
+        if (RANGE(10,90)) PRESS_AND_BREAK(input_a,0,0)
+        if (control_word_0>=90) PRESS_AND_BREAK(input_a,facing,0)
         break;
     case 301:
         PREPARE();
-        if (RANGE(30,65)) OUTPUT(0x6BC,facing,0)
-        if (RANGE(65,80) && spirit>=400) OUTPUT(0x6C0,0,0)
-        if (RANGE(80,95) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
+        if (RANGE(30,65)) PRESS_AND_BREAK(input_a,facing,0)
+        if (RANGE(65,80) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
+        if (RANGE(80,95) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         break;
     case 302:
         PREPARE();
-        if (RANGE(0,30) && spirit>=300) OUTPUT(0x6C0,0,0)
-        if (RANGE(30,50) && spirit>=400) OUTPUT(0x6C4,0,0)
+        if (RANGE(0,30) && spirit>=300) PRESS_AND_BREAK(input_b,0,0)
+        if (RANGE(30,50) && spirit>=400) PRESS_AND_BREAK(input_c,0,0)
         if (skill_levels[7]==0 && static_cast<int>(attack_state.collision_result)==1 && RANGE(60,95) && spirit>=200 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { secondary_command_flags=COMMAND_623_B; break; }
-        if (RANGE(60,65) && spirit>=200 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
+        if (RANGE(60,65) && spirit>=200 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,76) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(77,78) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
@@ -99,9 +92,9 @@ void Reimu::update_cpu_action_policy()
         break;
     case 303:
         PREPARE();
-        if (RANGE(30,65)) OUTPUT(0x6BC,facing,0)
-        if (RANGE(65,80) && spirit>=400) OUTPUT(0x6C0,0,0)
-        if (RANGE(80,95) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
+        if (RANGE(30,65)) PRESS_AND_BREAK(input_a,facing,0)
+        if (RANGE(65,80) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
+        if (RANGE(80,95) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
             case 200: case 201: input_bc=2; break;
@@ -132,7 +125,7 @@ void Reimu::update_cpu_action_policy()
     case 306:
         PREPARE();
         if (RANGE(0,15) && attack_state.opponent->position_y>position_y) { input_a=1; input_horizontal=facing; input_vertical=0; break; }
-        if (RANGE(15,25) && spirit>=300) OUTPUT(0x6C0,0,AIM(30))
+        if (RANGE(15,25) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(30,40) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
@@ -140,7 +133,7 @@ void Reimu::update_cpu_action_policy()
         break;
     case 307:
         PREPARE();
-        if (RANGE(0,30) && spirit>=300) OUTPUT(0x6C0,0,AIM(30))
+        if (RANGE(0,30) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
         if (RANGE(35,40) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(40,42) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(42,44) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
@@ -148,25 +141,25 @@ void Reimu::update_cpu_action_policy()
         break;
     case 308:
         PREPARE();
-        if (RANGE(0,25) && spirit>=300) OUTPUT(0x6C0,0,AIM(20))
-        if (RANGE(25,35) && spirit>=300) OUTPUT(0x6C4,0,1)
+        if (RANGE(0,25) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(20))
+        if (RANGE(25,35) && spirit>=300) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(45,50) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         break;
     case 320:
         PREPARE();
-        if (RANGE(0,90)) OUTPUT(0x6BC,0,0)
+        if (RANGE(0,90)) PRESS_AND_BREAK(input_a,0,0)
         break;
     case 321:
         PREPARE();
-        if (RANGE(0,50)) OUTPUT(0x6BC,0,0)
-        if (RANGE(50,75)) OUTPUT(0x6BC,facing,0)
-        if (RANGE(75,80) && spirit>=400) OUTPUT(0x6BC,0,0)
-        if (RANGE(80,85) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6BC,0,1)
+        if (RANGE(0,50)) PRESS_AND_BREAK(input_a,0,0)
+        if (RANGE(50,75)) PRESS_AND_BREAK(input_a,facing,0)
+        if (RANGE(75,80) && spirit>=400) PRESS_AND_BREAK(input_a,0,0)
+        if (RANGE(80,85) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_a,0,1)
         break;
     case 400: case 401:
         PREPARE();
-        if (RANGE(0,10) && spirit>=400) OUTPUT(0x6C4,0,1)
+        if (RANGE(0,10) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
@@ -180,14 +173,14 @@ void Reimu::update_cpu_action_policy()
         break;
     case 402:
         PREPARE();
-        if (RANGE(0,10) && spirit>=400) OUTPUT(0x6C4,0,1)
+        if (RANGE(0,10) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         break;
     case 404: case 405: case 406:
         PREPARE();
-        if (RANGE(0,5) && spirit>=400) OUTPUT(0x6C4,0,1)
+        if (RANGE(0,5) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(5,20) && spirit>=400 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
@@ -227,11 +220,11 @@ void Reimu::update_cpu_action_policy()
         if (((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) && (attack_state.opponent->current_action<=95 || attack_state.opponent->current_action>=140)) do {
 #define INPUT_DONE { input_bc=2; break; }
 #define TRY(condition,limit,sequence) if ((condition) && hand_count>0 && RNG(1000)<(limit) && hand[0].record_id==(sequence)) INPUT_DONE
-#define CONTROL_DONE(button,x,y) { I(button)=2; input_vertical=(y); input_horizontal=(x); break; }
+#define PRESS_VERTICAL_FIRST_AND_BREAK(button,x,y) { (button)=2; input_vertical=(y); input_horizontal=(x); break; }
             if (position_y==0.0f) {
                 if (attack_state.opponent->position_y==0.0f) {
                     if (h<=90.0f) {
-                        if (RNG(1000)<75) CONTROL_DONE(0x6BC,0,0)
+                        if (RNG(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
                         if (RNG(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
                         if (hand_count>0 && RNG(1000)<10 && hand[0].record_id==214) INPUT_DONE
                     }
@@ -244,8 +237,8 @@ void Reimu::update_cpu_action_policy()
                     if (h<=240.0 && h>=90.0f) {
                         if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
                         if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
-                        if (RNG(1000)<100) CONTROL_DONE(0x6BC,0,0)
-                        if (RNG(1000)<125) CONTROL_DONE(0x6BC,0,1)
+                        if (RNG(1000)<100) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
+                        if (RNG(1000)<125) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,1)
                         if (RNG(1000)<50) { input_horizontal=facing; input_a=2; input_vertical=0; break; }
                     }
                     if (h<=180.0f && h>=120.0 && RNG(1000)<=50) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
@@ -254,9 +247,9 @@ void Reimu::update_cpu_action_policy()
                         if (RNG(1000)<=10 && spirit>=400) { secondary_command_flags=COMMAND_214_C; break; }
                     }
                     if (control_count<=spirit) {
-                        if (h>=120.0 && RNG(1000)<=5) CONTROL_DONE(0x6C0,0,1)
+                        if (h>=120.0 && RNG(1000)<=5) PRESS_VERTICAL_FIRST_AND_BREAK(input_b,0,1)
                         if (h>=180.0f) {
-                            if (RNG(1000)<=10) CONTROL_DONE(0x6C0,0,0)
+                            if (RNG(1000)<=10) PRESS_VERTICAL_FIRST_AND_BREAK(input_b,0,0)
                             if (h>=240.0 && RNG(1000)<=5) { input_c=2; input_vertical=0; input_horizontal=0; }
                         }
                     }
@@ -293,11 +286,11 @@ void Reimu::update_cpu_action_policy()
                 }
                 if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
                     int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
-                    if (v<static_cast<float>(rising*150+100) && RNG(1000)<50) CONTROL_DONE(0x6BC,0,0)
+                    if (v<static_cast<float>(rising*150+100) && RNG(1000)<50) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
                 }
                 if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
                     int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
-                    if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) CONTROL_DONE(0x6BC,0,1)
+                    if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,1)
                 }
                 if (control_count<=spirit) {
                     if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
@@ -316,11 +309,11 @@ void Reimu::update_cpu_action_policy()
                 if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
                 if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
                     int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
-                    if (v<static_cast<float>(rising*150+100) && RNG(1000)<50) CONTROL_DONE(0x6BC,0,0)
+                    if (v<static_cast<float>(rising*150+100) && RNG(1000)<50) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
                 }
                 if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
                     int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
-                    if (v<static_cast<float>((falling+2)*50) && RNG(1000)<75) CONTROL_DONE(0x6BC,0,1)
+                    if (v<static_cast<float>((falling+2)*50) && RNG(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,1)
                 }
                 if (h<=210.0 && h>=90.0f && v<100.0 && position_y<attack_state.opponent->position_y && RNG(1000)<75) { input_horizontal=facing; input_a=2; input_vertical=0; break; }
                 if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
@@ -331,7 +324,7 @@ void Reimu::update_cpu_action_policy()
                 if (h>250.0 && v<200.0 && RNG(1000)<20) { input_c=2; input_vertical=0; input_horizontal=0; }
                 if (h<300.0f && v>200.0 && position_y>attack_state.opponent->position_y && RNG(1000)<25) { input_c=2; input_vertical=0; input_horizontal=0; }
             }
-#undef CONTROL_DONE
+#undef PRESS_VERTICAL_FIRST_AND_BREAK
 #undef TRY
 #undef INPUT_DONE
         } while (0);
@@ -586,15 +579,8 @@ void Reimu::update_cpu_action_policy()
 #undef DURATION
 #undef CHOOSE
 #undef AIM
-#undef OUTPUT
+#undef PRESS_AND_BREAK
 #undef RANGE
 #undef PREPARE
 #undef RNG
-#undef F
-#undef C
-#undef B
-#undef S
-#undef U
-#undef I
-#undef FIELD
 }
