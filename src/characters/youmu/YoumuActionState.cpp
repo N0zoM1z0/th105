@@ -54,7 +54,7 @@ extern int g_battle_difficulty;
 void Youmu::update_slot_28()
 {
     unsigned char *raw = reinterpret_cast<unsigned char *>(this);
-    short v2;
+    short follow_ticks;
     int v5;
     float v17; // target loads/stores single-precision field values
     int v59;
@@ -247,16 +247,16 @@ void Youmu::update_slot_28()
 
     default_center_x = 0;
     default_center_y = 90;
-    v2 = word_7e8;
-    if (v2 >= 1)
-        word_7e8 = v2 - 1;
-    if (word_7ea > 0)
+    follow_ticks = phantom_follow_opponent_ticks;
+    if (follow_ticks >= 1)
+        phantom_follow_opponent_ticks = follow_ticks - 1;
+    if (phantom_mimic_ticks > 0)
     {
-        if (word_7ec > 0)
+        if (mimic_no_card_gain > 0)
             card_gain_multiplier = 0.0;
-        --word_7ea;
+        --phantom_mimic_ticks;
         if (attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0)
-            word_7ea = 0;
+            phantom_mimic_ticks = 0;
         if (current_action >= 600)
         {
             if (current_action <= 699)
@@ -264,18 +264,18 @@ void Youmu::update_slot_28()
                 if (current_action == 602 || current_action == 605)
                 {
                     if (!sequence_index)
-                        word_7ea = 0;
+                        phantom_mimic_ticks = 0;
                 }
                 else
                 {
-                    word_7ea = 0;
+                    phantom_mimic_ticks = 0;
                 }
             }
         }
     }
     else
     {
-        word_7ec = 0;
+        mimic_no_card_gain = 0;
     }
     if (attack_state.hit_stop || attack_state.opponent->time_stop) return;
     v5 = current_action;
@@ -2028,8 +2028,8 @@ void Youmu::update_slot_28()
         if ( sequence_entry(1) )
         {
             charge_card_gauge(50);
-            byte_7e5 = 1;
-            word_7e6 = 1;
+            phantom_command_status = 1;
+            phantom_command = PHANTOM_SPIRAL_SHOT;
             consume_spirit(200, 60);
         }
         return;
@@ -2042,8 +2042,8 @@ void Youmu::update_slot_28()
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
             charge_card_gauge(50);
-            byte_7e5 = 1;
-            word_7e6 = 2;
+            phantom_command_status = 1;
+            phantom_command = PHANTOM_DASH;
             consume_spirit(200, 60);
         }
         return;
@@ -2054,8 +2054,8 @@ void Youmu::update_slot_28()
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
             charge_card_gauge(50);
-            byte_7e5 = 1;
-            word_7e6 = 3;
+            phantom_command_status = 1;
+            phantom_command = PHANTOM_DELAYED_SPIRAL_SHOT;
             consume_spirit(200, 60);
         }
         return;
@@ -2082,8 +2082,8 @@ void Youmu::update_slot_28()
         if ( sequence_entry(1) )
         {
             charge_card_gauge(50);
-            byte_7e5 = 1;
-            word_7e6 = 1;
+            phantom_command_status = 1;
+            phantom_command = PHANTOM_SPIRAL_SHOT;
             consume_spirit(200, 60);
         }
         v73 = sequence_time;
@@ -2130,8 +2130,8 @@ void Youmu::update_slot_28()
         if ( !sequence_index && !frame_timer && frame_index == 4 )
         {
             charge_card_gauge(50);
-            byte_7e5 = 1;
-            word_7e6 = 2;
+            phantom_command_status = 1;
+            phantom_command = PHANTOM_DASH;
             consume_spirit(200, 60);
         }
         if ( sequence_time
@@ -2168,8 +2168,8 @@ void Youmu::update_slot_28()
         if ( sequence_entry(1) )
         {
             charge_card_gauge(50);
-            byte_7e5 = 1;
-            word_7e6 = 3;
+            phantom_command_status = 1;
+            phantom_command = PHANTOM_DELAYED_SPIRAL_SHOT;
             consume_spirit(200, 60);
         }
         v73 = sequence_time;
@@ -3004,8 +3004,8 @@ void Youmu::update_slot_28()
                 set_action(0);
             if ( !sequence_index && !frame_timer && frame_index == 5 )
             {
-                byte_7e5 = 1;
-                word_7e6 = 4;
+                phantom_command_status = 1;
+                phantom_command = PHANTOM_DASH_AND_FOLLOW;
                 consume_spirit(200, 120);
                 attack_state.collision_result = 1;
                 charge_card_gauge(50);
@@ -3022,8 +3022,8 @@ void Youmu::update_slot_28()
             set_action(0);
         if ( sequence_entry(1) )
         {
-            byte_7e5 = 1;
-            word_7e6 = 5;
+            phantom_command_status = 1;
+            phantom_command = PHANTOM_SHOT_BARRAGE;
             consume_spirit(200, 120);
             attack_state.collision_result = 1;
             charge_card_gauge(50);
@@ -3038,8 +3038,8 @@ void Youmu::update_slot_28()
             set_action(0);
         if ( sequence_entry(1) )
         {
-            byte_7e5 = 1;
-            word_7e6 = 6;
+            phantom_command_status = 1;
+            phantom_command = PHANTOM_ANGLE_SWEEP;
             consume_spirit(200, 120);
             attack_state.collision_result = 1;
             charge_card_gauge(50);
@@ -3243,8 +3243,8 @@ void Youmu::update_slot_28()
             }
             if ( sequence_entry(3) )
             {
-                word_7ea = 240;
-                word_7ec = 1;
+                phantom_mimic_ticks = 240;
+                mimic_no_card_gain = 1;
                 payload_446[0] = 0.0;
                 payload_446[1] = 0.0;
                 payload_446[2] = 0.0;
@@ -3611,7 +3611,7 @@ void Youmu::update_slot_28()
                     }
                     if ( sequence_entry(3) )
                     {
-                        word_7ea = 600;
+                        phantom_mimic_ticks = 600;
                         payload_452[0] = 0.0;
                         payload_452[1] = 0.0;
                         payload_452[2] = 0.0;
@@ -4102,7 +4102,7 @@ void Youmu::update_slot_28()
             center_x = 35.0;
             center_y = 70.0;
             dispatch_character_wave_handle(0x32u);
-            word_7e6 = 10;
+            phantom_command = PHANTOM_STORY_CENTER;
         LABEL_1715:
             if ( frame_index == 7 )
             {

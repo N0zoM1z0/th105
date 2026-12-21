@@ -315,7 +315,7 @@ void YoumuObject::finalize_action()
         }
         return;
 
-    case 899:
+    case Youmu::PHANTOM_OBJECT:
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         attack_state.reflection_disabled = 1;

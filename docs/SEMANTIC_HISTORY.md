@@ -5675,3 +5675,25 @@ Six affected units matched 19 functions, including the full 67,936-byte
 fighter and 49,744-byte object envelopes. The fighter's separate
 dispatcher diagnostic pairs all 125 owners. See
 `build/semantic/marisa-orbit-*`.
+
+### Youmu's phantom receives commands and copies a delayed pose
+
+Youmu's fighter action entry (`0x0053A1D0`) requests one phantom (object
+899) after each battle reset. Fighter update writes a signed command
+at +0x7E6. The phantom's idle sequence consumes commands 1–6 for bursts
+and dashes; command 10 sends it toward the center for story action 740.
+The accompanying byte at +0x7E5 is a status write shared by both objects.
+The reviewed fighter and object code writes it but does not read it.
+
+A hit in the phantom's alternate dash (sequence 8) sets +0x7E8 to 180.
+While the countdown is nonzero, the idle phantom follows the opponent
+instead of Youmu. The separate timer at +0x7EA covers the mimic behavior
+started by actions 602 and 605. It keeps the phantom in sequence 7,
+applying the owner's ten-frame-old record. +0x7EC suppresses card gain
+while that timer is active for the 602 version. The timer checks and
+copies remain in their original update order.
+
+Five affected units matched 18 functions, including both action roots
+and both entry handlers. The separate owner diagnostics pair 98/98 for
+the fighter update and 30/30 each for the phantom update and object
+entry. See `build/semantic/youmu-phantom-*`.

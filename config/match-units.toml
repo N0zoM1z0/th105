@@ -17757,7 +17757,7 @@ notes = "Exact canonical JP 1.06a Youmu action-state root: 37692 callable / 3881
 
 [[units.gpt-web-youmu-vslot28-full-root.functions]]
 address = "0x00530200"
-symbol_base = "Youmu_update_slot_28"
+symbol_base = "?update_slot_28@Youmu@@UAEXXZ"
 rel32_targets = [
   "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
   "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
@@ -18038,7 +18038,7 @@ notes = "Complete JP1.06a YoumuObject slot3C 0x00543670; 5159 callable / full 54
 
 [[units.gpt-web-youmu-object-action-entry.functions]]
 address = "0x00543670"
-symbol_base = "YoumuObject_finalize_action"
+symbol_base = "?finalize_action@YoumuObject@@UAEXXZ"
 rel32_targets = [
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
@@ -22285,7 +22285,7 @@ notes = "Exact JP1.06a YoumuObject slot28 update 0x53CEA0: 25944 callable and 26
 
 [[units.exact-first-youmu-object-update.functions]]
 address = "0x0053CEA0"
-symbol_base = "YoumuObject_update_slot_28"
+symbol_base = "?update_slot_28@YoumuObject@@UAEXXZ"
 rel32_targets = [
     "?emit_repeated_effects_for_owner_state@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAEEHHH@Z=0x005575C0",
     "selector_random_roll=0x004067D0",

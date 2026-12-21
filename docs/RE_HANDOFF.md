@@ -52,8 +52,12 @@ word and shared travel angle. See
 [the orbiter evidence](SEMANTIC_HISTORY.md#marisas-orbiters-have-a-lifetime-an-attack-window-and-a-shared-angle)
 and `build/semantic/marisa-orbit-*`.
 
-Next, trace Youmu's saved position and short timers at +0x7E4–+0x7FC
-across her fighter and object updates. Use
+Youmu's phantom now names its command, follow-target timer, and delayed
+mimic state. See [the phantom evidence](SEMANTIC_HISTORY.md#youmus-phantom-receives-commands-and-copies-a-delayed-pose)
+and `build/semantic/youmu-phantom-*`.
+
+Next, name Youmu's separate pose at +0x7F0–+0x7FC by tracing what object
+930's two sequences publish and read. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols.
 The [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

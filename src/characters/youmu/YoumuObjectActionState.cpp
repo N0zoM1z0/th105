@@ -398,18 +398,18 @@ void YoumuObject::update_slot_28()
   if(advance_frame_and_dispatch()) retire();
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==3) retire();
   return;
- case 899:
+ case Youmu::PHANTOM_OBJECT:
   attack_state.opponent=owner_character->attack_state.opponent;
   if(sequence_index!=1 && sequence_index!=4 && sequence_index!=6 && sequence_index!=7 && (owner_character->current_action==602 || owner_character->current_action==605)) {
-   attack_state.health=0; owner_character->word_7e6=0; select_sequence(6); work_short_0=0; ignores_time_stop=1; return;
+   attack_state.health=0; owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(6); work_short_0=0; ignores_time_stop=1; return;
   }
   switch(sequence_index) {
   case 0:
-   color_alpha=owner_character->color_alpha; attack_state.skill_index=-1; owner_character->byte_7e5=0; facing=owner_character->facing;
+   color_alpha=owner_character->color_alpha; attack_state.skill_index=-1; owner_character->phantom_command_status=0; facing=owner_character->facing;
    if(owner_character->current_action==720 && (owner_character->sequence_index==1 || owner_character->sequence_index==2)) {
     velocity_x+=1.5; velocity_y=0;
     if(position_x>1380.0f || position_x<-100.0) velocity_x=0;
-   } else if(owner_character->word_7e8==0) {
+   } else if(owner_character->phantom_follow_opponent_ticks==0) {
     if(facing==1) velocity_x=(owner_character->position_x-100.0-position_x)*D(0.025f);
     if(facing==-1) velocity_x=(owner_character->position_x+100.0-position_x)*D(-0.025f);
     velocity_y=(owner_character->position_y+200.0-position_y)*D(0.025f);
@@ -422,30 +422,30 @@ void YoumuObject::update_slot_28()
    scale_y=scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_0))*D(0.2f)+1.0);
    if(work_short_0%10==0) {
     payload[0]=0; payload[1]=0; payload[2]=1;
-    SPAWN_AT(899,static_cast<float>(random_float(50)-25.0+position_x),static_cast<float>(random_float(50)-25.0+position_y),-1,3);
+    SPAWN_AT(Youmu::PHANTOM_OBJECT,static_cast<float>(random_float(50)-25.0+position_x),static_cast<float>(random_float(50)-25.0+position_y),-1,3);
    }
-   if(owner_character->word_7e6==1) { attack_state.health=0; owner_character->word_7e6=0; select_sequence(2); work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
-   if(owner_character->word_7e6==2) {
+   if(owner_character->phantom_command==Youmu::PHANTOM_SPIRAL_SHOT) { attack_state.health=0; owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(2); work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
+   if(owner_character->phantom_command==Youmu::PHANTOM_DASH) {
     attack_state.health=0; attack_state.collision_result=0; draw_layer=1; attack_state.remaining_hits=1;
     spawn_params[0]=-atan2_degrees(static_cast<float>(attack_state.opponent->position_y-position_y+100.0),static_cast<float>(facing*(attack_state.opponent->position_x-position_x)));
     if(spawn_params[0]>10.0f) spawn_params[0]=10; if(spawn_params[0]<-10.0f) spawn_params[0]=-10; spawn_params[1]=40;
-    owner_character->word_7e6=0; select_sequence(3); attack_state.skill_index=-1; work_short_0=0; owner_character->dispatch_character_wave_handle(2); return;
+    owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(3); attack_state.skill_index=-1; work_short_0=0; owner_character->dispatch_character_wave_handle(2); return;
    }
-   if(owner_character->word_7e6==3) { attack_state.health=0; owner_character->word_7e6=0; select_sequence(5); work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
-   if(owner_character->word_7e6==4) {
-    attack_state.health=0; owner_character->word_7e6=0; draw_layer=1; attack_state.remaining_hits=1; attack_state.collision_result=0;
+   if(owner_character->phantom_command==Youmu::PHANTOM_DELAYED_SPIRAL_SHOT) { attack_state.health=0; owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(5); work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
+   if(owner_character->phantom_command==Youmu::PHANTOM_DASH_AND_FOLLOW) {
+    attack_state.health=0; owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; draw_layer=1; attack_state.remaining_hits=1; attack_state.collision_result=0;
     spawn_params[0]=-atan2_degrees(static_cast<float>(attack_state.opponent->position_y-position_y+100.0),static_cast<float>(facing*(attack_state.opponent->position_x-position_x)));
     if(spawn_params[0]>10.0f) spawn_params[0]=10; if(spawn_params[0]<-10.0f) spawn_params[0]=-10; spawn_params[1]=40;
     select_sequence(8); attack_state.skill_index=3; work_short_0=0; owner_character->dispatch_character_wave_handle(2); return;
    }
-   if(owner_character->word_7e6==5) { attack_state.health=0; owner_character->word_7e6=0; select_sequence(9); work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
-   if(owner_character->word_7e6==6) { attack_state.health=0; owner_character->word_7e6=0; select_sequence(10); work_float_0=0; work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
-   if(owner_character->word_7e6==10) { select_sequence(11); work_short_0=0; return; }
+   if(owner_character->phantom_command==Youmu::PHANTOM_SHOT_BARRAGE) { attack_state.health=0; owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(9); work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
+   if(owner_character->phantom_command==Youmu::PHANTOM_ANGLE_SWEEP) { attack_state.health=0; owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(10); work_float_0=0; work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
+   if(owner_character->phantom_command==Youmu::PHANTOM_STORY_CENTER) { select_sequence(11); work_short_0=0; return; }
    break;
   case 1:
    if(color_alpha>=13) color_alpha-=13; else RETIRE(); scale_y=scale_x=static_cast<float>(scale_x*D(0.94f)); velocity_y-=D(0.1f); break;
   case 2:
-   owner_character->word_7e6=0; owner_character->byte_7e5=1; velocity_x*=0.5; velocity_y*=0.5;
+   owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; owner_character->phantom_command_status=1; velocity_x*=0.5; velocity_y*=0.5;
    if(sequence_time>=10 && sequence_time%5==0 && work_short_0<=10) {
     owner_character->dispatch_character_wave_handle(0);
     payload[0]=static_cast<float>(work_short_0*20); payload[1]=0; payload[2]=1;
@@ -454,20 +454,20 @@ void YoumuObject::update_slot_28()
     SPAWN_AT(801,static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0])*50.0*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0])*50.0+position_y),1,3);
     ++work_short_0;
    }
-   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=90) { owner_character->byte_7e5=0; select_sequence(0); work_short_0=0; return; }
+   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=90) { owner_character->phantom_command_status=0; select_sequence(0); work_short_0=0; return; }
    break;
   case 3:
-   owner_character->word_7e6=0; advance_state_six_counter_conditional(0);
-   if(attack_state.health<=-1) { attack_state.remaining_hits=0; spawn_params[1]=0; velocity_x=0; velocity_y=0; select_sequence(0); draw_layer=-1; owner_character->byte_7e5=0; return; }
+   owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; advance_state_six_counter_conditional(0);
+   if(attack_state.health<=-1) { attack_state.remaining_hits=0; spawn_params[1]=0; velocity_x=0; velocity_y=0; select_sequence(0); draw_layer=-1; owner_character->phantom_command_status=0; return; }
    if(sequence_time>=14 || position_x>1380.0f || position_x<-100.0) {
     spawn_params[1]-=4.0;
-    if(spawn_params[1]<=0.0f) { velocity_x=0; velocity_y=0; select_sequence(0); draw_layer=-1; owner_character->byte_7e5=0; return; }
-   } else { payload[0]=spawn_params[1]; payload[1]=0; payload[2]=4; SPAWN(899,1,3); }
+    if(spawn_params[1]<=0.0f) { velocity_x=0; velocity_y=0; select_sequence(0); draw_layer=-1; owner_character->phantom_command_status=0; return; }
+   } else { payload[0]=spawn_params[1]; payload[1]=0; payload[2]=4; SPAWN(Youmu::PHANTOM_OBJECT,1,3); }
    MOVE(); break;
   case 4:
    if(color_alpha>=20) color_alpha-=20; else RETIRE(); rotation_z+=15.0; scale_y=scale_x=static_cast<float>(scale_x+D(0.05f)); break;
   case 5:
-   owner_character->word_7e6=0; owner_character->byte_7e5=1; velocity_x*=0.5; velocity_y*=0.5;
+   owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; owner_character->phantom_command_status=1; velocity_x*=0.5; velocity_y*=0.5;
    if(sequence_time>=30 && sequence_time%5==0 && work_short_0<=17) {
     owner_character->dispatch_character_wave_handle(0);
     payload[0]=static_cast<float>(work_short_0*25); payload[1]=0; payload[2]=1;
@@ -476,25 +476,25 @@ void YoumuObject::update_slot_28()
     SPAWN_AT(801,static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0])*50.0*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0])*50.0+position_y),1,3);
     ++work_short_0;
    }
-   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=90) { owner_character->byte_7e5=0; select_sequence(0); work_short_0=0; return; }
+   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=90) { owner_character->phantom_command_status=0; select_sequence(0); work_short_0=0; return; }
    break;
   case 6:
-   owner_character->word_7e6=0; owner_character->byte_7e5=1; draw_layer=1;
-   if(owner_character->current_action!=602 && owner_character->current_action!=605) { owner_character->byte_7e5=0; color_mode=0; select_sequence(0); draw_layer=-1; work_short_0=0; return; }
-   if(owner_character->word_7ea>0) { draw_layer=-1; color_alpha=128; select_sequence(7); return; }
+   owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; owner_character->phantom_command_status=1; draw_layer=1;
+   if(owner_character->current_action!=602 && owner_character->current_action!=605) { owner_character->phantom_command_status=0; color_mode=0; select_sequence(0); draw_layer=-1; work_short_0=0; return; }
+   if(owner_character->phantom_mimic_ticks>0) { draw_layer=-1; color_alpha=128; select_sequence(7); return; }
    facing=owner_character->facing;
    if(facing==1) velocity_x=(owner_character->position_x-position_x)*D(0.1f);
    if(facing==-1) velocity_x=(owner_character->position_x-position_x)*D(-0.1f);
    velocity_y=(owner_character->position_y+100.0-position_y)*D(0.1f); break;
   case 7:
-   owner_character->word_7e6=0; owner_character->byte_7e5=1;
-   if(owner_character->word_7ea>0) { color_mode=1; apply_owner_record(10); return; }
-   owner_character->byte_7e5=0; ignores_time_stop=0; color_mode=0; color_alpha=255; select_sequence(0); work_short_0=0; return;
+   owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; owner_character->phantom_command_status=1;
+   if(owner_character->phantom_mimic_ticks>0) { color_mode=1; apply_owner_record(10); return; }
+   owner_character->phantom_command_status=0; ignores_time_stop=0; color_mode=0; color_alpha=255; select_sequence(0); work_short_0=0; return;
   case 8:
-   owner_character->word_7e6=0; advance_state_six_counter_conditional(0);
-   if(attack_state.collision_result==1) owner_character->word_7e8=180;
+   owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; advance_state_six_counter_conditional(0);
+   if(attack_state.collision_result==1) owner_character->phantom_follow_opponent_ticks=180;
    if(sequence_time>=14 || position_x>1380.0f || position_x<-100.0 || attack_state.health<=(-1-owner_character->skill_levels[3])*500) {
-    attack_state.remaining_hits=0; spawn_params[1]=0; velocity_x=0; velocity_y=0; select_sequence(0); draw_layer=-1; owner_character->byte_7e5=0; return;
+    attack_state.remaining_hits=0; spawn_params[1]=0; velocity_x=0; velocity_y=0; select_sequence(0); draw_layer=-1; owner_character->phantom_command_status=0; return;
    }
    payload[0]=spawn_params[1]; payload[1]=0; payload[2]=1; SPAWN(813,1,3);
    if(sequence_time%2==0) {
@@ -503,7 +503,7 @@ void YoumuObject::update_slot_28()
    }
    MOVE(); break;
   case 9:
-   owner_character->word_7e6=0; owner_character->byte_7e5=1; velocity_x*=0.5; velocity_y*=0.5;
+   owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; owner_character->phantom_command_status=1; velocity_x*=0.5; velocity_y*=0.5;
    if(sequence_time>=10) {
     velocity_x=0; velocity_y=0;
     if(work_short_0<=4) {
@@ -515,10 +515,10 @@ void YoumuObject::update_slot_28()
      if(sequence_time%2==0) { payload[0]=random_float(360); payload[1]=random_float(60)*D(0.1f)+10.0; payload[2]=2; SPAWN(818,1,3); }
     }
    }
-   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=120) { owner_character->byte_7e5=0; select_sequence(0); work_short_0=0; return; }
+   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=120) { owner_character->phantom_command_status=0; select_sequence(0); work_short_0=0; return; }
    break;
   case 10:
-   owner_character->word_7e6=0; owner_character->byte_7e5=1; velocity_x*=0.5; velocity_y*=0.5;
+   owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; owner_character->phantom_command_status=1; velocity_x*=0.5; velocity_y*=0.5;
    if(sequence_time>=5) {
     velocity_x=0; velocity_y=0;
     int limit;
@@ -530,10 +530,10 @@ void YoumuObject::update_slot_28()
      ++work_short_0; work_float_0+=10.0; owner_character->dispatch_character_wave_handle(0);
     }
    }
-   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=150) { owner_character->byte_7e5=0; select_sequence(0); work_short_0=0; return; }
+   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=150) { owner_character->phantom_command_status=0; select_sequence(0); work_short_0=0; return; }
    break;
   case 11:
-   attack_state.skill_index=-1; owner_character->byte_7e5=0; facing=-1;
+   attack_state.skill_index=-1; owner_character->phantom_command_status=0; facing=-1;
    velocity_x=((640.0-position_x)/30.0)*-1.0; velocity_y=(350.0-position_y)/30.0;
    if(velocity_x>30.0) velocity_x=30; if(velocity_x<-30.0) velocity_x=-30;
    if(velocity_y>30.0) velocity_y=30; if(velocity_y<-30.0) velocity_y=-30;
@@ -541,9 +541,9 @@ void YoumuObject::update_slot_28()
    scale_y=scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_0))*D(0.2f)+1.0);
    if(work_short_0%10==0) {
     payload[0]=0; payload[1]=0; payload[2]=1;
-    SPAWN_AT(899,static_cast<float>(random_float(50)-25.0+position_x),static_cast<float>(random_float(50)-25.0+position_y),-1,3);
+    SPAWN_AT(Youmu::PHANTOM_OBJECT,static_cast<float>(random_float(50)-25.0+position_x),static_cast<float>(random_float(50)-25.0+position_y),-1,3);
    }
-   if(owner_character->current_action!=740) { owner_character->word_7e6=0; select_sequence(0); return; }
+   if(owner_character->current_action!=740) { owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(0); return; }
    if(owner_character->sequence_index==2) { next_sequence_block(); return; }
    break;
   case 12: {
@@ -551,9 +551,9 @@ void YoumuObject::update_slot_28()
    scale_y=scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_0))*D(0.2f)+1.0);
    if(work_short_0%10==0) {
     payload[0]=0; payload[1]=0; payload[2]=1;
-    SPAWN_AT(899,static_cast<float>(random_float(50)-25.0+position_x),static_cast<float>(random_float(50)-25.0+position_y),-1,3);
+    SPAWN_AT(Youmu::PHANTOM_OBJECT,static_cast<float>(random_float(50)-25.0+position_x),static_cast<float>(random_float(50)-25.0+position_y),-1,3);
    }
-   if(owner_character->current_action!=740) { owner_character->word_7e6=0; select_sequence(0); return; }
+   if(owner_character->current_action!=740) { owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(0); return; }
    velocity_x=facing*((owner_character->position_x-position_x)/30.0); velocity_y=(owner_character->position_y-position_y)/30.0;
    if(velocity_x>30.0) velocity_x=30; if(velocity_x<-30.0) velocity_x=-30;
    if(velocity_y>30.0) velocity_y=30; if(velocity_y<-30.0) velocity_y=-30;

@@ -5,12 +5,12 @@ using namespace th105;
 
 void Youmu::finalize_action()
 {
-    if (flag_7e4 == 0) {
+    if (phantom_spawn_requested == 0) {
         float payload[3] = {0, 0, 0};
-        spawn_owned_object_via_manager(899, static_cast<float>(position_x - facing * 600),
+        spawn_owned_object_via_manager(PHANTOM_OBJECT, static_cast<float>(position_x - facing * 600),
                            static_cast<float>(position_y + 100.0),
                            static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
-        flag_7e4 = 1;
+        phantom_spawn_requested = 1;
     }
 
     unsigned char phase;
