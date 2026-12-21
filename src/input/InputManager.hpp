@@ -17,8 +17,13 @@ enum InputButtonIndex {
     InputButtonCount = 8
 };
 
+enum InputSourceId {
+    InputSourceNone = -2,
+    InputSourceKeyboard = -1
+};
+
 struct InputBindings {
-    signed char source_id;
+    signed char source_id; // Nonnegative IDs index the gamepad records.
     int up;
     int down;
     int left;
@@ -45,7 +50,7 @@ public:
     th105::HoldCounters hold;
 
     void reset_counters();
-    void assign_profile(const void *source);
+    void assign_bindings(const th105::InputBindings *source);
 };
 
 class CInputManagerEx : public CInputManager {

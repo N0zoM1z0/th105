@@ -11979,7 +11979,7 @@ address = "0x0043AE90"
 symbol_base = "?prepare_scenario_match@th105@@YAXH@Z"
 rel32_targets = [
   "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
-  "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
+  "?select_input_source@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
 ]
 dir32_targets = [
@@ -11990,16 +11990,16 @@ dir32_targets = [
 
 [units.cross-v106a-player-slot-deck-selection]
 kind = "probe"
-source = "src/ui/profile/PlayerSlotDeckSelection.cpp"
-object = "build/match-units/CrossV106a_PlayerSlotDeckSelection.obj"
+source = "src/ui/profile/PlayerSlotInputSelection.cpp"
+object = "build/match-units/CrossV106a_PlayerSlotInputSelection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
 notes = "Current PlayerSlotRecord selected-deck leaf. Publishing +0x1A8 then selecting +0x140 versus +0x174 and tail-calling the 0x00409D60 profile-block owner naturally makes VC8 reuse the original parameter slot for the block pointer exactly like the 59-byte target."
 
 [[units.cross-v106a-player-slot-deck-selection.functions]]
 address = "0x004313B0"
-symbol_base = "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z"
-rel32_targets = ["?assign_profile@CInputManager@@QAEXPBX@Z=0x00409D60"]
+symbol_base = "?select_input_source@PlayerSlotRecord@th105@@QAEXC@Z"
+rel32_targets = ["?assign_bindings@CInputManager@@QAEXPBUInputBindings@th105@@@Z=0x00409D60"]
 
 [units.cross-v106a-async-scene-load]
 kind = "probe"
@@ -13290,7 +13290,7 @@ symbol_base = "?prepare_match_runtime_by_mode@th105@@YAIH@Z"
 rel32_targets = [
   "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
   "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E80",
-  "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
+  "?select_input_source@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
 ]
 dir32_targets = [
@@ -13944,7 +13944,7 @@ rel32_targets = [
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?capture_binding@CProfileKeyConfig@th105@@AAE_NXZ=0x0044B540",
-  "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
+  "?select_input_source@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
   "?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x004317A0",
   "?invalidate_selected_input@th105@@YAXI@Z=0x0043AFF0",
   "?rebind_selected_input@th105@@YAXHC@Z=0x0043B640",
@@ -16595,7 +16595,7 @@ notes = "Exact PlayerSlot deck-selection caller owns this 0x34 profile-block ass
 
 [[units.gpt-web-profile-block-assign.functions]]
 address = "0x00409D60"
-symbol_base = "?assign_profile@CInputManager@@QAEXPBX@Z"
+symbol_base = "?assign_bindings@CInputManager@@QAEXPBUInputBindings@th105@@@Z"
 rel32_targets = ["_memset=0x0068A440"]
 dir32_targets = ["?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=_direct_input_backend_key_capture"]
 
@@ -24417,7 +24417,7 @@ rel32_targets = [
   "?apply_se_percent@th105@@YAXH@Z=0x0043B1F0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
-  "?assign_profile@CInputManager@@QAEXPBX@Z=0x00409D60",
+  "?assign_bindings@CInputManager@@QAEXPBUInputBindings@th105@@@Z=0x00409D60",
   "?initialize_player_profiles_from_game_config@th105@@YAXXZ=0x0043BA10",
   "?initialize_profile_ui@th105@@YA_NPAVCInputManager@@@Z=0x0043FCA0",
   "?initialize_scene_auxiliary@th105@@YAXXZ=0x006654A0",
@@ -25971,7 +25971,7 @@ rel32_targets = [
  "?get_selected_input@th105@@YAPAVCInputManager@@I@Z=0x0043B010",
  "?get_selected_input_source@th105@@YACI@Z=0x0043B040",
  "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
- "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
+ "?select_input_source@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
 ]
 dir32_targets = [
  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A",

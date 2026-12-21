@@ -46,7 +46,7 @@ void CInputManager::update_player_input_counters_from_raw()
         return;
     }
 
-    if (source_id == -1) {
+    if (source_id == th105::InputSourceKeyboard) {
         if (bindings.left >= 0 && bindings.right >= 0) {
             if (th105::g_direct_input_backend.raw_keyboard_state[
                     static_cast<unsigned char>(bindings.left)] & 0x80) {

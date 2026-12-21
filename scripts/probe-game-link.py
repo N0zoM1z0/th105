@@ -75,7 +75,7 @@ ui/profile/PlayerSlotColor.cpp
 ui/profile/GameConfigProfileStartup.cpp
 ui/design/TextTextureRuntime.cpp
 ui/profile/PlayerSlotDeckView.cpp
-ui/profile/PlayerSlotDeckSelection.cpp
+ui/profile/PlayerSlotInputSelection.cpp
 ui/scene/AsyncSceneLoad.cpp
 ui/scene/SharedSceneBootstrap.cpp
 ui/scene/SceneManagerStorage.cpp

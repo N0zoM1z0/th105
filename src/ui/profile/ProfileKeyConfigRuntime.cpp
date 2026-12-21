@@ -31,7 +31,7 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     live_player_slot = input_slot;
     signed char source = get_active_input_source();
     PlayerSlotRecord *slot = edited_profile;
-    if (source == -1) {
+    if (source == InputSourceKeyboard) {
         memcpy(&draft, &slot->primary, sizeof(slot->primary));
     } else {
         memcpy(&draft, &slot->secondary, sizeof(slot->secondary));
@@ -151,7 +151,7 @@ bool CProfileKeyConfig::update()
                 memcpy(&edited_profile->secondary, &draft, sizeof(edited_profile->secondary));
             edited_profile->input_link.direct_combo_buttons = direct_combo_buttons;
 
-            edited_profile->select_deck(draft.source_id);
+            edited_profile->select_input_source(draft.source_id);
             edited_profile->save_to_profile(0);
 
             if (live_player_slot == 0) {

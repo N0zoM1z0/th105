@@ -7105,3 +7105,29 @@ and Down contributing through the keyboard. Releasing Down cleared the
 counter but kept the keyboard's source ID. Mixed devices were checked in
 emulation, not with a physical controller. See
 `build/semantic/menu-input-provenance-*`.
+
+### Profile input selection applies bindings, not a deck
+
+`PlayerSlotRecord::select_input_source` (`0x004313B0`) saves the
+requested ID at +0x1A8. Keyboard (-1) copies the primary binding record;
+other IDs stamp the secondary record before it is copied. The byte at
++0x1A8 is serialized after the two 52-byte binding records and the
+combo-button byte. It records the request even if the live binding
+ends up disabled. Deck contents are not accessed by this operation.
+
+`CInputManager::assign_bindings` (`0x00409D60`) copies the 52-byte record
+into the live input manager. When the signed source is at least the
+available gamepad count, it clears the copied record and sets the source
+to -2. The hold counters are untouched. Startup (`0x0043E2E0`) now builds
+its keyboard and gamepad defaults in the same `InputBindings` type.
+
+Fourteen affected units matched 23 accepted functions, including the
+556-byte match-mode switch envelope. Bootstrap also matched both
+generated deque bodies, 90 bytes of EH code and 68 bytes of EH metadata. Profile read and write each matched 64 EH code bytes
+and 60 metadata bytes. The scoped production link retained all 6,796
+normalized bodies and the four callers' edges to the renamed member.
+Emulation checked seven keyboard, valid gamepad, out-of-range and
+unbound cases. In Wine, both games applied the edited keyboard binding
+and saved identical profiles, including the requested-source byte.
+Gamepad selection was exercised in emulation, not with hardware. See
+`build/semantic/profile-input-*`.

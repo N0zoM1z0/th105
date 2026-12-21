@@ -12,7 +12,7 @@ PlayerSlotRecord *get_player_slot_record(unsigned slot)
 void invalidate_selected_input(unsigned slot)
 {
     g_selected_inputs[slot] = 0;
-    g_selected_input_sources[slot] = -2;
+    g_selected_input_sources[slot] = InputSourceNone;
 }
 
 CInputManager *get_selected_input(unsigned slot)

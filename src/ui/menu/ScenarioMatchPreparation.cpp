@@ -24,7 +24,7 @@ void __cdecl prepare_scenario_match(int player)
         &g_match_setup.sides[0].deck,
         g_match_setup.sides[0].character_key_00);
 
-    record->select_deck(
+    record->select_input_source(
         static_cast<unsigned char>(g_selected_input_sources[0]));
     g_match_setup.sides[0].transition_link = &record->input_link;
     g_match_setup.sides[1].transition_link = 0;

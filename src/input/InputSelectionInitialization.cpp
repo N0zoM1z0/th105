@@ -18,18 +18,18 @@ void __cdecl rebind_selected_input(
 
     if (g_selected_input_sources[0] == g_selected_input_sources[1]) {
         if (require_distinct) {
-            g_selected_input_sources[slot] = -2;
+            g_selected_input_sources[slot] = InputSourceNone;
             return;
         }
 
         switch (slot) {
         case 0:
             g_selected_inputs[1] = 0;
-            g_selected_input_sources[1] = -2;
+            g_selected_input_sources[1] = InputSourceNone;
             break;
         case 1:
             g_selected_inputs[0] = 0;
-            g_selected_input_sources[0] = -2;
+            g_selected_input_sources[0] = InputSourceNone;
             break;
         }
     }

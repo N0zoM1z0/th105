@@ -61,7 +61,7 @@ void PracticeSettings::apply_to_fighters()
             if(fighters[1]->input_binding==0) {
                 rebind_selected_input(1,1);
                 if(get_selected_input(1)) {
-                    get_player_slot_record(1)->select_deck(
+                    get_player_slot_record(1)->select_input_source(
                         static_cast<signed char>(get_selected_input_source(1)));
                     fighters[1]->input_binding=&get_player_slot_record(1)->input_link;
                 }

@@ -25,7 +25,7 @@ bool PlayerSlotRecord::load_profile(const char *path)
     reader.read(&primary, sizeof(primary));
     reader.read(&secondary, sizeof(secondary));
     reader.read(&input_link.direct_combo_buttons, 1);
-    reader.read(&flag_1a8, 1);
+    reader.read(&requested_input_source, 1);
 
     for (int deck_index = 0; deck_index < 20; ++deck_index) {
         unsigned char count;

@@ -163,9 +163,15 @@ byte and word loads. See `build/semantic/logical-input-word-*`.
 now separates the keyboard's Shift/Alt/Ctrl gates from the contributor ID
 of the merged device counters. See `build/semantic/menu-input-provenance-*`.
 
-Next, reconcile `SceneBootstrapBindings` with `InputBindings` across
-startup and profile selection. Check the `assign_profile` receiver and
-which source IDs select keyboard, a gamepad, or a disabled record. Use the
+[Profile input bindings](SEMANTIC_HISTORY.md#profile-input-selection-applies-bindings-not-a-deck)
+now share `InputBindings` with startup. `PlayerSlotRecord` preserves the
+requested source separately from the validated live binding. See
+`build/semantic/profile-input-*`.
+
+Next, trace `PlayerSlotRecord`'s twenty saved decks through default
+initialization, Deck Edit, and match setup. Check which IDs reach the
+extra slots and whether `copy_deck` returns a borrowed deck even when it
+also copies into a caller's destination. Use the
 [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.

@@ -37,7 +37,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
         g_player_slot_records[1].load_default_deck(
             &g_match_setup.sides[1].deck,
             g_match_setup.sides[1].character_key_00);
-        g_player_slot_records[0].select_deck(
+        g_player_slot_records[0].select_input_source(
             g_selected_input_sources[0]);
         g_match_setup.sides[0].transition_link =
             &g_player_slot_records[0].input_link;
@@ -47,7 +47,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
     case GAME_MODE_ARCADE:
         g_player_slot_records[0].copy_deck(
             &g_match_setup.sides[0].deck, deck_index);
-        g_player_slot_records[0].select_deck(
+        g_player_slot_records[0].select_input_source(
             g_selected_input_sources[0]);
         g_match_setup.sides[0].transition_link =
             &g_player_slot_records[0].input_link;
@@ -57,7 +57,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
     case GAME_MODE_NETWORK_SERVER:
         g_player_slot_records[0].copy_deck(
             &g_match_setup.sides[0].deck, deck_index);
-        g_player_slot_records[0].select_deck(
+        g_player_slot_records[0].select_input_source(
             g_selected_input_sources[0]);
         g_network_session->input = g_network_session->local_link->manager;
         g_match_setup.sides[0].transition_link =
@@ -67,7 +67,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
         break;
 
     case GAME_MODE_NETWORK_CLIENT:
-        g_player_slot_records[0].select_deck(
+        g_player_slot_records[0].select_input_source(
             g_selected_input_sources[0]);
         g_network_session->input = g_network_session->local_link->manager;
         g_match_setup.sides[0].transition_link =
@@ -82,15 +82,15 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
         g_player_slot_records[1].copy_deck(
             &g_match_setup.sides[1].deck,
             g_match_setup.sides[1].character_key_00);
-        g_player_slot_records[0].select_deck(
+        g_player_slot_records[0].select_input_source(
             g_selected_input_sources[0]);
         g_match_setup.sides[0].transition_link =
             &g_player_slot_records[0].input_link;
         if ((unsigned char)*reinterpret_cast<const unsigned short *>(g_selected_input_sources) == 0xff &&
             (unsigned char)(*reinterpret_cast<const unsigned short *>(g_selected_input_sources) >> 8) == 0xfe) {
-            g_player_slot_records[1].select_deck(-1);
+            g_player_slot_records[1].select_input_source(InputSourceKeyboard);
         } else {
-            g_player_slot_records[1].select_deck(
+            g_player_slot_records[1].select_input_source(
                 static_cast<signed char>(*reinterpret_cast<const unsigned short *>(g_selected_input_sources) >> 8));
         }
         g_match_setup.sides[1].transition_link =

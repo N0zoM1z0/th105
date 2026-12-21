@@ -20,25 +20,6 @@
 
 namespace th105 {
 
-// Native startup builds a local 0x34 profile record before copying it into
-// the input owner. The defaults are independent DWORD fields in this record.
-struct SceneBootstrapBindings {
-    signed char source_id;
-    int up;
-    int down;
-    int left;
-    int right;
-    int button0;
-    int button1;
-    int button2;
-    int button3;
-    int button4;
-    int button5;
-    int button6;
-    int button7;
-};
-typedef char binding_size[sizeof(SceneBootstrapBindings) == sizeof(InputBindings) ? 1 : -1];
-
 extern HWND g_main_window;
 
 void __cdecl initialize_player_profiles_from_game_config();
@@ -131,42 +112,42 @@ void __cdecl initialize_scene_resources()
     g_frame_input_state.add_tracked_key(87);
     g_frame_input_state.add_tracked_key(88);
 
-    SceneBootstrapBindings bindings;
+    InputBindings bindings;
     std::memset(&bindings, 0, sizeof(bindings));
-    bindings.source_id = -1;
+    bindings.source_id = InputSourceKeyboard;
     bindings.up = 200;
     bindings.down = 208;
     bindings.left = 203;
     bindings.right = 205;
-    bindings.button0 = 44;
-    bindings.button1 = 45;
-    bindings.button2 = 46;
-    bindings.button3 = 30;
-    bindings.button4 = 31;
-    bindings.button5 = 32;
-    bindings.button6 = 1;
-    g_frame_player_input.assign_profile(&bindings);
+    bindings.buttons[InputButtonA] = 44;
+    bindings.buttons[InputButtonB] = 45;
+    bindings.buttons[InputButtonC] = 46;
+    bindings.buttons[InputButtonD] = 30;
+    bindings.buttons[InputButtonAB] = 31;
+    bindings.buttons[InputButtonBC] = 32;
+    bindings.buttons[InputButtonStart] = 1;
+    g_frame_player_input.assign_bindings(&bindings);
     g_combined_menu_input.sources.push_back(&g_frame_player_input);
 
     std::memset(&bindings, 0, sizeof(bindings));
-    bindings.button0 = 0;
-    bindings.button1 = 1;
-    bindings.button2 = 2;
-    bindings.button3 = 3;
-    bindings.button4 = 4;
-    bindings.button5 = 5;
-    bindings.button6 = 6;
+    bindings.buttons[InputButtonA] = 0;
+    bindings.buttons[InputButtonB] = 1;
+    bindings.buttons[InputButtonC] = 2;
+    bindings.buttons[InputButtonD] = 3;
+    bindings.buttons[InputButtonAB] = 4;
+    bindings.buttons[InputButtonBC] = 5;
+    bindings.buttons[InputButtonStart] = 6;
     g_frame_result_inputs.assign(g_direct_input_backend.gamepad_count, CInputManagerEx());
     for (unsigned index = 0; index < g_frame_result_inputs.size(); ++index) {
         bindings.source_id = static_cast<signed char>(index);
-        g_frame_result_inputs[index].assign_profile(&bindings);
+        g_frame_result_inputs[index].assign_bindings(&bindings);
         g_combined_menu_input.sources.push_back(&g_frame_result_inputs[index]);
     }
 
     g_selected_inputs[0] = 0;
-    g_selected_input_sources[0] = -2;
+    g_selected_input_sources[0] = InputSourceNone;
     g_selected_inputs[1] = 0;
-    g_selected_input_sources[1] = -2;
+    g_selected_input_sources[1] = InputSourceNone;
     initialize_profile_ui(&g_combined_menu_input);
     initialize_scene_auxiliary();
     initialize_player_profiles_from_game_config();

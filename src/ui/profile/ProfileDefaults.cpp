@@ -13,7 +13,7 @@ void PlayerSlotRecord::initialize_defaults()
     display_name.assign(profile_name_empty, 0u);
 
     memset(&primary, 0, sizeof(primary));
-    primary.source_id = -1;
+    primary.source_id = InputSourceKeyboard;
 
     primary.up = 200;
     primary.down = 208;
@@ -39,7 +39,7 @@ void PlayerSlotRecord::initialize_defaults()
     secondary.buttons[6] = 6;
 
     input_link.direct_combo_buttons = 0;
-    flag_1a8 = 0xff;
+    requested_input_source = static_cast<unsigned char>(InputSourceKeyboard);
 
     for (int i = 0; i < 20; ++i)
         decks[i].clear();
