@@ -15,11 +15,11 @@ static __forceinline void set_enabled(::CDesignObjectBase *object)
 }
 
 typedef char HandSlotGaugeWidthOffset[
-    offsetof(CDesignGage, gage_18) + offsetof(CSpriteBase, texture_width_78) == 0x90 ? 1 : -1];
+    offsetof(CDesignGage, gauge) + offsetof(CSpriteBase, texture_width_78) == 0x90 ? 1 : -1];
 
 static __forceinline float hand_slot_texture_width(::CDesignObjectBase *object)
 {
-    return static_cast<CDesignGage *>(object)->gage_18.texture_width_78;
+    return static_cast<CDesignGage *>(object)->gauge.texture_width_78;
 }
 
 void PlayerInfoPanel::initialize(

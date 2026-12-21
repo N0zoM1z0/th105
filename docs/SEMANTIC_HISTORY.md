@@ -6530,3 +6530,26 @@ constructors with no unmatched bodies. The older baseline's
 replay saver still used its prior name, so the relink also
 refreshed that provider and the pause-menu caller. See
 `build/semantic/continue-menu-*`.
+
+### HUD gauges own their value adapters, not their samples
+
+`PlayerInfoPanel::bind_fighter` (`0x0046FA90`) and the story binder
+(`0x00471A80`) replace each owned `CGage::value_source` with a
+16-byte adapter. Health and trailing health adapters sample the
+panel's displayed integers rather than reading the fighter directly.
+The other adapters read the fighter's signed-short spirit, repair timer,
+or card charge. They return an unclipped fraction; rebinding and
+destruction release the adapter with scalar `operator delete` and
+leave the sample alone.
+
+`CGage::render` (`0x0041B3F0`) skips nonpositive values and caps the draw
+fraction at one. Design kinds 2, 3, and 4 fill from the right, bottom,
+and left respectively, in local coordinates before the loader's
+optional horizontal flip. Kind 5 still reaches submission without a
+fill geometry branch; its intended use is unknown.
+
+Eight units passed 46 comparisons, including the full 2,696-byte
+design loader envelope, its EH and vtable checks, and the gauge
+render and lifetime functions. The scoped native relink had no
+unmatched bodies across 6,796 functions. Evidence:
+`build/semantic/battle-gauge-*`.

@@ -17,17 +17,17 @@ void CDesignSprite::multiply_color(unsigned int color)
 
 void CDesignGage::set_color(unsigned int color)
 {
-    gage_18.set_color(color);
+    gauge.set_color(color);
 }
 
 void CDesignGage::set_vertex_colors(const unsigned int * colors)
 {
-    gage_18.set_vertex_colors(colors);
+    gauge.set_vertex_colors(colors);
 }
 
 void CDesignGage::multiply_color(unsigned int color)
 {
-    gage_18.multiply_color(color);
+    gauge.multiply_color(color);
 }
 
 void CDesignNumber::set_color(unsigned int color)

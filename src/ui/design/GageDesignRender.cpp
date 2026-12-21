@@ -11,12 +11,12 @@ void CDesignSprite::set_render_parameters(unsigned, unsigned, float scale)
 void CDesignGage::render()
 {
     if (enabled)
-        gage_18.render(position_x + origin_x, position_y + origin_y);
+        gauge.render(position_x + origin_x, position_y + origin_y);
 }
 void CDesignGage::render_offset(float x, float y)
 {
     if (enabled)
-        gage_18.render(position_x + origin_x + x, position_y + origin_y + y);
+        gauge.render(position_x + origin_x + x, position_y + origin_y + y);
 }
 void CDesignSprite::render()
 {
@@ -32,7 +32,7 @@ typedef char ColorViewSize[sizeof(IColor) == 4 ? 1 : -1];
 typedef char GageMemberSize[sizeof(CGage) == 0xa4 ? 1 : -1];
 typedef char DesignBaseSize[sizeof(CDesignObjectBase) == 0x18 ? 1 : -1];
 typedef char DesignGageSize[sizeof(CDesignGage) == 0xbc ? 1 : -1];
-typedef char GageMemberOffset[offsetof(CDesignGage, gage_18) == 0x18 ? 1 : -1];
+typedef char GageMemberOffset[offsetof(CDesignGage, gauge) == 0x18 ? 1 : -1];
 typedef char BaseXOffset[offsetof(CDesignObjectBase, origin_x) == 4 ? 1 : -1];
 typedef char BaseYOffset[offsetof(CDesignObjectBase, origin_y) == 8 ? 1 : -1];
 typedef char XOffset[offsetof(CDesignObjectBase, position_x) == 0xc ? 1 : -1];

@@ -15,15 +15,15 @@ using namespace th105;
 #pragma float_control(except, off, push)
 void CGage::render(float x, float y)
 {
-    if (value_a0 == 0)
+    if (value_source == 0)
         return;
-    float fraction = value_a0->value();
+    float fraction = value_source->value();
     if (fraction <= 0.0f)
         return;
     if (fraction >= 1.0f)
         fraction = 1.0f;
     switch (fill_mode) {
-    case 0: {
+    case FILL_FROM_RIGHT: {
         float right = x - pivot_x_80 * scale_x + texture_width_78 * scale_x - 0.5f;
         vertices[1].x = right;
         float edge = y - pivot_y_84 * scale_y - 0.5f;
@@ -41,7 +41,7 @@ void CGage::render(float x, float y)
         vertices[2].u = edge;
         break;
     }
-    case 1: {
+    case FILL_FROM_BOTTOM: {
         // Live field binding; docs/GAGE_RENDER_CONTEXT_2026_10_21.md.
         const float &height = texture_height_7c;
         float left = x - pivot_x_80 * scale_x - 0.5f;
@@ -61,7 +61,7 @@ void CGage::render(float x, float y)
         vertices[1].v = v;
         break;
     }
-    case 2: {
+    case FILL_FROM_LEFT: {
         float left = x - pivot_x_80 * scale_x - 0.5f;
         vertices[0].x = left;
         float top = y - pivot_y_84 * scale_y - 0.5f;
@@ -118,4 +118,4 @@ typedef char GageRenderSize[sizeof(CGage) == 0xa4 ? 1 : -1];
 typedef char GageVerticesOffset[offsetof(CGage, vertices) == 0x08 ? 1 : -1];
 typedef char GageUVSpanOffset[offsetof(CGage, u_span) == 0x94 ? 1 : -1];
 typedef char GageModeOffset[offsetof(CGage, fill_mode) == 0x9c ? 1 : -1];
-typedef char GageValueOffset[offsetof(CGage, value_a0) == 0xa0 ? 1 : -1];
+typedef char GageValueOffset[offsetof(CGage, value_source) == 0xa0 ? 1 : -1];

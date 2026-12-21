@@ -87,8 +87,8 @@ static __forceinline void read_design_gage_flip(CFileReader &reader,
 {
     reader.read(&flags, 4);
     if (flags & 1) {
-        object.gage_18.scale_x = -1;
-        object.gage_18.scale_y = 1;
+        object.gauge.scale_x = -1;
+        object.gauge.scale_y = 1;
     }
 }
 
@@ -191,7 +191,7 @@ void CDesignBase::load(const char *path)
 #endif
             const int height = rectangle.height;
             int mode = kind;
-            CGage *const gauge = &object->gage_18;
+            CGage *const gauge = &object->gauge;
             mode -= 2;
 #if !_HAS_ITERATOR_DEBUGGING
             initialize_design_gage(gauge, mode,

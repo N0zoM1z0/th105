@@ -59,10 +59,13 @@ See `build/semantic/system-effect-display-*`.
 now distinguish the story and common battle owners, and name their
 prompt and fade states. See `build/semantic/continue-menu-*`.
 
-Next, trace the gauge value provider in `BattleInfoGaugeRuntime.cpp`
-from binding through `CGage` update/render and cleanup. Check which
-gauge fields own resources and which only borrow fighter state. Use the
-[semantic index](SEMANTIC_INDEX.md) and the
+[HUD gauges](SEMANTIC_HISTORY.md#hud-gauges-own-their-value-adapters-not-their-samples)
+now distinguish owned adapters from borrowed HUD/fighter samples and
+name the three fill directions. See `build/semantic/battle-gauge-*`.
+
+Next, trace the design object list, ID lookup and draw cursor in
+`DesignBaseRender.cpp` through loading, cleanup and split-pass callers.
+Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 the remaining repository-wide review.
 
