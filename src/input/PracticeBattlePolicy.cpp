@@ -18,18 +18,18 @@ void PracticeSettings::apply_to_fighters()
         g_scene_renderer->fighters[1]
     };
     if (get_game_mode()==GAME_MODE_PRACTICE) {
-        switch(guard_policy) {
-        case 0: guard=1; break;
-        case 1: guard=0; break;
-        case 2: guard=1; break;
-        case 3: guard=1; break;
-        case 4:
-            if(static_cast<unsigned char>(is_in_guard_or_recovery_range(fighters[1])))
-                guard=0;
-            else if(is_in_hit_reaction(fighters[1]))
-                guard=1;
-            else if(is_in_basic_movement_range(fighters[0]) && is_in_basic_movement_range(fighters[1]))
-                guard=0;
+        switch (guard_policy) {
+        case PracticeGuardAuto: dummy_guard_enabled = 1; break;
+        case PracticeGuardOff: dummy_guard_enabled = 0; break;
+        case PracticeGuardStanding: dummy_guard_enabled = 1; break;
+        case PracticeGuardCrouching: dummy_guard_enabled = 1; break;
+        case PracticeGuardAfterHit:
+            if (static_cast<unsigned char>(is_in_guard_or_recovery_range(fighters[1])))
+                dummy_guard_enabled = 0;
+            else if (is_in_hit_reaction(fighters[1]))
+                dummy_guard_enabled = 1;
+            else if (is_in_basic_movement_range(fighters[0]) && is_in_basic_movement_range(fighters[1]))
+                dummy_guard_enabled = 0;
             break;
         }
         if(is_in_basic_movement_range(fighters[0])) {
@@ -41,15 +41,15 @@ void PracticeSettings::apply_to_fighters()
         }
         if(is_in_basic_movement_range(fighters[1])) {
             fighters[1]->attack_state.health=fighters[1]->attack_state.max_health;
-            int spirit=g_practice_settings->dummy_spirit*1000/5;
+            int spirit = g_practice_settings->dummy_spirit_fifths * 1000 / 5;
             if(fighters[1]->spirit<spirit)spirit=fighters[1]->spirit;
             fighters[1]->spirit=static_cast<short>(spirit);
             fighters[1]->max_spirit=1000;
             fighters[1]->orb_repair=0;
         }
         int mode;
-        if(weather!=0) {
-            mode=weather-1;
+        if (weather_choice != 0) {
+            mode = weather_choice - 1;
             g_weather_timer=999;
         } else {
             mode=WEATHER_NONE;
@@ -57,7 +57,7 @@ void PracticeSettings::apply_to_fighters()
         }
         if(mode!=g_weather)
             set_weather(mode,1);
-        if(dummy_stance==3) {
+        if (dummy_stance == PracticeStancePlayerTwo) {
             if(fighters[1]->input_binding==0) {
                 rebind_selected_input(1,1);
                 if(get_selected_input(1)) {
@@ -70,7 +70,7 @@ void PracticeSettings::apply_to_fighters()
         return;
     }
     if(weather_locked!=0)g_weather_timer=999;
-    if(restore==1) {
+    if (versus_refill == 1) {
         for(int i=0;i<2;++i) {
             Character *fighter=fighters[i];
             if(!is_in_hit_reaction(fighter))

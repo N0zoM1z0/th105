@@ -20,24 +20,24 @@ static inline void bind_practice_horizontal_cursor(
     cursor->page_size = 0;
 }
 
-void CMenuPractice::configure_subcursor(int category)
+void CMenuPractice::configure_subcursor(int row)
 {
-    MenuCursorState &cursor = cursors[1];
-    switch (category) {
+    MenuCursorState &cursor = cursors[OptionCursor];
+    switch (row) {
     default:
-        if (groups[category].size()) {
+        if (option_items[row].size()) {
             bind_practice_horizontal_cursor(
                 &cursor,
                 g_active_menu_input,
-                static_cast<int>(groups[category].size()));
-            cursor.selection = settings->options[category];
+                static_cast<int>(option_items[row].size()));
+            cursor.selection = settings->menu_options[row - WeatherRow];
         } else {
             bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 1);
         }
         break;
-    case 1:
+    case WeatherRow:
         bind_practice_horizontal_cursor(&cursor, g_active_menu_input, FIXED_WEATHER_COUNT + 1);
-        cursor.selection = settings->options[1];
+        cursor.selection = settings->weather_choice;
         break;
     }
 }

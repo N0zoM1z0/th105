@@ -150,11 +150,15 @@ now names the load and retirement workers, their separate events, and the
 handoff from the live renderer list to the retirement queue.
 See `build/semantic/background-owner-*`.
 
-Next, trace the practice dummy's option rows through `PracticeSettings`,
-`FighterCpuInputRuntime.cpp` and the guard and recovery consumers. Separate
-menu options from the per-frame guard value. The bytes at +0x2C/+0x2E have
-reset stores but no confirmed reader. Use the [semantic index](SEMANTIC_INDEX.md)
-and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
+[Practice controls](SEMANTIC_HISTORY.md#practice-separates-the-editable-rows-from-the-current-guard-decision)
+now keep seven editable values separate from the runtime guard word.
+Original/rebuilt menu and policy observations are in `build/semantic/practice-options-*`.
+
+Next, trace the logical input word from local sampling to replay injection.
+In `InputLogical.cpp`, recover the named direction and button bits without
+losing the native byte/word reads or opposing-direction priority. Use the
+[semantic index](SEMANTIC_INDEX.md) and the
+[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 
 ## Boundaries to retain

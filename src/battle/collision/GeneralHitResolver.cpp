@@ -63,7 +63,7 @@ threshold_done:
             (fighter->first_hit_counter_window != 0 &&
              candidate->attack_state.related_object->combo_hits == 0);
         if (get_game_mode() == GAME_MODE_PRACTICE &&
-            g_practice_settings->counter_hit == 0 &&
+            g_practice_settings->counter_hit_policy == PracticeCounterHitForced &&
             candidate->attack_state.related_object->combo_hits == 0) {
             boost_gate = true;
         }

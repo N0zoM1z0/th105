@@ -15623,6 +15623,14 @@ dir32_targets = [
   "__real@44228000=__real@44228000",
 ]
 
+[units.gpt-web-fighter-cpu-input-runtime.functions.switch_payload]
+size = 192
+sha256 = "6b82caa2ef22eabb5112e6ee8915401c196379633dbbaefc13a64e8c940e2502"
+alignment_hex = "90"
+table_offset = 172
+table_entries = 5
+jump_offset = 67
+
 [units.gpt-web-network-ack-info-packet-runtime]
 kind = "probe"
 source = "src/network/packets/NetworkAckInfoPacketRuntime.cpp"

@@ -222,19 +222,19 @@ void BattleCamera::reset_tracking(
 
 void PracticeSettings::reset()
 {
-    flag_2c = 0;
-    flag_2e = 0;
-    restore = 0;
+    unknown_2c = 0;
+    unknown_2e = 0;
+    versus_refill = 0;
     weather_locked = 0;
-    guard = 0;
-    weather = 0;
-    dummy_stance = 0;
-    enabled = 1;
-    dummy_spirit = 5;
-    dummy_movement = 3;
-    guard_policy = 1;
-    counter_hit = 1;
-    recovery = 3;
+    dummy_guard_enabled = 0;
+    weather_choice = 0;
+    dummy_stance = PracticeStanceStand;
+    unknown_00 = 1;
+    dummy_spirit_fifths = 5;
+    dummy_movement = PracticeMoveStill;
+    guard_policy = PracticeGuardOff;
+    counter_hit_policy = PracticeCounterHitNormal;
+    air_recovery = PracticeRecoveryOff;
 }
 
 unsigned char FighterPhaseContext::finish_fighter_slot_setup(int slot)

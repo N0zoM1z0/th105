@@ -6,48 +6,81 @@
 
 namespace th105 {
 
+enum PracticeStance {
+    PracticeStanceStand = 0,
+    PracticeStanceCrouch = 1,
+    PracticeStanceJump = 2,
+    PracticeStancePlayerTwo = 3
+};
+
+enum PracticeMovement {
+    PracticeMoveLeft = 0,
+    PracticeMoveCenter = 1,
+    PracticeMoveRight = 2,
+    PracticeMoveStill = 3
+};
+
+enum PracticeGuardPolicy {
+    PracticeGuardAuto = 0,
+    PracticeGuardOff = 1,
+    PracticeGuardStanding = 2,
+    PracticeGuardCrouching = 3,
+    PracticeGuardAfterHit = 4
+};
+
+enum PracticeCounterHitPolicy {
+    PracticeCounterHitForced = 0,
+    PracticeCounterHitNormal = 1
+};
+
+enum PracticeRecovery {
+    PracticeRecoveryForward = 0,
+    PracticeRecoveryBackward = 1,
+    PracticeRecoveryRandom = 2,
+    PracticeRecoveryOff = 3
+};
+
 // The practice and versus training settings (0x006FA888), allocated by the
-// 0x00438F50 bootstrap. The practice menu edits options[] by index.
+// 0x00438F50 bootstrap.
 struct PracticeSettings : ::Environment {
-    unsigned char enabled;
+    unsigned char unknown_00; // Reset to 1; no confirmed reader.
     // F-key toggles in versus play: refill health and spirit each frame,
     // and keep the chosen weather.
-    int restore;
+    int versus_refill;
     int weather_locked;
+    // Computed by battle policy, not a setting on the menu's Resume row.
+    int dummy_guard_enabled;
     union {
-        int options[8];
+        int menu_options[7]; // Weather through Air Recovery, in row order.
         struct {
-            // Whether the dummy guards; set each frame from guard_policy.
-            int guard;
-            // 0 none, otherwise weather + 1.
-            int weather;
-            // The dummy's spirit, in fifths.
-            int dummy_spirit;
-            // 0 stand, 1 crouch, 2 jump, 3 controlled by player 2.
+            int weather_choice; // 0 none, otherwise weather ID + 1.
+            int dummy_spirit_fifths;
             int dummy_stance;
             int dummy_movement;
             int guard_policy;
-            // 0 makes every first hit a counter hit.
-            int counter_hit;
-            int recovery;
+            int counter_hit_policy;
+            int air_recovery;
         };
     };
-    unsigned char flag_2c;
+    unsigned char unknown_2c;
     unsigned char unknown_2d;
-    unsigned char flag_2e;
+    unsigned char unknown_2e;
 
     // 0x00428030
     void reset();
-    // 0x00428070: the F5-F12 training keys (weather, restore, card cycling).
+    // 0x00428070: F1–F3 and F5–F7 for refill, hands and weather.
     void handle_function_keys();
     // 0x00428260: apply the practice options to both fighters.
     void apply_to_fighters();
 };
 
 typedef char PracticeSettingsSize[sizeof(PracticeSettings) == 0x30 ? 1 : -1];
-typedef char PracticeSettingsOptions[offsetof(PracticeSettings, options) == 0x0c &&
-    offsetof(PracticeSettings, recovery) == 0x28 &&
-    offsetof(PracticeSettings, flag_2c) == 0x2c ? 1 : -1];
+typedef char PracticeSettingsOptions[
+    offsetof(PracticeSettings, dummy_guard_enabled) == 0x0c &&
+    offsetof(PracticeSettings, menu_options) == 0x10 &&
+    offsetof(PracticeSettings, weather_choice) == 0x10 &&
+    offsetof(PracticeSettings, air_recovery) == 0x28 &&
+    offsetof(PracticeSettings, unknown_2c) == 0x2c ? 1 : -1];
 
 extern PracticeSettings *g_practice_settings;
 extern CEffectManager<EffectObject> *g_battle_effect_pool;

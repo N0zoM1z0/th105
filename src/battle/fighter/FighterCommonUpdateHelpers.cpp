@@ -28,18 +28,18 @@ void __fastcall update_air_recovery(Character *fighter)
         return;
     }
     if (fighter->input_binding == 0 && fighter->fighter_category == FighterCategoryPracticeDummy) {
-        switch (g_practice_settings->recovery) {
-        case 0:
+        switch (g_practice_settings->air_recovery) {
+        case PracticeRecoveryForward:
             fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
             fighter->set_action(FighterAirRecoverForward);
             return;
-        case 1:
+        case PracticeRecoveryBackward:
             fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
             fighter->set_action(FighterAirRecoverBackward);
             return;
-        case 2: {
+        case PracticeRecoveryRandom: {
             fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
             void **vtable = *reinterpret_cast<void ***>(fighter);

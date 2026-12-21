@@ -12,19 +12,19 @@ namespace th105 {
 extern "C" CInputManager *g_active_menu_input;
 CMenuPractice::CMenuPractice(CBattleManagerBase *owner) : texture(0)
 {
-    owner_284 = owner;
+    battle = owner;
     settings = g_practice_settings;
-    cursors[0].bind_vertical(g_active_menu_input, 10, 0);
+    cursors[RowCursor].bind_vertical(g_active_menu_input, RowCount, 0);
     design.load("data/menu/practice/practice.dat");
-    int counts[10] = {0, 1, 6, 4, 4, 5, 2, 4, 0, 0};
-    for (int category = 0; category < 10; ++category) {
-        design.bind_object_alt(&category_items[category], category * 100 + 1000);
-        category_items[category]->enabled = true;
-        for (int i = 0; i < counts[category]; ++i) {
+    int option_counts[RowCount] = {0, 1, 6, 4, 4, 5, 2, 4, 0, 0};
+    for (int row = 0; row < RowCount; ++row) {
+        design.bind_object_alt(&row_items[row], row * 100 + 1000);
+        row_items[row]->enabled = true;
+        for (int i = 0; i < option_counts[row]; ++i) {
             ::CDesignObjectBase *object;
-            design.find_object(&object, i + category * 100);
-            groups[category].push_back(object);
-            groups[category][i]->enabled = true;
+            design.find_object(&object, i + row * 100);
+            option_items[row].push_back(object);
+            option_items[row][i]->enabled = true;
         }
     }
     unsigned width, height;
@@ -34,7 +34,7 @@ CMenuPractice::CMenuPractice(CBattleManagerBase *owner) : texture(0)
     guide.load(7);
     guide.visible = true;
     field_0b0 = 0;
-    configure_subcursor(0);
+    configure_subcursor(ResumeRow);
     g_scene_mode = 22;
 }
 }

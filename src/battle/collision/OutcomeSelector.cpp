@@ -27,9 +27,9 @@ int Character::select_guard_outcome(unsigned incoming_attack_flags)
     if (static_cast<unsigned char>(is_in_guard_or_recovery_range(this)) != 0) {
         if (input_binding == 0) {
             if (fighter_category == FighterCategoryPracticeDummy) {
-                if (g_practice_settings->guard_policy == 2) {
+                if (g_practice_settings->guard_policy == PracticeGuardStanding) {
                     input_vertical = 0;
-                } else if (g_practice_settings->guard_policy == 3) {
+                } else if (g_practice_settings->guard_policy == PracticeGuardCrouching) {
                     input_vertical = 1;
                 } else if ((incoming_attack_flags & PatAllowsStandingGuard) == 0) {
                     input_vertical = 1;
@@ -48,7 +48,7 @@ int Character::select_guard_outcome(unsigned incoming_attack_flags)
             if (fighter_category == FighterCategoryPracticeDummy) {
                 input_vertical = 0;
                 input_horizontal = 0;
-                ready = g_practice_settings->guard > 0;
+                ready = g_practice_settings->dummy_guard_enabled > 0;
             } else {
                 switch (g_battle_difficulty) {
                 case 0:
@@ -74,9 +74,9 @@ int Character::select_guard_outcome(unsigned incoming_attack_flags)
                     input_horizontal = 1;
                 }
                 if (fighter_category == FighterCategoryPracticeDummy) {
-                    if (g_practice_settings->guard_policy == 2) {
+                    if (g_practice_settings->guard_policy == PracticeGuardStanding) {
                         input_vertical = 0;
-                    } else if (g_practice_settings->guard_policy == 3) {
+                    } else if (g_practice_settings->guard_policy == PracticeGuardCrouching) {
                         input_vertical = 1;
                     } else if ((incoming_attack_flags & PatAllowsStandingGuard) == 0) {
                         input_vertical = 1;

@@ -7013,3 +7013,36 @@ In Wine, both builds kept the same workers across two matches and switched
 from stage 0 to stage 1. In each match, one opaque background remained active
 and both queues were empty when the round began. Queued loading and the
 crossfade handoff were checked statically. See `build/semantic/background-owner-*`.
+
+### Practice separates the editable rows from the current guard decision
+
+The editable practice rows start at `PracticeSettings+0x10` and contain
+weather, spirit cap, stance, movement, guard policy, counter-hit policy,
+and air recovery. The menu indexes these seven integers from the Weather
+row. The integer at `+0x0C` is not the Resume row's option: presentation
+updates `dummy_guard_enabled` (`0x00428260`), and collision checks it before
+starting an automatic guard. After-Hit guard enables it in hit reaction,
+clears it in guard/recovery or when both fighters return to movement, and
+otherwise keeps the last value. Standing and Crouching also select the
+direction of the guard. The forced counter-hit setting supplies the gate
+only for the first eligible hit, not for attacks lacking the PAT flag.
+
+Stance supplies vertical input, except Player Two, which assigns an input
+link instead. Movement selects the left edge, center band at 630–650,
+right edge, or no horizontal input. The target's extra movement value 4
+also supplies no input but is not a menu choice. Air recovery selects
+forward, backward, random, or off and still respects the recovery gates.
+The versus refill and weather-lock keys remain separate from these choices.
+The reset bytes at `+0x00`, `+0x2C`, and `+0x2E` have no confirmed reader.
+
+Twelve affected units matched 25 callable functions. The practice CPU
+input also matches its 192-byte switch envelope and the policy's
+576-byte envelope remains exact. The practice menu constructor and
+destructor each matched 98 cleanup/handler and 76 unwind bytes. The
+menu's option-color loop retains the exclusive upper bound: spelling it
+as `<= RecoveryRow` changed VC8's compare at `0x00445EF3`. All 6,796
+normalized native bodies matched, as did 24 original/rebuilt emulation
+cases for reactive guard, action-range boundaries, and air recovery. In Wine, editing
+six options updated the matching stored values without writing the live
+guard word; after resuming, both games applied guard, left/crouch input,
+and the 800 spirit cap. See `build/semantic/practice-options-*`.

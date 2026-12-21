@@ -25,13 +25,22 @@ public:
     virtual bool update();
     virtual void render();
 
-    void configure_subcursor(int category);
+    enum Row {
+        ResumeRow = 0,
+        WeatherRow = 1,
+        SpiritRow = 2,
+        StanceRow = 3,
+        MovementRow = 4,
+        GuardRow = 5,
+        CounterHitRow = 6,
+        RecoveryRow = 7,
+        ExitToSelectRow = 8,
+        ExitToTitleRow = 9,
+        RowCount = 10
+    };
+    enum CursorIndex { RowCursor, OptionCursor };
 
-    template <typename T> T &field(unsigned offset)
-    {
-        return *reinterpret_cast<T *>(
-            reinterpret_cast<unsigned char *>(this) + offset);
-    }
+    void configure_subcursor(int row);
 
     PracticeSettings *settings;
     GuideOverlay guide;
@@ -41,10 +50,10 @@ public:
     CTile weather_tile;
     unsigned int unknown_15c;
     CDesignBase design;
-    ::CDesignObjectBase *category_items[10];
-    std::vector<::CDesignObjectBase *> groups[10];
+    ::CDesignObjectBase *row_items[RowCount];
+    std::vector<::CDesignObjectBase *> option_items[RowCount];
     MenuCursorState cursors[2];
-    CBattleManagerBase *owner_284;
+    CBattleManagerBase *battle; // Borrowed from the battle that opened the menu.
 };
 
 typedef char CMenuPractice_vector_size_must_be_0x10[
