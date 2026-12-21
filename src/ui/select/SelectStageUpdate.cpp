@@ -40,7 +40,7 @@ int CSelect::update_stage()
             setup->random[2] = 1;
         for (int i = 0; i < 2; ++i) {
             if (setup->sides[i].character_key_00 == 15) {
-                if (locked)
+                if (bonus_characters_locked)
                     setup->sides[i].character_key_00 = selector_random_roll(13);
                 else
                     setup->sides[i].character_key_00 = selector_random_roll(15);
@@ -78,8 +78,8 @@ int CSelect::update_stage()
     if (stage_input.hold.buttons[1] == 1) {
         dispatch_indexed_event(41);
         selection_page = SELECT_CHARACTERS;
-        fields_7f8[1] = 0;
-        fields_7f8[0] = 0;
+        character_confirmed[1] = 0;
+        character_confirmed[0] = 0;
     }
     return 3;
 }

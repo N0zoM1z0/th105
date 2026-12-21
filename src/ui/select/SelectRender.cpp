@@ -4,7 +4,7 @@
 #include "engine/RenderModeManager.hpp"
 #include <math.h>
 namespace th105 {
-extern "C" const int select_character_ids_61c8[];
+extern "C" const int select_character_grid_ids[];
 void __cdecl draw_profile_overlay(unsigned char alpha);
 
 bool CSelect::render()
@@ -12,42 +12,42 @@ bool CSelect::render()
     if (!g_render_mode_manager.begin_frame())
         return false;
     g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
-    background_2b8.render(0.0f, 0.0f);
+    character_backdrop.render(0.0f, 0.0f);
     for (int i = 0; i < 16; ++i) {
-        if (slots_5bc[i]->enabled) {
-            g_render_mode_manager.draw_rect(slots_5bc[i]->position_x,
-                static_cast<float>(slots_5bc[i]->position_y + 95.0),
-                static_cast<float>(slots_5bc[i]->position_x + 47.0),
-                static_cast<float>(slots_5bc[i]->position_y + 95.0 + 5.0), 0x60000000, 1);
+        if (character_cell_anchors[i]->enabled) {
+            g_render_mode_manager.draw_rect(character_cell_anchors[i]->position_x,
+                static_cast<float>(character_cell_anchors[i]->position_y + 95.0),
+                static_cast<float>(character_cell_anchors[i]->position_x + 47.0),
+                static_cast<float>(character_cell_anchors[i]->position_y + 95.0 + 5.0), 0x60000000, 1);
         }
     }
     character_design.render_through(115);
-    if (extra_textures[0] && fields_090[0]) {
-        extra_images[0].render(0.0f, 0.0f);
+    if (portrait_textures[0] && show_character_panel[0]) {
+        portrait_images[0].render(0.0f, 0.0f);
         selected_effects[0]->render_effects_for_layer(0);
     }
-    if (extra_textures[1] && fields_090[1]) {
-        extra_images[1].render(640.0f, 0.0f);
+    if (portrait_textures[1] && show_character_panel[1]) {
+        portrait_images[1].render(640.0f, 0.0f);
         selected_effects[1]->render_effects_for_layer(1);
     }
     for (int player = 0; player < 2; ++player) {
-        if (fields_090[player]) {
-            MenuCursorState *cursor = character_cursors[player];
-            int selected = cursor[0].selection + 4 * cursor[1].selection;
-            cursor_images[player].render(slots_5bc[selected]->position_x, slots_5bc[selected]->position_y);
-            int character = select_character_ids_61c8[selected];
+        if (show_character_panel[player]) {
+            const SelectCursor2D &cursor = character_cursors[player];
+            int selected = cursor.horizontal.selection + 4 * cursor.vertical.selection;
+            cursor_images[player].render(character_cell_anchors[selected]->position_x, character_cell_anchors[selected]->position_y);
+            int character = select_character_grid_ids[selected];
             if (character != 15)
-                names_350.render(slots_5fc[player]->position_x, slots_5fc[player]->position_y, 0, character);
+                character_name_tiles.render(character_name_anchors[player]->position_x, character_name_anchors[player]->position_y, 0, character);
             else
-                random_names_3f8.render(slots_5fc[player]->position_x, slots_5fc[player]->position_y);
+                random_name_image.render(character_name_anchors[player]->position_x, character_name_anchors[player]->position_y);
         }
     }
     character_design.render_through(301);
     for (int player = 0; player < 2; ++player) {
-        if (fields_090[player] && slots_604[player]->enabled)
-            player_names[player]->render(
-                static_cast<float>(slots_604[player]->position_x + 88.0),
-                static_cast<float>(slots_604[player]->position_y + 10.0));
+        if (show_character_panel[player] && player_info_anchors[player]->enabled)
+            player_name_sprites[player]->render(
+                static_cast<float>(player_info_anchors[player]->position_x + 88.0),
+                static_cast<float>(player_info_anchors[player]->position_y + 10.0));
     }
     character_design.render();
     if (stage_panel_alpha) {

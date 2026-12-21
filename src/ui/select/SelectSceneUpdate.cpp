@@ -25,26 +25,26 @@ int CSelect::update()
     }
     if(is_menu_initial_press(1,false,false,false))return 2;
     if(get_game_mode()!=GAME_MODE_VS_PLAYER) {
-        if(fields_7f8[1]==0)inputs[0]=get_selected_input(0);
+        if(character_confirmed[1]==0)inputs[0]=get_selected_input(0);
         else inputs[0]=0;
-        if(static_cast<signed char>(fields_7f8[0])>0)inputs[1]=get_selected_input(0);
+        if(static_cast<signed char>(character_confirmed[0])>0)inputs[1]=get_selected_input(0);
         else inputs[1]=0;
-        if(static_cast<signed char>(fields_7f8[0])==0 && fields_7f8[1]==1) {
+        if(static_cast<signed char>(character_confirmed[0])==0 && character_confirmed[1]==1) {
             inputs[0]=get_selected_input(0);
             inputs[1]=0;
-            fields_7f8[1]=0;
+            character_confirmed[1]=0;
         }
-    } else if(fields_090[2]) {
+    } else if(retry_second_input_binding) {
         rebind_selected_input(1,1);
         CInputManager *second=get_selected_input(1);
         if(second) {
             inputs[0]=get_selected_input(0);
             inputs[1]=second;
-            fields_090[2]=0;
+            retry_second_input_binding=0;
         } else if(get_selected_input_source(0)==-1) {
-            if(fields_7f8[1]==0)inputs[0]=get_selected_input(0);
+            if(character_confirmed[1]==0)inputs[0]=get_selected_input(0);
             else inputs[0]=0;
-            if(static_cast<signed char>(fields_7f8[0])>0)inputs[1]=get_selected_input(0);
+            if(static_cast<signed char>(character_confirmed[0])>0)inputs[1]=get_selected_input(0);
             else inputs[1]=0;
         } else {
             inputs[0]=get_selected_input(0);
@@ -53,16 +53,16 @@ int CSelect::update()
     } else {
         inputs[0]=get_selected_input(0);
         inputs[1]=get_selected_input(1);
-        if(!inputs[1])fields_090[2]=1;
+        if(!inputs[1])retry_second_input_binding=1;
     }
-    if(inputs[0])character_cursors[0][0].input_counter=&inputs[0]->hold.horizontal;
-    else character_cursors[0][0].input_counter=0;
-    if(inputs[0])character_cursors[0][1].input_counter=&inputs[0]->hold.vertical;
-    else character_cursors[0][1].input_counter=0;
-    if(inputs[1])character_cursors[1][0].input_counter=&inputs[1]->hold.horizontal;
-    else character_cursors[1][0].input_counter=0;
-    if(inputs[1])character_cursors[1][1].input_counter=&inputs[1]->hold.vertical;
-    else character_cursors[1][1].input_counter=0;
+    if(inputs[0])character_cursors[0].horizontal.input_counter=&inputs[0]->hold.horizontal;
+    else character_cursors[0].horizontal.input_counter=0;
+    if(inputs[0])character_cursors[0].vertical.input_counter=&inputs[0]->hold.vertical;
+    else character_cursors[0].vertical.input_counter=0;
+    if(inputs[1])character_cursors[1].horizontal.input_counter=&inputs[1]->hold.horizontal;
+    else character_cursors[1].horizontal.input_counter=0;
+    if(inputs[1])character_cursors[1].vertical.input_counter=&inputs[1]->hold.vertical;
+    else character_cursors[1].vertical.input_counter=0;
     stage_input.sources.clear();
     if(inputs[0]) {
         CInputManager *input=inputs[0];

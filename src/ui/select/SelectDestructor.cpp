@@ -9,14 +9,14 @@ CSelect::~CSelect()
     }
     g_title_resource_manager.release_title_resource_handle(back_textures[0].value);
     g_title_resource_manager.release_title_resource_handle(back_textures[1].value);
-    g_title_resource_manager.release_title_resource_handle(extra_textures[0].value);
-    g_title_resource_manager.release_title_resource_handle(extra_textures[1].value);
+    g_title_resource_manager.release_title_resource_handle(portrait_textures[0].value);
+    g_title_resource_manager.release_title_resource_handle(portrait_textures[1].value);
     g_title_resource_manager.release_title_resource_handle(cursor_textures[0].value);
     g_title_resource_manager.release_title_resource_handle(cursor_textures[1].value);
-    g_title_resource_manager.release_title_resource_handle(field_60c);
-    g_title_resource_manager.release_title_resource_handle(random_names_3f4.value);
-    g_title_resource_manager.release_title_resource_handle(names_34c.value);
-    g_title_resource_manager.release_title_resource_handle(background_2b4.value);
+    g_title_resource_manager.release_title_resource_handle(auxiliary_title_handle);
+    g_title_resource_manager.release_title_resource_handle(random_name_texture.value);
+    g_title_resource_manager.release_title_resource_handle(character_name_texture.value);
+    g_title_resource_manager.release_title_resource_handle(character_backdrop_texture.value);
     character_design.virtual_cleanup();
     stage_design.virtual_cleanup();
     for(int i=0;i<stage_choice_count;++i) {

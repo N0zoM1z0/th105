@@ -15,12 +15,6 @@
 #include <vector>
 #include <stddef.h>
 namespace th105 {
-// Pointer-only call views, never embedded or instantiated.
-
-struct SelectEffectCall {
- virtual void slot00();virtual void load_04(const char *,unsigned);
- virtual void slot08();virtual void *spawn_0c(int,float,float,unsigned char,unsigned char,int);
-};
 extern "C" const int select_stage_ids[],select_default_bgm_ids[],select_alternate_bgm_ids[];
 extern "C" const char select_ctor_bg[],select_ctor_names[],select_ctor_rnd_names[],select_ctor_character_design[];
 extern "C" const char select_ctor_cursor_format[],select_ctor_back1[],select_ctor_back2[],select_ctor_bg_design[];
@@ -28,6 +22,27 @@ extern "C" const char select_ctor_bg_picture_format[],select_ctor_bg_name_format
 extern "C" const char select_ctor_palette_format[],select_ctor_stand_format[];
 struct CNetworkBase;
 CNetworkBase *get_network_session();
+struct SelectCursor2D {
+    MenuCursorState horizontal;
+    MenuCursorState vertical;
+
+    unsigned char update()
+    {
+        return static_cast<unsigned char>(
+            horizontal.update() | (vertical.update() << 1));
+    }
+
+    void advance()
+    {
+        horizontal.update();
+        vertical.update();
+    }
+};
+
+typedef char SelectCursor2DLayout[
+    offsetof(SelectCursor2D, vertical) == 0x14 &&
+    sizeof(SelectCursor2D) == 0x28 ? 1 : -1];
+
 class CSelect : public CSceneBase {
 public:
  CSelect(); virtual ~CSelect();
@@ -49,23 +64,26 @@ public:
  MatchSetup *setup;
  CInputManager *inputs[2];
  CInputManagerCluster stage_input;
- bool fields_090[3];bool locked;
+ bool show_character_panel[2];
+ bool retry_second_input_binding;
+ bool bonus_characters_locked;
  int stage_choice_count;
  std::vector<int> stage_ids,default_bgm_ids,alternate_bgm_ids;
  std::string strings[2];
- // Four actual trivial cursor records, two axes per player.
- MenuCursorState character_cursors[2][2];
+ SelectCursor2D character_cursors[2];
  CDesignBase character_design;
  DesignTextureHandle cursor_textures[2];::CSprite cursor_images[2];
- DesignTextureHandle background_2b4;::CSprite background_2b8;
- DesignTextureHandle names_34c;::CTile names_350;
- DesignTextureHandle random_names_3f4;::CSprite random_names_3f8;
- DesignTextureHandle extra_textures[2];::CSprite extra_images[2];
- ::CDesignObjectBase *slots_5bc[16];
- ::CDesignObjectBase *slots_5fc[2];::CDesignObjectBase *slots_604[2];
- int field_60c;CSprite *player_names[2];::CDesignObjectBase *anchor;
+ DesignTextureHandle character_backdrop_texture;::CSprite character_backdrop;
+ DesignTextureHandle character_name_texture;::CTile character_name_tiles;
+ DesignTextureHandle random_name_texture;::CSprite random_name_image;
+ DesignTextureHandle portrait_textures[2];::CSprite portrait_images[2];
+ ::CDesignObjectBase *character_cell_anchors[16];
+ ::CDesignObjectBase *character_name_anchors[2];::CDesignObjectBase *player_info_anchors[2];
+ int auxiliary_title_handle;CSprite *player_name_sprites[2];::CDesignObjectBase *scrolling_backdrop_anchor;
  DesignTextureHandle back_textures[2];CSpriteEx back_images[2];
- int backdrop_scroll_phase;unsigned char fields_7f8[4];
+ int backdrop_scroll_phase;
+ unsigned char character_confirmed[2];
+ unsigned char unknown_7fa[2];
  CEffectManager<CSelectObject> effects[15][2];
  // The effects of each side's chosen character; null for random.
  CEffectManager<CSelectObject> *selected_effects[2];
@@ -86,15 +104,18 @@ public:
 #define CHECK_FIELD(n,o) typedef char SelectLayout_##n[(offsetof(CSelect,n)==o)?1:-1]
 CHECK_FIELD(stage_input,0x18);CHECK_FIELD(stage_ids,0x98);
 CHECK_FIELD(default_bgm_ids,0xa8);CHECK_FIELD(alternate_bgm_ids,0xb8);
-CHECK_FIELD(character_cursors,0x100);CHECK_FIELD(selected_effects,0x1954);
+CHECK_FIELD(show_character_panel,0x90);
+CHECK_FIELD(retry_second_input_binding,0x92);CHECK_FIELD(bonus_characters_locked,0x93);
+CHECK_FIELD(character_cursors,0x100);CHECK_FIELD(character_confirmed,0x7f8);
+CHECK_FIELD(selected_effects,0x1954);
 CHECK_FIELD(stage_cursor,0x195c);CHECK_FIELD(bgm_cursor,0x1970);
 CHECK_FIELD(stage_panel_alpha,0x2d78);
 CHECK_FIELD(stage_scroll_ticks,0x2d7c);
 CHECK_FIELD(stage_row_offset,0x2d80);CHECK_FIELD(stage_scroll_start_offset,0x2d84);
 CHECK_FIELD(strings,0xc8);CHECK_FIELD(character_design,0x150);
-CHECK_FIELD(cursor_images,0x18c);CHECK_FIELD(background_2b8,0x2b8);
-CHECK_FIELD(names_350,0x350);CHECK_FIELD(random_names_3f8,0x3f8);
-CHECK_FIELD(extra_images,0x494);CHECK_FIELD(slots_5bc,0x5bc);
+CHECK_FIELD(cursor_images,0x18c);CHECK_FIELD(character_backdrop,0x2b8);
+CHECK_FIELD(character_name_tiles,0x350);CHECK_FIELD(random_name_image,0x3f8);
+CHECK_FIELD(portrait_images,0x494);CHECK_FIELD(character_cell_anchors,0x5bc);
 CHECK_FIELD(back_images,0x624);CHECK_FIELD(effects,0x7fc);
 CHECK_FIELD(stage_design,0x1984);CHECK_FIELD(stage_preview_textures,0x19b8);
 CHECK_FIELD(stage_name_textures,0x19f8);CHECK_FIELD(stage_preview_images,0x1a38);

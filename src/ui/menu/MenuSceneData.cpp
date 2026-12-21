@@ -51,6 +51,6 @@ extern const char select_character_portrait_format[] = "data/scene/select/charac
 extern const int select_stage_ids[16] = {99, 0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 extern const int select_default_bgm_ids[16] = {99, 0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 15, 14, 17, 16, 20};
 extern const int select_alternate_bgm_ids[16] = {-1, 19, 18, 22, 21, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
-extern const int select_character_ids_61c8[16] = {0, 2, 5, 1, 3, 6, 7, 4, 8, 10, 11, 9, 12, 13, 14, 15};
+extern const int select_character_grid_ids[16] = {0, 2, 5, 1, 3, 6, 7, 4, 8, 10, 11, 9, 12, 13, 14, 15};
 
 } // extern "C"

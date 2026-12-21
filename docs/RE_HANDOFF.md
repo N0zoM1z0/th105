@@ -59,8 +59,13 @@ Stage selection now names the stage and BGM tables, panel alpha,
 and scroll state. See [stage list, music, and scrolling](SEMANTIC_HISTORY.md#stage-selection-keeps-stage-ids-and-bgm-ids-separate)
 and `build/semantic/select-stage-*`.
 
-Next, recover the character selector's cursor, confirmation bytes,
-and display anchors across update, entry and rendering. Use
+Character selection now owns typed cursor pairs and uses the actual
+effect-bank virtuals. The focused native link and a VS COM selection-to-battle
+smoke passed. See [cursor pairs and input routing](SEMANTIC_HISTORY.md#character-select-owns-cursor-pairs-and-routes-input-after-confirmation)
+and `build/semantic/select-character-*`.
+
+Next, trace the story scenario selector's slot locks, preview and return
+paths through `src/ui/select/SelectScenario*.cpp`. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

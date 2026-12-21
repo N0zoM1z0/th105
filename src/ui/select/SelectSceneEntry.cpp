@@ -17,7 +17,7 @@ void CSelect::on_scene_exit(int)
 CInputManager *get_selected_input(unsigned slot);
 extern "C" void __cdecl play_bgm(const char *);
 extern "C" const char title_bgm_path[];
-extern "C" const int select_character_ids_61c8[];
+extern "C" const int select_character_grid_ids[];
 static void bind_cursor(MenuCursorState *cursor,CInputManager *input,int count,bool vertical)
 {
     if(input)cursor->input_counter=&(vertical ? input->hold.vertical : input->hold.horizontal);
@@ -32,9 +32,9 @@ void CSelect::on_scene_enter(int previous_scene)
 {
     setup=get_match_setup();
     if(previous_scene!=2)play_bgm(title_bgm_path);
-    fields_090[0]=1;
-    fields_090[1]=(get_game_mode()!=GAME_MODE_STORY && get_game_mode()!=GAME_MODE_ARCADE) ? 1 : 0;
-    MenuCursorState (*cursors)[2]=character_cursors;
+    show_character_panel[0]=1;
+    show_character_panel[1]=(get_game_mode()!=GAME_MODE_STORY && get_game_mode()!=GAME_MODE_ARCADE) ? 1 : 0;
+    SelectCursor2D *cursors=character_cursors;
     for(int side=0;side<2;++side) {
         inputs[side]=get_selected_input(side);
         if(inputs[side]) {
@@ -42,29 +42,29 @@ void CSelect::on_scene_enter(int previous_scene)
             stage_input.sources.push_back(input);
         }
         CInputManager *bound=inputs[side];
-        bind_cursor(&cursors[side][0],bound,4,false);
-        bind_cursor(&cursors[side][1],bound,4,true);
+        bind_cursor(&cursors[side].horizontal,bound,4,false);
+        bind_cursor(&cursors[side].vertical,bound,4,true);
     }
-    ::CDesignObjectBase *primary=slots_604[0];
-    fields_090[2]=1;
-    primary->enabled=fields_090[0];
-    slots_604[1]->enabled=fields_090[1] &
+    ::CDesignObjectBase *primary=player_info_anchors[0];
+    retry_second_input_binding=1;
+    primary->enabled=show_character_panel[0];
+    player_info_anchors[1]->enabled=show_character_panel[1] &
         (get_game_mode()!=GAME_MODE_VS_COM && get_game_mode()!=GAME_MODE_PRACTICE);
     bind_cursor(&stage_cursor,&stage_input,stage_choice_count,true);
     bind_cursor(&bgm_cursor,&stage_input,2,false);
-    fields_7f8[0]=0;
-    fields_7f8[1]=0;
+    character_confirmed[0]=0;
+    character_confirmed[1]=0;
     selection_page=SELECT_CHARACTERS;
     for(int side=0;side<2;++side) {
         if(setup->random[side]) {
-            cursors[side][0].selection=3;
-            cursors[side][1].selection=3;
+            cursors[side].horizontal.selection=3;
+            cursors[side].vertical.selection=3;
             setup->sides[side].character_key_00=15;
         } else {
             for(int index=0;index<15;++index) {
-                if(setup->sides[side].character_key_00==select_character_ids_61c8[index]) {
-                    cursors[side][0].selection=index%4;
-                    cursors[side][1].selection=index/4;
+                if(setup->sides[side].character_key_00==select_character_grid_ids[index]) {
+                    cursors[side].horizontal.selection=index%4;
+                    cursors[side].vertical.selection=index/4;
                     break;
                 }
             }

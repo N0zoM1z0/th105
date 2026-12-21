@@ -5960,3 +5960,24 @@ A scoped native relink of the nine changed TUs found no unmatched
 function bodies against the existing relocatable link; all three
 64-byte tables matched their target bytes. See
 `build/semantic/select-stage-*`.
+
+### Character select owns cursor pairs and routes input after confirmation
+
+Each side owns a horizontal and vertical cursor at `CSelect+0x100`.
+The 16-entry table at `0x006E61C8` maps their grid cell to a character
+ID, including the random cell. Confirmation at +0x7F8 is separate from
+portrait visibility at +0x90. In modes using one input, confirming the
+first side routes the device to the second; the flag at +0x92 instead
+means retry binding a distinct second input in local versus.
+
+The renderer uses the same typed cursor pair as update. The constructor
+calls the real effect-bank virtuals: it loads the character stand and
+spawns the two layer-specific effects. CSelect no longer casts its
+cursor storage or effect manager to a call view.
+
+Twelve affected units matched 19 functions, and the constructor's
+461-byte EH code and 188-byte metadata matched again after the typed
+effect calls. The scoped native relink found no unmatched function
+bodies. Under Wine, a VS COM smoke moved both character cursors, confirmed
+them, scrolled the stage list and reached battle. Screenshots and the
+scene/frame trace are in `build/semantic/select-character-smoke/`.
