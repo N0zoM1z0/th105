@@ -21,7 +21,10 @@ reading the `application/obj/` cache. Regenerate that cache with
 Keep the production map and logs with the EXE. The accepted comparison
 baseline is `build/semantic/base.exe` and `build/semantic/base.map`, copied
 from the same audited relocatable link. `build/semantic/tmp/` and
-`build/semantic/layout/` are disposable folding-tool scratch.
+`build/semantic/layout/` are disposable folding-tool scratch. Standalone
+`*-smoke.exe` binaries are also disposable; rerun the corresponding probe
+build before using them. Keep useful traces and result captures, not duplicate
+screens of menu navigation.
 
 A Wine stage under `build/semantic/` or `build/game-link/run/` may have logs,
 traces and saves but no `th105.exe`. Restage the executable before rerunning:

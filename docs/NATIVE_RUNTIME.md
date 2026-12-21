@@ -24,8 +24,8 @@ this game's private Wine prefix, and keeps saves and logs under
 
 Stage `th105c.dat` with the base archives; the launcher does so when the data
 directory has it. Without it the 1.06a code runs against 1.00 character data.
-The base `youmu.pat` lacks action 311, and `YoumuInputPolicyView::dispatch_input`
-looks it up through `Fighter::lookup_command_gate_value` (`0x00493D40`), whose
+The base `youmu.pat` lacks action 311, and `Youmu::dispatch_input`
+looks it up through `Character::lookup_command_gate_value` (`0x00493D40`), whose
 checked `map::find(...)->second` then dereferences `end()`. A native-vs-native
 and a native-vs-original network match with base data both crashed on both
 sides at the same frame in `_invalid_parameter_noinfo`; a memory scan of the

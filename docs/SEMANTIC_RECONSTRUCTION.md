@@ -53,8 +53,9 @@ Collect producers and consumers from the attested target:
 It disassembles every ledger function in the hash-verified executable and
 prints each read and write of the given range with its width and the ledger
 function. Code in ledger gaps (detached chunks of the large action-state
-functions) is not scanned; use IDA `get_xrefs_to` after
-`scripts/check-ida-mcp.py` attests the database, and compare the counts.
+functions) is not scanned. For IDA xrefs, prefer the attested
+[Factory-native session](FACTORY_IDA_2026_10_29.md). For the legacy bridge,
+attest it with `scripts/check-ida-mcp.py` before using its xrefs.
 
 ## Source rules
 
@@ -168,7 +169,7 @@ functions) is not scanned; use IDA `get_xrefs_to` after
 
 **Source batches:** replay only the units the working-tree change can reach.
 
-    scripts/repo-python scripts/semantic/replay_changed.py --jobs 2
+    nice -n 12 scripts/repo-python scripts/semantic/replay_changed.py --jobs 2
 
 It selects units whose source closure contains a changed file, whose
 manifest block changed, or whose sources name a changed relocation symbol.
@@ -183,8 +184,8 @@ run while sources change. An ordinary batch does not need a cold corpus replay.
 and compare its machine code against the previous relocatable build. This
 covers code that exact units do not compile.
 
-    nice -n 8 scripts/repo-python scripts/probe-game-link.py --jobs 2
-    nice -n 8 scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable --jobs 2
+    nice -n 12 scripts/repo-python scripts/probe-game-link.py --jobs 1
+    nice -n 12 scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable --jobs 1
     scripts/repo-python scripts/semantic/compare_game_code.py \
         build/semantic/base.exe build/game-link/variants/reloc/th105-game.{exe,map}
     scripts/semantic/gate.sh
